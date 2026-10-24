@@ -18,6 +18,9 @@ waste_collection_schedule:
       args:
         osiedle: OSIEDLE
         street: STREET
+        services:
+          - SZOT
+          - SZOP
 ```
 
 ### Configuration Variables
@@ -29,6 +32,10 @@ District (osiedle) as written in the schedule PDFs. A characteristic part of the
 **street**  
 *(String) (optional)*  
 Street, or a part of the stop address, to keep a single stop, e.g. `Sławka`. If omitted, all stops in the district are returned.
+
+**services**  
+*(List) (optional)*  
+`SZOT`, `SZOP` or both (default). In the UI this is a multi-select field.
 
 The source returns two waste types:
 
@@ -58,7 +65,20 @@ waste_collection_schedule:
         osiedle: Szczepin
 ```
 
+```yaml
+waste_collection_schedule:
+  sources:
+    - name: ekosystem_wroc_pl_szot_szop
+      args:
+        osiedle: Ołbin
+        street: Żeromskiego
+        services:
+          - SZOP
+```
+
 ### Separate calendars for SZOT and SZOP
+
+In the UI: after entering the arguments, enable *show customize config*, select `SZOT` and `SZOP` and tick *use dedicated calendar* for each. Later this can be changed in the integration's options. In YAML:
 
 ```yaml
 waste_collection_schedule:

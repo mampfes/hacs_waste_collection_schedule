@@ -28,6 +28,11 @@ TEST_CASES = {
     "Ołbin, Żeromskiego": {"osiedle": "Ołbin", "street": "Żeromskiego"},
     "Szczepin (all stops)": {"osiedle": "Szczepin"},
     "Kozanów, Sielska": {"osiedle": "Kozanów", "street": "Sielska"},
+    "Kozanów, Sielska (SZOP only)": {
+        "osiedle": "Kozanów",
+        "street": "Sielska",
+        "services": ["SZOP"],
+    },
 }
 
 ICON_MAP = {
@@ -43,6 +48,7 @@ PARAM_DESCRIPTIONS = {
     "en": {
         "osiedle": "District (osiedle) as written in the schedule PDF, or a characteristic part of it, e.g. 'Biskupin'",
         "street": "Optional: street (or part of the stop address) to keep only one stop, e.g. 'Sławka'",
+        "services": "SZOT (clothes and textiles) and/or SZOP (problem waste). Both if empty.",
     },
 }
 
@@ -50,6 +56,15 @@ PARAM_TRANSLATIONS = {
     "en": {
         "osiedle": "District (osiedle)",
         "street": "Street",
+        "services": "Services",
+    },
+}
+
+CONFIG_FLOW_TYPES = {
+    "services": {
+        "type": "SELECT",
+        "values": ["SZOT", "SZOP"],
+        "multiple": True,
     },
 }
 
@@ -179,9 +194,24 @@ def _matches(needle: str, haystack: str) -> bool:
 
 
 class Source:
-    def __init__(self, osiedle: str, street: str | None = None):
+    def __init__(
+        self,
+        osiedle: str,
+        street: str | None = None,
+        services: list[str] | str | None = None,
+    ):
         self._osiedle = osiedle
         self._street = street or ""
+        if isinstance(services, str):
+            services = [services]
+        self._services = [s.strip().upper() for s in services or []] or list(
+            SCHEDULE_PAGES
+        )
+        unknown = [s for s in self._services if s not in SCHEDULE_PAGES]
+        if unknown:
+            raise SourceArgumentNotFoundWithSuggestions(
+                "services", unknown[0], list(SCHEDULE_PAGES)
+            )
         self._session = requests.Session()
         self._session.headers.update(HEADERS)
 
@@ -219,7 +249,8 @@ class Source:
         entries: list[Collection] = []
         seen = set()
 
-        for waste_type, page_url in SCHEDULE_PAGES.items():
+        for waste_type in self._services:
+            page_url = SCHEDULE_PAGES[waste_type]
             urls, page_districts = self._get_pdf_links(page_url)
             districts += page_districts
             if not urls:
