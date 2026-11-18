@@ -185,6 +185,14 @@ def parse_schedule(text: str) -> list[tuple[datetime.date, str, str]]:
     return entries
 
 
+def _parse_hours(hours: str) -> tuple[datetime.time, datetime.time]:
+    start, end = hours.split("-")
+    return (
+        datetime.datetime.strptime(start, "%H:%M").time(),
+        datetime.datetime.strptime(end, "%H:%M").time(),
+    )
+
+
 def _matches(needle: str, haystack: str) -> bool:
     # ignore Polish case endings of longer words ("Sielska" / "ul. Sielskiej")
     return all(
@@ -276,9 +284,12 @@ class Source:
                     if key in seen:
                         continue
                     seen.add(key)
+                    start_time, end_time = _parse_hours(hours)
                     entries.append(
                         Collection(
                             date=date,
+                            start_time=start_time,
+                            end_time=end_time,
                             t=waste_type,
                             icon=ICON_MAP.get(waste_type),
                             location=stop,

@@ -9,9 +9,17 @@ class CollectionBase(dict):  # inherit from dict to enable JSON serialization
         picture: str | None = None,
         location: str | None = None,
         description: str | None = None,
+        start_time: datetime.time | None = None,
+        end_time: datetime.time | None = None,
     ):
         dict.__init__(self, date=date.isoformat(), icon=icon, picture=picture)
         self._date = date  # store date also as python date object
+        self._start_time = start_time
+        self._end_time = end_time
+        if start_time is not None:
+            self["start_time"] = start_time.strftime("%H:%M")
+            if end_time is not None:
+                self["end_time"] = end_time.strftime("%H:%M")
 
         loc = _clean_optional_str(location)
         if loc is not None:
@@ -23,6 +31,15 @@ class CollectionBase(dict):  # inherit from dict to enable JSON serialization
     @property
     def date(self):
         return self._date
+
+    @property
+    def start_time(self) -> datetime.time | None:
+        """Optional start time; None means an all-day collection."""
+        return self._start_time
+
+    @property
+    def end_time(self) -> datetime.time | None:
+        return self._end_time
 
     @property
     def daysTo(self):
@@ -87,6 +104,8 @@ class Collection(CollectionBase):
         picture: str | None = None,
         location: str | None = None,
         description: str | None = None,
+        start_time: datetime.time | None = None,
+        end_time: datetime.time | None = None,
     ):
         CollectionBase.__init__(
             self,
@@ -95,6 +114,8 @@ class Collection(CollectionBase):
             picture=picture,
             location=location,
             description=description,
+            start_time=start_time,
+            end_time=end_time,
         )
         self["type"] = t
 
@@ -120,6 +141,12 @@ class CollectionGroup(CollectionBase):
         if len(group) == 1:
             x.set_icon(group[0].icon)
             x.set_picture(group[0].picture)
+            x._start_time = group[0].start_time
+            x._end_time = group[0].end_time
+            if "start_time" in group[0]:
+                x["start_time"] = group[0]["start_time"]
+            if "end_time" in group[0]:
+                x["end_time"] = group[0]["end_time"]
         else:
             x.set_icon(f"mdi:numeric-{len(group)}-box-multiple")
         x["types"] = [it.type for it in group]
