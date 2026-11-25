@@ -1,81 +1,166 @@
-"""Landkreis Erlangen-Höchstadt.
+from urllib.parse import urljoin
 
-Demonstrates: the "year-window, single feed per year" shape, which turned out to
-need no source code at all. The provider's ICS endpoint takes the year as a
-query parameter, and ``IcsSessionRetriever`` already fetches one feed per
-calendar year the schedule can span: the current year and, in December, the
-following one too, since the provider publishes it early. There are no
-preparatory requests to make here, so ``steps`` stays empty and the retriever
-reduces to that per-year GET, with ``IcsFeedsParser`` merging the years.
+import requests
+from bs4 import BeautifulSoup
+from waste_collection_schedule import Collection  # type: ignore[attr-defined]
+from waste_collection_schedule.exceptions import (
+    SourceArgAmbiguousWithSuggestions,
+    SourceArgumentNotFoundWithSuggestions,
+)
+from waste_collection_schedule.service.ICS import ICS
 
-``require_lookahead=True`` keeps the year-end contract the hand-written
-``retrieve`` had: a provider that answers for the current year but errors on the
-following one is a provider that has changed something, and is worth surfacing
-rather than half-swallowing. An *empty* following year is a different thing and
-still passes through, leaving the current year's collections intact.
-"""
-
-from typing import ClassVar, final
-
-from waste_collection_schedule import parsers
-from waste_collection_schedule import waste_types as wt
-from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import city, street
-from waste_collection_schedule.service.ICS import IcsFeedsParser, IcsSessionRetriever
-from waste_collection_schedule.transformers import ICSTransformer
-
-_API_URL = "https://www.erlangen-hoechstadt.de/komx/surface/dfxabfallics/GetAbfallIcs"
+TITLE = "Landkreis Erlangen-Höchstadt"
+DESCRIPTION = "Source for Landkreis Erlangen-Höchstadt"
+URL = "https://www.erlangen-hoechstadt.de/"
+TEST_CASES = {
+    "Höchstadt": {"city": "Höchstadt", "street": "Böhmerwaldstraße"},
+    "Brand": {"city": "Eckental", "street": "Eckenhaid, Amselweg"},
+    "Ortsteile": {"city": "Wachenroth", "street": "Ort inkl. aller Ortsteile"},
+}
 
 
-def _feed_params(year: int, city: str, street: str, **_: object) -> "dict[str, object]":
-    return {
-        "ort": city.upper(),
-        "strasse": street,
-        "abfallart": "Alle",
-        "jahr": year,
+PARAM_TRANSLATIONS = {
+    "de": {
+        "city": "Ort",
+        "street": "Straße / Ortsteil",
     }
+}
 
 
-@final
-class Source(BaseSource):
-    TITLE = "Landkreis Erlangen-Höchstadt"
-    DESCRIPTION = "Source for Landkreis Erlangen-Höchstadt"
-    URL = "https://www.erlangen-hoechstadt.de/"
-    COUNTRY = "de"
-    RAISE_ON_EMPTY = True
+class Source:
+    def __init__(self, city: str, street: str):
+        self._city = city.strip()
+        self._street = street.strip()
+        self._ics = ICS(split_at=" / ")
+        self._base_url = (
+            "https://www.erlangen-hoechstadt.de/Aktuelles/Abfallkalender/index.php"
+        )
+        self._autocomplete_url = (
+            "https://www.erlangen-hoechstadt.de/output/autocomplete.php"
+        )
 
-    TEST_CASES: ClassVar[dict] = {
-        "Höchstadt": {"city": "Höchstadt", "street": "Böhmerwaldstraße"},
-        "Brand": {"city": "Eckental", "street": "Eckenhaid, Amselweg"},
-        "Ortsteile": {"city": "Wachenroth", "street": "Ort inkl. aller Ortsteile"},
-    }
+    def fetch(self):
+        session = requests.Session()
 
-    PARAMS = (city(), street())
+        # -------------------------------------------------------------
+        # 1. Find location (locid)
+        # -------------------------------------------------------------
+        resp = session.get(self._base_url, timeout=30)
+        resp.raise_for_status()
+        soup = BeautifulSoup(resp.text, "html.parser")
 
-    retrieve = IcsSessionRetriever(
-        feed_url=_API_URL,
-        feed_params=_feed_params,
-        encoding="utf-8",
-        require_lookahead=True,
-    )
+        loc_select = soup.find("select", {"name": "locid"}) or soup.find(
+            "select", attrs={"id": lambda i: i and "locid" in i.lower()}
+        )
+        if not loc_select:
+            raise ValueError("Could not find selection field (locid).")
 
-    parse = IcsFeedsParser(parsers.IcsParser(split_at=" / "))
+        city_options = [
+            (option.get("value"), option.get_text(strip=True))
+            for option in loc_select.find_all("option")
+            if option.get("value")
+        ]
+        exact_cities = [
+            (value, label)
+            for value, label in city_options
+            if self._city.casefold() == label.casefold()
+        ]
+        city_matches = exact_cities or [
+            (value, label)
+            for value, label in city_options
+            if self._city.casefold() in label.casefold()
+        ]
+        if len(city_matches) > 1:
+            raise SourceArgAmbiguousWithSuggestions(
+                "city", self._city, [label for _, label in city_matches]
+            )
+        if not city_matches:
+            raise SourceArgumentNotFoundWithSuggestions(
+                "city", self._city, [label for _, label in city_options]
+            )
+        loc_id, _ = city_matches[0]
 
-    # Summaries look like "Gelber Sack , Mo" or "Problemabfall , Mi, 10:00 -
-    # 11:00, Schloßplatz, Forth": the waste type, then weekday/time/place.
-    # Only the part before " , " names the type.
-    WASTE_TYPES: ClassVar[list] = [
-        wt.GARDEN_WASTE,
-        wt.GENERAL_WASTE,
-        wt.HAZARDOUS,
-        wt.ORGANIC,
-        wt.PAPER,
-        wt.RECYCLABLES,
-    ]
-    transform = ICSTransformer(
-        type_value_map={
-            "Restmüllcontainer": wt.GENERAL_WASTE,
-            "Problemabfall": wt.HAZARDOUS,
-        },
-        clean=lambda summary: summary.split(" , ")[0],
-    )
+        # -------------------------------------------------------------
+        # 2. Determine street(pois) via autocomplete endpoint
+        # -------------------------------------------------------------
+        resp = session.get(
+            self._autocomplete_url,
+            params={
+                "out": "json",
+                "type": "abto",
+                "mode": "",
+                "select": "2",
+                "refid": loc_id,
+                "term": "%",
+            },
+            headers={
+                "X-Requested-With": "XMLHttpRequest",
+                "Referer": self._base_url,
+            },
+            timeout=30,
+        )
+        resp.raise_for_status()
+        suggestions = resp.json()
+
+        exact_streets = [
+            (value, label)
+            for value, label in suggestions
+            if self._street.casefold() == label.casefold()
+        ]
+        street_matches = exact_streets or [
+            (value, label)
+            for value, label in suggestions
+            if self._street.casefold() in label.casefold()
+        ]
+        if len(street_matches) > 1:
+            raise SourceArgAmbiguousWithSuggestions(
+                "street", self._street, [label for _, label in street_matches]
+            )
+        if not street_matches:
+            raise SourceArgumentNotFoundWithSuggestions(
+                "street", self._street, [label for _, label in suggestions]
+            )
+        pois_id, poiname = street_matches[0]
+
+        # -------------------------------------------------------------
+        # 3. Get calendar with locid & pois and get ICS link
+        # -------------------------------------------------------------
+        cal_params = {
+            "ModID": "48",
+            "object": "",
+            "La": "1",
+            "NavID": "4237.507",
+            "kuo": "2",
+            "locid": loc_id,
+            "pois": pois_id,
+            "poir": "",
+            "poiname": poiname,
+            "typ": "jahr",
+            "monat": "",
+        }
+
+        cal_resp = session.get(self._base_url, params=cal_params, timeout=30)
+        cal_resp.raise_for_status()
+
+        # Check if URL provides a direct download
+        if "BEGIN:VCALENDAR" in cal_resp.text:
+            ics_text = cal_resp.text
+        else:
+            soup = BeautifulSoup(cal_resp.text, "html.parser")
+            # get i-cal download button (data-href)
+            ics_btn = soup.find(class_="waste-ical-btn")
+
+            if not ics_btn or not ics_btn.get("data-href"):
+                raise ValueError("Download link could not extracted from ICS file.")
+
+            download_url = urljoin(self._base_url, ics_btn["data-href"])
+            ics_resp = session.get(download_url, timeout=30)
+            ics_resp.raise_for_status()
+            ics_resp.encoding = "utf-8"
+            ics_text = ics_resp.text
+
+        # -------------------------------------------------------------
+        # 4. Fill collection objects
+        # -------------------------------------------------------------
+        dates = self._ics.convert(ics_text)
+        return [Collection(d[0], d[1]) for d in dates]
