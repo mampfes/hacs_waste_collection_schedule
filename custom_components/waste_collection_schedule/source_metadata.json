@@ -5530,6 +5530,14 @@
     },
     "urls": {}
   },
+  "zgk_net_pl": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/zgk_net_pl.md",
+    "howto": {
+      "en": "Search for your address at https://www.zgk.net.pl/odbior-odpadow and enter it exactly as suggested there, without the part in brackets (e.g. 'AKADEMICKA 1'). Only rounds ZGK publishes with dates are included (currently selective and bulky waste). Mixed and bio waste are published only as a weekday (e.g. 'środa') and are not included; add them yourself with a 'static' source (frequency WEEKLY) and keep holiday shifts up to date in its 'excludes' and 'dates'.",
+      "pl": "Wyszukaj ulicę i numer budynku na stronie https://www.zgk.net.pl/odbior-odpadow i wpisz je dokładnie tak, jak podpowiada wyszukiwarka, bez części w nawiasie (np. 'AKADEMICKA 1'). Uwzględniane są tylko odbiory, dla których ZGK podaje terminy (obecnie selektywne i gabaryty). Odpady zmieszane i BIO ZGK opisuje wyłącznie dniem tygodnia (np. 'środa'), więc nie są pobierane; dodaj je samodzielnie źródłem 'static' (frequency WEEKLY), a przesunięcia świąteczne uzupełniaj w jego 'excludes' i 'dates'."
+    },
+    "urls": {}
+  },
   "lodz_pl": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/lodz_pl.md",
     "howto": {
