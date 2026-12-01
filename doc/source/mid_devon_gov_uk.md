@@ -12,12 +12,18 @@ waste_collection_schedule:
     - name: mid_devon_gov_uk
       args:
         uprn:     UPRN
+        garden_waste: GARDEN_WASTE
 ```
 
 ### Configuration Variables
 
 **uprn** _(string) (required)_  
 Your Unique Property Reference Number (UPRN).
+
+**garden_waste** _(boolean) (optional, default: true)_  
+Show chargeable garden waste collections. Set to `false` if you don't subscribe to the garden waste service.
+
+The council returns only the next collection for each waste stream (food, recycling, residual/black sacks, garden), so the schedule shows the next date for each and moves on after the daily refresh.
 
 ## Examples
 
