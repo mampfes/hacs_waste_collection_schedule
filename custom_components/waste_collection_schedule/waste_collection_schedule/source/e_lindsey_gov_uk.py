@@ -297,10 +297,58 @@ class Source:
         if not match:
             raise SourceArgumentNotFound("uprn", self._uprn, "No collection data returned")
         payload = json.loads(base64.b64decode(match.group(1)).decode("utf-8"))
-        result_list = payload.get("RESULTS_1", {}).get("FIELD12", {}).get("result", [])
+        
+        # The council has two results layouts. Its normal collection data is
+        # returned in RESULTS_1.FIELD12, while the December/Christmas results
+        # can be returned in RESULTSDEC_1.FIELD24 instead.
+        
+        result_list = (
+            payload.get("RESULTS_1", {})
+            .get("FIELD12", {})
+            .get("result", [])
+        )
+        result_source = "RESULTS_1.FIELD12"
+
         if not result_list:
-            raise SourceArgumentNotFound("uprn", self._uprn, "No collection results found")
+            result_list = (
+                payload.get("RESULTSDEC_1", {})
+                .get("FIELD24", {})
+                .get("result", [])
+            )
+            result_source = "RESULTSDEC_1.FIELD24"
+
+        if not result_list:
+            raise SourceArgumentNotFound(
+                "uprn", self._uprn, "No collection results found"
+            )
+
         result = result_list[0]
+        if not isinstance(result, dict):
+            raise ValueError(
+                f"Unexpected council result format in {result_source}"
+            )
+
+        # Debug following strange approach to December dates: 
+        # verify the December result contains the same collection field 
+        # names as the standard council response.
+        
+        _LOG.debug(
+            "East Lindsey: using %s; available fields: %s",
+            result_source,
+            sorted(result.keys()),
+        )
+
+        expected_fields = {
+            "wastenextref",
+            "wastenextrec",
+            "wastenextpur",
+            "wastenextfood",
+            "greenfirst",
+        }
+        if not expected_fields.intersection(result):
+            raise ValueError(
+                f"Unrecognised collection fields in {result_source}"
+            )
 
         dates = set()
         for field, waste_type in (
