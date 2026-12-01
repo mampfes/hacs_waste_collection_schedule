@@ -1,10 +1,9 @@
 """
 Mid Devon District Council - Collection Day Lookup.
 
-Retrieves collection schedules from the council's Collection Day Lookup API.
-Gets session from the form page, submits UPRN via runLookup (id=642315aacb919),
-and parses the response (CollectionDay, display, CollectionItems). Falls back
-to fetching the calendar page and scraping HTML if the API returns a different format.
+The council's Collection Day Lookup form fills one field per waste stream,
+each from its own runLookup id. Each lookup returns only the *next* collection
+for that stream, so all of them are queried and the results merged.
 """
 
 import re
@@ -26,6 +25,38 @@ TEST_CASES = {
     "Bradninch": {"uprn": 100040359199},
     "Bradninch - string": {"uprn": "100040359199"},
     "Cullompton": {"uprn": 100040354099},
+    "Cullompton - no garden waste": {"uprn": 100040354099, "garden_waste": False},
+}
+
+PARAM_TRANSLATIONS = {
+    "en": {
+        "uprn": "UPRN",
+        "garden_waste": "Show garden waste",
+    }
+}
+
+PARAM_DESCRIPTIONS = {
+    "en": {
+        "uprn": "Unique Property Reference Number (required)",
+        "garden_waste": (
+            "Show chargeable garden waste collections. "
+            "Untick if you don't subscribe to the garden waste service."
+        ),
+    }
+}
+
+# runLookup ids used by the council's form, one per field on the
+# "Collection Details" page. The Combi* lookups return nothing for most
+# addresses but are included so properties that use them still work.
+LOOKUP_IDS = {
+    "OrganicCollections": "641c7ae9b4c96",
+    "ResidualCollections": "6423144f50ec0",
+    "foodCollections": "645e13a01dba1",
+    "RecyclingCollections": "642315aacb919",
+    "CombiResidualCollections": "64231699483cf",
+    "CombiRecyclingCollections": "642421bab7478",
+    "CombiOrganicCollections": "6424229605d13",
+    "combiFoodCollections": "645e14020c9cc",
 }
 
 ICON_MAP = {
@@ -35,8 +66,9 @@ ICON_MAP = {
     "caddy": Icons.BIO_KITCHEN,
     "rubbish": Icons.GENERAL_WASTE,
     "refuse": Icons.GENERAL_WASTE,
+    "residual": Icons.GENERAL_WASTE,
+    "sack": Icons.GENERAL_WASTE,
     "domestic": Icons.GENERAL_WASTE,
-    "black": Icons.GENERAL_WASTE,
 }
 DEFAULT_ICON = "mdi:trash-can"
 
@@ -57,7 +89,7 @@ AUTH_URL = (
 )
 RUN_LOOKUP_BASE = (
     "https://my.middevon.gov.uk/apibroker/runLookup"
-    "?id=642315aacb919&repeat_against=&noRetry=false&getOnlyTokens=undefined"
+    "?id={lookup_id}&repeat_against=&noRetry=false&getOnlyTokens=undefined"
     "&log_id=&app_name=AF-Renderer::Self"
 )
 
@@ -72,36 +104,37 @@ HEADERS = {
 
 
 class Source:
-    def __init__(self, uprn: str):
+    def __init__(self, uprn: str | int, garden_waste: bool = True):
         self._uprn = str(uprn).strip()
+        self._garden_waste = bool(garden_waste)
 
     def fetch(self) -> list[Collection]:
         session = requests.Session()
         session.headers.update(HEADERS)
 
         session_id = self._get_auth_session(session)
-        rows = self._fetch_lookup_rows(session, session_id)
-        rows = self._fetch_lookup_rows(session, session_id)
-        if not rows:
+
+        entries: list[Collection] = []
+        seen: set = set()
+        for lookup_id in LOOKUP_IDS.values():
+            rows = self._fetch_lookup_rows(session, session_id, lookup_id)
+            for entry in self._parse_rows(rows):
+                key = (entry.date, entry.type)
+                if key in seen:
+                    continue
+                seen.add(key)
+                entries.append(entry)
+
+        if not self._garden_waste:
+            entries = [e for e in entries if "garden" not in e.type.lower()]
+
+        if not entries:
             raise SourceArgumentNotFound(
                 "uprn",
                 self._uprn,
                 "no collection data returned for this address.",
             )
-        first_row = next(iter(rows.values()))
-        if not isinstance(first_row, dict):
-            raise SourceArgumentException(
-                "uprn",
-                "Council lookup returned unexpected data format.",
-            )
-
-        # Prefer API format: display (date) + CollectionItems (type names)
-        if "display" in first_row and "CollectionItems" in first_row:
-            entries = self._parse_api_collection_rows(rows)
-            if entries:
-                return entries
-
-        return self._parse_lookup_rows(rows)
+        return sorted(entries, key=lambda e: e.date)
 
     def _get_auth_session(self, session: requests.Session) -> str:
         """Establish session and return auth-session token."""
@@ -110,7 +143,7 @@ class Source:
 
         sid = self._extract_auth_session_from_page(response.text)
         if not sid:
-            auth = session.get(AUTH_URL)
+            auth = session.get(AUTH_URL, timeout=30)
             auth.raise_for_status()
             sid = auth.json().get("auth-session")
         if not sid:
@@ -120,10 +153,14 @@ class Source:
             )
         return sid
 
-    def _fetch_lookup_rows(self, session: requests.Session, session_id: str) -> dict:
-        """Submit UPRN via runLookup and return rows_data."""
+    def _fetch_lookup_rows(
+        self, session: requests.Session, session_id: str, lookup_id: str
+    ) -> dict:
+        """Submit UPRN to one runLookup and return its rows_data (may be empty)."""
         now = time.time_ns() // 1_000_000
-        lookup_url = f"{RUN_LOOKUP_BASE}&_={now}&sid={session_id}"
+        lookup_url = (
+            RUN_LOOKUP_BASE.format(lookup_id=lookup_id) + f"&_={now}&sid={session_id}"
+        )
         payload = {
             "formValues": {
                 "Section 1": {
@@ -137,22 +174,12 @@ class Source:
 
         try:
             data = response.json()
-            rows = (
-                data.get("integration", {}).get("transformed", {}).get("rows_data")
-                or {}
-            )
-        except Exception as e:
+        except ValueError as e:
             raise SourceArgumentException(
                 "uprn",
                 f"Council lookup returned invalid response: {e}",
             ) from e
-        if not rows:
-            raise SourceArgumentNotFound(
-                "uprn",
-                self._uprn,
-                "no collection data returned for this address.",
-            )
-        return rows
+        return data.get("integration", {}).get("transformed", {}).get("rows_data") or {}
 
     def _extract_auth_session_from_page(self, html: str) -> str | None:
         """Extract auth-session from the form page script (FS.FormDefinition.data.session)."""
@@ -164,77 +191,32 @@ class Source:
 
     def _icon_for_type(self, waste_type: str) -> str:
         waste_lower = waste_type.lower()
-
         for keyword, icon in ICON_MAP.items():
             if keyword in waste_lower:
                 return icon
-
         return DEFAULT_ICON
 
-    def _parse_api_collection_rows(self, rows: dict) -> list[Collection]:
-        """Parse API rows with CollectionDay, display (date), CollectionItems.
-
-        CollectionItems may list multiple types separated by ' and ' (e.g. one date, Food + Recycling).
+    def _parse_rows(self, rows: dict) -> list[Collection]:
+        """Parse rows like
+        {"CollectionDay": "Friday", "display": "04-Dec-26",
+         "CollectionItems": "Blue Food Caddy and Chargeable Garden Waste"}
+        into one Collection per item.
         """
         entries = []
-        seen = set()
         for row in rows.values():
-            if not isinstance(row, dict):
+            if not isinstance(row, dict) or not row.get("display"):
                 continue
-            # display = date (e.g. 23-Feb-26); CollectionDay = day name (e.g. Monday)
-            date_str = row.get("display")
+            try:
+                dt = datetime.strptime(row["display"], "%d-%b-%y").date()
+            except ValueError:
+                continue
+
             items_str = row.get("CollectionItems") or ""
-            if not date_str:
-                continue
-
-            try:
-                dt = datetime.strptime(date_str, "%d-%b-%y").date()
-            except ValueError:
-                continue
-            # Split "Blue Food Caddy and Black & Green Recycling Boxes" into separate types
-            for part in re.split(r"\s+(?:and|&)\s+", items_str, flags=re.I):
+            # Split on " and " only: "Black & Green Recycling Boxes" is one item.
+            for part in re.split(r"\s+and\s+", items_str, flags=re.I):
                 part = part.strip()
-                if not part:
-                    continue
-                key = (dt, part)
-                if key in seen:
-                    continue
-                seen.add(key)
-                entries.append(
-                    Collection(
-                        date=dt,
-                        t=part,
-                        icon=self._icon_for_type(part),
+                if part:
+                    entries.append(
+                        Collection(date=dt, t=part, icon=self._icon_for_type(part))
                     )
-                )
-        return entries
-
-    def _parse_lookup_rows(self, rows: dict) -> list[Collection]:
-        """Parse lookup rows with CollectionDay and display (date) fields."""
-        entries = []
-        seen = set()
-        for row in rows.values():
-            if not isinstance(row, dict):
-                continue
-            date_str = row.get("display")
-            if not date_str:
-                continue
-
-            try:
-                dt = datetime.strptime(date_str, "%d-%b-%y").date()
-            except ValueError:
-                continue
-
-            collection_day = row.get("CollectionDay", "")
-            key = (dt, collection_day)
-            if key in seen:
-                continue
-            seen.add(key)
-            entries.append(
-                Collection(
-                    date=dt,
-                    t=collection_day,
-                    icon=self._icon_for_type(collection_day),
-                )
-            )
         return entries
