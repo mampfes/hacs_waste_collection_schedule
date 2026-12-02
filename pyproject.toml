@@ -15,7 +15,7 @@ dependencies = [
     "beautifulsoup4>=4.12.2",
     "certifi",
     "curl_cffi>=0.7.0",
-    "holidays>=0.40",
+    "holidays>=0.40,<0.110",
     "icalendar>=4.0.9",
     "icalevents>=0.2.1",
     "jinja2>=3.1.2",
