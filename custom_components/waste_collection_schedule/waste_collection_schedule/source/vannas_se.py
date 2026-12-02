@@ -115,7 +115,8 @@ class Source(BaseSource):
             "search lists it, including any letter suffix ('Strandgatan 17 A')."
         ),
         "sv": (
-            "Ange gatuadress och husnummer som kommunens adressökning visar den, "
+            "Ange gatuadress och husnummer som "  # codespell:ignore som
+            "kommunens adressökning visar den, "
             "inklusive eventuell bokstav ('Strandgatan 17 A')."
         ),
     }
