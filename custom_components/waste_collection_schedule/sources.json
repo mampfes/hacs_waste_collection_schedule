@@ -22993,6 +22993,12 @@
       "id": "zab_ch"
     },
     {
+      "title": "Gemeinde Lupfig",
+      "module": "lupfig_ch",
+      "default_params": {},
+      "id": "lupfig_ch"
+    },
+    {
       "title": "Mammern",
       "module": "kvatg_ch",
       "default_params": {
