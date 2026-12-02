@@ -1,3 +1,4 @@
+---
 title: atliekos.uk1s.lt (Lithuanian waste collection schedules)
 url: https://atliekos.uk1s.lt
 country: lt
@@ -17,4 +18,4 @@ test_cases:
   Anykščiai, right river bank (group 20):
     url: https://atliekos.uk1s.lt/api/v1/zones/anyksciu-r/20-anyksciu-miestas/calendar.ics
 codeowners:
-  - "@kornelijusp"
+  - '@kornelijusp'
