@@ -32,3 +32,5 @@ waste_collection_schedule:
 ## How to get the source argument
 
 You can validate your parameter by looking for your street here: <https://abfuhrkalender.ceb-coburg.de/>
+
+If the site lists your street as separate per-year entries (e.g. `Rother Weg 2026` and `Rother Weg 2027`), use the name without the year (`Rother Weg`) to get all years.
