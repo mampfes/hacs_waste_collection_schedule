@@ -1043,6 +1043,11 @@
     },
     "urls": {}
   },
+  "aurolzmuenster_at": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/aurolzmuenster_at.md",
+    "howto": {},
+    "urls": {}
+  },
   "badaussee_at": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/badaussee_at.md",
     "howto": {
@@ -4602,6 +4607,13 @@
     },
     "urls": {}
   },
+  "ics_atliekos_uk1s_lt": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/ics/atliekos_uk1s_lt.md",
+    "howto": {
+      "en": "- Open <https://atliekos.uk1s.lt> and type your village or town (Lithuanian diacritics are optional, e.g. `Nakonys`, `Troskunai`).\n- Pick the matching group. The page shows the upcoming collections and a calendar link.\n- Optionally untick waste types you do not need, then press `Kopijuoti` (copy) next to the calendar link.\n- Use this link as `url`. It has the form `https://atliekos.uk1s.lt/api/v1/zones/<region>/<zone>/calendar.ics`.\n- The schedules are parsed from the official PDFs of the waste operators and re-checked twice a day.\n  Covered municipalities are listed at <https://atliekos.uk1s.lt/api/v1/regions>.\n"
+    },
+    "urls": {}
+  },
   "ecoapp_ecoservice_lt": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/ecoapp_ecoservice_lt.md",
     "howto": {
@@ -6298,6 +6310,16 @@
     "howto": {
       "de": "Wähle deine Gemeinde und gib Straße und Hausnummer so an, wie der Kalender auf https://www.kvvnw.sammelkalender.ch sie schreibt. Die Fehlermeldung nennt die gültigen Werte.",
       "en": "Choose your municipality and enter your street and house number as the calendar at https://www.kvvnw.sammelkalender.ch writes them. The error message lists the valid values."
+    },
+    "urls": {}
+  },
+  "wetzikon_zh_ch": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/wetzikon_zh_ch.md",
+    "howto": {
+      "de": "Geben Sie die Nummer Ihres Entsorgungskreises ein (Kreis 1, 2, 3 oder 4). Die Strassen jedes Kreises finden Sie unter https://m.wetzikon.ch/index.php?apid=7215088.",
+      "en": "Enter the number of your collection district (Kreis 1, 2, 3 or 4). Each Kreis page at https://m.wetzikon.ch/index.php?apid=7215088 lists its streets.",
+      "fr": "Saisissez le numéro de votre secteur de collecte (Kreis 1, 2, 3 ou 4). Les rues de chaque secteur figurent sur https://m.wetzikon.ch/index.php?apid=7215088.",
+      "it": "Inserite il numero del vostro circolo di raccolta (Kreis 1, 2, 3 o 4). Le strade di ogni circolo sono elencate su https://m.wetzikon.ch/index.php?apid=7215088."
     },
     "urls": {}
   },

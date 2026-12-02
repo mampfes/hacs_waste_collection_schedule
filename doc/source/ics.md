@@ -444,6 +444,10 @@ This source has been successfully tested with the following service providers:
 - [Contarina S.p.A](/doc/ics/contarina_it.md) / contarina.it
 - [Ecolan - Lanciano](/doc/ics/ecolan_it.md) / ecolan.it
 
+### Lithuania
+
+- [atliekos.uk1s.lt (Lithuanian waste collection schedules)](/doc/ics/atliekos_uk1s_lt.md) / atliekos.uk1s.lt
+
 ### Luxembourg
 
 - [Bettembourg](/doc/ics/bettembourg_lu.md) / bettembourg.lu

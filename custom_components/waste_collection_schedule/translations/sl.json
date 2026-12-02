@@ -4158,6 +4158,24 @@
           "town": "Vaše mesto ali kraj."
         }
       },
+      "args_aurolzmuenster_at": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used."
+        }
+      },
+      "reconfigure_aurolzmuenster_at": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title"
+        },
+        "data_description": {}
+      },
       "args_badaussee_at": {
         "title": "Configure Source",
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
@@ -20148,6 +20166,50 @@
           "waste_type": "Opcijski filter: tipi odpadkov, ki naj bodo vključeni."
         }
       },
+      "args_ics_atliekos_uk1s_lt": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "file": "Ime datoteke",
+          "headers": "Headers",
+          "impersonate": "Impersonate",
+          "method": "Metoda",
+          "offset": "Offset",
+          "params": "Parametri",
+          "regex": "Regex",
+          "split_at": "Split At",
+          "title_template": "Title Template",
+          "url": "URL",
+          "verify_ssl": "Preveri SSL",
+          "version": "Verzija",
+          "year_field": "Year Field"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used."
+        }
+      },
+      "reconfigure_ics_atliekos_uk1s_lt": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "file": "Ime datoteke",
+          "headers": "Headers",
+          "impersonate": "Impersonate",
+          "method": "Metoda",
+          "offset": "Offset",
+          "params": "Parametri",
+          "regex": "Regex",
+          "split_at": "Split At",
+          "title_template": "Title Template",
+          "url": "URL",
+          "verify_ssl": "Preveri SSL",
+          "version": "Verzija",
+          "year_field": "Year Field"
+        },
+        "data_description": {}
+      },
       "args_ecoapp_ecoservice_lt": {
         "title": "Configure Source",
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
@@ -26668,6 +26730,29 @@
         "data_description": {
           "hnr": "Vaša hišna številka.",
           "street": "Ime vaše ulice."
+        }
+      },
+      "args_wetzikon_zh_ch": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "district": "Naselje"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
+          "district": "Vaše naselje ali del občine."
+        }
+      },
+      "reconfigure_wetzikon_zh_ch": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "district": "Naselje"
+        },
+        "data_description": {
+          "district": "Vaše naselje ali del občine."
         }
       },
       "args_winterthur_ch": {
