@@ -1,11 +1,9 @@
 import logging
 import re
-import ssl
 from datetime import datetime
 
 import requests
 from bs4 import BeautifulSoup
-from requests.adapters import HTTPAdapter
 from waste_collection_schedule import Collection, Icons  # type: ignore[attr-defined]
 
 _LOGGER = logging.getLogger(__name__)
@@ -27,18 +25,6 @@ ICON_MAP = {
 API_URL = "https://secure.ashford.gov.uk/waste/collectiondaylookup/"
 
 
-class LegacyTLSAdapter(HTTPAdapter):
-    # Modern python libraries reject Ashford's server settings and return SSL errors,
-    # Try and force requests to use downgraded settings
-    def init_poolmanager(self, *args, **kwargs):
-        ctx = ssl.create_default_context()
-        ctx.set_ciphers("AES256-SHA256")  # Explicitly use this cipher
-        ctx.minimum_version = ssl.TLSVersion.TLSv1_2  # Explicitly use this TLS version
-        ctx.maximum_version = ssl.TLSVersion.TLSv1_2  # Explicitly use this TLS version
-        kwargs["ssl_context"] = ctx
-        return super().init_poolmanager(*args, **kwargs)
-
-
 class Source:
     def __init__(self, postcode: str, uprn: str | int):
         self._uprn = str(uprn).strip()
@@ -46,13 +32,7 @@ class Source:
 
     def fetch(self):
 
-        _LOGGER.warning(
-            "Forcing requests to use legacy TLSv1.2 & AES256-SHA256 to match ashford.gov.uk website"
-        )
-
-        # Use customised TLS/cipher settings
         s = requests.Session()
-        s.mount("https://", LegacyTLSAdapter())
 
         headers = {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.3",
