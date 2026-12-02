@@ -1,145 +1,74 @@
-import datetime
-
-from waste_collection_schedule import Collection, Icons
+from datetime import datetime
+import requests
+from waste_collection_schedule import Collection
+from waste_collection_schedule.service.ICS import ICS
+from waste_collection_schedule.icons import Icons
 
 TITLE = "Werkhof Birrfeld (Lupfig)"
-DESCRIPTION = "Waste collection schedule for 5242 Lupfig and Scherz (Abfallkalender 2026)"
-URL = "https://werkhof-birrfeld.ch"
-COUNTRY = "ch"
-SOURCE_CODEOWNERS = ["@mc-gl89"]
+DESCRIPTION = "Waste collection schedule for Lupfig / Werkhof Birrfeld (Switzerland)."
+URL = "https://www.lupfig.ch"
 
-TEST_CASES = {
-    "Lupfig": {"district": "Lupfig", "year": 2026},
-    "Scherz": {"district": "Scherz", "year": 2026},
-}
+# Falls ein ICS-Link genutzt wird, hier eintragen; sonst in fetch() anpassen
+ICS_URL = ""
 
 ICON_MAP = {
+    "Kehricht": Icons.GENERAL_WASTE,
     "Hauskehricht": Icons.GENERAL_WASTE,
-    "Sperrgut": Icons.BULKY_WASTE,
-    "Weihnachtsbaum": Icons.CHRISTMAS_TREE,
-    "Papier, Karton": Icons.PAPER,
-    "Grüngut, Küchenabfälle": Icons.ORGANIC,
-    "Häckseldienst": Icons.LEAF,
-    "Altmetall, Alteisen": Icons.SCRAP_METAL,
-    "Bauschutt": Icons.RUBBLE,
+    "Grüngut": Icons.ORGANIC,
+    "Gartenabfall": Icons.GARDEN,
+    "Papier": Icons.PAPER,
+    "Karton": Icons.PAPER,
+    "Metall": Icons.METAL,
+    "Glas": Icons.GLASS,
+    "Sperrgut": Icons.BULKY,
+    "Sonderabfall": Icons.HAZARDOUS,
+    "Elektro": Icons.ELECTRONICS,
+    "Batterien": Icons.BATTERY,
+    "Textilien": Icons.TEXTILE,
 }
 
-# Fixe Termine 2026 (MM, DD)
-PAPER_CARDBOARD_2026 = {
-    "Lupfig": [
-        (2, 21),
-        (5, 5),
-        (8, 22),
-        (11, 10),
-    ],
-    "Scherz": [
-        (2, 21),
-        (5, 9),
-        (8, 14),
-        (11, 14),
-    ],
+HOW_TO_GET_ARGUMENTS_DESCRIPTION = {
+    "en": "No arguments required.",
+    "de": "Es sind keine Argumente erforderlich.",
 }
 
-GREEN_WASTE_BIWEEKLY_2026 = [
-    (1, 9),
-    (1, 23),
-    (2, 6),
-    (2, 20),
-    (3, 6),
-    (3, 20),
-    (4, 4),
-    (12, 4),
-    (12, 18),
-]
-
-CHIPPING_START_2026 = {
-    "Lupfig": [
-        (3, 9),
-        (4, 27),
-        (10, 12),
-        (11, 16),
-    ],
-    "Scherz": [
-        (3, 10),
-        (4, 28),
-        (10, 13),
-        (11, 17),
-    ],
-}
-
-METAL_AND_RUBBLE_2026 = [
-    (2, 17),
-    (5, 16),
-    (8, 26),
-    (11, 21),
-]
+PARAM_DESCRIPTIONS = {}
 
 
 class Source:
-    def __init__(self, district: str = "Lupfig", year: int = 2026):
-        self._district = district.strip().capitalize()
-        if self._district not in ("Lupfig", "Scherz"):
-            raise ValueError(f"Unsupported district: {district}. Use 'Lupfig' or 'Scherz'.")
-        self._year = int(year)
-
-    def _add_entry(
-        self,
-        entries: list[Collection],
-        dt: datetime.date,
-        waste_type: str,
-    ) -> None:
-        entries.append(
-            Collection(
-                date=dt,
-                t=waste_type,
-                icon=ICON_MAP.get(waste_type),
-            )
-        )
+    def __init__(self):
+        self._ics = ICS()
 
     def fetch(self) -> list[Collection]:
-        if self._year != 2026:
-            raise ValueError(
-                f"Schedule data is currently defined for year 2026, got {self._year}."
+        if not ICS_URL:
+            raise NotImplementedError(
+                "Bitte ICS_URL hinterlegen oder fetch() an die Datenquelle anpassen."
             )
 
+        response = requests.get(ICS_URL, timeout=30)
+        response.raise_for_status()
+
+        dates = self._ics.convert(response.text)
         entries: list[Collection] = []
-        year = self._year
 
-        # 1. Wöchentlicher Hauskehricht & Sperrgut (Mittwochs) + Weihnachtsbaumabfuhr
-        current = datetime.date(year, 1, 1)
-        end = datetime.date(year, 12, 31)
-        while current <= end:
-            if current.weekday() == 2:  # Mittwoch
-                self._add_entry(entries, current, "Hauskehricht")
-                self._add_entry(entries, current, "Sperrgut")
+        for date_entry in dates:
+            raw_type = str(date_entry[1]).strip()
+            collection_date = date_entry[0]
+            if isinstance(collection_date, datetime):
+                collection_date = collection_date.date()
 
-            # Grüngut wöchentlich April - November (Freitags)
-            if 4 <= current.month <= 11 and current.weekday() == 4:  # Freitag
-                self._add_entry(entries, current, "Grüngut, Küchenabfälle")
+            icon = Icons.GENERAL_WASTE
+            for key, mapped_icon in ICON_MAP.items():
+                if key.lower() in raw_type.lower():
+                    icon = mapped_icon
+                    break
 
-            current += datetime.timedelta(days=1)
-
-        self._add_entry(entries, datetime.date(year, 1, 9), "Weihnachtsbaum")
-
-        # 2. Grüngut zweiwöchentlich (Dezember - März gemäss Kalender)
-        for month, day in GREEN_WASTE_BIWEEKLY_2026:
-            self._add_entry(
-                entries, datetime.date(year, month, day), "Grüngut, Küchenabfälle"
+            entries.append(
+                Collection(
+                    date=collection_date,
+                    t=raw_type,
+                    icon=icon,
+                )
             )
 
-        # 3. Papier und Karton (ortspezifisch)
-        for month, day in PAPER_CARDBOARD_2026[self._district]:
-            self._add_entry(entries, datetime.date(year, month, day), "Papier, Karton")
-
-        # 4. Häckseldienst (Startwoche/-tag)
-        for month, day in CHIPPING_START_2026[self._district]:
-            self._add_entry(entries, datetime.date(year, month, day), "Häckseldienst")
-
-        # 5. Altmetall / Alteisen & Bauschutt (Kiesplatz hinter Mehrzweckhalle Lupfig)
-        for month, day in METAL_AND_RUBBLE_2026:
-            dt = datetime.date(year, month, day)
-            self._add_entry(entries, dt, "Altmetall, Alteisen")
-            self._add_entry(entries, dt, "Bauschutt")
-
-        entries.sort(key=lambda x: (x.date, x.t))
         return entries
