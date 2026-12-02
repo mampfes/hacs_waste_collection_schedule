@@ -4799,6 +4799,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Zatoka](/doc/source/bochnia_gmina_pl.md) / bochnia-gmina.pl
 - [Zawada](/doc/source/bochnia_gmina_pl.md) / bochnia-gmina.pl
 - [ZGK Info](/doc/source/ecoharmonogram_pl.md) / ecoharmonogram.pl
+- [ZGK Zielona Góra](/doc/source/zgk_net_pl.md) / zgk.net.pl
 - [ZGPD-7](/doc/source/sims_pl.md) / sisms.pl
 - [Łapczyca](/doc/source/bochnia_gmina_pl.md) / bochnia-gmina.pl
 - [Łódź](/doc/source/lodz_pl.md) / kartalodzianina.pl
