@@ -122,9 +122,12 @@ class Source(BaseSource):
     }
 
     retrieve = LookupChainRetriever(
-        steps=(Lookup(_PAGE_URL, pick=_canonical_address),),
+        # Both requests check their status: a 429/503 here is an upstream
+        # failure, not an unknown address, so it must not reach the guard below.
+        steps=(Lookup(_PAGE_URL, pick=_canonical_address, raise_for_status=True),),
         url=_API_URL,
         params=lambda canonical, **_: {"address": canonical},
+        raise_for_status=True,
     )
 
     parse = parsers.ArgumentGuard(
