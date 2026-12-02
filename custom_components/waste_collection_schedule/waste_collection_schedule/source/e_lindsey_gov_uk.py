@@ -25,14 +25,14 @@ The source therefore does not need to calculate or predict collection dates.
 
 GARDEN WASTE COLLECTIONS
 ------------------------
-The council does not expose the complete garden-waste collection schedule as 
+The council does not expose the complete garden-waste collection schedule as
 structured data through the same lookup service.
 
 Instead, the response identifies the applicable garden-waste calendar using
 a PDF identifier, collection weekday and collection week (A or B).
 
 The council publishes annual PDF calendars in which collection dates are
-indicated visually by green-highlighted cells. Which is great for humans but 
+indicated visually by green-highlighted cells. Which is great for humans but
 terrible for machines.
 
 To retrieve the actual collection dates, this source:
@@ -66,7 +66,7 @@ updating. The source attempts to detect parsing failures rather than silently
 generating potentially incorrect collection dates.
 
 It would be great if ELDC would publish all collection dates through a structured
-API or an iCalendar (.ics) subscription, removing the need for PDF parsing. But I 
+API or an iCalendar (.ics) subscription, removing the need for PDF parsing. But I
 think zero chance of that happening - this is ELDC.
 
 DEPENDENCIES
@@ -138,7 +138,7 @@ def _is_green(color):
     return (
         isinstance(color, (tuple, list))
         and len(color) == 3
-        and all(abs(float(a) - b) < 0.025 for a, b in zip(color, _GREEN_RGB))
+        and all(abs(float(a) - b) < 0.025 for a, b in zip(color, _GREEN_RGB, strict=True))
     )
 
 def _extract_month_headings(chars):
