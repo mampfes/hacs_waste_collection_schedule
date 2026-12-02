@@ -34,6 +34,10 @@ TEST_CASES = {
         "api_key": "!secret avfallsapp_se_nodra_api_key",
         "service_provider": "nodra",
     },
+    "TEMAB - Tierp Kommun": {
+        "api_key": "!secret avfallsapp_se_temab_api_key",
+        "service_provider": "temab",
+    },
 }
 
 HOW_TO_GET_ARGUMENTS_DESCRIPTION = {
@@ -80,6 +84,10 @@ ICON_MAP = {
     # Teknik i Väst (Arvika/Eda)
     "Mat- och restavfall": Icons.GENERAL_WASTE,
     "Papp och plast": Icons.RECYCLING,
+    # TEMAB (Tierp)
+    "Restavfall": Icons.GENERAL_WASTE,
+    "Matavfall": Icons.BIO_KITCHEN,
+    "Papper plast": Icons.RECYCLING,
 }
 
 SERVICE_PROVIDERS = {
@@ -137,6 +145,19 @@ SERVICE_PROVIDERS = {
         # Public client token shipped inside the Nodra app, not a user secret.
         "app_token": "U2lXIFK6e8mVI1kU8V0F9TDpWXhwx3QwsL2t36rZPc8PPtKXmhker6nze73chWyX",
     },
+    "temab": {
+        "title": "TEMAB (Tierp)",
+        "url": "https://temab.tierp.se/",
+        "api_url": "https://temab.avfallsapp.se/api/nova/v1/",
+        "supports_registration": True,
+        "requires_token": False,
+        "app_version": "1.0.4",
+        # Public client token shipped inside the TEMAB app, not a user secret.
+        # Unlike Nodra's app_token (sent as X-App-Token), TEMAB's backend expects
+        # this static token in the Authorization header instead.
+        "app_token": "p6MxFSL8l5EPujrCOxkDbwYVLq5BDsF5pACWCn3Ucaf805f3",
+        "app_token_as_bearer": True,
+    },
 }
 
 EXTRA_INFO = [
@@ -181,6 +202,12 @@ class Source:
         self._supports_registration = cfg.get("supports_registration", True)
         self._app_version = cfg.get("app_version")
         self._app_token = cfg.get("app_token")
+        # When True, the static app_token above is sent as `Authorization:
+        # Bearer <app_token>` instead of the default `X-App-Token` header.
+        # Needed for providers (e.g. TEMAB) whose backend expects a fixed,
+        # non-user-supplied credential in the Authorization header while
+        # still supporting per-device self-registration.
+        self._app_token_as_bearer = cfg.get("app_token_as_bearer", False)
 
         if self._requires_token and not self._api_key:
             raise SourceArgumentRequired(
@@ -203,7 +230,10 @@ class Source:
             headers["X-App-Version"] = self._app_version
 
         if self._app_token:
-            headers["X-App-Token"] = self._app_token
+            if self._app_token_as_bearer:
+                headers["Authorization"] = f"Bearer {self._app_token}"
+            else:
+                headers["X-App-Token"] = self._app_token
 
         if self._api_key:
             headers["X-App-Identifier"] = self._api_key
@@ -235,11 +265,24 @@ class Source:
 
         device_id = uuid4().hex[:16]
         url = self._url + "/register"
+
+        # Registration happens before we have an api_key, so build headers
+        # directly rather than via self._headers() (which would require
+        # self._api_key to already be set).
+        headers = {"Accept": "application/json", "X-App-Identifier": device_id}
+        if self._app_version:
+            headers["X-App-Version"] = self._app_version
+        if self._app_token:
+            if self._app_token_as_bearer:
+                headers["Authorization"] = f"Bearer {self._app_token}"
+            else:
+                headers["X-App-Token"] = self._app_token
+
         payload = {
             "identifier": device_id,
             "uuid": device_id,
             "platform": "android",
-            "version": "2.2.0.0",
+            "version": self._app_version or "2.2.0.0",
             "os_version": "14",
             "model": "sdk_gphone64_x86_64",
             "test": False,
@@ -249,7 +292,7 @@ class Source:
             url,
             json=payload,
             timeout=30,
-            headers={"X-App-Identifier": device_id},
+            headers=headers,
         )
 
         if not response.ok:
