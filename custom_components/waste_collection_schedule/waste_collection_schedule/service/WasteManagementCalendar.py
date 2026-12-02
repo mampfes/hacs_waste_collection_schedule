@@ -26,9 +26,19 @@ _HOLIDAY_DATE_RE = re.compile(
 )
 _NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5}
 _DELAY_RE = re.compile(
-    "(?:(?P<before>\\d+)(?: days?)? delay|delay(?: of| by)?(?: up to)?\\s+(?:(?P<after>\\d+)|(?P<word>"
+    "(?:(?P<before>\\d+)(?: days?)? delay(?:ed|s)?|delay(?:ed|s)?(?: of| by)?(?: up to)?\\s+(?:(?P<after>\\d+)|(?P<word>"
     + "|".join(_NUMBER_WORDS)
     + "))\\b(?: days?)?)",
+    re.IGNORECASE,
+)
+# Structured delay length, as given in holidayData[].resiHolidayDelayType,
+# e.g. "1 Day Delay". Preferred over parsing the prose notice.
+_DELAY_TYPE_RE = re.compile("(\\d+)\\s*day", re.IGNORECASE)
+# Phrases WM uses when a delay covers the whole holiday week rather than the
+# holiday date alone. Without one of these only the holiday date is shifted,
+# which is the conservative reading.
+_WEEK_SCOPE_RE = re.compile(
+    "holiday week|weekday collections|rest of the week|remainder of the week|entire week|all week",
     re.IGNORECASE,
 )
 HOW_TO_GET_ARGUMENTS_DESCRIPTION = {
@@ -61,6 +71,55 @@ def _guest_headers(api_key: str) -> dict[str, str]:
         "origin": "https://www.wm.com",
         "referer": "https://www.wm.com/",
     }
+
+
+def _holiday_shifts(
+    holiday_dt: datetime.datetime, offset: int, whole_week: bool
+) -> dict[datetime.datetime, datetime.datetime]:
+    """
+    Expand one holiday into the per-day shifts it causes.
+
+    A holiday falling at the weekend is observed on the adjacent weekday:
+    Saturday on the Friday before, Sunday on the Monday after.
+
+    ``whole_week`` reflects what WM's own notice says about scope. When the
+    notice states that service during the holiday week is delayed, every
+    remaining weekday in that week moves, so a Thursday holiday with a one day
+    delay sends Thursday to Friday and Friday to Saturday while Monday through
+    Wednesday are untouched. Otherwise only the holiday date itself moves.
+    """
+    cursor = holiday_dt
+    if cursor.weekday() == 5:
+        cursor -= datetime.timedelta(days=1)
+    elif cursor.weekday() == 6:
+        cursor += datetime.timedelta(days=1)
+    if not whole_week:
+        return {cursor: cursor + datetime.timedelta(days=offset)}
+    shifts: dict[datetime.datetime, datetime.datetime] = {}
+    while cursor.weekday() < 5:
+        shifts[cursor] = cursor + datetime.timedelta(days=offset)
+        cursor += datetime.timedelta(days=1)
+    return shifts
+
+
+def _delay_offset(entry: dict) -> int | None:
+    """
+    Determine the delay length in days for one holidayData entry.
+
+    Prefers the structured ``resiHolidayDelayType`` field ("1 Day Delay") and
+    falls back to the delay phrase inside the prose notice.
+    """
+    m = _DELAY_TYPE_RE.search(entry.get("resiHolidayDelayType") or "")
+    if m:
+        return int(m.group(1))
+    text = entry.get("resiHolidayHours") or entry.get("holidayHours") or ""
+    m = _DELAY_RE.search(text)
+    if not m:
+        return None
+    digits = m.group("before") or m.group("after")
+    if digits:
+        return int(digits)
+    return _NUMBER_WORDS.get((m.group("word") or "").lower(), 1)
 
 
 def _parse_holiday_message(
@@ -117,16 +176,7 @@ def _parse_holiday_message(
         else:
             offset = _NUMBER_WORDS.get((delay_match.group("word") or "").lower(), 1)
         if "weekday collections" in segment.lower():
-            collection_date = dt
-            if collection_date.weekday() == 5:
-                collection_date -= datetime.timedelta(days=1)
-            elif collection_date.weekday() == 6:
-                collection_date += datetime.timedelta(days=1)
-            while collection_date.weekday() < 5:
-                result[collection_date] = collection_date + datetime.timedelta(
-                    days=offset
-                )
-                collection_date += datetime.timedelta(days=1)
+            result.update(_holiday_shifts(dt, offset, whole_week=True))
         else:
             result[dt] = dt + datetime.timedelta(days=offset)
     return result
@@ -260,7 +310,30 @@ class _CalendarClient:
             return {}
         adjustments: dict[datetime.datetime, datetime.datetime] = {}
         for holiday in resp.json().get("holidayData") or []:
-            msg = holiday.get("holidayHours") or ""
+            # Preferred path: WM gives the holiday date and the delay length as
+            # structured fields. The prose notice routinely omits the date
+            # altogether ("Service(s) scheduled during the holiday week will be
+            # delayed by one day"), leaving the text parser with nothing to
+            # anchor a shift to.
+            raw_date = holiday.get("holidayDate") or ""
+            offset = _delay_offset(holiday)
+            msg = holiday.get("resiHolidayHours") or holiday.get("holidayHours") or ""
+            if raw_date and offset:
+                try:
+                    holiday_dt = datetime.datetime.strptime(raw_date, "%Y-%m-%d")
+                except ValueError:
+                    holiday_dt = None
+                if holiday_dt is not None:
+                    adjustments.update(
+                        _holiday_shifts(
+                            holiday_dt,
+                            offset,
+                            whole_week=bool(_WEEK_SCOPE_RE.search(msg)),
+                        )
+                    )
+                    continue
+            # Fallback for payloads carrying only a prose notice with the date
+            # embedded in it.
             if msg:
                 adjustments.update(_parse_holiday_message(msg))
         return adjustments
