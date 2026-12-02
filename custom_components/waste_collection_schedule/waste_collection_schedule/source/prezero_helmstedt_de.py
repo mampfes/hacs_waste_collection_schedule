@@ -154,6 +154,37 @@ def _extract_dates_for_area(
     return sorted(set(dates))
 
 
+def _preprocess(
+    rows: Iterable[PdfRow], source: BaseSource | None = None
+) -> Iterator[tuple[datetime.date, str]]:
+    if source is None:
+        raise ValueError("Source instance is required")
+    row_list = list(rows)
+    year = _extract_year(row_list)
+    area_map = _parse_area_mapping(row_list)
+    if not area_map:
+        raise ValueError(
+            "Could not extract area assignment table from PreZero Helmstedt PDF"
+        )
+
+    wanted = _normalize(source.params["district"])
+    target_area: str | None = None
+    for place_name, area_num in area_map.items():
+        if _normalize(place_name) == wanted:
+            target_area = area_num
+            break
+
+    if target_area is None:
+        raise SourceArgumentNotFoundWithSuggestions(
+            "district",
+            source.params["district"],
+            sorted(area_map.keys()),
+        )
+
+    for collection_date in _extract_dates_for_area(row_list, year, target_area):
+        yield (collection_date, "Gelbe Tonne")
+
+
 @final
 class Source(BaseSource):
     TITLE = "PreZero Landkreis Helmstedt (Gelbe Tonne)"
@@ -225,33 +256,7 @@ class Source(BaseSource):
 
     parse = parsers.PdfTableParser(min_words=100)
 
-    def preprocess(
-        self, rows: Iterable[PdfRow], source: BaseSource | None = None
-    ) -> Iterator[tuple[datetime.date, str]]:
-        row_list = list(rows)
-        year = _extract_year(row_list)
-        area_map = _parse_area_mapping(row_list)
-        if not area_map:
-            raise ValueError(
-                "Could not extract area assignment table from PreZero Helmstedt PDF"
-            )
-
-        wanted = _normalize(self.params["district"])
-        target_area: str | None = None
-        for place_name, area_num in area_map.items():
-            if _normalize(place_name) == wanted:
-                target_area = area_num
-                break
-
-        if target_area is None:
-            raise SourceArgumentNotFoundWithSuggestions(
-                "district",
-                self.params["district"],
-                sorted(area_map.keys()),
-            )
-
-        for collection_date in _extract_dates_for_area(row_list, year, target_area):
-            yield (collection_date, "Gelbe Tonne")
+    preprocess = staticmethod(_preprocess)
 
     transform = ICSTransformer(
         type_value_map={
