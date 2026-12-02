@@ -1052,6 +1052,87 @@ def test_east_lindsey_reads_food_waste_from_wastenextfood(tmp_path):
     ]
 
 
+@pytest.mark.parametrize("layout", ["normal", "december", "both"])
+def test_east_lindsey_lookup_layouts_and_overlapping_calendars(tmp_path, layout):
+    """Both layouts resolve the same dates, and overlapping PDFs are deduplicated."""
+    import cassette
+    from waste_collection_schedule.source.e_lindsey_gov_uk import Source
+
+    recording = json.loads(_EAST_LINDSEY_FIXTURE.read_text(encoding="utf-8"))
+    html = base64.b64decode(recording["interactions"][1]["content_b64"]).decode()
+    match = re.search(r'([A-Z0-9_]+FormData\s*=\s*")([^"]+)(")', html)
+    assert match is not None
+    payload = json.loads(base64.b64decode(match.group(2)))
+    result = payload["RESULTS_1"]["FIELD12"]["result"][0].copy()
+    result["wastenextfood"] = result["wastenextrec"]
+    # Simulate the changeover: the new season has not started, so the previous
+    # calendar is still needed. The PDF replies are deliberately identical to
+    # exercise deduplication without inventing a second recorded council PDF.
+    result["greenfirst"] = "Tuesday 30th March 2027"
+    if layout in ("december", "both"):
+        payload["RESULTSDEC_1"] = {"FIELD24": {"result": [result]}}
+        if layout == "both":
+            # A populated normal layout must not override the Christmas layout.
+            payload["RESULTS_1"]["FIELD12"]["result"][0]["wastenextref"] = (
+                "Wednesday 7th October 2026"
+            )
+        else:
+            del payload["RESULTS_1"]
+    else:
+        payload["RESULTSDEC_1"] = {"FIELD24": {"result": []}}
+        payload["RESULTS_1"]["FIELD12"]["result"] = [result]
+    encoded = base64.b64encode(json.dumps(payload).encode()).decode()
+    html = html[: match.start(2)] + encoded + html[match.end(2) :]
+    recording["interactions"][1]["content_b64"] = base64.b64encode(
+        html.encode()
+    ).decode()
+    old_pdf = recording["interactions"][2].copy()
+    for field in ("key", "url", "final_url"):
+        old_pdf[field] = old_pdf[field].replace("/28909/", "/26991/")
+    recording["interactions"].append(old_pdf)
+    path = tmp_path / "overlapping_calendars.json"
+    path.write_text(json.dumps(recording), encoding="utf-8")
+
+    with cassette.replaying(str(path)):
+        entries = Source(uprn="100030786099").fetch()
+    actual = [(entry.date, entry.type) for entry in entries]
+    assert len(actual) == len(set(actual)) == 25
+    assert (D(2026, 10, 14), "General Waste") in actual
+    assert (D(2026, 11, 4), "Recycling") in actual
+    assert (D(2026, 11, 4), "Food Waste") in actual
+    assert (D(2027, 3, 16), "Garden Waste") in actual
+
+
+@pytest.mark.parametrize(
+    "recording_date, expected_count",
+    [("2026-03-30", 2), ("2026-03-31", 2), ("2026-04-01", 1)],
+)
+def test_east_lindsey_previous_calendar_only_around_changeover(
+    recording_date, expected_count
+):
+    result = {
+        "greenpdfid": "28909",
+        "greenday": "Tuesday",
+        "greenweek": "A",
+        "greenfirst": "Tuesday 31st March 2026",
+        "greenoldpdfid": "26991",
+        "greenoldday": "Friday",
+        "greenoldweek": "B",
+    }
+    payload = {"RESULTSDEC_1": {"FIELD24": {"result": [result]}}}
+    encoded = base64.b64encode(json.dumps(payload).encode()).decode()
+    response = SimpleNamespace(text=f'var XFormData = "{encoded}";')
+    with freeze_time(recording_date):
+        urls = garden_calendar_urls(None, response)
+    assert (
+        urls
+        == [
+            "https://www.e-lindsey.gov.uk/media/28909/file/PDF/TuesdayA.pdf",
+            "https://www.e-lindsey.gov.uk/media/26991/file/PDF/FridayB.pdf",
+        ][:expected_count]
+    )
+
+
 def test_east_lindsey_without_a_garden_subscription_does_not_fetch_a_pdf():
     for pdf_id in (None, "", "null"):
         payload = {"RESULTS_1": {"FIELD12": {"result": [{"greenpdfid": pdf_id}]}}}
