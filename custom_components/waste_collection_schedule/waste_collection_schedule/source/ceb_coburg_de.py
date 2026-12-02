@@ -8,11 +8,12 @@ segment rather than a query argument, which is what ``feed_path`` takes a
 callable for.
 
 Most streets are now listed once per year ("Rother Weg 2026", "Rother Weg
-2027", or "Plattenäcker 2, 3 - Jahr 2027"), and each of those pages serves a
-single feed: the earlier year's page only ``getCalendarDates``, the later
-year's only ``getCalendarDatesNextyear`` (the other flag answers with an HTML
-page). A street given without the year therefore resolves to one page per
-feed, so the key maps each feed to its own page and flag (#8294).
+2027", or "Plattenäcker 2, 2a, 2b, 3, 5, 14b, 16b - Jahr 2027"), and each of
+those pages serves a single feed: the current year's page only
+``getCalendarDates``, next year's only ``getCalendarDatesNextyear`` (the other
+flag answers with an HTML page). A street given without the year therefore
+resolves to one page per feed, chosen by comparing each page's year with
+today's, so the key maps each feed to its own page and flag (#8294).
 
 The classification mirrors the legacy source's substring match (a summary
 containing "grün" is a green bin, etc.) via ``clean``, since the raw event
@@ -52,7 +53,8 @@ def _clean(label: str) -> str:
     return label
 
 
-# Per-year page names: "Rother Weg 2026", "Plattenäcker 2, 3 - Jahr 2027".
+# Per-year page names: "Rother Weg 2026",
+# "Plattenäcker 2, 2a, 2b, 3, 5, 14b, 16b - Jahr 2027".
 _YEAR_SUFFIX = re.compile(r"(?:\s+-\s+Jahr)?\s+(20\d\d)$")
 _THIS_YEAR, _NEXT_YEAR = "getCalendarDates", "getCalendarDatesNextyear"
 
@@ -61,10 +63,11 @@ def _street_feeds(lookup, source) -> dict[str, tuple[str, str]]:
     """Map each feed slot to the ``(page path, query flag)`` that serves it.
 
     An undated street serves both flags from one page. A street listed per
-    year serves this year's feed from its earlier page and next year's from
-    the later one. A single dated page (the street was given with its year,
-    or only one year is listed) is asked twice for the one flag its year
-    serves, and the parser drops the repeat.
+    year serves this year's feed from the page dated with today's year and
+    next year's feed from the page dated a year later; pages for older years
+    are ignored. If no page qualifies, the newest one is asked for this
+    year's feed. When only one feed is served, both slots point at it and the
+    parser drops the repeat.
     """
     soup = BeautifulSoup(lookup.text, "html.parser")
     street_map: dict[str, str] = {}
@@ -93,15 +96,19 @@ def _street_feeds(lookup, source) -> dict[str, tuple[str, str]]:
             sorted({_YEAR_SUFFIX.sub("", name) for name in street_map}),
         )
 
-    years = sorted(dated)
-    if len(years) > 1:
-        return {
-            _THIS_YEAR: (dated[years[0]], _THIS_YEAR),
-            _NEXT_YEAR: (dated[years[1]], _NEXT_YEAR),
-        }
-    year = years[0]
-    flag = _THIS_YEAR if year <= datetime.date.today().year else _NEXT_YEAR
-    return {_THIS_YEAR: (dated[year], flag), _NEXT_YEAR: (dated[year], flag)}
+    this_year = datetime.date.today().year
+    feeds = {
+        flag: (dated[year], flag)
+        for year, flag in ((this_year, _THIS_YEAR), (this_year + 1, _NEXT_YEAR))
+        if year in dated
+    }
+    if not feeds:
+        feeds = {_THIS_YEAR: (dated[max(dated)], _THIS_YEAR)}
+    only = next(iter(feeds.values()))
+    return {
+        _THIS_YEAR: feeds.get(_THIS_YEAR, only),
+        _NEXT_YEAR: feeds.get(_NEXT_YEAR, only),
+    }
 
 
 @final
