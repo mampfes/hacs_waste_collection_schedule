@@ -72,7 +72,11 @@ def _parse_area_mapping(rows: list[PdfRow]) -> dict[str, str]:
             if not m:
                 continue
             place = words[idx - 1].text.strip()
-            if place and not _AREA_RE.match(place) and not place.lower().startswith("ort"):
+            if (
+                place
+                and not _AREA_RE.match(place)
+                and not place.lower().startswith("ort")
+            ):
                 mapping[place] = m.group(1)
     return mapping
 
@@ -133,7 +137,10 @@ def _extract_dates_for_area(
                 has_weekday = False
                 for w in cell_words:
                     tok = w.text.strip()
-                    if recurrence.weekday(tok, locale="de", abbreviated=True) is not None:
+                    if (
+                        recurrence.weekday(tok, locale="de", abbreviated=True)
+                        is not None
+                    ):
                         has_weekday = True
                     elif tok.isdigit() and day_num is None and 1 <= int(tok) <= 31:
                         day_num = int(tok)
@@ -150,9 +157,7 @@ def _extract_dates_for_area(
 @final
 class Source(BaseSource):
     TITLE = "PreZero Landkreis Helmstedt (Gelbe Tonne)"
-    DESCRIPTION = (
-        "Gelbe Tonne waste collection schedule for Landkreis Helmstedt (PreZero Service Mitte)."
-    )
+    DESCRIPTION = "Gelbe Tonne waste collection schedule for Landkreis Helmstedt (PreZero Service Mitte)."
     URL = INDEX_URL
     COUNTRY = "de"
     RAISE_ON_EMPTY = True
