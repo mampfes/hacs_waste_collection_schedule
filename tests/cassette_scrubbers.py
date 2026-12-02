@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import base64
 import datetime
+import difflib
 import json
 import re
 from collections.abc import Callable
@@ -824,11 +825,17 @@ def _vannas_se(interactions: list[dict], args: dict[str, Any], today: str) -> No
                 continue
             body = state["addressList"].get("body") or []
             kept = [address for address in body if normalize_loose(address) == wanted]
-            # A case naming an address the register does not know (the not-found
-            # path) keeps the first few instead, so its error stays replayable.
-            state["addressList"]["body"] = (kept or body[:1]) + [
-                address for address in body if address not in kept
-            ][:4]
+            if not kept:
+                # A case naming an address the register does not know (the
+                # not-found path): keep the addresses the recorded error's
+                # suggestions come from, so the replay raises the same ones.
+                kept = (
+                    difflib.get_close_matches(args["address"], body, n=5, cutoff=0.5)
+                    or body[:5]
+                )
+            state["addressList"]["body"] = (
+                kept + [address for address in body if address not in kept][:4]
+            )
             raw = (
                 "<html><body><script>AppRegistry."
                 + match.group(0).strip()

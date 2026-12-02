@@ -100,6 +100,10 @@ class Source(BaseSource):
         "Strandgatan 17 A": {"address": "Strandgatan 17 A"},
     }
 
+    ERROR_TEST_CASES: ClassVar[dict] = {
+        "Unknown address": {"address": "Storgatan 99"},
+    }
+
     PARAMS = (street_address(),)
 
     WASTE_TYPES: ClassVar[list] = [
