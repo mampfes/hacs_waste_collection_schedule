@@ -158,7 +158,7 @@ def test_all_day_events_keep_their_literal_date() -> None:
 @pytest.mark.parametrize("method", ["convert", "convert_events"])
 def test_nonrecurring_events_keep_their_literal_date(name, method) -> None:
     """Single events must keep their date, including embedded Windows zones."""
-    expected = datetime.datetime.now(datetime.UTC).date()
+    expected = datetime.datetime.now(datetime.timezone.utc).date()
     expected += datetime.timedelta(days=7)
     calendar = CALENDARS[name].replace("20251002", expected.strftime("%Y%m%d"))
     calendar = calendar.replace("RRULE:FREQ=WEEKLY;BYDAY=TH\n", "")
@@ -171,7 +171,7 @@ def test_nonrecurring_events_keep_their_literal_date(name, method) -> None:
 @pytest.mark.parametrize("method", ["convert", "convert_events"])
 def test_calendar_timezone_does_not_override_event_timezone(method) -> None:
     """An explicit UTC event keeps its date despite the calendar's default zone."""
-    expected = datetime.datetime.now(datetime.UTC).date()
+    expected = datetime.datetime.now(datetime.timezone.utc).date()
     expected += datetime.timedelta(days=7)
     calendar = (
         _HEAD + "X-WR-TIMEZONE:Pacific/Auckland\n"

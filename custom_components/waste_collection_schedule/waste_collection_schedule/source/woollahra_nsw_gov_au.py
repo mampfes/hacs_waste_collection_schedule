@@ -1,65 +1,68 @@
-from typing import ClassVar, final
-
-from waste_collection_schedule import waste_types as wt
-from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import street_address
+from waste_collection_schedule import Collection, Icons  # type: ignore[attr-defined]
 from waste_collection_schedule.service.OpenCities import (
-    OpenCitiesParser,
-    OpenCitiesRetriever,
+    OpenCitiesClient,
+    OpenCitiesConfig,
 )
-from waste_collection_schedule.transformers import JsonTransformer
 
-BASE_URL = "https://www.woollahra.nsw.gov.au"
-DEEPLINK = f"{BASE_URL}/Services/Rubbish-and-recycling/Find-your-rubbish-and-scheduled-clean-up-service-dates"
+TITLE = "Woollahra Municipal Council (NSW)"
+DESCRIPTION = "Source for Woollahra Municipal Council rubbish collection."
+URL = "https://www.woollahra.nsw.gov.au/"
+DEEPLINK = f"{URL}Services/Rubbish-and-recycling/Find-your-rubbish-and-scheduled-clean-up-service-dates"
+TEST_CASES = {
+    "13 Paddington Street Paddington": {
+        "address": "13 Paddington Street PADDINGTON NSW 2021",
+    },
+    "22 Oxford Street Paddington": {
+        "address": "22 Oxford Street PADDINGTON NSW 2021",
+    },
+}
+
 PAGE_LINK = "/$b9015858-988c-48a4-9473-7c193df083e4$/Services/Rubbish-and-recycling/Find-your-rubbish-and-scheduled-clean-up-service-dates"
 
+HEADERS = {
+    "accept": "application/json, text/javascript, */*; q=0.01",
+    "referer": DEEPLINK,
+    "x-requested-with": "XMLHttpRequest",
+}
 
-def _cleanup(label: str) -> str:
-    """The seasonal clean-ups ("Spring Clean-Up ...") are one kind of service."""
-    return "Clean-Up" if "clean" in label.lower() else label
+ICON_MAP = {
+    "general waste": Icons.GENERAL_WASTE,
+    "green waste": Icons.ORGANIC,
+    "recycling": Icons.RECYCLING,
+    "clean": Icons.BULKY,
+}
+
+_CONFIG = OpenCitiesConfig(
+    domain=URL.rstrip("/"),
+    page_link=PAGE_LINK,
+    headers=HEADERS,
+    use_curl_cffi=True,
+    warm_up_url=DEEPLINK,
+    # Scheduled clean-ups read "Your summer scheduled clean-up service is on:
+    # Mon 4 January 2027" rather than the "Mon 23/11/2026" used by bins.
+    embedded_date_formats=("%d %B %Y", "%d %b %Y"),
+    icon_keywords=ICON_MAP,
+    # Woollahra mixes a recurring problem-waste promo tile into the same
+    # response as real dated collections. It is not a kerbside collection.
+    exclude_types=("Recycle problem waste",),
+)
 
 
-@final
-class Source(BaseSource):
-    TITLE = "Woollahra Municipal Council (NSW)"
-    DESCRIPTION = "Source for Woollahra Municipal Council rubbish collection."
-    URL = "https://www.woollahra.nsw.gov.au/"
-    COUNTRY = "au"
-    RAISE_ON_EMPTY = True
+class Source:
+    def __init__(self, address: str):
+        self._address = " ".join(address.split())
+        self._client = OpenCitiesClient(_CONFIG)
 
-    TEST_CASES: ClassVar[dict] = {
-        "13 Paddington Street Paddington": {
-            "address": "13 Paddington Street PADDINGTON NSW 2021",
-        },
-        "22 Oxford Street Paddington": {
-            "address": "22 Oxford Street PADDINGTON NSW 2021",
-        },
-    }
+    def fetch(self) -> list[Collection]:
+        entries = self._client.fetch(address=self._address)
 
-    PARAMS = (street_address(field="address"),)
+        # Preserve the source's historic canonical labels for seasonal clean-ups.
+        for entry in entries:
+            lowered = entry.type.lower()
+            for season in ("spring", "summer", "winter"):
+                if season in lowered and "clean" in lowered:
+                    entry.set_type(f"{season.title()} Clean-Up")
+                    entry.set_icon(Icons.BULKY)
+                    break
 
-    WASTE_TYPES: ClassVar[list] = [wt.GENERAL_WASTE, wt.RECYCLABLES, wt.GARDEN_WASTE]
-
-    retrieve = OpenCitiesRetriever(
-        domain=BASE_URL,
-        page_link=PAGE_LINK,
-        warm_up_url=DEEPLINK,
-        headers={
-            "accept": "application/json, text/javascript, */*; q=0.01",
-            "referer": DEEPLINK,
-            "x-requested-with": "XMLHttpRequest",
-        },
-    )
-    parse = OpenCitiesParser()
-    transform = JsonTransformer(
-        date_key="date",
-        type_key="type",
-        description_key="note",
-        clean=_cleanup,
-        type_value_map={
-            "Clean-Up": wt.BULKY_WASTE,
-            # A recurring problem-waste promo tile in the same response as the
-            # dated collections: not a kerbside collection.
-            "Recycle problem waste": None,
-        },
-    )
+        return entries

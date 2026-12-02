@@ -1,42 +1,50 @@
-import datetime
-from typing import Any, ClassVar, final
+from datetime import timedelta
 
-from waste_collection_schedule import date_parsers, recurrence
-from waste_collection_schedule import waste_types as wt
-from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import text_field
+import requests
+from waste_collection_schedule import Collection  # type: ignore[attr-defined]
 from waste_collection_schedule.exceptions import (
     SourceArgAmbiguousWithSuggestions,
     SourceArgumentNotFound,
 )
-from waste_collection_schedule.preprocessors import RecurrenceExpander, Schedule
-from waste_collection_schedule.retrievers import Response
-from waste_collection_schedule.service.ArcGis import ArcGisFeatureParser, feature_query
-from waste_collection_schedule.transformers import ICSTransformer
+from waste_collection_schedule.service.ArcGis import (
+    epoch_ms_to_date,
+    get_next_n_dates,
+    most_recent_weekday,
+)
 
-# Attribute query in two steps (address LIKE -> OBJECTID -> full record), then a
-# mix of recurring schedules: weekly rubbish, fortnightly green/recycling from
-# epoch-ms base dates, and a single street-sweeping date on a 6-week cycle.
-# The date math moves onto the core recurrence helpers; the only source-specific
-# code is the resolve-then-retrieve and _describe.
-
-FEATURE_URL = "https://services-ap1.arcgis.com/1WJBRkF3v1EEG5gz/arcgis/rest/services/Waste_Collection_Date3/FeatureServer/0"
-
-_SIX_WEEKLY = datetime.timedelta(weeks=6)
-_from_ms = date_parsers.from_epoch(unit="ms")
-
-_TYPE_MAP = {
-    "Rubbish": wt.GENERAL_WASTE,
-    "Green Waste": wt.GARDEN_WASTE,
-    "Recycling": wt.RECYCLABLES,
-    "Street Sweeping": wt.OTHER,
+TITLE = "City of Darebin"
+DESCRIPTION = "Source for City of Darebin waste collection."
+URL = "https://www.darebin.vic.gov.au/"
+TEST_CASES = {
+    "266 Gower Street PRESTON 3072": {
+        "property_location": "266 Gower Street PRESTON 3072"
+    },
+    "23 EDWARDES STREET RESERVOIR 3073": {
+        "property_location": "23 EDWARDES STREET RESERVOIR 3073"
+    },
+    # The shapes people type. The register holds none of them verbatim.
+    "Comma separated with state": {
+        "property_location": "266 Gower Street, Preston VIC 3072"
+    },
+    "Abbreviated street type": {"property_location": "266 Gower St Preston"},
 }
-
+API_URL = "https://services-ap1.arcgis.com/1WJBRkF3v1EEG5gz/arcgis/rest/services/Waste_Collection_Date3/FeatureServer/0/query"
 _ARG = "property_location"
+
+PARAM_TRANSLATIONS = {
+    "en": {
+        "property_location": "Property location",
+    }
+}
+PARAM_DESCRIPTIONS = {
+    "en": {
+        "property_location": "Address as held by the council's address register: street number, street name, suburb and postcode, for example '266 Gower Street PRESTON 3072'.",
+    }
+}
 
 # EZI_ADDRESS is the Vicmap address string: upper case, no commas, street type
 # spelled out, suburb then postcode ("266 GOWER STREET PRESTON 3072"). The
-# lookup below is a prefix LIKE against it, so a comma, a "VIC", or an
+# query below is a prefix LIKE against it, so a comma, a "VIC", or an
 # abbreviated street type matches nothing at all -- which is most of what
 # visitors actually type.
 _STREET_TYPES = {
@@ -69,6 +77,16 @@ _STATES = {"VIC", "VICTORIA"}
 # Enough to show the visitor which property they meant, without pulling the
 # whole municipality back when someone searches for a bare street name.
 _MAX_SUGGESTIONS = 10
+
+WEEKDAY_MAP = {
+    "Monday": 0,
+    "Tuesday": 1,
+    "Wednesday": 2,
+    "Thursday": 3,
+    "Friday": 4,
+    "Saturday": 5,
+    "Sunday": 6,
+}
 
 
 def _normalise(value: str) -> str:
@@ -106,141 +124,113 @@ def _prefixes(value: str) -> list[str]:
     return list(dict.fromkeys(c for c in candidates if c))
 
 
-def _resolve_object_id(property_location: str) -> Any:
-    wanted = _register_form(property_location)
-    for prefix in _prefixes(property_location):
-        # ArcGIS `where` is SQL-ish, so a quote in the address (O'Hea Street)
-        # would otherwise end the literal early.
-        escaped = prefix.replace("'", "''")
-        lookup = feature_query(
-            FEATURE_URL,
-            where=f"UPPER(EZI_ADDRESS) LIKE '{escaped}%'",
-            out_fields="EZI_ADDRESS,OBJECTID",
-            result_record_count=_MAX_SUGGESTIONS + 1,
-        )
-        features = ArcGisFeatureParser()(lookup)
-        if not features:
-            continue
+class Source:
+    def __init__(self, property_location: str):
+        self.property_location = property_location
 
-        exact = [f for f in features if _normalise(f["EZI_ADDRESS"]) == wanted]
-        if len(exact) == 1:
-            return exact[0]["OBJECTID"]
-        if len(features) == 1:
-            return features[0]["OBJECTID"]
+    def _query(self, where: str, out_fields: str, **extra) -> list[dict]:
+        params = {"where": where, "outFields": out_fields, "f": "json", **extra}
+        r = requests.get(API_URL, params=params)
+        r.raise_for_status()
+        return r.json().get("features") or []
 
-        raise SourceArgAmbiguousWithSuggestions(
-            _ARG,
-            property_location,
-            [f["EZI_ADDRESS"] for f in features[:_MAX_SUGGESTIONS]],
-        )
+    def _resolve_object_id(self) -> int:
+        wanted = _register_form(self.property_location)
+        for prefix in _prefixes(self.property_location):
+            # ArcGIS `where` is SQL-ish, so a quote in the address (O'Hea
+            # Street) would otherwise end the literal early.
+            escaped = prefix.replace("'", "''")
+            features = self._query(
+                f"UPPER(EZI_ADDRESS) LIKE '{escaped}%'",
+                "EZI_ADDRESS,OBJECTID",
+                resultRecordCount=_MAX_SUGGESTIONS + 1,
+            )
+            if not features:
+                continue
 
-    raise SourceArgumentNotFound(
-        _ARG,
-        property_location,
-        "Darebin holds addresses as street number, street name, suburb and "
-        "postcode, for example '266 Gower Street PRESTON 3072'.",
-    )
+            exact = [
+                f
+                for f in features
+                if _normalise(f["attributes"]["EZI_ADDRESS"]) == wanted
+            ]
+            if len(exact) == 1:
+                return exact[0]["attributes"]["OBJECTID"]
+            if len(features) == 1:
+                return features[0]["attributes"]["OBJECTID"]
 
+            raise SourceArgAmbiguousWithSuggestions(
+                _ARG,
+                self.property_location,
+                [f["attributes"]["EZI_ADDRESS"] for f in features[:_MAX_SUGGESTIONS]],
+            )
 
-def _retrieve(source: BaseSource) -> Response:
-    """Resolve the address to an OBJECTID, then fetch its schedule fields.
-
-    A plain function (rather than :class:`~...ArcGis.ArcGisTwoStepFeatureRetriever`)
-    because the shared retriever only tries one lookup and picks the first
-    match unconditionally; this source instead retries with progressively
-    shorter address prefixes and disambiguates with suggestions when a prefix
-    matches more than one property.
-    """
-    property_location = source.params[_ARG]
-    object_id = _resolve_object_id(property_location)
-    response = feature_query(
-        FEATURE_URL,
-        where=f"OBJECTID={object_id}",
-        out_fields="Collection_Day,Green_Collection,Recycle_Collection,Street_Sweeping",
-    )
-    if not response.json().get("features"):
         raise SourceArgumentNotFound(
             _ARG,
-            property_location,
-            "Darebin found the address but holds no collection details for it.",
+            self.property_location,
+            "Darebin holds addresses as street number, street name, suburb and "
+            "postcode, for example '266 Gower Street PRESTON 3072'.",
         )
-    return response
 
+    def fetch(self) -> list[Collection]:
+        object_id = self._resolve_object_id()
 
-def _describe(attrs, source):
-    collection_day = attrs["Collection_Day"]
-    weekday = recurrence.WEEKDAYS[collection_day.lower()]
+        features = self._query(
+            "1=1",
+            "Collection_Day,Condition,EZI_ADDRESS,Green_Collection,"
+            "Recycle_Collection,Street_Sweeping",
+            objectIds=object_id,
+        )
+        if not features:
+            raise SourceArgumentNotFound(
+                _ARG,
+                self.property_location,
+                "Darebin found the address but holds no collection details for it.",
+            )
+        attributes = features[0]["attributes"]
 
-    # Rubbish — weekly from the next occurrence of the collection weekday.
-    yield Schedule(
-        "Rubbish",
-        recurrence.most_recent_weekday(weekday),
-        recurrence.WEEKLY,
-        52,
-        anchor=True,
-    )
-    # Green + Recycling — fortnightly from their epoch-ms base dates.
-    yield Schedule(
-        "Green Waste",
-        _from_ms(attrs["Green_Collection"]),
-        recurrence.FORTNIGHTLY,
-        26,
-        anchor=True,
-    )
-    yield Schedule(
-        "Recycling",
-        _from_ms(attrs["Recycle_Collection"]),
-        recurrence.FORTNIGHTLY,
-        26,
-        anchor=True,
-    )
-    # Street sweeping — the next single date on a 6-week cycle.
-    yield Schedule(
-        "Street Sweeping",
-        _from_ms(attrs["Street_Sweeping"]),
-        _SIX_WEEKLY,
-        1,
-        anchor=True,
-    )
+        collection_day = attributes["Collection_Day"]
 
+        next_collection_date = most_recent_weekday(WEEKDAY_MAP[collection_day])
 
-@final
-class Source(BaseSource):
-    TITLE = "City of Darebin"
-    DESCRIPTION = "Source for City of Darebin waste collection."
-    URL = "https://www.darebin.vic.gov.au/"
-    COUNTRY = "au"
+        green_collection = epoch_ms_to_date(attributes["Green_Collection"])
+        recycle_collection = epoch_ms_to_date(attributes["Recycle_Collection"])
+        street_sweeping = epoch_ms_to_date(attributes["Street_Sweeping"])
 
-    TEST_CASES: ClassVar[dict] = {
-        "266 Gower Street PRESTON 3072": {
-            "property_location": "266 Gower Street PRESTON 3072"
-        },
-        "23 EDWARDES STREET RESERVOIR 3073": {
-            "property_location": "23 EDWARDES STREET RESERVOIR 3073"
-        },
-        # The shapes people type. The register holds none of them verbatim.
-        "Comma separated with state": {
-            "property_location": "266 Gower Street, Preston VIC 3072"
-        },
-        "Abbreviated street type": {"property_location": "266 Gower St Preston"},
-    }
+        green_collection_dates = get_next_n_dates(
+            green_collection, 26, timedelta(days=14)
+        )
+        recycle_collection_dates = get_next_n_dates(
+            recycle_collection, 26, timedelta(days=14)
+        )
+        waste_collection_dates = get_next_n_dates(
+            next_collection_date, 52, timedelta(days=7)
+        )
+        street_sweeping_dates = get_next_n_dates(street_sweeping, 1, timedelta(weeks=6))
 
-    PARAMS = (text_field("property_location", "Property Location"),)
+        entries = []
 
-    HOWTO: ClassVar[dict] = {
-        "en": (
-            "Enter your full property location as it appears on the council site "
-            "(e.g. '266 Gower Street PRESTON 3072')."
-        ),
-    }
-
-    # Resolve the address to an OBJECTID ourselves (retrying with progressively
-    # shorter prefixes and disambiguating with suggestions), then fetch that
-    # feature's schedule fields through the shared primitives. staticmethod
-    # keeps _retrieve's single-argument signature: an unwrapped plain function
-    # assigned here would otherwise bind as a method and receive ``source``
-    # twice, once from the descriptor and once from ``self.retrieve(self)``.
-    retrieve = staticmethod(_retrieve)
-    parse = ArcGisFeatureParser()
-    preprocess = RecurrenceExpander(_describe)
-    transform = ICSTransformer(type_value_map=_TYPE_MAP)
+        entries.extend(
+            [
+                Collection(date=collection_date, t="Green Waste", icon="mdi:leaf")
+                for collection_date in green_collection_dates
+            ]
+        )
+        entries.extend(
+            [
+                Collection(date=collection_date, t="Recycling", icon="mdi:recycle")
+                for collection_date in recycle_collection_dates
+            ]
+        )
+        entries.extend(
+            [
+                Collection(date=collection_day, t="Rubbish", icon="mdi:trash-can")
+                for collection_day in waste_collection_dates
+            ]
+        )
+        entries.extend(
+            [
+                Collection(date=collection_day, t="Street Sweeping", icon="mdi:broom")
+                for collection_day in street_sweeping_dates
+            ]
+        )
+        return entries

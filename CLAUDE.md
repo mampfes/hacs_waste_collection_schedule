@@ -1,98 +1,218 @@
 # CLAUDE.md
 
-Guidance for [Claude Code](https://claude.com/claude-code) in this repository (other AI assistants welcome). This file holds the binding rules only. Rationale, examples and the full component catalogue live in `doc/contributing_source.md` (sources) and `doc/versioning.md` (releases): read the relevant section when you need detail, not the whole file.
+Guidance for [Claude Code](https://claude.com/claude-code) when working in this repository. Other AI coding assistants are welcome to read this file too.
 
-## Role
+## Role detection — read this first
 
-Unless it is clear from the first message or `CLAUDE.local.md`, ask once:
+At the start of a session, determine who you are helping. The two roles see this codebase very differently:
+
+- **Contributor**: implementing a new source, fixing a bug, or otherwise preparing changes for a Pull Request. No write access to the upstream repo (`mampfes/hacs_waste_collection_schedule`). Works in a fork.
+- **Maintainer**: has write access to the upstream repo. Reviews and merges PRs, triages issues, prepares releases. Can push to contributor branches when "allow maintainer edits" is enabled.
+
+If it isn't already clear from the user's first message or from a `CLAUDE.local.md` file, **ask once** at the start of the session:
 
 > "Are you a contributor working on a Pull Request, or a maintainer with write access to the upstream repo?"
 
-| Role | Commands | Agents |
+Use the answer to choose which slash commands and agents apply:
+
+| Role | Primary commands | Primary agents |
 |---|---|---|
-| Contributor (works in a fork) | `/new-source` | `source-investigator`, `source-implementer` |
-| Maintainer (upstream write access) | `/review-pr`, `/review-issue`, `/cleanup`, `/release` | `pr-reviewer`, `pr-executor`, `issue-triager`, `issue-executor`, `repo-cleanup`, `release-manager` |
+| Contributor | `/new-source` | `source-investigator`, `source-implementer` |
+| Maintainer | `/review-pr`, `/review-issue`, `/cleanup` | `pr-reviewer`, `pr-executor`, `issue-triager`, `issue-executor`, `repo-cleanup` |
 
-Personal overrides go in `CLAUDE.local.md` and `.claude/settings.local.json` (both gitignored); load them when present.
+Maintainers may keep personal overrides (permission allowlists, hooks, draft templates) in `.claude/settings.local.json` and `CLAUDE.local.md`, both gitignored. Load those when present.
 
-## Project
+---
 
-Home Assistant (HACS) custom component fetching waste collection schedules from ~600 providers, configured via YAML or the UI.
+## Project overview
 
-- `custom_components/waste_collection_schedule/`: HA layer (config flow, sensors, calendar, services).
-- `custom_components/waste_collection_schedule/waste_collection_schedule/`: standalone core library, importable as `waste_collection_schedule`: `source/` (one module per provider), `service/` (shared platform components), `source_shell.py` (customisation, fetch lifecycle), `wizard/`.
-- `Collection(date, t, icon=None, picture=None)` is one collection event.
+**hacs_waste_collection_schedule** is a Home Assistant (HACS) custom component that retrieves waste/bin collection schedules from ~600 service providers worldwide. It supports both YAML and UI-based configuration.
 
-## Commands
+### Two-layer package structure
+
+- `custom_components/waste_collection_schedule/` — Home Assistant integration layer (config flow, sensors, calendar, services).
+- `custom_components/waste_collection_schedule/waste_collection_schedule/` — Core library (standalone, no HA dependency). Importable as `waste_collection_schedule`. Contains the data-fetching logic.
+
+### Key components
+
+- **Sources** (`waste_collection_schedule/source/`): ~600 provider-specific modules. Each is a single Python file exporting `TITLE`, `DESCRIPTION`, `URL`, `COUNTRY`, `TEST_CASES`, and a `Source` class with a `fetch()` method that returns `list[Collection]`.
+- **Services** (`waste_collection_schedule/service/`): ~17 shared service modules used by multiple sources (e.g. `ICS`, `AbfallIO`, `AppAbfallplusDe`).
+- **SourceShell** (`source_shell.py`): wraps source modules; handles customisation (aliases, icons, filtering) and the fetch lifecycle.
+- **Wizard** (`waste_collection_schedule/wizard/`): multi-step config flow helpers for sources with cascading API lookups.
+- **Config flow** (`config_flow.py`): UI-based setup using HA's config entries. Dynamically loads source modules and their parameters.
+
+### Collection data model
+
+`Collection(date, t, icon=None, picture=None)` — a single collection event with a date and waste-type string `t`.
+
+---
+
+## Build and test
 
 ```bash
-python -m pytest tests/                              # offline CI suite (pytest.ini python_files is an allowlist)
-python -m pytest tests/test_source_components.py -q  # structure checks: run after every source change
-python tests/record_fixtures.py <module>             # record cassettes for a pipeline source
-cd custom_components/waste_collection_schedule/waste_collection_schedule/test && python test_sources.py -s <module> -l  # live test
-ruff check --fix <file> && ruff format <file>
-pre-commit run --all-files  # ruff, mypy, pyright, codespell, bandit, pyupgrade, yamlfmt; use the pinned hooks, not bare tools
+# Automated test suite (pytest)
+python -m pytest tests/
+
+# Single test file
+python -m pytest tests/test_source_components.py
+
+# Specific test by name
+python -m pytest tests/test_source_components.py -k "test_name"
+
+# Test one source manually against its TEST_CASES
+cd custom_components/waste_collection_schedule/waste_collection_schedule/test
+python test_sources.py -s <source_name> -l
+
+# All pre-commit hooks (ruff lint + format, mypy, codespell, bandit, pyupgrade, yamlfmt)
+pre-commit run --all-files
+
+# Install dependencies
+pip install -r requirements.txt
 ```
 
-## Source rules
+`tests/test_source_components.py` validates structure (TITLE, URL, COUNTRY, TEST_CASES, EXTRA_INFO format, etc.) — it runs in CI for every PR. `waste_collection_schedule/test/test_sources.py` is a CLI tool for live-testing a source against its TEST_CASES; it is excluded from pytest.
 
-Two styles; the guide is `doc/contributing_source.md`.
+---
 
-1. **`BaseSource` pipeline (all new sources).** Class attributes only: metadata, `PARAMS` (factories from `config_params`), `WASTE_TYPES`, and the `retrieve` / `parse` / `preprocess` / `transform` steps (or `classify()`). No `__init__`, no `fetch()`, no `ICON_MAP`, no manual date parsing. Examples: `kwinana_wa_gov_au.py`, `koppl_at.py`, `reading_gov_uk.py`.
-2. **Legacy module-level** (~600 sources, still supported): module-level metadata plus `Source.__init__(**kwargs)` and `fetch() -> list[Collection]`. A bug fix does not require conversion.
+## Linting and formatting
 
-Required metadata (class attrs for pipeline, module-level for legacy): `TITLE`, `DESCRIPTION`, `URL`, `COUNTRY`, `TEST_CASES` (non-empty). Strongly encouraged: `SOURCE_CODEOWNERS = ["@handle"]` (ICS YAML: `codeowners:`).
+- **ruff** (replaces black, flake8 and isort): line-length 88, lint select `E,F,W,I` (pycodestyle + pyflakes + isort, profile=black), ignore `E203,E501,E721`. `ruff format` mirrors black; `ruff check` mirrors flake8 + isort. Config lives in `.pre-commit-config.yaml` / `pyproject.toml`.
+- **mypy**: `--ignore-missing-imports --explicit-package-bases`
+- **bandit**: config at `tests/bandit.yaml`
+- **pyupgrade**: targets Python 3.7+
+- **yamlfmt**: mapping=2, sequence=4, width=150, offset=2
 
-- **`COUNTRY`**: lowercase ISO 3166-1 code from `COUNTRYCODES` in `update_docu_links.py`. UK is `"uk"` (not `"gb"`), Canada `"ca"`, Slovenia `si`. An invalid value silently drops the source from all listings.
-- **Languages**: ISO 639-1 (Slovenian is `sl`, not `si`). Allowed keys: `LANGUAGES` in `update_docu_links.py` (currently `en de it fr nl sl da fi sv nb sk hr pl`). For any other language, strip it from the PR and open a separate issue `Add <lang> (xx) language support to PARAM_TRANSLATIONS allowlist`. A language is only added to `LANGUAGES` together with `waste_types.SUPPORTED_LANGUAGES` and complete translations (`waste_types` names, `field_terms` labels, `default_translations.py`).
-- **Pipeline-only rules (gated in `tests/test_new_architecture.py`)**:
-  - Declare `WASTE_TYPES` explicitly as what the cassette replay produces (`[]` only for a bare transformer with no `type_value_map`).
-  - One cassette per `TEST_CASES` entry under `tests/fixtures/<module>/`, named by the slugged case key. The backlogs `SOURCES_AWAITING_CASSETTE` / `CASES_AWAITING_CASSETTE` are debt registers: never add to them, delete a line when you record it. A login source whose recording would leak the account holder's data goes in `SOURCES_CASSETTE_EXCLUDED_FOR_PRIVACY` (with a reason) instead. Lower `FALLBACK_BUDGET` in `tests/test_offline_fixtures.py` when re-recording.
-  - Reuse, don't define: no `Retriever`/`Parser` subclass, step override, or module-level function issuing the provider's HTTP inside a source module. Declare requests with `retrievers.Lookup` / `Request` / `Chain` / `Suggestions` and keep only a pure `pick` in the source. Put the behaviour in a shared component under `service/` (or the retrievers/parsers modules). Never add a source to `SOURCE_LOCAL_STEP_EXCEPTIONS` or `SOURCES_HAND_ROLLING_RETRIEVAL`.
-  - Multi-provider coverage via `REGIONS`; a large registry goes in `doc/regions/<source>.yaml` via `regions.from_yaml()`. That is build-time only (`doc/` is not shipped in a HACS install, so `from_yaml()` yields `[]` at runtime): a registry the source needs *while fetching* must stay in Python. Never `EXTRA_INFO`, `PARAM_TRANSLATIONS`, `PARAM_DESCRIPTIONS` or `HOW_TO_GET_ARGUMENTS_DESCRIPTION` (labels come from `field_terms.py`; guidance goes in `HOWTO`).
-  - Use `RAISE_ON_EMPTY = True` on address/lookup sources.
-  - In any new tool or gate, test pipeline membership with `issubclass(Source, BaseSource)`, never `PARAMS` truthiness (`PARAMS = ()` is falsy).
-- **Legacy-only**: `ICON_MAP` values must be `Icons` enum members (`waste_collection_schedule/icons.py`), never raw `"mdi:..."`; don't extend the enum in a source PR. Every new legacy source needs a hand-written `doc/source/<id>.md`.
-- **Exceptions**: `SourceArgumentNotFound` / `SourceArgumentNotFoundWithSuggestions` (from `waste_collection_schedule.exceptions`), never a bare `Exception`.
-- **403 / Cloudflare**: use `curl_cffi` (`requests.Session(impersonate="chrome")`; the pipeline default retriever already does).
+For a single source file edit:
 
-**Never:**
-- hardcoded dates or schedules (fetch live);
-- login-required endpoints, unless the account holder maintains the source as a code owner (`SOURCE_CODEOWNERS`) or provides a test account; maintainers never create accounts themselves, and BankID/MitID/2FA flows stay out;
-- `if __name__ == "__main__":` blocks or dummy params like `_`;
-- a new source for a provider already on a shared platform (ICS YAML incl. `recollect.yaml` and `mein_abfallkalender_online.yaml`, `recyclecoach_com`, `c_trace_de`, and every platform in the guide's "Reusable service platforms" table): check first;
-- a dedicated `tests/test_<source>.py`. `TEST_CASES` plus cassettes plus a live `test_sources.py` run is the expected coverage; add one only for logic cases cannot exercise, with network mocked.
+```bash
+ruff check --fix <file>
+ruff format <file>
+```
 
-## Generated files: never edit, never run `update_docu_links.py`
+---
 
-CI regenerates these after every push to `master` / `release/**` (the "Update generated documentation" workflow). Fully generated files are marked `linguist-generated=true` in `.gitattributes`. A PR check (`tools/check_generated_files.py`) rejects edits to those files, except the dashboard-card bundle and the docs bot. If a PR diff touches a fully generated file, revert with `git checkout upstream/<base> -- <file>`, where `<base>` is the PR's target branch (`master` or `release/3.0.0`).
+## Source module contract
 
-Fully generated (hard-blocked in PRs):
+Every source file in `custom_components/waste_collection_schedule/waste_collection_schedule/source/` must define:
 
-- `custom_components/waste_collection_schedule/sources.json`, `source_metadata.json`
-- `.github/source_owners.json`
-- `doc/ics/*.md` (from `doc/ics/yaml/*.yaml`)
-- `doc/source/<id>.md` for pipeline sources that have no hand-written `service` section
+| Symbol | Type | Notes |
+|---|---|---|
+| `TITLE` | `str` | Display name. |
+| `DESCRIPTION` | `str` | One-line description. |
+| `URL` | `str` | Provider's website. |
+| `COUNTRY` | `str` | **Lowercase code** from `update_docu_links.py`'s `COUNTRYCODES` list. UK = `"uk"` (NOT `"gb"`); Canada = `"ca"` (lowercase). An invalid value silently orphans the source out of README/info/sources.json. |
+| `TEST_CASES` | `dict` | Maps test-case name → constructor kwargs. Must not be empty. |
+| `Source` class | | `__init__(**kwargs)` and `fetch() -> list[Collection]`. |
 
-Partly generated (warning only; do not edit the generated portions):
+Optional:
 
-- `README.md` and `info.md` (only the country list between the section markers is generated; the intro is hand-maintained). After the next docs CI run, README's country section starts with an HTML comment saying it is generated. `info.md` cannot have an extra comment line inside the table without breaking HACS/GitHub rendering; the existing `<!--Begin of country section-->` marker is the boundary.
-- `custom_components/waste_collection_schedule/translations/*.json` — only `config.step.args_*` / `reconfigure_*` are generated. `options.step.init` and the common UI are hand-maintained; edit `translation_templates/` for a seeded language. These files are *not* hard-blocked so legitimate UI translation edits can land.
+- `EXTRA_INFO` — list of dicts (`title`, `url`, `country`, `default_params`) for sources that cover multiple municipalities under one module.
+- `TITLE_LANG` / `EXTRA_INFO_LANG` — non-English titles.
+- `HOW_TO_GET_ARGUMENTS_DESCRIPTION` — per-language guidance shown in the config wizard.
+- `PARAM_TRANSLATIONS` / `PARAM_DESCRIPTIONS` — per-language argument labels and descriptions. Currently still required on master (read by `update_docu_links.py` to generate `translations/en.json`). A future i18n YAML migration will replace these but is not yet merged — keep them.
+- `SOURCE_CODEOWNERS` — `list[str]` of GitHub handles (e.g. `["@your-handle"]`) who maintain this source. Each entry must start with `@`. `update_docu_links.py` writes these into `.github/source_owners.json`; a GitHub Action pings+assigns the listed owners when a bug report names this source. **Strongly encouraged for all new sources.** ICS YAML providers use the equivalent `codeowners:` key in their `.yaml` file.
 
-The dashboard-card bundle `custom_components/waste_collection_schedule/frontend/waste-collection-cards.js` (and `THIRD-PARTY-NOTICES.txt`) is generated by `npm run build` in `frontend/`. Rebuild and commit it when you change `frontend/src`; the frontend workflow checks that it matches. It is exempt from the generated-file hard block.
+### CI-enforced structural rules
 
-Pipeline source docs and `doc/ics/*.md` will gain a `<!-- This file is generated by update_docu_links.py. ... -->` header on the next docs CI run. Do not add that header by hand, and do not run `update_docu_links.py` in a PR.
+`tests/test_source_components.py` runs in CI on every PR and enforces:
 
-Hand-edited: source modules, `doc/source/<id>.md` for legacy sources, `doc/source/ics.md`, `static.md` and `multiple.md`, `doc/ics/yaml/*.yaml` (list further providers under `regions:`, not the old `extra_info:`; a `howto` may also list per-provider service URLs, which are maintained separately from `regions[].url`), `CHANGELOG.md` and `manifest.json` (release time only).
+1. **Language allowlist:** `PARAM_TRANSLATIONS` and `PARAM_DESCRIPTIONS` keys MUST be in `{"en", "de", "it", "fr"}`. **Default behaviour when a contributor / agent wants to use any other language** (e.g. `fi`, `es`, `nl`, `pl`): strip the unsupported-language block from the source's translation dicts in the current PR, and open a *separate* issue titled `Add <lang> (xx) language support to PARAM_TRANSLATIONS allowlist` linked back to the original PR/issue, asking for contributors to help with the full translation pipeline (allowlist + `update_docu_links.py` + `translations/<xx>.json`). Never silently include an unsupported language — CI will reject the PR.
+2. **Icons enum:** `ICON_MAP` values MUST be members of the `Icons` enum (`from waste_collection_schedule import Icons`). Raw `"mdi:..."` strings fail the `test_icon_map_uses_canonical_icons` check. The canonical catalogue is at `custom_components/waste_collection_schedule/waste_collection_schedule/icons.py` — pick the nearest sensible member; do not extend the enum in a source PR.
+3. **COUNTRY allowlist** as already noted above.
 
-## Git and GitHub
+Run `python -m pytest tests/test_source_components.py -q` locally after any source-module change and before committing; do not rely on CI to catch these.
 
-- PRs go from a feature branch to `mampfes/hacs_waste_collection_schedule`. Never commit to `master` (local, origin or upstream), and never push to your fork's `master`.
-- **PR target during the 3.0.0 window:** new sources and breaking changes go to `release/3.0.0` (branch from `upstream/release/3.0.0`); non-breaking fixes to existing sources go to `master`.
-- Maintainers: always show the exact text of reviews, comments, label changes and closes before posting. Fix minor issues (style, lint, missing doc file) yourself and approve; request changes for substantive ones (hardcoded data, no live API, security, wrong approach).
-- Never ask users for their address or identifying data; use existing `TEST_CASES` or public examples.
-- After a merge, `/cleanup`.
+### Exception handling
 
-## Versioning
+Use `SourceArgumentNotFound` / `SourceArgumentNotFoundWithSuggestions` from `waste_collection_schedule.exceptions`, not generic `Exception`. The HA UI surfaces these to the user with helpful context.
 
-Strict SemVer (`doc/versioning.md`): patch = fixes/deps/docs, minor = additions and new deprecations, major = breaking. A legacy-to-pipeline migration is **major** (it changes waste-type labels) and is batched into one major, released first as alpha/beta. Deprecations get a runtime warning, a CHANGELOG `Deprecated` entry and a `DEPRECATIONS.md` row, stay for at least two minor releases, and are removed in the next major.
+### Cloudflare-protected sites
+
+Always try `curl_cffi` first:
+
+```python
+from curl_cffi import requests
+session = requests.Session(impersonate="chrome")
+```
+
+If a site returns 403 with regular `requests`, switch to `curl_cffi` — it bypasses Cloudflare in most cases. See `east_renfrewshire_gov_uk.py` and `south_ayrshire_gov_uk.py` for examples.
+
+### What NOT to do
+
+- ❌ Hardcoded dates or schedules. Sources must fetch from a live API, ICS feed, or webpage.
+- ❌ `if __name__ == "__main__":` blocks or standalone-script boilerplate.
+- ❌ Dummy parameters (e.g. `_`) just to satisfy the config GUI.
+- ❌ Login-required sources. The project only supports publicly accessible endpoints.
+- ❌ Sources for providers already covered by a shared platform — check `recollect.yaml`, `mein_abfallkalender_online.yaml`, `recyclecoach_com.py`'s `EXTRA_INFO` list, `c_trace_de`, `service/OpenCities.py` (OpenCities/MyArea council CMS widget — `api/v1/myarea/search` + `ocapi/Public/myarea/wasteservices` endpoints), and the other shared platforms first.
+- ❌ A dedicated `tests/test_<source>.py` unit-test file. `TEST_CASES` plus a live run of `test_sources.py -s <name> -l` is the normal, expected coverage — that's what reviewers actually check. Do not add a standalone test file unless it is absolutely necessary: logic so non-trivial (a tricky date/regex parser, say) that `TEST_CASES` genuinely cannot exercise it, and even then mock any network calls rather than hitting the live API. Default to not adding one. With ~600 sources, a test file per source doesn't scale, and root `pytest.ini`'s `python_files` allowlist covers only `test_source_components.py` and `test_fetch_retry.py` — files outside that allowlist are never collected by `pytest tests/` or CI. Treat that as reason for restraint, not as an invitation to "fix" it unprompted in an unrelated PR.
+
+---
+
+## Generated files — never edit these manually
+
+These files are produced by `update_docu_links.py`, which runs automatically via the `Update Documentation` CI workflow on every push to `master` (post-merge). **Never run `update_docu_links.py` yourself in a PR branch, and never commit changes to these files:**
+
+- `README.md`, `info.md`
+- `custom_components/waste_collection_schedule/sources.json`
+- `custom_components/waste_collection_schedule/source_metadata.json`
+- `custom_components/waste_collection_schedule/translations/{en,de,it,fr}.json` (config-flow `args_*` sections only — the `options.step.init` section IS hand-maintained)
+- `custom_components/waste_collection_schedule/waste_collection_schedule/translations/*.json`
+- `doc/ics/*.md` (one per `doc/ics/yaml/*.yaml`)
+
+If a PR diff touches any of the above, revert with `git checkout upstream/master -- <file>` before pushing.
+
+### Files that ARE editable
+
+- `custom_components/waste_collection_schedule/waste_collection_schedule/source/*.py` — source modules.
+- `doc/source/<id>.md` — **must be created manually** for each new source. The update script reads but does not create these.
+- `doc/source/ics.md`, `doc/source/static.md` — manually maintained (blacklisted from generation, except for an auto-patched service-table section in each).
+- `doc/ics/yaml/*.yaml` — ICS provider definitions. Each file generates the matching `doc/ics/<name>.md`. When adding a provider, update BOTH the `extra_info` list (for the README/sources.json listing) AND the table inside the `howto.en` string (for the generated `.md`).
+- `CHANGELOG.md`, `manifest.json` — manually maintained (release-time only).
+
+---
+
+## Common pitfalls (read before implementing or reviewing a source)
+
+These are the issues that come up most often in PR review. Avoid them and your PR will sail through.
+
+1. **`COUNTRY` mismatch**. Must be a lowercase code from `update_docu_links.py`'s `COUNTRYCODES` list. UK = `"uk"`, Canada = `"ca"`. An invalid value silently orphans the source — CI did not catch this in the past.
+2. **Generated files in the diff**. See list above. Revert before pushing.
+3. **Missing `doc/source/<id>.md`**. Required for every new source; create it manually.
+4. **Hardcoded data**. Fetch live; do not paste a schedule.
+5. **Provider already covered by a shared platform** (Recollect, RecycleCoach, ICS YAML, Publidata, IntraMaps, OpenCities/MyArea, etc.). Check first.
+6. **Generic `Exception`**. Use `SourceArgumentNotFound` / `SourceArgumentNotFoundWithSuggestions`.
+7. **403 from a Cloudflare site**. Switch to `curl_cffi`.
+8. **Login-required**. Not supported — the project only consumes public endpoints.
+9. **Running `update_docu_links.py` in a PR branch**. Don't — CI handles it post-merge.
+10. **Editing translations directly**. The `config.step.args_*` sections are generated. Hand-edit only `options.step.init` (in the outer `translations/*.json`).
+11. **Raw `mdi:*` strings in `ICON_MAP`**. Use the `Icons` enum from `waste_collection_schedule` (catalogue at `waste_collection_schedule/icons.py`). This keeps icons consistent across sources for the same logical waste category — see #2813.
+12. **Adding a `tests/test_<source>.py` file**. Not standard coverage — see "What NOT to do" above. Only justified when absolutely necessary; `TEST_CASES` + a live `test_sources.py -s <name> -l` run is what reviewers expect otherwise.
+
+---
+
+## Contributor workflow
+
+If you're a contributor: see `.claude/commands/new-source.md` or run `/new-source`. The agents under `.claude/agents/source-*` walk you through investigating a provider, implementing the source, and submitting a PR.
+
+Branch and PR target: **always** open PRs against `mampfes/hacs_waste_collection_schedule:master` from a feature branch on your fork. Never push to your fork's `master`.
+
+## Maintainer workflow
+
+If you're a maintainer: see `.claude/commands/{review-pr,review-issue,cleanup}.md`. Each spawns a planner agent that produces a Phase 1 report; on approval, an executor agent runs the plan in an isolated worktree.
+
+Key workflow rules:
+
+- **Always present drafts before posting on GitHub.** Reviews, comments, label changes, closes — show the user the exact text first.
+- **Fix minor issues yourself; escalate substantive ones.** Style, whitespace, missing doc file, lint failures → push the fix to the contributor's branch and approve. Hardcoded data, missing API integration, security issues → request changes.
+- **Never commit directly to `master`** — local, origin, or upstream. Every change goes through a feature branch and PR to upstream.
+- **Never run `update_docu_links.py` manually.** CI runs it post-merge.
+- **After merge, clean up.** `/cleanup` syncs `master` with upstream, deletes merged branches locally and on origin, removes any contributor fork remotes.
+- **Never ask users for their address or identifying information.** Use existing TEST_CASES or ask for known-good public examples.
+
+---
+
+## Project resources
+
+- Upstream: https://github.com/mampfes/hacs_waste_collection_schedule
+- HACS integration: install via HACS by adding this repository as a custom repository
+- Contributor docs: `CONTRIBUTING.md`

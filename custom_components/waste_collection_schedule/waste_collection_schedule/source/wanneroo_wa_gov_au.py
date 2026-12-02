@@ -1,123 +1,184 @@
 from datetime import datetime
-from typing import Any, ClassVar, final
 
-from waste_collection_schedule import Collection, parsers, retrievers
-from waste_collection_schedule import waste_types as wt
-from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import street_address
+import requests
+from waste_collection_schedule import Collection, Icons  # type: ignore[attr-defined]
 from waste_collection_schedule.exceptions import (
     SourceArgAmbiguousWithSuggestions,
+    SourceArgumentNotFound,
     SourceArgumentNotFoundWithSuggestions,
 )
 
-# The council replaced the IntraMaps widget with its own address / bin-day
-# JSON API. Each stream's next collection is a dated ``collectDate``; we
-# return those dates only (no weekday-rule projection).
+TITLE = "City of Wanneroo"
+DESCRIPTION = "Source for City of Wanneroo."
+URL = "https://www.wanneroo.wa.gov.au/"
+TEST_CASES = {
+    "1 Atlanta DR TWO ROCKS": {"address": "1 Atlanta DR TWO ROCKS"},
+    "13/26 Princeton CIR ALEXANDER HEIGHTS": {
+        "address": "13/26 Princeton CIR ALEXANDER HEIGHTS"
+    },
+    "99 Two Rocks RD TWO ROCKS": {"address": "99 Two Rocks RD TWO ROCKS"},
+}
 
+ICON_MAP = {
+    "Recycling": Icons.RECYCLING,
+    "General Waste": Icons.GENERAL_WASTE,
+    "Garden Organics": Icons.GARDEN,
+}
+
+# The council's address and bin-day lookups. The bin-day lookup returns the
+# next collection date of each bin; only those dates are returned.
 ADDRESS_URL = "https://www.wanneroo.wa.gov.au/spatial/addresslookup"
 BINDAY_URL = "https://www.wanneroo.wa.gov.au/spatial/bindaylookup"
-_JSON_HEADERS = {
+HEADERS = {
     "Accept": "application/json",
     "Content-Type": "application/json",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36",
 }
 
-_STREAMS = {
-    "generalWaste": wt.GENERAL_WASTE,
-    "recycleWaste": wt.RECYCLABLES,
-    "greenWaste": wt.GARDEN_WASTE,
+# bin-day lookup key -> collection type
+BINS = {
+    "generalWaste": "General Waste",
+    "recycleWaste": "Recycling",
+    "greenWaste": "Garden Organics",
+}
+
+# The council's register stores abbreviated street types ("23 Bakana LP
+# LANDSDALE"). Users typically spell them out; expand both sides before
+# comparing so "23 Bakana Loop, Landsdale" matches the canonical entry.
+STREET_TYPE_ABBREVIATIONS = {
+    "ST": "STREET",
+    "RD": "ROAD",
+    "DR": "DRIVE",
+    "DRV": "DRIVE",
+    "AVE": "AVENUE",
+    "AV": "AVENUE",
+    "LP": "LOOP",
+    "PL": "PLACE",
+    "BVD": "BOULEVARD",
+    "BLVD": "BOULEVARD",
+    "CL": "CLOSE",
+    "CT": "COURT",
+    "CRES": "CRESCENT",
+    "CR": "CRESCENT",
+    "CIR": "CIRCLE",
+    "CCT": "CIRCUIT",
+    "GTE": "GATE",
+    "PDE": "PARADE",
+    "TCE": "TERRACE",
+    "HWY": "HIGHWAY",
+    "GRV": "GROVE",
+    "GR": "GROVE",
+    "LN": "LANE",
+    "SQ": "SQUARE",
+    "ESP": "ESPLANADE",
+    "PWY": "PARKWAY",
+    "PKWY": "PARKWAY",
+    "GDNS": "GARDENS",
 }
 
 
-def _norm(value: Any) -> str:
-    return " ".join(str(value).split()).casefold()
+def _normalise_address(address: str) -> str:
+    tokens = address.upper().replace(",", " ").split()
+    return " ".join(STREET_TYPE_ABBREVIATIONS.get(t, t) for t in tokens)
 
 
-def _pick_map_id(response, *_, address, **__) -> str:
-    """The mapId of the suggestion that matches the entered address."""
-    suggestions = response.json()
-    if not isinstance(suggestions, list):
-        suggestions = []
-    wanted = _norm(address)
-    exact = [
-        item
-        for item in suggestions
-        if isinstance(item, dict) and _norm(item.get("address")) == wanted
-    ]
-    labels = [
-        str(item.get("address"))
-        for item in suggestions
-        if isinstance(item, dict) and item.get("address")
-    ]
-    if len(exact) == 1:
-        return str(exact[0]["mapId"])
-    if len(exact) > 1:
-        raise SourceArgAmbiguousWithSuggestions(
-            "address", address, [str(item.get("address")) for item in exact]
-        )
-    raise SourceArgumentNotFoundWithSuggestions("address", address, labels)
+def _reduced_queries(address: str) -> list[str]:
+    """Progressively shorter search terms for a strict address lookup.
 
-
-def _classify(self, record: dict) -> list[Collection] | None:
-    """One collection per stream that has a collectDate."""
-    entries: list[Collection] = []
-    for key, waste_type in _STREAMS.items():
-        item = record.get(key) or {}
-        raw = item.get("collectDate") if isinstance(item, dict) else None
-        if not raw:
+    The address lookup returns nothing for spelled-out street types or
+    appended suburbs, but happily lists candidates for "23 Bakana" — which
+    then feed the suggestions flow.
+    """
+    tokens = address.upper().replace(",", " ").split()
+    queries = []
+    for cut in range(len(tokens) - 1, 0, -1):
+        head = tokens[:cut]
+        # Stop shrinking below "<number> <name>".
+        if len(head) < 2:
+            break
+        if head[-1] in STREET_TYPE_ABBREVIATIONS or head[-1] in set(
+            STREET_TYPE_ABBREVIATIONS.values()
+        ):
             continue
-        try:
-            collected = datetime.fromisoformat(str(raw)).date()
-        except ValueError:
-            continue
-        entries.append(Collection(date=collected, waste_type=waste_type))
-    return entries or None
+        queries.append(" ".join(head))
+    return queries[:2]
 
 
-@final
-class Source(BaseSource):
-    TITLE = "City of Wanneroo"
-    DESCRIPTION = "Source for City of Wanneroo."
-    URL = "https://www.wanneroo.wa.gov.au/"
-    COUNTRY = "au"
-    RAISE_ON_EMPTY = True
+class Source:
+    def __init__(self, address: str):
+        self._address: str = address
 
-    WASTE_TYPES: ClassVar[list] = [
-        wt.GENERAL_WASTE,
-        wt.RECYCLABLES,
-        wt.GARDEN_WASTE,
-    ]
+    def _match_address(self, address: str) -> bool:
+        return _normalise_address(self._address) == _normalise_address(address)
 
-    TEST_CASES: ClassVar[dict] = {
-        "1 Atlanta DR TWO ROCKS": {"address": "1 Atlanta DR TWO ROCKS"},
-        "13/26 Princeton CIR ALEXANDER HEIGHTS": {
-            "address": "13/26 Princeton CIR ALEXANDER HEIGHTS"
-        },
-        "99 Two Rocks RD TWO ROCKS": {"address": "99 Two Rocks RD TWO ROCKS"},
-    }
+    def _search(self, session: requests.Session, address: str) -> list[dict]:
+        r = session.post(ADDRESS_URL, json={"address": address}, timeout=30)
+        r.raise_for_status()
+        result = r.json()
+        if not isinstance(result, list):
+            return []
+        return [item for item in result if isinstance(item, dict)]
 
-    PARAMS = (street_address(),)
+    def _fetch_map_id(self, session: requests.Session) -> str:
+        result = self._search(session, " ".join(self._address.split()))
+        if not result:
+            # The address lookup is strict: spelled-out street types,
+            # commas or an appended suburb return nothing. Retry with a
+            # shortened query ("23 Bakana"); the candidates it returns
+            # either match after normalisation or become suggestions.
+            for reduced in _reduced_queries(self._address):
+                result = self._search(session, reduced)
+                if result:
+                    break
+        if not result:
+            raise SourceArgumentNotFound(
+                "address",
+                self._address,
+                "please check the spelling and enter the address as the City of Wanneroo bin day lookup shows it, e.g. '1 Atlanta DR TWO ROCKS'.",
+            )
 
-    HOWTO: ClassVar[dict] = {
-        "en": (
-            "Enter your street address including suburb "
-            "(e.g. '1 Atlanta DR TWO ROCKS')."
-        ),
-    }
+        addresses = [str(item["address"]) for item in result if item.get("address")]
+        matches = [
+            item
+            for item in result
+            if item.get("mapId") and self._match_address(str(item.get("address")))
+        ]
+        # The same address can be listed more than once with the same mapId.
+        map_ids = list(dict.fromkeys(str(item["mapId"]) for item in matches))
+        if len(map_ids) == 1:
+            return map_ids[0]
+        if len(map_ids) > 1:
+            raise SourceArgAmbiguousWithSuggestions(
+                "address", self._address, [str(item["address"]) for item in matches]
+            )
+        raise SourceArgumentNotFoundWithSuggestions("address", self._address, addresses)
 
-    retrieve = retrievers.LookupChainRetriever(
-        steps=(
-            retrievers.Lookup(
-                ADDRESS_URL,
-                method="POST",
-                json=lambda address, **_: {"address": address},
-                headers=_JSON_HEADERS,
-                pick=_pick_map_id,
-            ),
-        ),
-        url=BINDAY_URL,
-        method="POST",
-        json=lambda map_id, **_: {"mapId": map_id},
-        headers=_JSON_HEADERS,
-    )
-    parse = parsers.JsonParser()
-    classify = _classify
+    def fetch(self) -> list[Collection]:
+        session = requests.Session()
+        session.headers.update(HEADERS)
+
+        map_id = self._fetch_map_id(session)
+
+        r = session.post(BINDAY_URL, json={"mapId": map_id}, timeout=30)
+        r.raise_for_status()
+        data = r.json()
+        if not isinstance(data, dict):
+            raise Exception("Invalid response from the bin day lookup")
+
+        entries = []
+        for key, bin_type in BINS.items():
+            item = data.get(key)
+            if not isinstance(item, dict) or not item.get("collectDate"):
+                continue
+            try:
+                date_ = datetime.fromisoformat(str(item["collectDate"])).date()
+            except ValueError:
+                continue
+            entries.append(
+                Collection(date=date_, t=bin_type, icon=ICON_MAP.get(bin_type))
+            )
+
+        if not entries:
+            raise Exception(f"No collection dates found for address: {self._address}")
+
+        return entries

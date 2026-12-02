@@ -1,51 +1,92 @@
-from typing import ClassVar, final
+import re
+from datetime import date, datetime
 
-from waste_collection_schedule import waste_types as wt
-from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import text_field
-from waste_collection_schedule.service import SidecLu
-from waste_collection_schedule.transformers import ICSTransformer
+import requests
+from waste_collection_schedule import Collection, Icons
+from waste_collection_schedule.exceptions import (
+    SourceArgumentNotFoundWithSuggestions,
+    SourceArgumentRequiredWithSuggestions,
+)
+
+TITLE = "SIDEC"
+DESCRIPTION = "Source for SIDEC waste collection."
+URL = "https://www.sidec.lu"
+TEST_CASES = {
+    "Parc Hosingen": {"commune": "Parc Hosingen (36777)"},
+    "Mersch": {"commune": "Mersch (2611)"},
+    "Invalid Commune": {"commune": "Invalid (12345)"},
+}
+
+# Yearly collection data used by the calendar on the SIDEC homepage.
+API_URL = "https://sidec.lu/collectes/{year}.json"
+ICON_MAP = {
+    "BULKY": Icons.BULKY,
+    "GLASS": Icons.GLASS,
+    "ORGANIC": Icons.ORGANIC,
+    "PAPER": Icons.PAPER,
+    "RESIDUAL": Icons.GENERAL_WASTE,
+}
+
+WASTE_MAPPING = {
+    "encombrants": "BULKY",
+    "verre": "GLASS",
+    "bio": "ORGANIC",
+    "papier": "PAPER",
+    "menager": "RESIDUAL",
+}
 
 
-@final
-class Source(BaseSource):
-    TITLE = "SIDEC"
-    DESCRIPTION = "Source for SIDEC waste collection."
-    URL = "https://www.sidec.lu"
-    COUNTRY = "lu"
-    RAISE_ON_EMPTY = True
+class Source:
+    def __init__(self, commune: str | None = None):
+        self._commune = commune
+        # Older configurations use "Name (id)" from the previous website;
+        # the commune name alone identifies the commune now.
+        self._commune_name = (
+            re.sub(r"\s*\(\d+\)\s*$", "", commune).strip() if commune else None
+        )
 
-    WASTE_TYPES: ClassVar[list] = [
-        wt.GENERAL_WASTE,
-        wt.ORGANIC,
-        wt.PAPER,
-        wt.GLASS,
-        wt.BULKY_WASTE,
-    ]
+    def _fetch_year(self, year: int) -> dict | None:
+        r = requests.get(API_URL.format(year=year))
+        if r.status_code == 404:
+            return None
+        r.raise_for_status()
+        return r.json()["communes"]
 
-    TEST_CASES: ClassVar[dict] = {
-        "Parc Hosingen": {"commune": "Parc Hosingen"},
-        "Mersch (old style with id)": {"commune": "Mersch (2611)"},
-    }
+    def fetch(self):
+        now = datetime.now()
+        communes = self._fetch_year(now.year)
+        if communes is None:
+            raise Exception(f"No SIDEC collection data published for {now.year}.")
 
-    PARAMS = (text_field("commune", label="Commune"),)
+        if not self._commune_name:
+            raise SourceArgumentRequiredWithSuggestions(
+                "commune", None, sorted(communes)
+            )
+        if self._commune_name not in communes:
+            raise SourceArgumentNotFoundWithSuggestions(
+                "commune", self._commune, sorted(communes)
+            )
 
-    HOWTO: ClassVar[dict] = {
-        "en": (
-            "Enter your commune as listed on the SIDEC website, e.g. 'Mersch'. "
-            "An unknown commune lists the valid ones."
-        ),
-    }
+        collections = self._collections(communes[self._commune_name])
 
-    retrieve = SidecLu.retriever
-    parse = SidecLu.SidecParser()
+        # next year's data is published towards the end of the year
+        if now.month >= 10:
+            next_year = self._fetch_year(now.year + 1)
+            if next_year and self._commune_name in next_year:
+                collections.extend(self._collections(next_year[self._commune_name]))
 
-    transform = ICSTransformer(
-        type_value_map={
-            "menager": wt.GENERAL_WASTE,
-            "bio": wt.ORGANIC,
-            "papier": wt.PAPER,
-            "verre": wt.GLASS,
-            "encombrants": wt.BULKY_WASTE,
-        }
-    )
+        return collections
+
+    @staticmethod
+    def _collections(commune: dict) -> list[Collection]:
+        collections = []
+        for key, waste_type in WASTE_MAPPING.items():
+            for date_str in commune.get(key, []):
+                collections.append(
+                    Collection(
+                        date=date.fromisoformat(date_str),
+                        t=waste_type,
+                        icon=ICON_MAP.get(waste_type),
+                    )
+                )
+        return collections

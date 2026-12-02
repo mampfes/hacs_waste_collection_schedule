@@ -1,116 +1,98 @@
-"""Landkreis Nordwestmecklenburg (geoport-nwm.de).
+import datetime
+import urllib
 
-Demonstrates: the "year-in-URL, fan out across several per-waste-type ICS
-files and merge" shape, which is ``IcsYearRetriever`` with ``optional_urls``.
-The district's own calendar is required; the four per-contractor feeds
-published alongside it exist only where that contractor collects, so they are
-best effort and a 404 simply means "not here".
+import requests
+from waste_collection_schedule import Collection  # type: ignore[attr-defined]
+from waste_collection_schedule.service.ICS import ICS
 
-Preserves the original's date-window quirk: in December the current and the
-following year are both queried (the provider publishes next year's calendar
-early). ``require_lookahead=False`` keeps that extra year best effort, so
-December still works before next year's files appear.
+TITLE = "Landkreis Nordwestmecklenburg"
+DESCRIPTION = "Source for Landkreis Nordwestmecklenburg"
+URL = "https://www.geoport-nwm.de"
+TEST_CASES = {
+    "Rüting": {"district": "Rüting"},
+    "Grevenstein u. ...": {"district": "Grevenstein u. Ausbau"},
+    "Seefeld": {"district": "Seefeld/ Testorf- Steinfort"},
+    "1100l": {"district": "Groß Stieten (1.100 l Behälter)"},
+    "kl. Bünsdorf": {"district": "Klein Bünsdorf"},
+}
 
-Also fixes a latent bug surfaced by converting this source: the district-name
-transliteration is ambiguous for names with a dash ("Seefeld/ Testorf-
-Steinfort"), so ``_convert_to_arg`` computes two candidate spellings. The
-legacy ``fetch_year`` only ever tried the first for the *main* calendar (only
-the optional extra-prefix feeds tried both). For "Seefeld" that first spelling
-404s live; the second succeeds. The legacy source has therefore always failed
-for this TEST_CASE outside December. Here the second spelling is the
-retriever's ``fallback_url``, so the main calendar tries both too.
-"""
-
-import urllib.parse
-from typing import ClassVar, final
-
-from waste_collection_schedule import parsers
-from waste_collection_schedule import waste_types as wt
-from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import district
-from waste_collection_schedule.service.ICS import IcsFeedsParser, IcsYearRetriever
-from waste_collection_schedule.transformers import ICSTransformer
-
-_API_URL = "https://www.geoport-nwm.de/nwm-download/Abfuhrtermine/ICS/{year}/{arg}.ics"
-
-# Extra per-waste-type feeds published alongside the main district calendar.
-_EXTRA_PREFIXES = (
-    "Schadstoffmobil",
-    "Papiertonne_GER",
-    "Papiertonne_Gollan",
-    "Papiertonne_Veolia",
-)
+API_URL = "https://www.geoport-nwm.de/nwm-download/Abfuhrtermine/ICS/{year}/{arg}.ics"
 
 
-def _convert_to_arg(district: str) -> list[str]:
-    d = district
-    d = d.replace("(1.100 l Behälter)", "1100_l")
-    d = d.replace("ü", "ue")
-    d = d.replace("ö", "oe")
-    d = d.replace("ä", "ae")
-    d = d.replace("ß", "ss")
-    d = d.replace("/", "")
-    d = d.replace(".", "")
-    d = d.replace(" ", "_")
-    arg = urllib.parse.quote(f"Ortsteil_{d}")
-    if (
-        "-_" in arg
-    ):  # inconsistent provider formatting, e.g. "Seefeld/ Testorf- Steinfort"
-        return [arg, arg.replace("-_", "-")]
-    return [arg]
-
-
-def _main_url(year: int, district: str, **_) -> str:
-    """The district's own calendar, at the first candidate spelling."""
-    return _API_URL.format(year=year, arg=_convert_to_arg(district)[0])
-
-
-def _alternate_url(year: int, district: str, **_) -> str:
-    """The same calendar at the other candidate spelling, where there is one."""
-    return _API_URL.format(year=year, arg=_convert_to_arg(district)[-1])
-
-
-def _contractor_urls(year: int, district: str, **_) -> list[str]:
-    """Every per-contractor feed, at every candidate spelling."""
-    return [
-        _API_URL.format(year=year, arg=f"{prefix}_{arg}")
-        for prefix in _EXTRA_PREFIXES
-        for arg in _convert_to_arg(district)
-    ]
-
-
-@final
-class Source(BaseSource):
-    TITLE = "Landkreis Nordwestmecklenburg"
-    DESCRIPTION = "Source for Landkreis Nordwestmecklenburg."
-    URL = "https://www.geoport-nwm.de"
-    COUNTRY = "de"
-
-    WASTE_TYPES: ClassVar[list] = [
-        wt.HAZARDOUS,
-        wt.ORGANIC,
-        wt.RECYCLABLES,
-    ]
-
-    TEST_CASES: ClassVar[dict] = {
-        "Rüting": {"district": "Rüting"},
-        "Grevenstein u. ...": {"district": "Grevenstein u. Ausbau"},
-        "Seefeld": {"district": "Seefeld/ Testorf- Steinfort"},
-        "1100l": {"district": "Groß Stieten (1.100 l Behälter)"},
-        "kl. Bünsdorf": {"district": "Klein Bünsdorf"},
+PARAM_TRANSLATIONS = {
+    "de": {
+        "district": "Ortsteil",
     }
+}
 
-    PARAMS = (district("district"),)
 
-    retrieve = IcsYearRetriever(
-        url=_main_url,
-        fallback_url=_alternate_url,
-        optional_urls=_contractor_urls,
-        # The provider publishes next year's calendar during December; before
-        # it appears, the current year on its own is still the right answer.
-        require_lookahead=False,
-    )
+class Source:
+    def __init__(self, district):
+        self._district = district
+        self._ics = ICS()
 
-    parse = IcsFeedsParser(parsers.IcsParser())
+    def fetch(self):
+        today = datetime.date.today()
+        dates = []
+        if today.month == 12:
+            # On Dec 27 2022, the 2022 schedule was no longer available for test case "Seefeld", all others worked
+            try:
+                dates = self.fetch_year(today.year)
+            except Exception:
+                pass
+            try:
+                dates.extend(self.fetch_year(today.year + 1))
+            except Exception:
+                pass
+        else:
+            dates = self.fetch_year(today.year)
 
-    transform = ICSTransformer()
+        entries = []
+        for d in dates:
+            entries.append(Collection(d[0], d[1]))
+        return entries
+
+    def fetch_year(self, year):
+        args = convert_to_arg(self._district)
+        # the file name spelling of some districts differs between years,
+        # so use the first variant that exists
+        for i, arg in enumerate(args):
+            r = requests.get(API_URL.format(year=year, arg=arg))
+            if r.status_code == 404 and i < len(args) - 1:
+                continue
+            r.raise_for_status()
+            break
+        entries = self._ics.convert(r.text)
+        for prefix in (
+            "Schadstoffmobil",
+            "Papiertonne_GER",
+            "Papiertonne_Gollan",
+            "Papiertonne_Veolia",
+        ):
+            for arg in args:
+                try:
+                    r = requests.get(API_URL.format(year=year, arg=f"{prefix}_{arg}"))
+                    r.raise_for_status()
+                    new_entries = self._ics.convert(r.text)
+                    entries.extend(new_entries)
+                    break
+                except (ValueError, requests.exceptions.HTTPError):
+                    pass
+        return entries
+
+
+def convert_to_arg(district, prefix=""):
+    district = district.replace("(1.100 l Behälter)", "1100_l")
+    district = district.replace("ü", "ue")
+    district = district.replace("ö", "oe")
+    district = district.replace("ä", "ae")
+    district = district.replace("ß", "ss")
+    district = district.replace("/", "")
+    # district = district.replace("- ", "-") failed with Seefeld/ Testorf- Steinfort
+    district = district.replace(".", "")
+    district = district.replace(" ", "_")
+    prefix = prefix + "_" if prefix else ""
+    arg = urllib.parse.quote(f"{prefix}Ortsteil_{district}")
+    if "-_" in arg:  # no uniform format e.g Seefeld/ Testorf- Steinfort
+        return [arg, arg.replace("-_", "-"), arg.replace("-_", "_")]
+    return [arg]

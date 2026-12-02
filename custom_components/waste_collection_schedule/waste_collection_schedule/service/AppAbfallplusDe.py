@@ -5,44 +5,17 @@ import time
 import uuid
 from collections import Counter, OrderedDict
 from datetime import date, datetime
-from typing import TYPE_CHECKING
 from urllib.parse import unquote_plus
 
 import requests
 from bs4 import BeautifulSoup, Tag
 
-from ..parsers import Parser
-from ..retrievers import RetrieverFunc
+from waste_collection_schedule.exceptions import (
+    SourceArgumentNotFound,
+    SourceArgumentNotFoundWithSuggestions,
+    SourceArgumentRequiredWithSuggestions,
+)
 
-if TYPE_CHECKING:
-    from ..base_source import BaseSource
-
-# --------------------------------------------------------------------------- #
-# Pipeline components (BaseSource architecture)
-#
-# "Apps by Abfall+" is a live-discovery platform: there is no static registry of
-# regions. Each app walks a server-side wizard (init for a token, then a
-# Bundesland -> Landkreis -> Kommune -> (Bezirk) -> Straße -> (Hausnummer)
-# cascade), selects every waste type, validates, and finally downloads a
-# struktur.xml.zip holding the categories and pickup dates.
-#
-# That stateful acquisition belongs to the platform, so it lives here:
-#
-#     retrieve = AppAbfallplusRetriever()
-#     parse    = AppAbfallplusParser()
-#
-# AppAbfallplusRetriever runs the whole wizard on the shared session, stashes
-# the AppAbfallplusDe client on the source (the parser needs the subtitle hints
-# it gathered while walking), and returns the raw struktur response.
-# AppAbfallplusParser interprets that XML into (category, date) records; the
-# source then maps each German category name onto a canonical WasteType via the
-# shared multilingual vocabulary. ``discover_choices`` replays the same cascade
-# to enumerate one level's options for the config flow
-# (config_params.cascading_select).
-# --------------------------------------------------------------------------- #
-
-# Discovery seed: the AbfallPlus app ids known to use this platform. Used by the
-# offline ``generate_supported_services`` tooling, not at runtime.
 SUPPORTED_APPS = [
     "de.albagroup.app",
     "de.k4systems.abfallinfocw",
@@ -155,9 +128,6 @@ SUPPORTED_APPS = [
     "de.cmcitymedia.shawaste",
 ]
 
-# The provider registry for the source's listings. Each app id maps to the
-# region name(s) it serves (collected offline by ``generate_supported_services``
-# and curated here). The source turns these into discoverable Region listings.
 SUPPORTED_SERVICES = {
     "de.albagroup.app": [
         "Berlin",
@@ -435,7 +405,7 @@ def get_extra_info():
 
 
 API_BASE = "https://app.abfallplus.de/{}"
-API_ASSISTANT = API_BASE.format("assistent/{}")  # codespell:ignore assistent
+API_ASSISTANT = API_BASE.format("assistent/{}")  # ignore: E501
 USER_AGENT = "Android / {} 8.1.1 (1915081010) / DM=unknown;DT=vbox86p;SN=Google;SV=8.1.0 (27);MF=unknown"
 USER_AGENT_ASSISTANT = "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36 Abfallwecker"
 ABFALLARTEN_H2_SKIP = ["Sondermüll", "Giftmobil"]
@@ -443,7 +413,7 @@ VERIFY_SSL = True
 
 
 def extract_onclicks(
-    data: "BeautifulSoup | str | requests.Response", hnr=False
+    data: BeautifulSoup | str | requests.Response, hnr=False
 ) -> list[list]:
     if isinstance(data, requests.Response):
         data = data.text
@@ -486,15 +456,6 @@ def compare(a, b, remove_space=False):
     return a.lower().strip() == b.lower().strip()
 
 
-def _new_client_id() -> str:
-    """A fresh client identity for one AbfallPlus wizard session.
-
-    Kept as its own seam so offline replay can hand back the recorded identity
-    without patching ``uuid.uuid4`` process-wide.
-    """
-    return str(uuid.uuid4())
-
-
 class AppAbfallplusDe:
     def __init__(
         self,
@@ -511,15 +472,11 @@ class AppAbfallplusDe:
         bezirk_id="",
         strasse_id=None,
         hnr_id=None,
-        session=None,
-    ):
-        self._client = _new_client_id()
+    ) -> None:
+        self._client = str(uuid.uuid4())
 
         self._app_id = app_id
-        # Run on the shared source.session when one is provided (BaseSource
-        # pipeline); fall back to a private requests.Session for the offline
-        # discovery tooling at the bottom of this module.
-        self._session = session if session is not None else requests.Session()
+        self._session = requests.Session()
         self._bundesland_search = bundesland
         self._landkreis_search = landkreis
         self._region_search = kommune
@@ -600,7 +557,7 @@ class AppAbfallplusDe:
             )
         return r
 
-    def get_kom_or_lk_name(self) -> "str | bool":
+    def get_kom_or_lk_name(self) -> str | bool:
         """Get the landkreis or kommune name if the app is designed for a specific one."""
         if self._kommune_id and "|" in self._kommune_id:
             if self._kommune_id.split("|")[0] != "0":
@@ -623,6 +580,7 @@ class AppAbfallplusDe:
         soup = BeautifulSoup(r.text, features="html.parser")
         if not (inputs := soup.find_all("input")):
             return None
+
         for input in inputs:
             if input.attrs["name"] == "f_id_bundesland":
                 self._bundesland_id = input.attrs["value"]
@@ -702,6 +660,8 @@ class AppAbfallplusDe:
             data["id_bundesland"] = self._bundesland_id
         if self._landkreis_id:
             data["id_landkreis"] = self._landkreis_id
+        # if self._kommune_id:
+        #     data["id_kommune"] = self._kommune_id
         r = self._request(region_key_name + "/", data=data)
         r.raise_for_status()
         regions = []
@@ -715,13 +675,13 @@ class AppAbfallplusDe:
                     "kommune_id": a[5].get("set_id_kommune"),
                 }
             )
+            # name = a.text.strip()
+            # id = a.attrs()["onclick"].split("'")[1]
         if region_key_name == "kommune" and regions == []:
             return self.get_kommunen("region")
         return regions
 
     def select_kommune(self, kommune=None):
-        from waste_collection_schedule.exceptions import SourceArgumentNotFound
-
         if kommune:
             self._region_search = kommune
 
@@ -775,8 +735,6 @@ class AppAbfallplusDe:
         return bezirke
 
     def select_bezirk(self, bezirk=None) -> bool:
-        from waste_collection_schedule.exceptions import SourceArgumentNotFound
-
         if bezirk:
             self._bezirk_search = bezirk
 
@@ -834,11 +792,6 @@ class AppAbfallplusDe:
         return streets
 
     def select_street(self, street=None):
-        from waste_collection_schedule.exceptions import (
-            SourceArgumentNotFoundWithSuggestions,
-            SourceArgumentRequiredWithSuggestions,
-        )
-
         if street:
             self._strasse_search = street
         streets = self.get_streets()
@@ -899,11 +852,6 @@ class AppAbfallplusDe:
         return hnrs
 
     def select_hnr(self, hnr=None):
-        from waste_collection_schedule.exceptions import (
-            SourceArgumentNotFoundWithSuggestions,
-            SourceArgumentRequiredWithSuggestions,
-        )
-
         if hnr:
             self._hnr_search = hnr
         hnrs = self.get_hnrs()
@@ -972,7 +920,7 @@ class AppAbfallplusDe:
         soup = BeautifulSoup(r.text, features="html.parser")
         self._f_id_abfallart = []
         for to_skip in ABFALLARTEN_H2_SKIP:
-            to_skip_element = soup.find("h2", string=to_skip)
+            to_skip_element = soup.find("h2", text=to_skip)
             div_to_skip = (
                 to_skip_element.find_parent("div") if to_skip_element else None
             )
@@ -1020,6 +968,7 @@ class AppAbfallplusDe:
 
     def validate(self):
         data = {
+            # "f_id_region": self._region_id if hasattr(self, "_region_id") else "",
             "f_id_bundesland": self._bundesland_id,
             "f_id_landkreis": self._landkreis_id,
             "f_id_kommune": self._kommune_id,
@@ -1042,19 +991,18 @@ class AppAbfallplusDe:
         r = self._request("finish/", data=data)
         r.raise_for_status()
 
-    def fetch_struktur(self) -> requests.Response:
-        """Download the struktur.xml.zip (raw, undecoded). Pure I/O.
+    def get_collections(self) -> list[dict[str, date | str]]:
+        """Get collections for the selected address as a list of dicts.
 
-        Issues the version handshake the app makes before each download, then
-        returns the struktur response without interpreting it; that is the
-        parser's job.
+        Returns:
+            list[dict[str, date|str]]: all collection dates
         """
-        self._request(
+        r = self._request(
             "version.xml",
             base=API_BASE,
             data={"client": self._client, "app_id": self._app_id},
         )
-        self._request(
+        r = self._request(
             "version.xml",
             params={"renew": 1},
             base=API_BASE,
@@ -1066,15 +1014,77 @@ class AppAbfallplusDe:
             data={"client": self._client, "app_id": self._app_id},
         )
         r.raise_for_status()
-        return r
 
-    def walk_to_struktur(self) -> requests.Response:
-        """Run the whole wizard and return the raw struktur response. Pure I/O.
+        soup = BeautifulSoup(r.text, "xml")
+        soup_categories = soup.find("key", text="categories")
+        if not soup_categories:
+            raise Exception("No categories found.")
+        soup_array = soup_categories.find_next_sibling("array")
+        if not soup_array or not isinstance(soup_array, Tag):
+            raise Exception("No array found.")
 
-        Walks the same cascade the legacy ``generate_calendar`` did (init,
-        Bundesland/Landkreis/Kommune/Bezirk/Straße/Hausnummer selection, waste
-        type selection, validate), leaving the gathered ``_needs_subtitle`` on
-        the instance for the parser, then downloads the struktur.
+        # First pass: collect id, name, subtitle for all categories
+        raw_categories: list[tuple[str, str, str]] = []
+        for category in soup_array.find_all("dict"):
+            cat_id = category.find("key", text="id").find_next_sibling("string").text
+            name = (
+                category.find("key", text="name")
+                .find_next_sibling("string")
+                .text.replace("![CDATA[", "")
+                .replace("]]", "")
+                .strip()
+            )
+            subtitle_tag = category.find("key", text="subtitle")
+            subtitle = (
+                subtitle_tag.find_next_sibling("string")
+                .text.replace("![CDATA[", "")
+                .replace("]]", "")
+                .strip()
+                if subtitle_tag
+                else ""
+            )
+            raw_categories.append((cat_id, name, subtitle))
+
+        # Detect names that appear more than once (need subtitle to distinguish)
+        name_counts = Counter(name for _, name, _ in raw_categories)
+
+        categories = {}
+        for cat_id, name, subtitle in raw_categories:
+            if subtitle and (
+                any(s_id in cat_id for s_id in self._needs_subtitle)
+                or name_counts[name] > 1
+            ):
+                name += " - " + subtitle
+            categories[cat_id] = name
+
+        collections: list[dict] = []
+        for collection in (
+            soup.find("key", text="dates").find_next_sibling("array").find_all("dict")
+        ):
+            category = (
+                collection.find("key", text="category_id")
+                .find_next_sibling("string")
+                .text
+            )
+            category_name = categories[category]
+            pickup_date_str = (
+                collection.find("key", text="pickup_date")
+                .find_next_sibling("string")
+                .text
+            )
+            pickup_date = datetime.strptime(
+                pickup_date_str, "%Y-%m-%dT%H:%M:%S%z"
+            ).date()
+
+            collections.append({"category": category_name, "date": pickup_date})
+
+        return collections
+
+    def generate_calendar(self) -> list[dict[str, date | str]]:
+        """Run all necessary function and return the output of get_collections.
+
+        Returns:
+            list[dict[str, date|str]]: all collection dates
         """
         self.init_connection()
         if self._bundesland_search:
@@ -1092,89 +1102,10 @@ class AppAbfallplusDe:
                 self.select_hnr()
         self.select_all_waste_types()
         self.validate()
-        return self.fetch_struktur()
+        return self.get_collections()
 
-    @staticmethod
-    def parse_struktur(text: str, needs_subtitle: list[str]) -> list[dict]:
-        """Interpret the struktur XML into ``[{category, date}]`` records.
-
-        Pure parsing, no I/O: it reads the category list and the appointment
-        list out of the XML, disambiguating duplicate category names with their
-        subtitle when needed.
-        """
-        soup = BeautifulSoup(text, "xml")
-        soup_categories = soup.find("key", string="categories")
-        if not soup_categories:
-            raise Exception("No categories found.")
-        soup_array = soup_categories.find_next_sibling("array")
-        if not soup_array or not isinstance(soup_array, Tag):
-            raise Exception("No array found.")
-
-        # First pass: collect id, name, subtitle for all categories
-        raw_categories: list[tuple[str, str, str]] = []
-        for category in soup_array.find_all("dict"):
-            cat_id = category.find("key", string="id").find_next_sibling("string").text
-            name = (
-                category.find("key", string="name")
-                .find_next_sibling("string")
-                .text.replace("![CDATA[", "")
-                .replace("]]", "")
-                .strip()
-            )
-            subtitle_tag = category.find("key", string="subtitle")
-            subtitle = (
-                subtitle_tag.find_next_sibling("string")
-                .text.replace("![CDATA[", "")
-                .replace("]]", "")
-                .strip()
-                if subtitle_tag
-                else ""
-            )
-            raw_categories.append((cat_id, name, subtitle))
-
-        # Detect names that appear more than once (need subtitle to distinguish)
-        name_counts = Counter(name for _, name, _ in raw_categories)
-
-        categories = {}
-        for cat_id, name, subtitle in raw_categories:
-            if any(s_id in cat_id for s_id in needs_subtitle) or (
-                name_counts[name] > 1 and subtitle
-            ):
-                name += " - " + subtitle
-            categories[cat_id] = name
-
-        collections: list[dict] = []
-        for collection in (
-            soup.find("key", string="dates").find_next_sibling("array").find_all("dict")
-        ):
-            category = (
-                collection.find("key", string="category_id")
-                .find_next_sibling("string")
-                .text
-            )
-            category_name = categories[category]
-            pickup_date_str = (
-                collection.find("key", string="pickup_date")
-                .find_next_sibling("string")
-                .text
-            )
-            pickup_date = datetime.strptime(
-                pickup_date_str, "%Y-%m-%dT%H:%M:%S%z"
-            ).date()
-
-            collections.append({"category": category_name, "date": pickup_date})
-
-        return collections
-
-    def get_collections(self) -> "list[dict[str, date | str]]":
-        """Download and parse the struktur in one step (offline tooling)."""
-        r = self.fetch_struktur()
-        return self.parse_struktur(r.text, self._needs_subtitle)
-
-    def generate_calendar(self) -> "list[dict[str, date | str]]":
-        """Run the full wizard and return the parsed collections (offline tooling)."""
-        r = self.walk_to_struktur()
-        return self.parse_struktur(r.text, self._needs_subtitle)
+    def test(self):
+        print(self.generate_calendar())
 
     def get_suppoted_by_bl(self):
         supported = []
@@ -1207,145 +1138,29 @@ class AppAbfallplusDe:
             self._hnr = None
             self._hnr_id = None
 
-
-# --------------------------------------------------------------------------- #
-# BaseSource pipeline components
-# --------------------------------------------------------------------------- #
-
-
-def _client_from_params(params: dict, session=None) -> AppAbfallplusDe:
-    """Build an AppAbfallplusDe client from a source's params.
-
-    ``hnr`` may arrive as an int (some TEST_CASES use it); coerce to str so the
-    name comparison the cascade does behaves the same as the legacy source.
-    """
-    hnr = params.get("hnr")
-    return AppAbfallplusDe(
-        app_id=params["app_id"],
-        kommune=params.get("city"),
-        strasse=params.get("strasse"),
-        hnr=str(hnr) if isinstance(hnr, int) else hnr,
-        bundesland=params.get("bundesland"),
-        landkreis=params.get("landkreis"),
-        bezirk=params.get("bezirk"),
-        session=session,
-    )
-
-
-class AppAbfallplusRetriever(RetrieverFunc):
-    """Walk the AbfallPlus app wizard and return the raw struktur response.
-
-    Reads ``app_id`` plus the cascade fields (``bundesland`` / ``landkreis`` /
-    ``city`` / ``bezirk`` / ``strasse`` / ``hnr``) from ``source.params``,
-    stashing the client on the source so the parser can read the subtitle hints
-    it gathered while walking.
-
-    The wizard drives a stateful, cookie-bearing POST flow built on a
-    ``requests.Session`` (prepared requests carrying the session cookies), which
-    the curl_cffi ``source.session`` does not expose, so the client keeps its own
-    ``requests.Session`` rather than the shared one. The endpoint is a plain API
-    (no Cloudflare), so browser impersonation is not needed here.
-    """
-
-    def __init__(self, *, app_id: str | None = None):
-        """Bind a provider's app ID, or read it from the source's parameters."""
-        self._app_id = app_id
-
-    def __call__(self, source: "BaseSource") -> requests.Response:
-        params = dict(source.params)
-        if self._app_id is not None:
-            params["app_id"] = self._app_id
-        client = _client_from_params(params)
-        response = client.walk_to_struktur()
-        # The parser needs the subtitle hints gathered during the walk.
-        source._appabfallplus_client = client  # type: ignore[attr-defined]
-        return response
-
-
-class AppAbfallplusParser(Parser["list[dict]"]):
-    """Interpret the struktur response into ``[{category, date}]`` records.
-
-    Reads the ``_needs_subtitle`` hints the retriever gathered (off the source)
-    so duplicate category names are disambiguated exactly as before. Falls back
-    to no hints when run standalone against a cached response.
-    """
-
-    def __call__(
-        self, response: requests.Response, source: "BaseSource | None" = None
-    ) -> "list[dict]":
-        client = getattr(source, "_appabfallplus_client", None)
-        needs_subtitle = client._needs_subtitle if client is not None else []
-        return AppAbfallplusDe.parse_struktur(response.text, needs_subtitle)
-
-
-def discover_choices(
-    app_id: str, field: str, selections: dict
-) -> list[tuple[str, str]]:
-    """Options for one cascade level given the levels chosen so far.
-
-    Implements the config_params.cascading_select contract for the source's
-    ``get_choices``. Replays the live Bundesland -> Landkreis -> Kommune ->
-    Bezirk -> Straße -> Hausnummer discovery and returns the options for
-    ``field`` as ``(name, name)`` pairs (the wizard stores names, not opaque
-    ids), or ``[]`` when that level does not apply for the current selections.
-    """
-    client = _client_from_params({"app_id": app_id, **selections})
-    try:
-        client.init_connection()
-        # Bundesland / Landkreis only appear for apps with no Kommune at the top
-        # level. Detect that the way the wizard does.
-        needs_bundesland = client.get_kommunen() == []
-
-        def names(items: list) -> list[tuple[str, str]]:
-            return [(i["name"], i["name"]) for i in items if i.get("name")]
-
-        if field == "bundesland":
-            return names(client.get_bundeslaender()) if needs_bundesland else []
-        if field == "landkreis":
-            if not needs_bundesland:
-                return []
-            if selections.get("bundesland"):
-                client.select_bundesland()
-            return names(client.get_landkreise())
-        if field == "city":
-            if needs_bundesland:
-                if selections.get("bundesland"):
-                    client.select_bundesland()
-                if selections.get("landkreis"):
-                    client.select_landkreis()
-            return names(client.get_kommunen())
-
-        # The remaining levels need the Kommune resolved first.
-        if needs_bundesland:
-            if selections.get("bundesland"):
-                client.select_bundesland()
-            if selections.get("landkreis"):
-                client.select_landkreis()
-        if selections.get("city"):
-            client.select_kommune()
-
-        if field == "bezirk":
-            return names(client.get_bezirke())
-
-        if selections.get("bezirk"):
-            client.select_bezirk()
-
-        if field == "strasse":
-            return names(client.get_streets())
-
-        if field == "hnr":
-            if selections.get("strasse"):
-                client.select_street()
-            return names(client.get_hnrs())
-    except requests.exceptions.HTTPError:
-        return []
-    except Exception:
-        return []
-    return []
+    def debug(self):
+        r = "AppAbfallplusDe("
+        r += f"""app_id={self._app_id},
+        hnr={self._hnr},
+        bundesland_id={self._bundesland_id},
+        landkreis_id={self._landkreis_id},
+        kommune_id={self._kommune_id},
+        bezirk_id={self._bezirk_id},
+        strasse_id={self._strasse_id}
+        -- SEARCH --
+        (
+            bundesland_search={self._bundesland_search},
+            landkreis_search={self._landkreis_search},
+            region_search={self._region_search},
+            strasse_search={self._strasse_search},
+            hnr_search={self._hnr_search},
+        )
+        """
+        return r + ")"
 
 
 def generate_supported_services(suppoted_apps=SUPPORTED_APPS):
-    supported_services: dict = {}
+    supported_services = {}
     for index, app_id in enumerate(suppoted_apps):
         print(f"starting {index + 1}/{len(suppoted_apps)}: {app_id}")
         supported_services[app_id] = []
@@ -1369,3 +1184,65 @@ def generate_supported_services(suppoted_apps=SUPPORTED_APPS):
             print(f"App {app_id} not supported or not working.")
             continue
     print("\n\n\nFINAL:" + json.dumps(supported_services, indent=4, ensure_ascii=False))
+
+
+def get_newly_supported_apps():
+    """Parse the Play Store page to get the app IDs of the newly supported apps."""
+    # DO NOT MOVE THIS IMPORT TO THE TOP IT MAY BREAK THE SCRIPT IF SELENIUM IS NOT INSTALLED
+    import time
+
+    from selenium import webdriver
+    from selenium.webdriver.firefox.options import Options
+    from selenium.webdriver.firefox.service import Service as FirefoxService
+    from webdriver_manager.firefox import GeckoDriverManager
+
+    base_url = "https://play.google.com/store/apps/developer?id=Abfall%2B"
+
+    # Setup Firefox options
+    options = Options()
+    options.add_argument("--headless")
+    options.add_argument("--no-sandbox")
+    options.add_argument("--disable-dev-shm-usage")
+
+    # Initialize the Firefox driver
+    driver = webdriver.Firefox(
+        service=FirefoxService(GeckoDriverManager().install()), options=options
+    )
+    driver.get(base_url)
+
+    app_ids = set()
+    last_height = driver.execute_script("return document.body.scrollHeight")
+
+    while True:
+        # Scroll down to the bottom
+        driver.execute_script("window.scrollTo(0, document.body.scrollHeight);")
+        time.sleep(2)  # Wait to load the page
+
+        # Extract app IDs
+        soup = BeautifulSoup(driver.page_source, "html.parser")
+        for link in soup.find_all("a"):
+            href = link.get("href")
+            if link and "/store/apps/details?id=" in href:
+                app_id = href.split("=")[-1]
+                app_ids.add(app_id)
+
+        # Calculate new scroll height and compare with last scroll height
+        new_height = driver.execute_script("return document.body.scrollHeight")
+        if new_height == last_height:
+            break
+        last_height = new_height
+
+    driver.quit()
+    # print changes
+    print(f"Added: {app_ids - set(SUPPORTED_APPS)}")
+
+
+if __name__ == "__main__":
+    # get_newly_supported_apps()
+    generate_supported_services()
+
+    # Check if the app is supported and works with user agent
+    # app = AppAbfallplusDe("de.biberach.abfallapp", "", "", "")
+    # app.init_connection()
+    # print(app.get_kom_or_lk_name())
+    # print(app.get_kommunen())

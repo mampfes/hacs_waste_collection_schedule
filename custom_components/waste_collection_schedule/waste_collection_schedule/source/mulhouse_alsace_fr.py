@@ -1,47 +1,136 @@
 import re
-from datetime import date, timedelta
-from typing import Any, ClassVar, Literal, final
+from datetime import date, datetime, timedelta
 
-import holidays
-from waste_collection_schedule import date_parsers, parsers, recurrence, retrievers
-from waste_collection_schedule import waste_types as wt
-from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import (
-    district,
-    municipality,
+import requests
+from dateutil.easter import easter
+from dateutil.rrule import FR, MO, SA, SU, TH, TU, WE, WEEKLY, rrule
+from waste_collection_schedule import Collection  # type: ignore[attr-defined]
+from waste_collection_schedule.exceptions import (
+    SourceArgumentNotFoundWithSuggestions,
+    SourceArgumentRequiredWithSuggestions,
 )
-from waste_collection_schedule.preprocessors import (
-    Compose,
-    Disambiguate,
-    HolidayShift,
-    RecurrenceExpander,
-    RequireRecords,
-    Schedule,
-)
-from waste_collection_schedule.regions import region
-from waste_collection_schedule.transformers import ICSTransformer
 
-# Demonstrates: a recurrence source whose holiday calendar comes from the
-# holidays library (France, Alsace-Moselle subdivision "6AE") instead of
-# hand-rolled easter arithmetic, and whose French weekday names resolve via the
-# Babel-backed recurrence vocabulary. The whole pipeline is shared components:
-# the commune lookup guard, the district disambiguation, the cadence expansion
-# and the holiday shift. The provider-specific bits (reading the free-text
-# "ferie" rules and the even/odd-week wording) are the two callables below.
+TITLE = "Mulhouse Alsace Agglomération (m2A)"
+DESCRIPTION = (
+    "Source for door-to-door household waste collection in the Mulhouse "
+    "Alsace Agglomération (m2A), based on its open data portal."
+)
+URL = "https://data.mulhouse-alsace.fr/"
+COUNTRY = "fr"
 
 API_URL = (
     "https://data.mulhouse-alsace.fr/api/explore/v2.1/catalog/datasets/"
     "m2a_collecte-en-porte-a-porte-des-dechets-menagers_m2a/records"
 )
 
-# (frequency field, day field, label, waste type)
+TEST_CASES = {
+    "Wittelsheim": {"commune": "Wittelsheim"},
+    "Mulhouse - Centre Ville": {"commune": "Mulhouse", "quartier": "Centre Ville"},
+    "Habsheim": {"commune": "Habsheim"},
+}
+
+EXTRA_INFO = [
+    {"title": "Bantzenheim", "default_params": {"commune": "Bantzenheim"}},
+    {"title": "Bruebach", "default_params": {"commune": "Bruebach"}},
+    {"title": "Feldkirch", "default_params": {"commune": "Feldkirch"}},
+    {"title": "Flaxlanden", "default_params": {"commune": "Flaxlanden"}},
+    {"title": "Galfingue", "default_params": {"commune": "Galfingue"}},
+    {"title": "Habsheim", "default_params": {"commune": "Habsheim"}},
+    {"title": "Illzach", "default_params": {"commune": "Illzach"}},
+    {
+        "title": "Morschwiller-le-Bas",
+        "default_params": {"commune": "Morschwiller-le-Bas"},
+    },
+    {"title": "Richwiller", "default_params": {"commune": "Richwiller"}},
+    {"title": "Rixheim", "default_params": {"commune": "Rixheim"}},
+    {"title": "Wittelsheim", "default_params": {"commune": "Wittelsheim"}},
+    {"title": "Zillisheim", "default_params": {"commune": "Zillisheim"}},
+    {"title": "Zimmersheim", "default_params": {"commune": "Zimmersheim"}},
+    {"title": "Baldersheim", "default_params": {"commune": "Baldersheim"}},
+    {"title": "Battenheim", "default_params": {"commune": "Battenheim"}},
+    {"title": "Bollwiller", "default_params": {"commune": "Bollwiller"}},
+    {"title": "Eschentzwiller", "default_params": {"commune": "Eschentzwiller"}},
+    {"title": "Heimsbrunn", "default_params": {"commune": "Heimsbrunn"}},
+    {"title": "Hombourg", "default_params": {"commune": "Hombourg"}},
+    {"title": "Pfastatt", "default_params": {"commune": "Pfastatt"}},
+    {"title": "Reiningue", "default_params": {"commune": "Reiningue"}},
+    {"title": "Riedisheim", "default_params": {"commune": "Riedisheim"}},
+    {"title": "Sausheim", "default_params": {"commune": "Sausheim"}},
+    {
+        "title": "Steinbrunn-le-Bas",
+        "default_params": {"commune": "Steinbrunn-le-Bas"},
+    },
+    {"title": "Ungersheim", "default_params": {"commune": "Ungersheim"}},
+    {"title": "Wittenheim", "default_params": {"commune": "Wittenheim"}},
+    {"title": "Berrwiller", "default_params": {"commune": "Berrwiller"}},
+    {
+        "title": "Brunstatt-Didenheim",
+        "default_params": {"commune": "Brunstatt-Didenheim"},
+    },
+    {"title": "Chalampé", "default_params": {"commune": "Chalampé"}},
+    {"title": "Dietwiller", "default_params": {"commune": "Dietwiller"}},
+    {"title": "Kingersheim", "default_params": {"commune": "Kingersheim"}},
+    {"title": "Lutterbach", "default_params": {"commune": "Lutterbach"}},
+    {"title": "Niffer", "default_params": {"commune": "Niffer"}},
+    {"title": "Ottmarsheim", "default_params": {"commune": "Ottmarsheim"}},
+    {"title": "Petit-Landau", "default_params": {"commune": "Petit-Landau"}},
+    {"title": "Pulversheim", "default_params": {"commune": "Pulversheim"}},
+    {"title": "Ruelisheim", "default_params": {"commune": "Ruelisheim"}},
+    {"title": "Staffelfelden", "default_params": {"commune": "Staffelfelden"}},
+    {
+        "title": "Mulhouse",
+        "default_params": {"commune": "Mulhouse", "quartier": "Centre Ville"},
+    },
+]
+
+HOW_TO_GET_ARGUMENTS_DESCRIPTION = {
+    "fr": (
+        "Indiquez le nom de votre commune au sein de Mulhouse Alsace "
+        "Agglomération (par exemple « Wittelsheim »). Pour Mulhouse, "
+        "précisez aussi le quartier (par exemple « Rebberg », "
+        "« Centre Ville »)."
+    ),
+    "en": (
+        "Provide the name of your municipality within Mulhouse Alsace "
+        'Agglomération (e.g. "Wittelsheim"). For Mulhouse, also provide '
+        'the district name (e.g. "Rebberg", "Centre Ville").'
+    ),
+}
+
+PARAM_DESCRIPTIONS = {
+    "fr": {
+        "commune": "Nom de la commune",
+        "quartier": "Quartier (uniquement pour Mulhouse)",
+    },
+    "en": {
+        "commune": "Municipality name",
+        "quartier": "District (only for Mulhouse)",
+    },
+}
+
+PARAM_TRANSLATIONS = {
+    "fr": {"commune": "Commune", "quartier": "Quartier"},
+    "en": {"commune": "Municipality", "quartier": "District"},
+}
+
+
 WASTE_FIELDS = (
-    ("freq_omr", "jour_omr", "Ordures ménagères", wt.GENERAL_WASTE),
-    ("freq_recyc", "jour_recyc", "Tri sélectif", wt.RECYCLABLES),
-    ("freq_bio_d", "jour_bio", "Bio-déchets", wt.FOOD_WASTE),
-    ("freq_vert", "jour_vert", "Déchets verts", wt.GARDEN_WASTE),
+    # (frequency field, day field, label, icon)
+    ("freq_omr", "jour_omr", "Ordures ménagères", "mdi:trash-can"),
+    ("freq_recyc", "jour_recyc", "Tri sélectif", "mdi:recycle"),
+    ("freq_bio_d", "jour_bio", "Bio-déchets", "mdi:leaf-circle"),
+    ("freq_vert", "jour_vert", "Déchets verts", "mdi:leaf"),
 )
-_TYPE_MAP = {label: waste_type for _f, _d, label, waste_type in WASTE_FIELDS}
+
+FR_WEEKDAYS = {
+    "lundi": MO,
+    "mardi": TU,
+    "mercredi": WE,
+    "jeudi": TH,
+    "vendredi": FR,
+    "samedi": SA,
+    "dimanche": SU,
+}
 
 HORIZON_WEEKS = 26
 
@@ -69,22 +158,34 @@ _FR_MONTHS = {
     "novembre": 11,
     "décembre": 12,
 }
-_GREEN_WASTE_LABEL = "Déchets verts"
-
-# The ferie notes use either a 4- or 2-digit year; try both known formats.
-_FR_DATE_FORMATS = (
-    date_parsers.for_format("%d/%m/%Y"),
-    date_parsers.for_format("%d/%m/%y"),
-)
 
 
 def _parse_french_date(value: str) -> date | None:
-    for parse in _FR_DATE_FORMATS:
+    for fmt in ("%d/%m/%Y", "%d/%m/%y"):
         try:
-            return parse(value)
+            return datetime.strptime(value.strip(), fmt).date()
         except ValueError:
             continue
     return None
+
+
+def _french_holidays(year: int) -> set[date]:
+    e = easter(year)
+    return {
+        date(year, 1, 1),
+        e - timedelta(days=2),  # Vendredi saint (Alsace-Moselle)
+        e + timedelta(days=1),  # Lundi de Pâques
+        date(year, 5, 1),
+        date(year, 5, 8),
+        e + timedelta(days=39),  # Ascension
+        e + timedelta(days=50),  # Lundi de Pentecôte
+        date(year, 7, 14),
+        date(year, 8, 15),
+        date(year, 11, 1),
+        date(year, 11, 11),
+        date(year, 12, 25),
+        date(year, 12, 26),  # Saint-Étienne (Alsace-Moselle)
+    }
 
 
 def _parse_vegetal_period(comment: str | None) -> tuple[date, date] | None:
@@ -105,11 +206,6 @@ def _parse_vegetal_period(comment: str | None) -> tuple[date, date] | None:
 
 
 def _is_in_vegetal_period(collection_date: date, period: tuple[date, date]) -> bool:
-    """Whether ``collection_date`` falls in the comment's month/day window.
-
-    The parsed year is not reused: a window taken from a 2026 comment is
-    applied in later years as well. The check does not invent dates.
-    """
     start, end = period
     collection_month_day = (collection_date.month, collection_date.day)
     start_month_day = (start.month, start.day)
@@ -125,7 +221,6 @@ def _is_in_vegetal_period(collection_date: date, period: tuple[date, date]) -> b
 def _parse_ferie(
     ferie: str | None, span: tuple[date, date]
 ) -> tuple[dict[date, date], set[date]]:
-    """Parse the provider's free-text holiday notes into moves + cancellations."""
     moves: dict[date, date] = {}
     cancellations: set[date] = set()
     if not ferie:
@@ -136,6 +231,7 @@ def _parse_ferie(
         dst = _parse_french_date(match.group(2))
         if src and dst:
             moves[src] = dst
+
     for match in _NON_REPORTE_RE.finditer(ferie):
         cancelled = _parse_french_date(match.group(1))
         if cancelled:
@@ -143,193 +239,127 @@ def _parse_ferie(
 
     if "ne sont pas maintenues" in ferie.lower():
         start, end = span
-        # Alsace-Moselle public holidays (subdiv "6AE" adds Good Friday + 26 Dec).
-        fr_holidays = holidays.France(
-            years=range(start.year, end.year + 1), subdiv="6AE"
-        )
-        for holiday in fr_holidays:
-            if start <= holiday <= end and holiday not in moves:
-                cancellations.add(holiday)
+        for year in range(start.year, end.year + 1):
+            for holiday in _french_holidays(year):
+                if start <= holiday <= end and holiday not in moves:
+                    cancellations.add(holiday)
 
     return moves, cancellations
 
 
-def _weekdays(jour: str) -> list[int]:
-    """The weekdays named in a French "Mardi Jeudi et Samedi" style field."""
-    return [
-        wd
-        for token in re.split(r"\s+|,|;|\bet\b", jour.lower())
-        if (wd := recurrence.weekday(token.strip())) is not None
+def _parse_weekdays(jour: str):
+    weekdays = []
+    for token in re.split(r"\s+|,|;|\bet\b", jour.lower()):
+        token = token.strip()
+        if token in FR_WEEKDAYS:
+            weekdays.append(FR_WEEKDAYS[token])
+    return weekdays
+
+
+def _project_dates(jour: str, freq: str, start: date, weeks: int) -> list[date]:
+    weekdays = _parse_weekdays(jour)
+    if not weekdays:
+        return []
+
+    occurrences = [
+        dt.date()
+        for dt in rrule(
+            freq=WEEKLY,
+            dtstart=start,
+            count=weeks * len(weekdays),
+            byweekday=weekdays,
+        )
     ]
 
-
-def _parity(freq: str) -> "Literal['even', 'odd'] | None":
-    """The ISO-week parity a "toutes les 2 semaines" cadence runs on, if stated."""
     f = freq.lower()
     if "toutes les 2 semaines" in f:
         if "paire" in f and "impaire" not in f:
-            return "even"
+            return [d for d in occurrences if d.isocalendar().week % 2 == 0]
         if "impaire" in f:
-            return "odd"
-    return None
+            return [d for d in occurrences if d.isocalendar().week % 2 == 1]
+
+    return occurrences
 
 
-def _communes(response, **_: Any) -> list[str]:
-    """Every commune the dataset covers; the suggestions for an unknown one."""
-    return sorted({r["com_nom"] for r in response.json().get("results", [])})
+class Source:
+    def __init__(self, commune: str, quartier: str | None = None):
+        self._commune = commune
+        self._quartier = quartier
 
+    def _list_communes(self) -> list[str]:
+        params = {"select": "com_nom", "limit": 100, "group_by": "com_nom"}
+        response = requests.get(API_URL, params=params, timeout=30)
+        response.raise_for_status()
+        return sorted({row["com_nom"] for row in response.json().get("results", [])})
 
-def _describe(row: dict, source: Any = None):
-    """One Schedule per weekday of each round this district is served by."""
-    today = date.today()
-    end = today + timedelta(weeks=HORIZON_WEEKS)
-    # Read once here, applied per collection by _adjust below.
-    source.ferie = _parse_ferie(row.get("ferie"), (today, end))
-    # Season window from the comment, if any; _adjust only drops dates
-    # already produced by RecurrenceExpander, it never projects new ones.
-    source.vegetal_period = _parse_vegetal_period(row.get("comment"))
+    def _fetch_rows(self) -> list[dict]:
+        params = {
+            "where": f'com_nom="{self._commune}"',
+            "limit": 100,
+        }
+        response = requests.get(API_URL, params=params, timeout=30)
+        response.raise_for_status()
+        return response.json().get("results", [])
 
-    for freq_field, jour_field, label, _waste_type in WASTE_FIELDS:
-        jour = row.get(jour_field)
-        freq = row.get(freq_field)
-        if not jour or not freq:
-            continue
-        parity = _parity(freq)
-        for wd in _weekdays(jour):
-            yield Schedule(
-                label,
-                recurrence.next_weekday(wd, on_or_after=today),
-                recurrence.WEEKLY,
-                HORIZON_WEEKS,
-                iso_week_parity=parity,
+    def _select_row(self, rows: list[dict]) -> dict:
+        if len(rows) == 1:
+            return rows[0]
+
+        quartiers = sorted({row["quartier"] for row in rows})
+        if self._quartier is None:
+            raise SourceArgumentRequiredWithSuggestions(
+                "quartier",
+                f"{self._commune} has multiple districts; please specify one.",
+                quartiers,
             )
 
+        for row in rows:
+            if row["quartier"] == self._quartier:
+                return row
 
-def _adjust(collection_date: date, key: str, source: Any = None) -> "date | None":
-    """Apply the district's holiday notes: move a collection, or cancel it.
-
-    Green-waste dates outside the comment's season window are dropped (both
-    the original date and the holiday-shifted date must fall inside it).
-    """
-    moves, cancellations = getattr(source, "ferie", ({}, set()))
-    if collection_date in cancellations:
-        return None
-    effective = moves.get(collection_date, collection_date)
-    if effective in cancellations:
-        return None
-    period = getattr(source, "vegetal_period", None)
-    if (
-        key == _GREEN_WASTE_LABEL
-        and period is not None
-        and (
-            not _is_in_vegetal_period(collection_date, period)
-            or not _is_in_vegetal_period(effective, period)
+        raise SourceArgumentNotFoundWithSuggestions(
+            "quartier", self._quartier, quartiers
         )
-    ):
-        return None
-    return effective
 
-
-@final
-class Source(BaseSource):
-    TITLE = "Mulhouse Alsace Agglomération (m2A)"
-    DESCRIPTION = (
-        "Source for door-to-door household waste collection in the Mulhouse "
-        "Alsace Agglomération (m2A), based on its open data portal."
-    )
-    URL = "https://data.mulhouse-alsace.fr/"
-    COUNTRY = "fr"
-    RAISE_ON_EMPTY = True
-
-    TEST_CASES: ClassVar[dict] = {
-        "Wittelsheim": {"commune": "Wittelsheim"},
-        "Mulhouse - Centre Ville": {"commune": "Mulhouse", "quartier": "Centre Ville"},
-        "Habsheim": {"commune": "Habsheim"},
-        "Richwiller": {"commune": "Richwiller"},
-    }
-
-    # One structure, many communes: each is a Region (the same pipeline with a
-    # different `commune`), surfaced as its own README / sources.json listing.
-    REGIONS = (
-        *(
-            region(name, commune=name)
-            for name in (
-                "Bantzenheim",
-                "Bruebach",
-                "Feldkirch",
-                "Flaxlanden",
-                "Galfingue",
-                "Habsheim",
-                "Illzach",
-                "Morschwiller-le-Bas",
-                "Richwiller",
-                "Rixheim",
-                "Wittelsheim",
-                "Zillisheim",
-                "Zimmersheim",
-                "Baldersheim",
-                "Battenheim",
-                "Bollwiller",
-                "Eschentzwiller",
-                "Heimsbrunn",
-                "Hombourg",
-                "Pfastatt",
-                "Reiningue",
-                "Riedisheim",
-                "Sausheim",
-                "Steinbrunn-le-Bas",
-                "Ungersheim",
-                "Wittenheim",
-                "Berrwiller",
-                "Brunstatt-Didenheim",
-                "Chalampé",
-                "Dietwiller",
-                "Kingersheim",
-                "Lutterbach",
-                "Niffer",
-                "Ottmarsheim",
-                "Petit-Landau",
-                "Pulversheim",
-                "Ruelisheim",
-                "Staffelfelden",
+    def fetch(self) -> list[Collection]:
+        rows = self._fetch_rows()
+        if not rows:
+            raise SourceArgumentNotFoundWithSuggestions(
+                "commune", self._commune, self._list_communes()
             )
-        ),
-        region("Mulhouse", commune="Mulhouse", quartier="Centre Ville"),
-    )
 
-    PARAMS = (
-        municipality(field="commune"),
-        district(field="quartier", optional=True),
-    )
+        row = self._select_row(rows)
 
-    HOWTO: ClassVar[dict] = {
-        "fr": "Indiquez votre commune; pour Mulhouse précisez aussi le quartier.",
-        "en": "Provide your municipality; for Mulhouse also provide the district.",
-    }
+        today = date.today()
+        end = today + timedelta(weeks=HORIZON_WEEKS)
+        moves, cancellations = _parse_ferie(row.get("ferie"), (today, end))
+        vegetal_period = _parse_vegetal_period(row.get("comment"))
 
-    retrieve = retrievers.HttpGetRetriever(
-        url=API_URL,
-        params=lambda commune, **_: {"where": f'com_nom="{commune}"', "limit": 100},
-    )
-    parse = parsers.JsonParser("results")
-    # One record per district of the commune, so: reject a commune the dataset
-    # does not cover, narrow to the district asked for, expand its cadences,
-    # then apply that district's own holiday notes.
-    preprocess = Compose(
-        RequireRecords(
-            argument="commune",
-            suggestions=retrievers.Suggestions(
-                API_URL,
-                params={"select": "com_nom", "limit": 100, "group_by": "com_nom"},
-                pick=_communes,
-            ),
-        ),
-        Disambiguate(
-            argument="quartier",
-            key=lambda row: row.get("quartier"),
-            reason="{commune} has multiple districts; please specify one.",
-        ),
-        RecurrenceExpander(_describe),
-        HolidayShift(_adjust),
-    )
-    transform = ICSTransformer(type_value_map=_TYPE_MAP)
+        entries: list[Collection] = []
+        for freq_field, jour_field, label, icon in WASTE_FIELDS:
+            jour = row.get(jour_field)
+            freq = row.get(freq_field)
+            if not jour or not freq:
+                continue
+
+            for collection_date in _project_dates(jour, freq, today, HORIZON_WEEKS):
+                if (
+                    label == "Déchets verts"
+                    and vegetal_period is not None
+                    and not _is_in_vegetal_period(collection_date, vegetal_period)
+                ):
+                    continue
+                if collection_date in cancellations:
+                    continue
+                effective = moves.get(collection_date, collection_date)
+                if effective in cancellations:
+                    continue
+                if (
+                    label == "Déchets verts"
+                    and vegetal_period is not None
+                    and not _is_in_vegetal_period(effective, vegetal_period)
+                ):
+                    continue
+                entries.append(Collection(date=effective, t=label, icon=icon))
+
+        return entries

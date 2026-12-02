@@ -4,716 +4,335 @@ All notable changes to this project will be documented in this file.
 
 Releases are listed in reverse chronological order.
 
-## [3.0.0-beta.12] - 2026-11-15
+## [2.36.0] - 2026-10-25
 
-This is a pre-release (beta) following beta.11. It retires five named ICS presets in favour of dedicated pipeline sources, migrates `lerum_se` to the BaseSource pipeline, adds one new source, per-waste-type `day_offset`, three new display languages (Slovak, Polish, Croatian) and a number of source fixes. If you tried an earlier beta, please update; if you haven't yet, opt in via HACS' "show beta versions" toggle. Report problems as regular GitHub issues. Stable installs are unaffected until 3.0.0 ships. Users skipping earlier betas should also read the migration/breaking-change notes of beta.9.
-
-**Breaking changes: please read before updating.**
-
-- **Five named ICS presets are retired** and replaced by dedicated sources of the same id with labelled dropdowns: `abfallwirtschaft_sonneberg_de`, `openerz_metaodi_ch`, `gigu_de`, `laval_ca` and `abfall_hdh_de`. If you used one of them through the `ics` source, add the new source of the same name; the old preset page is gone.
-- **Waste-type labels change** for these five migrated sources and for `lerum_se` (for example `Matavfall` / `Restavfall` become Food Waste / General Waste). Labels are now the canonical, localised waste-type names. Check any automation, template, customisation or card that compares an exact label string. Further label corrections: `tendring_gov_uk` (red/green recycling boxes) and `olo_sk` (plastic/metal/cartons round is now Recyclables).
-- `waste_types.set_display_language()` (only ever shipped in 3.0.0 pre-releases) is removed; the display language is now passed explicitly. `display_name(waste_type)` keeps working and returns English. This only affects custom code, not configurations.
-
-**Upgrade guidance:** back up Home Assistant before updating a beta. Entries migrated to entry version 4 in beta.9 cannot be loaded by older integration versions, so restore a backup before downgrading. After updating, review sensors, automations and dashboards that use the labels of the sources listed above.
+This release adds Sigtuna, RWM (Sittard-Geleen, Beek, Stein) and Newmarket (ON) to existing sources, and fixes about 45 sources whose providers changed their websites or APIs. No breaking changes and no deprecations; existing configurations keep working.
 
 A warm welcome and huge thank-you to our **first-time contributors** in this release:
-@Zedas030, @hynd, @jlssmt and @orohde. 🎉
-Thanks as well to our returning contributors (@bbr111, @jan-tdy) for the fixes, sources and migrations below.
-
-### Removed
-
-- removed the named ICS presets abfallwirtschaft_sonneberg_de, openerz_metaodi_ch, gigu_de, laval_ca and abfall_hdh_de (their YAML presets and generated pages are deleted); use the dedicated BaseSource sources of the same ids, which offer labelled dropdowns instead of a raw `params` object and canonical waste-type labels (#8197, #8198, #8199, #8200, #8201)
-- removed `waste_types.set_display_language()` (never shipped in a stable release); the display language is passed explicitly via `display_name(waste_type, language)`, `Collection` and `SourceShell` (#8203)
+@16Millbank, @CloCkWeRX, @D-creek, @JakobVinje, @MissStabby, @MyLittleGodziak, @Nordranei, @cbrugman, @developerjillur, @n42net, @oqfktm, @sailedev, @terjefl, @timboothby, @tkgalk and @wit3. 🎉
+Thanks as well to our returning contributors (@bbr111, @CRZTFR, @PMKA, @Zaunei, @costajohnt, @emiltorp, @mbendtsen) for the fixes below.
 
 ### Added Sources
 
-- added Gemeindewerke Pfäffikon ZH (gwpzh_ch), Switzerland (#8208)
-- added Appignano (COSMARI) to junker_app, Italy (#8204)
-- added per-region commune dropdowns (commune, locality, street) to luxembourg_lu, now titled "Luxembourg (all communes)" (#8173)
-- added Slovak (sk) translations (thanks @jan-tdy) (#8168, #8167)
-- added Polish (pl) and Croatian (hr) as display languages: UI templates, canonical waste-type names and common field labels (#8191, #8192)
-- added per-waste-type `day_offset` to `customize` (YAML `customize[].day_offset`, optional field in the UI): it replaces the source-level offset for the matched type; `0` keeps the provider date (#8196)
-- added an opt-in `keep_today` option for AchieveForms sources; eastherts_gov_uk now uses it (#8176)
+- added Sigtuna (Sivab) to avfallsapp_se, Sweden (#7648)
+- added RWM (Sittard-Geleen, Beek, Stein) to hvcgroep_nl, Netherlands (thanks @D-creek) (#7834)
+- added Newmarket (ON) to recyclecoach_com, Canada (thanks @cbrugman) (#7876)
 
 ### Fixed Sources
 
-- fixed stadtreinigung_leipzig_de: use the new odata street lookup (port of #8162) (thanks @Zedas030) (#8163)
-- fixed awb_bad_kreuznach_de: add Schadstoffmobil dates from the Blupassion stations and re-record cassettes (thanks @orohde) (#8165, #8181)
-- fixed tendring_gov_uk: correct red/green recycling box labels (port of #8171) (thanks @hynd) (#8172)
-- fixed stadt_bamberg_de: iterate the offered years (thanks @jlssmt) (#8212)
-- fixed e_lindsey_gov_uk: accept the month suffix on the GOSS form name (#8170)
-- fixed awido_de: skip calendar fraction codes missing from fracts (#8184)
-- fixed wanneroo_wa_gov_au: use the council spatial lookup APIs (#8185)
-- fixed abfall_io: refresh the AVR Adlerstr. street ID and clarify export errors (#8186)
-- fixed mulhouse_alsace_fr: drop green-waste dates outside the collection season (port of #8175) (#8188)
-- fixed olo_sk: map the plastic/metal/cartons round to Recyclables (#8190)
-- fixed montreal_ca: biweekly winter household waste in Mercier-Hochelaga-Maisonneuve (#8195)
-- fixed stockholmvattenochavfall_se: accept unspaced Swedish postcodes (#8206)
-- fixed msva_se: look up the schedule without the city parameter (#8213)
-- fixed pendle_gov_uk: skip the Green Collection during the winter suspension (port of #8211) (#8214)
+- fixed avfallsapp_se: correct API URL for Sigtuna (thanks @MissStabby) (#7694)
+- fixed app_abfallplus_de: decode "+" as a space in house-number labels, and look for the house number in every street entry of that name (thanks @developerjillur) (#7620, #7686)
+- fixed lismore_city_nsw_gov_au: use the council widget API again (#7624)
+- fixed iapp_itouchvision_com: skip rows with unparsable dates, and add a User-Agent to prevent HTTP 403 (thanks @16Millbank) (#7636, #7772)
+- fixed abfall_io_graphql: parse a comma-separated `wasteTypes` string (#7653)
+- fixed rotorua_lakes_council_nz: support FOGO collections (thanks @PMKA) (#7658)
+- fixed ressourceindsamling_dk: fix the timestamp format (thanks @mbendtsen) (#7661)
+- fixed bochnia_gmina_pl: update the PDF URLs to wp-content/uploads (thanks @MyLittleGodziak) (#7680)
+- fixed wirral_gov_uk: read the new bin collection dates page (thanks @developerjillur) (#7690)
+- fixed glasgow_gov_uk: fetch two future months (thanks @tkgalk) (#7701)
+- fixed delight_system_com: resolve areas level by level on multi-level area lists (thanks @developerjillur) (#7692)
+- fixed folkestone_hythe_gov_uk: read collections from the new `api_collections.php` endpoint (#7707)
+- fixed smiecioplan_pl: include green waste and ash types in the ICS export (#7708)
+- fixed rfd_no: fall back to the rfd.no schedule page when the API returns no days (thanks @JakobVinje), accept the postcode/post-place spelling of addresses, and keep residual and food waste as separate types (thanks @terjefl) (#7717, #7727, #7793)
+- fixed adur_worthing_gov_uk: parse the new multi-date layout and add Food waste (#7728)
+- fixed teignbridge_gov_uk: use the new bin collection endpoint (#7726)
+- fixed doncaster_gov_uk: use the council's new bin lookup (thanks @developerjillur) (#7715)
+- fixed rctcbc_gov_uk: use the new collection-day page URL (#7735)
+- fixed recyclecoach_com: reject unsupported placeholder cities on multi-match, and raise a clear error when an address has no service zone (#7740, #7754)
+- fixed abfalltransport_li: follow the move to ezv.li and parse the new calendar markup (#7777)
+- fixed sidec_lu: read the yearly collection JSON of the new SIDEC website (thanks @n42net) (#7864)
+- fixed wyndham_vic_gov_au: use the council's public ArcGIS bin collection layer (thanks @n42net) (#7863)
+- fixed swan_wa_gov_au: read weekly FOGO collections (thanks @n42net) (#7862)
+- fixed api_golemio_cz: don't crash when a container has no `pick_days` (thanks @n42net) (#7860)
+- fixed solihull_gov_uk: send a browser user agent and read the new frequency text (thanks @n42net) (#7858)
+- fixed sector27_de: read the provider's new Livewire calendar (thanks @n42net) (#7857)
+- fixed him_as: follow the exact match when several properties share an address (thanks @sailedev) (#7849)
+- fixed portenf_sa_gov_au: handle calendars without a today marker (thanks @oqfktm) (#7848)
+- fixed irenambiente_it: read fortnightly week parity from the notes, not FlagFreq (thanks @wit3) (#7840)
+- fixed rir_no: fill months the monthly endpoint leaves empty (thanks @Nordranei) (#7836)
+- fixed belmont_wa_gov_au, casey_vic_gov_au, stirling_gov_uk and manningham_vic_gov_au: an exact address match or a picked suggestion no longer comes back ambiguous or unresolved (thanks @CRZTFR) (#7822, #7823, #7824, #7825)
+- fixed swansea_gov_uk: use the council's new GOSS-based recycling search, with a new optional `uprn` argument (thanks @timboothby) (#7830)
+- fixed phila_gov: cancel the secondary pickup in holiday weeks (thanks @costajohnt), and use Chrome impersonation to pass the CloudFront block (#7831, #7988)
+- fixed sandiego_gov: include the first collection block (Trash) (#7877)
+- fixed mags_de: raise instead of silently returning an empty schedule (#7879)
+- fixed sevenoaks_gov_uk: follow the council's new collection day page (#7889)
+- fixed poriruacity_govt_nz: follow the moved calendar script (#7916)
+- fixed rv_de: follow the move of the API to port 8080 (#7922)
+- fixed kolding_dk: parse the new `chainDetails*` API response (#7954)
+- fixed awista_kommunal_de: follow the move of Next.js chunks to `/_next/static/immutable/` (thanks @Zaunei) (#7962)
+- fixed gastrikeatervinnare_se: explain that the public search was removed instead of failing silently (thanks @emiltorp) (#7974)
+- fixed awb_bad_kreuznach_de: use curl_cffi to avoid a 403 (#7991)
+- fixed great_yarmouth_gov_uk: send the address record so the UPRN is applied (#7994)
+- fixed random_fetch_time_offset = 0 raising ValueError (#7796)
 
 ### Other
 
-- migrated lerum_se to the shared EdpFutureWeb pipeline. **Breaking:** waste-type labels change to the canonical names (#8194)
-- added Neunkirchen Siegerland provider bin-lid colours (#8158)
-- kolding_dk, kalundborg_dk: updated the Infovision address-search HOWTO (#8187)
-- added a source owner for kositeast_sk (thanks @jan-tdy) (#8167)
-- the display language is now threaded explicitly instead of held in a process-global, which fixes a thread-safety issue between the event loop and executor threads (#8203)
-- CI: generated files are now marked `linguist-generated` and hand-edits are rejected in PRs; the check compares against the PR head and allows paired ICS yaml+md deletions (#8174, #8189, #8202)
-- issue templates: dropped the outdated "Redownload, select master" hint (#8183)
+- docs(ics): replaced the dead Barrow and South Lakeland ICS docs with Westmorland & Furness (westmorlandandfurness_gov_uk); existing ICS entries are unaffected (#7742)
+- stuttgart_de: added @n42net as source owner (thanks @n42net) (#7856)
+- devcontainer: added the Node.js feature (thanks @CloCkWeRX) (#7838)
+- docs: BaseSource pipeline rule in the PR template, and aligned the agent guidance with the new source requirements (#7645, #7993)
 
-## [3.0.0-beta.11] - 2026-11-09
-
-Small follow-up to beta.10: one new source, one new municipality, a dashboard card fix and a new `show_colors` card option. There are no breaking changes, removals or deprecations compared with beta.10. Users skipping earlier betas should also read the migration/breaking-change notes of beta.9.
+## [2.35.0] - 2026-09-27
 
 A warm welcome and huge thank-you to our **first-time contributors** in this release:
-@otakon87 and @5zym3k. 🎉
+@figpom-solutions, @giertzd, @gvasilakiss, @micvppl, @perlchamp, @ppslim and @stalar. 🎉
+Thanks as well to our returning contributors (@AtomBrake, @crazyboy89, @Darkslayer3324j,
+@klsx0) for the fixes and new sources below.
+
+📢 **Heads up:** a `3.0.0` beta pre-release is available on the `release/3.0.0` branch,
+migrating a large batch of sources to the new BaseSource pipeline with canonical,
+localised waste-type labels. Enable "Show beta versions" in HACS to opt in — **please test
+it thoroughly** against your own setup and report anything you hit on #6561. New source PRs
+should also target `release/3.0.0` rather than `master` (#7399).
 
 ### Added Sources
 
-- added Comune Smart platform (comunesmart_it), Italy, starting with Capri Leone (thanks @otakon87) (#8137)
-- added Gmina Kórnik to kiedyodpady_pl, PL (thanks @5zym3k) (#8154)
-
-### Fixed
-
-- fixed dashboard cards: calendars with no live Home Assistant state (unavailable, unknown or leftover registry entries such as old "Static Source" entities) are no longer auto-selected when a card is created. The calendar entity now publishes the effective waste-type color, which cards use when `types[].color` is not set (a color set on the card still wins). The visual editor entity picker only lists this integration's calendars. (#8153)
-
-### Other
-
-- added `show_colors` option for dashboard cards (default on): set `show_colors: false` to keep tiles neutral and ignore both card `types[].color` and the calendar-published waste-type colors (#8156)
-
-## [3.0.0-beta.10] - 2026-11-09
-
-Packaging-only follow-up to beta.9. Provider logic and integration configuration are unchanged; users skipping beta.9 should also read its migration/breaking-change notes.
-
-### Fixed
-
-- HACS and Home Assistant Marketplace use a dedicated slim `waste_collection_schedule.zip` release asset instead of downloading the entire repository archive (including large test cassettes). The ZIP retains all runtime packages, translations, bundled dashboard assets and license notices. (#8151)
-
-### Other
-
-- Release packaging builds the exact tagged commit, checks archive layout/size and uploads without replacing existing different content.
-- ZIP-mode installer support is release-only; developer branch installs do not have a missing-asset fallback. GitHub's automatic source archives and older release tags are unchanged.
-- This removes the oversized-archive fallback path; it does not establish the cause of the separately reported HTTP 501. Beta.9 remains unchanged.
-
-## [3.0.0-beta.9] - 2026-11-09
-
-This is a pre-release (beta) that migrates 40 more legacy sources to the BaseSource pipeline since beta.8, adds 35 new sources and regions, removes three dead sources, deprecates `hygea_be`, and brings the bundled dashboard cards and a reworked sensor configuration with stable identities. If you tried an earlier beta, please update; if you haven't yet, opt in via HACS' "show beta versions" toggle. Report problems as regular GitHub issues. Stable installs are unaffected until 3.0.0 ships. Fixes marked "port of" shipped earlier in a stable v2.x release.
-
-**Breaking changes: please read before updating.**
-
-- **Removed sources:** `newcastle_gov_uk`, `merton_gov_uk` and `lrasha_de` are gone (see "Removed" below for the replacements).
-- **Waste-type labels have changed for every source migrated in this beta** (see "Other" below), as in the earlier betas: labels are now the canonical, localised waste-type names. Pointe-Claire (`Feuilles` is now Garden Waste) and A-Region, Köniz, ZAB Bazenheid and Winterthur (labelled by tour instead of district title) change as well. Check any automation, template, customisation or card that compares an exact label string.
-- **Existing UI configurations migrate to entry version 4.** Older integration versions cannot load migrated entries; restore a backup before downgrading. Negative legacy lead times and pickup indexes normalize to zero (with a warning); review those sensors after upgrading.
-- `hygea_be` is deprecated in favour of `recycleapp_be` and will be removed in the next major release.
-
-A warm welcome and huge thank-you to our **first-time contributors** in this release:
-@Tom-Neverwinter, @BobrLab, @chaudis, @jonandel, @jorinkl, @n42net, @nevembalint, @ruaan-deysel, @spaklius, @vBrolin, @wagnst, @willtho89 and @wit3. 🎉
-Thanks as well to our returning contributors (@bbr111, @Olen, @PrzemyslawKlys, @yeaaaaaahh) for the fixes, sources and migrations below.
-
-### Removed
-
-- removed newcastle_gov_uk: Newcastle City Council retired the `community.newcastle.gov.uk` bin lookup, which now answers "The details are not currently available" for every address. Deprecated since 2.30.0; use the shared ReCollect ICS source (area `NewcastleUponTyneUK`, see `doc/ics/recollect.md`) (#8102)
-- removed merton_gov_uk ("London Borough of Merton (Old)"): the `myneighbourhood.merton.gov.uk` waste services page answers HTTP 404. Use the ICS source with the "London Borough of Merton (New)" calendar link from fixmystreet.merton.gov.uk. It was not deprecated first because it could no longer return data (#8102)
-- removed lrasha_de: since August 2025 (#4449) the source has only raised an error pointing to app_abfallplus_de (Kreis Schwäbisch-Hall). It was not deprecated first because it could no longer return data (#8102)
-
-### Deprecated
-
-- deprecated hygea_be in favour of recycleapp_be (Recycle!, `postcode`, `street`, `house_number`): Hygea's relaunched site no longer serves the calendar the source reads. Removal is scheduled for the next major release (#8085)
-- `add_days_to` is accepted and ignored in YAML; `daysTo` is always exposed. Removal is scheduled for the next major release.
-
-### Added Sources
-
-- added Dunanett Nonprofit Kft. (dunanett_hu), Hungary (thanks @nevembalint) (#7827)
-- added Ljusdal Energi (ljusdalenergi_se), Sweden (thanks @vBrolin) (#7846)
-- added Nemėžio komunalininkas (nkom_lt), Lithuania (thanks @BobrLab) (#7989)
-- added Stockholm Vatten och Avfall (stockholmvattenochavfall_se), Sweden (thanks @chaudis) (#8061, #8095)
-- added Muellkalender Landkreis Uelzen (muellkalender_uelzen_de), Germany, as an ICS source (thanks @jorinkl) (#8096)
-- added Homewood Disposal Service (NuWay) (mydisposal_com), US (thanks @Tom-Neverwinter) (#8129)
-- added Makarski komunalac (makarski_komunalac_hr), Croatia (thanks @wagnst) (#8141)
-- added Econet (econetsrl_eu), Italy, covering Acqui Terme and Ovada (#7998)
-- added PortAPPorta (portapporta_it), CBBO (cbbo_it), Castelnovetto and neighbouring comuni (castelnovetto_pv_it), Lozzolo and Roasio (lozzolo_roasio_it) and Selargius Sostenibile (selargiusostenibile_it), Italy (#8015, #8016, #8017, #8018, #8073)
-- added SYVALORM (syvalorm_fr) and Grand Lieu (grandlieu_fr), France (#8033)
-- added Town of Huntington, NY (huntington_ny_us), US (#8044)
-- added Kretslopp Sydost (kretsloppsydost_se) and Krokom (krokom_se), Sweden (#8048, #8144)
-- added Landkreis Neuwied (abfall-nr.de) to abfall_io_graphql, Germany (#8055)
-- added Ray Whelan (raywhelan_ie), Ireland (#8072)
-- added Newry, Mourne and Down District Council (newrymournedown_org) and City of Edinburgh Council (edinburgh_gov_uk), UK (#8074, #8077)
-- added Ottawa Valley Waste Recovery Centre (ovwrc_com), Petawawa, Canada, with a new shared `PdfIconCalendar` (#8075)
-- added EKO-REGION (eko_region_pl) for Gmina Szczerców, Poland (#8076)
-- added TAMAX household calendars (tamax_net_pl and related modules), Poland: Gmina Radziemice, Janów, Szczekociny, Imielno, Lelów, Włodowice, Sędziszów, Koniusza, Książ Wielki, Bochnia and Wieliczka (#8071, #8078, #8079, #8080, #8081, #8082, #8093)
-- added Norwegian Bokmål (nb) language support: UI templates, canonical waste-type names and common field labels (thanks @Olen) (#8006)
-- added bundled Next collection, Schedule and Bins dashboard cards with configurable waste-type styles, localized dates and visual editors (thanks @ruaan-deysel). Automatic card registration requires Home Assistant 2025.5 or newer; the visual editor requires 2026.6 or newer. Older supported Home Assistant versions retain their existing schedules and skip card registration; the integration minimum remains 2024.4.0 (#8008)
-- added a persistent schedule cache: the last fetched schedule is kept across restarts and reloads, so sensors and calendars stay available when the provider is down, and a hung provider no longer holds Home Assistant in "Completing startup" (thanks @willtho89) (#8035)
+- added Danderyds kommun to edpevent_se, SE (thanks @stalar) (#7566)
 
 ### Fixed Sources
 
-- fixed pointe_claire_qc_ca: classify the official ICS feed by UID with accent-insensitive title fallback, reject empty feeds, and update sector guidance (port of #8133; official URLs already adopted in #7713). **Breaking label correction:** leaf pickups previously exposed as unresolved `Feuilles` now use canonical Garden Waste; filters/templates comparing the displayed `Feuilles` label may need updating. Existing canonical categories and `sector: A|B` configurations remain unchanged (#8143)
-- fixed a_region_ch, koeniz_ch, zab_ch and winterthur_ch: **Breaking:** collections are labeled by their tour (General Waste, Paper & Cardboard, Organic Waste, Plastic, Garden Waste, Recycling, Hazardous Waste, Textiles, Other) instead of raw district titles such as "Kehrichtsammlung Eschlikon"; titles naming a known tour plus a place ("Schredderdienst Liebefeld", "Metall Wil Nord") map to that tour. Customizations keyed to the old district titles must be updated. `district` also accepts several names separated by `;` or as a YAML list, one per tour, so households spread across several district tours (e.g. Wil) can be configured; a multi-district tour matching none of the requested names is skipped with a warning listing its districts (#8121)
-- fixed eastherts_gov_uk: update the AchieveService lookup package ID, preserve collection-day entries (thanks @jonandel) and support the November 2026 calendar colours (port of #8117) (#8042, #8111, #8120)
-- fixed grafikai_svara_lt: read the Kauno švara open-data CSV instead of the Turnstile-protected site (thanks @spaklius) (#8066)
-- fixed irenambiente_it: map the combined plastic-and-cans round to Recyclables (thanks @wit3) (#8032)
-- fixed cmcitymedia_de: disable the remaining six providers (thanks @n42net) (#8011)
-- fixed yarracity_vic_gov_au: align collection colours with the council bin lids (thanks @yeaaaaaahh) (#8034)
-- fixed tendring_gov_uk: adapt to renamed API response fields (#8056)
-- fixed sims_pl: map the green and bulky waste bin names (#8054)
-- fixed abfall_io_graphql: the KELL config flow no longer fails because the Origin header was derived from build-time-only REGIONS (#8043)
-- fixed app_abfallplus_de: accept house numbers saved as raw IDs before #6662 (port of #8062) (#8065)
-- fixed awg_wuppertal_de: accept `action=list` house-number links (#8025)
-- fixed e_lindsey_gov_uk: read food-waste collections (port of #8024) (#8026)
-- fixed sholland_gov_uk: add the paper/card and food rounds (port of #8115) (#8118)
-- fixed zke_sb_de: fetch every offered year (port of #8098) (#8099)
-- fixed muellmax_de: ignore surrounding spaces and case in the service id (port) (#8149)
-- fixed ccc_tas_gov_au: skip services without a collection (#8142)
-- fixed paczkow_pl: handle wrapped day lists with pypdf older than 6.20; pypdf>=6.20.0 is now required (#8022)
-- fixed tamax sources: look calendars up on the municipality pages instead of the stale overview (#8105)
-- fixed tr_qld_gov_au: label the suburb field "Suburb" (#7999)
-- fixed awg_de, chesterfield_gov_uk, fccenvironment_co_uk and mole_valley_gov_uk: use the new TLS fallback that fetches a missing intermediate certificate instead of `verify=False` or pinned intermediates (#8069)
-- fixed the calendar entity treating the end of a requested time range as inclusive; it is now exclusive (port of #8124) (#8147)
+- fixed publidata_fr: merge schedules per garbage type instead of overwriting them (thanks @klsx0) (#7465)
+- fixed sunderland_gov_uk: rebuild the scraper for the council's new BINCOLLECTIONCHECKERNEWV3 postcode/address lookup flow (thanks @gvasilakiss) (#7466)
+- fixed adur_worthing_gov_uk: stop reusing a loop variable that mixed up collection dates and types (thanks @ppslim) (#7467)
+- fixed sjobo_se: read day from its own div when the cell carries a week label (thanks @Darkslayer3324j) (#7468)
+- fixed lindau_ch: read plain date and name fields now that *-sort fields are obfuscated (thanks @Darkslayer3324j) (#7469)
+- fixed ICS: strip the duplicated time suffix some feeds add to timestamps, affecting reso_gmbh_de (thanks @Darkslayer3324j) (#7470)
+- fixed cidiu_it: read schedules from the Junker app now that cidiu-processer.php is gone (thanks @Darkslayer3324j) (#7471)
+- fixed umweltverbaende_at: support the GVA Mödling calendar at gvamoedling.at (#7478)
+- fixed bir_no: address lookup for addresses with a house letter (thanks @giertzd) (#7523)
+- fixed publidata_fr: restore test coverage for Métropole Européenne de Lille (MEL) (#7529)
+- fixed ecoharmonogram_pl: add optional region parameter to disambiguate streets shared across collection areas (thanks @micvppl) (#7550)
+- fixed innerwest_nsw_gov_au: exact street matching (#7560)
+- fixed hedemora_energi_se: map Papper, Plast and Restavfall icons instead of falling back to the default (thanks @crazyboy89) (#7568)
+- fixed exeter_gov_uk: WAF block and misaligned bin dates (thanks @AtomBrake) (#7574)
+- fixed publidata_fr: exclude every day of bare closure ranges (thanks @figpom-solutions) (#7580)
 
 ### Other
 
-- migrated 40 more legacy sources to the BaseSource pipeline, each with recorded cassettes and canonical waste-type labels (breaking for type-based filters, see above):
-  - Australia and New Zealand: Port Adelaide Enfield, WasteNet, Dardanup, Victoria Park, Sunshine Coast, CBCity, Strathfield, Fairfield City, Glen Eira, Auckland Council, Casey, Christchurch, Warrnambool (#8000, #8014, #8021, #8029, #8067, #8086)
-  - United States and Canada: Los Angeles, Stamford, Vogel Disposal, RITL, Airdrie (#8014, #8021, #8067, #8013, #8101)
-  - UK: Antrim and Newtownabbey, Wolverhampton, New Forest, Hastings, plus nine more (Dover on the new Veolia portal API, East Renfrewshire, Gateshead, Great Yarmouth, Ipswich, Mid Sussex, Powys, Preston, Swansea) (#8012, #8029, #8067, #8068, #8083)
-  - Europe and Latin America: Ciudad de la Costa, Grosswangen, GPSEA (Sud Est Avenir), Mainz-Bingen, Wieliczka, Würzburg, Komunala Kranj, Ecoservice (Lithuania), Tkeliai (#8013, #8021, #8029, #8086, #8103)
-- rebuilt scheibbs_umweltverbaende_at on its yearly PDFs (#8085)
-- new shared building blocks: a TLS AIA fallback for hosts that omit their intermediate certificate (#8068), and `KmlZones`, `MarkedPdfCalendar`, `PdfIconCalendar`, `ColourWeekCalendar` and other calendar components used by the migrations above
-- the v3 core can be packaged for standalone use, with documented ICS export (#8030)
-- the integration ships its existing icon as a local brand asset (#8028)
-- internal: faster PR validation, review tooling bound to the reviewed SHA, inline codespell ignores, fixture tools no longer shadow the standard library, refreshed legacy classification notes (#8087, #8088, #8092, #8094, #8100, #8104, #8145)
-- Dedicated calendars retain their category or provider-bin membership when types share a display alias, including description keys and trimmed legacy labels. The general calendar keeps non-dedicated collections and remains available when only part of the dedicated schedule is present; saved keys and calendar identities remain unchanged (thanks @PrzemyslawKlys) (#8089).
-- UI sensors use stable internal IDs, retain entity IDs and history through edits, and can be disabled without deleting their configuration. Configure separates source settings, sensors, and waste-type customization (thanks @PrzemyslawKlys) (#8084).
-- Built-in state/date formats support English, German, French, Italian, Dutch, Slovenian, Danish, Finnish, Swedish, and Norwegian Bokmål without writing templates. YAML supports the same formatting and filtering options, optional `unique_id`, and `kind: days_to` / `last_update`.
-- Optional native device pages edit the same sensor records. Sensor-only changes do not fetch the provider again. **Next collection** remains the combined overview sensor.
-- Type filters accept canonical IDs and retained provider labels before duplicate merging. `unique_types` keeps the next collection of each retained provider bin, or each category when labels are not retained. `exclude_types` is available in UI and YAML.
-- Structured collection records retain provider labels and resolved colors even when labels are hidden. Waste-type colors can be edited in the UI. Generic detail lists honor the pickup index.
-- Existing UI configurations migrate to entry version 4, preserving identities and custom templates. Older integration versions cannot load migrated entries; restore a backup before downgrading. Repairs lists legacy sensors left behind by earlier renames for explicit cleanup.
-- Migration retains dedicated calendar identities and preserves conflicting customization keys instead of discarding their settings. Negative legacy lead time and pickup indexes normalize to zero with a per-sensor warning; negative indexes previously selected from the end, so review those sensors after upgrading.
-- Invalid stored templates make only the affected sensor unavailable. Generic `upcoming` retains its date-object and `daysTo` interface for local templates. Rich `upcoming` and `collections` lists stay available live but are excluded from new recorder history rows, including generic details; date and day attributes remain recorded.
-- Raw provider labels participate in customization matching even on sources without `carry_raw_label`; existing glob customizations can therefore match more events. Combined rounds retain all categories of the selected bin's earliest pickup.
-- Options saves preserve concurrent native-control edits and discovered sensors. Reloads of an unchanged source keep its cached schedule available and retry a due fetch in the background; failure leaves the cache in place. Manual Reload and `fetch_data` skip fetching inside `fetch_interval_days`. Native text controls follow HA's 255-character limit; longer saved values remain intact and can be edited in integration options.
-- Generic `upcoming` retains `Collection` objects for local Jinja access. As before, Jinja's `to_json` filter cannot serialize these objects directly; the REST API serializes their rich records.
-- The `fetch_data` action skips disabled integration entries. Provider fetches taking longer than two minutes log a warning; later requests for that source continue waiting for the running fetch to finish.
+- ci: run update-docs on release/** branches and add workflow_dispatch (#7446)
+- docs: add German getting-started documentation with images (thanks @perlchamp) (#7461)
+- docs: require a title in the source-request template and warn about PDF-only requests (#7541)
+- docs: add Integration and Home Assistant version fields to the issue templates (#7571)
 
-## [3.0.0-beta.8] - 2026-10-26
-
-This is a pre-release (beta) that migrates 202 more legacy sources to the BaseSource pipeline since beta.7, so that 1005 of 1087 source modules now run on it, and adds 62 new sources and a number of new regions, many of them PDF-based and built on new shared PDF building blocks. If you tried an earlier beta, please update; if you haven't yet, opt in via HACS' "show beta versions" toggle. Report problems as regular GitHub issues. Stable installs are unaffected until 3.0.0 ships. Fixes marked "port of" shipped earlier in the stable v2.36.0.
-
-**Breaking changes: please read before updating.**
-
-- **Waste-type labels have changed for every migrated source** (all sources listed under "Other" below, plus those migrated in the earlier betas). Labels are now the canonical, localised waste-type names instead of the provider's own strings. Several sources now also report combined rounds as one collection per waste type, so entry counts per day can grow. Check any automation, template, customisation or card that compares an exact label string.
-- `subiaco_wa_gov_au` now needs an `address` (IntraMaps address lookup); old `area` / `day_of_week` configs must be reconfigured (#7797).
-- `gastrikeatervinnare_se` now logs in to the provider's Mina sidor portal with customer number and password (`address` is only needed if the account has several addresses), because the public search was removed. Existing entries must be reconfigured (#7972).
-- `doncaster_gov_uk` no longer accepts the old `uprn` argument, which had already been ignored (#7787). `awsh_de` and `awr_de` gained an optional `waste_types` selection and now report resolved container-size labels (#7878).
-- Parameter changes from earlier betas still apply (`gotland_se`, `mamirolle_info`, `cheshire_east_gov_uk`, `affaldonline_dk`, see beta.6).
+## [2.34.2] - 2026-09-16
 
 A warm welcome and huge thank-you to our **first-time contributors** in this release:
-@andevste and @maureis. 🎉
-Thanks as well to our returning contributors (@bbr111, @capreolusaux, @emiltorp, @matteolel, @stickx) for the fixes, sources and migrations below.
+@CozyRocket, @kjanas and @thebino. 🎉
+Thanks as well to our returning contributor @CRZTFR for the fix below.
 
-### Removed
-
-- removed allerdale_gov_uk: the source was dead and the area is covered by cumberland_gov_uk. It was not deprecated first because it could no longer return data (#7783)
-- removed Giussano from siunet_it; it moved to the new gelsiambiente_it source (#7984)
-
-### Added Sources
-
-- added Mantova Ambiente (mantovaambiente_it), Italy (thanks @matteolel) (#7845)
-- added Komunala Slovenska Bistrica (komunala_slb_si), Slovenia (thanks @capreolusaux) (#7841)
-- added Vakin (vakin_se), Sweden (thanks @andevste) (#7821)
-- added Gliwice (segreguj_gliwice_eu), Poland (thanks @maureis) (#7925)
-- added Pays de Craon (paysdecraon_fr), France (#7795)
-- added REMONDIS harmonogram (res_remondis_pl), Poland, starting with Sosnowiec (#7802)
-- added Bassano del Grappa and Vigonza to etraspa_it, Italy, with a fallback to last year's PDF (#7883, #7919, #7978)
-- added Gemeinde Arlesheim (arlesheim_ch), Switzerland (#7884)
-- added Stadt Ansbach (stadt_ansbach_de), Germany (#7885)
-- added Ekoland Polska, Kraśnik area (ekolandpolska_com_pl), Poland, later extended to read every yearly PDF and to cover Strzyżewice and Urzędów (#7886, #7920, #7921)
-- added Gmina Paczków (paczkow_pl), Gmina Nawojowa (nawojowa_pl), Gmina Radłów (gmina_radlow_pl), Gmina Osielsko (osielsko_pl), Gmina Jaktorów (jaktorow_pl) and Miasto Żywiec (zywiec_pl), Poland (#7887, #7890, #7891, #7893, #7895, #7898)
-- added Nemenčinės komunalininkas (nemenkom_lt) and ŠRATC Šiauliai city (sratc_lt), Lithuania (#7888, #7896)
-- added MPO Toruń (mpo_torun_pl), Poland (#7894)
-- added DTKH Kiskunfélegyháza (dtkh_hu), Hungary, later extended to all DTKH settlements (#7897, #7977)
-- added Trollhättan Energi (trollhattanenergi_se), Sweden (#7900)
-- added Perfect Waste (perfectwaste_dk) and Frederikshavn Forsyning (forsyningen_dk), Denmark (#7902, #7908)
-- added Nestelbach bei Graz (nestelbach_graz_gv_at) and GVA Tulln (gvatulln_at), Austria, with a new shared `parsers.XlsxParser` (#7904, #7905)
-- added Staffelbach (staffelbach_ch), Switzerland; `PdfMonthColumns` now reads two header bands per page (#7906)
-- added Circular City (circularcity_world), France (#7907)
-- added Rossendale Borough Council (rossendale_gov_uk) and Brighton & Hove City Council (brighton_hove_gov_uk), UK (#7909, #7928)
-- added Latrobe City Council (latrobe_vic_gov_au), Australia (#7910)
-- added Rupperswil, Seegräben and Solothurn to localcities_ch, Switzerland (#7911)
-- added 17 PDF-based sources, with new shared `PdfMarkerCalendar`, `TextMonthColumns` and `TextNamedBlocks` preprocessors:
-  - France: Pays de Mormal (cc_paysdemormal_fr), Val ès Dunes (valesdunes_fr), SIRTOM de Courville-sur-Eure (sirtom_courville_fr), Grand Bourg Agglomération (grandbourg_fr), SIVOM du Louhannais (sivom_louhannais_fr), Douaisis Agglo (douaisis_agglo_com), Grand Belfort (grandbelfort_fr), Golfe du Morbihan - Vannes agglomération (gmvagglo_bzh), Pays des Sources (cc_pays_sources_fr), Select'om (select_om_com) (#7929-#7935, #7939-#7941)
-  - Canada: Ville de Blainville (blainville_ca), Ville de Chambly (chambly_ca), MRC de La Vallée-du-Richelieu (mrcvr_ca) (#7936-#7938)
-  - UK: Causeway Coast and Glens (causewaycoastandglens_gov_uk) (#7942)
-  - Australia and New Zealand: Bass Coast (basscoast_vic_gov_au), City of Marion (marion_sa_gov_au), Carterton District Council (cdc_govt_nz) (#7943, #7944, #7947)
-  - US: McNamara Waste Services (mcwaste_com), Lakeshore Recycling Systems (lrsrecycles_com) (#7945, #7946)
-  - Poland and Italy: PROWOD (prowod_pl), CoABSeR (coabser_it), Savno Servizi (savnoservizi_it), Gmina Pisz (pisz_pl) (#7948-#7951)
-- added Stadt Bad Wildungen (bad_wildungen_de), Germany (#7966)
-- added Toowoomba Regional Council (tr_qld_gov_au) and Waverley Council (waverley_nsw_gov_au), Australia (#7967, #7981)
-- added City of Saint Paul, MN (stpaul_gov), US (#7979)
-- added Legionowo (legionowo_pl), Gmina Żukowo (elwozeco_pl), Gmina Oświęcim (gmina_oswiecim_pl) and Gmina Kołbaskowo (kolbaskowo_pl), Poland (#7969, #7970, #7971, #7973)
-- added Saubermacher - Komunala (saubermacher_komunala_si), Slovenia (#7980)
-- added Gelsia Ambiente Giussano (gelsiambiente_it), Italy (#7983)
-- added Newmarket (ON) to recyclecoach_com, Canada (port of #7876) (#7882)
-- added Finnish (fi) and Swedish (sv) language support: UI templates, canonical waste-type names and common field labels (thanks @emiltorp for Swedish) (#7804, #7987)
+📢 **Heads up:** a `3.0.0` beta pre-release is available on the `release/3.0.0` branch,
+migrating a large batch of sources to the new BaseSource pipeline with canonical,
+localised waste-type labels. Enable "Show beta versions" in HACS to opt in — **please test
+it thoroughly** against your own setup and report anything you hit on #6561. New source PRs
+should also target `release/3.0.0` rather than `master` (#7399).
 
 ### Fixed Sources
 
-- fixed belmont_wa_gov_au, manningham_vic_gov_au, stirling_gov_uk and him_as: an exact address match or a picked suggestion no longer comes back ambiguous or unresolved (port of #7823, #7824, #7825, #7849) (#7867)
-- fixed api_golemio_cz, portenf_sa_gov_au, swansea_gov_uk (new GOSS-based search, optional `uprn`) and casey_vic_gov_au (port of #7860, #7848, #7830, #7822) (#7866)
-- fixed stuttgart_de: added a source owner (port of #7856) (#7868)
-- fixed swan_wa_gov_au: read weekly FOGO collections (port of #7862) (#7869)
-- fixed sidec_lu: read the yearly collection JSON of the new SIDEC website (port of #7864) (#7870)
-- fixed irenambiente_it: read fortnightly week parity from the notes (port of #7840) (#7871)
-- fixed rir_no: fill months the monthly endpoint leaves empty from the calendar page (port of #7836) (#7872)
-- fixed phila_gov: cancel secondary pickup in holiday weeks (port of #7831), and use Chrome impersonation to pass the CloudFront block (port of #7988) (#7873, #7990)
-- fixed wyndham_vic_gov_au: use the council's public ArcGIS bin collection layer (port of #7863) (#7874)
-- fixed sector27_de: read the provider's new Livewire calendar (port of #7857) (#7875)
-- fixed mags_de: set RAISE_ON_EMPTY (port of #7879) (#7880)
-- fixed awsh_de and awr_de: optional waste_types selection and resolved container-size labels (#7878)
-- fixed sevenoaks_gov_uk: follow the council's new collection day page (port of #7889) (#7892)
-- fixed poriruacity_govt_nz: follow the moved calendar script (port of #7916) (#7917)
-- fixed rv_de: follow the move of the API to port 8080 (port of #7922) (#7923)
-- fixed kolding_dk and kalundborg_dk: parse the new Infovision `chainDetails*` response (port of #7954) (#7955)
-- fixed awista_kommunal_de: the shared retriever accepts Next.js chunks under `/_next/static/` (thanks @Zaunei for the original fix, port of #7962) (#7963)
-- fixed great_yarmouth_gov_uk: send the address record so the UPRN is applied (port of #7994) (#7995)
-- fixed rfd_no: keep residual and food waste as separate types (port of #7793) (#7794)
-- fixed random_fetch_time_offset = 0 raising ValueError (port of #7796) (#7798)
-- fixed wastetrack_net: accept abbreviated street types and state/postcode in the address (thanks @stickx) (#7789)
-- fixed sepan_remondis_pl: follow the new report flow (#7785)
-- fixed e_lindsey_gov_uk: read garden collection dates from the published calendar (#7808)
-- fixed ecoharmonogram_pl: offer the Legnica app and provider in the GUI (#7805)
-- fixed gastrikeatervinnare_se: switch to the Mina sidor login after the public search was removed, with a new shared CgiMinaSidor component; no cassette is recorded because it would contain the account holder's data (thanks @emiltorp) (#7972)
-- fixed the unresolved waste-type labels left on release/3.0.0 (affaldonline_dk, kiedysmieci_info and others) (#7810)
+- fixed kiedysmieci_info: move to the kiedysmieci.info proxy API (thanks @kjanas) (#7419)
+- fixed ipswich_qld_gov_au: stop reporting an exhausted Google geocoding quota as an unknown street (thanks @CRZTFR) (#7420)
+- fixed abfall_io: accept f_abfallarten as a comma-separated string from the UI config flow (thanks @thebino) (#7425)
+- fixed eastleigh_gov_uk: refresh stale Cloudflare impersonation fingerprint (thanks @CozyRocket) (#7433)
+- fixed umweltverbaende_at: scope Korneuburg's flat ICS list to the requested municipality (#7436)
 
-### Other
-
-- migrated 202 more legacy sources to the BaseSource pipeline, each with recorded cassettes and canonical waste-type labels (breaking for type-based filters, see above):
-  - 49 sources on shared platforms (Jadu, GOSS, Verint, Aura, ISL Fusion, Infovision, OctoberCMS, Jolioo, Sammelkalender, Publidata, Recycle Coach, Umweltverbände and more), and the rest of the legacy sources classified (#7787)
-  - 13 PDF-based sources: Brimbank, East Hants, Feuerthalen, Hornsby, KVA Thurgau, Rennes, SICTOM VDS, Depónia, Siókom, Smolo, Rybnik, Montesquieu, Sutherland Shire (#7788)
-  - 7 small sources (#7800), 10 small sources (#7806), 20 NL, IT, PL, CZ, SE, LU and DE sources (#7814)
-  - 20 UK council sources (#7809, #7812), 10 French and German sources (#7813), 19 UK and European sources (#7815)
-  - 33 global calendar sources (#7816, #7818)
-  - subiaco_wa_gov_au (#7797)
-  - awido_de, awb_bad_kreuznach_de, montreal_ca, delight_system_com, teignbridge_gov_uk, chichester_gov_uk, geovest_it, iapp_itouchvision_com (#7918, #7924, #7927, #7953, #7956-#7959)
-  - Blackpool, Geelong, Croydon, Porirua, Gosport, Stockton and five more (#7965, #7982, #7975, #7992)
-- new shared building blocks: `parsers.XlsxParser`, `preprocessors.PdfRoundMonthGrid`, `PdfMarkerCalendar`, `TextMonthColumns`, `TextNamedBlocks`, Roman numerals and locale-scoped abbreviations in `recurrence`, and reuse of shared month names, accent folding and `PdfLinkRetriever` in recent sources (#7903, #7913, #7914, #7921, #7929, #7949, #7951)
-- recorded offline cassettes for shawinigan_ca and the US pipeline sources (#7784, #7786)
-- sped up the offline PDF tests and cancel superseded CI runs (#7819)
-- docs: how municipalities can publish collection schedules (#7803); login-required sources are allowed with a code owner or test account (#7899); codespell ignores for the Intradel docs (#7799)
-
-## [3.0.0-beta.7] - 2026-10-11
-
-This is a pre-release (beta) that migrates 12 more legacy sources to the BaseSource pipeline since beta.6, and adds about 20 new sources and regions, including a generic Swiss i-web source and several PDF-based sources built on new shared building blocks. If you tried an earlier beta, please update and let us know what breaks; if you haven't yet, opt in via HACS' "show beta versions" toggle and report anything you hit on #6561. Stable installs are unaffected until 3.0.0 ships.
-
-**Breaking changes: please read before updating.**
-
-- **Waste-type labels have changed for every migrated source** (all sources listed under "Other" below, plus those migrated in the earlier betas). Labels are now the canonical, localised waste-type names instead of the provider's own strings. Check any automation, template, customisation or card that compares an exact label string.
-- Parameter changes from earlier betas still apply: `gotland_se` uses `building_id` instead of `uprn`; `mamirolle_info` no longer takes the dummy `_` parameter; `cheshire_east_gov_uk` no longer takes `verify`; `affaldonline_dk` uses a city, street and house-number cascade (see the beta.6 entry below).
+## [2.34.1] - 2026-09-14
 
 A warm welcome and huge thank-you to our **first-time contributors** in this release:
-@BjornWill, @halfbuilthq, @JakobVinje, @Krohler06, @skruje and @stickx. 🎉
-Thanks as well to our returning contributors (@bbr111, @developerjillur, @jan-tdy) for the fixes, sources and migrations below.
+@bglowacki, @EthemKD and @rahulp7801. 🎉
+Thanks as well to our returning contributor @bbr111 for the docs update below.
 
-### Deprecated
-
-- deprecated east_ayrshire_gov_uk in favour of the shared recollect_net source (`place_id`, `service_id: waste`, `locale: en-GB`); the council retired the page the old source scraped. The old source keeps working, logs a one-time warning, and is tracked in `DEPRECATIONS.md` (#7738)
-
-### Added Sources
-
-- added Métropole Nice Côte d'Azur (nice_cotedazur_fr), France (thanks @Krohler06) (#7697)
-- added CleanProfs (cleanprofs_nl), Netherlands (thanks @BjornWill) (#7681)
-- added WasteTrack (3Logix) (wastetrack_net), Australia, starting with Georges River Council NSW (thanks @stickx) (#7714)
-- added Upper Lachlan Shire Council (upperlachlan_nsw_gov_au), Australia, with selectable Crookwell recycling routes (thanks @halfbuilthq) (#7770)
-- added City of Wodonga (wodonga_vic_gov_au), Australia (#7756)
-- added ETRA S.p.A. (etraspa_it), Italy, for San Martino di Lupari (thanks @jan-tdy) (#7721)
-- added North East Derbyshire District Council (ne_derbyshire_gov_uk), UK (#7761)
-- added Nuneaton and Bedworth Borough Council (nuneatonandbedworth_gov_uk), UK (#7776)
-- added Noble Environmental (nobleenviro_com), US (#7775)
-- added Cyclad (cyclad_org), Charente-Maritime, France (#7762)
-- added i-web (iweb_ch), one generic source for Swiss municipalities running the i-web CMS; municipalities are listed in `doc/regions/iweb_ch.yaml` (#7766)
-- added 5 PDF-based sources: Kainbach bei Graz (kainbach_gv_at), Austria; Communauté de Communes de la Plaine de l'Ain (cc_plainedelain_fr), France; Gmina Masłów (maslow_pl) and PGK Koszalin (pgkkoszalin_pl), Poland; KSP Ljutomer (ksp_ljutomer_si), Slovenia; with new shared PDF building blocks such as `PdfMonthRows` (#7769)
-- added Consorzio Area Vasta Medio Novarese (consorziomedionovarese_it), Italy, covering 55 municipality and zone calendars, with a new shared `PdfMonthBlocks` preprocessor (#7771)
-- added Westmorland and Furness Council ICS configuration (westmorlandandfurness_gov_uk), UK, replacing the dead Barrow and South Lakeland ICS docs; existing ICS entries are unaffected (#7743)
-- added Odense Renovation iCal configuration (odense_renovation_dk), Denmark, since the JSON API behind odenserenovation_dk now requires a reCAPTCHA token (#7730)
-- added Intradel (province of Liège) community ICS calendars (intradel_be), Belgium (#7759)
-- added RWM (Sittard-Geleen, Beek, Stein) to hvcgroep_nl, Netherlands (#7768)
-- added Capannori (Ascit) to junker_app, Italy (#7751)
-- added Matzendorf-Hölles to citiesapps_com, Austria (#7720)
-- added East Ayrshire Council to recollect_net, UK (#7738)
-- added Nidau to localcities_ch, and Frederick County and Palm Beach County to recyclecoach_com, as listed supported regions (#7753)
-- added Pointe-Claire's official ICS calendar URLs, Canada (thanks @skruje) (#7713)
-- added the `multifamily` property type (blocks of flats) to rybnik_pl, with a new `street` argument (#7765)
-- listed Nagykovácsi for deponia_hu and Boulder for Western Disposal so they can be found (#7767)
+📢 **Heads up for contributors:** new source PRs should now target the `release/3.0.0`
+branch, not `master` (see #7399). We're preparing to cut a new 3.0.0 release soon and
+would love your help testing it — once it's out, we plan to concentrate future
+development there. Please try it out and report any issues you hit!
 
 ### Fixed Sources
 
-- fixed doncaster_gov_uk: use the council's new bin lookup (thanks @developerjillur) (port of #7715) (#7734)
-- fixed rfd_no: fall back to the rfd.no schedule page when the API returns no days (thanks @JakobVinje) (port of #7717) (#7729)
-- fixed rfd_no: accept the postcode/post-place spelling of addresses (port of #7727) (#7733)
-- fixed folkestone_hythe_gov_uk: read collections from the new `api_collections.php` endpoint (port of #7707) (#7710)
-- fixed teignbridge_gov_uk: use the new bin collection endpoint (port of #7726) (#7732)
-- fixed rctcbc_gov_uk: use the new collection-day page URL (port of #7735) (#7737)
-- fixed adur_worthing_gov_uk: parse the new multi-date "Next collection dates" layout and add Food waste (port of #7728) (#7731)
-- fixed smiecioplan_pl: include green waste and ash types in the ICS export (port of #7708) (#7709)
-- fixed renoweb_dk: include shared containers so apartment and estate addresses get dates (#7746)
-- fixed recyclecoach_com: reject unsupported placeholder cities on multi-match (port of #7740) (#7744)
-- fixed recyclecoach_com: raise a clear error when an address has no service zone (port of #7754) (#7755)
-- fixed eaw_wastebox_gemos_de: refresh the test links for the 2026 tour plan, add the Landkreis Mansfeld-Südharz region and rewrite the howto (#7749)
-- fixed eastdunbarton_gov_uk, rbwm_gov_uk and runnymede_gov_uk: avoid complex selectors inside `:has()`, which soupsieve 3.0 rejects (#7741)
-- fixed the shared PDF sources: `yearly_links` patterns without a year group and an unknown `ksp_ljutomer_si` calendar now raise clear errors, and cc_plainedelain_fr accepts file names with no year suffix (#7779)
-- fixed the config flow: added common German and Italian field labels to the default translations (#7778)
+- fixed landkreis_helmstedt_de: skip council splash page (thanks @rahulp7801) (#7403)
+- fixed gmina_sroda_slaska_pl: separate COM-D dwelling-type schedules (thanks @bglowacki) (#7407)
 
 ### Other
 
-- migrated 12 more legacy sources to the BaseSource pipeline, each with recorded cassettes and canonical waste-type labels (breaking for type-based filters, see above):
-  - Block 8, 5 sources: east_northamptonshire_gov_uk, binzone_uk, richmond_gov_uk, telge_se, muswellbrook_nsw_gov_au (#7745)
-  - Block 9, 4 sources: villesblg_ca, armaghbanbridgecraigavon_gov_uk, muenchenstein_ch, bad_eisenkappel_info (#7747)
-  - derby_gov_uk (#7739)
-  - awb_bir_de, with a new shared `JsVarParser` (#7748)
-  - sica_lu, with record-time cassette trimming for large responses (#7760)
-- recorded cassettes for stadt_kerpen_de (#7752)
-- fixed the README listing rh_entsorgung_de, stadt_kerpen_de, nsr_se and magdeburg_de twice (#7763, #7764)
+- refactored woollahra_nsw_gov_au onto the shared OpenCities.py service client, no behaviour change intended (thanks @EthemKD) (#7404)
+- docs: point new-source PRs at release/3.0.0 branch (#7399)
 
-## [3.0.0-beta.6] - 2026-10-06
-
-This is a pre-release (beta) that adds about 190 more legacy sources migrated to the BaseSource pipeline since beta.5, bringing roughly 70% of all sources (about 713 of 1009) onto it. If you tried an earlier beta, please update and let us know what breaks; if you haven't yet, opt in via HACS' "show beta versions" toggle and report anything you hit on #6561. Stable installs are unaffected until 3.0.0 ships.
-
-**Breaking changes: please read before updating.**
-
-- **Waste-type labels have changed for every migrated source** (all sources listed under "Other" below, plus those migrated in the betas). Labels are now the canonical, localised waste-type names instead of the provider's own strings. Check any automation, template, customisation or card that compares an exact label string.
-- `gotland_se`: the `uprn` parameter is now `building_id`. YAML configs must switch the key; existing UI entries need to be reconfigured (#7619).
-- `mamirolle_info`: the dummy `_` parameter is gone, and `cheshire_east_gov_uk`: the `verify` parameter is gone; configs that still pass them may fail (#7650, #7670).
-- `affaldonline_dk` now uses a city, street and house-number cascade in the config flow (the house-number parameter is still called `values`); see the entry below (#7519).
+## [2.34.0] - 2026-09-14
 
 A warm welcome and huge thank-you to our **first-time contributors** in this release:
-@alaneurich, @barrelcollector, @chmsant, @developerjillur, @fanfounet, @kamaradclimber, @MissStabby, @oneandonlydean, @rbiddulph and @tkgalk. 🎉
-Thanks as well to our returning contributors (@AtomBrake, @bbr111, @dmkjr, @shaguarger, @superrob) for the fixes, sources and migrations below.
+@dstamen, @oh-supra, @segersvard, @SgtSeppel, @tdenolle and @zivagolee. 🎉
+Thanks as well to our returning contributors (@chrisns, @sh00t2kill) for the fixes
+and new sources below.
 
-### Deprecated
-
-- deprecated byron_nsw_gov_au in favour of the shared recyclecoach_com source (`project_id: 592`, `district_id: BYSC`); the old source keeps working, logs a one-time warning, and is tracked in `DEPRECATIONS.md` (#7669)
+Note: We are now focusing development on the upcoming v3.0.0 release. New source
+contributions should generally target the `release/3.0.0` branch rather than
+`master`.
 
 ### Added Sources
 
-- added Three Rivers District Council (threerivers_gov_uk), UK (#7644)
-- added Miami-Dade County (miamidade_gov), US, ported to the pipeline from the original contribution (thanks @barrelcollector) (#7646)
-- added Hanahan, SC (cityofhanahan_com), US (thanks @dmkjr) (#7638)
-- added Kostak (kostak_si), Krško, Slovenia (#7666)
-- added Trafford Council (trafford_gov_uk), UK, with a new reusable PDF layout parser (thanks @rbiddulph) (#7676)
-- added Chartres Métropole (chartres_metropole_fr), France (thanks @kamaradclimber) (#7684)
-- added La Rochelle agglomeration (larochelle_fr), France (thanks @fanfounet) (#7677)
-- added Kurstadt Bad Orb (stadt_bad_orb_de), Germany (thanks @alaneurich) (#7700)
-- added Lincoln, CA (lincoln_ca_us), US (thanks @chmsant) (#7691)
-- added CA Sophia Antipolis (CASA) to publidata_fr, France (#7622)
-- added Sigtuna (Sivab) to avfallsapp_se, Sweden (#7649)
-- added 11 more providers to avfallsapp_se: Åtvidaberg, Borås, Finspång, Håbo, Kil, Kinda, Knivsta, Kungsbacka, Vallentuna, Dala Vatten och Avfall and Vafab Miljö (#7655)
-- added Byron Shire Council to recyclecoach_com, Australia (#7669)
-- added the waste types Metal, Plastic and Food and drink cartons, with translations (thanks @superrob) (#7604)
-- finalized the Dutch (`nl`) translations (thanks @shaguarger) (#7633)
+- added Gemeinde Feuerthalen (feuerthalen_ch), CH (thanks @oh-supra) (#7391)
+- added Erlensee (sperrmuell_erlensee_de), DE (thanks @SgtSeppel) (#7388)
+- added City of Orlando, FL to ReCollect ICS provider, US (thanks @dstamen) (#7393)
+- added Nodra (Norrköping) to avfallsapp_se, SE (thanks @segersvard) (#7384)
 
 ### Fixed Sources
 
-- fixed gotland_se: renamed the `uprn` parameter to `building_id` so the config flow no longer shows the UK UPRN help text (breaking: see above) (#7619)
-- fixed app_abfallplus_de: look for the house number in every street entry of that name (thanks @developerjillur) (port of #7686) (#7688)
-- fixed delight_system_com: resolve areas level by level on multi-level area lists (thanks @developerjillur) (port of #7692) (#7704)
-- fixed glasgow_gov_uk: fetch two future months of collections (thanks @tkgalk) (port of #7701) (#7703)
-- fixed avfallsapp_se: correct the API host for Sigtuna (thanks @MissStabby) (port of #7694) (#7699)
-- fixed rotorua_lakes_council_nz: read the new FOGO schedule from layer 160 (thanks @oneandonlydean) (#7639)
-- fixed lismore_city_nsw_gov_au: use the council's WhatBinDay website widget instead of the app API, which returned the wrong days for every address (#7625)
-- fixed abfall_io_graphql: parse the comma-separated `wasteTypes` string sent by the UI (port of #7653) (#7654)
-- fixed ab_peine_de: make `strasse` optional again so `ort` alone works (#7665)
-- fixed iapp_itouchvision_com: skip rows with an unparsable date instead of failing the whole fetch (port of #7636) (#7637)
-- fixed waste-type labels left unresolved for 9 pipeline sources (awn_de, regioentsorgung_de, frankenberg_de, rh_entsorgung_de, data_bs_ch, muellmax_de, ecoharmonogram_pl, awg_wuppertal_de, app_abfallplus_de), added German label aliases, and fixed nuernberger_land_de to emit one hazardous-waste event per Giftmobil stop (#7668)
-- fixed the config flow: supply the `{url_*}` placeholders for pipeline sources, so help texts (for example the UPRN hint on 134 UK sources) render in the Home Assistant frontend (thanks @AtomBrake) (#7614)
+- fixed muellmax_de: detect and clearly report site's 24h rate limit (#7392)
+- fixed wm_com: handle explicit null values in WM API responses (thanks @zivagolee) (#7385)
+- fixed woollahra_nsw_gov_au: stop fuzzy date parsing inventing a weekly "Recycle problem waste" event (thanks @sh00t2kill) (#7387)
+- fixed montri_fr: skip address ids that expose no calendar (thanks @tdenolle) (#7396)
+- fixed plymouth_gov_uk: rebuild against new AchieveForms lookup chain (#7375)
+- fixed rir_no: retry on transient empty responses from RIR's endpoint (#7374)
 
 ### Other
 
-- migrated 193 more legacy sources to the BaseSource pipeline, each with recorded cassettes and canonical waste-type labels (breaking for type-based filters, see above):
-  - 16 simple sources: ambervalley_gov_uk, wsz_moosburg_at, glor_no, sysav_se, minrenovasjon_no, myutility_winnipeg_ca, repentigny_ca, vasyd_se, bury_gov_uk, thanet_gov_uk, greater_cambridge_waste_org, basildon_gov_uk, dundeecity_gov_uk, recycleapp_be, siunet_it, prezero_bielsko_pl (#7632)
-  - 2 SOAP round-calendar sources on a new shared WebAspxCollections platform: midulstercouncil_org, midandeastantrim_gov_uk; their dates were one day early and are now correct (#7647)
-  - 14 sources, including a new shared Environz platform for dunedin_govt_nz and codc_govt_nz (#7650)
-  - 10 sources: carmarthenshire_gov_wales, murray_wa_gov_au, moray_gov_uk, westsuffolk_gov_uk, west_lindsey_gov_uk, horsham_gov_uk, circulus_nl, renfrewshire_gov_uk, haringey_gov_uk, basingstoke_gov_uk (#7656)
-  - 20 sources (#7663), 18 sources including the new shared TribeEvents, IWebRegular and FccEnvironment platforms (#7667), 19 sources (#7669), 15 sources (#7670), 16 sources (#7671)
-  - ahe_de (#7672), monheim_de (#7673), and 5 German sources: heimat_info_de, ajl_mbh_de, zvo_com, geilenkirchen_de, muellmann_app_de (#7674)
-  - 30 sources in one batch (#7687) and 5 more: koma_pl, him_as, gojer_at, asm_pv_it, muellabfuhr_de (#7689)
-  - 10 sources: gargzdusvara_eu, westlancs_gov_uk, frwa_com_au, lodz_pl, hassleholm_miljo_se, ashfield_gov_uk, dacorum_gov_uk, avfallsor_no, was_wolfsburg_de, oslokommune_no (#7696)
-  - roundlookup_uk and its deprecated wrapper wychavon_gov_uk, on a new shared RoundLookup platform; the runtime deprecation warning of wychavon_gov_uk is gone (#7698)
-  - 9 sources: hra_no, fev_se, inverclyde_gov_uk, cairns_qld_gov_au, isontinambiente_it, maur_ch, straatbeeld_online, kopavogur_is, oadby_wigston_gov_uk (#7702)
-- reworked affaldonline_dk on the BaseSource pipeline with a shared AffaldOnlineDk service and a city, street, house-number cascade; collections keep the provider's per-bin naming, with an optional `split_bins` (thanks @superrob) (#7519)
-- changed gemeinde24_at and cmcitymedia_de to use `cascading_select` in the config flow; config keys are unchanged (#7626, #7627)
-- removed Pillow from the manifest requirements, since Home Assistant provides it (#7664)
-- docs: new sources must use the BaseSource pipeline (#7642)
-- chore: devcontainer Node.js update and quoting fixes in the Claude agent descriptions (#7630, #7631)
+- fixed config flow: options flow looping when a customization is deleted (thanks @chrisns) (#7390)
+- test(redbridge_gov_uk): added coverage for the food waste collection type (thanks @chrisns) (#7389)
 
-## [3.0.0-beta.5] - 2026-09-27
-
-This is the biggest BaseSource/pipeline batch yet: 25 PRs migrate roughly 235 more legacy sources, and the project has now crossed the halfway mark — 514 of 1000 sources (51.4%) run on the pipeline. If you tried an earlier beta, please update and let us know what breaks; if you haven't yet, opt in via HACS' "show beta versions" toggle and report anything you hit on #6561. This is still an opt-in pre-release; stable installs are unaffected until 3.0.0 ships. **Every migration below changes that source's waste-type labels to the canonical, localised names** — check any automation, template or customisation that matches an exact label string.
+## [2.33.0] - 2026-09-13
 
 A warm welcome and huge thank-you to our **first-time contributors** in this release:
-@dominikhellweg, @muditguptacode and @tayuki. 🎉
-Thanks as well to our returning contributors (@AtomBrake, @bbr111, @costajohnt, @crazyboy89, @figpom-solutions, @giertzd, @micvppl, @stalar, @superrob) for the fixes, sources and migrations below.
+@1mckenna, @aaron-rai, @ahstax, @alexcroox, @BlythMeister, @bossanova808, @ChrisKoh83,
+@clovisd, @compiled-somehow, @danwooller, @Darkslayer3324j, @david81, @dmkjr,
+@etamtlosz, @fedfus, @fjarvis, @guyvdn, @HallyAus, @Hyperion5088, @igprsy, @j4velin,
+@JDickson835, @JeyMuller, @Kufi089, @livioavalle, @loungelizard2018, @maexbower,
+@markedgeca-create, @MaticKonecnik, @Mike2541, @MThomas564, @mynameisdominik,
+@nboivin, @parencik, @phoenixaus, @prapse, @RedPandaDoge, @riccardorossi92,
+@ryanharkins, @sadjad1, @Sairento-92, @sbaerlocher, @SKGitknot, @soasmileynz,
+@stradaconsulting, @stumiles86, @Superfluxus, @supermanchris4, @tengunmit,
+@thfranke, @tothi, @Tymon3310, @Vummmi and @zvitkoczi. 🎉
+Thanks as well to our returning contributors (@bbr111, @CRZTFR, @GigaByte4711,
+@jameswgm87, @jan-tdy, @kanthamohan, @markvp, @mpw96, @nagug, @SimonRice,
+@Smn-hns, @snowyukitty, @tathamoddie, @vchatela) for the fixes and new sources
+below.
 
 ### Added Sources
 
-- added AKSD Debrecen (aksd_hu), Hungary (#7501)
-- added Treviglio (BG) to municipium_it, Italy (#7508)
-- added Gemeinde Flirsch, Tyrol (flirsch_gv_at), Austria (#7532)
-- added Phoenix, AZ trash and recycling (phoenix_gov), US (#7539)
-- added HRA (Hadeland og Ringerike Avfallsselskap) (hra_no), Norway (#7546)
-- added Palmerston North City Council (pncc_govt_nz), NZ, on the OpenCities/MyArea platform (#7547)
-- added Bad Nauheim to the Mein-Abfallkalender.online ICS regions (#7553)
-- added Merthyr Tydfil County Borough Council (merthyr_gov_uk), UK (#7554)
-- added Fort Lauderdale, FL (fort_lauderdale_fl_us), US (#7558)
-- added ReCollect (recollect_net), any municipality on the ReCollect/Routeware JSON events API, plus shared service/ReCollect.py (thanks @muditguptacode) (#7537)
-- added Landkreis Südwestpfalz (suedwestpfalz_de), Germany, on the Athos servlet platform (#7565)
-- added Osaka City (city_osaka_lg_jp), Japan — the first Japanese source (thanks @tayuki) (#7589)
-- added Gemeinde Hiddenhausen ICS source, Germany (thanks @dominikhellweg) (#7603)
-- added Danish (`da`) to the translation generation pipeline (thanks @superrob) (#7549)
-- added Danderyds kommun to edpevent_se, SE (thanks @stalar) (port of #7566) (#7578)
-- added an address cascade (city, district, street, house number) to the abfall_io_graphql config flow, replacing the free-text house-number field (thanks @costajohnt) (#7498)
+- added Mirabel (QC) (mirabel_ca), CA (thanks @nboivin) (#7167)
+- added Stadt Löhne to generic ICS provider list, DE (thanks @thfranke) (#7134)
+- added City of Kamloops, BC to ReCollect ICS provider, CA (thanks @markedgeca-create) (#7192)
+- added Lu e Cuccaro Monferrato to Junker APP source, IT (thanks @livioavalle) (#7224)
+- added garden waste collection to waste_havant_gov_uk, UK (thanks @MThomas564) (#7136)
+- added Stadt Geilenkirchen (geilenkirchen_de), DE (#7247)
+- added Central Otago District Council (codc_govt_nz), NZ (thanks @soasmileynz) (#7187)
+- added Municipium (municipium_it), IT (thanks @fedfus) (#7213)
+- added East Hampshire District Council (easthants_gov_uk), UK (thanks @alexcroox) (#7244)
+- added Gmina Trzebnica (SkyCMS) (gmina_trzebnica_pl), PL (thanks @Tymon3310) (#7166)
+- added Siókom Nonprofit Kft. (siokom_hu), HU (thanks @tothi) (#7233)
+- added Depónia Nonprofit Kft. (deponia_hu), HU (thanks @tothi) (#7234)
+- added KOSIT WEST (kositwest_sk), SK (thanks @mynameisdominik) (#7241)
+- added Stirling Council (stirling_gov_uk), UK (thanks @nagug) (#7229)
+- added Clisson Sèvre et Maine Agglo (clissonsevremaine_fr), FR (thanks @JeyMuller) (#7128)
+- added Partille kommun (partille_se), SE (thanks @sadjad1) (#7190)
+- added STKH Sopron és Térsége Nonprofit Kft. (stkh_hu), HU (thanks @jan-tdy) (#7206)
+- added Gmina Bochnia (bochnia_gmina_pl), PL (thanks @Sairento-92) (#7214)
+- added support for additional waste types to lisburn_castlereagh_gov_uk, UK (thanks @JDickson835) (#7059)
+- added City of Greater Shepparton (greatershepparton_com_au), AU (thanks @RedPandaDoge) (#7208)
+- added Bloomington, IL to RecycleCoach EXTRA_INFO, US (thanks @1mckenna) (#7175)
+- added UPRN lookup and separate glass collection to easthants_gov_uk, UK (thanks @alexcroox) (#7258)
+- added Charleston, SC (charleston_sc_gov) and Charleston County, SC (charlestoncounty_org), US (thanks @dmkjr) (#7218)
+- added City of Roseville, CA to ReCollect sources, US (thanks @aaron-rai) (#7286)
+- added Monthey (VS) to localcities_ch, CH (thanks @clovisd) (#7322)
+- added Gemeinde Ismaning (ismaning_de), DE (thanks @Kufi089) (#7295)
+- added Entsorgung + Recycling Stadt Bern (bern_ch), CH (thanks @sbaerlocher) (#7290)
+- added the service's own cadence note as the collection description on OpenCities sources (thanks @CRZTFR) (#7325)
+- added street-address lookup to shoalhaven_nsw_gov_au, in addition to the Geolocation ID (thanks @CRZTFR) (#7324)
+- added Mackay Regional Council (mackay_qld_gov_au), AU (thanks @HallyAus) (#7348)
+- added food waste collection to breckland_gov_uk, UK (thanks @danwooller) (#7183)
+- added Gemeinde Maur, Zurich (maur_ch), CH (thanks @Vummmi) (#7354)
+- added Zofingen to localcities_ch, CH (#7362)
+- added Redditch Borough Council to bromsgrove_gov_uk (shared platform), UK (#7364)
+- added Landkreis Landshut to AbfallIO SERVICE_MAP, DE (#7369)
+- added SMOLO a.s. (Třinec) (smolo_cz), CZ (thanks @jan-tdy) (#7367)
+- added Team Orange (team_orange_de), DE (thanks @ChrisKoh83) (#7278)
 
 ### Fixed Sources
 
-- fixed stadt_kerpen_de: empty street dropdown, add missing f_id_bezirk cascade level (#7499)
-- fixed lacity_gov: apply LASAN one-day holiday collection delays (#7506)
-- fixed coventry_gov_uk: use the new Find my bin day service (UPRN) (#7507)
-- fixed ALBA Berlin: move from abfall_io to abfall_io_graphql after the legacy key started returning 401 (#7512)
-- fixed AWG Calw: move from abfall_io to abfall_io_graphql after the legacy key started returning an empty form (#7513)
-- fixed abfall_io: migrate 6 providers to their v3 GraphQL keys and drop 7 dead legacy registry entries that already returned 401 (#7514)
-- fixed abfall_io: drop the form's placeholder option ("Bitte auswählen...") from list_choices (#7522)
-- fixed bir_no: address lookup for addresses with a house letter (thanks @giertzd) (port of #7523) (#7524)
-- fixed data_umweltprofis_at: rebuild on the provider's new web module, ship cassettes (#7525)
-- fixed toronto_ca: import Collection through the package factory instead of the raw class, which raised a TypeError on every fetch (#7526)
-- fixed awg_wuppertal_de: handle streets with multiple waste calendars (#7527)
-- fixed publidata_fr: guard against null waste types and fall back to per-hit grouping when no "single"-sectorization hit exists (#7530)
-- fixed publidata_fr: restore test coverage for Métropole Européenne de Lille (MEL) (port of #7529) (#7531)
-- fixed renoweb_dk: use RenoWeb's public app API instead of the MitID-gated legacy endpoint (#7538)
-- fixed abfalltransport_li: adapt to the new EZV website (ezv.li) (#7544)
-- fixed waste_types: classify 'Laubsäcke' / 'Abfuhr Laubsäcke' as garden waste (#7545)
-- fixed ecoharmonogram_pl: add optional region parameter to disambiguate streets shared across collection areas (thanks @micvppl) (port of #7550) (#7551)
-- fixed innerwest_nsw_gov_au: exact street matching (port of #7560) (#7561)
-- fixed hedemora_energi_se: map Papper, Plast and Restavfall icons instead of falling back to the default (thanks @crazyboy89) (port of #7568) (#7569)
-- fixed abfall_io: resolve AVR Kommunal (Rhein-Neckar-Kreis) waste types instead of leaving them unresolved (#7572)
-- fixed publidata_fr: exclude every day of bare closure ranges (thanks @figpom-solutions) (port of #7580) (#7581)
-- fixed nemaffaldsservice_kk_dk: map Tekstil to TEXTILES instead of generic recycling (#7607)
+- fixed eastdevon_gov_uk: migrate to shared Cloud9 API (thanks @SimonRice) (#7151)
+- fixed eastdevon_gov_uk: resolve postcode + address to a UPRN (thanks @CRZTFR) (#7292)
+- fixed abfall_io: migrated ASO Abfall-Service Osterholz to the v3 GraphQL API (#7106)
+- fixed mohu_bp_hu: adapt to new API response format (thanks @maexbower) (#7160)
+- fixed mohu_bp_hu: accept old and new OctoberCMS partial keys (thanks @zvitkoczi) (#7242)
+- fixed was_wolfsburg_de: adapt to new abfuhrtermine.waswob.de API (thanks @prapse) (#7155)
+- fixed was_wolfsburg_de: adapt to the new WAS API (thanks @loungelizard2018) (#7130)
+- fixed was_wolfsburg_de: handle new nested "behaelter" response format (thanks @prapse) (#7307)
+- fixed recycleapp_be: switch to Fostplus /public/v1 endpoint (thanks @guyvdn) (#7157)
+- fixed cem_ambiente_it: add browser-like headers to avoid 403 from CEM Facile API (thanks @riccardorossi92) (#7181)
+- fixed impactapps_com_au: correct two misspelled council names (thanks @CRZTFR) (#7158)
+- fixed hvcgroep_nl: waste icons for Cranendonck, NL (thanks @igprsy) (#7159)
+- fixed eastleigh_gov_uk: strip whitespace before parsing collection dates (thanks @snowyukitty) (#7217)
+- fixed schweinfurt_de: update API_URL to new city website structure (#7246)
+- fixed yarracity_vic_gov_au: handle joined ArcGIS layer attribute names (thanks @tengunmit) (#7194)
+- fixed castlepoint_gov_uk: stop returning the wrong street when a name is not unique (thanks @CRZTFR) (#7236)
+- fixed gosnells_wa_gov_au: migrate to OpenCities MyArea platform (thanks @supermanchris4) (#7239)
+- fixed mansfield_vic_gov_au: adapt to the council's new Drupal-based website (thanks @tathamoddie) (#7201)
+- fixed kvatg_ch: restore Kreuzlingen Kehricht plan URL broken by #7061 (thanks @Smn-hns) (#7088)
+- fixed coventry_gov_uk: table calendar parsing (thanks @CRZTFR) (#7235)
+- fixed coventry_gov_uk, geelongaustralia_com_au: raise argument errors, not RuntimeError/Exception, for unresolvable addresses (thanks @CRZTFR) (#7331)
+- fixed broxtowe_gov_uk: Firmstep workflow (thanks @Superfluxus) (#7211)
+- fixed ipswich_qld_gov_au: migrate to the WhatBinDay V3 app API (thanks @compiled-somehow, @CRZTFR) (#7185, #7226)
+- fixed borlange_energi_se: handle "Tömning idag" / "imorgon" (thanks @Darkslayer3324j) (#7248)
+- fixed borlange_energi_se: resolve appresource endpoint dynamically (#7253)
+- fixed borlange_energi_se: correct icon mappings (#7254)
+- fixed montreal_ca: seasonal ranges drop dates, and biweekly seasons parse as weekly (thanks @stradaconsulting) (#7243)
+- fixed montreal_ca: fetch via curl_cffi, and add COUNTRY (thanks @stradaconsulting) (#7255)
+- fixed montreal_ca: keep the last date in an Oxford-comma day list (thanks @stradaconsulting) (#7256)
+- fixed montreal_ca: do not expand a whole year of weekdays over an explicit date list (thanks @stradaconsulting) (#7274)
+- fixed swale_gov_uk: preserve form state during lookup (thanks @jameswgm87) (#7129)
+- fixed recyclecoach_com: removed a dead api-city.recyclecoach.com endpoint from the request fallback chain (thanks @1mckenna) (#7175)
+- fixed environmentfirst_co_uk: update URLs to remove 'www' prefix (thanks @BlythMeister) (#7259)
+- fixed pendle_gov_uk: Opus4 collection request (viewport size and query parameters) (thanks @Hyperion5088) (#7271)
+- fixed canterbury_gov_uk: use the new Production API instead of the non-functional Beta API (thanks @GigaByte4711) (#7316)
+- fixed thurrock_gov_uk: update API URL (thanks @stumiles86) (#7313)
+- fixed calderdale_gov_uk: say when the council's own finder is down (thanks @CRZTFR) (#7300)
+- fixed melton_vic_gov_au, ballina_nsw_gov_au, hornsby_nsw_gov_au: pass Akamai's bot check with curl_cffi (thanks @CRZTFR) (#7298)
+- fixed eastlothian_gov_uk: update collection URL to www.eastlothian.gov.uk (thanks @fjarvis) (#7315)
+- fixed memotri_agglo_pau_fr: post address search to /recherche-adresse/ (thanks @vchatela) (#7320)
+- fixed abfall_hdh_de (Landkreis Heidenheim): updated calendar URL (thanks @j4velin) (#7335)
+- fixed gleneira_vic_gov_au: resolve the address through the council autocomplete (thanks @CRZTFR) (#7299)
+- fixed darebin_vic_gov_au: resolve the address, and stop crashing on no match (thanks @CRZTFR) (#7301)
+- fixed joondalup_wa_gov_au: report an unresolved address instead of crashing (thanks @CRZTFR) (#7302)
+- fixed cockburn_wa_gov_au: accept a postcode with no state, and stop crashing (thanks @CRZTFR) (#7303)
+- fixed cbcity_nsw_gov_au: match the address on a normalised form (thanks @CRZTFR) (#7304)
+- fixed gmina_sroda_slaska_pl: adapt to the provider's changed site (thanks @parencik) (#7308)
+- fixed wm_com: weekday holiday delay parsing (thanks @Mike2541) (#7289)
+- fixed folkestone_hythe_gov_uk: report an unknown UPRN instead of crashing (thanks @CRZTFR) (#7305)
+- fixed newham_gov_uk: correct day/month date parsing, and pick up previously-skipped food waste collections (thanks @ryanharkins) (#7285)
+- fixed casey_vic_gov_au: the council writes "Previous", so four bins came out as "iousGarbage" (thanks @CRZTFR) (#7329)
+- fixed iapp_itouchvision_com: fetch Buckinghamshire from the council portal (thanks @kanthamohan) (#7323)
+- fixed pup_si: PUP Saubermacher schedule endpoint (thanks @MaticKonecnik) (#7337)
+- fixed fairfieldcity_nsw_gov_au: resolve street against the council autocomplete (thanks @CRZTFR) (#7294)
+- fixed scenicrim_qld_gov_au: raise a proper error for unknown addresses (thanks @CRZTFR) (#7293)
+- fixed sunshinecoast_qld_gov_au: accept the address as the council shows it (thanks @HallyAus) (#7347)
+- fixed arun_gov_uk, southend_gov_uk: attach the address suggestions to the address argument (thanks @CRZTFR) (#7345)
+- fixed republicservices_com: dedupe holidays to avoid double-applying delays (thanks @david81) (#7342)
+- fixed muellmax_de: keep session on unique street match, heal stale house numbers (thanks @HallyAus) (#7343)
+- fixed sutherlandshire_nsw_gov_au: recycling and garden waste were the wrong way round (thanks @CRZTFR) (#7339)
+- fixed a_region_ch: stop fetching PDF leaflets as calendar pages (#7352)
+- fixed ab_peine_de: resolve municipality before querying streets (#7351)
+- fixed vincent_wa_gov_au: query the council's current Pozi dataset proxy (thanks @HallyAus) (#7346)
+- fixed hobsonsbay_vic_gov_au: follow the council to Impact Apps (thanks @HallyAus) (#7344)
+- fixed ics: preserve event-local collection dates (thanks @phoenixaus) (#7173)
+- fixed canadabay_nsw_gov_au, cumberland_nsw_gov_au, innerwest_nsw_gov_au: match the waste-info register, and say when it does not (thanks @CRZTFR) (#7330)
+- fixed southampton_gov_uk: retry with curl_cffi to work around Incapsula WAF (#7357)
+- fixed zaw_sr_de: honor house number suffix (addition) parameter (#7360)
+- fixed kungalv_se: handle month-only NextWastePickup dates (#7363)
+- fixed zakb_de: validate ort/strasse against site's own value list (#7365)
+- fixed sjshire_wa_gov_au: migrate to t1cloud IntraMaps API (#7366)
+- fixed codc_govt_nz, stirling_gov_uk: add missing COUNTRY field so they are listed in README/sources.json (#7370)
 
 ### Other
 
-- migrated the OpenCities/MyArea platform and its 36 council sources to BaseSource (#7548)
-- migrated 10 ICS-service sources to BaseSource: aarberg_ch, bern_ch, clackmannanshire_gov_uk, deafvalapp_nl, gronau_de, hasselroth_de, kriftel_de, millvalleyrefuse_com, sperrmuell_erlensee_de, team_orange_de (#7552)
-- migrated buergerportal_de (c-trace Bürgerportal, 5 operators: cochem_zell, alb_donau, biedenkopf, bedburg, klevestadt) to BaseSource (#7570)
-- migrated 6 tier-0 legacy platforms to BaseSource: tonnenticker_pro_de, mils_tirol_at, kempsey_nsw_gov_au, mount_alexander_vic_gov_au, portphillip_vic_gov_au, meinawb_de (#7575)
-- migrated the EDP Future SimpleWastePickup platform and 10 Swedish sources to BaseSource: edpevent_se, gotland_se, juneavfall_se, kungalv_se, lund_se, molndal_se, partille_se, ssam_se, uppsalavatten_se, vivab_se (#7576)
-- migrated exeter_gov_uk to the BaseSource pipeline, carrying over the WAF-block and misaligned-bin-dates fix (thanks @AtomBrake) (port of #7574) (#7577)
-- migrated the AchieveForms (UK) platform and 12 council sources to BaseSource: angus_gov_uk, coventry_gov_uk, dudley_gov_uk, eastherts_gov_uk, eastsuffolk_gov_uk, hartlepool_gov_uk, maidstone_gov_uk, midlothian_gov_uk, milton_keynes_gov_uk, pkc_gov_uk, rochdale_gov_uk, torridge_gov_uk (#7579)
-- migrated 12 ArcGIS sources to BaseSource: cardinia_vic_gov_au, charleston_sc_gov, charlestoncounty_org, cityofparramatta_nsw_gov_au, kansas_city_mo_us, marysville_wa_us, moretonbay_qld_gov_au, north_ayrshire_gov_uk, prince_georges_county_md_us, taupodc_govt_nz, teatreegully_sa_gov_au, wingecarribee_nsw_gov_au (#7582)
-- migrated the remaining 3 AchieveForms (UK) sources to BaseSource: gloucester_gov_uk, reigatebanstead_gov_uk, tower_hamlets_gov_uk (#7583)
-- migrated the remaining 2 ArcGIS sources to BaseSource: rotorua_lakes_council_nz, timra_se (#7584)
-- migrated the waste-info.com.au (Impact Apps) platform and 9 council sources to BaseSource: brisbane_qld_gov_au, canadabay_nsw_gov_au, cumberland_nsw_gov_au, hobsonsbay_vic_gov_au, innerwest_nsw_gov_au, maribyrnong_vic_gov_au, portstephens_nsw_gov_au, redland_qld_gov_au, wollongongwaste_com_au (#7587)
-- migrated 7 legacy sources to BaseSource: esch_lu, mansfield_gov_uk, harlow_gov_uk, phoenix_gov, belmont_wa_gov_au, stirling_gov_uk, blackburn_gov_uk (#7588)
-- migrated the North Yorkshire bin calendar platform and its 7 former-district sources to BaseSource: northyorks_craven_gov_uk, northyorks_hambleton_gov_uk, northyorks_harrogate_gov_uk, northyorks_ryedale_gov_uk, northyorks_scarborough_gov_uk, northyorks_selby_gov_uk, richmondshire_gov_uk (#7590)
-- migrated the Bartec Public Dashboard platform and 6 sources to BaseSource: bedford_gov_uk, durham_gov_uk, highpeak_gov_uk, scotborders_gov_uk, southlanarkshire_gov_uk, staffsmoorlands_gov_uk (#7591)
-- migrated nerdbridge_de (Landkreis Northeim, 191 towns) to BaseSource, moving its town registry to doc/regions/nerdbridge_de.yaml (#7593)
-- migrated the Jadu XFP form platform and 6 UK council sources to BaseSource: broxbourne_gov_uk, chorley_gov_uk, oxford_gov_uk, southribble_gov_uk, tmbc_gov_uk, welhat_gov_uk (#7594)
-- migrated the SISMS/BLISKO platform (sims_pl, 110 Polish gminas) to BaseSource (#7596)
-- migrated the 3C waste calendar and i-web /abfalldaten platforms and 5 sources to BaseSource: alchenstorf_ch, cambridge_gov_uk, huntingdonshire_gov_uk, lindau_ch, scambs_gov_uk (#7598)
-- migrated 10 single-request UK JSON sources to BaseSource: camden_gov_uk, ealing_gov_uk, erewash_gov_uk, harrow_gov_uk, hart_gov_uk, hull_gov_uk, lbbd_gov_uk, nottingham_city_gov_uk, southglos_gov_uk, westnorthants_gov_uk (#7599)
-- migrated 13 single-request JSON sources to BaseSource: betzdorf_lu, chiemgau_recycling_lk_rosenheim, ead_darmstadt_de, gmina_miekinia_pl, hcc_govt_nz, hudiksvall_se, lsr_nu, nyc_gov, renosyd_dk, simbio_si, srvatervinning_se, stadtwerke_roesrath_de, townsville_qld_gov_au (#7600)
-- migrated the LocalGov Drupal waste collection platform and 11 UK sources to BaseSource: centralbedfordshire_gov_uk, cumberland_gov_uk, dartford_gov_uk, eastdunbarton_gov_uk, eastleigh_gov_uk, liverpool_gov_uk, newcastle_staffs_gov_uk, rbwm_gov_uk, runnymede_gov_uk, wirral_gov_uk, wyre_gov_uk (#7605)
-- migrated 17 single-page UK HTML sources to BaseSource: barnet_gov_uk, bridgend_gov_uk, cherwell_gov_uk, darlington_gov_uk, flintshire_gov_uk, gwynedd_gov_uk, lichfielddc_gov_uk, maldon_gov_uk, melton_gov_uk, nelincs_gov_uk, north_kesteven_org_uk, salford_gov_uk, shropshire_gov_uk, southwark_gov_uk, stoke_gov_uk, swindon_gov_uk, warwickdc_gov_uk (#7606)
-- migrated 16 single-request JSON sources to BaseSource: ballarat_vic_gov_au, havering_gov_uk, heinz_entsorgung_de, innherredrenovasjon_no, mitchellshire_vic_gov_au, mosman_nsw_gov_au, northlincs_gov_uk, okrab_se, ozoostrava_cz, pgh_st, rushmoor_gov_uk, sheffield_gov_uk, stalbans_gov_uk, tewkesbury_gov_uk, wealden_gov_uk, york_gov_uk (#7608)
-- migrated 11 single-page HTML sources to BaseSource: conwy_gov_uk, hausmannstaetten_gv_at, northlanarkshire_gov_uk, nsomerset_gov_uk, nwleics_gov_uk, predmerice_nad_labem_cz, sandiego_gov, sandnes_no, sstaffs_gov_uk, stavanger_no, wakefield_gov_uk (#7610)
-- migrated 18 small JSON sources to BaseSource: act_gov_au, biffaleicester_co_uk, bracknell_forest_gov_uk, canning_wa_gov_au, denbighshire_gov_uk, eastriding_gov_uk, fosenrenovasjon_no, guildford_gov_uk, gyhg_hu, info_collectes_ca, mzvhegau_de, northnorthants_gov_uk, rambo_se, rd4_nl, remidt_no, renhallningen_kristianstad_se, warrington_gov_uk, wollondilly_nsw_gov_au (#7611)
-- shipped cassettes and declared WASTE_TYPES for awn_de, regioentsorgung_de, bielefeld_de, stadt_bamberg_de, erlangen_hoechstadt_de and nuernberger_land_de, and recorded fredrikstad_no's cassette, closing out the remaining #6935/#7051 test-coverage backlog (#7505, #7515, #7516, #7517, #7518)
-- declared HTTP lookups instead of hand-rolling them in 24 already-migrated sources, closing out the #7139 architecture-compliance backlog (#7601)
-- fixed tools/arch_coverage.py to count sources that reach BaseSource via another source (offenbach_de, rh_entsorgung_de, stadt_kerpen_de) as migrated (#7586)
-- fixed pipeline doc generation to keep a hand-written service-section instead of overwriting it when a source becomes a BaseSource (#7585)
-- sped up release-branch CI: a separate lint job, slowest-test reporting, and a single-pass WASTE_TYPES check during cassette replay (#7562)
-- made update_docu_links independent of the working directory (#7500)
-- added the missing cascade_confirm translation key for Slovenian (sl) and covered it in the language-completeness tests (#7503)
-- cleaned up .codespellignore, removing entries that no longer suppressed any finding (#7573)
-
-## [3.0.0-beta.4] - 2026-09-21
-
-This is another call for testers of the BaseSource/pipeline rewrite: if you tried an earlier beta, please update and let us know what breaks; if you haven't yet, opt in via HACS' "show beta versions" toggle and report anything you hit on #6561. This is still an opt-in pre-release; stable installs are unaffected until 3.0.0 ships.
-
-A warm welcome and huge thank-you to our **first-time contributors** in this release:
-@bineyamtsegaye1-cyber, @gvasilakiss, @ppslim and @smoki3. 🎉
-Thanks as well to our returning contributors (@kjanas, @Darkslayer3324j, @klsx0, @trvrnrth, @costajohnt) for the fixes, sources and features below.
-
-### Added Sources
-
-- added TrashDayNow (trashdaynow_com), US/CA, via the generic ICS source (thanks @bineyamtsegaye1-cyber) (#7479)
-- added Slovenian (`sl`) to the translation generation pipeline (thanks @costajohnt) (#7455)
-- added 3 default cities to publidata_fr (thanks @klsx0) (#7487)
-- added a language-neutral "Overview sensors" default set (next collection, days until collection, last update) and a choice of which default sensor sets to create, in the config flow and options flow; every sensor with an upcoming collection now always exposes `daysTo`, `date` and `next_types` attributes next to `color` (#7484, #7496)
-- added a `color` attribute on schedule sensors, plus `value.color` in value templates, so cards can follow the waste color (#7485)
-- added an "original provider labels" list to the config-flow and options-flow customize selection, so labels carried via `carry_raw_label` can be aliased or hidden (#7477)
-- added a one-level-per-view config flow for `cascading_select` sources, so each dropdown is populated from the previous choice instead of free-text boxes; kiedysmieci_info and abfall_neunkirchen_siegerland_de now use it (thanks @kjanas) (#7448, #7495)
-
-### Fixed Sources
-
-- fixed awb_emsland_de: show collections across multiple years (#7463)
-- fixed adur_worthing_gov_uk: variable reuse broke the legacy collector when the loop ran more than once (thanks @ppslim) (#7472)
-- fixed kiedysmieci_info: keep the HTTP status when the response envelope reports a failure (thanks @kjanas) (#7494)
-- fixed umweltverbaende_at: scope Korneuburg's ICS list to the requested municipality and support the GVA Mödling calendar (port of #7436, #7478) (#7481)
-- fixed lindau_ch: read plain date/name fields now that the `*-sort` fields are obfuscated (thanks @Darkslayer3324j) (port of #7469) (#7481)
-- fixed sjobo_se: read the day from its own div when the cell carries a week label (thanks @Darkslayer3324j) (port of #7468) (#7481)
-- fixed publidata_fr: merge schedules per garbage type instead of overwriting them (thanks @klsx0) (port of #7465) (#7481)
-- fixed cidiu_it: read schedules from the Junker app now that `cidiu-processer.php` is gone (thanks @Darkslayer3324j) (port of #7471) (#7482)
-- fixed sunderland_gov_uk: updated form scraper (thanks @gvasilakiss) (port of #7466; not live-verified, the site returned 403 to the porter) (#7483)
-
-### Other
-
-- migrated bathnes_gov_uk (Bath and North East Somerset) to the BaseSource pipeline, adding a shared `SplitByFields` preprocessor (thanks @trvrnrth) (#7474). As a pipeline migration, its waste-type labels are now the canonical, localised ones; check any filters or templates that match an exact label.
-- fixed the config flow to reuse existing unique IDs on reconfigure instead of creating new ones (thanks @smoki3) (#7462)
-- docs: documented the sensor color attribute (card-mod example), the default sensors, and the `si`/`sl` country versus language namespaces; pinned `LANGUAGES` to `SUPPORTED_LANGUAGES` in a test (#7486, #7475)
-
-## [3.0.0-beta.3] - 2026-09-16
-
-This is a renewed call for testers of the BaseSource/pipeline rewrite: if you tried beta.1 or beta.2, please update and let us know what breaks; if you haven't yet, now's a good time to opt in via HACS' "show beta versions" toggle. We're aiming to ship at least one 3.0.0 beta per week from here on, so expect frequent, small updates rather than one big drop. Two things we could really use a hand with: migrating more of the existing legacy sources over to the new BaseSource architecture, and triaging/working through the open issues on this pre-release track. Thanks for testing!
-
-### Other
-
-- fixed CI: extend the `Update Documentation` workflow to run on `release/**` branches and add `workflow_dispatch`, so `sources.json` and `source_metadata.json` are regenerated after source merges on the release branch (#7446)
-
-## [3.0.0-beta.2] - 2026-09-16
-
-This is a renewed call for testers of the BaseSource/pipeline rewrite: if you tried beta.1, please update and let us know what breaks; if you haven't yet, now's a good time to opt in via HACS' "show beta versions" toggle. We're aiming to ship at least one 3.0.0 beta per week from here on, so expect frequent, small updates rather than one big drop. Two things we could really use a hand with: migrating more of the existing legacy sources over to the new BaseSource architecture, and triaging/working through the open issues on this pre-release track. Thanks for testing!
-
-A warm welcome and huge thank-you to our **first-time contributors** in this release:
-@capreolusaux, @CozyRocket, @Plarkass, @rr62wghzwp-blip and @superrob. 🎉
-Thanks as well to our returning contributor @GreenDavidA for the fix below.
-
-### Added Sources
-
-- added Čisto mesto (cistomesto_si), SI (thanks @capreolusaux) (#7430)
-- added Stadt Kufstein (stadt_kufstein_at), AT (thanks @CozyRocket) (#7434)
-- added Rennes Métropole (metropole_rennes_fr), FR (thanks @Plarkass) (#7427)
-- added Gemeinde Ebbs, Tyrol (ebbs_gv_at), AT (thanks @rr62wghzwp-blip) (#7423)
-- added Wagga Wagga City Council (wagga_nsw_gov_au), AU (thanks @CozyRocket) (#7418)
-- added a `carry_raw_label`/`show_original_label` mechanism to preserve a provider's original waste-type label (e.g. bin-size or rhythm variants collapsed onto one canonical `WasteType`) as the Collection's description instead of discarding it; dedup now keys on the canonical type instead of the displayed label, and both options are configurable via the UI and YAML. Wired into abfall_neunkirchen_siegerland_de and koppl_at (#7426)
-
-### Fixed Sources
-
-- fixed abfall_io: accept `f_abfallarten` from the UI config flow (#7441)
-- fixed kiedysmieci_info: moved to the kiedysmieci.info proxy API (#7440)
-- fixed eastleigh_gov_uk: refreshed a stale Cloudflare impersonation fingerprint (#7439)
-- fixed ipswich_qld_gov_au: skip Google's shared/quota-limited key when a post code is given (#7438)
-- fixed affaldonline_dk: rewrote against the provider's new API flow (thanks @superrob) (#7414)
-
-### Other
-
-- added support for recording an expected-exception cassette for pipeline sources, so a source's failure path (e.g. `ArgumentGuard` rejections) can be pinned and replayed offline like a normal fixture (thanks @CozyRocket) (#7431)
-- fixed a flaky voluptuous/probatio import-order race in the test suite (thanks @GreenDavidA) (#7415)
-
-## [3.0.0-beta.1] - 2026-09-14
-
-A warm welcome and huge thank-you to our **first-time contributors** in this release:
-@danielcompton, @GreenDavidA and @Sanjays2402. 🎉
-Thanks as well to our returning contributors (@PrzemyslawKlys, @chrisns, @dmkjr, @alexcroox,
-@1mckenna, @RedPandaDoge, @JDickson835, @Sairento-92, @JeyMuller, @sadjad1, @jameswgm87,
-@stradaconsulting, @Hyperion5088, @BlythMeister, @rahulp7801, @bglowacki, @EthemKD) for the
-fixes and new sources below.
-
-> ⚠️ **Breaking: waste-type labels have changed.** This pre-release promotes the 3.0.0
-> migration from alpha to beta. It carries forward alpha.1's breaking change (hard-coded
-> waste-type strings replaced by canonical, localised `WasteType` labels) and adds one more:
-> `abfallwirtschaft_vechta_de` and `berdorf_lu` now label their clothing round `Textiles`
-> (`Altkleider` in German) instead of passing the source text through verbatim or mislabelling
-> it `Recycling`. If you filter or template on an exact waste-type string, check it still
-> matches. Combined rounds that bundle textiles with electricals or batteries
-> (`elmbridge_gov_uk`, `tandridge_gov_uk`, `jointwastesolutions_org`) are unchanged; tracked
-> separately in #7030.
->
-> This is still an **opt-in pre-release** for HACS "show beta versions" users. Stable installs
-> are unaffected until 3.0.0 ships. The legacy `fetch()` contract stays fully supported, so any
-> individual source can revert if a problem is found. Please report any label change that
-> breaks your setup on #6561.
->
-> This release also brings the branch's source coverage in sync with everything added or fixed
-> on `master` through v2.32.0–v2.34.1, ported into the pipeline architecture. See those release
-> sections below for the full per-source list and original contributor credit; new source PRs
-> should now target `release/3.0.0` directly (#7399).
-
-### Removed Sources
-
-- removed dillingen_saar_de: backend decommissioned (`service-dillingen-saar.fbo.de` is dead and serves an unrelated certificate); Dillingen/Saar and the wider Saarland are already covered by `muellmax_de` with `service: Evs` (#7058)
-
-### Added Sources
-
-- `TEXTILES`, a canonical waste type for clothing and textile rounds (`mdi:hanger`), with names and aliases in en, de, fr, it and nl. The legacy icon catalogue has had the concept since #2813 and 23 sources emit a textile label, so the pipeline was dropping a category it already had rather than lacking one. (#7097, #7149)
-- added preserved provider display colors on individual collections: a source can pass `color` to `Collection` or configure a transformer with `color_key`, so a provider whose color differs from the canonical waste-type palette (e.g. `ecoharmonogram_pl`) keeps its own color instead of the type default. An explicit YAML `customize.color` still takes precedence. (thanks @PrzemyslawKlys) (#7340)
-- added Matamata-Piako District Council (mpdc_govt_nz), NZ (thanks @danielcompton) (#7311)
-- added City of Beachwood, OH (beachwood_oh_us), US (thanks @GreenDavidA) (#7276)
-- added Charleston, SC (charleston_sc_gov) and Charleston County, SC (charlestoncounty_org), US (thanks @dmkjr) (#7218, #7261)
-- added East Hampshire District Council (easthants_gov_uk), UK, including UPRN lookup and separate glass collection (thanks @alexcroox) (#7244, #7258, #7262)
-- added Bloomington, IL to RecycleCoach, and removed a dead api-city.recyclecoach.com endpoint from the request fallback chain, US (thanks @1mckenna) (#7175, #7264)
-- added City of Greater Shepparton (greatershepparton_com_au), AU (thanks @RedPandaDoge) (#7208, #7265)
-- added support for additional waste types to lisburn_castlereagh_gov_uk, UK (thanks @JDickson835) (#7059, #7266)
-- added Gmina Bochnia (bochnia_gmina_pl), PL (thanks @Sairento-92) (#7214, #7267)
-- added Clisson Sèvre et Maine Agglo (clissonsevremaine_fr), FR (thanks @JeyMuller) (#7128, #7269)
-- added Partille kommun (partille_se), SE (thanks @sadjad1) (#7190, #7270)
-- plus every other source added on `master` in v2.32.0–v2.34.1 (dozens of new providers across DE, US, AU, CH, PL, FR, UK and more) — ported wholesale into the pipeline architecture; see those release sections below for the full per-provider list and contributor credit (#7089, #7372, #7373, #7401)
-
-### Fixed Sources
-
-- fixed eastdevon_gov_uk: migrated to the shared Cloud9 API client, rebuilt for the pipeline architecture (port of #7151, #7292) (#7376)
-- fixed broxtowe_gov_uk: migrated to the shared Firmstep addresslookup flow, rebuilt for the pipeline architecture (port of #7211) (#7377)
-- fixed ipswich_qld_gov_au: migrated to the shared WhatBinDay API, rebuilt for the pipeline architecture (port of #7185, #7226) (#7378)
-- fixed bsr_de: added HOWTO instructions for finding the schedule_id (#7379)
-- fixed moonee_valley_vic_gov_au: updated a dead link in HOWTO (#7380)
-- fixed plymouth_gov_uk: rebuilt against new AchieveForms lookup chain (#7381)
-- fixed rir_no: retry on transient empty responses from RIR's endpoint (#7382)
-- fixed landkreis_helmstedt_de: skip council splash page (thanks @rahulp7801) (#7405)
-- fixed gmina_sroda_slaska_pl: separate COM-D dwelling-type schedules (thanks @bglowacki) (#7410)
-- fixed muellmax_de: detect and clearly report site's 24h rate limit (#7392, #7402)
-- fixed integer config parameters: coerce the NumberSelector's float output to `int` before source construction (thanks @Sanjays2402) (#7000)
-- fixed riskommunal: read the waste calendar, and make an unresolved label loud instead of silent (#7145)
-- fixed westlothian_gov_uk: expand a date-only RRULE UNTIL to a floating date-time (#7048)
-- fixed sjshire_wa_gov_au: migrated to t1cloud IntraMaps session flow (#7050)
-- fixed ics: tolerate broken CREATED/LAST-MODIFIED timestamps (#7049)
-- fixed ics: preserve event-local collection dates (thanks @phoenixaus) (#7173, #7356)
-- fixed swale_gov_uk: preserve form state during lookup, plus validation fixes and tests (thanks @jameswgm87) (#7129, #7263)
-- fixed montreal_ca: seasonal ranges dropping dates and biweekly seasons parsing as weekly; fetch via curl_cffi and add COUNTRY; keep the last date in an Oxford-comma day list; stop expanding a whole year of weekdays over an explicit date list (thanks @stradaconsulting) (#7243, #7255, #7256, #7274, #7268)
-- fixed pendle_gov_uk: Opus4 collection request viewport size and query parameters (thanks @Hyperion5088) (#7271, #7273)
-- fixed environmentfirst_co_uk: updated URLs to remove 'www' prefix (thanks @BlythMeister) (#7259, #7260)
-- plus every other source fix shipped on `master` in v2.32.0–v2.34.1 — ported wholesale into the pipeline architecture; see those release sections below for the full per-source list and contributor credit (#7089, #7372, #7373, #7401)
-
-### Other
-
-- a pipeline source that classifies purely through the shared waste-type vocabulary no longer claims every canonical type. The `ALL_TYPES` fallback behind `WASTE_TYPES` is gone, so such a source declares nothing rather than everything. The list only widens the waste-type dropdown offered during setup, so the sole visible effect is a shorter, more accurate list for `awn_de`, `data_umweltprofis_at`, `erlangen_hoechstadt_de` and `regioentsorgung_de`. Existing sensors are unaffected. (#7028, #6935, #7149, #7150)
-- v3 beta-feedback fixes: `WASTE_TYPES` now render in the UI language, per-type customisation applies to pipeline sources, the reconfigure flow reads the class `TITLE`, sensors auto-create only for fetched types, options-flow state resets per flow instead of sharing a class dict, `alternatives()` group members render their own widgets, options-flow sensor-type gathering no longer calls a dead form, `preserved()` labels are deterministic and verbatim, `RAISE_ON_EMPTY` applies to address/UPRN pipeline sources, pipeline `Collection` identity is locale-independent, pipeline membership is decided by base class rather than truthy `PARAMS`, and the new-style source picker no longer duplicates entries (#6893, #6927, #6929, #6947, #6948, #6949, #6950, #6980, #7019, #7020, #7021, #7022, #7027, #7146)
-- aligned the minimum supported Home Assistant/Python floor, retried config-entry setup after a transient source fetch failure, and handled BOM-prefixed Ecoharmonogram responses (thanks @PrzemyslawKlys) (#6988, #7017, #7023, #6984)
-- refactored woollahra_nsw_gov_au onto the shared OpenCities.py client, no behaviour change intended (thanks @EthemKD) (#7404, #7408)
-- finished the v3 architecture cleanup campaign: moved the remaining source-specific retrieval/parsing logic (ArcGIS, IntraMaps, ICS, AchieveForms, Athos, c-trace, hausmuell.info and more) into shared, reusable pipeline components, declared explicit `WASTE_TYPES` for the rest of the pipeline sources, mapped bmv_at and muellmax_de labels to real waste types, and hardened the cassette-based test suite so every `TEST_CASE` is pinned to a recording. No behaviour change intended. (#7093, #7098, #7101, #7103, #7105, #7107, #7108, #7109, #7110, #7111, #7112, #7115, #7116, #7118, #7119, #7121, #7123, #7124, #7125, #7135, #7141, #7143, #6956, #6958, #6977, #6978, #7045, #7047, #7094)
-- stabilized the config-flow alternatives-group test across current HA/probatio builds, and cleaned up coordinator timers on shutdown (#7353, #7355)
-- test(redbridge_gov_uk): added a food waste TEST_CASE with its cassette (thanks @chrisns) (#7395)
-- devcontainer/tooling: matched the CI minimum lane, installed Node for Claude Code, and added a lines-of-Python-per-layer counter (#7090, #7091, #7113, #7092)
-- docs: tracked the v3 cleanup campaign brief, and clarified that the ICS yaml key is `regions:` (#7096, #7104, #7120, #7122)
-
-## [3.0.0-alpha.1] - 2026-07-18
-
-> ⚠️ **Breaking: waste-type labels have changed.** This pre-release migrates a large set of
-> sources to the new BaseSource pipeline, which replaces each source's hard-coded waste-type
-> strings with canonical, localised `WasteType` labels (the displayed label now follows your
-> Home Assistant UI language). Automations, templates, dashboard cards and customisations that
-> compare the exact waste-type string may need updating.
->
-> This is an **opt-in pre-release** for HACS "show beta versions" users. Stable installs are
-> unaffected until 3.0.0 ships. The legacy `fetch()` contract stays fully supported, so any
-> individual source can revert if a problem is found. Please report any label change that
-> breaks your setup on #6561.
-
-### Added
-
-- new BaseSource pipeline architecture: sources compose typed `retrieve → parse → preprocess → transform` steps with canonical `WasteType`s, typed `PARAMS`, `REGIONS`, and runtime response-shape validation (#6562, RFC #6561)
-
-### Changed
-
-- migrated 261 source and shared-platform modules to the pipeline, including the ICS, AbfallIO, Jumomind, Müllmax and Abfallnavi/regio iT platforms (which each cover many more provider listings). Their waste-type labels are now canonical and language-aware. Full list in #6562. (#6562)
+- fixed CHANGELOG.md: restore reverse-chronological section order (thanks @markvp) (#7087)
+- fixed update-docs CI job: only run for this repository, not forks (#7251)
+- fixed wcs_coordinator: cancel coordinator timers on shutdown (thanks @Superfluxus) (#7212)
+- fixed config flow: available collection types in the options flow (thanks @ahstax) (#7163)
+- docs(ics): updated the Moreton Bay test case to the calendar the council now issues (thanks @phoenixaus) (#7178)
+- docs(irenambiente_it): added the list of supported municipalities (thanks @SKGitknot) (#7318)
+- docs(moonee_valley_vic_gov_au): updated links to City of Moonee Valley resources (thanks @bossanova808) (#7297)
+- docs(bsr_de): updated instructions for downloading the calendar (thanks @mpw96) (#7282)
+- docs(eastlothian_gov_uk): fixed a stale collectiondates.eastlothian.gov.uk link (#7359)
+- docs: discourage default per-source tests/test_<source>.py files (#7341)
+- wastenet_org_nz: added ICC test cases, parameter metadata, and codeowners (thanks @etamtlosz) (#7338)
+- test(app_abfallplus_de): added a regression test case for Kreis Freudenstadt (fds) (#7358)
 
 ## [2.32.0] - 2026-08-02
 
@@ -3491,7 +3110,7 @@ ADDED
 - add source my waste mobi, USA (thanks @expl0ratory)
 - add source mags Mönchengladbach, Germany (thanks @fr34kyn01535)
 - add source Ashford, UK (@5ila5)
-- add source Australian Capital Territory, Australia (thanks @eddster2309)
+- add source Australian Captial Territory, Australia (thanks @eddster2309)
 - add source Logan City Council, Australia (thanks @sh-nguyen)
 - add source Broxtowe County, UK (@5ila5)
 - add source Armadale WA, Australia (@5ila5)

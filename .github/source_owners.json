@@ -1,26 +1,14 @@
 {
   "default": [],
   "sources": {
-    "abfall_hdh_de": [
-      "@bbr111"
-    ],
     "abfall_neunkirchen_siegerland_de": [
       "@bbr111"
-    ],
-    "abfallwirtschaft_sonneberg_de": [
-      "@bbr111"
-    ],
-    "affaldonline_dk": [
-      "@superrob"
     ],
     "alba_com_pl": [
       "@kamilos-dev"
     ],
     "alexandria_va_us": [
       "@lpukatch"
-    ],
-    "amarsul_pt": [
-      "@markvp"
     ],
     "awista_kommunal_de": [
       "@Zaunei"
@@ -30,9 +18,6 @@
     ],
     "baumkirchen_gv_at": [
       "@bbr111"
-    ],
-    "beachwood_oh_us": [
-      "@GreenDavidA"
     ],
     "bern_ch": [
       "@sbaerlocher"
@@ -46,29 +31,11 @@
     "buermoos_at": [
       "@bbr111"
     ],
-    "cannock_chase_dc_gov_uk": [
-      "@markvp"
-    ],
-    "cc_plainedelain_fr": [
-      "@bbr111"
-    ],
     "charleston_sc_gov": [
       "@dmkjr"
     ],
     "charlestoncounty_org": [
       "@dmkjr"
-    ],
-    "chartres_metropole_fr": [
-      "@kamaradclimber"
-    ],
-    "city_osaka_lg_jp": [
-      "@tayuki"
-    ],
-    "cityofhanahan_com": [
-      "@dmkjr"
-    ],
-    "cleanprofs_nl": [
-      "@BjornWill"
     ],
     "clissonsevremaine_fr": [
       "@JeyMuller"
@@ -76,14 +43,8 @@
     "codc_govt_nz": [
       "@soasmileynz"
     ],
-    "comunesmart_it": [
-      "@otakon87"
-    ],
     "deponia_hu": [
       "@tothi"
-    ],
-    "dunanett_hu": [
-      "@nevembalint"
     ],
     "durban_gov_za": [
       "@robtesch"
@@ -94,20 +55,11 @@
     "easthants_gov_uk": [
       "@alexcroox"
     ],
-    "ebbs_gv_at": [
-      "@rr62wghzwp-blip"
-    ],
-    "ekolandpolska_com_pl": [
-      "@bbr111"
-    ],
     "elsbethen_at": [
       "@bbr111"
     ],
     "enns_at": [
       "@bbr111"
-    ],
-    "etraspa_it": [
-      "@jan-tdy"
     ],
     "exeter_gov_uk": [
       "@AtomBrake"
@@ -121,19 +73,7 @@
     "feuerthalen_ch": [
       "@oh-supra"
     ],
-    "gastrikeatervinnare_se": [
-      "@emiltorp"
-    ],
     "geilenkirchen_de": [
-      "@bbr111"
-    ],
-    "gemeinde24_at": [
-      "@markvp"
-    ],
-    "gigu_de": [
-      "@bbr111"
-    ],
-    "gmina_oswiecim_pl": [
       "@bbr111"
     ],
     "gmina_trzebnica_pl": [
@@ -154,17 +94,11 @@
     "him_as": [
       "@bbr111"
     ],
-    "hohokus_nj_us": [
-      "@markvp"
-    ],
     "imst_at": [
       "@bbr111"
     ],
     "ipswich_qld_gov_au": [
       "@CRZTFR"
-    ],
-    "isaac_qld_gov_au": [
-      "@markvp"
     ],
     "ismaning_de": [
       "@Kufi089"
@@ -175,77 +109,23 @@
     "jochberg_gv_at": [
       "@bbr111"
     ],
-    "kainbach_gv_at": [
-      "@bbr111"
-    ],
     "kiedyodpady_pl": [
       "@dominik-korsa"
     ],
     "kirchlengern_de": [
       "@bbr111"
     ],
-    "kolbaskowo_pl": [
-      "@bbr111"
-    ],
     "kopavogur_is": [
       "@rhubarbgarden"
-    ],
-    "kositeast_sk": [
-      "@jan-tdy"
     ],
     "kositwest_sk": [
       "@mynameisdominik"
     ],
-    "kretsloppsydost_se": [
-      "@bbr111"
-    ],
-    "krokom_se": [
-      "@bbr111"
-    ],
     "kronstorf_at": [
-      "@bbr111"
-    ],
-    "ksp_ljutomer_si": [
       "@bbr111"
     ],
     "kvatg_ch": [
       "@Smn-hns"
-    ],
-    "larochelle_fr": [
-      "@fanfounet"
-    ],
-    "laval_ca": [
-      "@bbr111"
-    ],
-    "lawrence_ma_us": [
-      "@markvp"
-    ],
-    "leeds_gov_uk": [
-      "@markvp"
-    ],
-    "legionowo_pl": [
-      "@bbr111"
-    ],
-    "lincoln_ca_us": [
-      "@chmsant"
-    ],
-    "ljusdalenergi_se": [
-      "@vBrolin"
-    ],
-    "makarski_komunalac_hr": [
-      "@wagnst"
-    ],
-    "mantovaambiente_it": [
-      "@matteolel"
-    ],
-    "maslow_pl": [
-      "@bbr111"
-    ],
-    "metropole_rennes_fr": [
-      "@Plarkass"
-    ],
-    "miamidade_gov": [
-      "@barrelcollector"
     ],
     "mils_tirol_at": [
       "@bbr111"
@@ -253,32 +133,14 @@
     "moretonbay_qld_gov_au": [
       "@CRZTFR"
     ],
-    "mpdc_govt_nz": [
-      "@danielcompton"
-    ],
     "muehlenkreis_de": [
       "@bbr111"
     ],
     "municipium_it": [
       "@fedfus"
     ],
-    "muttenz_ch": [
-      "@markvp"
-    ],
-    "mydisposal_com": [
-      "@Tom-Neverwinter"
-    ],
     "mywastewatcher_de": [
       "@ItsMly"
-    ],
-    "ne_derbyshire_gov_uk": [
-      "@bbr111"
-    ],
-    "nice_cotedazur_fr": [
-      "@Krohler06"
-    ],
-    "nkom_lt": [
-      "@BobrLab"
     ],
     "oberndorf_schwanenstadt_at": [
       "@bbr111"
@@ -286,25 +148,10 @@
     "ocarcims_ocfl_net": [
       "@rbusquet"
     ],
-    "openerz_metaodi_ch": [
-      "@bbr111"
-    ],
-    "osielsko_pl": [
-      "@bbr111"
-    ],
-    "paczkow_pl": [
-      "@bbr111"
-    ],
     "partille_se": [
       "@sadjad1"
     ],
-    "paysdecraon_fr": [
-      "@Adin112"
-    ],
     "pernitz_gv_at": [
-      "@bbr111"
-    ],
-    "pgkkoszalin_pl": [
       "@bbr111"
     ],
     "predmerice_nad_labem_cz": [
@@ -313,17 +160,11 @@
     "puchbeihallein_gv_at": [
       "@nerdoc"
     ],
-    "recollect_net": [
-      "@muditguptacode"
-    ],
     "ritl_ca": [
       "@Jean-PascalComeau"
     ],
     "schlierbach_at": [
       "@bbr111"
-    ],
-    "segreguj_gliwice_eu": [
-      "@maureis"
     ],
     "sesaeste_it": [
       "@AlexSartori"
@@ -343,12 +184,6 @@
     "st_margarethen_salzburg_at": [
       "@bbr111"
     ],
-    "stadt_bad_orb_de": [
-      "@alaneurich"
-    ],
-    "stadt_kufstein_at": [
-      "@CozyRocket"
-    ],
     "steyr_at": [
       "@bbr111"
     ],
@@ -357,12 +192,6 @@
     ],
     "stirling_wa_gov_au": [
       "@markvp"
-    ],
-    "stkh_hu": [
-      "@markvp"
-    ],
-    "stockholmvattenochavfall_se": [
-      "@chaudis"
     ],
     "stuttgart_de": [
       "@n42net"
@@ -373,29 +202,14 @@
     "team_orange_de": [
       "@ChrisKoh83"
     ],
-    "tibi_be": [
-      "@markvp"
-    ],
     "toulouse_metropole_fr": [
       "@fangedhex"
-    ],
-    "trafford_gov_uk": [
-      "@rbiddulph"
-    ],
-    "trashdaynow_com": [
-      "@bineyamtsegaye1-cyber"
     ],
     "vogeldisposal_com": [
       "@jcarr"
     ],
-    "wagga_nsw_gov_au": [
-      "@CozyRocket"
-    ],
     "wastenet_org_nz": [
       "@etamtlosz"
-    ],
-    "wastetrack_net": [
-      "@stickx"
     ],
     "westminster_gov_uk": [
       "@parmymansam"
@@ -405,9 +219,6 @@
     ],
     "yarracity_vic_gov_au": [
       "@yeaaaaaahh"
-    ],
-    "zys_harmonogram_pl": [
-      "@markvp"
     ]
   }
 }

@@ -1,169 +1,174 @@
-import datetime
+import logging
 import re
-from typing import ClassVar, final
+from datetime import datetime, timedelta
 
-from waste_collection_schedule import (
-    date_parsers,
-    lookups,
-    parsers,
-    recurrence,
-    retrievers,
-)
-from waste_collection_schedule import waste_types as wt
-from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import street_address
+import requests
+from waste_collection_schedule import Collection, Icons  # type: ignore[attr-defined]
 from waste_collection_schedule.exceptions import (
     SourceArgAmbiguousWithSuggestions,
     SourceArgumentNotFound,
 )
-from waste_collection_schedule.preprocessors import RecurrenceExpander, Schedule
-from waste_collection_schedule.transformers import ICSTransformer
 
-API = "https://mapping.manningham.vic.gov.au/weave/services/v1"
+TITLE = "City of Manningham"
+DESCRIPTION = "Source for City of Manningham, Victoria, Australia waste collection."
+URL = "https://www.manningham.vic.gov.au"
+TEST_CASES = {
+    "10 Harold Street Bulleen": {"street_address": "10 Harold Street"},
+    "Lower Templestowe Pre-School": {"street_address": "96-106 Swanston Street"},
+    "9/114-116 James Street Templestowe": {"street_address": "9/114-116 James Street"},
+    "488 Park Road Park Orchards": {"street_address": "488 Park Road"},
+    "Unit number contained in other addresses": {
+        "street_address": "1/1 Harold Street, BULLEEN 3105"
+    },
+}
 
-# The mapping server answers XML unless told otherwise.
-JSON_HEADERS = {"Accept": "application/json"}
+ICON_MAP = {
+    "Rubbish": Icons.GENERAL_WASTE,
+    "Recycling": Icons.RECYCLING,
+    "Garden Waste": Icons.GARDEN,
+}
 
-# Collections are projected one year ahead.
-HORIZON = datetime.timedelta(days=365)
+_LOGGER = logging.getLogger(__name__)
 
-_NEXT_DATE = date_parsers.for_format("%d %b %Y")
-_NEXT_WEEKDAY = date_parsers.next_weekday()
+SEARCH_URL = "https://mapping.manningham.vic.gov.au/weave/services/v1/index/search"
+FEATURES_URL = (
+    "https://mapping.manningham.vic.gov.au/weave/services/v1/feature/getFeaturesByIds"
+)
+
+DATE_FORMAT = "%d %b %Y"
+
+WEEKDAY_MAP = {
+    "Monday": 0,
+    "Tuesday": 1,
+    "Wednesday": 2,
+    "Thursday": 3,
+    "Friday": 4,
+    "Saturday": 5,
+    "Sunday": 6,
+}
 
 
 def _strip_html(text: str) -> str:
     return re.sub(r"<[^>]+>", "", text)
 
 
-def _pick_property_id(response, *keys, street_address, **_) -> str:
-    """The index search answers ``{"total": n, "results": [{"id", "display1"}]}``."""
-    found = response.json()
-    if not found.get("total"):
-        raise SourceArgumentNotFound("street_address", street_address)
-    results = found["results"]
-    if found["total"] > 1:
-        # "1/1 Harold Street" also returns 2/1, 3/1, 1/16 and more, so the
-        # input itself is among the suggestions; picking it must resolve.
-        with_locality = "," in street_address
-        wanted = lookups.normalize_text(street_address)
-        labels = [_strip_html(r["display1"]) for r in results]
-        exact = [
-            result
-            for result, label in zip(results, labels, strict=True)
-            if lookups.normalize_text(label if with_locality else label.split(",")[0])
-            == wanted
-        ]
-        if len(exact) != 1:
-            raise SourceArgAmbiguousWithSuggestions(
-                "street_address", street_address, labels
-            )
-        results = exact
-    return results[0]["id"]
+def _normalise_address(address: str) -> str:
+    return " ".join(str(address).split()).casefold()
 
 
-def _describe(feature, source):
-    """Rubbish and recycling fortnightly from their next date, garden waste weekly."""
-    rows = feature.get("properties", {}).get("dd_ManCC_Property_WasteCollection")
-    if not rows:
-        return
-    data = rows[0]
-    until = datetime.date.today() + HORIZON
+class Source:
+    def __init__(self, street_address: str):
+        self._street_address = street_address
 
-    for key, field in (
-        ("Rubbish", "ManCC_Collection_Day"),
-        ("Recycling", "ManCC_Recycling_Day"),
-    ):
-        if data.get(field):
-            yield Schedule(
-                key,
-                _NEXT_DATE(data[field]),
-                recurrence.FORTNIGHTLY,
-                until=until,
-            )
+    def fetch(self) -> list[Collection]:
+        session = requests.Session()
 
-    if data.get("ManCC_Garden_Waste_Day"):
-        yield Schedule(
-            "Garden Waste",
-            _NEXT_WEEKDAY(data["ManCC_Garden_Waste_Day"]),
-            recurrence.WEEKLY,
-            until=until,
+        # Step 1: Resolve address to property ID
+        response = session.get(
+            SEARCH_URL,
+            params={
+                "start": "0",
+                "limit": "10",
+                "indexes": "index.ManCC_propertylayer",
+                "type": "EXACT",
+                "crs": "EPSG:28355",
+                # The index finds nothing for its own ", SUBURB POSTCODE" tail,
+                # so a picked suggestion is searched by its street part.
+                "query": self._street_address.split(",")[0].strip(),
+            },
+            timeout=30,
         )
+        response.raise_for_status()
+        search_result = response.json()
 
+        total = search_result.get("total", 0)
+        if total == 0:
+            raise SourceArgumentNotFound("street_address", self._street_address)
+        results = search_result["results"]
+        if total > 1:
+            # "1/1 Harold Street" also returns 2/1, 3/1, 1/16 and more, so the
+            # input itself is among the suggestions; picking it must resolve.
+            with_locality = "," in self._street_address
+            wanted = _normalise_address(self._street_address)
+            labels = [_strip_html(r["display1"]) for r in results]
+            exact = [
+                r
+                for r, label in zip(results, labels, strict=True)
+                if _normalise_address(label if with_locality else label.split(",")[0])
+                == wanted
+            ]
+            if len(exact) != 1:
+                raise SourceArgAmbiguousWithSuggestions(
+                    "street_address", self._street_address, labels
+                )
+            results = exact
 
-@final
-class Source(BaseSource):
-    TITLE = "City of Manningham"
-    DESCRIPTION = "Source for City of Manningham, Victoria, Australia waste collection."
-    URL = "https://www.manningham.vic.gov.au"
-    COUNTRY = "au"
-    RAISE_ON_EMPTY = True
+        property_id = results[0]["id"]
+        _LOGGER.debug("Manningham property ID: %s", property_id)
 
-    WASTE_TYPES: ClassVar[list] = [
-        wt.GARDEN_WASTE,
-        wt.GENERAL_WASTE,
-        wt.RECYCLABLES,
-    ]
+        # Step 2: Fetch waste collection data for that property
+        response = session.get(
+            FEATURES_URL,
+            params=[
+                ("outCrs", "EPSG:28355"),
+                ("datadefinition", "dd_ManCC_prop_layer_index"),
+                ("datadefinition", "dd_ManCC_Property_WasteCollection"),
+                ("entityId", "ManCC_prop_layer"),
+                ("ids", property_id),
+            ],
+            timeout=30,
+        )
+        response.raise_for_status()
+        feature_data = response.json()
 
-    TEST_CASES: ClassVar[dict] = {
-        "10 Harold Street Bulleen": {"street_address": "10 Harold Street"},
-        "Lower Templestowe Pre-School": {"street_address": "96-106 Swanston Street"},
-        "9/114-116 James Street Templestowe": {
-            "street_address": "9/114-116 James Street"
-        },
-        "488 Park Road Park Orchards": {"street_address": "488 Park Road"},
-        "Unit number contained in other addresses": {
-            "street_address": "1/1 Harold Street, BULLEEN 3105"
-        },
-    }
+        features = feature_data.get("features", [])
+        if not features:
+            raise SourceArgumentNotFound("street_address", self._street_address)
 
-    PARAMS = (street_address("street_address"),)
+        waste_collection = features[0]["properties"].get(
+            "dd_ManCC_Property_WasteCollection", []
+        )
+        if not waste_collection:
+            raise SourceArgumentNotFound("street_address", self._street_address)
 
-    HOWTO: ClassVar[dict] = {
-        "en": (
-            "Enter your street address within the City of Manningham, e.g. "
-            "'10 Harold Street'. It must match exactly one property; if several "
-            "match, the error lists the candidates."
-        ),
-    }
+        data = waste_collection[0]
+        today = datetime.now().date()
+        end_date = today + timedelta(days=365)
+        entries = []
 
-    retrieve = retrievers.LookupChainRetriever(
-        steps=(
-            retrievers.Lookup(
-                f"{API}/index/search",
-                params=lambda street_address, **_: {
-                    "start": "0",
-                    "limit": "10",
-                    "indexes": "index.ManCC_propertylayer",
-                    "type": "EXACT",
-                    "crs": "EPSG:28355",
-                    # The index finds nothing for its own ", SUBURB POSTCODE"
-                    # tail, so a picked suggestion is searched by its street part.
-                    "query": street_address.split(",")[0].strip(),
-                },
-                headers=JSON_HEADERS,
-                pick=_pick_property_id,
-            ),
-        ),
-        url=f"{API}/feature/getFeaturesByIds",
-        params=lambda property_id, **_: [
-            ("outCrs", "EPSG:28355"),
-            ("datadefinition", "dd_ManCC_prop_layer_index"),
-            ("datadefinition", "dd_ManCC_Property_WasteCollection"),
-            ("entityId", "ManCC_prop_layer"),
-            ("ids", property_id),
-        ],
-        headers=JSON_HEADERS,
-        raise_for_status=True,
-    )
+        # Rubbish (red lid) — fortnightly; API returns next collection date
+        rubbish_date_str = data.get("ManCC_Collection_Day")
+        if rubbish_date_str:
+            date = datetime.strptime(rubbish_date_str, DATE_FORMAT).date()
+            while date <= end_date:
+                entries.append(
+                    Collection(date=date, t="Rubbish", icon=ICON_MAP["Rubbish"])
+                )
+                date += timedelta(days=14)
 
-    parse = parsers.JsonParser("features")
+        # Recycling (yellow lid) — fortnightly; API returns next collection date
+        recycling_date_str = data.get("ManCC_Recycling_Day")
+        if recycling_date_str:
+            date = datetime.strptime(recycling_date_str, DATE_FORMAT).date()
+            while date <= end_date:
+                entries.append(
+                    Collection(date=date, t="Recycling", icon=ICON_MAP["Recycling"])
+                )
+                date += timedelta(days=14)
 
-    preprocess = RecurrenceExpander(_describe)
+        # Garden/FOGO (green lid) — weekly; API returns day-of-week name
+        garden_day_str = data.get("ManCC_Garden_Waste_Day")
+        if garden_day_str:
+            target_weekday = WEEKDAY_MAP.get(garden_day_str)
+            if target_weekday is not None:
+                days_ahead = (target_weekday - today.weekday()) % 7
+                date = today + timedelta(days=days_ahead)
+                while date <= end_date:
+                    entries.append(
+                        Collection(
+                            date=date, t="Garden Waste", icon=ICON_MAP["Garden Waste"]
+                        )
+                    )
+                    date += timedelta(days=7)
 
-    transform = ICSTransformer(
-        type_value_map={
-            "Rubbish": wt.GENERAL_WASTE,
-            "Recycling": wt.RECYCLABLES,
-            "Garden Waste": wt.GARDEN_WASTE,
-        },
-    )
+        return entries

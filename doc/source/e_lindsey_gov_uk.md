@@ -6,6 +6,9 @@ Support for schedules provided by [East Lindsey District Council](https://www.e-
 
 Source for East Lindsey District Council waste collection.
 
+The source returns refuse, mixed recycling, paper, weekly food waste, and
+subscribed garden-waste collections when available for the property.
+
 ## Configuration via configuration.yaml
 
 ```yaml

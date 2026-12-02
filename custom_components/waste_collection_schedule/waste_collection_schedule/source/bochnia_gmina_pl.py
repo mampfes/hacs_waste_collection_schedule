@@ -1,31 +1,54 @@
 import datetime
+import io
 import re
 import urllib.parse
-from collections.abc import Iterator
-from typing import ClassVar, final
 
-from waste_collection_schedule import config_params, lookups
-from waste_collection_schedule import waste_types as wt
-from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.parsers import PdfTextParser
-from waste_collection_schedule.regions import region
-from waste_collection_schedule.retrievers import HttpGetRetriever
-from waste_collection_schedule.transformers import ICSTransformer
+import pypdf
+import requests
+from waste_collection_schedule import Collection, Icons  # type: ignore[attr-defined]
+from waste_collection_schedule.exceptions import (
+    SourceArgumentNotFoundWithSuggestions,
+)
 
-MIXED_WASTE = "Odpady zmieszane i segregowane"
-BULKY_WASTE = "Gabaryty i niebezpieczne"
+TITLE = "Gmina Bochnia"
+DESCRIPTION = "Source for Gmina Bochnia waste collection schedule (Poland)"
+URL = "https://bochnia-gmina.pl"
+COUNTRY = "pl"
+SOURCE_CODEOWNERS = ["@Sairento-92"]
 
-# Heading that introduces the bulky / hazardous waste dates in the PDF.
-_BULKY_HEADING = "Odpady wielkogabarytowe"
+TEST_CASES = {
+    "Baczkow": {"town": "Baczków"},
+    "Proszowki": {"town": "Proszówki"},
+    "Lapczyca": {"town": "Łapczyca"},
+}
 
-_UPLOADS_URL = "https://bochnia-gmina.pl/wp-content/uploads/"
+ICON_MAP = {
+    "Odpady zmieszane i segregowane": Icons.GENERAL_WASTE,
+    "Gabaryty i niebezpieczne": Icons.BULKY,
+}
 
-# Several villages share one PDF; each village is listed under the file the
-# municipality publishes it in.
-_TOWNS_PDF_MAP = {
+HOW_TO_GET_ARGUMENTS_DESCRIPTION = {
+    "en": "Enter the name of the town in Gmina Bochnia (e.g. Baczków, Damienice, Proszówki, Łapczyca, etc.).",
+}
+
+PARAM_DESCRIPTIONS = {
+    "en": {
+        "town": "Name of the village/town in Gmina Bochnia",
+    },
+}
+
+PARAM_TRANSLATIONS = {
+    "en": {
+        "town": "Town / Village",
+    },
+}
+
+PL_TRANS = str.maketrans("ąćęłńóśźżĄĆĘŁŃÓŚŹŻ", "acelnoszzACELNOSZZ")
+
+TOWNS_PDF_MAP = {
     "Baczków": "Baczkow.pdf",
     "Bessów": "Bessow.pdf",
-    "Bogucice": "Bessow.pdf",
+    "Bogucice": "Bogucice-1.pdf",
     "Brzeźnica": "Brzeznica.pdf",
     "Buczyna": "Buczyna.pdf",
     "Cerekiew": "Cerekiew.pdf",
@@ -33,7 +56,7 @@ _TOWNS_PDF_MAP = {
     "Cikowice": "Cikowice.pdf",
     "Damienice": "Damienice.pdf",
     "Dąbrowica": "Dabrowica.pdf",
-    "Gawłów": "Slomka.pdf",
+    "Gawłów": "Gawlow-1.pdf",
     "Gierczyce": "Gierczyce.pdf",
     "Gorzków": "Gorzkow.pdf",
     "Grabina": "Grabina.pdf",
@@ -42,118 +65,121 @@ _TOWNS_PDF_MAP = {
     "Majkowice": "Majkowice.pdf",
     "Moszczenica": "Moszczenica.pdf",
     "Nieprześnia": "Nieprzesnia.pdf",
-    "Nieszkowice Małe": "Chelm.pdf",
-    "Nieszkowice Wielkie": "Pogwizdow.pdf",
-    "Ostrów Szlachecki": "Slomka.pdf",
+    "Nieszkowice Małe": "Nieszkowice-Male.pdf",
+    "Nieszkowice Wielkie": "Nieszkowice-Wielkie.pdf",
+    "Ostrów Szlachecki": "Ostrow-Szlachecki.pdf",
     "Pogwizdów": "Pogwizdow.pdf",
     "Proszówki": "Proszowki.pdf",
     "Siedlec": "Siedlec.pdf",
     "Słomka": "Slomka.pdf",
     "Stanisławice": "Stanislawice.pdf",
     "Stradomka": "Stradomka.pdf",
-    "Wola Nieszkowska": "Pogwizdow.pdf",
+    "Wola Nieszkowska": "Wola-Nieszkowska.pdf",
     "Zatoka": "Zatoka.pdf",
     "Zawada": "Zawada.pdf",
 }
 
+EXTRA_INFO = [
+    {"title": town, "default_params": {"town": town}} for town in TOWNS_PDF_MAP
+]
 
-def _pdf_url(town: str, **_) -> str:
-    pdf_file = lookups.resolve(
-        _TOWNS_PDF_MAP, town, argument="town", normalize=lookups.normalize_loose
-    )
-    return _UPLOADS_URL + urllib.parse.quote(pdf_file)
+MIXED_WASTE = "Odpady zmieszane i segregowane"
+BULKY_WASTE = "Gabaryty i niebezpieczne"
 
-
-def _month_days(table: str) -> list[list[int]]:
-    """Day numbers per month from the "zmieszane" row.
-
-    A month's days wrap over several extracted lines; a trailing comma means the
-    month continues with the next token, anything else closes it.
-    """
-    row = table.split("Worek:")[0].replace("\n", " ")
-    months: list[list[int]] = []
-    current: list[int] = []
-    for token in row.split():
-        days = [
-            int(n) for n in re.findall(r"\b(\d{1,2})\b", token) if 1 <= int(n) <= 31
-        ]
-        if not days:
-            continue
-        current.extend(days)
-        if token.endswith(","):
-            continue
-        months.append(current)
-        current = []
-        if len(months) == 12:
-            break
-    if current and len(months) < 12:
-        months.append(current)
-    return months
+# heading that introduces the bulky / hazardous waste dates in the PDF
+BULKY_HEADING = "Odpady wielkogabarytowe"
 
 
-def _rows(text: str, source: object = None) -> Iterator[tuple[datetime.date, str]]:
-    year_match = re.search(r"\b(20\d{2})\b", text)
-    year = int(year_match.group(1)) if year_match else datetime.date.today().year
+def normalize(text: str) -> str:
+    return text.translate(PL_TRANS).lower().strip()
 
-    # Bulky / hazardous dates ("LUTY (27.02.2026)") follow the bulky heading.
-    heading = text.find(_BULKY_HEADING)
-    bulky_text = text[heading:] if heading != -1 else text
-    for day, month, bulky_year in re.findall(
-        r"(\d{1,2})\.(\d{1,2})\.(\d{4})", bulky_text
-    ):
-        try:
-            yield datetime.date(int(bulky_year), int(month), int(day)), BULKY_WASTE
-        except ValueError:
-            continue
 
-    # Monthly collection table: one run of day numbers per month.
-    table = re.search(
-        r"zmieszane\s+(?:20\d{2})?\s*(.*?)\s*" + re.escape(_BULKY_HEADING),
-        text,
-        re.DOTALL | re.IGNORECASE,
-    )
-    for month, days in enumerate(_month_days(table.group(1) if table else text), 1):
-        for day in days:
+TOWNS_BY_NORMALIZED_NAME = {normalize(name): name for name in TOWNS_PDF_MAP}
+
+
+class Source:
+    def __init__(self, town: str = "Baczków"):
+        self._town = town
+
+    def fetch(self) -> list[Collection]:
+        town = TOWNS_BY_NORMALIZED_NAME.get(normalize(self._town))
+        if town is None:
+            raise SourceArgumentNotFoundWithSuggestions(
+                "town", self._town, sorted(TOWNS_PDF_MAP.keys())
+            )
+
+        pdf_file = TOWNS_PDF_MAP[town]
+        url = f"https://bochnia-gmina.pl/wp-content/uploads/{urllib.parse.quote(pdf_file)}"
+        r = requests.get(url, timeout=30)
+        r.raise_for_status()
+
+        reader = pypdf.PdfReader(io.BytesIO(r.content))
+        text = reader.pages[0].extract_text() or ""
+        if not text.strip():
+            raise ValueError(
+                f"No text could be extracted from PDF for town '{self._town}'."
+            )
+
+        # 1. Year of the schedule
+        year_match = re.search(r"\b(20\d{2})\b", text)
+        year = int(year_match.group(1)) if year_match else datetime.date.today().year
+
+        entries: list[Collection] = []
+
+        # 2. Bulky / hazardous dates (e.g. "LUTY (27.02.2026)"), listed below the
+        #    bulky waste heading.
+        heading_pos = text.find(BULKY_HEADING)
+        bulky_text = text[heading_pos:] if heading_pos != -1 else text
+        for d_str, m_str, y_str in re.findall(
+            r"(\d{1,2})\.(\d{1,2})\.(\d{4})", bulky_text
+        ):
             try:
-                yield datetime.date(year, month, day), MIXED_WASTE
+                date = datetime.date(int(y_str), int(m_str), int(d_str))
             except ValueError:
                 continue
+            entries.append(Collection(date=date, t=BULKY_WASTE, icon=Icons.BULKY))
 
+        # 3. Monthly collection dates table
+        table_match = re.search(
+            r"zmieszane\s+(?:20\d{2})?\s*(.*?)\s*" + re.escape(BULKY_HEADING),
+            text,
+            re.DOTALL | re.IGNORECASE,
+        )
+        table_text = table_match.group(1) if table_match else text
 
-@final
-class Source(BaseSource):
-    TITLE = "Gmina Bochnia"
-    DESCRIPTION = "Source for Gmina Bochnia waste collection schedule (Poland)"
-    URL = "https://bochnia-gmina.pl"
-    COUNTRY = "pl"
-    SOURCE_CODEOWNERS: ClassVar[list] = ["@Sairento-92"]
-    RAISE_ON_EMPTY = True
+        zmieszane_part = table_text.split("Worek:")[0].strip().replace("\n", " ")
+        raw_tokens = [t.strip() for t in zmieszane_part.split() if t.strip()]
 
-    REGIONS = tuple(region(town, town=town) for town in _TOWNS_PDF_MAP)
+        month_days: list[list[int]] = []
+        cur_month: list[int] = []
 
-    WASTE_TYPES: ClassVar[list] = [wt.GENERAL_WASTE, wt.BULKY_WASTE]
+        for tok in raw_tokens:
+            nums = [
+                int(n) for n in re.findall(r"\b(\d{1,2})\b", tok) if 1 <= int(n) <= 31
+            ]
+            if not nums:
+                continue
 
-    TEST_CASES: ClassVar[dict] = {
-        "Baczkow": {"town": "Baczków"},
-        "Proszowki": {"town": "Proszówki"},
-        "Lapczyca": {"town": "Łapczyca"},
-    }
+            cur_month.extend(nums)
+            if tok.endswith(","):
+                continue
+            month_days.append(cur_month)
+            cur_month = []
+            if len(month_days) == 12:
+                break
 
-    PARAMS = (config_params.city(field="town"),)
+        if cur_month and len(month_days) < 12:
+            month_days.append(cur_month)
 
-    HOWTO: ClassVar[dict] = {
-        "en": (
-            "Enter the name of the town in Gmina Bochnia "
-            "(e.g. Baczków, Damienice, Proszówki, Łapczyca, etc.)."
-        ),
-    }
+        for m_idx, days in enumerate(month_days):
+            month = m_idx + 1
+            for d in days:
+                try:
+                    date = datetime.date(year, month, d)
+                except ValueError:
+                    continue
+                entries.append(
+                    Collection(date=date, t=MIXED_WASTE, icon=Icons.GENERAL_WASTE)
+                )
 
-    retrieve = HttpGetRetriever(url=_pdf_url)
-    parse = PdfTextParser(min_chars=100)
-    preprocess = staticmethod(_rows)
-    transform = ICSTransformer(
-        type_value_map={
-            MIXED_WASTE: wt.GENERAL_WASTE,
-            BULKY_WASTE: wt.BULKY_WASTE,
-        }
-    )
+        return entries

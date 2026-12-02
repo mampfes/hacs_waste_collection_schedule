@@ -1,97 +1,121 @@
-"""Landkreis Ravensburg (rv.de).
+# mostly copied from abfallwirtschaft_pforzheim_de.py
+from html.parser import HTMLParser
 
-Athos "WasteManagementServlet" wizard, plain German shape with an extra
-repeated ``forward`` step: one field-setting step (city/street/house
-number), then the wizard advances through the container-selection page
-*twice* with an unchanged POST body before the download step (the legacy
-source posts ``SubmitAction=forward`` back-to-back without touching the
-form state in between, and the live servlet only reaches the calendar page
-after both).
-"""
+import requests
+from waste_collection_schedule import Collection, Icons  # type: ignore[attr-defined]
+from waste_collection_schedule.service.ICS import ICS
 
-from typing import ClassVar, final
+TITLE = "Landkreis Ravensburg"
+DESCRIPTION = "Source for Landkreis Ravensburg."
+URL = "https://www.rv.de/"
+TEST_CASES = {
+    "Altshausen Altshauser Weg 1 ": {
+        "ort": "Altshausen",
+        "strasse": "Altshauser Weg",
+        "hnr": 1,
+        "hnr_zusatz": "",
+    },
+    "Hoßkirch, Ob den Gärten 1": {
+        "ort": "Hoßkirch",
+        "strasse": "Ob den Gärten",
+        "hnr": "1",
+        "hnr_zusatz": "",
+    },
+    "Bad Kreznach, Steubenstraße 5645A": {
+        "ort": "bAd KrezNach",
+        "strasse": "steuBenstraße",
+        "hnr": 5645,
+        "hnr_zusatz": "A",
+    },
+}
 
-from waste_collection_schedule import parsers
-from waste_collection_schedule import waste_types as wt
-from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import (
-    city,
-    house_number,
-    street,
-    text_field,
-)
-from waste_collection_schedule.retrievers import AthosWasteManagementRetriever
-from waste_collection_schedule.transformers import ICSTransformer
 
-_SERVLET = "http://athos-onlinedienste.rv.de:8080/WasteManagementRavensburgPrivat/WasteManagementServlet"
+ICON_MAP = {
+    "Restmuelltonne": Icons.GENERAL_WASTE,
+    "Biotonne": Icons.BIO_KITCHEN,
+    "Papiertonne": Icons.PAPER,
+    "Gelbe": Icons.RECYCLING,
+}
 
 
-@final
-class Source(BaseSource):
-    TITLE = "Landkreis Ravensburg"
-    DESCRIPTION = "Source for Landkreis Ravensburg."
-    URL = "https://www.rv.de/"
-    COUNTRY = "de"
+API_URL = "http://athos-onlinedienste.rv.de:8080/WasteManagementRavensburgPrivat/WasteManagementServlet"
 
-    RAISE_ON_EMPTY = True
 
-    TEST_CASES: ClassVar[dict] = {
-        "Altshausen Altshauser Weg 1 ": {
-            "ort": "Altshausen",
-            "strasse": "Altshauser Weg",
-            "hnr": 1,
-            "hnr_zusatz": "",
-        },
-        "Hoßkirch, Ob den Gärten 1": {
-            "ort": "Hoßkirch",
-            "strasse": "Ob den Gärten",
-            "hnr": "1",
-            "hnr_zusatz": "",
-        },
-        "Bad Kreznach, Steubenstraße 5645A": {
-            "ort": "bAd KrezNach",
-            "strasse": "steuBenstraße",
-            "hnr": 5645,
-            "hnr_zusatz": "A",
-        },
-    }
+class HiddenInputParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self._args = {}
 
-    PARAMS = (
-        city(field="ort"),
-        street(field="strasse"),
-        house_number(field="hnr"),
-        text_field("hnr_zusatz", "Address suffix", default=""),
-    )
+    @property
+    def args(self):
+        return self._args
 
-    retrieve = AthosWasteManagementRetriever(
-        url=_SERVLET,
-        initial_params={"SubmitAction": "wasteDisposalServices", "InFrameMode": "TRUE"},
-        steps=[
-            {
-                "submit_action": "CITYCHANGED",
-                "fields": lambda ort, strasse, hnr, hnr_zusatz="", **_: {
-                    "Ort": ort,
-                    "Strasse": strasse,
-                    "Hausnummer": str(hnr),
-                    "Hausnummerzusatz": hnr_zusatz,
-                },
-            },
-            {"submit_action": "forward"},
-            {"submit_action": "forward"},
-            {
-                "submit_action": "filedownload_ICAL",
-                "fields": lambda **_: {
-                    "ApplicationName": "com.athos.nl.mvc.abfterm.AbfuhrTerminModel",
-                },
-            },
-        ],
-    )
-    parse = parsers.IcsParser()
-    transform = ICSTransformer(
-        type_value_map={
-            "restmuelltonne": wt.GENERAL_WASTE,
-            "biotonne": wt.ORGANIC,
-            "papiertonne": wt.PAPER,
-            "gelbe tonne": wt.RECYCLABLES,
-        }
-    )
+    def handle_starttag(self, tag, attrs):
+        if tag == "input":
+            d = dict(attrs)
+            if str(d["type"]).lower() == "hidden":
+                self._args[d["name"]] = d["value"] if "value" in d else ""
+
+
+class Source:
+    def __init__(self, ort: str, strasse: str, hnr: str | int, hnr_zusatz: str | int):
+        self._ort: str = ort
+        self._strasse: str = strasse
+        self._hnr: str | int = hnr
+        self._hnr_zusatz: str | int = hnr_zusatz
+        self._ics = ICS()
+
+    def fetch(self):
+        session = requests.session()
+
+        r = session.get(
+            API_URL,
+            params={"SubmitAction": "wasteDisposalServices", "InFrameMode": "TRUE"},
+        )
+        r.raise_for_status()
+        r.encoding = "utf-8"
+
+        parser = HiddenInputParser()
+        parser.feed(r.text)
+
+        args = parser.args
+        args["Ort"] = self._ort
+        args["Strasse"] = self._strasse
+        args["Hausnummer"] = str(self._hnr)
+        args["Hausnummerzusatz"] = self._hnr_zusatz
+        args["SubmitAction"] = "CITYCHANGED"
+        r = session.post(
+            API_URL,
+            data=args,
+        )
+        r.raise_for_status()
+
+        args["SubmitAction"] = "forward"
+        r = session.post(
+            API_URL,
+            data=args,
+        )
+        r.raise_for_status()
+        r = session.post(
+            API_URL,
+            data=args,
+        )
+        r.raise_for_status()
+
+        args["ApplicationName"] = "com.athos.nl.mvc.abfterm.AbfuhrTerminModel"
+        args["SubmitAction"] = "filedownload_ICAL"
+
+        r = session.post(
+            API_URL,
+            data=args,
+        )
+        r.raise_for_status()
+
+        dates = self._ics.convert(r.text)
+
+        entries = []
+        for d in dates:
+            entries.append(
+                Collection(d[0], d[1].strip(), ICON_MAP.get(d[1].split(" ")[0]))
+            )
+        return entries

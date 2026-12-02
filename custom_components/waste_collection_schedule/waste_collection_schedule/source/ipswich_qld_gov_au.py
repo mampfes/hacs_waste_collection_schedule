@@ -1,99 +1,157 @@
-import re
-from typing import Any, ClassVar, final
+from urllib.parse import quote
 
-from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import street, text_field
-from waste_collection_schedule.field_terms import POSTCODE
-from waste_collection_schedule.service.WhatBinDay import (
-    TYPE_VALUE_MAP,
-    WhatBinDayParser,
-    WhatBinDayRetriever,
-)
-from waste_collection_schedule.transformers import RowTransformer
+import requests
+from waste_collection_schedule import Collection, Icons
+from waste_collection_schedule.exceptions import SourceArgumentNotFound
+from waste_collection_schedule.service.WhatBinDay import WhatBinDayService
 
-# Ipswich's own config has no separate house-number field (a single combined
-# "street" text plus "suburb"), which fits neither WhatBinDayRetriever's
-# separate-fields shape (Kingston/Surf Coast) nor its single-free-text-field
-# split_address (Lismore); split_params covers a source whose field shape
-# doesn't fit either.
-_STREET_RE = re.compile(r"^(?P<number>\d+[A-Za-z]?(?:-\d+[A-Za-z]?)?)\s+(?P<name>.+)$")
+TITLE = "Ipswich City Council"
+DESCRIPTION = "Source for Ipswich City Council rubbish collection."
+URL = "https://www.ipswich.qld.gov.au"
+COUNTRY = "au"
+SOURCE_CODEOWNERS = ["@CRZTFR"]
+# Every case carries a post_code. Without one the source falls back to the
+# council app's shared Google key, which is regularly out of quota, so cases
+# omitting it fail on a third party's billing rather than on this source.
+TEST_CASES = {
+    "Camira State School": {
+        "street": "184-202 Old Logan Rd",
+        "suburb": "Camira",
+        "post_code": "4300",
+    },
+    "Random": {
+        "street": "50 Brisbane Road",
+        "suburb": "Redbank",
+        "post_code": "4301",
+    },
+    "Ipswich CBD": {
+        "street": "1 Bell Street",
+        "suburb": "Ipswich",
+        "post_code": "4305",
+    },
+}
 
+HOW_TO_GET_ARGUMENTS_DESCRIPTION = {
+    "en": "Use your street number and street name (including the street type, e.g. Road, Street, Avenue) for `street`, and the suburb name only for `suburb`. Do not add QLD or Australia. Adding your `post_code` is optional but recommended: it skips the council app's address search, which is shared between all of its users and is regularly out of quota."
+}
 
-def _split_params(params: "dict[str, Any]") -> dict:
-    street = " ".join(str(params["street"]).split())
-    suburb = " ".join(str(params["suburb"]).split())
-    match = _STREET_RE.match(street)
-    street_number = match.group("number") if match else ""
-    street_name = match.group("name") if match else street
-    post_code = " ".join(str(params.get("post_code") or "").split())
-    return {
-        "street_number": street_number,
-        "street_name": street_name,
-        "suburb": suburb,
-        "post_code": post_code,
-        # Written the same into both long_name and short_name when posted
-        # manually (post_code given): confirmed live, the abbreviation
-        # alone isn't reliably accepted. Only reaches Google at all when
-        # post_code is absent, in which case Google's own result is used
-        # verbatim regardless of this value.
-        "state": "Queensland",
+PARAM_DESCRIPTIONS = {
+    "en": {
+        "street": "Street number and street name, e.g. 50 Brisbane Road.",
+        "suburb": "Suburb name, e.g. Redbank.",
+        "post_code": "Optional four-digit post code, e.g. 4301.",
     }
+}
 
-
-@final
-class Source(BaseSource):
-    TITLE = "Ipswich City Council"
-    DESCRIPTION = "Source for Ipswich City Council rubbish collection."
-    URL = "https://www.ipswich.qld.gov.au"
-    COUNTRY = "au"
-    RAISE_ON_EMPTY = True
-    SOURCE_CODEOWNERS: ClassVar[list] = ["@CRZTFR"]
-
-    TEST_CASES: ClassVar[dict] = {
-        "Camira State School": {
-            "street": "184-202 Old Logan Rd",
-            "suburb": "Camira",
-            "post_code": "4300",
-        },
-        "Random": {
-            "street": "50 Brisbane Road",
-            "suburb": "Redbank",
-            "post_code": "4301",
-        },
-        "Ipswich CBD": {
-            "street": "1 Bell Street",
-            "suburb": "Ipswich",
-            "post_code": "4305",
-        },
+PARAM_TRANSLATIONS = {
+    "en": {
+        "street": "Street",
+        "suburb": "Suburb",
+        "post_code": "Post code",
     }
+}
 
-    HOWTO: ClassVar[dict] = {
-        "en": (
-            "Use your street number and street name (including the street "
-            "type, e.g. Road, Street, Avenue) for street, and the suburb "
-            "name only for suburb. Do not add QLD or Australia. Adding "
-            "your post code is optional but recommended: it skips the "
-            "council app's own address search, which is shared between "
-            "all of its users and is regularly out of quota."
-        ),
-    }
+APP_PACKAGE = "com.socketsoftware.whatbinday.ipswich"
+CONFIG_URL = "https://api.whatbinday.com/V3/Device/{}/Config"
 
-    PARAMS = (
-        street(),
-        text_field("suburb", "Suburb"),
-        text_field("post_code", term=POSTCODE, optional=True),
-    )
+ICON_MAP = {
+    "WasteBin": Icons.GENERAL_WASTE,
+    "RecycleBin": Icons.RECYCLING,
+    "GreenBin": Icons.ORGANIC,
+    "GlassBin": Icons.GLASS,
+}
 
-    # Posting the address directly (post_code given) resolves the same
-    # schedule Google's own geocode result would -- the service matches on
-    # the address components, not real coordinates -- so skip Google, and
-    # its per-council-app quota shared by every user of it, whenever a
-    # post_code is available; fall back to Google only when it's not.
-    retrieve = WhatBinDayRetriever(
-        location_key="ipswich_city_council",
-        split_params=_split_params,
-        google_geocode=lambda source: not source.params.get("post_code"),
-        app_package="com.socketsoftware.whatbinday.ipswich",
-    )
-    parse = WhatBinDayParser()
-    transform = RowTransformer(type_value_map=TYPE_VALUE_MAP)
+BIN_NAMES = {
+    "WasteBin": "Waste Bin",
+    "RecycleBin": "Recycle Bin",
+    "GreenBin": "Garden Organics (GO)",
+    "GlassBin": "Glass Bin",
+}
+
+
+class Source:
+    def __init__(self, street, suburb, post_code=None):
+        self._street = " ".join(str(street).split())
+        self._suburb = " ".join(str(suburb).split())
+        self._post_code = " ".join(str(post_code or "").split())
+        self._service = WhatBinDayService(
+            location_key="ipswich_city_council",
+            icon_map=ICON_MAP,
+            bin_names=BIN_NAMES,
+            app_package=APP_PACKAGE,
+        )
+
+    def _address_data(self) -> dict:
+        """Build the council's address payload without geocoding.
+
+        The service matches on the address components, not the coordinates:
+        a payload carrying 0/0 resolves the same schedule as the rooftop
+        result Google returns. It does need the state spelled out in full
+        and a post code belonging to the suburb; with the abbreviated "QLD"
+        in place of "Queensland" it reports that it found no bin services.
+        """
+        number, _, name = self._street.partition(" ")
+        if not name:
+            raise SourceArgumentNotFound("street", self._street)
+        return self._service.build_address_data(
+            street_number=number,
+            street_name=name,
+            suburb=self._suburb,
+            post_code=self._post_code,
+            state="Queensland",
+            coordinates={"lat": 0, "lng": 0},
+        )
+
+    def _geocode(self) -> dict:
+        device_key = self._service.register_device()
+        config_response = requests.get(
+            CONFIG_URL.format(device_key),
+            headers=self._service.HEADERS,
+            timeout=30,
+        )
+        config_response.raise_for_status()
+        config_payload = config_response.json()
+        if not config_payload.get("success"):
+            raise RuntimeError(
+                "Device configuration failed: "
+                f"{config_payload.get('info') or 'Unknown error'}"
+            )
+
+        search_url = config_payload["data"]["config"]["googleAddressSearchURL"]
+        address = f"{self._street}, {self._suburb} QLD, Australia"
+        geocode_response = requests.get(
+            search_url.replace("%s", quote(address, safe="")),
+            headers=self._service.HEADERS,
+            timeout=30,
+        )
+        geocode_response.raise_for_status()
+        geocode_payload = geocode_response.json()
+
+        # The key belongs to the council's own app and is shared by every user
+        # of it, so it is regularly out of quota. Without this check an
+        # exhausted key is indistinguishable from an unknown street, and the
+        # visitor is told to correct an address that was right all along.
+        status = geocode_payload.get("status")
+        if status not in ("OK", "ZERO_RESULTS"):
+            raise RuntimeError(
+                "Ipswich City Council's address search is unavailable "
+                f"(Google returned {status}). Supplying post_code skips it."
+            )
+
+        for result in geocode_payload.get("results", []):
+            component_types = {
+                component_type
+                for component in result.get("address_components", [])
+                for component_type in component.get("types", [])
+            }
+            if {"street_number", "route", "locality"}.issubset(component_types):
+                return result
+
+        raise SourceArgumentNotFound("street", self._street)
+
+    def fetch(self) -> list[Collection]:
+        location = self._address_data() if self._post_code else self._geocode()
+        entries = self._service.get_collection_schedule(location)
+        if not entries:
+            raise SourceArgumentNotFound("street", self._street)
+        return entries

@@ -1,184 +1,161 @@
-"""Zweckverband Abfallwirtschaft Kreis Bergstraße (zakb.de).
-
-Demonstrates: the Athos wizard fronted by a CMS rather than served by the
-servlet directly, which is what the three non-default
-``AthosWasteManagementRetriever`` settings here express. The page is a TYPO3
-page, so its hidden inputs are that page's own login-form tokens and must not
-be posted back (``state="none"``); the action field is spelled
-``submitAction``; and the download step posts a fresh two-field payload
-instead of the accumulated form (``"reset": True``).
-
-The site silently ignores an Ort/Strasse value that doesn't exactly match its
-own internal spelling (e.g. "Wiesenpromenade-West" vs. a visitor's
-"Wiesenpromenade West") instead of rejecting it, which used to fail deep
-inside ICS parsing on the final download. Ort and Strasse are therefore
-submitted in separate steps (rather than one combined step) so each can be
-validated against that response's own ``<select>`` options first, via
-``initial_validate``/``validate``, with close-match suggestions (#7365).
-"""
-
 import re
 from difflib import get_close_matches
-from typing import ClassVar, final
 
-from waste_collection_schedule import waste_types as wt
-from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import (
-    house_number,
-    municipality,
-    street,
-    text_field,
-)
+import requests
+from waste_collection_schedule import Collection, Icons  # type: ignore[attr-defined]
 from waste_collection_schedule.exceptions import SourceArgumentNotFoundWithSuggestions
-from waste_collection_schedule.parsers import IcsParser
-from waste_collection_schedule.retrievers import AthosWasteManagementRetriever
-from waste_collection_schedule.transformers import ICSTransformer
+from waste_collection_schedule.service.ICS import ICS
+
+TITLE = "Zweckverband Abfallwirtschaft Kreis Bergstraße"
+DESCRIPTION = "Source for Zweckverband Abfallwirtschaft Kreis Bergstraße."
+URL = "https://www.zakb.de"
+TEST_CASES = {
+    "Abtsteinach, Am Hofböhl 1 ": {
+        "ort": "Abtsteinach",
+        "strasse": "Am Hofböhl",
+        "hnr": "1",
+        "hnr_zusatz": "",
+    },
+    "Gorxheimertal, Am Herrschaftswald 10": {
+        "ort": "Gorxheimertal",
+        "strasse": "Am Herrschaftswald",
+        "hnr": "10",
+    },
+    "Rimbach, Ahornweg 1 B": {
+        "ort": "Rimbach",
+        "strasse": "Ahornweg",
+        "hnr": "1",
+        "hnr_zusatz": "B",
+    },
+    "Zwingenberg, Diefenbachstraße 57": {
+        "ort": "Zwingenberg",
+        "strasse": "Diefenbachstraße",
+        "hnr": 57,
+        "hnr_zusatz": "",
+    },
+    "Bensheim im Bangert 9 a": {
+        "ort": "Bensheim",
+        "strasse": "Im Bangert",
+        "hnr": 9,
+        "hnr_zusatz": "A",
+    },
+    "Zwingenberg, Wiesenpromenade-West 41": {
+        "ort": "Zwingenberg",
+        "strasse": "Wiesenpromenade-West",
+        "hnr": 41,
+    },
+}
 
 
-def _select_options(html: str, select_id: str) -> list[str]:
+ICON_MAP = {
+    "Restabfallbehaelter": Icons.GENERAL_WASTE,
+    "Restabfallcontainer": Icons.GENERAL_WASTE,
+    "Bioabfallbehaelter": Icons.BIO_KITCHEN,
+    "Papierbehaelter": Icons.PAPER,
+    "Papiercontainer": Icons.PAPER,
+    "Gelber Sack": Icons.PLASTIC_PACKAGING,
+    "Gruensperrmuell": Icons.GARDEN,
+}
+
+
+API_URL = "https://www.zakb.de/online-service/abfallkalender/"
+
+
+PARAM_TRANSLATIONS = {
+    "de": {
+        "ort": "Ort",
+        "strasse": "Straße",
+        "hnr": "Hausnummer",
+        "hnr_zusatz": "Hausnummerzusatz",
+    },
+    "en": {
+        "ort": "City",
+        "strasse": "Street",
+        "hnr": "House number",
+        "hnr_zusatz": "House number addition",
+    },
+}
+
+
+def _extract_select_options(html: str, select_id: str) -> list[str]:
     match = re.search(rf'<select id="{select_id}".*?</select>', html, re.S)
     if not match:
         return []
     return re.findall(r'value="([^"]*)"', match.group(0))
 
 
-def _validate_ort(response, source) -> None:
-    ort = source.params["ort"]
-    options = _select_options(response.text, "Ort")
-    if options and ort not in options:
-        raise SourceArgumentNotFoundWithSuggestions(
-            "ort", ort, get_close_matches(ort, options, n=5, cutoff=0.4) or options
-        )
+class Source:
+    def __init__(self, ort: str, strasse: str, hnr: str | int, hnr_zusatz: str = ""):
+        self._ort: str = ort
+        self._strasse: str = strasse
+        self._hnr: str = str(hnr)
+        self._hnr_zusatz: str = hnr_zusatz
+        self._ics = ICS()
 
+    def fetch(self):
+        # inizilize session
+        session = requests.Session()
 
-def _validate_strasse(response, source) -> None:
-    strasse = source.params["strasse"]
-    options = _select_options(response.text, "Strasse")
-    if options and strasse not in options:
-        raise SourceArgumentNotFoundWithSuggestions(
-            "strasse",
-            strasse,
-            get_close_matches(strasse, options, n=5, cutoff=0.4) or options,
-        )
+        # make request to get session cookie and available cities
+        r = session.get(API_URL)
+        r.raise_for_status()
 
+        ort_options = _extract_select_options(r.text, "Ort")
+        if ort_options and self._ort not in ort_options:
+            raise SourceArgumentNotFoundWithSuggestions(
+                "ort",
+                self._ort,
+                get_close_matches(self._ort, ort_options, n=5, cutoff=0.4)
+                or ort_options,
+            )
 
-API_URL = "https://www.zakb.de/online-service/abfallkalender/"
-
-# Every bin type the form offers; the calendar only lists the ones the
-# address actually has, so all of them are always ticked.
-_ALL_BINS = {
-    f"aos[CheckBox{name}]": "on"
-    for name in (
-        "Restabfallbehaelter",
-        "Restabfallcontainer",
-        "Bioabfallbehaelter",
-        "Papierbehaelter",
-        "Papiercontainer",
-        "Gruensperrmuell",
-        "Gelber+Sack",
-        "DSD-Container",
-    )
-}
-
-
-@final
-class Source(BaseSource):
-    TITLE = "Zweckverband Abfallwirtschaft Kreis Bergstraße"
-    DESCRIPTION = "Source for Zweckverband Abfallwirtschaft Kreis Bergstraße."
-    URL = "https://www.zakb.de"
-    COUNTRY = "de"
-    RAISE_ON_EMPTY = True
-
-    TEST_CASES: ClassVar[dict] = {
-        "Abtsteinach, Am Hofböhl 1 ": {
-            "ort": "Abtsteinach",
-            "strasse": "Am Hofböhl",
-            "hnr": "1",
-            "hnr_zusatz": "",
-        },
-        "Gorxheimertal, Am Herrschaftswald 10": {
-            "ort": "Gorxheimertal",
-            "strasse": "Am Herrschaftswald",
-            "hnr": "10",
-        },
-        "Rimbach, Ahornweg 1 B": {
-            "ort": "Rimbach",
-            "strasse": "Ahornweg",
-            "hnr": "1",
-            "hnr_zusatz": "B",
-        },
-        "Zwingenberg, Diefenbachstraße 57": {
-            "ort": "Zwingenberg",
-            "strasse": "Diefenbachstraße",
-            "hnr": 57,
-            "hnr_zusatz": "",
-        },
-        "Bensheim im Bangert 9 a": {
-            "ort": "Bensheim",
-            "strasse": "Im Bangert",
-            "hnr": 9,
-            "hnr_zusatz": "A",
-        },
-        "Zwingenberg, Wiesenpromenade-West 41": {
-            "ort": "Zwingenberg",
-            "strasse": "Wiesenpromenade-West",
-            "hnr": 41,
-        },
-    }
-
-    PARAMS = (
-        municipality(field="ort"),
-        street(field="strasse"),
-        house_number(field="hnr"),
-        text_field("hnr_zusatz", "House number addition", optional=True),
-    )
-
-    retrieve = AthosWasteManagementRetriever(
-        url=API_URL,
-        initial_params={},
-        state="none",
-        submit_action_field="submitAction",
-        initial_validate=_validate_ort,
-        steps=[
-            {
-                # Ort alone: the response's own Strasse <select> only lists
-                # this city's streets once it's submitted, which is what
-                # the next step's validate checks the given value against.
-                "submit_action": "CITYCHANGED",
-                "fields": lambda ort, **_: {
-                    "aos[Ort]": ort,
-                    **_ALL_BINS,
-                    "pageName": "Lageadresse",
-                },
-                "validate": _validate_strasse,
-            },
-            {
-                "submit_action": "nextPage",
-                "fields": lambda strasse, hnr, hnr_zusatz="", **_: {
-                    "aos[Strasse]": strasse,
-                    "aos[Hausnummer]": str(hnr),
-                    "aos[Hausnummerzusatz]": hnr_zusatz or "",
-                },
-            },
-            {
-                "submit_action": "filedownload_ICAL",
-                "reset": True,
-                "fields": lambda **_: {"pageName": "Terminliste"},
-            },
-        ],
-    )
-    parse = IcsParser()
-    transform = ICSTransformer(
-        type_value_map={
-            "restabfallbehaelter": wt.GENERAL_WASTE,
-            "restabfallcontainer": wt.GENERAL_WASTE,
-            "bioabfallbehaelter": wt.ORGANIC,
-            "papierbehaelter": wt.PAPER,
-            "papiercontainer": wt.PAPER,
-            "gelber sack": wt.RECYCLABLES,
-            "gruensperrmuell": wt.GARDEN_WASTE,
+        args = {
+            "aos[Ort]": self._ort,
+            "aos[CheckBoxRestabfallbehaelter]": "on",
+            "aos[CheckBoxRestabfallcontainer]": "on",
+            "aos[CheckBoxBioabfallbehaelter]": "on",
+            "aos[CheckBoxPapierbehaelter]": "on",
+            "aos[CheckBoxPapiercontainer]": "on",
+            "aos[CheckBoxGruensperrmuell]": "on",
+            "aos[CheckBoxGelber+Sack]": "on",
+            "aos[CheckBoxDSD-Container]": "on",
+            "submitAction": "CITYCHANGED",
+            "pageName": "Lageadresse",
         }
-    )
 
-    def __init__(self, ort: str, strasse: str, hnr: "str | int", hnr_zusatz: str = ""):
-        super().__init__(ort=ort, strasse=strasse, hnr=str(hnr), hnr_zusatz=hnr_zusatz)
+        # make request to call CITYCHANGED and get the streets available for this city.
+        # The site uses its own street-name spelling (e.g. hyphens instead of spaces),
+        # so validate against it and offer suggestions instead of failing deep in ICS parsing.
+        r = session.post(API_URL, data=args)
+        r.raise_for_status()
+
+        strasse_options = _extract_select_options(r.text, "Strasse")
+        if strasse_options and self._strasse not in strasse_options:
+            raise SourceArgumentNotFoundWithSuggestions(
+                "strasse",
+                self._strasse,
+                get_close_matches(self._strasse, strasse_options, n=5, cutoff=0.4)
+                or strasse_options,
+            )
+
+        args["aos[Strasse]"] = self._strasse
+        args["aos[Hausnummer]"] = self._hnr
+        args["aos[Hausnummerzusatz]"] = self._hnr_zusatz
+
+        # make request to set data for session
+        args["submitAction"] = "nextPage"
+        r = session.post(API_URL, data=args)
+        r.raise_for_status()
+
+        # make request to get ical file
+        r = session.post(
+            API_URL,
+            data={"submitAction": "filedownload_ICAL", "pageName": "Terminliste"},
+        )
+        r.raise_for_status()
+
+        dates = self._ics.convert(r.text)
+        entries = []
+        for d in dates:
+            entries.append(Collection(d[0], d[1].strip(), ICON_MAP.get(d[1].strip())))
+        return entries

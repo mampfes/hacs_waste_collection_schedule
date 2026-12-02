@@ -1,7 +1,6 @@
 {
   "domain": "waste_collection_schedule",
   "name": "Waste Collection Schedule",
-  "after_dependencies": ["frontend", "http", "lovelace"],
   "codeowners": ["@mampfes"],
   "config_flow": true,
   "dependencies": [],
@@ -15,10 +14,8 @@
     "beautifulsoup4",
     "lxml",
     "pycryptodome",
-    "pypdf>=6.20.0",
-    "curl_cffi>=0.7.0",
-    "Babel>=2.12.0",
-    "holidays>=0.40"
+    "pypdf",
+    "curl_cffi>=0.7.0"
   ],
-  "version": "3.0.0-beta.12"
+  "version": "2.36.0"
 }

@@ -1,13 +1,12 @@
 import os
 import sys
 from collections.abc import Iterable
-from datetime import date
 from functools import cache
 from importlib import import_module
 from inspect import Parameter, signature
 from types import GeneratorType, ModuleType
 from typing import Any
-from unittest.mock import MagicMock, patch
+from unittest.mock import patch
 
 import pytest
 import yaml
@@ -22,133 +21,6 @@ from update_docu_links import (  # isort:skip
 SOURCES_NO_COUNTRY = [g.split("/")[-1].removesuffix(".md") for g in BLACK_LIST]
 SOURCES_TO_EXCLUDE = ["__init__.py", "example.py"]
 SOURCES_EXCLUDE_TEST_CASE_CHECK = ["multiple"]
-
-
-@pytest.mark.parametrize("case", ["Unknown address", "Uncovered apartment address"])
-def test_stockholm_address_errors_blame_the_entered_address(case):
-    import cassette
-    from fixtures_support import error_fixture_path
-    from waste_collection_schedule.exceptions import SourceArgumentNotFound
-    from waste_collection_schedule.source.stockholmvattenochavfall_se import Source
-
-    args = Source.ERROR_TEST_CASES[case]
-    with (
-        cassette.replaying(error_fixture_path("stockholmvattenochavfall_se", case)),
-        pytest.raises(SourceArgumentNotFound) as error,
-    ):
-        Source(street="Drottninggatan", **args).fetch()
-    assert type(error.value) is SourceArgumentNotFound
-    assert error.value.argument == "address"
-    assert args["address"] in str(error.value)
-    if case == "Uncovered apartment address":
-        assert "villa och radhus" in str(error.value)
-
-
-@pytest.mark.parametrize(
-    ("value", "expected"),
-    [
-        ("Storsvängen 1, Hägersten, 12941", "Storsvängen 1, Hägersten, 129 41"),
-        ("Storsvängen 1, Hägersten, 129 41", "Storsvängen 1, Hägersten, 129 41"),
-        ("Storsvängen 1, Hägersten", "Storsvängen 1, Hägersten"),
-        ("Daltorpsvägen 28, Vällingby, 16244", "Daltorpsvägen 28, Vällingby, 162 44"),
-        ("Hjortronvägen 3, Bromma", "Hjortronvägen 3, Bromma"),
-        ("Gamla Tyresövägen 305, Enskededalen", "Gamla Tyresövägen 305, Enskededalen"),
-        ("Storsvängen 1, Hägersten,12941", "Storsvängen 1, Hägersten,129 41"),
-        ("", ""),
-        (None, ""),
-    ],
-)
-def test_stockholm_unspaced_postcode_is_normalised(value, expected):
-    from waste_collection_schedule.source.stockholmvattenochavfall_se import (
-        _space_swedish_postcode,
-    )
-
-    assert _space_swedish_postcode(value) == expected
-
-
-@pytest.mark.parametrize("area_name", [None, ""])
-def test_threer_empty_area_offers_the_top_level(area_name):
-    from waste_collection_schedule.exceptions import (
-        SourceArgumentRequiredWithSuggestions,
-    )
-    from waste_collection_schedule.service import ThreeR
-    from waste_collection_schedule.source.delight_system_com import Source
-
-    args = {"language_code": "en", "municipality": "Shinjuku City"}
-    if area_name is not None:
-        args["area_name"] = area_name
-    with (
-        patch.object(ThreeR, "_resolve_municipality", return_value="shinjukuku"),
-        patch.object(
-            ThreeR,
-            "_fetch_area_list",
-            return_value=[{"area_name": "Aizumi-cho", "area_id": "42"}],
-        ),
-        pytest.raises(SourceArgumentRequiredWithSuggestions) as error,
-    ):
-        Source(**args).fetch()
-    assert error.value.argument == "area_name"
-    assert list(error.value.suggestions) == ["Aizumi-cho"]
-
-
-@pytest.mark.parametrize("failure", ["timeout", "http", "json"])
-def test_threer_registration_failure_is_not_an_address_error(failure):
-    from curl_cffi.requests.exceptions import HTTPError, Timeout
-    from waste_collection_schedule.service import ThreeR
-    from waste_collection_schedule.source.delight_system_com import Source
-
-    error = {
-        "timeout": Timeout("upstream timed out"),
-        "http": HTTPError("503 Service Unavailable"),
-        "json": ValueError("invalid JSON response"),
-    }[failure]
-    with (
-        patch.object(ThreeR, "_resolve_municipality", return_value="shinjukuku"),
-        patch.object(ThreeR, "_resolve_area_id", return_value="42"),
-        patch.object(ThreeR, "_api_get", side_effect=error),
-        pytest.raises(type(error)) as raised,
-    ):
-        Source(
-            language_code="en", municipality="Shinjuku City", area_name="Aizumi-cho"
-        ).fetch()
-    assert raised.value is error
-
-
-def test_threer_registration_area_rejection_still_names_the_argument():
-    from waste_collection_schedule.exceptions import SourceArgumentNotFound
-    from waste_collection_schedule.service import ThreeR
-    from waste_collection_schedule.source.delight_system_com import Source
-
-    with (
-        patch.object(ThreeR, "_resolve_municipality", return_value="shinjukuku"),
-        patch.object(ThreeR, "_resolve_area_id", return_value="42"),
-        patch.object(
-            ThreeR, "_api_get", side_effect=ThreeR.ThreeRError("invalid area")
-        ),
-        pytest.raises(SourceArgumentNotFound) as error,
-    ):
-        Source(
-            language_code="en", municipality="Shinjuku City", area_name="Aizumi-cho"
-        ).fetch()
-    assert error.value.argument == "area_name"
-
-
-def _uses_base_source_init(source_cls: type) -> bool:
-    """Return True for new-style sources relying on BaseSource.__init__(**kwargs).
-
-    Such sources accept their constructor kwargs through the inherited base
-    __init__, so the valid/mandatory parameter names come from PARAMS rather
-    than the (``**kwargs``-only) signature.
-    """
-    try:
-        from waste_collection_schedule.base_source import BaseSource
-    except Exception:
-        return False
-    return (
-        isinstance(source_cls, type)
-        and issubclass(source_cls, BaseSource)
-        and getattr(source_cls, "__init__", None) is BaseSource.__init__
-    )
 
 
 EXTRA_INFO_TYPES: dict[str, type] = {
@@ -224,35 +96,6 @@ def _load_ics_yaml(source: str) -> Any:
         return yaml.safe_load(file)
 
 
-_SENTINEL = object()
-
-
-def _source_meta(module: ModuleType, name: str, default=_SENTINEL):
-    """Resolve a source's metadata attribute.
-
-    Legacy sources declare metadata (TITLE, URL, TEST_CASES, ...) at module
-    level. New-style (BaseSource) sources declare it on the ``Source`` class.
-    Look at the module first, then fall back to the class.
-    """
-    if hasattr(module, name):
-        return getattr(module, name)
-    source_cls = getattr(module, "Source", None)
-    if source_cls is not None and getattr(source_cls, name, None):
-        return getattr(source_cls, name)
-    if default is _SENTINEL:
-        raise AttributeError(name)
-    return default
-
-
-def _has_source_meta(module: ModuleType, name: str) -> bool:
-    # A module-level declaration counts even when falsy: a deliberate
-    # ``TITLE = None`` marks a deprecated legacy source and must still pass.
-    # New-style sources declare metadata on the Source class.
-    if hasattr(module, name):
-        return True
-    return bool(getattr(getattr(module, "Source", None), name, None))
-
-
 def _is_supported_country_code(code: str) -> bool:
     return any(code == country["code"] for country in COUNTRYCODES)
 
@@ -278,82 +121,9 @@ def test_no_extra_ics_mds() -> None:
         assert source in sources, f"found orphaned ics markdown file: {source}.md"
 
 
-def _pendle_parse_on(first_date, title="Blue Collection", future=False, garden=True):
-    from waste_collection_schedule.service.PendleCalendar import _CalendarClient
-
-    client = _CalendarClient(
-        postcode="BB9 7LJ",
-        address="Test address",
-        garden_waste_bin=garden,
-        future_collection_dates=future,
-    )
-    item = {"title": title, "frequency": 2}
-    with patch.object(client, "_resolve_next_collection_date", return_value=first_date):
-        return client.parse([item])
-
-
-@pytest.mark.parametrize(
-    "title", ["Blue Collection", "Brown Collection", "Green Collection"]
-)
-@pytest.mark.parametrize(
-    ("day", "active"),
-    [
-        (date(2026, 11, 30), True),
-        (date(2026, 12, 1), False),
-        (date(2027, 1, 1), False),
-        (date(2027, 2, 28), False),
-        (date(2028, 2, 29), False),
-        (date(2027, 3, 1), True),
-    ],
-)
-def test_pendle_garden_waste_is_skipped_in_winter(day, active, title):
-    entries = _pendle_parse_on(day, title)
-    assert any(entry["type"] == "Green Collection" for entry in entries) == active
-    if title != "Green Collection":
-        assert [
-            (entry["date"], entry["type"])
-            for entry in entries
-            if entry["type"] == title
-        ] == [(day, title)]
-
-
-@pytest.mark.parametrize("first_date", [date(2026, 11, 20), date(2027, 2, 19)])
-def test_pendle_future_dates_omit_winter_garden_waste(first_date):
-    from waste_collection_schedule.service.PendleCalendar import _CalendarClient
-
-    entries = _pendle_parse_on(first_date, future=True)
-    expected_dates = _CalendarClient._expand_dates(first_date, 2)
-    assert [
-        entry["date"] for entry in entries if entry["type"] == "Blue Collection"
-    ] == expected_dates
-    assert [
-        entry["date"] for entry in entries if entry["type"] == "Green Collection"
-    ] == [day for day in expected_dates if 3 <= day.month <= 11]
-
-
-def test_pendle_garden_waste_remains_optional():
-    assert {
-        entry["type"] for entry in _pendle_parse_on(date(2027, 3, 1), garden=False)
-    } == {"Blue Collection"}
-
-
-@pytest.mark.parametrize(
-    "title", ["Grey Collection", "Food Collection", "Food Waste Collection"]
-)
-def test_pendle_other_collections_continue_in_winter(title):
-    from waste_collection_schedule.service.PendleCalendar import _CalendarClient
-
-    entries = _pendle_parse_on(date(2027, 1, 1), title, future=True)
-    expected_dates = _CalendarClient._expand_dates(date(2027, 1, 1), 2)
-    assert {entry["type"] for entry in entries} == {title}
-    assert [entry["date"] for entry in entries] == expected_dates
-
-
 def test_enfield_address_match_uses_whole_house_number() -> None:
-    module = import_module("waste_collection_schedule.service.EnfieldCalendar")
-    normalized_input = module._CalendarClient._normalize_address(
-        "51 Example Road AB1 2CD"
-    )
+    module = _get_module("enfield_gov_uk")
+    normalized_input = module.Source._normalize_address("51 Example Road AB1 2CD")
 
     correct_candidate = {
         "ADDRESS": "51, EXAMPLE ROAD, EXAMPLE, AB1 2CD",
@@ -368,10 +138,44 @@ def test_enfield_address_match_uses_whole_house_number() -> None:
         "POSTCODE_LOCATOR": "AB1 2CD",
     }
 
-    assert module._CalendarClient._matches_address(normalized_input, correct_candidate)
-    assert not module._CalendarClient._matches_address(
-        normalized_input, embedded_candidate
-    )
+    assert module.Source._matches_address(normalized_input, correct_candidate)
+    assert not module.Source._matches_address(normalized_input, embedded_candidate)
+
+
+def test_esch_lu_requests_identity_encoding() -> None:
+    module = _get_module("esch_lu")
+    calls: list[tuple[str, dict[str, Any]]] = []
+
+    class _Response:
+        content = (
+            b'<table id="garbage-table"><tr><td></td><td>Organique</td>'
+            b"<td>mardi, 28 juillet 2026</td></tr></table>"
+        )
+
+        @staticmethod
+        def raise_for_status() -> None:
+            return None
+
+    class _Session:
+        def get(self, url: str, **kwargs: Any) -> _Response:
+            calls.append((url, kwargs))
+            return _Response()
+
+    with patch.object(module, "get_legacy_session", return_value=_Session()):
+        entries = module.Source(zone="A").fetch()
+
+    assert [(entry.date.isoformat(), entry.type) for entry in entries] == [
+        ("2026-07-28", "Organique")
+    ]
+    assert calls == [
+        (
+            "https://administration.esch.lu/dechets/",
+            {
+                "params": {"street": 0, "tour": "1"},
+                "headers": {"Accept-Encoding": "identity"},
+            },
+        )
+    ]
 
 
 def _param_translation_check(
@@ -433,17 +237,16 @@ def _test_source_has_necessary_parameters_test_cases(
     init_params_names: Iterable[str],
     mandatory_init_params_names: Iterable[str],
 ) -> None:
-    assert _has_source_meta(module, "TEST_CASES"), (
-        f"missing test_cases in source {source}"
-    )
-    test_cases = _source_meta(module, "TEST_CASES")
-    assert isinstance(test_cases, dict), (
+    assert hasattr(module, "TEST_CASES"), f"missing test_cases in source {source}"
+    assert isinstance(module.TEST_CASES, dict), (
         f"test_cases must be a dictionary in source {source}"
     )
-    assert len(test_cases) > 0, f"test_cases must not be empty in source {source}"
+    assert len(module.TEST_CASES) > 0, (
+        f"test_cases must not be empty in source {source}"
+    )
 
     if source not in SOURCES_EXCLUDE_TEST_CASE_CHECK:
-        for name, test_case in test_cases.items():
+        for name, test_case in module.TEST_CASES.items():
             _test_case_check(
                 name, test_case, source, init_params_names, mandatory_init_params_names
             )
@@ -509,28 +312,15 @@ def test_source_has_necessary_parameters() -> None:
         module = _get_module(source)
         assert hasattr(module, "Source"), f"missing Source class in source {source}"
         init_params = signature(module.Source.__init__).parameters
-        if _uses_base_source_init(module.Source):
-            # New-style source relying on BaseSource.__init__(**kwargs): the
-            # accepted kwargs are the fields declared in PARAMS, and the
-            # mandatory ones are those on required ConfigParams.
-            init_params_names = set()
-            mandatory_init_params_names = set()
-            for cfg_param in getattr(module.Source, "PARAMS", []):
-                init_params_names.update(cfg_param.fields.keys())
-                if getattr(cfg_param, "required", True):
-                    mandatory_init_params_names.update(cfg_param.fields.keys())
-        else:
-            init_params_names = set(init_params.keys()) - {"self"}
-            mandatory_init_params_names = {
-                name
-                for name, param in init_params.items()
-                if param.default is Parameter.empty
-            } - {"self"}
-        assert _has_source_meta(module, "TITLE"), f"missing TITLE in source {source}"
-        assert _has_source_meta(module, "DESCRIPTION"), (
-            f"missing DESCRIPTION in source {source}"
-        )
-        assert _has_source_meta(module, "URL"), f"missing URL in source {source}"
+        init_params_names = set(init_params.keys()) - {"self"}
+        mandatory_init_params_names = {
+            name
+            for name, param in init_params.items()
+            if param.default is Parameter.empty
+        } - {"self"}
+        assert hasattr(module, "TITLE"), f"missing TITLE in source {source}"
+        assert hasattr(module, "DESCRIPTION"), f"missing DESCRIPTION in source {source}"
+        assert hasattr(module, "URL"), f"missing URL in source {source}"
 
         _test_source_has_necessary_parameters_test_cases(
             module, source, init_params_names, mandatory_init_params_names
@@ -540,51 +330,22 @@ def test_source_has_necessary_parameters() -> None:
             f"missing fetch method in Source class of source {source}"
         )
 
-        # If COUNTRY is declared it must be a valid code — update_docu_links.py uses
-        # this value directly and silently orphans the source if it doesn't match.
-        # New-style (BaseSource) sources declare COUNTRY on the class; legacy sources
-        # declare it at module level. Validate whichever is present.
-        declared_country = getattr(module, "COUNTRY", None) or getattr(
-            module.Source, "COUNTRY", None
-        )
-        if declared_country:
-            assert _is_supported_country_code(declared_country), (
-                f"unsupported country code {declared_country!r} in source {source}"
+        # If the module declares COUNTRY it must be a valid code — update_docu_links.py
+        # uses this value directly and silently orphans the source if it doesn't match.
+        if hasattr(module, "COUNTRY"):
+            assert _is_supported_country_code(module.COUNTRY), (
+                f"unsupported country code {module.COUNTRY!r} in source {source}"
             )
 
         if source not in SOURCES_NO_COUNTRY and not _has_supported_country_code(source):
-            assert declared_country, (
+            assert hasattr(module, "COUNTRY"), (
                 f"missing COUNTRY in source {source} or supported countrycode in filename"
             )
 
-        # A source covers one or more regions. The typed REGIONS list is
-        # canonical; a legacy EXTRA_INFO (class or module level) is adapted into
-        # Regions at the boundary so validation works in Region terms only.
-        from waste_collection_schedule.regions import from_extra_info
-
-        region_list = getattr(module.Source, "REGIONS", None)
-        if region_list:
-            region_list = list(region_list() if callable(region_list) else region_list)
-        else:
-            legacy = getattr(module.Source, "EXTRA_INFO", None)
-            if legacy is None:
-                legacy = getattr(module, "EXTRA_INFO", None)
-            region_list = from_extra_info(legacy) if legacy is not None else []
-        for r in region_list:
-            assert isinstance(r.title, str) and r.title, (
-                f"a REGION in source {source} must have a non-empty string title"
+        if hasattr(module, "EXTRA_INFO"):
+            _test_source_has_necessary_parameters_extra_info(
+                module.EXTRA_INFO, source, init_params_names
             )
-            assert isinstance(r.params, dict), (
-                f"a REGION in source {source} must have a dict of params"
-            )
-            for key in r.params:
-                assert key in init_params_names, (
-                    f"REGION in source {source}: param {key} is not a valid Source parameter"
-                )
-            if r.country:
-                assert _is_supported_country_code(r.country), (
-                    f"unsupported country code in source {source} REGION"
-                )
 
         if hasattr(module, "HOW_TO_GET_ARGUMENTS_DESCRIPTION"):
             assert isinstance(module.HOW_TO_GET_ARGUMENTS_DESCRIPTION, dict), (
@@ -613,15 +374,8 @@ def test_source_has_necessary_parameters() -> None:
                 "PARAM_DESCRIPTIONS",
             )
 
-        # SOURCE_CODEOWNERS lives at module level (legacy) or on the Source
-        # class (pipeline sources). Validate whichever is present.
-        source_cls = getattr(module, "Source", None)
-        if hasattr(module, "SOURCE_CODEOWNERS") or hasattr(
-            source_cls, "SOURCE_CODEOWNERS"
-        ):
-            owners = getattr(module, "SOURCE_CODEOWNERS", None)
-            if owners is None:
-                owners = getattr(source_cls, "SOURCE_CODEOWNERS", None)
+        if hasattr(module, "SOURCE_CODEOWNERS"):
+            owners = module.SOURCE_CODEOWNERS
             assert isinstance(owners, list), (
                 f"SOURCE_CODEOWNERS must be a list in {source}, got {type(owners).__name__}"
             )
@@ -637,25 +391,11 @@ def test_source_has_necessary_parameters() -> None:
 
 def test_ics_source_has_necessary_parameters():
     sources = _get_ics_sources()
-    # ics.py is a BaseSource pipeline source relying on BaseSource.__init__
-    # (**kwargs): its accepted/mandatory parameter names come from PARAMS, the
-    # same fallback test_source_components.py's own structural test uses (see
-    # _uses_base_source_init above).
-    if _uses_base_source_init(ICS_MODULE.Source):
-        init_params_names = set()
-        mandatory_init_params_names = set()
-        for cfg_param in getattr(ICS_MODULE.Source, "PARAMS", []):
-            init_params_names.update(cfg_param.fields.keys())
-            if getattr(cfg_param, "required", True):
-                mandatory_init_params_names.update(cfg_param.fields.keys())
-    else:
-        init_params = signature(ICS_MODULE.Source.__init__).parameters
-        init_params_names = set(init_params.keys()) - {"self"}
-        mandatory_init_params_names = {
-            name
-            for name, param in init_params.items()
-            if param.default is Parameter.empty
-        } - {"self"}
+    init_params = signature(ICS_MODULE.Source.__init__).parameters
+    init_params_names = set(init_params.keys()) - {"self"}
+    mandatory_init_params_names = {
+        name for name, param in init_params.items() if param.default is Parameter.empty
+    } - {"self"}
     for source in sources:
         data = _load_ics_yaml(source)
         assert isinstance(data, dict), f"yaml file {source}.yaml must be a dictionary"
@@ -718,6 +458,7 @@ def test_ics_source_has_necessary_parameters():
 # should add themselves here and explain why.
 SOURCES_ALLOWED_RAW_ICONS: set[str] = {
     "api_golemio_cz",  # integer keys (Czech API trash-type IDs)
+    "cbcity_nsw_gov_au",  # dynamic ICON_MAP construction
     "insert_it_de",  # nested {region: {waste_type: {icon, name}}} structure
     "landkreis_helmstedt_de",  # computed keys
     "potsdam_de",  # integer keys
@@ -754,7 +495,7 @@ def test_icon_map_uses_canonical_icons() -> None:
             )
 
 
-def test_uk_cloud9_retriever_falls_back_to_secondary_domain() -> None:
+def test_uk_cloud9_client_falls_back_to_secondary_domain(monkeypatch) -> None:
     module = import_module("waste_collection_schedule.service.uk_cloud9_apps")
     requested_urls: list[str] = []
 
@@ -766,23 +507,24 @@ def test_uk_cloud9_retriever_falls_back_to_secondary_domain() -> None:
             return {"wasteCollectionDates": {}}
 
     class _Session:
+        def __init__(self) -> None:
+            self.headers: dict[str, str] = {}
+
         def get(self, url: str, **kwargs) -> _Response:
             requested_urls.append(url)
             if "primary.example.invalid" in url:
-                raise ConnectionError("SSL host mismatch")
+                raise module.requests.exceptions.CertificateVerifyError(
+                    "SSL host mismatch", 60, None
+                )
             return _Response()
 
-    class _Source:
-        def __init__(self) -> None:
-            self.params = {"uprn": "100070200377"}
-            self.session = _Session()
+    monkeypatch.setattr(module.requests, "Session", lambda **kwargs: _Session())
 
-    retriever = module.Cloud9Retriever(
+    client = module.Cloud9Client(
         "rugby",
-        uprn_field="uprn",
         api_domains=("https://primary.example.invalid", "https://secondary.example"),
     )
-    payload = retriever(_Source())
+    payload = client._fetch_waste_json("100070200377")
 
     assert payload == {"wasteCollectionDates": {}}
     assert requested_urls == [
@@ -791,57 +533,69 @@ def test_uk_cloud9_retriever_falls_back_to_secondary_domain() -> None:
     ]
 
 
-def test_uk_cloud9_retriever_requires_api_domains() -> None:
+def test_koma_pl_resolves_house_number_and_parses_schedule() -> None:
+    module = _get_module("koma_pl")
+
+    posesje = [
+        {"numer_posesji": "ND00050", "numer_domu": "4/1", "ulica": "Kanałowa"},
+        {"numer_posesji": "1941", "numer_domu": "5", "ulica": "Kanałowa"},
+    ]
+    schedule = {
+        "rok": "2026",
+        "odbior": [
+            {"data": "2026-01-07", "typ": "Bio"},
+            {"data": "2026-01-15", "typ": "Zmieszane"},
+            {"data": "bad-date", "typ": "Papier"},
+        ],
+    }
+
+    class _Response:
+        def __init__(self, payload):
+            self._payload = payload
+
+        def raise_for_status(self) -> None:
+            return None
+
+        def json(self):
+            return self._payload
+
+    requested = []
+
+    class _Session:
+        def get(self, url, params=None, timeout=None):
+            requested.append((url, params))
+            if "apiharmonogram" in url:
+                return _Response(schedule)
+            return _Response(posesje)
+
+    with patch.object(module.requests, "Session", lambda **kwargs: _Session()):
+        entries = module.Source(
+            gmina="Nowy Dwór Gdański",
+            miejscowosc="Nowy Dwór Gdański",
+            ulica="Kanałowa",
+            numer_domu="5",
+        ).fetch()
+
+    # House number "5" must resolve to property id 1941 in the schedule request.
+    assert any(
+        params and params.get("value") == "Nowy Dwór Gdański/1941"
+        for _, params in requested
+    )
+    # Valid dates parsed, invalid date skipped.
+    assert [(entry.date.isoformat(), entry.type) for entry in entries] == [
+        ("2026-01-07", "Bio"),
+        ("2026-01-15", "Zmieszane"),
+    ]
+
+
+def test_uk_cloud9_client_requires_api_domains() -> None:
     module = import_module("waste_collection_schedule.service.uk_cloud9_apps")
 
     try:
-        module.Cloud9Retriever("rugby", api_domains=())
+        module.Cloud9Client("rugby", api_domains=())
         raise AssertionError("Expected ValueError when no API domains are configured")
     except ValueError as err:
         assert "At least one API domain" in str(err)
-
-
-def test_mzv_rotenburg_route_filter_without_location() -> None:
-    """Route filtering works when the route label is only in the ICS summary.
-
-    The BaseSource conversion uses parsers.ics_events + classify(); route info
-    here lives in the summary (LOCATION is empty), so route_context falls back
-    to the summary text. convert_events is patched to avoid the wall-clock
-    (now .. now+365) event window — this exercises classify(), not icalevents.
-    """
-    import datetime
-
-    from waste_collection_schedule.service.ICS import IcsEvent
-
-    module = _get_module("mzv_rotenburg_bebra_de")
-
-    events = [
-        IcsEvent(datetime.date(2026, 1, 1), "Entsorgung Gelbe Tonne Route 1"),
-        IcsEvent(datetime.date(2026, 1, 2), "Entsorgung Gelbe Tonne Route 2"),
-        IcsEvent(datetime.date(2026, 1, 3), "Entsorgung Papier Route West"),
-        IcsEvent(datetime.date(2026, 1, 4), "Entsorgung Papier Route Ost"),
-        IcsEvent(datetime.date(2026, 1, 5), "Entsorgung Restabfall"),
-    ]
-
-    response = MagicMock()
-    # parse() guards against a non-ICS body (unknown city); give it a valid feed.
-    response.text = "BEGIN:VCALENDAR\nEND:VCALENDAR"
-    with (
-        patch.object(module.Source, "retrieve", return_value=response),
-        patch(
-            "waste_collection_schedule.service.ICS.ICS.convert_events",
-            return_value=events,
-        ),
-    ):
-        entries = module.Source(
-            city="rote", yellow_route="2", paper_route="Ost"
-        ).fetch()
-
-    assert [(entry.date.isoformat(), entry.waste_type.id) for entry in entries] == [
-        ("2026-01-02", "recyclables"),
-        ("2026-01-04", "paper"),
-        ("2026-01-05", "general_waste"),
-    ]
 
 
 class _OpenCitiesResponse:
@@ -861,85 +615,44 @@ class _OpenCitiesResponse:
 
 class _OpenCitiesSession:
     def __init__(self, responder) -> None:
+        self.headers: dict[str, str] = {}
         self.calls: list[tuple[str, dict | None]] = []
-        self.headers_sent: list[dict | None] = []
         self._responder = responder
 
-    def get(self, url, params=None, headers=None, timeout=None):
+    def get(self, url, params=None, timeout=None):
         self.calls.append((url, params))
-        self.headers_sent.append(headers)
         return self._responder(url, params)
-
-
-class _OpenCitiesSource:
-    """The slice of a BaseSource the OpenCities components touch."""
-
-    def __init__(self, responder, **params) -> None:
-        self.session = _OpenCitiesSession(responder)
-        self.params = params
 
 
 def _opencities_module():
     return import_module("waste_collection_schedule.service.OpenCities")
 
 
-def _services(html: str) -> _OpenCitiesResponse:
-    return _OpenCitiesResponse(json_data={"success": True, "responseContent": html})
-
-
-def _one_hit(hit_id: str = "abc") -> _OpenCitiesResponse:
-    return _OpenCitiesResponse(json_data={"Items": [{"Id": hit_id}]})
-
-
-def _oc_responder(items_response, services_response):
-    """Answer the search with one response and wasteservices with another."""
+def test_opencities_client_resolves_single_address_result() -> None:
+    module = _opencities_module()
+    config = module.OpenCitiesConfig(domain="https://example.invalid")
+    client = module.OpenCitiesClient(config)
 
     def responder(url, params):
-        if "myarea/search" in url:
-            return items_response
-        return services_response
+        assert "/api/v1/myarea/search" in url
+        return _OpenCitiesResponse(
+            json_data={"Items": [{"Id": "abc-123", "AddressSingleLine": "1 Main St"}]}
+        )
 
-    return responder
+    client._session = _OpenCitiesSession(responder)
 
-
-def _oc_parse(html: str, **parser_args):
-    module = _opencities_module()
-    raw = module.OpenCitiesResult(_services(html), "address", "1 Main St")
-    return module.OpenCitiesParser(**parser_args)(raw)
+    assert client.resolve_geolocation_id("1 Main St") == "abc-123"
 
 
-def _oc_geolocation_ids(source) -> list[str]:
-    return [
-        params["geolocationid"]
-        for url, params in source.session.calls
-        if "wasteservices" in url
-    ]
-
-
-def test_opencities_retriever_resolves_single_address_result() -> None:
-    module = _opencities_module()
-    source = _OpenCitiesSource(
-        _oc_responder(
-            _OpenCitiesResponse(
-                json_data={
-                    "Items": [{"Id": "abc-123", "AddressSingleLine": "1 Main St"}]
-                }
-            ),
-            _services("<p>none</p>"),
-        ),
-        address="1 Main St",
-    )
-
-    module.OpenCitiesRetriever("https://example.invalid")(source)
-
-    assert _oc_geolocation_ids(source) == ["abc-123"]
-
-
-def test_opencities_retriever_raises_ambiguous_with_suggestions_on_multiple_matches() -> (
+def test_opencities_client_raises_ambiguous_with_suggestions_on_multiple_matches() -> (
     None
 ):
     module = _opencities_module()
-    source = _OpenCitiesSource(
+    config = module.OpenCitiesConfig(
+        domain="https://example.invalid", strict_address_matching=True
+    )
+    client = module.OpenCitiesClient(config)
+    client._session = _OpenCitiesSession(
         lambda url, params: _OpenCitiesResponse(
             json_data={
                 "Items": [
@@ -947,15 +660,11 @@ def test_opencities_retriever_raises_ambiguous_with_suggestions_on_multiple_matc
                     {"Id": "b", "AddressSingleLine": "1 Main St, Southtown"},
                 ]
             }
-        ),
-        address="1 Main St",
-    )
-    retriever = module.OpenCitiesRetriever(
-        "https://example.invalid", strict_address_matching=True
+        )
     )
 
     try:
-        retriever(source)
+        client.resolve_geolocation_id("1 Main St")
         raise AssertionError("Expected SourceArgAmbiguousWithSuggestions")
     except module.SourceArgAmbiguousWithSuggestions as err:
         assert list(err.suggestions) == [
@@ -964,198 +673,311 @@ def test_opencities_retriever_raises_ambiguous_with_suggestions_on_multiple_matc
         ]
 
 
-def test_opencities_retriever_selects_exact_match_among_multiple_results() -> None:
+def test_opencities_client_selects_exact_match_among_multiple_results() -> None:
     module = _opencities_module()
-    source = _OpenCitiesSource(
-        _oc_responder(
-            _OpenCitiesResponse(
-                json_data={
-                    "Items": [
-                        {"Id": "a", "AddressSingleLine": "5 Other St, Southtown"},
-                        {"Id": "b", "AddressSingleLine": "  1 main st, northtown  "},
-                    ]
-                }
-            ),
-            _services("<p>none</p>"),
-        ),
-        address="1 main st, northtown",
+    config = module.OpenCitiesConfig(
+        domain="https://example.invalid", strict_address_matching=True
+    )
+    client = module.OpenCitiesClient(config)
+    client._session = _OpenCitiesSession(
+        lambda url, params: _OpenCitiesResponse(
+            json_data={
+                "Items": [
+                    {"Id": "a", "AddressSingleLine": "5 Other St, Southtown"},
+                    {"Id": "b", "AddressSingleLine": "  1 main st, northtown  "},
+                ]
+            }
+        )
     )
 
-    module.OpenCitiesRetriever("https://example.invalid", strict_address_matching=True)(
-        source
-    )
-
-    assert _oc_geolocation_ids(source) == ["b"]
+    assert client.resolve_geolocation_id("1 main st, northtown") == "b"
 
 
-def test_opencities_retriever_trusts_top_search_result_by_default() -> None:
+def test_opencities_client_trusts_top_search_result_by_default() -> None:
     module = _opencities_module()
-    source = _OpenCitiesSource(
-        _oc_responder(
-            _OpenCitiesResponse(
-                json_data={
-                    "Items": [
-                        {"Id": "a", "AddressSingleLine": "1 Main St, Northtown"},
-                        {"Id": "b", "AddressSingleLine": "1 Main St, Southtown"},
-                    ]
-                }
-            ),
-            _services("<p>none</p>"),
-        ),
-        address="1 Main St, Somewhere Else",
+    config = module.OpenCitiesConfig(domain="https://example.invalid")
+    client = module.OpenCitiesClient(config)
+    client._session = _OpenCitiesSession(
+        lambda url, params: _OpenCitiesResponse(
+            json_data={
+                "Items": [
+                    {"Id": "a", "AddressSingleLine": "1 Main St, Northtown"},
+                    {"Id": "b", "AddressSingleLine": "1 Main St, Southtown"},
+                ]
+            }
+        )
     )
-
-    module.OpenCitiesRetriever("https://example.invalid")(source)
 
     # With strict_address_matching left at its default (False), the
     # highest-ranked result is used even though it doesn't textually match
     # the query -- avoids turning normal fuzzy-search hits (e.g. missing a
     # state abbreviation) into a hard "ambiguous" failure.
-    assert _oc_geolocation_ids(source) == ["a"]
+    assert client.resolve_geolocation_id("1 Main St, Somewhere Else") == "a"
 
 
-def test_opencities_retriever_holds_a_lone_hit_to_exact_match_when_asked() -> None:
+def test_opencities_client_raises_not_found_on_empty_search() -> None:
     module = _opencities_module()
-    source = _OpenCitiesSource(
-        lambda url, params: _OpenCitiesResponse(
-            json_data={"Items": [{"Id": "a", "AddressSingleLine": "2 Lake Ridge Lane"}]}
-        ),
-        address="2 Wallarah Rd",
-    )
-    retriever = module.OpenCitiesRetriever(
-        "https://example.invalid",
-        strict_address_matching=True,
-        strict_single_result=True,
+    config = module.OpenCitiesConfig(domain="https://example.invalid")
+    client = module.OpenCitiesClient(config)
+    client._session = _OpenCitiesSession(
+        lambda url, params: _OpenCitiesResponse(json_data={"Items": []})
     )
 
     try:
-        retriever(source)
-        raise AssertionError("Expected SourceArgAmbiguousWithSuggestions")
-    except module.SourceArgAmbiguousWithSuggestions as err:
-        assert list(err.suggestions) == ["2 Lake Ridge Lane"]
-
-
-def test_opencities_retriever_raises_not_found_on_empty_search() -> None:
-    module = _opencities_module()
-    source = _OpenCitiesSource(
-        lambda url, params: _OpenCitiesResponse(json_data={"Items": []}),
-        street_address="nowhere",
-    )
-    retriever = module.OpenCitiesRetriever(
-        "https://example.invalid", address="street_address"
-    )
-
-    try:
-        retriever(source)
+        client.resolve_geolocation_id("nowhere")
         raise AssertionError("Expected SourceArgumentNotFound")
-    except module.SourceArgumentNotFound as err:
-        assert err.argument == "street_address"
+    except module.SourceArgumentNotFound:
+        pass
 
 
-def test_opencities_retriever_uses_searchfuzzy_and_maxresults_when_configured() -> None:
+def test_opencities_client_uses_searchfuzzy_and_maxresults_when_configured() -> None:
     module = _opencities_module()
-    source = _OpenCitiesSource(
-        _oc_responder(_one_hit(), _services("<p>none</p>")), address="1 Main St"
+    config = module.OpenCitiesConfig(
+        domain="https://example.invalid", search_fuzzy=True, max_results=1
     )
+    client = module.OpenCitiesClient(config)
+    session = _OpenCitiesSession(
+        lambda url, params: _OpenCitiesResponse(json_data={"Items": [{"Id": "a"}]})
+    )
+    client._session = session
 
-    module.OpenCitiesRetriever(
-        "https://example.invalid", search_fuzzy=True, max_results=1
-    )(source)
+    client.resolve_geolocation_id("1 Main St")
 
-    url, params = source.session.calls[0]
+    url, params = session.calls[0]
     assert url == "https://example.invalid/api/v1/myarea/searchfuzzy"
     assert params == {"keywords": "1 Main St", "maxresults": 1}
 
 
-def test_opencities_retriever_includes_page_link_param_when_configured() -> None:
+def test_opencities_client_includes_page_link_param_when_configured() -> None:
     module = _opencities_module()
-    source = _OpenCitiesSource(
-        _oc_responder(_one_hit(), _services("<p>none</p>")), address="1 Main St"
+    config = module.OpenCitiesConfig(
+        domain="https://example.invalid", page_link="/some/page"
     )
-
-    module.OpenCitiesRetriever("https://example.invalid", page_link="/some/page")(
-        source
+    client = module.OpenCitiesClient(config)
+    session = _OpenCitiesSession(
+        lambda url, params: _OpenCitiesResponse(
+            json_data={"success": True, "responseContent": "<p>no services</p>"}
+        )
     )
+    client._session = session
 
-    _, params = source.session.calls[-1]
+    client.fetch_by_geolocation_id("abc")
+
+    _, params = session.calls[0]
     assert params is not None
     assert params["pageLink"] == "/some/page"
 
 
-def test_opencities_retriever_composes_the_address_from_a_template() -> None:
+def test_opencities_client_get_waste_services_html_returns_raw_fragment() -> None:
     module = _opencities_module()
-    source = _OpenCitiesSource(
-        _oc_responder(_one_hit(), _services("<p>none</p>")),
-        street_number="13-15",
-        street_name="Learmonth  St",
-        suburb="Rooty Hill",
-        post_code=2766,
+    config = module.OpenCitiesConfig(domain="https://example.invalid")
+    client = module.OpenCitiesClient(config)
+    html = (
+        "<article><h3>General Waste</h3>"
+        '<div class="note">Collected fortnightly</div>'
+        '<div class="next-service">Mon 01/02/2027</div></article>'
     )
-    retriever = module.OpenCitiesRetriever(
-        "https://example.invalid",
-        address=None,
-        address_template="{street_number} {street_name}, {suburb} NSW {post_code}",
-        argument="street_name",
-    )
-
-    result = retriever(source)
-
-    _, params = source.session.calls[0]
-    assert params == {"keywords": "13-15 Learmonth St, Rooty Hill NSW 2766"}
-    assert result.argument == "street_name"
-    assert result.value == "13-15 Learmonth St, Rooty Hill NSW 2766"
-
-
-def test_opencities_retriever_applies_normalise_before_searching() -> None:
-    module = _opencities_module()
-    source = _OpenCitiesSource(
-        _oc_responder(_one_hit(), _services("<p>none</p>")),
-        address="19 Potter Street, Craigieburn",
+    client._session = _OpenCitiesSession(
+        lambda url, params: _OpenCitiesResponse(
+            json_data={"success": True, "responseContent": html}
+        )
     )
 
-    module.OpenCitiesRetriever(
-        "https://example.invalid", normalise=lambda text: text.replace(",", "")
-    )(source)
-
-    assert source.session.calls[0][1] == {"keywords": "19 Potter Street Craigieburn"}
+    assert client.get_waste_services_html("abc") == html
 
 
-def test_opencities_retriever_sends_json_accept_unless_the_source_names_one() -> None:
+def test_opencities_client_parses_wasteservices_html_into_collections() -> None:
     module = _opencities_module()
-
-    default = module.OpenCitiesRetriever("https://example.invalid")
-    named = module.OpenCitiesRetriever(
-        "https://example.invalid", headers={"accept": "text/plain, */*"}
+    config = module.OpenCitiesConfig(domain="https://example.invalid")
+    client = module.OpenCitiesClient(config)
+    html = (
+        "<article><h3>General Waste</h3>"
+        '<div class="next-service">Mon 01/02/2027</div></article>'
+        "<article><h3>Recycling</h3>"
+        '<div class="next-service">Tue 02/02/2027</div></article>'
+    )
+    client._session = _OpenCitiesSession(
+        lambda url, params: _OpenCitiesResponse(
+            json_data={"success": True, "responseContent": html}
+        )
     )
 
-    assert default.headers == {"Accept": "application/json"}
-    assert named.headers == {"accept": "text/plain, */*"}
+    entries = client.fetch_by_geolocation_id("abc")
+
+    assert [(e.date.isoformat(), e.type) for e in entries] == [
+        ("2027-02-01", "General Waste"),
+        ("2027-02-02", "Recycling"),
+    ]
 
 
-def test_opencities_retriever_sends_its_headers_on_every_request() -> None:
+def test_opencities_client_does_not_double_count_nested_article_in_result_div() -> None:
     module = _opencities_module()
-    source = _OpenCitiesSource(
-        _oc_responder(_one_hit(), _services("<p>none</p>")), address="1 Main St"
+    config = module.OpenCitiesConfig(domain="https://example.invalid")
+    client = module.OpenCitiesClient(config)
+    html = (
+        '<div class="waste-services-result"><article><h3>General Waste</h3>'
+        '<div class="next-service">Mon 01/02/2027</div></article></div>'
+    )
+    client._session = _OpenCitiesSession(
+        lambda url, params: _OpenCitiesResponse(
+            json_data={"success": True, "responseContent": html}
+        )
     )
 
-    module.OpenCitiesRetriever(
-        "https://example.invalid", headers={"Referer": "https://example.invalid/page"}
-    )(source)
+    entries = client.fetch_by_geolocation_id("abc")
 
-    assert len(source.session.headers_sent) == 2
-    for headers in source.session.headers_sent:
-        assert headers is not None
-        assert headers["Referer"] == "https://example.invalid/page"
-        assert headers["Accept"] == "application/json"
+    assert len(entries) == 1
 
 
-def test_opencities_retriever_retries_once_on_stale_cached_geolocation_id() -> None:
+def test_opencities_client_resolves_icon_via_keywords() -> None:
+    from waste_collection_schedule import Icons
+
     module = _opencities_module()
+    config = module.OpenCitiesConfig(
+        domain="https://example.invalid",
+        icon_keywords={
+            "general waste": Icons.GENERAL_WASTE,
+            "recycling": Icons.RECYCLING,
+        },
+    )
+    client = module.OpenCitiesClient(config)
     html = (
         "<article><h3>General Waste</h3>"
         '<div class="next-service">Mon 01/02/2027</div></article>'
     )
+    client._session = _OpenCitiesSession(
+        lambda url, params: _OpenCitiesResponse(
+            json_data={"success": True, "responseContent": html}
+        )
+    )
+
+    entries = client.fetch_by_geolocation_id("abc")
+
+    assert entries[0].icon == Icons.GENERAL_WASTE
+
+
+def test_opencities_client_skips_entries_missing_next_service_date() -> None:
+    module = _opencities_module()
+    config = module.OpenCitiesConfig(domain="https://example.invalid")
+    client = module.OpenCitiesClient(config)
+    html = (
+        '<article><h3>General Waste</h3><div class="next-service"></div></article>'
+        "<article><h3>Recycling</h3>"
+        '<div class="next-service">Tue 02/02/2027</div></article>'
+    )
+    client._session = _OpenCitiesSession(
+        lambda url, params: _OpenCitiesResponse(
+            json_data={"success": True, "responseContent": html}
+        )
+    )
+
+    entries = client.fetch_by_geolocation_id("abc")
+
+    assert [e.type for e in entries] == ["Recycling"]
+
+
+def test_opencities_client_filters_by_date_precise_class_when_configured() -> None:
+    module = _opencities_module()
+    config = module.OpenCitiesConfig(
+        domain="https://example.invalid", require_date_precise=True
+    )
+    client = module.OpenCitiesClient(config)
+    html = (
+        '<div class="waste-services-result date-precise"><h3>General Waste</h3>'
+        '<div class="next-service">Mon 01/02/2027</div></div>'
+        '<div class="waste-services-result"><h3>Recycling</h3>'
+        '<div class="next-service">Every fortnight</div></div>'
+    )
+    client._session = _OpenCitiesSession(
+        lambda url, params: _OpenCitiesResponse(
+            json_data={"success": True, "responseContent": html}
+        )
+    )
+
+    entries = client.fetch_by_geolocation_id("abc")
+
+    assert [e.type for e in entries] == ["General Waste"]
+
+
+def test_opencities_client_drops_excluded_types() -> None:
+    module = _opencities_module()
+    config = module.OpenCitiesConfig(
+        domain="https://example.invalid", exclude_types=("Burning off",)
+    )
+    client = module.OpenCitiesClient(config)
+    html = (
+        "<article><h3>Burning off</h3>"
+        '<div class="next-service">Mon 01/02/2027</div></article>'
+        "<article><h3>Rubbish Collection</h3>"
+        '<div class="next-service">Tue 02/02/2027</div></article>'
+    )
+    client._session = _OpenCitiesSession(
+        lambda url, params: _OpenCitiesResponse(
+            json_data={"success": True, "responseContent": html}
+        )
+    )
+
+    entries = client.fetch_by_geolocation_id("abc")
+
+    assert [e.type for e in entries] == ["Rubbish Collection"]
+
+
+def test_opencities_client_drops_excluded_type_prefixes() -> None:
+    module = _opencities_module()
+    config = module.OpenCitiesConfig(
+        domain="https://example.invalid", exclude_type_prefixes=("Calendar",)
+    )
+    client = module.OpenCitiesClient(config)
+    html = (
+        "<article><h3>Calendar - GlassZone 8</h3>"
+        '<div class="next-service">Mon 01/02/2027</div></article>'
+        "<article><h3>General Waste</h3>"
+        '<div class="next-service">Tue 02/02/2027</div></article>'
+    )
+    client._session = _OpenCitiesSession(
+        lambda url, params: _OpenCitiesResponse(
+            json_data={"success": True, "responseContent": html}
+        )
+    )
+
+    entries = client.fetch_by_geolocation_id("abc")
+
+    assert [e.type for e in entries] == ["General Waste"]
+
+
+def test_opencities_client_resolves_every_weekday_recurring_text() -> None:
+    module = _opencities_module()
+    config = module.OpenCitiesConfig(domain="https://example.invalid")
+    client = module.OpenCitiesClient(config)
+    html = (
+        "<article><h3>General Waste</h3>"
+        '<div class="next-service">Every Monday</div></article>'
+    )
+    client._session = _OpenCitiesSession(
+        lambda url, params: _OpenCitiesResponse(
+            json_data={"success": True, "responseContent": html}
+        )
+    )
+
+    entries = client.fetch_by_geolocation_id("abc")
+
+    assert len(entries) == 1
+    assert entries[0].date.weekday() == 0  # Monday
+    from datetime import date as _date
+
+    assert entries[0].date >= _date.today()
+
+
+def test_opencities_client_retries_once_on_stale_cached_geolocation_id() -> None:
+    module = _opencities_module()
+    config = module.OpenCitiesConfig(domain="https://example.invalid")
+    client = module.OpenCitiesClient(config)
+
     search_calls = {"count": 0}
+    html = (
+        "<article><h3>General Waste</h3>"
+        '<div class="next-service">Mon 01/02/2027</div></article>'
+    )
 
     def responder(url, params):
         if "myarea/search" in url:
@@ -1164,342 +986,197 @@ def test_opencities_retriever_retries_once_on_stale_cached_geolocation_id() -> N
         # wasteservices: fail for the stale cached id, succeed for the fresh one
         if params.get("geolocationid") == "stale-id":
             return _OpenCitiesResponse(json_data={"success": False})
-        return _services(html)
+        return _OpenCitiesResponse(json_data={"success": True, "responseContent": html})
 
-    source = _OpenCitiesSource(responder, address="1 Main St")
-    retriever = module.OpenCitiesRetriever("https://example.invalid")
-    retriever._resolved[source] = "stale-id"
+    client._session = _OpenCitiesSession(responder)
+    client._geolocation_id = "stale-id"
 
-    result = retriever(source)
+    entries = client.fetch(address="1 Main St")
 
     assert search_calls["count"] == 1
-    assert _oc_geolocation_ids(source) == ["stale-id", "fresh-id"]
-    assert [r["type"] for r in module.OpenCitiesParser()(result)] == ["General Waste"]
-    assert retriever._resolved[source] == "fresh-id"
+    assert [e.type for e in entries] == ["General Waste"]
+    assert client._geolocation_id == "fresh-id"
 
 
-def test_opencities_retriever_searches_once_across_repeated_fetches() -> None:
+def test_opencities_client_bypasses_search_when_geolocation_id_given_directly() -> None:
     module = _opencities_module()
-    source = _OpenCitiesSource(
-        _oc_responder(_one_hit(), _services("<p>none</p>")), address="1 Main St"
+    config = module.OpenCitiesConfig(domain="https://example.invalid")
+    client = module.OpenCitiesClient(config)
+    session = _OpenCitiesSession(
+        lambda url, params: _OpenCitiesResponse(
+            json_data={"success": True, "responseContent": "<p>no services</p>"}
+        )
     )
-    retriever = module.OpenCitiesRetriever("https://example.invalid")
+    client._session = session
 
-    retriever(source)
-    retriever(source)
+    client.fetch(geolocation_id="abc")
 
-    searches = [url for url, _ in source.session.calls if "myarea/search" in url]
-    assert len(searches) == 1
-    assert _oc_geolocation_ids(source) == ["abc", "abc"]
+    assert all("myarea/search" not in url for url, _ in session.calls)
 
 
-def test_opencities_retriever_bypasses_search_when_geolocation_id_given_directly() -> (
+def test_opencities_client_fires_warm_up_url_once_before_wasteservices_when_configured() -> (
     None
 ):
     module = _opencities_module()
-    source = _OpenCitiesSource(
-        lambda url, params: _services("<p>none</p>"), geolocation_id="abc"
-    )
-
-    result = module.OpenCitiesRetriever(
-        "https://example.invalid", address=None, geolocation_id="geolocation_id"
-    )(source)
-
-    assert all("myarea/search" not in url for url, _ in source.session.calls)
-    assert (result.argument, result.value) == ("geolocation_id", "abc")
-
-
-def test_opencities_retriever_prefers_a_geolocation_id_over_the_address() -> None:
-    module = _opencities_module()
-    source = _OpenCitiesSource(
-        lambda url, params: _services("<p>none</p>"),
-        street_address="1 Main St",
-        geolocation_id="abc",
-    )
-
-    module.OpenCitiesRetriever(
-        "https://example.invalid",
-        address="street_address",
-        geolocation_id="geolocation_id",
-    )(source)
-
-    assert all("myarea/search" not in url for url, _ in source.session.calls)
-    assert _oc_geolocation_ids(source) == ["abc"]
-
-
-def test_opencities_retriever_needs_an_address_or_a_geolocation_id() -> None:
-    module = _opencities_module()
-    source = _OpenCitiesSource(
-        lambda url, params: _services("<p>none</p>"),
-        street_address=None,
-        geolocation_id=None,
-    )
-    retriever = module.OpenCitiesRetriever(
-        "https://example.invalid",
-        address="street_address",
-        geolocation_id="geolocation_id",
-    )
-
-    try:
-        retriever(source)
-        raise AssertionError("Expected SourceArgumentExceptionMultiple")
-    except module.SourceArgumentExceptionMultiple as err:
-        assert list(err.arguments) == ["street_address", "geolocation_id"]
-
-
-def test_opencities_retriever_fires_warm_up_url_once_before_wasteservices_when_configured() -> (
-    None
-):
-    module = _opencities_module()
-    source = _OpenCitiesSource(
-        lambda url, params: _services("<p>none</p>"), geolocation_id="abc"
-    )
-    retriever = module.OpenCitiesRetriever(
-        "https://example.invalid",
-        address=None,
-        geolocation_id="geolocation_id",
+    config = module.OpenCitiesConfig(
+        domain="https://example.invalid",
         warm_up_url="https://example.invalid/warm",
         warm_up_before="wasteservices",
     )
+    client = module.OpenCitiesClient(config)
+    session = _OpenCitiesSession(
+        lambda url, params: _OpenCitiesResponse(
+            json_data={"success": True, "responseContent": "<p>no services</p>"}
+        )
+    )
+    client._session = session
 
-    retriever(source)
-    retriever(source)
+    client.fetch_by_geolocation_id("abc")
+    client.fetch_by_geolocation_id("abc")
 
-    warm_up_calls = [url for url, _ in source.session.calls if url.endswith("/warm")]
+    warm_up_calls = [url for url, _ in session.calls if url.endswith("/warm")]
     assert len(warm_up_calls) == 1
-    assert source.session.calls[0][0].endswith("/warm")
 
 
-def test_opencities_retriever_fires_warm_up_url_before_search_by_default() -> None:
+def test_opencities_client_fires_warm_up_url_before_search_by_default() -> None:
     module = _opencities_module()
-    source = _OpenCitiesSource(
-        _oc_responder(_one_hit(), _services("<p>none</p>")), address="1 Main St"
+    config = module.OpenCitiesConfig(
+        domain="https://example.invalid", warm_up_url="https://example.invalid/warm"
     )
-
-    module.OpenCitiesRetriever(
-        "https://example.invalid", warm_up_url="https://example.invalid/warm"
-    )(source)
-
-    assert source.session.calls[0][0] == "https://example.invalid/warm"
-
-
-def test_opencities_retriever_does_not_warm_up_before_wasteservices_by_default() -> (
-    None
-):
-    module = _opencities_module()
-    source = _OpenCitiesSource(
-        lambda url, params: _services("<p>none</p>"), geolocation_id="abc"
+    client = module.OpenCitiesClient(config)
+    session = _OpenCitiesSession(
+        lambda url, params: _OpenCitiesResponse(json_data={"Items": [{"Id": "abc"}]})
     )
+    client._session = session
 
-    module.OpenCitiesRetriever(
-        "https://example.invalid",
-        address=None,
-        geolocation_id="geolocation_id",
-        warm_up_url="https://example.invalid/warm",
-    )(source)
+    client.resolve_geolocation_id("1 Main St")
 
-    assert all("/warm" not in url for url, _ in source.session.calls)
+    assert [url for url, _ in session.calls[:1]] == ["https://example.invalid/warm"]
 
 
-def test_opencities_retriever_falls_back_from_json_to_xml_search_response() -> None:
+def test_opencities_client_does_not_warm_up_before_wasteservices_by_default() -> None:
     module = _opencities_module()
+    config = module.OpenCitiesConfig(
+        domain="https://example.invalid", warm_up_url="https://example.invalid/warm"
+    )
+    client = module.OpenCitiesClient(config)
+    session = _OpenCitiesSession(
+        lambda url, params: _OpenCitiesResponse(
+            json_data={"success": True, "responseContent": "<p>no services</p>"}
+        )
+    )
+    client._session = session
+
+    client.fetch_by_geolocation_id("abc")
+
+    assert all("/warm" not in url for url, _ in session.calls)
+
+
+def test_opencities_client_falls_back_from_json_to_xml_search_response() -> None:
+    module = _opencities_module()
+    config = module.OpenCitiesConfig(
+        domain="https://example.invalid", search_response_format="json_then_xml"
+    )
+    client = module.OpenCitiesClient(config)
     xml = (
         "<Results><PhysicalAddressSearchResult>"
         "<Id>xml-id</Id><AddressSingleLine>1 Main St</AddressSingleLine>"
         "</PhysicalAddressSearchResult></Results>"
     )
-    source = _OpenCitiesSource(
-        _oc_responder(
-            _OpenCitiesResponse(json_error=True, text=xml), _services("<p>none</p>")
-        ),
-        address="1 Main St",
+    client._session = _OpenCitiesSession(
+        lambda url, params: _OpenCitiesResponse(json_error=True, text=xml)
     )
 
-    module.OpenCitiesRetriever("https://example.invalid")(source)
-
-    assert _oc_geolocation_ids(source) == ["xml-id"]
+    assert client.resolve_geolocation_id("1 Main St") == "xml-id"
 
 
-def test_opencities_parser_parses_wasteservices_html_into_records() -> None:
-    records = _oc_parse(
-        "<article><h3>General Waste</h3>"
-        '<div class="next-service">Mon 01/02/2027</div>'
-        '<div class="note">Collected fortnightly</div></article>'
-        "<article><h3>Recycling</h3>"
-        '<div class="next-service">Tue 02/02/2027</div></article>'
-    )
-
-    assert [(r["date"].isoformat(), r["type"], r["note"]) for r in records] == [
-        ("2027-02-01", "General Waste", "Collected fortnightly"),
-        ("2027-02-02", "Recycling", None),
-    ]
-
-
-def test_opencities_parser_does_not_double_count_nested_article_in_result_div() -> None:
-    records = _oc_parse(
-        '<div class="waste-services-result"><article><h3>General Waste</h3>'
-        '<div class="next-service">Mon 01/02/2027</div></article></div>'
-    )
-
-    assert len(records) == 1
-
-
-def test_opencities_parser_skips_entries_missing_next_service_date() -> None:
-    records = _oc_parse(
-        '<article><h3>General Waste</h3><div class="next-service"></div></article>'
-        "<article><h3>Recycling</h3>"
-        '<div class="next-service">Tue 02/02/2027</div></article>'
-    )
-
-    assert [r["type"] for r in records] == ["Recycling"]
-
-
-def test_opencities_parser_filters_by_date_precise_class_when_configured() -> None:
-    records = _oc_parse(
-        '<div class="waste-services-result date-precise"><h3>General Waste</h3>'
-        '<div class="next-service">Mon 01/02/2027</div></div>'
-        '<div class="waste-services-result"><h3>Recycling</h3>'
-        '<div class="next-service">Every fortnight</div></div>',
-        require_date_precise=True,
-    )
-
-    assert [r["type"] for r in records] == ["General Waste"]
-
-
-def test_opencities_parser_drops_excluded_type_prefixes() -> None:
-    records = _oc_parse(
-        "<article><h3>Calendar - GlassZone 8</h3>"
-        '<div class="next-service">Mon 01/02/2027</div></article>'
-        "<article><h3>General Waste</h3>"
-        '<div class="next-service">Tue 02/02/2027</div></article>',
-        exclude_type_prefixes=("Calendar",),
-    )
-
-    assert [r["type"] for r in records] == ["General Waste"]
-
-
-def test_opencities_parser_reads_a_custom_date_format() -> None:
-    records = _oc_parse(
-        "<article><h3>General Waste</h3>"
-        '<div class="next-service">Monday 01 February 2027</div></article>',
-        date_format="%A %d %B %Y",
-    )
-
-    assert records[0]["date"].isoformat() == "2027-02-01"
-
-
-def test_opencities_parser_resolves_every_weekday_recurring_text() -> None:
-    from datetime import date as _date
-
-    records = _oc_parse(
-        "<article><h3>General Waste</h3>"
-        '<div class="next-service">Every Monday</div></article>'
-    )
-
-    assert len(records) == 1
-    assert records[0]["date"].weekday() == 0  # Monday
-    assert records[0]["date"] >= _date.today()
-
-
-def test_opencities_parser_reads_a_date_window_only_when_asked() -> None:
-    html = (
-        "<article><h3>Verge Collection</h3>"
-        '<div class="next-service">5th Oct - 13th Oct.</div>'
-        '<div class="note">Verge Collection 2027</div></article>'
-    )
-
-    assert _oc_parse(html) == []
-    records = _oc_parse(html, approximate_dates=True)
-    # The note names one year, so the window is taken in that year even though
-    # it may already have passed.
-    assert [r["date"].isoformat() for r in records] == ["2027-10-05"]
-
-
-def test_opencities_parser_reports_a_property_with_no_service_by_argument() -> None:
+def test_opencities_client_parses_xml_only_search_response() -> None:
     module = _opencities_module()
-    raw = module.OpenCitiesResult(
-        _OpenCitiesResponse(json_data={"success": False}), "street_address", "1 Main St"
+    config = module.OpenCitiesConfig(
+        domain="https://example.invalid",
+        search_response_format="xml",
+        strict_address_matching=False,
+    )
+    client = module.OpenCitiesClient(config)
+    xml = (
+        "<Results><PhysicalAddressSearchResult>"
+        "<Id>xml-id</Id></PhysicalAddressSearchResult></Results>"
+    )
+    client._session = _OpenCitiesSession(
+        lambda url, params: _OpenCitiesResponse(text=xml)
     )
 
-    try:
-        module.OpenCitiesParser()(raw)
-        raise AssertionError("Expected SourceArgumentNotFound")
-    except module.SourceArgumentNotFound as err:
-        assert err.argument == "street_address"
-        assert "'1 Main St'" in err.message
+    assert client.resolve_geolocation_id("1 Main St") == "xml-id"
 
 
-def test_opencities_parser_flags_a_reply_that_is_not_json() -> None:
+def test_opencities_client_uses_curl_cffi_session_when_configured(monkeypatch) -> None:
     module = _opencities_module()
-    raw = module.OpenCitiesResult(
-        _OpenCitiesResponse(json_error=True, text="<html>blocked</html>"),
-        "address",
-        "1 Main St",
+    created_with = {}
+
+    class _FakeCurlSession:
+        def __init__(self, impersonate=None):
+            created_with["impersonate"] = impersonate
+            self.headers: dict[str, str] = {}
+
+    monkeypatch.setattr(module.curl_cffi_requests, "Session", _FakeCurlSession)
+
+    config = module.OpenCitiesConfig(
+        domain="https://example.invalid", use_curl_cffi=True
     )
+    client = module.OpenCitiesClient(config)
 
-    try:
-        module.OpenCitiesParser()(raw)
-        raise AssertionError("Expected ResponseShapeError")
-    except module.response_shape.ResponseShapeError:
-        pass
+    assert isinstance(client._session, _FakeCurlSession)
+    assert created_with["impersonate"] == "chrome"
 
 
-def _oc_projection(note, **projection_args):
-    from datetime import date as _date
+def test_mzv_rotenburg_route_filter_without_location() -> None:
+    module = _get_module("mzv_rotenburg_bebra_de")
 
-    module = _opencities_module()
-    source = _OpenCitiesSource(lambda url, params: None, predict=True)
-    records = [{"type": "General Waste", "date": _date(2027, 2, 1), "note": note}]
-    result = module.OpenCitiesProjection(**projection_args)(records, source)
-    return [r["date"].isoformat() for r in result]
+    ics_text = """BEGIN:VCALENDAR
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20260101
+SUMMARY:Entsorgung Gelbe Tonne Route 1
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20260102
+SUMMARY:Entsorgung Gelbe Tonne Route 2
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20260103
+SUMMARY:Entsorgung Papier Route West
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20260104
+SUMMARY:Entsorgung Papier Route Ost
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20260105
+SUMMARY:Entsorgung Restabfall
+END:VEVENT
+END:VCALENDAR
+"""
 
+    class _Response:
+        text = ics_text
 
-def test_opencities_projection_projects_a_fortnightly_note_over_four_weeks() -> None:
-    assert _oc_projection("Collected fortnightly") == ["2027-02-01", "2027-02-15"]
+        @staticmethod
+        def raise_for_status() -> None:
+            return None
 
+    with patch.object(module.requests, "get", return_value=_Response()):
+        entries = module.Source(
+            city="rote", yellow_route="2", paper_route="Ost"
+        ).fetch()
 
-def test_opencities_projection_projects_a_weekly_note_over_four_weeks() -> None:
-    assert _oc_projection("Same day each week") == [
-        "2027-02-01",
-        "2027-02-08",
-        "2027-02-15",
-        "2027-02-22",
+    assert [(entry.date.isoformat(), entry.type) for entry in entries] == [
+        ("2026-01-02", "Gelbe Tonne"),
+        ("2026-01-04", "Papier"),
+        ("2026-01-05", "Restabfall"),
     ]
-
-
-def test_opencities_projection_reads_collected_weekly_as_weekly() -> None:
-    assert _oc_projection("Collected Weekly. Place bin on verge.") == [
-        "2027-02-01",
-        "2027-02-08",
-        "2027-02-15",
-        "2027-02-22",
-    ]
-    # "bi-weekly" is not a weekly cadence
-    assert _oc_projection("Collected bi-weekly") == ["2027-02-01"]
-
-
-def test_opencities_projection_leaves_a_note_without_a_cadence_alone() -> None:
-    assert _oc_projection("Place bin on the kerb") == ["2027-02-01"]
-    assert _oc_projection(None) == ["2027-02-01"]
-
-
-def test_opencities_projection_is_off_unless_its_switch_param_is_set() -> None:
-    from datetime import date as _date
-
-    module = _opencities_module()
-    records = [
-        {"type": "General Waste", "date": _date(2027, 2, 1), "note": "fortnightly"}
-    ]
-    off = _OpenCitiesSource(lambda url, params: None, predict=False)
-    on = _OpenCitiesSource(lambda url, params: None, predict=True)
-    projection = module.OpenCitiesProjection(when="predict")
-
-    assert len(list(projection(records, off))) == 1
-    assert len(list(projection(records, on))) == 2
 
 
 def test_wm_com_parses_service_date_delay() -> None:
-    module = import_module("waste_collection_schedule.service.WasteManagementCalendar")
+    module = _get_module("wm_com")
 
     result = module._parse_holiday_message(
         "Due to the Thanksgiving holiday, your service on 11/24/2026 will be on "
@@ -1523,7 +1200,7 @@ def test_wm_com_parses_service_date_delay() -> None:
 def test_wm_com_keeps_no_year_holiday_on_today() -> None:
     from datetime import date as _date
 
-    module = import_module("waste_collection_schedule.service.WasteManagementCalendar")
+    module = _get_module("wm_com")
 
     result = module._parse_holiday_message(
         "Labor Day is on Monday, September 7th. Weekday collections will "
@@ -1542,7 +1219,7 @@ def test_wm_com_keeps_no_year_holiday_on_today() -> None:
 def test_wm_com_keeps_recent_no_year_holiday_in_current_year() -> None:
     from datetime import date as _date
 
-    module = import_module("waste_collection_schedule.service.WasteManagementCalendar")
+    module = _get_module("wm_com")
 
     result = module._parse_holiday_message(
         "Labor Day is on Monday, September 7th. Weekday collections will "
@@ -1561,7 +1238,7 @@ def test_wm_com_keeps_recent_no_year_holiday_in_current_year() -> None:
 def test_wm_com_rolls_stale_no_year_holiday_into_next_year() -> None:
     from datetime import date as _date
 
-    module = import_module("waste_collection_schedule.service.WasteManagementCalendar")
+    module = _get_module("wm_com")
 
     # Once the delayed collection week has fully passed, a year-less notice
     # refers to next year's occurrence rather than the one just gone.
@@ -1580,7 +1257,7 @@ def test_wm_com_rolls_stale_no_year_holiday_into_next_year() -> None:
 
 
 def test_wm_com_parses_weekday_collection_delays() -> None:
-    module = import_module("waste_collection_schedule.service.WasteManagementCalendar")
+    module = _get_module("wm_com")
 
     labor_day = module._parse_holiday_message(
         "Residential: Labor Day is on Monday, September 7th, 2026, and we will be "
@@ -1606,7 +1283,7 @@ def test_wm_com_parses_weekday_collection_delays() -> None:
 
 
 def test_wm_com_anchors_weekend_holiday_to_observed_weekday() -> None:
-    module = import_module("waste_collection_schedule.service.WasteManagementCalendar")
+    module = _get_module("wm_com")
 
     # 2026-11-01 is a Sunday, observed on Monday the 2nd: the whole of that
     # week's weekday collections shift.
@@ -1633,7 +1310,7 @@ def test_wm_com_anchors_weekend_holiday_to_observed_weekday() -> None:
 
 
 def test_wm_com_parses_delay_length_after_the_word_delay() -> None:
-    module = import_module("waste_collection_schedule.service.WasteManagementCalendar")
+    module = _get_module("wm_com")
 
     numeric_after = module._parse_holiday_message(
         "Due to the holiday, your service on 11/24/2026 will be on a delay of 2 days.",
@@ -1695,9 +1372,9 @@ _CIDIU_ZONES = [
 
 
 def _cidiu_zone(street, number):
-    from waste_collection_schedule.service.junker_street import find_zone
-
-    return {i: n for n, i in _CIDIU_ZONES}[find_zone(street, number, _CIDIU_ZONES)]
+    module = _get_module("cidiu_it")
+    source = module.Source(street=street, street_number=number, city="x")
+    return {i: n for n, i in _CIDIU_ZONES}[source._find_zone(_CIDIU_ZONES)]
 
 
 def test_cidiu_it_matches_zone_by_range_parity_and_exception() -> None:
@@ -1732,190 +1409,87 @@ def test_cidiu_it_reports_unmatched_addresses() -> None:
         SourceArgAmbiguousWithSuggestions,
         SourceArgumentNotFoundWithSuggestions,
     )
-    from waste_collection_schedule.service.junker_street import find_zone
 
+    module = _get_module("cidiu_it")
     with pytest.raises(SourceArgumentNotFoundWithSuggestions):
         _cidiu_zone("VIA INESISTENTE", 1)
     with pytest.raises(SourceArgumentNotFoundWithSuggestions):
         _cidiu_zone("CORSO SUSA", 400)
     with pytest.raises(SourceArgAmbiguousWithSuggestions):
-        find_zone(
-            "VIA VERDI", 7, [("VIA VERDI da 1 a 10", 1), ("VIA VERDI da 5 a 15", 2)]
+        module.Source(street="VIA VERDI", street_number=7, city="x")._find_zone(
+            [("VIA VERDI da 1 a 10", 1), ("VIA VERDI da 5 a 15", 2)]
         )
 
 
-def test_tommekalender_parser_uses_upstream_year_across_new_year() -> None:
-    from datetime import date
-    from types import SimpleNamespace
-
-    from waste_collection_schedule.service.Tommekalender import TommekalenderParser
-
-    response = SimpleNamespace(
-        text=(
-            '<tbody data-month="12-2026">'
-            '<tr class="waste-calendar__item"><td>30.12 - onsdag</td>'
-            '<td><img title="Restavfall"></td></tr></tbody>'
-            '<tbody data-month="1-2027">'
-            '<tr class="waste-calendar__item"><td>06.01 - onsdag</td>'
-            '<td><img title="Papp/papir"></td></tr></tbody>'
-        ),
-        raise_for_status=lambda: None,
-    )
-
-    assert TommekalenderParser()(response) == [
-        (date(2026, 12, 30), "Restavfall"),
-        (date(2027, 1, 6), "Papp/papir"),
-    ]
-
-
-def test_date_fields_reads_a_single_record_and_list_values() -> None:
+def test_cidiu_it_fetch_maps_junker_types_to_the_previous_labels() -> None:
+    module = _get_module("cidiu_it")
     from datetime import date
 
-    from waste_collection_schedule import date_parsers
-    from waste_collection_schedule.preprocessors import DateFields
+    from waste_collection_schedule import Collection, Icons
+    from waste_collection_schedule.service.junker_app import AreaRequired
 
-    preprocess = DateFields(
-        fields={"refuse": "Refuse", "garden": "Garden"},
-        parse_date=date_parsers.for_format("%Y-%m-%d"),
-    )
+    calls = []
 
-    assert list(
-        preprocess({"refuse": "2026-10-01", "garden": ["2026-10-02", "2026-10-16"]})
-    ) == [
-        (date(2026, 10, 1), "Refuse"),
-        (date(2026, 10, 2), "Garden"),
-        (date(2026, 10, 16), "Garden"),
+    class _Junker:
+        def __init__(self, municipality, area=None, use_embed_url=True):
+            calls.append(area)
+            self._area = area
+
+        def fetch(self):
+            if self._area is None:
+                raise AreaRequired(_CIDIU_ZONES)
+            return [
+                Collection(date(2026, 1, 1), "General waste collection"),
+                Collection(date(2026, 1, 2), "Glass/Cans"),
+                Collection(date(2026, 1, 3), "Something new", icon="mdi:x"),
+            ]
+
+    with patch.object(module, "Junker", _Junker):
+        entries = module.Source(
+            street="CORSO SUSA", street_number=124, city="Rivoli"
+        ).fetch()
+
+    assert calls == [None, 3]
+    assert [e.type for e in entries] == [
+        "Indifferenziato",
+        "Vetro e lattine",
+        "Something new",
     ]
-
-
-def test_deduplicate_key_collapses_unhashable_repeats() -> None:
-    from waste_collection_schedule.preprocessors import Deduplicate
-
-    jobs = [
-        {"id": 1, "day": "2026-10-01", "bin": "BLACK"},
-        {"id": 2, "day": "2026-10-01", "bin": "BLACK"},
-        {"id": 3, "day": "2026-10-01", "bin": "BLUE"},
-    ]
-
-    kept = list(Deduplicate(key=lambda job: (job["day"], job["bin"]))(jobs))
-
-    assert [job["id"] for job in kept] == [1, 3]
-
-
-@pytest.mark.parametrize("fixed_app_id", [None, "de.abfallplus.ahe"])
-def test_abfallplus_retriever_binds_app_without_mutating_source(fixed_app_id):
-    from types import SimpleNamespace
-
-    from waste_collection_schedule.service.AppAbfallplusDe import AppAbfallplusRetriever
-
-    params = {"app_id": "generic.app", "city": "Wetter", "hnr": 1}
-    source = SimpleNamespace(params=params.copy())
-    with patch(
-        "waste_collection_schedule.service.AppAbfallplusDe._client_from_params"
-    ) as factory:
-        client = factory.return_value
-        response = AppAbfallplusRetriever(app_id=fixed_app_id)(source)
-
-    factory.assert_called_once_with({**params, "app_id": fixed_app_id or "generic.app"})
-    assert source.params == params
-    assert source._appabfallplus_client is client
-    assert response is client.walk_to_struktur.return_value
+    assert entries[1].icon == Icons.GLASS
 
 
 def test_doncaster_gov_uk_picks_address_and_parses_collections() -> None:
     module = _get_module("doncaster_gov_uk")
     from waste_collection_schedule.exceptions import (
         SourceArgAmbiguousWithSuggestions,
-        SourceArgumentNotFound,
         SourceArgumentNotFoundWithSuggestions,
+        SourceArgumentRequired,
     )
 
-    class _Response:
-        def __init__(self, payload) -> None:
-            self._payload = payload
-
-        def json(self):
-            return {"data": self._payload}
-
-    form = module._form(
-        _Response(
-            '<form class="page_widget_group" data-submit_destination='
-            '"/w/webpage/bin-query?webpage_subpage_id=PAG1&amp;webpage_token=abc">'
-            '<input type="hidden" name="form_check" value="check1" />'
-            '<label for="field_prop">Property Number or Name</label>'
-            '<input name="field_prop" id="field_prop" />'
-            '<label for="field_pc">Postcode</label>'
-            '<input name="field_pc" id="field_pc" />'
-            '<input type="submit" name="field_btn" value="Search" />'
-            "</form>"
-        )
+    form = (
+        '<form class="page_widget_group" data-submit_destination='
+        '"/w/webpage/bin-query?webpage_subpage_id=PAG1&amp;webpage_token=abc">'
+        '<input type="hidden" name="form_check" value="check1" />'
+        '<label for="field_prop">Property Number or Name</label>'
+        '<input name="field_prop" id="field_prop" />'
+        '<label for="field_pc">Postcode</label>'
+        '<input name="field_pc" id="field_pc" />'
+        '<input type="submit" name="field_btn" value="Search" />'
+        "</form>"
     )
-    assert form["action"] == (
-        module._BASE_URL
-        + "/w/webpage/bin-query?webpage_subpage_id=PAG1&webpage_token=abc"
+    results = (
+        '<a href="/w/webpage/address-collections?id=10&amp;auth=a" '
+        'aria-label="View collection details, 10 High Street Doncaster DN1 1AA">x</a>'
+        '<a href="/w/webpage/address-collections?id=1&amp;auth=b" '
+        'aria-label="View collection details, 1 High Street Doncaster DN1 1AA">x</a>'
+        '<a href="/w/webpage/address-collections?id=20&amp;auth=c" '
+        'aria-label="View collection details, Rose Cottage, High Street Doncaster DN1 1AA">x</a>'
+        '<a href="/w/webpage/address-collections?id=31&amp;auth=d" '
+        'aria-label="View collection details, Flat 1, 5 High Street Doncaster DN1 1AA">x</a>'
+        '<a href="/w/webpage/address-collections?id=32&amp;auth=e" '
+        'aria-label="View collection details, Flat 2, 5 High Street Doncaster DN1 1AA">x</a>'
+        "<li><a>Results 1-5 of 5 found</a></li>"
     )
-    # The boxes are found by their labels and the postcode is normalised.
-    assert module._postcode("dn11aa") == "DN1 1AA"
-    data = module._search_data(form, module._postcode("dn11aa"), "")
-    assert data == {
-        "form_check": "check1",
-        "field_btn": "Search",
-        "field_pc": "DN1 1AA",
-        "field_prop": "",
-    }
-
-    results = module._results(
-        _Response(
-            '<a href="/w/webpage/address-collections?id=10&amp;auth=a" '
-            'aria-label="View collection details, 10 High Street Doncaster DN1 1AA">x</a>'
-            '<a href="/w/webpage/address-collections?id=1&amp;auth=b" '
-            'aria-label="View collection details, 1 High Street Doncaster DN1 1AA">x</a>'
-            '<a href="/w/webpage/address-collections?id=20&amp;auth=c" '
-            'aria-label="View collection details, Rose Cottage, High Street Doncaster DN1 1AA">x</a>'
-            '<a href="/w/webpage/address-collections?id=31&amp;auth=d" '
-            'aria-label="View collection details, Flat 1, 5 High Street Doncaster DN1 1AA">x</a>'
-            '<a href="/w/webpage/address-collections?id=32&amp;auth=e" '
-            'aria-label="View collection details, Flat 2, 5 High Street Doncaster DN1 1AA">x</a>'
-            "<li><a>Results 1-5 of 5 found</a></li>"
-        )
-    )
-    assert results["total"] == 5 and len(results["addresses"]) == 5
-
-    def link(address: str, filtered=None) -> str:
-        return module._collection_link((None, form, results, None, filtered), address)
-
-    # "1" must pick "1 High Street", not "10 High Street".
-    assert link("1") == "/w/webpage/address-collections?id=1&auth=b"
-    # House names work with different case and with or without commas.
-    assert link("rose cottage").endswith("id=20&auth=c")
-    assert link("flat 1 5 high street").endswith("id=31&auth=d")
-    # An address matching several properties lists them instead of guessing.
-    with pytest.raises(SourceArgAmbiguousWithSuggestions):
-        link("Flat")
-    # An address that matches nothing lists the properties of the postcode.
-    with pytest.raises(SourceArgumentNotFoundWithSuggestions):
-        link("High")
-
-    # A search filtered by name replaces the first page when it found something,
-    # and the first page is used when it found nothing.
-    filtered = {"addresses": [("Flat 1, 5 High Street", "/x?id=99")], "total": 1}
-    assert link("Flat 1, 5 High Street", filtered) == "/x?id=99"
-    empty = {"addresses": [], "total": 0}
-    assert link("Flat 1, 5 High Street", empty).endswith("id=31&auth=d")
-    with pytest.raises(SourceArgumentNotFoundWithSuggestions):
-        link("Flat 999, Tower", empty)
-
-    # More properties than one page holds trigger the name search.
-    assert module._too_many(None, form, {"addresses": [("a", "b")], "total": 40})
-    assert not module._too_many(None, form, results)
-
-    # A postcode with no properties is reported against the postcode.
-    with pytest.raises(SourceArgumentNotFound):
-        module._first_search(
-            _Response("<li><a>Results 1-0 of 0 found</a></li>"), postcode="DN1 1AA"
-        )
-
-    # The collection page carries its events as JSON in an attribute.
     params = (
         '{"template_data":{"events":['
         '{"id":1,"title":"Refuse","date":"2026-10-15"},'
@@ -1923,159 +1497,110 @@ def test_doncaster_gov_uk_picks_address_and_parses_collections() -> None:
         '{"id":3,"title":"Green Garden Waste Collection Service","date":"2026-10-22"}'
         "]}}"
     )
-    events = module.Source.parse(_Response(f"<div data-params='{params}'></div>"))
-    assert [(e["date"], e["title"]) for e in events] == [
-        ("2026-10-15", "Refuse"),
-        ("2026-10-08", "Recycling"),
-        ("2026-10-22", "Green Garden Waste Collection Service"),
+    detail = f"<div data-params='{params}'></div>"
+
+    class _Response:
+        def __init__(self, payload=None):
+            self._payload = payload
+
+        def raise_for_status(self) -> None:
+            return None
+
+        def json(self):
+            return {"data": self._payload}
+
+    submitted: list[dict] = []
+    detail_urls: list[str] = []
+    state = {"results": results}
+
+    class _Session:
+        def __init__(self) -> None:
+            self.headers: dict = {}
+
+        def get(self, url, **kwargs):
+            return _Response()
+
+        def post(self, url, data=None, **kwargs):
+            if "webpage_token=abc" in url:
+                submitted.append(data)
+                return _Response(state["results"])
+            if "address-collections" in url:
+                detail_urls.append(url)
+                return _Response(detail)
+            return _Response(form)
+
+    with patch.object(module.requests, "Session", _Session):
+        entries = module.Source(postcode="dn11aa", address="1").fetch()
+
+        assert len(submitted) == 1
+        assert submitted[0]["field_pc"] == "DN1 1AA"
+        assert submitted[0]["field_prop"] == ""
+        assert submitted[0]["form_check"] == "check1"
+        assert submitted[0]["field_btn"] == "Search"
+        # "1" must pick "1 High Street", not "10 High Street".
+        assert detail_urls == [
+            module.BASE_URL + "/w/webpage/address-collections?id=1&auth=b"
+        ]
+        assert [(e.date.isoformat(), e.type) for e in entries] == [
+            ("2026-10-15", "Refuse"),
+            ("2026-10-08", "Recycling"),
+            ("2026-10-22", "Green Garden Waste Collection Service"),
+        ]
+
+        # House names work with different case and with or without commas.
+        module.Source(postcode="DN1 1AA", address="rose cottage").fetch()
+        assert detail_urls[-1].endswith("id=20&auth=c")
+        module.Source(postcode="DN1 1AA", address="flat 1 5 high street").fetch()
+        assert detail_urls[-1].endswith("id=31&auth=d")
+
+        # An address matching several properties lists them instead of guessing.
+        with pytest.raises(SourceArgAmbiguousWithSuggestions):
+            module.Source(postcode="DN1 1AA", address="Flat").fetch()
+
+        # An address that matches nothing lists the properties of the postcode.
+        with pytest.raises(SourceArgumentNotFoundWithSuggestions):
+            module.Source(postcode="DN1 1AA", address="High").fetch()
+
+    # A result page that holds only part of the matches is searched again with
+    # the house number or name, so the council filters the list.
+    state["results"] = results.replace("of 5 found", "of 40 found")
+    submitted.clear()
+    with patch.object(module.requests, "Session", _Session):
+        module.Source(postcode="DN1 1AA", address="Rose Cottage").fetch()
+    assert [d["field_prop"] for d in submitted] == ["", "Rose Cottage"]
+
+    # The council's box only matches text inside the house number or name: the
+    # search sends the part before the first comma, and when that finds nothing
+    # the first page is used, so an unknown address still gets suggestions.
+    empty = "<li><a>Results 1-0 of 0 found</a></li>"
+    original_post = _Session.post
+
+    def _post_empty_when_filtered(self, url, data=None, **kwargs):
+        if "webpage_token=abc" in url and data and data.get("field_prop"):
+            submitted.append(data)
+            return _Response(empty)
+        return original_post(self, url, data=data, **kwargs)
+
+    submitted.clear()
+    with patch.object(_Session, "post", _post_empty_when_filtered):
+        with patch.object(module.requests, "Session", _Session):
+            with pytest.raises(SourceArgumentNotFoundWithSuggestions):
+                module.Source(postcode="DN1 1AA", address="Flat 999, Tower").fetch()
+            module.Source(postcode="DN1 1AA", address="Flat 1, 5 High Street").fetch()
+    assert [d["field_prop"] for d in submitted] == [
+        "",
+        "Flat 999",
+        "",
+        "Flat 1",
     ]
+    assert detail_urls[-1].endswith("id=31&auth=d")
 
+    # The 'uprn' wording is only used when a uprn was configured.
+    with pytest.raises(SourceArgumentRequired) as error:
+        module.Source(postcode="DN1 1AA").fetch()
+    assert "UPRN" not in str(error.value)
 
-def test_aregion_district_accepts_one_name_semicolons_or_a_list() -> None:
-    from waste_collection_schedule.service.A_region_ch import _requested_districts
-
-    assert _requested_districts(None) is None
-    assert _requested_districts("Unteres Stadtgebiet") == ["Unteres Stadtgebiet"]
-    # District names contain commas, so only semicolons separate them.
-    assert _requested_districts(
-        "Papier und Karton Bronschhofen, Maugwil; Metall Wil Nord ;"
-    ) == ["Papier und Karton Bronschhofen, Maugwil", "Metall Wil Nord"]
-    assert _requested_districts(["Bioabfuhr Wil Nord", " Metall Wil Nord "]) == [
-        "Bioabfuhr Wil Nord",
-        "Metall Wil Nord",
-    ]
-    assert _requested_districts(" ; ") is None
-
-
-def test_aregion_labels_events_by_their_tour() -> None:
-    from waste_collection_schedule.service.A_region_ch import _tour_label
-
-    assert _tour_label("Kehrichtsammlung Wil Nord", "Kehrichtsammlung ") == (
-        "Kehrichtsammlung"
-    )
-    assert (
-        _tour_label("Hauskehricht: Unteres Stadtgebiet", "Hauskehricht, Sperrgut")
-        == "Hauskehricht, Sperrgut"
-    )
-    # A SUMMARY unrelated to its tour stays as printed.
-    assert _tour_label("Grünabfuhr", "Häckseldienst") == "Grünabfuhr"
-    assert _tour_label("Altmetall", "Altmetall") == "Altmetall"
-
-
-def _aregion_site(pages: dict[str, str]):
-    class Response:
-        def __init__(self, text):
-            self.text = text
-
-        def raise_for_status(self):
-            pass
-
-    class Session:
-        def __init__(self):
-            self.requested: list[str] = []
-
-        def get(self, url, **_):
-            self.requested.append(url)
-            return Response(pages[url.replace("https://zab.citymobile.ch", "")])
-
-    return Session()
-
-
-def _aregion_tile(href: str, title: str) -> str:
-    return (
-        f'<a href="{href}"><div class="badgeIcon"></div>'
-        f'<div class="title">{title}</div></a>'
-    )
-
-
-_AREGION_ICS = "BEGIN:VCALENDAR\nEND:VCALENDAR\n"
-
-
-def _aregion_pages() -> dict[str, str]:
-    return {
-        "/region": _aregion_tile("/t1?apparentid=1", "Kehrichtsammlung")
-        + _aregion_tile("/t2?apparentid=1", "Papier und Karton"),
-        "/t1?apparentid=1": _aregion_tile("/d1?apparentid=2", "Kehrichtsammlung Nord")
-        + _aregion_tile("/d2?apparentid=2", "Kehrichtsammlung Süd"),
-        "/t2?apparentid=1": _aregion_tile("/d3?apparentid=2", "Papier Nord, Ost")
-        + _aregion_tile("/d4?apparentid=2", "Papier Süd"),
-        **{
-            f"/d{n}?apparentid=2": f'<a href="webcal://zab.citymobile.ch/ical.php?{n}">x</a>'
-            for n in range(1, 5)
-        },
-        **{f"/ical.php?{n}": f"{_AREGION_ICS}{n}" for n in range(1, 5)},
-    }
-
-
-def _aregion_fetch(district):
-    from waste_collection_schedule.service.A_region_ch import ARegionRetriever
-
-    session = _aregion_site(_aregion_pages())
-    session.requested = []
-    source = MagicMock(session=session, params={"m": "W", "district": district})
-    retriever = ARegionRetriever(
-        service="zab", municipalities={"W": "/region"}, municipality="m"
-    )
-    return retriever(source), session.requested
-
-
-def test_aregion_reads_one_requested_district_per_tour() -> None:
-    calendars, _ = _aregion_fetch("Kehrichtsammlung Süd; Papier Nord, Ost")
-    assert [(c.tour, c.ics[-1]) for c in calendars] == [
-        ("Kehrichtsammlung", "2"),
-        ("Papier und Karton", "3"),
-    ]
-    # A tour none of whose districts was asked for is left out.
-    calendars, _ = _aregion_fetch(["Papier Süd"])
-    assert [(c.tour, c.ics[-1]) for c in calendars] == [("Papier und Karton", "4")]
-
-
-def test_aregion_reports_the_districts_of_all_tours() -> None:
-    from waste_collection_schedule.exceptions import (
-        SourceArgumentNotFoundWithSuggestions,
-        SourceArgumentRequiredWithSuggestions,
-    )
-
-    everything = [
-        "Kehrichtsammlung Nord",
-        "Kehrichtsammlung Süd",
-        "Papier Nord, Ost",
-        "Papier Süd",
-    ]
-    with pytest.raises(SourceArgumentRequiredWithSuggestions) as required:
-        _aregion_fetch(None)
-    assert required.value.suggestions == everything
-    with pytest.raises(SourceArgumentNotFoundWithSuggestions) as missing:
-        _aregion_fetch("Kehrichtsammlung Nord; Papier West")
-    assert missing.value.suggestions == everything
-    assert "Papier West" in str(missing.value)
-
-
-def test_aregion_warns_about_a_tour_none_of_whose_districts_was_requested(
-    caplog: pytest.LogCaptureFixture,
-) -> None:
-    with caplog.at_level("WARNING"):
-        _aregion_fetch("Kehrichtsammlung Nord")
-    skipped = [r.getMessage() for r in caplog.records if "skipped" in r.getMessage()]
-    assert len(skipped) == 1
-    assert "Papier" in skipped[0]
-    assert "Papier Nord, Ost; Papier Süd" in skipped[0]
-
-
-def test_aregion_maps_a_known_tour_name_followed_by_a_place() -> None:
-    from waste_collection_schedule.service.A_region_ch import _known_label
-
-    assert _known_label("Schredderdienst Liebefeld") == "Schredderdienst"
-    assert (
-        _known_label("Schredderdienst Köniz (nur Ortsteil Köniz)") == "Schredderdienst"
-    )
-    assert _known_label("Metall Sirnach/Wiezikon/Busswil") == "Metall"
-    # The longest known name wins: "Papier und Karton", not a shorter one.
-    assert _known_label("Papier und Karton Wil Nord") == "Papier und Karton"
-    # Word boundary only: no substring or mid-word matches.
-    assert _known_label("Metallware Wil") == "Metallware Wil"
-    assert _known_label("Altes Metall Wil") == "Altes Metall Wil"
-    # Exact and unknown labels are untouched.
-    assert _known_label("Grüntour") == "Grüntour"
-    assert _known_label("Kompostplatz Schönenberg") == "Kompostplatz"
-    assert _known_label("Sammelstelle Schönenberg") == "Sammelstelle Schönenberg"
+    # Configurations written for the old UPRN lookup get a clear message.
+    with pytest.raises(SourceArgumentRequired) as error:
+        module.Source(uprn="100050701118").fetch()
+    assert "UPRN" in str(error.value)

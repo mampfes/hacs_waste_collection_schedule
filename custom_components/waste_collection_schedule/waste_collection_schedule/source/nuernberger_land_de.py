@@ -1,75 +1,65 @@
-"""Abfallwirtschaft Nürnberger Land (nuernberger-land.de).
-
-Demonstrates: the plain-vanilla ICS shape plus one extended ``IcsParser``
-option — a single static GET keyed by an opaque location id, with
-``split_at`` because one VEVENT covers several bin types separated by
-"/". HttpGetRetriever + the extended IcsParser + ICSTransformer do all the
-work; this module only supplies the URL template and the waste-type map.
-"""
-
 import re
-from typing import ClassVar, final
 
-from waste_collection_schedule import parsers
-from waste_collection_schedule import waste_types as wt
-from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import location_id
+import requests
+from waste_collection_schedule import Collection, Icons  # type: ignore[attr-defined]
 from waste_collection_schedule.exceptions import SourceArgumentNotFound
-from waste_collection_schedule.retrievers import TwoStepRetriever
-from waste_collection_schedule.transformers import ICSTransformer
+from waste_collection_schedule.service.ICS import ICS
 
-_API_URL = "https://abfuhrkalender.nuernberger-land.de/waste_calendar"
-_FILTER = "rm:bio:p:dsd:poison"
-_GROUP_RE = re.compile(r'id="tg_group_id"\s+value="(\d+)"')
+TITLE = "Abfallwirtschaft Nürnberger Land"
+DESCRIPTION = "Source for Nürnberger Land"
+URL = "https://nuernberger-land.de"
+TEST_CASES = {
+    "Schwarzenbruck, Mühlbergstraße": {"id": 16952001},
+    "Burgthann, Brunhildstr": {"id": 14398001},
+    "Kirchensittenbach, Erlenweg": {"id": 15192001},
+}
+
+API_URL = "https://abfuhrkalender.nuernberger-land.de/waste_calendar"
+FILTER = "rm:bio:p:dsd:poison"
+
+ICON_MAP = {
+    "Restmüll": Icons.GENERAL_WASTE,
+    "Biotonne": Icons.BIO_KITCHEN,
+    "Gelber Sack": Icons.PLASTIC_PACKAGING,
+    "Papier": Icons.PAPER,
+    "Giftmobil": Icons.HAZARDOUS,
+}
 
 
-def _group_prefixed_id(response, source) -> str:
-    """Prefix a bare section id with its tour group, as the calendar page shows it."""
-    match = _GROUP_RE.search(response.text)
-    if not match:
-        raise SourceArgumentNotFound("id", source.params["id"])
-    return f"{match.group(1)}-{source.params['id']}"
+class Source:
+    def __init__(self, id):
+        self._id = id
+        self._ics = ICS(split_at="/")
 
+    def fetch(self):
+        # the ical id is "<tour group>-<section>"; the group is part of the calendar data
+        r = requests.get(f"{API_URL}/get_calendar_data", params={"id": self._id})
+        r.raise_for_status()
+        match = re.search(r'id="tg_group_id"[^>]*value="(\d+)"', r.text)
+        if not match:
+            raise SourceArgumentNotFound("id", self._id)
 
-@final
-class Source(BaseSource):
-    TITLE = "Abfallwirtschaft Nürnberger Land"
-    DESCRIPTION = "Source for Nürnberger Land"
-    URL = "https://nuernberger-land.de"
-    COUNTRY = "de"
+        # fetch the ical
+        r = requests.get(
+            f"{API_URL}/ical?id={match.group(1)}-{self._id}&filter={FILTER}"
+        )
+        r.raise_for_status()
 
-    TEST_CASES: ClassVar[dict] = {
-        "Schwarzenbruck, Mühlbergstraße": {"id": "40-16952001"},
-        "Burgthann, Brunhildstr": {"id": "39-14398001"},
-        "Kirchensittenbach, Erlenweg": {"id": "12-15192001"},
-        # Bare section id from before the feed required the tour-group prefix.
-        "Schwarzenbruck, Mühlbergstraße (ohne Gruppe)": {"id": 16952001},
-    }
+        # replace non-ascii character in UID, otherwise ICS converter will fail
+        ics = ""
+        for line in r.text.splitlines():
+            if line.startswith("UID"):
+                line = line.replace("ä", "ae")
+                line = line.replace("ö", "oe")
+                line = line.replace("ü", "ue")
+            ics += line.strip()
+            ics += "\n"
 
-    PARAMS = (location_id(field="id"),)
+        dates = self._ics.convert(ics)
 
-    # The feed wants "<tour group>-<section>". An id that already has the
-    # group prefix is used as is; an older bare section id has its group looked
-    # up on the calendar page.
-    retrieve = TwoStepRetriever(
-        direct_key=lambda source: (
-            str(source.params["id"]) if "-" in str(source.params["id"]) else None
-        ),
-        lookup_url=lambda id, **_: f"{_API_URL}/get_calendar_data?id={id}&cid=",
-        extract=_group_prefixed_id,
-        schedule_url=lambda key, **_: f"{_API_URL}/ical?id={key}&filter={_FILTER}",
-    )
-    # Only the combined rounds ("Restmüll/Biotonne") are several bins in one
-    # event. A "Giftmobil <village>/<stop>" title is a single hazardous-waste
-    # pickup whose second part names where the van stands, so it stays whole.
-    parse = parsers.IcsParser(split_at=r"(?<=Restmüll)/|(?<=Papier)/")
-    transform = ICSTransformer(
-        clean=lambda label: "Giftmobil" if label.startswith("Giftmobil") else label,
-        type_value_map={
-            "Restmüll": wt.GENERAL_WASTE,
-            "Biotonne": wt.ORGANIC,
-            "Gelber Sack": wt.RECYCLABLES,
-            "Papier": wt.PAPER,
-            "Giftmobil": wt.HAZARDOUS,
-        },
-    )
+        entries = []
+
+        for d in dates:
+            entries.append(Collection(date=d[0], t=d[1], icon=ICON_MAP.get(d[1])))
+
+        return entries

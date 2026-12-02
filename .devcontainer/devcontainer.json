@@ -10,13 +10,15 @@
 	},
 	"features": {
 		"ghcr.io/devcontainers/features/python:1": {
-			"version": "3.12",
+			"version": "3.13",
 			"installTools": true
 		},
-		"ghcr.io/devcontainers/features/node:2.1.0": {},
+		"ghcr.io/devcontainers/features/node:1": {},
+		// Claude Code CLI — comment out this line if you don't use Claude Code.
+		"ghcr.io/anthropics/devcontainer-features/claude-code:1": {},
 		"ghcr.io/devcontainers/features/github-cli:1": {}
 	},
-	"postCreateCommand": "bash .devcontainer/setup.sh && curl -fsSL https://claude.ai/install.sh | bash",
+	"postCreateCommand": "bash .devcontainer/setup.sh",
 	"customizations": {
 		"vscode": {
 			"extensions": [

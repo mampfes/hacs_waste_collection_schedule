@@ -15,7 +15,7 @@ test_cases:
     url: https://www.westmorlandandfurness.gov.uk/bins-recycling-and-street-cleaning/waste-collection-schedule/download/36022299
   South Lakeland - 1 Cliff Terrace, Kendal, LA9 4JR:
     url: https://www.westmorlandandfurness.gov.uk/bins-recycling-and-street-cleaning/waste-collection-schedule/download/100110337546
-regions:
+extra_info:
   - title: Westmorland & Furness Council, Barrow area
     url: https://www.barrowbc.gov.uk
   - title: Westmorland & Furness Council, Eden area

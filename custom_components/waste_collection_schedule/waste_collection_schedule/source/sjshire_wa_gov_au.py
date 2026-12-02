@@ -1,114 +1,140 @@
-import re
-from datetime import date, timedelta
-from typing import ClassVar, final
+from __future__ import annotations
 
-from waste_collection_schedule import recurrence
-from waste_collection_schedule import waste_types as wt
-from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import street_address
-from waste_collection_schedule.preprocessors import RecurrenceExpander, Schedule
+import re
+from datetime import date, datetime, timedelta
+
+from waste_collection_schedule import Collection, Icons  # type: ignore[attr-defined]
+from waste_collection_schedule.exceptions import SourceArgumentNotFound
 from waste_collection_schedule.service.IntraMaps import (
-    IntraMapsPanelParser,
-    IntraMapsRetriever,
+    IntraMapsSearchError,
+    MapsClient,
     MapsClientConfig,
 )
-from waste_collection_schedule.transformers import ICSTransformer
 
-# The shire moved its map off the self-hosted maps.sjshire.wa.gov.au IntraMaps
-# server onto TechnologyOne's SaaS platform (ser.spatial.t1cloud.com). The old  # codespell:ignore ser
-# apikey Integration API is gone (it now serves the MapBuilder HTML shell, hence
-# the JSONDecodeError), so this uses the stateful session handshake the sibling
-# WA councils on the same platform use (IntraMapsRetriever + MapsClientConfig,
-# see kwinana_wa_gov_au.py). The infoPanels field names are unchanged:
-# WasteCollectionDay is a bare weekday (weekly); RecycleDay is worded
-# "<day> this/next week" (fortnightly).
-#
-# The legacy source took a non-standard `predict` argument that limited the
-# result to a single upcoming occurrence unless the caller asked for more.
-# That is exactly the time-windowing this project's framework owns, not a
-# source: dropped here, and the pipeline always returns the full recurring
-# series (see doc/contributing_source.md, "Empty results and exceptions").
+TITLE = "Shire of Serpentine Jarrahdale"
+DESCRIPTION = "Source for www.sjshire.wa.gov.au Waste Collection Services"
+URL = "https://www.sjshire.wa.gov.au"
+COUNTRY = "au"
+
+TEST_CASES = {
+    "Monday": {
+        "address": "5 Pingaring Court BYFORD WA 6122",
+        "predict": True,
+    },
+    "Tuesday": {"address": "865 South Western Highway BYFORD WA 6122"},
+    "Wednesday": {"address": "701 Jarrahdale Road JARRAHDALE WA 6124"},
+    "Thursday": {"address": "6 Paterson Street MUNDIJONG WA 6123"},
+    "Friday": {"address": "1548 Kargotich Road MARDELLA WA 6125"},
+}
+
+ICON_MAP = {
+    "Rubbish": Icons.GENERAL_WASTE,
+    "Recycling": Icons.RECYCLING,
+}
 
 INTRAMAPS_CONFIG = MapsClientConfig(
-    base_url="https://ser.spatial.t1cloud.com",  # codespell:ignore ser
+    base_url="https://ser.spatial.t1cloud.com",
     instance="spatial/intramaps",
     config_id="93074f9e-ef2a-49d5-9866-91422949b9da",
     project="2e3adc22-b61d-4548-92d1-c1b02f9a30a3",
     module_id="bd33efd3-682b-478f-9dd1-82bdad11b52d",
 )
 
-_TYPE_MAP = {
-    "WasteCollectionDay": wt.GENERAL_WASTE,
-    "RecycleDay": wt.RECYCLABLES,
+WEEKDAYS = {
+    "monday": 0,
+    "tuesday": 1,
+    "wednesday": 2,
+    "thursday": 3,
+    "friday": 4,
+    "saturday": 5,
+    "sunday": 6,
 }
 
-# RecycleDay reads "<day> this/next week", but the "this week" variant arrives
-# with the day and "this" run together ("MondayThis Week") while "next week"
-# keeps the space ("Tuesday Next Week"); strip the suffix either way.
-_RECYCLE_SUFFIX = re.compile(r"\s*(?:this|next)\s*week\s*$")
+
+RECYCLE_DAY_PATTERN = re.compile(r"^(\w+)\s*(this|next)\s+week$")
 
 
-def _this_or_next_week(weekday: int, next_week: bool) -> date:
-    """Resolve "<day> this/next week" to a date: that week's Monday + offset.
+class Source:
+    def __init__(self, address: str, predict: bool = False):
+        self._address = address.strip()
+        self._predict = predict
 
-    Matches the wording literally rather than resolving to the next upcoming
-    occurrence: if the named day within "this week" has already passed, the
-    result is that (past) date, same as the legacy source and the council's
-    own site.
-    """
-    today = date.today()
-    week_start = today - timedelta(days=today.weekday())
-    target = week_start + timedelta(days=weekday)
-    if next_week:
-        target += timedelta(days=7)
-    return target
+    def fetch(self) -> list[Collection]:
+        search_address = re.sub(
+            r"\s+WA\s+\d{4}\s*$",
+            "",
+            self._address,
+            flags=re.IGNORECASE,
+        )
 
+        try:
+            with MapsClient(INTRAMAPS_CONFIG) as client:
+                result = client.select_address(search_address)
+        except IntraMapsSearchError as e:
+            raise SourceArgumentNotFound("address", self._address) from e
 
-def _describe(record, source):
-    column = record.get("column", "")
-    if column not in _TYPE_MAP:
-        return
-    text = record.get("value", "").strip().lower()
-    if not text:
-        return
+        response = result["response"]
+        if not isinstance(response, dict):
+            raise SourceArgumentNotFound("address", self._address)
 
-    if column == "WasteCollectionDay":
-        weekday = recurrence.weekday(text)
+        fields = (
+            response.get("infoPanels", {})
+            .get("info1", {})
+            .get("feature", {})
+            .get("fields", [])
+        )
+        rubbish_date = None
+        recycle_date = None
+        for field in fields:
+            value = field.get("value", {})
+            if not isinstance(value, dict):
+                continue
+            column = value.get("column", "")
+            text = value.get("value", "").strip().lower()
+            if column == "WasteCollectionDay":
+                rubbish_date = self._parse_weekday(text)
+            elif column == "RecycleDay":
+                recycle_date = self._parse_this_next_week(text)
+
+        entries = []
+        if rubbish_date:
+            for i in range(4 if self._predict else 1):
+                entries.append(
+                    Collection(
+                        date=rubbish_date + timedelta(weeks=i),
+                        t="Rubbish",
+                        icon=ICON_MAP["Rubbish"],
+                    )
+                )
+        if recycle_date:
+            for i in range(2 if self._predict else 1):
+                entries.append(
+                    Collection(
+                        date=recycle_date + timedelta(weeks=i * 2),
+                        t="Recycling",
+                        icon=ICON_MAP["Recycling"],
+                    )
+                )
+        return entries
+
+    @staticmethod
+    def _parse_weekday(text: str) -> date | None:
+        weekday = WEEKDAYS.get(text)
         if weekday is None:
-            return
-        yield Schedule(column, recurrence.next_weekday(weekday), recurrence.WEEKLY, 26)
-        return
+            return None
+        today = datetime.now().date()
+        return today + timedelta(days=(weekday - today.weekday()) % 7)
 
-    # column == "RecycleDay": "<day> this/next week"
-    next_week = "next" in text
-    day = _RECYCLE_SUFFIX.sub("", text).strip()
-    weekday = recurrence.weekday(day)
-    if weekday is None:
-        return
-    start = _this_or_next_week(weekday, next_week)
-    yield Schedule(column, start, recurrence.FORTNIGHTLY, 13)
-
-
-@final
-class Source(BaseSource):
-    TITLE = "Shire of Serpentine Jarrahdale"
-    DESCRIPTION = "Source for www.sjshire.wa.gov.au Waste Collection Services"
-    URL = "https://www.sjshire.wa.gov.au"
-    COUNTRY = "au"
-    RAISE_ON_EMPTY = True
-
-    TEST_CASES: ClassVar[dict] = {
-        "Monday": {"address": "5 Pingaring Court BYFORD WA 6122"},
-        "Tuesday": {"address": "865 South Western Highway BYFORD WA 6122"},
-        "Wednesday": {"address": "701 Jarrahdale Road JARRAHDALE WA 6124"},
-        "Thursday": {"address": "6 Paterson Street MUNDIJONG WA 6123"},
-        "Friday": {"address": "1548 Kargotich Road MARDELLA WA 6125"},
-    }
-
-    PARAMS = (street_address(),)
-
-    retrieve = IntraMapsRetriever(INTRAMAPS_CONFIG, address="address")
-    parse = IntraMapsPanelParser()
-    preprocess = RecurrenceExpander(_describe)
-
-    transform = ICSTransformer(type_value_map=_TYPE_MAP)
+    @staticmethod
+    def _parse_this_next_week(text: str) -> date | None:
+        match = RECYCLE_DAY_PATTERN.fullmatch(text)
+        if not match:
+            return None
+        weekday = WEEKDAYS.get(match.group(1))
+        if weekday is None:
+            return None
+        today = datetime.now().date()
+        target = today - timedelta(days=today.weekday()) + timedelta(days=weekday)
+        if match.group(2) == "next":
+            target += timedelta(days=7)
+        return target

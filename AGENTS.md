@@ -15,9 +15,22 @@ Two nested packages:
 
 Source modules live at `custom_components/waste_collection_schedule/waste_collection_schedule/source/<provider>.py`. Shared platforms (used by multiple sources) live at `.../service/<Platform>.py`.
 
-## Source module contract
+## New sources: branch and architecture
 
-Every file under `source/` must define:
+New Python sources must target `release/3.0.0` of `mampfes/hacs_waste_collection_schedule`. Base the feature branch on `release/3.0.0`; changing only the PR target does not convert a legacy implementation. Bug fixes for the current stable release still target `master`, and fixes to existing legacy sources do not require migration.
+
+New sources must use the `BaseSource` pipeline. New legacy-style sources with a hand-written `fetch()` are not accepted. Follow the [release branch contribution guide](https://github.com/mampfes/hacs_waste_collection_schedule/blob/release/3.0.0/doc/contributing_source.md), [source skeleton](https://github.com/mampfes/hacs_waste_collection_schedule/blob/release/3.0.0/doc/new_source_template.py), and [PR template](https://github.com/mampfes/hacs_waste_collection_schedule/blob/release/3.0.0/.github/PULL_REQUEST_TEMPLATE.md).
+
+- Declare metadata and typed `PARAMS` on `Source(BaseSource)`; use canonical waste types rather than a per-source icon map.
+- Compose shared retrievers, parsers, preprocessors, and transformers. Extend shared components under `service/` when needed rather than adding source-local retrieval/parsing steps or HTTP callbacks.
+- Record real `TEST_CASES` with `python tests/record_fixtures.py <module>` and commit the resulting `tests/fixtures/<module>/*.json`. Explain any genuine recording blocker in the PR summary.
+- Pipeline source documentation in `doc/source/` is generated from class metadata; do not hand-write or commit it.
+
+The legacy-specific contracts, icon rules, language rules, and examples below apply to existing sources on `master`. For new sources, use the release branch guide above.
+
+## Legacy source module contract (stable fixes)
+
+Every legacy file under `source/` must define:
 
 - `TITLE: str` — display name shown in the README and config flow.
 - `DESCRIPTION: str` — one-line summary.
@@ -29,7 +42,7 @@ Optional but recommended:
 
 - `COUNTRY: str` (ISO-3166-1 alpha-2, lower-case).
 - `EXTRA_INFO: list[dict]` for sources that cover multiple municipalities.
-- `PARAM_DESCRIPTIONS`, `PARAM_TRANSLATIONS`, `HOW_TO_GET_ARGUMENTS_DESCRIPTION` keyed by language code. **Only `en`, `de`, `it`, `fr`, `nl`, `sl`, `da`, `fi`, `sv`, `nb`, `sk`, `hr`, `pl` are supported** — other codes (e.g. `lt`, `cs`) will fail `test_source_has_necessary_parameters`. See the [HOW_TO_GET_ARGUMENTS_DESCRIPTION rules](#how_to_get_arguments_description-rules) section below.
+- `PARAM_DESCRIPTIONS`, `PARAM_TRANSLATIONS`, `HOW_TO_GET_ARGUMENTS_DESCRIPTION` keyed by language code. **Only `en`, `de`, `it`, `fr` are supported** — other codes (e.g. `lt`, `pl`, `nl`) will fail `test_source_has_necessary_parameters`. See the [HOW_TO_GET_ARGUMENTS_DESCRIPTION rules](#how_to_get_arguments_description-rules) section below.
 
 `Collection(date, t, icon=None, picture=None)` is the data model. Return one per collection event. For `icon`, use a member of the canonical `Icons` enum (`from waste_collection_schedule import Icons` — full catalogue at `custom_components/waste_collection_schedule/waste_collection_schedule/icons.py`) rather than a raw `"mdi:..."` string.
 
@@ -43,7 +56,7 @@ The following are regenerated automatically by CI after every merge to `master`.
 - `custom_components/waste_collection_schedule/translations/{en,de,it,fr}.json`
 - `doc/ics/*.md` (generated from `doc/ics/yaml/*.yaml`)
 
-`doc/source/*.md` is **not** generated — you must create one manually for each new source.
+`doc/source/*.md` is hand-maintained for legacy sources on `master`. For pipeline sources on `release/3.0.0`, it is generated from class metadata and must not be committed.
 
 ## Icons
 
@@ -103,7 +116,7 @@ Things the maintainers consistently bounce in code review — avoid these from t
 - **Generic `Exception`.** Use `SourceArgumentNotFound` or `SourceArgumentNotFoundWithSuggestions` from `waste_collection_schedule.exceptions` for missing/invalid user input. Bubble up `requests.HTTPError` for upstream failures.
 - **`if __name__ == "__main__"` blocks.** Sources are libraries; no standalone entry points.
 - **Dummy parameters** added solely to satisfy the config GUI. If a parameter has no use, drop it.
-- **Unsupported language codes in `PARAM_DESCRIPTIONS`, `PARAM_TRANSLATIONS`, or `HOW_TO_GET_ARGUMENTS_DESCRIPTION`.** Only `en`, `de`, `it`, `fr`, `nl`, `sl`, `da`, `fi`, `sv`, `nb`, `sk`, `hr`, `pl` are valid keys. Including any other code (e.g. `lt`, `cs`) fails `test_source_has_necessary_parameters`. If a contributor wrote their `HOW_TO_GET_ARGUMENTS_DESCRIPTION` in only one language (e.g. `{"en": "..."}`) that is fine — do not add translations for the other languages. See the [HOW_TO_GET_ARGUMENTS_DESCRIPTION rules](#how_to_get_arguments_description-rules) section.
+- **Unsupported language codes in `PARAM_DESCRIPTIONS`, `PARAM_TRANSLATIONS`, or `HOW_TO_GET_ARGUMENTS_DESCRIPTION`.** Only `en`, `de`, `it`, `fr` are valid keys. Including any other code (e.g. `lt`, `nl`, `pl`) fails `test_source_has_necessary_parameters`. If a contributor wrote their `HOW_TO_GET_ARGUMENTS_DESCRIPTION` in only one language (e.g. `{"en": "..."}`) that is fine — do not add translations for the other languages. See the [HOW_TO_GET_ARGUMENTS_DESCRIPTION rules](#how_to_get_arguments_description-rules) section.
 - **Editing files in the "must not hand-edit" list above** — they get overwritten by CI after merge.
 - **Suppressing failures silently.** Returning `[]` on an HTTP error masks problems as "no upcoming collections".
 - **Unformatted code.** Run `ruff check --fix` and `ruff format` before committing (see Commands below).
@@ -114,7 +127,7 @@ Things the maintainers consistently bounce in code review — avoid these from t
 
 `HOW_TO_GET_ARGUMENTS_DESCRIPTION` is an optional dict shown in the Home Assistant config flow above the input fields. It explains to users how to find the required parameter values (e.g. "Visit https://example.com and note the ID from the URL").
 
-**Valid language keys:** only `"en"`, `"de"`, `"it"`, `"fr"`, `"nl"`, `"sl"`, `"da"`, `"fi"`, `"sv"`, `"nb"`, `"sk"`, `"hr"`, `"pl"` — the same set as `PARAM_TRANSLATIONS` and `PARAM_DESCRIPTIONS`. Any other key (e.g. `"lt"`, `"cs"`) will cause `test_source_has_necessary_parameters` to fail.
+**Valid language keys:** only `"en"`, `"de"`, `"it"`, `"fr"` — the same set as `PARAM_TRANSLATIONS` and `PARAM_DESCRIPTIONS`. Any other key (e.g. `"pl"`, `"nl"`, `"lt"`, `"cs"`) will cause `test_source_has_necessary_parameters` to fail.
 
 **It does not need to be provided in every language.** A contributor who only writes English or only writes their native language is perfectly valid:
 
@@ -130,13 +143,13 @@ HOW_TO_GET_ARGUMENTS_DESCRIPTION = {
     "de": "Besuchen Sie https://example.com und wählen Sie Ihre Straße.",
 }
 
-# Invalid — "lt" is not a supported language code
+# Invalid — "pl" is not a supported language code
 HOW_TO_GET_ARGUMENTS_DESCRIPTION = {
-    "lt": "Apsilankykite https://example.com ir pasirinkite savo gatvę.",
+    "pl": "Odwiedź https://example.com i wybierz swoją ulicę.",
 }
 ```
 
-**For reviewers and AI agents fixing up contributor PRs:** if a contributor has used an unsupported language code (e.g. `"lt"`), remove that key. Do not replace it by adding `"en"` unless you can write an accurate description of how to obtain the arguments — that knowledge belongs to the contributor. If you cannot write an accurate description, either remove the entire `HOW_TO_GET_ARGUMENTS_DESCRIPTION` dict or leave a comment for the contributor to provide one. Do **not** add language keys that the contributor did not originally include.
+**For reviewers and AI agents fixing up contributor PRs:** if a contributor has used an unsupported language code (e.g. `"pl"`), remove that key. Do not replace it by adding `"en"` unless you can write an accurate description of how to obtain the arguments — that knowledge belongs to the contributor. If you cannot write an accurate description, either remove the entire `HOW_TO_GET_ARGUMENTS_DESCRIPTION` dict or leave a comment for the contributor to provide one. Do **not** add language keys that the contributor did not originally include.
 
 ## Commands
 
@@ -163,22 +176,17 @@ pre-commit install
 
 > **Note:** Do not run `update_docu_links.py` in a PR branch. The `Update Documentation` CI workflow runs it automatically on every push to `master` (post-merge) and commits the generated output.
 
-## Example sources to model on
+## Legacy examples (stable fixes only)
 
 - HTML scraping (BeautifulSoup): [`source/birmingham_gov_uk.py`](custom_components/waste_collection_schedule/waste_collection_schedule/source/birmingham_gov_uk.py)
 - ICS-based: [`source/stadtreinigung_hamburg.py`](custom_components/waste_collection_schedule/waste_collection_schedule/source/stadtreinigung_hamburg.py)
 - JSON/REST API: [`source/toronto_ca.py`](custom_components/waste_collection_schedule/waste_collection_schedule/source/toronto_ca.py)
 
-## Versioning
-
-The project follows strict semantic versioning (Option A; full policy in `doc/versioning.md`). New sources are a minor bump, fixes are a patch, and breaking changes are a major. Converting a legacy source to the BaseSource pipeline is breaking (it changes the waste-type labels), so migrations are batched into a major release; the legacy `fetch()` contract stays supported. Deprecate before removing: keep a shim only when removal would change entity IDs, record it in `DEPRECATIONS.md`, keep it for at least two minor releases, and batch removals into the next major.
-
 ## Pull request checklist
 
 1. Source module passes `test_sources.py -s <name>` against real TEST_CASES.
-2. New `doc/source/<name>.md` exists (legacy sources only; pipeline sources are auto-generated).
-3. A recorded fixture/cassette covers the source's TEST_CASES (one per distinct response shape for shared-service sources).
-4. `python -m pytest tests/` passes locally.
-5. Changed files are formatted and linted with `ruff format` and `ruff check --fix`.
-6. PR targets `master` of `mampfes/hacs_waste_collection_schedule`.
-7. Do **not** commit changes to fully generated files (`sources.json`, `source_metadata.json`, `.github/source_owners.json`, `doc/ics/*.md`, pipeline `doc/source/<id>.md`). CI regenerates them after merge and a PR check rejects those edits. `README.md` / `info.md` country lists and `translations/*.json` `args_*` sections are also generated — leave them alone — but the intro, `options.step.init`, and `translation_templates/` are hand-maintained. Rebuild the frontend bundle with `npm run build` when you change `frontend/src`.
+2. Pipeline source documentation is generated from class metadata; do not commit `doc/source/<name>.md`. Keep legacy documentation accurate when fixing an existing stable source.
+3. `python -m pytest tests/` passes locally.
+4. Changed files are formatted and linted with `ruff format` and `ruff check --fix`.
+5. New-source PRs target `release/3.0.0` of `mampfes/hacs_waste_collection_schedule` and use `BaseSource` with recorded fixtures. Stable bug fixes target `master`; existing legacy sources need not be migrated for a fix.
+6. Do **not** commit changes to `README.md`, `info.md`, `sources.json`, `source_metadata.json`, `translations/*.json`, or `doc/ics/*.md` — CI regenerates these after merge.
