@@ -108,8 +108,9 @@ def _parse_street_table(
     """Map every street to its weekday from the PDF's text layer.
 
     Each entry is one or more street-name lines followed by a single
-    day-of-week line. The repeated page header (two fixed lines plus a date)
-    is filtered wherever it appears, so pages can be processed as one stream.
+    day-of-week line, or (pypdf >= 7.2) one line ending in the day of week.
+    The repeated page header (two fixed lines plus a date) is filtered
+    wherever it appears, so pages can be processed as one stream.
     """
     name = response_shape.source_name(source)
     street_day: dict[str, str] = {}
@@ -118,6 +119,17 @@ def _parse_street_table(
         line = raw.strip()
         if not line or line in _HEADER_LINES or _DATE_LINE_RE.match(line):
             continue
+        # pypdf < 7.2 puts the weekday on its own line; 7.2 extracts each table
+        # row as one line ("Albert Lane Tuesday"). Split a trailing weekday off
+        # so both layouts parse the same.
+        head, _, tail = line.rpartition(" ")
+        if (
+            head
+            and recurrence.weekday(line) is None
+            and recurrence.weekday(tail, "en") is not None
+        ):
+            parts.append(head)
+            line = tail
         if recurrence.weekday(line) is not None:
             street = _normalize(" ".join(parts))
             response_shape.expect(

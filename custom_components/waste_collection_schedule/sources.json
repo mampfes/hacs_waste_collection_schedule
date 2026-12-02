@@ -35102,6 +35102,12 @@
       "id": "ecoharmonogram_pl"
     },
     {
+      "title": "ZGK Zielona G\u00f3ra",
+      "module": "zgk_net_pl",
+      "default_params": {},
+      "id": "zgk_net_pl"
+    },
+    {
       "title": "ZGPD-7",
       "module": "sims_pl",
       "default_params": {
