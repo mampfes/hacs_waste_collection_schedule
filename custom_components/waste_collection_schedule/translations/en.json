@@ -27511,11 +27511,13 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
+          "garden_waste": "Show garden waste",
           "uprn": "UPRN"
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
-          "uprn": "An easy way to discover your Unique Property Reference Number (UPRN) is by going to {url_www_findmyaddress_co_uk} and entering in your address details."
+          "garden_waste": "Show chargeable garden waste collections. Untick if you don't subscribe to the garden waste service.",
+          "uprn": "Unique Property Reference Number (required)"
         }
       },
       "reconfigure_mid_devon_gov_uk": {
@@ -27523,10 +27525,12 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
+          "garden_waste": "Show garden waste",
           "uprn": "UPRN"
         },
         "data_description": {
-          "uprn": "An easy way to discover your Unique Property Reference Number (UPRN) is by going to {url_www_findmyaddress_co_uk} and entering in your address details."
+          "garden_waste": "Show chargeable garden waste collections. Untick if you don't subscribe to the garden waste service.",
+          "uprn": "Unique Property Reference Number (required)"
         }
       },
       "args_midsussex_gov_uk": {
