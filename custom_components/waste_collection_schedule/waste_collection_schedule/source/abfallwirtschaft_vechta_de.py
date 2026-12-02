@@ -104,13 +104,23 @@ def _label(entry: dict) -> str:
 
 
 def _pick_street(response, context) -> dict:
-    """Pick the configured street out of the (prefix) search results."""
+    """Pick the configured street out of the (prefix) search results.
+
+    A street whose own name ends in brackets is matched as written first; only
+    then is a trailing "(Ortsteil)" read as the district. The search is a
+    prefix match on the name, so the query for the bracket-less part already
+    returns such a street.
+    """
     strasse = context["strasse"]
-    name, district = _split_district(strasse)
     found = response.json()["data"]
     if not found:
         raise SourceArgumentNotFound("strasse", strasse)
 
+    exact = [s for s in found if s["name"].lower() == strasse.strip().lower()]
+    if exact:
+        return {"street_entry": exact[0]}
+
+    name, district = _split_district(strasse)
     matches = [s for s in found if s["name"].lower() == name.lower()]
     if district is not None:
         matches = [
