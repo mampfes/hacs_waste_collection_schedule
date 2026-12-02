@@ -161,6 +161,10 @@ class Source(BaseSource):
             "key": "30f9958cb64ca47a83f40e0a738ddea0",
             "idHouseNumber": 18576,
         },
+        "ZAOE, Pirna, Am Markt": {
+            "key": "9742dc0df3b9e10f87b2e68d17a6c91f",
+            "idHouseNumber": 1308,
+        },
     }
 
     # The config flow walks city -> (district) -> (street) -> (house number)
