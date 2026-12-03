@@ -9,10 +9,14 @@ action as the page's script does, and fetches every signed ICS link the reply
 lists (one per year on offer, currently this year and next).
 
 A municipality with a single collection district is posted without one, as the
-page does; posting its district id returns empty calendars. The posted waste
-types are the ones the page's "Alle Müllarten auswählen" ticks for the chosen
-municipality, so types limited to another municipality and the paper container
-that needs registering stay out, as on the page.
+page does; posting its district id returns empty calendars.
+
+Restmüll and Bioabfall each come in two rhythms and a household has one of
+them, so ``waste_types`` picks the page's checkboxes by the names printed next
+to them. Left empty, the posted types are the ones the page's "Alle Müllarten
+auswählen" ticks for the chosen municipality, so types limited to another
+municipality and the paper container that needs registering stay out, as on the
+page.
 
 Some labels end in a note in brackets that changes from year to year (the stop
 times of the hazardous-waste collection, the villages of a scrap-metal round).
@@ -29,7 +33,7 @@ from bs4 import BeautifulSoup
 from waste_collection_schedule import lookups, parsers, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import district, municipality
+from waste_collection_schedule.config_params import district, municipality, waste_types
 from waste_collection_schedule.exceptions import SourceArgumentRequiredWithSuggestions
 from waste_collection_schedule.transformers import ICSTransformer
 
@@ -50,6 +54,12 @@ def _options(form: Any, selector: str) -> dict[str, str]:
         for option in form.select(selector)
         if option.get("value")
     }
+
+
+def _names(value: Any) -> list[str]:
+    """The configured waste types: a comma list, or a list of names."""
+    items = value.split(",") if isinstance(value, str) else value or []
+    return [name for name in (str(item).strip() for item in items) if name]
 
 
 def _fill_form(response: Any, *_keys: Any, **params: Any) -> _Form:
@@ -80,12 +90,28 @@ def _fill_form(response: Any, *_keys: Any, **params: Any) -> _Form:
             normalize=lookups.normalize_loose,
         )
 
-    wastetypes = [
-        str(box["value"])
-        for box in form.select(f'input[name="{_FIELD.format("wastetypes")}[]"]')
-        if box.get("data-not-all") != "1"
-        and box.get("data-city-filter") in ("0", city_id)
-    ]
+    # Every type the page offers this municipality, by the name printed next to
+    # its checkbox, and whether "Alle Müllarten auswählen" ticks it.
+    offered: dict[str, tuple[str, bool]] = {}
+    for box in form.select(f'input[name="{_FIELD.format("wastetypes")}[]"]'):
+        if box.get("data-city-filter") not in ("0", city_id):
+            continue
+        label = form.find("label", attrs={"for": box.get("id")})
+        name = label.get_text(strip=True) if label else str(box["value"])
+        offered[name] = (str(box["value"]), box.get("data-not-all") != "1")
+    names = _names(params.get("waste_types"))
+    if names:
+        ids = {name: value for name, (value, _) in offered.items()}
+        wanted = {
+            lookups.resolve(
+                ids, name, argument="waste_types", normalize=lookups.normalize_loose
+            )
+            for name in names
+        }
+        # Posted in page order, whatever order the names were given in.
+        wastetypes = [value for value in ids.values() if value in wanted]
+    else:
+        wastetypes = [value for value, in_all in offered.values() if in_all]
     return _Form(
         action=urljoin(str(response.url), str(button["data-action"])),
         data=[
@@ -128,15 +154,37 @@ class Source(BaseSource):
             "district": "Friedrichshafen B",
         },
         "Hagnau": {"municipality": "Hagnau"},
+        "Ueberlingen A, own bins": {
+            "municipality": "Überlingen",
+            "district": "Überlingen A",
+            "waste_types": (
+                "Restmüll 4-wöchentlich, Bioabfall wöchentlich, Gelber Sack, "
+                "Papier 4-wöchentlich, Problemstoffsammlung"
+            ),
+        },
+    }
+    ERROR_TEST_CASES: ClassVar[dict] = {
+        "unknown municipality": {"municipality": "Konstanz"},
+        "district missing": {"municipality": "Markdorf"},
     }
 
-    PARAMS = (municipality(), district(optional=True))
+    PARAMS = (municipality(), district(optional=True), waste_types())
 
     HOWTO: ClassVar[dict] = {
         "en": "Enter your municipality and collection district as listed on "
-        f"<{_CALENDAR_URL}>. Leave the district empty if your municipality has only one.",
+        f"<{_CALENDAR_URL}>. Leave the district empty if your municipality has only one. "
+        "The calendar lists both rhythms of Restmüll and of Bioabfall. To get only "
+        "your own bins, enter the waste types as named on that page, comma "
+        "separated, e.g. 'Restmüll 4-wöchentlich, Bioabfall 2-wöchentlich, Gelber "
+        "Sack'. Left empty, every type is included except the paper container "
+        "that needs registering.",
         "de": "Geben Sie Ihren Wohnort und Abfuhrbezirk wie auf "
-        f"<{_CALENDAR_URL}> an. Hat Ihr Wohnort nur einen Bezirk, bleibt das Feld leer.",
+        f"<{_CALENDAR_URL}> an. Hat Ihr Wohnort nur einen Bezirk, bleibt das Feld leer. "
+        "Der Kalender enthält Restmüll und Bioabfall in beiden Rhythmen. Für nur "
+        "die eigenen Tonnen die Abfallarten wie auf der Seite benannt "
+        "kommagetrennt eintragen, z. B. 'Restmüll 4-wöchentlich, Bioabfall "
+        "2-wöchentlich, Gelber Sack'. Bleibt das Feld leer, sind alle Abfallarten "
+        "enthalten außer dem Papiercontainer nach Anmeldung.",
     }
 
     WASTE_TYPES: ClassVar[list] = [
@@ -172,6 +220,7 @@ class Source(BaseSource):
             "Bioabfall 2-wöchentlich": wt.ORGANIC,
             "Bioabfall wöchentlich": wt.ORGANIC,
             "Papier 4-wöchentlich": wt.PAPER,
+            "Papiercontainer 2-wöchentlich nur nach Anmeldung": wt.PAPER,
             "Papiersammlung Vereine": wt.PAPER,
             "Gartenabfall": wt.GARDEN_WASTE,
             "Christbaumsammlung": wt.GARDEN_WASTE,
