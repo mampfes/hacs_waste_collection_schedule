@@ -15,6 +15,11 @@ inside ICS parsing on the final download. Ort and Strasse are therefore
 submitted in separate steps (rather than one combined step) so each can be
 validated against that response's own ``<select>`` options first, via
 ``initial_validate``/``validate``, with close-match suggestions (#7365).
+
+The form's ``aos[Zeitraum]`` radio preselects the newest published year
+("Jahresübersicht 2027" from autumn on), which dropped the rest of the
+current year. ``iterate_field`` runs the wizard once per offered period and
+the overlapping calendars are merged and de-duplicated.
 """
 
 import re
@@ -30,7 +35,8 @@ from waste_collection_schedule.config_params import (
     text_field,
 )
 from waste_collection_schedule.exceptions import SourceArgumentNotFoundWithSuggestions
-from waste_collection_schedule.parsers import IcsParser
+from waste_collection_schedule.parsers import EachResponse, IcsParser
+from waste_collection_schedule.preprocessors import Deduplicate
 from waste_collection_schedule.retrievers import AthosWasteManagementRetriever
 from waste_collection_schedule.transformers import ICSTransformer
 
@@ -138,6 +144,7 @@ class Source(BaseSource):
         initial_params={},
         state="none",
         submit_action_field="submitAction",
+        iterate_field="aos[Zeitraum]",
         initial_validate=_validate_ort,
         steps=[
             {
@@ -167,7 +174,9 @@ class Source(BaseSource):
             },
         ],
     )
-    parse = IcsParser()
+    parse = EachResponse(IcsParser())
+    # The periods overlap (the next four weeks are also in the year overview).
+    preprocess = Deduplicate()
     transform = ICSTransformer(
         type_value_map={
             "restabfallbehaelter": wt.GENERAL_WASTE,
