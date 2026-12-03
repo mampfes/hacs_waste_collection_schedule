@@ -300,6 +300,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Arnfels](/doc/source/citiesapps_com.md) / arnfels.gv.at
 - [Arnoldstein](/doc/ics/muellapp_com.md) / muellapp.com
 - [Aschau im Zillertal](/doc/ics/muellapp_com.md) / muellapp.com
+- [Aurolzmünster](/doc/source/aurolzmuenster_at.md) / aurolzmuenster.at
 - [Bad Aussee](/doc/source/badaussee_at.md) / badaussee.at
 - [Bad Blumau](/doc/source/citiesapps_com.md) / bad-blumau-gemeinde.at
 - [Bad Fischau-Brunn](/doc/source/citiesapps_com.md) / bad-fischau-brunn.at
@@ -4315,6 +4316,7 @@ If you already have enough information for your municipality/region, you are ver
 <details>
 <summary>Lithuania</summary>
 
+- [atliekos.uk1s.lt (Lithuanian waste collection schedules)](/doc/ics/atliekos_uk1s_lt.md) / atliekos.uk1s.lt
 - [Ecoservice atliekos](/doc/source/ecoapp_ecoservice_lt.md) / ecoservice.lt
 - [Ekonovus](/doc/source/ekonovus_lt.md) / ekonovus.lt
 - [Gargždų švara](/doc/source/gargzdusvara_eu.md) / gargzdusvara.eu
@@ -5146,6 +5148,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Warth-Weiningen](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Wattwil](/doc/source/zab_ch.md) / zab.citymobile.ch
 - [Weinfelden](/doc/source/kvatg_ch.md) / kvatg.ch
+- [Wetzikon ZH](/doc/source/wetzikon_zh_ch.md) / wetzikon.ch
 - [Wiedlisbach](/doc/ics/mopage_ch.md) / wiedlisbach.mopage.ch
 - [Wigoltingen](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Wil](/doc/source/zab_ch.md) / zab.citymobile.ch
