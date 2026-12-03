@@ -2,6 +2,7 @@
 
 import datetime
 import logging
+import re
 from typing import Any
 
 from bs4 import BeautifulSoup
@@ -17,6 +18,9 @@ from waste_collection_schedule.retrievers import RetrieverFunc
 _LOGGER = logging.getLogger(__name__)
 API_URL = "https://data.napier.govt.nz/regional/hdc/widgets/collectiondays/do_collectiondays.php"
 HEADERS = {"User-Agent": "Mozilla/5.0"}
+# What may follow a street address: "<TOWN IN CAPITALS> <postcode>", town optional.
+# Street words such as "East" are mixed case, so they do not match.
+_TOWN_POSTCODE = re.compile(r"(?:[A-Z][A-Z'\-]*(?: [A-Z][A-Z'\-]*)* )?\d{4}")
 
 
 class _CalendarClient:
@@ -24,6 +28,16 @@ class _CalendarClient:
 
     def __init__(self, address):
         self._address = address
+
+    def _matches_address(self, item):
+        # property_location is "<address> <TOWN> <POSTCODE>"
+        wanted = " ".join(self._address.split()).lower()
+        location = " ".join(str(item.get("property_location", "")).split())
+        if location.lower() == wanted:
+            return True
+        if not location.lower().startswith(wanted + " "):
+            return False
+        return _TOWN_POSTCODE.fullmatch(location[len(wanted) + 1 :]) is not None
 
     def fetch_property_details(self):
         params = {"search": self._address, "council": "hdc", "type": "address"}
@@ -42,10 +56,17 @@ class _CalendarClient:
                 0
             ].get("value", ""):
                 raise ValueError(f"No record found for address: {self._address}")
+            # Prefer an exact match among several results
+            # (e.g. "200 Heretaunga Street East" also finds "1200 ...")
             if len(data) > 1:
-                raise SourceArgAmbiguousWithSuggestions(
-                    "address", self._address, [item.get("value", "") for item in data]
-                )
+                exact = [item for item in data if self._matches_address(item)]
+                if len(exact) != 1:
+                    raise SourceArgAmbiguousWithSuggestions(
+                        "address",
+                        self._address,
+                        [item.get("value", "") for item in data],
+                    )
+                data = exact
             if (
                 "valuation_id" not in data[0]
                 or "sufi_id" not in data[0]
@@ -98,7 +119,9 @@ class _CalendarClient:
                 if "Every" in collection_info:
                     days = collection_info.split(". ")[0].split("/")
                     for day in days:
-                        target_weekday = datetime.datetime.strptime(day, "%A").weekday()
+                        target_weekday = recurrence.weekday(day)
+                        if target_weekday is None:
+                            raise ValueError(f"Unknown collection day: {day}")
                         first = recurrence.next_weekday(
                             target_weekday
                         ) - datetime.timedelta(weeks=7)
