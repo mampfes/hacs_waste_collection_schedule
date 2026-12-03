@@ -85,6 +85,7 @@
           "f_abfallarten": "Afvalsoorten",
           "hpid": "Homepage-ID",
           "key": "API-sleutel",
+          "house_number": "Huisnummer",
           "municipality": "Gemeente",
           "ort": "Wijk",
           "realmid": "Realm-ID",
