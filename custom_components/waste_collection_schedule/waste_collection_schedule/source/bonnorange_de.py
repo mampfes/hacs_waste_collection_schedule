@@ -58,6 +58,10 @@ class Source(BaseSource):
         "Lievelingsweg 110": {"street": "Lievelingsweg", "house_number": 110},
     }
 
+    ERROR_TEST_CASES: ClassVar[dict] = {
+        "Unknown street": {"street": "Nichtvorhanden", "house_number": 1},
+    }
+
     PARAMS = (
         street(),
         house_number(),
