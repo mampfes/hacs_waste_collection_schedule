@@ -56,7 +56,7 @@ class Source:
 
         # get recycling zone - determines which day of the week collections are made
         r = s.get(
-            "https://devcorrpublicdatahub.blob.core.usgovcloudapi.net/garbage-recycling/garbagerecyclingzones.json"
+            "https://corrdevstorage.blob.core.windows.net/garbage-recycling/garbagerecyclingzones.json"
         )
         r.raise_for_status()
         areas = json.loads(r.text)
@@ -68,7 +68,7 @@ class Source:
 
         # get recycling schedules - collections are every 2 weeks
         r = s.get(
-            "https://devcorrpublicdatahub.blob.core.usgovcloudapi.net/garbage-recycling/garbagerecyclingdays.json"
+            "https://corrdevstorage.blob.core.windows.net/garbage-recycling/garbagerecyclingdays.json"
         )
         r.raise_for_status()
         recycling_schedule = json.loads(r.text)
