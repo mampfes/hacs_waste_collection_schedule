@@ -110,7 +110,7 @@ class Source:
                 until=dtstop,
             )
 
-        _LOGGER.warning("Failed to parse flowtext,", text)
+        _LOGGER.warning("Failed to parse flowtext: %s", text)
         return None, None
 
     def fetch(self) -> list[Collection]:
