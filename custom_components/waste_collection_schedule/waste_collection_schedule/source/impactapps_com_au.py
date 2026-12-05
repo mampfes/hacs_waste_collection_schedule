@@ -371,6 +371,7 @@ LEGACY_SERVICE_NAMES = {
 
 
 def EXTRA_INFO():
+    # Brisbane has a dedicated source; keep its service mapping for existing configs.
     return [
         {
             "title": council["name"],
@@ -378,6 +379,7 @@ def EXTRA_INFO():
             "default_params": {"service": council["name"]},
         }
         for council in SERVICE_MAP
+        if council["name"] != "Brisbane City Council"
     ]
 
 
