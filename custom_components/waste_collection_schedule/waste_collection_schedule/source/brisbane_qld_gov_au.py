@@ -2,8 +2,9 @@ import json
 from datetime import date, timedelta
 
 import requests
-from waste_collection_schedule import Collection  # type: ignore[attr-defined]
+from waste_collection_schedule import Collection, Icons
 from waste_collection_schedule.exceptions import (
+    SourceArgAmbiguousWithSuggestions,
     SourceArgumentNotFoundWithSuggestions,
 )
 
@@ -28,112 +29,121 @@ TEST_CASES = {
     },
 }
 
-HEADERS = {"user-agent": "Mozilla/5.0"}
+API_URL = "https://data.brisbane.qld.gov.au/api/explore/v2.1/catalog/datasets"
+DAYS_DATASET = "waste-collection-days-collection-days"
+WEEKS_DATASET = "waste-collection-days-collection-weeks"
+WEEKDAYS = (
+    "MONDAY",
+    "TUESDAY",
+    "WEDNESDAY",
+    "THURSDAY",
+    "FRIDAY",
+    "SATURDAY",
+    "SUNDAY",
+)
+
+
+def _normalise(value: str) -> str:
+    return " ".join(str(value).split()).upper()
+
+
+def _street_number(record: dict) -> str:
+    number = (record["house_number"] or "") + (record["house_number_suffix"] or "")
+    if record["unit_number"]:
+        number = f"{record['unit_number']}/{number}"
+    return number
+
+
+def _records(session: requests.Session, dataset: str, where: str, order_by: str):
+    offset = 0
+    while True:
+        response = session.get(
+            f"{API_URL}/{dataset}/records",
+            params={
+                "where": where,
+                "order_by": order_by,
+                "limit": 100,
+                "offset": offset,
+            },
+            timeout=30,
+        )
+        response.raise_for_status()
+        data = response.json()
+        records = data["results"]
+        yield from records
+        offset += len(records)
+        if offset >= data["total_count"]:
+            return
+        if not records:
+            raise ValueError("Brisbane open data returned an incomplete page")
 
 
 class Source:
-    def __init__(self, suburb, street_name, street_number):
-        self.suburb = suburb
-        self.street_name = street_name
-        self.street_number = street_number
+    def __init__(self, suburb: str, street_name: str, street_number: str):
+        self.suburb = _normalise(suburb)
+        self.street_name = _normalise(street_name)
+        self.street_number = _normalise(street_number)
 
-    def fetch(self):
-        suburb_id = 0
-        street_id = 0
-        property_id = 0
+    def fetch(self) -> list[Collection]:
         today = date.today()
-        nextyear = today + timedelta(365)
-
-        # Retrieve suburbs
-        r = requests.get(
-            "https://brisbane.waste-info.com.au/api/v1/localities.json", headers=HEADERS
-        )
-        data = json.loads(r.text)
-
-        # Find the ID for our suburb
-        for item in data["localities"]:
-            if item["name"] == self.suburb:
-                suburb_id = item["id"]
-                break
-
-        if suburb_id == 0:
-            raise SourceArgumentNotFoundWithSuggestions(
-                "suburb", self.suburb, [x["name"] for x in data["localities"]]
+        with requests.Session() as session:
+            # JSON quoting escapes user input for the ODSQL string literals.
+            where = (
+                f"suburb={json.dumps(self.suburb)} AND "
+                f"street_name={json.dumps(self.street_name)}"
             )
-
-        # Retrieve the streets in our suburb
-        r = requests.get(
-            f"https://brisbane.waste-info.com.au/api/v1/streets.json?locality={suburb_id}",
-            headers=HEADERS,
-        )
-        data = json.loads(r.text)
-
-        # Find the ID for our street
-        for item in data["streets"]:
-            if item["name"] == self.street_name:
-                street_id = item["id"]
-                break
-
-        if street_id == 0:
-            raise SourceArgumentNotFoundWithSuggestions(
-                "street_name", self.street_name, [x["name"] for x in data["streets"]]
-            )
-
-        # Retrieve the properties in our street
-        r = requests.get(
-            f"https://brisbane.waste-info.com.au/api/v1/properties.json?street={street_id}",
-            headers=HEADERS,
-        )
-        data = json.loads(r.text)
-
-        # Find the ID for our property
-        for item in data["properties"]:
-            if item["name"] == f"{self.street_number} {self.street_name} {self.suburb}":
-                property_id = item["id"]
-                break
-
-        if property_id == 0:
-            raise SourceArgumentNotFoundWithSuggestions(
-                "street_number",
-                self.street_number,
-                [
-                    x["name"].split(f" {self.street_name}")[0]
-                    for x in data["properties"]
-                    if self.street_name in x["name"]
-                ],
-            )
-
-        # Retrieve the upcoming collections for our property
-        r = requests.get(
-            f"https://brisbane.waste-info.com.au/api/v1/properties/{property_id}.json?start={today}&end={nextyear}",
-            headers=HEADERS,
-        )
-
-        data = json.loads(r.text)
-
-        entries = []
-
-        for item in data:
-            if "start" not in item:
-                continue
-            collection_date = date.fromisoformat(item["start"])
-            if (collection_date - today).days < 0:
-                continue
-            # Only consider recycle and organic events
-            if item["event_type"] in ["recycle", "organic"]:
-                # Every collection day includes rubbish
-                entries.append(
-                    Collection(date=collection_date, t="Rubbish", icon="mdi:trash-can")
+            properties = list(_records(session, DAYS_DATASET, where, "property_id"))
+            matches = [
+                record
+                for record in properties
+                if _normalise(_street_number(record)) == self.street_number
+            ]
+            if not matches:
+                raise SourceArgumentNotFoundWithSuggestions(
+                    "street_number",
+                    self.street_number,
+                    sorted({_street_number(record) for record in properties}),
                 )
-                if item["event_type"] == "recycle":
-                    entries.append(
-                        Collection(
-                            date=collection_date, t="Recycling", icon="mdi:recycle"
-                        )
+            if len(matches) != 1:
+                raise SourceArgAmbiguousWithSuggestions(
+                    "street_number",
+                    self.street_number,
+                    sorted({_street_number(record) for record in matches}),
+                )
+            property_record = matches[0]
+            weekday = WEEKDAYS.index(_normalise(property_record["collection_day"]))
+            zone = _normalise(property_record["zone"])
+            if zone not in {"ZONE 1", "ZONE 2"}:
+                raise ValueError(f"Unknown Brisbane collection zone: {zone}")
+            monday = today - timedelta(days=today.weekday())
+            weeks = _records(
+                session,
+                WEEKS_DATASET,
+                f"week_starting >= date'{monday.isoformat()}'",
+                "week_starting",
+            )
+            entries = []
+            for week in weeks:
+                week_start = date.fromisoformat(week["week_starting"])
+                if week_start.weekday() != 0:
+                    raise ValueError(
+                        "Brisbane collection week does not start on Monday"
                     )
-                if item["event_type"] == "organic":
+                week_zone = _normalise(week["zone"])
+                if week_zone not in {"ZONE 1", "ZONE 2"}:
+                    raise ValueError(f"Unknown Brisbane collection zone: {week_zone}")
+                collection_date = week_start + timedelta(days=weekday)
+                if collection_date < today:
+                    continue
+                entries.append(
+                    Collection(collection_date, "Rubbish", Icons.GENERAL_WASTE)
+                )
+                if week_zone == zone:
                     entries.append(
-                        Collection(date=collection_date, t="Garden", icon="mdi:leaf")
+                        Collection(collection_date, "Recycling", Icons.RECYCLING)
                     )
-
-        return entries
+                else:
+                    entries.append(Collection(collection_date, "Garden", Icons.GARDEN))
+            if not entries:
+                raise ValueError("Brisbane open data has no upcoming collection weeks")
+            return entries

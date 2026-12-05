@@ -1604,3 +1604,104 @@ def test_doncaster_gov_uk_picks_address_and_parses_collections() -> None:
     with pytest.raises(SourceArgumentRequired) as error:
         module.Source(uprn="100050701118").fetch()
     assert "UPRN" in str(error.value)
+
+
+@pytest.mark.parametrize(
+    "number,unit,house,suffix",
+    [
+        (3, None, "3", None),
+        ("8/1", "8", "1", None),
+        ("12A", None, "12", "A"),
+        ("2/12A", "2", "12", "A"),
+    ],
+)
+def test_brisbane_address_and_published_weeks(number, unit, house, suffix):
+    """Exercise unit/suffix identity and the council's dated zone algorithm."""
+    from datetime import date
+    from unittest.mock import MagicMock
+
+    module = _get_module("brisbane_qld_gov_au")
+    record = {
+        "property_id": "synthetic",
+        "unit_number": unit,
+        "house_number": house,
+        "house_number_suffix": suffix,
+        "collection_day": "FRIDAY",
+        "zone": "ZONE 1",
+    }
+    weeks = [
+        {"week_starting": "2026-12-07", "zone": "Zone 2"},
+        {"week_starting": "2026-12-14", "zone": "Zone 1"},
+        {"week_starting": "2026-12-28", "zone": "Zone 1"},
+    ]
+    session = MagicMock()
+    session.get.return_value.json.side_effect = [
+        {"total_count": 1, "results": [record]},
+        {"total_count": 3, "results": weeks},
+    ]
+    with (
+        patch.object(module.requests, "Session") as factory,
+        patch.object(module, "date") as clock,
+    ):
+        factory.return_value.__enter__.return_value = session
+        clock.today.return_value = date(2026, 12, 5)
+        clock.fromisoformat.side_effect = date.fromisoformat
+        entries = module.Source("Example", "Test St", number).fetch()
+    assert [(e.date, e.type) for e in entries] == [
+        (date(2026, 12, 11), "Rubbish"),
+        (date(2026, 12, 11), "Garden"),
+        (date(2026, 12, 18), "Rubbish"),
+        (date(2026, 12, 18), "Recycling"),
+        (date(2027, 1, 1), "Rubbish"),
+        (date(2027, 1, 1), "Recycling"),
+    ]
+    assert session.get.call_count == 2
+
+
+def test_brisbane_missing_ambiguous_and_unit_identity():
+    from unittest.mock import MagicMock
+
+    module = _get_module("brisbane_qld_gov_au")
+    record = {
+        "property_id": "synthetic",
+        "unit_number": "8",
+        "house_number": "1",
+        "house_number_suffix": None,
+        "collection_day": "TUESDAY",
+        "zone": "ZONE 1",
+    }
+    session = MagicMock()
+    with patch.object(module.requests, "Session") as factory:
+        factory.return_value.__enter__.return_value = session
+        session.get.return_value.json.return_value = {
+            "total_count": 1,
+            "results": [record],
+        }
+        with pytest.raises(module.SourceArgumentNotFoundWithSuggestions):
+            module.Source("Example", "Test Rd", "1").fetch()
+        session.get.return_value.json.return_value = {
+            "total_count": 2,
+            "results": [record, record],
+        }
+        with pytest.raises(module.SourceArgAmbiguousWithSuggestions):
+            module.Source("Example", "Test Rd", "8/1").fetch()
+
+
+def test_brisbane_pagination_and_upstream_errors():
+    from unittest.mock import MagicMock
+
+    import requests
+
+    module = _get_module("brisbane_qld_gov_au")
+    session = MagicMock()
+    session.get.return_value.json.side_effect = [
+        {"total_count": 101, "results": [{}] * 100},
+        {"total_count": 101, "results": [{}]},
+    ]
+    assert len(list(module._records(session, "dataset", "filter", "field"))) == 101
+    assert session.get.call_args.kwargs["params"]["offset"] == 100
+    session.get.return_value.raise_for_status.side_effect = requests.HTTPError(
+        "upstream"
+    )
+    with pytest.raises(requests.HTTPError):
+        list(module._records(session, "dataset", "filter", "field"))
