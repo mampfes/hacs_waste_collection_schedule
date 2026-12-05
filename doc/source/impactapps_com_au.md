@@ -4,6 +4,8 @@ Support for schedules provided by [impactapps.com.au](https://impactapps.com.au/
 
 Some of the supported councils are available at [calendars.impactapps.com.au](https://calendars.impactapps.com.au/), however, not all councils are listed there.
 
+For Brisbane City Council, use the dedicated [Brisbane City Council source](brisbane_qld_gov_au.md). Existing Impact Apps configurations remain supported.
+
 ## Configuration via configuration.yaml
 
 ```yaml
