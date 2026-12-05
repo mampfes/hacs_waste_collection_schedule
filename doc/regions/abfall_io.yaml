@@ -22,9 +22,6 @@
 - title: Landkreis Oldenburg
   url: https://www.oldenburg-kreis.de/
   service_id: 27708a019a2e35de7eb4bbe7c851609f
-- title: Rhein-Neckar-Kreis
-  url: https://www.rhein-neckar-kreis.de/
-  service_id: 914fb9d000a9a05af4fd54cfba478860
 - title: Landkreis Rotenburg (Wümme)
   url: https://lk-awr.de/
   service_id: 645adb3c27370a61f7eabbb2039de4f1
@@ -45,9 +42,6 @@
 - title: Landkreis Cuxhaven
   url: https://www.landkreis-cuxhaven.de/
   service_id: 49fe8a63a056adbfc43f051f61dd4a44
-- title: AVR Kommunal, Rhein-Neckar-Kreis
-  url: https://www.avr-kommunal.de/
-  service_id: 914fb9d000a9a05af4fd54cfba478860
 - title: Amt Bad Wilsnack/Weisen (Landkreis Prignitz)
   url: https://www.landkreis-prignitz.de/
   service_id: 1e9592418582666e2a5d1c62b2683435
