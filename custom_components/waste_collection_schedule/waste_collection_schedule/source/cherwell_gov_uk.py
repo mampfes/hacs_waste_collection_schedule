@@ -40,7 +40,7 @@ class Source:
 
         s = requests.Session()
         r = s.get(
-            f"https://www.cherwell.gov.uk/homepage/129/?uprn={self._uprn}",
+            f"https://forms.cherwell.gov.uk/site/scripts/home_info.php?homepageID=1&uprn={self._uprn}",
             headers=HEADERS,
         )
         soup = BeautifulSoup(r.text, "html.parser")
