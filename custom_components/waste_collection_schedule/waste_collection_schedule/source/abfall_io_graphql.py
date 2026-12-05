@@ -93,6 +93,10 @@ TEST_CASES = {
         "key": "8b016df0116d1d5094fa339bebea0c65",
         "idHouseNumber": 6644,
     },
+    "AVR Kommunal, Sinsheim, Dietmar-Hopp-Straße 8": {
+        "key": "d844c959fa3b5e77aaefe2fd14686546",
+        "idHouseNumber": 111056,
+    },
 }
 
 
