@@ -362,15 +362,21 @@ class UmweltverbaendeRetriever(RetrieverFunc):
     # -- new site ------------------------------------------------------------
 
     def _new(self, url: str, years: list[int]) -> list[tuple[date, str]]:
-        rows = self._new_year(url, years[0])
+        rows, per_year = self._new_year(url, years[0])
+        if not per_year:
+            # ICS links are the same for every year: asking again for next year
+            # would download the same files and return every row twice (#8321).
+            return rows
         for year in years[1:]:
             try:
-                rows += self._new_year(url, year)
+                rows += self._new_year(url, year)[0]
             except Exception:
                 pass
         return rows
 
-    def _new_year(self, url: str, year: int) -> list[tuple[date, str]]:
+    def _new_year(self, url: str, year: int) -> tuple[list[tuple[date, str]], bool]:
+        """The rows for ``year`` and whether ``year`` made a difference (only the
+        form does; the ICS links are the same whatever the year)."""
         page = self._session.get(url)
         soup = BeautifulSoup(page.text, "html.parser")
         try:
@@ -383,8 +389,8 @@ class UmweltverbaendeRetriever(RetrieverFunc):
             rows: list[tuple[date, str]] = []
             for link in links:
                 rows += ICS().convert(self._session.get(link).text)
-            return rows
-        return self._ajax(page.text, soup, year)
+            return rows, False
+        return self._ajax(page.text, soup, year), True
 
     def _post(self, data: Any) -> Any:
         response = self._session.post(f"{self._home}wp-admin/admin-ajax.php", data=data)
