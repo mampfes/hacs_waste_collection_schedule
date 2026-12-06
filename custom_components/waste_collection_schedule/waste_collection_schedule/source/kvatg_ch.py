@@ -14,7 +14,7 @@ from waste_collection_schedule.service import KvaThurgau as kva
 from waste_collection_schedule.service.ICS import IcsEvent
 from waste_collection_schedule.transformers import ICSTransformer
 
-_OVERVIEW_URL = "https://www.kvatg.ch/fuer-private/entsorgungsplaene-1/"
+_OVERVIEW_URL = "https://www.kvatg.ch/fuer-private/entsorgungsplaene/"
 
 # The KVA plan for Kreuzlingen contains no Kehricht dates: the city publishes
 # its own zone plan (a map PDF with a parseable zone/weekday legend) here.
@@ -170,7 +170,7 @@ class Source(BaseSource):
 
     HOWTO: ClassVar[dict[str, str]] = {
         "en": (
-            "Find your community on https://www.kvatg.ch/fuer-private/entsorgungsplaene-1/ "
+            "Find your community on https://www.kvatg.ch/fuer-private/entsorgungsplaene/ "
             "and enter its name. If your community's disposal plan splits a collection "
             "by zone (e.g. the green waste districts in Kreuzlingen or the collection "
             "areas in Frauenfeld), you can optionally enter the zone name as printed "
@@ -180,7 +180,7 @@ class Source(BaseSource):
             "leave it empty to get all three."
         ),
         "de": (
-            "Suchen Sie Ihre Gemeinde auf https://www.kvatg.ch/fuer-private/entsorgungsplaene-1/ "
+            "Suchen Sie Ihre Gemeinde auf https://www.kvatg.ch/fuer-private/entsorgungsplaene/ "
             "und geben Sie deren Namen ein. Falls der Entsorgungsplan Ihrer Gemeinde "
             "eine Sammlung nach Zonen unterteilt (z. B. die Grüngut-Gebiete in "
             "Kreuzlingen oder die Abfuhrgebiete in Frauenfeld), können Sie optional "
