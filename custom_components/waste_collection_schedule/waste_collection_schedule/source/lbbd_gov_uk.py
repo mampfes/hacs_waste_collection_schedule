@@ -49,7 +49,7 @@ class Source:
 
             for collection_date in (
                 [result["nextcollection"]] if result["nextcollection"] else []
-            ) + result["futurecollections"]:
+            ) + (result["futurecollections"] or []):
                 entries.append(
                     Collection(
                         date=datetime.strptime(collection_date, "%A %d %B %Y").date(),
