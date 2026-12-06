@@ -75,7 +75,7 @@ class Source:
                 "x-requested-with": "XMLHttpRequest",
             },
             data={
-                "fcc_session_token": cookies.cookies["fcc_session_cookie"],
+                "fcc_session_token": cookies.cookies.get("fcc_session_cookie", ""),
                 "uprn": self.uprn,
             },
             verify=False,
