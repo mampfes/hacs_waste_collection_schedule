@@ -120,12 +120,40 @@ def _address_forms(address: dict) -> set[str]:
     return {_normalize(form) for form in forms if form}
 
 
+def _parse_address(value: str) -> dict:
+    """Parse 'Street 14 B, 3414 Place' into the fields used by the website path."""
+    match = re.match(
+        r"\s*(.+?)\s+(\d+)\s*([a-zæøå]?)(?![a-zæøå])\s*(?:,\s*(.*))?$",
+        value,
+        re.IGNORECASE,
+    )
+    if match is None:
+        return {}
+    place = match.group(4) or ""
+    postcode = re.search(r"\b\d{4}\b", place)
+    return {
+        "GateNavn": match.group(1),
+        "AdresseHusNummer": match.group(2),
+        "AdresseBokstav": match.group(3),
+        "PostNummer": postcode.group(0) if postcode else None,
+        "Sted": re.sub(r"\b\d{4}\b", "", place).strip(),
+    }
+
+
 class Source:
     def __init__(self, address: str):
         self._address = address
 
     def fetch(self) -> list[Collection]:
-        address = self._lookup_address()
+        try:
+            address = self._lookup_address()
+        except requests.HTTPError as err:
+            # addressLookup has returned HTTP 500 since December 2026, while the
+            # website search still works.
+            parsed = _parse_address(self._address)
+            if err.response is None or err.response.status_code < 500 or not parsed:
+                raise
+            return self._fetch_from_website(parsed)
         args = {
             "address": address["Text"],
             "postCode": address["PostNummer"],
@@ -223,14 +251,20 @@ class Source:
             timeout=REQUEST_TIMEOUT,
         )
         response.raise_for_status()
+        postcode = address.get("PostNummer")
+        place = _normalize(address.get("Sted") or "")
         suggestions = [
             suggestion
             for suggestion in response.json().get("suggestions", [])
-            if suggestion.get("postalCode") == address["PostNummer"]
+            if (not postcode or suggestion.get("postalCode") == postcode)
             and _normalize(suggestion.get("street", ""))
             == _normalize(address["GateNavn"])
             and _house_number(suggestion.get("number", ""))[0] == number
         ]
+        if not postcode and place:
+            suggestions = [
+                s for s in suggestions if _normalize(s.get("city", "")) == place
+            ] or suggestions
         exact = [
             suggestion
             for suggestion in suggestions
@@ -240,6 +274,10 @@ class Source:
         if not candidates:
             raise SourceArgumentNotFound(
                 "address", self._address, "No collection schedule found"
+            )
+        if len({c.get("postalCode") for c in candidates}) > 1:
+            raise SourceArgAmbiguousWithSuggestions(
+                "address", self._address, [c["label"] for c in candidates]
             )
 
         response = requests.get(
