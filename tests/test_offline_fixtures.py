@@ -67,7 +67,7 @@ _ERROR_FIXTURES = discover_error_fixtures()
 #    property of the committed fixtures, so it is exactly reproducible, and
 #    re-recording a source is the only thing that moves it. Lower it every time
 #    you re-record: that is how the debt gets paid off.
-UNPINNED_INTERACTIONS = 2084
+UNPINNED_INTERACTIONS = 2081
 
 # 2. The ceiling. How many requests a full replay may serve off the loose
 #    method+url fallback rather than the exact key. This catches what the
@@ -81,7 +81,7 @@ UNPINNED_INTERACTIONS = 2084
 #    varies by one on three cassettes. Nine cassettes are involved, so the
 #    ceiling carries a margin of that order and no more. Never raise it for any
 #    other reason: a refactor that unpins a source adds far more than nine.
-FALLBACK_BUDGET = 350
+FALLBACK_BUDGET = 347
 
 # Cassettes this run replayed to completion. The ceiling is only meaningful over
 # a full pass, so a filtered run (``-k``) or one with a failing replay skips it
