@@ -28,12 +28,15 @@ from waste_collection_schedule.transformers import ICSTransformer
 _BASE_URL = "https://abfallkalender.regioit.de/kalender-wml"
 _ORT = "Gronau"
 
-# Restmüll, Bioabfall, Altpapier, Gelbe Tonne, Schadstoffmobil (all types
-# offered by the calendar; matches the defaults preselected on the site).
-_FRAKTIONEN = ["0", "3", "4", "5", "11"]
+# Restmüll, Restmüll 4 wöchentlich, Bioabfall, Altpapier, Gelbe Tonne,
+# Schadstoffmobil: the types the calendar offered when this was last checked.
+# The download asks for whatever the page itself offers, so a type the site
+# adds later is not silently dropped; this list is only the fallback.
+_FRAKTIONEN = ["0", "2", "3", "4", "5", "11"]
 
 _STREET_LIST_RE = re.compile(r"streetList\s*=\s*\{(.*?)\};", re.DOTALL)
 _STREET_ENTRY_RE = re.compile(r'"((?:[^"\\]|\\.)*)"\s*:\s*(\d+)')
+_FRAKTION_RE = re.compile(r'<input[^>]*name="fraktion"[^>]*value="(\d+)"')
 
 
 def _calendar_page(year: int, **_: Any) -> "dict[str, str]":
@@ -46,25 +49,28 @@ def _calendar_page(year: int, **_: Any) -> "dict[str, str]":
     }
 
 
-def _street_id(response: Any, context: "dict[str, Any]") -> "dict[str, str]":
-    """The configured street's id, read off the page's own street list."""
+def _address(response: Any, context: "dict[str, Any]") -> "dict[str, Any]":
+    """The street's id and the offered waste types, read off the page."""
     streets: dict[str, str] = {}
     match = _STREET_LIST_RE.search(response.text)
     if match:
         for name, street_id in _STREET_ENTRY_RE.findall(match.group(1)):
             streets[unescape(name)] = street_id
     name = resolve_select_option("street", str(context["street"]), sorted(streets))
-    return {"street_id": streets[name]}
+    fraktionen = list(dict.fromkeys(_FRAKTION_RE.findall(response.text)))
+    return {"street_id": streets[name], "fraktionen": fraktionen or _FRAKTIONEN}
 
 
-def _download(year: int, street_id: str, **_: Any) -> "dict[str, Any]":
+def _download(
+    year: int, street_id: str, fraktionen: "list[str]", **_: Any
+) -> "dict[str, Any]":
     return {
         "format": "ics",
         "zeit": "1:0:0",
         "jahr": str(year),
         "ort": _ORT,
         "strasse": street_id,
-        "fraktion": _FRAKTIONEN,
+        "fraktion": fraktionen,
     }
 
 
@@ -112,7 +118,7 @@ class Source(BaseSource):
                 "url": f"{_BASE_URL}/index.jsp",
                 "params": _calendar_page,
                 "encoding": "utf-8",
-                "extract": _street_id,
+                "extract": _address,
             }
         ],
         feed_url=f"{_BASE_URL}/downloadfile.jsp",
@@ -126,6 +132,7 @@ class Source(BaseSource):
     transform = ICSTransformer(
         type_value_map={
             "Restmüll": wt.GENERAL_WASTE,
+            "Restmüll 4 wöchentlich": wt.GENERAL_WASTE,
             "Bioabfall": wt.ORGANIC,
             "Altpapier": wt.PAPER,
             "Gelbe Tonne": wt.RECYCLABLES,
