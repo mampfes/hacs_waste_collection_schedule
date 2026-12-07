@@ -8,6 +8,7 @@ import urllib3
 from dateutil.parser import parse
 from waste_collection_schedule import Collection, Icons  # type: ignore[attr-defined]
 from waste_collection_schedule.exceptions import (
+    SourceArgumentException,
     SourceArgumentNotFoundWithSuggestions,
 )
 
@@ -202,6 +203,12 @@ class Source:
         }
         r = self._request(25, "aura.RecordUi.getRecordWithFields", message3)
         uprn = r.json()["actions"][0]["returnValue"]["fields"]["UPRNString__c"]["value"]
+        if not uprn:
+            raise SourceArgumentException(
+                "address",
+                f"The council has no UPRN for '{self._address}', so its "
+                "collection days can't be looked up.",
+            )
 
         message4 = {
             "actions": [
