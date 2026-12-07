@@ -410,6 +410,7 @@ GARDEN_WASTE = WasteType(
             "laub",
             "laubsäcke",
             "abfuhr laubsäcke",
+            "abfuhr weihnachtsbäume",
             "weihnachtsbäume",
             "weihnachtsbaum",
             "tannenbäume",
