@@ -117,7 +117,15 @@ class Source:
         for calendar in (
             calendars
         ):  # Probably only one but just in case there are more at the end of a month
-            prev_sibling = calendar.find_previous_sibling()
+            # The site wraps the table in a scrollable div (Dec 2026); the
+            # header and legend are siblings of that wrapper, not the table.
+            anchor = calendar
+            if isinstance(calendar.parent, Tag) and "calendar-scroll" in (
+                calendar.parent.get("class") or []
+            ):
+                anchor = calendar.parent
+
+            prev_sibling = anchor.find_previous_sibling()
             if not isinstance(prev_sibling, Tag):
                 raise Exception("Cannot find calendar header")
 
@@ -134,7 +142,7 @@ class Source:
             except ValueError:
                 raise Exception(f"Cannot parse year: {year_str}") from None
 
-            legend = calendar.find_next_sibling()
+            legend = anchor.find_next_sibling()
             if not isinstance(legend, Tag):
                 raise Exception("Cannot find calendar legend")
 
