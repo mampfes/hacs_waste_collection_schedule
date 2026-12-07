@@ -8,7 +8,8 @@ in two dialects keyed by a UPRN:
   service, the date in ``span.pull-right``.
 * ``getcollectiondetails`` (West Devon, South Hams): the home page hands out an
   ``fcc_session_cookie`` that is posted back as ``fcc_session_token`` with the
-  UPRN, answered with JSON whose ``binCollections.tile`` holds one HTML tile per
+  UPRN (South Hams no longer sets that cookie and takes an empty token),
+  answered with JSON whose ``binCollections.tile`` holds one HTML tile per
   service (an ``h3`` naming it, and a bold "next scheduled collection" date such
   as ``tomorrow, Thursday, 01 October 2026``).
 
@@ -92,11 +93,10 @@ class FccEnvironmentRetriever:
             home = tls.send(session.get, service.home, tls.AIA, timeout=self.timeout)
             home.raise_for_status()
             # Read off the Set-Cookie header (not a cookie jar) so the token is
-            # the one this very reply carried.
+            # the one this very reply carried. South Hams sets only ci_session
+            # now and answers an empty token.
             match = _TOKEN.search(home.headers.get("set-cookie") or "")
-            if match is None:
-                raise ValueError("FCC Environment sent no session token")
-            token = match.group(1)
+            token = match.group(1) if match else ""
             response = tls.send(
                 session.post,
                 service.endpoint,
