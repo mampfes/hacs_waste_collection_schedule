@@ -121,9 +121,10 @@ def _address_forms(address: dict) -> set[str]:
 
 
 def _parse_address(value: str) -> dict:
-    """Parse 'Street 14 B, 3414 Place' into the fields used by the website path."""
+    """Parse an RfD address label into the fields used by the website path."""
     match = re.match(
-        r"\s*(.+?)\s+(\d+)\s*([a-zæøå]?)(?![a-zæøå])\s*(?:,\s*(.*))?$",
+        r"\s*(.+?)\s+(\d+)(?:\s*([a-zæøå](?:\s+og\s+[a-zæøå])*))?"
+        r"\s*(?:,\s*(.*))?$",
         value,
         re.IGNORECASE,
     )
@@ -137,6 +138,9 @@ def _parse_address(value: str) -> dict:
         "AdresseBokstav": match.group(3),
         "PostNummer": postcode.group(0) if postcode else None,
         "Sted": re.sub(r"\b\d{4}\b", "", place).strip(),
+        "SammensattHusnummer": bool(
+            match.group(3) and re.search(r"\bog\b", match.group(3), re.IGNORECASE)
+        ),
     }
 
 
@@ -153,7 +157,7 @@ class Source:
             parsed = _parse_address(self._address)
             if err.response is None or err.response.status_code < 500 or not parsed:
                 raise
-            return self._fetch_from_website(parsed)
+            return self._fetch_from_website(parsed, strict_address=True)
         args = {
             "address": address["Text"],
             "postCode": address["PostNummer"],
@@ -242,7 +246,9 @@ class Source:
             suggestions,
         )
 
-    def _fetch_from_website(self, address: dict) -> list[Collection]:
+    def _fetch_from_website(
+        self, address: dict, *, strict_address: bool = False
+    ) -> list[Collection]:
         number = str(address["AdresseHusNummer"])
         letter = (address.get("AdresseBokstav") or "").casefold()
         response = requests.get(
@@ -262,20 +268,50 @@ class Source:
             and _house_number(suggestion.get("number", ""))[0] == number
         ]
         if not postcode and place:
-            suggestions = [
+            matching_place = [
                 s for s in suggestions if _normalize(s.get("city", "")) == place
-            ] or suggestions
+            ]
+            if strict_address and not matching_place:
+                raise SourceArgumentNotFoundWithSuggestions(
+                    "address", self._address, [c["label"] for c in suggestions]
+                )
+            suggestions = matching_place or suggestions
         exact = [
             suggestion
             for suggestion in suggestions
-            if _house_number(suggestion["number"])[1] == letter
+            if (
+                _normalize(suggestion["number"])
+                == _normalize(f"{number} {address['AdresseBokstav']}")
+                if strict_address and address.get("SammensattHusnummer")
+                else _house_number(suggestion["number"])[1] == letter
+            )
         ]
+        if strict_address and letter and not exact:
+            raise SourceArgumentNotFoundWithSuggestions(
+                "address", self._address, [c["label"] for c in suggestions]
+            )
         candidates = exact or suggestions
         if not candidates:
             raise SourceArgumentNotFound(
                 "address", self._address, "No collection schedule found"
             )
-        if len({c.get("postalCode") for c in candidates}) > 1:
+        if (
+            strict_address
+            and len(
+                {
+                    (
+                        _normalize(c.get("number", "")),
+                        c.get("postalCode"),
+                    )
+                    for c in candidates
+                }
+            )
+            > 1
+        ):
+            raise SourceArgAmbiguousWithSuggestions(
+                "address", self._address, [c["label"] for c in candidates]
+            )
+        if not strict_address and len({c.get("postalCode") for c in candidates}) > 1:
             raise SourceArgAmbiguousWithSuggestions(
                 "address", self._address, [c["label"] for c in candidates]
             )

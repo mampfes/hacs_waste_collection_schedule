@@ -1421,6 +1421,111 @@ def test_cidiu_it_reports_unmatched_addresses() -> None:
         )
 
 
+def test_rfd_no_5xx_fallback_rejects_wrong_locality_and_house_letter(
+    monkeypatch,
+) -> None:
+    module = _get_module("rfd_no")
+    response = module.requests.Response()
+    response.status_code = 500
+
+    def raise_lookup(self):
+        raise module.requests.HTTPError(response=response)
+
+    monkeypatch.setattr(module.Source, "_lookup_address", raise_lookup)
+
+    class _SearchResponse:
+        def raise_for_status(self):
+            return None
+
+        def json(self):
+            return {
+                "suggestions": [
+                    {
+                        "street": "Bragernes Torg",
+                        "number": "13",
+                        "postalCode": "3017",
+                        "city": "Drammen",
+                        "label": "Bragernes Torg 13, 3017 Drammen",
+                        "url": "?gate=Bragernes%20Torg&nr=13&postnr=3017",
+                    },
+                    {
+                        "street": "Lierstranda",
+                        "number": "78 A",
+                        "postalCode": "3414",
+                        "city": "Lierstranda",
+                        "label": "Lierstranda 78 A, 3414 Lierstranda",
+                        "url": "?gate=Lierstranda&nr=78A&postnr=3414",
+                    },
+                    {
+                        "street": "Lierstranda",
+                        "number": "78 B",
+                        "postalCode": "3414",
+                        "city": "Lierstranda",
+                        "label": "Lierstranda 78 B, 3414 Lierstranda",
+                        "url": "?gate=Lierstranda&nr=78B&postnr=3414",
+                    },
+                ]
+            }
+
+    monkeypatch.setattr(
+        module.requests, "get", lambda *args, **kwargs: _SearchResponse()
+    )
+
+    with pytest.raises(module.SourceArgumentNotFoundWithSuggestions):
+        module.Source("Bragernes Torg 13, Lier").fetch()
+    with pytest.raises(module.SourceArgumentNotFoundWithSuggestions):
+        module.Source("Lierstranda 78 C, 3414 Lierstranda").fetch()
+
+
+def test_rfd_no_5xx_fallback_supports_compound_house_numbers(monkeypatch) -> None:
+    module = _get_module("rfd_no")
+    response = module.requests.Response()
+    response.status_code = 500
+
+    def raise_lookup(self):
+        raise module.requests.HTTPError(response=response)
+
+    monkeypatch.setattr(module.Source, "_lookup_address", raise_lookup)
+    calls = []
+
+    class _SearchResponse:
+        text = (
+            '<ul class="navigationlist--pickup">'
+            '<li class="navigationlist__item--title">Restavfall</li>'
+            '<li class="navigationlist__item--pickup">7. desember 2026</li>'
+            "</ul>"
+        )
+
+        def raise_for_status(self):
+            return None
+
+        def json(self):
+            return {
+                "suggestions": [
+                    {
+                        "street": "Lierstranda",
+                        "number": "112 A og B",
+                        "postalCode": "3414",
+                        "city": "Lierstranda",
+                        "label": "Lierstranda 112 A og B, 3414 Lierstranda",
+                        "url": "?gate=Lierstranda&nr=112AogB&postnr=3414",
+                    }
+                ]
+            }
+
+    def get(url, **kwargs):
+        calls.append((url, kwargs))
+        return _SearchResponse()
+
+    monkeypatch.setattr(module.requests, "get", get)
+
+    entries = module.Source("Lierstranda 112 A og B, 3414 Lierstranda").fetch()
+
+    assert [entry.type for entry in entries] == ["Restavfall"]
+    assert calls[0][0] == module.SEARCH_URL
+    assert calls[0][1]["params"] == {"q": "Lierstranda 112a og b"}
+
+
 def test_cidiu_it_fetch_maps_junker_types_to_the_previous_labels() -> None:
     module = _get_module("cidiu_it")
     from datetime import date
