@@ -87,9 +87,8 @@ _TYPES = {
 }
 
 _BIO_ROUNDS = {
-    # (lackenhof, bio_bin) -> the organic labels this household follows: the
-    # 2026 label, and the 2027 one (a "BIO/20" cell also reads as "BIO", a
-    # "BIO20" cell does not).
+    # (lackenhof, bio_bin) -> the 2026 and 2027 organic labels this household
+    # follows. A 2027 "BIO20" day is a collection for both bins.
     (False, "40"): {"BIO", "BIO20"},
     (False, "20"): {"BIO/20", "BIO20"},
     (True, "40"): {"LA", "LA20"},
@@ -232,9 +231,7 @@ class Source(BaseSource):
     parse = parsers.EachResponse(
         parsers.PdfTableParser(
             min_words=100,
-            # 0.8 rather than 1.0: the 2027 PDFs print a cell's last label
-            # (SPERR) so close to the next month's day number that 1.0 reads
-            # "SPERR 4" as one word and loses that day.
+            # 1.0 merges "SPERR" with the next month's day number in 2027.
             char_margin=0.8,
             decode=_decode,
             figure_text=True,
