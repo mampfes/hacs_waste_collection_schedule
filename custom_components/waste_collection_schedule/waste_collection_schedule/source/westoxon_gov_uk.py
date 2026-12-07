@@ -123,28 +123,6 @@ class Source:
     def fetch(self) -> list[Collection]:
         self._init_connection()
         entries = []
-        message1 = {
-            "actions": [
-                {
-                    "id": "85;a",
-                    "descriptor": "aura://FlowRuntimeConnectController/ACTION$startFlow",
-                    "callingDescriptor": "UNKNOWN",
-                    "params": {
-                        "flowDevName": "WebFormAlloyWasteCollectionEnquiry",
-                        "arguments": '[{"name":"vClientCode","type":"String","supportsRecordId":false,"value":"WOD"}]',
-                        "enableTrace": False,
-                        "enableRollbackMode": False,
-                        "debugAsUserId": "",
-                        "useLatestSubflow": False,
-                    },
-                }
-            ]
-        }
-        r = self._request(5, "aura.FlowRuntimeConnect.startFlow", message1)
-        serialized_state = r.json()["actions"][0]["returnValue"]["response"][
-            "serializedEncodedState"
-        ]
-
         message2 = {
             "actions": [
                 {
@@ -172,14 +150,12 @@ class Source:
             "Property__c"
         ]["records"]
         address_id = None
-        address_name = None
         address_set = set()
         for address in addresses:
             potential_address = address["fields"]["Name"]["value"]
             address_set.add(potential_address)
             if self._match_address(potential_address):
                 address_id = address["id"]
-                address_name = potential_address
                 break
         address_set -= {None, ""}
         if not address_id:
@@ -195,49 +171,49 @@ class Source:
                     "id": "114;a",
                     "descriptor": "aura://RecordUiController/ACTION$getRecordWithFields",
                     "callingDescriptor": "UNKNOWN",
-                    "params": {"recordId": address_id, "fields": ["Property__c.Name"]},
-                }
-            ]
-        }
-        r = self._request(25, "aura.RecordUi.getRecordWithFields", message3)
-
-        message4 = {
-            "actions": [
-                {
-                    "id": "123;a",
-                    "descriptor": "aura://FlowRuntimeConnectController/ACTION$navigateFlow",
-                    "callingDescriptor": "UNKNOWN",
                     "params": {
-                        "request": {
-                            "action": "NEXT",
-                            "serializedState": serialized_state,
-                            "fields": [
-                                {
-                                    "field": "Property.recordId",
-                                    "value": address_id,
-                                    "isVisible": True,
-                                },
-                                {
-                                    "field": "Property.recordIds",
-                                    "value": [address_id],
-                                    "isVisible": True,
-                                },
-                                {
-                                    "field": "Property.recordName",
-                                    "value": address_name,
-                                    "isVisible": True,
-                                },
-                            ],
-                            "uiElementVisited": True,
-                            "enableTrace": False,
-                            "lcErrors": {},
-                        }
+                        "recordId": address_id,
+                        "fields": ["Property__c.Name", "Property__c.UPRNString__c"],
                     },
                 }
             ]
         }
+        r = self._request(25, "aura.RecordUi.getRecordWithFields", message3)
+        uprn = r.json()["actions"][0]["returnValue"]["fields"]["UPRNString__c"]["value"]
 
-        r = self._request(26, "aura.FlowRuntimeConnect.navigateFlow", message4)
+        message4 = {
+            "actions": [
+                {
+                    "id": "85;a",
+                    "descriptor": "aura://FlowRuntimeConnectController/ACTION$startFlow",
+                    "callingDescriptor": "UNKNOWN",
+                    "params": {
+                        "flowDevName": "WebFormAlloyWasteCollectionEnquiry",
+                        "arguments": json.dumps(
+                            [
+                                {
+                                    "name": "vClientCode",
+                                    "type": "String",
+                                    "supportsRecordId": False,
+                                    "value": "WOD",
+                                },
+                                {
+                                    "name": "vUPRN",
+                                    "type": "String",
+                                    "supportsRecordId": False,
+                                    "value": uprn,
+                                },
+                            ]
+                        ),
+                        "enableTrace": False,
+                        "enableRollbackMode": False,
+                        "debugAsUserId": "",
+                        "useLatestSubflow": False,
+                    },
+                }
+            ]
+        }
+        r = self._request(5, "aura.FlowRuntimeConnect.startFlow", message4)
         serialized_state = r.json()["actions"][0]["returnValue"]["response"][
             "serializedEncodedState"
         ]
