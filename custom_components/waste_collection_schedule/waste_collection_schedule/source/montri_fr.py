@@ -33,6 +33,13 @@ class Source(BaseSource):
             "city_name": "Iffendic",
             "address": "30 La Ville Es Nouvelle",
         },
+        # Est Ensemble publishes one calendar per profile ("Particulier",
+        # "Professionnel") and returns empty days without a tag.
+        "1 Place Jean Jaurès, Montreuil": {
+            "postal_code": "93100",
+            "city_name": "Montreuil",
+            "address": "1 Place Jean Jaurès",
+        },
     }
     PARAMS = (
         text_field("postal_code", term=POSTCODE),
