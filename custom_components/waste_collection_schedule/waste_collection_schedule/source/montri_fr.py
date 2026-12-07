@@ -38,6 +38,13 @@ TEST_CASES = {
         "city_name": "Iffendic",
         "address": "30 La Ville Es Nouvelle",
     },
+    # Est Ensemble publishes one calendar per profile ("Particulier",
+    # "Professionnel") and returns empty days without a tag.
+    "1 Place Jean Jaurès, Montreuil": {
+        "postal_code": "93100",
+        "city_name": "Montreuil",
+        "address": "1 Place Jean Jaurès",
+    },
 }
 
 ICON_MAP = {
@@ -137,11 +144,24 @@ class Source:
         r.raise_for_status()
         return str(r.json()["currentAccessToken"])
 
+    def _calendar_tag(self, session: requests.Session) -> str | None:
+        # Some contracts publish one calendar per user profile and return
+        # empty days unless a profile tag is requested.
+        r = session.get(f"{API_BASE}/v1/calendar/available/tags", timeout=100)
+        r.raise_for_status()
+        tags = r.json()
+        if not tags:
+            return None
+        # We sign in as a PRIVATE user, which is the "Particulier" profile.
+        return "Particulier" if "Particulier" in tags else tags[0]
+
     def _fetch_month(
-        self, session: requests.Session, month: int, year: int
+        self, session: requests.Session, month: int, year: int, tag: str | None
     ) -> requests.Response:
         return session.get(
-            f"{API_BASE}/v1/calendar/tablemonth/fixed/{month}/{year}", timeout=100
+            f"{API_BASE}/v1/calendar/tablemonth/fixed/{month}/{year}",
+            params={"tag": tag} if tag else None,
+            timeout=100,
         )
 
     def fetch(self) -> list[Collection]:
@@ -210,7 +230,8 @@ class Source:
             )
             session.headers["Authorization"] = f"Bearer {token}"
 
-            r = self._fetch_month(session, today.month, today.year)
+            tag = self._calendar_tag(session)
+            r = self._fetch_month(session, today.month, today.year, tag)
             if r.status_code == 404:
                 continue
             r.raise_for_status()
@@ -239,7 +260,7 @@ class Source:
             if index == 0:
                 table = first_table
             else:
-                r = self._fetch_month(session, month, year)
+                r = self._fetch_month(session, month, year, tag)
                 r.raise_for_status()
                 table = r.json()
 
