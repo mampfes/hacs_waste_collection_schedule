@@ -427,7 +427,9 @@ class RoundAreaSelector(Preprocessor[Any, "tuple[datetime.date, str]"]):
         pattern: regex matched against the entry, with named groups ``round``
             and ``area``. Defaults to a round name followed by a number.
         require: the param names whose round must appear, in the order they
-            should be reported. Defaults to every key of ``rounds``.
+            should be reported. Defaults to every key of ``rounds``. A required
+            round whose param is unset (an optional field the user left empty)
+            is not checked: that household simply does not take that stream.
         hint: the provider's own "where to find your area number" instruction,
             offered as the suggestion when a round is missing.
     """
@@ -464,6 +466,8 @@ class RoundAreaSelector(Preprocessor[Any, "tuple[datetime.date, str]"]):
             kept.append((collection_date, round_name))
 
         for name in self._require:
+            if params.get(name) in (None, ""):
+                continue
             if self._rounds[name] not in seen:
                 raise SourceArgumentNotFoundWithSuggestions(
                     name, params.get(name), [self._hint] if self._hint else []
@@ -1155,6 +1159,17 @@ class PdfCalendarColumns(Preprocessor["list[PdfRow]", PdfColumn]):
         )
 
 
+_HEADING_WITH_YEAR = re.compile(r"(\S+)\s+\d{4}")
+
+
+def _heading_month(text: str) -> "int | None":
+    """The month a column heading names: "Januar", or "Januar 2027" with its year."""
+    number = recurrence.month(text)
+    if number is None and (match := _HEADING_WITH_YEAR.fullmatch(text.strip())):
+        number = recurrence.month(match.group(1))
+    return number
+
+
 class PdfMonthColumns(Preprocessor["list[PdfRow]", "tuple[datetime.date, str]"]):
     """Read a months-side-by-side PDF calendar whose columns name their month.
 
@@ -1177,6 +1192,9 @@ class PdfMonthColumns(Preprocessor["list[PdfRow]", "tuple[datetime.date, str]"])
     measuring: the month names are the column anchors, and a run of text belongs
     to the column whose month heading it sits nearest, splitting at the
     midpoints between adjacent headings.
+
+    A heading may print its year beside the month name ("Januar 2027"); the
+    year is not read from it (that is ``year_pattern``'s job).
 
     A page with fewer than two month names in any one row is skipped, since its
     columns cannot be located that way; use :class:`PdfCalendarColumns` for a
@@ -1282,7 +1300,7 @@ class PdfMonthColumns(Preprocessor["list[PdfRow]", "tuple[datetime.date, str]"])
             found = [
                 (word.x0, number)
                 for word in row.words
-                if (number := recurrence.month(word.text)) is not None
+                if (number := _heading_month(word.text)) is not None
             ]
             if len(found) >= 2:
                 headers.append((row.y, sorted(found)))
