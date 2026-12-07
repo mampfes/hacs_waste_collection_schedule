@@ -48,13 +48,25 @@ _MUNICIPALITIES = (
 )
 
 
+def _anchor(table: Tag) -> Tag:
+    """The element whose siblings are the month heading and the legend.
+
+    The site wraps the table in a scrollable div (Dec 2026); the heading and
+    legend are siblings of that wrapper, not of the table.
+    """
+    parent = table.parent
+    if isinstance(parent, Tag) and "calendar-scroll" in (parent.get("class") or []):
+        return parent
+    return table
+
+
 def _date(dot: Tag) -> datetime.date | None:
     """The day cell's number, with the month and year of the heading above the grid."""
     table = dot.find_parent("table")
     cell = dot.find_parent("td")
     if table is None or cell is None:
         return None
-    header = table.find_previous_sibling()
+    header = _anchor(table).find_previous_sibling()
     if isinstance(header, Tag) and header.name != "h3":
         header = header.select_one("h3")
     if not isinstance(header, Tag):
@@ -73,7 +85,7 @@ def _label(dot: Tag) -> str:
     """The legend's name for the dot's colour, falling back to the colour itself."""
     color = next(c for c in dot.get("class", []) if c != "dot")
     table = dot.find_parent("table")
-    legend = table.find_next_sibling() if table is not None else None
+    legend = _anchor(table).find_next_sibling() if table is not None else None
     if isinstance(legend, Tag):
         for entry in legend.select("div"):
             swatch = entry.select_one("span.dot")
