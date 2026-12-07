@@ -96,19 +96,21 @@ def _district(streets: str, street: str, house_number: str | None) -> int:
             "the street is split between collection districts",
             ranges,
         )
-    for district, _, spec in matches:
-        if spec == house_number:
-            return district
+    # Collect every row the input selects, either as the exact range string
+    # shown on the website or as a number inside a range, and only then
+    # resolve: the provider data assigns a few numbers to two districts.
     number = _house_number(house_number)
-    if number is not None:
-        hits = [row for row in matches if _in_range(row[2], number)]
-        if len({row[0] for row in hits}) == 1:
-            return hits[0][0]
-        if hits:
-            # the provider data assigns a few numbers to two districts
-            raise SourceArgAmbiguousWithSuggestions(
-                "house_number", house_number, [row[2] for row in hits]
-            )
+    hits = [
+        row
+        for row in matches
+        if row[2] == house_number or (number is not None and _in_range(row[2], number))
+    ]
+    if len({row[0] for row in hits}) == 1:
+        return hits[0][0]
+    if hits:
+        raise SourceArgAmbiguousWithSuggestions(
+            "house_number", house_number, [row[2] for row in hits]
+        )
     raise SourceArgumentNotFoundWithSuggestions("house_number", house_number, ranges)
 
 
