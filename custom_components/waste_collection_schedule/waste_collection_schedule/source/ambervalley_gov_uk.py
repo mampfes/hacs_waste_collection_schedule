@@ -21,6 +21,7 @@ ICON_MAP = {
     "GREEN": Icons.ORGANIC,
     "COMMUNAL REFUSE": Icons.GENERAL_WASTE,
     "COMMUNAL RECYCLING": Icons.RECYCLING,
+    "FOOD": Icons.ORGANIC,
 }
 
 WASTE_TYPES_DATE_KEY = {
@@ -29,15 +30,21 @@ WASTE_TYPES_DATE_KEY = {
     "GREEN": "greenNextDate",
     "COMMUNAL REFUSE": "communalRefNextDate",
     "COMMUNAL RECYCLING": "communalRycNextDate",
+    "FOOD": "NextFoodDate",
 }
 
-WASTE_TYPE_FREQUENCY_KEY = {
+# Either the name of the JSON key holding the "is weekly" flag, or a fixed bool
+# for collections the API does not report a frequency for.
+WASTE_TYPE_FREQUENCY_KEY: dict[str, str | bool] = {
     "REFUSE": "weeklyCollection",
     "RECYCLING": "weeklyCollection",
     "GREEN": "weeklyCollection",
     "COMMUNAL REFUSE": "communalRefWeekly",
     "COMMUNAL RECYCLING": "communalRycWeekly",
+    "FOOD": True,  # food waste is always collected weekly
 }
+
+NO_DATE = "1900-01-01T00:00:00"
 
 
 def _get_date(date_string: str) -> date:
@@ -52,13 +59,17 @@ class Source:
     @staticmethod
     def _construct_waste_dict(data: dict, predict: bool) -> dict[str, list[date]]:
         to_return = {}
-        for bin, datge_key in WASTE_TYPES_DATE_KEY.items():
-            date_ = _get_date(data[datge_key])
+        for bin, date_key in WASTE_TYPES_DATE_KEY.items():
+            # .get(): properties not yet in the food waste roll-out may omit the key
+            date_ = _get_date(data.get(date_key) or NO_DATE)
             if date_ == date(1900, 1, 1):
                 continue
             to_return[bin] = [date_]
             if predict:
-                weekly: bool = data[WASTE_TYPE_FREQUENCY_KEY[bin]]
+                frequency = WASTE_TYPE_FREQUENCY_KEY[bin]
+                weekly: bool = (
+                    frequency if isinstance(frequency, bool) else data[frequency]
+                )
                 day_offset = 7 if weekly else 14
                 for i in range(1, 365 // day_offset):
                     to_return[bin].append(date_ + timedelta(days=day_offset * i))

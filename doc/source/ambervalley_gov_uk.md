@@ -23,6 +23,8 @@ waste_collection_schedule:
 
 If `predict` is set to `True`, the source will try to predict the next collection date based on the previous collection dates and collection frequency. By default this source only provides the next collection date.
 
+Supported collection types: refuse, recycling, garden (green) waste, communal refuse, communal recycling and food waste. Food waste is always predicted as a weekly collection.
+
 ## Example
 
 ```yaml
