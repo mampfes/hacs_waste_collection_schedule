@@ -71,8 +71,8 @@ SERVICE_MAP = [
         "service_id": "Efb",
     },
     {
-        "title": "KAW Mainz und Mainz-Bingen AöR (Landkreis)",
-        "url": "https://www.kaw-mainz-bingen.de/",
+        "title": "KAW Mainz und Mainz-Bingen AöR (Landkreis Mainz-Bingen)",
+        "url": "https://kaw-mainz-bingen.de/",
         "service_id": "Mzb",
     },
 ]

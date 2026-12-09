@@ -1,16 +1,24 @@
 from __future__ import annotations
 
-import datetime
+import logging
 from inspect import Parameter, Signature
-from typing import Any
 
-import requests
 from waste_collection_schedule import Collection, Icons
-from waste_collection_schedule.exceptions import SourceArgumentNotFoundWithSuggestions
+from waste_collection_schedule.exceptions import (
+    SourceArgumentExceptionMultiple,
+    SourceArgumentNotFound,
+)
+from waste_collection_schedule.source.muellmax_de import Source as MuellmaxSource
 
-TITLE = "KAW Mainz und Mainz-Bingen AöR"
-DESCRIPTION = "Source for KAW Mainz und Mainz-Bingen AöR."
-URL = "https://lk.kaw-mainz-bingen.de/de/Abfallentsorgung/Abfallkalender"
+_LOGGER = logging.getLogger(__name__)
+_DEPRECATION_WARNING_LOGGED = False
+
+TITLE = "KAW Mainz und Mainz-Bingen AöR (Deprecated)"
+DESCRIPTION = (
+    "Deprecated source for KAW Mainz und Mainz-Bingen AöR. "
+    "Please use Müllmax (muellmax_de) with service Mzb instead."
+)
+URL = "https://kaw-mainz-bingen.de/lk/abfuhrtermine"
 TEST_CASES = {
     "Stadt Ingelheim Ingelheim Süd": {
         "bezirk": "Stadt Ingelheim",
@@ -26,144 +34,58 @@ TEST_CASES = {
     },
 }
 
+# KAW moved the district calendar to Müllmax (service id "Mzb"), see
+# https://github.com/mampfes/hacs_waste_collection_schedule/issues/8400
+MUELLMAX_SERVICE = "Mzb"
 
+# matched as substrings of the Müllmax waste type names, e.g. "KAW Restabfall"
 ICON_MAP = {
-    "Restmüll": Icons.GENERAL_WASTE,
-    "Glass": Icons.GLASS,
-    "Biomüll": Icons.BIO_KITCHEN,
-    "Papier": Icons.PAPER,
-    "Papiertonne": Icons.PAPER,
-    "Gelbe/r Tonne / Sack": Icons.RECYCLING,
-    "Gelbe Tonne": Icons.RECYCLING,
+    "Restabfall": Icons.GENERAL_WASTE,
+    "Bioabfall": Icons.BIO_KITCHEN,
+    "Altpapier": Icons.PAPER,
+    "Gelbe": Icons.RECYCLING,
     "Problemmüll": Icons.HAZARDOUS,
-    "Problemmüllbus": Icons.HAZARDOUS,
 }
-
-
-API_URL = "https://abfallkalender-api-lk.kaw-mainz-bingen.de/public/frontend"
-RECORDS_PER_PAGE = 999999
-DATE_FORMAT = "%Y-%m-%d"
 
 
 class Source:
     def __init__(self, bezirk: str, ort: str, strasse: str | None = None):
+        global _DEPRECATION_WARNING_LOGGED
+
+        # bezirk and strasse are kept for compatibility with existing
+        # configurations. Müllmax selects the calendar by ort only.
         self._bezirk: str = bezirk
         self._ort: str = ort
-        # Kept for compatibility with existing configurations. The new KAW API
-        # exposes the public calendar by district and city only.
         self._strasse: str | None = strasse
+        if not _DEPRECATION_WARNING_LOGGED:
+            _LOGGER.warning(
+                "kaw_mainz_bingen_de is deprecated, please use muellmax_de "
+                "with service Mzb instead"
+            )
+            _DEPRECATION_WARNING_LOGGED = True
 
     def fetch(self) -> list[Collection]:
-        session = requests.Session()
+        source = MuellmaxSource(
+            service=MUELLMAX_SERVICE, mm_frm_ort_sel=self._ort.strip()
+        )
+        try:
+            entries = source.fetch()
+        except SourceArgumentExceptionMultiple as e:
+            # Müllmax resets to its start page for an ort it does not know
+            raise SourceArgumentNotFound("ort", self._ort) from e
 
-        settings = self._get_settings(session)
-        bezirk = self._find_bezirk(settings)
-        ort = self._find_ort(settings, bezirk["Id"])
-
-        today = datetime.date.today()
-        date_to = datetime.date(today.year + 1, 12, 31)
-
-        params = {
-            "Filter.SearchTerm": "",
-            "Filter.DistrictId": bezirk["Id"],
-            "Filter.CityId": ort["Id"],
-            "Filter.StreetId": 0,
-            "Filter.DateFrom": today.strftime(DATE_FORMAT),
-            "Filter.DateTo": date_to.strftime(DATE_FORMAT),
-            "Filter.WasteTypeIds": ",".join(
-                str(waste_type["Id"])
-                for waste_type in _active_items(settings["WasteTypes"])
-            ),
-            "Filter.ShowGroupedResults": "false",
-            "Filter.RecordsPerPage": RECORDS_PER_PAGE,
-            "Filter.CurrentPage": 1,
-            "Filter.SortColumn": "Date",
-        }
-
-        r = session.get(f"{API_URL}/collectiondates", params=params, timeout=30)
-        r.raise_for_status()
-        data = r.json()
-        self._raise_for_api_error(data)
-
-        entries: list[Collection] = []
-        for item in data.get("DataList", []):
-            date = datetime.datetime.strptime(item["Date"], "%d.%m.%Y").date()
-            bin_type = item["WasteTypeName"]
-            entries.append(
-                Collection(
-                    date,
-                    bin_type,
-                    ICON_MAP.get(bin_type),
-                    location=item.get("Location"),
-                    description=item.get("AdditionalDescription"),
-                )
-            )
-
+        for entry in entries:
+            icon = _icon(entry.type)
+            if icon is not None:
+                entry.set_icon(icon)
         return entries
 
-    def _get_settings(self, session: requests.Session) -> dict[str, Any]:
-        r = session.get(
-            f"{API_URL}/settings",
-            params={"Filter.IncludeStaticObjects": "true"},
-            timeout=30,
-        )
-        r.raise_for_status()
-        data = r.json()
-        self._raise_for_api_error(data)
-        return data["Data"]
 
-    def _find_bezirk(self, settings: dict[str, Any]) -> dict[str, Any]:
-        districts = _active_items(settings["Districts"])
-        district = _find_by_name(districts, self._bezirk)
-        if district is None:
-            raise SourceArgumentNotFoundWithSuggestions(
-                "bezirk", self._bezirk, _names(districts)
-            )
-        return district
-
-    def _find_ort(self, settings: dict[str, Any], bezirk_id: int) -> dict[str, Any]:
-        cities = [
-            city
-            for city in _active_items(settings["Cities"])
-            if city["DistrictId"] == bezirk_id
-        ]
-        city = _find_by_name(cities, self._ort)
-        if city is None:
-            raise SourceArgumentNotFoundWithSuggestions(
-                "ort", self._ort, _names(cities)
-            )
-        return city
-
-    @staticmethod
-    def _raise_for_api_error(data: dict[str, Any]) -> None:
-        if data.get("ReturnCode") not in (0, 990):
-            raise Exception(
-                data.get("ErrorMessage")
-                or data.get("Message")
-                or "Invalid response from server"
-            )
-
-
-def _normalize(value: str) -> str:
-    return " ".join(value.casefold().split())
-
-
-def _active_items(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    return [
-        item for item in items if item.get("Id", 0) > 0 and item.get("RecordState") == 1
-    ]
-
-
-def _find_by_name(items: list[dict[str, Any]], name: str) -> dict[str, Any] | None:
-    normalized_name = _normalize(name)
+def _icon(waste_type: str) -> str | None:
     return next(
-        (item for item in items if _normalize(item.get("Name", "")) == normalized_name),
+        (icon for name, icon in ICON_MAP.items() if name in waste_type),
         None,
     )
-
-
-def _names(items: list[dict[str, Any]]) -> list[str]:
-    return [item["Name"] for item in items]
 
 
 Source.__init__.__signature__ = Signature(
