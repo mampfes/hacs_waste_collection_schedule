@@ -10,7 +10,7 @@ _DEPRECATION_WARNING_LOGGED = False
 TITLE = "Abfallwirtschaftsbetrieb LK Mainz-Bingen (Deprecated)"
 DESCRIPTION = (
     "Deprecated source for Abfallwirtschaftsbetrieb LK Mainz-Bingen. "
-    "Please use KAW Mainz und Mainz-Bingen AöR instead."
+    "Please use Müllmax (muellmax_de) with service Mzb instead."
 )
 URL = KAW_URL
 TEST_CASES = {
@@ -36,7 +36,8 @@ class Source(KawSource):
         super().__init__(bezirk, ort, strasse)
         if not _DEPRECATION_WARNING_LOGGED:
             _LOGGER.warning(
-                "awb_mainz_bingen_de is deprecated, please use kaw_mainz_bingen_de instead"
+                "awb_mainz_bingen_de is deprecated, please use muellmax_de "
+                "with service Mzb instead"
             )
             _DEPRECATION_WARNING_LOGGED = True
 
