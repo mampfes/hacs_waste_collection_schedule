@@ -70,4 +70,9 @@ SERVICE_MAP = [
         "url": "https://www.friedberg-hessen.de/",
         "service_id": "Efb",
     },
+    {
+        "title": "KAW Mainz und Mainz-Bingen AöR (Landkreis)",
+        "url": "https://www.kaw-mainz-bingen.de/",
+        "service_id": "Mzb",
+    },
 ]
