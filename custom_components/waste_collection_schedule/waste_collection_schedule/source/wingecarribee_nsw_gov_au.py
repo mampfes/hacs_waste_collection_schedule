@@ -39,7 +39,7 @@ PARAM_TRANSLATIONS = {
     },
 }
 
-ZONE_SERVICE_URL = "https://utility.arcgis.com/usrsvcs/servers/f69ab833f6164175ae4e6e752d109cdb/rest/services/BinDay/BinDayZones1/FeatureServer"
+ZONE_SERVICE_URL = "https://utility.arcgis.com/usrsvcs/servers/70273cc7d17d47b092ea7e563775b064/rest/services/BinDayZones/FeatureServer"
 
 HEADERS = {
     "Referer": "https://wscweb.maps.arcgis.com/",
@@ -103,9 +103,7 @@ class Source:
         if not bin_date_ms or not bin_type:
             raise SourceArgumentNotFound("address", self._address)
 
-        base_date = datetime.fromtimestamp(
-            bin_date_ms / 1000, tz=timezone.utc
-        ).date() + timedelta(days=1)
+        base_date = datetime.fromtimestamp(bin_date_ms / 1000, tz=timezone.utc).date()
 
         today = datetime.now().date()
 
