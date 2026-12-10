@@ -10825,19 +10825,44 @@ def test_wolverhampton_rejects_missing_calendar_and_unknown_service():
         ServiceCalendarParser()(response)
 
 
-def test_awb_mainz_saved_legacy_street_is_accepted_without_unused_form_field():
+@pytest.mark.parametrize("module", ["awb_mainz_bingen_de", "kaw_mainz_bingen_de"])
+def test_kaw_mainz_saved_legacy_args_are_accepted_without_unused_form_fields(module):
+    # KAW moved to Müllmax (#8400), which selects the calendar by town alone:
+    # configurations saved with the old bezirk and strasse (and a stray space
+    # around the town) must keep working.
+    from importlib import import_module
+
     import cassette
     from fixtures_support import fixture_path
-    from waste_collection_schedule.source.awb_mainz_bingen_de import Source
 
+    Source = import_module(f"waste_collection_schedule.source.{module}").Source
     case = "Stadt Bingen, Bingen-Stadt"
     args = Source.TEST_CASES[case]
-    path = fixture_path("awb_mainz_bingen_de", case)
+    path = fixture_path(module, case)
     with cassette.replaying(path):
         expected = Source(**args).fetch()
     with cassette.replaying(path):
-        actual = Source(**args, strasse="Hafenstraße").fetch()
+        actual = Source(
+            ort=f"  {args['ort']} ", bezirk="Stadt Bingen", strasse="Hafenstraße"
+        ).fetch()
+    assert expected
     assert [(e.date, e.waste_type, e.location, e.description) for e in actual] == [
         (e.date, e.waste_type, e.location, e.description) for e in expected
     ]
-    assert "strasse" not in {name for param in Source.PARAMS for name in param.fields}
+    fields = {name for param in Source.PARAMS for name in param.fields}
+    assert fields == {"ort"}
+
+
+def test_kaw_mainz_unknown_town_blames_ort_not_the_muellmax_form_fields():
+    import cassette
+    from fixtures_support import error_fixture_path
+    from waste_collection_schedule.exceptions import SourceArgumentExceptionMultiple
+    from waste_collection_schedule.source.awb_mainz_bingen_de import Source
+
+    case = "Unknown town"
+    with (
+        cassette.replaying(error_fixture_path("awb_mainz_bingen_de", case)),
+        pytest.raises(SourceArgumentExceptionMultiple) as error,
+    ):
+        Source(**Source.ERROR_TEST_CASES[case], bezirk="Stadt Bingen").fetch()
+    assert error.value.arguments == ["ort"]

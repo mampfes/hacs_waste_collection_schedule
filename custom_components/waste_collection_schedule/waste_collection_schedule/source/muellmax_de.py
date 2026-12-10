@@ -50,7 +50,12 @@ def _clean(label: str) -> str:
         return "wertstoff"
     if "grünab" in text or "grüngut" in text or "grünschnitt" in text:
         return "grünabfall"
-    if "umweltmobil" in text or "schadstoff" in text or "problemstoff" in text:
+    if (
+        "umweltmobil" in text
+        or "schadstoff" in text
+        or "problemstoff" in text
+        or "problemmüll" in text
+    ):
         return "schadstoff"
     return label
 
@@ -83,6 +88,10 @@ class Source(BaseSource):
             "service": "Ash",
             "mm_frm_str_sel": "Schäferstraße",
             "mm_frm_hnr_sel": "49",
+        },
+        "KAW Mainz-Bingen, Bingen-Stadt": {
+            "service": "Mzb",
+            "mm_frm_ort_sel": "Bingen-Stadt",
         },
     }
 

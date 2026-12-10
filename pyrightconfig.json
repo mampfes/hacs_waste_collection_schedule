@@ -566,7 +566,6 @@
     "custom_components/waste_collection_schedule/waste_collection_schedule/service/Calendarize.py",
     "custom_components/waste_collection_schedule/waste_collection_schedule/service/GrandBesancon.py",
     "custom_components/waste_collection_schedule/waste_collection_schedule/service/GrandLyon.py",
-    "custom_components/waste_collection_schedule/waste_collection_schedule/service/KawMainzBingen.py",
     "custom_components/waste_collection_schedule/waste_collection_schedule/service/MemotriPau.py",
     "custom_components/waste_collection_schedule/waste_collection_schedule/service/SictomLons.py",
     "custom_components/waste_collection_schedule/waste_collection_schedule/service/SingenCalendar.py",
