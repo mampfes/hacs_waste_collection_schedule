@@ -18,23 +18,29 @@ from waste_collection_schedule.transformers import ICSTransformer
 # the address has no service for reports the sentinel 1900-01-01.
 _NO_SERVICE = datetime.datetime(1900, 1, 1)
 
-# stream -> (next-date field, weekly-flag field)
+# stream -> (next-date field, weekly-flag field). A stream without a weekly-flag
+# field is never projected: only the date the council provides is reported.
 _STREAMS = {
     "REFUSE": ("refuseNextDate", "weeklyCollection"),
     "RECYCLING": ("recyclingNextDate", "weeklyCollection"),
     "GREEN": ("greenNextDate", "weeklyCollection"),
     "COMMUNAL REFUSE": ("communalRefNextDate", "communalRefWeekly"),
     "COMMUNAL RECYCLING": ("communalRycNextDate", "communalRycWeekly"),
+    "FOOD": ("NextFoodDate", None),
 }
 
 
 def _describe(record, source):
     predict = bool(source.params.get("predict"))
     for stream, (date_key, weekly_key) in _STREAMS.items():
-        first = datetime.datetime.strptime(record[date_key], "%Y-%m-%dT%H:%M:%S")
+        # Addresses not yet in the phased food waste roll-out may lack the key.
+        value = record.get(date_key)
+        if not value:
+            continue
+        first = datetime.datetime.strptime(value, "%Y-%m-%dT%H:%M:%S")
         if first == _NO_SERVICE:
             continue
-        if not predict:
+        if not predict or weekly_key is None:
             yield Schedule(stream, first.date())
             continue
         step = recurrence.WEEKLY if record[weekly_key] else recurrence.FORTNIGHTLY
@@ -60,6 +66,7 @@ class Source(BaseSource):
         wt.GENERAL_WASTE,
         wt.RECYCLABLES,
         wt.GARDEN_WASTE,
+        wt.FOOD_WASTE,
     ]
 
     PARAMS = (
@@ -81,5 +88,6 @@ class Source(BaseSource):
             "RECYCLING": wt.RECYCLABLES,
             "COMMUNAL RECYCLING": wt.RECYCLABLES,
             "GREEN": wt.GARDEN_WASTE,
+            "FOOD": wt.FOOD_WASTE,
         },
     )
