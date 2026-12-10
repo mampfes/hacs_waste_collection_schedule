@@ -52,6 +52,7 @@ END_SERVICE_SECTION = "<!--End of service section-->"
 
 LANGUAGES = [
     "en",
+    "es",
     "de",
     "it",
     "fr",
