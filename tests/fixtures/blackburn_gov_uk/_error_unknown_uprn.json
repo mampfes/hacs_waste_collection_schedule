@@ -1,0 +1,38 @@
+{
+  "recorded_at": "2026-12-10",
+  "interactions": [
+    {
+      "key": "GET https://blackburn.gov.uk/waste-collection-schedule/download/999999999999 ",
+      "method": "GET",
+      "url": "https://blackburn.gov.uk/waste-collection-schedule/download/999999999999",
+      "final_url": "https://blackburn.gov.uk/waste-collection-schedule/download/999999999999",
+      "body": "",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "date": "Thu, 10 Dec 2026 19:47:48 GMT",
+        "server": "Apache",
+        "x-content-type-options": "nosniff, nosniff",
+        "cache-control": "must-revalidate, no-cache, private",
+        "content-disposition": "attachment; filename=999999999999.ics",
+        "x-drupal-dynamic-cache": "UNCACHEABLE (no cacheability)",
+        "content-language": "en",
+        "x-frame-options": "SAMEORIGIN",
+        "expires": "Sun, 19 Nov 1978 05:00:00 GMT",
+        "x-generator": "Drupal 11 (https://www.drupal.org)",
+        "content-security-policy": "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://webassistant.onconnect.app https://webassist.onconnect.app https://www.google-analytics.com https://www.gstatic.com/recaptcha https://www.clarity.ms https://api.mapbox.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://maps.googleapis.com https://platform.twitter.com https://unpkg.com maps.google.com unpkg.com; script-src-attr 'self' 'unsafe-inline'; script-src-elem 'self' 'unsafe-inline' https://www.googletagmanager.com https://webassist.onconnect.app https://www.google-analytics.com https://www.recaptcha.net https://www.gstatic.com/recaptcha https://www.google.com/recaptcha https://www.browsealoud.com https://apis.google.com/ https://plus.browsealoud.com https://www.clarity.ms https://fonts.googleapis.com https://scripts.clarity.ms https://cdn.datatables.net https://code.jquery.com https://connect.facebook.net https://webassistant.onconnect.app/host.js https://webassistant.onconnect.app/js/sdk.26666.js https://api.mapbox.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://maps.googleapis.com https://platform.twitter.com https://unpkg.com maps.google.com unpkg.com; style-src 'self' 'unsafe-inline' https://webassistant.onconnect.app https://webassist.onconnect.app https://fonts.googleapis.com https://use.fontawesome.com https://www.gstatic.com/recaptcha https://www.clarity.ms https://cdn.datatables.net https://code.jquery.com https://api.mapbox.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://unpkg.com unpkg.com; style-src-elem 'self' 'unsafe-inline' https://webassistant.onconnect.app https://webassist.onconnect.app https://fonts.googleapis.com https://use.fontawesome.com https://www.clarity.ms https://cdn.datatables.net https://code.jquery.com https://api.mapbox.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://unpkg.com unpkg.com; frame-ancestors 'self'; upgrade-insecure-requests",
+        "x-drupal-cache": "UNCACHEABLE (no cacheability)",
+        "www": "OK",
+        "content-type": "text/calendar; charset=utf-8",
+        "set-cookie": "NSC_xxx.cc.hpw.vl-WT-443=ffffffffc3a0543945525d5f4f58455e445a4a423660;expires=Thu, 10-Dec-2026 19:49:48 GMT;path=/;secure;httponly",
+        "content-encoding": "gzip",
+        "transfer-encoding": "chunked"
+      },
+      "content_b64": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KUFJPRElEOnNwYXRpZS9pY2FsZW5kYXItZ2VuZXJhdG9yDQpOQU1FOkJpbiBjb2xsZWN0aW9uIGRhdGVzDQpYLVdSLUNBTE5BTUU6QmluIGNvbGxlY3Rpb24gZGF0ZXMNCkVORDpWQ0FMRU5EQVI="
+    }
+  ],
+  "expected_error": {
+    "type": "SourceArgumentNotFound",
+    "message": "We could not find values for the argument 'uprn' with the value '999999999999', check the UPRN in the calendar download link matches the address."
+  }
+}
