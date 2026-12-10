@@ -1673,6 +1673,12 @@
       "id": "ics_muellapp_com"
     },
     {
+      "title": "Aurolzm\u00fcnster",
+      "module": "aurolzmuenster_at",
+      "default_params": {},
+      "id": "aurolzmuenster_at"
+    },
+    {
       "title": "Bad Aussee",
       "module": "badaussee_at",
       "default_params": {},
@@ -31767,6 +31773,12 @@
   ],
   "Lithuania": [
     {
+      "title": "atliekos.uk1s.lt (Lithuanian waste collection schedules)",
+      "module": "ics",
+      "default_params": {},
+      "id": "ics_atliekos_uk1s_lt"
+    },
+    {
       "title": "Ecoservice atliekos",
       "module": "ecoapp_ecoservice_lt",
       "default_params": {},
@@ -37426,6 +37438,12 @@
         "community": "Weinfelden"
       },
       "id": "kvatg_ch"
+    },
+    {
+      "title": "Wetzikon ZH",
+      "module": "wetzikon_zh_ch",
+      "default_params": {},
+      "id": "wetzikon_zh_ch"
     },
     {
       "title": "Wiedlisbach",
