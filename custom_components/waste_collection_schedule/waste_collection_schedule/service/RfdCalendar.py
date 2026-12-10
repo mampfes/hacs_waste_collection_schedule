@@ -75,6 +75,27 @@ def _address_forms(address: dict) -> set[str]:
     return {_normalize(form) for form in forms if form}
 
 
+def _parse_address(value: str) -> dict:
+    """Parse an RfD address label into fields used by the website path."""
+    match = re.match(
+        r"\s*(.+?)\s+(\d+)(?:\s*([a-zæøå](?:\s+og\s+[a-zæøå])*))?"
+        r"\s*(?:,\s*(.*))?$",
+        value,
+        re.IGNORECASE,
+    )
+    if match is None:
+        return {}
+    place = match.group(4) or ""
+    postcode = re.search(r"\b\d{4}\b", place)
+    return {
+        "GateNavn": match.group(1),
+        "AdresseHusNummer": match.group(2),
+        "AdresseBokstav": match.group(3),
+        "PostNummer": postcode.group(0) if postcode else None,
+        "Sted": re.sub(r"\b\d{4}\b", "", place).strip(),
+    }
+
+
 class _CalendarClient:
     _session: Any
 
@@ -82,7 +103,17 @@ class _CalendarClient:
         self._address = address
 
     def retrieve(self) -> Any:
-        address = self._lookup_address()
+        response = self._session.get(
+            f"{API_URL}/addressLookup",
+            params={"address": self._address, "size": 10, "source": "pickup"},
+            timeout=REQUEST_TIMEOUT,
+        )
+        if 500 <= response.status_code < 600:
+            parsed = _parse_address(self._address)
+            if parsed:
+                return "html", self._fetch_from_website(parsed, strict_address=True)
+        response.raise_for_status()
+        address = self._resolve_address(response.json().get("addresses", []))
         args = {
             "address": address["Text"],
             "postCode": address["PostNummer"],
@@ -126,14 +157,7 @@ class _CalendarClient:
             )
         return entries
 
-    def _lookup_address(self) -> dict:
-        response = self._session.get(
-            f"{API_URL}/addressLookup",
-            params={"address": self._address, "size": 10, "source": "pickup"},
-            timeout=REQUEST_TIMEOUT,
-        )
-        response.raise_for_status()
-        addresses = response.json().get("addresses", [])
+    def _resolve_address(self, addresses: list[dict]) -> dict:
         if not addresses:
             raise SourceArgumentNotFoundWithSuggestions("address", self._address, [])
         if len(addresses) == 1:
@@ -153,7 +177,9 @@ class _CalendarClient:
             ]
         raise SourceArgAmbiguousWithSuggestions("address", self._address, suggestions)
 
-    def _fetch_from_website(self, address: dict) -> Any:
+    def _fetch_from_website(
+        self, address: dict, *, strict_address: bool = False
+    ) -> Any:
         number = str(address["AdresseHusNummer"])
         letter = (address.get("AdresseBokstav") or "").casefold()
         response = self._session.get(
@@ -162,23 +188,48 @@ class _CalendarClient:
             timeout=REQUEST_TIMEOUT,
         )
         response.raise_for_status()
+        postcode = address["PostNummer"]
         suggestions = [
             suggestion
             for suggestion in response.json().get("suggestions", [])
-            if suggestion.get("postalCode") == address["PostNummer"]
+            if (
+                (strict_address and postcode is None)
+                or suggestion.get("postalCode") == postcode
+            )
             and _normalize(suggestion.get("street", ""))
             == _normalize(address["GateNavn"])
             and (_house_number(suggestion.get("number", ""))[0] == number)
         ]
+        place = _normalize(address.get("Sted") or "")
+        # Prefer an explicit postcode: postal towns and municipalities can differ.
+        if strict_address and postcode is None and place:
+            matches = [s for s in suggestions if _normalize(s.get("city", "")) == place]
+            if not matches:
+                raise SourceArgumentNotFoundWithSuggestions(
+                    "address", self._address, [c["label"] for c in suggestions]
+                )
+            suggestions = matches
         exact = [
             suggestion
             for suggestion in suggestions
-            if _house_number(suggestion["number"])[1] == letter
+            if (
+                _normalize(suggestion["number"]) == _normalize(f"{number}{letter}")
+                if strict_address
+                else _house_number(suggestion["number"])[1] == letter
+            )
         ]
+        if strict_address and not exact:
+            raise SourceArgumentNotFoundWithSuggestions(
+                "address", self._address, [c["label"] for c in suggestions]
+            )
         candidates = exact or suggestions
         if not candidates:
             raise SourceArgumentNotFound(
                 "address", self._address, "No collection schedule found"
+            )
+        if strict_address and len({c.get("postalCode") for c in candidates}) > 1:
+            raise SourceArgAmbiguousWithSuggestions(
+                "address", self._address, [c["label"] for c in candidates]
             )
         response = self._session.get(
             f"{WEBSITE_URL}{candidates[0]['url']}&utskrift=1", timeout=REQUEST_TIMEOUT
