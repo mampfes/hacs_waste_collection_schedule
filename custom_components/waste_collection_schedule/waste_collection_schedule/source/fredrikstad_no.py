@@ -19,7 +19,7 @@ from waste_collection_schedule.transformers import JsonTransformer
 # an integer whose Norwegian names come from the layer's own AvfallId coded-value
 # domain, which ArcGisCodedValueParser decodes onto each feature.
 
-BASE_URL = "https://arcgis.fredrikstad.kommune.no/server/rest/services/Renovasjon/MinRenovasjon/MapServer"
+BASE_URL = "https://arcgis.fredrikstad.kommune.no/server/rest/services/InfrastrukturTeknisk/MinRenovasjon/MapServer"
 SCHEDULE_DAYS = 365
 _TIMEOUT = 30
 
