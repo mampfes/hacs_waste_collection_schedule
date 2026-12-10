@@ -55,6 +55,7 @@ LANGUAGES = [
     "de",
     "it",
     "fr",
+    "eu",
     "nl",
     "sl",
     "da",
