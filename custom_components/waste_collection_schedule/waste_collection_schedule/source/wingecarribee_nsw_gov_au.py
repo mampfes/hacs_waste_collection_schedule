@@ -76,24 +76,35 @@ class Source:
             "f": "json",
         }
 
+        last_error: Exception | None = None
         for layer_id in range(1, 11):
             url = f"{ZONE_SERVICE_URL}/{layer_id}/query"
-            r = requests.get(url, params=base_params, headers=HEADERS, timeout=20)
-            r.raise_for_status()
-            data = r.json()
+            try:
+                r = requests.get(url, params=base_params, headers=HEADERS, timeout=20)
+                r.raise_for_status()
+                data = r.json()
+            except requests.RequestException as e:
+                last_error = e
+                continue
+
             if error := data.get("error"):
                 code = error.get("code")
                 message = error.get("message", "Unknown ArcGIS error")
                 details = "; ".join(str(d) for d in (error.get("details") or []) if d)
                 code_str = f" {code}" if code is not None else ""
                 detail_str = f": {details}" if details else ""
-                raise ArcGisQueryError(
+                last_error = ArcGisQueryError(
                     f"ArcGIS service error{code_str} ({message}){detail_str}"
                 )
+                continue
+
             features = data.get("features", [])
             if features:
                 attrs = features[0].get("attributes", {})
                 return self._build_schedule(attrs)
+
+        if last_error is not None:
+            raise last_error
 
         raise SourceArgumentNotFound("address", self._address)
 
