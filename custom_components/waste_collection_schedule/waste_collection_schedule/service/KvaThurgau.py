@@ -344,6 +344,12 @@ def _attach_headers(
     return headers
 
 
+_ORGANISER_RE = re.compile(
+    r"(Pfadi|KVE|TV|STV|FC|Jubla|Cevi|Blauring|Jungwacht|Schule|Verein|"
+    r"Turnverein|Musikgesellschaft|Musikverein)\b"
+)
+
+
 def _clean_zone_label(label: str) -> str:
     label = re.sub(r"-\s+(?=[a-zäöü])", "", label)  # re-join hyphenated wraps
     label = re.sub(r"\s*,\s*", ", ", label)
@@ -414,11 +420,17 @@ def _parse_grids(
                     for w2 in words
                     if abs(w2["y0"] - w["y0"]) < 3 and 0 < w2["x0"] - w["x0"] < 250
                 ]
-                rest = " ".join(
-                    x["text"] for x in sorted(same_row, key=lambda x: x["x0"])[:6]
-                )
+                parts = []
+                for x in sorted(same_row, key=lambda x: x["x0"])[:6]:
+                    if x["text"][:1] in "¹²³⁴":  # next footnote on the same row
+                        break
+                    parts.append(x["text"])
+                rest = " ".join(parts)
             if rest and marker not in legend and re.match(r"[A-ZÄÖÜ]", rest):
                 legend[marker] = rest.strip(" :,")
+    # footnotes naming the collecting organisation ("¹ Pfadi", "² KVE") are
+    # not zones: every household is served on all of these dates
+    organiser_markers = {m for m, label in legend.items() if _ORGANISER_RE.match(label)}
 
     results: list[tuple] = []
     gruengut_zones: list[dict] = []
@@ -462,7 +474,9 @@ def _parse_grids(
             days = [int(m.group(1))] + ([int(m.group(2))] if m.group(2) else [])
             marker = m.group(3) or ""
             zone = None
-            if marker in "¹²³⁴" and marker:
+            if marker in organiser_markers:
+                pass  # collecting organisation, not a zone
+            elif marker in "¹²³⁴" and marker:
                 zone = legend.get(marker, f"Zone {'¹²³⁴'.index(marker) + 1}")
             elif zones:
                 near = min(zones, key=lambda z: abs(z["y"] - t["y0"]))
