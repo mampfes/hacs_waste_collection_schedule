@@ -5113,6 +5113,33 @@
         },
         "data_description": {}
       },
+      "args_kirchham_at": {
+        "title": "Configurazione Sorgente",
+        "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "hausnummer": "Numero civico",
+          "strasse": "Via"
+        },
+        "data_description": {
+          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
+          "hausnummer": "Il vostro numero civico.",
+          "strasse": "Il nome della vostra via."
+        }
+      },
+      "reconfigure_kirchham_at": {
+        "title": "Riconfigurazione Sorgente",
+        "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Per maggiori informazioni: {docs_url}.",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "hausnummer": "Numero civico",
+          "strasse": "Via"
+        },
+        "data_description": {
+          "hausnummer": "Il vostro numero civico.",
+          "strasse": "Il nome della vostra via."
+        }
+      },
       "args_koppl_at": {
         "title": "Configurazione Sorgente",
         "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
@@ -15243,6 +15270,7 @@
           "calendar_title": "Nome Calendario",
           "altpapier": "Altpapier",
           "bioabfall": "Bioabfall",
+          "gelbe_tonne": "Gelbe Tonne",
           "gelber_sack": "Gelber Sack",
           "municipal": "Municipal",
           "restabfall": "Restabfall"
@@ -15258,6 +15286,7 @@
           "calendar_title": "Nome Calendario",
           "altpapier": "Altpapier",
           "bioabfall": "Bioabfall",
+          "gelbe_tonne": "Gelbe Tonne",
           "gelber_sack": "Gelber Sack",
           "municipal": "Municipal",
           "restabfall": "Restabfall"

@@ -5113,6 +5113,33 @@
         },
         "data_description": {}
       },
+      "args_kirchham_at": {
+        "title": "Määritä lähde",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "hausnummer": "Talon numero",
+          "strasse": "Katu"
+        },
+        "data_description": {
+          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
+          "hausnummer": "Talon numero.",
+          "strasse": "Kadun nimi."
+        }
+      },
+      "reconfigure_kirchham_at": {
+        "title": "Määritä lähde uudelleen",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "hausnummer": "Talon numero",
+          "strasse": "Katu"
+        },
+        "data_description": {
+          "hausnummer": "Talon numero.",
+          "strasse": "Kadun nimi."
+        }
+      },
       "args_koppl_at": {
         "title": "Määritä lähde",
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
@@ -15248,6 +15275,7 @@
           "calendar_title": "Kalenterin nimi",
           "altpapier": "Altpapier",
           "bioabfall": "Bioabfall",
+          "gelbe_tonne": "Gelbe Tonne",
           "gelber_sack": "Gelber Sack",
           "municipal": "Municipal",
           "restabfall": "Restabfall"
@@ -15263,6 +15291,7 @@
           "calendar_title": "Kalenterin nimi",
           "altpapier": "Altpapier",
           "bioabfall": "Bioabfall",
+          "gelbe_tonne": "Gelbe Tonne",
           "gelber_sack": "Gelber Sack",
           "municipal": "Municipal",
           "restabfall": "Restabfall"

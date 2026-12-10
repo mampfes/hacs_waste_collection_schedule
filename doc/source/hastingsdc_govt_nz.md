@@ -28,5 +28,5 @@ waste_collection_schedule:
   sources:
     - name: hastingsdc_govt_nz
       args:
-        address: 805 Fitzroy Avenue
+        address: 200 Heretaunga Street East
 ```

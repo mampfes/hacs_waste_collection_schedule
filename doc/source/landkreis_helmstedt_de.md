@@ -2,9 +2,9 @@
 
 # Landkreis Helmstedt
 
-Support for schedules provided by [Landkreis Helmstedt](landkreis-helmstedt.de).
+Support for schedules provided by [Landkreis Helmstedt](https://www.landkreis-helmstedt.de).
 
-Source for Landkreis Helmstedt.
+Source for Landkreis Helmstedt, including Gelbe Tonne dates from PreZero.
 
 ## Configuration via configuration.yaml
 
@@ -16,8 +16,9 @@ waste_collection_schedule:
         municipal: MUNICIPAL
         restabfall: RESTABFALL
         altpapier: ALTPAPIER
-        gelber_sack: GELBER_SACK
         bioabfall: BIOABFALL
+        gelbe_tonne: GELBE_TONNE
+        gelber_sack: GELBER_SACK
 ```
 
 ### Configuration Variables
@@ -31,11 +32,14 @@ waste_collection_schedule:
 **altpapier**  
 *(string) (required)*
 
-**gelber_sack**  
-*(string) (required)*
-
 **bioabfall**  
 *(string) (required)*
+
+**gelbe_tonne**  
+*(string) (optional)*
+
+**gelber_sack**  
+*(string) (optional)*
 
 ## Example
 
@@ -44,13 +48,13 @@ waste_collection_schedule:
   sources:
     - name: landkreis_helmstedt_de
       args:
-        municipal: Grasleben und Velpke
+        municipal: Grasleben + Velpke
         restabfall: 1
         bioabfall: 1
-        gelber_sack: 3
         altpapier: 5
+        gelbe_tonne: 5
 ```
 
 ## How to get the source arguments
 
-Visit https://www.landkreis-helmstedt.de/portal/seiten/abfuhrkalender-900000002-34150.html and first get the name of the ICS calendar on the website for your municipal, then open the related PDF calendar and find the collection areas.
+Visit https://www.landkreis-helmstedt.de/portal/seiten/abfuhrkalender-900000002-34150.html and get the name of the ICS calendar for your municipality (without year and file extension), then open the related PDF calendar and find the collection areas. For the Gelbe Tonne, open your municipality's calendar on https://prezero.com/de/landkreis-helmstedt and look up your area (Gebiet) in the street list on its last page. Gelber Sack is only used while the county calendar still lists it.

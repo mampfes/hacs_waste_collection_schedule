@@ -518,6 +518,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Kirchberg an der Raab](/doc/source/citiesapps_com.md) / kirchberg-raab.gv.at
 - [Kirchbichl](/doc/ics/muellapp_com.md) / muellapp.com
 - [Kirchdorf in Tirol](/doc/ics/muellapp_com.md) / muellapp.com
+- [Kirchham](/doc/source/kirchham_at.md) / kirchham.at
 - [Kittsee](/doc/source/citiesapps_com.md) / kittsee.at
 - [Klagenfurt am Wörthersee](/doc/ics/muellapp_com.md) / muellapp.com
 - [Klaus](/doc/source/citiesapps_com.md) / klaus.at

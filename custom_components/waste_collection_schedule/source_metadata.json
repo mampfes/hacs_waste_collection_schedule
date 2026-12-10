@@ -1275,6 +1275,11 @@
     "howto": {},
     "urls": {}
   },
+  "kirchham_at": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/kirchham_at.md",
+    "howto": {},
+    "urls": {}
+  },
   "koppl_at": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/koppl_at.md",
     "howto": {},
@@ -3502,7 +3507,8 @@
   "landkreis_helmstedt_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/landkreis_helmstedt_de.md",
     "howto": {
-      "en": "Visit https://www.landkreis-helmstedt.de/portal/seiten/abfuhrkalender-900000002-34150.html and first get the name of the ICS calendar on the website for your municipal, then open the related PDF calendar and find the collection areas."
+      "de": "Öffne https://www.landkreis-helmstedt.de/portal/seiten/abfuhrkalender-900000002-34150.html und finde den Namen des ICS-Kalenders deiner Gemeinde heraus (ohne Jahr und Dateiendung). Öffne danach den PDF-Kalender und suche die passenden Abfuhrgebiete. Für die Gelbe Tonne öffne den Kalender deiner Gemeinde auf https://prezero.com/de/landkreis-helmstedt und suche dein Gebiet in der Straßenliste auf der letzten Seite. Gelber Sack wird nur genutzt, solange der Kalender des Landkreises ihn enthält.",
+      "en": "Visit https://www.landkreis-helmstedt.de/portal/seiten/abfuhrkalender-900000002-34150.html and get the name of the ICS calendar for your municipality (without year and file extension), then open the related PDF calendar and find the collection areas. For the Gelbe Tonne, open your municipality's calendar on https://prezero.com/de/landkreis-helmstedt and look up your area (Gebiet) in the street list on its last page. Gelber Sack is only used while the county calendar still lists it."
     },
     "urls": {}
   },
@@ -6080,8 +6086,8 @@
   "kvatg_ch": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/kvatg_ch.md",
     "howto": {
-      "de": "Suchen Sie Ihre Gemeinde auf https://www.kvatg.ch/fuer-private/entsorgungsplaene-1/ und geben Sie deren Namen ein. Falls der Entsorgungsplan Ihrer Gemeinde eine Sammlung nach Zonen unterteilt (z. B. die Grüngut-Gebiete in Kreuzlingen oder die Abfuhrgebiete in Frauenfeld), können Sie optional den Zonennamen wie im Plan gedruckt angeben; bei einem ungültigen Wert wird eine Liste der gültigen Namen angezeigt. Nur für Kreuzlingen wählt kehricht_zone die Kehricht-Zone des städtischen Zonenplans ('Süd & Tägerwilen', 'Nord und Ost' oder 'Zentrum'); leer lassen für alle drei.",
-      "en": "Find your community on https://www.kvatg.ch/fuer-private/entsorgungsplaene-1/ and enter its name. If your community's disposal plan splits a collection by zone (e.g. the green waste districts in Kreuzlingen or the collection areas in Frauenfeld), you can optionally enter the zone name as printed in the plan; an invalid value shows a list of the valid names. Only for Kreuzlingen, kehricht_zone selects the household-waste zone of the city's own zone plan ('Süd & Tägerwilen', 'Nord und Ost' or 'Zentrum'); leave it empty to get all three."
+      "de": "Suchen Sie Ihre Gemeinde auf https://www.kvatg.ch/fuer-private/entsorgungsplaene/ und geben Sie deren Namen ein. Falls der Entsorgungsplan Ihrer Gemeinde eine Sammlung nach Zonen unterteilt (z. B. die Grüngut-Gebiete in Kreuzlingen oder die Abfuhrgebiete in Frauenfeld), können Sie optional den Zonennamen wie im Plan gedruckt angeben; bei einem ungültigen Wert wird eine Liste der gültigen Namen angezeigt. Nur für Kreuzlingen wählt kehricht_zone die Kehricht-Zone des städtischen Zonenplans ('Süd & Tägerwilen', 'Nord und Ost' oder 'Zentrum'); leer lassen für alle drei.",
+      "en": "Find your community on https://www.kvatg.ch/fuer-private/entsorgungsplaene/ and enter its name. If your community's disposal plan splits a collection by zone (e.g. the green waste districts in Kreuzlingen or the collection areas in Frauenfeld), you can optionally enter the zone name as printed in the plan; an invalid value shows a list of the valid names. Only for Kreuzlingen, kehricht_zone selects the household-waste zone of the city's own zone plan ('Süd & Tägerwilen', 'Nord und Ost' or 'Zentrum'); leave it empty to get all three."
     },
     "urls": {}
   },

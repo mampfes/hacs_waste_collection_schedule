@@ -5122,6 +5122,33 @@
         },
         "data_description": {}
       },
+      "args_kirchham_at": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "hausnummer": "House Number",
+          "strasse": "Street"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
+          "hausnummer": "Your house number.",
+          "strasse": "Your street name."
+        }
+      },
+      "reconfigure_kirchham_at": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "hausnummer": "House Number",
+          "strasse": "Street"
+        },
+        "data_description": {
+          "hausnummer": "Your house number.",
+          "strasse": "Your street name."
+        }
+      },
       "args_koppl_at": {
         "title": "Configure Source",
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
@@ -15264,7 +15291,8 @@
           "calendar_title": "Calendar Title",
           "altpapier": "Paper (area number)",
           "bioabfall": "Organic (area number)",
-          "gelber_sack": "Recycling (area number)",
+          "gelbe_tonne": "Gelbe Tonne, PreZero (area number)",
+          "gelber_sack": "Gelber Sack, legacy (area number)",
           "municipal": "Municipal",
           "restabfall": "Domestic (area number)"
         },
@@ -15279,7 +15307,8 @@
           "calendar_title": "Calendar Title",
           "altpapier": "Paper (area number)",
           "bioabfall": "Organic (area number)",
-          "gelber_sack": "Recycling (area number)",
+          "gelbe_tonne": "Gelbe Tonne, PreZero (area number)",
+          "gelber_sack": "Gelber Sack, legacy (area number)",
           "municipal": "Municipal",
           "restabfall": "Domestic (area number)"
         },

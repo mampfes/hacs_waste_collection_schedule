@@ -3019,6 +3019,12 @@
       "id": "ics_muellapp_com"
     },
     {
+      "title": "Kirchham",
+      "module": "kirchham_at",
+      "default_params": {},
+      "id": "kirchham_at"
+    },
+    {
       "title": "Kittsee",
       "module": "citiesapps_com",
       "default_params": {},
