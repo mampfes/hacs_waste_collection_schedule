@@ -171,6 +171,12 @@ class TestWasteTypeResolution:
 
         assert wt.resolve("  RESTMÜLL  ") is wt.GENERAL_WASTE
 
+    def test_resolve_christmas_tree_pickup(self):
+        """``Abfuhr Weihnachtsbäume`` is garden waste, like ``Abfuhr Laubsäcke`` (#8356)."""
+        from waste_collection_schedule import waste_types as wt
+
+        assert wt.resolve("Abfuhr Weihnachtsbäume") is wt.GARDEN_WASTE
+
     def test_resolve_unknown_returns_none(self):
         from waste_collection_schedule import waste_types as wt
 
