@@ -3,7 +3,11 @@ from datetime import datetime, timedelta, timezone
 import requests
 from waste_collection_schedule import Collection, Icons
 from waste_collection_schedule.exceptions import SourceArgumentNotFound
-from waste_collection_schedule.service.ArcGis import ArcGisError, geocode
+from waste_collection_schedule.service.ArcGis import (
+    ArcGisError,
+    ArcGisQueryError,
+    geocode,
+)
 
 TITLE = "Wingecarribee Shire Council"
 DESCRIPTION = "Source for Wingecarribee Shire Council (NSW) waste collection."
@@ -35,7 +39,7 @@ PARAM_TRANSLATIONS = {
     },
 }
 
-ZONE_SERVICE_URL = "https://utility.arcgis.com/usrsvcs/servers/f69ab833f6164175ae4e6e752d109cdb/rest/services/BinDay/BinDayZones1/FeatureServer"
+ZONE_SERVICE_URL = "https://utility.arcgis.com/usrsvcs/servers/70273cc7d17d47b092ea7e563775b064/rest/services/BinDayZones/FeatureServer"
 
 HEADERS = {
     "Referer": "https://wscweb.maps.arcgis.com/",
@@ -72,18 +76,35 @@ class Source:
             "f": "json",
         }
 
+        last_error: Exception | None = None
         for layer_id in range(1, 11):
             url = f"{ZONE_SERVICE_URL}/{layer_id}/query"
             try:
                 r = requests.get(url, params=base_params, headers=HEADERS, timeout=20)
                 r.raise_for_status()
                 data = r.json()
-                features = data.get("features", [])
-                if features:
-                    attrs = features[0].get("attributes", {})
-                    return self._build_schedule(attrs)
-            except requests.RequestException:
+            except requests.RequestException as e:
+                last_error = e
                 continue
+
+            if error := data.get("error"):
+                code = error.get("code")
+                message = error.get("message", "Unknown ArcGIS error")
+                details = "; ".join(str(d) for d in (error.get("details") or []) if d)
+                code_str = f" {code}" if code is not None else ""
+                detail_str = f": {details}" if details else ""
+                last_error = ArcGisQueryError(
+                    f"ArcGIS service error{code_str} ({message}){detail_str}"
+                )
+                continue
+
+            features = data.get("features", [])
+            if features:
+                attrs = features[0].get("attributes", {})
+                return self._build_schedule(attrs)
+
+        if last_error is not None:
+            raise last_error
 
         raise SourceArgumentNotFound("address", self._address)
 
@@ -93,9 +114,7 @@ class Source:
         if not bin_date_ms or not bin_type:
             raise SourceArgumentNotFound("address", self._address)
 
-        base_date = datetime.fromtimestamp(
-            bin_date_ms / 1000, tz=timezone.utc
-        ).date() + timedelta(days=1)
+        base_date = datetime.fromtimestamp(bin_date_ms / 1000, tz=timezone.utc).date()
 
         today = datetime.now().date()
 
