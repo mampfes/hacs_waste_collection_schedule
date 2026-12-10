@@ -1,0 +1,244 @@
+{
+  "title": "Hondakinen bilketa-egutegia",
+  "config": {
+    "abort": {
+      "already_configured": "Iturri hau konfiguratuta dago dagoeneko."
+    },
+    "step": {
+      "user": {
+        "title": "Hautatu herrialdea",
+        "data": {
+          "country": "Herrialdea"
+        },
+        "data_description": {
+          "country": "Hautatu zure herrialdea; *ICS* iturri bat konfiguratu nahi baduzu, hautatu *Generic*."
+        }
+      },
+      "source": {
+        "title": "Hautatu iturria",
+        "description": "Hautatu zure zerbitzu-hornitzailea zerrendan.",
+        "data": {
+          "name": "Iturria"
+        }
+      },
+      "flow_type": {
+        "title": "Hautatu konfigurazio-xehetasunak",
+        "description": "Hautatu integrazio hau zenbateko xehetasunez konfiguratu nahi duzun. Utzi hutsik oinarrizko egutegi bat soilik konfiguratu nahi baduzu.",
+        "data": {
+          "show_customize_config": "Erakutsi bilketen pertsonalizazioa",
+          "show_sensor_config": "Erakutsi sentsoreen konfigurazioa"
+        },
+        "data_description": {
+          "show_customize_config": "Hautatu aukera hau bilketa motak pertsonalizatu nahi badituzu.",
+          "show_sensor_config": "Hautatu aukera hau sentsoreak konfiguratu nahi badituzu."
+        }
+      },
+      "customize_select": {
+        "title": "Bilketa moten pertsonalizazioa: hautapena (aukerakoa)",
+        "description": "Hautatu hurrengo urratsean pertsonalizatu nahi dituzun bilketa motak.",
+        "data": {
+          "type": "Mota (aukerakoa)"
+        },
+        "data_description": {
+          "type": "Hurrengo urratsean, izena eta ikonoa aldatu ahal izango dituzu, bai eta egutegi bereizia erabili edo ezkutatu nahi duzun erabaki ere."
+        }
+      },
+      "customize": {
+        "title": "Bilketa motaren pertsonalizazioa ({index}/{total}): {type}",
+        "description": "Pertsonalizatu {type}. Eremu guztiak hutsik utz ditzakezu balio lehenetsiak erabiltzeko.",
+        "data": {
+          "alias": "Aliasa",
+          "show": "Erakutsi",
+          "icon": "Ikonoa",
+          "picture": "Irudia",
+          "use_dedicated_calendar": "Erabili egutegi bereizia",
+          "dedicated_calendar_title": "Egutegi bereiziaren izenburua"
+        },
+        "data_description": {
+          "alias": "Bilketa motaren izen berria (aldatu nahi baduzu soilik).",
+          "show": "Desmarkatu aukera hau bilketa mota ezkutatzeko.",
+          "icon": "Bilketa motaren ikonoa (aldatu nahi baduzu soilik).",
+          "picture": "Bilketa motarako irudi baten bide-izena.",
+          "use_dedicated_calendar": "Markatu aukera hau bilketa mota honek bere egutegi-entitatea izan behar badu.",
+          "dedicated_calendar_title": "Egutegi-entitate bereiziaren izenburua."
+        }
+      },
+      "args": {
+        "title": "Konfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua"
+        },
+        "data_description": {
+          "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da."
+        }
+      },
+      "sensor": {
+        "title": "Sortu \"{sensor_number}\" sentsorea",
+        "description": "Konfiguratu sentsoreak banan-banan.",
+        "data": {
+          "name": "Sentsorearen izena",
+          "details_format": "Xehetasunen formatua",
+          "count": "Kopurua",
+          "leadtime": "Aurrerapen-egunak",
+          "value_template": "Balio-txantiloia",
+          "date_template": "Data-txantiloia",
+          "add_days_to": "Gehitu falta diren egunak",
+          "event_index": "Gertaera-indizea",
+          "types": "Hondakin motak",
+          "skip": "Ez sortu sentsorea",
+          "additional": "Gehitu sentsore gehiago"
+        },
+        "data_description": {
+          "details_format": "Home Assistanten informazio gehigarriko leiho gainerakorrean informazioa erakusteko formatua zehazten du. 'upcoming': hurrengo bilketen zerrenda erakusten du; 'appointment_types': hondakin moten eta haien hurrengo bilketa-dataren zerrenda erakusten du; 'generic': atributu guztiak Pythonen datu mota generiko gisa ematen ditu; 'hidden': hurrengo bilketen atributuak ezkutatzen ditu",
+          "count": "Home Assistanten informazio gehigarriko leiho gainerakorra mugatzen du, hurrengo bilketetatik adierazitako kopurua soilik erakusteko",
+          "leadtime": "Home Assistanten informazio gehigarriko leiho gainerakorra mugatzen du, adierazitako egun kopuruaren barruan egingo diren bilketak soilik erakusteko",
+          "value_template": "Home Assistanten txantiloiak erabiltzen ditu entitate baten egoera-informazioari formatua emateko. 'value.date', 'value.daysTo' eta 'value.types' erabil ditzakezu.",
+          "date_template": "Home Assistanten txantiloiak erabiltzen ditu entitate baten informazio gehigarriko leiho gainerakorrean agertzen diren datei formatua emateko. Adibidez: 'value.date.strftime(\"%d.%m.%Y\")'",
+          "add_days_to": "Iturriaren entitatearen egoerari 'daysTo' atributua gehitzen dio, hurrengo bilketara arte falta den egun kopuruarekin",
+          "event_index": "Sentsore bat bilketa-dataren indize zehatz bati esleitzeko erabiltzen da. Hurrengo bilketa-dataren event_index balioa 0 da. Erabilgarria da hurrengo bilketarako, bigarren bilketarako, hirugarren bilketarako... sentsore bereiziak izan nahi badituzu.",
+          "types": "Hondakin motak iragazteko erabiltzen da. Sentsoreak hondakin mota horiekin bat datozen bilketak soilik erakutsiko ditu. Iturriaren konfigurazioan aliasak erabili badituzu, aliasa erabili behar duzu.",
+          "skip": "Markatzen baduzu, sentsorea ez da sortuko eta goiko konfigurazio guztia ez da kontuan hartuko.",
+          "additional": "Markatzen baduzu, sentsore hau gorde ondoren beste sentsore bat gehitzeko eskatuko zaizu."
+        }
+      },
+      "reconfigure": {
+        "title": "Birkonfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua"
+        }
+      }
+    },
+    "error": {
+      "invalid_weekday": "Asteko eguna ez da baliozkoa. Adierazi baliozko asteko egun bat (MO, TU, WE, TH, FR, SA, SU).",
+      "invalid_count": "Kopurua ez da baliozkoa. Adierazi baliozko zenbaki bat.",
+      "invalid_weekdays": "Asteko egunaren formatua ez da baliozkoa. Adierazi egun bat (MO, TU, WE, TH, FR, SA, SU) edo hiztegi bat, adibidez MO: 1.",
+      "invalid_source": "Ez duzu iturririk hautatu. Hautatu baliozko iturri bat.",
+      "fetch_error": "Iturriak erantzun baliogabea itzuli du: \"{fetch_error_message}\". Egiaztatu emandako argumentuak eta saiatu berriro.",
+      "invalid_arg": "Argumentua ez da baliozkoa: \"{invalid_arg_message}\"",
+      "fetch_empty": "Iturriak erantzun hutsa itzuli du. Egiaztatu emandako argumentuak eta saiatu berriro.",
+      "invalid_template": "Txantiloia ez da baliozkoa. Egiaztatu sintaxia eta saiatu berriro.",
+      "skip_additional": "Ezin duzu aldi berean uneko sentsorea saltatu eta sentsore gehiago gehitu.",
+      "name_exists": "Badago izen hori duen sentsore bat. Aukeratu beste izen bat.",
+      "preset_selected": "Ezin duzu aldi berean aurrezarpen bat hautatu eta balio pertsonalizatuak eman.",
+      "sensor_name_empty": "Sentsorearen izena ezin da hutsik egon. Adierazi izen bat.",
+      "dedicated_calendar_title_without_use_dedicated_calendar": "Ezin duzu egutegi bereiziaren izenbururik eman egutegi bereizia gaitu gabe."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "description": "Eguneratu hondakinen bilketa-egutegiaren xehetasunak.",
+        "data": {
+          "sensor_select": "Aldatzeko sentsoreak",
+          "customize_select": "Aldatzeko pertsonalizazioak",
+          "calendar_title": "Egutegiaren izenburua",
+          "separator": "Bereizlea",
+          "fetch_time": "Eskuratze-ordua",
+          "random_fetch_time_offset": "Eskuratze-orduaren ausazko desplazamendua",
+          "day_switch_time": "Egun-aldaketaren ordua",
+          "fetch_interval_days": "Eskuratzeen arteko egunak",
+          "day_offset": "Egun-desplazamendua",
+          "ignore_duplicates": "Baztertu egun bereko sarrera bikoiztuak"
+        },
+        "data_description": {
+          "sensor_select": "Hautatu aldatu nahi duzun sentsorea (edo hautatu 'Gehitu sentsore berria' sentsore berri bat sortzeko).",
+          "customize_select": "Hautatu aldatu nahi duzun pertsonalizazioa (edo hautatu pertsonalizazio berri bat sortzeko).",
+          "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
+          "separator": "Sarrerak elkartzeko erabiltzen da, iturriak egun bererako hainbat balio itzultzen dituenean.",
+          "fetch_time": "Home Assistantek zerbitzu-hornitzailearen bilketa-egutegi berriena eskuratzen duen eguneko ordua, 'HH:MM' formatuan.",
+          "random_fetch_time_offset": "Eskuratze-ordua ausaz desplazatzen du, gehienez x minutu. Home Assistanten eskuratze-eskaerak denbora-tarte luzeago batean banatzeko erabil daiteke, zerbitzu-hornitzaileetan karga-gailurrak saihesteko.",
+          "day_switch_time": "Home Assistantek uneko sarrera baztertu eta hurrengo sarrerara igarotzeko eguneko ordua, 'HH:MM' formatuan.",
+          "fetch_interval_days": "Home Assistantek egutegi-iturri honetatik hondakinen bilketako gertaerak zenbatero eskuratzen dituen zehazten du. Balio lehenetsia egun 1 da. 2 balioarekin, hondakinen bilketako gertaerak 2 egunean behin eskuratzen dira.",
+          "day_offset": "Bilketa-datari gehitzeko egun-desplazamendua (negatiboa izan daiteke). Baliorik adierazten ez bada, balio lehenetsia (0) erabiliko da",
+          "ignore_duplicates": "Gaituta badago, egun berean hondakin mota bera duten bilketa-sarrera bikoiztuak kentzen dira, eta mota bakoitzeko sarrera bakarra gordetzen da egunean."
+        }
+      },
+      "customize": {
+        "title": "Aldatu edo sortu bilketa motaren pertsonalizazioa ({index}/{total}): {type}",
+        "description": "Aldatu edo sortu \"{type}\" motaren pertsonalizazioa. Eremu guztiak hutsik utz ditzakezu balio lehenetsiak erabiltzeko.",
+        "data": {
+          "delete": "Ezabatu",
+          "alias": "Aliasa",
+          "show": "Erakutsi",
+          "icon": "Ikonoa",
+          "picture": "Irudia",
+          "use_dedicated_calendar": "Erabili egutegi bereizia",
+          "dedicated_calendar_title": "Egutegi bereiziaren izenburua"
+        },
+        "data_description": {
+          "delete": "Ezabatu pertsonalizazio hau.",
+          "alias": "Bilketa motaren izen berria (aldatu nahi baduzu soilik).",
+          "show": "Desmarkatu aukera hau bilketa mota ezkutatzeko.",
+          "icon": "Bilketa motaren ikonoa (aldatu nahi baduzu soilik).",
+          "picture": "Bilketa motarako irudi baten bide-izena.",
+          "use_dedicated_calendar": "Markatu aukera hau bilketa mota honek bere egutegi-entitatea izan behar badu.",
+          "dedicated_calendar_title": "Egutegi-entitate bereiziaren izenburua."
+        }
+      },
+      "sensor": {
+        "title": "Aldatu edo sortu \"{sensor_number}\" sentsorea",
+        "description": "Konfiguratu sentsoreak banan-banan.",
+        "data": {
+          "delete": "Ezabatu",
+          "name": "Sentsorearen izena",
+          "details_format": "Xehetasunen formatua",
+          "count": "Kopurua",
+          "leadtime": "Aurrerapen-egunak",
+          "value_template": "Balio-txantiloia",
+          "date_template": "Data-txantiloia",
+          "add_days_to": "Gehitu falta diren egunak",
+          "event_index": "Gertaera-indizea",
+          "types": "Hondakin motak",
+          "skip": "Ez sortu sentsorea",
+          "additional": "Gehitu sentsore gehiago"
+        },
+        "data_description": {
+          "delete": "Ezabatu sentsore hau.",
+          "details_format": "Home Assistanten informazio gehigarriko leiho gainerakorrean informazioa erakusteko formatua zehazten du. 'upcoming': hurrengo bilketen zerrenda erakusten du; 'appointment_types': hondakin moten eta haien hurrengo bilketa-dataren zerrenda erakusten du; 'generic': atributu guztiak Pythonen datu mota generiko gisa ematen ditu; 'hidden': hurrengo bilketen atributuak ezkutatzen ditu",
+          "count": "Home Assistanten informazio gehigarriko leiho gainerakorra mugatzen du, hurrengo bilketetatik adierazitako kopurua soilik erakusteko",
+          "leadtime": "Home Assistanten informazio gehigarriko leiho gainerakorra mugatzen du, adierazitako egun kopuruaren barruan egingo diren bilketak soilik erakusteko",
+          "value_template": "Home Assistanten txantiloiak erabiltzen ditu entitate baten egoera-informazioari formatua emateko. 'value.date', 'value.daysTo' eta 'value.types' erabil ditzakezu.",
+          "date_template": "Home Assistanten txantiloiak erabiltzen ditu entitate baten informazio gehigarriko leiho gainerakorrean agertzen diren datei formatua emateko. Adibidez: 'value.date.strftime(\"%d.%m.%Y\")'",
+          "add_days_to": "Iturriaren entitatearen egoerari 'daysTo' atributua gehitzen dio, hurrengo bilketara arte falta den egun kopuruarekin",
+          "event_index": "Sentsore bat bilketa-dataren indize zehatz bati esleitzeko erabiltzen da. Hurrengo bilketa-dataren event_index balioa 0 da. Erabilgarria da hurrengo bilketarako, bigarren bilketarako, hirugarren bilketarako... sentsore bereiziak izan nahi badituzu.",
+          "types": "Hondakin motak iragazteko erabiltzen da. Sentsoreak hondakin mota horiekin bat datozen bilketak soilik erakutsiko ditu. Iturriaren konfigurazioan aliasak erabili badituzu, aliasa erabili behar duzu.",
+          "skip": "Markatzen baduzu, sentsorea ez da sortuko eta goiko konfigurazio guztia ez da kontuan hartuko.",
+          "additional": "Markatzen baduzu, sentsore hau gorde ondoren beste sentsore bat gehitzeko eskatuko zaizu."
+        }
+      }
+    },
+    "error": {
+      "time_format": "Orduak HH:MM formatuan adierazi behar dira.",
+      "invalid_template": "Txantiloia ez da baliozkoa. Egiaztatu sintaxia eta saiatu berriro.",
+      "name_exists": "Badago izen hori duen sentsore bat. Aukeratu beste izen bat.",
+      "preset_selected": "Ezin duzu aldi berean aurrezarpen bat hautatu eta balio pertsonalizatuak eman.",
+      "sensor_name_empty": "Sentsorearen izena ezin da hutsik egon. Adierazi izen bat.",
+      "dedicated_calendar_title_without_use_dedicated_calendar": "Ezin duzu egutegi bereiziaren izenbururik eman egutegi bereizia gaitu gabe."
+    }
+  },
+  "selector": {
+    "details_format": {
+      "options": {
+        "upcoming": "Hurrengo bilketak",
+        "appointment_types": "Hondakin motaren arabera",
+        "generic": "Generikoa",
+        "hidden": "Ezkutatuta"
+      }
+    },
+    "custom_flow_types": {
+      "options": {
+        "yearly": "Urtero",
+        "monthly": "Hilero",
+        "weekly": "Astero",
+        "daily": "Egunero"
+      }
+    },
+    "sensor_select": {
+      "options": {
+        "sensor_select_add_new": "Gehitu sentsore berria"
+      }
+    }
+  }
+}
