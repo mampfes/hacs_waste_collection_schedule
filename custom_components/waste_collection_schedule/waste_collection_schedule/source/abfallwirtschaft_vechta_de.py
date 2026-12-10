@@ -1,33 +1,55 @@
 """AWB Abfallwirtschaft Vechta, Germany.
 
 Demonstrates: a per-street calendar assembled from *two* independent paper-
-collector feeds ("pamo" and "siemer"), each needing the same chain of id
-lookups (city search, then street search, threading the previous answer
-through the query and a growing cookie jar) before its own ICS download. That
-is ``IcsSessionRetriever`` with two steps and two ``variants``; near year-end
-the provider also publishes the first weeks of the following year, which the
-retriever's lookahead picks up best-effort. The two feeds repeat every shared
-collection, so the labels are tidied and de-duplicated in ``IcsFeedsParser``
-before the records reach ``ICSTransformer``: a stripped per-district digit
-does not change the record's canonical waste type, only its now-superseded
-display text.
+collector feeds ("pamo" and "siemer"), served by the site's Joomla
+``com_abfuhrkalender`` component. The street is looked up once per feed
+(``task=proxy.strassen``, keyed by a fixed city id) and the calendar is then
+read with ``task=proxy.ics``. That is ``IcsSessionRetriever`` with one step and
+two ``variants``; near year-end the provider also publishes the first weeks of
+the following year, which the retriever's lookahead picks up best-effort. A
+street without a contractor for one of the feeds (its id is 0) skips that feed.
+The two feeds repeat every shared collection, so the labels are tidied and
+de-duplicated in ``IcsFeedsParser`` before the records reach
+``ICSTransformer``: a stripped per-district digit does not change the record's
+canonical waste type, only its now-superseded display text.
+
+The old ``/CALENDER/inc.*.php`` endpoints answer 403 since the site moved to
+Joomla (#8247).
 """
 
-import json
 import re
-from typing import ClassVar, final
+from typing import Any, ClassVar, final
 
 from waste_collection_schedule import parsers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import city, street
+from waste_collection_schedule.exceptions import (
+    SourceArgumentNotFound,
+    SourceArgumentNotFoundWithSuggestions,
+)
 from waste_collection_schedule.service.ICS import IcsFeedsParser, IcsSessionRetriever
 from waste_collection_schedule.transformers import ICSTransformer
 
 _BASE_URL = "https://www.abfallwirtschaft-vechta.de"
-_STADT_SUCHE_URL = f"{_BASE_URL}/CALENDER/inc.suche_stadt.php"
-_STRASSE_SUCHE_URL = f"{_BASE_URL}/CALENDER/inc.suche_strasse.php"
-_ICS_URL = f"{_BASE_URL}/CALENDER/inc.get_calender_ics.php"
+_API_URL = f"{_BASE_URL}/index.php"
+
+# Ids of the county's ten municipalities in the calendar's city select.
+_CITY_IDS = {
+    "Bakum": 1,
+    "Damme": 2,
+    "Dinklage": 3,
+    "Goldenstedt": 4,
+    "Holdorf": 5,
+    "Lohne": 6,
+    "Neuenkirchen-Vörden": 7,
+    "Steinfeld": 8,
+    "Vechta": 9,
+    "Visbek": 10,
+}
+
+# "Name (Ortsteil)" picks one of several same-named streets in a city.
+_WITH_DISTRICT = re.compile(r"^(?P<name>.*?)\s*\((?P<district>[^()]*)\)$")
 
 _TITLE_STRIP = ("Abfuhrtermin", "Erinnerung", "für")
 _DIGITS_RE = re.compile(r"[0-9]")
@@ -41,41 +63,95 @@ def _clean_bin_type(title: str) -> str:
     return title
 
 
-def _street_entry(response, context) -> dict:
-    """Read the street's ids out of the search response's padded JSON."""
-    entry = json.loads(response.text[1:-2])["strassen"][0]
-    return {
-        "strasse_id": entry["id"],
-        "abfuhrbezirk": entry["abfuhrbezirk"],
-        # Each paper contractor runs its own district numbering.
-        "abfuhrbezirkpapier": entry[context["variant"]],
-    }
+def _city_id(stadt: str) -> int:
+    """The city's id; a prefix naming exactly one city is accepted too.
 
-
-def _street_cookies(strasse_id, abfuhrbezirk, abfuhrbezirkpapier, variant, **_) -> dict:
-    """What the site puts in the jar once a street is chosen.
-
-    The paper district's cookie name is spelt without the "e"
-    ("abfuhrbezirkpapir"), unlike the query argument; the server reads both.
+    The old city search matched on a prefix, so configurations written against
+    it may hold one.
     """
+    wanted = stadt.strip().lower()
+    for name, city_id in _CITY_IDS.items():
+        if name.lower() == wanted:
+            return city_id
+    prefixed = [
+        cid for name, cid in _CITY_IDS.items() if name.lower().startswith(wanted)
+    ]
+    if wanted and len(prefixed) == 1:
+        return prefixed[0]
+    raise SourceArgumentNotFoundWithSuggestions("stadt", stadt, list(_CITY_IDS))
+
+
+def _split_district(strasse: str) -> tuple[str, str | None]:
+    match = _WITH_DISTRICT.match(strasse.strip())
+    if match:
+        return match.group("name").strip(), match.group("district").strip()
+    return strasse.strip(), None
+
+
+def _street_query(stadt: str, strasse: str, **_: Any) -> dict:
     return {
-        "stadt": str(strasse_id),
-        "abfuhrbezirk": str(abfuhrbezirk),
-        "abfuhrbezirkpapir": str(abfuhrbezirkpapier),
-        "papier": variant,
+        "option": "com_abfuhrkalender",
+        "task": "proxy.strassen",
+        "format": "json",
+        "stadt": _city_id(stadt),
+        "q": _split_district(strasse)[0],
     }
 
 
-def _feed_params(stadt_id, strasse_id, abfuhrbezirkpapier, year, variant, **_) -> dict:
+def _label(entry: dict) -> str:
+    district = entry.get("ortsteil")
+    return f"{entry['name']} ({district})" if district else entry["name"]
+
+
+def _pick_street(response, context) -> dict:
+    """Pick the configured street out of the (prefix) search results.
+
+    A street whose own name ends in brackets is matched as written first; only
+    then is a trailing "(Ortsteil)" read as the district. The search is a
+    prefix match on the name, so the query for the bracket-less part already
+    returns such a street.
+    """
+    strasse = context["strasse"]
+    found = response.json()["data"]
+    if not found:
+        raise SourceArgumentNotFound("strasse", strasse)
+
+    exact = [s for s in found if s["name"].lower() == strasse.strip().lower()]
+    if exact:
+        return {"street_entry": exact[0]}
+
+    name, district = _split_district(strasse)
+    matches = [s for s in found if s["name"].lower() == name.lower()]
+    if district is not None:
+        matches = [
+            s for s in matches if (s.get("ortsteil") or "").lower() == district.lower()
+        ]
+    elif not matches and len(found) == 1:
+        # The old street search also accepted a prefix of a single street.
+        matches = found
+    if not matches:
+        raise SourceArgumentNotFoundWithSuggestions(
+            "strasse", strasse, [_label(s) for s in found]
+        )
+    # Same-named streets without a district given: the first one, as before.
+    return {"street_entry": matches[0]}
+
+
+def _feed_urls(street_entry: dict, variant: str, **_: Any) -> Any:
+    """No feed for a contractor the street has no district for (its id is 0).
+
+    ``Any``: ``feed_url`` documents a list of URLs, but its type only names str.
+    """
+    return [_API_URL] if street_entry.get(variant) else []
+
+
+def _feed_params(street_entry: dict, year: int, variant: str, **_: Any) -> dict:
     return {
-        "stadt": stadt_id,
-        "strasse": strasse_id,
-        "abfuhrbezirkpapier": abfuhrbezirkpapier,
+        "option": "com_abfuhrkalender",
+        "task": "proxy.ics",
+        "strasse": street_entry["id"],
         "jahr": year,
         "papier": variant,
-        "trigger": "false",
-        "triggerday": "false",
-        "triggertime": "false",
     }
 
 
@@ -101,6 +177,22 @@ class Source(BaseSource):
             "stadt": "Goldenstedt",
             "strasse": "An der Ellenbäke",
         },
+        "Vechta, Füchtel (Oythe)": {"stadt": "Vechta", "strasse": "Füchtel (Oythe)"},
+    }
+
+    HOWTO: ClassVar[dict] = {
+        "en": (
+            "Use the city and street as offered by the calendar on "
+            "https://www.abfallwirtschaft-vechta.de/. If a city has the same "
+            "street name in several districts (Ortsteile), add the district in "
+            "brackets, e.g. `Füchtel (Oythe)`."
+        ),
+        "de": (
+            "Verwenden Sie Stadt und Straße so, wie sie der Abfuhrkalender auf "
+            "https://www.abfallwirtschaft-vechta.de/ anbietet. Gibt es einen "
+            "Straßennamen in mehreren Ortsteilen, hängen Sie den Ortsteil in "
+            "Klammern an, z. B. `Füchtel (Oythe)`."
+        ),
     }
 
     PARAMS = (
@@ -110,25 +202,8 @@ class Source(BaseSource):
 
     retrieve = IcsSessionRetriever(
         variants=("pamo", "siemer"),
-        cookies=lambda year, **_: {"jahr": str(year)},
-        steps=[
-            {
-                "url": _STADT_SUCHE_URL,
-                "params": lambda stadt, **_: {"term": stadt},
-                "extract": lambda response, _: {"stadt_id": response.json()[0]["id"]},
-                "cookies": lambda stadt_id, **_: {"stadt": str(stadt_id)},
-            },
-            {
-                "url": _STRASSE_SUCHE_URL,
-                "params": lambda stadt_id, strasse, **_: {
-                    "stadt": stadt_id,
-                    "term": strasse,
-                },
-                "extract": _street_entry,
-                "cookies": _street_cookies,
-            },
-        ],
-        feed_url=_ICS_URL,
+        steps=[{"url": _API_URL, "params": _street_query, "extract": _pick_street}],
+        feed_url=_feed_urls,
         feed_params=_feed_params,
         encoding="utf-8",
     )
