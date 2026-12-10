@@ -1,0 +1,244 @@
+{
+  "title": "Calendario de recogida de residuos",
+  "config": {
+    "abort": {
+      "already_configured": "Esta fuente ya está configurada."
+    },
+    "step": {
+      "user": {
+        "title": "Seleccionar país",
+        "data": {
+          "country": "País"
+        },
+        "data_description": {
+          "country": "Selecciona tu país, o *Generic* si quieres configurar una fuente *ICS*."
+        }
+      },
+      "source": {
+        "title": "Seleccionar fuente",
+        "description": "Selecciona tu proveedor de servicios en la lista.",
+        "data": {
+          "name": "Fuente"
+        }
+      },
+      "flow_type": {
+        "title": "Seleccionar detalles de configuración",
+        "description": "Selecciona con qué nivel de detalle quieres configurar esta integración. Déjalo vacío si solo quieres configurar un calendario básico.",
+        "data": {
+          "show_customize_config": "Mostrar la personalización de las recogidas",
+          "show_sensor_config": "Mostrar la configuración de los sensores"
+        },
+        "data_description": {
+          "show_customize_config": "Selecciona esta opción si quieres personalizar los tipos de recogida.",
+          "show_sensor_config": "Selecciona esta opción si quieres configurar sensores."
+        }
+      },
+      "customize_select": {
+        "title": "Personalización de tipos de recogida: selección (opcional)",
+        "description": "Selecciona los tipos de recogida que quieres personalizar en el siguiente paso.",
+        "data": {
+          "type": "Tipo (opcional)"
+        },
+        "data_description": {
+          "type": "En el siguiente paso podrás cambiar el nombre y el icono, y decidir si usar un calendario propio o si ocultarlo."
+        }
+      },
+      "customize": {
+        "title": "Personalización del tipo de recogida ({index}/{total}): {type}",
+        "description": "Personaliza {type}. Puedes dejar todos los campos vacíos para usar los valores predeterminados.",
+        "data": {
+          "alias": "Alias",
+          "show": "Mostrar",
+          "icon": "Icono",
+          "picture": "Imagen",
+          "use_dedicated_calendar": "Usar calendario propio",
+          "dedicated_calendar_title": "Título del calendario propio"
+        },
+        "data_description": {
+          "alias": "Nuevo nombre del tipo de recogida (solo si quieres cambiarlo).",
+          "show": "Desmarca esta opción para ocultar el tipo de recogida.",
+          "icon": "Icono del tipo de recogida (solo si quieres cambiarlo).",
+          "picture": "Ruta de una imagen para el tipo de recogida.",
+          "use_dedicated_calendar": "Marca esta opción si este tipo de recogida debe tener su propia entidad de calendario.",
+          "dedicated_calendar_title": "Título de la entidad del calendario propio."
+        }
+      },
+      "args": {
+        "title": "Configurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario"
+        },
+        "data_description": {
+          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente."
+        }
+      },
+      "sensor": {
+        "title": "Crear sensor \"{sensor_number}\"",
+        "description": "Configura los sensores de uno en uno.",
+        "data": {
+          "name": "Nombre del sensor",
+          "details_format": "Formato de los detalles",
+          "count": "Cantidad",
+          "leadtime": "Días de antelación",
+          "value_template": "Plantilla de valor",
+          "date_template": "Plantilla de fecha",
+          "add_days_to": "Añadir días restantes",
+          "event_index": "Índice de evento",
+          "types": "Tipos de residuo",
+          "skip": "No crear el sensor",
+          "additional": "Añadir más sensores"
+        },
+        "data_description": {
+          "details_format": "Indica el formato con el que se muestra la información en la ventana emergente de información adicional de Home Assistant. 'upcoming': muestra una lista de las próximas recogidas; 'appointment_types': muestra una lista de los tipos de residuo y su próxima fecha de recogida; 'generic': proporciona todos los atributos como tipos de datos genéricos de Python; 'hidden': oculta los atributos de las próximas recogidas",
+          "count": "Limita la ventana emergente de información adicional de Home Assistant para que solo muestre el número indicado de próximas recogidas",
+          "leadtime": "Limita la ventana emergente de información adicional de Home Assistant para que solo muestre las recogidas previstas dentro del número indicado de próximos días",
+          "value_template": "Usa las plantillas de Home Assistant para dar formato a la información de estado de una entidad. Puedes usar 'value.date', 'value.daysTo' y 'value.types'.",
+          "date_template": "Usa las plantillas de Home Assistant para dar formato a las fechas que aparecen en la ventana emergente de información adicional de una entidad. Por ejemplo: 'value.date.strftime(\"%d.%m.%Y\")'",
+          "add_days_to": "Añade al estado de la entidad de la fuente un atributo 'daysTo' con el número de días que faltan para la próxima recogida",
+          "event_index": "Sirve para asignar un sensor a un índice concreto de fecha de recogida. La próxima fecha de recogida tiene event_index 0. Es útil si quieres tener sensores específicos para la próxima recogida, la segunda, la tercera, ...",
+          "types": "Sirve para filtrar tipos de residuo. El sensor solo mostrará las recogidas que coincidan con estos tipos de residuo. Si has usado alias en la configuración de la fuente, debes usar el alias.",
+          "skip": "Si lo marcas, el sensor no se creará y se ignorará toda la configuración anterior.",
+          "additional": "Si lo marcas, después de guardar este sensor se te pedirá que añadas otro."
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario"
+        }
+      }
+    },
+    "error": {
+      "invalid_weekday": "Día de la semana no válido. Indica un día de la semana válido (MO, TU, WE, TH, FR, SA, SU).",
+      "invalid_count": "Cantidad no válida. Indica un número válido.",
+      "invalid_weekdays": "Formato de día de la semana no válido. Indica uno (MO, TU, WE, TH, FR, SA, SU) o un diccionario como MO: 1.",
+      "invalid_source": "No has seleccionado ninguna fuente. Selecciona una fuente válida.",
+      "fetch_error": "La fuente ha devuelto una respuesta no válida: \"{fetch_error_message}\". Revisa los argumentos indicados y vuelve a intentarlo.",
+      "invalid_arg": "El argumento no es válido: \"{invalid_arg_message}\"",
+      "fetch_empty": "La fuente ha devuelto una respuesta vacía. Revisa los argumentos indicados y vuelve a intentarlo.",
+      "invalid_template": "La plantilla no es válida. Revisa la sintaxis y vuelve a intentarlo.",
+      "skip_additional": "No puedes omitir el sensor actual y añadir más sensores a la vez.",
+      "name_exists": "Ya existe un sensor con ese nombre. Elige otro nombre.",
+      "preset_selected": "No puedes seleccionar un ajuste predefinido e indicar valores personalizados a la vez.",
+      "sensor_name_empty": "El nombre del sensor no puede estar vacío. Indica un nombre.",
+      "dedicated_calendar_title_without_use_dedicated_calendar": "No puedes indicar un título de calendario propio sin activar el calendario propio."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "description": "Actualiza los detalles del calendario de recogida de residuos.",
+        "data": {
+          "sensor_select": "Sensores que modificar",
+          "customize_select": "Personalizaciones que modificar",
+          "calendar_title": "Título del calendario",
+          "separator": "Separador",
+          "fetch_time": "Hora de consulta",
+          "random_fetch_time_offset": "Desfase aleatorio de la hora de consulta",
+          "day_switch_time": "Hora de cambio de día",
+          "fetch_interval_days": "Días entre consultas",
+          "day_offset": "Desfase de días",
+          "ignore_duplicates": "Ignorar entradas duplicadas del mismo día"
+        },
+        "data_description": {
+          "sensor_select": "Selecciona el sensor que quieres modificar (o selecciona 'Añadir nuevo sensor' para crear un sensor nuevo).",
+          "customize_select": "Selecciona la personalización que quieres modificar (o selecciona una personalización nueva para crearla).",
+          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
+          "separator": "Se usa para unir las entradas cuando la fuente devuelve varios valores para un mismo día.",
+          "fetch_time": "Hora del día, en formato 'HH:MM', a la que Home Assistant consulta al proveedor de servicios para obtener el calendario de recogidas más reciente.",
+          "random_fetch_time_offset": "Desplaza aleatoriamente la hora de consulta hasta x minutos. Sirve para repartir las consultas de Home Assistant en un intervalo de tiempo más amplio y evitar picos de carga en los proveedores de servicios.",
+          "day_switch_time": "Hora del día, en formato 'HH:MM', a la que Home Assistant descarta la entrada actual y pasa a la siguiente.",
+          "fetch_interval_days": "Indica cada cuánto consulta Home Assistant los eventos de recogida de residuos de esta fuente de calendario. El valor predeterminado es 1 día. Con un valor de 2, los eventos de recogida de residuos se consultan cada 2 días.",
+          "day_offset": "Desfase en días que se suma a la fecha de recogida (puede ser negativo). Si no se indica ningún valor, se usa el valor predeterminado, 0",
+          "ignore_duplicates": "Si se activa, se eliminan las entradas de recogida duplicadas con el mismo tipo de residuo en el mismo día y se conserva solo una entrada por tipo y día."
+        }
+      },
+      "customize": {
+        "title": "Modificar o crear personalización del tipo de recogida ({index}/{total}): {type}",
+        "description": "Modifica o crea la personalización de \"{type}\". Puedes dejar todos los campos vacíos para usar los valores predeterminados.",
+        "data": {
+          "delete": "Eliminar",
+          "alias": "Alias",
+          "show": "Mostrar",
+          "icon": "Icono",
+          "picture": "Imagen",
+          "use_dedicated_calendar": "Usar calendario propio",
+          "dedicated_calendar_title": "Título del calendario propio"
+        },
+        "data_description": {
+          "delete": "Elimina esta personalización.",
+          "alias": "Nuevo nombre del tipo de recogida (solo si quieres cambiarlo).",
+          "show": "Desmarca esta opción para ocultar el tipo de recogida.",
+          "icon": "Icono del tipo de recogida (solo si quieres cambiarlo).",
+          "picture": "Ruta de una imagen para el tipo de recogida.",
+          "use_dedicated_calendar": "Marca esta opción si este tipo de recogida debe tener su propia entidad de calendario.",
+          "dedicated_calendar_title": "Título de la entidad del calendario propio."
+        }
+      },
+      "sensor": {
+        "title": "Modificar o crear sensor \"{sensor_number}\"",
+        "description": "Configura los sensores de uno en uno.",
+        "data": {
+          "delete": "Eliminar",
+          "name": "Nombre del sensor",
+          "details_format": "Formato de los detalles",
+          "count": "Cantidad",
+          "leadtime": "Días de antelación",
+          "value_template": "Plantilla de valor",
+          "date_template": "Plantilla de fecha",
+          "add_days_to": "Añadir días restantes",
+          "event_index": "Índice de evento",
+          "types": "Tipos de residuo",
+          "skip": "No crear el sensor",
+          "additional": "Añadir más sensores"
+        },
+        "data_description": {
+          "delete": "Elimina este sensor.",
+          "details_format": "Indica el formato con el que se muestra la información en la ventana emergente de información adicional de Home Assistant. 'upcoming': muestra una lista de las próximas recogidas; 'appointment_types': muestra una lista de los tipos de residuo y su próxima fecha de recogida; 'generic': proporciona todos los atributos como tipos de datos genéricos de Python; 'hidden': oculta los atributos de las próximas recogidas",
+          "count": "Limita la ventana emergente de información adicional de Home Assistant para que solo muestre el número indicado de próximas recogidas",
+          "leadtime": "Limita la ventana emergente de información adicional de Home Assistant para que solo muestre las recogidas previstas dentro del número indicado de próximos días",
+          "value_template": "Usa las plantillas de Home Assistant para dar formato a la información de estado de una entidad. Puedes usar 'value.date', 'value.daysTo' y 'value.types'.",
+          "date_template": "Usa las plantillas de Home Assistant para dar formato a las fechas que aparecen en la ventana emergente de información adicional de una entidad. Por ejemplo: 'value.date.strftime(\"%d.%m.%Y\")'",
+          "add_days_to": "Añade al estado de la entidad de la fuente un atributo 'daysTo' con el número de días que faltan para la próxima recogida",
+          "event_index": "Sirve para asignar un sensor a un índice concreto de fecha de recogida. La próxima fecha de recogida tiene event_index 0. Es útil si quieres tener sensores específicos para la próxima recogida, la segunda, la tercera, ...",
+          "types": "Sirve para filtrar tipos de residuo. El sensor solo mostrará las recogidas que coincidan con estos tipos de residuo. Si has usado alias en la configuración de la fuente, debes usar el alias.",
+          "skip": "Si lo marcas, el sensor no se creará y se ignorará toda la configuración anterior.",
+          "additional": "Si lo marcas, después de guardar este sensor se te pedirá que añadas otro."
+        }
+      }
+    },
+    "error": {
+      "time_format": "Las horas deben indicarse en formato HH:MM.",
+      "invalid_template": "La plantilla no es válida. Revisa la sintaxis y vuelve a intentarlo.",
+      "name_exists": "Ya existe un sensor con ese nombre. Elige otro nombre.",
+      "preset_selected": "No puedes seleccionar un ajuste predefinido e indicar valores personalizados a la vez.",
+      "sensor_name_empty": "El nombre del sensor no puede estar vacío. Indica un nombre.",
+      "dedicated_calendar_title_without_use_dedicated_calendar": "No puedes indicar un título de calendario propio sin activar el calendario propio."
+    }
+  },
+  "selector": {
+    "details_format": {
+      "options": {
+        "upcoming": "Próximas recogidas",
+        "appointment_types": "Por tipo de residuo",
+        "generic": "Genérico",
+        "hidden": "Oculto"
+      }
+    },
+    "custom_flow_types": {
+      "options": {
+        "yearly": "Anual",
+        "monthly": "Mensual",
+        "weekly": "Semanal",
+        "daily": "Diario"
+      }
+    },
+    "sensor_select": {
+      "options": {
+        "sensor_select_add_new": "Añadir nuevo sensor"
+      }
+    }
+  }
+}
