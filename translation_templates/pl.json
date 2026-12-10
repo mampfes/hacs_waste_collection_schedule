@@ -85,6 +85,7 @@
           "f_abfallarten": "Rodzaje odpadów",
           "hpid": "ID strony głównej",
           "key": "Klucz API",
+          "house_number": "Numer domu",
           "municipality": "Gmina",
           "ort": "Dzielnica",
           "realmid": "ID realm",

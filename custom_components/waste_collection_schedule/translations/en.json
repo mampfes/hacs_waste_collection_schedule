@@ -85,6 +85,7 @@
           "f_abfallarten": "Waste Types",
           "hpid": "Homepage ID",
           "key": "API Key",
+          "house_number": "House Number",
           "municipality": "Municipality",
           "ort": "District",
           "realmid": "Realm ID",
