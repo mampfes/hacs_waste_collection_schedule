@@ -1,6 +1,6 @@
 # Blackburn with Darwen Borough Council
 
-Support for schedules provided by [Blackburn with Darwen Borough Council](https://mybins.blackburn.gov.uk/), UK.
+Support for schedules provided by [Blackburn with Darwen Borough Council](https://blackburn.gov.uk/waste-collection-schedule), UK.
 
 ## Configuration via configuration.yaml
 
