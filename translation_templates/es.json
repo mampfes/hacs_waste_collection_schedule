@@ -1,0 +1,207 @@
+{
+  "title": "Calendario de recogida de residuos",
+  "config": {
+    "abort": {
+      "already_configured": "Esta fuente ya está configurada."
+    },
+    "step": {
+      "user": {
+        "title": "Seleccionar país",
+        "data": {
+          "country": "País"
+        },
+        "data_description": {
+          "country": "Selecciona tu país, o *Generic* si quieres configurar una fuente *ICS*."
+        }
+      },
+      "source": {
+        "title": "Seleccionar fuente",
+        "description": "Selecciona tu proveedor de servicios en la lista.",
+        "data": {
+          "name": "Fuente"
+        }
+      },
+      "flow_type": {
+        "title": "Seleccionar detalles de configuración",
+        "description": "Selecciona con qué nivel de detalle quieres configurar esta integración. Déjalo vacío si solo quieres configurar un calendario básico.",
+        "data": {
+          "show_customize_config": "Mostrar la personalización de las recogidas",
+          "default_sensors": "Sensores predeterminados"
+        },
+        "data_description": {
+          "show_customize_config": "Selecciona esta opción si quieres personalizar los tipos de recogida.",
+          "default_sensors": "Elige qué sensores predeterminados quieres crear. Puedes combinarlos con tus propios sensores."
+        }
+      },
+      "customize_select": {
+        "title": "Personalización de tipos de recogida: selección (opcional)",
+        "description": "Selecciona los tipos de recogida que quieres personalizar en el siguiente paso.",
+        "data": {
+          "type": "Tipo (opcional)"
+        },
+        "data_description": {
+          "type": "En el siguiente paso podrás cambiar el nombre y el icono, y decidir si usar un calendario propio o si ocultarlo."
+        }
+      },
+      "customize": {
+        "title": "Personalización del tipo de recogida ({index}/{total}): {type}",
+        "description": "Personaliza {type}. Puedes dejar todos los campos vacíos para usar los valores predeterminados.",
+        "data": {
+          "alias": "Alias",
+          "show": "Mostrar",
+          "icon": "Icono",
+          "picture": "Imagen",
+          "use_dedicated_calendar": "Usar calendario propio",
+          "day_offset": "Desplazamiento de días (solo este tipo)",
+          "dedicated_calendar_title": "Título del calendario propio"
+        },
+        "data_description": {
+          "alias": "Nuevo nombre del tipo de recogida (solo si quieres cambiarlo).",
+          "show": "Desmarca esta opción para ocultar el tipo de recogida.",
+          "icon": "Icono del tipo de recogida (solo si quieres cambiarlo).",
+          "picture": "Ruta de una imagen para el tipo de recogida.",
+          "use_dedicated_calendar": "Marca esta opción si este tipo de recogida debe tener su propia entidad de calendario.",
+          "day_offset": "Desplaza las fechas de este tipo de recogida el número de días indicado (puede ser negativo, p. ej., -1 = un día antes). Sustituye el desplazamiento de días de la fuente para este tipo. Déjalo vacío para usar el desplazamiento de días de la fuente.",
+          "dedicated_calendar_title": "Título de la entidad del calendario propio."
+        }
+      },
+      "args": {
+        "title": "Configurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario"
+        },
+        "data_description": {
+          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente."
+        }
+      },
+      "cascade_confirm": {
+        "title": "Configurar fuente",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "app_id": "ID de la aplicación",
+          "f_abfallarten": "Tipos de residuo",
+          "hpid": "ID de la página de inicio",
+          "key": "Clave de API",
+          "municipality": "Municipio",
+          "ort": "Distrito",
+          "realmid": "ID de dominio",
+          "split_bins": "Dividir contenedores en fracciones",
+          "wasteTypes": "Tipos de residuo",
+          "zip": "Código postal"
+        },
+        "data_description": {
+          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
+          "f_abfallarten": "Filtro opcional: los tipos de residuo que quieres incluir."
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario"
+        }
+      }
+    },
+    "error": {
+      "invalid_weekday": "Día de la semana no válido. Indica un día de la semana válido (MO, TU, WE, TH, FR, SA, SU).",
+      "invalid_count": "Cantidad no válida. Indica un número válido.",
+      "invalid_weekdays": "Formato de día de la semana no válido. Indica uno (MO, TU, WE, TH, FR, SA, SU) o un diccionario como MO: 1.",
+      "invalid_source": "No has seleccionado ninguna fuente. Selecciona una fuente válida.",
+      "fetch_error": "La fuente ha devuelto una respuesta no válida: \"{fetch_error_message}\". Revisa los argumentos indicados y vuelve a intentarlo.",
+      "invalid_arg": "El argumento no es válido: \"{invalid_arg_message}\"",
+      "fetch_empty": "La fuente ha devuelto una respuesta vacía. Revisa los argumentos indicados y vuelve a intentarlo.",
+      "invalid_template": "La plantilla no es válida. Revisa la sintaxis y vuelve a intentarlo.",
+      "skip_additional": "No puedes omitir el sensor actual y añadir más sensores a la vez.",
+      "name_exists": "Ya existe un sensor con ese nombre. Elige otro nombre.",
+      "preset_selected": "No puedes seleccionar un ajuste predefinido e indicar valores personalizados a la vez.",
+      "sensor_name_empty": "El nombre del sensor no puede estar vacío. Indica un nombre.",
+      "dedicated_calendar_title_without_use_dedicated_calendar": "No puedes indicar un título de calendario propio sin activar el calendario propio."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Calendario de recogida de residuos"
+      },
+      "customize": {
+        "title": "Modificar o crear personalización del tipo de recogida ({index}/{total}): {type}",
+        "description": "Modifica o crea la personalización de \"{type}\". Puedes dejar todos los campos vacíos para usar los valores predeterminados.",
+        "data": {
+          "delete": "Eliminar",
+          "alias": "Alias",
+          "show": "Mostrar",
+          "icon": "Icono",
+          "picture": "Imagen",
+          "use_dedicated_calendar": "Usar calendario propio",
+          "day_offset": "Desplazamiento de días (solo este tipo)",
+          "dedicated_calendar_title": "Título del calendario propio"
+        },
+        "data_description": {
+          "delete": "Elimina esta personalización.",
+          "alias": "Nuevo nombre del tipo de recogida (solo si quieres cambiarlo).",
+          "show": "Desmarca esta opción para ocultar el tipo de recogida.",
+          "icon": "Icono del tipo de recogida (solo si quieres cambiarlo).",
+          "picture": "Ruta de una imagen para el tipo de recogida.",
+          "use_dedicated_calendar": "Marca esta opción si este tipo de recogida debe tener su propia entidad de calendario.",
+          "day_offset": "Desplaza las fechas de este tipo de recogida el número de días indicado (puede ser negativo, p. ej., -1 = un día antes). Sustituye el desplazamiento de días de la fuente para este tipo. Déjalo vacío para usar el desplazamiento de días de la fuente.",
+          "dedicated_calendar_title": "Título de la entidad del calendario propio."
+        }
+      },
+      "source_settings": {
+        "description": "Actualiza los detalles del calendario de recogida de residuos.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "separator": "Separador",
+          "fetch_time": "Hora de consulta",
+          "day_switch_time": "Hora de cambio de día",
+          "fetch_interval_days": "Días entre consultas",
+          "day_offset": "Desplazamiento de días",
+          "ignore_duplicates": "Ignorar entradas duplicadas por día",
+          "show_original_label": "Mostrar etiqueta original del proveedor"
+        },
+        "data_description": {
+          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
+          "separator": "Se usa para unir las entradas si la fuente devuelve varios valores para un mismo día.",
+          "fetch_time": "Hora del día, en formato 'HH:MM', en la que Home Assistant consulta al proveedor de servicios el calendario de recogida más reciente.",
+          "random_fetch_time_offset": "Desplaza aleatoriamente la hora de consulta hasta x minutos. Sirve para repartir las consultas de Home Assistant en un intervalo de tiempo más amplio y evitar picos de carga en los proveedores de servicios.",
+          "day_switch_time": "Hora del día, en formato 'HH:MM', en la que Home Assistant descarta la entrada actual y pasa a la siguiente.",
+          "fetch_interval_days": "Indica cada cuánto consulta Home Assistant las recogidas de residuos de esta fuente de calendario. El valor predeterminado es 1 día. Con un valor de 2, las recogidas de residuos se consultan cada 2 días.",
+          "day_offset": "Desplazamiento en días que se suma a la fecha de recogida (puede ser negativo). Si no se indica ningún valor, se usará el valor predeterminado de 0",
+          "ignore_duplicates": "Si está activado, se eliminan las entradas de recogida duplicadas con el mismo tipo de residuo en el mismo día y solo se conserva una entrada por tipo y día.",
+          "show_original_label": "Si está activado (opción predeterminada), algunas fuentes mantienen la etiqueta original del proveedor (p. ej., el nombre exacto del cubo/contenedor) en la descripción de la recogida, incluso después de asignarla a un tipo de residuo estándar. Desactiva esta opción para ocultar esa etiqueta original."
+        }
+      }
+    },
+    "error": {
+      "time_format": "Las horas deben indicarse en formato HH:MM.",
+      "invalid_template": "La plantilla no es válida. Revisa la sintaxis y vuelve a intentarlo.",
+      "name_exists": "Ya existe un sensor con ese nombre. Elige otro nombre.",
+      "preset_selected": "No puedes seleccionar un ajuste predefinido e indicar valores personalizados a la vez.",
+      "sensor_name_empty": "El nombre del sensor no puede estar vacío. Indica un nombre.",
+      "dedicated_calendar_title_without_use_dedicated_calendar": "No puedes indicar un título de calendario propio sin activar el calendario propio."
+    }
+  },
+  "selector": {
+    "default_sensors": {
+      "options": {
+        "legacy": "Un sensor por tipo de residuo",
+        "new": "Sensores de resumen (próxima recogida, días hasta la recogida, última actualización)"
+      }
+    },
+    "custom_flow_types": {
+      "options": {
+        "yearly": "Anual",
+        "monthly": "Mensual",
+        "weekly": "Semanal",
+        "daily": "Diario"
+      }
+    },
+    "sensor_select": {
+      "options": {
+        "sensor_select_add_new": "Añadir nuevo sensor"
+      }
+    }
+  }
+}
