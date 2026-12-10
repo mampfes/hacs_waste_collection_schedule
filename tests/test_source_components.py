@@ -2079,3 +2079,120 @@ def test_aregion_maps_a_known_tour_name_followed_by_a_place() -> None:
     assert _known_label("Grüntour") == "Grüntour"
     assert _known_label("Kompostplatz Schönenberg") == "Kompostplatz"
     assert _known_label("Sammelstelle Schönenberg") == "Sammelstelle Schönenberg"
+
+
+@pytest.mark.parametrize(
+    "address",
+    [
+        "Bragernes Torg 13, Lier",
+        "Bragernes Torg 13, 3414 Drammen",
+        "Lierstranda 78 C, 3414 Lierstranda",
+        "Lierstranda 78",
+    ],
+)
+def test_rfd_calendar_5xx_fallback_rejects_mismatched_address(address: str) -> None:
+    from curl_cffi.requests import Response
+    from waste_collection_schedule.exceptions import (
+        SourceArgumentNotFoundWithSuggestions,
+    )
+    from waste_collection_schedule.service.RfdCalendar import _CalendarClient
+
+    class _SearchResponse:
+        def raise_for_status(self):
+            return None
+
+        def json(self):
+            return {
+                "suggestions": [
+                    {
+                        "street": "Bragernes Torg",
+                        "number": "13",
+                        "postalCode": "3017",
+                        "city": "Drammen",
+                        "label": "Bragernes Torg 13, 3017 Drammen",
+                        "url": "?gate=Bragernes%20Torg&nr=13&postnr=3017",
+                    },
+                    {
+                        "street": "Lierstranda",
+                        "number": "78 A",
+                        "postalCode": "3414",
+                        "city": "Lierstranda",
+                        "label": "Lierstranda 78 A, 3414 Lierstranda",
+                        "url": "?gate=Lierstranda&nr=78A&postnr=3414",
+                    },
+                ]
+            }
+
+    client = _CalendarClient(address)
+    lookup = Response()
+    lookup.status_code = 500
+    client._session = MagicMock()
+    client._session.get.side_effect = [lookup, _SearchResponse()]
+    with pytest.raises(SourceArgumentNotFoundWithSuggestions):
+        client.retrieve()
+    assert client._session.get.call_count == 2
+
+
+@pytest.mark.parametrize(
+    ("address", "result_number", "expected_query"),
+    [
+        (
+            "Lierstranda 112 A og B, 3414 Lierstranda",
+            "112 A og B",
+            "Lierstranda 112a og b",
+        ),
+        ("Lierstranda 112, 3414 Drammen", "112", "Lierstranda 112"),
+    ],
+)
+def test_rfd_calendar_5xx_fallback_matches_number_and_prefers_postcode(
+    address: str, result_number: str, expected_query: str
+) -> None:
+    from curl_cffi.requests import Response
+    from waste_collection_schedule.service.RfdCalendar import (
+        SEARCH_URL,
+        _CalendarClient,
+    )
+
+    class _SearchResponse:
+        def raise_for_status(self):
+            return None
+
+        def json(self):
+            return {
+                "suggestions": [
+                    {
+                        "street": "Lierstranda",
+                        "number": result_number,
+                        "postalCode": "3414",
+                        "city": "Lierstranda",
+                        "label": f"Lierstranda {result_number}, 3414 Lierstranda",
+                        "url": f"?gate=Lierstranda&nr={result_number}&postnr=3414",
+                    }
+                ]
+            }
+
+    class _PrintResponse:
+        text = (
+            '<ul class="navigationlist--pickup">'
+            '<li class="navigationlist__item--title">Restavfall</li>'
+            '<li class="navigationlist__item--pickup">7. desember 2026</li>'
+            "</ul>"
+        )
+
+        def raise_for_status(self):
+            return None
+
+    client = _CalendarClient(address)
+    lookup = Response()
+    lookup.status_code = 500
+    client._session = MagicMock()
+    client._session.get.side_effect = [lookup, _SearchResponse(), _PrintResponse()]
+
+    mode, raw = client.retrieve()
+    assert mode == "html"
+    entries = client.parse((mode, raw))
+
+    assert [entry["type"] for entry in entries] == ["Restavfall"]
+    search_call = client._session.get.call_args_list[1]
+    assert search_call.args == (SEARCH_URL,)
+    assert search_call.kwargs["params"] == {"q": expected_query}
