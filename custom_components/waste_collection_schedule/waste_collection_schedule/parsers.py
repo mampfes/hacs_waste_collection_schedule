@@ -822,6 +822,63 @@ class NamedResponses(Parser["list[dict[str, Any]]"]):
         ]
 
 
+class RoutedResponses(Parser["list[Any]"]):
+    """Parse each response with the parser its format calls for, concatenated.
+
+    For a fan-out whose responses are not all one format and not a fixed set
+    either: a municipality's ICS feeds (one per published year) plus, only when
+    the user asked for that stream, a contractor's PDF calendar. ``EachResponse``
+    maps one parser over every response and :class:`NamedResponses` needs a
+    known count in a known order; this asks ``route`` which parser each
+    response needs::
+
+        parse = parsers.RoutedResponses(
+            route=lambda response: "pdf" if parsers.is_pdf(response) else "ics",
+            parsers={
+                "ics": parsers.IcsParser(),
+                "pdf": parsers.EachResponse(
+                    parsers.PdfTableParser(), then=preprocessors.PdfMonthColumns(...)
+                ),
+            },
+        )
+
+    Records are concatenated in the order the retriever produced the responses,
+    so a following preprocessor sees one flat list as usual.
+
+    Args:
+        route: ``callable(response) -> name``, a key of ``parsers``. Reads the
+            response (its content type, URL or first bytes) and issues nothing.
+        parsers: ``{name: parser}``. A route naming no parser raises, so a new
+            kind of response is heard about rather than silently dropped.
+    """
+
+    def __init__(
+        self,
+        *,
+        route: "Callable[[Response], str]",
+        parsers: Mapping[str, Parser],
+    ):
+        self.route = route
+        self.parsers = dict(parsers)
+
+    def __call__(
+        self, response: Any, source: "BaseSource | None" = None
+    ) -> "list[Any]":
+        responses = [response] if hasattr(response, "status_code") else response
+        records: list[Any] = []
+        for item in responses:
+            name = self.route(item)
+            if name not in self.parsers:
+                raise ValueError(f"No parser for response routed to {name!r}")
+            records.extend(self.parsers[name](item, source))
+        return records
+
+
+def is_pdf(response: "Response") -> bool:
+    """True when the response body is a PDF document (by its ``%PDF-`` header)."""
+    return bytes(response.content[:5]) == b"%PDF-"  # type: ignore[attr-defined]
+
+
 class DateListParser(Parser["list[tuple[str, str]]"]):
     """Parse a JSON payload that is a flat array of date strings.
 

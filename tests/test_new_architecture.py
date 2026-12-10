@@ -7129,6 +7129,28 @@ class TestPdfMonthColumns:
             (datetime.date(2026, 8, 4), "Grüngut"),
         ]
 
+    def test_headings_that_print_their_year(self):
+        import datetime
+
+        from waste_collection_schedule.preprocessors import PdfMonthColumns
+
+        rows = [
+            self._row(800, ("Abfuhrkalender Gelbe Tonne 2027", 10)),
+            # codespell:ignore-next-line februar
+            self._row(780, ("Januar 2027", 20), ("Februar 2027", 120)),
+            self._row(
+                770, ("Do", 10), ("7", 30), ("🟡 1", 50), ("Do", 110), ("4", 130)
+            ),
+        ]
+        records = list(
+            PdfMonthColumns(
+                read_cell=lambda cell, source: ["Gelbe Tonne"] if "🟡" in cell else [],
+                day_pattern=r"\b(?:mo|di|mi|do|fr|sa|so)\s+(\d{1,2})\b",
+                year_pattern=r"Gelbe Tonne (\d{4})",
+            )(rows)
+        )
+        assert records == [(datetime.date(2027, 1, 7), "Gelbe Tonne")]
+
 
 class TestPdfLayoutParser:
     """PdfLayoutParser exposes positioned pypdf text and pdfminer vectors."""
@@ -10331,6 +10353,89 @@ class TestNamedResponses:
 
         with pytest.raises(ValueError, match="number of responses"):
             NamedResponses({"calendar": MagicMock()})(responses)
+
+
+class TestRoutedResponses:
+    def test_each_response_goes_to_the_parser_it_is_routed_to(self):
+        from waste_collection_schedule.parsers import RoutedResponses
+
+        ics = MagicMock(side_effect=lambda r, s: [f"ics:{r}"])
+        pdf = MagicMock(side_effect=lambda r, s: [f"pdf:{r}"])
+        source = MagicMock()
+        parser = RoutedResponses(
+            route=lambda r: "pdf" if r.endswith(".pdf") else "ics",
+            parsers={"ics": ics, "pdf": pdf},
+        )
+        # Any number of responses, in any order, concatenated in order.
+        assert parser(["2026.ics", "plan.pdf", "2027.ics"], source) == [
+            "ics:2026.ics",
+            "pdf:plan.pdf",
+            "ics:2027.ics",
+        ]
+        pdf.assert_called_once_with("plan.pdf", source)
+
+    def test_a_single_response_is_routed_too(self):
+        from waste_collection_schedule.parsers import RoutedResponses
+
+        response = MagicMock(status_code=200)
+        parser = RoutedResponses(
+            route=lambda r: "ics", parsers={"ics": lambda r, s: ["one"]}
+        )
+        assert parser(response) == ["one"]
+
+    def test_a_route_without_parser_is_an_error(self):
+        from waste_collection_schedule.parsers import RoutedResponses
+
+        parser = RoutedResponses(route=lambda r: "xlsx", parsers={"ics": MagicMock()})
+        with pytest.raises(ValueError, match="'xlsx'"):
+            parser(["sheet.xlsx"])
+
+    def test_is_pdf_reads_the_document_header(self):
+        from waste_collection_schedule.parsers import is_pdf
+
+        assert is_pdf(MagicMock(content=b"%PDF-1.7\n..."))
+        assert not is_pdf(MagicMock(content=b"BEGIN:VCALENDAR"))
+
+
+class TestRoundAreaSelector:
+    @staticmethod
+    def _select(params, records, **kwargs):
+        from waste_collection_schedule.preprocessors import RoundAreaSelector
+
+        selector = RoundAreaSelector(
+            rounds={"rest": "Restabfall", "gelb": "Gelbe Tonne"}, **kwargs
+        )
+        return selector(records, MagicMock(params=params))
+
+    def test_keeps_the_rows_of_each_rounds_area(self):
+        import datetime
+
+        day = datetime.date(2027, 1, 4)
+        records = [(day, "Restabfall 1"), (day, "Restabfall 2"), (day, "Gelbe Tonne 3")]
+        assert self._select({"rest": 1, "gelb": 3}, records) == [
+            (day, "Restabfall"),
+            (day, "Gelbe Tonne"),
+        ]
+
+    def test_a_required_round_left_unset_is_not_checked(self):
+        import datetime
+
+        day = datetime.date(2027, 1, 4)
+        # The optional "gelb" field is empty: no Gelbe Tonne rows is fine.
+        assert self._select({"rest": 1, "gelb": None}, [(day, "Restabfall 1")]) == [
+            (day, "Restabfall")
+        ]
+
+    def test_a_set_round_that_never_appears_raises(self):
+        import datetime
+
+        from waste_collection_schedule.exceptions import (
+            SourceArgumentNotFoundWithSuggestions,
+        )
+
+        day = datetime.date(2027, 1, 4)
+        with pytest.raises(SourceArgumentNotFoundWithSuggestions):
+            self._select({"rest": 1, "gelb": 9}, [(day, "Restabfall 1")])
 
 
 class TestSourceSessionImpersonation:
