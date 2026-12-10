@@ -1,4 +1,5 @@
 from datetime import datetime, timedelta
+from urllib.parse import urljoin
 
 import requests
 from bs4 import BeautifulSoup, NavigableString
@@ -89,12 +90,35 @@ class Source:
                 [option.text for option in select.find_all("option")],
             )
 
+        # The iCal endpoint expects an opaque location key that can not be derived
+        # reliably from the option, so submit the search form and follow the
+        # iCal link of the result page.
+        form = select.find_parent("form")
+        if form is None:
+            raise Exception("Invalid response from API: search form not found")
+
         now = datetime.now()
-        start_date: str = now.strftime("%Y-%m-%d")
-        end_date: str = (now + timedelta(days=365)).strftime("%Y-%m-%d")
-        r = s.get(
-            f"{api_url}/ical?location={pickup_id}&startDate={start_date}&endDate={end_date}"
-        )
+        data = [
+            (i["name"], i.get("value", ""))
+            for i in form.select("input[type=hidden][name], input[type=checkbox][name]")
+        ]
+        data += [
+            (select["name"], pickup_id),
+            ("waste_calendar[startDate]", now.strftime("%Y-%m-%d")),
+            (
+                "waste_calendar[endDate]",
+                (now + timedelta(days=365)).strftime("%Y-%m-%d"),
+            ),
+            ("waste_calendar[submit]", ""),
+        ]
+        r = s.post(urljoin(r.url, form.get("action") or ""), data=data)
+        r.raise_for_status()
+
+        link = BeautifulSoup(r.text, "html.parser").select_one('a[href*="/ical?"]')
+        if link is None:
+            raise Exception("Invalid response from API: iCal link not found")
+
+        r = s.get(urljoin(r.url, link["href"]))
         r.raise_for_status()
 
         dates = self._ics.convert(r.text)
