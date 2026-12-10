@@ -10851,6 +10851,8 @@ def test_kaw_mainz_saved_legacy_args_are_accepted_without_unused_form_fields(mod
     ]
     fields = {name for param in Source.PARAMS for name in param.fields}
     assert fields == {"ort"}
+    # Declared as what KAW's calendar yields, not muellmax_de's whole map.
+    assert {e.waste_type.id for e in expected} == {t.id for t in Source.WASTE_TYPES}
 
 
 def test_kaw_mainz_unknown_town_blames_ort_not_the_muellmax_form_fields():
@@ -10866,3 +10868,78 @@ def test_kaw_mainz_unknown_town_blames_ort_not_the_muellmax_form_fields():
     ):
         Source(**Source.ERROR_TEST_CASES[case], bezirk="Stadt Bingen").fetch()
     assert error.value.arguments == ["ort"]
+
+
+def _muellmax_walk(retriever, params, pages):
+    """Run a MuellmaxRetriever over canned pages; return the form posts or the error."""
+    posts: list[dict] = []
+    replies = iter(pages)
+    session = MagicMock()
+    session.get.side_effect = lambda url: SimpleNamespace(text=next(replies))
+
+    def post(url, data):
+        posts.append({"url": url, **data})
+        return SimpleNamespace(text=next(replies, ""))
+
+    session.post.side_effect = post
+    try:
+        retriever(SimpleNamespace(params=params, session=session))
+    except Exception as error:  # the caller asserts on what was raised
+        return posts, error
+    return posts, None
+
+
+def test_muellmax_retriever_reads_and_blames_the_params_a_source_names():
+    # A source that keeps its own argument names (#8400) gets them back in
+    # every error; muellmax_de's own field names stay the default.
+    from waste_collection_schedule.exceptions import (
+        SourceArgumentExceptionMultiple,
+        SourceArgumentNotFoundWithSuggestions,
+    )
+    from waste_collection_schedule.service.MuellmaxDe import MuellmaxRetriever
+
+    token = '<input name="mm_ses" value="t">'
+    numbers = token + (
+        '<select name="mm_frm_hnr_sel"><option value="1;A;5;">5</option>'
+        '<option value="1;B;7;">7</option></select>'
+    )
+    limit = "Abfragelimit wurde überschritten"
+    named = MuellmaxRetriever(
+        service="Abc", city="ort", street="strasse", house_number="nr"
+    )
+    own = {"ort": " Ort ", "strasse": " Weg ", "nr": 7}
+
+    # The fixed service id wins, and the form still gets Müllmax's field names.
+    posts, error = _muellmax_walk(named, own, [token, token, token, numbers])
+    assert {post["url"] for post in posts} == {
+        "https://www.muellmax.de/abfallkalender/abc/res/AbcStart.php"
+    }
+    assert posts[1]["mm_frm_ort_sel"] == "Ort"
+    assert posts[2]["mm_frm_str_name"] == "Weg"
+    assert posts[3]["mm_frm_hnr_sel"] == "1;B;7;"
+    assert isinstance(error, SourceArgumentExceptionMultiple)
+    assert error.arguments == ["ort", "strasse", "nr"]
+
+    # A house number the form wants but nobody gave is asked for by its name.
+    _, error = _muellmax_walk(named, {**own, "nr": None}, [token] * 3 + [numbers])
+    assert isinstance(error, SourceArgumentNotFoundWithSuggestions)
+    assert error.argument == "nr"
+
+    # The 24 h block names only the address params the source declares.
+    _, error = _muellmax_walk(named, {"ort": "Ort"}, [limit])
+    assert isinstance(error, SourceArgumentExceptionMultiple)
+    assert error.arguments == ["ort"]
+    assert "query limit" in str(error)
+
+    # Unchanged for muellmax_de itself.
+    defaults = {
+        "service": " awm ",
+        "mm_frm_ort_sel": None,
+        "mm_frm_str_sel": "Weg",
+        "mm_frm_hnr_sel": None,
+    }
+    posts, error = _muellmax_walk(MuellmaxRetriever(), defaults, [token, token, limit])
+    assert posts[0]["url"].endswith("/abfallkalender/awm/res/AwmStart.php")
+    assert "mm_frm_ort_sel" not in posts[1]
+    assert isinstance(error, SourceArgumentExceptionMultiple)
+    assert error.arguments == ["mm_frm_ort_sel", "mm_frm_str_sel", "mm_frm_hnr_sel"]

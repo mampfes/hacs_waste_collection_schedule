@@ -1,6 +1,7 @@
 from typing import ClassVar, final
 
 from waste_collection_schedule import preprocessors
+from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import municipality
 from waste_collection_schedule.service.MuellmaxDe import MuellmaxRetriever
@@ -19,6 +20,14 @@ class Source(BaseSource):
         "Stadt Bingen, Bingen-Stadt": {"ort": "Bingen-Stadt"},
     }
     PARAMS = (municipality("ort"),)
+    # What KAW's Müllmax calendar yields, not all that muellmax_de's map can.
+    WASTE_TYPES: ClassVar[list] = [
+        wt.GENERAL_WASTE,
+        wt.ORGANIC,
+        wt.PAPER,
+        wt.RECYCLABLES,
+        wt.HAZARDOUS,
+    ]
     # KAW moved the calendar of Landkreis Mainz-Bingen to Müllmax (service id
     # "Mzb", #8400), which selects it by town alone. BaseSource still accepts the
     # saved legacy `bezirk` and `strasse` kwargs, so existing configurations keep

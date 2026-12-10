@@ -18,6 +18,7 @@ class Source(BaseSource):
     COUNTRY = "de"
     ERROR_TEST_CASES: ClassVar[dict] = {"Unknown town": {"ort": "zzzznotreal"}}
     PARAMS = KawSource.PARAMS
+    WASTE_TYPES = KawSource.WASTE_TYPES
     HOWTO: ClassVar[dict] = {
         "en": "This legacy source name remains deprecated: KAW moved the calendar of Landkreis Mainz-Bingen to Müllmax. Use muellmax_de with service Mzb and mm_frm_ort_sel set to your town as in the Ort list of https://www.muellmax.de/abfallkalender/mzb/res/MzbStart.php. Existing bezirk, ort and saved strasse arguments remain accepted; only ort is used."
     }
