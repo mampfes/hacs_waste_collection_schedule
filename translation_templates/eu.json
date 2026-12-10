@@ -1,0 +1,207 @@
+{
+  "title": "Hondakinen bilketa-egutegia",
+  "config": {
+    "abort": {
+      "already_configured": "Iturri hau konfiguratuta dago dagoeneko."
+    },
+    "step": {
+      "user": {
+        "title": "Hautatu herrialdea",
+        "data": {
+          "country": "Herrialdea"
+        },
+        "data_description": {
+          "country": "Hautatu zure herrialdea; *ICS* iturri bat konfiguratu nahi baduzu, hautatu *Generic*."
+        }
+      },
+      "source": {
+        "title": "Hautatu iturria",
+        "description": "Hautatu zure zerbitzu-hornitzailea zerrendan.",
+        "data": {
+          "name": "Iturria"
+        }
+      },
+      "flow_type": {
+        "title": "Hautatu konfigurazio-xehetasunak",
+        "description": "Hautatu integrazio hau zenbateko xehetasunez konfiguratu nahi duzun. Utzi hutsik oinarrizko egutegi bat soilik konfiguratu nahi baduzu.",
+        "data": {
+          "show_customize_config": "Erakutsi bilketen pertsonalizazioa",
+          "default_sensors": "Sentsore lehenetsiak"
+        },
+        "data_description": {
+          "show_customize_config": "Hautatu aukera hau bilketa motak pertsonalizatu nahi badituzu.",
+          "default_sensors": "Aukeratu zein sentsore lehenetsi sortu nahi dituzun. Zure sentsore propioekin konbina daitezke."
+        }
+      },
+      "customize_select": {
+        "title": "Bilketa moten pertsonalizazioa: hautapena (aukerakoa)",
+        "description": "Hautatu hurrengo urratsean pertsonalizatu nahi dituzun bilketa motak.",
+        "data": {
+          "type": "Mota (aukerakoa)"
+        },
+        "data_description": {
+          "type": "Hurrengo urratsean, izena eta ikonoa aldatu ahal izango dituzu, bai eta egutegi bereizia erabili edo ezkutatu nahi duzun erabaki ere."
+        }
+      },
+      "customize": {
+        "title": "Bilketa motaren pertsonalizazioa ({index}/{total}): {type}",
+        "description": "Pertsonalizatu {type}. Eremu guztiak hutsik utz ditzakezu balio lehenetsiak erabiltzeko.",
+        "data": {
+          "alias": "Aliasa",
+          "show": "Erakutsi",
+          "icon": "Ikonoa",
+          "picture": "Irudia",
+          "use_dedicated_calendar": "Erabili egutegi bereizia",
+          "day_offset": "Egun-desplazamendua (mota honetarako soilik)",
+          "dedicated_calendar_title": "Egutegi bereiziaren izenburua"
+        },
+        "data_description": {
+          "alias": "Bilketa motaren izen berria (aldatu nahi baduzu soilik).",
+          "show": "Desmarkatu aukera hau bilketa mota ezkutatzeko.",
+          "icon": "Bilketa motaren ikonoa (aldatu nahi baduzu soilik).",
+          "picture": "Bilketa motarako irudi baten bide-izena.",
+          "use_dedicated_calendar": "Markatu aukera hau bilketa mota honek bere egutegi-entitatea izan behar badu.",
+          "day_offset": "Desplazatu bilketa mota honen datak adierazitako egun kopuruan (negatiboa izan daiteke, adibidez, -1 = egun bat lehenago). Mota honetarako, iturriaren egun-desplazamendua ordezten du. Utzi hutsik iturriaren egun-desplazamendua erabiltzeko.",
+          "dedicated_calendar_title": "Egutegi-entitate bereiziaren izenburua."
+        }
+      },
+      "args": {
+        "title": "Konfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua"
+        },
+        "data_description": {
+          "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da."
+        }
+      },
+      "cascade_confirm": {
+        "title": "Konfiguratu iturria",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "app_id": "Aplikazioaren IDa",
+          "f_abfallarten": "Hondakin motak",
+          "hpid": "Hasiera-orriaren IDa",
+          "key": "API gakoa",
+          "municipality": "Udalerria",
+          "ort": "Barrutia",
+          "realmid": "Domeinuaren IDa",
+          "split_bins": "Zatitu edukiontziak frakzioetan",
+          "wasteTypes": "Hondakin motak",
+          "zip": "Posta-kodea"
+        },
+        "data_description": {
+          "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
+          "f_abfallarten": "Aukerako iragazkia: sartu nahi dituzun hondakin motak."
+        }
+      },
+      "reconfigure": {
+        "title": "Birkonfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua"
+        }
+      }
+    },
+    "error": {
+      "invalid_weekday": "Asteko eguna ez da baliozkoa. Adierazi baliozko asteko egun bat (MO, TU, WE, TH, FR, SA, SU).",
+      "invalid_count": "Kopurua ez da baliozkoa. Adierazi baliozko zenbaki bat.",
+      "invalid_weekdays": "Asteko egunaren formatua ez da baliozkoa. Adierazi egun bat (MO, TU, WE, TH, FR, SA, SU) edo hiztegi bat, adibidez MO: 1.",
+      "invalid_source": "Ez duzu iturririk hautatu. Hautatu baliozko iturri bat.",
+      "fetch_error": "Iturriak erantzun baliogabea itzuli du: \"{fetch_error_message}\". Egiaztatu emandako argumentuak eta saiatu berriro.",
+      "invalid_arg": "Argumentua ez da baliozkoa: \"{invalid_arg_message}\"",
+      "fetch_empty": "Iturriak erantzun hutsa itzuli du. Egiaztatu emandako argumentuak eta saiatu berriro.",
+      "invalid_template": "Txantiloia ez da baliozkoa. Egiaztatu sintaxia eta saiatu berriro.",
+      "skip_additional": "Ezin duzu aldi berean uneko sentsorea saltatu eta sentsore gehiago gehitu.",
+      "name_exists": "Badago izen hori duen sentsore bat. Aukeratu beste izen bat.",
+      "preset_selected": "Ezin duzu aldi berean aurrezarpen bat hautatu eta balio pertsonalizatuak eman.",
+      "sensor_name_empty": "Sentsorearen izena ezin da hutsik egon. Adierazi izen bat.",
+      "dedicated_calendar_title_without_use_dedicated_calendar": "Ezin duzu egutegi bereiziaren izenbururik eman egutegi bereizia gaitu gabe."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Hondakinen bilketa-egutegia"
+      },
+      "customize": {
+        "title": "Aldatu edo sortu bilketa motaren pertsonalizazioa ({index}/{total}): {type}",
+        "description": "Aldatu edo sortu \"{type}\" motaren pertsonalizazioa. Eremu guztiak hutsik utz ditzakezu balio lehenetsiak erabiltzeko.",
+        "data": {
+          "delete": "Ezabatu",
+          "alias": "Aliasa",
+          "show": "Erakutsi",
+          "icon": "Ikonoa",
+          "picture": "Irudia",
+          "use_dedicated_calendar": "Erabili egutegi bereizia",
+          "day_offset": "Egun-desplazamendua (mota honetarako soilik)",
+          "dedicated_calendar_title": "Egutegi bereiziaren izenburua"
+        },
+        "data_description": {
+          "delete": "Ezabatu pertsonalizazio hau.",
+          "alias": "Bilketa motaren izen berria (aldatu nahi baduzu soilik).",
+          "show": "Desmarkatu aukera hau bilketa mota ezkutatzeko.",
+          "icon": "Bilketa motaren ikonoa (aldatu nahi baduzu soilik).",
+          "picture": "Bilketa motarako irudi baten bide-izena.",
+          "use_dedicated_calendar": "Markatu aukera hau bilketa mota honek bere egutegi-entitatea izan behar badu.",
+          "day_offset": "Desplazatu bilketa mota honen datak adierazitako egun kopuruan (negatiboa izan daiteke, adibidez, -1 = egun bat lehenago). Mota honetarako, iturriaren egun-desplazamendua ordezten du. Utzi hutsik iturriaren egun-desplazamendua erabiltzeko.",
+          "dedicated_calendar_title": "Egutegi-entitate bereiziaren izenburua."
+        }
+      },
+      "source_settings": {
+        "description": "Eguneratu hondakinen bilketa-egutegiaren xehetasunak.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "separator": "Bereizlea",
+          "fetch_time": "Kontsulta-ordua",
+          "day_switch_time": "Egun-aldaketaren ordua",
+          "fetch_interval_days": "Kontsulten arteko egunak",
+          "day_offset": "Egun-desplazamendua",
+          "ignore_duplicates": "Baztertu eguneko sarrera bikoiztuak",
+          "show_original_label": "Erakutsi hornitzailearen jatorrizko etiketa"
+        },
+        "data_description": {
+          "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
+          "separator": "Sarrerak batzeko erabiltzen da, iturriak egun bererako hainbat balio itzultzen baditu.",
+          "fetch_time": "Home Assistantek zerbitzu-hornitzaileari bilketa-egutegi berriena kontsultatzen dion eguneko ordua, 'HH:MM' formatuan.",
+          "random_fetch_time_offset": "Kontsulta-ordua ausaz desplazatzen du, gehienez x minutu. Home Assistanten kontsultak denbora-tarte luzeago batean banatzeko erabil daiteke, zerbitzu-hornitzaileetan karga-gailurrak saihesteko.",
+          "day_switch_time": "Home Assistantek uneko sarrera baztertu eta hurrengo sarrera hartzen duen eguneko ordua, 'HH:MM' formatuan.",
+          "fetch_interval_days": "Home Assistantek egutegi-iturri honetako hondakinen bilketak zenbatean behin kontsultatzen dituen zehazten du. Balio lehenetsia egun 1 da. 2 balioarekin, hondakinen bilketak 2 egunean behin kontsultatzen dira.",
+          "day_offset": "Bilketa-datari gehitzeko desplazamendua, egunetan (negatiboa izan daiteke). Ez bada baliorik adierazten, 0 balio lehenetsia erabiliko da",
+          "ignore_duplicates": "Gaituta badago, egun berean hondakin mota bera duten bilketa-sarrera bikoiztuak kentzen dira, eta mota eta egun bakoitzeko sarrera bakarra gordetzen da.",
+          "show_original_label": "Gaituta badago (lehenetsia), iturri batzuek hornitzailearen jatorrizko etiketa (adibidez, zakarrontziaren/edukiontziaren izen zehatza) gordetzen dute bilketaren deskribapenean, hondakin mota estandar bati esleitu ondoren ere. Desgaitu aukera hau jatorrizko etiketa hori ezkutatzeko."
+        }
+      }
+    },
+    "error": {
+      "time_format": "Orduak HH:MM formatuan adierazi behar dira.",
+      "invalid_template": "Txantiloia ez da baliozkoa. Egiaztatu sintaxia eta saiatu berriro.",
+      "name_exists": "Badago izen hori duen sentsore bat. Aukeratu beste izen bat.",
+      "preset_selected": "Ezin duzu aldi berean aurrezarpen bat hautatu eta balio pertsonalizatuak eman.",
+      "sensor_name_empty": "Sentsorearen izena ezin da hutsik egon. Adierazi izen bat.",
+      "dedicated_calendar_title_without_use_dedicated_calendar": "Ezin duzu egutegi bereiziaren izenbururik eman egutegi bereizia gaitu gabe."
+    }
+  },
+  "selector": {
+    "default_sensors": {
+      "options": {
+        "legacy": "Sentsore bat hondakin mota bakoitzeko",
+        "new": "Laburpen-sentsoreak (hurrengo bilketa, bilketara arteko egunak, azken eguneratzea)"
+      }
+    },
+    "custom_flow_types": {
+      "options": {
+        "yearly": "Urtero",
+        "monthly": "Hilero",
+        "weekly": "Astero",
+        "daily": "Egunero"
+      }
+    },
+    "sensor_select": {
+      "options": {
+        "sensor_select_add_new": "Gehitu sentsore berria"
+      }
+    }
+  }
+}
