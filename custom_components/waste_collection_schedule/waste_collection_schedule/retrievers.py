@@ -531,8 +531,8 @@ class FirstMatchRetriever(_BaseRetriever):
 
     For a provider that serves one address's calendar from more than one place
     and will only tell you which of them is live by answering: a load-balanced
-    pair of hosts, a per-year path where next year's file appears at its own
-    time, or, as with karlsruhe_de, both axes at once. The candidates are
+    pair of hosts (as with karlsruhe_de), a per-year path where next year's file
+    appears at its own time, or both axes at once. The candidates are
     equivalent, so unlike :class:`LookupChainRetriever` there is nothing to
     resolve up front, and unlike :class:`FanOutRetriever` (which fetches every
     target and keeps them all) the search stops at the first response that is
@@ -554,10 +554,8 @@ class FirstMatchRetriever(_BaseRetriever):
     error re-raised::
 
         retrieve = retrievers.FirstMatchRetriever(
-            candidates=_years_by_host,
-            url=lambda candidate, **_: API_URL.format(
-                year=candidate[0], i=candidate[1]
-            ),
+            candidates=[4, 6],
+            url=lambda candidate, **_: API_URL.format(i=candidate),
             method="POST",
             data=lambda candidate, street, **_: {"strasse_n": street},
             accept=_has_events,

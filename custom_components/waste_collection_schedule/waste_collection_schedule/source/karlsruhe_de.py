@@ -2,22 +2,20 @@
 
 Composes: :class:`~waste_collection_schedule.retrievers.FirstMatchRetriever`.
 The city publishes the same ICS export on two load-balanced hosts
-(``web4``/``web6``) under a per-year path, and which combination is live is
-only discoverable by asking, so the source POSTs each of the six in turn
-(current, next, previous year x both hosts) and keeps the first that comes back
-with events. That candidate-fallback shape is now a shared retriever rather
-than a source-local loop; everything else (``IcsParser`` + ``ICSTransformer``)
-is standard.
+(``web4``/``web6``), and which one is live is only discoverable by asking, so
+the source POSTs each in turn and keeps the first that comes back with events.
+That candidate-fallback shape is now a shared retriever rather than a
+source-local loop; everything else (``IcsParser`` + ``ICSTransformer``) is
+standard.
 
 The legacy comment recorded a ``SSLCertVerificationError`` with
 ``verify=True`` and worked around it with ``verify=False``. Re-checked live
 during the pipeline conversion: both curl_cffi (browser impersonation) and
-plain ``requests`` reach every host/year combination with default TLS
-verification now, so ``verify=False`` is not carried forward — the provider's
-certificate has apparently since been fixed.
+plain ``requests`` reach every host with default TLS verification now, so
+``verify=False`` is not carried forward — the provider's certificate has
+apparently since been fixed.
 """
 
-from datetime import datetime
 from typing import ClassVar, final
 
 from waste_collection_schedule import parsers, retrievers
@@ -26,7 +24,7 @@ from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import house_number, street, text_field
 from waste_collection_schedule.transformers import ICSTransformer
 
-_API_URL = "https://web{i}.karlsruhe.de/service/abfall/akal/akal_{year}.php"
+_API_URL = "https://web{i}.karlsruhe.de/service/abfall/akal/akal.php"
 
 
 def _clean_first_segment(label: str) -> str:
@@ -34,22 +32,11 @@ def _clean_first_segment(label: str) -> str:
     return label.split(",")[0].strip()
 
 
-def _years_by_host(**_) -> list[tuple[int, int]]:
-    """Every (year, host) combination worth asking, most likely first."""
-    now = datetime.now()
-    return [
-        (year, host)
-        for year in (now.year, now.year + 1, now.year - 1)
-        for host in (4, 6)
-    ]
-
-
 def _has_events(response) -> bool:
     """True once a candidate answers with a populated calendar.
 
-    An unserved year or a host that has not been given the file answers 200
-    with an empty calendar rather than an error, so the status code cannot tell
-    the candidates apart.
+    A host that has not been given the file answers 200 with an empty calendar
+    rather than an error, so the status code cannot tell the candidates apart.
     """
     return "BEGIN:VEVENT" in response.text
 
@@ -87,8 +74,8 @@ class Source(BaseSource):
     )
 
     retrieve = retrievers.FirstMatchRetriever(
-        candidates=_years_by_host,
-        url=lambda candidate, **_: _API_URL.format(year=candidate[0], i=candidate[1]),
+        candidates=[4, 6],
+        url=lambda candidate, **_: _API_URL.format(i=candidate),
         method="POST",
         data=lambda candidate, street, hnr, ladeort=None, **_: {
             "strasse_n": street,
