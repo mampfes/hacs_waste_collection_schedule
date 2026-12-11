@@ -4,14 +4,53 @@ from __future__ import annotations
 
 import base64
 import json
+import logging
 import re
-from datetime import datetime
+from datetime import date as date_cls
+from datetime import datetime, timedelta
 from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup
 from curl_cffi import requests
 from waste_collection_schedule import Collection, Icons  # type: ignore[attr-defined]
 from waste_collection_schedule.exceptions import SourceArgumentNotFoundWithSuggestions
+
+_LOGGER = logging.getLogger(__name__)
+
+# Sunderland publishes Christmas / New Year collection changes on a separate
+# page; the back-office futureJobs keep the normal pattern.
+HOLIDAY_URLS = (
+    "https://www.sunderland.gov.uk/christmas-bins",
+    "https://www.sunderland.gov.uk/article/14902/Christmas-bin-days",
+)
+MONTHS = {
+    m: i
+    for i, m in enumerate(
+        [
+            "january",
+            "february",
+            "march",
+            "april",
+            "may",
+            "june",
+            "july",
+            "august",
+            "september",
+            "october",
+            "november",
+            "december",
+        ],
+        1,
+    )
+}
+_HOLIDAY_DATE = (
+    r"(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day\s+)?(\d{1,2})(?:st|nd|rd|th)?\s+"
+    r"(january|february|march|april|may|june|july|august|september|october|november|december)"
+    r"(?:\s+(\d{4}))?"
+)
+HOLIDAY_MOVE_RE = re.compile(
+    _HOLIDAY_DATE + r"[^0-9]{0,80}?\bmoves?\s+to\s+" + _HOLIDAY_DATE, re.I
+)
 
 # ============================================================================
 # WASTE COLLECTION SCHEDULE SOURCE METADATA
@@ -699,6 +738,98 @@ class Source:
         return collections
 
     # =========================================================================
+    # STEP 7 - HOLIDAY MOVES
+    # The council back-office futureJobs keep the normal pattern over
+    # Christmas. Revised days are only published on the Christmas bin days
+    # page as "Friday 25 December 2026 | Collections move to Monday 28
+    # December 2026". Read that page and move matching dates. Any failure
+    # here is logged and ignored, so normal dates still come through.
+    # =========================================================================
+
+    @staticmethod
+    def _parse_holiday_moves(text, today=None):
+        """Return {from_date: to_date} parsed from the Christmas page text."""
+
+        today = today or datetime.now().date()
+        text = re.sub(r"\s+", " ", text)
+        moves = {}
+
+        def pick_year(day, month, year):
+            if year:
+                return date_cls(int(year), month, day)
+            options = []
+            for y in (today.year - 1, today.year, today.year + 1):
+                try:
+                    options.append(date_cls(y, month, day))
+                except ValueError:
+                    pass
+            return min(options, key=lambda d: abs((d - today).days))
+
+        for m in HOLIDAY_MOVE_RE.finditer(text):
+            try:
+                d1, m1, y1, d2, m2, y2 = m.groups()
+                src = pick_year(int(d1), MONTHS[m1.lower()], y1)
+                if y2:
+                    dst = date_cls(int(y2), MONTHS[m2.lower()], int(d2))
+                else:
+                    dst = date_cls(src.year, MONTHS[m2.lower()], int(d2))
+                    if dst < src - timedelta(days=14):
+                        dst = date_cls(src.year + 1, dst.month, dst.day)
+            except (ValueError, KeyError):
+                continue
+            if abs((dst - src).days) <= 14 and src != dst:
+                moves[src] = dst
+
+        return moves
+
+    def _holiday_moves(self):
+        """Fetch the council Christmas page and parse any date moves."""
+
+        for url in HOLIDAY_URLS:
+            try:
+                response = self._session.get(url, timeout=30)
+                if response.status_code != 200:
+                    continue
+                text = BeautifulSoup(response.text, "html.parser").get_text(" ")
+                moves = self._parse_holiday_moves(text)
+                if moves:
+                    return moves
+            except Exception as error:
+                _LOGGER.warning(
+                    "Sunderland holiday moves fetch failed (%s): %s", url, error
+                )
+        return {}
+
+    def _apply_holiday_moves(self, collections):
+        """Move collections that fall on a council-published holiday date."""
+
+        try:
+            moves = self._holiday_moves()
+        except Exception as error:
+            _LOGGER.warning("Sunderland holiday moves failed: %s", error)
+            return collections
+
+        if not moves:
+            return collections
+
+        moved = []
+        for collection in collections:
+            new_date = moves.get(collection.date)
+            if new_date:
+                _LOGGER.info(
+                    "Sunderland holiday move: %s %s -> %s",
+                    collection.type,
+                    collection.date,
+                    new_date,
+                )
+                moved.append(
+                    Collection(new_date, collection.type, icon=collection.icon)
+                )
+            else:
+                moved.append(collection)
+        return moved
+
+    # =========================================================================
     # MAIN WCS ENTRY POINT
     # =========================================================================
 
@@ -780,6 +911,7 @@ class Source:
         # -------------------------------------------------------------
 
         collections = self._create_collections(result)
+        collections = self._apply_holiday_moves(collections)
 
         # -------------------------------------------------------------
         # Remove duplicates
