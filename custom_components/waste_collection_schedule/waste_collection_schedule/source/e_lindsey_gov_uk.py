@@ -1,7 +1,7 @@
 import re
 from typing import ClassVar, final
 
-from waste_collection_schedule import date_parsers, parsers, retrievers
+from waste_collection_schedule import date_parsers, parsers, preprocessors, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import uprn
@@ -78,6 +78,7 @@ class Source(BaseSource):
             default=LookupParser(),
         )
     )
+    preprocess = preprocessors.Deduplicate()
     transform = RowTransformer(
         parse_date=date_parsers.DateParserAuto(),
         type_value_map={
