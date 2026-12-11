@@ -1,0 +1,43 @@
+{
+  "recorded_at": "2026-12-11",
+  "interactions": [
+    {
+      "key": "GET https://blauetonne.stkn.org/rosenheim 15c28666b6",
+      "method": "GET",
+      "url": "https://blauetonne.stkn.org/rosenheim",
+      "final_url": "https://blauetonne.stkn.org/rosenheim?zone=99",
+      "body": "{\"params\":[[\"zone\",\"99\"]]}",
+      "status": 404,
+      "encoding": "utf-8",
+      "headers": {
+        "server": "nginx",
+        "date": "Fri, 11 Dec 2026 01:59:44 GMT",
+        "content-type": "application/json",
+        "strict-transport-security": "max-age=63072000; includeSubDomains",
+        "content-encoding": "gzip"
+      },
+      "content_b64": "eyJkZXRhaWwiOiJab25lIG5vdCBmb3VuZCJ9"
+    },
+    {
+      "key": "GET https://blauetonne.stkn.org/rosenheim/zones ",
+      "method": "GET",
+      "url": "https://blauetonne.stkn.org/rosenheim/zones",
+      "final_url": "https://blauetonne.stkn.org/rosenheim/zones",
+      "body": "",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "server": "nginx",
+        "date": "Fri, 11 Dec 2026 01:59:44 GMT",
+        "content-type": "application/json",
+        "strict-transport-security": "max-age=63072000; includeSubDomains",
+        "content-encoding": "gzip"
+      },
+      "content_b64": "WyIxIiwiMiIsIjMiLCI0IiwiNSIsIjYiXQ=="
+    }
+  ],
+  "expected_error": {
+    "type": "SourceArgumentNotFoundWithSuggestions",
+    "message": "We could not find values for the argument 'zone' with the value '99', you may want to use one of the following: ['1', '2', '3', '4', '5', '6']"
+  }
+}
