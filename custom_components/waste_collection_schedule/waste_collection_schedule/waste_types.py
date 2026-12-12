@@ -268,6 +268,7 @@ PAPER = WasteType(
         "de": [
             "papier",
             "papiertonne",
+            "papiertonne 1100",  # 1,100 l container, Nürnberg (#8388)
             "altpapiertonne",
             "altpapier, papiertonne",
             "altpapier blaue tonne",
