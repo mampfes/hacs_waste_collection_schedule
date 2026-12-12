@@ -171,6 +171,13 @@ class TestWasteTypeResolution:
 
         assert wt.resolve("  RESTMÜLL  ") is wt.GENERAL_WASTE
 
+    def test_resolve_papiertonne_1100_is_paper_8388(self):
+        from waste_collection_schedule import waste_types as wt
+
+        # abfallnavi_de (nuernberg) sends the 1,100 l paper container as its
+        # own label next to the plain "Papiertonne".
+        assert wt.resolve("Papiertonne 1100") is wt.PAPER
+
     def test_resolve_unknown_returns_none(self):
         from waste_collection_schedule import waste_types as wt
 
