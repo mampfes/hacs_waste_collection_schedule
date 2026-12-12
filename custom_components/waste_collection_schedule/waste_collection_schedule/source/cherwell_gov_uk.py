@@ -34,7 +34,7 @@ class Source(BaseSource):
     PARAMS = (uprn(),)
 
     retrieve = HttpGetRetriever(
-        url="https://www.cherwell.gov.uk/homepage/129/",
+        url="https://forms.cherwell.gov.uk/myaccount",
         # The council's UPRNs are twelve digits, zero-padded.
         params=lambda uprn, **_: {"uprn": str(uprn).zfill(12)},
     )
