@@ -26,7 +26,7 @@ WASTE_TYPES = {
     "Sklo": "Sklo",
 }
 GRAPHQL_URL = "https://olo-strapi.bratislava.sk/graphql"
-GRAPHQL_QUERY = "\nquery PickupDaysByRegistrationNumber($registrationNumber: String!) {\n  pickupDays(filters: {registrationNumber: {eq: $registrationNumber}}) {\n    data {\n      attributes {\n        registrationNumber\n        address\n        frequency\n        wasteType\n        frequencySeason\n      }\n    }\n  }\n}\n"
+GRAPHQL_QUERY = "\nquery PickupDaysByRegistrationNumber($registrationNumber: String!) {\n  pickupDays(filters: {registrationNumber: {eq: $registrationNumber}}) {\n    registrationNumber\n    address\n    frequency\n    wasteType\n    frequencySeason\n  }\n}\n"
 MEILISEARCH_URL = (
     "https://olo-strapi-meilisearch.bratislava.sk/indexes/pickup-day/search"
 )
@@ -84,8 +84,10 @@ class _CalendarClient:
         )
         response.raise_for_status()
         data = response.json()
-        items = data.get("data", {}).get("pickupDays", {}).get("data", [])
-        return [item.get("attributes", {}) for item in items if item.get("attributes")]
+        items = data.get("data", {}).get("pickupDays", [])
+        if isinstance(items, dict):  # Strapi v4 response format
+            items = items.get("data", [])
+        return [item.get("attributes", item) for item in items if item]
 
     def _fetch_by_street(self) -> list[dict[str, Any]]:
         """Fetch pickup days by street name using MeiliSearch API."""
