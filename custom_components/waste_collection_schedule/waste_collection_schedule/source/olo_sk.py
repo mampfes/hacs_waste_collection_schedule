@@ -36,15 +36,11 @@ GRAPHQL_URL = "https://olo-strapi.bratislava.sk/graphql"
 GRAPHQL_QUERY = """
 query PickupDaysByRegistrationNumber($registrationNumber: String!) {
   pickupDays(filters: {registrationNumber: {eq: $registrationNumber}}) {
-    data {
-      attributes {
-        registrationNumber
-        address
-        frequency
-        wasteType
-        frequencySeason
-      }
-    }
+    registrationNumber
+    address
+    frequency
+    wasteType
+    frequencySeason
   }
 }
 """
@@ -158,8 +154,10 @@ class Source:
         response.raise_for_status()
         data = response.json()
 
-        items = data.get("data", {}).get("pickupDays", {}).get("data", [])
-        return [item.get("attributes", {}) for item in items if item.get("attributes")]
+        items = data.get("data", {}).get("pickupDays", [])
+        if isinstance(items, dict):  # Strapi v4 response format
+            items = items.get("data", [])
+        return [item.get("attributes", item) for item in items if item]
 
     def _fetch_by_street(self) -> list[dict[str, Any]]:
         """Fetch pickup days by street name using MeiliSearch API."""
