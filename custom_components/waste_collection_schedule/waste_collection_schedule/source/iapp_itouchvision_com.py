@@ -87,11 +87,27 @@ ICON_MAP = {
     "Refuse and Glass": Icons.GENERAL_WASTE,
 }
 
-# Global variables for encryption key and IV
-KEY = binascii.unhexlify(
-    "F57E76482EE3DC3336495DEDEEF3962671B054FE353E815145E29C5689F72FEC"
-)
-IV = binascii.unhexlify("2CBF4FC35C69B82362D393A4F0B9971A")
+# AES-256-CBC key/IV pairs, newest first. iTouchVision rotated the key on
+# 2026-12-13: the collectionDay API now answers a request encrypted with the
+# legacy pair with {"collectionDay": null}, and encrypts every reply with the
+# current pair. Their own web app still keeps the legacy pair as a decrypt
+# fallback, so it is kept here for the same reason.
+KEY_PAIRS: list[tuple[bytes, bytes]] = [
+    (
+        binascii.unhexlify(
+            "4D40685668637B6E4D48472D44705223392F6F7C6D29407D4774577C435E5456"
+        ),
+        binascii.unhexlify("2C4E287B6E2B7571223B4D385D797E44"),
+    ),
+    (
+        binascii.unhexlify(
+            "F57E76482EE3DC3336495DEDEEF3962671B054FE353E815145E29C5689F72FEC"
+        ),
+        binascii.unhexlify("2CBF4FC35C69B82362D393A4F0B9971A"),
+    ),
+]
+CURRENT_KEY_PAIR = KEY_PAIRS[0]
+LEGACY_KEY_PAIR = KEY_PAIRS[1]
 
 # Base URL of the "My Council Services" portal API, used by the PORTAL_CUID
 # municipalities. It shares the encryption scheme with the collectionDay API.
@@ -142,21 +158,28 @@ MONTH_NAMES = {
 
 
 # Encryption function
-def encrypt_aes(plaintext: str) -> str:
-    data = plaintext.encode("utf-8")
-    padded_data = pad(data, AES.block_size)
-    cipher = AES.new(KEY, AES.MODE_CBC, IV)
-    ciphertext = cipher.encrypt(padded_data)
-    return binascii.hexlify(ciphertext).decode("utf-8")
+def encrypt_aes(
+    plaintext: str, key_pair: tuple[bytes, bytes] = CURRENT_KEY_PAIR
+) -> str:
+    key, iv = key_pair
+    padded_data = pad(plaintext.encode("utf-8"), AES.block_size)
+    cipher = AES.new(key, AES.MODE_CBC, iv)
+    return binascii.hexlify(cipher.encrypt(padded_data)).decode("utf-8")
 
 
-# Decryption function
+# Decryption function: try each known key pair, newest first
 def decrypt_aes(ciphertext_hex: str) -> str:
-    ciphertext = binascii.unhexlify(ciphertext_hex)
-    cipher = AES.new(KEY, AES.MODE_CBC, IV)
-    decrypted_data = cipher.decrypt(ciphertext)
-    plaintext = unpad(decrypted_data, AES.block_size).decode("utf-8")
-    return plaintext
+    ciphertext = binascii.unhexlify(ciphertext_hex.strip())
+    for key, iv in KEY_PAIRS:
+        cipher = AES.new(key, AES.MODE_CBC, iv)
+        try:
+            return unpad(cipher.decrypt(ciphertext), AES.block_size).decode("utf-8")
+        except (ValueError, UnicodeDecodeError):
+            continue
+    raise ValueError(
+        "Could not decrypt the iTouchVision response with any known key; "
+        "the API key has probably been rotated again"
+    )
 
 
 def resolve_collection_date(text: str, today: date) -> date:
@@ -380,28 +403,32 @@ class Source:
             "P_LANG_CODE": "EN",
         }
 
-        # Encrypt the payload
-        encrypted_payload = encrypt_aes(json.dumps(payload))
+        servicedata: dict = {}
+        for key_pair in (CURRENT_KEY_PAIR, LEGACY_KEY_PAIR):
+            # Send the request with the encrypted data
+            response = session.get(
+                self._api_url,
+                headers={
+                    "P_PARAMETER": encrypt_aes(json.dumps(payload), key_pair),
+                    "User-Agent": (
+                        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                        "AppleWebKit/537.36 (KHTML, like Gecko) "
+                        "Chrome/120.0.0.0 Safari/537.36"
+                    ),
+                },
+            )
+            response.raise_for_status()
+            servicedata = json.loads(decrypt_aes(response.text))
+            # A request encrypted with a key the API no longer accepts comes
+            # back as {"collectionDay": null}
+            if servicedata.get("collectionDay") is not None:
+                break
 
-        # Send the request with the encrypted data
-        response = session.get(
-            self._api_url,
-            headers={
-                "P_PARAMETER": encrypted_payload,
-                "User-Agent": (
-                    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                    "AppleWebKit/537.36 (KHTML, like Gecko) "
-                    "Chrome/120.0.0.0 Safari/537.36"
-                ),
-            },
-        )
-        response.raise_for_status()
-
-        # Decrypt the response
-        decrypted_response = decrypt_aes(response.text)
-
-        # Parse the JSON response
-        servicedata = json.loads(decrypted_response)
+        if servicedata.get("collectionDay") is None:
+            raise ValueError(
+                "iTouchVision returned no collections; check the UPRN, or the "
+                "API key may have been rotated again"
+            )
 
         # Process the collection dates
         entries = []
@@ -589,7 +616,7 @@ class Source:
     ) -> dict[str, Any]:
         response = session.get(
             PORTAL_API_URL + endpoint,
-            headers={"P_PARAMETER": encrypt_aes(json.dumps(payload))},
+            headers={"P_PARAMETER": encrypt_aes(json.dumps(payload), LEGACY_KEY_PAIR)},
         )
         response.raise_for_status()
         return json.loads(decrypt_aes(response.text))
@@ -599,7 +626,7 @@ class Source:
     ) -> dict[str, Any]:
         response = session.post(
             PORTAL_API_URL + endpoint,
-            data=encrypt_aes(json.dumps(payload)),
+            data=encrypt_aes(json.dumps(payload), LEGACY_KEY_PAIR),
             headers={"Content-Type": "application/json; charset=UTF-8"},
         )
         response.raise_for_status()
