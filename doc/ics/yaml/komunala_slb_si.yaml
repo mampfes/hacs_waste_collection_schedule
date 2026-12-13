@@ -1,0 +1,28 @@
+---
+title: Komunala Slovenska Bistrica d.o.o.
+url: https://www.komunala-slb.si
+country: si
+codeowners:
+  - "@JernejHren"
+regions:
+  - title: Občina Slovenska Bistrica
+  - title: Občina Oplotnica
+  - title: Občina Poljčane
+  - title: Občina Makole
+  - title: Občina Rače-Fram
+howto:
+  en: |
+    The provider publishes public Google Calendars on <https://www.komunala-slb.si/google-koledar.html>. There is one calendar per area for the regular collections (mixed waste, packaging, glass, paper) and one calendar per weekday for biowaste (brown bin). Add one source for each calendar you need.
+
+    - Go to <https://www.komunala-slb.si/google-koledar.html> and search the page (Ctrl+F) for your street or settlement.
+    - Right-click the matching calendar link and copy the link address. It looks like `https://calendar.google.com/calendar/u/0?cid=XXXX`.
+    - The `cid` value is the Base64-encoded calendar ID. Decode it (for example with an online Base64 decoder); the result looks like `abcd1234@group.calendar.google.com`.
+    - Build the `url` parameter by putting the decoded ID into `https://calendar.google.com/calendar/ical/<ID>/public/basic.ics`, with `@` replaced by `%40`.
+    - Repeat the steps with the biowaste calendar that lists your street or settlement (for example, Tuesday), and add it as a second source.
+
+    The calendar events are named `MKO` (mixed municipal waste), `EMBALAŽA` (packaging), `STEKLO` (glass), `PAPIR` (paper) and `BIO` (biowaste). Use `customize` to give the types a friendlier name or icon if you want.
+test_cases:
+  Slovenska Bistrica, Kopališka ulica (MKO, embalaža, steklo, papir):
+    url: https://calendar.google.com/calendar/ical/fh2g181eaiibok65mfsa4fn9c0%40group.calendar.google.com/public/basic.ics
+  Slovenska Bistrica, Kopališka ulica (BIO, torek):
+    url: https://calendar.google.com/calendar/ical/bc4fiq5rqad7tsj01ulbn05log%40group.calendar.google.com/public/basic.ics
