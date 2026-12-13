@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 Releases are listed in reverse chronological order.
 
+## [Unreleased]
+
+### Fixed
+
+- Home Assistant 2026.12 compatibility: replaced `async_update_reload_and_abort` with `async_update_and_abort` and passed `reload_on_update=False` to `_abort_if_unique_id_configured` to avoid the 2026.12 error when combining a config entry update listener with reloading config-flow methods; replaced deprecated `hass.add_job` calls with `async_create_task` / `async_add_executor_job`; fixed `@callback` on `async def` coordinator methods; guarded `fetch_data` service registration with `has_service` (#8442)
+
+### Other
+
+- Home Assistant Marketplace metadata and validation: added `categories`, `connectivity`, and `issue_tracker` to `manifest.json`; removed obsolete `domains` and `iot_class` keys from `hacs.json`; added the official `hacs/action` workflow (`.github/workflows/hacs.yaml`) (#8442)
+- Marketplace documentation: wrapped the GitHub-only `# Installation` section in `README.md` with `<!-- ha-marketplace:exclude-start -->` / `<!-- ha-marketplace:exclude-end -->`, added the `marketplace_repository` My link badge, and updated `doc/installation.md` for the built-in Home Assistant Marketplace (2026.11+) alongside HACS (#8442)
+
 ## [3.0.0-beta.12] - 2026-11-15
 
 This is a pre-release (beta) following beta.11. It retires five named ICS presets in favour of dedicated pipeline sources, migrates `lerum_se` to the BaseSource pipeline, adds one new source, per-waste-type `day_offset`, three new display languages (Slovak, Polish, Croatian) and a number of source fixes. If you tried an earlier beta, please update; if you haven't yet, opt in via HACS' "show beta versions" toggle. Report problems as regular GitHub issues. Stable installs are unaffected until 3.0.0 ships. Users skipping earlier betas should also read the migration/breaking-change notes of beta.9.
