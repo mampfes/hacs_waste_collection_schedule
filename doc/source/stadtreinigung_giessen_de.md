@@ -27,7 +27,7 @@ The house number.
 
 ### How to get the source arguments
 
-1. Go to [stadtreinigung.giessen.de/akal/akal1.php](https://stadtreinigung.giessen.de/akal/akal1.php)
+1. Go to [stadtreinigung.giessen.de/akal/akal.php](https://stadtreinigung.giessen.de/akal/akal.php)
 2. Select the first letter of your street name using the alphabet navigation
 3. Find your street in the dropdown list
 4. Use the exact street name as the `street` argument

@@ -72,7 +72,7 @@ PARAM_DESCRIPTIONS = {
     },
 }
 
-BASE_URL = "https://stadtreinigung.giessen.de/akal/akal1.php"
+BASE_URL = "https://stadtreinigung.giessen.de/akal/akal.php"
 
 
 class StreetOptionParser(HTMLParser):
