@@ -1,8 +1,7 @@
-import re
 import unicodedata
-from html import unescape
 
 import requests
+from bs4 import BeautifulSoup
 from waste_collection_schedule import Collection  # type: ignore[attr-defined]
 from waste_collection_schedule.exceptions import SourceArgumentNotFoundWithSuggestions
 from waste_collection_schedule.service.ICS import ICS
@@ -42,20 +41,19 @@ class Source:
         # same locally to make arguments independent of umlaut spelling.
         value = unicodedata.normalize("NFKD", value)
         value = "".join(char for char in value if not unicodedata.combining(char))
-        return value.replace("ß", "ss").casefold().strip()
+        return value.casefold().strip()
 
     def _get_locid(self) -> str:
         r = requests.get(CAL_PAGE_URL)
         r.raise_for_status()
-        select = re.search(
-            r'<select name="locid".*?</select>', r.text, re.IGNORECASE | re.DOTALL
-        )
-        if not select:
+        soup = BeautifulSoup(r.text, "html.parser")
+        select = soup.find("select", attrs={"name": "locid"})
+        if select is None:
             raise ValueError("Could not find location dropdown on calendar page")
-        options = re.findall(
-            r'<option value="([^"]+)"[^>]*>([^<]+)</option>', select.group(0)
-        )
-        locations = {unescape(name).strip(): locid for locid, name in options}
+        locations = {
+            option.get_text().strip(): option["value"]
+            for option in select.find_all("option")
+        }
         normalized = {self._normalize(name): locid for name, locid in locations.items()}
         locid = normalized.get(self._normalize(self._city))
         if locid is None:
