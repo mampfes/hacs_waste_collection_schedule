@@ -24150,6 +24150,14 @@
       "id": "ics_zaoe_de"
     },
     {
+      "title": "Zweckverband Abfallwirtschaft Oberes Elbtal (ZAOE)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "9742dc0df3b9e10f87b2e68d17a6c91f"
+      },
+      "id": "abfall_io_graphql"
+    },
+    {
       "title": "Zweckverband Abfallwirtschaft Region Hannover",
       "module": "aha_region_de",
       "default_params": {},
