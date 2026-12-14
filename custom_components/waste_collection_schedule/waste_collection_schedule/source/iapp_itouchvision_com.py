@@ -90,8 +90,9 @@ ICON_MAP = {
 # AES-256-CBC key/IV pairs, newest first. iTouchVision rotated the key on
 # 2026-12-13: the collectionDay API now answers a request encrypted with the
 # legacy pair with {"collectionDay": null}, and encrypts every reply with the
-# current pair. Their own web app still keeps the legacy pair as a decrypt
-# fallback, so it is kept here for the same reason.
+# current pair. The "My Council Services" portal (Buckinghamshire) moved to
+# the current pair at the same time. Their own web app still keeps the legacy
+# pair as a decrypt fallback, so it is kept here for the same reason.
 KEY_PAIRS: list[tuple[bytes, bytes]] = [
     (
         binascii.unhexlify(
@@ -616,7 +617,7 @@ class Source:
     ) -> dict[str, Any]:
         response = session.get(
             PORTAL_API_URL + endpoint,
-            headers={"P_PARAMETER": encrypt_aes(json.dumps(payload), LEGACY_KEY_PAIR)},
+            headers={"P_PARAMETER": encrypt_aes(json.dumps(payload))},
         )
         response.raise_for_status()
         return json.loads(decrypt_aes(response.text))
@@ -626,7 +627,7 @@ class Source:
     ) -> dict[str, Any]:
         response = session.post(
             PORTAL_API_URL + endpoint,
-            data=encrypt_aes(json.dumps(payload), LEGACY_KEY_PAIR),
+            data=encrypt_aes(json.dumps(payload)),
             headers={"Content-Type": "application/json; charset=UTF-8"},
         )
         response.raise_for_status()
