@@ -6564,7 +6564,9 @@
   },
   "blackburn_gov_uk": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/blackburn_gov_uk.md",
-    "howto": {},
+    "howto": {
+      "en": "Look up your UPRN at https://www.findmyaddress.co.uk/, or search your postcode on https://blackburn.gov.uk/waste-collection-schedule and copy the number from the 'Add to iCalendar' link."
+    },
     "urls": {
       "url_www_findmyaddress_co_uk": "https://www.findmyaddress.co.uk/"
     }
