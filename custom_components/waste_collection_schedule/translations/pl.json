@@ -85,6 +85,7 @@
           "f_abfallarten": "Rodzaje odpadów",
           "hpid": "ID strony głównej",
           "key": "Klucz API",
+          "house_number": "Numer domu",
           "municipality": "Gmina",
           "ort": "Dzielnica",
           "realmid": "ID realm",
@@ -19696,28 +19697,6 @@
           "zona": "Twoja dzielnica lub część gminy."
         }
       },
-      "args_etraspa_it": {
-        "title": "Konfiguruj źródło",
-        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
-        "data": {
-          "calendar_title": "Nazwa kalendarza",
-          "municipality": "Gmina",
-          "zone": "Strefa"
-        },
-        "data_description": {
-          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło."
-        }
-      },
-      "reconfigure_etraspa_it": {
-        "title": "Ponownie skonfiguruj źródło",
-        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
-        "data": {
-          "calendar_title": "Nazwa kalendarza",
-          "municipality": "Gmina",
-          "zone": "Strefa"
-        },
-        "data_description": {}
-      },
       "args_castelnovetto_pv_it": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
@@ -19917,6 +19896,37 @@
           "year_field": "Year Field"
         },
         "data_description": {}
+      },
+      "args_etraspa_it": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "house_number": "Numer domu",
+          "municipality": "Gmina",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "house_number": "Twój numer domu.",
+          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
+          "street": "Nazwa Twojej ulicy."
+        }
+      },
+      "reconfigure_etraspa_it": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "house_number": "Numer domu",
+          "municipality": "Gmina",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "house_number": "Twój numer domu.",
+          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
+          "street": "Nazwa Twojej ulicy."
+        }
       },
       "args_gelsiambiente_it": {
         "title": "Konfiguruj źródło",

@@ -3376,7 +3376,6 @@ If you already have enough information for your municipality/region, you are ver
 - [Basiano](/doc/source/cem_ambiente_it.md) / cemambiente.it
 - [Basiano](/doc/source/siunet_it.md) / siunet.it
 - [Basiglio](/doc/source/siunet_it.md) / siunet.it
-- [Bassano del Grappa](/doc/source/etraspa_it.md) / comune.bassano.vi.it
 - [Bassano Romano](/doc/source/junker_app.md) / junker.app
 - [Belfiore](/doc/source/siunet_it.md) / siunet.it
 - [Belforte del Chienti](/doc/source/junker_app.md) / junker.app
@@ -4139,7 +4138,6 @@ If you already have enough information for your municipality/region, you are ver
 - [San Giovanni Teatino](/doc/source/junker_app.md) / junker.app
 - [San Marcello Piteglio](/doc/source/aliaserviziambientali_it.md) / aliaserviziambientali.it
 - [San Martino dall'Argine](/doc/source/mantovaambiente_it.md) / mantovaambiente.it/comuni/san-martino-dall-argine
-- [San Martino di Lupari](/doc/source/etraspa_it.md) / comune.sanmartinodilupari.pd.it
 - [San Maurizio d'Opaglio](/doc/source/consorziomedionovarese_it.md) / consorziomedionovarese.it
 - [San Pietro Di Morubio](/doc/source/siunet_it.md) / siunet.it
 - [San Zenone Al Lambro](/doc/source/cem_ambiente_it.md) / cemambiente.it
@@ -4305,7 +4303,6 @@ If you already have enough information for your municipality/region, you are ver
 - [Vigasio](/doc/source/siunet_it.md) / siunet.it
 - [Vignate](/doc/source/cem_ambiente_it.md) / cemambiente.it
 - [Vignate](/doc/source/siunet_it.md) / siunet.it
-- [Vigonza](/doc/source/etraspa_it.md) / comune.vigonza.pd.it
 - [Villa Cortese](/doc/source/siunet_it.md) / siunet.it
 - [Villa Faraldi](/doc/source/siunet_it.md) / siunet.it
 - [Villafranca (ERSU)](/doc/source/portapporta_it.md) / portapporta.webmapp.it

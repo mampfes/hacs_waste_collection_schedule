@@ -4474,14 +4474,6 @@
     },
     "urls": {}
   },
-  "etraspa_it": {
-    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/etraspa_it.md",
-    "howto": {
-      "en": "Choose your municipality and its collection zone as printed on the ETRA calendar: A or B in San Martino di Lupari, C or D in Bassano del Grappa, 1 to 4 in Vigonza (see the street list 'Il territorio' at the end of the calendar: zones 1 and 2 are zone A, 3 and 4 zone B, and the number also picks your glass round).",
-      "it": "Scegli il comune e la zona di raccolta indicata sul calendario ETRA: A o B a San Martino di Lupari, C o D a Bassano del Grappa, da 1 a 4 a Vigonza (vedi l'elenco delle vie 'Il territorio' in fondo al calendario: le zone 1 e 2 sono la zona A, le zone 3 e 4 la zona B, e il numero indica anche il giro del vetro)."
-    },
-    "urls": {}
-  },
   "castelnovetto_pv_it": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/castelnovetto_pv_it.md",
     "howto": {
@@ -4533,6 +4525,14 @@
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/ics/ecolan_it.md",
     "howto": {
       "en": "Use the Google Calendar ICS feed URL below. This calendar covers the Lanciano area served by Ecolan.\n"
+    },
+    "urls": {}
+  },
+  "etraspa_it": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/etraspa_it.md",
+    "howto": {
+      "en": "Choose your municipality and street as listed on ETRA's 'Calendario per la raccolta differenziata' page, then enter your house number (with its suffix, e.g. 26/A, if it has one): ETRA assigns the collection zone by house number.",
+      "it": "Scegli il comune e la via come compaiono nella pagina 'Calendario per la raccolta differenziata' di ETRA, poi inserisci il numero civico (con il barrato, es. 26/A, se presente): ETRA assegna la zona di raccolta in base al civico."
     },
     "urls": {}
   },

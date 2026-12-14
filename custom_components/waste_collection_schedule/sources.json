@@ -25008,14 +25008,6 @@
       "id": "siunet_it"
     },
     {
-      "title": "Bassano del Grappa",
-      "module": "etraspa_it",
-      "default_params": {
-        "municipality": "Bassano del Grappa"
-      },
-      "id": "etraspa_it"
-    },
-    {
       "title": "Bassano Romano",
       "module": "junker_app",
       "default_params": {},
@@ -30607,14 +30599,6 @@
       "id": "mantovaambiente_it"
     },
     {
-      "title": "San Martino di Lupari",
-      "module": "etraspa_it",
-      "default_params": {
-        "municipality": "San Martino di Lupari"
-      },
-      "id": "etraspa_it"
-    },
-    {
       "title": "San Maurizio d'Opaglio",
       "module": "consorziomedionovarese_it",
       "default_params": {
@@ -31809,14 +31793,6 @@
         "comune": "VIGNATE"
       },
       "id": "siunet_it"
-    },
-    {
-      "title": "Vigonza",
-      "module": "etraspa_it",
-      "default_params": {
-        "municipality": "Vigonza"
-      },
-      "id": "etraspa_it"
     },
     {
       "title": "Villa Cortese",
