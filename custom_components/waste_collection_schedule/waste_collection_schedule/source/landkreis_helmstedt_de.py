@@ -12,6 +12,12 @@ whose dates are not in the county feeds. PreZero publishes one PDF calendar per
 municipality (six months side by side per page, a collection marked with a
 yellow circle and the area number), read with ``PdfMonthColumns`` and only
 fetched when the optional ``gelbe_tonne`` area is set.
+
+The former ``gelber_sack`` argument is gone: the county no longer publishes
+Gelber Sack dates, and PreZero numbers its areas differently, so an old value
+cannot be carried over. A configuration that still stores it keeps loading
+(``BaseSource`` ignores arguments it does not declare); the household sets its
+``gelbe_tonne`` area once instead.
 """
 
 import re
@@ -36,7 +42,6 @@ HEADERS = {"user-agent": "Mozilla"}
 
 COLLECTION_TYPE_RESTABFALL = "Restabfall"
 COLLECTION_TYPE_ALTPAPIER = "Altpapier"
-COLLECTION_TYPE_GELBER_SACK = "Gelber Sack"
 COLLECTION_TYPE_GELBE_TONNE = "Gelbe Tonne"
 COLLECTION_TYPE_BIOABFALL = "Bioabfall"
 
@@ -46,14 +51,12 @@ _FIELD_TO_TYPE = {
     "altpapier": COLLECTION_TYPE_ALTPAPIER,
     "bioabfall": COLLECTION_TYPE_BIOABFALL,
     "gelbe_tonne": COLLECTION_TYPE_GELBE_TONNE,
-    "gelber_sack": COLLECTION_TYPE_GELBER_SACK,
 }
 
 # "Type 12". The (\w*) after the round tolerates typos seen in the published
 # feeds ("Altpapiert 3").
 _ENTRY_PATTERN = (
-    r"^(?P<round>Restabfall|Bioabfall|Altpapier|Gelber Sack|Gelbe Tonne)\w*"
-    r"\s+(?P<area>\d+)$"
+    r"^(?P<round>Restabfall|Bioabfall|Altpapier|Gelbe Tonne)\w*\s+(?P<area>\d+)$"
 )
 
 # Normalized county calendar name -> a keyword of the matching PreZero link.
@@ -175,7 +178,6 @@ class Source(BaseSource):
             "municipal": "Schöningen und Heeseberg",
             "restabfall": 1,
             "bioabfall": 1,
-            "gelber_sack": 1,
             "altpapier": 2,
         },
         "Rhode": {
@@ -213,17 +215,16 @@ class Source(BaseSource):
             "municipality (without year and file extension), then open the "
             "related PDF calendar and find the collection areas. For the Gelbe "
             f"Tonne, open your municipality's calendar on {PREZERO_URL} and look "
-            "up your area (Gebiet) in the street list on its last page. Gelber "
-            "Sack is only used while the county calendar still lists it."
+            "up your area (Gebiet) in the street list on its last page. Its "
+            "area numbers differ from the former Gelber Sack areas."
         ),
         "de": (
             f"Öffne {API_URL} und finde den Namen des ICS-Kalenders deiner "
             "Gemeinde heraus (ohne Jahr und Dateiendung). Öffne danach den "
             "PDF-Kalender und suche die passenden Abfuhrgebiete. Für die Gelbe "
             f"Tonne öffne den Kalender deiner Gemeinde auf {PREZERO_URL} und "
-            "suche dein Gebiet in der Straßenliste auf der letzten Seite. Gelber "
-            "Sack wird nur genutzt, solange der Kalender des Landkreises ihn "
-            "enthält."
+            "suche dein Gebiet in der Straßenliste auf der letzten Seite. Die "
+            "Gebietsnummern weichen von den früheren Gelber-Sack-Gebieten ab."
         ),
     }
 
@@ -234,9 +235,6 @@ class Source(BaseSource):
         text_field("bioabfall", label="Organic (area number)"),
         text_field(
             "gelbe_tonne", label="Gelbe Tonne, PreZero (area number)", optional=True
-        ),
-        text_field(
-            "gelber_sack", label="Gelber Sack, legacy (area number)", optional=True
         ),
     )
     RAISE_ON_EMPTY = True
@@ -271,8 +269,8 @@ class Source(BaseSource):
             ),
         },
     )
-    # The 2027 county feeds no longer list the Gelber Sack, so it is not
-    # required to appear; every other stream the user set up must.
+    # Every stream the user set up must appear; the optional Gelbe Tonne is
+    # only checked when its area is set.
     preprocess = RoundAreaSelector(
         rounds=_FIELD_TO_TYPE,
         pattern=_ENTRY_PATTERN,
