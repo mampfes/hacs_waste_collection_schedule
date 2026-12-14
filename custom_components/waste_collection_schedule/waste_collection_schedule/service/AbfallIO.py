@@ -78,11 +78,6 @@ SERVICE_MAP = [
         "service_id": "342cedd68ca114560ed4ca4b7c4e5ab6",
     },
     {
-        "title": "Rhein-Neckar-Kreis",
-        "url": "https://www.rhein-neckar-kreis.de/",
-        "service_id": "914fb9d000a9a05af4fd54cfba478860",
-    },
-    {
         "title": "Landkreis Rotenburg (Wümme)",
         "url": "https://lk-awr.de/",
         "service_id": "645adb3c27370a61f7eabbb2039de4f1",
@@ -138,11 +133,6 @@ SERVICE_MAP = [
         "title": "Landkreis Rottweil",
         "url": "https://landkreis-rottweil.de",
         "service_id": "d287412901d68d66825e588a60c94641",
-    },
-    {
-        "title": "AVR Kommunal, Rhein-Neckar-Kreis",
-        "url": "https://www.avr-kommunal.de/",
-        "service_id": "914fb9d000a9a05af4fd54cfba478860",
     },
     {
         "title": "AWG Abfallwirtschaft Landkreis Calw",
