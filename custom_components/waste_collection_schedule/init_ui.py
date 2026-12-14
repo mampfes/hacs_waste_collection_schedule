@@ -188,9 +188,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     entry.async_on_unload(entry.add_update_listener(async_update_listener))
 
     # Register new Service fetch_data
-    hass.services.async_register(
-        const.DOMAIN, "fetch_data", get_fetch_all_service(hass), schema=vol.Schema({})
-    )
+    if not hass.services.has_service(const.DOMAIN, "fetch_data"):
+        hass.services.async_register(
+            const.DOMAIN,
+            "fetch_data",
+            get_fetch_all_service(hass),
+            schema=vol.Schema({}),
+        )
 
     if reuse_schedule or restored:
         # Keep cached entities available while retrying any due fetch. The entry

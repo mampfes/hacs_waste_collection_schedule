@@ -190,8 +190,12 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
         )
 
     # Register new Service fetch_data
-    hass.services.async_register(
-        const.DOMAIN, "fetch_data", get_fetch_all_service(hass), schema=vol.Schema({})
-    )
+    if not hass.services.has_service(const.DOMAIN, "fetch_data"):
+        hass.services.async_register(
+            const.DOMAIN,
+            "fetch_data",
+            get_fetch_all_service(hass),
+            schema=vol.Schema({}),
+        )
 
     return True
