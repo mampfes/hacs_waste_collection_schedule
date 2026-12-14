@@ -5,10 +5,11 @@ Landratsamt Bodenseekreis is supported by the generic [ICS](/doc/source/ics.md) 
 
 ## How to get the configuration arguments
 
-- Go to <https://www.bodenseekreis.de/umwelt-landnutzung/abfallentsorgung-privat/termine/abfuhrkalender/> and select your municipality.  
-- Click on `iCal-Kalender` and copy link address.
-- Remove the last part "&cHash=..." from URL
-- Use this URL as the `url` argument.
+- Go to <https://www.bodenseekreis.de/umwelt-landnutzung/abfallentsorgung-privat/termine/abfuhrkalender/> and click `Los geht's!`.
+- Fill in the form to select your municipality and the waste types.
+- Select `iCal-Kalender` for the current year and copy the link address.
+- Use this URL unchanged (including the `cHash` parameter) as the `url` argument.
+- The URL changes every year (`year` / `cHash`), so it has to be regenerated and updated at the start of each year.
 
 ## Examples
 
