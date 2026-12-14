@@ -2,7 +2,7 @@ from dataclasses import dataclass
 from datetime import datetime
 
 import requests
-from waste_collection_schedule import Collection
+from waste_collection_schedule import Collection, Icons
 
 TITLE = "Berliner Stadtreinigungsbetriebe"
 DESCRIPTION = "Source for Berliner Stadtreinigungsbetriebe waste collection."
@@ -13,6 +13,9 @@ TEST_CASES = {
     },
     "Marktstr_1": {
         "schedule_id": "049011000105000297900010",
+    },
+    "Rathausstr_15": {
+        "schedule_id": "049011000101004480500150",
     },
 }
 
@@ -30,12 +33,23 @@ class WasteInfo:
     icon: str
 
 
+# Names for the commercial/public codes are taken from the "divisionTitle" map in
+# the bsr.de website bundle.
 WASTE_CATEGORY_MAP: dict[str, WasteInfo] = {
     "BI": WasteInfo("Biogut", "mdi:bio"),
     "HM": WasteInfo("Hausmüll", "mdi:trash-can"),
     "LT": WasteInfo("Laubtonne", "mdi:leaf"),
     "WS": WasteInfo("Wertstoffe", "mdi:recycle"),
     "WB": WasteInfo("Weihnachtsbaum", "mdi:pine-tree"),
+    "BM": WasteInfo("Restabfall", Icons.GENERAL_WASTE),
+    "IG": WasteInfo("Industrie-/Gewerbeabfall", Icons.COMMERCIAL),
+    "BB": WasteInfo("Bioabfall", Icons.ORGANIC),
+    "BK": WasteInfo("Bioabfall Gewerbe", Icons.ORGANIC),
+    "IK": WasteInfo("Bioabfall Gewerbe", Icons.ORGANIC),
+    "GA": WasteInfo("Gewerbeabfall", Icons.COMMERCIAL),
+    "WG": WasteInfo("Leichtverpackung", Icons.PLASTIC_PACKAGING),
+    "WT": WasteInfo("Wertstoffe", Icons.RECYCLING),
+    "MT": WasteInfo("Medi-Tonne", Icons.HAZARDOUS),
 }
 
 
