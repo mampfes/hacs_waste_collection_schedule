@@ -41,4 +41,4 @@ waste_collection_schedule:
 
 ## How to get the source arguments
 
-Find your community on https://www.kvatg.ch/fuer-private/entsorgungsplaene-1/ and enter its name. If your community's disposal plan splits a collection by zone (e.g. the green waste districts in Kreuzlingen or the collection areas in Frauenfeld), you can optionally enter the zone name as printed in the plan; an invalid value shows a list of the valid names. Only for Kreuzlingen, kehricht_zone selects the household-waste zone of the city's own zone plan ('Süd & Tägerwilen', 'Nord und Ost' or 'Zentrum'); leave it empty to get all three.
+Find your community on https://www.kvatg.ch/fuer-private/entsorgungsplaene/ and enter its name. If your community's disposal plan splits a collection by zone (e.g. the green waste districts in Kreuzlingen or the collection areas in Frauenfeld), you can optionally enter the zone name as printed in the plan; an invalid value shows a list of the valid names. Only for Kreuzlingen, kehricht_zone selects the household-waste zone of the city's own zone plan ('Süd & Tägerwilen', 'Nord und Ost' or 'Zentrum'); leave it empty to get all three.

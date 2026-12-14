@@ -2079,3 +2079,134 @@ def test_aregion_maps_a_known_tour_name_followed_by_a_place() -> None:
     assert _known_label("Grüntour") == "Grüntour"
     assert _known_label("Kompostplatz Schönenberg") == "Kompostplatz"
     assert _known_label("Sammelstelle Schönenberg") == "Sammelstelle Schönenberg"
+
+
+def _hastings_hit(location: str, hit_id: int) -> dict:
+    return {
+        "id": hit_id,
+        "property_location": location,
+        "value": f"{location} ({hit_id})",
+        "valuation_id": f"v{hit_id}",
+        "sufi_id": hit_id,
+        "ra_unique_id": hit_id,
+    }
+
+
+def _hastings_parse(day: str):
+    from waste_collection_schedule.service.HastingsCollectionCalendar import (
+        CalendarParser,
+    )
+
+    html = (
+        "<table><tr><th>Rubbish collection</th></tr>"
+        f"<tr><td>{day}. Every Week - Out by 7:00am</td></tr></table>"
+    )
+    response = _OpenCitiesResponse(json_data={"success": True, "html": html})
+    return CalendarParser()(response, _OpenCitiesSource(None, address="1 Main St"))
+
+
+@pytest.mark.parametrize(
+    ("day", "weekdays"),
+    [("THURSDAY", [3]), ("MONDAY/THURSDAY", [0, 3])],
+)
+def test_hastings_parser_uses_the_collection_weekday(day, weekdays) -> None:
+    schedules = _hastings_parse(day)
+
+    assert [schedule.start.weekday() for schedule in schedules] == weekdays
+
+
+def test_hastings_parser_rejects_an_unknown_day_name() -> None:
+    with pytest.raises(ValueError, match="Unknown collection day: SOMEDAY"):
+        _hastings_parse("SOMEDAY")
+
+
+def _hastings_retrieve(address: str, *locations: str) -> _OpenCitiesSource:
+    from waste_collection_schedule.service.HastingsCollectionCalendar import (
+        CalendarRetriever,
+    )
+
+    hits = [_hastings_hit(location, i) for i, location in enumerate(locations, 1)]
+
+    def responder(url, params):
+        if "do_search" in url:
+            return _OpenCitiesResponse(json_data=hits)
+        return _OpenCitiesResponse(json_data={"success": True, "html": "<table/>"})
+
+    source = _OpenCitiesSource(responder, address=address)
+    CalendarRetriever()(source)
+    return source
+
+
+def test_hastings_retriever_selects_exact_address_among_multiple_results() -> None:
+    source = _hastings_retrieve(
+        "200  heretaunga street east",
+        "1200 Heretaunga Street East HASTINGS 4122",
+        "200 Heretaunga Street East HASTINGS 4122",
+    )
+
+    assert source.session.calls[-1][1] == {"v": "v2", "s": 2, "r": 2}
+
+
+def test_hastings_retriever_raises_ambiguous_without_a_single_exact_match() -> None:
+    from waste_collection_schedule.exceptions import (
+        SourceArgAmbiguousWithSuggestions,
+    )
+
+    with pytest.raises(SourceArgAmbiguousWithSuggestions) as error:
+        _hastings_retrieve(
+            "1 Main Street",
+            "1 Main Street HASTINGS 4122",
+            "1 Main Street HAVELOCK NORTH 4130",
+        )
+
+    assert list(error.value.suggestions) == [
+        "1 Main Street HASTINGS 4122 (1)",
+        "1 Main Street HAVELOCK NORTH 4130 (2)",
+    ]
+
+
+@pytest.mark.parametrize(
+    ("address", "locations", "picked"),
+    [
+        (
+            "2 Main Street",
+            ("2 Main Street East HASTINGS 4122", "2 Main Street HASTINGS 4122"),
+            2,
+        ),
+        (
+            "2 Main Street",
+            ("12 Main Street HAVELOCK NORTH 4130", "2 Main Street HAVELOCK NORTH 4130"),
+            2,
+        ),
+        (
+            "2 Main Street",
+            ("12 Main Street 4122", "2 Main Street 4122"),
+            2,
+        ),
+        (
+            "2 main street hastings 4122",
+            ("12 Main Street HASTINGS 4122", "2 Main Street HASTINGS 4122"),
+            2,
+        ),
+    ],
+    ids=["street qualifier", "multi-word town", "no town", "full location"],
+)
+def test_hastings_retriever_matches_the_whole_street_address(
+    address, locations, picked
+) -> None:
+    source = _hastings_retrieve(address, *locations)
+
+    assert source.session.calls[-1][1] == {"v": f"v{picked}", "s": picked, "r": picked}
+
+
+def test_hastings_retriever_does_not_pick_a_qualified_street() -> None:
+    from waste_collection_schedule.exceptions import (
+        SourceArgAmbiguousWithSuggestions,
+    )
+
+    with pytest.raises(SourceArgAmbiguousWithSuggestions):
+        _hastings_retrieve(
+            "2 Main Street",
+            "12 Main Street HASTINGS 4122",
+            "2 Main Street East HASTINGS 4122",
+        )
