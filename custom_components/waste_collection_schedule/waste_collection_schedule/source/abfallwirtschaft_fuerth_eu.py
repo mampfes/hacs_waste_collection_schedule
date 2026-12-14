@@ -15,6 +15,7 @@ API_URL = "https://abfallwirtschaft.fuerth.eu/termine.php"
 
 ICON_MAP = {
     "Restabfall": Icons.GENERAL_WASTE,
+    "Bioabfall": Icons.BIO_KITCHEN,
     "Biotonne": Icons.BIO_KITCHEN,
     "Gelber Sack": Icons.PLASTIC_PACKAGING,
     "Altpapier": Icons.PAPER,
