@@ -36,7 +36,7 @@ ruff check --fix <path> && ruff format <path>                    # lint + format
 pre-commit install                                               # activate git hook (run once after cloning)
 ```
 
-PRs target `master` of `mampfes/hacs_waste_collection_schedule`.
+New sources and breaking changes target `release/3.0.0` of `mampfes/hacs_waste_collection_schedule`; non-breaking fixes to existing sources target `master`.
 
 ## Copilot commands and agents
 

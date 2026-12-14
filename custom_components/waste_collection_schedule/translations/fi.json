@@ -5113,6 +5113,33 @@
         },
         "data_description": {}
       },
+      "args_kirchham_at": {
+        "title": "Määritä lähde",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "hausnummer": "Talon numero",
+          "strasse": "Katu"
+        },
+        "data_description": {
+          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
+          "hausnummer": "Talon numero.",
+          "strasse": "Kadun nimi."
+        }
+      },
+      "reconfigure_kirchham_at": {
+        "title": "Määritä lähde uudelleen",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "hausnummer": "Talon numero",
+          "strasse": "Katu"
+        },
+        "data_description": {
+          "hausnummer": "Talon numero.",
+          "strasse": "Kadun nimi."
+        }
+      },
       "args_koppl_at": {
         "title": "Määritä lähde",
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
@@ -5774,6 +5801,26 @@
           "hausnummer": "Talon numero.",
           "strasse": "Kadun nimi."
         }
+      },
+      "args_gem_georgen_salzburg_at": {
+        "title": "Määritä lähde",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "restmuell_cadence": "Restmuell Cadence"
+        },
+        "data_description": {
+          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä."
+        }
+      },
+      "reconfigure_gem_georgen_salzburg_at": {
+        "title": "Määritä lähde uudelleen",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "restmuell_cadence": "Restmuell Cadence"
+        },
+        "data_description": {}
       },
       "args_kanzian_at": {
         "title": "Määritä lähde",
@@ -11107,12 +11154,10 @@
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi",
-          "bezirk": "Kaupunginosa",
           "ort": "Kunta"
         },
         "data_description": {
           "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
-          "bezirk": "Kaupunginosasi tai kunnan osa.",
           "ort": "Kuntasi nimi palveluntarjoajan verkkosivuston mukaisesti."
         }
       },
@@ -11121,11 +11166,9 @@
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi",
-          "bezirk": "Kaupunginosa",
           "ort": "Kunta"
         },
         "data_description": {
-          "bezirk": "Kaupunginosasi tai kunnan osa.",
           "ort": "Kuntasi nimi palveluntarjoajan verkkosivuston mukaisesti."
         }
       },
@@ -11675,6 +11718,31 @@
           "city": "Kuntasi nimi palveluntarjoajan verkkosivuston mukaisesti.",
           "house_number": "Talon numero.",
           "street": "Kadun nimi."
+        }
+      },
+      "args_awb_neu_ulm_de": {
+        "title": "Määritä lähde",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "bezirk": "Bezirk",
+          "gemeinde": "Kunta"
+        },
+        "data_description": {
+          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
+          "gemeinde": "Kuntasi nimi palveluntarjoajan verkkosivuston mukaisesti."
+        }
+      },
+      "reconfigure_awb_neu_ulm_de": {
+        "title": "Määritä lähde uudelleen",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "bezirk": "Bezirk",
+          "gemeinde": "Kunta"
+        },
+        "data_description": {
+          "gemeinde": "Kuntasi nimi palveluntarjoajan verkkosivuston mukaisesti."
         }
       },
       "args_jumomind_de": {
@@ -13075,6 +13143,26 @@
         "data_description": {
           "district": "Kaupunginosasi tai kunnan osa."
         }
+      },
+      "args_chiemgau_recycling_rosenheim": {
+        "title": "Määritä lähde",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "zone": "Vyöhyke"
+        },
+        "data_description": {
+          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä."
+        }
+      },
+      "reconfigure_chiemgau_recycling_rosenheim": {
+        "title": "Määritä lähde uudelleen",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "zone": "Vyöhyke"
+        },
+        "data_description": {}
       },
       "args_karlsruhe_de": {
         "title": "Määritä lähde",
@@ -14710,12 +14798,10 @@
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi",
-          "bezirk": "Kaupunginosa",
           "ort": "Kunta"
         },
         "data_description": {
           "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
-          "bezirk": "Kaupunginosasi tai kunnan osa.",
           "ort": "Kuntasi nimi palveluntarjoajan verkkosivuston mukaisesti."
         }
       },
@@ -14724,11 +14810,9 @@
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi",
-          "bezirk": "Kaupunginosa",
           "ort": "Kunta"
         },
         "data_description": {
-          "bezirk": "Kaupunginosasi tai kunnan osa.",
           "ort": "Kuntasi nimi palveluntarjoajan verkkosivuston mukaisesti."
         }
       },
@@ -15248,6 +15332,7 @@
           "calendar_title": "Kalenterin nimi",
           "altpapier": "Altpapier",
           "bioabfall": "Bioabfall",
+          "gelbe_tonne": "Gelbe Tonne",
           "gelber_sack": "Gelber Sack",
           "municipal": "Municipal",
           "restabfall": "Restabfall"
@@ -15263,6 +15348,7 @@
           "calendar_title": "Kalenterin nimi",
           "altpapier": "Altpapier",
           "bioabfall": "Bioabfall",
+          "gelbe_tonne": "Gelbe Tonne",
           "gelber_sack": "Gelber Sack",
           "municipal": "Municipal",
           "restabfall": "Restabfall"
@@ -19060,6 +19146,33 @@
           "url": "URL"
         },
         "data_description": {}
+      },
+      "args_szelektivkft_hu": {
+        "title": "Määritä lähde",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "district": "Kaupunginosa",
+          "municipality": "Kunta"
+        },
+        "data_description": {
+          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
+          "district": "Kaupunginosasi tai kunnan osa.",
+          "municipality": "Kuntasi nimi palveluntarjoajan verkkosivuston mukaisesti."
+        }
+      },
+      "reconfigure_szelektivkft_hu": {
+        "title": "Määritä lähde uudelleen",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "district": "Kaupunginosa",
+          "municipality": "Kunta"
+        },
+        "data_description": {
+          "district": "Kaupunginosasi tai kunnan osa.",
+          "municipality": "Kuntasi nimi palveluntarjoajan verkkosivuston mukaisesti."
+        }
       },
       "args_eth_erd_hu": {
         "title": "Määritä lähde",

@@ -1275,6 +1275,11 @@
     "howto": {},
     "urls": {}
   },
+  "kirchham_at": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/kirchham_at.md",
+    "howto": {},
+    "urls": {}
+  },
   "koppl_at": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/koppl_at.md",
     "howto": {},
@@ -1433,6 +1438,11 @@
   },
   "schaerding_ooe_gv_at": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/schaerding_ooe_gv_at.md",
+    "howto": {},
+    "urls": {}
+  },
+  "gem_georgen_salzburg_at": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/gem_georgen_salzburg_at.md",
     "howto": {},
     "urls": {}
   },
@@ -2697,7 +2707,7 @@
   "awb_mainz_bingen_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/awb_mainz_bingen_de.md",
     "howto": {
-      "en": "This legacy source name remains deprecated; prefer kaw_mainz_bingen_de. Existing bezirk, ort and saved strasse arguments remain accepted. The current KAW API only needs district and municipality. Collection dates and canonical waste types are unchanged."
+      "en": "This legacy source name remains deprecated: KAW moved the calendar of Landkreis Mainz-Bingen to Müllmax. Use muellmax_de with service Mzb and mm_frm_ort_sel set to your town as in the Ort list of https://www.muellmax.de/abfallkalender/mzb/res/MzbStart.php. Existing bezirk, ort and saved strasse arguments remain accepted; only ort is used."
     },
     "urls": {}
   },
@@ -2794,6 +2804,14 @@
   "regioentsorgung_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/regioentsorgung_de.md",
     "howto": {},
+    "urls": {}
+  },
+  "awb_neu_ulm_de": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/awb_neu_ulm_de.md",
+    "howto": {
+      "de": "Geben Sie Ihre Gemeinde so an, wie sie auf https://www.awb-neu-ulm.de/abfuhrtermine aufgeführt ist, zum Beispiel `Illertissen` oder `Kellmünz a. d. Iller`. Illertissen, Weißenhorn, Buch und Pfaffenhofen a. d. Roth sind in Abfuhrbezirke eingeteilt: Öffnen Sie den Kalender Ihrer Gemeinde, suchen Sie Ihre Straße oder Ihren Ortsteil im Kopf des Kalenders und geben Sie die Nummer des Bezirks an, zum Beispiel `1`. Bei den übrigen Gemeinden bleibt der Bezirk leer. Unterstützt werden nur die auf dieser Seite aufgeführten Gemeinden; für die Stadt Neu-Ulm gibt es die eigene Quelle `neu_ulm_de`.",
+      "en": "Enter your municipality as listed on https://www.awb-neu-ulm.de/abfuhrtermine, for example `Illertissen` or `Kellmünz a. d. Iller`. Illertissen, Weißenhorn, Buch and Pfaffenhofen a. d. Roth are divided into collection districts: open your municipality's calendar, look up your street or village in its header and enter the number of its `Bezirk`, for example `1`. Leave the district empty for the other municipalities. Only the municipalities listed on that page are covered; the city of Neu-Ulm has its own source, `neu_ulm_de`."
+    },
     "urls": {}
   },
   "jumomind_de": {
@@ -3069,6 +3087,14 @@
   "chiemgau_recycling_lk_rosenheim": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/chiemgau_recycling_lk_rosenheim.md",
     "howto": {},
+    "urls": {}
+  },
+  "chiemgau_recycling_rosenheim": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/chiemgau_recycling_rosenheim.md",
+    "howto": {
+      "de": "Suchen Sie Ihre Straße in 'Zonen nach Straßen' für die Stadt Rosenheim unter https://chiemgau-recycling.de/#abfuhrplaene und geben Sie die Nummer der Zone ein, z.B. 1.",
+      "en": "Look up your street in 'Zonen nach Straßen' for Stadt Rosenheim at https://chiemgau-recycling.de/#abfuhrplaene and enter the zone number, e.g. 1."
+    },
     "urls": {}
   },
   "karlsruhe_de": {
@@ -3402,7 +3428,9 @@
   },
   "kaw_mainz_bingen_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/kaw_mainz_bingen_de.md",
-    "howto": {},
+    "howto": {
+      "en": "This source is deprecated: KAW moved the calendar of Landkreis Mainz-Bingen to Müllmax. Use muellmax_de with service Mzb and mm_frm_ort_sel set to your town as in the Ort list of https://www.muellmax.de/abfallkalender/mzb/res/MzbStart.php. Existing bezirk, ort and saved strasse arguments remain accepted; only ort is used."
+    },
     "urls": {}
   },
   "ics_kecl_de": {
@@ -3502,7 +3530,8 @@
   "landkreis_helmstedt_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/landkreis_helmstedt_de.md",
     "howto": {
-      "en": "Visit https://www.landkreis-helmstedt.de/portal/seiten/abfuhrkalender-900000002-34150.html and first get the name of the ICS calendar on the website for your municipal, then open the related PDF calendar and find the collection areas."
+      "de": "Öffne https://www.landkreis-helmstedt.de/portal/seiten/abfuhrkalender-900000002-34150.html und finde den Namen des ICS-Kalenders deiner Gemeinde heraus (ohne Jahr und Dateiendung). Öffne danach den PDF-Kalender und suche die passenden Abfuhrgebiete. Für die Gelbe Tonne öffne den Kalender deiner Gemeinde auf https://prezero.com/de/landkreis-helmstedt und suche dein Gebiet in der Straßenliste auf der letzten Seite. Gelber Sack wird nur genutzt, solange der Kalender des Landkreises ihn enthält.",
+      "en": "Visit https://www.landkreis-helmstedt.de/portal/seiten/abfuhrkalender-900000002-34150.html and get the name of the ICS calendar for your municipality (without year and file extension), then open the related PDF calendar and find the collection areas. For the Gelbe Tonne, open your municipality's calendar on https://prezero.com/de/landkreis-helmstedt and look up your area (Gebiet) in the street list on its last page. Gelber Sack is only used while the county calendar still lists it."
     },
     "urls": {}
   },
@@ -4280,6 +4309,13 @@
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/stkh_hu.md",
     "howto": {
       "en": "Find your municipality's waste calendar (hulladéknaptár) PDF on https://www.stkh.hu (Szolgáltatásaink), then enter the direct PDF link as the 'Calendar PDF URL' value."
+    },
+    "urls": {}
+  },
+  "szelektivkft_hu": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/szelektivkft_hu.md",
+    "howto": {
+      "en": "Enter your settlement as listed on https://szelektivkft.hu/telepulesek (accents optional, e.g. 'Szirák'). Leave 'District' empty unless your town's calendar has several districts or programmes (e.g. Bátonyterenye: 'Kisterenye'; Jászberény: 'B. program; 3. program', the selective and the green-waste programme separated by ';'). Towns that publish only a street plan (Eger, Hatvan) are not supported."
     },
     "urls": {}
   },
@@ -6080,8 +6116,8 @@
   "kvatg_ch": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/kvatg_ch.md",
     "howto": {
-      "de": "Suchen Sie Ihre Gemeinde auf https://www.kvatg.ch/fuer-private/entsorgungsplaene-1/ und geben Sie deren Namen ein. Falls der Entsorgungsplan Ihrer Gemeinde eine Sammlung nach Zonen unterteilt (z. B. die Grüngut-Gebiete in Kreuzlingen oder die Abfuhrgebiete in Frauenfeld), können Sie optional den Zonennamen wie im Plan gedruckt angeben; bei einem ungültigen Wert wird eine Liste der gültigen Namen angezeigt. Nur für Kreuzlingen wählt kehricht_zone die Kehricht-Zone des städtischen Zonenplans ('Süd & Tägerwilen', 'Nord und Ost' oder 'Zentrum'); leer lassen für alle drei.",
-      "en": "Find your community on https://www.kvatg.ch/fuer-private/entsorgungsplaene-1/ and enter its name. If your community's disposal plan splits a collection by zone (e.g. the green waste districts in Kreuzlingen or the collection areas in Frauenfeld), you can optionally enter the zone name as printed in the plan; an invalid value shows a list of the valid names. Only for Kreuzlingen, kehricht_zone selects the household-waste zone of the city's own zone plan ('Süd & Tägerwilen', 'Nord und Ost' or 'Zentrum'); leave it empty to get all three."
+      "de": "Suchen Sie Ihre Gemeinde auf https://www.kvatg.ch/fuer-private/entsorgungsplaene/ und geben Sie deren Namen ein. Falls der Entsorgungsplan Ihrer Gemeinde eine Sammlung nach Zonen unterteilt (z. B. die Grüngut-Gebiete in Kreuzlingen oder die Abfuhrgebiete in Frauenfeld), können Sie optional den Zonennamen wie im Plan gedruckt angeben; bei einem ungültigen Wert wird eine Liste der gültigen Namen angezeigt. Nur für Kreuzlingen wählt kehricht_zone die Kehricht-Zone des städtischen Zonenplans ('Süd & Tägerwilen', 'Nord und Ost' oder 'Zentrum'); leer lassen für alle drei.",
+      "en": "Find your community on https://www.kvatg.ch/fuer-private/entsorgungsplaene/ and enter its name. If your community's disposal plan splits a collection by zone (e.g. the green waste districts in Kreuzlingen or the collection areas in Frauenfeld), you can optionally enter the zone name as printed in the plan; an invalid value shows a list of the valid names. Only for Kreuzlingen, kehricht_zone selects the household-waste zone of the city's own zone plan ('Süd & Tägerwilen', 'Nord und Ost' or 'Zentrum'); leave it empty to get all three."
     },
     "urls": {}
   },
@@ -6535,7 +6571,9 @@
   },
   "blackburn_gov_uk": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/blackburn_gov_uk.md",
-    "howto": {},
+    "howto": {
+      "en": "Look up your UPRN at https://www.findmyaddress.co.uk/, or search your postcode on https://blackburn.gov.uk/waste-collection-schedule and copy the number from the 'Add to iCalendar' link."
+    },
     "urls": {
       "url_www_findmyaddress_co_uk": "https://www.findmyaddress.co.uk/"
     }

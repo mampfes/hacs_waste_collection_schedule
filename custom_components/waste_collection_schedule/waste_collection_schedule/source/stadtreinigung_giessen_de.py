@@ -23,7 +23,7 @@ from waste_collection_schedule.parsers import IcsParser
 from waste_collection_schedule.retrievers import Lookup, LookupChainRetriever
 from waste_collection_schedule.transformers import ICSTransformer
 
-_BASE_URL = "https://stadtreinigung.giessen.de/akal/akal1.php"
+_BASE_URL = "https://stadtreinigung.giessen.de/akal/akal.php"
 
 
 def _clean_type(label: str) -> str:
@@ -156,6 +156,7 @@ class Source(BaseSource):
         type_value_map={
             "Astwerkabfuhr": wt.GARDEN_WASTE,
             "Weihnachtsbaum": wt.GARDEN_WASTE,
+            "Weihnachtsbaumabfuhr": wt.GARDEN_WASTE,
         },
     )
 
