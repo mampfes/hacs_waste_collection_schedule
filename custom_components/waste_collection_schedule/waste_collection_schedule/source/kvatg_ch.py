@@ -23,7 +23,7 @@ COUNTRY = "ch"
 
 SOURCE_CODEOWNERS = ["@Smn-hns"]
 
-_OVERVIEW_URL = "https://www.kvatg.ch/fuer-private/entsorgungsplaene-1/"
+_OVERVIEW_URL = "https://www.kvatg.ch/fuer-private/entsorgungsplaene/"
 
 # The KVA plan for Kreuzlingen contains no Kehricht dates — the city publishes
 # its own zone plan (a map PDF with a parseable zone/weekday legend) here:
@@ -231,22 +231,22 @@ PARAM_DESCRIPTIONS = {
 }
 
 HOW_TO_GET_ARGUMENTS_DESCRIPTION = {
-    "en": "Find your community on https://www.kvatg.ch/fuer-private/entsorgungsplaene-1/ "
+    "en": "Find your community on https://www.kvatg.ch/fuer-private/entsorgungsplaene/ "
     "and enter its name. If your community's disposal plan splits a collection "
     "by zone (e.g. the green waste districts in Kreuzlingen or the collection "
     "areas in Frauenfeld), you can optionally enter the zone name as printed "
     "in the plan.",
-    "de": "Suchen Sie Ihre Gemeinde auf https://www.kvatg.ch/fuer-private/entsorgungsplaene-1/ "
+    "de": "Suchen Sie Ihre Gemeinde auf https://www.kvatg.ch/fuer-private/entsorgungsplaene/ "
     "und geben Sie deren Namen ein. Falls der Entsorgungsplan Ihrer Gemeinde "
     "eine Sammlung nach Zonen unterteilt (z. B. die Grüngut-Gebiete in "
     "Kreuzlingen oder die Abfuhrgebiete in Frauenfeld), können Sie optional "
     "den Zonennamen wie im Plan gedruckt angeben.",
-    "it": "Cerca il tuo comune su https://www.kvatg.ch/fuer-private/entsorgungsplaene-1/ "
+    "it": "Cerca il tuo comune su https://www.kvatg.ch/fuer-private/entsorgungsplaene/ "
     "e inserisci il suo nome. Se il piano di smaltimento del tuo comune "
     "suddivide una raccolta per zone (ad es. le aree del verde a Kreuzlingen "
     "o le zone di raccolta a Frauenfeld), puoi facoltativamente indicare il "
     "nome della zona come stampato nel piano.",
-    "fr": "Recherchez votre commune sur https://www.kvatg.ch/fuer-private/entsorgungsplaene-1/ "
+    "fr": "Recherchez votre commune sur https://www.kvatg.ch/fuer-private/entsorgungsplaene/ "
     "et saisissez son nom. Si le plan d'élimination de votre commune répartit "
     "une collecte par zones (p. ex. les secteurs de déchets verts à "
     "Kreuzlingen ou les zones de collecte à Frauenfeld), vous pouvez "
@@ -559,6 +559,12 @@ def _attach_headers(
     return headers
 
 
+_ORGANISER_RE = re.compile(
+    r"(Pfadi|KVE|TV|STV|FC|Jubla|Cevi|Blauring|Jungwacht|Schule|Verein|"
+    r"Turnverein|Musikgesellschaft|Musikverein)\b"
+)
+
+
 def _clean_zone_label(label: str) -> str:
     label = re.sub(r"-\s+(?=[a-zäöü])", "", label)  # re-join hyphenated wraps
     label = re.sub(r"\s*,\s*", ", ", label)
@@ -629,11 +635,17 @@ def _parse_grids(
                     for w2 in words
                     if abs(w2["y0"] - w["y0"]) < 3 and 0 < w2["x0"] - w["x0"] < 250
                 ]
-                rest = " ".join(
-                    x["text"] for x in sorted(same_row, key=lambda x: x["x0"])[:6]
-                )
+                parts = []
+                for x in sorted(same_row, key=lambda x: x["x0"])[:6]:
+                    if x["text"][:1] in "¹²³⁴":  # next footnote on the same row
+                        break
+                    parts.append(x["text"])
+                rest = " ".join(parts)
             if rest and marker not in legend and re.match(r"[A-ZÄÖÜ]", rest):
                 legend[marker] = rest.strip(" :,")
+    # footnotes naming the collecting organisation ("¹ Pfadi", "² KVE") are
+    # not zones: every household is served on all of these dates
+    organiser_markers = {m for m, label in legend.items() if _ORGANISER_RE.match(label)}
 
     results: list[tuple] = []
     gruengut_zones: list[dict] = []
@@ -677,7 +689,9 @@ def _parse_grids(
             days = [int(m.group(1))] + ([int(m.group(2))] if m.group(2) else [])
             marker = m.group(3) or ""
             zone = None
-            if marker in "¹²³⁴" and marker:
+            if marker in organiser_markers:
+                pass  # collecting organisation, not a zone
+            elif marker in "¹²³⁴" and marker:
                 zone = legend.get(marker, f"Zone {'¹²³⁴'.index(marker) + 1}")
             elif zones:
                 near = min(zones, key=lambda z: abs(z["y"] - t["y0"]))
@@ -944,7 +958,9 @@ def _expand_span(year: int, span: dict) -> list[date]:
 # ---------------------------------------------------------------------------
 
 
-def _fetch_kreuzlingen_city_kehricht(year: int) -> set[tuple[str, str | None, date]]:
+def _fetch_kreuzlingen_city_kehricht(
+    years: set[int],
+) -> set[tuple[str, str | None, date]]:
     """Weekly Kehricht events from the city of Kreuzlingen's own zone plan.
 
     The plan is a map PDF, but its legend is machine-readable: each zone
@@ -986,8 +1002,9 @@ def _fetch_kreuzlingen_city_kehricht(year: int) -> set[tuple[str, str | None, da
         title = re.sub(r"[^\w\s&/,.\-]", "", title, flags=re.UNICODE)
         title = re.sub(r"^Kreuzlingen\s*", "", title)
         zone = re.sub(r"\s+", " ", title).strip(" &,") or None
-        for d in _expand_weekday(year, _WEEKDAYS[wd_w["text"]]):
-            events.add(("Kehricht", zone, d))
+        for year in years:
+            for d in _expand_weekday(year, _WEEKDAYS[wd_w["text"]]):
+                events.add(("Kehricht", zone, d))
     if not events:
         raise ValueError("no zone/weekday legend found in the city Kehricht plan")
     return events
@@ -1010,7 +1027,48 @@ class Source:
         self._kehricht_zone = kehricht_zone
 
     def fetch(self) -> list[Collection]:
-        pdf_stream = self._download_pdf()
+        # The overview page links only one plan per community. Towards the end
+        # of a year this is already next year's plan, so the current year's
+        # plan is fetched in addition (best effort) to keep the remaining
+        # dates of the running year.
+        streams = self._download_pdfs()
+        events, year = self._parse_plan(streams[0])
+        years = {year}
+        for extra in streams[1:]:
+            try:
+                extra_events, extra_year = self._parse_plan(extra)
+            except Exception as e:
+                _LOGGER.warning(
+                    "Could not parse the current-year KVA Thurgau plan for '%s': %s",
+                    self._community,
+                    e,
+                )
+                continue
+            events |= extra_events
+            years.add(extra_year)
+
+        # Kreuzlingen publishes its Kehricht weekdays only in the city's own
+        # zone plan; fetch it in addition to the KVA plan. The city zones are
+        # a different system than the Grüngut districts, hence the separate
+        # kehricht_zone argument.
+        city_events: set[tuple[str, str | None, date]] = set()
+        if _normalize(self._community) == "kreuzlingen":
+            try:
+                city_events = _fetch_kreuzlingen_city_kehricht(years)
+            except Exception as e:
+                _LOGGER.warning(
+                    "Could not fetch the Kreuzlingen city Kehricht plan: %s", e
+                )
+        if self._kehricht_zone and not city_events:
+            raise SourceArgumentNotFoundWithSuggestions(
+                "kehricht_zone", self._kehricht_zone, []
+            )
+
+        return self._build_collections(events, city_events)
+
+    def _parse_plan(
+        self, pdf_stream: io.BytesIO
+    ) -> tuple[set[tuple[str, str | None, date]], int]:
         words = _extract_words(pdf_stream)
 
         year = _find_year(words)
@@ -1094,30 +1152,13 @@ class Source:
                 self._community,
             )
 
-        # Kreuzlingen publishes its Kehricht weekdays only in the city's own
-        # zone plan; fetch it in addition to the KVA plan. The city zones are
-        # a different system than the Grüngut districts, hence the separate
-        # kehricht_zone argument.
-        city_events: set[tuple[str, str | None, date]] = set()
-        if _normalize(self._community) == "kreuzlingen":
-            try:
-                city_events = _fetch_kreuzlingen_city_kehricht(year)
-            except Exception as e:
-                _LOGGER.warning(
-                    "Could not fetch the Kreuzlingen city Kehricht plan: %s", e
-                )
-        if self._kehricht_zone and not city_events:
-            raise SourceArgumentNotFoundWithSuggestions(
-                "kehricht_zone", self._kehricht_zone, []
-            )
-
-        return self._build_collections(events, city_events)
+        return events, year
 
     # ------------------------------------------------------------------
     # Internal helpers
     # ------------------------------------------------------------------
 
-    def _download_pdf(self) -> io.BytesIO:
+    def _download_pdfs(self) -> list[io.BytesIO]:
         r = requests.get(_OVERVIEW_URL, timeout=30)
         r.raise_for_status()
         soup = BeautifulSoup(r.text, "html.parser")
@@ -1143,7 +1184,41 @@ class Source:
 
         r_pdf = requests.get(pdf_link, timeout=30)
         r_pdf.raise_for_status()
-        return io.BytesIO(r_pdf.content)
+        streams = [io.BytesIO(r_pdf.content)]
+
+        # If the linked plan is for a future year, also try the plan of the
+        # running year. It is no longer linked, but usually still online; the
+        # folder name is spelled inconsistently between years.
+        today_year = date.today().year
+        m = re.search(r"_(20\d{2})_", pdf_link.rsplit("/", 1)[-1])
+        if m and int(m.group(1)) > today_year:
+            linked_year = m.group(1)
+            base = pdf_link.replace(linked_year, str(today_year))
+            candidates = [base]
+            for spelling, alternative in (
+                ("Entsorgungsplane_", "Entsorgungsplaene_"),
+                ("Entsorgungsplaene_", "Entsorgungsplane_"),
+            ):
+                if spelling in base:
+                    candidates.append(base.replace(spelling, alternative))
+            for url in candidates:
+                try:
+                    r_old = requests.get(url, timeout=30)
+                except requests.RequestException:
+                    continue
+                if r_old.ok and r_old.content[:4] == b"%PDF":
+                    streams.append(io.BytesIO(r_old.content))
+                    break
+            else:
+                _LOGGER.warning(
+                    "KVA Thurgau links only the %s plan for '%s' and the %s "
+                    "plan could not be found; remaining %s dates are missing.",
+                    linked_year,
+                    self._community,
+                    today_year,
+                    today_year,
+                )
+        return streams
 
     @staticmethod
     def _select_zone(

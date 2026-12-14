@@ -2,7 +2,7 @@
 
 Support for schedules provided by [KVA Thurgau (Kehrichtverwertungsanlage Thurgau)](https://www.kvatg.ch), covering the 70 municipalities of the canton of Thurgau and neighbouring communities (including some in the cantons of Schaffhausen and St. Gallen) that publish their disposal plan ("Entsorgungsplan") through KVA Thurgau.
 
-The source downloads the current disposal-plan PDF of your community from [kvatg.ch](https://www.kvatg.ch/fuer-private/entsorgungsplaene-1/) and extracts all collections it contains:
+The source downloads the current disposal-plan PDF of your community from [kvatg.ch](https://www.kvatg.ch/fuer-private/entsorgungsplaene/) and extracts all collections it contains:
 
 - **Kehricht** (household waste): expanded weekly from the collection weekday stated in the plan ("Abfuhrtag: Dienstag"). Holiday shifts ("Verschiebedaten") are applied where the plan lists explicit replacement dates; otherwise the regular weekday is shown for those weeks — check [kvatg.ch](https://www.kvatg.ch) around public holidays.
 - **Papier / Karton**: the printed collection dates, including per-village zones and separate paper/cardboard tours where the plan splits them.
@@ -30,7 +30,7 @@ waste_collection_schedule:
 **community**
 *(string) (required)*
 
-Community name exactly as listed on the [Entsorgungspläne page](https://www.kvatg.ch/fuer-private/entsorgungsplaene-1/), e.g. `Kreuzlingen`, `Sulgen`, `Stein am Rhein`.
+Community name exactly as listed on the [Entsorgungspläne page](https://www.kvatg.ch/fuer-private/entsorgungsplaene/), e.g. `Kreuzlingen`, `Sulgen`, `Stein am Rhein`.
 
 **zone**
 *(string) (optional)*
@@ -66,7 +66,7 @@ waste_collection_schedule:
 
 ## How to get the source arguments
 
-Open the [Entsorgungspläne listing](https://www.kvatg.ch/fuer-private/entsorgungsplaene-1/) and use your community name as `community`. Open your community's PDF to see whether any collection is split by zone; if so, use the zone name as printed in the plan (left of the date grid) as `zone`.
+Open the [Entsorgungspläne listing](https://www.kvatg.ch/fuer-private/entsorgungsplaene/) and use your community name as `community`. Open your community's PDF to see whether any collection is split by zone; if so, use the zone name as printed in the plan (left of the date grid) as `zone`.
 
 ## Known limitations
 
