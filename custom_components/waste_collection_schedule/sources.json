@@ -4423,6 +4423,12 @@
       "id": "citiesapps_com"
     },
     {
+      "title": "St. Georgen bei Salzburg",
+      "module": "gem_georgen_salzburg_at",
+      "default_params": {},
+      "id": "gem_georgen_salzburg_at"
+    },
+    {
       "title": "St. Jakob im Rosental",
       "module": "ics",
       "default_params": {},

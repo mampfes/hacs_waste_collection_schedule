@@ -1441,6 +1441,11 @@
     "howto": {},
     "urls": {}
   },
+  "gem_georgen_salzburg_at": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/gem_georgen_salzburg_at.md",
+    "howto": {},
+    "urls": {}
+  },
   "kanzian_at": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/kanzian_at.md",
     "howto": {},
