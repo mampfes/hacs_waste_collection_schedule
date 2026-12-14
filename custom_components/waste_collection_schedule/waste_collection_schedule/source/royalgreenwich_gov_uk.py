@@ -52,6 +52,15 @@ HEADERS = {
 }
 
 
+def _parse_date_near(text: str, reference: datetime.date) -> datetime.date:
+    """Parse a date, choosing the year closest to reference if text has no year."""
+    candidates = [
+        parser.parse(text, fuzzy=True, default=datetime.datetime(year, 1, 1)).date()
+        for year in range(reference.year - 1, reference.year + 2)
+    ]
+    return min(candidates, key=lambda date: abs(date - reference))
+
+
 class Source:
     def __init__(
         self,
@@ -158,11 +167,12 @@ class Source:
             if len(row_dates) < 2:
                 continue
 
-            from_date = parser.parse(row_dates[0].text, fuzzy=True).date()
+            from_date = _parse_date_near(row_dates[0].text, datetime.date.today())
             to_date = (
                 from_date
-                if row_dates[1].text == "Collections as normal"
-                else parser.parse(row_dates[1].text, fuzzy=True).date()
+                if row_dates[1].text.strip().lower()
+                in ("no change", "collections as normal")
+                else _parse_date_near(row_dates[1].text, from_date)
             )
 
             result[from_date] = to_date
