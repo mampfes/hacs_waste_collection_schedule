@@ -13207,7 +13207,7 @@
         "data": {
           "calendar_title": "Kalender Titel",
           "city": "Ort",
-          "street": "Straße"
+          "street": "Straße / Ortsteil"
         },
         "data_description": {
           "calendar_title": "Ein lesbarerer oder benutzerfreundlicherer Name für den Müllkalender. Wenn nichts angegeben wird, wird der Name der Quelle verwendet."
@@ -13219,7 +13219,7 @@
         "data": {
           "calendar_title": "Kalender Titel",
           "city": "Ort",
-          "street": "Straße"
+          "street": "Straße / Ortsteil"
         },
         "data_description": {}
       },
