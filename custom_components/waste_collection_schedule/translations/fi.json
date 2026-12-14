@@ -11154,12 +11154,10 @@
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi",
-          "bezirk": "Kaupunginosa",
           "ort": "Kunta"
         },
         "data_description": {
           "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
-          "bezirk": "Kaupunginosasi tai kunnan osa.",
           "ort": "Kuntasi nimi palveluntarjoajan verkkosivuston mukaisesti."
         }
       },
@@ -11168,11 +11166,9 @@
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi",
-          "bezirk": "Kaupunginosa",
           "ort": "Kunta"
         },
         "data_description": {
-          "bezirk": "Kaupunginosasi tai kunnan osa.",
           "ort": "Kuntasi nimi palveluntarjoajan verkkosivuston mukaisesti."
         }
       },
@@ -11722,6 +11718,31 @@
           "city": "Kuntasi nimi palveluntarjoajan verkkosivuston mukaisesti.",
           "house_number": "Talon numero.",
           "street": "Kadun nimi."
+        }
+      },
+      "args_awb_neu_ulm_de": {
+        "title": "Määritä lähde",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "bezirk": "Bezirk",
+          "gemeinde": "Kunta"
+        },
+        "data_description": {
+          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
+          "gemeinde": "Kuntasi nimi palveluntarjoajan verkkosivuston mukaisesti."
+        }
+      },
+      "reconfigure_awb_neu_ulm_de": {
+        "title": "Määritä lähde uudelleen",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "bezirk": "Bezirk",
+          "gemeinde": "Kunta"
+        },
+        "data_description": {
+          "gemeinde": "Kuntasi nimi palveluntarjoajan verkkosivuston mukaisesti."
         }
       },
       "args_jumomind_de": {
@@ -13122,6 +13143,26 @@
         "data_description": {
           "district": "Kaupunginosasi tai kunnan osa."
         }
+      },
+      "args_chiemgau_recycling_rosenheim": {
+        "title": "Määritä lähde",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "zone": "Vyöhyke"
+        },
+        "data_description": {
+          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä."
+        }
+      },
+      "reconfigure_chiemgau_recycling_rosenheim": {
+        "title": "Määritä lähde uudelleen",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "zone": "Vyöhyke"
+        },
+        "data_description": {}
       },
       "args_karlsruhe_de": {
         "title": "Määritä lähde",
@@ -14757,12 +14798,10 @@
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi",
-          "bezirk": "Kaupunginosa",
           "ort": "Kunta"
         },
         "data_description": {
           "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
-          "bezirk": "Kaupunginosasi tai kunnan osa.",
           "ort": "Kuntasi nimi palveluntarjoajan verkkosivuston mukaisesti."
         }
       },
@@ -14771,11 +14810,9 @@
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi",
-          "bezirk": "Kaupunginosa",
           "ort": "Kunta"
         },
         "data_description": {
-          "bezirk": "Kaupunginosasi tai kunnan osa.",
           "ort": "Kuntasi nimi palveluntarjoajan verkkosivuston mukaisesti."
         }
       },

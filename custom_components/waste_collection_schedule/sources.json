@@ -11271,6 +11271,14 @@
       "id": "lobbe_app"
     },
     {
+      "title": "Altenstadt",
+      "module": "awb_neu_ulm_de",
+      "default_params": {
+        "gemeinde": "Altenstadt"
+      },
+      "id": "awb_neu_ulm_de"
+    },
+    {
       "title": "Altgandersheim",
       "module": "nerdbridge_de",
       "default_params": {
@@ -11798,6 +11806,12 @@
         "customer": "ffb"
       },
       "id": "awido_de"
+    },
+    {
+      "title": "AWB Landkreis Neu-Ulm",
+      "module": "awb_neu_ulm_de",
+      "default_params": {},
+      "id": "awb_neu_ulm_de"
     },
     {
       "title": "AWB Oldenburg",
@@ -13449,6 +13463,14 @@
     },
     {
       "title": "Buch",
+      "module": "awb_neu_ulm_de",
+      "default_params": {
+        "gemeinde": "Buch"
+      },
+      "id": "awb_neu_ulm_de"
+    },
+    {
+      "title": "Buch",
       "module": "heimat_info_de",
       "default_params": {
         "commune": "buch"
@@ -13600,6 +13622,12 @@
       "module": "chiemgau_recycling_lk_rosenheim",
       "default_params": {},
       "id": "chiemgau_recycling_lk_rosenheim"
+    },
+    {
+      "title": "Chiemgau Recycling - Stadt Rosenheim",
+      "module": "chiemgau_recycling_rosenheim",
+      "default_params": {},
+      "id": "chiemgau_recycling_rosenheim"
     },
     {
       "title": "City of Karlsruhe",
@@ -16541,6 +16569,14 @@
       "id": "jumomind_de"
     },
     {
+      "title": "Holzheim",
+      "module": "awb_neu_ulm_de",
+      "default_params": {
+        "gemeinde": "Holzheim"
+      },
+      "id": "awb_neu_ulm_de"
+    },
+    {
       "title": "Holzkirch",
       "module": "buergerportal_de",
       "default_params": {
@@ -16761,6 +16797,14 @@
         "subdistrict": "Wangen"
       },
       "id": "buergerportal_de"
+    },
+    {
+      "title": "Illertissen",
+      "module": "awb_neu_ulm_de",
+      "default_params": {
+        "gemeinde": "Illertissen"
+      },
+      "id": "awb_neu_ulm_de"
     },
     {
       "title": "Ilm-Kreis",
@@ -16996,10 +17040,18 @@
       "id": "nerdbridge_de"
     },
     {
-      "title": "KAW Mainz und Mainz-Bingen A\u00f6R",
+      "title": "KAW Mainz und Mainz-Bingen A\u00f6R (Deprecated)",
       "module": "kaw_mainz_bingen_de",
       "default_params": {},
       "id": "kaw_mainz_bingen_de"
+    },
+    {
+      "title": "KAW Mainz und Mainz-Bingen A\u00f6R (Landkreis Mainz-Bingen)",
+      "module": "muellmax_de",
+      "default_params": {
+        "service": "Mzb"
+      },
+      "id": "muellmax_de"
     },
     {
       "title": "KECL Kommunalentsorgung Chemnitzer Land",
@@ -17020,6 +17072,14 @@
         "key": "0d7a92192ba3ae914c028ac37d73e222"
       },
       "id": "abfall_io_graphql"
+    },
+    {
+      "title": "Kellm\u00fcnz a. d. Iller",
+      "module": "awb_neu_ulm_de",
+      "default_params": {
+        "gemeinde": "Kellm\u00fcnz a. d. Iller"
+      },
+      "id": "awb_neu_ulm_de"
     },
     {
       "title": "Kierspe",
@@ -20372,6 +20432,14 @@
     },
     {
       "title": "Oberroth",
+      "module": "awb_neu_ulm_de",
+      "default_params": {
+        "gemeinde": "Oberroth"
+      },
+      "id": "awb_neu_ulm_de"
+    },
+    {
+      "title": "Oberroth",
       "module": "heimat_info_de",
       "default_params": {
         "commune": "oberroth"
@@ -20557,6 +20625,14 @@
       "id": "nerdbridge_de"
     },
     {
+      "title": "Osterberg",
+      "module": "awb_neu_ulm_de",
+      "default_params": {
+        "gemeinde": "Osterberg"
+      },
+      "id": "awb_neu_ulm_de"
+    },
+    {
       "title": "Osterbruch",
       "module": "nerdbridge_de",
       "default_params": {
@@ -20657,6 +20733,14 @@
         "commune": "pfaffenhausen"
       },
       "id": "heimat_info_de"
+    },
+    {
+      "title": "Pfaffenhofen a. d. Roth",
+      "module": "awb_neu_ulm_de",
+      "default_params": {
+        "gemeinde": "Pfaffenhofen a. d. Roth"
+      },
+      "id": "awb_neu_ulm_de"
     },
     {
       "title": "Pirmasens",
@@ -21038,6 +21122,14 @@
         "city": "Roetgen"
       },
       "id": "regioentsorgung_de"
+    },
+    {
+      "title": "Roggenburg",
+      "module": "awb_neu_ulm_de",
+      "default_params": {
+        "gemeinde": "Roggenburg"
+      },
+      "id": "awb_neu_ulm_de"
     },
     {
       "title": "Roggenburg",
@@ -22686,6 +22778,14 @@
     },
     {
       "title": "Unterroth",
+      "module": "awb_neu_ulm_de",
+      "default_params": {
+        "gemeinde": "Unterroth"
+      },
+      "id": "awb_neu_ulm_de"
+    },
+    {
+      "title": "Unterroth",
       "module": "heimat_info_de",
       "default_params": {
         "commune": "unterroth"
@@ -23104,6 +23204,14 @@
         "client": "Weimarer Land"
       },
       "id": "muellabfuhr_de"
+    },
+    {
+      "title": "Wei\u00dfenhorn",
+      "module": "awb_neu_ulm_de",
+      "default_params": {
+        "gemeinde": "Wei\u00dfenhorn"
+      },
+      "id": "awb_neu_ulm_de"
     },
     {
       "title": "Wellersen",

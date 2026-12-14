@@ -11149,12 +11149,10 @@
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
         "data": {
           "calendar_title": "Nazwa kalendarza",
-          "bezirk": "Dzielnica",
           "ort": "Gmina"
         },
         "data_description": {
           "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
-          "bezirk": "Twoja dzielnica lub część gminy.",
           "ort": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy."
         }
       },
@@ -11163,11 +11161,9 @@
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
         "data": {
           "calendar_title": "Nazwa kalendarza",
-          "bezirk": "Dzielnica",
           "ort": "Gmina"
         },
         "data_description": {
-          "bezirk": "Twoja dzielnica lub część gminy.",
           "ort": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy."
         }
       },
@@ -11717,6 +11713,31 @@
           "city": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
           "house_number": "Twój numer domu.",
           "street": "Nazwa Twojej ulicy."
+        }
+      },
+      "args_awb_neu_ulm_de": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "bezirk": "Bezirk",
+          "gemeinde": "Gmina"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "gemeinde": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy."
+        }
+      },
+      "reconfigure_awb_neu_ulm_de": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "bezirk": "Bezirk",
+          "gemeinde": "Gmina"
+        },
+        "data_description": {
+          "gemeinde": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy."
         }
       },
       "args_jumomind_de": {
@@ -13117,6 +13138,26 @@
         "data_description": {
           "district": "Twoja dzielnica lub część gminy."
         }
+      },
+      "args_chiemgau_recycling_rosenheim": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "zone": "Strefa"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło."
+        }
+      },
+      "reconfigure_chiemgau_recycling_rosenheim": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "zone": "Strefa"
+        },
+        "data_description": {}
       },
       "args_karlsruhe_de": {
         "title": "Konfiguruj źródło",
@@ -14752,12 +14793,10 @@
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
         "data": {
           "calendar_title": "Nazwa kalendarza",
-          "bezirk": "Dzielnica",
           "ort": "Gmina"
         },
         "data_description": {
           "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
-          "bezirk": "Twoja dzielnica lub część gminy.",
           "ort": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy."
         }
       },
@@ -14766,11 +14805,9 @@
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
         "data": {
           "calendar_title": "Nazwa kalendarza",
-          "bezirk": "Dzielnica",
           "ort": "Gmina"
         },
         "data_description": {
-          "bezirk": "Twoja dzielnica lub część gminy.",
           "ort": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy."
         }
       },

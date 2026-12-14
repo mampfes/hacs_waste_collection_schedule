@@ -11147,12 +11147,10 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "bezirk": "Naselje",
           "ort": "Občina"
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
-          "bezirk": "Vaše naselje ali del občine.",
           "ort": "Ime vaše občine, kot je prikazano na spletni strani ponudnika."
         }
       },
@@ -11161,11 +11159,9 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "bezirk": "Naselje",
           "ort": "Občina"
         },
         "data_description": {
-          "bezirk": "Vaše naselje ali del občine.",
           "ort": "Ime vaše občine, kot je prikazano na spletni strani ponudnika."
         }
       },
@@ -11715,6 +11711,31 @@
           "city": "Ime vaše občine, kot je prikazano na spletni strani ponudnika.",
           "house_number": "Vaša hišna številka.",
           "street": "Ime vaše ulice."
+        }
+      },
+      "args_awb_neu_ulm_de": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "bezirk": "Bezirk",
+          "gemeinde": "Občina"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
+          "gemeinde": "Ime vaše občine, kot je prikazano na spletni strani ponudnika."
+        }
+      },
+      "reconfigure_awb_neu_ulm_de": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "bezirk": "Bezirk",
+          "gemeinde": "Občina"
+        },
+        "data_description": {
+          "gemeinde": "Ime vaše občine, kot je prikazano na spletni strani ponudnika."
         }
       },
       "args_jumomind_de": {
@@ -13115,6 +13136,26 @@
         "data_description": {
           "district": "Vaše naselje ali del občine."
         }
+      },
+      "args_chiemgau_recycling_rosenheim": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "zone": "Cona"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used."
+        }
+      },
+      "reconfigure_chiemgau_recycling_rosenheim": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "zone": "Cona"
+        },
+        "data_description": {}
       },
       "args_karlsruhe_de": {
         "title": "Configure Source",
@@ -14750,12 +14791,10 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "bezirk": "Naselje",
           "ort": "Občina"
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
-          "bezirk": "Vaše naselje ali del občine.",
           "ort": "Ime vaše občine, kot je prikazano na spletni strani ponudnika."
         }
       },
@@ -14764,11 +14803,9 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "bezirk": "Naselje",
           "ort": "Občina"
         },
         "data_description": {
-          "bezirk": "Vaše naselje ali del občine.",
           "ort": "Ime vaše občine, kot je prikazano na spletni strani ponudnika."
         }
       },

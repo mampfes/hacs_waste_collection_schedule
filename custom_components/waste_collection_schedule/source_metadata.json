@@ -2707,7 +2707,7 @@
   "awb_mainz_bingen_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/awb_mainz_bingen_de.md",
     "howto": {
-      "en": "This legacy source name remains deprecated; prefer kaw_mainz_bingen_de. Existing bezirk, ort and saved strasse arguments remain accepted. The current KAW API only needs district and municipality. Collection dates and canonical waste types are unchanged."
+      "en": "This legacy source name remains deprecated: KAW moved the calendar of Landkreis Mainz-Bingen to Müllmax. Use muellmax_de with service Mzb and mm_frm_ort_sel set to your town as in the Ort list of https://www.muellmax.de/abfallkalender/mzb/res/MzbStart.php. Existing bezirk, ort and saved strasse arguments remain accepted; only ort is used."
     },
     "urls": {}
   },
@@ -2804,6 +2804,14 @@
   "regioentsorgung_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/regioentsorgung_de.md",
     "howto": {},
+    "urls": {}
+  },
+  "awb_neu_ulm_de": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/awb_neu_ulm_de.md",
+    "howto": {
+      "de": "Geben Sie Ihre Gemeinde so an, wie sie auf https://www.awb-neu-ulm.de/abfuhrtermine aufgeführt ist, zum Beispiel `Illertissen` oder `Kellmünz a. d. Iller`. Illertissen, Weißenhorn, Buch und Pfaffenhofen a. d. Roth sind in Abfuhrbezirke eingeteilt: Öffnen Sie den Kalender Ihrer Gemeinde, suchen Sie Ihre Straße oder Ihren Ortsteil im Kopf des Kalenders und geben Sie die Nummer des Bezirks an, zum Beispiel `1`. Bei den übrigen Gemeinden bleibt der Bezirk leer. Unterstützt werden nur die auf dieser Seite aufgeführten Gemeinden; für die Stadt Neu-Ulm gibt es die eigene Quelle `neu_ulm_de`.",
+      "en": "Enter your municipality as listed on https://www.awb-neu-ulm.de/abfuhrtermine, for example `Illertissen` or `Kellmünz a. d. Iller`. Illertissen, Weißenhorn, Buch and Pfaffenhofen a. d. Roth are divided into collection districts: open your municipality's calendar, look up your street or village in its header and enter the number of its `Bezirk`, for example `1`. Leave the district empty for the other municipalities. Only the municipalities listed on that page are covered; the city of Neu-Ulm has its own source, `neu_ulm_de`."
+    },
     "urls": {}
   },
   "jumomind_de": {
@@ -3079,6 +3087,14 @@
   "chiemgau_recycling_lk_rosenheim": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/chiemgau_recycling_lk_rosenheim.md",
     "howto": {},
+    "urls": {}
+  },
+  "chiemgau_recycling_rosenheim": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/chiemgau_recycling_rosenheim.md",
+    "howto": {
+      "de": "Suchen Sie Ihre Straße in 'Zonen nach Straßen' für die Stadt Rosenheim unter https://chiemgau-recycling.de/#abfuhrplaene und geben Sie die Nummer der Zone ein, z.B. 1.",
+      "en": "Look up your street in 'Zonen nach Straßen' for Stadt Rosenheim at https://chiemgau-recycling.de/#abfuhrplaene and enter the zone number, e.g. 1."
+    },
     "urls": {}
   },
   "karlsruhe_de": {
@@ -3412,7 +3428,9 @@
   },
   "kaw_mainz_bingen_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/kaw_mainz_bingen_de.md",
-    "howto": {},
+    "howto": {
+      "en": "This source is deprecated: KAW moved the calendar of Landkreis Mainz-Bingen to Müllmax. Use muellmax_de with service Mzb and mm_frm_ort_sel set to your town as in the Ort list of https://www.muellmax.de/abfallkalender/mzb/res/MzbStart.php. Existing bezirk, ort and saved strasse arguments remain accepted; only ort is used."
+    },
     "urls": {}
   },
   "ics_kecl_de": {

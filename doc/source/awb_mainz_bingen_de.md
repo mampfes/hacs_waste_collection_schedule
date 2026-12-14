@@ -2,9 +2,9 @@
 
 # Abfallwirtschaftsbetrieb LK Mainz-Bingen (Deprecated)
 
-Support for schedules provided by [Abfallwirtschaftsbetrieb LK Mainz-Bingen (Deprecated)](https://lk.kaw-mainz-bingen.de/de/Abfallentsorgung/Abfallkalender).
+Support for schedules provided by [Abfallwirtschaftsbetrieb LK Mainz-Bingen (Deprecated)](https://kaw-mainz-bingen.de/lk/abfuhrtermine).
 
-Deprecated source for Abfallwirtschaftsbetrieb LK Mainz-Bingen. Please use KAW Mainz und Mainz-Bingen AöR instead.
+Deprecated source for Abfallwirtschaftsbetrieb LK Mainz-Bingen. Please use Müllmax (muellmax_de) with service Mzb instead.
 
 ## Configuration via configuration.yaml
 
@@ -13,14 +13,10 @@ waste_collection_schedule:
   sources:
     - name: awb_mainz_bingen_de
       args:
-        bezirk: BEZIRK
         ort: ORT
 ```
 
 ### Configuration Variables
-
-**bezirk**  
-*(string) (required)*
 
 **ort**  
 *(string) (required)*
@@ -32,10 +28,9 @@ waste_collection_schedule:
   sources:
     - name: awb_mainz_bingen_de
       args:
-        bezirk: Stadt Ingelheim
         ort: Ingelheim Süd
 ```
 
 ## How to get the source arguments
 
-This legacy source name remains deprecated; prefer kaw_mainz_bingen_de. Existing bezirk, ort and saved strasse arguments remain accepted. The current KAW API only needs district and municipality. Collection dates and canonical waste types are unchanged.
+This legacy source name remains deprecated: KAW moved the calendar of Landkreis Mainz-Bingen to Müllmax. Use muellmax_de with service Mzb and mm_frm_ort_sel set to your town as in the Ort list of https://www.muellmax.de/abfallkalender/mzb/res/MzbStart.php. Existing bezirk, ort and saved strasse arguments remain accepted; only ort is used.

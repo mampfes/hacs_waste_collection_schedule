@@ -11149,12 +11149,10 @@
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
         "data": {
           "calendar_title": "Názov kalendára",
-          "bezirk": "Okres",
           "ort": "Obec"
         },
         "data_description": {
           "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
-          "bezirk": "Váš okres alebo časť obce.",
           "ort": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa."
         }
       },
@@ -11163,11 +11161,9 @@
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
         "data": {
           "calendar_title": "Názov kalendára",
-          "bezirk": "Okres",
           "ort": "Obec"
         },
         "data_description": {
-          "bezirk": "Váš okres alebo časť obce.",
           "ort": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa."
         }
       },
@@ -11717,6 +11713,31 @@
           "city": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa.",
           "house_number": "Vaše číslo domu.",
           "street": "Názov vašej ulice."
+        }
+      },
+      "args_awb_neu_ulm_de": {
+        "title": "Konfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "bezirk": "Bezirk",
+          "gemeinde": "Obec"
+        },
+        "data_description": {
+          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
+          "gemeinde": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa."
+        }
+      },
+      "reconfigure_awb_neu_ulm_de": {
+        "title": "Znovu nakonfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "bezirk": "Bezirk",
+          "gemeinde": "Obec"
+        },
+        "data_description": {
+          "gemeinde": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa."
         }
       },
       "args_jumomind_de": {
@@ -13117,6 +13138,26 @@
         "data_description": {
           "district": "Váš okres alebo časť obce."
         }
+      },
+      "args_chiemgau_recycling_rosenheim": {
+        "title": "Konfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "zone": "Zóna"
+        },
+        "data_description": {
+          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom."
+        }
+      },
+      "reconfigure_chiemgau_recycling_rosenheim": {
+        "title": "Znovu nakonfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "zone": "Zóna"
+        },
+        "data_description": {}
       },
       "args_karlsruhe_de": {
         "title": "Konfigurovať zdroj",
@@ -14752,12 +14793,10 @@
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
         "data": {
           "calendar_title": "Názov kalendára",
-          "bezirk": "Okres",
           "ort": "Obec"
         },
         "data_description": {
           "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
-          "bezirk": "Váš okres alebo časť obce.",
           "ort": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa."
         }
       },
@@ -14766,11 +14805,9 @@
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
         "data": {
           "calendar_title": "Názov kalendára",
-          "bezirk": "Okres",
           "ort": "Obec"
         },
         "data_description": {
-          "bezirk": "Váš okres alebo časť obce.",
           "ort": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa."
         }
       },

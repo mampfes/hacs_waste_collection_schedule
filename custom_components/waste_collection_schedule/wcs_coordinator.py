@@ -291,7 +291,7 @@ class WCSCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         )
 
     @callback
-    async def _fetch_callback(self, *_):
+    def _fetch_callback(self, *_) -> None:
         # cancel a still pending delayed fetch before scheduling a new one so
         # that repeated triggers cannot stack up multiple fetch callbacks
         if self._fetch_later_unsub:
@@ -307,7 +307,7 @@ class WCSCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         )
 
     @callback
-    async def _update_sensors_callback(self, *_):
+    def _update_sensors_callback(self, *_) -> None:
         dispatcher_send(self._hass, const.UPDATE_SENSORS_SIGNAL)
 
     async def _fetch_now(self, *_) -> bool:
@@ -347,7 +347,7 @@ class WCSCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 self._last_fetch_date is not None
                 and (today - self._last_fetch_date).days < self._fetch_interval_days
             ):
-                await self._update_sensors_callback()
+                self._update_sensors_callback()
                 return True
 
             if self.shell:
@@ -400,7 +400,7 @@ class WCSCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     if device_store:
                         await device_store.async_save()
 
-            await self._update_sensors_callback()
+            self._update_sensors_callback()
             return fetch_succeeded if self.shell else True
         finally:
             self._fetch_lock.release()

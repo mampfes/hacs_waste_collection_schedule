@@ -11149,12 +11149,10 @@
         "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
         "data": {
           "calendar_title": "Kalender Titel",
-          "bezirk": "Distrikt",
           "ort": "Kommune"
         },
         "data_description": {
           "calendar_title": "Et mere læsevenligt eller brugervenligt navn til affaldskalenderen. Hvis der ikke angives noget, bruges det navn, som kilden returnerer.",
-          "bezirk": "Dit distrikt eller del af kommunen",
           "ort": "Navnet på din kommune, som vist på din leverandørs hjemmeside."
         }
       },
@@ -11163,11 +11161,9 @@
         "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
         "data": {
           "calendar_title": "Kalender Titel",
-          "bezirk": "Distrikt",
           "ort": "Kommune"
         },
         "data_description": {
-          "bezirk": "Dit distrikt eller del af kommunen",
           "ort": "Navnet på din kommune, som vist på din leverandørs hjemmeside."
         }
       },
@@ -11717,6 +11713,31 @@
           "city": "Navnet på din kommune, som vist på din leverandørs hjemmeside.",
           "house_number": "Dit husnummer",
           "street": "Dit gadenavn"
+        }
+      },
+      "args_awb_neu_ulm_de": {
+        "title": "Konfigurer Kilde",
+        "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalender Titel",
+          "bezirk": "Bezirk",
+          "gemeinde": "Kommune"
+        },
+        "data_description": {
+          "calendar_title": "Et mere læsevenligt eller brugervenligt navn til affaldskalenderen. Hvis der ikke angives noget, bruges det navn, som kilden returnerer.",
+          "gemeinde": "Navnet på din kommune, som vist på din leverandørs hjemmeside."
+        }
+      },
+      "reconfigure_awb_neu_ulm_de": {
+        "title": "Omkonfigurer Kilde",
+        "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalender Titel",
+          "bezirk": "Bezirk",
+          "gemeinde": "Kommune"
+        },
+        "data_description": {
+          "gemeinde": "Navnet på din kommune, som vist på din leverandørs hjemmeside."
         }
       },
       "args_jumomind_de": {
@@ -13117,6 +13138,26 @@
         "data_description": {
           "district": "Dit distrikt eller del af kommunen"
         }
+      },
+      "args_chiemgau_recycling_rosenheim": {
+        "title": "Konfigurer Kilde",
+        "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalender Titel",
+          "zone": "Zone"
+        },
+        "data_description": {
+          "calendar_title": "Et mere læsevenligt eller brugervenligt navn til affaldskalenderen. Hvis der ikke angives noget, bruges det navn, som kilden returnerer."
+        }
+      },
+      "reconfigure_chiemgau_recycling_rosenheim": {
+        "title": "Omkonfigurer Kilde",
+        "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalender Titel",
+          "zone": "Zone"
+        },
+        "data_description": {}
       },
       "args_karlsruhe_de": {
         "title": "Konfigurer Kilde",
@@ -14752,12 +14793,10 @@
         "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
         "data": {
           "calendar_title": "Kalender Titel",
-          "bezirk": "Distrikt",
           "ort": "Kommune"
         },
         "data_description": {
           "calendar_title": "Et mere læsevenligt eller brugervenligt navn til affaldskalenderen. Hvis der ikke angives noget, bruges det navn, som kilden returnerer.",
-          "bezirk": "Dit distrikt eller del af kommunen",
           "ort": "Navnet på din kommune, som vist på din leverandørs hjemmeside."
         }
       },
@@ -14766,11 +14805,9 @@
         "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
         "data": {
           "calendar_title": "Kalender Titel",
-          "bezirk": "Distrikt",
           "ort": "Kommune"
         },
         "data_description": {
-          "bezirk": "Dit distrikt eller del af kommunen",
           "ort": "Navnet på din kommune, som vist på din leverandørs hjemmeside."
         }
       },
