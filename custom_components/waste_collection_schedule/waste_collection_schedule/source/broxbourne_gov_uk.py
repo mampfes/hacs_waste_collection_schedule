@@ -79,19 +79,23 @@ class Source:
             waste_type = td[1].text.rstrip()
 
             # We need to replace characters due to encoding in form
-            collection_date_text = (
-                td[0].text.split(" ")[0].replace("\xa0", " ") + " " + str(year)
-            )
+            date_text = td[0].text.split(" ")[0].replace("\xa0", " ").strip()
+
+            # Broxbourne leave the date field blank (just non-breaking spaces)
+            # for a service with no collection in the coming week. That is
+            # expected, so skip the row without a warning.
+            if not date_text:
+                LOGGER.debug(f"No collection listed for wastetype: {waste_type}")
+                continue
 
             try:
-                # Broxbourne give an empty date field where there is no collection
                 collection_date = datetime.datetime.strptime(
-                    collection_date_text, "%a %d %b %Y"
+                    f"{date_text} {year}", "%a %d %b %Y"
                 ).date()
 
             except ValueError as e:
                 LOGGER.warning(
-                    f"No date found for wastetype: {waste_type}. The date field in the table is empty or corrupted. Failed with error: {e}"
+                    f"Could not parse date for wastetype: {waste_type}. The date field in the table is corrupted. Failed with error: {e}"
                 )
                 continue
 
