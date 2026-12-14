@@ -32,8 +32,7 @@ Instead, the response identifies the applicable garden-waste calendar using
 a PDF identifier, collection weekday and collection week (A or B).
 
 The council publishes annual PDF calendars in which collection dates are
-indicated visually by green-highlighted cells. Which is great for humans but
-terrible for machines.
+indicated visually by green-highlighted cells.
 
 To retrieve the actual collection dates, this source:
 
@@ -65,9 +64,8 @@ If the council changes its PDF design, the extraction logic may require
 updating. The source attempts to detect parsing failures rather than silently
 generating potentially incorrect collection dates.
 
-It would be great if ELDC would publish all collection dates through a structured
-API or an iCalendar (.ics) subscription, removing the need for PDF parsing. But I
-think zero chance of that happening - this is ELDC.
+If the council publishes the dates through a structured API or an iCalendar
+(.ics) feed in future, the PDF parsing can be replaced.
 
 DEPENDENCIES
 ------------
@@ -106,16 +104,33 @@ ICON_MAP = {
     "Recycling": Icons.RECYCLING,
     "Garden Waste": Icons.GARDEN,
     "Purple Bin": Icons.RECYCLING,
-    "Food Waste": Icons.GENERAL_WASTE,
+    "Food Waste": Icons.BIO_KITCHEN,
 }
 _PAGE_URL = f"{URL}/mywastecollections"
 _ORDINAL_RE = re.compile(r"(\d+)(st|nd|rd|th)\b", re.I)
 _LOG = logging.getLogger(__name__)
 _GREEN_RGB = (146 / 255, 208 / 255, 80 / 255)
-_MONTHS = {name: i for i, name in enumerate((
-    "January", "February", "March", "April", "May", "June",
-    "July", "August", "September", "October", "November", "December",
-), 1)}
+_MONTHS = {
+    name: i
+    for i, name in enumerate(
+        (
+            "January",
+            "February",
+            "March",
+            "April",
+            "May",
+            "June",
+            "July",
+            "August",
+            "September",
+            "October",
+            "November",
+            "December",
+        ),
+        1,
+    )
+}
+
 
 def _parse_date(value: str) -> datetime.date | None:
     if not value:
@@ -128,18 +143,23 @@ def _parse_date(value: str) -> datetime.date | None:
     except ValueError:
         return None
 
+
 def _walk(obj):
     yield obj
     if isinstance(obj, LTContainer):
         for child in obj:
             yield from _walk(child)
 
+
 def _is_green(color):
     return (
         isinstance(color, (tuple, list))
         and len(color) == 3
-        and all(abs(float(a) - b) < 0.025 for a, b in zip(color, _GREEN_RGB, strict=True))
+        and all(
+            abs(float(a) - b) < 0.025 for a, b in zip(color, _GREEN_RGB, strict=True)
+        )
     )
+
 
 def _extract_month_headings(chars):
     # Recover month names from individually positioned PDF characters.
@@ -164,18 +184,22 @@ def _extract_month_headings(chars):
         for word_chars in words:
             word = "".join(c.get_text() for c in word_chars).capitalize()
             if word in _MONTHS:
-                headings.append({
-                    "month": _MONTHS[word],
-                    "name": word,
-                    "x": (word_chars[0].x0 + word_chars[-1].x1) / 2,
-                    "y": y,
-                })
+                headings.append(
+                    {
+                        "month": _MONTHS[word],
+                        "name": word,
+                        "x": (word_chars[0].x0 + word_chars[-1].x1) / 2,
+                        "y": y,
+                    }
+                )
     headings.sort(key=lambda h: (-round(h["y"] / 10), h["x"]))
     return headings
 
+
 def _extract_day(rect, chars):
     enclosed = [
-        c for c in chars
+        c
+        for c in chars
         if c.get_text().isdigit()
         and rect.x0 - 1.5 <= (c.x0 + c.x1) / 2 <= rect.x1 + 1.5
         and rect.y0 - 1.5 <= (c.y0 + c.y1) / 2 <= rect.y1 + 1.5
@@ -183,8 +207,10 @@ def _extract_day(rect, chars):
     text = "".join(c.get_text() for c in sorted(enclosed, key=lambda c: c.x0))
     return int(text) if text.isdigit() and 1 <= int(text) <= 31 else None
 
-def _pdf_green_dates(pdf_content: bytes, start_year: int,
-                     expected_weekday: int | None = None) -> list[datetime.date]:
+
+def _pdf_green_dates(
+    pdf_content: bytes, start_year: int, expected_weekday: int | None = None
+) -> list[datetime.date]:
 
     # Extract highlighted dates from the council's calendar PDF.
     # Start_year is the year of the first month heading in reading order.
@@ -194,13 +220,16 @@ def _pdf_green_dates(pdf_content: bytes, start_year: int,
         objects = list(_walk(page))
         chars = [obj for obj in objects if isinstance(obj, LTChar)]
         rectangles = [
-            obj for obj in objects
+            obj
+            for obj in objects
             if isinstance(obj, LTRect)
             and _is_green(getattr(obj, "non_stroking_color", None))
         ]
         headings = _extract_month_headings(chars)
         if len(headings) < 12:
-            raise ValueError(f"Expected at least 12 month headings; found {len(headings)}")
+            raise ValueError(
+                f"Expected at least 12 month headings; found {len(headings)}"
+            )
 
         year, previous_month = start_year, None
         for heading in headings:
@@ -224,20 +253,26 @@ def _pdf_green_dates(pdf_content: bytes, start_year: int,
                 dx = abs(cx - heading["x"])
                 dy = heading["y"] - cy
                 if 0 < dy < 120 and dx < 65:
-                    candidates.append((dx ** 2 + dy ** 2, heading))
+                    candidates.append((dx**2 + dy**2, heading))
             if not candidates:
-                raise ValueError(f"No month heading for highlighted day {day} at {cx}, {cy}")
+                raise ValueError(
+                    f"No month heading for highlighted day {day} at {cx}, {cy}"
+                )
             heading = min(candidates, key=lambda item: item[0])[1]
             date = datetime.date(heading["year"], heading["month"], day)
             if expected_weekday is not None and date.weekday() != expected_weekday:
                 raise ValueError(f"Unexpected collection weekday: {date}")
             found.add(date)
         if calendar_cells != len(found):
-            _LOG.debug("East Lindsey: %d highlighted cells, %d distinct dates",
-                       calendar_cells, len(found))
+            _LOG.debug(
+                "East Lindsey: %d highlighted cells, %d distinct dates",
+                calendar_cells,
+                len(found),
+            )
     if not found:
         raise ValueError("No highlighted garden-waste collection dates found")
     return sorted(found)
+
 
 def _green_pdf_urls(result: dict) -> list[str]:
     urls = []
@@ -245,10 +280,14 @@ def _green_pdf_urls(result: dict) -> list[str]:
         pdf_id = str(result.get(f"{prefix}pdfid", ""))
         day = str(result.get(f"{prefix}day", ""))
         week = str(result.get(f"{prefix}week", ""))
-        if (pdf_id.isdigit() and day in ("Monday", "Tuesday", "Wednesday",
-                                         "Thursday", "Friday") and week in ("A", "B")):
+        if (
+            pdf_id.isdigit()
+            and day in ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday")
+            and week in ("A", "B")
+        ):
             urls.append(f"{URL}/media/{pdf_id}/file/PDF/{day}{week}.pdf")
     return list(dict.fromkeys(urls))
+
 
 class Source:
     def __init__(self, uprn: str):
@@ -262,13 +301,17 @@ class Source:
 
         prefix_match = re.search(r'name="([A-Z0-9]+)_PAGESESSIONID"', html)
         if not prefix_match:
-            raise SourceArgumentNotFound("uprn", self._uprn, "Could not find form prefix")
+            raise SourceArgumentNotFound(
+                "uprn", self._uprn, "Could not find form prefix"
+            )
         prefix = prefix_match.group(1)
         action_match = re.search(
             r'<form[^>]+action="(https://[^"]+/processsubmission[^"]*)"', html
         )
         if not action_match:
-            raise SourceArgumentNotFound("uprn", self._uprn, "Could not find form action")
+            raise SourceArgumentNotFound(
+                "uprn", self._uprn, "Could not find form action"
+            )
         submit_url = unescape(action_match.group(1))
 
         tokens = {}
@@ -278,11 +321,24 @@ class Source:
                 raise SourceArgumentNotFound("uprn", self._uprn, f"Missing {key} token")
             tokens[key] = match.group(1)
 
-        variables = base64.b64encode(json.dumps({
-            "ADDRESSSOURCE": {"value": "NLPGEL", "scope": "SERVERCLIENTWITHUPDATE"},
-            "ADDRESSUPRN": {"value": self._uprn, "scope": "SERVERCLIENTWITHUPDATE"},
-            "TESTDATELAYOUT_DISPLAYED": {"value": False, "scope": "SERVERCLIENT"},
-        }).encode()).decode()
+        variables = base64.b64encode(
+            json.dumps(
+                {
+                    "ADDRESSSOURCE": {
+                        "value": "NLPGEL",
+                        "scope": "SERVERCLIENTWITHUPDATE",
+                    },
+                    "ADDRESSUPRN": {
+                        "value": self._uprn,
+                        "scope": "SERVERCLIENTWITHUPDATE",
+                    },
+                    "TESTDATELAYOUT_DISPLAYED": {
+                        "value": False,
+                        "scope": "SERVERCLIENT",
+                    },
+                }
+            ).encode()
+        ).decode()
         form_data = {
             **{f"{prefix}_{key}": value for key, value in tokens.items()},
             f"{prefix}_VARIABLES": variables,
@@ -295,25 +351,21 @@ class Source:
         r.raise_for_status()
         match = re.search(rf'{prefix}FormData\s*=\s*"([^"]+)"', r.text)
         if not match:
-            raise SourceArgumentNotFound("uprn", self._uprn, "No collection data returned")
+            raise SourceArgumentNotFound(
+                "uprn", self._uprn, "No collection data returned"
+            )
         payload = json.loads(base64.b64decode(match.group(1)).decode("utf-8"))
-        
+
         # The council has two results layouts. Its normal collection data is
         # returned in RESULTS_1.FIELD12, while the December/Christmas results
         # can be returned in RESULTSDEC_1.FIELD24 instead.
-        
-        result_list = (
-            payload.get("RESULTS_1", {})
-            .get("FIELD12", {})
-            .get("result", [])
-        )
+
+        result_list = payload.get("RESULTS_1", {}).get("FIELD12", {}).get("result", [])
         result_source = "RESULTS_1.FIELD12"
 
         if not result_list:
             result_list = (
-                payload.get("RESULTSDEC_1", {})
-                .get("FIELD24", {})
-                .get("result", [])
+                payload.get("RESULTSDEC_1", {}).get("FIELD24", {}).get("result", [])
             )
             result_source = "RESULTSDEC_1.FIELD24"
 
@@ -324,14 +376,11 @@ class Source:
 
         result = result_list[0]
         if not isinstance(result, dict):
-            raise ValueError(
-                f"Unexpected council result format in {result_source}"
-            )
+            raise ValueError(f"Unexpected council result format in {result_source}")
 
-        # Debug following strange approach to December dates: 
-        # verify the December result contains the same collection field 
+        # Verify the December result contains the same collection field
         # names as the standard council response.
-        
+
         _LOG.debug(
             "East Lindsey: using %s; available fields: %s",
             result_source,
@@ -346,9 +395,7 @@ class Source:
             "greenfirst",
         }
         if not expected_fields.intersection(result):
-            raise ValueError(
-                f"Unrecognised collection fields in {result_source}"
-            )
+            raise ValueError(f"Unrecognised collection fields in {result_source}")
 
         dates = set()
         for field, waste_type in (
@@ -362,16 +409,17 @@ class Source:
                 dates.add((date, waste_type))
 
         pdf_dates = set()
+        pdf_urls = _green_pdf_urls(result)
         first_green_date = _parse_date(result.get("greenfirst", ""))
-        
+
         # Current council calendar begins in March; its first scheduled
         # Collection (greenfirst) is in April of that same calendar year.
         # Previous PDF is the preceding annual calendar.
-        
+
         current_start_year = (
             first_green_date.year if first_green_date else datetime.date.today().year
         )
-        for pdf_url in _green_pdf_urls(result):
+        for pdf_url in pdf_urls:
             is_previous = f"/media/{result.get('greenoldpdfid')}/" in pdf_url
             try:
                 response = session.get(pdf_url, timeout=30)
@@ -379,17 +427,26 @@ class Source:
                 if not response.content.startswith(b"%PDF-"):
                     raise ValueError("Response is not a PDF")
                 start_year = current_start_year - int(is_previous)
-                expected_day = result.get("greenoldday" if is_previous else "greenday", "")
+                expected_day = result.get(
+                    "greenoldday" if is_previous else "greenday", ""
+                )
                 weekday = (
-                    ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday").index(expected_day)
-                    if expected_day in ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday")
+                    ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday").index(
+                        expected_day
+                    )
+                    if expected_day
+                    in ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday")
                     else None
                 )
                 parsed = _pdf_green_dates(response.content, start_year, weekday)
                 pdf_dates.update(parsed)
-                _LOG.debug("East Lindsey: %d garden dates from %s", len(parsed), pdf_url)
+                _LOG.debug(
+                    "East Lindsey: %d garden dates from %s", len(parsed), pdf_url
+                )
             except Exception as exc:
-                _LOG.warning("East Lindsey: cannot read garden PDF %s: %s", pdf_url, exc)
+                _LOG.warning(
+                    "East Lindsey: cannot read garden PDF %s: %s", pdf_url, exc
+                )
 
         if pdf_dates:
             for date in pdf_dates:
@@ -399,7 +456,10 @@ class Source:
             fallback = first_green_date
             if fallback:
                 dates.add((fallback, "Garden Waste"))
-            _LOG.warning("East Lindsey: using single garden-waste fallback date")
+            if pdf_urls:
+                _LOG.warning("East Lindsey: using single garden-waste fallback date")
 
-        return [Collection(date=date, t=kind, icon=ICON_MAP[kind])
-                for date, kind in sorted(dates, key=lambda x: (x[0], x[1]))]
+        return [
+            Collection(date=date, t=kind, icon=ICON_MAP[kind])
+            for date, kind in sorted(dates, key=lambda x: (x[0], x[1]))
+        ]
