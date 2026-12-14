@@ -1,9 +1,12 @@
 import json
+import logging
 from datetime import datetime, timedelta
 
 import requests
 from waste_collection_schedule import Collection  # type: ignore[attr-defined]
 from waste_collection_schedule.exceptions import SourceArgumentNotFoundWithSuggestions
+
+_LOGGER = logging.getLogger(__name__)
 
 TITLE = "Potsdam"
 DESCRIPTION = "Source for Potsdam."
@@ -82,6 +85,31 @@ PARAM_TRANSLATIONS = {
         "gelb_rhythm": "Recycling rhythm",
     },
 }
+
+
+def _parse_exceptions(raw: str | None) -> dict[datetime, datetime]:
+    try:
+        entries = json.loads(raw)
+    except (json.JSONDecodeError, TypeError):
+        return {}
+
+    if not isinstance(entries, dict):
+        return {}
+
+    exceptions: dict[datetime, datetime] = {}
+    for original, moved_to in entries.items():
+        try:
+            original_date = datetime.strptime(original, "%d.%m.%Y")
+            moved_date = datetime.strptime(moved_to, "%d.%m.%Y")
+        except (ValueError, TypeError):
+            _LOGGER.warning(
+                "Ignoring invalid Potsdam collection rescheduling entry %r -> %r",
+                original,
+                moved_to,
+            )
+            continue
+        exceptions[original_date] = moved_date
+    return exceptions
 
 
 class Source:
@@ -320,16 +348,7 @@ class Source:
                 continue
 
             for entry in entries:
-                try:
-                    ausnahmen_raw = json.loads(entry["ausnahmen"])
-                except (json.JSONDecodeError, TypeError):
-                    ausnahmen_raw = {}
-                exceptions = {
-                    datetime.strptime(d_from, "%d.%m.%Y"): datetime.strptime(
-                        d_to, "%d.%m.%Y"
-                    )
-                    for d_from, d_to in ausnahmen_raw.items()
-                }
+                exceptions = _parse_exceptions(entry["ausnahmen"])
                 icon = ICON_MAP.get(entry["typ"])
                 type = TYPE_MAP.get(entry["typ"])
                 rhythm_type = self._rhythms.get(entry["typ"])
