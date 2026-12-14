@@ -1,7 +1,7 @@
 """Source for Vännäs kommun (Sweden).
 
 The municipality's "Sök på gatuadress och husnummer" search on the
-en- och tvåfamiljshus page is an Optimizely (Episerver) app resource:
+en- och tvåfamiljshus page is a Sitevision app resource:
 
     /appresource/<page id>/<component id>/search?address=<street and number>
 
