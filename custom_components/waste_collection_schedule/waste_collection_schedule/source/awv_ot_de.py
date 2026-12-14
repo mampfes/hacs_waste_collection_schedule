@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 from datetime import date
 from typing import Any
 
@@ -7,26 +5,39 @@ import requests
 from waste_collection_schedule import Collection, Icons  # type: ignore[attr-defined]
 from waste_collection_schedule.exceptions import (
     SourceArgumentException,
-    SourceArgumentNotFound,
+    SourceArgumentExceptionMultiple,
     SourceArgumentRequired,
 )
 
 TITLE = "AWV: Abfallwirtschaftszweckverband Ostthüringen"
-DESCRIPTION = "Offizielle API-Anbindung für den AWV Ostthüringen."
+DESCRIPTION = "Source for AWV Ostthüringen via the official AWV API."
 URL = "https://awv-ot.de/"
+COUNTRY = "de"
+SOURCE_CODEOWNERS = ["@awv-ot"]
 
 API_BASE_URL = "https://prod.api.awv-ot.de"
 
-# TODO (AWV): Auf die finale Registrierungs-/Kontakt-URL für den API-Key anpassen
 REGISTRATION_URL = "https://awv-ot.de/api-zugang"
 
-# Keine echten API-Keys im öffentlichen Repository hinterlegen
-TEST_CASES: dict[str, dict[str, str]] = {}
+TEST_CASES = {
+    "Gera, Ebelingstraße 10": {
+        "city": "Gera",
+        "street": "Ebelingstraße",
+        "hnr": "10",
+        "api_key": "!secret awv_ot_de_api_key",
+    },
+    "Gera, Ebelingstraße 10/1": {
+        "city": "Gera",
+        "street": "Ebelingstraße",
+        "hnr": "10/1",
+        "api_key": "!secret awv_ot_de_api_key",
+    },
+}
 
 HOW_TO_GET_ARGUMENTS_DESCRIPTION = {
     "en": (
         f"Request your personal API key (Bearer token) at {REGISTRATION_URL}. "
-        "Enter city, street and house number exactly as shown in the AWV collection calendar."
+        "Enter city, street and house number as shown in the AWV collection calendar."
     ),
     "de": (
         f"Beantragen Sie Ihren persönlichen API-Key (Bearer-Token) unter {REGISTRATION_URL}. "
@@ -76,7 +87,7 @@ REQUEST_TIMEOUT = 15
 
 
 def _extract_problem_detail(resp: requests.Response) -> str:
-    """Liest RFC-7807 Problem-Details (application/problem+json), falls vorhanden."""
+    """Extract RFC 7807 problem details (application/problem+json) if present."""
     try:
         body = resp.json()
     except ValueError:
@@ -84,7 +95,7 @@ def _extract_problem_detail(resp: requests.Response) -> str:
     if not isinstance(body, dict):
         return ""
     parts = [str(body[k]).strip() for k in ("title", "detail") if body.get(k)]
-    return " – ".join(parts)
+    return " - ".join(parts)
 
 
 class Source:
@@ -104,7 +115,7 @@ class Source:
             api_key,
             1,
             2048,
-            f"Bitte persönlichen API-Key unter {REGISTRATION_URL} beantragen.",
+            f"request your personal API key at {REGISTRATION_URL}",
         )
         if raw_key.lower() == "bearer":
             raw_key = ""
@@ -113,7 +124,7 @@ class Source:
         if not raw_key:
             raise SourceArgumentRequired(
                 "api_key",
-                f"Bitte persönlichen API-Key unter {REGISTRATION_URL} beantragen.",
+                f"request your personal API key at {REGISTRATION_URL}",
             )
         self._api_key = raw_key
 
@@ -123,16 +134,16 @@ class Source:
         value: str | int | None,
         min_len: int,
         max_len: int,
-        missing_hint: str | None = None,
+        missing_reason: str | None = None,
     ) -> str:
         text = "" if value is None else str(value).strip()
         if len(text) < min_len:
             raise SourceArgumentRequired(
-                name, missing_hint or f"Parameter '{name}' darf nicht leer sein."
+                name, missing_reason or "value must not be empty"
             )
         if len(text) > max_len:
             raise SourceArgumentException(
-                name, f"Parameter '{name}' darf maximal {max_len} Zeichen lang sein."
+                name, f"Parameter '{name}' must be at most {max_len} characters long."
             )
         return text
 
@@ -155,30 +166,26 @@ class Source:
         )
 
         if resp.status_code in (401, 403):
-            raise RuntimeError(
-                "AWV-API Zugriff verweigert (API-Key ungültig, abgelaufen oder gesperrt)."
+            raise SourceArgumentException(
+                "api_key",
+                "AWV API access denied (API key invalid, expired, or revoked).",
             )
         if resp.status_code == 404:
-            raise SourceArgumentNotFound(
-                "hnr",
-                f"Adresse '{self._street} {self._hnr}, {self._city}' wurde in der AWV-API nicht gefunden.",
-            )
-        if resp.status_code == 429:
-            retry_after = resp.headers.get("Retry-After", "unbekannt")
-            raise RuntimeError(
-                f"AWV-API Rate-Limit erreicht (Retry-After: {retry_after})."
+            raise SourceArgumentExceptionMultiple(
+                ["city", "street", "hnr"],
+                f"Address '{self._street} {self._hnr}, {self._city}' was not found in the AWV API.",
             )
         if resp.status_code in (400, 422):
             detail = _extract_problem_detail(resp)
-            raise ValueError(
-                f"Ungültige Adressparameter ({resp.status_code})"
-                + (f": {detail}" if detail else ".")
-            )
+            message = f"Invalid address parameters ({resp.status_code})"
+            if detail:
+                message = f"{message}: {detail}"
+            raise SourceArgumentExceptionMultiple(["city", "street", "hnr"], message)
 
         resp.raise_for_status()
         data = resp.json()
         if not isinstance(data, dict):
-            raise RuntimeError("AWV-API lieferte kein gültiges JSON-Objekt.")
+            raise ValueError("AWV API did not return a valid JSON object.")
         return data
 
     def fetch(self) -> list[Collection]:
@@ -186,9 +193,7 @@ class Source:
 
         fractions = data.get("fractions")
         if not isinstance(fractions, list):
-            raise RuntimeError(
-                "AWV-API Antwort enthält kein gültiges Feld 'fractions'."
-            )
+            raise ValueError("AWV API response is missing a valid 'fractions' list.")
 
         entries: list[Collection] = []
         for item in fractions:
@@ -212,8 +217,9 @@ class Source:
                 entries.append(Collection(date=pickup_date, t=bin_type, icon=icon))
 
         if not entries:
-            raise RuntimeError(
-                f"Für '{self._street} {self._hnr}, {self._city}' sind derzeit keine Abfuhrtermine hinterlegt."
+            raise SourceArgumentExceptionMultiple(
+                ["city", "street", "hnr"],
+                f"No collection dates found for '{self._street} {self._hnr}, {self._city}'.",
             )
 
         return entries
