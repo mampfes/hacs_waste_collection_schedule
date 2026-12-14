@@ -10,6 +10,12 @@ embedded as an iframe on https://www.bonnorange.de/service/privatpersonen/abfuhr
 apartment blocks) is collected on its own dates, separate from the regular
 yellow bin, so it is kept as its own type instead of being folded into
 RECYCLABLES; users without such a container can hide it.
+
+The year is a ``Zeitraum`` radio (``Jahresübersicht <year>``), not a hidden
+input, so it is never carried forward on its own and the server's
+preselection wins -- next year from December on. ``iterate_field`` runs the
+wizard once per offered year instead, covering the rest of the current year
+and the next one (same as ``zke_sb_de`` / ``stadt_bamberg_de``).
 """
 
 from typing import ClassVar, final
@@ -42,6 +48,7 @@ class Source(BaseSource):
     COUNTRY = "de"
 
     RAISE_ON_EMPTY = True
+    SOURCE_CODEOWNERS: ClassVar[list[str]] = ["@hesral"]
 
     WASTE_TYPES: ClassVar[list] = [
         wt.GENERAL_WASTE,
@@ -80,6 +87,7 @@ class Source(BaseSource):
     retrieve = AthosWasteManagementRetriever(
         url=_SERVLET,
         initial_params={"SubmitAction": "wasteDisposalServices", "InFrameMode": "TRUE"},
+        iterate_field="Zeitraum",
         steps=[
             {
                 "submit_action": "CITYCHANGED",
@@ -102,7 +110,7 @@ class Source(BaseSource):
             },
         ],
     )
-    parse = parsers.IcsParser()
+    parse = parsers.EachResponse(parsers.IcsParser())
     transform = ICSTransformer(
         type_value_map={
             "Restabfallbehaelter": wt.GENERAL_WASTE,
