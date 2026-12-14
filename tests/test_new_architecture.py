@@ -171,6 +171,19 @@ class TestWasteTypeResolution:
 
         assert wt.resolve("  RESTMÜLL  ") is wt.GENERAL_WASTE
 
+    def test_resolve_christmas_tree_pickup(self):
+        """``Abfuhr Weihnachtsbäume`` is garden waste, like ``Abfuhr Laubsäcke`` (#8356)."""
+        from waste_collection_schedule import waste_types as wt
+
+        assert wt.resolve("Abfuhr Weihnachtsbäume") is wt.GARDEN_WASTE
+
+    def test_resolve_papiertonne_1100_is_paper_8388(self):
+        from waste_collection_schedule import waste_types as wt
+
+        # abfallnavi_de (nuernberg) sends the 1,100 l paper container as its
+        # own label next to the plain "Papiertonne".
+        assert wt.resolve("Papiertonne 1100") is wt.PAPER
+
     def test_resolve_unknown_returns_none(self):
         from waste_collection_schedule import waste_types as wt
 
@@ -7129,6 +7142,28 @@ class TestPdfMonthColumns:
             (datetime.date(2026, 8, 4), "Grüngut"),
         ]
 
+    def test_headings_that_print_their_year(self):
+        import datetime
+
+        from waste_collection_schedule.preprocessors import PdfMonthColumns
+
+        rows = [
+            self._row(800, ("Abfuhrkalender Gelbe Tonne 2027", 10)),
+            # codespell:ignore-next-line februar
+            self._row(780, ("Januar 2027", 20), ("Februar 2027", 120)),
+            self._row(
+                770, ("Do", 10), ("7", 30), ("🟡 1", 50), ("Do", 110), ("4", 130)
+            ),
+        ]
+        records = list(
+            PdfMonthColumns(
+                read_cell=lambda cell, source: ["Gelbe Tonne"] if "🟡" in cell else [],
+                day_pattern=r"\b(?:mo|di|mi|do|fr|sa|so)\s+(\d{1,2})\b",
+                year_pattern=r"Gelbe Tonne (\d{4})",
+            )(rows)
+        )
+        assert records == [(datetime.date(2027, 1, 7), "Gelbe Tonne")]
+
 
 class TestPdfLayoutParser:
     """PdfLayoutParser exposes positioned pypdf text and pdfminer vectors."""
@@ -10333,6 +10368,89 @@ class TestNamedResponses:
             NamedResponses({"calendar": MagicMock()})(responses)
 
 
+class TestRoutedResponses:
+    def test_each_response_goes_to_the_parser_it_is_routed_to(self):
+        from waste_collection_schedule.parsers import RoutedResponses
+
+        ics = MagicMock(side_effect=lambda r, s: [f"ics:{r}"])
+        pdf = MagicMock(side_effect=lambda r, s: [f"pdf:{r}"])
+        source = MagicMock()
+        parser = RoutedResponses(
+            route=lambda r: "pdf" if r.endswith(".pdf") else "ics",
+            parsers={"ics": ics, "pdf": pdf},
+        )
+        # Any number of responses, in any order, concatenated in order.
+        assert parser(["2026.ics", "plan.pdf", "2027.ics"], source) == [
+            "ics:2026.ics",
+            "pdf:plan.pdf",
+            "ics:2027.ics",
+        ]
+        pdf.assert_called_once_with("plan.pdf", source)
+
+    def test_a_single_response_is_routed_too(self):
+        from waste_collection_schedule.parsers import RoutedResponses
+
+        response = MagicMock(status_code=200)
+        parser = RoutedResponses(
+            route=lambda r: "ics", parsers={"ics": lambda r, s: ["one"]}
+        )
+        assert parser(response) == ["one"]
+
+    def test_a_route_without_parser_is_an_error(self):
+        from waste_collection_schedule.parsers import RoutedResponses
+
+        parser = RoutedResponses(route=lambda r: "xlsx", parsers={"ics": MagicMock()})
+        with pytest.raises(ValueError, match="'xlsx'"):
+            parser(["sheet.xlsx"])
+
+    def test_is_pdf_reads_the_document_header(self):
+        from waste_collection_schedule.parsers import is_pdf
+
+        assert is_pdf(MagicMock(content=b"%PDF-1.7\n..."))
+        assert not is_pdf(MagicMock(content=b"BEGIN:VCALENDAR"))
+
+
+class TestRoundAreaSelector:
+    @staticmethod
+    def _select(params, records, **kwargs):
+        from waste_collection_schedule.preprocessors import RoundAreaSelector
+
+        selector = RoundAreaSelector(
+            rounds={"rest": "Restabfall", "gelb": "Gelbe Tonne"}, **kwargs
+        )
+        return selector(records, MagicMock(params=params))
+
+    def test_keeps_the_rows_of_each_rounds_area(self):
+        import datetime
+
+        day = datetime.date(2027, 1, 4)
+        records = [(day, "Restabfall 1"), (day, "Restabfall 2"), (day, "Gelbe Tonne 3")]
+        assert self._select({"rest": 1, "gelb": 3}, records) == [
+            (day, "Restabfall"),
+            (day, "Gelbe Tonne"),
+        ]
+
+    def test_a_required_round_left_unset_is_not_checked(self):
+        import datetime
+
+        day = datetime.date(2027, 1, 4)
+        # The optional "gelb" field is empty: no Gelbe Tonne rows is fine.
+        assert self._select({"rest": 1, "gelb": None}, [(day, "Restabfall 1")]) == [
+            (day, "Restabfall")
+        ]
+
+    def test_a_set_round_that_never_appears_raises(self):
+        import datetime
+
+        from waste_collection_schedule.exceptions import (
+            SourceArgumentNotFoundWithSuggestions,
+        )
+
+        day = datetime.date(2027, 1, 4)
+        with pytest.raises(SourceArgumentNotFoundWithSuggestions):
+            self._select({"rest": 1, "gelb": 9}, [(day, "Restabfall 1")])
+
+
 class TestSourceSessionImpersonation:
     @pytest.mark.parametrize("fingerprint", ["chrome", None, "firefox"])
     def test_configured_fingerprint_is_used_for_cached_per_source_session(
@@ -10825,19 +10943,121 @@ def test_wolverhampton_rejects_missing_calendar_and_unknown_service():
         ServiceCalendarParser()(response)
 
 
-def test_awb_mainz_saved_legacy_street_is_accepted_without_unused_form_field():
+@pytest.mark.parametrize("module", ["awb_mainz_bingen_de", "kaw_mainz_bingen_de"])
+def test_kaw_mainz_saved_legacy_args_are_accepted_without_unused_form_fields(module):
+    # KAW moved to Müllmax (#8400), which selects the calendar by town alone:
+    # configurations saved with the old bezirk and strasse (and a stray space
+    # around the town) must keep working.
+    from importlib import import_module
+
     import cassette
     from fixtures_support import fixture_path
-    from waste_collection_schedule.source.awb_mainz_bingen_de import Source
 
+    Source = import_module(f"waste_collection_schedule.source.{module}").Source
     case = "Stadt Bingen, Bingen-Stadt"
     args = Source.TEST_CASES[case]
-    path = fixture_path("awb_mainz_bingen_de", case)
+    path = fixture_path(module, case)
     with cassette.replaying(path):
         expected = Source(**args).fetch()
     with cassette.replaying(path):
-        actual = Source(**args, strasse="Hafenstraße").fetch()
+        actual = Source(
+            ort=f"  {args['ort']} ", bezirk="Stadt Bingen", strasse="Hafenstraße"
+        ).fetch()
+    assert expected
     assert [(e.date, e.waste_type, e.location, e.description) for e in actual] == [
         (e.date, e.waste_type, e.location, e.description) for e in expected
     ]
-    assert "strasse" not in {name for param in Source.PARAMS for name in param.fields}
+    fields = {name for param in Source.PARAMS for name in param.fields}
+    assert fields == {"ort"}
+    # Declared as what KAW's calendar yields, not muellmax_de's whole map.
+    assert {e.waste_type.id for e in expected} == {t.id for t in Source.WASTE_TYPES}
+
+
+def test_kaw_mainz_unknown_town_blames_ort_not_the_muellmax_form_fields():
+    import cassette
+    from fixtures_support import error_fixture_path
+    from waste_collection_schedule.exceptions import SourceArgumentExceptionMultiple
+    from waste_collection_schedule.source.awb_mainz_bingen_de import Source
+
+    case = "Unknown town"
+    with (
+        cassette.replaying(error_fixture_path("awb_mainz_bingen_de", case)),
+        pytest.raises(SourceArgumentExceptionMultiple) as error,
+    ):
+        Source(**Source.ERROR_TEST_CASES[case], bezirk="Stadt Bingen").fetch()
+    assert error.value.arguments == ["ort"]
+
+
+def _muellmax_walk(retriever, params, pages):
+    """Run a MuellmaxRetriever over canned pages; return the form posts or the error."""
+    posts: list[dict] = []
+    replies = iter(pages)
+    session = MagicMock()
+    session.get.side_effect = lambda url: SimpleNamespace(text=next(replies))
+
+    def post(url, data):
+        posts.append({"url": url, **data})
+        return SimpleNamespace(text=next(replies, ""))
+
+    session.post.side_effect = post
+    try:
+        retriever(SimpleNamespace(params=params, session=session))
+    except Exception as error:  # the caller asserts on what was raised
+        return posts, error
+    return posts, None
+
+
+def test_muellmax_retriever_reads_and_blames_the_params_a_source_names():
+    # A source that keeps its own argument names (#8400) gets them back in
+    # every error; muellmax_de's own field names stay the default.
+    from waste_collection_schedule.exceptions import (
+        SourceArgumentExceptionMultiple,
+        SourceArgumentNotFoundWithSuggestions,
+    )
+    from waste_collection_schedule.service.MuellmaxDe import MuellmaxRetriever
+
+    token = '<input name="mm_ses" value="t">'
+    numbers = token + (
+        '<select name="mm_frm_hnr_sel"><option value="1;A;5;">5</option>'
+        '<option value="1;B;7;">7</option></select>'
+    )
+    limit = "Abfragelimit wurde überschritten"
+    named = MuellmaxRetriever(
+        service="Abc", city="ort", street="strasse", house_number="nr"
+    )
+    own = {"ort": " Ort ", "strasse": " Weg ", "nr": 7}
+
+    # The fixed service id wins, and the form still gets Müllmax's field names.
+    posts, error = _muellmax_walk(named, own, [token, token, token, numbers])
+    assert {post["url"] for post in posts} == {
+        "https://www.muellmax.de/abfallkalender/abc/res/AbcStart.php"
+    }
+    assert posts[1]["mm_frm_ort_sel"] == "Ort"
+    assert posts[2]["mm_frm_str_name"] == "Weg"
+    assert posts[3]["mm_frm_hnr_sel"] == "1;B;7;"
+    assert isinstance(error, SourceArgumentExceptionMultiple)
+    assert error.arguments == ["ort", "strasse", "nr"]
+
+    # A house number the form wants but nobody gave is asked for by its name.
+    _, error = _muellmax_walk(named, {**own, "nr": None}, [token] * 3 + [numbers])
+    assert isinstance(error, SourceArgumentNotFoundWithSuggestions)
+    assert error.argument == "nr"
+
+    # The 24 h block names only the address params the source declares.
+    _, error = _muellmax_walk(named, {"ort": "Ort"}, [limit])
+    assert isinstance(error, SourceArgumentExceptionMultiple)
+    assert error.arguments == ["ort"]
+    assert "query limit" in str(error)
+
+    # Unchanged for muellmax_de itself.
+    defaults = {
+        "service": " awm ",
+        "mm_frm_ort_sel": None,
+        "mm_frm_str_sel": "Weg",
+        "mm_frm_hnr_sel": None,
+    }
+    posts, error = _muellmax_walk(MuellmaxRetriever(), defaults, [token, token, limit])
+    assert posts[0]["url"].endswith("/abfallkalender/awm/res/AwmStart.php")
+    assert "mm_frm_ort_sel" not in posts[1]
+    assert isinstance(error, SourceArgumentExceptionMultiple)
+    assert error.arguments == ["mm_frm_ort_sel", "mm_frm_str_sel", "mm_frm_hnr_sel"]

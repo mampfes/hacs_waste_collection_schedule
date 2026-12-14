@@ -6,11 +6,12 @@ service. Read its highlighted date cells instead of projecting a recurrence.
 """
 
 import calendar
+import logging
 import re
 from datetime import date
 from typing import TYPE_CHECKING, Any
 
-from waste_collection_schedule import response_shape
+from waste_collection_schedule import date_parsers, response_shape
 from waste_collection_schedule.exceptions import SourceArgumentNotFound
 from waste_collection_schedule.parsers import Parser, PdfWordLayoutParser
 from waste_collection_schedule.service.GossForm import form_data
@@ -18,6 +19,8 @@ from waste_collection_schedule.service.GossForm import form_data
 if TYPE_CHECKING:
     from waste_collection_schedule.base_source import BaseSource
     from waste_collection_schedule.retrievers import Response
+
+_LOGGER = logging.getLogger(__name__)
 
 _MONTHS = {name: month for month, name in enumerate(calendar.month_name) if name}
 _MONTH_HEADER = re.compile(r"([A-Za-z]+) (20\d{2})")
@@ -34,30 +37,71 @@ _CALENDAR_URL = "https://www.e-lindsey.gov.uk/media/{id}/file/PDF/{day}{week}.pd
 
 def _lookup_result(response: "Response") -> dict[str, Any] | None:
     """The property's row of the lookup reply, or ``None`` when it has none."""
-    results = form_data(response).get("RESULTS_1", {}).get("FIELD12", {}).get("result")
-    return results[0] if results else None
+    data = form_data(response)
+    # The Christmas layout has a different page/field name. Prefer it when
+    # populated, but continue to support the ordinary results page.
+    for page, field in (("RESULTSDEC_1", "FIELD24"), ("RESULTS_1", "FIELD12")):
+        results = data.get(page, {}).get(field, {}).get("result")
+        if not results:
+            continue
+        response_shape.expect(
+            isinstance(results, list) and isinstance(results[0], dict),
+            source_name="e_lindsey_gov_uk",
+            detail=f"invalid collection result in {page}.{field}",
+        )
+        result = results[0]
+        response_shape.expect(
+            any(key in result for key, _ in _LOOKUP_FIELDS)
+            or any(key in result for key in ("greenfirst", "greenpdfid")),
+            source_name="e_lindsey_gov_uk",
+            detail=f"unrecognised collection fields in {page}.{field}",
+        )
+        _LOGGER.debug("East Lindsey: using %s.%s", page, field)
+        return result
+    return None
 
 
-def garden_calendar_urls(source: "BaseSource", response: "Response") -> list[str]:
-    """The property's garden-waste calendar PDF, or none without a subscription.
-
-    ``greenfirst`` is the start of the season, not an upcoming collection; the
-    dated schedule is the PDF named by the lookup's id, weekday and A/B week.
-    """
-    result = _lookup_result(response) or {}
-    pdf_id = result.get("greenpdfid")
+def _calendar_url(
+    source: "BaseSource", result: dict[str, Any], prefix: str
+) -> str | None:
+    pdf_id = result.get(f"{prefix}pdfid")
     if pdf_id in (None, "", "null"):
-        return []
-    day = str(result.get("greenday", "")).strip()
-    week = str(result.get("greenweek", "")).strip()
+        return None
+    day = str(result.get(f"{prefix}day", "")).strip()
+    week = str(result.get(f"{prefix}week", "")).strip()
     response_shape.expect(
         str(pdf_id).isdigit()
         and day in ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday")
         and week in ("A", "B"),
         source_name=response_shape.source_name(source),
-        detail="garden calendar lookup has invalid id/day/week fields",
+        detail=f"{prefix} calendar lookup has invalid id/day/week fields",
     )
-    return [_CALENDAR_URL.format(id=pdf_id, day=day, week=week)]
+    return _CALENDAR_URL.format(id=pdf_id, day=day, week=week)
+
+
+def garden_calendar_urls(source: "BaseSource", response: "Response") -> list[str]:
+    """Read the current calendar and, at the season changeover, the previous one.
+
+    A previous calendar may still contain upcoming collections when a new
+    season's calendar is already linked. Once the new season has started,
+    there is no need to retrieve last year's potentially expired PDF.
+    ``greenfirst`` is used only to determine whether to fetch the older PDF,
+    never as a replacement collection date.
+    """
+    result = _lookup_result(response) or {}
+    current = _calendar_url(source, result, "green")
+    if current is None:
+        return []
+
+    urls = [current]
+    first = result.get("greenfirst")
+    if result.get("greenoldpdfid") not in (None, "", "null") and (
+        not first or date_parsers.auto(str(first)) >= date.today()
+    ):
+        previous = _calendar_url(source, result, "greenold")
+        if previous is not None and previous != current:
+            urls.append(previous)
+    return urls
 
 
 class LookupParser(Parser[list[tuple[str, str]]]):

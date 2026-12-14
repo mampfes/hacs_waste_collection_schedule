@@ -30,3 +30,7 @@ waste_collection_schedule:
       args:
         street: Kanalstraße, Seite HUK
 ```
+
+## How to get the source arguments
+
+Use the street name exactly as listed on https://abfuhrkalender.ceb-coburg.de/. If the site lists your street once per year (e.g. `Rother Weg 2026` and `Rother Weg 2027`), enter it without the year (`Rother Weg`) to get every year.

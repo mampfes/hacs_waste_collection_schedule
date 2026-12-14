@@ -7,14 +7,18 @@ Cotswold, Forest of Dean and West Oxfordshire run the same Salesforce community
 
 1. GET the enquiry page and read the Aura configuration (``fwuid`` and the
    ``loaded`` component versions) out of ``var auraConfig = ...``.
-2. ``startFlow`` with the council's ``vClientCode`` answers the flow's
-   serialized state.
-3. A ``lookup`` of the address (type-ahead on ``Case.Property__c``) answers the
-   matching properties; the chosen property's id and name go back to the flow.
-4. ``navigateFlow`` NEXT with the property, then ``CONTINUE_AFTER_COMMIT``
-   twice. The last answer carries the schedule as a JSON table in one of the
-   flow screen's inputs: one row per bin, ``col1`` its name, ``col2`` the next
-   date ("Tue, 20 August", "Today", "Tomorrow").
+2. A ``lookup`` of the address (type-ahead on ``Case.Property__c``) answers the
+   matching properties; ``getRecordWithFields`` reads the chosen property's
+   UPRN (``UPRNString__c``).
+3. ``startFlow`` with the council's ``vClientCode`` and the UPRN as ``vUPRN``,
+   then ``navigateFlow`` ``CONTINUE_AFTER_COMMIT`` twice. The last answer
+   carries the schedule as a JSON table in one of the flow screen's inputs: one
+   row per bin, ``col1`` its name, ``col2`` the next date ("Tue, 20 August",
+   "Today", "Tomorrow").
+
+The flow used to take the property on its address screen (``navigateFlow``
+NEXT); since late 2026 that step redirects to a ``/s/webform`` token page and
+the interview ends there, so the property goes in as the ``vUPRN`` input.
 
 :class:`AuraWasteEnquiryRetriever` is that conversation and
 :class:`AuraWasteTableParser` reads the table into ``(date, bin)`` rows, so a
@@ -34,7 +38,10 @@ import re
 from typing import TYPE_CHECKING, Any
 
 from waste_collection_schedule import date_parsers, response_shape
-from waste_collection_schedule.exceptions import SourceArgumentNotFoundWithSuggestions
+from waste_collection_schedule.exceptions import (
+    SourceArgumentException,
+    SourceArgumentNotFoundWithSuggestions,
+)
 from waste_collection_schedule.parsers import Parser
 from waste_collection_schedule.retrievers import RetrieverFunc
 
@@ -131,37 +138,6 @@ class AuraWasteEnquiryRetriever(RetrieverFunc):
         wanted = str(source.params[self.address])
         aura = self._context(source)
 
-        started = self._call(
-            source,
-            aura,
-            5,
-            "aura.FlowRuntimeConnect.startFlow",
-            {
-                "id": "85;a",
-                "descriptor": "aura://FlowRuntimeConnectController/ACTION$startFlow",
-                "callingDescriptor": "UNKNOWN",
-                "params": {
-                    "flowDevName": _FLOW,
-                    "arguments": json.dumps(
-                        [
-                            {
-                                "name": "vClientCode",
-                                "type": "String",
-                                "supportsRecordId": False,
-                                "value": self.client_code,
-                            }
-                        ],
-                        separators=(",", ":"),
-                    ),
-                    "enableTrace": False,
-                    "enableRollbackMode": False,
-                    "debugAsUserId": "",
-                    "useLatestSubflow": False,
-                },
-            },
-        )
-        state = self._return_value(started)["response"]["serializedEncodedState"]
-
         found = self._call(
             source,
             aura,
@@ -206,9 +182,8 @@ class AuraWasteEnquiryRetriever(RetrieverFunc):
                 self.address, wanted, sorted(names)
             )
         property_id = match["id"]
-        property_name = match["fields"]["Name"]["value"]
 
-        self._call(
+        record = self._call(
             source,
             aura,
             25,
@@ -217,7 +192,53 @@ class AuraWasteEnquiryRetriever(RetrieverFunc):
                 "id": "114;a",
                 "descriptor": "aura://RecordUiController/ACTION$getRecordWithFields",
                 "callingDescriptor": "UNKNOWN",
-                "params": {"recordId": property_id, "fields": ["Property__c.Name"]},
+                "params": {
+                    "recordId": property_id,
+                    "fields": ["Property__c.Name", "Property__c.UPRNString__c"],
+                },
+            },
+        )
+        uprn = self._return_value(record)["fields"]["UPRNString__c"]["value"]
+        if not uprn:
+            raise SourceArgumentException(
+                self.address,
+                f"The council has no UPRN for {wanted!r}, so its collection "
+                "days can't be looked up.",
+            )
+
+        response = self._call(
+            source,
+            aura,
+            5,
+            "aura.FlowRuntimeConnect.startFlow",
+            {
+                "id": "85;a",
+                "descriptor": "aura://FlowRuntimeConnectController/ACTION$startFlow",
+                "callingDescriptor": "UNKNOWN",
+                "params": {
+                    "flowDevName": _FLOW,
+                    "arguments": json.dumps(
+                        [
+                            {
+                                "name": "vClientCode",
+                                "type": "String",
+                                "supportsRecordId": False,
+                                "value": self.client_code,
+                            },
+                            {
+                                "name": "vUPRN",
+                                "type": "String",
+                                "supportsRecordId": False,
+                                "value": uprn,
+                            },
+                        ],
+                        separators=(",", ":"),
+                    ),
+                    "enableTrace": False,
+                    "enableRollbackMode": False,
+                    "debugAsUserId": "",
+                    "useLatestSubflow": False,
+                },
             },
         )
 
@@ -235,34 +256,6 @@ class AuraWasteEnquiryRetriever(RetrieverFunc):
                 },
             )
 
-        response = navigate(
-            26,
-            "123;a",
-            {
-                "action": "NEXT",
-                "serializedState": state,
-                "fields": [
-                    {
-                        "field": "Property.recordId",
-                        "value": property_id,
-                        "isVisible": True,
-                    },
-                    {
-                        "field": "Property.recordIds",
-                        "value": [property_id],
-                        "isVisible": True,
-                    },
-                    {
-                        "field": "Property.recordName",
-                        "value": property_name,
-                        "isVisible": True,
-                    },
-                ],
-                "uiElementVisited": True,
-                "enableTrace": False,
-                "lcErrors": {},
-            },
-        )
         for counter, action_id in ((27, "125;a"), (28, "127;a")):
             state = self._return_value(response)["response"]["serializedEncodedState"]
             response = navigate(
