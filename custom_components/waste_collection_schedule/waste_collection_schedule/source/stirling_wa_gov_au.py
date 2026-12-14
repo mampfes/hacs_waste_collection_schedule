@@ -88,7 +88,7 @@ class Source:
             "configid": "7c833520-7b62-4228-8522-fb1a220b32e8",
             "form": "57753bab-f589-44d7-8934-098b6d5c572f",
             "fields": f"{lon},{lat}",
-            "apikeylookup": "Bin Day",
+            "apikeylookup": "Bin Collection Config",
             "Origin": URL,
             "Referer": f"{URL}{REFERER_PATH}",
         }
