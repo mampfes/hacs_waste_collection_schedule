@@ -11149,12 +11149,10 @@
         "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernavn",
-          "bezirk": "Område",
           "ort": "Kommune"
         },
         "data_description": {
           "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
-          "bezirk": "Bydelen eller delen av kommunen du bor i.",
           "ort": "Navnet på kommunen din, slik det står på leverandørens nettside."
         }
       },
@@ -11163,11 +11161,9 @@
         "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernavn",
-          "bezirk": "Område",
           "ort": "Kommune"
         },
         "data_description": {
-          "bezirk": "Bydelen eller delen av kommunen du bor i.",
           "ort": "Navnet på kommunen din, slik det står på leverandørens nettside."
         }
       },
@@ -11717,6 +11713,31 @@
           "city": "Navnet på kommunen din, slik det står på leverandørens nettside.",
           "house_number": "Husnummeret ditt.",
           "street": "Gatenavnet ditt."
+        }
+      },
+      "args_awb_neu_ulm_de": {
+        "title": "Konfigurer kilde",
+        "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "bezirk": "Bezirk",
+          "gemeinde": "Kommune"
+        },
+        "data_description": {
+          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
+          "gemeinde": "Navnet på kommunen din, slik det står på leverandørens nettside."
+        }
+      },
+      "reconfigure_awb_neu_ulm_de": {
+        "title": "Konfigurer kilde på nytt",
+        "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "bezirk": "Bezirk",
+          "gemeinde": "Kommune"
+        },
+        "data_description": {
+          "gemeinde": "Navnet på kommunen din, slik det står på leverandørens nettside."
         }
       },
       "args_jumomind_de": {
@@ -14752,12 +14773,10 @@
         "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernavn",
-          "bezirk": "Område",
           "ort": "Kommune"
         },
         "data_description": {
           "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
-          "bezirk": "Bydelen eller delen av kommunen du bor i.",
           "ort": "Navnet på kommunen din, slik det står på leverandørens nettside."
         }
       },
@@ -14766,11 +14785,9 @@
         "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernavn",
-          "bezirk": "Område",
           "ort": "Kommune"
         },
         "data_description": {
-          "bezirk": "Bydelen eller delen av kommunen du bor i.",
           "ort": "Navnet på kommunen din, slik det står på leverandørens nettside."
         }
       },
