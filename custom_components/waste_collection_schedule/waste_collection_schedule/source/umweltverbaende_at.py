@@ -470,6 +470,7 @@ class Source:
 
         self._district_collection_url: str | None = None
         self.use_new = False
+        self._used_ics_links = False
 
         # Scheibbs special case: use specific path directly (redirects cause issues)
         if "scheibbs" in self._district_url.lower():
@@ -514,7 +515,10 @@ class Source:
             try:
                 now = datetime.now()
                 entries = self.fetch_new(year=now.year)
-                if now.month == 12:
+                # ICS links on the page are the same for every year, so a
+                # second pass would download the same files again and return
+                # every collection twice (#8321).
+                if now.month == 12 and not self._used_ics_links:
                     try:
                         entries += self.fetch_new(year=now.year + 1)
                     except Exception:
@@ -813,6 +817,7 @@ class Source:
         if year is None:
             year = datetime.now().year
 
+        self._used_ics_links = False
         r0 = s.get(self._district_collection_url)
         soup = BeautifulSoup(r0.text, "html.parser")
 
@@ -820,6 +825,7 @@ class Source:
         try:
             entries_ = self._fetch_new_from_list(soup)
             if entries_:
+                self._used_ics_links = True
                 return entries_
         except SourceArgumentNotFoundWithSuggestions as e:
             # If ICS links exist but no calendar is matched, raise exception with suggestions
