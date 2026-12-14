@@ -2136,6 +2136,14 @@
     "howto": {},
     "urls": {}
   },
+  "kochersberg_fr": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/kochersberg_fr.md",
+    "howto": {
+      "en": "Enter your commune as it is listed on https://www.kochersberg.fr/Vivre/Dechets-menagers/Jours-collecte.html (for example 'Truchtersheim' or 'Fessenheim-le-Bas'; delegated communes such as 'Behlenheim' have their own calendar). Case, accents and hyphens are ignored.",
+      "fr": "Saisissez votre commune telle qu'elle figure sur https://www.kochersberg.fr/Vivre/Dechets-menagers/Jours-collecte.html (par exemple « Truchtersheim » ou « Fessenheim-le-Bas » ; les communes déléguées comme « Behlenheim » ont leur propre calendrier). La casse, les accents et les traits d'union sont ignorés."
+    },
+    "urls": {}
+  },
   "cc-montesquieu_fr": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/cc-montesquieu_fr.md",
     "howto": {
@@ -2873,7 +2881,10 @@
   },
   "abfallwirtschaft_vechta_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/abfallwirtschaft_vechta_de.md",
-    "howto": {},
+    "howto": {
+      "de": "Verwenden Sie Stadt und Straße so, wie sie der Abfuhrkalender auf https://www.abfallwirtschaft-vechta.de/ anbietet. Gibt es einen Straßennamen in mehreren Ortsteilen, hängen Sie den Ortsteil in Klammern an, z. B. `Füchtel (Oythe)`.",
+      "en": "Use the city and street as offered by the calendar on https://www.abfallwirtschaft-vechta.de/. If a city has the same street name in several districts (Ortsteile), add the district in brackets, e.g. `Füchtel (Oythe)`."
+    },
     "urls": {}
   },
   "awb_ammerland_de": {
