@@ -499,6 +499,8 @@ Use `parsers.JsObjectParser({name: pattern, ...})` for object literals captured 
 
 `parsers.NamedResponses({name: parser, ...})` applies one parser per ordered HTTP response and returns a single named record. Pair it with `FanOutRetriever(include_prepared=True)` when a calendar combines a script reference with JSON address metadata. A response-count mismatch raises rather than silently dropping data.
 
+`parsers.RoutedResponses(route=..., parsers={name: parser, ...})` is for a fan-out whose responses differ in format but not in a fixed count or order: a municipality's ICS feeds (one per published year) plus, only when the user set that stream up, a contractor's PDF. `route(response)` names the parser for each response (`parsers.is_pdf(response)` checks the `%PDF-` header), and the records are concatenated in order. A route with no parser raises. See `landkreis_helmstedt_de`.
+
 `retrievers.SelectRetriever(choose, choices)` selects exactly one configured retrieval flow from the source parameters. Use it for alternative input modes, such as an address payload or a postcode search. Only the selected flow runs; its failures propagate.
 
 `service.HtmlForms.HtmlFormRetriever(url, steps=...)` follows changing HTML forms on one session. Each `FormStep` selects a form or one of its controls, preserves input tokens and selected options, and adds answers from a pure callback. Forms without an action submit to the current URL. Set `button` to include the named action button and `redirects=True` for explicit, bounded GET redirect hops after a submission. This covers both ordinary CSRF forms and GOSS forms that require manual 302/303 handling.

@@ -518,6 +518,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Kirchberg an der Raab](/doc/source/citiesapps_com.md) / kirchberg-raab.gv.at
 - [Kirchbichl](/doc/ics/muellapp_com.md) / muellapp.com
 - [Kirchdorf in Tirol](/doc/ics/muellapp_com.md) / muellapp.com
+- [Kirchham](/doc/source/kirchham_at.md) / kirchham.at
 - [Kittsee](/doc/source/citiesapps_com.md) / kittsee.at
 - [Klagenfurt am Wörthersee](/doc/ics/muellapp_com.md) / muellapp.com
 - [Klaus](/doc/source/citiesapps_com.md) / klaus.at
@@ -748,6 +749,7 @@ If you already have enough information for your municipality/region, you are ver
 - [St. Egyden am Steinfeld](/doc/source/citiesapps_com.md) / st-egyden.at
 - [St. Florian bei Linz](/doc/source/citiesapps_com.md) / st-florian.at
 - [St. Georgen an der Leys](/doc/source/citiesapps_com.md) / stgeorgenleys.at
+- [St. Georgen bei Salzburg](/doc/source/gem_georgen_salzburg_at.md) / gem-georgen.salzburg.at
 - [St. Jakob im Rosental](/doc/ics/muellapp_com.md) / muellapp.com
 - [St. Jakob im Rosental](/doc/source/citiesapps_com.md) / st-jakob-rosental.gv.at
 - [St. Johann in der Haide](/doc/source/citiesapps_com.md) / st-johann-haide.gv.at

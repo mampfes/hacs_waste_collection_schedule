@@ -12,7 +12,7 @@ from waste_collection_schedule.service.ArcGis import (
 )
 from waste_collection_schedule.transformers import ICSTransformer
 
-_ZONE_SERVICE_URL = "https://utility.arcgis.com/usrsvcs/servers/f69ab833f6164175ae4e6e752d109cdb/rest/services/BinDay/BinDayZones1/FeatureServer"
+_ZONE_SERVICE_URL = "https://utility.arcgis.com/usrsvcs/servers/70273cc7d17d47b092ea7e563775b064/rest/services/BinDayZones/FeatureServer"
 
 _EPOCH_MS = date_parsers.from_epoch(unit="ms")  # read in UTC
 
@@ -26,14 +26,15 @@ _LAYERS = [
 def _describe(record, source):
     """Red bin weekly; yellow (recycling) and green (garden) on alternate weeks.
 
-    ``BinDate`` is a reference collection of the zone (stored as the evening
-    before, UTC) and ``Bin`` says which fortnightly bin goes out that week.
+    ``BinDate`` is a reference collection of the zone (stored as UTC midnight
+    on the collection day) and ``Bin`` says which fortnightly bin goes out
+    that week.
     """
     _, attrs = record
     bin_type = attrs.get("Bin")
     if not attrs.get("BinDate") or not bin_type:
         return
-    base = _EPOCH_MS(str(attrs["BinDate"])) + datetime.timedelta(days=1)
+    base = _EPOCH_MS(str(attrs["BinDate"]))
     other = base + datetime.timedelta(days=7)
     recycling, garden = (base, other) if bin_type == "RedYellow" else (other, base)
     yield Schedule("General Waste", base, recurrence.WEEKLY, 26, anchor=True)
