@@ -8,11 +8,10 @@
 3. POST that page's inputs back with the chosen UPRN; the reply is the
    results page, one table per service.
 
-The server only speaks TLS 1.2 with RSA key exchange (``AES256-SHA256``), which
-a browser-impersonating client does not offer, so the shared ``source.session``
-(Chrome fingerprint) is refused by the host. The retriever therefore uses its
-own plain ``curl_cffi`` session, which negotiates that cipher by itself with
-certificate verification left ON::
+Every request goes through the shared ``source.session``. The host used to
+speak only TLS 1.2 with ``AES256-SHA256``, which the Chrome fingerprint does
+not offer, so this retriever once kept a private session. It now negotiates
+TLS 1.3 and refuses that cipher (#8303). Usage::
 
     retrieve = CollectionDayRetriever()
     parse = parsers.HtmlParser("td[id*=CollectionDayLookup2_td_]")
@@ -21,7 +20,6 @@ certificate verification left ON::
 from typing import TYPE_CHECKING, Any
 
 from bs4 import BeautifulSoup
-from curl_cffi import requests as cffi_requests
 
 from waste_collection_schedule.exceptions import (
     SourceArgumentNotFound,
@@ -72,9 +70,7 @@ class CollectionDayRetriever(RetrieverFunc):
         postcode = str(source.params[self.postcode]).strip()
         uprn = str(source.params[self.uprn]).strip()
 
-        # Not source.session: see the module docstring. Verification stays on.
-        with cffi_requests.Session() as session:
-            return self._walk(session, postcode, uprn)
+        return self._walk(source.session, postcode, uprn)
 
     def _walk(self, session: Any, postcode: str, uprn: str) -> Any:
         response = session.get(self.url, timeout=self.timeout)
