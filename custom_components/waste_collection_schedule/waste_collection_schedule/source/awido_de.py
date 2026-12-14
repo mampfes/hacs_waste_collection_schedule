@@ -488,6 +488,17 @@ TEST_CASES = {
         "city": "Neuenstein",
         "street": "Neuenstein",
     },
+    "Hersfeld-Rotenburg, Bad Hersfeld, Bezirk 4a": {
+        "customer": "azv-hef-rof",
+        "city": "Bad Hersfeld",
+        "street": "Bezirk 4a",
+    },
+}
+
+# Fraction codes that some customers use in the calendar but leave out of
+# 'fracts'. The names are the ones AWIDO's own ICS export uses for them.
+EXTRA_FRACTIONS: dict[str, dict[str, str]] = {
+    "azv-hef-rof": {"GTS": "Gelbe Tonne/Sack", "PG": "Papier & Glas"},
 }
 
 _LOGGER = logging.getLogger(__name__)
@@ -693,14 +704,15 @@ class Source:
         cal_json = r.json()
 
         # map fraction code to fraction name
-        fractions = {fract["snm"]: fract["nm"] for (fract) in cal_json["fracts"]}
+        fractions = dict(EXTRA_FRACTIONS.get(self._customer, {}))
+        fractions.update({fract["snm"]: fract["nm"] for (fract) in cal_json["fracts"]})
 
         # calendar also contains public holidays. In this case, 'ad' is None
         calendar = [item for item in cal_json["calendar"] if item["ad"] is not None]
 
         entries = []
-        # Some customers (e.g. azv-hef-rof) use fraction codes such as GTS/PG
-        # in the calendar that are not defined in 'fracts'. Skip those entries
+        # Some customers use fraction codes in the calendar that are neither
+        # defined in 'fracts' nor in EXTRA_FRACTIONS. Skip those entries
         # instead of failing the whole fetch.
         unknown: set[str] = set()
         for calitem in calendar:
