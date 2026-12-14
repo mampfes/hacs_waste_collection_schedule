@@ -14,6 +14,7 @@ TITLE = "Abfall-App (Softwareentwicklung Roth)"
 DESCRIPTION = "Source for the Abfall-Apps by Softwareentwicklung Roth (Donnersbergkreis, Landkreis Kaiserslautern)."
 URL = "https://abfallapp.softwareentwicklung-roth.de"
 COUNTRY = "de"
+SOURCE_CODEOWNERS = ["@Till890"]
 
 EXTRA_INFO = [
     {
