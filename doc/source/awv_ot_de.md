@@ -2,7 +2,7 @@
 
 # AWV: Abfall Wirtschaftszweckverband Ostthüringen
 
-Support for schedules provided by [AWV: Abfall Wirtschaftszweckverband Ostthüringen](https://awv-ot.de/).
+Support for schedules provided by [AWV: Abfall Wirtschaftszweckverband Ostthüringen](https://www.awv-ot.de/).
 
 Source for AWV: Abfall Wirtschaftszweckverband Ostthüringen.
 
