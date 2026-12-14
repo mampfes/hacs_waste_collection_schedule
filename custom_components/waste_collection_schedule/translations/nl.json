@@ -5113,6 +5113,33 @@
         },
         "data_description": {}
       },
+      "args_kirchham_at": {
+        "title": "Bron configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "hausnummer": "Huisnummer",
+          "strasse": "Straat"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
+          "hausnummer": "Uw huisnummer.",
+          "strasse": "Uw straatnaam."
+        }
+      },
+      "reconfigure_kirchham_at": {
+        "title": "Bron opnieuw configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "hausnummer": "Huisnummer",
+          "strasse": "Straat"
+        },
+        "data_description": {
+          "hausnummer": "Uw huisnummer.",
+          "strasse": "Uw straatnaam."
+        }
+      },
       "args_koppl_at": {
         "title": "Bron configureren",
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
@@ -5774,6 +5801,26 @@
           "hausnummer": "Uw huisnummer.",
           "strasse": "Uw straatnaam."
         }
+      },
+      "args_gem_georgen_salzburg_at": {
+        "title": "Bron configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "restmuell_cadence": "Restmuell Cadence"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft."
+        }
+      },
+      "reconfigure_gem_georgen_salzburg_at": {
+        "title": "Bron opnieuw configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "restmuell_cadence": "Restmuell Cadence"
+        },
+        "data_description": {}
       },
       "args_kanzian_at": {
         "title": "Bron configureren",
@@ -8541,6 +8588,29 @@
           "commune": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder."
         }
       },
+      "args_kochersberg_fr": {
+        "title": "Bron configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "municipality": "Gemeente"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
+          "municipality": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder."
+        }
+      },
+      "reconfigure_kochersberg_fr": {
+        "title": "Bron opnieuw configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "municipality": "Gemeente"
+        },
+        "data_description": {
+          "municipality": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder."
+        }
+      },
       "args_cc-montesquieu_fr": {
         "title": "Bron configureren",
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
@@ -11102,12 +11172,10 @@
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
         "data": {
           "calendar_title": "Kalendertitel",
-          "bezirk": "Wijk",
           "ort": "Gemeente"
         },
         "data_description": {
           "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
-          "bezirk": "Uw wijk of deel van de gemeente.",
           "ort": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder."
         }
       },
@@ -11116,11 +11184,9 @@
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
         "data": {
           "calendar_title": "Kalendertitel",
-          "bezirk": "Wijk",
           "ort": "Gemeente"
         },
         "data_description": {
-          "bezirk": "Uw wijk of deel van de gemeente.",
           "ort": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder."
         }
       },
@@ -11670,6 +11736,31 @@
           "city": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder.",
           "house_number": "Uw huisnummer.",
           "street": "Uw straatnaam."
+        }
+      },
+      "args_awb_neu_ulm_de": {
+        "title": "Bron configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "bezirk": "Bezirk",
+          "gemeinde": "Gemeente"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
+          "gemeinde": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder."
+        }
+      },
+      "reconfigure_awb_neu_ulm_de": {
+        "title": "Bron opnieuw configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "bezirk": "Bezirk",
+          "gemeinde": "Gemeente"
+        },
+        "data_description": {
+          "gemeinde": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder."
         }
       },
       "args_jumomind_de": {
@@ -13070,6 +13161,26 @@
         "data_description": {
           "district": "Uw wijk of deel van de gemeente."
         }
+      },
+      "args_chiemgau_recycling_rosenheim": {
+        "title": "Bron configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "zone": "Zone"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft."
+        }
+      },
+      "reconfigure_chiemgau_recycling_rosenheim": {
+        "title": "Bron opnieuw configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "zone": "Zone"
+        },
+        "data_description": {}
       },
       "args_karlsruhe_de": {
         "title": "Bron configureren",
@@ -14705,12 +14816,10 @@
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
         "data": {
           "calendar_title": "Kalendertitel",
-          "bezirk": "Wijk",
           "ort": "Gemeente"
         },
         "data_description": {
           "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
-          "bezirk": "Uw wijk of deel van de gemeente.",
           "ort": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder."
         }
       },
@@ -14719,11 +14828,9 @@
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
         "data": {
           "calendar_title": "Kalendertitel",
-          "bezirk": "Wijk",
           "ort": "Gemeente"
         },
         "data_description": {
-          "bezirk": "Uw wijk of deel van de gemeente.",
           "ort": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder."
         }
       },
@@ -15243,6 +15350,7 @@
           "calendar_title": "Kalendertitel",
           "altpapier": "Altpapier",
           "bioabfall": "Bioabfall",
+          "gelbe_tonne": "Gelbe Tonne",
           "gelber_sack": "Gelber Sack",
           "municipal": "Gemeente",
           "restabfall": "Restabfall"
@@ -15258,6 +15366,7 @@
           "calendar_title": "Kalendertitel",
           "altpapier": "Altpapier",
           "bioabfall": "Bioabfall",
+          "gelbe_tonne": "Gelbe Tonne",
           "gelber_sack": "Gelber Sack",
           "municipal": "Gemeente",
           "restabfall": "Restabfall"
@@ -19055,6 +19164,33 @@
           "url": "URL"
         },
         "data_description": {}
+      },
+      "args_szelektivkft_hu": {
+        "title": "Bron configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "district": "Wijk",
+          "municipality": "Gemeente"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
+          "district": "Uw wijk of deel van de gemeente.",
+          "municipality": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder."
+        }
+      },
+      "reconfigure_szelektivkft_hu": {
+        "title": "Bron opnieuw configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "district": "Wijk",
+          "municipality": "Gemeente"
+        },
+        "data_description": {
+          "district": "Uw wijk of deel van de gemeente.",
+          "municipality": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder."
+        }
       },
       "args_eth_erd_hu": {
         "title": "Bron configureren",

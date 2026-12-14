@@ -904,7 +904,7 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
             # During reconfigure the existing entry already owns this unique_id;
             # skipping the check prevents HA from aborting and creating a duplicate.
             await self.async_set_unique_id(source + json.dumps(args_input))
-            self._abort_if_unique_id_configured()
+            self._abort_if_unique_id_configured(reload_on_update=False)
 
         # Collection labels are localised to the HA UI language; render them in
         # it here too so the types offered and auto-created during setup match
@@ -1524,13 +1524,18 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
                 # Preserve existing options (sensors, customizations, etc.)
                 # and only update the fields returned by validation
                 merged_options = {**config_entry.options, **options}
-                return self.async_update_reload_and_abort(
+                # Update without reloading: the entry's update listener applies
+                # the change (HA 2026.12 rejects reloading flow methods combined
+                # with an update listener). async_update_and_abort() is not
+                # available on the minimum supported HA (2024.4), so update and
+                # abort explicitly.
+                self.hass.config_entries.async_update_entry(
                     config_entry,
                     title=title,
                     data=data,
                     options=merged_options,
-                    reason="reconfigure_successful",
                 )
+                return self.async_abort(reason="reconfigure_successful")
         return self.async_show_form(
             step_id=f"reconfigure_{source}",
             data_schema=schema,

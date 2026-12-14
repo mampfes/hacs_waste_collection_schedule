@@ -3150,3 +3150,147 @@ def test_nkom_schedule_lookup_reports_missing_pdf_links_as_shape_error():
 
     with pytest.raises(ResponseShapeError, match="schedule PDF"):
         _schedule_links(page)
+
+
+def _district_symbols_calendar(monkeypatch, symbols, legend=()):
+    """A January 2026 day column whose symbols print a district number inside.
+
+    ``symbols`` maps a day to the texts inside its symbols, left to right
+    (``None``: an unlabelled symbol); ``legend`` lists captions printed inside
+    sample symbols far from any dated row.
+    """
+    from waste_collection_schedule.parsers import (
+        PdfTextFragment,
+        PdfVector,
+        PdfWordLayout,
+    )
+    from waste_collection_schedule.service import PdfMarkerCalendar
+    from waste_collection_schedule.service.PdfMarkerCalendar import (
+        Marker,
+        MarkerCalendarParser,
+    )
+
+    bin_colour = (0.1, 0.5, 0.2)
+    words = [PdfTextFragment(0, str(day), 60, 900 - 25 * day) for day in range(1, 32)]
+    vectors = []
+
+    def symbol(x, y, text):
+        vectors.append(PdfVector(0, x, y - 5, x + 12, y + 7, None, bin_colour))
+        if text is not None:
+            words.append(PdfTextFragment(0, text, x + 4, y))
+
+    for day, texts in symbols.items():
+        for column, text in enumerate(texts):
+            symbol(100 + 20 * column, 900 - 25 * day, text)
+    for row, text in enumerate(legend):
+        # A number beside the sample (a footnote) is a day number outside any
+        # month column: the sample is placed on it, yet carries no dated day.
+        words.append(PdfTextFragment(0, "9", 270, 50 - 30 * row))
+        symbol(300, 50 - 30 * row, text)
+    layout = PdfWordLayout(lines=[], words=words, vectors=vectors)
+
+    class _Layout:
+        def __init__(self, **_):
+            pass
+
+        def __call__(self, *_):
+            return [layout]
+
+    monkeypatch.setattr(PdfMarkerCalendar, "PdfWordLayoutParser", _Layout)
+    response = SimpleNamespace(url="https://example.org/calendar_2026.pdf")
+    parser = MarkerCalendarParser(
+        [Marker("Bin", bin_colour)],
+        read_headings=False,
+        row_reach=80,
+        min_markers=1,
+        symbol_text="bezirk",
+    )
+
+    def read(**params):
+        return parser(response, SimpleNamespace(params=params))
+
+    return read
+
+
+@pytest.mark.parametrize(
+    ("bezirk", "days"),
+    [(1, (5, 19)), ("7", (5, 12)), (" 7 ", (5, 12))],
+)
+def test_marker_calendar_symbol_text_keeps_only_the_symbols_of_the_value(
+    monkeypatch, bezirk, days
+):
+    read = _district_symbols_calendar(
+        monkeypatch, {5: ["1", "7"], 12: ["7"], 19: ["1"]}
+    )
+    assert read(bezirk=bezirk) == [(D(2026, 1, day), "Bin") for day in days]
+
+
+def test_marker_calendar_symbol_text_is_not_read_as_a_day_number(monkeypatch):
+    # "12" inside the symbols would be a day number (and a district's own
+    # number) if it were taken as an anchor beside day 5's symbols.
+    read = _district_symbols_calendar(monkeypatch, {5: ["12", "7"], 19: ["12"]})
+    assert read(bezirk=12) == [(D(2026, 1, 5), "Bin"), (D(2026, 1, 19), "Bin")]
+    assert read(bezirk=7) == [(D(2026, 1, 5), "Bin")]
+
+
+def test_marker_calendar_symbol_text_is_required_when_symbols_carry_text(monkeypatch):
+    from waste_collection_schedule.exceptions import (
+        SourceArgumentRequiredWithSuggestions,
+    )
+
+    read = _district_symbols_calendar(monkeypatch, {5: ["1", "7"], 12: ["7"]})
+    with pytest.raises(SourceArgumentRequiredWithSuggestions) as error:
+        read()
+    assert error.value.suggestions == ["1", "7"]
+
+
+def test_marker_calendar_symbol_text_must_be_one_of_the_texts(monkeypatch):
+    read = _district_symbols_calendar(monkeypatch, {5: ["1", "7"], 12: ["7"]})
+    with pytest.raises(SourceArgumentNotFoundWithSuggestions) as error:
+        read(bezirk=9)
+    assert error.value.suggestions == ["1", "7"]
+
+
+def test_marker_calendar_symbol_text_rejects_a_value_when_symbols_carry_none(
+    monkeypatch,
+):
+    from waste_collection_schedule.exceptions import SourceArgumentNotFound
+
+    read = _district_symbols_calendar(monkeypatch, {5: [None], 12: [None]})
+    assert read() == [(D(2026, 1, 5), "Bin"), (D(2026, 1, 12), "Bin")]
+    with pytest.raises(SourceArgumentNotFound):
+        read(bezirk=1)
+
+
+def test_marker_calendar_symbol_text_ignores_a_legend_caption(monkeypatch):
+    # Only a legend sample (placed on a stray number, undated) carries text:
+    # the dated symbols are plain, so no value is wanted (and one is refused),
+    # not a suggestion made from the caption.
+    from waste_collection_schedule.exceptions import SourceArgumentNotFound
+
+    read = _district_symbols_calendar(
+        monkeypatch, {5: [None], 12: [None]}, legend=["Restmuell"]
+    )
+    assert read() == [(D(2026, 1, 5), "Bin"), (D(2026, 1, 12), "Bin")]
+    with pytest.raises(SourceArgumentNotFound):
+        read(bezirk="Restmuell")
+
+
+def test_marker_calendar_symbol_text_keeps_an_unlabelled_symbol_for_every_value(
+    monkeypatch,
+):
+    read = _district_symbols_calendar(
+        monkeypatch, {5: [None], 12: ["7"], 19: ["1"]}, legend=["Restmuell"]
+    )
+    assert read(bezirk=1) == [(D(2026, 1, 5), "Bin"), (D(2026, 1, 19), "Bin")]
+    assert read(bezirk=7) == [(D(2026, 1, 5), "Bin"), (D(2026, 1, 12), "Bin")]
+
+
+def test_marker_calendar_symbol_text_cannot_be_used_with_cell_placement():
+    from waste_collection_schedule.service.PdfMarkerCalendar import (
+        MarkerCalendarParser,
+    )
+
+    with pytest.raises(ValueError, match="symbol_text"):
+        MarkerCalendarParser([], placement="cell", symbol_text="bezirk")
+    MarkerCalendarParser([], placement="below", symbol_text="bezirk")

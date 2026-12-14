@@ -56,7 +56,7 @@ def _headers(address=None, lat=None, lon=None, **_):
         "configid": "7c833520-7b62-4228-8522-fb1a220b32e8",
         "form": "57753bab-f589-44d7-8934-098b6d5c572f",
         "fields": f"{lon_v},{lat_v}",
-        "apikeylookup": "Bin Day",
+        "apikeylookup": "Bin Collection Config",
         "Origin": _BASE_URL,
         "Referer": (
             f"{_BASE_URL}/waste-and-environment/waste-and-recycling/bin-collections"

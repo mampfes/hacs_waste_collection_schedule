@@ -26,13 +26,24 @@ FILTERTEMPLATE_PICKUPS = (
 # BSR category code -> (canonical WasteType, German display label). The label is
 # the verbatim text BSR uses; it is shown unchanged when another company runs
 # the round, so the codes map straight to a type here rather than going through
-# the shared resolver.
-_CATEGORIES: dict[str, tuple[wt.WasteType, str]] = {
+# the shared resolver. Names for the commercial/public codes come from the
+# "divisionTitle" map in the bsr.de website bundle. A ``None`` type has no
+# canonical match and keeps its label verbatim via ``wt.preserved``.
+_CATEGORIES: dict[str, tuple[wt.WasteType | None, str]] = {
     "BI": (wt.ORGANIC, "Biogut"),
     "HM": (wt.GENERAL_WASTE, "Hausmüll"),
     "LT": (wt.GARDEN_WASTE, "Laubtonne"),
     "WS": (wt.RECYCLABLES, "Wertstoffe"),
     "WB": (wt.GARDEN_WASTE, "Weihnachtsbaum"),
+    "BM": (wt.GENERAL_WASTE, "Restabfall"),
+    "BB": (wt.ORGANIC, "Bioabfall"),
+    "BK": (wt.ORGANIC, "Bioabfall Gewerbe"),
+    "IK": (wt.ORGANIC, "Bioabfall Gewerbe"),
+    "WG": (wt.RECYCLABLES, "Leichtverpackung"),
+    "WT": (wt.RECYCLABLES, "Wertstoffe"),
+    "MT": (wt.HAZARDOUS, "Medi-Tonne"),
+    "IG": (None, "Industrie-/Gewerbeabfall"),
+    "GA": (None, "Gewerbeabfall"),
 }
 
 
@@ -59,12 +70,13 @@ class Source(BaseSource):
     # typo yields nothing useful — raise to surface a clear error in the UI.
     RAISE_ON_EMPTY = True
     # classify() may preserve an unknown company-suffixed label, so the produced
-    # set is open-ended beyond the four canonical types the codes resolve to.
+    # set is open-ended beyond the canonical types the codes resolve to.
     WASTE_TYPES: ClassVar[list] = [
         wt.GENERAL_WASTE,
         wt.RECYCLABLES,
         wt.ORGANIC,
         wt.GARDEN_WASTE,
+        wt.HAZARDOUS,
     ]
 
     HOWTO: ClassVar[dict] = {
@@ -98,6 +110,7 @@ class Source(BaseSource):
     TEST_CASES: ClassVar[dict] = {
         "Hufeland_45a": {"schedule_id": "04901100010300413840045A"},
         "Marktstr_1": {"schedule_id": "049011000105000297900010"},
+        "Rathausstr_15": {"schedule_id": "049011000101004480500150"},
     }
 
     PARAMS = (text_field("schedule_id", "Schedule id"),)

@@ -180,5 +180,5 @@ The project follows strict semantic versioning (Option A; full policy in `doc/ve
 3. A recorded fixture/cassette covers the source's TEST_CASES (one per distinct response shape for shared-service sources).
 4. `python -m pytest tests/` passes locally.
 5. Changed files are formatted and linted with `ruff format` and `ruff check --fix`.
-6. PR targets `master` of `mampfes/hacs_waste_collection_schedule`.
+6. New sources and breaking changes target `release/3.0.0` of `mampfes/hacs_waste_collection_schedule`; non-breaking fixes to existing sources target `master`.
 7. Do **not** commit changes to fully generated files (`sources.json`, `source_metadata.json`, `.github/source_owners.json`, `doc/ics/*.md`, pipeline `doc/source/<id>.md`). CI regenerates them after merge and a PR check rejects those edits. `README.md` / `info.md` country lists and `translations/*.json` `args_*` sections are also generated — leave them alone — but the intro, `options.step.init`, and `translation_templates/` are hand-maintained. Rebuild the frontend bundle with `npm run build` when you change `frontend/src`.
