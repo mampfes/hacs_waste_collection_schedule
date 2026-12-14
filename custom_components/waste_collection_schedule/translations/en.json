@@ -5811,6 +5811,26 @@
           "strasse": "Your street name."
         }
       },
+      "args_gem_georgen_salzburg_at": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "restmuell_cadence": "Restmüll collection interval"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used."
+        }
+      },
+      "reconfigure_gem_georgen_salzburg_at": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "restmuell_cadence": "Restmüll collection interval"
+        },
+        "data_description": {}
+      },
       "args_kanzian_at": {
         "title": "Configure Source",
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
@@ -8589,6 +8609,29 @@
           "commune": "The name of your municipality, as shown on the provider's website."
         }
       },
+      "args_kochersberg_fr": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "municipality": "Municipality"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
+          "municipality": "The name of your municipality, as shown on the provider's website."
+        }
+      },
+      "reconfigure_kochersberg_fr": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "municipality": "Municipality"
+        },
+        "data_description": {
+          "municipality": "The name of your municipality, as shown on the provider's website."
+        }
+      },
       "args_cc-montesquieu_fr": {
         "title": "Configure Source",
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
@@ -11150,12 +11193,10 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "bezirk": "District",
           "ort": "Municipality"
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
-          "bezirk": "Your district or part of the municipality.",
           "ort": "The name of your municipality, as shown on the provider's website."
         }
       },
@@ -11164,11 +11205,9 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "bezirk": "District",
           "ort": "Municipality"
         },
         "data_description": {
-          "bezirk": "Your district or part of the municipality.",
           "ort": "The name of your municipality, as shown on the provider's website."
         }
       },
@@ -11718,6 +11757,31 @@
           "city": "The name of your municipality, as shown on the provider's website.",
           "house_number": "Your house number.",
           "street": "Your street name."
+        }
+      },
+      "args_awb_neu_ulm_de": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "bezirk": "Collection district (Bezirk)",
+          "gemeinde": "Municipality"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
+          "gemeinde": "The name of your municipality, as shown on the provider's website."
+        }
+      },
+      "reconfigure_awb_neu_ulm_de": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "bezirk": "Collection district (Bezirk)",
+          "gemeinde": "Municipality"
+        },
+        "data_description": {
+          "gemeinde": "The name of your municipality, as shown on the provider's website."
         }
       },
       "args_jumomind_de": {
@@ -13118,6 +13182,26 @@
         "data_description": {
           "district": "Your district or part of the municipality."
         }
+      },
+      "args_chiemgau_recycling_rosenheim": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "zone": "Zone"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used."
+        }
+      },
+      "reconfigure_chiemgau_recycling_rosenheim": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "zone": "Zone"
+        },
+        "data_description": {}
       },
       "args_karlsruhe_de": {
         "title": "Configure Source",
@@ -14753,12 +14837,10 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "bezirk": "District",
           "ort": "Municipality"
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
-          "bezirk": "Your district or part of the municipality.",
           "ort": "The name of your municipality, as shown on the provider's website."
         }
       },
@@ -14767,11 +14849,9 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "bezirk": "District",
           "ort": "Municipality"
         },
         "data_description": {
-          "bezirk": "Your district or part of the municipality.",
           "ort": "The name of your municipality, as shown on the provider's website."
         }
       },
@@ -19105,6 +19185,33 @@
           "url": "Calendar PDF URL"
         },
         "data_description": {}
+      },
+      "args_szelektivkft_hu": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "district": "District",
+          "municipality": "Municipality"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
+          "district": "Your district or part of the municipality.",
+          "municipality": "The name of your municipality, as shown on the provider's website."
+        }
+      },
+      "reconfigure_szelektivkft_hu": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "district": "District",
+          "municipality": "Municipality"
+        },
+        "data_description": {
+          "district": "Your district or part of the municipality.",
+          "municipality": "The name of your municipality, as shown on the provider's website."
+        }
       },
       "args_eth_erd_hu": {
         "title": "Configure Source",
