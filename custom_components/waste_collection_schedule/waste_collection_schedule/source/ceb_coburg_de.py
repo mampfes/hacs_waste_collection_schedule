@@ -1,3 +1,5 @@
+import re
+
 import requests
 from bs4 import BeautifulSoup
 from waste_collection_schedule import Collection, Icons  # type: ignore[attr-defined]
@@ -13,6 +15,8 @@ URL = "https://www.ceb-coburg.de/"
 TEST_CASES = {
     "Kanalstraße (Seite HUK)": {"street": "Kanalstraße, Seite HUK"},
     "Plattenäcker": {"street": "Plattenäcker"},
+    "Rother Weg": {"street": "Rother Weg"},
+    "Rother Weg 2027": {"street": "Rother Weg 2027"},
 }
 
 ICON_MAP = {
@@ -22,6 +26,8 @@ ICON_MAP = {
 }
 
 API_URL = "https://abfuhrkalender.ceb-coburg.de/"
+# per-year pages, e.g. "Rother Weg 2026" or "Plattenäcker 2, 3 - Jahr 2027"
+YEAR_SUFFIX = re.compile(r"(?:\s+-\s+Jahr)?\s+\d{4}$")
 
 
 class Source:
@@ -69,26 +75,43 @@ class Source:
     def fetch(self) -> list[Collection]:
         street_map = self._get_supported_street_map()
 
-        if self._street not in street_map:
+        if self._street in street_map:
+            street_paths = [street_map[self._street]]
+        else:
+            # match the base name against all per-year pages of that street
+            street_paths = [
+                path
+                for name, path in street_map.items()
+                if YEAR_SUFFIX.sub("", name) == self._street
+            ]
+
+        if not street_paths:
             raise SourceArgumentNotFoundWithSuggestions(
                 "street",
                 self._street,
-                sorted(street_map.keys()),
+                sorted({YEAR_SUFFIX.sub("", name) for name in street_map}),
             )
 
-        street_path = street_map[self._street]
-        base_url = f"{API_URL.rstrip('/')}{street_path}"
-
         entries: list[Collection] = []
+        ics_found = False
 
-        for param in ("getCalendarDates", "getCalendarDatesNextyear"):
-            r = requests.get(base_url, params={param: 1}, timeout=30)
-            r.raise_for_status()
+        for street_path in street_paths:
+            base_url = f"{API_URL.rstrip('/')}{street_path}"
 
-            dates = self._ics.convert(r.text)
+            for param in ("getCalendarDates", "getCalendarDatesNextyear"):
+                r = requests.get(base_url, params={param: 1}, timeout=30)
+                r.raise_for_status()
 
-            for d, text in dates:
-                entries.append(self._create_collection(d, text))
+                # per-year pages return an HTML page for the other year
+                if "BEGIN:VCALENDAR" not in r.text:
+                    continue
+                ics_found = True
+
+                for d, text in self._ics.convert(r.text):
+                    entries.append(self._create_collection(d, text))
+
+        if not ics_found:
+            raise Exception(f"No ICS calendar returned for street '{self._street}'")
 
         if not entries:
             raise SourceArgumentNotFound("street", self._street)
