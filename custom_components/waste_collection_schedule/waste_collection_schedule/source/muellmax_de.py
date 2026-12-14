@@ -53,6 +53,10 @@ TEST_CASES = {
         "mm_frm_str_sel": "Schäferstraße",
         "mm_frm_hnr_sel": "49",
     },
+    "KAW Mainz-Bingen, Bingen-Stadt": {
+        "service": "Mzb",
+        "mm_frm_ort_sel": "Bingen-Stadt",
+    },
 }
 
 HEADERS = {
