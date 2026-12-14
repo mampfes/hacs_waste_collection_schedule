@@ -6081,6 +6081,14 @@
     },
     "urls": {}
   },
+  "vannas_se": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/vannas_se.md",
+    "howto": {
+      "en": "Type the street and house number as the municipality's address search lists it, including any letter suffix ('Strandgatan 17 A').",
+      "sv": "Ange gatuadress och husnummer som kommunens adressökning visar den, inklusive eventuell bokstav ('Strandgatan 17 A')."
+    },
+    "urls": {}
+  },
   "varmdo_se": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/varmdo_se.md",
     "howto": {

@@ -36306,6 +36306,12 @@
       "id": "avfallsapp_se"
     },
     {
+      "title": "V\u00e4nn\u00e4s",
+      "module": "vannas_se",
+      "default_params": {},
+      "id": "vannas_se"
+    },
+    {
       "title": "V\u00e4rmd\u00f6 Soph\u00e4mtning",
       "module": "varmdo_se",
       "default_params": {},
