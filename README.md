@@ -1323,7 +1323,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Abfallwirtschaftsbetrieb Landkreis Augsburg](/doc/source/c_trace_de.md) / awb-landkreis-augsburg.de
 - [Abfallwirtschaftsbetrieb Landkreis Aurich](/doc/source/c_trace_de.md) / mkw-grossefehn.de
 - [Abfallwirtschaftsbetrieb Landkreis Karlsruhe](/doc/ics/awb_landkreis_karlsruhe_de.md) / awb-landkreis-karlsruhe.de
-- [Abfallwirtschaftsbetrieb LK Mainz-Bingen (Deprecated)](/doc/source/awb_mainz_bingen_de.md) / lk.kaw-mainz-bingen.de/de/Abfallentsorgung/Abfallkalender
+- [Abfallwirtschaftsbetrieb LK Mainz-Bingen (Deprecated)](/doc/source/awb_mainz_bingen_de.md) / kaw-mainz-bingen.de/lk/abfuhrtermine
 - [Abfallwirtschaftsbetrieb Unstrut-Hainich-Kreis](/doc/ics/abfallwirtschaft_uhk_de.md) / abfallwirtschaft-uhk.de
 - [Abfallwirtschaftsbetriebe Münster](/doc/source/muellmax_de.md) / stadt-muenster.de
 - [Abfallwirtschaftsgesellschaft Landkreis Schaumburg](/doc/ics/aws_shg_de.md) / aws-shg.de
@@ -1729,7 +1729,8 @@ If you already have enough information for your municipality/region, you are ver
 - [Karlsruhe](/doc/source/muellmann_app_de.md) / karlsruhe.muellmann-app.de
 - [Kastl (Lkr. AÖ)](/doc/source/heimat_info_de.md) / heimat-info.de/gemeinden/kastl/abfallkalender
 - [Katlenburg](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
-- [KAW Mainz und Mainz-Bingen AöR](/doc/source/kaw_mainz_bingen_de.md) / lk.kaw-mainz-bingen.de/de/Abfallentsorgung/Abfallkalender
+- [KAW Mainz und Mainz-Bingen AöR (Deprecated)](/doc/source/kaw_mainz_bingen_de.md) / kaw-mainz-bingen.de/lk/abfuhrtermine
+- [KAW Mainz und Mainz-Bingen AöR (Landkreis Mainz-Bingen)](/doc/source/muellmax_de.md) / kaw-mainz-bingen.de
 - [KECL Kommunalentsorgung Chemnitzer Land](/doc/ics/kecl_de.md) / kecl.de
 - [Kelkheim (Taunus)](/doc/ics/kelkheim_de.md) / kelkheim.de/mod_abfallkalender
 - [KELL Kommunalentsorgung Landkreis Leipzig GmbH](/doc/source/abfall_io_graphql.md) / kell-gmbh.de
