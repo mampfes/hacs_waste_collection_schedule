@@ -2,7 +2,8 @@
 
 <!-- What does this PR do? -->
 
-> **New source?** Development focus is currently on the upcoming v3.0.0 release — please target this PR at the `release/3.0.0` branch instead of `master`. Bug fixes for the current stable release still go against `master`.
+> [!IMPORTANT]
+> **New sources must target `release/3.0.0`, not `master`.** Base the feature branch on `release/3.0.0` and use the `BaseSource` pipeline. Bug fixes for the current stable release still go against `master`.
 
 ## Type of change
 
@@ -13,6 +14,7 @@
 
 ## Checklist
 
+- [ ] This PR does not add a new source against `master` (new sources go to `release/3.0.0`)
 - [ ] `python -m pytest tests/test_source_components.py -q` passes
 - [ ] New sources use the `BaseSource` pipeline (new legacy-style sources are not accepted; fixes to existing legacy sources are fine)
 - [ ] `ruff check --fix` and `ruff format` run on changed source files

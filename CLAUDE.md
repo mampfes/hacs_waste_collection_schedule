@@ -194,7 +194,7 @@ These are the issues that come up most often in PR review. Avoid them and your P
 
 If you're a contributor: see `.claude/commands/new-source.md` or run `/new-source`. The agents under `.claude/agents/source-*` walk you through investigating a provider, implementing the source, and submitting a PR.
 
-Branch and PR target: **always** open PRs against `mampfes/hacs_waste_collection_schedule:master` from a feature branch on your fork. Never push to your fork's `master`.
+Branch and PR target: new Python sources must target `release/3.0.0` of `mampfes/hacs_waste_collection_schedule`. Base the feature branch on `release/3.0.0`; changing only the PR target does not convert a legacy implementation. New sources must use the `BaseSource` pipeline — follow the [release branch contribution guide](https://github.com/mampfes/hacs_waste_collection_schedule/blob/release/3.0.0/doc/contributing_source.md). Bug fixes for the current stable release still target `master`. Open the PR from a feature branch on your fork. Never push to your fork's `master`.
 
 ## Maintainer workflow
 
