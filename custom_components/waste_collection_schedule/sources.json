@@ -8679,11 +8679,11 @@
     },
     {
       "title": "AVR Kommunal, Rhein-Neckar-Kreis",
-      "module": "abfall_io",
+      "module": "abfall_io_graphql",
       "default_params": {
-        "key": "914fb9d000a9a05af4fd54cfba478860"
+        "key": "d844c959fa3b5e77aaefe2fd14686546"
       },
-      "id": "abfall_io"
+      "id": "abfall_io_graphql"
     },
     {
       "title": "AWA Entsorgungs GmbH",
@@ -13973,14 +13973,6 @@
         "app_id": "de.ucom.abfallavr"
       },
       "id": "app_abfallplus_de"
-    },
-    {
-      "title": "Rhein-Neckar-Kreis",
-      "module": "abfall_io",
-      "default_params": {
-        "key": "914fb9d000a9a05af4fd54cfba478860"
-      },
-      "id": "abfall_io"
     },
     {
       "title": "Rhein-Pfalz-Kreis",
