@@ -3232,6 +3232,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Rácalmás](/doc/source/dunanett_hu.md) / racalmas.hu
 - [Siókom Nonprofit Kft.](/doc/source/siokom_hu.md) / siokom.hu
 - [STKH Sopron és Térsége](/doc/source/stkh_hu.md) / stkh.hu
+- [Szelektív Nonprofit Kft.](/doc/source/szelektivkft_hu.md) / szelektivkft.hu
 - [ÉTH (Érd, Diósd, Ráckeresztúr, Sóskút, Tárnok)](/doc/source/eth_erd_hu.md) / eth-erd.hu
 </details>
 

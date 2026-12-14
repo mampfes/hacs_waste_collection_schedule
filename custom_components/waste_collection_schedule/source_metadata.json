@@ -4312,6 +4312,13 @@
     },
     "urls": {}
   },
+  "szelektivkft_hu": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/szelektivkft_hu.md",
+    "howto": {
+      "en": "Enter your settlement as listed on https://szelektivkft.hu/telepulesek (accents optional, e.g. 'Szirák'). Leave 'District' empty unless your town's calendar has several districts or programmes (e.g. Bátonyterenye: 'Kisterenye'; Jászberény: 'B. program; 3. program', the selective and the green-waste programme separated by ';'). Towns that publish only a street plan (Eger, Hatvan) are not supported."
+    },
+    "urls": {}
+  },
   "eth_erd_hu": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/eth_erd_hu.md",
     "howto": {},
