@@ -2,9 +2,10 @@
 
 Athos "WasteManagementServlet" wizard, the plain German shape (compare
 ``stadt_bamberg_de``): one field-setting step (``Ort`` is the first letter of
-the street, A-Z without umlauts), one ``forward`` step to the result list, and
-the iCal download with the Bonn-specific ``ApplicationName``. The servlet is
-embedded as an iframe on https://www.bonnorange.de/service/privatpersonen/abfuhrtermine/termine.
+the street; the servlet lists "Ö" and "Ü" as letters of their own), one
+``forward`` step to the result list, and the iCal download with the
+Bonn-specific ``ApplicationName``. The servlet is embedded as an iframe on
+https://www.bonnorange.de/service/privatpersonen/abfuhrtermine/termine.
 
 "Gelbe Grossbehaelter" (large yellow containers, typically 1,100 l at
 apartment blocks) is collected on its own dates, separate from the regular
@@ -32,12 +33,10 @@ from waste_collection_schedule.transformers import ICSTransformer
 
 _SERVLET = "https://www5.bonn.de/WasteManagementBonnOrange/WasteManagementServlet"
 
-_UMLAUTS = str.maketrans({"Ä": "A", "Ö": "O", "Ü": "U"})
-
 
 def _ort(street: str) -> str:
-    """The servlet's ``Ort`` select holds the street's initial (A-Z)."""
-    return street.strip()[0].upper().translate(_UMLAUTS)
+    """The servlet's ``Ort`` select holds the street's initial, umlauts included."""
+    return street.strip()[0].upper()
 
 
 @final
