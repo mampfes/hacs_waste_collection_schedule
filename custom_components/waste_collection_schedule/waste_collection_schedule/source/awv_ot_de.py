@@ -7,7 +7,7 @@ from waste_collection_schedule.service.ICS import ICS
 
 TITLE = "AWV: Abfall Wirtschaftszweckverband Ostthüringen"
 DESCRIPTION = "Source for AWV: Abfall Wirtschaftszweckverband Ostthüringen."
-URL = "https://www.awv-ot.de/"
+URL = "https://awv-ot.de/"
 TEST_CASES = {
     "Bethenhausen Caasen 15A": {
         "city": "Bethenhausen OT Caasen",
@@ -35,8 +35,8 @@ ICON_MAP = {
 }
 
 
-API_URL = "https://www.awv-ot.de/tourenauskunft/auskunftbatix.php"
-ICS_URL = "https://www.awv-ot.de/tourenauskunft/ics/ics.php"
+API_URL = "https://awv-ot.de/tourenauskunft/auskunftbatix.php"
+ICS_URL = "https://awv-ot.de/tourenauskunft/ics/ics.php"
 
 
 class Source:
@@ -82,7 +82,7 @@ class Source:
 
         if not entries:
             raise Exception(
-                "No entries found Make sure the address matches exactly with an address suggested here: https://www.awv-ot.de/www/awvot/abfuhrtermine/leerungstage/"
+                "No entries found Make sure the address matches exactly with an address suggested here: https://awv-ot.de/abfuhrtermine"
             )
 
         return entries
