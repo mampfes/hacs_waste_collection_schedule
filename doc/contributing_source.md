@@ -2,6 +2,9 @@
 
 # Add support via a dedicated source
 
+> [!IMPORTANT]
+> **New sources must target `release/3.0.0`, not `master`.** Base the feature branch on `release/3.0.0`. New sources must use the `BaseSource` pipeline; this page describes the legacy 2.x implementation, and changing only the PR target does not convert a legacy implementation. Please follow the [release branch contribution guide](https://github.com/mampfes/hacs_waste_collection_schedule/blob/release/3.0.0/doc/contributing_source.md) instead. Bug fixes for existing sources on the current stable release still go against `master`.
+
 ## Files required for a new Service Provider
 
 The following files need to be provided to support a new service provider:

@@ -14,6 +14,8 @@ Ask the user for, if not yet provided:
 - A URL where a resident looks up their schedule.
 - One public, known-working example input (an address from the council's documentation, a civic landmark, etc.) — **never** the contributor's own address.
 
+> **Branch and PR target:** new Python sources must target `release/3.0.0` of `mampfes/hacs_waste_collection_schedule`. Base the feature branch on `release/3.0.0`; changing only the PR target does not convert a legacy implementation. New sources must use the `BaseSource` pipeline — follow the [release branch contribution guide](https://github.com/mampfes/hacs_waste_collection_schedule/blob/release/3.0.0/doc/contributing_source.md) and the `release/3.0.0` version of this command. Bug fixes for the current stable release still target `master`.
+
 ## Step 1 — Investigate
 
 Spawn the `source-investigator` agent:
@@ -74,7 +76,7 @@ The contributor handles the git steps themselves (you can guide). Walk them thro
 
 1. **Check the diff is clean** — no generated files. Quick check:
    ```bash
-   git diff $(git merge-base upstream/master HEAD)..HEAD --name-only
+   git diff $(git merge-base upstream/release/3.0.0 HEAD)..HEAD --name-only
    ```
    Expected files:
    - `custom_components/waste_collection_schedule/waste_collection_schedule/source/<module>.py`
@@ -83,12 +85,13 @@ The contributor handles the git steps themselves (you can guide). Walk them thro
    
    If anything else appears (README.md, info.md, sources.json, translation JSONs, doc/ics/*.md), revert:
    ```bash
-   git checkout upstream/master -- <file>
+   git checkout upstream/release/3.0.0 -- <file>
    ```
 
-2. **Create a feature branch** (if not already on one):
+2. **Create a feature branch** from the release branch (if not already on one):
    ```bash
-   git checkout -b feat/add-<module>
+   git fetch upstream release/3.0.0
+   git checkout -b feat/add-<module> upstream/release/3.0.0
    ```
 
 3. **Commit**:
@@ -105,14 +108,14 @@ The contributor handles the git steps themselves (you can guide). Walk them thro
 5. **Open the PR**:
    ```bash
    gh pr create --repo mampfes/hacs_waste_collection_schedule \
-     --base master \
+     --base release/3.0.0 \
      --title "Add source: <Provider Name> (<module>)" \
      --body "<short summary of provider + how to obtain the parameter values + test cases used>"
    ```
 
 Remind the contributor:
 
-- Target branch must be `mampfes/hacs_waste_collection_schedule:master`. Not their fork's master.
+- Target branch must be `mampfes/hacs_waste_collection_schedule:release/3.0.0` (new sources go there). Not their fork's master.
 - Don't run `update_docu_links.py` — CI handles it post-merge.
 - A maintainer will review. They may push small fixes (style, doc tweaks) directly to the contributor's branch; that's normal.
 
