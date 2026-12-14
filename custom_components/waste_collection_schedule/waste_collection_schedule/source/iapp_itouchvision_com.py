@@ -89,9 +89,9 @@ ICON_MAP = {
 
 # Global variables for encryption key and IV
 KEY = binascii.unhexlify(
-    "F57E76482EE3DC3336495DEDEEF3962671B054FE353E815145E29C5689F72FEC"
+    "4D40685668637B6E4D48472D44705223392F6F7C6D29407D4774577C435E5456"
 )
-IV = binascii.unhexlify("2CBF4FC35C69B82362D393A4F0B9971A")
+IV = binascii.unhexlify("2C4E287B6E2B7571223B4D385D797E44")
 
 # Base URL of the "My Council Services" portal API, used by the PORTAL_CUID
 # municipalities. It shares the encryption scheme with the collectionDay API.
@@ -439,6 +439,8 @@ class Source:
         for _ in range(2):
             if self._portal_form is None:
                 self._portal_form = self._discover_portal_form(session)
+            else:
+                self._authorize_portal(session, self._portal_form["BASE_PAYLOAD"])
 
             output = self._request_collection_output(session, self._portal_form)
             if output is not None:
@@ -466,6 +468,7 @@ class Source:
             "P_ACCESS_KEY": client["P_ACCESS_KEY"],
             "LANG_CODE": "EN",
         }
+        self._authorize_portal(session, base_payload)
 
         form = self._portal_get(
             session,
@@ -526,6 +529,15 @@ class Source:
             INPUT_LABEL=mapping["WS_INPUTS"][0]["label"],
             REPORT_ID=report["P_REPORT_ID"],
         )
+
+    def _authorize_portal(
+        self, session: requests.Session, base_payload: dict[str, Any]
+    ) -> None:
+        """Attach a guest access token; the form endpoints answer 401 without one."""
+        token = self._portal_get(session, "gdsv5/util/getAccessToken", base_payload)[
+            "token"
+        ]
+        session.headers["Authorization"] = f"Bearer {token}"
 
     def _request_collection_output(
         self, session: requests.Session, portal_form: PortalForm
