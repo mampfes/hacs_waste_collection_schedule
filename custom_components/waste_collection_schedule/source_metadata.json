@@ -3120,7 +3120,10 @@
   },
   "ceb_coburg_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/ceb_coburg_de.md",
-    "howto": {},
+    "howto": {
+      "de": "Geben Sie den Straßennamen genau so ein, wie er auf https://abfuhrkalender.ceb-coburg.de/ steht. Führt die Seite Ihre Straße einmal pro Jahr auf (z. B. `Rother Weg 2026` und `Rother Weg 2027`), lassen Sie die Jahreszahl weg (`Rother Weg`), um alle Jahre zu erhalten.",
+      "en": "Use the street name exactly as listed on https://abfuhrkalender.ceb-coburg.de/. If the site lists your street once per year (e.g. `Rother Weg 2026` and `Rother Weg 2027`), enter it without the year (`Rother Weg`) to get every year."
+    },
     "urls": {}
   },
   "ead_darmstadt_de": {
