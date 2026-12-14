@@ -85,6 +85,7 @@
           "f_abfallarten": "Types de déchets",
           "hpid": "ID de la page d'accueil",
           "key": "Clé API",
+          "house_number": "Numéro",
           "municipality": "Commune",
           "ort": "Quartier",
           "realmid": "ID du domaine",

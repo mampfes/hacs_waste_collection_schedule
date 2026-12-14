@@ -85,6 +85,7 @@
           "f_abfallarten": "Tipi di rifiuto",
           "hpid": "ID Homepage",
           "key": "Chiave API",
+          "house_number": "Numero civico",
           "municipality": "Comune",
           "ort": "Quartiere",
           "realmid": "ID Realm",
