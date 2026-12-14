@@ -144,7 +144,7 @@ class WasteCollectionApi:
 
     @callback
     def _fetch_now_callback(self, *_):
-        self._hass.add_job(self._fetch)
+        self._hass.async_add_executor_job(self._fetch)
 
     @callback
     def _update_sensors_callback(self, *_):

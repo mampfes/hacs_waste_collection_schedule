@@ -18,7 +18,6 @@ tool, not something the source runs.
 from __future__ import annotations
 
 import sys
-import textwrap
 from pathlib import Path
 
 import requests
@@ -134,10 +133,9 @@ def main() -> None:
     )
     # yamlfmt's offset=2 indents every sequence item, including at the
     # document root, which PyYAML's dumper never does on its own.
-    indented_body = textwrap.indent(body, "  ")
     with open(OUTPUT_PATH, "w", encoding="utf-8") as stream:
         stream.write(header)
-        stream.write(indented_body)
+        stream.write(body)
     print(f"wrote {len(entries)} entries to {OUTPUT_PATH}", file=sys.stderr)
 
 

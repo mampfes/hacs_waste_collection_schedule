@@ -13,6 +13,7 @@ The residents choose their rhythm per container on the site (``rest_rhythm``,
 
 import datetime
 import json
+import logging
 import re
 from typing import TYPE_CHECKING
 
@@ -24,6 +25,8 @@ from waste_collection_schedule.retrievers import YearlyRetriever, YearUrl
 
 if TYPE_CHECKING:
     from waste_collection_schedule.base_source import BaseSource
+
+_LOGGER = logging.getLogger(__name__)
 
 DATA_URL = "https://www.geben-und-nehmen-markt.de/abfallkalender/potsdam/{year}/page-data/index/page-data.json"
 
@@ -149,15 +152,26 @@ def _is_collection(
 
 def _exceptions(entry: dict) -> dict[datetime.date, datetime.date]:
     try:
-        raw = json.loads(entry["ausnahmen"])
+        raw = json.loads(entry.get("ausnahmen", "{}"))
     except (json.JSONDecodeError, TypeError):
         return {}
-    return {
-        datetime.datetime.strptime(
-            original, "%d.%m.%Y"
-        ).date(): datetime.datetime.strptime(moved_to, "%d.%m.%Y").date()
-        for original, moved_to in raw.items()
-    }
+    if not isinstance(raw, dict):
+        return {}
+
+    exceptions: dict[datetime.date, datetime.date] = {}
+    for original, moved_to in raw.items():
+        try:
+            original_date = datetime.datetime.strptime(original, "%d.%m.%Y").date()
+            moved_date = datetime.datetime.strptime(moved_to, "%d.%m.%Y").date()
+        except (ValueError, TypeError):
+            _LOGGER.warning(
+                "Ignoring invalid Potsdam collection rescheduling entry %r -> %r",
+                original,
+                moved_to,
+            )
+            continue
+        exceptions[original_date] = moved_date
+    return exceptions
 
 
 class PotsdamParser(Parser["list[tuple[datetime.date, str]]"]):

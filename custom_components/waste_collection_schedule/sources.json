@@ -3019,6 +3019,12 @@
       "id": "ics_muellapp_com"
     },
     {
+      "title": "Kirchham",
+      "module": "kirchham_at",
+      "default_params": {},
+      "id": "kirchham_at"
+    },
+    {
       "title": "Kittsee",
       "module": "citiesapps_com",
       "default_params": {},
@@ -4415,6 +4421,12 @@
       "module": "citiesapps_com",
       "default_params": {},
       "id": "citiesapps_com"
+    },
+    {
+      "title": "St. Georgen bei Salzburg",
+      "module": "gem_georgen_salzburg_at",
+      "default_params": {},
+      "id": "gem_georgen_salzburg_at"
     },
     {
       "title": "St. Jakob im Rosental",
@@ -6895,6 +6907,14 @@
       "id": "coeur_yvelines_fr"
     },
     {
+      "title": "Avenheim",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Avenheim"
+      },
+      "id": "kochersberg_fr"
+    },
+    {
       "title": "Avrainville",
       "module": "terrestouloises_com",
       "default_params": {
@@ -7007,6 +7027,14 @@
       "id": "cc-montesquieu_fr"
     },
     {
+      "title": "Behlenheim",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Behlenheim"
+      },
+      "id": "kochersberg_fr"
+    },
+    {
       "title": "Behoust",
       "module": "coeur_yvelines_fr",
       "default_params": {
@@ -7053,6 +7081,14 @@
         "commune": "Berrwiller"
       },
       "id": "mulhouse_alsace_fr"
+    },
+    {
+      "title": "Berstett",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Berstett"
+      },
+      "id": "kochersberg_fr"
     },
     {
       "title": "Betton",
@@ -7617,6 +7653,12 @@
       "id": "cc-montesquieu_fr"
     },
     {
+      "title": "Communaut\u00e9 de Communes du Kochersberg et de l'Ackerland",
+      "module": "kochersberg_fr",
+      "default_params": {},
+      "id": "kochersberg_fr"
+    },
+    {
       "title": "Communaut\u00e9 de Communes du Pays de Craon",
       "module": "paysdecraon_fr",
       "default_params": {},
@@ -7745,6 +7787,14 @@
       "id": "mulhouse_alsace_fr"
     },
     {
+      "title": "Dingsheim",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Dingsheim"
+      },
+      "id": "kochersberg_fr"
+    },
+    {
       "title": "Domgermain",
       "module": "terrestouloises_com",
       "default_params": {
@@ -7777,6 +7827,14 @@
       "id": "terrestouloises_com"
     },
     {
+      "title": "Dossenheim-Kochersberg",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Dossenheim-Kochersberg"
+      },
+      "id": "kochersberg_fr"
+    },
+    {
       "title": "Douaisis Agglo",
       "module": "douaisis_agglo_com",
       "default_params": {},
@@ -7797,6 +7855,14 @@
         "instance_id": 673
       },
       "id": "publidata_fr"
+    },
+    {
+      "title": "Durningen",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Durningen"
+      },
+      "id": "kochersberg_fr"
     },
     {
       "title": "Emi\u00e9ville",
@@ -7845,6 +7911,14 @@
         "commune": "Feldkirch"
       },
       "id": "mulhouse_alsace_fr"
+    },
+    {
+      "title": "Fessenheim-le-Bas",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Fessenheim-le-Bas"
+      },
+      "id": "kochersberg_fr"
     },
     {
       "title": "Flacey-en-Bresse",
@@ -7967,6 +8041,14 @@
       "id": "valesdunes_fr"
     },
     {
+      "title": "Furdenheim",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Furdenheim"
+      },
+      "id": "kochersberg_fr"
+    },
+    {
       "title": "Galfingue",
       "module": "mulhouse_alsace_fr",
       "default_params": {
@@ -8023,6 +8105,14 @@
       "id": "cc_paysdemormal_fr"
     },
     {
+      "title": "Gimbrett",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Gimbrett"
+      },
+      "id": "kochersberg_fr"
+    },
+    {
       "title": "Golfe du Morbihan - Vannes agglom\u00e9ration",
       "module": "gmvagglo_bzh",
       "default_params": {},
@@ -8051,6 +8141,14 @@
         "commune": "Gorges"
       },
       "id": "clissonsevremaine_fr"
+    },
+    {
+      "title": "Gougenheim",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Gougenheim"
+      },
+      "id": "kochersberg_fr"
     },
     {
       "title": "Goupilli\u00e8res",
@@ -8115,6 +8213,14 @@
       "id": "sudestavenir_fr"
     },
     {
+      "title": "Griesheim-sur-Souffel",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Griesheim-sur-Souffel"
+      },
+      "id": "kochersberg_fr"
+    },
+    {
       "title": "Grosrouvre",
       "module": "coeur_yvelines_fr",
       "default_params": {
@@ -8177,6 +8283,14 @@
         "commune": "Habsheim"
       },
       "id": "mulhouse_alsace_fr"
+    },
+    {
+      "title": "Handschuheim",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Handschuheim"
+      },
+      "id": "kochersberg_fr"
     },
     {
       "title": "Hargnies",
@@ -8259,6 +8373,14 @@
       "id": "sivom_louhannais_fr"
     },
     {
+      "title": "Hurtigheim",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Hurtigheim"
+      },
+      "id": "kochersberg_fr"
+    },
+    {
       "title": "Illzach",
       "module": "mulhouse_alsace_fr",
       "default_params": {
@@ -8273,6 +8395,14 @@
         "commune": "Isle Saint-Georges"
       },
       "id": "cc-montesquieu_fr"
+    },
+    {
+      "title": "Ittenheim",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Ittenheim"
+      },
+      "id": "kochersberg_fr"
     },
     {
       "title": "Jaillon",
@@ -8339,12 +8469,36 @@
       "id": "chartres_metropole_fr"
     },
     {
+      "title": "Kienheim",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Kienheim"
+      },
+      "id": "kochersberg_fr"
+    },
+    {
       "title": "Kingersheim",
       "module": "mulhouse_alsace_fr",
       "default_params": {
         "commune": "Kingersheim"
       },
       "id": "mulhouse_alsace_fr"
+    },
+    {
+      "title": "Kleinfrankenheim",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Kleinfrankenheim"
+      },
+      "id": "kochersberg_fr"
+    },
+    {
+      "title": "Kuttolsheim",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Kuttolsheim"
+      },
+      "id": "kochersberg_fr"
     },
     {
       "title": "L'Abergement-de-Cuisery",
@@ -9108,6 +9262,14 @@
       "id": "coeur_yvelines_fr"
     },
     {
+      "title": "Neugartheim-Ittlenheim",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Neugartheim-Ittlenheim"
+      },
+      "id": "kochersberg_fr"
+    },
+    {
       "title": "Neuville-en-Avesnois",
       "module": "cc_paysdemormal_fr",
       "default_params": {
@@ -9292,6 +9454,22 @@
       "id": "mulhouse_alsace_fr"
     },
     {
+      "title": "Pfettisheim",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Pfettisheim"
+      },
+      "id": "kochersberg_fr"
+    },
+    {
+      "title": "Pfulgriesheim",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Pfulgriesheim"
+      },
+      "id": "kochersberg_fr"
+    },
+    {
       "title": "Pierre-la-Treiche",
       "module": "terrestouloises_com",
       "default_params": {
@@ -9370,6 +9548,14 @@
       "id": "mulhouse_alsace_fr"
     },
     {
+      "title": "Quatzenheim",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Quatzenheim"
+      },
+      "id": "kochersberg_fr"
+    },
+    {
       "title": "Rancy",
       "module": "sivom_louhannais_fr",
       "default_params": {
@@ -9408,6 +9594,14 @@
         "commune": "Reiningue"
       },
       "id": "mulhouse_alsace_fr"
+    },
+    {
+      "title": "Reitwiller",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Reitwiller"
+      },
+      "id": "kochersberg_fr"
     },
     {
       "title": "Remouill\u00e9",
@@ -9544,6 +9738,14 @@
       "id": "cc_paysdemormal_fr"
     },
     {
+      "title": "Rohr",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Rohr"
+      },
+      "id": "kochersberg_fr"
+    },
+    {
       "title": "Roinville-sous-Auneau",
       "module": "chartres_metropole_fr",
       "default_params": {
@@ -9596,6 +9798,14 @@
         "commune": "Ruesnes"
       },
       "id": "cc_paysdemormal_fr"
+    },
+    {
+      "title": "Rumersheim",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Rumersheim"
+      },
+      "id": "kochersberg_fr"
     },
     {
       "title": "Sagy",
@@ -9943,6 +10153,14 @@
       "id": "sivom_louhannais_fr"
     },
     {
+      "title": "Schnersheim",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Schnersheim"
+      },
+      "id": "kochersberg_fr"
+    },
+    {
       "title": "Select'om",
       "module": "select_om_com",
       "default_params": {},
@@ -10065,6 +10283,14 @@
       "id": "mulhouse_alsace_fr"
     },
     {
+      "title": "Stutzheim-Offenheim",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Stutzheim-Offenheim"
+      },
+      "id": "kochersberg_fr"
+    },
+    {
       "title": "Sucy-en-Brie",
       "module": "sudestavenir_fr",
       "default_params": {
@@ -10177,6 +10403,14 @@
         "commune": "Trondes"
       },
       "id": "terrestouloises_com"
+    },
+    {
+      "title": "Truchtersheim",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Truchtersheim"
+      },
+      "id": "kochersberg_fr"
     },
     {
       "title": "Umpeau",
@@ -10401,6 +10635,22 @@
       "id": "cc_paysdemormal_fr"
     },
     {
+      "title": "Willgottheim",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Willgottheim"
+      },
+      "id": "kochersberg_fr"
+    },
+    {
+      "title": "Wintzenheim-Kochersberg",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Wintzenheim-Kochersberg"
+      },
+      "id": "kochersberg_fr"
+    },
+    {
       "title": "Wittelsheim",
       "module": "mulhouse_alsace_fr",
       "default_params": {
@@ -10415,6 +10665,22 @@
         "commune": "Wittenheim"
       },
       "id": "mulhouse_alsace_fr"
+    },
+    {
+      "title": "Wiwersheim",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Wiwersheim"
+      },
+      "id": "kochersberg_fr"
+    },
+    {
+      "title": "Woellenheim",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Woellenheim"
+      },
+      "id": "kochersberg_fr"
     },
     {
       "title": "Zillisheim",
@@ -11259,6 +11525,14 @@
       "id": "lobbe_app"
     },
     {
+      "title": "Altenstadt",
+      "module": "awb_neu_ulm_de",
+      "default_params": {
+        "gemeinde": "Altenstadt"
+      },
+      "id": "awb_neu_ulm_de"
+    },
+    {
       "title": "Altgandersheim",
       "module": "nerdbridge_de",
       "default_params": {
@@ -11727,11 +12001,11 @@
     },
     {
       "title": "AVR Kommunal, Rhein-Neckar-Kreis",
-      "module": "abfall_io",
+      "module": "abfall_io_graphql",
       "default_params": {
-        "key": "914fb9d000a9a05af4fd54cfba478860"
+        "key": "d844c959fa3b5e77aaefe2fd14686546"
       },
-      "id": "abfall_io"
+      "id": "abfall_io_graphql"
     },
     {
       "title": "AWA Entsorgungs GmbH",
@@ -11786,6 +12060,12 @@
         "customer": "ffb"
       },
       "id": "awido_de"
+    },
+    {
+      "title": "AWB Landkreis Neu-Ulm",
+      "module": "awb_neu_ulm_de",
+      "default_params": {},
+      "id": "awb_neu_ulm_de"
     },
     {
       "title": "AWB Oldenburg",
@@ -13437,6 +13717,14 @@
     },
     {
       "title": "Buch",
+      "module": "awb_neu_ulm_de",
+      "default_params": {
+        "gemeinde": "Buch"
+      },
+      "id": "awb_neu_ulm_de"
+    },
+    {
+      "title": "Buch",
       "module": "heimat_info_de",
       "default_params": {
         "commune": "buch"
@@ -13588,6 +13876,12 @@
       "module": "chiemgau_recycling_lk_rosenheim",
       "default_params": {},
       "id": "chiemgau_recycling_lk_rosenheim"
+    },
+    {
+      "title": "Chiemgau Recycling - Stadt Rosenheim",
+      "module": "chiemgau_recycling_rosenheim",
+      "default_params": {},
+      "id": "chiemgau_recycling_rosenheim"
     },
     {
       "title": "City of Karlsruhe",
@@ -15535,6 +15829,12 @@
       "id": "nerdbridge_de"
     },
     {
+      "title": "Gelbe Tonne M\u00fcnchen-Ost (Knettenbrech + Gurdulic)",
+      "module": "gelbe_tonne_muenchen_ost_de",
+      "default_params": {},
+      "id": "gelbe_tonne_muenchen_ost_de"
+    },
+    {
       "title": "Gelber Sack Stuttgart",
       "module": "ics",
       "default_params": {},
@@ -16529,6 +16829,14 @@
       "id": "jumomind_de"
     },
     {
+      "title": "Holzheim",
+      "module": "awb_neu_ulm_de",
+      "default_params": {
+        "gemeinde": "Holzheim"
+      },
+      "id": "awb_neu_ulm_de"
+    },
+    {
       "title": "Holzkirch",
       "module": "buergerportal_de",
       "default_params": {
@@ -16749,6 +17057,14 @@
         "subdistrict": "Wangen"
       },
       "id": "buergerportal_de"
+    },
+    {
+      "title": "Illertissen",
+      "module": "awb_neu_ulm_de",
+      "default_params": {
+        "gemeinde": "Illertissen"
+      },
+      "id": "awb_neu_ulm_de"
     },
     {
       "title": "Ilm-Kreis",
@@ -16984,10 +17300,18 @@
       "id": "nerdbridge_de"
     },
     {
-      "title": "KAW Mainz und Mainz-Bingen A\u00f6R",
+      "title": "KAW Mainz und Mainz-Bingen A\u00f6R (Deprecated)",
       "module": "kaw_mainz_bingen_de",
       "default_params": {},
       "id": "kaw_mainz_bingen_de"
+    },
+    {
+      "title": "KAW Mainz und Mainz-Bingen A\u00f6R (Landkreis Mainz-Bingen)",
+      "module": "muellmax_de",
+      "default_params": {
+        "service": "Mzb"
+      },
+      "id": "muellmax_de"
     },
     {
       "title": "KECL Kommunalentsorgung Chemnitzer Land",
@@ -17008,6 +17332,14 @@
         "key": "0d7a92192ba3ae914c028ac37d73e222"
       },
       "id": "abfall_io_graphql"
+    },
+    {
+      "title": "Kellm\u00fcnz a. d. Iller",
+      "module": "awb_neu_ulm_de",
+      "default_params": {
+        "gemeinde": "Kellm\u00fcnz a. d. Iller"
+      },
+      "id": "awb_neu_ulm_de"
     },
     {
       "title": "Kierspe",
@@ -20360,6 +20692,14 @@
     },
     {
       "title": "Oberroth",
+      "module": "awb_neu_ulm_de",
+      "default_params": {
+        "gemeinde": "Oberroth"
+      },
+      "id": "awb_neu_ulm_de"
+    },
+    {
+      "title": "Oberroth",
       "module": "heimat_info_de",
       "default_params": {
         "commune": "oberroth"
@@ -20545,6 +20885,14 @@
       "id": "nerdbridge_de"
     },
     {
+      "title": "Osterberg",
+      "module": "awb_neu_ulm_de",
+      "default_params": {
+        "gemeinde": "Osterberg"
+      },
+      "id": "awb_neu_ulm_de"
+    },
+    {
       "title": "Osterbruch",
       "module": "nerdbridge_de",
       "default_params": {
@@ -20645,6 +20993,14 @@
         "commune": "pfaffenhausen"
       },
       "id": "heimat_info_de"
+    },
+    {
+      "title": "Pfaffenhofen a. d. Roth",
+      "module": "awb_neu_ulm_de",
+      "default_params": {
+        "gemeinde": "Pfaffenhofen a. d. Roth"
+      },
+      "id": "awb_neu_ulm_de"
     },
     {
       "title": "Pirmasens",
@@ -20950,14 +21306,6 @@
       "id": "app_abfallplus_de"
     },
     {
-      "title": "Rhein-Neckar-Kreis",
-      "module": "abfall_io",
-      "default_params": {
-        "key": "914fb9d000a9a05af4fd54cfba478860"
-      },
-      "id": "abfall_io"
-    },
-    {
       "title": "Rhein-Pfalz-Kreis",
       "module": "ics",
       "default_params": {},
@@ -21026,6 +21374,14 @@
         "city": "Roetgen"
       },
       "id": "regioentsorgung_de"
+    },
+    {
+      "title": "Roggenburg",
+      "module": "awb_neu_ulm_de",
+      "default_params": {
+        "gemeinde": "Roggenburg"
+      },
+      "id": "awb_neu_ulm_de"
     },
     {
       "title": "Roggenburg",
@@ -22674,6 +23030,14 @@
     },
     {
       "title": "Unterroth",
+      "module": "awb_neu_ulm_de",
+      "default_params": {
+        "gemeinde": "Unterroth"
+      },
+      "id": "awb_neu_ulm_de"
+    },
+    {
+      "title": "Unterroth",
       "module": "heimat_info_de",
       "default_params": {
         "commune": "unterroth"
@@ -23092,6 +23456,14 @@
         "client": "Weimarer Land"
       },
       "id": "muellabfuhr_de"
+    },
+    {
+      "title": "Wei\u00dfenhorn",
+      "module": "awb_neu_ulm_de",
+      "default_params": {
+        "gemeinde": "Wei\u00dfenhorn"
+      },
+      "id": "awb_neu_ulm_de"
     },
     {
       "title": "Wellersen",
@@ -23941,6 +24313,12 @@
       "module": "stkh_hu",
       "default_params": {},
       "id": "stkh_hu"
+    },
+    {
+      "title": "Szelekt\u00edv Nonprofit Kft.",
+      "module": "szelektivkft_hu",
+      "default_params": {},
+      "id": "szelektivkft_hu"
     },
     {
       "title": "\u00c9TH (\u00c9rd, Di\u00f3sd, R\u00e1ckereszt\u00far, S\u00f3sk\u00fat, T\u00e1rnok)",

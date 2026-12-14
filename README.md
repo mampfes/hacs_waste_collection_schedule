@@ -518,6 +518,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Kirchberg an der Raab](/doc/source/citiesapps_com.md) / kirchberg-raab.gv.at
 - [Kirchbichl](/doc/ics/muellapp_com.md) / muellapp.com
 - [Kirchdorf in Tirol](/doc/ics/muellapp_com.md) / muellapp.com
+- [Kirchham](/doc/source/kirchham_at.md) / kirchham.at
 - [Kittsee](/doc/source/citiesapps_com.md) / kittsee.at
 - [Klagenfurt am Wörthersee](/doc/ics/muellapp_com.md) / muellapp.com
 - [Klaus](/doc/source/citiesapps_com.md) / klaus.at
@@ -748,6 +749,7 @@ If you already have enough information for your municipality/region, you are ver
 - [St. Egyden am Steinfeld](/doc/source/citiesapps_com.md) / st-egyden.at
 - [St. Florian bei Linz](/doc/source/citiesapps_com.md) / st-florian.at
 - [St. Georgen an der Leys](/doc/source/citiesapps_com.md) / stgeorgenleys.at
+- [St. Georgen bei Salzburg](/doc/source/gem_georgen_salzburg_at.md) / gem-georgen.salzburg.at
 - [St. Jakob im Rosental](/doc/ics/muellapp_com.md) / muellapp.com
 - [St. Jakob im Rosental](/doc/source/citiesapps_com.md) / st-jakob-rosental.gv.at
 - [St. Johann in der Haide](/doc/source/citiesapps_com.md) / st-johann-haide.gv.at
@@ -1134,6 +1136,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Audignies](/doc/source/cc_paysdemormal_fr.md) / cc-paysdemormal.fr
 - [Auteuil-le-Roi](/doc/source/coeur_yvelines_fr.md) / coeur-yvelines.fr
 - [Autouillet](/doc/source/coeur_yvelines_fr.md) / coeur-yvelines.fr
+- [Avenheim](/doc/source/kochersberg_fr.md) / kochersberg.fr
 - [Avrainville](/doc/source/terrestouloises_com.md) / terrestouloises.com
 - [Ayguemorte-les-Graves](/doc/source/cc-montesquieu_fr.md) / cc-montesquieu.fr
 - [Bailleau-L’Évêque](/doc/source/chartres_metropole_fr.md) / chartres-metropole.fr/dechets/collectes
@@ -1148,12 +1151,14 @@ If you already have enough information for your municipality/region, you are ver
 - [Beaudignies](/doc/source/cc_paysdemormal_fr.md) / cc-paysdemormal.fr
 - [Beaurepaire-en-Bresse](/doc/source/sivom_louhannais_fr.md) / sivom-louhannais.fr
 - [Beautiran](/doc/source/cc-montesquieu_fr.md) / cc-montesquieu.fr
+- [Behlenheim](/doc/source/kochersberg_fr.md) / kochersberg.fr
 - [Behoust](/doc/source/coeur_yvelines_fr.md) / coeur-yvelines.fr
 - [Bellengreville](/doc/source/valesdunes_fr.md) / valesdunes.fr
 - [Bellignies](/doc/source/cc_paysdemormal_fr.md) / cc-paysdemormal.fr
 - [Berchères-les-Pierres](/doc/source/chartres_metropole_fr.md) / chartres-metropole.fr/dechets/collectes
 - [Berchères-Saint-Germain](/doc/source/chartres_metropole_fr.md) / chartres-metropole.fr/dechets/collectes
 - [Berrwiller](/doc/source/mulhouse_alsace_fr.md) / data.mulhouse-alsace.fr
+- [Berstett](/doc/source/kochersberg_fr.md) / kochersberg.fr
 - [Betton](/doc/source/metropole_rennes_fr.md) / dechets.metropole.rennes.fr
 - [Bettrechies](/doc/source/cc_paysdemormal_fr.md) / cc-paysdemormal.fr
 - [Beynes](/doc/source/coeur_yvelines_fr.md) / coeur-yvelines.fr
@@ -1226,6 +1231,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Coltainville](/doc/source/chartres_metropole_fr.md) / chartres-metropole.fr/dechets/collectes
 - [Communauté de Communes de la Plaine de l'Ain](/doc/source/cc_plainedelain_fr.md) / cc-plainedelain.fr
 - [Communauté de Communes de Montesquieu](/doc/source/cc-montesquieu_fr.md) / cc-montesquieu.fr
+- [Communauté de Communes du Kochersberg et de l'Ackerland](/doc/source/kochersberg_fr.md) / kochersberg.fr
 - [Communauté de Communes du Pays de Craon](/doc/source/paysdecraon_fr.md) / paysdecraon.fr
 - [Communauté de Communes du Pays de Mormal](/doc/source/cc_paysdemormal_fr.md) / cc-paysdemormal.fr
 - [Communauté de Communes du Pays des Sources](/doc/source/cc_pays_sources_fr.md) / cc-pays-sources.fr
@@ -1243,19 +1249,23 @@ If you already have enough information for your municipality/region, you are ver
 - [Dangers](/doc/source/chartres_metropole_fr.md) / chartres-metropole.fr/dechets/collectes
 - [Denonville](/doc/source/chartres_metropole_fr.md) / chartres-metropole.fr/dechets/collectes
 - [Dietwiller](/doc/source/mulhouse_alsace_fr.md) / data.mulhouse-alsace.fr
+- [Dingsheim](/doc/source/kochersberg_fr.md) / kochersberg.fr
 - [Domgermain](/doc/source/terrestouloises_com.md) / terrestouloises.com
 - [Dommartin-lès-Cuiseaux](/doc/source/sivom_louhannais_fr.md) / sivom-louhannais.fr
 - [Dommartin-lès-Toul](/doc/source/terrestouloises_com.md) / terrestouloises.com
 - [Domèvre-en-Haye](/doc/source/terrestouloises_com.md) / terrestouloises.com
+- [Dossenheim-Kochersberg](/doc/source/kochersberg_fr.md) / kochersberg.fr
 - [Douaisis Agglo](/doc/source/douaisis_agglo_com.md) / douaisis-agglo.com
 - [Dreux Agglomération](/doc/source/publidata_fr.md) / dreux-agglomeration.fr
 - [Dunkerque Grand Littoral](/doc/source/publidata_fr.md) / mesinfosdechets.cud.fr
+- [Durningen](/doc/source/kochersberg_fr.md) / kochersberg.fr
 - [Emiéville](/doc/source/valesdunes_fr.md) / valesdunes.fr
 - [Englefontaine](/doc/source/cc_paysdemormal_fr.md) / cc-paysdemormal.fr
 - [Ermenonville-la-Grande](/doc/source/chartres_metropole_fr.md) / chartres-metropole.fr/dechets/collectes
 - [Eschentzwiller](/doc/source/mulhouse_alsace_fr.md) / data.mulhouse-alsace.fr
 - [Eth](/doc/source/cc_paysdemormal_fr.md) / cc-paysdemormal.fr
 - [Feldkirch](/doc/source/mulhouse_alsace_fr.md) / data.mulhouse-alsace.fr
+- [Fessenheim-le-Bas](/doc/source/kochersberg_fr.md) / kochersberg.fr
 - [Flacey-en-Bresse](/doc/source/sivom_louhannais_fr.md) / sivom-louhannais.fr
 - [Flaxlanden](/doc/source/mulhouse_alsace_fr.md) / data.mulhouse-alsace.fr
 - [Flexanville](/doc/source/coeur_yvelines_fr.md) / coeur-yvelines.fr
@@ -1271,6 +1281,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Fresnay-le-Gilmert](/doc/source/chartres_metropole_fr.md) / chartres-metropole.fr/dechets/collectes
 - [Frontenaud](/doc/source/sivom_louhannais_fr.md) / sivom-louhannais.fr
 - [Frénouville](/doc/source/valesdunes_fr.md) / valesdunes.fr
+- [Furdenheim](/doc/source/kochersberg_fr.md) / kochersberg.fr
 - [Galfingue](/doc/source/mulhouse_alsace_fr.md) / data.mulhouse-alsace.fr
 - [Galluis](/doc/source/coeur_yvelines_fr.md) / coeur-yvelines.fr
 - [Gambais](/doc/source/coeur_yvelines_fr.md) / coeur-yvelines.fr
@@ -1278,10 +1289,12 @@ If you already have enough information for your municipality/region, you are ver
 - [Gasville-Oisème](/doc/source/chartres_metropole_fr.md) / chartres-metropole.fr/dechets/collectes
 - [Gellainville](/doc/source/chartres_metropole_fr.md) / chartres-metropole.fr/dechets/collectes
 - [Ghissignies](/doc/source/cc_paysdemormal_fr.md) / cc-paysdemormal.fr
+- [Gimbrett](/doc/source/kochersberg_fr.md) / kochersberg.fr
 - [Golfe du Morbihan - Vannes agglomération](/doc/source/gmvagglo_bzh.md) / golfedumorbihan-vannesagglomeration.bzh
 - [Gommegnies](/doc/source/cc_paysdemormal_fr.md) / cc-paysdemormal.fr
 - [Gondreville](/doc/source/terrestouloises_com.md) / terrestouloises.com
 - [Gorges](/doc/source/clissonsevremaine_fr.md) / environnement.clissonsevremaine.fr
+- [Gougenheim](/doc/source/kochersberg_fr.md) / kochersberg.fr
 - [Goupillières](/doc/source/coeur_yvelines_fr.md) / coeur-yvelines.fr
 - [Grand Belfort](/doc/source/grandbelfort_fr.md) / grandbelfort.fr
 - [Grand Besançon Métropole](/doc/source/grandbesancon_fr.md) / grandbesancon.fr
@@ -1291,6 +1304,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Grand Paris Seine et Oise](/doc/source/publidata_fr.md) / infos-dechets.gpseo.fr
 - [Grand Paris Seine Ouest](/doc/source/publidata_fr.md) / dechets.seineouest.fr
 - [Grand Paris Sud Est Avenir (GPSEA)](/doc/source/sudestavenir_fr.md) / sudestavenir.fr
+- [Griesheim-sur-Souffel](/doc/source/kochersberg_fr.md) / kochersberg.fr
 - [Grosrouvre](/doc/source/coeur_yvelines_fr.md) / coeur-yvelines.fr
 - [Grosrouvres](/doc/source/terrestouloises_com.md) / terrestouloises.com
 - [Gussignies](/doc/source/cc_paysdemormal_fr.md) / cc-paysdemormal.fr
@@ -1299,6 +1313,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Gétigné - zone B](/doc/source/clissonsevremaine_fr.md) / environnement.clissonsevremaine.fr
 - [Gévezé](/doc/source/metropole_rennes_fr.md) / dechets.metropole.rennes.fr
 - [Habsheim](/doc/source/mulhouse_alsace_fr.md) / data.mulhouse-alsace.fr
+- [Handschuheim](/doc/source/kochersberg_fr.md) / kochersberg.fr
 - [Hargnies](/doc/source/cc_paysdemormal_fr.md) / cc-paysdemormal.fr
 - [Haute-Goulaine](/doc/source/clissonsevremaine_fr.md) / environnement.clissonsevremaine.fr
 - [Hecq](/doc/source/cc_paysdemormal_fr.md) / cc-paysdemormal.fr
@@ -1309,8 +1324,10 @@ If you already have enough information for your municipality/region, you are ver
 - [Houville-la-Branche](/doc/source/chartres_metropole_fr.md) / chartres-metropole.fr/dechets/collectes
 - [Houx](/doc/source/chartres_metropole_fr.md) / chartres-metropole.fr/dechets/collectes
 - [Huilly-sur-Seille](/doc/source/sivom_louhannais_fr.md) / sivom-louhannais.fr
+- [Hurtigheim](/doc/source/kochersberg_fr.md) / kochersberg.fr
 - [Illzach](/doc/source/mulhouse_alsace_fr.md) / data.mulhouse-alsace.fr
 - [Isle Saint-Georges](/doc/source/cc-montesquieu_fr.md) / cc-montesquieu.fr
+- [Ittenheim](/doc/source/kochersberg_fr.md) / kochersberg.fr
 - [Jaillon](/doc/source/terrestouloises_com.md) / terrestouloises.com
 - [Janville](/doc/source/valesdunes_fr.md) / valesdunes.fr
 - [Jenlain](/doc/source/cc_paysdemormal_fr.md) / cc-paysdemormal.fr
@@ -1319,7 +1336,10 @@ If you already have enough information for your municipality/region, you are ver
 - [Joudes](/doc/source/sivom_louhannais_fr.md) / sivom-louhannais.fr
 - [Jouvençon](/doc/source/sivom_louhannais_fr.md) / sivom-louhannais.fr
 - [Jouy](/doc/source/chartres_metropole_fr.md) / chartres-metropole.fr/dechets/collectes
+- [Kienheim](/doc/source/kochersberg_fr.md) / kochersberg.fr
 - [Kingersheim](/doc/source/mulhouse_alsace_fr.md) / data.mulhouse-alsace.fr
+- [Kleinfrankenheim](/doc/source/kochersberg_fr.md) / kochersberg.fr
+- [Kuttolsheim](/doc/source/kochersberg_fr.md) / kochersberg.fr
 - [L'Abergement-de-Cuisery](/doc/source/sivom_louhannais_fr.md) / sivom-louhannais.fr
 - [L'Hermitage](/doc/source/metropole_rennes_fr.md) / dechets.metropole.rennes.fr
 - [L'Orée de Mormal (ex Amfroipret)](/doc/source/cc_paysdemormal_fr.md) / cc-paysdemormal.fr
@@ -1417,6 +1437,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Nantes Métropole](/doc/source/data_nantesmetropole_fr.md) / data.nantesmetropole.fr
 - [Neauphle-le-Château](/doc/source/coeur_yvelines_fr.md) / coeur-yvelines.fr
 - [Neauphle-le-Vieux](/doc/source/coeur_yvelines_fr.md) / coeur-yvelines.fr
+- [Neugartheim-Ittlenheim](/doc/source/kochersberg_fr.md) / kochersberg.fr
 - [Neuville-en-Avesnois](/doc/source/cc_paysdemormal_fr.md) / cc-paysdemormal.fr
 - [Niffer](/doc/source/mulhouse_alsace_fr.md) / data.mulhouse-alsace.fr
 - [Nogent-le-Phaye](/doc/source/chartres_metropole_fr.md) / chartres-metropole.fr/dechets/collectes
@@ -1440,6 +1461,8 @@ If you already have enough information for your municipality/region, you are ver
 - [Parthenay-de-Bretagne](/doc/source/metropole_rennes_fr.md) / dechets.metropole.rennes.fr
 - [Petit-Landau](/doc/source/mulhouse_alsace_fr.md) / data.mulhouse-alsace.fr
 - [Pfastatt](/doc/source/mulhouse_alsace_fr.md) / data.mulhouse-alsace.fr
+- [Pfettisheim](/doc/source/kochersberg_fr.md) / kochersberg.fr
+- [Pfulgriesheim](/doc/source/kochersberg_fr.md) / kochersberg.fr
 - [Pierre-la-Treiche](/doc/source/terrestouloises_com.md) / terrestouloises.com
 - [Poisvilliers](/doc/source/chartres_metropole_fr.md) / chartres-metropole.fr/dechets/collectes
 - [Poix-du-Nord](/doc/source/cc_paysdemormal_fr.md) / cc-paysdemormal.fr
@@ -1450,11 +1473,13 @@ If you already have enough information for your municipality/region, you are ver
 - [Prunay-le-Gillon](/doc/source/chartres_metropole_fr.md) / chartres-metropole.fr/dechets/collectes
 - [Publidata generic source](/doc/source/publidata_fr.md) / publidata.io/fr
 - [Pulversheim](/doc/source/mulhouse_alsace_fr.md) / data.mulhouse-alsace.fr
+- [Quatzenheim](/doc/source/kochersberg_fr.md) / kochersberg.fr
 - [Rancy](/doc/source/sivom_louhannais_fr.md) / sivom-louhannais.fr
 - [Ratenelle](/doc/source/sivom_louhannais_fr.md) / sivom-louhannais.fr
 - [Ratte](/doc/source/sivom_louhannais_fr.md) / sivom-louhannais.fr
 - [Raucourt-au-Bois](/doc/source/cc_paysdemormal_fr.md) / cc-paysdemormal.fr
 - [Reiningue](/doc/source/mulhouse_alsace_fr.md) / data.mulhouse-alsace.fr
+- [Reitwiller](/doc/source/kochersberg_fr.md) / kochersberg.fr
 - [Remouillé](/doc/source/clissonsevremaine_fr.md) / environnement.clissonsevremaine.fr
 - [Rennes Métropole](/doc/source/metropole_rennes_fr.md) / dechets.metropole.rennes.fr
 - [Rennes Q10 - Villejean - Beauregard](/doc/source/metropole_rennes_fr.md) / dechets.metropole.rennes.fr
@@ -1472,6 +1497,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Riedisheim](/doc/source/mulhouse_alsace_fr.md) / data.mulhouse-alsace.fr
 - [Rixheim](/doc/source/mulhouse_alsace_fr.md) / data.mulhouse-alsace.fr
 - [Robersart](/doc/source/cc_paysdemormal_fr.md) / cc-paysdemormal.fr
+- [Rohr](/doc/source/kochersberg_fr.md) / kochersberg.fr
 - [Roinville-sous-Auneau](/doc/source/chartres_metropole_fr.md) / chartres-metropole.fr/dechets/collectes
 - [Romenay](/doc/source/sivom_louhannais_fr.md) / sivom-louhannais.fr
 - [Romillé](/doc/source/metropole_rennes_fr.md) / dechets.metropole.rennes.fr
@@ -1479,6 +1505,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Rueil-Malmaison](/doc/source/rueil_malmaison_fr.md) / rueil-malmaison.fr
 - [Ruelisheim](/doc/source/mulhouse_alsace_fr.md) / data.mulhouse-alsace.fr
 - [Ruesnes](/doc/source/cc_paysdemormal_fr.md) / cc-paysdemormal.fr
+- [Rumersheim](/doc/source/kochersberg_fr.md) / kochersberg.fr
 - [Sagy](/doc/source/sivom_louhannais_fr.md) / sivom-louhannais.fr
 - [Saillenard](/doc/source/sivom_louhannais_fr.md) / sivom-louhannais.fr
 - [Saint Quentin en Yvelines](/doc/source/publidata_fr.md) / saint-quentin-en-yvelines.fr
@@ -1522,6 +1549,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Sausheim](/doc/source/mulhouse_alsace_fr.md) / data.mulhouse-alsace.fr
 - [Savigny-en-Revermont](/doc/source/sivom_louhannais_fr.md) / sivom-louhannais.fr
 - [Savigny-sur-Seille](/doc/source/sivom_louhannais_fr.md) / sivom-louhannais.fr
+- [Schnersheim](/doc/source/kochersberg_fr.md) / kochersberg.fr
 - [Select'om](/doc/source/select_om_com.md) / select-om.com
 - [Sepmeries](/doc/source/cc_paysdemormal_fr.md) / cc-paysdemormal.fr
 - [SIAVED (Valenciennes Métropole)](/doc/source/publidata_fr.md) / siaved.fr/votre-calendrier-de-collecte
@@ -1539,6 +1567,7 @@ If you already have enough information for your municipality/region, you are ver
 - [St-Fiacre-sur-Maine](/doc/source/clissonsevremaine_fr.md) / environnement.clissonsevremaine.fr
 - [Staffelfelden](/doc/source/mulhouse_alsace_fr.md) / data.mulhouse-alsace.fr
 - [Steinbrunn-le-Bas](/doc/source/mulhouse_alsace_fr.md) / data.mulhouse-alsace.fr
+- [Stutzheim-Offenheim](/doc/source/kochersberg_fr.md) / kochersberg.fr
 - [Sucy-en-Brie](/doc/source/sudestavenir_fr.md) / sudestavenir.fr
 - [Sud Sainte Baume](/doc/source/publidata_fr.md) / agglo-sudsaintebaume.fr
 - [Syndicat Émeraude](/doc/source/circularcity_world.md) / emeraude.circularcity.world
@@ -1554,6 +1583,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Tours Métropole](/doc/source/publidata_fr.md) / tours-metropole.fr
 - [Tremblecourt](/doc/source/terrestouloises_com.md) / terrestouloises.com
 - [Trondes](/doc/source/terrestouloises_com.md) / terrestouloises.com
+- [Truchtersheim](/doc/source/kochersberg_fr.md) / kochersberg.fr
 - [Umpeau](/doc/source/chartres_metropole_fr.md) / chartres-metropole.fr/dechets/collectes
 - [Ungersheim](/doc/source/mulhouse_alsace_fr.md) / data.mulhouse-alsace.fr
 - [Val ès Dunes](/doc/source/valesdunes_fr.md) / valesdunes.fr
@@ -1582,8 +1612,12 @@ If you already have enough information for your municipality/region, you are ver
 - [Voise](/doc/source/chartres_metropole_fr.md) / chartres-metropole.fr/dechets/collectes
 - [Wargnies-le-Grand](/doc/source/cc_paysdemormal_fr.md) / cc-paysdemormal.fr
 - [Wargnies-le-Petit](/doc/source/cc_paysdemormal_fr.md) / cc-paysdemormal.fr
+- [Willgottheim](/doc/source/kochersberg_fr.md) / kochersberg.fr
+- [Wintzenheim-Kochersberg](/doc/source/kochersberg_fr.md) / kochersberg.fr
 - [Wittelsheim](/doc/source/mulhouse_alsace_fr.md) / data.mulhouse-alsace.fr
 - [Wittenheim](/doc/source/mulhouse_alsace_fr.md) / data.mulhouse-alsace.fr
+- [Wiwersheim](/doc/source/kochersberg_fr.md) / kochersberg.fr
+- [Woellenheim](/doc/source/kochersberg_fr.md) / kochersberg.fr
 - [Zillisheim](/doc/source/mulhouse_alsace_fr.md) / data.mulhouse-alsace.fr
 - [Zimmersheim](/doc/source/mulhouse_alsace_fr.md) / data.mulhouse-alsace.fr
 - [Écrouves](/doc/source/terrestouloises_com.md) / terrestouloises.com
@@ -1664,7 +1698,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Abfallwirtschaftsbetrieb Landkreis Augsburg](/doc/source/c_trace_de.md) / awb-landkreis-augsburg.de
 - [Abfallwirtschaftsbetrieb Landkreis Aurich](/doc/source/c_trace_de.md) / mkw-grossefehn.de
 - [Abfallwirtschaftsbetrieb Landkreis Karlsruhe](/doc/ics/awb_landkreis_karlsruhe_de.md) / awb-landkreis-karlsruhe.de
-- [Abfallwirtschaftsbetrieb LK Mainz-Bingen (Deprecated)](/doc/source/awb_mainz_bingen_de.md) / lk.kaw-mainz-bingen.de/de/Abfallentsorgung/Abfallkalender
+- [Abfallwirtschaftsbetrieb LK Mainz-Bingen (Deprecated)](/doc/source/awb_mainz_bingen_de.md) / kaw-mainz-bingen.de/lk/abfuhrtermine
 - [Abfallwirtschaftsbetrieb Unstrut-Hainich-Kreis](/doc/ics/abfallwirtschaft_uhk_de.md) / abfallwirtschaft-uhk.de
 - [Abfallwirtschaftsbetriebe Münster](/doc/source/muellmax_de.md) / stadt-muenster.de
 - [Abfallwirtschaftsgesellschaft Landkreis Schaumburg](/doc/ics/aws_shg_de.md) / aws-shg.de
@@ -1704,6 +1738,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Alsdorf](/doc/source/regioentsorgung_de.md) / regioentsorgung.de
 - [Altena](/doc/source/lobbe_app.md) / lobbe.app
 - [Altenbeken](/doc/source/lobbe_app.md) / lobbe.app
+- [Altenstadt](/doc/source/awb_neu_ulm_de.md) / awb-neu-ulm.de
 - [Altgandersheim](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Altheim](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Altheim (Alb)](/doc/source/buergerportal_de.md) / aw-adk.de
@@ -1759,7 +1794,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Aurich (MKW)](/doc/source/jumomind_de.md) / mkw-grossefehn.de
 - [Avendshausen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [AVL - Abfallverwertungsgesellschaft des Landkreises Ludwigsburg mbH](/doc/ics/avl_ludwigsburg_de.md) / avl-ludwigsburg.de
-- [AVR Kommunal, Rhein-Neckar-Kreis](/doc/source/abfall_io.md) / avr-kommunal.de
+- [AVR Kommunal, Rhein-Neckar-Kreis](/doc/source/abfall_io_graphql.md) / avr-kommunal.de
 - [AWA Entsorgungs GmbH](/doc/source/abfallnavi_de.md) / awa-gmbh.de
 - [AWB Abfallwirtschaft Vechta](/doc/source/abfallwirtschaft_vechta_de.md) / abfallwirtschaft-vechta.de
 - [AWB Ammerland](/doc/source/awb_ammerland_de.md) / awb-ammerland.de
@@ -1768,6 +1803,7 @@ If you already have enough information for your municipality/region, you are ver
 - [AWB Köln](/doc/source/awbkoeln_de.md) / awbkoeln.de
 - [AWB Landkreis Bad Dürkheim](/doc/source/awido_de.md) / awb.kreis-bad-duerkheim.de
 - [AWB Landkreis Fürstenfeldbruck](/doc/source/awido_de.md) / awb-ffb.de
+- [AWB Landkreis Neu-Ulm](/doc/source/awb_neu_ulm_de.md) / awb-neu-ulm.de
 - [AWB Oldenburg](/doc/source/awb_oldenburg_de.md) / oldenburg.de
 - [AWB Westerwaldkreis](/doc/source/abfall_io.md) / wab.rlp.de
 - [awb-wetterau.de (not all municipalities)](/doc/ics/mein_abfallkalender_online.md) / awb-wetterau.de
@@ -1954,6 +1990,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Bruttig-Fankel](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Bruttig-Fankel (Bruttig)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Bruttig-Fankel (Fankel)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
+- [Buch](/doc/source/awb_neu_ulm_de.md) / awb-neu-ulm.de
 - [Buch](/doc/source/heimat_info_de.md) / heimat-info.de/gemeinden/buch/abfallkalender
 - [Buensen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Bullay](/doc/source/buergerportal_de.md) / cochem-zell-online.de
@@ -1973,6 +2010,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Cham Landkreis](/doc/ics/entsorgung_cham_de.md) / entsorgung-cham.de
 - [Chemnitz (ASR)](/doc/source/hausmuell_info.md) / asr-chemnitz.de
 - [Chiemgau Recycling - Landkreis Rosenheim](/doc/source/chiemgau_recycling_lk_rosenheim.md) / chiemgau-recycling.de
+- [Chiemgau Recycling - Stadt Rosenheim](/doc/source/chiemgau_recycling_rosenheim.md) / chiemgau-recycling.de
 - [City of Karlsruhe](/doc/source/karlsruhe_de.md) / karlsruhe.de
 - [Clus](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [CM City Media - Müllkalender](/doc/source/cmcitymedia_de.md) / cmcitymedia.de
@@ -2196,6 +2234,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Gamlen (Gamlen)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Garlebsen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Gehrenrode](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
+- [Gelbe Tonne München-Ost (Knettenbrech + Gurdulic)](/doc/source/gelbe_tonne_muenchen_ost_de.md) / gelbe-tonne-muenchen-ost.de
 - [Gelber Sack Stuttgart](/doc/ics/gelbersack_stuttgart_de.md) / gelbersack-stuttgart.de
 - [Gelnhausen (MyMuell App)](/doc/source/jumomind_de.md) / mymuell.de
 - [Gelsendienste Gelsenkirchen](/doc/ics/gelsendienste_de.md) / gelsendienste.de
@@ -2318,6 +2357,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Holtensen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Holtershausen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Holtgast (MyMuell App)](/doc/source/jumomind_de.md) / mymuell.de
+- [Holzheim](/doc/source/awb_neu_ulm_de.md) / awb-neu-ulm.de
 - [Holzkirch](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Homburg](/doc/ics/mein_abfallkalender_online.md) / homburg.de
 - [Hoppensen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
@@ -2343,6 +2383,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Illerrieden](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Illerrieden (Dorndorf)](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Illerrieden (Wangen)](/doc/source/buergerportal_de.md) / aw-adk.de
+- [Illertissen](/doc/source/awb_neu_ulm_de.md) / awb-neu-ulm.de
 - [Ilm-Kreis](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Ilschhausen](/doc/source/123abfallkalender_de.md) / 123abfallkalender.de/abfallkalender/rpecasvg-ebsdorfergrund/7-ilschhausen
 - [Imbshausen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
@@ -2371,10 +2412,12 @@ If you already have enough information for your municipality/region, you are ver
 - [Karlsruhe](/doc/source/muellmann_app_de.md) / karlsruhe.muellmann-app.de
 - [Kastl (Lkr. AÖ)](/doc/source/heimat_info_de.md) / heimat-info.de/gemeinden/kastl/abfallkalender
 - [Katlenburg](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
-- [KAW Mainz und Mainz-Bingen AöR](/doc/source/kaw_mainz_bingen_de.md) / lk.kaw-mainz-bingen.de/de/Abfallentsorgung/Abfallkalender
+- [KAW Mainz und Mainz-Bingen AöR (Deprecated)](/doc/source/kaw_mainz_bingen_de.md) / kaw-mainz-bingen.de/lk/abfuhrtermine
+- [KAW Mainz und Mainz-Bingen AöR (Landkreis Mainz-Bingen)](/doc/source/muellmax_de.md) / kaw-mainz-bingen.de
 - [KECL Kommunalentsorgung Chemnitzer Land](/doc/ics/kecl_de.md) / kecl.de
 - [Kelkheim (Taunus)](/doc/ics/kelkheim_de.md) / kelkheim.de/mod_abfallkalender
 - [KELL Kommunalentsorgung Landkreis Leipzig GmbH](/doc/source/abfall_io_graphql.md) / kell-gmbh.de
+- [Kellmünz a. d. Iller](/doc/source/awb_neu_ulm_de.md) / awb-neu-ulm.de
 - [Kierspe](/doc/source/lobbe_app.md) / lobbe.app
 - [Kirchberg](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Kirchdorf (MyMuell App)](/doc/source/jumomind_de.md) / mymuell.de
@@ -2773,6 +2816,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Obermarchtal (Reutlingendorf)](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Oberpframmern](/doc/source/awido_de.md) / lra-ebe.de
 - [Oberrieden](/doc/source/heimat_info_de.md) / heimat-info.de/gemeinden/oberrieden/abfallkalender
+- [Oberroth](/doc/source/awb_neu_ulm_de.md) / awb-neu-ulm.de
 - [Oberroth](/doc/source/heimat_info_de.md) / heimat-info.de/gemeinden/oberroth/abfallkalender
 - [Oberstadion](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Oberstadion (Hundersingen)](/doc/source/buergerportal_de.md) / aw-adk.de
@@ -2795,6 +2839,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Orsingen-Nenzingen](/doc/source/muellmann_app_de.md) / orsingen.muellmann-app.de
 - [Ortenaukreis](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Orxhausen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
+- [Osterberg](/doc/source/awb_neu_ulm_de.md) / awb-neu-ulm.de
 - [Osterbruch](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Osterode am Harz](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Ostprignitz-Ruppin](/doc/source/app_abfallplus_de.md) / abfallplus.de
@@ -2807,6 +2852,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Peterswald-Löffelscheid (Peterswald)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Peterswald-Löffelscheid (Peterswald-Löffelscheid)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Pfaffenhausen](/doc/source/heimat_info_de.md) / heimat-info.de/gemeinden/pfaffenhausen/abfallkalender
+- [Pfaffenhofen a. d. Roth](/doc/source/awb_neu_ulm_de.md) / awb-neu-ulm.de
 - [Pirmasens](/doc/ics/mein_abfallkalender_online.md) / pirmasens.de
 - [Planegg](/doc/ics/mein_abfallkalender_online.md) / planegg.de
 - [Plettenberg](/doc/source/lobbe_app.md) / lobbe.app
@@ -2844,7 +2890,6 @@ If you already have enough information for your municipality/region, you are ver
 - [Rhein-Hunsrück Entsorgung (RHE)](/doc/source/rh_entsorgung_de.md) / rh-entsorgung.de
 - [Rhein-Lahn Kreis](/doc/ics/rhein_lahn_kreis_abfallwirtschaft_de.md) / rhein-lahn-kreis-abfallwirtschaft.de
 - [Rhein-Neckar-Kreis](/doc/source/app_abfallplus_de.md) / abfallplus.de
-- [Rhein-Neckar-Kreis](/doc/source/abfall_io.md) / rhein-neckar-kreis.de
 - [Rhein-Pfalz-Kreis](/doc/ics/abfall_app_net.md) / rhein-pfalz-kreis.de
 - [Rimmerode](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Rittierode](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
@@ -2854,6 +2899,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Roes (Roes)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Roetgen](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Roetgen](/doc/source/regioentsorgung_de.md) / regioentsorgung.de
+- [Roggenburg](/doc/source/awb_neu_ulm_de.md) / awb-neu-ulm.de
 - [Roggenburg](/doc/source/heimat_info_de.md) / heimat-info.de/gemeinden/roggenburg/abfallkalender
 - [Rosbach Vor Der Höhe](/doc/source/jumomind_de.md) / rosbach-hessen.de
 - [Rosenplänter](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
@@ -3058,6 +3104,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Ulmen (Ulmen-Meiserich)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Ulmen (Ulmen-Vorpochten)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Untermarchtal](/doc/source/buergerportal_de.md) / aw-adk.de
+- [Unterroth](/doc/source/awb_neu_ulm_de.md) / awb-neu-ulm.de
 - [Unterroth](/doc/source/heimat_info_de.md) / heimat-info.de/gemeinden/unterroth/abfallkalender
 - [Unterstadion](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Unterstadion (Bettighofen)](/doc/source/buergerportal_de.md) / aw-adk.de
@@ -3108,6 +3155,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Weilerswist](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Weilrod](/doc/ics/mein_abfallkalender_online.md) / weilrod.de
 - [Weimarer Land](/doc/source/muellabfuhr_de.md) / portal.muellabfuhr-deutschland.de
+- [Weißenhorn](/doc/source/awb_neu_ulm_de.md) / awb-neu-ulm.de
 - [Wellersen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Wenden](/doc/ics/abfuhrtermine_info.md) / gemeinde-wenden.de
 - [Wenzen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
@@ -3217,6 +3265,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Rácalmás](/doc/source/dunanett_hu.md) / racalmas.hu
 - [Siókom Nonprofit Kft.](/doc/source/siokom_hu.md) / siokom.hu
 - [STKH Sopron és Térsége](/doc/source/stkh_hu.md) / stkh.hu
+- [Szelektív Nonprofit Kft.](/doc/source/szelektivkft_hu.md) / szelektivkft.hu
 - [ÉTH (Érd, Diósd, Ráckeresztúr, Sóskút, Tárnok)](/doc/source/eth_erd_hu.md) / eth-erd.hu
 </details>
 
@@ -5198,7 +5247,7 @@ If you already have enough information for your municipality/region, you are ver
 - [BinDay (South & Vale)](/doc/source/binzone_uk.md) / southoxon.gov.uk
 - [Birmingham City Council](/doc/source/birmingham_gov_uk.md) / birmingham.gov.uk
 - [Blaby District Council](/doc/source/blaby_gov_uk.md) / my.blaby.gov.uk/collections
-- [Blackburn with Darwen Borough Council](/doc/source/blackburn_gov_uk.md) / blackburn.gov.uk
+- [Blackburn with Darwen Borough Council](/doc/source/blackburn_gov_uk.md) / blackburn.gov.uk/waste-collection-schedule
 - [Blackpool Council](/doc/source/blackpool_gov_uk.md) / blackpool.gov.uk
 - [Blaenau Gwent County Borough Council](/doc/source/iapp_itouchvision_com.md) / blaenau-gwent.gov.uk
 - [Bolsover District Council](/doc/source/bolsover_gov_uk.md) / bolsover.gov.uk
@@ -5664,14 +5713,17 @@ If you already have enough information for your municipality/region, you are ver
 
 ---
 
+<!-- ha-marketplace:exclude-start -->
 # Installation
 
 ![hacs badge](https://img.shields.io/badge/HACS-Default-orange)
 ![hacs installs](https://img.shields.io/endpoint.svg?url=https%3A%2F%2Flauwbier.nl%2Fhacs%2Fwaste_collection_schedule)
 
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=mampfes&repository=hacs_waste_collection_schedule&category=integration)
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=mampfes&repository=hacs_waste_collection_schedule&category=integration)
 
-Waste Collection Schedule can be installed via [HACS](https://hacs.xyz/), or by manually copying the [`waste_collection_schedule`](https://github.com/mampfes/hacs_waste_collection_schedule/tree/master/custom_components) directory to Home Assistant's `config/custom_components/` directory.
+Waste Collection Schedule can be installed via the built-in **Home Assistant Marketplace** (Home Assistant 2026.11+), via [HACS](https://hacs.xyz/) on older Home Assistant versions, or by manually copying the [`waste_collection_schedule`](https://github.com/mampfes/hacs_waste_collection_schedule/tree/master/custom_components) directory to Home Assistant's `config/custom_components/` directory.
+<!-- ha-marketplace:exclude-end -->
 
 # Configuration
 

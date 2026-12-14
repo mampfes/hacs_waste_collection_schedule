@@ -2079,3 +2079,251 @@ def test_aregion_maps_a_known_tour_name_followed_by_a_place() -> None:
     assert _known_label("Grüntour") == "Grüntour"
     assert _known_label("Kompostplatz Schönenberg") == "Kompostplatz"
     assert _known_label("Sammelstelle Schönenberg") == "Sammelstelle Schönenberg"
+
+
+@pytest.mark.parametrize(
+    "address",
+    [
+        "Bragernes Torg 13, Lier",
+        "Bragernes Torg 13, 3414 Drammen",
+        "Lierstranda 78 C, 3414 Lierstranda",
+        "Lierstranda 78",
+    ],
+)
+def test_rfd_calendar_5xx_fallback_rejects_mismatched_address(address: str) -> None:
+    from curl_cffi.requests import Response
+    from waste_collection_schedule.exceptions import (
+        SourceArgumentNotFoundWithSuggestions,
+    )
+    from waste_collection_schedule.service.RfdCalendar import _CalendarClient
+
+    class _SearchResponse:
+        def raise_for_status(self):
+            return None
+
+        def json(self):
+            return {
+                "suggestions": [
+                    {
+                        "street": "Bragernes Torg",
+                        "number": "13",
+                        "postalCode": "3017",
+                        "city": "Drammen",
+                        "label": "Bragernes Torg 13, 3017 Drammen",
+                        "url": "?gate=Bragernes%20Torg&nr=13&postnr=3017",
+                    },
+                    {
+                        "street": "Lierstranda",
+                        "number": "78 A",
+                        "postalCode": "3414",
+                        "city": "Lierstranda",
+                        "label": "Lierstranda 78 A, 3414 Lierstranda",
+                        "url": "?gate=Lierstranda&nr=78A&postnr=3414",
+                    },
+                ]
+            }
+
+    client = _CalendarClient(address)
+    lookup = Response()
+    lookup.status_code = 500
+    client._session = MagicMock()
+    client._session.get.side_effect = [lookup, _SearchResponse()]
+    with pytest.raises(SourceArgumentNotFoundWithSuggestions):
+        client.retrieve()
+    assert client._session.get.call_count == 2
+
+
+@pytest.mark.parametrize(
+    ("address", "result_number", "expected_query"),
+    [
+        (
+            "Lierstranda 112 A og B, 3414 Lierstranda",
+            "112 A og B",
+            "Lierstranda 112a og b",
+        ),
+        ("Lierstranda 112, 3414 Drammen", "112", "Lierstranda 112"),
+    ],
+)
+def test_rfd_calendar_5xx_fallback_matches_number_and_prefers_postcode(
+    address: str, result_number: str, expected_query: str
+) -> None:
+    from curl_cffi.requests import Response
+    from waste_collection_schedule.service.RfdCalendar import (
+        SEARCH_URL,
+        _CalendarClient,
+    )
+
+    class _SearchResponse:
+        def raise_for_status(self):
+            return None
+
+        def json(self):
+            return {
+                "suggestions": [
+                    {
+                        "street": "Lierstranda",
+                        "number": result_number,
+                        "postalCode": "3414",
+                        "city": "Lierstranda",
+                        "label": f"Lierstranda {result_number}, 3414 Lierstranda",
+                        "url": f"?gate=Lierstranda&nr={result_number}&postnr=3414",
+                    }
+                ]
+            }
+
+    class _PrintResponse:
+        text = (
+            '<ul class="navigationlist--pickup">'
+            '<li class="navigationlist__item--title">Restavfall</li>'
+            '<li class="navigationlist__item--pickup">7. desember 2026</li>'
+            "</ul>"
+        )
+
+        def raise_for_status(self):
+            return None
+
+    client = _CalendarClient(address)
+    lookup = Response()
+    lookup.status_code = 500
+    client._session = MagicMock()
+    client._session.get.side_effect = [lookup, _SearchResponse(), _PrintResponse()]
+
+    mode, raw = client.retrieve()
+    assert mode == "html"
+    entries = client.parse((mode, raw))
+
+    assert [entry["type"] for entry in entries] == ["Restavfall"]
+    search_call = client._session.get.call_args_list[1]
+    assert search_call.args == (SEARCH_URL,)
+    assert search_call.kwargs["params"] == {"q": expected_query}
+
+
+def _hastings_hit(location: str, hit_id: int) -> dict:
+    return {
+        "id": hit_id,
+        "property_location": location,
+        "value": f"{location} ({hit_id})",
+        "valuation_id": f"v{hit_id}",
+        "sufi_id": hit_id,
+        "ra_unique_id": hit_id,
+    }
+
+
+def _hastings_parse(day: str):
+    from waste_collection_schedule.service.HastingsCollectionCalendar import (
+        CalendarParser,
+    )
+
+    html = (
+        "<table><tr><th>Rubbish collection</th></tr>"
+        f"<tr><td>{day}. Every Week - Out by 7:00am</td></tr></table>"
+    )
+    response = _OpenCitiesResponse(json_data={"success": True, "html": html})
+    return CalendarParser()(response, _OpenCitiesSource(None, address="1 Main St"))
+
+
+@pytest.mark.parametrize(
+    ("day", "weekdays"),
+    [("THURSDAY", [3]), ("MONDAY/THURSDAY", [0, 3])],
+)
+def test_hastings_parser_uses_the_collection_weekday(day, weekdays) -> None:
+    schedules = _hastings_parse(day)
+
+    assert [schedule.start.weekday() for schedule in schedules] == weekdays
+
+
+def test_hastings_parser_rejects_an_unknown_day_name() -> None:
+    with pytest.raises(ValueError, match="Unknown collection day: SOMEDAY"):
+        _hastings_parse("SOMEDAY")
+
+
+def _hastings_retrieve(address: str, *locations: str) -> _OpenCitiesSource:
+    from waste_collection_schedule.service.HastingsCollectionCalendar import (
+        CalendarRetriever,
+    )
+
+    hits = [_hastings_hit(location, i) for i, location in enumerate(locations, 1)]
+
+    def responder(url, params):
+        if "do_search" in url:
+            return _OpenCitiesResponse(json_data=hits)
+        return _OpenCitiesResponse(json_data={"success": True, "html": "<table/>"})
+
+    source = _OpenCitiesSource(responder, address=address)
+    CalendarRetriever()(source)
+    return source
+
+
+def test_hastings_retriever_selects_exact_address_among_multiple_results() -> None:
+    source = _hastings_retrieve(
+        "200  heretaunga street east",
+        "1200 Heretaunga Street East HASTINGS 4122",
+        "200 Heretaunga Street East HASTINGS 4122",
+    )
+
+    assert source.session.calls[-1][1] == {"v": "v2", "s": 2, "r": 2}
+
+
+def test_hastings_retriever_raises_ambiguous_without_a_single_exact_match() -> None:
+    from waste_collection_schedule.exceptions import (
+        SourceArgAmbiguousWithSuggestions,
+    )
+
+    with pytest.raises(SourceArgAmbiguousWithSuggestions) as error:
+        _hastings_retrieve(
+            "1 Main Street",
+            "1 Main Street HASTINGS 4122",
+            "1 Main Street HAVELOCK NORTH 4130",
+        )
+
+    assert list(error.value.suggestions) == [
+        "1 Main Street HASTINGS 4122 (1)",
+        "1 Main Street HAVELOCK NORTH 4130 (2)",
+    ]
+
+
+@pytest.mark.parametrize(
+    ("address", "locations", "picked"),
+    [
+        (
+            "2 Main Street",
+            ("2 Main Street East HASTINGS 4122", "2 Main Street HASTINGS 4122"),
+            2,
+        ),
+        (
+            "2 Main Street",
+            ("12 Main Street HAVELOCK NORTH 4130", "2 Main Street HAVELOCK NORTH 4130"),
+            2,
+        ),
+        (
+            "2 Main Street",
+            ("12 Main Street 4122", "2 Main Street 4122"),
+            2,
+        ),
+        (
+            "2 main street hastings 4122",
+            ("12 Main Street HASTINGS 4122", "2 Main Street HASTINGS 4122"),
+            2,
+        ),
+    ],
+    ids=["street qualifier", "multi-word town", "no town", "full location"],
+)
+def test_hastings_retriever_matches_the_whole_street_address(
+    address, locations, picked
+) -> None:
+    source = _hastings_retrieve(address, *locations)
+
+    assert source.session.calls[-1][1] == {"v": f"v{picked}", "s": picked, "r": picked}
+
+
+def test_hastings_retriever_does_not_pick_a_qualified_street() -> None:
+    from waste_collection_schedule.exceptions import (
+        SourceArgAmbiguousWithSuggestions,
+    )
+
+    with pytest.raises(SourceArgAmbiguousWithSuggestions):
+        _hastings_retrieve(
+            "2 Main Street",
+            "12 Main Street HASTINGS 4122",
+            "2 Main Street East HASTINGS 4122",
+        )
