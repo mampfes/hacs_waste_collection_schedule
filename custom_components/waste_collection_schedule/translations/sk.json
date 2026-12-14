@@ -8588,6 +8588,29 @@
           "commune": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa."
         }
       },
+      "args_kochersberg_fr": {
+        "title": "Konfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "municipality": "Obec"
+        },
+        "data_description": {
+          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
+          "municipality": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa."
+        }
+      },
+      "reconfigure_kochersberg_fr": {
+        "title": "Znovu nakonfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "municipality": "Obec"
+        },
+        "data_description": {
+          "municipality": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa."
+        }
+      },
       "args_cc-montesquieu_fr": {
         "title": "Konfigurovať zdroj",
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
@@ -14095,6 +14118,33 @@
           "year_field": "Year Field"
         },
         "data_description": {}
+      },
+      "args_gelbe_tonne_muenchen_ost_de": {
+        "title": "Konfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "house_number": "Číslo domu",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
+          "house_number": "Vaše číslo domu.",
+          "street": "Názov vašej ulice."
+        }
+      },
+      "reconfigure_gelbe_tonne_muenchen_ost_de": {
+        "title": "Znovu nakonfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "house_number": "Číslo domu",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "house_number": "Vaše číslo domu.",
+          "street": "Názov vašej ulice."
+        }
       },
       "args_ics_gelbersack_stuttgart_de": {
         "title": "Konfigurovať zdroj",
