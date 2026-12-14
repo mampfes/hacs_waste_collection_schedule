@@ -5,15 +5,10 @@ Landratsamt Bodenseekreis is supported by the generic [ICS](/doc/source/ics.md) 
 
 ## How to get the configuration arguments
 
-Führe folgende Schritte aus:
-- Öffne die Seite vom Abfuhrkalender-Erstellung: <https://www.bodenseekreis.de/umwelt-landnutzung/abfallentsorgung-privat/termine/abfuhrkalender/>
-- Klicke den Button "Los geht's!"
-- Fülle das Formular aus, um den Ort zu bestimmen für den Kalender und die Abfallarten auszuwählen
-- Wähle `iCal-Kalender` aus für das aktuelle Jahr
-- Kopiere die URL und nutze sie in der Home Assistant Konfiguration
-- Alle anderen Felder werden nicht geändert
-
-Hinweis: die URL ändert sich jedes Jahr (`year` / `cHash`) und muss neu generiert und eingetragen werden.
+- Go to <https://www.bodenseekreis.de/umwelt-landnutzung/abfallentsorgung-privat/termine/abfuhrkalender/> and select your municipality.  
+- Click on `iCal-Kalender` and copy link address.
+- Remove the last part "&cHash=..." from URL
+- Use this URL as the `url` argument.
 
 ## Examples
 
