@@ -35,3 +35,7 @@ waste_collection_schedule:
         stadt: Vechta
         strasse: An der Hasenweide
 ```
+
+## How to get the source arguments
+
+Use the city and street as offered by the calendar on https://www.abfallwirtschaft-vechta.de/. If a city has the same street name in several districts (Ortsteile), add the district in brackets, e.g. `Füchtel (Oythe)`.
