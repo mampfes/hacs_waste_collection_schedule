@@ -188,9 +188,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     entry.async_on_unload(entry.add_update_listener(async_update_listener))
 
     # Register new Service fetch_data
-    hass.services.async_register(
-        const.DOMAIN, "fetch_data", get_fetch_all_service(hass), schema=vol.Schema({})
-    )
+    if not hass.services.has_service(const.DOMAIN, "fetch_data"):
+        hass.services.async_register(
+            const.DOMAIN,
+            "fetch_data",
+            get_fetch_all_service(hass),
+            schema=vol.Schema({}),
+        )
 
     if reuse_schedule or restored:
         # Keep cached entities available while retrying any due fetch. The entry
@@ -563,11 +567,11 @@ async def _migrate_registry_unique_ids(
     await er.async_migrate_entries(hass, config_entry.entry_id, _update_unique_id)
 
     device_registry = dr.async_get(hass)
-    device_entry = device_registry.async_get_device(
-        identifiers={(const.DOMAIN, old_base)}
-    )
-    if device_entry is not None:
-        device_registry.async_update_device(
-            device_entry.id,
-            new_identifiers={(const.DOMAIN, new_base)},
-        )
+    for device_entry in dr.async_entries_for_config_entry(
+        device_registry, config_entry.entry_id
+    ):
+        if (const.DOMAIN, old_base) in device_entry.identifiers:
+            device_registry.async_update_device(
+                device_entry.id,
+                new_identifiers={(const.DOMAIN, new_base)},
+            )

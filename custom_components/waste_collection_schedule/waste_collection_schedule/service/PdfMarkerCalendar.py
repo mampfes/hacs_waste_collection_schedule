@@ -22,6 +22,11 @@ an ``ICSTransformer``.
 A printed weekday initial beside the day number (``weekdays="LMMJVSD"``) is
 checked against the computed date, so a misread layout fails loudly instead of
 shifting the schedule.
+
+A calendar shared by several collection districts may print each district's
+number inside its own symbol, one symbol per district beside the day.
+``symbol_text`` names the source param holding that number and keeps the
+symbols carrying it.
 """
 
 from __future__ import annotations
@@ -33,7 +38,12 @@ import unicodedata
 from collections.abc import Callable, Mapping, Sequence
 from typing import TYPE_CHECKING, NamedTuple
 
-from waste_collection_schedule import recurrence, response_shape
+from waste_collection_schedule import lookups, recurrence, response_shape
+from waste_collection_schedule.exceptions import (
+    SourceArgumentNotFound,
+    SourceArgumentNotFoundWithSuggestions,
+    SourceArgumentRequiredWithSuggestions,
+)
 from waste_collection_schedule.parsers import (
     Parser,
     PdfTextFragment,
@@ -216,6 +226,14 @@ class MarkerCalendarParser(Parser["list[tuple[datetime.date, str]]"]):
         include_strokes: retain stroke-only pictograms as well as filled ones.
         text_markers: printed annotations such as zone letters mapped to labels;
             they bind to day numbers using the same placement and row reach.
+        symbol_text: the source param naming the text printed inside the
+            symbols to keep, for a calendar shared by several districts whose
+            symbols each carry their district's number. A symbol without text
+            applies to every district. The param is required when the dated
+            symbols carry text (the error lists the texts found) and must stay
+            unset when they carry none. Text inside a symbol is then never
+            read as a day number, so it cannot be combined with
+            ``placement="cell"``, whose day numbers are inside the symbols.
     """
 
     def __init__(
@@ -235,9 +253,12 @@ class MarkerCalendarParser(Parser["list[tuple[datetime.date, str]]"]):
         continuation_pages: bool = False,
         include_strokes: bool = False,
         text_markers: Mapping[str, str] | None = None,
+        symbol_text: str | None = None,
     ):
         if placement not in ("row", "cell", "below"):
             raise ValueError("placement must be 'row', 'cell' or 'below'")
+        if symbol_text and placement == "cell":
+            raise ValueError("symbol_text cannot be used with placement 'cell'")
         self.markers = tuple(markers)
         self.placement = placement
         self.first_month = first_month
@@ -252,6 +273,7 @@ class MarkerCalendarParser(Parser["list[tuple[datetime.date, str]]"]):
         self.continuation_pages = continuation_pages
         self.include_strokes = include_strokes
         self.text_markers = dict(text_markers or {})
+        self.symbol_text = symbol_text
 
     def __call__(
         self, response: Response, source: BaseSource | None = None
@@ -278,10 +300,18 @@ class MarkerCalendarParser(Parser["list[tuple[datetime.date, str]]"]):
             pages = pages(**(source.params if source else {}))
         wanted = set(pages) if pages is not None else None
         words = [w for w in layout.words if wanted is None or w.page in wanted]
+        vectors = [v for v in layout.vectors if wanted is None or v.page in wanted]
+        symbols = [
+            (vector, marker)
+            for vector in vectors
+            if (marker := self._marker(vector)) is not None
+        ]
+        inner = _inner_words(symbols, words) if self.symbol_text else {}
+        printed_inside = {word for found in inner.values() for word in found}
         anchors = [
             _Anchor(w.page, int(w.text), w.x, w.y)
             for w in words
-            if _DAY_RE.match(w.text)
+            if _DAY_RE.match(w.text) and w not in printed_inside
         ]
         months, first_heading = (
             self._months_from_headings(words, anchors)
@@ -298,13 +328,18 @@ class MarkerCalendarParser(Parser["list[tuple[datetime.date, str]]"]):
             raw=str(layout.lines[:20]),
         )
 
-        vectors = [v for v in layout.vectors if wanted is None or v.page in wanted]
-        hits = [
-            (anchor, marker)
-            for vector in vectors
-            if (marker := self._marker(vector)) is not None
+        placed = [
+            (vector, marker, anchor)
+            for vector, marker in symbols
             for anchor in self._anchors_of(vector, anchors)
         ]
+        if self.symbol_text:
+            texts = {
+                vector: " ".join(word.text for word in found)
+                for vector, found in inner.items()
+            }
+            placed = self._with_text(placed, texts, months, source)
+        hits = [(anchor, marker) for _, marker, anchor in placed]
         hits.extend(
             (anchor, marker)
             for marker in self.markers
@@ -361,6 +396,49 @@ class MarkerCalendarParser(Parser["list[tuple[datetime.date, str]]"]):
             ),
         )
         return sorted(rows)
+
+    def _with_text(
+        self,
+        placed: list[tuple[PdfVector, Marker, _Anchor]],
+        texts: Mapping[PdfVector, str],
+        months: Mapping[_Anchor, int],
+        source: BaseSource | None,
+    ) -> list[tuple[PdfVector, Marker, _Anchor]]:
+        """The symbols carrying the text the ``symbol_text`` param names, or none.
+
+        Only the symbols of a dated day count as carrying text: a legend may
+        print a caption inside its sample symbols.
+        """
+        argument = self.symbol_text
+        assert argument is not None
+        value = source.params.get(argument) if source else None
+        found = sorted(
+            {
+                texts[vector]
+                for vector, _, anchor in placed
+                if anchor in months and vector in texts
+            }
+        )
+        if not found:
+            if value is not None:
+                raise SourceArgumentNotFound(
+                    argument,
+                    value,
+                    "this calendar has no such subdivision: leave the argument empty.",
+                )
+            return placed
+        if value is None:
+            raise SourceArgumentRequiredWithSuggestions(
+                argument, "the calendar prints a separate symbol for each value", found
+            )
+        wanted = lookups.normalize_text(value)
+        if wanted not in map(lookups.normalize_text, found):
+            raise SourceArgumentNotFoundWithSuggestions(argument, value, found)
+        return [
+            item
+            for item in placed
+            if item[0] not in texts or lookups.normalize_text(texts[item[0]]) == wanted
+        ]
 
     def _dated(
         self,
@@ -662,6 +740,24 @@ class MarkerCalendarParser(Parser["list[tuple[datetime.date, str]]"]):
                 for anchor in run:
                     months[anchor] = month
         return months
+
+
+def _inner_words(
+    symbols: Sequence[tuple[PdfVector, Marker]], words: Sequence[PdfTextFragment]
+) -> dict[PdfVector, list[PdfTextFragment]]:
+    """The words printed inside each symbol, left to right (none: no entry)."""
+    inner: dict[PdfVector, list[PdfTextFragment]] = {}
+    for vector, _ in symbols:
+        found = [
+            w
+            for w in words
+            if w.page == vector.page
+            and vector.x0 <= w.x <= vector.x1
+            and vector.y0 <= w.y <= vector.y1
+        ]
+        if found:
+            inner[vector] = sorted(found, key=lambda w: w.x)
+    return inner
 
 
 def _fill_columns(
