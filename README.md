@@ -2234,6 +2234,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Gamlen (Gamlen)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Garlebsen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Gehrenrode](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
+- [Gelbe Tonne München-Ost (Knettenbrech + Gurdulic)](/doc/source/gelbe_tonne_muenchen_ost_de.md) / gelbe-tonne-muenchen-ost.de
 - [Gelber Sack Stuttgart](/doc/ics/gelbersack_stuttgart_de.md) / gelbersack-stuttgart.de
 - [Gelnhausen (MyMuell App)](/doc/source/jumomind_de.md) / mymuell.de
 - [Gelsendienste Gelsenkirchen](/doc/ics/gelsendienste_de.md) / gelsendienste.de

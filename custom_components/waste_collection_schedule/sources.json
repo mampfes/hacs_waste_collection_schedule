@@ -15829,6 +15829,12 @@
       "id": "nerdbridge_de"
     },
     {
+      "title": "Gelbe Tonne M\u00fcnchen-Ost (Knettenbrech + Gurdulic)",
+      "module": "gelbe_tonne_muenchen_ost_de",
+      "default_params": {},
+      "id": "gelbe_tonne_muenchen_ost_de"
+    },
+    {
       "title": "Gelber Sack Stuttgart",
       "module": "ics",
       "default_params": {},

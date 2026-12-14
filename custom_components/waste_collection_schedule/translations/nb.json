@@ -14119,6 +14119,33 @@
         },
         "data_description": {}
       },
+      "args_gelbe_tonne_muenchen_ost_de": {
+        "title": "Konfigurer kilde",
+        "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "house_number": "Husnummer",
+          "street": "Gate"
+        },
+        "data_description": {
+          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
+          "house_number": "Husnummeret ditt.",
+          "street": "Gatenavnet ditt."
+        }
+      },
+      "reconfigure_gelbe_tonne_muenchen_ost_de": {
+        "title": "Konfigurer kilde på nytt",
+        "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "house_number": "Husnummer",
+          "street": "Gate"
+        },
+        "data_description": {
+          "house_number": "Husnummeret ditt.",
+          "street": "Gatenavnet ditt."
+        }
+      },
       "args_ics_gelbersack_stuttgart_de": {
         "title": "Konfigurer kilde",
         "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",

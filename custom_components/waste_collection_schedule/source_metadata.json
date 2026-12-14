@@ -3284,6 +3284,14 @@
     },
     "urls": {}
   },
+  "gelbe_tonne_muenchen_ost_de": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/gelbe_tonne_muenchen_ost_de.md",
+    "howto": {
+      "de": "Straße wie unter https://www.gelbe-tonne-muenchen-ost.de/abfuhrkalender eingeben (z.B. 'Balanstr.'). Eine Hausnummer ist nur bei Straßen nötig, die auf mehrere Abfuhrbezirke aufgeteilt sind; ohne sie bietet das Formular die gültigen Bereiche an.",
+      "en": "Enter the street as listed at https://www.gelbe-tonne-muenchen-ost.de/abfuhrkalender (e.g. 'Balanstr.'). A house number is only needed for streets split between collection districts; without it the form offers the valid ranges."
+    },
+    "urls": {}
+  },
   "ics_gelbersack_stuttgart_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/ics/gelbersack_stuttgart_de.md",
     "howto": {
