@@ -3089,6 +3089,14 @@
     "howto": {},
     "urls": {}
   },
+  "chiemgau_recycling_rosenheim": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/chiemgau_recycling_rosenheim.md",
+    "howto": {
+      "de": "Suchen Sie Ihre Straße in 'Zonen nach Straßen' für die Stadt Rosenheim unter https://chiemgau-recycling.de/#abfuhrplaene und geben Sie die Nummer der Zone ein, z.B. 1.",
+      "en": "Look up your street in 'Zonen nach Straßen' for Stadt Rosenheim at https://chiemgau-recycling.de/#abfuhrplaene and enter the zone number, e.g. 1."
+    },
+    "urls": {}
+  },
   "karlsruhe_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/karlsruhe_de.md",
     "howto": {},

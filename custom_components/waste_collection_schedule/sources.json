@@ -13624,6 +13624,12 @@
       "id": "chiemgau_recycling_lk_rosenheim"
     },
     {
+      "title": "Chiemgau Recycling - Stadt Rosenheim",
+      "module": "chiemgau_recycling_rosenheim",
+      "default_params": {},
+      "id": "chiemgau_recycling_rosenheim"
+    },
+    {
       "title": "City of Karlsruhe",
       "module": "karlsruhe_de",
       "default_params": {},
