@@ -12,11 +12,11 @@ from waste_collection_schedule.service.ITouchVision import (
 )
 from waste_collection_schedule.transformers import RowTransformer
 
-# Somerset's published UPRN (30071272) currently answers ``collectionDay: null``.
-# Buckinghamshire's published UPRN (100080550517) gets no portal schedule.
-# Aylesbury Vale covers that same portal. Hyndburn's host answers 403 to a
-# plain client and 200 to the pipeline's Chrome-impersonating session.
+# Buckinghamshire and Aylesbury Vale are read from the My Council Services
+# portal, which needs a guest token. Hyndburn's host answers 403 to a plain
+# client and 200 to the pipeline's Chrome-impersonating session.
 _WASTE_TYPES = [
+    wt.ELECTRONICS,
     wt.FOOD_WASTE,
     wt.GARDEN_WASTE,
     wt.GENERAL_WASTE,
@@ -51,6 +51,11 @@ class Source(BaseSource):
             "uprn": 766251559,
             "municipality": "AYLESBURY VALE",
         },
+        "Buckinghamshire: 100080550517": {
+            "uprn": "100080550517",
+            "municipality": "BUCKINGHAMSHIRE",
+        },
+        "Somerset: 30071272": {"uprn": "30071272", "municipality": "SOMERSET"},
         "Test Valley": {"uprn": 100060571645, "municipality": "TEST VALLEY"},
         "Hyndburn": {"uprn": 100010439798, "municipality": "HYNDBURN"},
         "Epsom and Ewell: 100061354185": {

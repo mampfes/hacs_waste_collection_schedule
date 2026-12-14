@@ -53,6 +53,17 @@ def _clean(label: str) -> str:
         return "altpapier"
     if "schadstoff" in text:
         return "schadstoff"
+    # AVR Kommunal names its bins by product and size ("Glasbox", "Grüne Tonne
+    # plus 2-/4-Radbehälter 14-täglich"); "Grüne Tonne plus" takes packaging and
+    # paper together.
+    if text.startswith("glasbox"):
+        return "glas"
+    if text.startswith("grüne tonne plus"):
+        return "wertstoffe"
+    if text.startswith("sperrmüll"):
+        return "sperrmüll"
+    if text.startswith("alttextilien"):
+        return "alttextilien"
     return label
 
 
@@ -74,6 +85,7 @@ class Source(BaseSource):
         wt.ORGANIC,
         wt.PAPER,
         wt.RECYCLABLES,
+        wt.TEXTILES,
     ]
 
     TEST_CASES: ClassVar[dict] = {
@@ -160,6 +172,10 @@ class Source(BaseSource):
         "Landkreis Rottweil, Aichhalden, Ahornweg": {
             "key": "30f9958cb64ca47a83f40e0a738ddea0",
             "idHouseNumber": 18576,
+        },
+        "AVR Kommunal, Sinsheim, Dietmar-Hopp-Straße 8": {
+            "key": "d844c959fa3b5e77aaefe2fd14686546",
+            "idHouseNumber": 111056,
         },
     }
 

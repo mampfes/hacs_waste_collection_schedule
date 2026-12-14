@@ -1,8 +1,9 @@
 """Umweltprofis (umweltprofis.at): the Upper Austrian BAV waste-calendar module.
 
 The Upper Austrian district waste associations (BAV) publish their collection
-calendar through one TYPO3 module on ``www.umweltprofis.at``. It replaced the
-older ``data.umweltprofis.at`` open-data export, which is gone.
+calendar through one TYPO3 module. It lived on ``www.umweltprofis.at`` and
+moved to ``www.ooe-umweltverbaende.at`` (the old host redirects there). It
+replaced the older ``data.umweltprofis.at`` open-data export, which is gone.
 
 The module resolves an address one level at a time (district, municipality,
 street, house number), each level as a small JSON endpoint whose URL (with its
@@ -19,6 +20,7 @@ import html
 import re
 from datetime import datetime
 from typing import TYPE_CHECKING, Any
+from urllib.parse import urljoin, urlsplit
 
 from bs4 import BeautifulSoup
 
@@ -33,11 +35,20 @@ from waste_collection_schedule.retrievers import RetrieverFunc
 if TYPE_CHECKING:
     from waste_collection_schedule.base_source import BaseSource
 
-BASE_URL = "https://www.umweltprofis.at"
+BASE_URL = "https://www.ooe-umweltverbaende.at"
 CALENDAR_URL = f"{BASE_URL}/allgemein/module/wann_wird_mein_abfall_abgeholt.html"
 
+# The module moved from www.umweltprofis.at to www.ooe-umweltverbaende.at; the
+# old host redirects. Both are accepted, and the host actually serving the page
+# is taken from the response, so a further redirect does not break the lookups.
+_HOSTS = ("www.ooe-umweltverbaende.at", "www.umweltprofis.at")
+
 _PLACEHOLDER = "%23%23%23REPLACE%23%23%23"
-_ENDPOINT_RE = re.compile(r"https://www\.umweltprofis\.at/allgemein/module/[^\"'\s<]+")
+_ENDPOINT_RE = re.compile(
+    r"https://(?:"
+    + "|".join(re.escape(h) for h in _HOSTS)
+    + r")/allgemein/module/[^\"'\s<]+"
+)
 _INTERVAL_NEVER = "-2"
 _INTERVAL_ANY = "-1"  # "Standard": the type has one schedule, nothing to filter
 
@@ -92,6 +103,7 @@ class UmweltprofisRetriever(RetrieverFunc):
         page = session.get(CALENDAR_URL)
         page.raise_for_status()
         markup = page.text
+        page_url = getattr(page, "url", None) or CALENDAR_URL
         soup = BeautifulSoup(markup, "html.parser")
 
         districts = {
@@ -135,7 +147,9 @@ class UmweltprofisRetriever(RetrieverFunc):
                 f"{prefix}[houseNumber]": str(number_id),
             }
         )
-        chosen = session.post(BASE_URL + html.unescape(str(form["action"])), data=data)
+        chosen = session.post(
+            urljoin(page_url, html.unescape(str(form["action"]))), data=data
+        )
         chosen.raise_for_status()
 
         target = chosen.text.partition("redirect:")[2].strip()
@@ -143,7 +157,8 @@ class UmweltprofisRetriever(RetrieverFunc):
             raise ValueError(
                 "Umweltprofis did not answer the location form with a redirect."
             )
-        if not target.startswith(BASE_URL):
+        target = urljoin(page_url, target)
+        if urlsplit(target).hostname not in _HOSTS:
             # Some municipalities (Linz) hand over to the operator's own site.
             raise SourceArgumentException(
                 self.city,

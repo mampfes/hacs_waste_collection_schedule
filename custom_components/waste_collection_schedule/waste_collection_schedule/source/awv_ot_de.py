@@ -26,8 +26,8 @@ from waste_collection_schedule.config_params import city, house_number, street
 from waste_collection_schedule.service.ICS import IcsFeedsParser, IcsSessionRetriever
 from waste_collection_schedule.transformers import ICSTransformer
 
-_API_URL = "https://www.awv-ot.de/tourenauskunft/auskunftbatix.php"
-_ICS_URL = "https://www.awv-ot.de/tourenauskunft/ics/ics.php"
+_API_URL = "https://awv-ot.de/tourenauskunft/auskunftbatix.php"
+_ICS_URL = "https://awv-ot.de/tourenauskunft/ics/ics.php"
 
 _TYPE_VALUE_MAP = {
     "hausmuelltonne": wt.GENERAL_WASTE,
@@ -38,7 +38,7 @@ _SUMMARY_RE = r"^(?:Leerung)?\s*(.*?)\s*$"
 
 _NO_ENTRIES = (
     "No entries found. Make sure the address matches exactly with an address "
-    "suggested here: https://www.awv-ot.de/www/awvot/abfuhrtermine/leerungstage/"
+    "suggested here: https://awv-ot.de/abfuhrtermine"
 )
 
 
@@ -60,7 +60,7 @@ def _address_form(year: int, city: str, street: str, hnr: str, **_) -> str:
 class Source(BaseSource):
     TITLE = "AWV: Abfall Wirtschaftszweckverband Ostthüringen"
     DESCRIPTION = "Source for AWV: Abfall Wirtschaftszweckverband Ostthüringen."
-    URL = "https://www.awv-ot.de/"
+    URL = "https://awv-ot.de/"
     COUNTRY = "de"
     RAISE_ON_EMPTY = True
 
