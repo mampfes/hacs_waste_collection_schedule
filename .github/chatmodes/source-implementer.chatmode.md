@@ -27,4 +27,6 @@ Validation:
 - Run `python -m pytest tests/test_source_components.py -q`.
 - Run `python test_sources.py -s <module> -l` from the test directory when applicable.
 
+Submission: new sources must target `release/3.0.0` of `mampfes/hacs_waste_collection_schedule` (base the feature branch on `release/3.0.0`) and use the `BaseSource` pipeline — follow the [release branch contribution guide](https://github.com/mampfes/hacs_waste_collection_schedule/blob/release/3.0.0/doc/contributing_source.md). Only stable bug fixes target `master`.
+
 Return an Implementation Report with changed files, test results, open questions, and next steps.
