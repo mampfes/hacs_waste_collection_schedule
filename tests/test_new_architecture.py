@@ -184,6 +184,12 @@ class TestWasteTypeResolution:
         # own label next to the plain "Papiertonne".
         assert wt.resolve("Papiertonne 1100") is wt.PAPER
 
+    def test_resolve_christbaumsammlung_is_garden_waste(self):
+        from waste_collection_schedule import waste_types as wt
+
+        # kriftel_de's 2027 calendars label the Christmas-tree round this way.
+        assert wt.resolve("Christbaumsammlung") is wt.GARDEN_WASTE
+
     def test_resolve_unknown_returns_none(self):
         from waste_collection_schedule import waste_types as wt
 
@@ -5118,6 +5124,56 @@ class TestMpdcGovtNzCalendarFiltering:
             wt.RECYCLABLES,
             wt.GLASS,
             wt.FOOD_WASTE,
+        ]
+
+
+class TestKriftelDeYearChange:
+    """Around New Year the Kriftel page lists two years of calendars at once."""
+
+    @staticmethod
+    def _calendar(*events):
+        rows = "".join(
+            f"BEGIN:VEVENT\nDTSTART;VALUE=DATE:{day}\nSUMMARY:{title}\nEND:VEVENT\n"
+            for day, title in events
+        )
+        return f"BEGIN:VCALENDAR\nVERSION:2.0\n{rows}END:VCALENDAR\n"
+
+    @freeze_time("2027-12-20")
+    def test_every_year_of_the_district_is_merged(self):
+        from waste_collection_schedule.source.kriftel_de import Source
+
+        page = "https://www.kriftel.de/rathaus-politik/verwaltung/abfall/"
+        files = {
+            "2027-1-3": self._calendar(("20271222", "Hausmüll")),
+            "2028-1-3": self._calendar(
+                ("20280104", "Hausmüll"), ("20280107", "Christbaumsammlung")
+            ),
+            "2027-2": self._calendar(("20271223", "Biomüll")),
+        }
+        links = [  # the 2028 file is listed twice, under a second access token
+            ("2027-1-3", "Abfallkalender 2027 (1+3).ics", "cid=a"),
+            ("2028-1-3", "Abfallkalender 2028 (1 + 3).ics", "cid=b"),
+            ("2028-1-3", "Abfallkalender 2028 (1 + 3).ics", "cid=c"),
+            ("2027-2", "Abfallkalender 2027 (2).ics", "cid=d"),
+        ]
+        html = "".join(
+            f'<a href="{name}.ics?{cid}" title="iCalendar-Datei „{title}“">x</a>'
+            for name, title, cid in links
+        )
+        responses = {page: html}
+        responses.update({f"{page}{n}.ics?{c}": files[n] for n, _, c in links})
+
+        def get(url, **_):
+            return MagicMock(text=responses[url], raise_for_status=MagicMock())
+
+        source = Source(district="3")
+        source._session = MagicMock(get=get)
+        entries = source.fetch()
+
+        assert [(e.date.isoformat(), e.waste_type.id) for e in entries] == [
+            ("2027-12-22", "general_waste"),
+            ("2028-01-04", "general_waste"),
+            ("2028-01-07", "garden_waste"),
         ]
 
 
