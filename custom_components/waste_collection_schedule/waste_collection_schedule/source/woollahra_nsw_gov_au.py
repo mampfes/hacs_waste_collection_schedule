@@ -38,7 +38,12 @@ class Source(BaseSource):
 
     PARAMS = (street_address(field="address"),)
 
-    WASTE_TYPES: ClassVar[list] = [wt.GENERAL_WASTE, wt.RECYCLABLES, wt.GARDEN_WASTE]
+    WASTE_TYPES: ClassVar[list] = [
+        wt.GENERAL_WASTE,
+        wt.RECYCLABLES,
+        wt.GARDEN_WASTE,
+        wt.BULKY_WASTE,
+    ]
 
     retrieve = OpenCitiesRetriever(
         domain=BASE_URL,
@@ -50,7 +55,9 @@ class Source(BaseSource):
             "x-requested-with": "XMLHttpRequest",
         },
     )
-    parse = OpenCitiesParser()
+    # Scheduled clean-ups read "Your summer scheduled clean-up service is on:
+    # Mon 4 January 2027" rather than the "Mon 23/11/2026" used by bins.
+    parse = OpenCitiesParser(embedded_date_formats=("%d %B %Y", "%d %b %Y"))
     transform = JsonTransformer(
         date_key="date",
         type_key="type",
