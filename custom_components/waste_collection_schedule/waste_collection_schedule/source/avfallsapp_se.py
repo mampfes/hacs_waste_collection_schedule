@@ -80,6 +80,10 @@ ICON_MAP = {
     # Teknik i Väst (Arvika/Eda)
     "Mat- och restavfall": Icons.GENERAL_WASTE,
     "Papp och plast": Icons.RECYCLING,
+    # TEMAB (Tierp)
+    "Restavfall": Icons.GENERAL_WASTE,
+    "Matavfall": Icons.BIO_KITCHEN,
+    "Papper plast": Icons.RECYCLING,
 }
 
 SERVICE_PROVIDERS = {
@@ -222,6 +226,7 @@ SERVICE_PROVIDERS = {
         "requires_token": False,
         "app_version": "1.0.4",
         "app_token": "p6MxFSL8l5EPujrCOxkDbwYVLq5BDsF5pACWCn3Ucaf805f3",
+        "app_token_as_bearer": True,
     }
 }
 
@@ -267,6 +272,7 @@ class Source:
         self._supports_registration = cfg.get("supports_registration", True)
         self._app_version = cfg.get("app_version")
         self._app_token = cfg.get("app_token")
+        self._app_token_as_bearer = cfg.get("app_token_as_bearer", False)
 
         if self._requires_token and not self._api_key:
             raise SourceArgumentRequired(
@@ -289,7 +295,10 @@ class Source:
             headers["X-App-Version"] = self._app_version
 
         if self._app_token:
-            headers["X-App-Token"] = self._app_token
+            if self._app_token_as_bearer:
+                headers["Authorization"] = f"Bearer {self._app_token}"
+            else:
+                headers["X-App-Token"] = self._app_token
 
         if self._api_key:
             headers["X-App-Identifier"] = self._api_key
@@ -321,11 +330,23 @@ class Source:
 
         device_id = uuid4().hex[:16]
         url = self._url + "/register"
+
+        # Registration happens before self._api_key is set, so include the
+        # newly generated device ID directly.
+        headers = {"Accept": "application/json", "X-App-Identifier": device_id}
+        if self._app_version:
+            headers["X-App-Version"] = self._app_version
+        if self._app_token:
+            if self._app_token_as_bearer:
+                headers["Authorization"] = f"Bearer {self._app_token}"
+            else:
+                headers["X-App-Token"] = self._app_token
+
         payload = {
             "identifier": device_id,
             "uuid": device_id,
             "platform": "android",
-            "version": "2.2.0.0",
+            "version": self._app_version or "2.2.0.0",
             "os_version": "14",
             "model": "sdk_gphone64_x86_64",
             "test": False,
@@ -335,7 +356,7 @@ class Source:
             url,
             json=payload,
             timeout=30,
-            headers={"X-App-Identifier": device_id},
+            headers=headers,
         )
 
         if not response.ok:
