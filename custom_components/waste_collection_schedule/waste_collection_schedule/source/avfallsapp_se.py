@@ -214,6 +214,15 @@ SERVICE_PROVIDERS = {
         "supports_registration": True,
         "requires_token": False,
     },
+    "temab": {
+        "title": "TEMAB (Tierp)",
+        "url": "https://temab.tierp.se/",
+        "api_url": "https://temab.avfallsapp.se/api/nova/v1/",
+        "supports_registration": True,
+        "requires_token": False,
+        "app_version": "1.0.4",
+        "app_token": "p6MxFSL8l5EPujrCOxkDbwYVLq5BDsF5pACWCn3Ucaf805f3",
+    }
 }
 
 EXTRA_INFO = [
