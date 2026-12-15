@@ -85,6 +85,7 @@
           "f_abfallarten": "Jätelajit",
           "hpid": "Kotisivun tunnus",
           "key": "API-avain",
+          "house_number": "Talon numero",
           "municipality": "Kunta",
           "ort": "Alue",
           "realmid": "Realm-tunnus",
@@ -8971,6 +8972,37 @@
         },
         "data_description": {}
       },
+      "args_lorient_agglo_bzh": {
+        "title": "Määritä lähde",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "commune": "Kunta",
+          "house_number": "Talon numero",
+          "street": "Katu"
+        },
+        "data_description": {
+          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
+          "commune": "Kuntasi nimi palveluntarjoajan verkkosivuston mukaisesti.",
+          "house_number": "Talon numero.",
+          "street": "Kadun nimi."
+        }
+      },
+      "reconfigure_lorient_agglo_bzh": {
+        "title": "Määritä lähde uudelleen",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "commune": "Kunta",
+          "house_number": "Talon numero",
+          "street": "Katu"
+        },
+        "data_description": {
+          "commune": "Kuntasi nimi palveluntarjoajan verkkosivuston mukaisesti.",
+          "house_number": "Talon numero.",
+          "street": "Kadun nimi."
+        }
+      },
       "args_mamirolle_info": {
         "title": "Määritä lähde",
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
@@ -10597,10 +10629,15 @@
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi",
-          "id": "Sijainnin tunnus"
+          "city": "Kaupunki",
+          "house_number": "Talon numero",
+          "street": "Katu"
         },
         "data_description": {
-          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä."
+          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
+          "city": "Kaupunkisi tai paikkakuntasi.",
+          "house_number": "Talon numero.",
+          "street": "Kadun nimi."
         }
       },
       "reconfigure_nuernberger_land_de": {
@@ -10608,9 +10645,15 @@
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi",
-          "id": "Sijainnin tunnus"
+          "city": "Kaupunki",
+          "house_number": "Talon numero",
+          "street": "Katu"
         },
-        "data_description": {}
+        "data_description": {
+          "city": "Kaupunkisi tai paikkakuntasi.",
+          "house_number": "Talon numero.",
+          "street": "Kadun nimi."
+        }
       },
       "args_abfallwirtschaft_pforzheim_de": {
         "title": "Määritä lähde",
@@ -12523,6 +12566,7 @@
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi",
+          "api_key": "API-avain",
           "city": "Kaupunki",
           "hnr": "Talon numero",
           "street": "Katu"
@@ -12539,6 +12583,7 @@
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi",
+          "api_key": "API-avain",
           "city": "Kaupunki",
           "hnr": "Talon numero",
           "street": "Katu"
@@ -15852,49 +15897,36 @@
           "strasse": "Kadun nimi."
         }
       },
-      "args_ics_bodenseekreis_de": {
+      "args_bodenseekreis_de": {
         "title": "Määritä lähde",
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi",
-          "file": "File",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Method",
-          "offset": "Offset",
-          "params": "Params",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "URL",
-          "verify_ssl": "Verify Ssl",
-          "version": "Version",
-          "year_field": "Year Field"
+          "district": "Kaupunginosa",
+          "municipality": "Kunta",
+          "waste_types": "Jätelajit"
         },
         "data_description": {
-          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä."
+          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
+          "district": "Kaupunginosasi tai kunnan osa.",
+          "municipality": "Kuntasi nimi palveluntarjoajan verkkosivuston mukaisesti.",
+          "waste_types": "Valinnainen suodatin: sisällytettävät jätelajit."
         }
       },
-      "reconfigure_ics_bodenseekreis_de": {
+      "reconfigure_bodenseekreis_de": {
         "title": "Määritä lähde uudelleen",
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi",
-          "file": "File",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Method",
-          "offset": "Offset",
-          "params": "Params",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "URL",
-          "verify_ssl": "Verify Ssl",
-          "version": "Version",
-          "year_field": "Year Field"
+          "district": "Kaupunginosa",
+          "municipality": "Kunta",
+          "waste_types": "Jätelajit"
         },
-        "data_description": {}
+        "data_description": {
+          "district": "Kaupunginosasi tai kunnan osa.",
+          "municipality": "Kuntasi nimi palveluntarjoajan verkkosivuston mukaisesti.",
+          "waste_types": "Valinnainen suodatin: sisällytettävät jätelajit."
+        }
       },
       "args_ics_landkreis_miltenberg_de": {
         "title": "Määritä lähde",
@@ -19701,28 +19733,6 @@
           "zona": "Kaupunginosasi tai kunnan osa."
         }
       },
-      "args_etraspa_it": {
-        "title": "Määritä lähde",
-        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalenterin nimi",
-          "municipality": "Kunta",
-          "zone": "Vyöhyke"
-        },
-        "data_description": {
-          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä."
-        }
-      },
-      "reconfigure_etraspa_it": {
-        "title": "Määritä lähde uudelleen",
-        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalenterin nimi",
-          "municipality": "Kunta",
-          "zone": "Vyöhyke"
-        },
-        "data_description": {}
-      },
       "args_castelnovetto_pv_it": {
         "title": "Määritä lähde",
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
@@ -19922,6 +19932,37 @@
           "year_field": "Year Field"
         },
         "data_description": {}
+      },
+      "args_etraspa_it": {
+        "title": "Määritä lähde",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "house_number": "Talon numero",
+          "municipality": "Kunta",
+          "street": "Katu"
+        },
+        "data_description": {
+          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
+          "house_number": "Talon numero.",
+          "municipality": "Kuntasi nimi palveluntarjoajan verkkosivuston mukaisesti.",
+          "street": "Kadun nimi."
+        }
+      },
+      "reconfigure_etraspa_it": {
+        "title": "Määritä lähde uudelleen",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "house_number": "Talon numero",
+          "municipality": "Kunta",
+          "street": "Katu"
+        },
+        "data_description": {
+          "house_number": "Talon numero.",
+          "municipality": "Kuntasi nimi palveluntarjoajan verkkosivuston mukaisesti.",
+          "street": "Kadun nimi."
+        }
       },
       "args_gelsiambiente_it": {
         "title": "Määritä lähde",
@@ -24837,6 +24878,31 @@
           "pickup_address": "Koko osoitteesi."
         }
       },
+      "args_vmab_se": {
+        "title": "Määritä lähde",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "region": "Region",
+          "street_address": "Osoite"
+        },
+        "data_description": {
+          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
+          "street_address": "Koko osoitteesi."
+        }
+      },
+      "reconfigure_vmab_se": {
+        "title": "Määritä lähde uudelleen",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "region": "Region",
+          "street_address": "Osoite"
+        },
+        "data_description": {
+          "street_address": "Koko osoitteesi."
+        }
+      },
       "args_fev_se": {
         "title": "Määritä lähde",
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
@@ -25821,27 +25887,27 @@
           "street_address": "Koko osoitteesi."
         }
       },
-      "args_vmab_se": {
+      "args_vannas_se": {
         "title": "Määritä lähde",
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi",
-          "street_address": "Osoite"
+          "address": "Osoite"
         },
         "data_description": {
           "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
-          "street_address": "Koko osoitteesi."
+          "address": "Koko osoitteesi."
         }
       },
-      "reconfigure_vmab_se": {
+      "reconfigure_vannas_se": {
         "title": "Määritä lähde uudelleen",
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi",
-          "street_address": "Osoite"
+          "address": "Osoite"
         },
         "data_description": {
-          "street_address": "Koko osoitteesi."
+          "address": "Koko osoitteesi."
         }
       },
       "args_varmdo_se": {
@@ -26083,6 +26149,33 @@
           "calendar_title": "Kalenterin nimi"
         },
         "data_description": {}
+      },
+      "args_gaf_fricktal_ch": {
+        "title": "Määritä lähde",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "district": "Kaupunginosa",
+          "municipality": "Kunta"
+        },
+        "data_description": {
+          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
+          "district": "Kaupunginosasi tai kunnan osa.",
+          "municipality": "Kuntasi nimi palveluntarjoajan verkkosivuston mukaisesti."
+        }
+      },
+      "reconfigure_gaf_fricktal_ch": {
+        "title": "Määritä lähde uudelleen",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "district": "Kaupunginosa",
+          "municipality": "Kunta"
+        },
+        "data_description": {
+          "district": "Kaupunginosasi tai kunnan osa.",
+          "municipality": "Kuntasi nimi palveluntarjoajan verkkosivuston mukaisesti."
+        }
       },
       "args_data_bs_ch": {
         "title": "Määritä lähde",

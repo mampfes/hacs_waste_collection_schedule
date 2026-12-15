@@ -85,6 +85,7 @@
           "f_abfallarten": "Vrste otpada",
           "hpid": "ID početne stranice",
           "key": "API ključ",
+          "house_number": "Kućni broj",
           "municipality": "Općina",
           "ort": "Četvrt",
           "realmid": "ID realma",
@@ -8966,6 +8967,37 @@
         },
         "data_description": {}
       },
+      "args_lorient_agglo_bzh": {
+        "title": "Konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "commune": "Općina",
+          "house_number": "Kućni broj",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
+          "commune": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge.",
+          "house_number": "Vaš kućni broj.",
+          "street": "Naziv vaše ulice."
+        }
+      },
+      "reconfigure_lorient_agglo_bzh": {
+        "title": "Ponovno konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "commune": "Općina",
+          "house_number": "Kućni broj",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "commune": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge.",
+          "house_number": "Vaš kućni broj.",
+          "street": "Naziv vaše ulice."
+        }
+      },
       "args_mamirolle_info": {
         "title": "Konfiguriraj izvor",
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
@@ -10592,10 +10624,15 @@
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
         "data": {
           "calendar_title": "Naziv kalendara",
-          "id": "ID lokacije"
+          "city": "Grad",
+          "house_number": "Kućni broj",
+          "street": "Ulica"
         },
         "data_description": {
-          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor."
+          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
+          "city": "Vaš grad ili mjesto.",
+          "house_number": "Vaš kućni broj.",
+          "street": "Naziv vaše ulice."
         }
       },
       "reconfigure_nuernberger_land_de": {
@@ -10603,9 +10640,15 @@
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
         "data": {
           "calendar_title": "Naziv kalendara",
-          "id": "ID lokacije"
+          "city": "Grad",
+          "house_number": "Kućni broj",
+          "street": "Ulica"
         },
-        "data_description": {}
+        "data_description": {
+          "city": "Vaš grad ili mjesto.",
+          "house_number": "Vaš kućni broj.",
+          "street": "Naziv vaše ulice."
+        }
       },
       "args_abfallwirtschaft_pforzheim_de": {
         "title": "Konfiguriraj izvor",
@@ -12518,6 +12561,7 @@
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
         "data": {
           "calendar_title": "Naziv kalendara",
+          "api_key": "API ključ",
           "city": "Grad",
           "hnr": "Kućni broj",
           "street": "Ulica"
@@ -12534,6 +12578,7 @@
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
         "data": {
           "calendar_title": "Naziv kalendara",
+          "api_key": "API ključ",
           "city": "Grad",
           "hnr": "Kućni broj",
           "street": "Ulica"
@@ -15847,49 +15892,36 @@
           "strasse": "Naziv vaše ulice."
         }
       },
-      "args_ics_bodenseekreis_de": {
+      "args_bodenseekreis_de": {
         "title": "Konfiguriraj izvor",
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
         "data": {
           "calendar_title": "Naziv kalendara",
-          "file": "File",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Method",
-          "offset": "Offset",
-          "params": "Params",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "URL",
-          "verify_ssl": "Verify Ssl",
-          "version": "Version",
-          "year_field": "Year Field"
+          "district": "Četvrt",
+          "municipality": "Općina",
+          "waste_types": "Vrste otpada"
         },
         "data_description": {
-          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor."
+          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
+          "district": "Vaša četvrt ili dio općine.",
+          "municipality": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge.",
+          "waste_types": "Neobavezni filtar: vrste otpada koje treba uključiti."
         }
       },
-      "reconfigure_ics_bodenseekreis_de": {
+      "reconfigure_bodenseekreis_de": {
         "title": "Ponovno konfiguriraj izvor",
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
         "data": {
           "calendar_title": "Naziv kalendara",
-          "file": "File",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Method",
-          "offset": "Offset",
-          "params": "Params",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "URL",
-          "verify_ssl": "Verify Ssl",
-          "version": "Version",
-          "year_field": "Year Field"
+          "district": "Četvrt",
+          "municipality": "Općina",
+          "waste_types": "Vrste otpada"
         },
-        "data_description": {}
+        "data_description": {
+          "district": "Vaša četvrt ili dio općine.",
+          "municipality": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge.",
+          "waste_types": "Neobavezni filtar: vrste otpada koje treba uključiti."
+        }
       },
       "args_ics_landkreis_miltenberg_de": {
         "title": "Konfiguriraj izvor",
@@ -19696,28 +19728,6 @@
           "zona": "Vaša četvrt ili dio općine."
         }
       },
-      "args_etraspa_it": {
-        "title": "Konfiguriraj izvor",
-        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
-        "data": {
-          "calendar_title": "Naziv kalendara",
-          "municipality": "Općina",
-          "zone": "Zona"
-        },
-        "data_description": {
-          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor."
-        }
-      },
-      "reconfigure_etraspa_it": {
-        "title": "Ponovno konfiguriraj izvor",
-        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
-        "data": {
-          "calendar_title": "Naziv kalendara",
-          "municipality": "Općina",
-          "zone": "Zona"
-        },
-        "data_description": {}
-      },
       "args_castelnovetto_pv_it": {
         "title": "Konfiguriraj izvor",
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
@@ -19917,6 +19927,37 @@
           "year_field": "Year Field"
         },
         "data_description": {}
+      },
+      "args_etraspa_it": {
+        "title": "Konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "house_number": "Kućni broj",
+          "municipality": "Općina",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
+          "house_number": "Vaš kućni broj.",
+          "municipality": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge.",
+          "street": "Naziv vaše ulice."
+        }
+      },
+      "reconfigure_etraspa_it": {
+        "title": "Ponovno konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "house_number": "Kućni broj",
+          "municipality": "Općina",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "house_number": "Vaš kućni broj.",
+          "municipality": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge.",
+          "street": "Naziv vaše ulice."
+        }
       },
       "args_gelsiambiente_it": {
         "title": "Konfiguriraj izvor",
@@ -24832,6 +24873,31 @@
           "pickup_address": "Vaša potpuna adresa."
         }
       },
+      "args_vmab_se": {
+        "title": "Konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "region": "Region",
+          "street_address": "Adresa"
+        },
+        "data_description": {
+          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
+          "street_address": "Vaša potpuna adresa."
+        }
+      },
+      "reconfigure_vmab_se": {
+        "title": "Ponovno konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "region": "Region",
+          "street_address": "Adresa"
+        },
+        "data_description": {
+          "street_address": "Vaša potpuna adresa."
+        }
+      },
       "args_fev_se": {
         "title": "Konfiguriraj izvor",
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
@@ -25816,27 +25882,27 @@
           "street_address": "Vaša potpuna adresa."
         }
       },
-      "args_vmab_se": {
+      "args_vannas_se": {
         "title": "Konfiguriraj izvor",
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
         "data": {
           "calendar_title": "Naziv kalendara",
-          "street_address": "Adresa"
+          "address": "Adresa"
         },
         "data_description": {
           "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
-          "street_address": "Vaša potpuna adresa."
+          "address": "Vaša potpuna adresa."
         }
       },
-      "reconfigure_vmab_se": {
+      "reconfigure_vannas_se": {
         "title": "Ponovno konfiguriraj izvor",
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
         "data": {
           "calendar_title": "Naziv kalendara",
-          "street_address": "Adresa"
+          "address": "Adresa"
         },
         "data_description": {
-          "street_address": "Vaša potpuna adresa."
+          "address": "Vaša potpuna adresa."
         }
       },
       "args_varmdo_se": {
@@ -26078,6 +26144,33 @@
           "calendar_title": "Naziv kalendara"
         },
         "data_description": {}
+      },
+      "args_gaf_fricktal_ch": {
+        "title": "Konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "district": "Četvrt",
+          "municipality": "Općina"
+        },
+        "data_description": {
+          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
+          "district": "Vaša četvrt ili dio općine.",
+          "municipality": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge."
+        }
+      },
+      "reconfigure_gaf_fricktal_ch": {
+        "title": "Ponovno konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "district": "Četvrt",
+          "municipality": "Općina"
+        },
+        "data_description": {
+          "district": "Vaša četvrt ili dio općine.",
+          "municipality": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge."
+        }
       },
       "args_data_bs_ch": {
         "title": "Konfiguriraj izvor",

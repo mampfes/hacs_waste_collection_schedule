@@ -416,6 +416,7 @@ GARDEN_WASTE = WasteType(
             "weihnachtsbaum",
             "tannenbäume",
             "christbäume",
+            "christbaumsammlung",
             "sammlung tannenbäume",
             "gehölzschnitt",
             "grüngutbündelsammlung",

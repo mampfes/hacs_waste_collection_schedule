@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import base64
 import datetime
+import difflib
 import json
 import re
 from collections.abc import Callable
@@ -426,6 +427,22 @@ def _vattenmiljoresurs_se(
         _set_json(interaction, payload)
 
 
+def _bundaberg_qld_gov_au(
+    interactions: list[dict], args: dict[str, Any], today: str
+) -> None:
+    """Keep the header and the configured street's rows of the 3.6 MB CSV."""
+    street = " " + " ".join(str(args["street_name"]).upper().split()) + " "
+    for interaction in interactions:
+        if not interaction["url"].endswith("/bin-dates/data.csv"):
+            continue
+        text = base64.b64decode(interaction["content_b64"]).decode("utf-8-sig")
+        lines = text.splitlines()
+        kept = lines[:1] + [line for line in lines[1:] if street in line.upper()]
+        interaction["content_b64"] = base64.b64encode(
+            ("\r\n".join(kept) + "\r\n").encode()
+        ).decode()
+
+
 def _data_montpellier3m_fr(
     interactions: list[dict], args: dict[str, Any], today: str
 ) -> None:
@@ -803,6 +820,50 @@ def _tamax(interactions: list[dict], args: dict[str, Any], today: str) -> None:
         )
 
 
+def _vannas_se(interactions: list[dict], args: dict[str, Any], today: str) -> None:
+    """Cut the page to the address register the source reads (~212 KB of chrome)."""
+    from waste_collection_schedule.lookups import normalize_loose
+
+    wanted = normalize_loose(args["address"])
+    for interaction in interactions:
+        if "hemsortering/en--och-tvafamiljshus" not in interaction["url"]:
+            continue
+        html = base64.b64decode(interaction["content_b64"]).decode("utf-8")
+        decoder = json.JSONDecoder()
+        for match in re.finditer(r"registerInitialState\('12\.[0-9a-f]+',\s*", html):
+            try:
+                state, _ = decoder.raw_decode(html, match.end())
+            except ValueError:
+                continue
+            if not isinstance(state, dict) or not isinstance(
+                state.get("addressList"), dict
+            ):
+                continue
+            body = state["addressList"].get("body") or []
+            kept = [address for address in body if normalize_loose(address) == wanted]
+            if not kept:
+                # A case naming an address the register does not know (the
+                # not-found path): keep the addresses the recorded error's
+                # suggestions come from, so the replay raises the same ones.
+                kept = (
+                    difflib.get_close_matches(args["address"], body, n=5, cutoff=0.5)
+                    or body[:5]
+                )
+            state["addressList"]["body"] = (
+                kept + [address for address in body if address not in kept][:4]
+            )
+            raw = (
+                "<html><body><script>AppRegistry."
+                + match.group(0).strip()
+                + json.dumps(state, ensure_ascii=False)
+                + ");</script></body></html>"
+            )
+            interaction["content_b64"] = base64.b64encode(raw.encode("utf-8")).decode(
+                "ascii"
+            )
+            break
+
+
 def _citymobile(interactions: list[dict], args: dict[str, Any], today: str) -> None:
     """Keep only the links of a citymobile.ch / a-region.ch page.
 
@@ -829,6 +890,7 @@ SCRUBBERS: dict[str, Scrubber] = {
     "koeniz_ch": _citymobile,
     "winterthur_ch": _citymobile,
     "zab_ch": _citymobile,
+    "gaf_fricktal_ch": _citymobile,
     "tamax_net_pl": _tamax,
     "tamax_imielno_pl": _tamax,
     "tamax_janow_pl": _tamax,
@@ -854,6 +916,7 @@ SCRUBBERS: dict[str, Scrubber] = {
     "aksd_hu": _aksd_hu,
     "vattenmiljoresurs_se": _vattenmiljoresurs_se,
     "data_montpellier3m_fr": _data_montpellier3m_fr,
+    "bundaberg_qld_gov_au": _bundaberg_qld_gov_au,
     "potsdam_de": _potsdam_de,
     "valorlux_lu": _valorlux_lu,
     "smiecioplan_pl": _smiecioplan_pl,
@@ -867,6 +930,7 @@ SCRUBBERS: dict[str, Scrubber] = {
     "chesterfield_gov_uk": _chesterfield_gov_uk,
     "airdrie_ca": _airdrie_ca,
     "tkeliai_lt": _tkeliai_lt,
+    "vannas_se": _vannas_se,
 }
 
 CHOICE_SCRUBBERS = {

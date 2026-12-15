@@ -86,6 +86,7 @@
           "f_abfallarten": "Avfallstyper",
           "hpid": "Hjemmeside-ID",
           "key": "API-nøkkel",
+          "house_number": "Husnummer",
           "municipality": "Kommune",
           "ort": "Område",
           "realmid": "Realm-ID",

@@ -86,6 +86,7 @@
           "f_abfallarten": "Avfallstyper",
           "hpid": "Hemsido-ID",
           "key": "API-nyckel",
+          "house_number": "Husnummer",
           "municipality": "Kommun",
           "ort": "Distrikt",
           "realmid": "Realm-ID",

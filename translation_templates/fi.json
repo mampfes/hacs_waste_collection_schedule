@@ -86,6 +86,7 @@
           "f_abfallarten": "Jätelajit",
           "hpid": "Kotisivun tunnus",
           "key": "API-avain",
+          "house_number": "Talon numero",
           "municipality": "Kunta",
           "ort": "Alue",
           "realmid": "Realm-tunnus",

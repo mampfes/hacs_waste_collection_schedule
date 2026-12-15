@@ -2062,6 +2062,54 @@ def test_aregion_warns_about_a_tour_none_of_whose_districts_was_requested(
     assert "Papier Nord, Ost; Papier Süd" in skipped[0]
 
 
+def test_aregion_keeps_only_the_tours_of_the_chosen_sector() -> None:
+    from waste_collection_schedule.exceptions import (
+        SourceArgumentNotFoundWithSuggestions,
+        SourceArgumentRequiredWithSuggestions,
+    )
+    from waste_collection_schedule.service.A_region_ch import ARegionRetriever
+
+    retriever = ARegionRetriever(
+        service="gaf",
+        municipalities={"R": "/region"},
+        sectors={"R": {"A": r"\bSektor A\b", "B": r"\bSektor B\b"}},
+    )
+    tours = {
+        "Kehrichtsammlung Sektor A": "/a",
+        "Kehrichtsammlung Sektor B & Augarten": "/b",
+        "Grünguttour Alle Sektoren": "/g",
+        "Papiersammlung": "/p",
+    }
+
+    def kept(municipality, requested):
+        return list(retriever._select_sector(tours, municipality, requested)[0])
+
+    assert kept("R", ["A"]) == [
+        "Kehrichtsammlung Sektor A",
+        "Grünguttour Alle Sektoren",
+        "Papiersammlung",
+    ]
+    assert kept("R", ["B"]) == [
+        "Kehrichtsammlung Sektor B & Augarten",
+        "Grünguttour Alle Sektoren",
+        "Papiersammlung",
+    ]
+    # Both sectors asked for: both tours, the shared ones once.
+    assert len(kept("R", ["A", "B"])) == 4
+    # A municipality without sectors is untouched, and needs no district.
+    assert kept("Other", None) == list(tours)
+    with pytest.raises(SourceArgumentRequiredWithSuggestions) as required:
+        kept("R", None)
+    assert required.value.suggestions == ["A", "B"]
+    with pytest.raises(SourceArgumentNotFoundWithSuggestions) as missing:
+        kept("R", ["C"])
+    assert missing.value.suggestions == ["A", "B"]
+    # The sector names are used up; other names go on to the district matching.
+    assert retriever._select_sector(tours, "R", ["A"])[1] is None
+    assert retriever._select_sector(tours, "R", ["A", "Ost"])[1] == ["Ost"]
+    assert retriever._select_sector(tours, "Other", ["Ost"])[1] == ["Ost"]
+
+
 def test_aregion_maps_a_known_tour_name_followed_by_a_place() -> None:
     from waste_collection_schedule.service.A_region_ch import _known_label
 
@@ -2327,3 +2375,209 @@ def test_hastings_retriever_does_not_pick_a_qualified_street() -> None:
             "12 Main Street HASTINGS 4122",
             "2 Main Street East HASTINGS 4122",
         )
+
+
+# --- WasteCalendarRetriever (bw_wastecalendar TYPO3 plugin) ---
+
+_BW_PAGE = "https://example.invalid/kalender.html"
+_BW_Q = "tx_bwwastecalendar_pi1"
+
+
+class _BwResponse:
+    def __init__(self, text: str = "", data: Any = None) -> None:
+        self.text = text
+        self._data = data
+
+    def json(self) -> Any:
+        return self._data
+
+    def raise_for_status(self) -> None:
+        return None
+
+
+def _bw_link(label: str, **query: str) -> str:
+    args = "&".join(f"{_BW_Q}[{k}]={v}" for k, v in query.items())
+    return f'<a href="/kalender.html?{args}&amp;cHash=x">{label}</a>'
+
+
+def _bw_page(*links: str) -> str:
+    return f"<html><body>{''.join(links)}</body></html>"
+
+
+_BW_FORM = (
+    "<html><body><form name='demand' action='/kalender.html?post=1'>"
+    "<input name='__trustedProperties' value='tp'>"
+    "</form></body></html>"
+)
+
+
+def _bw_street_link(name: str) -> str:
+    return _bw_link(
+        name, action="street", controller="Calendar", **{"demand][streetname": name}
+    )
+
+
+def _bw_number_link(label: str, ident: str) -> str:
+    return _bw_link(label, action="list", controller="Calendar", streetname=ident)
+
+
+def _bw_feed_link(ident: str) -> str:
+    return _bw_link(
+        "für 2026 als iCal", action="ics", controller="Calendar", streetname=ident
+    )
+
+
+class _BwSession:
+    def __init__(self, autocomplete: list[str], results: str, pages: dict[str, str]):
+        self.autocomplete = autocomplete
+        self.results = results
+        self.pages = pages
+        self.requests: list[str] = []
+
+    def get(self, url, params=None, headers=None):
+        self.requests.append(f"GET {url}")
+        if params and "term" in params:
+            return _BwResponse(data=self.autocomplete)
+        if url == _BW_PAGE:
+            return _BwResponse(_BW_FORM)
+        return _BwResponse(self.pages[url])
+
+    def post(self, url, data=None, headers=None):
+        self.requests.append(f"POST {url}")
+        return _BwResponse(self.results)
+
+
+def _bw_run(session: _BwSession, street: str, house_number: str | None = None):
+    from types import SimpleNamespace
+
+    from waste_collection_schedule.service.BwWasteCalendar import (
+        WasteCalendarRetriever,
+    )
+
+    params = {"street": street}
+    if house_number is not None:
+        params["house_number"] = house_number
+    source = SimpleNamespace(session=session, params=params)
+    retriever = WasteCalendarRetriever(
+        url=_BW_PAGE,
+        base_url="https://example.invalid",
+        house_number_argument="house_number",
+    )
+    return retriever(source)  # type: ignore[arg-type]
+
+
+def _bw_url(**query: str) -> str:
+    args = "&".join(f"{_BW_Q}[{k}]={v}" for k, v in query.items())
+    return f"https://example.invalid/kalender.html?{args}&cHash=x"
+
+
+def _bw_similar_streets_session(followed: str) -> _BwSession:
+    names = ["Briller Höhe", "Höhe", "Höhenstraße"]
+    results = _bw_page(*[_bw_street_link(n) for n in names])
+    pages = {
+        _bw_url(action="street", controller="Calendar", **{"demand][streetname": n}): (
+            followed
+            if n == "Höhe"
+            else _bw_page(_bw_number_link("2", "1"))  # a different street's picker
+        )
+        for n in names
+    }
+    pages[_bw_url(action="ics", controller="Calendar", streetname="814")] = "ICS"
+    return _BwSession(["Höhe"], results, pages)
+
+
+def test_bw_retriever_feeds_on_first_page_cause_no_extra_request() -> None:
+    session = _BwSession(["Höhe"], _bw_page(_bw_feed_link("814")), {})
+    session.pages[_bw_url(action="ics", controller="Calendar", streetname="814")] = "I"
+
+    responses = _bw_run(session, "Höhe")
+
+    assert [r.text for r in responses] == ["I"]
+    assert not any(
+        "action]=street" in r or "action=street" in r for r in session.requests
+    )
+    assert len(session.requests) == 4  # autocomplete, form, post, one feed
+
+
+def test_bw_retriever_street_list_follows_only_the_exact_match() -> None:
+    session = _bw_similar_streets_session(_bw_page(_bw_feed_link("814")))
+
+    responses = _bw_run(session, "höhe")
+
+    assert [r.text for r in responses] == ["ICS"]
+    followed = [r for r in session.requests if "demand][streetname]" in r]
+    url = _bw_url(
+        action="street", controller="Calendar", **{"demand][streetname": "Höhe"}
+    )
+    assert followed == [f"GET {url}"]
+
+
+def test_bw_retriever_street_list_without_exact_match_raises_with_suggestions() -> None:
+    from waste_collection_schedule.exceptions import (
+        SourceArgumentNotFoundWithSuggestions,
+    )
+
+    results = _bw_page(_bw_street_link("Briller Höhe"), _bw_street_link("Höhenstraße"))
+    session = _BwSession(["Höhe"], results, {})
+
+    with pytest.raises(SourceArgumentNotFoundWithSuggestions) as error:
+        _bw_run(session, "Höhe")
+
+    assert error.value.argument == "street"
+    assert list(error.value.suggestions) == ["Briller Höhe", "Höhenstraße"]
+    # Nothing similar was followed.
+    assert not any("demand][streetname]" in r for r in session.requests)
+
+
+@pytest.mark.parametrize(
+    ("house_number", "expected"), [("2a", "ICS-2a"), ("2A", "ICS-2a")]
+)
+def test_bw_retriever_followed_street_page_may_show_a_house_number_picker(
+    house_number, expected
+) -> None:
+    picker = _bw_page(_bw_number_link("2", "10"), _bw_number_link("2a", "11"))
+    session = _bw_similar_streets_session(picker)
+    session.pages[_bw_url(action="list", controller="Calendar", streetname="11")] = (
+        _bw_page(_bw_feed_link("11"))
+    )
+    session.pages[_bw_url(action="ics", controller="Calendar", streetname="11")] = (
+        "ICS-2a"
+    )
+
+    responses = _bw_run(session, "Höhe", house_number)
+
+    assert [r.text for r in responses] == [expected]
+
+
+def test_bw_retriever_followed_picker_without_house_number_raises() -> None:
+    from waste_collection_schedule.exceptions import (
+        SourceArgumentNotFoundWithSuggestions,
+    )
+
+    picker = _bw_page(_bw_number_link("2", "10"), _bw_number_link("2a", "11"))
+    session = _bw_similar_streets_session(picker)
+
+    with pytest.raises(SourceArgumentNotFoundWithSuggestions) as error:
+        _bw_run(session, "Höhe")
+
+    assert error.value.argument == "house_number"
+    assert list(error.value.suggestions) == ["2", "2a"]
+
+
+def test_bw_retriever_direct_house_number_picker_is_unchanged() -> None:
+    results = _bw_page(_bw_number_link("2", "10"), _bw_number_link("2a", "11"))
+    session = _BwSession(
+        ["Briller Höhe"],
+        results,
+        {
+            _bw_url(action="list", controller="Calendar", streetname="11"): _bw_page(
+                _bw_feed_link("11")
+            ),
+            _bw_url(action="ics", controller="Calendar", streetname="11"): "ICS-2a",
+        },
+    )
+
+    responses = _bw_run(session, "Briller Höhe", "2a")
+
+    assert [r.text for r in responses] == ["ICS-2a"]
+    assert not any("action]=street" in r for r in session.requests)

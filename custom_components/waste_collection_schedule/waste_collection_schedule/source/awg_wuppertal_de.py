@@ -47,6 +47,7 @@ class Source(BaseSource):
 
     TEST_CASES: ClassVar[dict] = {
         "Hauptstraße": {"street": "Hauptstraße"},
+        "Höhe": {"street": "Höhe"},
         "Nützenberger Straße 1": {
             "street": "Nützenberger Straße",
             "house_number": "1",

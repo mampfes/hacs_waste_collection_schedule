@@ -10,15 +10,10 @@ before the final download. This deployment also sends a fixed custom
 the servlet (the legacy source built each POST's fields from scratch), so
 the wizard's own hidden-input scrape simply contributes nothing extra.
 
-Known gap (documented, not reproduced here, matching the precedent set by
-``bielefeld_de``): the legacy source additionally re-fetched a second
-calendar year (``Zeitraum: "Jahresübersicht <year+1>"``) when run in
-December, merging both years' events. ``AthosWasteManagementRetriever``
-runs the wizard's steps exactly once per fetch, so that December-only
-second pass is not reproduced.
+The year is a ``Zeitraum`` radio (``Jahresübersicht <year>``) on the first
+page, so ``iterate_field`` runs the wizard once per offered year.
 """
 
-from datetime import datetime
 from typing import ClassVar, final
 
 from waste_collection_schedule import parsers
@@ -69,6 +64,7 @@ class Source(BaseSource):
     retrieve = AthosWasteManagementRetriever(
         url=_SERVLET,
         headers=_HEADERS,
+        iterate_field="Zeitraum",
         initial_params={
             "SubmitAction": "wasteDisposalServices",
             "ApplicationName": "com.athos.nl.mvc.abfterm.AbfuhrTerminModel",
@@ -82,7 +78,6 @@ class Source(BaseSource):
                     "Strasse": "",
                     "Hausnummer": "",
                     "Hausnummerzusatz": "",
-                    "Zeitraum": f"Jahresübersicht {datetime.now().year}",
                 },
             },
             {
@@ -103,7 +98,6 @@ class Source(BaseSource):
                     "Strasse": street,
                     "Hausnummer": house_number,
                     "Hausnummerzusatz": house_number_addition,
-                    "Zeitraum": f"Jahresübersicht {datetime.now().year}",
                 },
             },
             {
@@ -114,7 +108,6 @@ class Source(BaseSource):
                     "Ort": city,
                     "Strasse": street,
                     "Hausnummernwahl": f"{house_number}{house_number_addition}",
-                    "Zeitraum": f"Jahresübersicht {datetime.now().year}",
                 },
                 "remove": ("Hausnummer", "Hausnummerzusatz"),
             },
@@ -130,7 +123,7 @@ class Source(BaseSource):
             },
         ],
     )
-    parse = parsers.IcsParser()
+    parse = parsers.EachResponse(parsers.IcsParser())
     transform = ICSTransformer(
         # The feed appends a variable frequency suffix to some summaries
         # (e.g. "Restabfallbehaelter 4-woech."); the legacy source's icon
