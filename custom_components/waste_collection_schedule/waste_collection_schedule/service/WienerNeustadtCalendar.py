@@ -85,8 +85,12 @@ class _CalendarClient:
     def retrieve(self) -> list[Any]:
         """Fetch the schedule page of every offered year.
 
+        Only the first year's page is required; a failing later year (e.g.
+        a next-year tab that is published but not yet served) is skipped so
+        it cannot discard the current year's dates.
+
         Returns:
-            One response per offered year
+            One response per offered year that could be fetched
 
         Raises:
             SourceArgumentNotFoundWithSuggestions: If the street is not found
@@ -97,10 +101,17 @@ class _CalendarClient:
         else:
             str_name_full = None
             tn_ez_zone = None
-        return [
-            self._fetch_schedule(year, self._str_id, str_name_full, tn_ez_zone)
-            for year in years
+        responses = [
+            self._fetch_schedule(years[0], self._str_id, str_name_full, tn_ez_zone)
         ]
+        for year in years[1:]:
+            try:
+                responses.append(
+                    self._fetch_schedule(year, self._str_id, str_name_full, tn_ez_zone)
+                )
+            except ValueError:
+                continue
+        return responses
 
     def _lookup_street(self, year: int) -> tuple[str, str | None, str | None]:
         """Look up street ID from street name using the ASP backend.
