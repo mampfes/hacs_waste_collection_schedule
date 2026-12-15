@@ -2,7 +2,7 @@
 
 Support for schedules provided by [Gemeinde Kriftel](https://www.kriftel.de), serving Kriftel, Hesse, Germany.
 
-Kriftel publishes one ICS calendar file per group of districts and year on its website. This source automatically finds the current download link for the requested district.
+Kriftel publishes one ICS calendar file per group of districts and year on its website. This source automatically finds the current download links for the requested district. Around the turn of the year, when the calendars of the old and the new year are both published, it merges them, so the year change is seamless.
 
 ## Configuration via configuration.yaml
 
