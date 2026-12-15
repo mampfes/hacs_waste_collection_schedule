@@ -7346,6 +7346,154 @@ class TestPdfWordLayoutParser:
         assert vector.stroke_color == pytest.approx((0.2, 0.4, 0.6))
         assert vector.fill_color is None
 
+    @staticmethod
+    def image_response(
+        data, *, width=4, height=4, space="/DeviceRGB", bits=8, filt=None
+    ):
+        """A page whose only content is one 40 x 40 pt image XObject."""
+        from io import BytesIO
+
+        from pypdf import PdfWriter
+        from pypdf.generic import (
+            ArrayObject,
+            DecodedStreamObject,
+            DictionaryObject,
+            NameObject,
+            NumberObject,
+        )
+
+        writer = PdfWriter()
+        page = writer.add_blank_page(width=200, height=100)
+        image = DecodedStreamObject()
+        image.set_data(data)
+        image.update(
+            {
+                NameObject("/Type"): NameObject("/XObject"),
+                NameObject("/Subtype"): NameObject("/Image"),
+                NameObject("/Width"): NumberObject(width),
+                NameObject("/Height"): NumberObject(height),
+                NameObject("/ColorSpace"): NameObject(space),
+                NameObject("/BitsPerComponent"): NumberObject(bits),
+            }
+        )
+        if filt:
+            image[NameObject("/Filter")] = ArrayObject([NameObject(filt)])
+        page[NameObject("/Resources")] = DictionaryObject(
+            {
+                NameObject("/XObject"): DictionaryObject(
+                    {NameObject("/Im1"): writer._add_object(image)}
+                )
+            }
+        )
+        content = DecodedStreamObject()
+        content.set_data(b"q 40 0 0 40 10 10 cm /Im1 Do Q")
+        page[NameObject("/Contents")] = writer._add_object(content)
+        output = BytesIO()
+        writer.write(output)
+        return SimpleNamespace(content=output.getvalue(), status_code=200)
+
+    BLUE = (10, 70, 112)
+    YELLOW = (250, 176, 64)
+
+    def test_images_are_ignored_unless_asked_for(self):
+        from waste_collection_schedule.parsers import PdfWordLayoutParser
+
+        response = self.image_response(bytes(self.BLUE) * 16)
+        assert PdfWordLayoutParser(min_words=0)(response)[0].vectors == []
+        assert (
+            PdfWordLayoutParser(min_words=0, include_images=False)(response)[0].vectors
+            == []
+        )
+
+    def test_include_images_reports_a_one_colour_image_once(self):
+        from waste_collection_schedule.parsers import PdfWordLayoutParser
+
+        response = self.image_response(bytes(self.BLUE) * 16)
+        (vector,) = PdfWordLayoutParser(min_words=0, include_images=True)(response)[
+            0
+        ].vectors
+        assert (vector.x0, vector.x1) == pytest.approx((10, 50))
+        assert (vector.y0, vector.y1) == pytest.approx((10, 50))
+        assert vector.fill_color == pytest.approx(
+            tuple(c / 255 for c in self.BLUE), abs=0.02
+        )
+        assert vector.stroke_color is None
+
+    def test_include_images_reports_each_colour_of_a_split_image(self):
+        from waste_collection_schedule.parsers import PdfWordLayoutParser
+
+        # 4 x 4 pixels, the left half blue and the right half yellow.
+        row = bytes(self.BLUE) * 2 + bytes(self.YELLOW) * 2
+        response = self.image_response(row * 4)
+        vectors = PdfWordLayoutParser(min_words=0, include_images=True)(response)[
+            0
+        ].vectors
+        assert len(vectors) == 2
+        assert {tuple(round(c * 255) for c in v.fill_color) for v in vectors} == {
+            self.BLUE,
+            self.YELLOW,
+        }
+        assert {(v.x0, v.y0, v.x1, v.y1) for v in vectors} == {(10, 10, 50, 50)}
+
+    def test_include_images_reads_grey_and_cmyk_rasters(self):
+        from waste_collection_schedule.parsers import PdfWordLayoutParser
+
+        parser = PdfWordLayoutParser(min_words=0, include_images=True)
+        (grey,) = parser(self.image_response(b"\x80" * 16, space="/DeviceGray"))[
+            0
+        ].vectors
+        assert grey.fill_color == pytest.approx((0.5, 0.5, 0.5), abs=0.02)
+        # Pure cyan, with no black.
+        (cyan,) = parser(
+            self.image_response(bytes((255, 0, 0, 0)) * 16, space="/DeviceCMYK")
+        )[0].vectors
+        assert cyan.fill_color[0] < 0.1 < 0.5 < cyan.fill_color[2]
+
+    def test_include_images_ignores_a_stray_edge_colour(self):
+        from waste_collection_schedule.parsers import PdfWordLayoutParser
+
+        # One stray pixel in 16 is below a fifth of the image.
+        data = bytes(self.BLUE) * 15 + bytes(self.YELLOW)
+        response = self.image_response(data)
+        vectors = PdfWordLayoutParser(min_words=0, include_images=True)(response)[
+            0
+        ].vectors
+        assert len(vectors) == 1
+
+    def test_include_images_skips_an_image_above_the_size_cap(self, monkeypatch):
+        from waste_collection_schedule import parsers
+        from waste_collection_schedule.parsers import PdfWordLayoutParser
+
+        parser = PdfWordLayoutParser(min_words=0, include_images=True)
+        response = self.image_response(bytes(self.BLUE) * 16)
+        # The declared 4 x 4 pixels decide, before any pixel is decoded.
+        monkeypatch.setattr(parsers, "_MAX_IMAGE_PIXELS", 16)
+        assert len(parser(response)[0].vectors) == 1
+        monkeypatch.setattr(parsers, "_MAX_IMAGE_PIXELS", 15)
+        assert parser(response)[0].vectors == []
+
+    @pytest.mark.parametrize(
+        "kwargs",
+        [
+            # Not a JPEG although it says so.
+            {"data": b"not a jpeg", "filt": "/DCTDecode"},
+            # Pixel data of the wrong length for the declared size.
+            {"data": b"\x00" * 5},
+            # 16 bits per component is not read.
+            {"data": b"\x00" * 96, "bits": 16},
+            # An encoding PIL cannot read as a raster.
+            {"data": b"garbage", "filt": "/CCITTFaxDecode"},
+        ],
+    )
+    def test_include_images_skips_an_unreadable_image(self, kwargs):
+        from waste_collection_schedule.parsers import PdfWordLayoutParser
+
+        response = self.image_response(**kwargs)
+        assert (
+            PdfWordLayoutParser(min_words=0, include_images=True)(response)[0].vectors
+            == []
+        )
+
     def test_minimum_counts_reject_incomplete_layout(self):
         from waste_collection_schedule.parsers import PdfWordLayoutParser
         from waste_collection_schedule.response_shape import ResponseShapeError

@@ -662,6 +662,146 @@ def test_each_response_then_preprocesses_each_document_on_its_own():
     assert parse(responses) == [(D(2026, 12, 30), "Bio"), (D(2027, 1, 6), "Bio")]
 
 
+class _FailsAfter:
+    """Parses a response's content, unless that is ``"bad"``."""
+
+    def __call__(self, response, source=None):
+        if response.content == "bad":
+            raise ValueError("not a calendar")
+        return [(D(2026, 1, 1), response.content)]
+
+
+def _responses(*contents):
+    return [SimpleNamespace(content=c, status_code=200) for c in contents]
+
+
+def test_each_response_raises_on_a_failing_response_by_default():
+    parse = parsers.EachResponse(_FailsAfter())
+    with pytest.raises(ValueError, match="not a calendar"):
+        parse(_responses("a", "bad"))
+    with pytest.raises(ValueError, match="not a calendar"):
+        parse(_responses("bad", "a"))
+
+
+def test_each_response_skip_failures_from_spares_only_the_later_responses():
+    parse = parsers.EachResponse(_FailsAfter(), skip_failures_from=1)
+    assert parse(_responses("a", "bad")) == [(D(2026, 1, 1), "a")]
+    assert parse(_responses("a", "b", "bad")) == [
+        (D(2026, 1, 1), "a"),
+        (D(2026, 1, 1), "b"),
+    ]
+    with pytest.raises(ValueError, match="not a calendar"):
+        parse(_responses("bad", "a"))
+    # A lone response is the first one.
+    with pytest.raises(ValueError, match="not a calendar"):
+        parse(_responses("bad")[0])
+
+
+def test_each_response_skip_failures_from_applies_to_the_preprocessor_too():
+    def then(parsed, source):
+        raise ValueError("preprocessor failed")
+
+    parse = parsers.EachResponse(_FailsAfter(), skip_failures_from=1, then=then)
+    with pytest.raises(ValueError, match="preprocessor failed"):
+        parse(_responses("a", "b"))
+    assert (
+        parsers.EachResponse(_FailsAfter(), skip_failures=True, then=then)(
+            _responses("a")
+        )
+        == []
+    )
+
+
+def _split_cell_calendar(monkeypatch, colours, **parser_params):
+    """January 2026 whose 5th carries one picture per colour in ``colours``."""
+    from waste_collection_schedule.parsers import (
+        PdfTextFragment,
+        PdfVector,
+        PdfWordLayout,
+    )
+    from waste_collection_schedule.service import PdfMarkerCalendar
+    from waste_collection_schedule.service.PdfMarkerCalendar import (
+        Marker,
+        MarkerCalendarParser,
+    )
+
+    words = [PdfTextFragment(0, str(day), 60, 900 - 25 * day) for day in range(1, 32)]
+    vectors = [
+        PdfVector(0, 50, 900 - 25 * 5 - 5, 62, 900 - 25 * 5 + 7, None, colour)
+        for colour in colours
+    ]
+    layout = PdfWordLayout(lines=[], words=words, vectors=vectors)
+    seen: dict = {}
+
+    class _Layout:
+        def __init__(self, **kwargs):
+            seen.update(kwargs)
+
+        def __call__(self, *_):
+            return [layout]
+
+    monkeypatch.setattr(PdfMarkerCalendar, "PdfWordLayoutParser", _Layout)
+    parser = MarkerCalendarParser(
+        [Marker("Blue", (0, 0, 1)), Marker("Yellow", (1, 1, 0))],
+        placement="cell",
+        read_headings=False,
+        min_markers=1,
+        **parser_params,
+    )
+    response = SimpleNamespace(url="https://example.org/calendar_2026.pdf")
+    return parser(response, SimpleNamespace(params={})), seen
+
+
+def test_marker_calendar_include_images_is_passed_on_and_off_by_default(monkeypatch):
+    _, seen = _split_cell_calendar(monkeypatch, [(0, 0, 1)])
+    assert seen["include_images"] is False
+    _, seen = _split_cell_calendar(monkeypatch, [(0, 0, 1)], include_images=True)
+    assert seen["include_images"] is True
+
+
+def test_marker_calendar_split_cell_gives_two_markers_on_one_day(monkeypatch):
+    rows, _ = _split_cell_calendar(
+        monkeypatch, [(0, 0, 1), (1, 1, 0)], include_images=True
+    )
+    assert sorted(rows) == [(D(2026, 1, 5), "Blue"), (D(2026, 1, 5), "Yellow")]
+    rows, _ = _split_cell_calendar(monkeypatch, [(0, 0, 1)], include_images=True)
+    assert rows == [(D(2026, 1, 5), "Blue")]
+
+
+def test_lorient_calendar_reads_split_cells_and_skips_an_unpublished_next_year():
+    import cassette
+    from fixtures_support import fixture_path
+    from waste_collection_schedule.source.lorient_agglo_bzh import Source
+
+    data = json.loads(
+        Path(
+            fixture_path("lorient_agglo_bzh", "Calan, 2 place de l'Église")
+        ).read_text()
+    )
+    pdf = cassette.CassetteResponse(
+        next(i for i in data["interactions"] if "annee=2026" in i["final_url"])
+    )
+    # A year the provider cannot generate yet: an HTML error page, status 200.
+    unpublished = SimpleNamespace(
+        content=b"<br /><b>Fatal error</b>: Uncaught Exception",
+        text="<br /><b>Fatal error</b>: Uncaught Exception",
+        status_code=200,
+        headers={"content-type": "text/html; charset=UTF-8"},
+        url=str(pdf.url).replace("annee=2026", "annee=2028"),
+    )
+    source = SimpleNamespace(params={})
+    rows = Source.parse([pdf, unpublished], source)
+    assert rows == Source.parse(pdf, source)
+    # The town hall's Fridays carry two collections in one split cell.
+    assert (D(2026, 1, 2), "Non-recyclables") in rows
+    assert (D(2026, 1, 2), "Biodéchets") in rows
+    assert (D(2026, 1, 9), "Emballages") in rows
+    assert (D(2026, 1, 9), "Biodéchets") in rows
+    # The first calendar failing is not forgiven.
+    with pytest.raises(Exception):  # noqa: B017
+        Source.parse([unpublished, pdf], source)
+
+
 def test_tamax_szczekociny_retains_wrapped_month_rows_and_seasonal_bio():
     from waste_collection_schedule.source.tamax_szczekociny_pl import Source
 
