@@ -25,6 +25,12 @@ RM_ART_MAP = {
     "36": "36",
 }
 
+# The site publishes one schedule per year as a tab ("Abfuhrtermine 2026",
+# "Abfuhrtermine 2027") linking to "?modus=termine<year>&jahr=<year>"; the
+# former vb_wn_termine.asp endpoint still renders the form but no longer
+# returns any dates (#8451).
+_YEAR_TAB_RE = re.compile(r"modus=termine(\d{4})")
+
 
 class _CalendarClient:
     _session: Any
@@ -49,26 +55,54 @@ class _CalendarClient:
         self._street = street
         self._str_id = str_id
         self._rm_art = RM_ART_MAP.get(rm_art.lower(), "36")
-        self._base_url = "https://abfall.wiener-neustadt.at"
+        self._base_url = "https://abfall.wiener-neustadt.at/"
 
-    def retrieve(self) -> Any:
-        """Fetch waste collection schedule for Wiener Neustadt.
+    def _year_url(self, year: int, first_letter: str) -> str:
+        return f"{self._base_url}?modus=termine{year}&jahr={year}&bst={first_letter}"
+
+    def _get(self, url: str, **kwargs: Any) -> Any:
+        try:
+            response = self._session.get(url, timeout=30, **kwargs)
+            response.raise_for_status()
+        except requests.RequestsError as e:
+            raise ValueError(
+                f"Failed to connect to {self._base_url}. Please check your internet connection and verify the website is accessible. Error: {e}"
+            ) from e
+        return response
+
+    def _offered_years(self) -> list[int]:
+        """Years the site currently offers a schedule for (one tab each)."""
+        soup = BeautifulSoup(self._get(self._base_url).content, "html.parser")
+        years = sorted(
+            {
+                int(match.group(1))
+                for link in soup.find_all("a", href=True)
+                if (match := _YEAR_TAB_RE.search(str(link["href"])))
+            }
+        )
+        return years or [datetime.now().year]
+
+    def retrieve(self) -> list[Any]:
+        """Fetch the schedule page of every offered year.
 
         Returns:
-            List of Collection objects
+            One response per offered year
 
         Raises:
-            Exception: If street not found or data cannot be retrieved
+            SourceArgumentNotFoundWithSuggestions: If the street is not found
         """
+        years = self._offered_years()
         if not self._str_id:
-            self._str_id, str_name_full, tn_ez_zone = self._lookup_street()
+            self._str_id, str_name_full, tn_ez_zone = self._lookup_street(years[0])
         else:
             str_name_full = None
             tn_ez_zone = None
-        entries = self._fetch_schedule(self._str_id, str_name_full, tn_ez_zone)
-        return entries
+        return [
+            self._fetch_schedule(year, self._str_id, str_name_full, tn_ez_zone)
+            for year in years
+        ]
 
-    def _lookup_street(self) -> tuple[str, str | None, str | None]:
+    def _lookup_street(self, year: int) -> tuple[str, str | None, str | None]:
         """Look up street ID from street name using the ASP backend.
 
         Returns:
@@ -77,18 +111,9 @@ class _CalendarClient:
         Raises:
             SourceArgumentNotFoundWithSuggestions: If street not found
         """
-        current_year = datetime.now().year
         first_letter = self._street[0].upper() if self._street else "A"
-        initial_url = (
-            f"{self._base_url}/vb_wn_termine.asp?bst={first_letter}&jahr={current_year}"
-        )
-        try:
-            response = self._session.get(initial_url, timeout=30)
-            response.raise_for_status()
-        except requests.RequestsError as e:
-            raise ValueError(
-                f"Failed to connect to {self._base_url}. Please check your internet connection and verify the website is accessible. Error: {e}"
-            ) from e
+        initial_url = self._year_url(year, first_letter)
+        response = self._get(initial_url)
         soup = BeautifulSoup(response.content, "html.parser")
         str_id = None
         str_name_full = None
@@ -164,28 +189,28 @@ class _CalendarClient:
         return (str_id, str_name_full, tn_ez_zone)
 
     def _fetch_schedule(
-        self, str_id: str, str_name_full: str | None, tn_ez_zone: str | None
-    ) -> list[dict]:
-        """Fetch and parse the waste collection schedule.
+        self,
+        year: int,
+        str_id: str,
+        str_name_full: str | None,
+        tn_ez_zone: str | None,
+    ) -> Any:
+        """Fetch the schedule page of one year.
 
         Args:
+            year: Schedule year (one of the site's year tabs)
             str_id: Street ID
             str_name_full: Full street name (optional)
             tn_ez_zone: Zone information (optional)
 
         Returns:
-            List of Collection objects
+            The schedule page response
         """
-        current_year = datetime.now().year
-        if datetime.now().month == 12:
-            year = current_year + 1
-        else:
-            year = current_year
         if str_name_full:
             first_letter = str_name_full[0].upper()
         else:
             first_letter = self._street[0].upper()
-        post_url = f"{self._base_url}/vb_wn_termine.asp?bst={first_letter}&jahr={year}"
+        post_url = self._year_url(year, first_letter)
         post_data = {
             "str_id": str_id,
             "rm_art": self._rm_art,
@@ -207,20 +232,26 @@ class _CalendarClient:
             ) from e
         return response
 
-    def parse(self, response):
-        return self._parse_schedule(response.content)
+    def parse(self, responses: Any) -> list[dict]:
+        if not isinstance(responses, list):
+            responses = [responses]
+        entries: list[dict] = []
+        for response in responses:
+            entries.extend(self._parse_schedule(response.content))
+        if not entries:
+            raise ValueError(
+                f"No collection dates found for street '{self._street}'. The website structure may have changed or no data is available for this address. Please verify your street name on https://abfall.wiener-neustadt.at/"
+            )
+        return sorted(entries, key=lambda x: x["date"])
 
     def _parse_schedule(self, html: str | bytes) -> list[dict]:
-        """Parse collection schedule from HTML response.
+        """Parse collection schedule from one year's HTML response.
 
         Args:
             html: HTML response text
 
         Returns:
-            List of Collection objects
-
-        Raises:
-            Exception: If no collection dates found
+            List of {date, type} rows (empty when the page lists no dates)
         """
         entries = []
         soup = BeautifulSoup(html, "html.parser")
@@ -239,11 +270,7 @@ class _CalendarClient:
                 continue
             if waste_type:
                 entries.append({"date": date_obj, "type": waste_type})
-        if not entries:
-            raise ValueError(
-                f"No collection dates found for street '{self._street}'. The website structure may have changed or no data is available for this address. Please verify your street name on https://abfall.wiener-neustadt.at/"
-            )
-        return sorted(entries, key=lambda x: x["date"])
+        return entries
 
     @staticmethod
     def _normalize_waste_type(waste_text: str) -> str:
