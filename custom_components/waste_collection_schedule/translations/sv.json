@@ -12519,6 +12519,7 @@
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernamn",
+          "api_key": "API-nyckel",
           "city": "Ort",
           "hnr": "Husnummer",
           "street": "Gata"
@@ -12535,6 +12536,7 @@
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernamn",
+          "api_key": "API-nyckel",
           "city": "Ort",
           "hnr": "Husnummer",
           "street": "Gata"
@@ -15848,49 +15850,36 @@
           "strasse": "Ditt gatunamn."
         }
       },
-      "args_ics_bodenseekreis_de": {
+      "args_bodenseekreis_de": {
         "title": "Konfigurera källa",
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernamn",
-          "file": "File",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Method",
-          "offset": "Offset",
-          "params": "Params",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "URL",
-          "verify_ssl": "Verify Ssl",
-          "version": "Version",
-          "year_field": "Year Field"
+          "district": "Distrikt",
+          "municipality": "Kommun",
+          "waste_types": "Avfallstyper"
         },
         "data_description": {
-          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger."
+          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
+          "district": "Ditt distrikt eller del av kommunen.",
+          "municipality": "Namnet på din kommun, som det visas på leverantörens webbplats.",
+          "waste_types": "Valfritt filter: de avfallstyper som ska tas med."
         }
       },
-      "reconfigure_ics_bodenseekreis_de": {
+      "reconfigure_bodenseekreis_de": {
         "title": "Konfigurera om källa",
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernamn",
-          "file": "File",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Method",
-          "offset": "Offset",
-          "params": "Params",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "URL",
-          "verify_ssl": "Verify Ssl",
-          "version": "Version",
-          "year_field": "Year Field"
+          "district": "Distrikt",
+          "municipality": "Kommun",
+          "waste_types": "Avfallstyper"
         },
-        "data_description": {}
+        "data_description": {
+          "district": "Ditt distrikt eller del av kommunen.",
+          "municipality": "Namnet på din kommun, som det visas på leverantörens webbplats.",
+          "waste_types": "Valfritt filter: de avfallstyper som ska tas med."
+        }
       },
       "args_ics_landkreis_miltenberg_de": {
         "title": "Konfigurera källa",

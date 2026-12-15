@@ -12519,6 +12519,7 @@
         "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernavn",
+          "api_key": "API-nøkkel",
           "city": "Sted",
           "hnr": "Husnummer",
           "street": "Gate"
@@ -12535,6 +12536,7 @@
         "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernavn",
+          "api_key": "API-nøkkel",
           "city": "Sted",
           "hnr": "Husnummer",
           "street": "Gate"
@@ -15848,49 +15850,36 @@
           "strasse": "Gatenavnet ditt."
         }
       },
-      "args_ics_bodenseekreis_de": {
+      "args_bodenseekreis_de": {
         "title": "Konfigurer kilde",
         "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernavn",
-          "file": "File",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Method",
-          "offset": "Offset",
-          "params": "Params",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "URL",
-          "verify_ssl": "Verify Ssl",
-          "version": "Version",
-          "year_field": "Year Field"
+          "district": "Område",
+          "municipality": "Kommune",
+          "waste_types": "Avfallstyper"
         },
         "data_description": {
-          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir."
+          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
+          "district": "Bydelen eller delen av kommunen du bor i.",
+          "municipality": "Navnet på kommunen din, slik det står på leverandørens nettside.",
+          "waste_types": "Valgfritt filter: avfallstypene som skal tas med."
         }
       },
-      "reconfigure_ics_bodenseekreis_de": {
+      "reconfigure_bodenseekreis_de": {
         "title": "Konfigurer kilde på nytt",
         "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernavn",
-          "file": "File",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Method",
-          "offset": "Offset",
-          "params": "Params",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "URL",
-          "verify_ssl": "Verify Ssl",
-          "version": "Version",
-          "year_field": "Year Field"
+          "district": "Område",
+          "municipality": "Kommune",
+          "waste_types": "Avfallstyper"
         },
-        "data_description": {}
+        "data_description": {
+          "district": "Bydelen eller delen av kommunen du bor i.",
+          "municipality": "Navnet på kommunen din, slik det står på leverandørens nettside.",
+          "waste_types": "Valgfritt filter: avfallstypene som skal tas med."
+        }
       },
       "args_ics_landkreis_miltenberg_de": {
         "title": "Konfigurer kilde",

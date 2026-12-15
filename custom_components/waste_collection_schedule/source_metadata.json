@@ -2977,7 +2977,10 @@
   },
   "awv_ot_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/awv_ot_de.md",
-    "howto": {},
+    "howto": {
+      "de": "Beantragen Sie Ihren persönlichen API-Key (Bearer-Token) unter https://awv-ot.de/api-zugang. Geben Sie Ort, Straße und Hausnummer wie in der AWV-Abfuhrterminauskunft an.",
+      "en": "Request your personal API key (Bearer token) at https://awv-ot.de/api-zugang. Enter city, street and house number as shown in the AWV collection calendar."
+    },
     "urls": {}
   },
   "ics_azv_hof_de": {
@@ -3642,10 +3645,11 @@
     "howto": {},
     "urls": {}
   },
-  "ics_bodenseekreis_de": {
-    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/ics/bodenseekreis_de.md",
+  "bodenseekreis_de": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/bodenseekreis_de.md",
     "howto": {
-      "en": "- Go to <https://www.bodenseekreis.de/umwelt-landnutzung/abfallentsorgung-privat/termine/abfuhrkalender/> and select your municipality.\n- Click on `iCal-Kalender` and copy link address.\n- Remove the last part \"&cHash=...\" from URL\n- Use this URL as the `url` argument.\n"
+      "de": "Geben Sie Ihren Wohnort und Abfuhrbezirk wie auf <https://www.bodenseekreis.de/umwelt-landnutzung/abfallentsorgung-privat/termine/abfuhrkalender/> an. Hat Ihr Wohnort nur einen Bezirk, bleibt das Feld leer. Der Kalender enthält Restmüll und Bioabfall in beiden Rhythmen. Für nur die eigenen Tonnen die Abfallarten wie auf der Seite benannt kommagetrennt eintragen, z. B. 'Restmüll 4-wöchentlich, Bioabfall 2-wöchentlich, Gelber Sack'. Bleibt das Feld leer, sind alle Abfallarten enthalten außer dem Papiercontainer nach Anmeldung.",
+      "en": "Enter your municipality and collection district as listed on <https://www.bodenseekreis.de/umwelt-landnutzung/abfallentsorgung-privat/termine/abfuhrkalender/>. Leave the district empty if your municipality has only one. The calendar lists both rhythms of Restmüll and of Bioabfall. To get only your own bins, enter the waste types as named on that page, comma separated, e.g. 'Restmüll 4-wöchentlich, Bioabfall 2-wöchentlich, Gelber Sack'. Left empty, every type is included except the paper container that needs registering."
     },
     "urls": {}
   },
