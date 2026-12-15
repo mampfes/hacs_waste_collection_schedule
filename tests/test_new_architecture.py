@@ -7734,6 +7734,25 @@ class TestIcsYearRetrieverOptionalUrls:
         with self.frozen():
             assert retriever(source) == [main, extra]
 
+    def test_fallback_url_list_is_tried_in_order(self):
+        from waste_collection_schedule.service.ICS import IcsYearRetriever
+
+        source = self._source()
+        found = self._feed()
+        source.session.get.side_effect = [OSError("404"), OSError("404"), found]
+
+        retriever = IcsYearRetriever(
+            url="https://example.com/a.ics",
+            fallback_url=lambda year, **_: [
+                "https://example.com/b.ics",
+                "https://example.com/c.ics",
+            ],
+            lookahead_month=None,
+        )
+        with self.frozen():
+            assert retriever(source) == [found]
+        assert source.session.get.call_args.args[0] == "https://example.com/c.ics"
+
     def test_a_required_year_still_raises_when_nothing_comes_back(self):
         from waste_collection_schedule.service.ICS import IcsYearRetriever
 

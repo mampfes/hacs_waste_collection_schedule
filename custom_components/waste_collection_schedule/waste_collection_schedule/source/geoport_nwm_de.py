@@ -13,12 +13,12 @@ December still works before next year's files appear.
 
 Also fixes a latent bug surfaced by converting this source: the district-name
 transliteration is ambiguous for names with a dash ("Seefeld/ Testorf-
-Steinfort"), so ``_convert_to_arg`` computes two candidate spellings. The
-legacy ``fetch_year`` only ever tried the first for the *main* calendar (only
-the optional extra-prefix feeds tried both). For "Seefeld" that first spelling
-404s live; the second succeeds. The legacy source has therefore always failed
-for this TEST_CASE outside December. Here the second spelling is the
-retriever's ``fallback_url``, so the main calendar tries both too.
+Steinfort"), so ``_convert_to_arg`` computes several candidate spellings
+(the provider changes them from year to year). The legacy ``fetch_year`` only
+ever tried the first for the *main* calendar (only the optional extra-prefix
+feeds tried them all). For "Seefeld" that first spelling 404s live; another
+succeeds. Here the other spellings are the retriever's ``fallback_url`` list,
+so the main calendar tries every one too.
 """
 
 import urllib.parse
@@ -56,7 +56,10 @@ def _convert_to_arg(district: str) -> list[str]:
     if (
         "-_" in arg
     ):  # inconsistent provider formatting, e.g. "Seefeld/ Testorf- Steinfort"
-        return [arg, arg.replace("-_", "-")]
+        # The spelling changes between years and between feeds: 2025
+        # "Testorf_Steinfort", 2026 "Testorf-Steinfort", and the 2027 paper
+        # feed "Testorf-_Steinfort".
+        return [arg, arg.replace("-_", "-"), arg.replace("-_", "_")]
     return [arg]
 
 
@@ -65,9 +68,11 @@ def _main_url(year: int, district: str, **_) -> str:
     return _API_URL.format(year=year, arg=_convert_to_arg(district)[0])
 
 
-def _alternate_url(year: int, district: str, **_) -> str:
-    """The same calendar at the other candidate spelling, where there is one."""
-    return _API_URL.format(year=year, arg=_convert_to_arg(district)[-1])
+def _alternate_urls(year: int, district: str, **_) -> list[str]:
+    """The same calendar at every other candidate spelling, in order."""
+    return [
+        _API_URL.format(year=year, arg=arg) for arg in _convert_to_arg(district)[1:]
+    ]
 
 
 def _contractor_urls(year: int, district: str, **_) -> list[str]:
@@ -104,7 +109,7 @@ class Source(BaseSource):
 
     retrieve = IcsYearRetriever(
         url=_main_url,
-        fallback_url=_alternate_url,
+        fallback_url=_alternate_urls,
         optional_urls=_contractor_urls,
         # The provider publishes next year's calendar during December; before
         # it appears, the current year on its own is still the right answer.
