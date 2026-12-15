@@ -99,6 +99,7 @@ Support for schedules provided by [App CITIES](https://citiesapps.com), serving 
 | Güttenbach | [guettenbach.at](https://www.guettenbach.at) |
 | Haag am Hausruck | [haag-hausruck.at](www.haag-hausruck.at/) |
 | Hagenberg im Mühlkreis | [hagenberg.at](https://www.hagenberg.at) |
+| Hallein | [hallein.gv.at](https://www.hallein.gv.at) |
 | Hannersdorf | [hannersdorf.at](https://www.hannersdorf.at) |
 | Hartberg | [hartberg.at](https://www.hartberg.at) |
 | Heiligenkreuz | [heiligenkreuz.at](https://www.heiligenkreuz.at) |
