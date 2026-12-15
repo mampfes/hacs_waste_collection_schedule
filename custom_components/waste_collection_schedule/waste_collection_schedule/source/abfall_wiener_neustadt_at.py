@@ -96,6 +96,13 @@ RM_ART_MAP = {
 }
 
 
+# The site publishes one schedule per year as a tab ("Abfuhrtermine 2026",
+# "Abfuhrtermine 2027") linking to "?modus=termine<year>&jahr=<year>"; the
+# former vb_wn_termine.asp endpoint still renders the form but no longer
+# returns any dates (#8451).
+_YEAR_TAB_RE = re.compile(r"modus=termine(\d{4})")
+
+
 class Source:
     def __init__(
         self,
@@ -128,18 +135,62 @@ class Source:
         Raises:
             Exception: If street not found or data cannot be retrieved
         """
+        years = self._offered_years()
+
         # Step 1: Get street ID if not provided
         if not self._str_id:
-            self._str_id, str_name_full, tn_ez_zone = self._lookup_street()
+            self._str_id, str_name_full, tn_ez_zone = self._lookup_street(years[0])
         else:
             str_name_full = None
             tn_ez_zone = None
 
-        # Step 2: Fetch collection schedule
-        entries = self._fetch_schedule(self._str_id, str_name_full, tn_ez_zone)
-        return entries
+        # Step 2: Fetch the schedule of every offered year. Only the first
+        # year is required; a failing later year tab is skipped so it cannot
+        # discard the current year's dates.
+        entries = self._fetch_schedule(
+            years[0], self._str_id, str_name_full, tn_ez_zone
+        )
+        for year in years[1:]:
+            try:
+                entries.extend(
+                    self._fetch_schedule(year, self._str_id, str_name_full, tn_ez_zone)
+                )
+            except Exception:
+                continue
 
-    def _lookup_street(self) -> tuple[str, str | None, str | None]:
+        if not entries:
+            raise Exception(
+                f"No collection dates found for street '{self._street}'. "
+                "The website structure may have changed or no data is available for this address. "
+                "Please verify your street name on https://abfall.wiener-neustadt.at/"
+            )
+
+        return sorted(entries, key=lambda x: x.date)
+
+    def _year_url(self, year: int, first_letter: str) -> str:
+        return f"{self._base_url}/?modus=termine{year}&jahr={year}&bst={first_letter}"
+
+    def _offered_years(self) -> list[int]:
+        """Years the site currently offers a schedule for (one tab each)."""
+        try:
+            response = requests.get(f"{self._base_url}/", timeout=30)
+            response.raise_for_status()
+        except requests.exceptions.RequestException as e:
+            raise Exception(
+                f"Failed to connect to {self._base_url}. "
+                f"Please check your internet connection and verify the website is accessible. Error: {e}"
+            ) from e
+        soup = BeautifulSoup(response.text, "html.parser")
+        years = sorted(
+            {
+                int(match.group(1))
+                for link in soup.find_all("a", href=True)
+                if (match := _YEAR_TAB_RE.search(str(link["href"])))
+            }
+        )
+        return years or [datetime.now().year]
+
+    def _lookup_street(self, year: int) -> tuple[str, str | None, str | None]:
         """Look up street ID from street name using the ASP backend.
 
         Returns:
@@ -148,15 +199,11 @@ class Source:
         Raises:
             SourceArgumentNotFoundWithSuggestions: If street not found
         """
-        # The website uses vb_wn_termine.asp with street selection
         # Step 1: Determine first letter for page loading
-        current_year = datetime.now().year
         first_letter = self._street[0].upper() if self._street else "A"
 
-        # Step 2: Load initial page with first letter to get street dropdown
-        initial_url = (
-            f"{self._base_url}/vb_wn_termine.asp?bst={first_letter}&jahr={current_year}"
-        )
+        # Step 2: Load the year tab with first letter to get street dropdown
+        initial_url = self._year_url(year, first_letter)
         try:
             response = requests.get(initial_url, timeout=30)
             response.raise_for_status()
@@ -252,13 +299,15 @@ class Source:
 
     def _fetch_schedule(
         self,
+        year: int,
         str_id: str,
         str_name_full: str | None,
         tn_ez_zone: str | None,
     ) -> list[Collection]:
-        """Fetch and parse the waste collection schedule.
+        """Fetch and parse the waste collection schedule of one year.
 
         Args:
+            year: Schedule year (one of the site's year tabs)
             str_id: Street ID
             str_name_full: Full street name (optional)
             tn_ez_zone: Zone information (optional)
@@ -266,13 +315,6 @@ class Source:
         Returns:
             List of Collection objects
         """
-        # Determine year - use next year if we're in December
-        current_year = datetime.now().year
-        if datetime.now().month == 12:
-            year = current_year + 1
-        else:
-            year = current_year
-
         # Determine first letter parameter for URL
         if str_name_full:
             first_letter = str_name_full[0].upper()
@@ -280,7 +322,7 @@ class Source:
             first_letter = self._street[0].upper()
 
         # Build POST request URL
-        post_url = f"{self._base_url}/vb_wn_termine.asp?bst={first_letter}&jahr={year}"
+        post_url = self._year_url(year, first_letter)
 
         # Build form data
         post_data = {
@@ -312,16 +354,13 @@ class Source:
         return self._parse_schedule(response.text)
 
     def _parse_schedule(self, html: str) -> list[Collection]:
-        """Parse collection schedule from HTML response.
+        """Parse collection schedule from one year's HTML response.
 
         Args:
             html: HTML response text
 
         Returns:
-            List of Collection objects
-
-        Raises:
-            Exception: If no collection dates found
+            List of Collection objects (empty when the page lists no dates)
         """
         entries = []
 
@@ -353,14 +392,7 @@ class Source:
                     )
                 )
 
-        if not entries:
-            raise Exception(
-                f"No collection dates found for street '{self._street}'. "
-                "The website structure may have changed or no data is available for this address. "
-                "Please verify your street name on https://abfall.wiener-neustadt.at/"
-            )
-
-        return sorted(entries, key=lambda x: x.date)
+        return entries
 
     @staticmethod
     def _normalize_waste_type(waste_text: str) -> str:
