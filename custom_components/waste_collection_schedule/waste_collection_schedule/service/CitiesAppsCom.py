@@ -477,6 +477,11 @@ SERVICE_MAP = [
         "country": "at",
     },
     {
+        "title": "Hallein",
+        "url": "https://www.hallein.gv.at",
+        "country": "at",
+    },
+    {
         "title": "Hannersdorf",
         "url": "https://www.hannersdorf.at",
         "country": "at",
