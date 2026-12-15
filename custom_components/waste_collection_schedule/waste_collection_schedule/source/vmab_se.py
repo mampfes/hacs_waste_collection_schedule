@@ -112,8 +112,8 @@ class Source(BaseSource):
             "Enter your street address and city, separated by a comma, exactly "
             "as they appear when you search for your address on "
             "https://vmab.se/privat/vmabs-tomningskalender, "
-            "e.g. `Rosenborgsvägen 35, Karlshamn`. Only houses with the "
-            "four-slot bins (Max 1 and Max 2) are covered, not apartment "
+            "e.g. `Rosenborgsvägen 35, Karlshamn`. For VMAB, only houses with "
+            "the four-slot bins (Max 1 and Max 2) are covered, not apartment "
             "buildings. For Bromölla, choose `bromolla` as the region and use "
             "the address as listed on https://cal-bromolla.vmab.se, e.g. "
             "`Bergsvägen 34, Sölvesborg`."
@@ -141,8 +141,9 @@ class Source(BaseSource):
         headers=_HEADERS,
     )
     parse = parsers.TextParser()
-    # Only the bin name ("Max 1", "Kärl 1", "Restavfall") is kept, as before; a template example in a
-    # comment of the page has a time in its date and does not match.
+    # Only the bin name ("Max 1", "Kärl 1", "Restavfall") is kept, as before;
+    # a template example in a comment of the page has a time in its date and
+    # does not match.
     preprocess = TextDatedBlocks(
         block_pattern=(
             r"title:\s*'(?P<labels>[^',]*)[^']*',\s*"
