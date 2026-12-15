@@ -27,6 +27,7 @@ class AbfallnaviDe:
         "frankenthal",
         "awvlippe",
         "kranenburg",
+        "mannheim",
     }
 
     # The source's field names, used as the ``argument`` of the errors below so

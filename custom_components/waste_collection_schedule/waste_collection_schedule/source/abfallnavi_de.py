@@ -100,6 +100,12 @@ class Source(BaseSource):
             "strasse": "Katternberger Straße",
             "hausnummer": "95",
         },
+        "Mannheim, A 1": {
+            "service": "mannheim",
+            "ort": "Mannheim",
+            "strasse": "A 1",
+            "hausnummer": "1",
+        },
     }
 
     PARAMS = (
