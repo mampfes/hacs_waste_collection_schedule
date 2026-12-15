@@ -93,7 +93,7 @@ class Source(BaseSource):
             "house_number": 2,
             "large_yellow_container": True,
         },
-        "Umlaut street initial, Ölbergstr. 1": {
+        "Umlaut street initial": {
             "street": "Ölbergstr.",
             "house_number": 1,
         },
