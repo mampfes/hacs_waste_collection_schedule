@@ -1846,7 +1846,8 @@ class CloudflareChallengeError(_CurlHTTPError):
 
 
 def _raise_on_cloudflare_challenge(response: Response, url: str) -> None:
-    if response.headers.get("cf-mitigated") == "challenge":
+    headers = getattr(response, "headers", None) or {}
+    if headers.get("cf-mitigated") == "challenge":
         raise CloudflareChallengeError(
             f"{url} answered with a Cloudflare challenge (HTTP "
             f"{response.status_code}): the provider's website blocks automated "
