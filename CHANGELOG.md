@@ -4,6 +4,113 @@ All notable changes to this project will be documented in this file.
 
 Releases are listed in reverse chronological order.
 
+## [2.37.0] - 2026-12-15
+
+> **3.0.0 beta is available, please help us test it!** The next major version is in public beta (latest: [v3.0.0-beta.12](https://github.com/mampfes/hacs_waste_collection_schedule/releases/tag/v3.0.0-beta.12)). Development is switching to the `release/3.0.0` branch soon, so new sources and breaking changes will land there. To try it via HACS: open Waste Collection Schedule in HACS, choose the three-dot menu, then "Redownload", enable "Show beta versions" and pick `v3.0.0-beta.12`. Please report anything odd in an issue. Thank you!
+
+This release adds Landkreis Neuwied, Gmina Kórnik and Hallein to existing sources, adds several new bin types, and fixes about 60 sources whose providers changed their websites or APIs.
+
+**Action needed** (three sources need a change on your side, details in the sections below):
+
+- **awv_ot_de** now requires a personal `api_key` (request it at https://awv-ot.de/api-zugang).
+- **northyorks_harrogate_gov_uk** and **northyorks_hambleton_gov_uk**: waste-type labels changed (`Refuse` is now `Household waste`, `Garden Waste` is now `Garden waste`). Update filters and customize rules.
+- **abfall_io**: the "AVR Kommunal" entries were removed. Re-add AVR Kommunal with the `abfall_io_graphql` source.
+
+A warm welcome and huge thank-you to our **first-time contributors** in this release:
+@3123marriott, @5zym3k, @alehofde, @aliassar, @awv-ot, @bexem, @bkflatekvaal, @chriswtoy, @CodeBrauer, @dajo, @dirtyvanity, @dtpazz, @eatoff8, @edwade3, @EveningProgger, @flohzirkus666, @florentin68, @Fr1arSK, @frostaholic, @harshvardhan60792, @HoneyBearTech, @hynd, @iScabrous, @jharris4, @JMatthewman, @jonandel, @josephdpearson, @kayaal34, @kirill-morozov-n, @nisori, @orohde, @paulgbrichardson, @ryan4224, @sclutzo, @sgiffhorn, @simowilso, @Skalar06, @snbd, @thomasgregg, @wollew, @Zedas030 and @zutto. 🎉
+Thanks as well to our returning contributors (@costajohnt, @deanlongstaff, @Hyperion5088, @Lewis1352, @sh00t2kill, @SimonLeigh, @snowstoked, @timocov, @wit3, @zivagolee, @Zaunei) for the fixes below.
+
+### Removed
+
+- removed the "AVR Kommunal" and "Rhein-Neckar-Kreis" entries (shared dead key) from abfall_io, because AVR Kommunal's legacy abfall.io key returns HTTP 401. **Action needed:** AVR Kommunal now lives in `abfall_io_graphql`. Remove the old `abfall_io` entry (in the UI delete the integration entry, in YAML delete the block in `configuration.yaml`), then add a new source `abfall_io_graphql` and select "AVR Kommunal, Rhein-Neckar-Kreis", then enter your address again (thanks @CodeBrauer) (#8343)
+
+### Added Sources
+
+- added Landkreis Neuwied (abfall-nr.de) to abfall_io_graphql, Germany (#8053)
+- added Gmina Kórnik to kiedyodpady_pl, Poland (thanks @5zym3k) (#8152)
+- added Hallein to citiesapps_com, Austria (#8505)
+- added the Schadstoffmobil station dates to awb_bad_kreuznach_de (thanks @orohde) (#8164)
+- added food waste collection to ambervalley_gov_uk (thanks @nisori) (#8392)
+- added paper/card and food bins to sholland_gov_uk (thanks @Lewis1352) (#8115)
+- added food waste (and then green waste) collections to e_lindsey_gov_uk (thanks @josephdpearson, @dtpazz) (#8024, #8261)
+- added all waste types, not only recycling, to mid_devon_gov_uk (thanks @edwade3) (#8300)
+
+### Fixed Sources
+
+- fixed awv_ot_de: use the new domain awv-ot.de (thanks @alehofde) (#8428)
+- fixed awv_ot_de: migrated to the official AWV Ostthüringen API. **Action needed:** the source now requires a personal `api_key`. Request it at https://awv-ot.de/api-zugang and add `api_key: YOUR_API_KEY` to the source arguments (thanks @awv-ot) (#8498)
+- fixed northyorks_harrogate_gov_uk: migrated to the council's new bin-calendar (invalid UPRNs now raise an error). **Action needed:** waste-type labels changed: `Refuse` is now `Household waste`, `Garden Waste` is now `Garden waste`, `Recycling` is unchanged and `Food Waste` is no longer reported. Update filters and customize rules (thanks @JMatthewman) (#8386)
+- fixed northyorks_hambleton_gov_uk: migrated to the council's bin-calendar platform, with the full three-month schedule including garden waste. **Action needed:** `Refuse` is now `Household waste`. Update filters and customize rules (thanks @JMatthewman) (#8387)
+- fixed nuernberger_land_de: use the new "<group>-<section>" ical id
+- fixed gemuenden_wohra_de: parse the narrower 2026 PDF layout and match day entries by weekday
+- fixed potsdam_de: report unknown ortsteil/street with suggestions, update the examples to the 2026 district names, and skip malformed rescheduling dates (thanks @thomasgregg) (#8298)
+- fixed geoport_nwm_de: try all file name variants for the main district ICS
+- fixed cmcitymedia_de: disable the remaining six communes
+- fixed burgerportaal_nl: use curl_cffi browser impersonation
+- fixed app_abfallplus_de: accept house numbers saved as raw IDs, and accept the privacy-consent page before location setup (thanks @Skalar06) (#8062, #8286)
+- fixed eastherts_gov_uk: update the AchieveService lookup package ID, parse the new XML envelope response (thanks @paulgbrichardson), and include today's collection after the portal rolls forward (thanks @jonandel) (#8041, #8047, #8110)
+- fixed tendring_gov_uk: adapt to renamed API fields, and correct the red/green recycling box labels (thanks @hynd) (#8052, #8171)
+- fixed westberks_gov_uk: match the house number exactly when looking up the UPRN (thanks @simowilso), and report a Cloudflare block clearly (#8023, #8123)
+- fixed zke_sb_de: request the year passed to get_data (thanks @sgiffhorn) (#8098)
+- fixed kalundborg_dk: handle the new API response structure and fall back to collectCalendar dates (#8116, #8119)
+- fixed easthants_gov_uk: support the Nov 2026 calendar colours (#8117)
+- fixed ccc_tas_gov_au: update the source (thanks @ryan4224) (#8134)
+- fixed pointe_claire_qc_ca: use the city's official iCal feed (thanks @jharris4) (#8133)
+- fixed muellmax_de: ignore surrounding spaces and case in the service id (#8148)
+- fixed stadtreinigung_leipzig_de: use the new odata street lookup (thanks @Zedas030) (#8162)
+- fixed mulhouse_alsace_fr: respect the green waste season (thanks @florentin68) (#8175)
+- fixed pendle_gov_uk: fix garden waste collections during the winter suspension (thanks @Hyperion5088) (#8211)
+- fixed awido_de: skip waste type codes missing from the council's list, and keep GTS/PG collections for azv-hef-rof (thanks @HoneyBearTech, @kirill-morozov-n) (#8240, #8316)
+- fixed wanneroo_wa_gov_au: use the council's new address and bin-day lookups (thanks @HoneyBearTech) (#8241)
+- fixed woollahra_nsw_gov_au: parse scheduled clean-up dates (thanks @sh00t2kill) (#8220)
+- fixed sandnes_no: fix the collection years (thanks @bkflatekvaal) (#8258)
+- fixed wastecollection_mt: use curl_cffi to avoid HTTP 403, and add a missing placeholder to the flowtext parse warning (thanks @kirill-morozov-n, @kayaal34) (#8268, #8346)
+- fixed abfallwirtschaft_germersheim_de: send the Origin header on the form POST (thanks @iScabrous) (#8224)
+- fixed royalgreenwich_gov_uk: handle "No change" and year rollover in bank holiday dates (thanks @timocov) (#8396)
+- fixed stadtreinigung_giessen_de: update the endpoint URL to akal.php (thanks @iScabrous) (#8452)
+- fixed abfallwirtschaft_fuerth_eu: add Bioabfall to ICON_MAP (thanks @iScabrous) (#8454)
+- fixed umweltverbaende_at: don't fetch ICS links twice in December (thanks @aliassar) (#8344)
+- fixed iapp_itouchvision_com: update the AES key and add the portal guest token (thanks @3123marriott) (#8460)
+- fixed erlangen_hoechstadt_de: follow the provider's change (thanks @EveningProgger) (#8242)
+- fixed hastingsdc_govt_nz: use the real collection weekday instead of Monday (thanks @HoneyBearTech) (#8238)
+- fixed karlsruhe_de: use the new calendar address without the year (thanks @HoneyBearTech) (#8239)
+- fixed kaw_mainz_bingen_de: follow the move to Müllmax (Mzb) (thanks @dirtyvanity) (#8402)
+- fixed blackburn_gov_uk: read the schedule from the new council website (thanks @bexem) (#8411)
+- fixed stirling_wa_gov_au: adopt the council's new apikeylookup header value (thanks @eatoff8) (#8398)
+- fixed zakb_de: request the calendar year explicitly (thanks @costajohnt) (#8252)
+- fixed bsr_de: map commercial and public BSR waste categories (thanks @costajohnt) (#8301)
+- fixed ashford_gov_uk: drop the legacy TLS adapter, the server now rejects AES256-SHA256 (thanks @costajohnt) (#8304)
+- fixed cherwell_gov_uk: use the new forms.cherwell.gov.uk bin lookup URL (thanks @frostaholic) (#8290)
+- fixed olo_sk: adapt the GraphQL query to the Strapi v5 response format (thanks @Fr1arSK) (#8436)
+- fixed wm_com: apply holiday delays from WM's structured holiday fields (thanks @zivagolee) (#8275)
+- fixed ceb_coburg_de: support per-year street pages (thanks @costajohnt) (#8302)
+- fixed abfallplus: encode the User-Agent header as UTF-8 bytes (thanks @Skalar06) (#8285)
+- fixed landkreis_kusel_de: follow the iCal link of the search result page (thanks @snbd) (#8412)
+- fixed broxbourne_gov_uk: skip blank collection dates without a warning (thanks @SimonLeigh) (#8393)
+- fixed lbbd_gov_uk: handle an empty futurecollections value (thanks @dirtyvanity) (#8357)
+- fixed stockton_gov_uk: no longer fails after the garden waste season ends (thanks @deanlongstaff) (#8282)
+- fixed wolverhampton_gov_uk: no collections returned after the council page change (thanks @chriswtoy) (#8237)
+- fixed kvatg_ch: follow the moved KVA Thurgau plan overview page (thanks @flohzirkus666) (#8362)
+- fixed abfallwirtschaft_vechta_de: use the new Joomla calendar endpoints (thanks @costajohnt) (#8247)
+- fixed rosknroll_fi: adapt to the revamped web service (thanks @zutto) (#8274)
+- fixed kriftel_de: merge the calendars of all published years (thanks @flohzirkus666) (#8497)
+- fixed awg_wuppertal_de: follow the exact street match when the search returns a list (thanks @harshvardhan60792) (#8263)
+- fixed abfall_wiener_neustadt_at: use the site's per-year schedule pages (#8503)
+- fixed apps_ci_minneapolis_mn_us: report a Cloudflare block clearly (thanks @dajo) (#8246)
+- fixed awista_kommunal_de: use curl_cffi and cache the validated action id to avoid HTTP 429 (thanks @Zaunei) (#8506)
+- fixed rsag_de: request the calendar by month index, so it includes next year (thanks @aliassar) (#8468)
+- fixed shropshire_gov_uk: use the new bins.shropshire.gov.uk API with postcode lookup (#8513)
+
+### Other
+
+- fixed the config flow: options no longer carry over between Waste Collection Schedule setups (thanks @sclutzo) (#8315)
+- fixed the calendar: treat the end of the requested range as exclusive (thanks @wit3) (#8124)
+- shipped the existing WCS icon as a local integration brand asset (#8027)
+- docs: fixed a copy/paste issue in abfallwirtschaft_germersheim_de (thanks @wollew) (#8019)
+- docs: updated bodenseekreis_de (thanks @snowstoked) (#8318)
+- docs: point new-source contributions to `release/3.0.0` (#8466)
+- chore: use plain MIT text in LICENSE so GitHub and HACS detect it (#8471)
+
 ## [2.36.0] - 2026-10-25
 
 This release adds Sigtuna, RWM (Sittard-Geleen, Beek, Stein) and Newmarket (ON) to existing sources, and fixes about 45 sources whose providers changed their websites or APIs. No breaking changes and no deprecations; existing configurations keep working.
