@@ -4981,6 +4981,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Söderköping](/doc/source/avfallsapp_se.md) / soderkoping.se
 - [Teknik i Väst (Arvika/Eda)](/doc/source/avfallsapp_se.md) / teknikivast.se
 - [Telge Återvinning](/doc/source/telge_se.md) / telge.se
+- [TEMAB (Tierp)](/doc/source/avfallsapp_se.md) / temab.tierp.se
 - [Timrå kommun](/doc/source/timra_se.md) / timra.se
 - [Trollhättan Energi](/doc/source/trollhattanenergi_se.md) / trollhattanenergi.se
 - [Uddevalla Energi](/doc/source/uddevallaenergi_se.md) / uddevallaenergi.se/privat/sophamtning.html
