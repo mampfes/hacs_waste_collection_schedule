@@ -33,4 +33,4 @@ waste_collection_schedule:
 
 ## How to get the source arguments
 
-This source is deprecated: KAW moved the calendar of Landkreis Mainz-Bingen to Müllmax. Use muellmax_de with service Mzb and mm_frm_ort_sel set to your town as in the Ort list of https://www.muellmax.de/abfallkalender/mzb/res/MzbStart.php. Existing bezirk, ort and saved strasse arguments remain accepted; only ort is used.
+This source is deprecated: KAW moved the calendar of Landkreis Mainz-Bingen to Müllmax. Use muellmax_de with service Mzb and mm_frm_ort_sel set to your town as in the Ort list of https://www.muellmax.de/abfallkalender/mzb/res/MzbStart.php. Existing bezirk, ort and saved strasse arguments remain accepted; only ort is used. Sources set up in the UI are switched to muellmax_de automatically (same entities); YAML configurations have to be changed by hand.
