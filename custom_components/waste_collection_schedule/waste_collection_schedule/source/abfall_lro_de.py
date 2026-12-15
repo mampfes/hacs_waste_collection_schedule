@@ -1,23 +1,20 @@
 """Landkreis Rostock (abfall-lro.de).
 
-TwoStepRetriever shape, with one wrinkle: the lookup page differs depending
-on the municipality. Every municipality except Güstrow lists a municipal PDF
-calendar link on the main page; Güstrow itself is resolved per-street from a
-separate page. ``lookup_url`` picks the right page; ``extract`` mirrors
-whichever of the two HTML shapes applies. The schedule fetch also needs the
-current year and several rhythm/seasonal query params beyond the resolved
-key, which ``schedule_url`` builds into the URL directly (TwoStepRetriever's
-second request has no separate ``params=``).
+Yearly calendar behind a letters lookup, with one wrinkle: the lookup page
+differs depending on the municipality. Every municipality except Güstrow lists
+a municipal PDF calendar link on the main page; Güstrow itself is resolved
+per-street from a separate page. ``_extract_letters`` mirrors whichever of the
+two HTML shapes applies.
 
-Not preserved: the legacy source's December-only next-year prefetch (an
-extra request outside the two-step model) and its cached-letter-then-retry
-fallback (BaseSource performs the lookup fresh on every fetch, same as every
-other TwoStepRetriever source).
+In December the next year is requested too. A year that is not published yet
+is answered with HTTP 200 and the text "Directory not found!", which does not
+parse as a calendar; ``skip_failures_from=1`` skips it for next year only.
+
+Not preserved: the legacy source's cached-letter-then-retry fallback
+(BaseSource performs the lookup fresh on every fetch).
 """
 
-from datetime import datetime
 from typing import ClassVar, final
-from urllib.parse import urlencode
 
 from bs4 import BeautifulSoup, Tag
 from bs4.element import NavigableString
@@ -26,7 +23,7 @@ from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import municipality, street, text_field
 from waste_collection_schedule.exceptions import SourceArgumentNotFoundWithSuggestions
-from waste_collection_schedule.parsers import IcsParser
+from waste_collection_schedule.parsers import EachResponse, IcsParser
 from waste_collection_schedule.transformers import ICSTransformer
 
 API_URL = "https://www.abfall-lro.de/de/abfuhrtermine/"
@@ -66,9 +63,9 @@ def _normalize(text: str) -> str:
     return text.lower().replace(" ", "").replace("(", "").replace(")", "")
 
 
-def _extract_letters(lookup, source) -> str:
-    municipality_name = source.params["municipality"]
-    street_name = source.params.get("street")
+def _extract_letters(lookup, municipality: str, street: str | None = None, **_) -> str:
+    municipality_name = municipality
+    street_name = street
     soup = BeautifulSoup(lookup.text, "html.parser")
 
     if _is_guestrow(municipality_name):
@@ -121,17 +118,18 @@ def _extract_letters(lookup, source) -> str:
     )
 
 
-def _schedule_url(
+def _schedule_params(
+    year,
     letters,
     black_rhythm=None,
     green_rhythm=None,
     black_seasonal=False,
     green_seasonal=False,
     **_,
-) -> str:
+) -> dict:
     args = {
         "letters": letters,
-        "year": datetime.now().year,
+        "year": year,
         # An unset optional field arrives as None; this provider wants the
         # parameter present but empty, so coerce rather than pass "None" through.
         "black": black_rhythm or "",
@@ -143,7 +141,7 @@ def _schedule_url(
         args["bsaison"] = "y"
     if _truthy(green_seasonal):
         args["gsaison"] = "y"
-    return f"{ICAL_URL}?{urlencode(args)}"
+    return args
 
 
 @final
@@ -206,14 +204,16 @@ class Source(BaseSource):
     )
     RAISE_ON_EMPTY = True
 
-    retrieve = retrievers.TwoStepRetriever(
-        lookup_url=lambda municipality, **_: (
-            GUESTROW_URL if _is_guestrow(municipality) else API_URL
+    retrieve = retrievers.YearlyRetriever(
+        prepare=retrievers.Lookup(
+            lambda municipality, **_: (
+                GUESTROW_URL if _is_guestrow(municipality) else API_URL
+            ),
+            pick=_extract_letters,
         ),
-        extract=_extract_letters,
-        schedule_url=_schedule_url,
+        fetch=retrievers.Request(ICAL_URL, params=_schedule_params),
     )
-    parse = IcsParser(regex=r"Leerung (.*)")
+    parse = EachResponse(IcsParser(regex=r"Leerung (.*)"), skip_failures_from=1)
     transform = ICSTransformer(type_value_map=_TYPE_VALUE_MAP, clean=_first_word)
 
     def __init__(
