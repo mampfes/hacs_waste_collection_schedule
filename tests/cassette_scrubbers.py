@@ -427,6 +427,22 @@ def _vattenmiljoresurs_se(
         _set_json(interaction, payload)
 
 
+def _bundaberg_qld_gov_au(
+    interactions: list[dict], args: dict[str, Any], today: str
+) -> None:
+    """Keep the header and the configured street's rows of the 3.6 MB CSV."""
+    street = " " + " ".join(str(args["street_name"]).upper().split()) + " "
+    for interaction in interactions:
+        if not interaction["url"].endswith("/bin-dates/data.csv"):
+            continue
+        text = base64.b64decode(interaction["content_b64"]).decode("utf-8-sig")
+        lines = text.splitlines()
+        kept = lines[:1] + [line for line in lines[1:] if street in line.upper()]
+        interaction["content_b64"] = base64.b64encode(
+            ("\r\n".join(kept) + "\r\n").encode()
+        ).decode()
+
+
 def _data_montpellier3m_fr(
     interactions: list[dict], args: dict[str, Any], today: str
 ) -> None:
@@ -899,6 +915,7 @@ SCRUBBERS: dict[str, Scrubber] = {
     "aksd_hu": _aksd_hu,
     "vattenmiljoresurs_se": _vattenmiljoresurs_se,
     "data_montpellier3m_fr": _data_montpellier3m_fr,
+    "bundaberg_qld_gov_au": _bundaberg_qld_gov_au,
     "potsdam_de": _potsdam_de,
     "valorlux_lu": _valorlux_lu,
     "smiecioplan_pl": _smiecioplan_pl,
