@@ -2063,6 +2063,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Dinkelhausen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Dinslaken](/doc/source/abfallnavi_de.md) / dinslaken.de
 - [Dohr (Dohr)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
+- [Donnersbergkreis](/doc/ics/donnersbergkreis_de.md) / donnersberg.de
 - [Dormagen](/doc/ics/mein_abfallkalender_online.md) / dormagen.de
 - [Dornstadt](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Dornstadt (Bollingen)](/doc/source/buergerportal_de.md) / aw-adk.de
