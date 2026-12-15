@@ -4543,7 +4543,6 @@ If you already have enough information for your municipality/region, you are ver
 - [RAD BV](/doc/source/ximmio_nl.md) / radbv.nl
 - [Rd4](/doc/source/rd4_nl.md) / rd4.nl
 - [Reinigingsdienst Midden Nederland](/doc/source/burgerportaal_nl.md) / rmn.nl
-- [Reinis](/doc/source/hvcgroep_nl.md) / reinis.nl
 - [Rova](/doc/source/rova_nl.md) / rova.nl
 - [RWM](/doc/source/hvcgroep_nl.md) / rwm.nl
 - [Saver](/doc/source/saver_nl.md) / saver.nl

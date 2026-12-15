@@ -33387,14 +33387,6 @@
       "id": "burgerportaal_nl"
     },
     {
-      "title": "Reinis",
-      "module": "hvcgroep_nl",
-      "default_params": {
-        "service": "reinis"
-      },
-      "id": "hvcgroep_nl"
-    },
-    {
       "title": "Rova",
       "module": "rova_nl",
       "default_params": {},
