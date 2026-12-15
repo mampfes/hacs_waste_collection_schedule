@@ -885,7 +885,35 @@ def _citymobile(interactions: list[dict], args: dict[str, Any], today: str) -> N
         )
 
 
+def _drop_service_images(value: Any) -> Any:
+    """``value`` with every ``serviceImage`` emptied, wherever it nests."""
+    if isinstance(value, dict):
+        return {
+            key: "" if key == "serviceImage" else _drop_service_images(item)
+            for key, item in value.items()
+        }
+    if isinstance(value, list):
+        return [_drop_service_images(item) for item in value]
+    return value
+
+
+def _shropshire_gov_uk(
+    interactions: list[dict], args: dict[str, Any], today: str
+) -> None:
+    """Empty the base64 ``serviceImage`` icons of ``getCollectionDays`` (~200 KB).
+
+    Every active service embeds its picture as a data URI; the source reads
+    ``serviceName`` and ``serviceSchedules`` only.
+    """
+    for interaction in interactions:
+        if "serviceImage" in base64.b64decode(interaction["content_b64"]).decode(
+            "utf-8", "replace"
+        ):
+            _set_json(interaction, _drop_service_images(_json(interaction)))
+
+
 SCRUBBERS: dict[str, Scrubber] = {
+    "shropshire_gov_uk": _shropshire_gov_uk,
     "a_region_ch": _citymobile,
     "koeniz_ch": _citymobile,
     "winterthur_ch": _citymobile,
