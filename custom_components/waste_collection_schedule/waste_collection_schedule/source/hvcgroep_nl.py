@@ -60,7 +60,6 @@ class Source(BaseSource):
             "house_number": "1",
             "service": "hvcgroep",
         },
-        "Reinis": {"postal_code": "3201AA", "house_number": "1", "service": "reinis"},
         "RWM": {"postal_code": "6151AC", "house_number": "6", "service": "rwm"},
         "ZRD": {"postal_code": "4691DH", "house_number": "4", "service": "zrd"},
         "Hoorn": {"postal_code": "1628XA", "house_number": "1", "service": "hvcgroep"},
@@ -69,6 +68,10 @@ class Source(BaseSource):
         "no_address_data_uitgeest": {"postal_code": "1911LB", "house_number": "14"}
     }
     COUNTRY = "nl"
+    HOWTO: ClassVar[dict] = {
+        "en": "Reinis is no longer available here: its old address API was shut down. Use the generic `ics` source with the per-address subscription link from https://reinis.nl/kalender (`Abonneer op de ophaalkalender`) instead.",
+        "nl": "Reinis is hier niet meer beschikbaar: de oude adres-API is uitgeschakeld. Gebruik in plaats daarvan de generieke `ics`-bron met de abonnementslink per adres van https://reinis.nl/kalender (`Abonneer op de ophaalkalender`).",  # codespell:ignore adres
+    }
     REGIONS = (
         Region(
             title="Alpen an den Rijn",
@@ -159,7 +162,6 @@ class Source(BaseSource):
             params={"service": "mijnafvalzaken"},
             url="https://mijnafvalzaken.nl",
         ),
-        Region(title="Reinis", params={"service": "reinis"}, url="https://reinis.nl"),
         Region(title="RWM", params={"service": "rwm"}, url="https://rwm.nl"),
         Region(title="ZRD", params={"service": "zrd"}, url="https://zrd.nl"),
     )

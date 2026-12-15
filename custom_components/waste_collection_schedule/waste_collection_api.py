@@ -98,6 +98,8 @@ class WasteCollectionApi:
             day_offset=day_offset,
             ignore_duplicates=ignore_duplicates,
             show_original_label=show_original_label,
+            # canonical waste-type names in the Home Assistant UI language
+            display_language=self._hass.config.language,
         )
 
         if new_shell:
@@ -142,7 +144,7 @@ class WasteCollectionApi:
 
     @callback
     def _fetch_now_callback(self, *_):
-        self._hass.add_job(self._fetch)
+        self._hass.async_add_executor_job(self._fetch)
 
     @callback
     def _update_sensors_callback(self, *_):

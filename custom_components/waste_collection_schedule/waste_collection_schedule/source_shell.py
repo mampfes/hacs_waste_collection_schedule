@@ -4,10 +4,13 @@ import importlib
 import logging
 import traceback
 from collections.abc import Iterable
+from copy import copy
+from threading import Lock
 from typing import Protocol, cast
 
 from .collection import Collection, LegacyCollection
 from .colors import validate_color
+from .waste_types import display_name, normalize_language
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -80,6 +83,7 @@ class Customize:
         use_dedicated_calendar: bool = False,
         dedicated_calendar_title: str | None = None,
         color: str | None = None,
+        day_offset: int | None = None,
     ):
         self._waste_type = waste_type
         self._alias = alias
@@ -89,6 +93,7 @@ class Customize:
         self._color = validate_color(color) if color is not None else None
         self._use_dedicated_calendar = use_dedicated_calendar
         self._dedicated_calendar_title = dedicated_calendar_title
+        self._day_offset = day_offset
 
     @property
     def waste_type(self):
@@ -122,8 +127,13 @@ class Customize:
     def dedicated_calendar_title(self):
         return self._dedicated_calendar_title
 
+    @property
+    def day_offset(self) -> int | None:
+        """Per-type day offset, or None to use the source's day_offset."""
+        return self._day_offset
+
     def __repr__(self):
-        return f"Customize{{waste_type={self._waste_type}, alias={self._alias}, show={self._show}, icon={self._icon}, picture={self._picture}}}"
+        return f"Customize{{waste_type={self._waste_type}, alias={self._alias}, show={self._show}, icon={self._icon}, picture={self._picture}, day_offset={self._day_offset}}}"
 
 
 def _get_customize_key(entry: Collection) -> str:
@@ -169,6 +179,8 @@ def _customize_keys(entry: Collection) -> list[str]:
     # id and display name preferred; de-duplicate in case either equals the
     # description (e.g. an English preserved label, or no description set).
     keys = [entry.waste_type.id, entry.type]
+    if entry.original_label:
+        keys.append(entry.original_label)
     if entry.description:
         keys.append(entry.description)
     return list(dict.fromkeys(keys))
@@ -181,17 +193,40 @@ def filter_function(entry: Collection, customize: dict[str, Customize]):
     return c.show
 
 
-def customize_function(entry: Collection, customize: dict[str, Customize]):
+def resolve_day_offset(
+    entry: Collection, customize: dict[str, Customize], default: int
+) -> int:
+    """Day offset for ``entry``: its customize entry's, else ``default``.
+
+    Uses the same lookup as :func:`customize_function` (exact keys before
+    globs, legacy vs new-style keys), so it must be called *before*
+    customize_function renames the entry via an alias. A per-type value
+    replaces the source-level ``default`` rather than adding to it; ``None``
+    means "not set" and falls back to ``default``.
+    """
     c = _match_customize_keys(customize, _customize_keys(entry))
+    if c is not None and c.day_offset is not None:
+        return c.day_offset
+    return default
+
+
+def customize_function(entry: Collection, customize: dict[str, Customize]):
+    keys = _customize_keys(entry)
+    c = _match_customize_keys(customize, keys)
     if c is not None:
+        entry._customize_key = c.waste_type
         if c.alias is not None:
             entry.set_type(c.alias)
         if c.icon is not None:
             entry.set_icon(c.icon)
         if c.picture is not None:
             entry.set_picture(c.picture)
-        if c.color is not None:
-            entry.set_color(c.color)
+    color = _match_customize_keys(
+        {k: v for k, v in customize.items() if v.color is not None},
+        [entry.original_label, *keys] if entry.original_label else keys,
+    )
+    if color is not None:
+        entry.set_color(color.color)
     return entry
 
 
@@ -201,18 +236,8 @@ def apply_day_offset(entry: Collection, day_offset: int) -> Collection:
 
 
 def raw_labels_of(entries: Iterable[Collection]) -> list[str]:
-    """The provider's original labels carried on ``entries`` (#7444).
-
-    Only auto-carried raw labels (``description_is_raw_label_fallback``), never
-    a source's genuine description such as an ICS DESCRIPTION.
-    """
-    return sorted(
-        {
-            e.description.strip()
-            for e in entries
-            if e.description_is_raw_label_fallback and e.description
-        }
-    )
+    """Retained provider labels, independently of visible descriptions."""
+    return sorted({e.original_label for e in entries if e.original_label})
 
 
 class SourceShell:
@@ -228,6 +253,7 @@ class SourceShell:
         day_offset: int,
         ignore_duplicates: bool = False,
         show_original_label: bool = True,
+        display_language: str | None = None,
     ):
         self._source = source
         self._customize = customize
@@ -238,10 +264,42 @@ class SourceShell:
         self._unique_id = unique_id
         self._refreshtime: datetime.datetime | None = None
         self._entries: list[Collection] = []
+        self._sensor_entries: list[Collection] = []
         self._day_offset = day_offset
         self._ignore_duplicates = ignore_duplicates
         self._show_original_label = show_original_label
         self._raw_labels: list[str] = []
+        # Language of the canonical waste-type names this shell renders. Held
+        # per shell and bound to every collection it fetches, instead of a
+        # process-wide setting that a fetch on an executor thread would read
+        # (#7025). Home Assistant sets it from hass.config.language.
+        self._display_language = normalize_language(display_language)
+        self._entries_lock = Lock()
+
+    @property
+    def display_language(self) -> str:
+        return self._display_language
+
+    def set_display_language(self, language: str | None) -> None:
+        """Change the display language and re-render the current entries.
+
+        Called on the event loop (entry setup, reload); the next fetch binds
+        the new language to its entries as well.
+        """
+        with self._entries_lock:
+            self._display_language = normalize_language(language)
+            self._bind_display_language(self._sensor_entries)
+            if self._sensor_entries:
+                # Merge afresh: the visible fallback descriptions depend on
+                # language, and the previous merge may have hidden a label.
+                self._entries = self._calendar_entries()
+            else:
+                self._bind_display_language(self._entries)
+
+    def _bind_display_language(self, entries: Iterable[Collection]) -> None:
+        language = self._display_language
+        for e in entries:
+            e.set_display_language(language)
 
     @property
     def raw_labels(self) -> list[str]:
@@ -286,7 +344,20 @@ class SourceShell:
                 f"fetch failed for source {self._title}:\n{traceback.format_exc()}"
             )
             return False
+        # Provider I/O stays outside the lock. Language binding, customization
+        # and publication form one operation with respect to language changes.
+        entries = list(entries)
+        with self._entries_lock:
+            return self._process_entries(entries)
+
+    def _process_entries(self, entries: list[Collection]) -> bool:
+        """Bind and publish a fetch while holding ``_entries_lock``."""
         self._refreshtime = datetime.datetime.now()
+
+        # Bind the display language before anything reads ``type``: customize
+        # matching below compares the localised name, as the config flow
+        # stored it.
+        self._bind_display_language(entries)
 
         # Strip incidental whitespace from legacy sources' raw type strings.
         #
@@ -307,20 +378,22 @@ class SourceShell:
 
         # Remember the raw labels before any of them are hidden below, so the
         # config flow can offer them in the customize selection (#7444).
-        entries = list(entries)
         self._raw_labels = raw_labels_of(entries)
 
         # filter hidden entries
-        entries = filter(lambda x: filter_function(x, self._customize), entries)
+        visible = filter(lambda x: filter_function(x, self._customize), entries)
 
-        # customize fetched entries
-        entries = (customize_function(x, self._customize) for x in entries)
-
-        # apply day offset
-        if self._day_offset != 0:
-            entries = (apply_day_offset(x, self._day_offset) for x in entries)
-
-        result = list(entries)
+        # customize fetched entries and apply the day offset. The offset is
+        # resolved per entry before customize_function runs, because an alias
+        # renames the entry and would change which customize key it matches.
+        # A per-type customize day_offset replaces the source-level one.
+        result: list[Collection] = []
+        for x in visible:
+            offset = resolve_day_offset(x, self._customize, self._day_offset)
+            x = customize_function(x, self._customize)
+            if offset != 0:
+                x = apply_day_offset(x, offset)
+            result.append(x)
 
         # Hide a transformer's auto-carried raw label (carry_raw_label) if the
         # user doesn't want it — but never a source's own genuine description
@@ -333,39 +406,27 @@ class SourceShell:
                 if e.description_is_raw_label_fallback:
                     e.set_description(None)
 
-        # Remove duplicate (date, identity) pairs, folding any distinguishing
-        # description from a discarded duplicate into the entry that's kept
-        # instead of just dropping it.
-        #
-        # Keyed on Collection._identity_key (locale-independent: the
-        # customize alias if one was set, else the canonical WasteType.id),
-        # not the displayed .type — two entries must not compare equal in one
-        # UI language and unequal in another. This also catches a case that
-        # slipping .type in as the key could not: a source's type_value_map
-        # can map several distinct provider labels (e.g. a bin-size or
-        # rhythm variant it can't yet filter by) onto one canonical type, and
-        # where the underlying schedules overlap on some dates, the two
-        # entries for that day would otherwise show up as a visible
-        # duplicate once canonicalisation makes their labels identical (see
-        # abfall_neunkirchen_siegerland_de and koppl_at).
+        # Sensor filters need the distinct bins before the calendar's merge.
+        # Copy because merging descriptions below mutates the retained event.
+        self._sensor_entries = [copy(e) for e in result]
+
+        self._entries = self._calendar_entries()
+        return True
+
+    def _calendar_entries(self) -> list[Collection]:
+        """Build the display view without mutating the distinct sensor bins."""
+        result = [copy(e) for e in self._sensor_entries]
         if self._ignore_duplicates:
             by_key: dict[tuple, Collection] = {}
-            order: list[tuple] = []
             for e in result:
                 key = (e.date, e._identity_key)
                 kept = by_key.get(key)
                 if kept is None:
                     by_key[key] = e
-                    order.append(key)
-                elif e.description and e.description != kept.description:
-                    merged = ", ".join(
-                        dict.fromkeys(filter(None, [kept.description, e.description]))
-                    )
-                    kept.set_description(merged)
-            result = [by_key[key] for key in order]
-
-        self._entries = result
-        return True
+                else:
+                    kept._merge_description(e)
+            result = list(by_key.values())
+        return result
 
     def get_dedicated_calendar_types(self) -> set[str]:
         """Return set of waste types with a dedicated calendar.
@@ -397,7 +458,17 @@ class SourceShell:
         if c is not None and c.alias:
             return c.alias
 
-        return type
+        for entry in self._entries:
+            if type in (entry.type, entry.waste_type.id):
+                return entry.type
+        return next(
+            (
+                display_name(t, self._display_language)
+                for t in getattr(self._source, "WASTE_TYPES", ())
+                if t.id == type
+            ),
+            type,
+        )
 
     @staticmethod
     def create(
@@ -408,6 +479,7 @@ class SourceShell:
         day_offset: int = 0,
         ignore_duplicates: bool | None = None,
         show_original_label: bool = True,
+        display_language: str | None = None,
     ) -> "SourceShell | None":
         """Build a SourceShell for ``source_name``.
 
@@ -493,6 +565,7 @@ class SourceShell:
             day_offset=day_offset,
             ignore_duplicates=ignore_duplicates,
             show_original_label=show_original_label,
+            display_language=display_language,
         )
 
         return g

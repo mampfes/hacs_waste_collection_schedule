@@ -117,6 +117,7 @@ class Source(BaseSource):
             "ICS_DOWNLOAD": form.ics_download,
             "REQUEST_TOKEN": form.request_token,
         },
+        headers={"Origin": URL},
     )
     parse = IcsParser()
     transform = ICSTransformer(

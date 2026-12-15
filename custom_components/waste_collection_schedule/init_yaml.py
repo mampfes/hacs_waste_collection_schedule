@@ -10,6 +10,7 @@ from homeassistant.const import CONF_NAME, CONF_VALUE_TEMPLATE
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.discovery import async_load_platform
 
+from .frontend_registration import YAML_CONFIGURED, async_register_frontend
 from .service import get_fetch_all_service
 from .waste_collection_api import WasteCollectionApi
 
@@ -20,6 +21,8 @@ from . import const  # type: ignore # isort:skip # noqa: E402
 from waste_collection_schedule import Customize  # type: ignore # isort:skip # noqa: E402
 
 from waste_collection_schedule.colors import validate_color  # noqa: E402
+
+from .sensor_schema import yaml_sensor_fields  # noqa: E402
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -33,11 +36,16 @@ CUSTOMIZE_CONFIG = vol.Schema(
         vol.Optional(const.CONF_COLOR): validate_color,
         vol.Optional(const.CONF_USE_DEDICATED_CALENDAR): cv.boolean,
         vol.Optional(const.CONF_DEDICATED_CALENDAR_TITLE): cv.string,
+        # Per-type day offset; replaces the source-level day_offset for this
+        # type. Omitted means "use the source's day_offset".
+        vol.Optional(const.CONF_DAY_OFFSET): int,
     }
 )
 
+
 SENSOR_CONFIG = vol.Schema(
     {
+        **yaml_sensor_fields(),
         vol.Required(CONF_NAME): cv.string,
         vol.Optional(const.CONF_SOURCE_INDEX, default=0): vol.Any(
             cv.positive_int, vol.All(cv.ensure_list, [cv.positive_int])
@@ -111,14 +119,12 @@ CONFIG_SCHEMA = vol.Schema(
 
 async def async_setup(hass: HomeAssistant, config: dict) -> bool:
     """Set up the component. config contains data from configuration.yaml."""
-    from waste_collection_schedule.waste_types import set_display_language
-
-    # Show canonical waste-type names in the Home Assistant UI language.
-    set_display_language(hass.config.language)
+    await async_register_frontend(hass)
 
     # Skip for config flow
     if const.DOMAIN not in config:
         return True
+    hass.data[YAML_CONFIGURED] = True
 
     # create empty api object as singleton
     api = WasteCollectionApi(
@@ -148,6 +154,7 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
                 dedicated_calendar_title=c.get(
                     const.CONF_DEDICATED_CALENDAR_TITLE, False
                 ),
+                day_offset=c.get(const.CONF_DAY_OFFSET),
             )
 
         await hass.async_add_executor_job(
@@ -183,8 +190,12 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
         )
 
     # Register new Service fetch_data
-    hass.services.async_register(
-        const.DOMAIN, "fetch_data", get_fetch_all_service(hass), schema=vol.Schema({})
-    )
+    if not hass.services.has_service(const.DOMAIN, "fetch_data"):
+        hass.services.async_register(
+            const.DOMAIN,
+            "fetch_data",
+            get_fetch_all_service(hass),
+            schema=vol.Schema({}),
+        )
 
     return True

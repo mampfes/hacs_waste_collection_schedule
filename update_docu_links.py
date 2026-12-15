@@ -14,7 +14,13 @@ from typing import Any, NotRequired, TypedDict, TypeVar
 import yaml
 
 from default_translations import default_descriptions, default_translations
-from doc_generator import _is_base_source, render_source_doc
+from doc_generator import (
+    GENERATED_MD_HEADER,
+    GENERATED_SECTION_NOTICE,
+    _is_base_source,
+    render_source_doc,
+)
+from sensor_translations import apply_sensor_translations
 
 SECRET_FILENAME = "secrets.yaml"
 SECRET_REGEX = re.compile(r"!secret\s(\w+)")
@@ -44,7 +50,21 @@ END_COUNTRY_SECTION = "<!--End of country section-->"
 START_SERVICE_SECTION = "<!--Begin of service section-->"
 END_SERVICE_SECTION = "<!--End of service section-->"
 
-LANGUAGES = ["en", "de", "it", "fr", "nl", "sl", "da", "fi"]
+LANGUAGES = [
+    "en",
+    "de",
+    "it",
+    "fr",
+    "nl",
+    "sl",
+    "da",
+    "fi",
+    "sv",
+    "nb",
+    "sk",
+    "hr",
+    "pl",
+]
 ARG_TRANSLATIONS_TO_KEEP = ["calendar_title"]
 ARG_DESCRIPTIONS_TO_KEEP = ["calendar_title"]
 ARG_GENERAL_KEYS_TO_KEEP = ["title", "description"]
@@ -637,7 +657,7 @@ def write_ics_md_file(filename: Path, data: IcsSourceData) -> None:
         )
         return
 
-    md = f"# {data['title']}\n"
+    md = GENERATED_MD_HEADER + f"# {data['title']}\n"
     md += "\n"
     md += f"{data['title']} is supported by the generic [ICS](/doc/source/ics.md) source. For all available configuration options, please refer to the source description.\n"
     md += "\n"
@@ -658,7 +678,7 @@ def write_ics_md_file(filename: Path, data: IcsSourceData) -> None:
         md += "  sources:\n"
         md += "    - name: ics\n"
         md += "      args:\n"
-        md += multiline_indent(yaml.dump(tc).rstrip("\n"), 8) + "\n"
+        md += multiline_indent(yaml.dump(tc, allow_unicode=True).rstrip("\n"), 8) + "\n"
         md += "```\n"
         # md += "\n"
     with open(filename, "w", encoding="utf-8", newline="\n") as f:
@@ -878,6 +898,7 @@ def update_json(
             encoding="utf-8",
         ) as f:
             translations = json.load(f)
+        apply_sensor_translations(translations, lang)
 
         translation_for_all = {}
         description_for_all_args = {}
@@ -1044,7 +1065,11 @@ def update_readme_md(countries: dict[str, list[SourceInfo]]):
         str += "</details>\n"
         str += "\n"
 
-    _patch_file(PROJECT_ROOT / "README.md", "country", str)
+    _patch_file(
+        PROJECT_ROOT / "README.md",
+        "country",
+        GENERATED_SECTION_NOTICE + "\n" + str,
+    )
 
 
 def update_info_md(countries: dict[str, list[SourceInfo]]):
@@ -1132,6 +1157,10 @@ COUNTRYCODES = [
     {
         "code": "ca",
         "name": "Canada",
+    },
+    {
+        "code": "hr",
+        "name": "Croatia",
     },
     {
         "code": "cz",

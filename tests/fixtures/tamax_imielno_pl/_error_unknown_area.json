@@ -1,0 +1,33 @@
+{
+  "recorded_at": "2026-11-03",
+  "interactions": [
+    {
+      "key": "GET https://www.tamax.net.pl/harmonogramy/swietokrzyskie/gmina-imielno/ ",
+      "method": "GET",
+      "url": "https://www.tamax.net.pl/harmonogramy/swietokrzyskie/gmina-imielno/",
+      "final_url": "https://www.tamax.net.pl/harmonogramy/swietokrzyskie/gmina-imielno/",
+      "body": "",
+      "status": 200,
+      "encoding": "UTF-8",
+      "headers": {
+        "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+        "cache-control": "no-store, no-cache, must-revalidate",
+        "pragma": "no-cache",
+        "content-type": "text/html; charset=UTF-8",
+        "link": "<https://www.tamax.net.pl/wp-json/>; rel=\"https://api.w.org/\", <https://www.tamax.net.pl/wp-json/wp/v2/pages/13621>; rel=\"alternate\"; title=\"JSON\"; type=\"application/json\", <https://www.tamax.net.pl/?p=13621>; rel=shortlink",
+        "vary": "Accept-Encoding",
+        "server": "LiteSpeed",
+        "alt-svc": "h3=\":443\"; ma=2592000, h3-29=\":443\"; ma=2592000, h3-Q050=\":443\"; ma=2592000, h3-Q046=\":443\"; ma=2592000, h3-Q043=\":443\"; ma=2592000, quic=\":443\"; ma=2592000; v=\"43,46\"",
+        "x-litespeed-cache": "hit",
+        "content-encoding": "gzip",
+        "content-length": "42169",
+        "date": "Mon, 02 Nov 2026 23:10:11 GMT"
+      },
+      "content_b64": "PGh0bWw+PGJvZHk+PGRpdiBhcmlhLWNvbnRyb2xzPSJlbGVtZW50b3ItdGFiLWNvbnRlbnQtMTUyMSIgYXJpYS1leHBhbmRlZD0iZmFsc2UiIGNsYXNzPSJlbGVtZW50b3ItdGFiLXRpdGxlIiBkYXRhLXRhYj0iMSIgaWQ9ImVsZW1lbnRvci10YWItdGl0bGUtMTUyMSIgcm9sZT0iYnV0dG9uIj4KPHNwYW4gYXJpYS1oaWRkZW49InRydWUiIGNsYXNzPSJlbGVtZW50b3ItdG9nZ2xlLWljb24gZWxlbWVudG9yLXRvZ2dsZS1pY29uLWxlZnQiPgo8c3BhbiBjbGFzcz0iZWxlbWVudG9yLXRvZ2dsZS1pY29uLWNsb3NlZCI+PGkgY2xhc3M9ImZhcyBmYS1jaGV2cm9uLWRvd24iPjwvaT48L3NwYW4+CjxzcGFuIGNsYXNzPSJlbGVtZW50b3ItdG9nZ2xlLWljb24tb3BlbmVkIj48aSBjbGFzcz0iZWxlbWVudG9yLXRvZ2dsZS1pY29uLW9wZW5lZCBmYXMgZmEtY2hldnJvbi11cCI+PC9pPjwvc3Bhbj4KPC9zcGFuPgo8YSBjbGFzcz0iZWxlbWVudG9yLXRvZ2dsZS10aXRsZSIgdGFiaW5kZXg9IjAiPkdtaW5hIEltaWVsbm8gKG1pZXN6a2HFhGN5KTwvYT4KPC9kaXY+CjxkaXYgYXJpYS1sYWJlbGxlZGJ5PSJlbGVtZW50b3ItdGFiLXRpdGxlLTE1MjEiIGNsYXNzPSJlbGVtZW50b3ItdGFiLWNvbnRlbnQgZWxlbWVudG9yLWNsZWFyZml4IiBkYXRhLXRhYj0iMSIgaWQ9ImVsZW1lbnRvci10YWItY29udGVudC0xNTIxIiByb2xlPSJyZWdpb24iPjxwPjxzdHJvbmc+SGFybW9ub2dyYW0gSW1pZWxubyAyMDI2IOKAkyA8YSBocmVmPSJodHRwczovL3d3dy50YW1heC5uZXQucGwvd3AtY29udGVudC91cGxvYWRzLzIwMjYvMDEvSGFybW9ub2dyYW0tSW1pZWxuby5wZGYiPnBvYmllcnogcGxpayAocGRmLCAxMjlLQik8L2E+PC9zdHJvbmc+PC9wPjwvZGl2PjwvYm9keT48L2h0bWw+"
+    }
+  ],
+  "expected_error": {
+    "type": "SourceArgumentNotFoundWithSuggestions",
+    "message": "We could not find values for the argument 'area' with the value 'not a route', you may want to use one of the following: ['Borszowice', 'Motkowice', 'Wygoda', 'Be\u0142k', 'Grudzyny', 'Kaw\u0119czyn', 'Mierzwin', 'Opatkowice Cysterskie', 'Opatkowice Drewniane', 'Opatkowice Murowane', 'Opatkowice Poja\u0142owskie', 'Zegartowice', 'Dalechowy', 'Dzierszyn', 'Helen\u00f3wka', 'Jakub\u00f3w', 'Karczunek', 'Rajchotka', 'Imielno', 'Imielnica', 'Sobowice', 'Stawy']"
+  }
+}

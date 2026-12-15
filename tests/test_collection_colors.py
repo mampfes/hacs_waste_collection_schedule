@@ -16,7 +16,7 @@ sys.path.append(
 # path, and no other test module has appended it yet when this one is collected.
 sys.path.append(str(Path(__file__).parents[1]))
 
-from waste_collection_schedule import Collection
+from waste_collection_schedule import Collection, CollectionBase
 from waste_collection_schedule.collection import CollectionGroup
 from waste_collection_schedule.source.ecoharmonogram_pl import Source
 from waste_collection_schedule.source_shell import Customize, customize_function
@@ -132,6 +132,50 @@ def test_home_assistant_json_emits_color_metadata():
     assert payload["upcoming"][0]["color_source"] == "source"
 
 
+def test_neunkirchen_siegerland_applies_bin_lid_colours_by_ics_summary():
+    """Provider lid colours via ICSTransformer.color_key; unlisted labels stay default."""
+    from datetime import date
+
+    from waste_collection_schedule.source.abfall_neunkirchen_siegerland_de import (
+        _COLOUR_MAP,
+        Source,
+    )
+    from waste_collection_schedule.waste_types import (
+        GARDEN_WASTE,
+        GENERAL_WASTE,
+        HAZARDOUS,
+        ORGANIC,
+        PAPER,
+        RECYCLABLES,
+    )
+
+    day = date(2099, 9, 14)
+    expected = {
+        "Gelbe Tonne": (RECYCLABLES, "#FDD835"),
+        "Papiertonne / Papiercontainer": (PAPER, "#1E88E5"),
+        "Biotonne": (ORGANIC, "#795548"),
+        "Restmülltonne": (GENERAL_WASTE, "#424242"),
+        "Spartonne Restmüll": (GENERAL_WASTE, "#424242"),
+        "Container Restmüll": (GENERAL_WASTE, "#424242"),
+    }
+    for label, (waste_type, color) in expected.items():
+        entry = Source.transform((day, label))
+        assert entry.waste_type == waste_type
+        assert entry.color == color
+        assert entry.color_source == "source"
+        assert _COLOUR_MAP[label] == color
+
+    for label, waste_type in (
+        ("Astschnittsammlung", GARDEN_WASTE),
+        ("Schadstoffsammlung", HAZARDOUS),
+    ):
+        entry = Source.transform((day, label))
+        assert entry.waste_type == waste_type
+        assert entry.color == waste_type.color
+        assert entry.color_source == "default"
+        assert label not in _COLOUR_MAP
+
+
 def test_provider_can_supply_a_local_color_mapping():
     from waste_collection_schedule.transformers import JsonTransformer
 
@@ -193,6 +237,7 @@ def _sensor(cls, refreshtime=None):
         day_switch_time = time(23, 59)
 
     sensor = object.__new__(cls)
+    sensor._record = {}
     sensor._aggregator = Aggregator()
     sensor._api = None
     sensor._coordinator = Coordinator()
@@ -244,3 +289,24 @@ def test_a_sensor_mode_picks_the_sensor_class():
     assert SENSOR_CLASSES[SENSOR_MODE_LAST_UPDATE] is LastUpdateSensor
     # No mode (every sensor stored before the modes existed) stays a plain sensor.
     assert SENSOR_CLASSES.get(None, ScheduleSensor) is ScheduleSensor
+
+
+def test_storage_dict_round_trip_keeps_type_identity_and_colors():
+    paper = Collection(date=D, waste_type=PAPER, color="#123456")
+    paper.set_color("#abcdef")
+    paper.set_type("Blue bin")
+    paper.set_location("Main St")
+    paper.set_description_from_raw_label("Altpapier")
+    legacy = Collection(date=D, t="Glass", icon="mdi:bottle-wine", color="#00ff00")
+
+    for entry in (paper, legacy):
+        stored = json.loads(json.dumps(entry.as_storage_dict()))
+        restored = CollectionBase.from_storage_dict(stored)
+        assert restored == entry
+        assert restored.as_storage_dict() == entry.as_storage_dict()
+        assert restored.as_dict() == entry.as_dict()
+
+    restored = CollectionBase.from_storage_dict(paper.as_storage_dict())
+    assert restored.waste_type is PAPER
+    assert (restored.color, restored.color_source) == ("#ABCDEF", "customize")
+    assert restored.description_is_raw_label_fallback

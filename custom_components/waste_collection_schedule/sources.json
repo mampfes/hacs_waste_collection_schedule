@@ -75,6 +75,12 @@
       "id": "banyule_vic_gov_au"
     },
     {
+      "title": "Bass Coast Shire Council",
+      "module": "basscoast_vic_gov_au",
+      "default_params": {},
+      "id": "basscoast_vic_gov_au"
+    },
+    {
       "title": "Bathurst Regional Council",
       "module": "bathurst_nsw_gov_au",
       "default_params": {},
@@ -396,6 +402,12 @@
       "module": "manningham_vic_gov_au",
       "default_params": {},
       "id": "manningham_vic_gov_au"
+    },
+    {
+      "title": "City of Marion",
+      "module": "marion_sa_gov_au",
+      "default_params": {},
+      "id": "marion_sa_gov_au"
     },
     {
       "title": "City of Melbourne",
@@ -915,6 +927,12 @@
       "id": "lanecove_nsw_gov_au"
     },
     {
+      "title": "Latrobe City Council",
+      "module": "latrobe_vic_gov_au",
+      "default_params": {},
+      "id": "latrobe_vic_gov_au"
+    },
+    {
       "title": "Launceston City Council",
       "module": "launceston_tas_gov_au",
       "default_params": {},
@@ -1371,6 +1389,12 @@
       "id": "thehills_nsw_gov_au"
     },
     {
+      "title": "Toowoomba Regional Council",
+      "module": "tr_qld_gov_au",
+      "default_params": {},
+      "id": "tr_qld_gov_au"
+    },
+    {
       "title": "Town of Bassendean",
       "module": "bassendean_wa_gov_au",
       "default_params": {},
@@ -1435,6 +1459,12 @@
       "module": "wastetrack_net",
       "default_params": {},
       "id": "wastetrack_net"
+    },
+    {
+      "title": "Waverley Council",
+      "module": "waverley_nsw_gov_au",
+      "default_params": {},
+      "id": "waverley_nsw_gov_au"
     },
     {
       "title": "Wellington Shire Council",
@@ -1641,6 +1671,12 @@
       "module": "ics",
       "default_params": {},
       "id": "ics_muellapp_com"
+    },
+    {
+      "title": "Aurolzm\u00fcnster",
+      "module": "aurolzmuenster_at",
+      "default_params": {},
+      "id": "aurolzmuenster_at"
     },
     {
       "title": "Bad Aussee",
@@ -2249,6 +2285,14 @@
       "id": "citiesapps_com"
     },
     {
+      "title": "Gaming",
+      "module": "scheibbs_umweltverbaende_at",
+      "default_params": {
+        "region": "Gaming"
+      },
+      "id": "scheibbs_umweltverbaende_at"
+    },
+    {
       "title": "Gattendorf",
       "module": "citiesapps_com",
       "default_params": {},
@@ -2471,6 +2515,22 @@
       "id": "citiesapps_com"
     },
     {
+      "title": "Gresten",
+      "module": "scheibbs_umweltverbaende_at",
+      "default_params": {
+        "region": "Gresten"
+      },
+      "id": "scheibbs_umweltverbaende_at"
+    },
+    {
+      "title": "Gresten-Land",
+      "module": "scheibbs_umweltverbaende_at",
+      "default_params": {
+        "region": "Gresten-Land"
+      },
+      "id": "scheibbs_umweltverbaende_at"
+    },
+    {
       "title": "Gro\u00dfkirchheim",
       "module": "ics",
       "default_params": {},
@@ -2567,6 +2627,12 @@
       "id": "umweltverbaende_at"
     },
     {
+      "title": "GVA Tulln",
+      "module": "gvatulln_at",
+      "default_params": {},
+      "id": "gvatulln_at"
+    },
+    {
       "title": "GVA Waidhofen/Thaya",
       "module": "umweltverbaende_at",
       "default_params": {
@@ -2611,6 +2677,14 @@
       "id": "gaenserndorf_city_at"
     },
     {
+      "title": "G\u00f6stling an der Ybbs",
+      "module": "scheibbs_umweltverbaende_at",
+      "default_params": {
+        "region": "G\u00f6stling an der Ybbs"
+      },
+      "id": "scheibbs_umweltverbaende_at"
+    },
+    {
       "title": "G\u00fcssing",
       "module": "citiesapps_com",
       "default_params": {},
@@ -2630,6 +2704,12 @@
     },
     {
       "title": "Hagenberg im M\u00fchlkreis",
+      "module": "citiesapps_com",
+      "default_params": {},
+      "id": "citiesapps_com"
+    },
+    {
+      "title": "Hallein",
       "module": "citiesapps_com",
       "default_params": {},
       "id": "citiesapps_com"
@@ -2945,6 +3025,12 @@
       "id": "ics_muellapp_com"
     },
     {
+      "title": "Kirchham",
+      "module": "kirchham_at",
+      "default_params": {},
+      "id": "kirchham_at"
+    },
+    {
       "title": "Kittsee",
       "module": "citiesapps_com",
       "default_params": {},
@@ -3243,6 +3329,14 @@
       "module": "ics",
       "default_params": {},
       "id": "ics_muellapp_com"
+    },
+    {
+      "title": "Lunz am See",
+      "module": "scheibbs_umweltverbaende_at",
+      "default_params": {
+        "region": "Lunz am See"
+      },
+      "id": "scheibbs_umweltverbaende_at"
     },
     {
       "title": "Lurnfeld",
@@ -3563,6 +3657,12 @@
       "id": "ics_muellapp_com"
     },
     {
+      "title": "Nestelbach bei Graz",
+      "module": "nestelbach_graz_gv_at",
+      "default_params": {},
+      "id": "nestelbach_graz_gv_at"
+    },
+    {
       "title": "Neudau",
       "module": "citiesapps_com",
       "default_params": {},
@@ -3627,6 +3727,14 @@
       "module": "ics",
       "default_params": {},
       "id": "ics_muellapp_com"
+    },
+    {
+      "title": "Oberndorf an der Melk",
+      "module": "scheibbs_umweltverbaende_at",
+      "default_params": {
+        "region": "Oberndorf an der Melk"
+      },
+      "id": "scheibbs_umweltverbaende_at"
     },
     {
       "title": "Oberndorf bei Schwanenstadt",
@@ -3857,6 +3965,22 @@
       "id": "puchbeihallein_gv_at"
     },
     {
+      "title": "Puchenstuben",
+      "module": "scheibbs_umweltverbaende_at",
+      "default_params": {
+        "region": "Puchenstuben"
+      },
+      "id": "scheibbs_umweltverbaende_at"
+    },
+    {
+      "title": "Purgstall an der Erlauf",
+      "module": "scheibbs_umweltverbaende_at",
+      "default_params": {
+        "region": "Purgstall an der Erlauf"
+      },
+      "id": "scheibbs_umweltverbaende_at"
+    },
+    {
       "title": "P\u00f6chlarn",
       "module": "citiesapps_com",
       "default_params": {},
@@ -3923,6 +4047,14 @@
       "id": "ics_muellapp_com"
     },
     {
+      "title": "Randegg",
+      "module": "scheibbs_umweltverbaende_at",
+      "default_params": {
+        "region": "Randegg"
+      },
+      "id": "scheibbs_umweltverbaende_at"
+    },
+    {
       "title": "Rangersdorf",
       "module": "ics",
       "default_params": {},
@@ -3957,6 +4089,14 @@
       "module": "ics",
       "default_params": {},
       "id": "ics_muellapp_com"
+    },
+    {
+      "title": "Reinsberg",
+      "module": "scheibbs_umweltverbaende_at",
+      "default_params": {
+        "region": "Reinsberg"
+      },
+      "id": "scheibbs_umweltverbaende_at"
     },
     {
       "title": "Reith im Alpbachtal",
@@ -4043,6 +4183,22 @@
       "id": "ics_muellapp_com"
     },
     {
+      "title": "Sankt Anton an der Je\u00dfnitz",
+      "module": "scheibbs_umweltverbaende_at",
+      "default_params": {
+        "region": "Sankt Anton an der Je\u00dfnitz"
+      },
+      "id": "scheibbs_umweltverbaende_at"
+    },
+    {
+      "title": "Sankt Georgen an der Leys",
+      "module": "scheibbs_umweltverbaende_at",
+      "default_params": {
+        "region": "Sankt Georgen an der Leys"
+      },
+      "id": "scheibbs_umweltverbaende_at"
+    },
+    {
       "title": "Sankt Georgen an der Stiefing",
       "module": "citiesapps_com",
       "default_params": {},
@@ -4071,6 +4227,14 @@
       "module": "ics",
       "default_params": {},
       "id": "ics_gem2go_dev"
+    },
+    {
+      "title": "Scheibbs",
+      "module": "scheibbs_umweltverbaende_at",
+      "default_params": {
+        "region": "Scheibbs"
+      },
+      "id": "scheibbs_umweltverbaende_at"
     },
     {
       "title": "Schiefling am W\u00f6rthersee",
@@ -4265,6 +4429,12 @@
       "id": "citiesapps_com"
     },
     {
+      "title": "St. Georgen bei Salzburg",
+      "module": "gem_georgen_salzburg_at",
+      "default_params": {},
+      "id": "gem_georgen_salzburg_at"
+    },
+    {
       "title": "St. Jakob im Rosental",
       "module": "ics",
       "default_params": {},
@@ -4457,6 +4627,14 @@
       "module": "citiesapps_com",
       "default_params": {},
       "id": "citiesapps_com"
+    },
+    {
+      "title": "Steinakirchen am Forst",
+      "module": "scheibbs_umweltverbaende_at",
+      "default_params": {
+        "region": "Steinakirchen am Forst"
+      },
+      "id": "scheibbs_umweltverbaende_at"
     },
     {
       "title": "Steinbrunn",
@@ -4771,6 +4949,14 @@
       "id": "citiesapps_com"
     },
     {
+      "title": "Wang",
+      "module": "scheibbs_umweltverbaende_at",
+      "default_params": {
+        "region": "Wang"
+      },
+      "id": "scheibbs_umweltverbaende_at"
+    },
+    {
       "title": "Wartberg ob der Aist",
       "module": "citiesapps_com",
       "default_params": {},
@@ -4849,6 +5035,22 @@
       "id": "citiesapps_com"
     },
     {
+      "title": "Wieselburg",
+      "module": "scheibbs_umweltverbaende_at",
+      "default_params": {
+        "region": "Wieselburg"
+      },
+      "id": "scheibbs_umweltverbaende_at"
+    },
+    {
+      "title": "Wieselburg-Land",
+      "module": "scheibbs_umweltverbaende_at",
+      "default_params": {
+        "region": "Wieselburg-Land"
+      },
+      "id": "scheibbs_umweltverbaende_at"
+    },
+    {
       "title": "Wiesen",
       "module": "citiesapps_com",
       "default_params": {},
@@ -4895,6 +5097,14 @@
       "module": "citiesapps_com",
       "default_params": {},
       "id": "citiesapps_com"
+    },
+    {
+      "title": "Wolfpassing",
+      "module": "scheibbs_umweltverbaende_at",
+      "default_params": {
+        "region": "Wolfpassing"
+      },
+      "id": "scheibbs_umweltverbaende_at"
     },
     {
       "title": "Wolfsberg",
@@ -5427,6 +5637,15 @@
       "id": "recollect_net"
     },
     {
+      "title": "Ivry-sur-le-Lac",
+      "module": "ritl_ca",
+      "default_params": {
+        "municipality": "Ivry-sur-le-Lac",
+        "sector": null
+      },
+      "id": "ritl_ca"
+    },
+    {
       "title": "Kawartha Lakes (ON)",
       "module": "recyclecoach_com",
       "default_params": {
@@ -5445,6 +5664,24 @@
       "id": "recyclecoach_com"
     },
     {
+      "title": "Lac-Sup\u00e9rieur Secteur 1",
+      "module": "ritl_ca",
+      "default_params": {
+        "municipality": "Lac-Sup\u00e9rieur",
+        "sector": "Secteur 1"
+      },
+      "id": "ritl_ca"
+    },
+    {
+      "title": "Lac-Sup\u00e9rieur Secteur 2",
+      "module": "ritl_ca",
+      "default_params": {
+        "municipality": "Lac-Sup\u00e9rieur",
+        "sector": "Secteur 2"
+      },
+      "id": "ritl_ca"
+    },
+    {
       "title": "Lakeshore (ON)",
       "module": "recyclecoach_com",
       "default_params": {
@@ -5452,6 +5689,15 @@
         "project_id": "583"
       },
       "id": "recyclecoach_com"
+    },
+    {
+      "title": "Lantier",
+      "module": "ritl_ca",
+      "default_params": {
+        "municipality": "Lantier",
+        "sector": null
+      },
+      "id": "ritl_ca"
     },
     {
       "title": "LaSalle (ON)",
@@ -5464,11 +5710,9 @@
     },
     {
       "title": "Laval (QC)",
-      "module": "ics",
-      "default_params": {
-        "regex": "Collecte\\s*-\\s(\\w+)"
-      },
-      "id": "ics_laval_ca"
+      "module": "laval_ca",
+      "default_params": {},
+      "id": "laval_ca"
     },
     {
       "title": "London (ON)",
@@ -5534,10 +5778,34 @@
       "id": "recyclecoach_com"
     },
     {
+      "title": "Mont-Blanc Secteur Est",
+      "module": "ritl_ca",
+      "default_params": {
+        "municipality": "Mont-Blanc",
+        "sector": "Secteur Est"
+      },
+      "id": "ritl_ca"
+    },
+    {
+      "title": "Mont-Blanc Secteur Ouest",
+      "module": "ritl_ca",
+      "default_params": {
+        "municipality": "Mont-Blanc",
+        "sector": "Secteur Ouest"
+      },
+      "id": "ritl_ca"
+    },
+    {
       "title": "Montreal (QC)",
       "module": "montreal_ca",
       "default_params": {},
       "id": "montreal_ca"
+    },
+    {
+      "title": "MRC de La Vall\u00e9e-du-Richelieu",
+      "module": "mrcvr_ca",
+      "default_params": {},
+      "id": "mrcvr_ca"
     },
     {
       "title": "MRC de Roussillon (QC)",
@@ -5629,6 +5897,12 @@
         "state": "Ontario"
       },
       "id": "recyclecoach_com"
+    },
+    {
+      "title": "Ottawa Valley Waste Recovery Centre (Petawawa)",
+      "module": "ovwrc_com",
+      "default_params": {},
+      "id": "ovwrc_com"
     },
     {
       "title": "Ottawa, Canada",
@@ -5759,6 +6033,42 @@
       "id": "ics_vsj_ca"
     },
     {
+      "title": "Sainte-Agathe-des-Monts Secteur Centre-ville",
+      "module": "ritl_ca",
+      "default_params": {
+        "municipality": "Sainte-Agathe-des-Monts",
+        "sector": "Secteur Centre-ville"
+      },
+      "id": "ritl_ca"
+    },
+    {
+      "title": "Sainte-Agathe-des-Monts Secteur Nord",
+      "module": "ritl_ca",
+      "default_params": {
+        "municipality": "Sainte-Agathe-des-Monts",
+        "sector": "Secteur Nord"
+      },
+      "id": "ritl_ca"
+    },
+    {
+      "title": "Sainte-Agathe-des-Monts Secteur Sud / Fatima",
+      "module": "ritl_ca",
+      "default_params": {
+        "municipality": "Sainte-Agathe-des-Monts",
+        "sector": "Secteur Sud / Fatima"
+      },
+      "id": "ritl_ca"
+    },
+    {
+      "title": "Sainte-Lucie-des-Laurentides",
+      "module": "ritl_ca",
+      "default_params": {
+        "municipality": "Sainte-Lucie-des-Laurentides",
+        "sector": null
+      },
+      "id": "ritl_ca"
+    },
+    {
       "title": "Saskatoon, SK",
       "module": "ics",
       "default_params": {
@@ -5827,6 +6137,15 @@
       "id": "recyclecoach_com"
     },
     {
+      "title": "Val-des-Lacs",
+      "module": "ritl_ca",
+      "default_params": {
+        "municipality": "Val-des-Lacs",
+        "sector": null
+      },
+      "id": "ritl_ca"
+    },
+    {
       "title": "Valleyfield, Qu\u00e9bec",
       "module": "ics",
       "default_params": {},
@@ -5840,6 +6159,18 @@
         "state": "Ontario"
       },
       "id": "recyclecoach_com"
+    },
+    {
+      "title": "Ville de Blainville",
+      "module": "blainville_ca",
+      "default_params": {},
+      "id": "blainville_ca"
+    },
+    {
+      "title": "Ville de Chambly",
+      "module": "chambly_ca",
+      "default_params": {},
+      "id": "chambly_ca"
     },
     {
       "title": "Ville de Saguenay",
@@ -5883,6 +6214,14 @@
       "module": "myutility_winnipeg_ca",
       "default_params": {},
       "id": "myutility_winnipeg_ca"
+    }
+  ],
+  "Croatia": [
+    {
+      "title": "Makarski komunalac",
+      "module": "makarski_komunalac_hr",
+      "default_params": {},
+      "id": "makarski_komunalac_hr"
     }
   ],
   "Czech Republic": [
@@ -5963,12 +6302,36 @@
       "id": "affaldonline_dk"
     },
     {
+      "title": "Albertslund Kommune",
+      "module": "perfectwaste_dk",
+      "default_params": {
+        "municipality": "Albertslund"
+      },
+      "id": "perfectwaste_dk"
+    },
+    {
+      "title": "Aller\u00f8d Kommune",
+      "module": "perfectwaste_dk",
+      "default_params": {
+        "municipality": "Aller\u00f8d"
+      },
+      "id": "perfectwaste_dk"
+    },
+    {
       "title": "Assens Forsyning",
       "module": "affaldonline_dk",
       "default_params": {
         "municipality": "assens"
       },
       "id": "affaldonline_dk"
+    },
+    {
+      "title": "Ballerup Kommune",
+      "module": "perfectwaste_dk",
+      "default_params": {
+        "municipality": "Ballerup"
+      },
+      "id": "perfectwaste_dk"
     },
     {
       "title": "Faaborg Forsynings Virksomhed",
@@ -5995,6 +6358,14 @@
       "id": "affaldonline_dk"
     },
     {
+      "title": "Faxe Kommune",
+      "module": "perfectwaste_dk",
+      "default_params": {
+        "municipality": "Faxe"
+      },
+      "id": "perfectwaste_dk"
+    },
+    {
       "title": "Fors (Holb\u00e6k)",
       "module": "affaldonline_dk",
       "default_params": {
@@ -6011,10 +6382,128 @@
       "id": "affaldonline_dk"
     },
     {
+      "title": "Frederiksberg Kommune",
+      "module": "perfectwaste_dk",
+      "default_params": {
+        "municipality": "Frederiksberg"
+      },
+      "id": "perfectwaste_dk"
+    },
+    {
+      "title": "Frederikshavn Forsyning",
+      "module": "forsyningen_dk",
+      "default_params": {},
+      "id": "forsyningen_dk"
+    },
+    {
+      "title": "Frederikssund Kommune",
+      "module": "perfectwaste_dk",
+      "default_params": {
+        "municipality": "Frederikssund"
+      },
+      "id": "perfectwaste_dk"
+    },
+    {
+      "title": "Gladsaxe Kommune",
+      "module": "perfectwaste_dk",
+      "default_params": {
+        "municipality": "Gladsaxe"
+      },
+      "id": "perfectwaste_dk"
+    },
+    {
+      "title": "Greve Kommune",
+      "module": "perfectwaste_dk",
+      "default_params": {
+        "municipality": "Greve"
+      },
+      "id": "perfectwaste_dk"
+    },
+    {
+      "title": "Gribskov Kommune",
+      "module": "perfectwaste_dk",
+      "default_params": {
+        "municipality": "Gribskov"
+      },
+      "id": "perfectwaste_dk"
+    },
+    {
+      "title": "Guldborgsund Kommune",
+      "module": "perfectwaste_dk",
+      "default_params": {
+        "municipality": "Guldborgsund"
+      },
+      "id": "perfectwaste_dk"
+    },
+    {
+      "title": "Halsn\u00e6s Kommune",
+      "module": "perfectwaste_dk",
+      "default_params": {
+        "municipality": "Halsn\u00e6s"
+      },
+      "id": "perfectwaste_dk"
+    },
+    {
+      "title": "Helsing\u00f8r Kommune",
+      "module": "perfectwaste_dk",
+      "default_params": {
+        "municipality": "Helsing\u00f8r"
+      },
+      "id": "perfectwaste_dk"
+    },
+    {
+      "title": "Hiller\u00f8d Kommune",
+      "module": "perfectwaste_dk",
+      "default_params": {
+        "municipality": "Hiller\u00f8d"
+      },
+      "id": "perfectwaste_dk"
+    },
+    {
+      "title": "Horsens Kommune",
+      "module": "perfectwaste_dk",
+      "default_params": {
+        "municipality": "Horsens"
+      },
+      "id": "perfectwaste_dk"
+    },
+    {
+      "title": "Hvidovre Kommune",
+      "module": "perfectwaste_dk",
+      "default_params": {
+        "municipality": "Hvidovre"
+      },
+      "id": "perfectwaste_dk"
+    },
+    {
+      "title": "H\u00f8je-Taastrup Kommune",
+      "module": "perfectwaste_dk",
+      "default_params": {
+        "municipality": "H\u00f8je-Taastrup"
+      },
+      "id": "perfectwaste_dk"
+    },
+    {
+      "title": "H\u00f8rsholm Kommune",
+      "module": "perfectwaste_dk",
+      "default_params": {
+        "municipality": "H\u00f8rsholm"
+      },
+      "id": "perfectwaste_dk"
+    },
+    {
       "title": "Kalundborg Kommune",
       "module": "kalundborg_dk",
       "default_params": {},
       "id": "kalundborg_dk"
+    },
+    {
+      "title": "Kalundborg Kommune",
+      "module": "perfectwaste_dk",
+      "default_params": {
+        "municipality": "Kalundborg"
+      },
+      "id": "perfectwaste_dk"
     },
     {
       "title": "Kolding Kommune",
@@ -6029,12 +6518,36 @@
       "id": "ics_kredslob_dk"
     },
     {
+      "title": "K\u00f8ge Kommune",
+      "module": "perfectwaste_dk",
+      "default_params": {
+        "municipality": "K\u00f8ge"
+      },
+      "id": "perfectwaste_dk"
+    },
+    {
       "title": "Langeland Forsyning",
       "module": "affaldonline_dk",
       "default_params": {
         "municipality": "langeland"
       },
       "id": "affaldonline_dk"
+    },
+    {
+      "title": "Lejre Kommune",
+      "module": "perfectwaste_dk",
+      "default_params": {
+        "municipality": "Lejre"
+      },
+      "id": "perfectwaste_dk"
+    },
+    {
+      "title": "Lolland Kommune",
+      "module": "perfectwaste_dk",
+      "default_params": {
+        "municipality": "Lolland"
+      },
+      "id": "perfectwaste_dk"
     },
     {
       "title": "Middelfart Kommune",
@@ -6067,6 +6580,14 @@
       "id": "affaldonline_dk"
     },
     {
+      "title": "N\u00e6stved Kommune",
+      "module": "perfectwaste_dk",
+      "default_params": {
+        "municipality": "N\u00e6stved"
+      },
+      "id": "perfectwaste_dk"
+    },
+    {
       "title": "Odense Renovation",
       "module": "odenserenovation_dk",
       "default_params": {},
@@ -6080,6 +6601,20 @@
         "split_at": ",\\s*"
       },
       "id": "ics_odense_renovation_dk"
+    },
+    {
+      "title": "Odsherred Kommune",
+      "module": "perfectwaste_dk",
+      "default_params": {
+        "municipality": "Odsherred"
+      },
+      "id": "perfectwaste_dk"
+    },
+    {
+      "title": "Perfect Waste",
+      "module": "perfectwaste_dk",
+      "default_params": {},
+      "id": "perfectwaste_dk"
     },
     {
       "title": "Rebild Kommune",
@@ -6122,12 +6657,84 @@
       "id": "affaldonline_dk"
     },
     {
+      "title": "Ringk\u00f8bing-Skjern Kommune",
+      "module": "perfectwaste_dk",
+      "default_params": {
+        "municipality": "Ringk\u00f8bing-Skjern"
+      },
+      "id": "perfectwaste_dk"
+    },
+    {
+      "title": "Roskilde Kommune",
+      "module": "perfectwaste_dk",
+      "default_params": {
+        "municipality": "Roskilde"
+      },
+      "id": "perfectwaste_dk"
+    },
+    {
+      "title": "Rudersdal Kommune",
+      "module": "perfectwaste_dk",
+      "default_params": {
+        "municipality": "Rudersdal"
+      },
+      "id": "perfectwaste_dk"
+    },
+    {
       "title": "Silkeborg Forsyning",
       "module": "affaldonline_dk",
       "default_params": {
         "municipality": "silkeborg"
       },
       "id": "affaldonline_dk"
+    },
+    {
+      "title": "Slagelse Kommune",
+      "module": "perfectwaste_dk",
+      "default_params": {
+        "municipality": "Slagelse"
+      },
+      "id": "perfectwaste_dk"
+    },
+    {
+      "title": "Solr\u00f8d Kommune",
+      "module": "perfectwaste_dk",
+      "default_params": {
+        "municipality": "Solr\u00f8d"
+      },
+      "id": "perfectwaste_dk"
+    },
+    {
+      "title": "Stevns Kommune",
+      "module": "perfectwaste_dk",
+      "default_params": {
+        "municipality": "Stevns"
+      },
+      "id": "perfectwaste_dk"
+    },
+    {
+      "title": "T\u00e5rnby Kommune",
+      "module": "perfectwaste_dk",
+      "default_params": {
+        "municipality": "T\u00e5rnby"
+      },
+      "id": "perfectwaste_dk"
+    },
+    {
+      "title": "Varde Kommune",
+      "module": "perfectwaste_dk",
+      "default_params": {
+        "municipality": "Varde"
+      },
+      "id": "perfectwaste_dk"
+    },
+    {
+      "title": "Vejen Kommune",
+      "module": "perfectwaste_dk",
+      "default_params": {
+        "municipality": "Vejen"
+      },
+      "id": "perfectwaste_dk"
     },
     {
       "title": "Vejle Kommune",
@@ -6142,6 +6749,14 @@
       "module": "vestfor_dk",
       "default_params": {},
       "id": "vestfor_dk"
+    },
+    {
+      "title": "Vordingborg Kommune",
+      "module": "perfectwaste_dk",
+      "default_params": {
+        "municipality": "Vordingborg"
+      },
+      "id": "perfectwaste_dk"
     },
     {
       "title": "\u00c6r\u00f8 Kommune",
@@ -6266,6 +6881,22 @@
       "id": "publidata_fr"
     },
     {
+      "title": "Argences",
+      "module": "valesdunes_fr",
+      "default_params": {
+        "commune": "Argences"
+      },
+      "id": "valesdunes_fr"
+    },
+    {
+      "title": "Audignies",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Audignies"
+      },
+      "id": "cc_paysdemormal_fr"
+    },
+    {
       "title": "Auteuil-le-Roi",
       "module": "coeur_yvelines_fr",
       "default_params": {
@@ -6280,6 +6911,14 @@
         "commune": "Autouillet"
       },
       "id": "coeur_yvelines_fr"
+    },
+    {
+      "title": "Avenheim",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Avenheim"
+      },
+      "id": "kochersberg_fr"
     },
     {
       "title": "Avrainville",
@@ -6314,6 +6953,22 @@
       "id": "mulhouse_alsace_fr"
     },
     {
+      "title": "Banneville-la-Campagne",
+      "module": "valesdunes_fr",
+      "default_params": {
+        "commune": "Banneville-la-Campagne"
+      },
+      "id": "valesdunes_fr"
+    },
+    {
+      "title": "Bantanges",
+      "module": "sivom_louhannais_fr",
+      "default_params": {
+        "jour": "Mardi"
+      },
+      "id": "sivom_louhannais_fr"
+    },
+    {
       "title": "Bantzenheim",
       "module": "mulhouse_alsace_fr",
       "default_params": {
@@ -6338,12 +6993,36 @@
       "id": "mulhouse_alsace_fr"
     },
     {
+      "title": "Bavay",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Bavay"
+      },
+      "id": "cc_paysdemormal_fr"
+    },
+    {
       "title": "Bazoches-sur-Guyonne",
       "module": "coeur_yvelines_fr",
       "default_params": {
         "commune": "Bazoches-sur-Guyonne"
       },
       "id": "coeur_yvelines_fr"
+    },
+    {
+      "title": "Beaudignies",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Beaudignies"
+      },
+      "id": "cc_paysdemormal_fr"
+    },
+    {
+      "title": "Beaurepaire-en-Bresse",
+      "module": "sivom_louhannais_fr",
+      "default_params": {
+        "jour": "Vendredi"
+      },
+      "id": "sivom_louhannais_fr"
     },
     {
       "title": "Beautiran",
@@ -6354,12 +7033,36 @@
       "id": "cc-montesquieu_fr"
     },
     {
+      "title": "Behlenheim",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Behlenheim"
+      },
+      "id": "kochersberg_fr"
+    },
+    {
       "title": "Behoust",
       "module": "coeur_yvelines_fr",
       "default_params": {
         "commune": "Behoust"
       },
       "id": "coeur_yvelines_fr"
+    },
+    {
+      "title": "Bellengreville",
+      "module": "valesdunes_fr",
+      "default_params": {
+        "commune": "Bellengreville"
+      },
+      "id": "valesdunes_fr"
+    },
+    {
+      "title": "Bellignies",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Bellignies"
+      },
+      "id": "cc_paysdemormal_fr"
     },
     {
       "title": "Berch\u00e8res-les-Pierres",
@@ -6386,12 +7089,28 @@
       "id": "mulhouse_alsace_fr"
     },
     {
+      "title": "Berstett",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Berstett"
+      },
+      "id": "kochersberg_fr"
+    },
+    {
       "title": "Betton",
       "module": "metropole_rennes_fr",
       "default_params": {
         "commune": "Betton"
       },
       "id": "metropole_rennes_fr"
+    },
+    {
+      "title": "Bettrechies",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Bettrechies"
+      },
+      "id": "cc_paysdemormal_fr"
     },
     {
       "title": "Beynes",
@@ -6496,6 +7215,14 @@
       "id": "metropole_rennes_fr"
     },
     {
+      "title": "Bousies",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Bousies"
+      },
+      "id": "cc_paysdemormal_fr"
+    },
+    {
       "title": "Boussay",
       "module": "clissonsevremaine_fr",
       "default_params": {
@@ -6512,12 +7239,36 @@
       "id": "terrestouloises_com"
     },
     {
+      "title": "Branges",
+      "module": "sivom_louhannais_fr",
+      "default_params": {
+        "jour": "Lundi"
+      },
+      "id": "sivom_louhannais_fr"
+    },
+    {
       "title": "Briconville",
       "module": "chartres_metropole_fr",
       "default_params": {
         "commune": "Briconville"
       },
       "id": "chartres_metropole_fr"
+    },
+    {
+      "title": "Brienne",
+      "module": "sivom_louhannais_fr",
+      "default_params": {
+        "jour": "Jeudi"
+      },
+      "id": "sivom_louhannais_fr"
+    },
+    {
+      "title": "Bruailles",
+      "module": "sivom_louhannais_fr",
+      "default_params": {
+        "jour": "Mercredi"
+      },
+      "id": "sivom_louhannais_fr"
     },
     {
       "title": "Bruebach",
@@ -6550,6 +7301,14 @@
         "commune": "Bruz"
       },
       "id": "metropole_rennes_fr"
+    },
+    {
+      "title": "Bry",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Bry"
+      },
+      "id": "cc_paysdemormal_fr"
     },
     {
       "title": "Br\u00e9c\u00e9",
@@ -6600,12 +7359,36 @@
       "id": "cc-montesquieu_fr"
     },
     {
+      "title": "Cagny",
+      "module": "valesdunes_fr",
+      "default_params": {
+        "commune": "Cagny"
+      },
+      "id": "valesdunes_fr"
+    },
+    {
+      "title": "Canteloup",
+      "module": "valesdunes_fr",
+      "default_params": {
+        "commune": "Canteloup"
+      },
+      "id": "valesdunes_fr"
+    },
+    {
       "title": "Castres-Gironde",
       "module": "cc-montesquieu_fr",
       "default_params": {
         "commune": "Castres-Gironde"
       },
       "id": "cc-montesquieu_fr"
+    },
+    {
+      "title": "Cesny-aux-Vignes",
+      "module": "valesdunes_fr",
+      "default_params": {
+        "commune": "Cesny-aux-Vignes"
+      },
+      "id": "valesdunes_fr"
     },
     {
       "title": "Cesson-S\u00e9vign\u00e9",
@@ -6630,6 +7413,14 @@
         "commune": "Challet"
       },
       "id": "chartres_metropole_fr"
+    },
+    {
+      "title": "Champagnat",
+      "module": "sivom_louhannais_fr",
+      "default_params": {
+        "jour": "Vendredi"
+      },
+      "id": "sivom_louhannais_fr"
     },
     {
       "title": "Champhol",
@@ -6790,6 +7581,12 @@
       "id": "metropole_rennes_fr"
     },
     {
+      "title": "Circular City",
+      "module": "circularcity_world",
+      "default_params": {},
+      "id": "circularcity_world"
+    },
+    {
       "title": "Clayes",
       "module": "metropole_rennes_fr",
       "default_params": {
@@ -6818,6 +7615,14 @@
         "commune": "Clisson, rue Saint-Antoine"
       },
       "id": "clissonsevremaine_fr"
+    },
+    {
+      "title": "Cl\u00e9ville",
+      "module": "valesdunes_fr",
+      "default_params": {
+        "commune": "Cl\u00e9ville"
+      },
+      "id": "valesdunes_fr"
     },
     {
       "title": "Cl\u00e9villiers",
@@ -6854,10 +7659,28 @@
       "id": "cc-montesquieu_fr"
     },
     {
+      "title": "Communaut\u00e9 de Communes du Kochersberg et de l'Ackerland",
+      "module": "kochersberg_fr",
+      "default_params": {},
+      "id": "kochersberg_fr"
+    },
+    {
       "title": "Communaut\u00e9 de Communes du Pays de Craon",
       "module": "paysdecraon_fr",
       "default_params": {},
       "id": "paysdecraon_fr"
+    },
+    {
+      "title": "Communaut\u00e9 de Communes du Pays de Mormal",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {},
+      "id": "cc_paysdemormal_fr"
+    },
+    {
+      "title": "Communaut\u00e9 de Communes du Pays des Sources",
+      "module": "cc_pays_sources_fr",
+      "default_params": {},
+      "id": "cc_pays_sources_fr"
     },
     {
       "title": "Communaut\u00e9 de Communes P\u00e9v\u00e8le Carembault",
@@ -6866,6 +7689,22 @@
         "instance_id": 1141
       },
       "id": "publidata_fr"
+    },
+    {
+      "title": "Condal",
+      "module": "sivom_louhannais_fr",
+      "default_params": {
+        "jour": "Vendredi"
+      },
+      "id": "sivom_louhannais_fr"
+    },
+    {
+      "title": "Cond\u00e9-sur-Ifs",
+      "module": "valesdunes_fr",
+      "default_params": {
+        "commune": "Cond\u00e9-sur-Ifs"
+      },
+      "id": "valesdunes_fr"
     },
     {
       "title": "Corancez",
@@ -6884,12 +7723,36 @@
       "id": "metropole_rennes_fr"
     },
     {
+      "title": "Croix-Caluyau",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Croix-Caluyau"
+      },
+      "id": "cc_paysdemormal_fr"
+    },
+    {
       "title": "Cr\u00e9teil",
       "module": "sudestavenir_fr",
       "default_params": {
         "commune": "Cr\u00e9teil"
       },
       "id": "sudestavenir_fr"
+    },
+    {
+      "title": "Cuiseaux",
+      "module": "sivom_louhannais_fr",
+      "default_params": {
+        "jour": "Vendredi"
+      },
+      "id": "sivom_louhannais_fr"
+    },
+    {
+      "title": "Cuisery",
+      "module": "sivom_louhannais_fr",
+      "default_params": {
+        "jour": "Lundi"
+      },
+      "id": "sivom_louhannais_fr"
     },
     {
       "title": "Cyclad",
@@ -6930,12 +7793,28 @@
       "id": "mulhouse_alsace_fr"
     },
     {
+      "title": "Dingsheim",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Dingsheim"
+      },
+      "id": "kochersberg_fr"
+    },
+    {
       "title": "Domgermain",
       "module": "terrestouloises_com",
       "default_params": {
         "commune": "Domgermain"
       },
       "id": "terrestouloises_com"
+    },
+    {
+      "title": "Dommartin-l\u00e8s-Cuiseaux",
+      "module": "sivom_louhannais_fr",
+      "default_params": {
+        "jour": "Vendredi"
+      },
+      "id": "sivom_louhannais_fr"
     },
     {
       "title": "Dommartin-l\u00e8s-Toul",
@@ -6954,6 +7833,20 @@
       "id": "terrestouloises_com"
     },
     {
+      "title": "Dossenheim-Kochersberg",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Dossenheim-Kochersberg"
+      },
+      "id": "kochersberg_fr"
+    },
+    {
+      "title": "Douaisis Agglo",
+      "module": "douaisis_agglo_com",
+      "default_params": {},
+      "id": "douaisis_agglo_com"
+    },
+    {
       "title": "Dreux Agglom\u00e9ration",
       "module": "publidata_fr",
       "default_params": {
@@ -6968,6 +7861,30 @@
         "instance_id": 673
       },
       "id": "publidata_fr"
+    },
+    {
+      "title": "Durningen",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Durningen"
+      },
+      "id": "kochersberg_fr"
+    },
+    {
+      "title": "Emi\u00e9ville",
+      "module": "valesdunes_fr",
+      "default_params": {
+        "commune": "Emi\u00e9ville"
+      },
+      "id": "valesdunes_fr"
+    },
+    {
+      "title": "Englefontaine",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Englefontaine"
+      },
+      "id": "cc_paysdemormal_fr"
     },
     {
       "title": "Ermenonville-la-Grande",
@@ -6986,12 +7903,36 @@
       "id": "mulhouse_alsace_fr"
     },
     {
+      "title": "Eth",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Eth"
+      },
+      "id": "cc_paysdemormal_fr"
+    },
+    {
       "title": "Feldkirch",
       "module": "mulhouse_alsace_fr",
       "default_params": {
         "commune": "Feldkirch"
       },
       "id": "mulhouse_alsace_fr"
+    },
+    {
+      "title": "Fessenheim-le-Bas",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Fessenheim-le-Bas"
+      },
+      "id": "kochersberg_fr"
+    },
+    {
+      "title": "Flacey-en-Bresse",
+      "module": "sivom_louhannais_fr",
+      "default_params": {
+        "jour": "Vendredi"
+      },
+      "id": "sivom_louhannais_fr"
     },
     {
       "title": "Flaxlanden",
@@ -7010,6 +7951,14 @@
       "id": "coeur_yvelines_fr"
     },
     {
+      "title": "Fontaine-au-Bois",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Fontaine-au-Bois"
+      },
+      "id": "cc_paysdemormal_fr"
+    },
+    {
       "title": "Fontenay-sur-Eure",
       "module": "chartres_metropole_fr",
       "default_params": {
@@ -7024,6 +7973,14 @@
         "commune": "Fontenoy-sur-Moselle"
       },
       "id": "terrestouloises_com"
+    },
+    {
+      "title": "Forest-en-Cambr\u00e9sis",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Forest-en-Cambr\u00e9sis"
+      },
+      "id": "cc_paysdemormal_fr"
     },
     {
       "title": "Foug",
@@ -7050,6 +8007,14 @@
       "id": "chartres_metropole_fr"
     },
     {
+      "title": "Frasnoy",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Frasnoy"
+      },
+      "id": "cc_paysdemormal_fr"
+    },
+    {
       "title": "Fresnay-le-Comte",
       "module": "chartres_metropole_fr",
       "default_params": {
@@ -7064,6 +8029,30 @@
         "commune": "Fresnay-le-Gilmert"
       },
       "id": "chartres_metropole_fr"
+    },
+    {
+      "title": "Frontenaud",
+      "module": "sivom_louhannais_fr",
+      "default_params": {
+        "jour": "Mercredi"
+      },
+      "id": "sivom_louhannais_fr"
+    },
+    {
+      "title": "Fr\u00e9nouville",
+      "module": "valesdunes_fr",
+      "default_params": {
+        "commune": "Fr\u00e9nouville"
+      },
+      "id": "valesdunes_fr"
+    },
+    {
+      "title": "Furdenheim",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Furdenheim"
+      },
+      "id": "kochersberg_fr"
     },
     {
       "title": "Galfingue",
@@ -7114,6 +8103,36 @@
       "id": "chartres_metropole_fr"
     },
     {
+      "title": "Ghissignies",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Ghissignies"
+      },
+      "id": "cc_paysdemormal_fr"
+    },
+    {
+      "title": "Gimbrett",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Gimbrett"
+      },
+      "id": "kochersberg_fr"
+    },
+    {
+      "title": "Golfe du Morbihan - Vannes agglom\u00e9ration",
+      "module": "gmvagglo_bzh",
+      "default_params": {},
+      "id": "gmvagglo_bzh"
+    },
+    {
+      "title": "Gommegnies",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Gommegnies"
+      },
+      "id": "cc_paysdemormal_fr"
+    },
+    {
       "title": "Gondreville",
       "module": "terrestouloises_com",
       "default_params": {
@@ -7130,6 +8149,14 @@
       "id": "clissonsevremaine_fr"
     },
     {
+      "title": "Gougenheim",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Gougenheim"
+      },
+      "id": "kochersberg_fr"
+    },
+    {
       "title": "Goupilli\u00e8res",
       "module": "coeur_yvelines_fr",
       "default_params": {
@@ -7138,10 +8165,22 @@
       "id": "coeur_yvelines_fr"
     },
     {
+      "title": "Grand Belfort",
+      "module": "grandbelfort_fr",
+      "default_params": {},
+      "id": "grandbelfort_fr"
+    },
+    {
       "title": "Grand Besan\u00e7on M\u00e9tropole",
       "module": "grandbesancon_fr",
       "default_params": {},
       "id": "grandbesancon_fr"
+    },
+    {
+      "title": "Grand Bourg Agglom\u00e9ration",
+      "module": "grandbourg_fr",
+      "default_params": {},
+      "id": "grandbourg_fr"
     },
     {
       "title": "Grand Calais Terres et Mers",
@@ -7150,6 +8189,12 @@
         "instance_id": 679
       },
       "id": "publidata_fr"
+    },
+    {
+      "title": "Grand Lieu Communaut\u00e9",
+      "module": "grandlieu_fr",
+      "default_params": {},
+      "id": "grandlieu_fr"
     },
     {
       "title": "Grand Paris Seine et Oise",
@@ -7174,6 +8219,14 @@
       "id": "sudestavenir_fr"
     },
     {
+      "title": "Griesheim-sur-Souffel",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Griesheim-sur-Souffel"
+      },
+      "id": "kochersberg_fr"
+    },
+    {
       "title": "Grosrouvre",
       "module": "coeur_yvelines_fr",
       "default_params": {
@@ -7188,6 +8241,14 @@
         "commune": "Grosrouvres"
       },
       "id": "terrestouloises_com"
+    },
+    {
+      "title": "Gussignies",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Gussignies"
+      },
+      "id": "cc_paysdemormal_fr"
     },
     {
       "title": "Gye",
@@ -7230,12 +8291,36 @@
       "id": "mulhouse_alsace_fr"
     },
     {
+      "title": "Handschuheim",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Handschuheim"
+      },
+      "id": "kochersberg_fr"
+    },
+    {
+      "title": "Hargnies",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Hargnies"
+      },
+      "id": "cc_paysdemormal_fr"
+    },
+    {
       "title": "Haute-Goulaine",
       "module": "clissonsevremaine_fr",
       "default_params": {
         "commune": "Haute-Goulaine"
       },
       "id": "clissonsevremaine_fr"
+    },
+    {
+      "title": "Hecq",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Hecq"
+      },
+      "id": "cc_paysdemormal_fr"
     },
     {
       "title": "Heimsbrunn",
@@ -7254,6 +8339,22 @@
       "id": "mulhouse_alsace_fr"
     },
     {
+      "title": "Hon-Hergies",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Hon-Hergies"
+      },
+      "id": "cc_paysdemormal_fr"
+    },
+    {
+      "title": "Houdain-lez-Bavay",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Houdain-lez-Bavay"
+      },
+      "id": "cc_paysdemormal_fr"
+    },
+    {
       "title": "Houville-la-Branche",
       "module": "chartres_metropole_fr",
       "default_params": {
@@ -7268,6 +8369,22 @@
         "commune": "Houx"
       },
       "id": "chartres_metropole_fr"
+    },
+    {
+      "title": "Huilly-sur-Seille",
+      "module": "sivom_louhannais_fr",
+      "default_params": {
+        "jour": "Lundi"
+      },
+      "id": "sivom_louhannais_fr"
+    },
+    {
+      "title": "Hurtigheim",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Hurtigheim"
+      },
+      "id": "kochersberg_fr"
     },
     {
       "title": "Illzach",
@@ -7286,12 +8403,44 @@
       "id": "cc-montesquieu_fr"
     },
     {
+      "title": "Ittenheim",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Ittenheim"
+      },
+      "id": "kochersberg_fr"
+    },
+    {
       "title": "Jaillon",
       "module": "terrestouloises_com",
       "default_params": {
         "commune": "Jaillon"
       },
       "id": "terrestouloises_com"
+    },
+    {
+      "title": "Janville",
+      "module": "valesdunes_fr",
+      "default_params": {
+        "commune": "Janville"
+      },
+      "id": "valesdunes_fr"
+    },
+    {
+      "title": "Jenlain",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Jenlain"
+      },
+      "id": "cc_paysdemormal_fr"
+    },
+    {
+      "title": "Jolimetz",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Jolimetz"
+      },
+      "id": "cc_paysdemormal_fr"
     },
     {
       "title": "Jouars-Pontchartrain",
@@ -7302,12 +8451,36 @@
       "id": "coeur_yvelines_fr"
     },
     {
+      "title": "Joudes",
+      "module": "sivom_louhannais_fr",
+      "default_params": {
+        "jour": "Vendredi"
+      },
+      "id": "sivom_louhannais_fr"
+    },
+    {
+      "title": "Jouven\u00e7on",
+      "module": "sivom_louhannais_fr",
+      "default_params": {
+        "jour": "Jeudi"
+      },
+      "id": "sivom_louhannais_fr"
+    },
+    {
       "title": "Jouy",
       "module": "chartres_metropole_fr",
       "default_params": {
         "commune": "Jouy"
       },
       "id": "chartres_metropole_fr"
+    },
+    {
+      "title": "Kienheim",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Kienheim"
+      },
+      "id": "kochersberg_fr"
     },
     {
       "title": "Kingersheim",
@@ -7318,12 +8491,52 @@
       "id": "mulhouse_alsace_fr"
     },
     {
+      "title": "Kleinfrankenheim",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Kleinfrankenheim"
+      },
+      "id": "kochersberg_fr"
+    },
+    {
+      "title": "Kuttolsheim",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Kuttolsheim"
+      },
+      "id": "kochersberg_fr"
+    },
+    {
+      "title": "L'Abergement-de-Cuisery",
+      "module": "sivom_louhannais_fr",
+      "default_params": {
+        "jour": "Lundi"
+      },
+      "id": "sivom_louhannais_fr"
+    },
+    {
       "title": "L'Hermitage",
       "module": "metropole_rennes_fr",
       "default_params": {
         "commune": "L'Hermitage"
       },
       "id": "metropole_rennes_fr"
+    },
+    {
+      "title": "L'Or\u00e9e de Mormal (ex Amfroipret)",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "L'Or\u00e9e de Mormal (ex Amfroipret)"
+      },
+      "id": "cc_paysdemormal_fr"
+    },
+    {
+      "title": "L'Or\u00e9e de Mormal (ex Bermeries)",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "L'Or\u00e9e de Mormal (ex Bermeries)"
+      },
+      "id": "cc_paysdemormal_fr"
     },
     {
       "title": "La Bourdini\u00e8re-Saint-Loup",
@@ -7358,12 +8571,52 @@
       "id": "metropole_rennes_fr"
     },
     {
+      "title": "La Chapelle-Naude",
+      "module": "sivom_louhannais_fr",
+      "default_params": {
+        "jour": "Mardi"
+      },
+      "id": "sivom_louhannais_fr"
+    },
+    {
       "title": "La Chapelle-Thouarault",
       "module": "metropole_rennes_fr",
       "default_params": {
         "commune": "La Chapelle-Thouarault"
       },
       "id": "metropole_rennes_fr"
+    },
+    {
+      "title": "La Chapelle-Th\u00e8cle",
+      "module": "sivom_louhannais_fr",
+      "default_params": {
+        "jour": "Jeudi"
+      },
+      "id": "sivom_louhannais_fr"
+    },
+    {
+      "title": "La Flamengrie",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "La Flamengrie"
+      },
+      "id": "cc_paysdemormal_fr"
+    },
+    {
+      "title": "La Frette",
+      "module": "sivom_louhannais_fr",
+      "default_params": {
+        "jour": "Lundi"
+      },
+      "id": "sivom_louhannais_fr"
+    },
+    {
+      "title": "La Gen\u00eate",
+      "module": "sivom_louhannais_fr",
+      "default_params": {
+        "jour": "Jeudi"
+      },
+      "id": "sivom_louhannais_fr"
     },
     {
       "title": "La Haye-Fouassi\u00e8re - Zone A",
@@ -7380,6 +8633,14 @@
         "commune": "La Haye-Fouassi\u00e8re - Zone B"
       },
       "id": "clissonsevremaine_fr"
+    },
+    {
+      "title": "La Longueville",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "La Longueville"
+      },
+      "id": "cc_paysdemormal_fr"
     },
     {
       "title": "La Planche",
@@ -7422,6 +8683,14 @@
       "id": "metropole_rennes_fr"
     },
     {
+      "title": "Landrecies",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Landrecies"
+      },
+      "id": "cc_paysdemormal_fr"
+    },
+    {
       "title": "Laneuveville-derri\u00e8re-Foug",
       "module": "terrestouloises_com",
       "default_params": {
@@ -7462,6 +8731,22 @@
       "id": "chartres_metropole_fr"
     },
     {
+      "title": "Le Favril",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Le Favril"
+      },
+      "id": "cc_paysdemormal_fr"
+    },
+    {
+      "title": "Le Fay",
+      "module": "sivom_louhannais_fr",
+      "default_params": {
+        "jour": "Jeudi"
+      },
+      "id": "sivom_louhannais_fr"
+    },
+    {
       "title": "Le Havre Seine M\u00e9tropole",
       "module": "publidata_fr",
       "default_params": {
@@ -7470,12 +8755,28 @@
       "id": "publidata_fr"
     },
     {
+      "title": "Le Miroir",
+      "module": "sivom_louhannais_fr",
+      "default_params": {
+        "jour": "Mercredi"
+      },
+      "id": "sivom_louhannais_fr"
+    },
+    {
       "title": "Le Plessis-Tr\u00e9vise",
       "module": "sudestavenir_fr",
       "default_params": {
         "commune": "Le Plessis-Tr\u00e9vise"
       },
       "id": "sudestavenir_fr"
+    },
+    {
+      "title": "Le Quesnoy",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Le Quesnoy"
+      },
+      "id": "cc_paysdemormal_fr"
     },
     {
       "title": "Le Rheu",
@@ -7518,6 +8819,36 @@
       "id": "sudestavenir_fr"
     },
     {
+      "title": "Locquignol",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Locquignol"
+      },
+      "id": "cc_paysdemormal_fr"
+    },
+    {
+      "title": "Loisy",
+      "module": "sivom_louhannais_fr",
+      "default_params": {
+        "jour": "Lundi"
+      },
+      "id": "sivom_louhannais_fr"
+    },
+    {
+      "title": "Lorient Agglom\u00e9ration",
+      "module": "lorient_agglo_bzh",
+      "default_params": {},
+      "id": "lorient_agglo_bzh"
+    },
+    {
+      "title": "Louvignies-Quesnoy",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Louvignies-Quesnoy"
+      },
+      "id": "cc_paysdemormal_fr"
+    },
+    {
       "title": "Lucey",
       "module": "terrestouloises_com",
       "default_params": {
@@ -7540,6 +8871,14 @@
         "commune": "Luisant"
       },
       "id": "chartres_metropole_fr"
+    },
+    {
+      "title": "Lunel Agglo",
+      "module": "circularcity_world",
+      "default_params": {
+        "customer": "lunel"
+      },
+      "id": "circularcity_world"
     },
     {
       "title": "Lutterbach",
@@ -7644,12 +8983,36 @@
       "id": "coeur_yvelines_fr"
     },
     {
+      "title": "Maresches",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Maresches"
+      },
+      "id": "cc_paysdemormal_fr"
+    },
+    {
+      "title": "Maroilles",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Maroilles"
+      },
+      "id": "cc_paysdemormal_fr"
+    },
+    {
       "title": "Martillac",
       "module": "cc-montesquieu_fr",
       "default_params": {
         "commune": "Martillac"
       },
       "id": "cc-montesquieu_fr"
+    },
+    {
+      "title": "Mecquignies",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Mecquignies"
+      },
+      "id": "cc_paysdemormal_fr"
     },
     {
       "title": "Meslay-le-Grenet",
@@ -7724,6 +9087,22 @@
       "id": "clissonsevremaine_fr"
     },
     {
+      "title": "Montagny-pr\u00e8s-Louhans",
+      "module": "sivom_louhannais_fr",
+      "default_params": {
+        "jour": "Jeudi"
+      },
+      "id": "sivom_louhannais_fr"
+    },
+    {
+      "title": "Montcony",
+      "module": "sivom_louhannais_fr",
+      "default_params": {
+        "jour": "Mardi"
+      },
+      "id": "sivom_louhannais_fr"
+    },
+    {
       "title": "Montfort-l'Amaury",
       "module": "coeur_yvelines_fr",
       "default_params": {
@@ -7744,6 +9123,22 @@
       "module": "data_montpellier3m_fr",
       "default_params": {},
       "id": "data_montpellier3m_fr"
+    },
+    {
+      "title": "Montpont-en-Bresse",
+      "module": "sivom_louhannais_fr",
+      "default_params": {
+        "jour": "Jeudi"
+      },
+      "id": "sivom_louhannais_fr"
+    },
+    {
+      "title": "Montret",
+      "module": "sivom_louhannais_fr",
+      "default_params": {
+        "jour": "Jeudi"
+      },
+      "id": "sivom_louhannais_fr"
     },
     {
       "title": "Montri",
@@ -7776,6 +9171,14 @@
       "id": "mulhouse_alsace_fr"
     },
     {
+      "title": "Moult-Chicheboville",
+      "module": "valesdunes_fr",
+      "default_params": {
+        "commune": "Moult-Chicheboville"
+      },
+      "id": "valesdunes_fr"
+    },
+    {
       "title": "Mulhouse",
       "module": "mulhouse_alsace_fr",
       "default_params": {
@@ -7795,6 +9198,14 @@
       "module": "memotri_agglo_pau_fr",
       "default_params": {},
       "id": "memotri_agglo_pau_fr"
+    },
+    {
+      "title": "M\u00e9netreuil",
+      "module": "sivom_louhannais_fr",
+      "default_params": {
+        "jour": "Mardi"
+      },
+      "id": "sivom_louhannais_fr"
     },
     {
       "title": "M\u00e9nil-la-Tour",
@@ -7863,6 +9274,22 @@
       "id": "coeur_yvelines_fr"
     },
     {
+      "title": "Neugartheim-Ittlenheim",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Neugartheim-Ittlenheim"
+      },
+      "id": "kochersberg_fr"
+    },
+    {
+      "title": "Neuville-en-Avesnois",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Neuville-en-Avesnois"
+      },
+      "id": "cc_paysdemormal_fr"
+    },
+    {
       "title": "Niffer",
       "module": "mulhouse_alsace_fr",
       "default_params": {
@@ -7919,6 +9346,14 @@
       "id": "metropole_rennes_fr"
     },
     {
+      "title": "Obies",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Obies"
+      },
+      "id": "cc_paysdemormal_fr"
+    },
+    {
       "title": "Oinville-sous-Auneau",
       "module": "chartres_metropole_fr",
       "default_params": {
@@ -7951,6 +9386,14 @@
       "id": "publidata_fr"
     },
     {
+      "title": "Ormes",
+      "module": "sivom_louhannais_fr",
+      "default_params": {
+        "jour": "Lundi"
+      },
+      "id": "sivom_louhannais_fr"
+    },
+    {
       "title": "Ormesson-sur-Marne",
       "module": "sudestavenir_fr",
       "default_params": {
@@ -7959,12 +9402,28 @@
       "id": "sudestavenir_fr"
     },
     {
+      "title": "Orsinval",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Orsinval"
+      },
+      "id": "cc_paysdemormal_fr"
+    },
+    {
       "title": "Ottmarsheim",
       "module": "mulhouse_alsace_fr",
       "default_params": {
         "commune": "Ottmarsheim"
       },
       "id": "mulhouse_alsace_fr"
+    },
+    {
+      "title": "Ou\u00e9zy",
+      "module": "valesdunes_fr",
+      "default_params": {
+        "commune": "Ou\u00e9zy"
+      },
+      "id": "valesdunes_fr"
     },
     {
       "title": "Pac\u00e9",
@@ -8007,6 +9466,22 @@
       "id": "mulhouse_alsace_fr"
     },
     {
+      "title": "Pfettisheim",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Pfettisheim"
+      },
+      "id": "kochersberg_fr"
+    },
+    {
+      "title": "Pfulgriesheim",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Pfulgriesheim"
+      },
+      "id": "kochersberg_fr"
+    },
+    {
       "title": "Pierre-la-Treiche",
       "module": "terrestouloises_com",
       "default_params": {
@@ -8023,12 +9498,44 @@
       "id": "chartres_metropole_fr"
     },
     {
+      "title": "Poix-du-Nord",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Poix-du-Nord"
+      },
+      "id": "cc_paysdemormal_fr"
+    },
+    {
       "title": "Pont-P\u00e9an",
       "module": "metropole_rennes_fr",
       "default_params": {
         "commune": "Pont-P\u00e9an"
       },
       "id": "metropole_rennes_fr"
+    },
+    {
+      "title": "Potelle",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Potelle"
+      },
+      "id": "cc_paysdemormal_fr"
+    },
+    {
+      "title": "Preux-au-Bois",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Preux-au-Bois"
+      },
+      "id": "cc_paysdemormal_fr"
+    },
+    {
+      "title": "Preux-au-Sart",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Preux-au-Sart"
+      },
+      "id": "cc_paysdemormal_fr"
     },
     {
       "title": "Prunay-le-Gillon",
@@ -8053,12 +9560,60 @@
       "id": "mulhouse_alsace_fr"
     },
     {
+      "title": "Quatzenheim",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Quatzenheim"
+      },
+      "id": "kochersberg_fr"
+    },
+    {
+      "title": "Rancy",
+      "module": "sivom_louhannais_fr",
+      "default_params": {
+        "jour": "Mardi"
+      },
+      "id": "sivom_louhannais_fr"
+    },
+    {
+      "title": "Ratenelle",
+      "module": "sivom_louhannais_fr",
+      "default_params": {
+        "jour": "Jeudi"
+      },
+      "id": "sivom_louhannais_fr"
+    },
+    {
+      "title": "Ratte",
+      "module": "sivom_louhannais_fr",
+      "default_params": {
+        "jour": "Jeudi"
+      },
+      "id": "sivom_louhannais_fr"
+    },
+    {
+      "title": "Raucourt-au-Bois",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Raucourt-au-Bois"
+      },
+      "id": "cc_paysdemormal_fr"
+    },
+    {
       "title": "Reiningue",
       "module": "mulhouse_alsace_fr",
       "default_params": {
         "commune": "Reiningue"
       },
       "id": "mulhouse_alsace_fr"
+    },
+    {
+      "title": "Reitwiller",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Reitwiller"
+      },
+      "id": "kochersberg_fr"
     },
     {
       "title": "Remouill\u00e9",
@@ -8187,12 +9742,36 @@
       "id": "mulhouse_alsace_fr"
     },
     {
+      "title": "Robersart",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Robersart"
+      },
+      "id": "cc_paysdemormal_fr"
+    },
+    {
+      "title": "Rohr",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Rohr"
+      },
+      "id": "kochersberg_fr"
+    },
+    {
       "title": "Roinville-sous-Auneau",
       "module": "chartres_metropole_fr",
       "default_params": {
         "commune": "Roinville-sous-Auneau"
       },
       "id": "chartres_metropole_fr"
+    },
+    {
+      "title": "Romenay",
+      "module": "sivom_louhannais_fr",
+      "default_params": {
+        "jour": "Jeudi"
+      },
+      "id": "sivom_louhannais_fr"
     },
     {
       "title": "Romill\u00e9",
@@ -8225,12 +9804,52 @@
       "id": "mulhouse_alsace_fr"
     },
     {
+      "title": "Ruesnes",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Ruesnes"
+      },
+      "id": "cc_paysdemormal_fr"
+    },
+    {
+      "title": "Rumersheim",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Rumersheim"
+      },
+      "id": "kochersberg_fr"
+    },
+    {
+      "title": "Sagy",
+      "module": "sivom_louhannais_fr",
+      "default_params": {
+        "jour": "Mercredi"
+      },
+      "id": "sivom_louhannais_fr"
+    },
+    {
+      "title": "Saillenard",
+      "module": "sivom_louhannais_fr",
+      "default_params": {
+        "jour": "Vendredi"
+      },
+      "id": "sivom_louhannais_fr"
+    },
+    {
       "title": "Saint Quentin en Yvelines",
       "module": "publidata_fr",
       "default_params": {
         "instance_id": 701
       },
       "id": "publidata_fr"
+    },
+    {
+      "title": "Saint-Andr\u00e9",
+      "module": "sivom_louhannais_fr",
+      "default_params": {
+        "jour": "Lundi"
+      },
+      "id": "sivom_louhannais_fr"
     },
     {
       "title": "Saint-Armel",
@@ -8337,6 +9956,14 @@
       "id": "chartres_metropole_fr"
     },
     {
+      "title": "Saint-Martin-du-Mont",
+      "module": "sivom_louhannais_fr",
+      "default_params": {
+        "jour": "Mercredi"
+      },
+      "id": "sivom_louhannais_fr"
+    },
+    {
       "title": "Saint-Michel-de-la-Ro\u00eb",
       "module": "paysdecraon_fr",
       "default_params": {
@@ -8360,6 +9987,30 @@
         "commune": "Saint-M\u00e9dard-d'Eyrans"
       },
       "id": "cc-montesquieu_fr"
+    },
+    {
+      "title": "Saint-Ouen-du-Mesnil-Oger",
+      "module": "valesdunes_fr",
+      "default_params": {
+        "commune": "Saint-Ouen-du-Mesnil-Oger"
+      },
+      "id": "valesdunes_fr"
+    },
+    {
+      "title": "Saint-Pair",
+      "module": "valesdunes_fr",
+      "default_params": {
+        "commune": "Saint-Pair"
+      },
+      "id": "valesdunes_fr"
+    },
+    {
+      "title": "Saint-Pierre-du-Jonquet",
+      "module": "valesdunes_fr",
+      "default_params": {
+        "commune": "Saint-Pierre-du-Jonquet"
+      },
+      "id": "valesdunes_fr"
     },
     {
       "title": "Saint-Prest",
@@ -8392,6 +10043,54 @@
         "commune": "Saint-Sulpice-la-For\u00eat"
       },
       "id": "metropole_rennes_fr"
+    },
+    {
+      "title": "Saint-Sylvain",
+      "module": "valesdunes_fr",
+      "default_params": {
+        "commune": "Saint-Sylvain"
+      },
+      "id": "valesdunes_fr"
+    },
+    {
+      "title": "Saint-Usuge",
+      "module": "sivom_louhannais_fr",
+      "default_params": {
+        "jour": "Mardi"
+      },
+      "id": "sivom_louhannais_fr"
+    },
+    {
+      "title": "Saint-Vincent-en-Bresse",
+      "module": "sivom_louhannais_fr",
+      "default_params": {
+        "jour": "Jeudi"
+      },
+      "id": "sivom_louhannais_fr"
+    },
+    {
+      "title": "Saint-Waast-la-Vall\u00e9e",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Saint-Waast-la-Vall\u00e9e"
+      },
+      "id": "cc_paysdemormal_fr"
+    },
+    {
+      "title": "Sainte-Croix",
+      "module": "sivom_louhannais_fr",
+      "default_params": {
+        "jour": "Vendredi"
+      },
+      "id": "sivom_louhannais_fr"
+    },
+    {
+      "title": "Salesches",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Salesches"
+      },
+      "id": "cc_paysdemormal_fr"
     },
     {
       "title": "Sandarville",
@@ -8450,6 +10149,44 @@
       "id": "mulhouse_alsace_fr"
     },
     {
+      "title": "Savigny-en-Revermont",
+      "module": "sivom_louhannais_fr",
+      "default_params": {
+        "jour": "Mardi"
+      },
+      "id": "sivom_louhannais_fr"
+    },
+    {
+      "title": "Savigny-sur-Seille",
+      "module": "sivom_louhannais_fr",
+      "default_params": {
+        "jour": "Lundi"
+      },
+      "id": "sivom_louhannais_fr"
+    },
+    {
+      "title": "Schnersheim",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Schnersheim"
+      },
+      "id": "kochersberg_fr"
+    },
+    {
+      "title": "Select'om",
+      "module": "select_om_com",
+      "default_params": {},
+      "id": "select_om_com"
+    },
+    {
+      "title": "Sepmeries",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Sepmeries"
+      },
+      "id": "cc_paysdemormal_fr"
+    },
+    {
       "title": "SIAVED (Valenciennes M\u00e9tropole)",
       "module": "publidata_fr",
       "default_params": {
@@ -8478,10 +10215,30 @@
       "id": "sictomvds_com"
     },
     {
+      "title": "Simandre",
+      "module": "sivom_louhannais_fr",
+      "default_params": {
+        "jour": "Lundi"
+      },
+      "id": "sivom_louhannais_fr"
+    },
+    {
+      "title": "SIRTOM de Courville-sur-Eure",
+      "module": "sirtom_courville_fr",
+      "default_params": {},
+      "id": "sirtom_courville_fr"
+    },
+    {
       "title": "SIVOM de la Vall\u00e9e de l'Yerres et des S\u00e9narts",
       "module": "sivom_com",
       "default_params": {},
       "id": "sivom_com"
+    },
+    {
+      "title": "SIVOM du Louhannais",
+      "module": "sivom_louhannais_fr",
+      "default_params": {},
+      "id": "sivom_louhannais_fr"
     },
     {
       "title": "SIVOM Rive Droite",
@@ -8496,6 +10253,14 @@
       "module": "sivom_rivedroite_fr",
       "default_params": {},
       "id": "sivom_rivedroite_fr"
+    },
+    {
+      "title": "Sornay",
+      "module": "sivom_louhannais_fr",
+      "default_params": {
+        "jour": "Mardi"
+      },
+      "id": "sivom_louhannais_fr"
     },
     {
       "title": "Sours",
@@ -8530,6 +10295,14 @@
       "id": "mulhouse_alsace_fr"
     },
     {
+      "title": "Stutzheim-Offenheim",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Stutzheim-Offenheim"
+      },
+      "id": "kochersberg_fr"
+    },
+    {
       "title": "Sucy-en-Brie",
       "module": "sudestavenir_fr",
       "default_params": {
@@ -8544,6 +10317,28 @@
         "instance_id": 1483
       },
       "id": "publidata_fr"
+    },
+    {
+      "title": "Syndicat \u00c9meraude",
+      "module": "circularcity_world",
+      "default_params": {
+        "customer": "emeraude"
+      },
+      "id": "circularcity_world"
+    },
+    {
+      "title": "SYVALORM Loir & Sarthe",
+      "module": "syvalorm_fr",
+      "default_params": {},
+      "id": "syvalorm_fr"
+    },
+    {
+      "title": "Taisni\u00e8res-sur-Hon",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Taisni\u00e8res-sur-Hon"
+      },
+      "id": "cc_paysdemormal_fr"
     },
     {
       "title": "Terres Touloises",
@@ -8622,6 +10417,14 @@
       "id": "terrestouloises_com"
     },
     {
+      "title": "Truchtersheim",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Truchtersheim"
+      },
+      "id": "kochersberg_fr"
+    },
+    {
       "title": "Umpeau",
       "module": "chartres_metropole_fr",
       "default_params": {
@@ -8636,6 +10439,20 @@
         "commune": "Ungersheim"
       },
       "id": "mulhouse_alsace_fr"
+    },
+    {
+      "title": "Val \u00e8s Dunes",
+      "module": "valesdunes_fr",
+      "default_params": {},
+      "id": "valesdunes_fr"
+    },
+    {
+      "title": "Valambray",
+      "module": "valesdunes_fr",
+      "default_params": {
+        "commune": "Valambray"
+      },
+      "id": "valesdunes_fr"
     },
     {
       "title": "Valcobreizh",
@@ -8668,6 +10485,22 @@
         "instance_id": 1619
       },
       "id": "publidata_fr"
+    },
+    {
+      "title": "Varennes-Saint-Sauveur",
+      "module": "sivom_louhannais_fr",
+      "default_params": {
+        "jour": "Vendredi"
+      },
+      "id": "sivom_louhannais_fr"
+    },
+    {
+      "title": "Vendegies-au-Bois",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Vendegies-au-Bois"
+      },
+      "id": "cc_paysdemormal_fr"
     },
     {
       "title": "Ver-l\u00e8s-Chartres",
@@ -8718,6 +10551,22 @@
       "id": "clissonsevremaine_fr"
     },
     {
+      "title": "Villereau",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Villereau"
+      },
+      "id": "cc_paysdemormal_fr"
+    },
+    {
+      "title": "Villers-Pol",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Villers-Pol"
+      },
+      "id": "cc_paysdemormal_fr"
+    },
+    {
       "title": "Villey-le-Sec",
       "module": "terrestouloises_com",
       "default_params": {
@@ -8750,6 +10599,22 @@
       "id": "coeur_yvelines_fr"
     },
     {
+      "title": "Vimont",
+      "module": "valesdunes_fr",
+      "default_params": {
+        "commune": "Vimont"
+      },
+      "id": "valesdunes_fr"
+    },
+    {
+      "title": "Vincelles",
+      "module": "sivom_louhannais_fr",
+      "default_params": {
+        "jour": "Mercredi"
+      },
+      "id": "sivom_louhannais_fr"
+    },
+    {
       "title": "Vitray-en-Beauce",
       "module": "chartres_metropole_fr",
       "default_params": {
@@ -8766,6 +10631,38 @@
       "id": "chartres_metropole_fr"
     },
     {
+      "title": "Wargnies-le-Grand",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Wargnies-le-Grand"
+      },
+      "id": "cc_paysdemormal_fr"
+    },
+    {
+      "title": "Wargnies-le-Petit",
+      "module": "cc_paysdemormal_fr",
+      "default_params": {
+        "commune": "Wargnies-le-Petit"
+      },
+      "id": "cc_paysdemormal_fr"
+    },
+    {
+      "title": "Willgottheim",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Willgottheim"
+      },
+      "id": "kochersberg_fr"
+    },
+    {
+      "title": "Wintzenheim-Kochersberg",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Wintzenheim-Kochersberg"
+      },
+      "id": "kochersberg_fr"
+    },
+    {
       "title": "Wittelsheim",
       "module": "mulhouse_alsace_fr",
       "default_params": {
@@ -8780,6 +10677,22 @@
         "commune": "Wittenheim"
       },
       "id": "mulhouse_alsace_fr"
+    },
+    {
+      "title": "Wiwersheim",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Wiwersheim"
+      },
+      "id": "kochersberg_fr"
+    },
+    {
+      "title": "Woellenheim",
+      "module": "kochersberg_fr",
+      "default_params": {
+        "municipality": "Woellenheim"
+      },
+      "id": "kochersberg_fr"
     },
     {
       "title": "Zillisheim",
@@ -9107,6 +11020,14 @@
       "id": "ics_awhas_de"
     },
     {
+      "title": "Abfallwirtschaft Landkreis Neuwied",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "de4957b006c53e47f8b9c21bc2c768f0"
+      },
+      "id": "abfall_io_graphql"
+    },
+    {
       "title": "Abfallwirtschaft Landkreis Nordhausen",
       "module": "ics",
       "default_params": {},
@@ -9166,17 +11087,9 @@
     },
     {
       "title": "Abfallwirtschaft Sonneberg",
-      "module": "ics",
-      "default_params": {
-        "method": "POST",
-        "params": {
-          "ort": "",
-          "stadtteil": "",
-          "strasse": ""
-        },
-        "url": "https://www.abfallwirtschaft-sonneberg.de/PHPtoICS{%Y}.php"
-      },
-      "id": "ics_abfallwirtschaft_sonneberg_de"
+      "module": "abfallwirtschaft_sonneberg_de",
+      "default_params": {},
+      "id": "abfallwirtschaft_sonneberg_de"
     },
     {
       "title": "Abfallwirtschaft Stadt F\u00fcrth",
@@ -9622,6 +11535,14 @@
         "state": "Nordrhein-Westfalen"
       },
       "id": "lobbe_app"
+    },
+    {
+      "title": "Altenstadt",
+      "module": "awb_neu_ulm_de",
+      "default_params": {
+        "gemeinde": "Altenstadt"
+      },
+      "id": "awb_neu_ulm_de"
     },
     {
       "title": "Altgandersheim",
@@ -10092,11 +12013,11 @@
     },
     {
       "title": "AVR Kommunal, Rhein-Neckar-Kreis",
-      "module": "abfall_io",
+      "module": "abfall_io_graphql",
       "default_params": {
-        "key": "914fb9d000a9a05af4fd54cfba478860"
+        "key": "d844c959fa3b5e77aaefe2fd14686546"
       },
-      "id": "abfall_io"
+      "id": "abfall_io_graphql"
     },
     {
       "title": "AWA Entsorgungs GmbH",
@@ -10151,6 +12072,12 @@
         "customer": "ffb"
       },
       "id": "awido_de"
+    },
+    {
+      "title": "AWB Landkreis Neu-Ulm",
+      "module": "awb_neu_ulm_de",
+      "default_params": {},
+      "id": "awb_neu_ulm_de"
     },
     {
       "title": "AWB Oldenburg",
@@ -10252,7 +12179,7 @@
       "id": "awm_muenchen_de"
     },
     {
-      "title": "AWV: Abfall Wirtschaftszweckverband Ostth\u00fcringen",
+      "title": "AWV: Abfallwirtschaftszweckverband Ostth\u00fcringen",
       "module": "awv_ot_de",
       "default_params": {},
       "id": "awv_ot_de"
@@ -11802,6 +13729,14 @@
     },
     {
       "title": "Buch",
+      "module": "awb_neu_ulm_de",
+      "default_params": {
+        "gemeinde": "Buch"
+      },
+      "id": "awb_neu_ulm_de"
+    },
+    {
+      "title": "Buch",
       "module": "heimat_info_de",
       "default_params": {
         "commune": "buch"
@@ -11953,6 +13888,12 @@
       "module": "chiemgau_recycling_lk_rosenheim",
       "default_params": {},
       "id": "chiemgau_recycling_lk_rosenheim"
+    },
+    {
+      "title": "Chiemgau Recycling - Stadt Rosenheim",
+      "module": "chiemgau_recycling_rosenheim",
+      "default_params": {},
+      "id": "chiemgau_recycling_rosenheim"
     },
     {
       "title": "City of Karlsruhe",
@@ -12404,6 +14345,12 @@
         "subdistrict": "Dohr"
       },
       "id": "buergerportal_de"
+    },
+    {
+      "title": "Donnersbergkreis",
+      "module": "ics",
+      "default_params": {},
+      "id": "ics_donnersbergkreis_de"
     },
     {
       "title": "Dormagen",
@@ -13900,6 +15847,12 @@
       "id": "nerdbridge_de"
     },
     {
+      "title": "Gelbe Tonne M\u00fcnchen-Ost (Knettenbrech + Gurdulic)",
+      "module": "gelbe_tonne_muenchen_ost_de",
+      "default_params": {},
+      "id": "gelbe_tonne_muenchen_ost_de"
+    },
+    {
       "title": "Gelber Sack Stuttgart",
       "module": "ics",
       "default_params": {},
@@ -13918,22 +15871,6 @@
       "module": "ics",
       "default_params": {},
       "id": "ics_gelsendienste_de"
-    },
-    {
-      "title": "Gemeinde Blankenheim",
-      "module": "cmcitymedia_de",
-      "default_params": {
-        "hpid": 415
-      },
-      "id": "cmcitymedia_de"
-    },
-    {
-      "title": "Gemeinde Deggenhausertal",
-      "module": "cmcitymedia_de",
-      "default_params": {
-        "hpid": 225
-      },
-      "id": "cmcitymedia_de"
     },
     {
       "title": "Gemeinde Gro\u00df Pankow (Landkreis Prignitz)",
@@ -13990,14 +15927,6 @@
       "id": "ismaning_de"
     },
     {
-      "title": "Gemeinde Kalletal",
-      "module": "cmcitymedia_de",
-      "default_params": {
-        "hpid": 426
-      },
-      "id": "cmcitymedia_de"
-    },
-    {
       "title": "Gemeinde Karst\u00e4dt (Landkreis Prignitz)",
       "module": "abfall_io",
       "default_params": {
@@ -14052,14 +15981,6 @@
       "module": "ics",
       "default_params": {},
       "id": "ics_abfall_export_vcal"
-    },
-    {
-      "title": "Gemeinde Schutterwald",
-      "module": "cmcitymedia_de",
-      "default_params": {
-        "hpid": 331
-      },
-      "id": "cmcitymedia_de"
     },
     {
       "title": "Gemeinde Unterhaching",
@@ -14122,27 +16043,9 @@
     },
     {
       "title": "Ginsheim-Gustavsburg",
-      "module": "ics",
-      "default_params": {
-        "method": "POST",
-        "params": {
-          "dateFrom": "2026-01-01",
-          "dateTo": "2026-12-31",
-          "category": [
-            "1",
-            "2",
-            "3",
-            "4",
-            "5",
-            "6",
-            "7",
-            "8",
-            "9"
-          ]
-        },
-        "url": "https://abfallkalender.gigu.de/export"
-      },
-      "id": "ics_gigu_de"
+      "module": "gigu_de",
+      "default_params": {},
+      "id": "gigu_de"
     },
     {
       "title": "Gipsprojekt",
@@ -14944,6 +16847,14 @@
       "id": "jumomind_de"
     },
     {
+      "title": "Holzheim",
+      "module": "awb_neu_ulm_de",
+      "default_params": {
+        "gemeinde": "Holzheim"
+      },
+      "id": "awb_neu_ulm_de"
+    },
+    {
       "title": "Holzkirch",
       "module": "buergerportal_de",
       "default_params": {
@@ -15164,6 +17075,14 @@
         "subdistrict": "Wangen"
       },
       "id": "buergerportal_de"
+    },
+    {
+      "title": "Illertissen",
+      "module": "awb_neu_ulm_de",
+      "default_params": {
+        "gemeinde": "Illertissen"
+      },
+      "id": "awb_neu_ulm_de"
     },
     {
       "title": "Ilm-Kreis",
@@ -15399,10 +17318,18 @@
       "id": "nerdbridge_de"
     },
     {
-      "title": "KAW Mainz und Mainz-Bingen A\u00f6R",
+      "title": "KAW Mainz und Mainz-Bingen A\u00f6R (Deprecated)",
       "module": "kaw_mainz_bingen_de",
       "default_params": {},
       "id": "kaw_mainz_bingen_de"
+    },
+    {
+      "title": "KAW Mainz und Mainz-Bingen A\u00f6R (Landkreis Mainz-Bingen)",
+      "module": "muellmax_de",
+      "default_params": {
+        "service": "Mzb"
+      },
+      "id": "muellmax_de"
     },
     {
       "title": "KECL Kommunalentsorgung Chemnitzer Land",
@@ -15423,6 +17350,14 @@
         "key": "0d7a92192ba3ae914c028ac37d73e222"
       },
       "id": "abfall_io_graphql"
+    },
+    {
+      "title": "Kellm\u00fcnz a. d. Iller",
+      "module": "awb_neu_ulm_de",
+      "default_params": {
+        "gemeinde": "Kellm\u00fcnz a. d. Iller"
+      },
+      "id": "awb_neu_ulm_de"
     },
     {
       "title": "Kierspe",
@@ -16662,24 +18597,9 @@
     },
     {
       "title": "Landkreis Heidenheim",
-      "module": "ics",
-      "default_params": {
-        "method": "POST",
-        "params": {
-          "tag": "0",
-          "uhrzeit": "",
-          "bio": "1",
-          "garten": "1",
-          "gs": "1",
-          "rest": "1",
-          "papier": "1",
-          "papiertonne": "1"
-        },
-        "split_at": "\\+",
-        "url": "https://mobil.abfallwirtschaft-heidenheim.de/ical.php",
-        "year_field": "jahr"
-      },
-      "id": "ics_abfall_hdh_de"
+      "module": "abfall_hdh_de",
+      "default_params": {},
+      "id": "abfall_hdh_de"
     },
     {
       "title": "Landkreis Helmstedt",
@@ -16952,12 +18872,6 @@
       "id": "awido_de"
     },
     {
-      "title": "Landkreis Schw\u00e4bisch Hall (Broken)",
-      "module": "lrasha_de",
-      "default_params": {},
-      "id": "lrasha_de"
-    },
-    {
       "title": "Landkreis Sigmaringen",
       "module": "abfall_io_graphql",
       "default_params": {
@@ -17090,9 +19004,9 @@
     },
     {
       "title": "Landratsamt Bodenseekreis",
-      "module": "ics",
+      "module": "bodenseekreis_de",
       "default_params": {},
-      "id": "ics_bodenseekreis_de"
+      "id": "bodenseekreis_de"
     },
     {
       "title": "Landratsamt Dachau",
@@ -18796,6 +20710,14 @@
     },
     {
       "title": "Oberroth",
+      "module": "awb_neu_ulm_de",
+      "default_params": {
+        "gemeinde": "Oberroth"
+      },
+      "id": "awb_neu_ulm_de"
+    },
+    {
+      "title": "Oberroth",
       "module": "heimat_info_de",
       "default_params": {
         "commune": "oberroth"
@@ -18981,6 +20903,14 @@
       "id": "nerdbridge_de"
     },
     {
+      "title": "Osterberg",
+      "module": "awb_neu_ulm_de",
+      "default_params": {
+        "gemeinde": "Osterberg"
+      },
+      "id": "awb_neu_ulm_de"
+    },
+    {
       "title": "Osterbruch",
       "module": "nerdbridge_de",
       "default_params": {
@@ -19081,6 +21011,14 @@
         "commune": "pfaffenhausen"
       },
       "id": "heimat_info_de"
+    },
+    {
+      "title": "Pfaffenhofen a. d. Roth",
+      "module": "awb_neu_ulm_de",
+      "default_params": {
+        "gemeinde": "Pfaffenhofen a. d. Roth"
+      },
+      "id": "awb_neu_ulm_de"
     },
     {
       "title": "Pirmasens",
@@ -19386,14 +21324,6 @@
       "id": "app_abfallplus_de"
     },
     {
-      "title": "Rhein-Neckar-Kreis",
-      "module": "abfall_io",
-      "default_params": {
-        "key": "914fb9d000a9a05af4fd54cfba478860"
-      },
-      "id": "abfall_io"
-    },
-    {
       "title": "Rhein-Pfalz-Kreis",
       "module": "ics",
       "default_params": {},
@@ -19462,6 +21392,14 @@
         "city": "Roetgen"
       },
       "id": "regioentsorgung_de"
+    },
+    {
+      "title": "Roggenburg",
+      "module": "awb_neu_ulm_de",
+      "default_params": {
+        "gemeinde": "Roggenburg"
+      },
+      "id": "awb_neu_ulm_de"
     },
     {
       "title": "Roggenburg",
@@ -20125,6 +22063,12 @@
       "id": "c_trace_de"
     },
     {
+      "title": "Stadt Bad Wildungen",
+      "module": "bad_wildungen_de",
+      "default_params": {},
+      "id": "bad_wildungen_de"
+    },
+    {
       "title": "Stadt Bayreuth",
       "module": "c_trace_de",
       "default_params": {
@@ -20185,14 +22129,6 @@
         "service": "dorsten"
       },
       "id": "abfallnavi_de"
-    },
-    {
-      "title": "Stadt Emmendingen",
-      "module": "cmcitymedia_de",
-      "default_params": {
-        "hpid": 424
-      },
-      "id": "cmcitymedia_de"
     },
     {
       "title": "Stadt Enger",
@@ -20337,20 +22273,20 @@
       "id": "muellmax_de"
     },
     {
+      "title": "Stadt Mannheim",
+      "module": "abfallnavi_de",
+      "default_params": {
+        "service": "mannheim"
+      },
+      "id": "abfallnavi_de"
+    },
+    {
       "title": "Stadt Memmingen",
       "module": "awido_de",
       "default_params": {
         "customer": "memmingen"
       },
       "id": "awido_de"
-    },
-    {
-      "title": "Stadt Messstetten",
-      "module": "cmcitymedia_de",
-      "default_params": {
-        "hpid": 441
-      },
-      "id": "cmcitymedia_de"
     },
     {
       "title": "Stadt Norderstedt",
@@ -21021,6 +22957,12 @@
       "id": "jumomind_de"
     },
     {
+      "title": "Uelzen (Landkreis)",
+      "module": "ics",
+      "default_params": {},
+      "id": "ics_muellkalender_uelzen_de"
+    },
+    {
       "title": "ULM (EBU)",
       "module": "ics",
       "default_params": {},
@@ -21111,6 +23053,14 @@
         "operator": "alb_donau"
       },
       "id": "buergerportal_de"
+    },
+    {
+      "title": "Unterroth",
+      "module": "awb_neu_ulm_de",
+      "default_params": {
+        "gemeinde": "Unterroth"
+      },
+      "id": "awb_neu_ulm_de"
     },
     {
       "title": "Unterroth",
@@ -21532,6 +23482,14 @@
         "client": "Weimarer Land"
       },
       "id": "muellabfuhr_de"
+    },
+    {
+      "title": "Wei\u00dfenhorn",
+      "module": "awb_neu_ulm_de",
+      "default_params": {
+        "gemeinde": "Wei\u00dfenhorn"
+      },
+      "id": "awb_neu_ulm_de"
     },
     {
       "title": "Wellersen",
@@ -22218,6 +24176,14 @@
       "id": "ics_zaoe_de"
     },
     {
+      "title": "Zweckverband Abfallwirtschaft Oberes Elbtal (ZAOE)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "9742dc0df3b9e10f87b2e68d17a6c91f"
+      },
+      "id": "abfall_io_graphql"
+    },
+    {
       "title": "Zweckverband Abfallwirtschaft Region Hannover",
       "module": "aha_region_de",
       "default_params": {},
@@ -22301,10 +24267,24 @@
       "id": "deponia_hu"
     },
     {
-      "title": "DTKH Nonprofit Kft. (Kiskunf\u00e9legyh\u00e1za)",
+      "title": "DTKH Nonprofit Kft.",
       "module": "dtkh_hu",
       "default_params": {},
       "id": "dtkh_hu"
+    },
+    {
+      "title": "Dunaf\u00f6ldv\u00e1r",
+      "module": "dunanett_hu",
+      "default_params": {
+        "municipality": "Dunaf\u00f6ldv\u00e1r"
+      },
+      "id": "dunanett_hu"
+    },
+    {
+      "title": "Dunanett Nonprofit Kft.",
+      "module": "dunanett_hu",
+      "default_params": {},
+      "id": "dunanett_hu"
     },
     {
       "title": "FKF Buda\u00f6rs",
@@ -22325,6 +24305,38 @@
       "id": "mohu_bp_hu"
     },
     {
+      "title": "Nagyvenyim",
+      "module": "dunanett_hu",
+      "default_params": {
+        "municipality": "Nagyvenyim"
+      },
+      "id": "dunanett_hu"
+    },
+    {
+      "title": "Perk\u00e1ta",
+      "module": "dunanett_hu",
+      "default_params": {
+        "municipality": "Perk\u00e1ta"
+      },
+      "id": "dunanett_hu"
+    },
+    {
+      "title": "Pusztaszabolcs",
+      "module": "dunanett_hu",
+      "default_params": {
+        "municipality": "Pusztaszabolcs"
+      },
+      "id": "dunanett_hu"
+    },
+    {
+      "title": "R\u00e1calm\u00e1s",
+      "module": "dunanett_hu",
+      "default_params": {
+        "municipality": "R\u00e1calm\u00e1s"
+      },
+      "id": "dunanett_hu"
+    },
+    {
       "title": "Si\u00f3kom Nonprofit Kft.",
       "module": "siokom_hu",
       "default_params": {},
@@ -22335,6 +24347,12 @@
       "module": "stkh_hu",
       "default_params": {},
       "id": "stkh_hu"
+    },
+    {
+      "title": "Szelekt\u00edv Nonprofit Kft.",
+      "module": "szelektivkft_hu",
+      "default_params": {},
+      "id": "szelektivkft_hu"
     },
     {
       "title": "\u00c9TH (\u00c9rd, Di\u00f3sd, R\u00e1ckereszt\u00far, S\u00f3sk\u00fat, T\u00e1rnok)",
@@ -22363,6 +24381,12 @@
       "module": "panda_ie",
       "default_params": {},
       "id": "panda_ie"
+    },
+    {
+      "title": "Ray Whelan",
+      "module": "raywhelan_ie",
+      "default_params": {},
+      "id": "raywhelan_ie"
     }
   ],
   "Italy": [
@@ -22401,12 +24425,47 @@
       "id": "junker_app"
     },
     {
+      "title": "Acquafredda",
+      "module": "cbbo_it",
+      "default_params": {
+        "comune": "Acquafredda"
+      },
+      "id": "cbbo_it"
+    },
+    {
       "title": "Acquanegra sul Chiese",
       "module": "mantovaambiente_it",
       "default_params": {
         "comune": "Acquanegra sul Chiese"
       },
       "id": "mantovaambiente_it"
+    },
+    {
+      "title": "Acqui Terme (Centro Storico)",
+      "module": "econetsrl_eu",
+      "default_params": {
+        "comune": "Acqui Terme",
+        "zona": "Centro Storico"
+      },
+      "id": "econetsrl_eu"
+    },
+    {
+      "title": "Acqui Terme (Citt\u00e0)",
+      "module": "econetsrl_eu",
+      "default_params": {
+        "comune": "Acqui Terme",
+        "zona": "Citt\u00e0"
+      },
+      "id": "econetsrl_eu"
+    },
+    {
+      "title": "Acqui Terme (Standard)",
+      "module": "econetsrl_eu",
+      "default_params": {
+        "comune": "Acqui Terme",
+        "zona": "Standard"
+      },
+      "id": "econetsrl_eu"
     },
     {
       "title": "AET Ambiente Energia Territorio S.p.A.",
@@ -22513,6 +24572,14 @@
       "module": "aliaserviziambientali_it",
       "default_params": {},
       "id": "aliaserviziambientali_it"
+    },
+    {
+      "title": "Alice bel Colle",
+      "module": "econetsrl_eu",
+      "default_params": {
+        "comune": "Alice bel Colle"
+      },
+      "id": "econetsrl_eu"
     },
     {
       "title": "Alife - CZETA Spa",
@@ -22645,6 +24712,12 @@
         "comune": "ANZOLA DELL'EMILIA"
       },
       "id": "siunet_it"
+    },
+    {
+      "title": "Appignano - COSMARI",
+      "module": "junker_app",
+      "default_params": {},
+      "id": "junker_app"
     },
     {
       "title": "Aprica S.p.A.",
@@ -22825,6 +24898,15 @@
       "id": "junker_app"
     },
     {
+      "title": "Aulla (ERSU)",
+      "module": "portapporta_it",
+      "default_params": {
+        "comune": "Aulla",
+        "gestore": "ersu"
+      },
+      "id": "portapporta_it"
+    },
+    {
       "title": "Avellino - Grande Srl",
       "module": "junker_app",
       "default_params": {},
@@ -22863,6 +24945,15 @@
         "comune": "Bagnolo San Vito"
       },
       "id": "mantovaambiente_it"
+    },
+    {
+      "title": "Bagnone (ERSU)",
+      "module": "portapporta_it",
+      "default_params": {
+        "comune": "Bagnone",
+        "gestore": "ersu"
+      },
+      "id": "portapporta_it"
     },
     {
       "title": "Ballabio",
@@ -22971,6 +25062,14 @@
       "id": "junker_app"
     },
     {
+      "title": "Belforte Monferrato",
+      "module": "econetsrl_eu",
+      "default_params": {
+        "comune": "Belforte Monferrato"
+      },
+      "id": "econetsrl_eu"
+    },
+    {
       "title": "Bellano",
       "module": "siunet_it",
       "default_params": {
@@ -23069,6 +25168,14 @@
         "comune": "BINASCO"
       },
       "id": "siunet_it"
+    },
+    {
+      "title": "Bistagno",
+      "module": "econetsrl_eu",
+      "default_params": {
+        "comune": "Bistagno"
+      },
+      "id": "econetsrl_eu"
     },
     {
       "title": "Bitti, Luna e Onan\u00ec - Formula Ambiente Spa",
@@ -23211,6 +25318,14 @@
       "module": "junker_app",
       "default_params": {},
       "id": "junker_app"
+    },
+    {
+      "title": "Bosio",
+      "module": "econetsrl_eu",
+      "default_params": {
+        "comune": "Bosio"
+      },
+      "id": "econetsrl_eu"
     },
     {
       "title": "Bosisio Parini",
@@ -23407,6 +25522,12 @@
       "id": "siunet_it"
     },
     {
+      "title": "C.B.B.O.",
+      "module": "cbbo_it",
+      "default_params": {},
+      "id": "cbbo_it"
+    },
+    {
       "title": "C.C.S. - Consorzio Campale Stabile",
       "module": "junker_app",
       "default_params": {},
@@ -23487,6 +25608,23 @@
       "id": "junker_app"
     },
     {
+      "title": "Calvisano",
+      "module": "cbbo_it",
+      "default_params": {
+        "comune": "Calvisano"
+      },
+      "id": "cbbo_it"
+    },
+    {
+      "title": "Camaiore (ERSU)",
+      "module": "portapporta_it",
+      "default_params": {
+        "comune": "Camaiore",
+        "gestore": "ersu"
+      },
+      "id": "portapporta_it"
+    },
+    {
       "title": "Cambiago",
       "module": "cem_ambiente_it",
       "default_params": {
@@ -23547,6 +25685,15 @@
       "id": "aliaserviziambientali_it"
     },
     {
+      "title": "Campo nell'Elba (ESA)",
+      "module": "portapporta_it",
+      "default_params": {
+        "comune": "Campo nell'Elba",
+        "gestore": "esa"
+      },
+      "id": "portapporta_it"
+    },
+    {
       "title": "Campobasso - S.E.A. Servizi e Ambiente SPA",
       "module": "junker_app",
       "default_params": {},
@@ -23563,6 +25710,12 @@
       "module": "junker_app",
       "default_params": {},
       "id": "junker_app"
+    },
+    {
+      "title": "Candia Lomellina",
+      "module": "castelnovetto_pv_it",
+      "default_params": {},
+      "id": "castelnovetto_pv_it"
     },
     {
       "title": "Canegrate",
@@ -23593,6 +25746,15 @@
       "id": "junker_app"
     },
     {
+      "title": "Capoliveri (ESA)",
+      "module": "portapporta_it",
+      "default_params": {
+        "comune": "Capoliveri",
+        "gestore": "esa"
+      },
+      "id": "portapporta_it"
+    },
+    {
       "title": "Caponago",
       "module": "cem_ambiente_it",
       "default_params": {
@@ -23615,6 +25777,22 @@
         "municipality": "Capraia e Limite"
       },
       "id": "aliaserviziambientali_it"
+    },
+    {
+      "title": "Capri Leone",
+      "module": "comunesmart_it",
+      "default_params": {
+        "access_token": "n-PRl8rIpm"
+      },
+      "id": "comunesmart_it"
+    },
+    {
+      "title": "Capriano del Colle",
+      "module": "cbbo_it",
+      "default_params": {
+        "comune": "Capriano del Colle"
+      },
+      "id": "cbbo_it"
     },
     {
       "title": "Capua - CZETA Spa - Ciclat",
@@ -23683,6 +25861,22 @@
       "id": "siunet_it"
     },
     {
+      "title": "Carpenedolo",
+      "module": "cbbo_it",
+      "default_params": {
+        "comune": "Carpenedolo"
+      },
+      "id": "cbbo_it"
+    },
+    {
+      "title": "Carpeneto",
+      "module": "econetsrl_eu",
+      "default_params": {
+        "comune": "Carpeneto"
+      },
+      "id": "econetsrl_eu"
+    },
+    {
       "title": "Carpiano",
       "module": "cem_ambiente_it",
       "default_params": {
@@ -23739,6 +25933,23 @@
       "module": "junker_app",
       "default_params": {},
       "id": "junker_app"
+    },
+    {
+      "title": "Casale Marittimo (REA)",
+      "module": "portapporta_it",
+      "default_params": {
+        "comune": "Casale Marittimo",
+        "gestore": "rea"
+      },
+      "id": "portapporta_it"
+    },
+    {
+      "title": "Casaleggio Boiro",
+      "module": "econetsrl_eu",
+      "default_params": {
+        "comune": "Casaleggio Boiro"
+      },
+      "id": "econetsrl_eu"
     },
     {
       "title": "Casaleone",
@@ -23851,6 +26062,15 @@
       "id": "siunet_it"
     },
     {
+      "title": "Casola (ERSU)",
+      "module": "portapporta_it",
+      "default_params": {
+        "comune": "Casola",
+        "gestore": "ersu"
+      },
+      "id": "portapporta_it"
+    },
+    {
       "title": "Cassago Brianza",
       "module": "siunet_it",
       "default_params": {
@@ -23897,6 +26117,22 @@
         "comune": "CASSINA VALSASSINA"
       },
       "id": "siunet_it"
+    },
+    {
+      "title": "Cassine",
+      "module": "econetsrl_eu",
+      "default_params": {
+        "comune": "Cassine"
+      },
+      "id": "econetsrl_eu"
+    },
+    {
+      "title": "Cassinelle",
+      "module": "econetsrl_eu",
+      "default_params": {
+        "comune": "Cassinelle"
+      },
+      "id": "econetsrl_eu"
     },
     {
       "title": "Castagnaro",
@@ -23993,6 +26229,14 @@
       "id": "siunet_it"
     },
     {
+      "title": "Castelletto d'Orba",
+      "module": "econetsrl_eu",
+      "default_params": {
+        "comune": "Castelletto d'Orba"
+      },
+      "id": "econetsrl_eu"
+    },
+    {
       "title": "Castelletto Sopra Ticino (zona A)",
       "module": "consorziomedionovarese_it",
       "default_params": {
@@ -24007,6 +26251,21 @@
         "municipality": "Castelletto Sopra Ticino (zona B)"
       },
       "id": "consorziomedionovarese_it"
+    },
+    {
+      "title": "Castellina Marittima (REA)",
+      "module": "portapporta_it",
+      "default_params": {
+        "comune": "Castellina Marittima",
+        "gestore": "rea"
+      },
+      "id": "portapporta_it"
+    },
+    {
+      "title": "Castello d'Agogna",
+      "module": "castelnovetto_pv_it",
+      "default_params": {},
+      "id": "castelnovetto_pv_it"
     },
     {
       "title": "Castello Di Brianza",
@@ -24025,6 +26284,18 @@
       "id": "mantovaambiente_it"
     },
     {
+      "title": "Castelnovetto",
+      "module": "castelnovetto_pv_it",
+      "default_params": {},
+      "id": "castelnovetto_pv_it"
+    },
+    {
+      "title": "Castelnovetto, Candia Lomellina, Castello d'Agogna, Rosasco, Sant'Angelo Lomellina, Zeme",
+      "module": "castelnovetto_pv_it",
+      "default_params": {},
+      "id": "castelnovetto_pv_it"
+    },
+    {
       "title": "Castelnuovo di Porto",
       "module": "junker_app",
       "default_params": {},
@@ -24041,6 +26312,23 @@
       "module": "junker_app",
       "default_params": {},
       "id": "junker_app"
+    },
+    {
+      "title": "Castenedolo",
+      "module": "cbbo_it",
+      "default_params": {
+        "comune": "Castenedolo"
+      },
+      "id": "cbbo_it"
+    },
+    {
+      "title": "Castiglioncello (REA)",
+      "module": "portapporta_it",
+      "default_params": {
+        "comune": "Castiglioncello",
+        "gestore": "rea"
+      },
+      "id": "portapporta_it"
     },
     {
       "title": "Castiglione in Teverina - Cosp Tecno Service",
@@ -24087,6 +26375,15 @@
         "comune": "CAVENAGO DI BRIANZA"
       },
       "id": "siunet_it"
+    },
+    {
+      "title": "Cecina (REA)",
+      "module": "portapporta_it",
+      "default_params": {
+        "comune": "Cecina",
+        "gestore": "rea"
+      },
+      "id": "portapporta_it"
     },
     {
       "title": "CEM Ambiente",
@@ -24337,6 +26634,12 @@
       "id": "junker_app"
     },
     {
+      "title": "CoABSeR",
+      "module": "coabser_it",
+      "default_params": {},
+      "id": "coabser_it"
+    },
+    {
       "title": "Cogliate",
       "module": "siunet_it",
       "default_params": {
@@ -24367,6 +26670,15 @@
         "comune": "COLLE BRIANZA"
       },
       "id": "siunet_it"
+    },
+    {
+      "title": "Collesalvetti (REA)",
+      "module": "portapporta_it",
+      "default_params": {
+        "comune": "Collesalvetti",
+        "gestore": "rea"
+      },
+      "id": "portapporta_it"
     },
     {
       "title": "Collinas",
@@ -24413,6 +26725,15 @@
       "id": "siunet_it"
     },
     {
+      "title": "Comano (ERSU)",
+      "module": "portapporta_it",
+      "default_params": {
+        "comune": "Comano",
+        "gestore": "ersu"
+      },
+      "id": "portapporta_it"
+    },
+    {
       "title": "Comazzo",
       "module": "cem_ambiente_it",
       "default_params": {
@@ -24435,6 +26756,12 @@
         "municipality": "Comignago"
       },
       "id": "consorziomedionovarese_it"
+    },
+    {
+      "title": "Comune Smart",
+      "module": "comunesmart_it",
+      "default_params": {},
+      "id": "comunesmart_it"
     },
     {
       "title": "Comune.Digital",
@@ -24641,6 +26968,14 @@
       "id": "siunet_it"
     },
     {
+      "title": "Cremolino",
+      "module": "econetsrl_eu",
+      "default_params": {
+        "comune": "Cremolino"
+      },
+      "id": "econetsrl_eu"
+    },
+    {
       "title": "Cressa",
       "module": "consorziomedionovarese_it",
       "default_params": {
@@ -24841,6 +27176,12 @@
       "id": "ics_ecolan_it"
     },
     {
+      "title": "Econet",
+      "module": "econetsrl_eu",
+      "default_params": {},
+      "id": "econetsrl_eu"
+    },
+    {
       "title": "Econova Srl",
       "module": "junker_app",
       "default_params": {},
@@ -24905,12 +27246,6 @@
       "id": "etraspa_it"
     },
     {
-      "title": "ETRA S.p.A. - Bassano del Grappa",
-      "module": "etraspa_bassano_it",
-      "default_params": {},
-      "id": "etraspa_bassano_it"
-    },
-    {
       "title": "Faleria",
       "module": "junker_app",
       "default_params": {},
@@ -24963,6 +27298,15 @@
       "id": "aliaserviziambientali_it"
     },
     {
+      "title": "Filattiera (ERSU)",
+      "module": "portapporta_it",
+      "default_params": {
+        "comune": "Filattiera",
+        "gestore": "ersu"
+      },
+      "id": "portapporta_it"
+    },
+    {
       "title": "Finale Emilia",
       "module": "geovest_it",
       "default_params": {
@@ -24983,6 +27327,23 @@
       "module": "junker_app",
       "default_params": {},
       "id": "junker_app"
+    },
+    {
+      "title": "Fivizzano (ERSU)",
+      "module": "portapporta_it",
+      "default_params": {
+        "comune": "Fivizzano",
+        "gestore": "ersu"
+      },
+      "id": "portapporta_it"
+    },
+    {
+      "title": "Flero",
+      "module": "cbbo_it",
+      "default_params": {
+        "comune": "Flero"
+      },
+      "id": "cbbo_it"
     },
     {
       "title": "Floridia - IGM rifiuti industriali",
@@ -25021,6 +27382,24 @@
       "module": "junker_app",
       "default_params": {},
       "id": "junker_app"
+    },
+    {
+      "title": "Forte dei Marmi (ERSU)",
+      "module": "portapporta_it",
+      "default_params": {
+        "comune": "Forte dei Marmi",
+        "gestore": "ersu"
+      },
+      "id": "portapporta_it"
+    },
+    {
+      "title": "Fosdinovo (ERSU)",
+      "module": "portapporta_it",
+      "default_params": {
+        "comune": "Fosdinovo",
+        "gestore": "ersu"
+      },
+      "id": "portapporta_it"
     },
     {
       "title": "Frosinone - De Vizia Transfer Spa",
@@ -25155,6 +27534,12 @@
       "id": "junker_app"
     },
     {
+      "title": "Gelsia Ambiente (Giussano)",
+      "module": "gelsiambiente_it",
+      "default_params": {},
+      "id": "gelsiambiente_it"
+    },
+    {
       "title": "Genova",
       "module": "siunet_it",
       "default_params": {
@@ -25197,6 +27582,14 @@
       "id": "junker_app"
     },
     {
+      "title": "Ghedi",
+      "module": "cbbo_it",
+      "default_params": {
+        "comune": "Ghedi"
+      },
+      "id": "cbbo_it"
+    },
+    {
       "title": "Ghemme",
       "module": "consorziomedionovarese_it",
       "default_params": {
@@ -25227,14 +27620,6 @@
       "module": "junker_app",
       "default_params": {},
       "id": "junker_app"
-    },
-    {
-      "title": "Giussano",
-      "module": "siunet_it",
-      "default_params": {
-        "comune": "GIUSSANO"
-      },
-      "id": "siunet_it"
     },
     {
       "title": "Goito",
@@ -25341,6 +27726,24 @@
       "module": "junker_app",
       "default_params": {},
       "id": "junker_app"
+    },
+    {
+      "title": "Guardistallo (REA)",
+      "module": "portapporta_it",
+      "default_params": {
+        "comune": "Guardistallo",
+        "gestore": "rea"
+      },
+      "id": "portapporta_it"
+    },
+    {
+      "title": "Guasticce (REA)",
+      "module": "portapporta_it",
+      "default_params": {
+        "comune": "Guasticce",
+        "gestore": "rea"
+      },
+      "id": "portapporta_it"
     },
     {
       "title": "Gudo Visconti",
@@ -25659,6 +28062,14 @@
       "id": "isontinambiente_it"
     },
     {
+      "title": "Isorella",
+      "module": "cbbo_it",
+      "default_params": {
+        "comune": "Isorella"
+      },
+      "id": "cbbo_it"
+    },
+    {
       "title": "Ispica - Impregico Srl",
       "module": "junker_app",
       "default_params": {},
@@ -25781,6 +28192,14 @@
       "id": "junker_app"
     },
     {
+      "title": "Lerma",
+      "module": "econetsrl_eu",
+      "default_params": {
+        "comune": "Lerma"
+      },
+      "id": "econetsrl_eu"
+    },
+    {
       "title": "Lesa",
       "module": "consorziomedionovarese_it",
       "default_params": {
@@ -25823,6 +28242,15 @@
       "module": "junker_app",
       "default_params": {},
       "id": "junker_app"
+    },
+    {
+      "title": "Licciana Nardi (ERSU)",
+      "module": "portapporta_it",
+      "default_params": {
+        "comune": "Licciana Nardi",
+        "gestore": "ersu"
+      },
+      "id": "portapporta_it"
     },
     {
       "title": "Lierna",
@@ -25911,6 +28339,18 @@
       "module": "junker_app",
       "default_params": {},
       "id": "junker_app"
+    },
+    {
+      "title": "Lozzolo",
+      "module": "lozzolo_roasio_it",
+      "default_params": {},
+      "id": "lozzolo_roasio_it"
+    },
+    {
+      "title": "Lozzolo, Roasio (COVEVAR)",
+      "module": "lozzolo_roasio_it",
+      "default_params": {},
+      "id": "lozzolo_roasio_it"
     },
     {
       "title": "Lu e Cuccaro Monferrato",
@@ -26057,6 +28497,24 @@
       "id": "junker_app"
     },
     {
+      "title": "Marciana (ESA)",
+      "module": "portapporta_it",
+      "default_params": {
+        "comune": "Marciana",
+        "gestore": "esa"
+      },
+      "id": "portapporta_it"
+    },
+    {
+      "title": "Marciana Marina (ESA)",
+      "module": "portapporta_it",
+      "default_params": {
+        "comune": "Marciana Marina",
+        "gestore": "esa"
+      },
+      "id": "portapporta_it"
+    },
+    {
       "title": "Margherita Di Savoia",
       "module": "siunet_it",
       "default_params": {
@@ -26135,6 +28593,15 @@
       "id": "siunet_it"
     },
     {
+      "title": "Massa (ASMIU)",
+      "module": "portapporta_it",
+      "default_params": {
+        "comune": "Massa",
+        "gestore": "asmiu"
+      },
+      "id": "portapporta_it"
+    },
+    {
       "title": "Massa e Cozzile",
       "module": "aliaserviziambientali_it",
       "default_params": {
@@ -26165,12 +28632,29 @@
       "id": "siunet_it"
     },
     {
+      "title": "Massarosa (ERSU)",
+      "module": "portapporta_it",
+      "default_params": {
+        "comune": "Massarosa",
+        "gestore": "ersu"
+      },
+      "id": "portapporta_it"
+    },
+    {
       "title": "Massino Visconti",
       "module": "consorziomedionovarese_it",
       "default_params": {
         "municipality": "Massino Visconti"
       },
       "id": "consorziomedionovarese_it"
+    },
+    {
+      "title": "Mazzano",
+      "module": "cbbo_it",
+      "default_params": {
+        "comune": "Mazzano"
+      },
+      "id": "cbbo_it"
     },
     {
       "title": "Meda",
@@ -26359,6 +28843,14 @@
       "id": "siunet_it"
     },
     {
+      "title": "Molare",
+      "module": "econetsrl_eu",
+      "default_params": {
+        "comune": "Molare"
+      },
+      "id": "econetsrl_eu"
+    },
+    {
       "title": "Molteno",
       "module": "siunet_it",
       "default_params": {
@@ -26399,6 +28891,22 @@
         "municipality": "Montaione"
       },
       "id": "aliaserviziambientali_it"
+    },
+    {
+      "title": "Montaldeo",
+      "module": "econetsrl_eu",
+      "default_params": {
+        "comune": "Montaldeo"
+      },
+      "id": "econetsrl_eu"
+    },
+    {
+      "title": "Montaldo Bormida",
+      "module": "econetsrl_eu",
+      "default_params": {
+        "comune": "Montaldo Bormida"
+      },
+      "id": "econetsrl_eu"
     },
     {
       "title": "Montale",
@@ -26551,6 +29059,15 @@
       "id": "junker_app"
     },
     {
+      "title": "Montescudaio (REA)",
+      "module": "portapporta_it",
+      "default_params": {
+        "comune": "Montescudaio",
+        "gestore": "rea"
+      },
+      "id": "portapporta_it"
+    },
+    {
       "title": "Montespertoli",
       "module": "aliaserviziambientali_it",
       "default_params": {
@@ -26573,6 +29090,15 @@
       "id": "junker_app"
     },
     {
+      "title": "Monteverdi Marittimo (REA)",
+      "module": "portapporta_it",
+      "default_params": {
+        "comune": "Monteverdi Marittimo",
+        "gestore": "rea"
+      },
+      "id": "portapporta_it"
+    },
+    {
       "title": "Monticello Brianza",
       "module": "siunet_it",
       "default_params": {
@@ -26589,10 +29115,35 @@
       "id": "siunet_it"
     },
     {
+      "title": "Montichiari",
+      "module": "cbbo_it",
+      "default_params": {
+        "comune": "Montichiari"
+      },
+      "id": "cbbo_it"
+    },
+    {
       "title": "Monticiano",
       "module": "junker_app",
       "default_params": {},
       "id": "junker_app"
+    },
+    {
+      "title": "Montignoso (ERSU)",
+      "module": "portapporta_it",
+      "default_params": {
+        "comune": "Montignoso",
+        "gestore": "ersu"
+      },
+      "id": "portapporta_it"
+    },
+    {
+      "title": "Montirone",
+      "module": "cbbo_it",
+      "default_params": {
+        "comune": "Montirone"
+      },
+      "id": "cbbo_it"
     },
     {
       "title": "Monza - Impresa Sangalli",
@@ -26615,6 +29166,22 @@
         "comune": "MORCIANO DI LEUCA"
       },
       "id": "siunet_it"
+    },
+    {
+      "title": "Mornese",
+      "module": "econetsrl_eu",
+      "default_params": {
+        "comune": "Mornese"
+      },
+      "id": "econetsrl_eu"
+    },
+    {
+      "title": "Morsasco",
+      "module": "econetsrl_eu",
+      "default_params": {
+        "comune": "Morsasco"
+      },
+      "id": "econetsrl_eu"
     },
     {
       "title": "Morterone",
@@ -26659,6 +29226,15 @@
         "comune": "MULAZZANO"
       },
       "id": "siunet_it"
+    },
+    {
+      "title": "Mulazzo (ERSU)",
+      "module": "portapporta_it",
+      "default_params": {
+        "comune": "Mulazzo",
+        "gestore": "ersu"
+      },
+      "id": "portapporta_it"
     },
     {
       "title": "Municipium",
@@ -26767,6 +29343,22 @@
       "id": "junker_app"
     },
     {
+      "title": "Nuvolento",
+      "module": "cbbo_it",
+      "default_params": {
+        "comune": "Nuvolento"
+      },
+      "id": "cbbo_it"
+    },
+    {
+      "title": "Nuvolera",
+      "module": "cbbo_it",
+      "default_params": {
+        "comune": "Nuvolera"
+      },
+      "id": "cbbo_it"
+    },
+    {
       "title": "Oggiono",
       "module": "siunet_it",
       "default_params": {
@@ -26821,6 +29413,15 @@
       "id": "junker_app"
     },
     {
+      "title": "Orciano Pisano (REA)",
+      "module": "portapporta_it",
+      "default_params": {
+        "comune": "Orciano Pisano",
+        "gestore": "rea"
+      },
+      "id": "portapporta_it"
+    },
+    {
       "title": "Oristano - Formula Ambiente Spa",
       "module": "junker_app",
       "default_params": {},
@@ -26847,6 +29448,14 @@
       "module": "junker_app",
       "default_params": {},
       "id": "junker_app"
+    },
+    {
+      "title": "Orsara",
+      "module": "econetsrl_eu",
+      "default_params": {
+        "comune": "Orsara"
+      },
+      "id": "econetsrl_eu"
     },
     {
       "title": "Orta San Giulio",
@@ -26883,6 +29492,33 @@
         "comune": "OSSONA"
       },
       "id": "siunet_it"
+    },
+    {
+      "title": "Ovada (Centro Storico)",
+      "module": "econetsrl_eu",
+      "default_params": {
+        "comune": "Ovada",
+        "zona": "Centro Storico"
+      },
+      "id": "econetsrl_eu"
+    },
+    {
+      "title": "Ovada (Citt\u00e0)",
+      "module": "econetsrl_eu",
+      "default_params": {
+        "comune": "Ovada",
+        "zona": "Citt\u00e0"
+      },
+      "id": "econetsrl_eu"
+    },
+    {
+      "title": "Ovada (Standard)",
+      "module": "econetsrl_eu",
+      "default_params": {
+        "comune": "Ovada",
+        "zona": "Standard"
+      },
+      "id": "econetsrl_eu"
     },
     {
       "title": "Paderno D'Adda",
@@ -27091,6 +29727,15 @@
       "id": "junker_app"
     },
     {
+      "title": "Pietrasanta (ERSU)",
+      "module": "portapporta_it",
+      "default_params": {
+        "comune": "Pietrasanta",
+        "gestore": "ersu"
+      },
+      "id": "portapporta_it"
+    },
+    {
       "title": "Pieve a Nievole",
       "module": "aliaserviziambientali_it",
       "default_params": {
@@ -27127,6 +29772,15 @@
         "municipality": "Pistoia"
       },
       "id": "aliaserviziambientali_it"
+    },
+    {
+      "title": "Podenzana (ERSU)",
+      "module": "portapporta_it",
+      "default_params": {
+        "comune": "Podenzana",
+        "gestore": "ersu"
+      },
+      "id": "portapporta_it"
     },
     {
       "title": "Poggiardo",
@@ -27175,12 +29829,29 @@
       "id": "junker_app"
     },
     {
+      "title": "Pomarance (REA)",
+      "module": "portapporta_it",
+      "default_params": {
+        "comune": "Pomarance",
+        "gestore": "rea"
+      },
+      "id": "portapporta_it"
+    },
+    {
       "title": "Pombia",
       "module": "consorziomedionovarese_it",
       "default_params": {
         "municipality": "Pombia"
       },
       "id": "consorziomedionovarese_it"
+    },
+    {
+      "title": "Poncarale",
+      "module": "cbbo_it",
+      "default_params": {
+        "comune": "Poncarale"
+      },
+      "id": "cbbo_it"
     },
     {
       "title": "Ponte Buggianese",
@@ -27199,12 +29870,36 @@
       "id": "mantovaambiente_it"
     },
     {
+      "title": "Pontremoli (ERSU)",
+      "module": "portapporta_it",
+      "default_params": {
+        "comune": "Pontremoli",
+        "gestore": "ersu"
+      },
+      "id": "portapporta_it"
+    },
+    {
+      "title": "PortAPPorta (ERSU, ASMIU, REA, ESA)",
+      "module": "portapporta_it",
+      "default_params": {},
+      "id": "portapporta_it"
+    },
+    {
       "title": "Porto Mantovano",
       "module": "mantovaambiente_it",
       "default_params": {
         "comune": "Porto Mantovano"
       },
       "id": "mantovaambiente_it"
+    },
+    {
+      "title": "Portoferraio (ESA)",
+      "module": "portapporta_it",
+      "default_params": {
+        "comune": "Portoferraio",
+        "gestore": "esa"
+      },
+      "id": "portapporta_it"
     },
     {
       "title": "Posada - Formula Ambiente Spa",
@@ -27249,6 +29944,14 @@
         "comune": "POZZUOLO MARTESANA"
       },
       "id": "siunet_it"
+    },
+    {
+      "title": "Prasco",
+      "module": "econetsrl_eu",
+      "default_params": {
+        "comune": "Prasco"
+      },
+      "id": "econetsrl_eu"
     },
     {
       "title": "Prato",
@@ -27383,6 +30086,14 @@
       "id": "mantovaambiente_it"
     },
     {
+      "title": "Remedello",
+      "module": "cbbo_it",
+      "default_params": {
+        "comune": "Remedello"
+      },
+      "id": "cbbo_it"
+    },
+    {
       "title": "Renate (1)",
       "module": "siunet_it",
       "default_params": {
@@ -27419,6 +30130,14 @@
       "id": "junker_app"
     },
     {
+      "title": "Ricaldone",
+      "module": "econetsrl_eu",
+      "default_params": {
+        "comune": "Ricaldone"
+      },
+      "id": "econetsrl_eu"
+    },
+    {
       "title": "Rieco - Abruzzo",
       "module": "junker_app",
       "default_params": {},
@@ -27451,6 +30170,15 @@
       "id": "aliaserviziambientali_it"
     },
     {
+      "title": "Rio (ESA)",
+      "module": "portapporta_it",
+      "default_params": {
+        "comune": "Rio",
+        "gestore": "esa"
+      },
+      "id": "portapporta_it"
+    },
+    {
       "title": "Riola Sardo - EffeAmbiente",
       "module": "junker_app",
       "default_params": {},
@@ -27469,6 +30197,23 @@
       "id": "junker_app"
     },
     {
+      "title": "Riparbella (REA)",
+      "module": "portapporta_it",
+      "default_params": {
+        "comune": "Riparbella",
+        "gestore": "rea"
+      },
+      "id": "portapporta_it"
+    },
+    {
+      "title": "Rivalta Bormida",
+      "module": "econetsrl_eu",
+      "default_params": {
+        "comune": "Rivalta Bormida"
+      },
+      "id": "econetsrl_eu"
+    },
+    {
       "title": "Rivarolo Mantovano",
       "module": "mantovaambiente_it",
       "default_params": {
@@ -27483,6 +30228,12 @@
         "comune": "RIVOLTA D'ADDA"
       },
       "id": "siunet_it"
+    },
+    {
+      "title": "Roasio",
+      "module": "lozzolo_roasio_it",
+      "default_params": {},
+      "id": "lozzolo_roasio_it"
     },
     {
       "title": "Robbiate",
@@ -27511,6 +30262,14 @@
       "module": "junker_app",
       "default_params": {},
       "id": "junker_app"
+    },
+    {
+      "title": "Rocca Grimalda",
+      "module": "econetsrl_eu",
+      "default_params": {
+        "comune": "Rocca Grimalda"
+      },
+      "id": "econetsrl_eu"
     },
     {
       "title": "Roccella Ionica - Jonica Multiservizi Spa",
@@ -27615,12 +30374,27 @@
       "id": "mantovaambiente_it"
     },
     {
+      "title": "Rosasco",
+      "module": "castelnovetto_pv_it",
+      "default_params": {},
+      "id": "castelnovetto_pv_it"
+    },
+    {
       "title": "Rosate",
       "module": "siunet_it",
       "default_params": {
         "comune": "ROSATE"
       },
       "id": "siunet_it"
+    },
+    {
+      "title": "Rosignano Marittimo (REA)",
+      "module": "portapporta_it",
+      "default_params": {
+        "comune": "Rosignano Marittimo",
+        "gestore": "rea"
+      },
+      "id": "portapporta_it"
     },
     {
       "title": "Rosora",
@@ -27771,6 +30545,14 @@
       "module": "junker_app",
       "default_params": {},
       "id": "junker_app"
+    },
+    {
+      "title": "San Cristoforo",
+      "module": "econetsrl_eu",
+      "default_params": {
+        "comune": "San Cristoforo"
+      },
+      "id": "econetsrl_eu"
     },
     {
       "title": "San Ferdinando Di Puglia",
@@ -27929,6 +30711,21 @@
       "id": "siunet_it"
     },
     {
+      "title": "Sant'Angelo Lomellina",
+      "module": "castelnovetto_pv_it",
+      "default_params": {},
+      "id": "castelnovetto_pv_it"
+    },
+    {
+      "title": "Santa Luce (REA)",
+      "module": "portapporta_it",
+      "default_params": {
+        "comune": "Santa Luce",
+        "gestore": "rea"
+      },
+      "id": "portapporta_it"
+    },
+    {
       "title": "Santa Lucia del Mela",
       "module": "junker_app",
       "default_params": {},
@@ -27985,6 +30782,12 @@
       "id": "junker_app"
     },
     {
+      "title": "Savno Servizi",
+      "module": "savnoservizi_it",
+      "default_params": {},
+      "id": "savnoservizi_it"
+    },
+    {
       "title": "Scalea",
       "module": "junker_app",
       "default_params": {},
@@ -28033,10 +30836,25 @@
       "id": "junker_app"
     },
     {
+      "title": "Selargius Sostenibile",
+      "module": "selargiusostenibile_it",
+      "default_params": {},
+      "id": "selargiusostenibile_it"
+    },
+    {
       "title": "Sennori e Sorso - Gesenu Spa",
       "module": "junker_app",
       "default_params": {},
       "id": "junker_app"
+    },
+    {
+      "title": "Seravezza (ERSU)",
+      "module": "portapporta_it",
+      "default_params": {
+        "comune": "Seravezza",
+        "gestore": "ersu"
+      },
+      "id": "portapporta_it"
     },
     {
       "title": "Seregno",
@@ -28139,6 +30957,14 @@
       "module": "silea_it",
       "default_params": {},
       "id": "silea_it"
+    },
+    {
+      "title": "Silvano d'Orba",
+      "module": "econetsrl_eu",
+      "default_params": {
+        "comune": "Silvano d'Orba"
+      },
+      "id": "econetsrl_eu"
     },
     {
       "title": "Silvi - Diodoro Ecologia",
@@ -28271,6 +31097,24 @@
       "id": "junker_app"
     },
     {
+      "title": "Stagno (REA)",
+      "module": "portapporta_it",
+      "default_params": {
+        "comune": "Stagno",
+        "gestore": "rea"
+      },
+      "id": "portapporta_it"
+    },
+    {
+      "title": "Stazzema (ERSU)",
+      "module": "portapporta_it",
+      "default_params": {
+        "comune": "Stazzema",
+        "gestore": "ersu"
+      },
+      "id": "portapporta_it"
+    },
+    {
       "title": "Stefanaconi",
       "module": "junker_app",
       "default_params": {},
@@ -28289,6 +31133,14 @@
       "module": "junker_app",
       "default_params": {},
       "id": "junker_app"
+    },
+    {
+      "title": "Strevi",
+      "module": "econetsrl_eu",
+      "default_params": {
+        "comune": "Strevi"
+      },
+      "id": "econetsrl_eu"
     },
     {
       "title": "Sueglio",
@@ -28353,6 +31205,14 @@
       "id": "siunet_it"
     },
     {
+      "title": "Tagliolo Monferrato",
+      "module": "econetsrl_eu",
+      "default_params": {
+        "comune": "Tagliolo Monferrato"
+      },
+      "id": "econetsrl_eu"
+    },
+    {
       "title": "Taranto (araccolta.it)",
       "module": "araccolta_it",
       "default_params": {},
@@ -28405,6 +31265,14 @@
       "module": "junker_app",
       "default_params": {},
       "id": "junker_app"
+    },
+    {
+      "title": "Terzo",
+      "module": "econetsrl_eu",
+      "default_params": {
+        "comune": "Terzo"
+      },
+      "id": "econetsrl_eu"
     },
     {
       "title": "Testico",
@@ -28491,6 +31359,15 @@
       "id": "junker_app"
     },
     {
+      "title": "Tresana (ERSU)",
+      "module": "portapporta_it",
+      "default_params": {
+        "comune": "Tresana",
+        "gestore": "ersu"
+      },
+      "id": "portapporta_it"
+    },
+    {
       "title": "Trevenzuolo",
       "module": "siunet_it",
       "default_params": {
@@ -28573,6 +31450,14 @@
       "module": "junker_app",
       "default_params": {},
       "id": "junker_app"
+    },
+    {
+      "title": "Trisobbio",
+      "module": "econetsrl_eu",
+      "default_params": {
+        "comune": "Trisobbio"
+      },
+      "id": "econetsrl_eu"
     },
     {
       "title": "Triuggio",
@@ -28883,6 +31768,15 @@
       "id": "junker_app"
     },
     {
+      "title": "Vicarello (REA)",
+      "module": "portapporta_it",
+      "default_params": {
+        "comune": "Vicarello",
+        "gestore": "rea"
+      },
+      "id": "portapporta_it"
+    },
+    {
       "title": "Vicchio",
       "module": "aliaserviziambientali_it",
       "default_params": {
@@ -28949,6 +31843,15 @@
         "comune": "VILLA FARALDI"
       },
       "id": "siunet_it"
+    },
+    {
+      "title": "Villafranca (ERSU)",
+      "module": "portapporta_it",
+      "default_params": {
+        "comune": "Villafranca",
+        "gestore": "ersu"
+      },
+      "id": "portapporta_it"
     },
     {
       "title": "Villanterio",
@@ -29039,6 +31942,22 @@
       "id": "aliaserviziambientali_it"
     },
     {
+      "title": "Visano",
+      "module": "cbbo_it",
+      "default_params": {
+        "comune": "Visano"
+      },
+      "id": "cbbo_it"
+    },
+    {
+      "title": "Visone",
+      "module": "econetsrl_eu",
+      "default_params": {
+        "comune": "Visone"
+      },
+      "id": "econetsrl_eu"
+    },
+    {
       "title": "Vitorchiano",
       "module": "junker_app",
       "default_params": {},
@@ -29097,6 +32016,21 @@
       "module": "junker_app",
       "default_params": {},
       "id": "junker_app"
+    },
+    {
+      "title": "Zeme",
+      "module": "castelnovetto_pv_it",
+      "default_params": {},
+      "id": "castelnovetto_pv_it"
+    },
+    {
+      "title": "Zeri (ERSU)",
+      "module": "portapporta_it",
+      "default_params": {
+        "comune": "Zeri",
+        "gestore": "ersu"
+      },
+      "id": "portapporta_it"
     },
     {
       "title": "Zevio",
@@ -29227,6 +32161,12 @@
   ],
   "Lithuania": [
     {
+      "title": "atliekos.uk1s.lt (Lithuanian waste collection schedules)",
+      "module": "ics",
+      "default_params": {},
+      "id": "ics_atliekos_uk1s_lt"
+    },
+    {
       "title": "Ecoservice atliekos",
       "module": "ecoapp_ecoservice_lt",
       "default_params": {},
@@ -29257,6 +32197,12 @@
       "id": "nemenkom_lt"
     },
     {
+      "title": "Nem\u0117\u017eio komunalininkas",
+      "module": "nkom_lt",
+      "default_params": {},
+      "id": "nkom_lt"
+    },
+    {
       "title": "Tel\u0161i\u0173 keliai",
       "module": "tkeliai_lt",
       "default_params": {},
@@ -29271,10 +32217,58 @@
   ],
   "Luxembourg": [
     {
+      "title": "Beaufort",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Beaufort"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Bech",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Bech"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Beckerich",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Beckerich"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Berdorf",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Berdorf"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
       "title": "Bettembourg",
       "module": "ics",
       "default_params": {},
       "id": "ics_bettembourg_lu"
+    },
+    {
+      "title": "Bettembourg",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Bettembourg"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Bettendorf",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Bettendorf"
+      },
+      "id": "luxembourg_lu"
     },
     {
       "title": "Betzdorf",
@@ -29283,10 +32277,210 @@
       "id": "betzdorf_lu"
     },
     {
+      "title": "Betzdorf",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Betzdorf"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Bissen",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Bissen"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Biwer",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Biwer"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Boulaide",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Boulaide"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Bourscheid",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Bourscheid"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Bous-Waldbredimus",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Bous-Waldbredimus"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Clervaux",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Clervaux"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Colmar-Berg",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Colmar-Berg"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Consdorf",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Consdorf"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Contern",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Contern"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Dalheim",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Dalheim"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Diekirch",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Diekirch"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Differdange",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Differdange"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Dippach",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Dippach"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Dudelange",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Dudelange"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Echternach",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Echternach"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Ell",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Ell"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Erpeldange-sur-S\u00fbre",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Erpeldange-sur-S\u00fbre"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Esch-sur-Alzette",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Esch-sur-Alzette"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
       "title": "Esch-sur-Alzette",
       "module": "esch_lu",
       "default_params": {},
       "id": "esch_lu"
+    },
+    {
+      "title": "Esch-sur-S\u00fbre",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Esch-sur-S\u00fbre"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Ettelbruck",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Ettelbruck"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Feulen",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Feulen"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Fischbach",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Fischbach"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Flaxweiler",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Flaxweiler"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Frisange",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Frisange"
+      },
+      "id": "luxembourg_lu"
     },
     {
       "title": "Gemeng B\u00e4ertref",
@@ -29295,9 +32489,337 @@
       "id": "berdorf_lu"
     },
     {
+      "title": "Goesdorf",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Goesdorf"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Grevenmacher",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Grevenmacher"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Groussbus-Wal",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Groussbus-Wal"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Heffingen",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Heffingen"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Helperknapp",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Helperknapp"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Hesperange",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Hesperange"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Kayl",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Kayl"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Kiischpelt",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Kiischpelt"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "K\u00e4erjeng",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "K\u00e4erjeng"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Lac de la Haute-S\u00fbre",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Lac de la Haute-S\u00fbre"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Larochette",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Larochette"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Lenningen",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Lenningen"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Leudelange",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Leudelange"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Lintgen",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Lintgen"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
       "title": "Luxembourg",
       "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Luxembourg"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Luxembourg (all communes)",
+      "module": "luxembourg_lu",
       "default_params": {},
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Mamer",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Mamer"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Manternach",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Manternach"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Mersch",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Mersch"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Mertert",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Mertert"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Mertzig",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Mertzig"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Mondorf-les-Bains",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Mondorf-les-Bains"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Niederanven",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Niederanven"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Nommern",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Nommern"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Parc Hosingen",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Parc Hosingen"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Pr\u00e9izerdaul",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Pr\u00e9izerdaul"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Putscheid",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Putscheid"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "P\u00e9tange",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "P\u00e9tange"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Rambrouch",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Rambrouch"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Reckange-sur-Mess",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Reckange-sur-Mess"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Redange/Attert",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Redange/Attert"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Reisdorf",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Reisdorf"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Remich",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Remich"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Roeser",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Roeser"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Rumelange",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Rumelange"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Saeul",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Saeul"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Sandweiler",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Sandweiler"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Sanem",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Sanem"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Schengen",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Schengen"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Schieren",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Schieren"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Schifflange",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Schifflange"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Schuttrange",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Schuttrange"
+      },
       "id": "luxembourg_lu"
     },
     {
@@ -29313,10 +32835,138 @@
       "id": "sidec_lu"
     },
     {
+      "title": "Stadtbredimus",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Stadtbredimus"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Steinsel",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Steinsel"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Tandel",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Tandel"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Troisvierges",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Troisvierges"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Useldange",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Useldange"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Vall\u00e9e de l'Ernz",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Vall\u00e9e de l'Ernz"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
       "title": "Valorlux",
       "module": "valorlux_lu",
       "default_params": {},
       "id": "valorlux_lu"
+    },
+    {
+      "title": "Vianden",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Vianden"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Vichten",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Vichten"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Waldbillig",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Waldbillig"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Walferdange",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Walferdange"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Weiler-la-Tour",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Weiler-la-Tour"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Weiswampach",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Weiswampach"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Wiltz",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Wiltz"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Wincrange",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Wincrange"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Winseler",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Winseler"
+      },
+      "id": "luxembourg_lu"
+    },
+    {
+      "title": "Wormeldange",
+      "module": "luxembourg_lu",
+      "default_params": {
+        "commune": "Wormeldange"
+      },
+      "id": "luxembourg_lu"
     }
   ],
   "Malta": [
@@ -29763,14 +33413,6 @@
       "id": "burgerportaal_nl"
     },
     {
-      "title": "Reinis",
-      "module": "hvcgroep_nl",
-      "default_params": {
-        "service": "reinis"
-      },
-      "id": "hvcgroep_nl"
-    },
-    {
       "title": "Rova",
       "module": "rova_nl",
       "default_params": {},
@@ -29855,6 +33497,12 @@
       "module": "aucklandcouncil_govt_nz",
       "default_params": {},
       "id": "aucklandcouncil_govt_nz"
+    },
+    {
+      "title": "Carterton District Council",
+      "module": "cdc_govt_nz",
+      "default_params": {},
+      "id": "cdc_govt_nz"
     },
     {
       "title": "Central Otago District Council",
@@ -30270,6 +33918,12 @@
       "id": "ecoszczecin_pl"
     },
     {
+      "title": "EKO-REGION (Gmina Szczerc\u00f3w)",
+      "module": "eko_region_pl",
+      "default_params": {},
+      "id": "eko_region_pl"
+    },
+    {
       "title": "Ekoland Polska (Kra\u015bnik area)",
       "module": "ekolandpolska_com_pl",
       "default_params": {},
@@ -30314,6 +33968,12 @@
         "town": "Gierczyce"
       },
       "id": "bochnia_gmina_pl"
+    },
+    {
+      "title": "Gliwice",
+      "module": "segreguj_gliwice_eu",
+      "default_params": {},
+      "id": "segreguj_gliwice_eu"
     },
     {
       "title": "Gmina Bardo",
@@ -30482,6 +34142,12 @@
       "id": "sims_pl"
     },
     {
+      "title": "Gmina G\u00f3rno",
+      "module": "ics",
+      "default_params": {},
+      "id": "ics_gorno_pl"
+    },
+    {
       "title": "Gmina i Miasto Dzierzgo\u0144",
       "module": "sims_pl",
       "default_params": {
@@ -30498,6 +34164,12 @@
       "id": "sims_pl"
     },
     {
+      "title": "Gmina Imielno",
+      "module": "tamax_imielno_pl",
+      "default_params": {},
+      "id": "tamax_imielno_pl"
+    },
+    {
       "title": "Gmina Inowroc\u0142aw",
       "module": "sims_pl",
       "default_params": {
@@ -30510,6 +34182,12 @@
       "module": "jaktorow_pl",
       "default_params": {},
       "id": "jaktorow_pl"
+    },
+    {
+      "title": "Gmina Jan\u00f3w",
+      "module": "tamax_janow_pl",
+      "default_params": {},
+      "id": "tamax_janow_pl"
     },
     {
       "title": "Gmina Je\u017cewo",
@@ -30544,12 +34222,24 @@
       "id": "sims_pl"
     },
     {
+      "title": "Gmina Koniusza",
+      "module": "tamax_koniusza_pl",
+      "default_params": {},
+      "id": "tamax_koniusza_pl"
+    },
+    {
       "title": "Gmina Kozy",
       "module": "sims_pl",
       "default_params": {
         "owner": "Gmina Kozy"
       },
       "id": "sims_pl"
+    },
+    {
+      "title": "Gmina Ko\u0142baskowo",
+      "module": "kolbaskowo_pl",
+      "default_params": {},
+      "id": "kolbaskowo_pl"
     },
     {
       "title": "Gmina Krotoszyce",
@@ -30576,12 +34266,32 @@
       "id": "sims_pl"
     },
     {
+      "title": "Gmina Ksi\u0105\u017c Wielki",
+      "module": "tamax_ksiaz_wielki_pl",
+      "default_params": {},
+      "id": "tamax_ksiaz_wielki_pl"
+    },
+    {
+      "title": "Gmina K\u00f3rnik",
+      "module": "kiedyodpady_pl",
+      "default_params": {
+        "municipality": "kornik"
+      },
+      "id": "kiedyodpady_pl"
+    },
+    {
       "title": "Gmina Legnickie Pole",
       "module": "sims_pl",
       "default_params": {
         "owner": "Gmina Legnickie Pole"
       },
       "id": "sims_pl"
+    },
+    {
+      "title": "Gmina Lel\u00f3w",
+      "module": "tamax_lelow_pl",
+      "default_params": {},
+      "id": "tamax_lelow_pl"
     },
     {
       "title": "Gmina Lubrza",
@@ -30596,6 +34306,12 @@
       "module": "maslow_pl",
       "default_params": {},
       "id": "maslow_pl"
+    },
+    {
+      "title": "Gmina Miasto Bochnia",
+      "module": "tamax_bochnia_pl",
+      "default_params": {},
+      "id": "tamax_bochnia_pl"
     },
     {
       "title": "Gmina Miedziana G\u00f3ra",
@@ -30736,6 +34452,12 @@
       "id": "sims_pl"
     },
     {
+      "title": "Gmina O\u015bwi\u0119cim",
+      "module": "gmina_oswiecim_pl",
+      "default_params": {},
+      "id": "gmina_oswiecim_pl"
+    },
+    {
       "title": "Gmina Paczk\u00f3w",
       "module": "paczkow_pl",
       "default_params": {},
@@ -30756,6 +34478,12 @@
         "owner": "Gmina Paw\u0142owice"
       },
       "id": "sims_pl"
+    },
+    {
+      "title": "Gmina Pisz",
+      "module": "pisz_pl",
+      "default_params": {},
+      "id": "pisz_pl"
     },
     {
       "title": "Gmina Polanica-Zdr\u00f3j",
@@ -30812,6 +34540,12 @@
         "owner": "Gmina Radoszyce"
       },
       "id": "sims_pl"
+    },
+    {
+      "title": "Gmina Radziemice",
+      "module": "tamax_net_pl",
+      "default_params": {},
+      "id": "tamax_net_pl"
     },
     {
       "title": "Gmina Rad\u0142\u00f3w",
@@ -30892,6 +34626,12 @@
       "id": "sims_pl"
     },
     {
+      "title": "Gmina Szczekociny",
+      "module": "tamax_szczekociny_pl",
+      "default_params": {},
+      "id": "tamax_szczekociny_pl"
+    },
+    {
       "title": "Gmina Szczytna",
       "module": "sims_pl",
       "default_params": {
@@ -30914,6 +34654,12 @@
         "owner": "Gmina Szumowo"
       },
       "id": "sims_pl"
+    },
+    {
+      "title": "Gmina S\u0119dzisz\u00f3w",
+      "module": "tamax_sedziszow_pl",
+      "default_params": {},
+      "id": "tamax_sedziszow_pl"
     },
     {
       "title": "Gmina S\u0142upca",
@@ -31034,6 +34780,12 @@
       "id": "sims_pl"
     },
     {
+      "title": "Gmina W\u0142odowice",
+      "module": "tamax_wlodowice_pl",
+      "default_params": {},
+      "id": "tamax_wlodowice_pl"
+    },
+    {
       "title": "Gmina Zaleszany",
       "module": "sims_pl",
       "default_params": {
@@ -31108,6 +34860,12 @@
         "owner": "Gmina \u017bmigr\u00f3d"
       },
       "id": "sims_pl"
+    },
+    {
+      "title": "Gmina \u017bukowo (ELWOZ ECO)",
+      "module": "elwozeco_pl",
+      "default_params": {},
+      "id": "elwozeco_pl"
     },
     {
       "title": "Gminne Przedsi\u0119biorstwo Komunalne Sp. z o.o. w Skarszewach",
@@ -31254,6 +35012,12 @@
       "id": "bochnia_gmina_pl"
     },
     {
+      "title": "Legionowo",
+      "module": "legionowo_pl",
+      "default_params": {},
+      "id": "legionowo_pl"
+    },
+    {
       "title": "Legnica",
       "module": "ecoharmonogram_pl",
       "default_params": {
@@ -31324,6 +35088,12 @@
         "owner": "Miasto Wa\u0142brzych"
       },
       "id": "sims_pl"
+    },
+    {
+      "title": "Miasto Wieliczka",
+      "module": "tamax_wieliczka_pl",
+      "default_params": {},
+      "id": "tamax_wieliczka_pl"
     },
     {
       "title": "Miasto \u017bywiec",
@@ -31496,6 +35266,12 @@
       "id": "bochnia_gmina_pl"
     },
     {
+      "title": "PROWOD",
+      "module": "prowod_pl",
+      "default_params": {},
+      "id": "prowod_pl"
+    },
+    {
       "title": "Przedsi\u0119biorstwo Gospodarki Komunalnej w Wo\u0142owie Sp. z o.o.",
       "module": "sims_pl",
       "default_params": {
@@ -31592,6 +35368,72 @@
       "id": "ecoharmonogram_pl"
     },
     {
+      "title": "TAMAX (Gmina Imielno)",
+      "module": "tamax_imielno_pl",
+      "default_params": {},
+      "id": "tamax_imielno_pl"
+    },
+    {
+      "title": "TAMAX (Gmina Jan\u00f3w)",
+      "module": "tamax_janow_pl",
+      "default_params": {},
+      "id": "tamax_janow_pl"
+    },
+    {
+      "title": "TAMAX (Gmina Koniusza)",
+      "module": "tamax_koniusza_pl",
+      "default_params": {},
+      "id": "tamax_koniusza_pl"
+    },
+    {
+      "title": "TAMAX (Gmina Ksi\u0105\u017c Wielki)",
+      "module": "tamax_ksiaz_wielki_pl",
+      "default_params": {},
+      "id": "tamax_ksiaz_wielki_pl"
+    },
+    {
+      "title": "TAMAX (Gmina Lel\u00f3w)",
+      "module": "tamax_lelow_pl",
+      "default_params": {},
+      "id": "tamax_lelow_pl"
+    },
+    {
+      "title": "TAMAX (Gmina Miasto Bochnia)",
+      "module": "tamax_bochnia_pl",
+      "default_params": {},
+      "id": "tamax_bochnia_pl"
+    },
+    {
+      "title": "TAMAX (Gmina Radziemice)",
+      "module": "tamax_net_pl",
+      "default_params": {},
+      "id": "tamax_net_pl"
+    },
+    {
+      "title": "TAMAX (Gmina Szczekociny)",
+      "module": "tamax_szczekociny_pl",
+      "default_params": {},
+      "id": "tamax_szczekociny_pl"
+    },
+    {
+      "title": "TAMAX (Gmina S\u0119dzisz\u00f3w)",
+      "module": "tamax_sedziszow_pl",
+      "default_params": {},
+      "id": "tamax_sedziszow_pl"
+    },
+    {
+      "title": "TAMAX (Gmina W\u0142odowice)",
+      "module": "tamax_wlodowice_pl",
+      "default_params": {},
+      "id": "tamax_wlodowice_pl"
+    },
+    {
+      "title": "TAMAX (Miasto Wieliczka)",
+      "module": "tamax_wieliczka_pl",
+      "default_params": {},
+      "id": "tamax_wieliczka_pl"
+    },
+    {
       "title": "Trzebownisko",
       "module": "ecoharmonogram_pl",
       "default_params": {
@@ -31656,6 +35498,12 @@
         "app": "zgk-info"
       },
       "id": "ecoharmonogram_pl"
+    },
+    {
+      "title": "ZGK Zielona G\u00f3ra",
+      "module": "zgk_net_pl",
+      "default_params": {},
+      "id": "zgk_net_pl"
     },
     {
       "title": "ZGPD-7",
@@ -31816,6 +35664,12 @@
       "id": "pup_si"
     },
     {
+      "title": "Saubermacher - Komunala",
+      "module": "saubermacher_komunala_si",
+      "default_params": {},
+      "id": "saubermacher_komunala_si"
+    },
+    {
       "title": "Simbio",
       "module": "simbio_si",
       "default_params": {},
@@ -31904,6 +35758,14 @@
         "service_provider": "boras"
       },
       "id": "edpevent_se"
+    },
+    {
+      "title": "Brom\u00f6lla",
+      "module": "vmab_se",
+      "default_params": {
+        "region": "bromolla"
+      },
+      "id": "vmab_se"
     },
     {
       "title": "Br\u00e4cke",
@@ -32044,10 +35906,22 @@
       "id": "edpevent_se"
     },
     {
+      "title": "Kretslopp Sydost",
+      "module": "kretsloppsydost_se",
+      "default_params": {},
+      "id": "kretsloppsydost_se"
+    },
+    {
       "title": "Kristianstad Renh\u00e5llning",
       "module": "renhallningen_kristianstad_se",
       "default_params": {},
       "id": "renhallningen_kristianstad_se"
+    },
+    {
+      "title": "Krokom",
+      "module": "krokom_se",
+      "default_params": {},
+      "id": "krokom_se"
     },
     {
       "title": "Kungsbacka",
@@ -32096,6 +35970,12 @@
         "service_provider": "ljungby-kommun"
       },
       "id": "edpevent_se"
+    },
+    {
+      "title": "Ljusdal Energi",
+      "module": "ljusdalenergi_se",
+      "default_params": {},
+      "id": "ljusdalenergi_se"
     },
     {
       "title": "Lule\u00e5",
@@ -32152,6 +36032,12 @@
         "service_provider": "nodra"
       },
       "id": "avfallsapp_se"
+    },
+    {
+      "title": "Nordmaling",
+      "module": "vakin_se",
+      "default_params": {},
+      "id": "vakin_se"
     },
     {
       "title": "Norrt\u00e4lje Vatten & Avfall",
@@ -32288,6 +36174,12 @@
       "id": "edpevent_se"
     },
     {
+      "title": "Stockholm Vatten och Avfall",
+      "module": "stockholmvattenochavfall_se",
+      "default_params": {},
+      "id": "stockholmvattenochavfall_se"
+    },
+    {
       "title": "Sysav Soph\u00e4mntning",
       "module": "sysav_se",
       "default_params": {},
@@ -32322,10 +36214,22 @@
       "id": "timra_se"
     },
     {
+      "title": "Trollh\u00e4ttan Energi",
+      "module": "trollhattanenergi_se",
+      "default_params": {},
+      "id": "trollhattanenergi_se"
+    },
+    {
       "title": "Uddevalla Energi",
       "module": "uddevallaenergi_se",
       "default_params": {},
       "id": "uddevallaenergi_se"
+    },
+    {
+      "title": "Ume\u00e5",
+      "module": "vakin_se",
+      "default_params": {},
+      "id": "vakin_se"
     },
     {
       "title": "Upplands-Bro",
@@ -32372,6 +36276,12 @@
       "id": "edpevent_se"
     },
     {
+      "title": "Vakin",
+      "module": "vakin_se",
+      "default_params": {},
+      "id": "vakin_se"
+    },
+    {
       "title": "Vallentuna",
       "module": "avfallsapp_se",
       "default_params": {
@@ -32386,6 +36296,12 @@
       "id": "vattenmiljoresurs_se"
     },
     {
+      "title": "Vindeln",
+      "module": "vakin_se",
+      "default_params": {},
+      "id": "vakin_se"
+    },
+    {
       "title": "VIVAB Soph\u00e4mtning",
       "module": "vivab_se",
       "default_params": {},
@@ -32398,12 +36314,26 @@
       "id": "vmab_se"
     },
     {
+      "title": "VMAB",
+      "module": "vmab_se",
+      "default_params": {
+        "region": "vmab"
+      },
+      "id": "vmab_se"
+    },
+    {
       "title": "V\u00e4nersborg",
       "module": "avfallsapp_se",
       "default_params": {
         "service_provider": "vanersborg"
       },
       "id": "avfallsapp_se"
+    },
+    {
+      "title": "V\u00e4nn\u00e4s",
+      "module": "vannas_se",
+      "default_params": {},
+      "id": "vannas_se"
     },
     {
       "title": "V\u00e4rmd\u00f6 Soph\u00e4mtning",
@@ -32536,6 +36466,22 @@
       "id": "kvatg_ch"
     },
     {
+      "title": "Arisdorf",
+      "module": "gaf_fricktal_ch",
+      "default_params": {
+        "municipality": "Arisdorf"
+      },
+      "id": "gaf_fricktal_ch"
+    },
+    {
+      "title": "Augst",
+      "module": "gaf_fricktal_ch",
+      "default_params": {
+        "municipality": "Augst"
+      },
+      "id": "gaf_fricktal_ch"
+    },
+    {
       "title": "Basadingen-Schlattingen",
       "module": "kvatg_ch",
       "default_params": {
@@ -32661,6 +36607,14 @@
       "id": "kvatg_ch"
     },
     {
+      "title": "Buus",
+      "module": "gaf_fricktal_ch",
+      "default_params": {
+        "municipality": "Buus"
+      },
+      "id": "gaf_fricktal_ch"
+    },
+    {
       "title": "B\u00fchler",
       "module": "a_region_ch",
       "default_params": {
@@ -32692,19 +36646,6 @@
         "municipality": "B\u00fctschwil-Ganterschwil"
       },
       "id": "zab_ch"
-    },
-    {
-      "title": "Canton of Z\u00fcrich",
-      "module": "ics",
-      "default_params": {
-        "params": {
-          "region": "",
-          "zip": "",
-          "area": ""
-        },
-        "regex": "(.*), .*"
-      },
-      "id": "ics_openerz_metaodi_ch"
     },
     {
       "title": "Degersheim",
@@ -32841,6 +36782,12 @@
       "id": "kvatg_ch"
     },
     {
+      "title": "GAF Fricktal",
+      "module": "gaf_fricktal_ch",
+      "default_params": {},
+      "id": "gaf_fricktal_ch"
+    },
+    {
       "title": "Gais",
       "module": "a_region_ch",
       "default_params": {
@@ -32905,6 +36852,12 @@
       "module": "ics",
       "default_params": {},
       "id": "ics_wuerenlos_ch"
+    },
+    {
+      "title": "Gemeindewerke Pf\u00e4ffikon ZH",
+      "module": "gwpzh_ch",
+      "default_params": {},
+      "id": "gwpzh_ch"
     },
     {
       "title": "Goldach",
@@ -32998,6 +36951,14 @@
       "id": "a_region_ch"
     },
     {
+      "title": "Hellikon",
+      "module": "gaf_fricktal_ch",
+      "default_params": {
+        "municipality": "Hellikon"
+      },
+      "id": "gaf_fricktal_ch"
+    },
+    {
       "title": "Hemishofen",
       "module": "kvatg_ch",
       "default_params": {
@@ -33020,6 +36981,14 @@
         "municipality": "Herisau"
       },
       "id": "a_region_ch"
+    },
+    {
+      "title": "Hersberg",
+      "module": "gaf_fricktal_ch",
+      "default_params": {
+        "municipality": "Hersberg"
+      },
+      "id": "gaf_fricktal_ch"
     },
     {
       "title": "Hohentannen",
@@ -33090,6 +37059,14 @@
         "municipality": "Jonschwil"
       },
       "id": "zab_ch"
+    },
+    {
+      "title": "Kaiseraugst",
+      "module": "gaf_fricktal_ch",
+      "default_params": {
+        "municipality": "Kaiseraugst"
+      },
+      "id": "gaf_fricktal_ch"
     },
     {
       "title": "Kemmental",
@@ -33229,6 +37206,22 @@
       "id": "zab_ch"
     },
     {
+      "title": "Magden",
+      "module": "gaf_fricktal_ch",
+      "default_params": {
+        "municipality": "Magden"
+      },
+      "id": "gaf_fricktal_ch"
+    },
+    {
+      "title": "Maisprach",
+      "module": "gaf_fricktal_ch",
+      "default_params": {
+        "municipality": "Maisprach"
+      },
+      "id": "gaf_fricktal_ch"
+    },
+    {
       "title": "Mammern",
       "module": "kvatg_ch",
       "default_params": {
@@ -33290,6 +37283,24 @@
         "community": "M\u00e4rstetten"
       },
       "id": "kvatg_ch"
+    },
+    {
+      "title": "M\u00f6hlin Nord",
+      "module": "gaf_fricktal_ch",
+      "default_params": {
+        "district": "Nord",
+        "municipality": "M\u00f6hlin"
+      },
+      "id": "gaf_fricktal_ch"
+    },
+    {
+      "title": "M\u00f6hlin S\u00fcd",
+      "module": "gaf_fricktal_ch",
+      "default_params": {
+        "district": "S\u00fcd",
+        "municipality": "M\u00f6hlin"
+      },
+      "id": "gaf_fricktal_ch"
     },
     {
       "title": "M\u00f6rschwil",
@@ -33425,6 +37436,20 @@
       "id": "koeniz_ch"
     },
     {
+      "title": "Olsberg",
+      "module": "gaf_fricktal_ch",
+      "default_params": {
+        "municipality": "Olsberg"
+      },
+      "id": "gaf_fricktal_ch"
+    },
+    {
+      "title": "OpenERZ",
+      "module": "openerz_metaodi_ch",
+      "default_params": {},
+      "id": "openerz_metaodi_ch"
+    },
+    {
       "title": "Pfyn-Dettighofen",
       "module": "kvatg_ch",
       "default_params": {
@@ -33483,6 +37508,41 @@
       "id": "reinach_bl_ch"
     },
     {
+      "title": "Rheinfelden Sektor A",
+      "module": "gaf_fricktal_ch",
+      "default_params": {
+        "district": "Sektor A",
+        "municipality": "Rheinfelden"
+      },
+      "id": "gaf_fricktal_ch"
+    },
+    {
+      "title": "Rheinfelden Sektor B",
+      "module": "gaf_fricktal_ch",
+      "default_params": {
+        "district": "Sektor B",
+        "municipality": "Rheinfelden"
+      },
+      "id": "gaf_fricktal_ch"
+    },
+    {
+      "title": "Rheinfelden Sektor C",
+      "module": "gaf_fricktal_ch",
+      "default_params": {
+        "district": "Sektor C",
+        "municipality": "Rheinfelden"
+      },
+      "id": "gaf_fricktal_ch"
+    },
+    {
+      "title": "Rheinfelden-Augarten",
+      "module": "gaf_fricktal_ch",
+      "default_params": {
+        "municipality": "Rheinfelden-Augarten"
+      },
+      "id": "gaf_fricktal_ch"
+    },
+    {
       "title": "Rickenbach",
       "module": "zab_ch",
       "default_params": {
@@ -33521,6 +37581,15 @@
         "municipality": "Rorschacherberg"
       },
       "id": "a_region_ch"
+    },
+    {
+      "title": "Rupperswil",
+      "module": "localcities_ch",
+      "default_params": {
+        "municipality": "rupperswil",
+        "municipality_id": "5525"
+      },
+      "id": "localcities_ch"
     },
     {
       "title": "Salenstein",
@@ -33585,6 +37654,15 @@
       "id": "kvatg_ch"
     },
     {
+      "title": "Seegr\u00e4ben",
+      "module": "localcities_ch",
+      "default_params": {
+        "municipality": "seegraeben",
+        "municipality_id": "349"
+      },
+      "id": "localcities_ch"
+    },
+    {
       "title": "Seon",
       "module": "ics",
       "default_params": {},
@@ -33597,6 +37675,15 @@
         "municipality": "Sirnach"
       },
       "id": "zab_ch"
+    },
+    {
+      "title": "Solothurn",
+      "module": "localcities_ch",
+      "default_params": {
+        "municipality": "solothurn",
+        "municipality_id": "3625"
+      },
+      "id": "localcities_ch"
     },
     {
       "title": "Sommeri",
@@ -33627,6 +37714,12 @@
       "module": "ics",
       "default_params": {},
       "id": "ics_buelach_ch"
+    },
+    {
+      "title": "Staffelbach",
+      "module": "staffelbach_ch",
+      "default_params": {},
+      "id": "staffelbach_ch"
     },
     {
       "title": "Steckborn",
@@ -33853,6 +37946,14 @@
       "id": "a_region_ch"
     },
     {
+      "title": "Wallbach",
+      "module": "gaf_fricktal_ch",
+      "default_params": {
+        "municipality": "Wallbach"
+      },
+      "id": "gaf_fricktal_ch"
+    },
+    {
       "title": "Wangen bei Olten",
       "module": "localcities_ch",
       "default_params": {
@@ -33878,12 +37979,26 @@
       "id": "zab_ch"
     },
     {
+      "title": "Wegenstetten",
+      "module": "gaf_fricktal_ch",
+      "default_params": {
+        "municipality": "Wegenstetten"
+      },
+      "id": "gaf_fricktal_ch"
+    },
+    {
       "title": "Weinfelden",
       "module": "kvatg_ch",
       "default_params": {
         "community": "Weinfelden"
       },
       "id": "kvatg_ch"
+    },
+    {
+      "title": "Wetzikon ZH",
+      "module": "wetzikon_zh_ch",
+      "default_params": {},
+      "id": "wetzikon_zh_ch"
     },
     {
       "title": "Wiedlisbach",
@@ -33914,6 +38029,14 @@
         "municipality": "Wilen"
       },
       "id": "zab_ch"
+    },
+    {
+      "title": "Wintersingen",
+      "module": "gaf_fricktal_ch",
+      "default_params": {
+        "municipality": "Wintersingen"
+      },
+      "id": "gaf_fricktal_ch"
     },
     {
       "title": "Winterthur",
@@ -33984,6 +38107,14 @@
       "id": "sammelkalender_ch"
     },
     {
+      "title": "Zeiningen",
+      "module": "gaf_fricktal_ch",
+      "default_params": {
+        "municipality": "Zeiningen"
+      },
+      "id": "gaf_fricktal_ch"
+    },
+    {
       "title": "Zihlschlacht-Sitterdorf",
       "module": "kvatg_ch",
       "default_params": {
@@ -34007,6 +38138,14 @@
         "municipality_id": "5741"
       },
       "id": "localcities_ch"
+    },
+    {
+      "title": "Zuzgen",
+      "module": "gaf_fricktal_ch",
+      "default_params": {
+        "municipality": "Zuzgen"
+      },
+      "id": "gaf_fricktal_ch"
     },
     {
       "title": "Zuzwil",
@@ -34273,6 +38412,12 @@
       "id": "bridgend_gov_uk"
     },
     {
+      "title": "Brighton & Hove City Council",
+      "module": "brighton_hove_gov_uk",
+      "default_params": {},
+      "id": "brighton_hove_gov_uk"
+    },
+    {
       "title": "Bristol City Council",
       "module": "bristol_gov_uk",
       "default_params": {},
@@ -34373,6 +38518,12 @@
       "id": "castlepoint_gov_uk"
     },
     {
+      "title": "Causeway Coast and Glens Borough Council",
+      "module": "causewaycoastandglens_gov_uk",
+      "default_params": {},
+      "id": "causewaycoastandglens_gov_uk"
+    },
+    {
       "title": "Central Bedfordshire Council",
       "module": "centralbedfordshire_gov_uk",
       "default_params": {},
@@ -34437,6 +38588,12 @@
       "module": "doncaster_gov_uk",
       "default_params": {},
       "id": "doncaster_gov_uk"
+    },
+    {
+      "title": "City of Edinburgh Council",
+      "module": "edinburgh_gov_uk",
+      "default_params": {},
+      "id": "edinburgh_gov_uk"
     },
     {
       "title": "City Of Lincoln Council",
@@ -35117,12 +39274,6 @@
       "id": "ics_merton_gov_uk"
     },
     {
-      "title": "London Borough of Merton (Old)",
-      "module": "merton_gov_uk",
-      "default_params": {},
-      "id": "merton_gov_uk"
-    },
-    {
       "title": "London Borough of Newham",
       "module": "newham_gov_uk",
       "default_params": {},
@@ -35307,12 +39458,6 @@
       "id": "newark_sherwooddc_gov_uk"
     },
     {
-      "title": "Newcastle City Council",
-      "module": "newcastle_gov_uk",
-      "default_params": {},
-      "id": "newcastle_gov_uk"
-    },
-    {
       "title": "Newcastle Under Lyme Borough Council",
       "module": "newcastle_staffs_gov_uk",
       "default_params": {},
@@ -35333,6 +39478,12 @@
         "municipality": "NEWPORT"
       },
       "id": "iapp_itouchvision_com"
+    },
+    {
+      "title": "Newry, Mourne and Down District Council",
+      "module": "newrymournedown_org",
+      "default_params": {},
+      "id": "newrymournedown_org"
     },
     {
       "title": "North Ayrshire Council",
@@ -35589,6 +39740,12 @@
       "id": "rochford_gov_uk"
     },
     {
+      "title": "Rossendale Borough Council",
+      "module": "rossendale_gov_uk",
+      "default_params": {},
+      "id": "rossendale_gov_uk"
+    },
+    {
       "title": "Rother District Council",
       "module": "rother_gov_uk",
       "default_params": {},
@@ -35621,7 +39778,7 @@
       "id": "runnymede_gov_uk"
     },
     {
-      "title": "Rushcliffe Brough Council",
+      "title": "Rushcliffe Borough Council",
       "module": "rushcliffe_gov_uk",
       "default_params": {},
       "id": "rushcliffe_gov_uk"
@@ -36547,6 +40704,12 @@
       "id": "ics_recollect"
     },
     {
+      "title": "City of Saint Paul, MN",
+      "module": "stpaul_gov",
+      "default_params": {},
+      "id": "stpaul_gov"
+    },
+    {
       "title": "City of San Antonio",
       "module": "sanantonio_gov",
       "default_params": {},
@@ -36585,6 +40748,22 @@
       "id": "ics_recollect"
     },
     {
+      "title": "Dolton, IL",
+      "module": "mydisposal_com",
+      "default_params": {
+        "municipality": "Dolton"
+      },
+      "id": "mydisposal_com"
+    },
+    {
+      "title": "Flossmoor, IL",
+      "module": "mydisposal_com",
+      "default_params": {
+        "municipality": "Flossmoor"
+      },
+      "id": "mydisposal_com"
+    },
+    {
       "title": "Fort Lauderdale, FL",
       "module": "fort_lauderdale_fl_us",
       "default_params": {},
@@ -36620,6 +40799,20 @@
       "id": "ics_recollect"
     },
     {
+      "title": "Homer Glen, IL",
+      "module": "mydisposal_com",
+      "default_params": {
+        "municipality": "Homer Glen"
+      },
+      "id": "mydisposal_com"
+    },
+    {
+      "title": "Homewood Disposal Service (NuWay)",
+      "module": "mydisposal_com",
+      "default_params": {},
+      "id": "mydisposal_com"
+    },
+    {
       "title": "Hoover, AL",
       "module": "hoover_al_us",
       "default_params": {},
@@ -36638,10 +40831,32 @@
       "id": "kansas_city_mo_us"
     },
     {
+      "title": "Lakeshore Recycling Systems (LRS)",
+      "module": "lrsrecycles_com",
+      "default_params": {},
+      "id": "lrsrecycles_com"
+    },
+    {
+      "title": "Lansing, IL",
+      "module": "mydisposal_com",
+      "default_params": {
+        "municipality": "Lansing"
+      },
+      "id": "mydisposal_com"
+    },
+    {
       "title": "Lincoln, CA",
       "module": "lincoln_ca_us",
       "default_params": {},
       "id": "lincoln_ca_us"
+    },
+    {
+      "title": "Lockport Township, IL",
+      "module": "mydisposal_com",
+      "default_params": {
+        "municipality": "Lockport Township"
+      },
+      "id": "mydisposal_com"
     },
     {
       "title": "Louisville, Kentucky, USA",
@@ -36653,10 +40868,24 @@
       "id": "recyclecoach_com"
     },
     {
+      "title": "Markham, IL",
+      "module": "mydisposal_com",
+      "default_params": {
+        "municipality": "Markham"
+      },
+      "id": "mydisposal_com"
+    },
+    {
       "title": "Marysville, WA",
       "module": "marysville_wa_us",
       "default_params": {},
       "id": "marysville_wa_us"
+    },
+    {
+      "title": "McNamara Waste Services",
+      "module": "mcwaste_com",
+      "default_params": {},
+      "id": "mcwaste_com"
     },
     {
       "title": "Miami-Dade County",
@@ -36675,6 +40904,30 @@
       "module": "apps_ci_minneapolis_mn_us",
       "default_params": {},
       "id": "apps_ci_minneapolis_mn_us"
+    },
+    {
+      "title": "Minooka, IL",
+      "module": "mydisposal_com",
+      "default_params": {
+        "municipality": "Minooka"
+      },
+      "id": "mydisposal_com"
+    },
+    {
+      "title": "Munster, IN",
+      "module": "mydisposal_com",
+      "default_params": {
+        "municipality": "Munster"
+      },
+      "id": "mydisposal_com"
+    },
+    {
+      "title": "New Lenox, IL",
+      "module": "mydisposal_com",
+      "default_params": {
+        "municipality": "New Lenox"
+      },
+      "id": "mydisposal_com"
     },
     {
       "title": "New Rochelle (NY)",
@@ -36711,6 +40964,14 @@
       "module": "northville_township_mi_us",
       "default_params": {},
       "id": "northville_township_mi_us"
+    },
+    {
+      "title": "Oak Forest, IL",
+      "module": "mydisposal_com",
+      "default_params": {
+        "municipality": "Oak Forest"
+      },
+      "id": "mydisposal_com"
     },
     {
       "title": "Olympia, Washington, USA",
@@ -36813,6 +41074,14 @@
       "id": "republicservices_com"
     },
     {
+      "title": "Richton Park, IL",
+      "module": "mydisposal_com",
+      "default_params": {
+        "municipality": "Richton Park"
+      },
+      "id": "mydisposal_com"
+    },
+    {
       "title": "Rochester, NY",
       "module": "rochester_ny_us",
       "default_params": {},
@@ -36847,6 +41116,14 @@
       "id": "seattle_gov"
     },
     {
+      "title": "South Holland, IL",
+      "module": "mydisposal_com",
+      "default_params": {
+        "municipality": "South Holland"
+      },
+      "id": "mydisposal_com"
+    },
+    {
       "title": "Tacoma, Washington, USA",
       "module": "recyclecoach_com",
       "default_params": {
@@ -36854,6 +41131,20 @@
         "state": "Washington"
       },
       "id": "recyclecoach_com"
+    },
+    {
+      "title": "Tinley Park, IL",
+      "module": "mydisposal_com",
+      "default_params": {
+        "municipality": "Tinley Park"
+      },
+      "id": "mydisposal_com"
+    },
+    {
+      "title": "Town of Huntington, NY",
+      "module": "huntington_ny_us",
+      "default_params": {},
+      "id": "huntington_ny_us"
     },
     {
       "title": "TrashDayNow",

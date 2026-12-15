@@ -19,7 +19,7 @@ import datetime
 import re
 from typing import Any, ClassVar, final
 
-from waste_collection_schedule import lookups, parsers, retrievers
+from waste_collection_schedule import lookups, parsers, recurrence, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import boolean, street
@@ -33,28 +33,15 @@ _INDEX_URL = (
 _LINK_PATTERN = re.compile(
     r"/kwartal-(i{1,3}|iv)-(20\d\d)-(?:paczkow|solectwa)[^/]*\.pdf", re.I
 )
-_QUARTERS = {"i": 1, "ii": 2, "iii": 3, "iv": 4}
 
-_MONTHS = {
-    "STYCZEŃ": 1,
-    "LUTY": 2,
-    "MARZEC": 3,
-    "KWIECIEŃ": 4,
-    "MAJ": 5,
-    "CZERWIEC": 6,
-    "LIPIEC": 7,
-    "SIERPIEŃ": 8,
-    "WRZESIEŃ": 9,
-    "PAŹDZIERNIK": 10,
-    "LISTOPAD": 11,
-    "GRUDZIEŃ": 12,
-}
 _HEADER = re.compile(
     r"RODZAJ ODEBRANEGO ODPADU\s+((?:[A-ZĄĆĘŁŃÓŚŹŻ]+\s+20\d\d\s*){1,3})", re.I
 )
 _MONTH_YEAR = re.compile(r"([A-ZĄĆĘŁŃÓŚŹŻ]+)\s+(20\d\d)", re.I)
 # One month's days: "06" or "01, 15, 29".
 _DAY_GROUP = re.compile(r"\d{1,2}(?:\s*,\s*\d{1,2})*")
+# A wrapped piece of a row's day lists: days and commas only.
+_CONTINUATION = re.compile(r"^\s*\d{1,2}(?:\s*,\s*\d{1,2})*\s*,?\s*$")
 _NON_RESIDENTIAL = re.compile(r"Nieruchomości\s+nie\s*zamieszkałe", re.I)
 _FOOTER = re.compile(r"nie mają prawa wchodzenia na teren posesji\)?", re.I)
 
@@ -74,7 +61,7 @@ def _quarter_pdfs(response: Any, **_: Any) -> list[str]:
         if match:
             url = retrievers.urljoin(response.url, href.replace("&amp;", "&"))
             links.setdefault(
-                url, (int(match.group(2)), _QUARTERS[match.group(1).lower()])
+                url, (int(match.group(2)), recurrence.roman(match.group(1)))
             )
     if not links:
         raise ValueError("Paczków: no quarterly schedule PDF linked")
@@ -85,6 +72,24 @@ def _quarter_pdfs(response: Any, **_: Any) -> list[str]:
         newest = max(links.values())
         wanted = [url for url, quarter in links.items() if quarter == newest]
     return wanted
+
+
+def _waste_rows(text: str) -> list[str]:
+    """The table's lines, a row's wrapped day lists joined back onto it.
+
+    A month cell too narrow for its days wraps them ("02, 06, 09, 13, 16, 20,
+    23, 27," over "30"), and some pypdf versions (before 6.20) extract each
+    wrapped piece as a line of its own. Such a piece holds only days and
+    commas; joined with a space, a piece continuing a cell follows its comma
+    and a new cell is space-separated, as on one line.
+    """
+    lines: list[str] = []
+    for line in text.splitlines():
+        if lines and _CONTINUATION.match(line):
+            lines[-1] = f"{lines[-1].rstrip()} {line.strip()}"
+        else:
+            lines.append(line)
+    return lines
 
 
 def _tables(text: str, _source: Any = None) -> list[dict[str, Any]]:
@@ -107,13 +112,13 @@ def _tables(text: str, _source: Any = None) -> list[dict[str, Any]]:
             for name in re.split(r"[;,]", area_text.replace("-\n", "-"))
         ]
         months = [
-            (int(year), _MONTHS[name.upper()])
+            (int(year), recurrence.month(name))
             for name, year in _MONTH_YEAR.findall(header.group(1))
         ]
         footer = _FOOTER.search(text, header.end())
         end = footer.end() if footer else len(text)
         rows: list[tuple[datetime.date, str]] = []
-        for line in text[header.end() : end].splitlines():
+        for line in _waste_rows(text[header.end() : end]):
             label = next((key for key in _TYPES if key.lower() in line.lower()), None)
             if label is None:
                 continue

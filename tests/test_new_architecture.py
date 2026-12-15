@@ -171,6 +171,25 @@ class TestWasteTypeResolution:
 
         assert wt.resolve("  RESTMÜLL  ") is wt.GENERAL_WASTE
 
+    def test_resolve_christmas_tree_pickup(self):
+        """``Abfuhr Weihnachtsbäume`` is garden waste, like ``Abfuhr Laubsäcke`` (#8356)."""
+        from waste_collection_schedule import waste_types as wt
+
+        assert wt.resolve("Abfuhr Weihnachtsbäume") is wt.GARDEN_WASTE
+
+    def test_resolve_papiertonne_1100_is_paper_8388(self):
+        from waste_collection_schedule import waste_types as wt
+
+        # abfallnavi_de (nuernberg) sends the 1,100 l paper container as its
+        # own label next to the plain "Papiertonne".
+        assert wt.resolve("Papiertonne 1100") is wt.PAPER
+
+    def test_resolve_christbaumsammlung_is_garden_waste(self):
+        from waste_collection_schedule import waste_types as wt
+
+        # kriftel_de's 2027 calendars label the Christmas-tree round this way.
+        assert wt.resolve("Christbaumsammlung") is wt.GARDEN_WASTE
+
     def test_resolve_unknown_returns_none(self):
         from waste_collection_schedule import waste_types as wt
 
@@ -1455,6 +1474,21 @@ class TestDeclaredRequests:
         assert request(source) is second
         assert source.session.get.call_count == 2
 
+    def test_request_retries_repeats_a_flagged_response_up_to_n_times(self):
+        from waste_collection_schedule import retrievers
+
+        source = self._source()
+        pages = [MagicMock(text="interstitial") for _ in range(3)]
+        source.session.get.side_effect = [*pages, MagicMock(text="page")]
+        request = retrievers.Request(
+            "https://x",
+            retry_if=lambda response: response.text == "interstitial",
+            retries=2,
+        )
+        # Asked twice more, then the last (still flagged) response is returned.
+        assert request(source) is pages[2]
+        assert source.session.get.call_count == 3
+
     def test_lookup_picks_from_the_response_with_keys_and_params(self):
         from waste_collection_schedule import retrievers
 
@@ -2028,6 +2062,77 @@ class TestPreprocessors:
         records = [{"a": "good", "b": "no pickup scheduled"}]
         assert list(preprocess(records)) == [(datetime.date(2026, 1, 6), "Garbage")]
         assert seen == ["good", "no pickup scheduled", ""]
+
+
+class TestAchieveFormsKeepToday:
+    """Opt-in last-date handling on AchieveFormsDynamicRowsPreprocessor."""
+
+    _PATTERN = r"^(.+?)(?:NextDate|LastDateRaw)$"
+
+    def _preprocess(self, **kwargs):
+        from waste_collection_schedule import date_parsers
+        from waste_collection_schedule.service.AchieveForms import (
+            AchieveFormsDynamicRowsPreprocessor,
+        )
+
+        return AchieveFormsDynamicRowsPreprocessor(
+            self._PATTERN,
+            parse_date=date_parsers.auto,
+            **kwargs,
+        )
+
+    @freeze_time("2026-11-04")
+    def test_keeps_last_date_when_it_is_today(self):
+        rows = {
+            "0": {
+                "RefuseNextDate": "2026-11-18",
+                "RefuseLastDateRaw": "2026-11-04T06:00:00+00:00",
+                "RecyclingNextDate": "2026-11-11",
+                "RecyclingLastDateRaw": "2026-10-28T06:00:00+00:00",
+            }
+        }
+        assert list(self._preprocess(keep_today=("LastDateRaw", "NextDate"))(rows)) == [
+            (datetime.date(2026, 11, 18), "Refuse"),
+            (datetime.date(2026, 11, 4), "Refuse"),
+            (datetime.date(2026, 11, 11), "Recycling"),
+        ]
+
+    @freeze_time("2026-11-04")
+    def test_skips_last_date_when_next_date_is_already_today(self):
+        rows = {
+            "0": {
+                "RefuseNextDate": "2026-11-04",
+                "RefuseLastDateRaw": "2026-11-04T06:00:00+00:00",
+            }
+        }
+        assert list(self._preprocess(keep_today=("LastDateRaw", "NextDate"))(rows)) == [
+            (datetime.date(2026, 11, 4), "Refuse"),
+        ]
+
+    @freeze_time("2026-11-04")
+    def test_ignores_a_past_last_date(self):
+        rows = {
+            "0": {
+                "RefuseNextDate": "2026-11-18",
+                "RefuseLastDateRaw": "2026-10-28T06:00:00+00:00",
+            }
+        }
+        assert list(self._preprocess(keep_today=("LastDateRaw", "NextDate"))(rows)) == [
+            (datetime.date(2026, 11, 18), "Refuse"),
+        ]
+
+    @freeze_time("2026-11-04")
+    def test_option_off_leaves_past_last_dates_unchanged(self):
+        rows = {
+            "0": {
+                "RefuseNextDate": "2026-11-18",
+                "RefuseLastDateRaw": "2026-10-28T06:00:00+00:00",
+            }
+        }
+        assert list(self._preprocess()(rows)) == [
+            (datetime.date(2026, 11, 18), "Refuse"),
+            (datetime.date(2026, 10, 28), "Refuse"),
+        ]
 
 
 class TestPipelineContext:
@@ -2693,8 +2798,71 @@ class TestRecurrence:
         assert recurrence.weekday("火曜日") == 1 and recurrence.weekday("火") == 1
         assert recurrence.weekday("日") == 6
         assert recurrence.month("12月") == 12
+        # Austrian German January.
+        assert recurrence.month("Jänner") == 1 and recurrence.month("jaenner") == 1
         # Unknown input is still a clean miss.
         assert recurrence.month("not-a-month") is None
+
+    def test_locale_scoped_abbreviations(self):
+        from waste_collection_schedule import recurrence
+
+        # Abbreviations resolve only inside one language...
+        assert recurrence.month("Mär", "de", abbreviated=True) == 3
+        assert recurrence.month("Okt.", "de", abbreviated=True) == 10
+        assert recurrence.month("SEPT", "de", abbreviated=True) == 9
+        assert recurrence.month("Juni", "de", abbreviated=True) == 6  # wide too
+        assert recurrence.weekday("Mo", "de", abbreviated=True) == 0
+        assert recurrence.weekday("So.", "de", abbreviated=True) == 6
+        assert recurrence.weekday("mar", "fr", abbreviated=True) == 1
+        assert recurrence.month("mar", "pl", abbreviated=True) == 3
+        # ...never globally, where "mar" would be both Tuesday and March.
+        assert recurrence.month("mär") is None and recurrence.weekday("mo") is None
+        with pytest.raises(ValueError):
+            recurrence.month("Mär", abbreviated=True)
+        # A locale alone scopes the wide names to that language.
+        assert recurrence.month("März", "de") == 3
+        assert recurrence.month("Mär", "de") is None
+        assert recurrence.month("enero", "de") is None
+        assert recurrence.month("januarja", "sl") == 1  # extra inflected form
+
+    def test_month_and_weekday_names(self):
+        from waste_collection_schedule import recurrence
+
+        assert recurrence.month_names("de", abbreviated=True) == (
+            "Jan", "Feb", "Mär", "Apr", "Mai", "Jun",
+            "Jul", "Aug", "Sep", "Okt", "Nov", "Dez",
+        )  # fmt: skip
+        assert recurrence.month_names("de")[2] == "März"
+        assert recurrence.weekday_names("de") == (
+            "Montag", "Dienstag", "Mittwoch", "Donnerstag",
+            "Freitag", "Samstag", "Sonntag",
+        )  # fmt: skip
+        assert recurrence.weekday_names("de", abbreviated=True) == (
+            "Mo", "Di", "Mi", "Do", "Fr", "Sa", "So",
+        )  # fmt: skip
+        assert recurrence.weekday_names("fr", abbreviated=True) == (
+            "lun", "mar", "mer", "jeu", "ven", "sam", "dim",
+        )  # fmt: skip
+
+    def test_roman_numerals_are_opt_in(self):
+        from waste_collection_schedule import recurrence
+
+        assert [recurrence.roman(t) for t in ("I", "iv", " XII ", "XIX", "MMXXVI")] == [
+            1, 4, 12, 19, 2026,
+        ]  # fmt: skip
+        for text in ("", "IIII", "IIV", "VX", "IC", "12", "Rejon I"):
+            assert recurrence.roman(text) is None, text
+        assert [recurrence.to_roman(n) for n in (1, 4, 9, 14, 20, 1994)] == [
+            "I", "IV", "IX", "XIV", "XX", "MCMXCIV",
+        ]  # fmt: skip
+        assert all(recurrence.roman(recurrence.to_roman(n)) == n for n in range(1, 400))
+        with pytest.raises(ValueError):
+            recurrence.to_roman(0)
+        # month() never reads a Roman numeral unless asked to.
+        assert recurrence.month("I") is None and recurrence.month("V") is None
+        assert recurrence.month("XII", roman=True) == 12
+        assert recurrence.month("xiii", roman=True) is None
+        assert recurrence.month("maj", "pl", roman=True) == 5  # names still work
 
     def test_recurring_within_empty_window(self):
         from waste_collection_schedule import recurrence
@@ -2896,6 +3064,114 @@ class TestToolkitParsers:
         ]
         with pytest.raises(ResponseShapeError):
             parsers.CsvParser(require=["date", "bin"])(self._Resp("date,type\nx,y\n"))
+
+    @staticmethod
+    def _xlsx(sheet_rows: str, *, date1904: bool = False) -> bytes:
+        """A minimal one-sheet workbook; style 1 is a custom date format."""
+        import io
+        import zipfile
+
+        ns = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"'
+        rel_ns = (
+            'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/'
+            'relationships"'
+        )
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, "w") as archive:
+            archive.writestr(
+                "xl/workbook.xml",
+                f"<workbook {ns} {rel_ns}>"
+                f'<workbookPr date1904="{int(date1904)}"/>'
+                '<sheets><sheet name="Plan" sheetId="1" r:id="rId1"/></sheets>'
+                "</workbook>",
+            )
+            archive.writestr(
+                "xl/_rels/workbook.xml.rels",
+                '<Relationships xmlns="http://schemas.openxmlformats.org/package/'
+                '2006/relationships"><Relationship Id="rId1" '
+                'Target="worksheets/sheet1.xml"/></Relationships>',
+            )
+            archive.writestr(
+                "xl/sharedStrings.xml",
+                f"<sst {ns}><si><t>Restmüll</t></si>"
+                "<si><r><t>Gelber </t></r><r><t>Sack</t></r></si></sst>",
+            )
+            archive.writestr(
+                "xl/styles.xml",
+                f"<styleSheet {ns}><numFmts>"
+                '<numFmt numFmtId="164" formatCode="[$-C07]ddd\\,\\ dd/\\ mm;@"/>'
+                '</numFmts><cellXfs><xf numFmtId="0"/><xf numFmtId="164"/>'
+                "</cellXfs></styleSheet>",
+            )
+            archive.writestr(
+                "xl/worksheets/sheet1.xml",
+                f"<worksheet {ns}><sheetData>{sheet_rows}</sheetData></worksheet>",
+            )
+        return buffer.getvalue()
+
+    def test_xlsx_parser_reads_a_grid_with_dates(self):
+        import datetime
+
+        from waste_collection_schedule import parsers
+
+        resp = self._Resp("")
+        resp.content = self._xlsx(
+            '<row r="1"><c r="A1" t="s"><v>0</v></c><c r="C1" t="s"><v>1</v></c>'
+            "</row>"
+            '<row r="3"><c r="A3" s="1"><v>46029</v></c><c r="B3"><v>7</v></c>'
+            '<c r="C3" t="inlineStr"><is><t>Mo, 13.04.</t></is></c></row>'
+        )
+        assert parsers.XlsxParser()(resp) == [
+            ["Restmüll", None, "Gelber Sack"],
+            [None, None, None],
+            [datetime.date(2026, 1, 7), 7, "Mo, 13.04."],
+        ]
+        assert parsers.XlsxParser(dates=False)(resp)[2][0] == 46029
+        assert parsers.XlsxParser("Plan")(resp)[0][0] == "Restmüll"
+
+    def test_xlsx_parser_read_returns_the_sheet_name_and_takes_bytes(self):
+        from waste_collection_schedule import parsers
+
+        content = self._xlsx('<row r="1"><c r="B1"><v>7</v></c></row>')
+        resp = self._Resp("")
+        resp.content = content
+        sheet = parsers.XlsxParser().read(resp)
+        assert sheet == parsers.XlsxSheet("Plan", [[None, 7]])
+        assert sheet.name == "Plan"
+        assert parsers.XlsxParser().read(content) == sheet
+        assert parsers.XlsxParser()(resp) == sheet.rows
+        assert parsers.XlsxParser().read(self._xlsx("")) == ("Plan", [])
+
+    def test_xlsx_parser_honours_the_1904_date_system(self):
+        import datetime
+
+        from waste_collection_schedule import parsers
+
+        resp = self._Resp("")
+        resp.content = self._xlsx(
+            '<row r="1"><c r="A1" s="1"><v>44567</v></c></row>', date1904=True
+        )
+        assert parsers.XlsxParser()(resp) == [[datetime.date(2026, 1, 7)]]
+
+    def test_xlsx_parser_rejects_a_non_workbook(self):
+        from waste_collection_schedule import parsers
+        from waste_collection_schedule.response_shape import ResponseShapeError
+
+        with pytest.raises(ResponseShapeError):
+            parsers.XlsxParser()(self._Resp("<html>moved</html>"))
+        resp = self._Resp("")
+        resp.content = self._xlsx("")
+        with pytest.raises(ResponseShapeError):
+            parsers.XlsxParser(sheet=3)(resp)
+
+    def test_xlsx_date_format_detection(self):
+        from waste_collection_schedule.parsers import _xlsx_is_date_format
+
+        assert _xlsx_is_date_format("dd/mm/yyyy")
+        assert _xlsx_is_date_format("[$-C07]ddd\\,\\ dd/\\ mm;@")
+        assert not _xlsx_is_date_format("0.00")
+        assert not _xlsx_is_date_format('"days" 0')
+        assert not _xlsx_is_date_format("[h]:mm:ss")
 
     def test_xml_parser_selects_and_shape(self):
         from waste_collection_schedule import parsers
@@ -3799,7 +4075,6 @@ class TestAthosWasteManagementRetriever:
             "https://example.com/Servlet",
             params={"SubmitAction": "wasteDisposalServices"},
             headers=None,
-            verify=True,
         )
         assert source.session.post.call_count == 2
         first_call, second_call = source.session.post.call_args_list
@@ -4483,60 +4758,306 @@ class TestRegions:
 
 
 class TestDisplayLanguage:
-    """Collection.type localises to the configured display language."""
+    """Collection.type localises to the language bound to it, never to a
+    process-wide setting (#7025)."""
 
-    def test_collection_type_follows_display_language(self):
+    def test_collection_type_follows_bound_display_language(self):
         from waste_collection_schedule import waste_types as w
         from waste_collection_schedule.collection import Collection
 
         day = datetime.date(2026, 1, 1)
-        try:
-            # Default is English.
-            assert Collection(date=day, waste_type=w.GENERAL_WASTE).type == (
-                "General Waste"
-            )
-            # A French instance sees the French canonical name.
-            w.set_display_language("fr")
-            assert Collection(date=day, waste_type=w.GENERAL_WASTE).type == (
-                "Ordures ménagères"
-            )
-            # A full locale falls back to the base language.
-            w.set_display_language("de-DE")
-            assert Collection(date=day, waste_type=w.GENERAL_WASTE).type == "Restmüll"
-            # An unsupported language falls back to English.
-            w.set_display_language("es")
-            assert Collection(date=day, waste_type=w.GENERAL_WASTE).type == (
-                "General Waste"
-            )
-        finally:
-            # Restore the default so other tests keep seeing English labels.
-            w.set_display_language("en")
+        c = Collection(date=day, waste_type=w.GENERAL_WASTE)
+        # Default is English.
+        assert c.display_language == "en"
+        assert c.type == "General Waste"
+        # A French instance sees the French canonical name.
+        c.set_display_language("fr")
+        assert c.type == "Ordures ménagères"
+        # A full locale falls back to the base language.
+        c.set_display_language("de-DE")
+        assert c.display_language == "de"
+        assert c.type == "Restmüll"
+        # An unsupported language falls back to English, as does None.
+        c.set_display_language("es")
+        assert c.type == "General Waste"
+        c.set_display_language(None)
+        assert c.type == "General Waste"
+        # Binding one collection leaves every other one alone.
+        assert Collection(date=day, waste_type=w.GENERAL_WASTE).type == (
+            "General Waste"
+        )
+
+    def test_display_name_takes_the_language_explicitly(self):
+        from waste_collection_schedule import waste_types as w
+
+        assert w.display_name(w.PAPER) == w.PAPER.names["en"]
+        assert w.display_name(w.PAPER, "de") == w.PAPER.names["de"]
+        assert w.display_name(w.PAPER, "fr-CA") == w.PAPER.names["fr"]
+        assert w.display_name(w.PAPER, "es") == w.PAPER.names["en"]
+        assert w.display_name(w.PAPER, None) == w.PAPER.names["en"]
+        nameless = w.WasteType(id="x", icon="mdi:x", color="#000000", names={})
+        assert w.display_name(nameless, "de") == "x"
+
+    def test_no_process_wide_display_language(self):
+        """The module-global and its setter are gone; nothing can leak a
+        language across entries or threads through waste_types."""
+        from waste_collection_schedule import waste_types as w
+
+        assert not hasattr(w, "_display_language")
+        assert not hasattr(w, "set_display_language")
 
     def test_waste_type_ui_name_matches_collection_type(self):
         """The name the config flow offers for a WASTE_TYPE must match the
-        label its Collections carry at runtime.
+        label its Collections carry at runtime, in the same language.
 
-        The config flow surfaces a source's WASTE_TYPES via
-        ``waste_types.display_name`` (localised). Hardcoding the English name
-        instead (the pre-fix behaviour) meant a non-English instance was offered
-        an English duplicate of a type already fetched under its localised name,
-        which then became an empty extra sensor (v3 beta feedback, #6561).
+        Hardcoding the English name instead (the pre-fix behaviour) meant a
+        non-English instance was offered an English duplicate of a type already
+        fetched under its localised name, which then became an empty extra
+        sensor (v3 beta feedback, #6561).
         """
         from waste_collection_schedule import waste_types as w
         from waste_collection_schedule.collection import Collection
 
         day = datetime.date(2026, 1, 1)
-        try:
-            w.set_display_language("de")
-            for wt in (w.GENERAL_WASTE, w.RECYCLABLES, w.PAPER):
-                offered = w.display_name(wt)  # what the config flow now offers
-                fetched = Collection(date=day, waste_type=wt).type
-                assert offered == fetched
-                # And it must not be the English name a German instance would
-                # never produce (the phantom-sensor cause).
-                assert offered != wt.names["en"]
-        finally:
-            w.set_display_language("en")
+        for wt in (w.GENERAL_WASTE, w.RECYCLABLES, w.PAPER):
+            offered = w.display_name(wt, "de")  # what the config flow offers
+            fetched = Collection(date=day, waste_type=wt)
+            fetched.set_display_language("de")
+            assert offered == fetched.type
+            assert offered != wt.names["en"]
+
+    @staticmethod
+    def _shell(language=None, barrier=None):
+        from waste_collection_schedule import waste_types as w
+        from waste_collection_schedule.collection import Collection
+        from waste_collection_schedule.source_shell import SourceShell
+
+        class _Source:
+            def fetch(self):
+                if barrier is not None:
+                    # both fetches are in flight at once
+                    barrier.wait(timeout=5)
+                return [
+                    Collection(date=datetime.date(2026, 1, 1), waste_type=wt)
+                    for wt in (w.GENERAL_WASTE, w.PAPER)
+                ]
+
+        kwargs = {} if language is None else {"display_language": language}
+        return SourceShell(
+            source=_Source(),
+            customize={},
+            title="Test",
+            description="",
+            url=None,
+            calendar_title=None,
+            unique_id=f"test-{language}",
+            day_offset=0,
+            **kwargs,
+        )
+
+    def test_concurrent_shells_keep_their_own_language(self):
+        """Two entries with different languages fetched at the same time on
+        worker threads each get their own labels."""
+        import threading
+        from concurrent.futures import ThreadPoolExecutor
+
+        from waste_collection_schedule import waste_types as w
+
+        for _ in range(20):
+            barrier = threading.Barrier(2)
+            de = self._shell("de", barrier)
+            fr = self._shell("fr", barrier)
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                assert all(pool.map(lambda s: s.fetch(), (de, fr)))
+            assert [e.type for e in de._entries] == [
+                w.GENERAL_WASTE.names["de"],
+                w.PAPER.names["de"],
+            ]
+            assert [e.type for e in fr._entries] == [
+                w.GENERAL_WASTE.names["fr"],
+                w.PAPER.names["fr"],
+            ]
+            assert [e.type for e in de._sensor_entries] == [e.type for e in de._entries]
+
+    def test_executor_fetch_uses_the_configured_language(self):
+        """Home Assistant sets the language on the event loop and fetches via
+        run_in_executor, which does not carry context into the worker thread
+        (why a ContextVar would not do); the shell attribute does."""
+        import asyncio
+
+        from waste_collection_schedule import waste_types as w
+
+        async def setup_and_fetch():
+            shell = self._shell()
+            shell.set_display_language("de")  # event loop, like init_ui
+            loop = asyncio.get_running_loop()
+            assert await loop.run_in_executor(None, shell.fetch)
+            return shell
+
+        shell = asyncio.run(setup_and_fetch())
+        assert shell.display_language == "de"
+        assert [e.type for e in shell._entries] == [
+            w.GENERAL_WASTE.names["de"],
+            w.PAPER.names["de"],
+        ]
+        assert shell.get_collection_type_name("paper") == w.PAPER.names["de"]
+
+    def test_shell_defaults_to_english_and_relabels_on_language_change(self):
+        from waste_collection_schedule import waste_types as w
+
+        shell = self._shell()
+        assert shell.display_language == "en"
+        assert shell.fetch()
+        assert shell._entries[0].type == "General Waste"
+        shell_es = self._shell("es")
+        assert shell_es.fetch()
+        assert shell_es._entries[0].type == "General Waste"  # English fallback
+        # A reload after the UI language changed re-renders without a fetch.
+        shell.set_display_language("nl-BE")
+        assert shell._entries[0].type == w.GENERAL_WASTE.names["nl"]
+        assert shell._sensor_entries[0].type == w.GENERAL_WASTE.names["nl"]
+
+    def test_customize_matches_the_name_in_the_shell_language(self):
+        """The config flow stores customize keys as localised names; the shell
+        matches them in its own language even when fetching on a thread."""
+        import threading
+
+        from waste_collection_schedule import waste_types as w
+        from waste_collection_schedule.source_shell import Customize
+
+        shell = self._shell("de")
+        key = w.PAPER.names["de"]
+        shell._customize = {key: Customize(key, alias="Blaue Tonne")}
+        worker = threading.Thread(target=shell.fetch)
+        worker.start()
+        worker.join()
+        assert [e.type for e in shell._entries] == [
+            w.GENERAL_WASTE.names["de"],
+            "Blaue Tonne",
+        ]
+
+    def test_raw_label_matching_the_display_name_is_hidden_per_language(self):
+        """carry_raw_label hides a label that repeats the canonical name in the
+        bound language, decided at render time since the transformer runs in
+        fetch() without a language."""
+        from waste_collection_schedule import waste_types as w
+        from waste_collection_schedule.collection import Collection
+
+        c = Collection(date=datetime.date(2026, 1, 1), waste_type=w.GENERAL_WASTE)
+        c.set_description_from_raw_label("Restmüll")
+        assert c.description == "Restmüll"  # English UI: worth showing
+        assert c.as_dict()["description"] == "Restmüll"
+        c.set_display_language("de")
+        assert c.description is None  # German UI: repeats the label
+        assert "description" not in c.as_dict()
+        # A source's own description is never hidden.
+        c.set_description("Restmüll")
+        assert c.description == "Restmüll"
+
+    @pytest.mark.parametrize("genuine_first", [False, True])
+    def test_equal_genuine_description_survives_language_change(self, genuine_first):
+        from waste_collection_schedule.collection import Collection
+        from waste_collection_schedule.waste_types import GENERAL_WASTE
+
+        fallback = Collection(datetime.date(2026, 1, 1), GENERAL_WASTE)
+        fallback.set_description_from_raw_label("Restmüll")
+        genuine = Collection(datetime.date(2026, 1, 1), GENERAL_WASTE)
+        genuine.set_description("Restmüll")
+        kept, other = (genuine, fallback) if genuine_first else (fallback, genuine)
+        kept._merge_description(other)
+        kept.set_display_language("de")
+        assert kept.description == "Restmüll"
+        assert not kept.description_is_raw_label_fallback
+
+    @pytest.mark.parametrize("initial,changed", [("en", "de"), ("de", "en")])
+    def test_language_change_rebuilds_merged_descriptions(self, initial, changed):
+        from waste_collection_schedule.collection import Collection
+        from waste_collection_schedule.waste_types import GENERAL_WASTE
+
+        def fetch():
+            entries = []
+            for label in ("Restmüll", "Spartonne Restmüll"):
+                entry = Collection(datetime.date(2026, 1, 1), GENERAL_WASTE)
+                entry.set_description_from_raw_label(label)
+                entries.append(entry)
+            return entries
+
+        shell = self._shell(initial)
+        shell._source = SimpleNamespace(fetch=fetch)
+        shell._ignore_duplicates = True
+        assert shell.fetch()
+        shell.set_display_language(changed)
+        rebound = [e.as_dict() for e in shell._entries]
+        assert shell.fetch()
+        assert [e.as_dict() for e in shell._entries] == rebound
+        assert len(shell._sensor_entries) == 2
+
+    def test_language_change_waits_for_fetch_publication(self, monkeypatch):
+        import threading
+        from concurrent.futures import ThreadPoolExecutor
+
+        from waste_collection_schedule.collection import Collection
+
+        binding = threading.Event()
+        release = threading.Event()
+        changing = threading.Event()
+        changed = threading.Event()
+        original = Collection.set_display_language
+        shell = self._shell("en")
+
+        def bind(entry, language):
+            if not binding.is_set():
+                binding.set()
+                assert release.wait(5)
+            original(entry, language)
+
+        def change():
+            changing.set()
+            shell.set_display_language("de")
+            changed.set()
+
+        monkeypatch.setattr(Collection, "set_display_language", bind)
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            fetched = pool.submit(shell.fetch)
+            try:
+                assert binding.wait(5)
+                setter = pool.submit(change)
+                assert changing.wait(5)
+                assert not changed.wait(0.1)
+            finally:
+                release.set()
+            assert fetched.result(timeout=5)
+            setter.result(timeout=5)
+        assert shell.display_language == "de"
+        assert all(
+            e.display_language == "de"
+            for e in [*shell._entries, *shell._sensor_entries]
+        )
+
+    def test_language_can_change_while_provider_is_blocked(self):
+        import threading
+        from concurrent.futures import ThreadPoolExecutor
+
+        fetching = threading.Event()
+        release = threading.Event()
+        shell = self._shell("en")
+        original = shell._source.fetch
+
+        def fetch():
+            fetching.set()
+            assert release.wait(5)
+            return original()
+
+        shell._source = SimpleNamespace(fetch=fetch)
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            fetched = pool.submit(shell.fetch)
+            try:
+                assert fetching.wait(5)
+                pool.submit(shell.set_display_language, "de").result(timeout=2)
+            finally:
+                release.set()
+            assert fetched.result(timeout=5)
+        assert all(e.display_language == "de" for e in shell._entries)
 
 
 class TestAwbEsDeCadence:
@@ -4603,6 +5124,56 @@ class TestMpdcGovtNzCalendarFiltering:
             wt.RECYCLABLES,
             wt.GLASS,
             wt.FOOD_WASTE,
+        ]
+
+
+class TestKriftelDeYearChange:
+    """Around New Year the Kriftel page lists two years of calendars at once."""
+
+    @staticmethod
+    def _calendar(*events):
+        rows = "".join(
+            f"BEGIN:VEVENT\nDTSTART;VALUE=DATE:{day}\nSUMMARY:{title}\nEND:VEVENT\n"
+            for day, title in events
+        )
+        return f"BEGIN:VCALENDAR\nVERSION:2.0\n{rows}END:VCALENDAR\n"
+
+    @freeze_time("2027-12-20")
+    def test_every_year_of_the_district_is_merged(self):
+        from waste_collection_schedule.source.kriftel_de import Source
+
+        page = "https://www.kriftel.de/rathaus-politik/verwaltung/abfall/"
+        files = {
+            "2027-1-3": self._calendar(("20271222", "Hausmüll")),
+            "2028-1-3": self._calendar(
+                ("20280104", "Hausmüll"), ("20280107", "Christbaumsammlung")
+            ),
+            "2027-2": self._calendar(("20271223", "Biomüll")),
+        }
+        links = [  # the 2028 file is listed twice, under a second access token
+            ("2027-1-3", "Abfallkalender 2027 (1+3).ics", "cid=a"),
+            ("2028-1-3", "Abfallkalender 2028 (1 + 3).ics", "cid=b"),
+            ("2028-1-3", "Abfallkalender 2028 (1 + 3).ics", "cid=c"),
+            ("2027-2", "Abfallkalender 2027 (2).ics", "cid=d"),
+        ]
+        html = "".join(
+            f'<a href="{name}.ics?{cid}" title="iCalendar-Datei „{title}“">x</a>'
+            for name, title, cid in links
+        )
+        responses = {page: html}
+        responses.update({f"{page}{n}.ics?{c}": files[n] for n, _, c in links})
+
+        def get(url, **_):
+            return MagicMock(text=responses[url], raise_for_status=MagicMock())
+
+        source = Source(district="3")
+        source._session = MagicMock(get=get)
+        entries = source.fetch()
+
+        assert [(e.date.isoformat(), e.waste_type.id) for e in entries] == [
+            ("2027-12-22", "general_waste"),
+            ("2028-01-04", "general_waste"),
+            ("2028-01-07", "garden_waste"),
         ]
 
 
@@ -5800,6 +6371,213 @@ class TestSourceShellCustomize:
         apply_day_offset(c, -2)
         assert c.date == datetime.date(2026, 1, 8)
 
+    # --- Per-type day_offset in customize (#7968) ---------------------------
+
+    @staticmethod
+    def _per_type_shell(customize, day_offset=0, entries=None, **kwargs):
+        from waste_collection_schedule.collection import Collection
+        from waste_collection_schedule.source_shell import SourceShell
+        from waste_collection_schedule.waste_types import GENERAL_WASTE, RECYCLABLES
+
+        if entries is None:
+            entries = [
+                (datetime.date(2026, 1, 6), GENERAL_WASTE),
+                (datetime.date(2026, 1, 8), RECYCLABLES),
+            ]
+
+        class _FakeSource:
+            def fetch(self):
+                return [Collection(date=d, waste_type=t) for d, t in entries]
+
+        shell = SourceShell(
+            source=_FakeSource(),
+            customize=customize,
+            title="Test",
+            description="",
+            url=None,
+            calendar_title=None,
+            unique_id="test",
+            day_offset=day_offset,
+            **kwargs,
+        )
+        assert shell.fetch()
+        return shell
+
+    @staticmethod
+    def _dates_by_type(entries):
+        return {e.waste_type.id: e.date for e in entries}
+
+    def test_customize_day_offset_property_defaults_to_none(self):
+        from waste_collection_schedule.source_shell import Customize
+
+        assert Customize("general_waste").day_offset is None
+        assert Customize("general_waste", day_offset=-1).day_offset == -1
+        assert "day_offset=-1" in repr(Customize("general_waste", day_offset=-1))
+
+    def test_per_type_day_offset_shifts_only_matched_type(self):
+        from waste_collection_schedule.source_shell import Customize
+
+        shell = self._per_type_shell(
+            {"general_waste": Customize("general_waste", day_offset=-1)}
+        )
+        expected = {
+            "general_waste": datetime.date(2026, 1, 5),
+            "recyclables": datetime.date(2026, 1, 8),
+        }
+        # Calendar entries and the pre-merge sensor entries both see the shift.
+        assert self._dates_by_type(shell._entries) == expected
+        assert self._dates_by_type(shell._sensor_entries) == expected
+
+    def test_per_type_day_offset_replaces_global_offset(self):
+        """A per-type value replaces the source-level offset, it is not added."""
+        from waste_collection_schedule.source_shell import Customize
+
+        shell = self._per_type_shell(
+            {"general_waste": Customize("general_waste", day_offset=-1)},
+            day_offset=2,
+        )
+        assert self._dates_by_type(shell._entries) == {
+            "general_waste": datetime.date(2026, 1, 5),  # -1, not 2 + (-1)
+            "recyclables": datetime.date(2026, 1, 10),  # global +2
+        }
+
+    def test_per_type_day_offset_zero_overrides_global(self):
+        """An explicit 0 keeps that type on its original date."""
+        from waste_collection_schedule.source_shell import Customize
+
+        shell = self._per_type_shell(
+            {"general_waste": Customize("general_waste", day_offset=0)},
+            day_offset=2,
+        )
+        assert self._dates_by_type(shell._entries) == {
+            "general_waste": datetime.date(2026, 1, 6),
+            "recyclables": datetime.date(2026, 1, 10),
+        }
+
+    def test_per_type_day_offset_applies_with_global_zero(self):
+        from waste_collection_schedule.source_shell import Customize
+
+        shell = self._per_type_shell(
+            {"recyclables": Customize("recyclables", day_offset=3)}, day_offset=0
+        )
+        assert self._dates_by_type(shell._entries) == {
+            "general_waste": datetime.date(2026, 1, 6),
+            "recyclables": datetime.date(2026, 1, 11),
+        }
+
+    def test_per_type_day_offset_none_falls_back_to_global(self):
+        """A customize entry without day_offset (e.g. alias only) keeps the
+        source-level offset for that type."""
+        from waste_collection_schedule.source_shell import Customize
+
+        shell = self._per_type_shell(
+            {"general_waste": Customize("general_waste", alias="Bin")},
+            day_offset=1,
+        )
+        assert self._dates_by_type(shell._entries) == {
+            "general_waste": datetime.date(2026, 1, 7),
+            "recyclables": datetime.date(2026, 1, 9),
+        }
+        assert shell._entries[0].type == "Bin"
+
+    def test_per_type_day_offset_matched_by_display_name_and_alias_kept(self):
+        """Matching uses the same keys as customize (display name for
+        UI-stored customisation), resolved before the alias renames it."""
+        from waste_collection_schedule.source_shell import Customize
+
+        shell = self._per_type_shell(
+            {"General Waste": Customize("General Waste", alias="Rest", day_offset=-1)}
+        )
+        by_type = {e.type: e.date for e in shell._entries}
+        assert by_type == {
+            "Rest": datetime.date(2026, 1, 5),
+            "Recycling": datetime.date(2026, 1, 8),
+        }
+
+    def test_per_type_day_offset_glob_key(self):
+        from waste_collection_schedule.source_shell import Customize
+
+        shell = self._per_type_shell({"Gen*": Customize("Gen*", day_offset=-2)})
+        assert self._dates_by_type(shell._entries) == {
+            "general_waste": datetime.date(2026, 1, 4),
+            "recyclables": datetime.date(2026, 1, 8),
+        }
+
+    def test_per_type_day_offset_legacy_source(self):
+        from waste_collection_schedule.collection import LegacyCollection
+        from waste_collection_schedule.source_shell import Customize, SourceShell
+
+        class _FakeLegacySource:
+            def fetch(self):
+                return [
+                    LegacyCollection(date=datetime.date(2026, 1, 6), t="Restmüll"),
+                    LegacyCollection(date=datetime.date(2026, 1, 8), t="Gelber Sack"),
+                ]
+
+        shell = SourceShell(
+            source=_FakeLegacySource(),
+            customize={"Restmüll": Customize("Restmüll", day_offset=-1)},
+            title="Test",
+            description="",
+            url=None,
+            calendar_title=None,
+            unique_id="test",
+            day_offset=0,
+        )
+        shell.fetch()
+        assert {e.type: e.date for e in shell._entries} == {
+            "Restmüll": datetime.date(2026, 1, 5),
+            "Gelber Sack": datetime.date(2026, 1, 8),
+        }
+
+    def _colliding_shell(self, ignore_duplicates):
+        """Two provider variants of one canonical type; only the second is
+        shifted (via its raw label in description) onto the first's day."""
+        from waste_collection_schedule.collection import Collection
+        from waste_collection_schedule.source_shell import Customize, SourceShell
+        from waste_collection_schedule.waste_types import GENERAL_WASTE
+
+        class _FakeSource:
+            def fetch(self):
+                a = Collection(date=datetime.date(2026, 1, 6), waste_type=GENERAL_WASTE)
+                a.set_description("Restmülltonne")
+                b = Collection(date=datetime.date(2026, 1, 7), waste_type=GENERAL_WASTE)
+                b.set_description("Spartonne")
+                return [a, b]
+
+        shell = SourceShell(
+            source=_FakeSource(),
+            customize={"Spartonne": Customize("Spartonne", day_offset=-1)},
+            title="Test",
+            description="",
+            url=None,
+            calendar_title=None,
+            unique_id="test",
+            day_offset=0,
+            ignore_duplicates=ignore_duplicates,
+        )
+        shell.fetch()
+        return shell
+
+    def test_per_type_day_offset_collision_merged_with_ignore_duplicates(self):
+        shell = self._colliding_shell(ignore_duplicates=True)
+        # Calendar: one merged event, the shifted variant's label folded in.
+        assert len(shell._entries) == 1
+        assert shell._entries[0].date == datetime.date(2026, 1, 6)
+        assert shell._entries[0].description == "Restmülltonne, Spartonne"
+        # Sensors still see both distinct bins on the shifted date.
+        assert [e.date for e in shell._sensor_entries] == [
+            datetime.date(2026, 1, 6),
+            datetime.date(2026, 1, 6),
+        ]
+
+    def test_per_type_day_offset_collision_kept_without_ignore_duplicates(self):
+        shell = self._colliding_shell(ignore_duplicates=False)
+        assert [(e.date, e.description) for e in shell._entries] == [
+            (datetime.date(2026, 1, 6), "Restmülltonne"),
+            (datetime.date(2026, 1, 6), "Spartonne"),
+        ]
+
     # --- Regression tests for #6942 -----------------------------------------
     # SourceShell.fetch() used to call Collection.set_type() unconditionally on
     # every fetched entry (to strip incidental whitespace), which set
@@ -5810,7 +6588,6 @@ class TestSourceShellCustomize:
     # display languages.
 
     def test_shell_fetch_keeps_identity_locale_independent_6942(self):
-        from waste_collection_schedule import waste_types as w
         from waste_collection_schedule.collection import Collection
         from waste_collection_schedule.source_shell import SourceShell
         from waste_collection_schedule.waste_types import GENERAL_WASTE
@@ -5821,7 +6598,7 @@ class TestSourceShellCustomize:
                     Collection(date=datetime.date(2026, 1, 1), waste_type=GENERAL_WASTE)
                 ]
 
-        def fetch_one():
+        def fetch_one(language):
             shell = SourceShell(
                 source=_FakeSource(),
                 customize={},
@@ -5831,35 +6608,30 @@ class TestSourceShellCustomize:
                 calendar_title=None,
                 unique_id="test",
                 day_offset=0,
+                display_language=language,
             )
             shell.fetch()
             return shell._entries[0]
 
-        try:
-            w.set_display_language("en")
-            entry_en = fetch_one()
-            w.set_display_language("de")
-            entry_de = fetch_one()
+        entry_en = fetch_one("en")
+        entry_de = fetch_one("de")
 
-            # Identity must be the locale-independent WasteType.id, never the
-            # localised display string. Before #6942, SourceShell.fetch() called
-            # set_type() on every entry, freezing _type_override to the display
-            # name at fetch time and so making identity locale-dependent (the
-            # de-fetched entry would key on "Restmüll", the en one on "General
-            # Waste", and the two compared unequal).
-            assert entry_en._identity_key == "general_waste"
-            assert entry_de._identity_key == "general_waste"
-            assert entry_en == entry_de
-            assert hash(entry_en) == hash(entry_de)
+        # Identity must be the locale-independent WasteType.id, never the
+        # localised display string. Before #6942, SourceShell.fetch() called
+        # set_type() on every entry, freezing _type_override to the display
+        # name at fetch time and so making identity locale-dependent (the
+        # de-fetched entry would key on "Restmüll", the en one on "General
+        # Waste", and the two compared unequal).
+        assert entry_en._identity_key == "general_waste"
+        assert entry_de._identity_key == "general_waste"
+        assert entry_en == entry_de
+        assert hash(entry_en) == hash(entry_de)
 
-            # Display still localises: .type is a live property resolved under
-            # the current display language, not frozen at fetch time.
-            w.set_display_language("en")
-            assert entry_de.type == "General Waste"
-            w.set_display_language("de")
-            assert entry_de.type == "Restmüll"
-        finally:
-            w.set_display_language("en")
+        # Display still localises: .type is resolved under the bound display
+        # language at read time, not frozen at fetch time.
+        assert entry_de.type == "Restmüll"
+        entry_de.set_display_language("en")
+        assert entry_de.type == "General Waste"
 
     def test_shell_fetch_still_strips_legacy_whitespace_6942(self):
         """The whitespace-stripping behaviour the loop existed for is kept,
@@ -6326,6 +7098,128 @@ class TestPdfTableParser:
         with pytest.raises(ResponseShapeError):
             self._run(pages, min_words=5)
 
+    def test_decode_and_x_range(self):
+        pages = self._pages(
+            [
+                ("(cid:53)(cid:48)", 10, 30, 100.0),
+                ("Legende", 700, 760, 100.0),
+            ]
+        )
+        rows = self._run(
+            pages,
+            decode=lambda text: text.replace("(cid:53)(cid:48)", "RM"),
+            x_range=(0.0, 650.0),
+        )
+        assert [[w.text for w in row.words] for row in rows] == [["RM"]]
+
+    def test_char_margin_reaches_pdfminer(self):
+        from waste_collection_schedule.parsers import PdfTableParser
+
+        with (
+            patch("pdfminer.high_level.extract_pages", return_value=[]) as extract,
+            patch("pdfminer.layout.LTTextContainer", self._FakeContainer),
+            patch("pdfminer.layout.LTTextLineHorizontal", self._FakeLine),
+        ):
+            PdfTableParser(char_margin=1.0)(SimpleNamespace(content=b"%PDF-"))
+            PdfTableParser()(SimpleNamespace(content=b"%PDF-"))
+        assert extract.call_args_list[0].kwargs["laparams"].char_margin == 1.0
+        assert extract.call_args_list[1].kwargs["laparams"].char_margin == 2.0
+
+    def test_figure_text_reads_form_xobjects_inside_the_page(self):
+        from waste_collection_schedule.parsers import PdfTableParser
+
+        class FakeFigure(list):
+            pass
+
+        class FakePage(list):
+            bbox = (0.0, 0.0, 800.0, 600.0)
+
+        def line(text, y):
+            fake = self._FakeLine(text, 10, 30, y)
+            fake.y0 = y - 8
+            return fake
+
+        figure = FakeFigure(
+            [
+                self._FakeContainer([line("inside", 100.0)]),
+                # Drawn below the page box: not visible, dropped.
+                self._FakeContainer([line("outside", -50.0)]),
+            ]
+        )
+        page = FakePage([figure])
+
+        def run(**kwargs):
+            with (
+                patch("pdfminer.high_level.extract_pages", return_value=[page]),
+                patch("pdfminer.layout.LTTextContainer", self._FakeContainer),
+                patch("pdfminer.layout.LTTextLineHorizontal", self._FakeLine),
+                patch("pdfminer.layout.LTFigure", FakeFigure),
+            ):
+                return PdfTableParser(**kwargs)(SimpleNamespace(content=b"%PDF-"))
+
+        assert run() == []
+        rows = run(figure_text=True)
+        assert [[w.text for w in row.words] for row in rows] == [["inside"]]
+
+
+class TestPdfMonthColumns:
+    """PdfMonthColumns bins day rows into the month columns named above them."""
+
+    @staticmethod
+    def _row(y, *words):
+        from waste_collection_schedule.parsers import PdfRow, PdfWord
+
+        return PdfRow(page=0, y=y, words=tuple(PdfWord(t, x, x + 20) for t, x in words))
+
+    def test_two_header_bands_on_one_page(self):
+        import datetime
+
+        from waste_collection_schedule.preprocessors import PdfMonthColumns
+
+        rows = [
+            self._row(800, ("Kalender 2026", 10)),
+            # codespell:ignore-next-line februar
+            self._row(780, ("Januar", 20), ("Februar", 120)),
+            self._row(770, ("5 Mo", 10), ("Kehricht", 40), ("2 Mo", 110)),
+            self._row(400, ("Juli", 20), ("August", 120)),  # codespell:ignore juli
+            self._row(390, ("6 Mo", 10), ("Kehricht", 40), ("4 Di", 110)),
+            self._row(380, ("7 Di", 10), ("4 Di", 110), ("Grüngut", 140)),
+        ]
+        records = list(
+            PdfMonthColumns(
+                labels=["Kehricht", "Grüngut"],
+                day_pattern=r"(\d{1,2})\s+[a-z]{2}\b",
+                year_pattern=r"Kalender (\d{4})",
+            )(rows)
+        )
+        assert records == [
+            (datetime.date(2026, 1, 5), "Kehricht"),
+            (datetime.date(2026, 7, 6), "Kehricht"),
+            (datetime.date(2026, 8, 4), "Grüngut"),
+        ]
+
+    def test_headings_that_print_their_year(self):
+        import datetime
+
+        from waste_collection_schedule.preprocessors import PdfMonthColumns
+
+        rows = [
+            self._row(800, ("Abfuhrkalender Gelbe Tonne 2027", 10)),
+            # codespell:ignore-next-line februar
+            self._row(780, ("Januar 2027", 20), ("Februar 2027", 120)),
+            self._row(
+                770, ("Do", 10), ("7", 30), ("🟡 1", 50), ("Do", 110), ("4", 130)
+            ),
+        ]
+        records = list(
+            PdfMonthColumns(
+                read_cell=lambda cell, source: ["Gelbe Tonne"] if "🟡" in cell else [],
+                day_pattern=r"\b(?:mo|di|mi|do|fr|sa|so)\s+(\d{1,2})\b",
+                year_pattern=r"Gelbe Tonne (\d{4})",
+            )(rows)
+        )
+        assert records == [(datetime.date(2027, 1, 7), "Gelbe Tonne")]
+
 
 class TestPdfLayoutParser:
     """PdfLayoutParser exposes positioned pypdf text and pdfminer vectors."""
@@ -6425,6 +7319,180 @@ class TestPdfWordLayoutParser:
         assert 20 < layout.words[0].x < layout.words[1].x < 70
         assert layout.words[0].y == layout.words[1].y
         assert layout.vectors[0].fill_color == (0.5, 0.5, 0.5)
+
+    def test_include_strokes_keeps_painted_area_of_stroked_lines(self):
+        from io import BytesIO
+
+        from pypdf import PdfWriter
+        from pypdf.generic import DecodedStreamObject, NameObject
+        from waste_collection_schedule.parsers import PdfWordLayoutParser
+
+        writer = PdfWriter()
+        page = writer.add_blank_page(width=200, height=100)
+        stream = DecodedStreamObject()
+        # A calendar cell painted as a 12 pt wide horizontal stroke, as Latrobe's.
+        stream.set_data(b"0.2 0.4 0.6 RG 12 w 10 50 m 40 50 l S")
+        page[NameObject("/Contents")] = writer._add_object(stream)
+        output = BytesIO()
+        writer.write(output)
+        response = SimpleNamespace(content=output.getvalue(), status_code=200)
+
+        assert PdfWordLayoutParser(min_words=0)(response)[0].vectors == []
+        (vector,) = PdfWordLayoutParser(min_words=0, include_strokes=True)(response)[
+            0
+        ].vectors
+        assert (vector.x0, vector.x1) == pytest.approx((10, 40))
+        assert (vector.y0, vector.y1) == pytest.approx((44, 56))
+        assert vector.stroke_color == pytest.approx((0.2, 0.4, 0.6))
+        assert vector.fill_color is None
+
+    @staticmethod
+    def image_response(
+        data, *, width=4, height=4, space="/DeviceRGB", bits=8, filt=None
+    ):
+        """A page whose only content is one 40 x 40 pt image XObject."""
+        from io import BytesIO
+
+        from pypdf import PdfWriter
+        from pypdf.generic import (
+            ArrayObject,
+            DecodedStreamObject,
+            DictionaryObject,
+            NameObject,
+            NumberObject,
+        )
+
+        writer = PdfWriter()
+        page = writer.add_blank_page(width=200, height=100)
+        image = DecodedStreamObject()
+        image.set_data(data)
+        image.update(
+            {
+                NameObject("/Type"): NameObject("/XObject"),
+                NameObject("/Subtype"): NameObject("/Image"),
+                NameObject("/Width"): NumberObject(width),
+                NameObject("/Height"): NumberObject(height),
+                NameObject("/ColorSpace"): NameObject(space),
+                NameObject("/BitsPerComponent"): NumberObject(bits),
+            }
+        )
+        if filt:
+            image[NameObject("/Filter")] = ArrayObject([NameObject(filt)])
+        page[NameObject("/Resources")] = DictionaryObject(
+            {
+                NameObject("/XObject"): DictionaryObject(
+                    {NameObject("/Im1"): writer._add_object(image)}
+                )
+            }
+        )
+        content = DecodedStreamObject()
+        content.set_data(b"q 40 0 0 40 10 10 cm /Im1 Do Q")
+        page[NameObject("/Contents")] = writer._add_object(content)
+        output = BytesIO()
+        writer.write(output)
+        return SimpleNamespace(content=output.getvalue(), status_code=200)
+
+    BLUE = (10, 70, 112)
+    YELLOW = (250, 176, 64)
+
+    def test_images_are_ignored_unless_asked_for(self):
+        from waste_collection_schedule.parsers import PdfWordLayoutParser
+
+        response = self.image_response(bytes(self.BLUE) * 16)
+        assert PdfWordLayoutParser(min_words=0)(response)[0].vectors == []
+        assert (
+            PdfWordLayoutParser(min_words=0, include_images=False)(response)[0].vectors
+            == []
+        )
+
+    def test_include_images_reports_a_one_colour_image_once(self):
+        from waste_collection_schedule.parsers import PdfWordLayoutParser
+
+        response = self.image_response(bytes(self.BLUE) * 16)
+        (vector,) = PdfWordLayoutParser(min_words=0, include_images=True)(response)[
+            0
+        ].vectors
+        assert (vector.x0, vector.x1) == pytest.approx((10, 50))
+        assert (vector.y0, vector.y1) == pytest.approx((10, 50))
+        assert vector.fill_color == pytest.approx(
+            tuple(c / 255 for c in self.BLUE), abs=0.02
+        )
+        assert vector.stroke_color is None
+
+    def test_include_images_reports_each_colour_of_a_split_image(self):
+        from waste_collection_schedule.parsers import PdfWordLayoutParser
+
+        # 4 x 4 pixels, the left half blue and the right half yellow.
+        row = bytes(self.BLUE) * 2 + bytes(self.YELLOW) * 2
+        response = self.image_response(row * 4)
+        vectors = PdfWordLayoutParser(min_words=0, include_images=True)(response)[
+            0
+        ].vectors
+        assert len(vectors) == 2
+        assert {tuple(round(c * 255) for c in v.fill_color) for v in vectors} == {
+            self.BLUE,
+            self.YELLOW,
+        }
+        assert {(v.x0, v.y0, v.x1, v.y1) for v in vectors} == {(10, 10, 50, 50)}
+
+    def test_include_images_reads_grey_and_cmyk_rasters(self):
+        from waste_collection_schedule.parsers import PdfWordLayoutParser
+
+        parser = PdfWordLayoutParser(min_words=0, include_images=True)
+        (grey,) = parser(self.image_response(b"\x80" * 16, space="/DeviceGray"))[
+            0
+        ].vectors
+        assert grey.fill_color == pytest.approx((0.5, 0.5, 0.5), abs=0.02)
+        # Pure cyan, with no black.
+        (cyan,) = parser(
+            self.image_response(bytes((255, 0, 0, 0)) * 16, space="/DeviceCMYK")
+        )[0].vectors
+        assert cyan.fill_color[0] < 0.1 < 0.5 < cyan.fill_color[2]
+
+    def test_include_images_ignores_a_stray_edge_colour(self):
+        from waste_collection_schedule.parsers import PdfWordLayoutParser
+
+        # One stray pixel in 16 is below a fifth of the image.
+        data = bytes(self.BLUE) * 15 + bytes(self.YELLOW)
+        response = self.image_response(data)
+        vectors = PdfWordLayoutParser(min_words=0, include_images=True)(response)[
+            0
+        ].vectors
+        assert len(vectors) == 1
+
+    def test_include_images_skips_an_image_above_the_size_cap(self, monkeypatch):
+        from waste_collection_schedule import parsers
+        from waste_collection_schedule.parsers import PdfWordLayoutParser
+
+        parser = PdfWordLayoutParser(min_words=0, include_images=True)
+        response = self.image_response(bytes(self.BLUE) * 16)
+        # The declared 4 x 4 pixels decide, before any pixel is decoded.
+        monkeypatch.setattr(parsers, "_MAX_IMAGE_PIXELS", 16)
+        assert len(parser(response)[0].vectors) == 1
+        monkeypatch.setattr(parsers, "_MAX_IMAGE_PIXELS", 15)
+        assert parser(response)[0].vectors == []
+
+    @pytest.mark.parametrize(
+        "kwargs",
+        [
+            # Not a JPEG although it says so.
+            {"data": b"not a jpeg", "filt": "/DCTDecode"},
+            # Pixel data of the wrong length for the declared size.
+            {"data": b"\x00" * 5},
+            # 16 bits per component is not read.
+            {"data": b"\x00" * 96, "bits": 16},
+            # An encoding PIL cannot read as a raster.
+            {"data": b"garbage", "filt": "/CCITTFaxDecode"},
+        ],
+    )
+    def test_include_images_skips_an_unreadable_image(self, kwargs):
+        from waste_collection_schedule.parsers import PdfWordLayoutParser
+
+        response = self.image_response(**kwargs)
+        assert (
+            PdfWordLayoutParser(min_words=0, include_images=True)(response)[0].vectors
+            == []
+        )
 
     def test_minimum_counts_reject_incomplete_layout(self):
         from waste_collection_schedule.parsers import PdfWordLayoutParser
@@ -7670,6 +8738,16 @@ def test_the_hand_rolled_retrieval_backlog_is_not_stale() -> None:
 
 SOURCES_AWAITING_CASSETTE: set[str] = set()
 
+# Not a backlog: sources whose recording would leak personal data, so they can
+# never ship one. Each entry needs its reason. Use it only for a login source
+# whose cassette would hold the account holder's identifiers or session, which
+# ``cassette_scrubbers`` cannot rewrite (it only drops interactions).
+SOURCES_CASSETTE_EXCLUDED_FOR_PRIVACY: dict[str, str] = {
+    "gastrikeatervinnare_se": (
+        "Mina sidor login: a recording holds the customer number, address and session"
+    ),
+}
+
 
 @pytest.mark.skipif(
     len(_NEW_STYLE_SOURCES) == 0,
@@ -7682,7 +8760,10 @@ def test_pipeline_sources_ship_a_cassette(stem: str) -> None:
     """Pipeline sources must ship an offline cassette covering their TEST_CASES."""
     from pathlib import Path
 
-    if stem in SOURCES_AWAITING_CASSETTE:
+    if (
+        stem in SOURCES_AWAITING_CASSETTE
+        or stem in SOURCES_CASSETTE_EXCLUDED_FOR_PRIVACY
+    ):
         return
     fixture_dir = Path(__file__).resolve().parent / "fixtures" / stem
     assert fixture_dir.is_dir() and any(fixture_dir.glob("*.json")), (
@@ -8594,6 +9675,84 @@ def test_the_source_cassette_backlog_is_not_stale() -> None:
     )
 
 
+def test_privacy_excluded_sources_ship_no_cassette() -> None:
+    """A source excluded for privacy must not commit a recording after all."""
+    from pathlib import Path
+
+    fixtures = Path(__file__).resolve().parent / "fixtures"
+    recorded = sorted(
+        stem
+        for stem in SOURCES_CASSETTE_EXCLUDED_FOR_PRIVACY
+        if any((fixtures / stem).glob("*.json"))
+    )
+    assert not recorded, (
+        f"{recorded} ship a cassette. Either it is scrubbed and the entry can leave "
+        "SOURCES_CASSETTE_EXCLUDED_FOR_PRIVACY, or the recording must go."
+    )
+
+
+def test_antrim_checker_keeps_dated_recycling_on_its_separate_weekday():
+    import cassette
+    from fixtures_support import fixture_path
+    from waste_collection_schedule.source.antrimandnewtownabbey_gov_uk import Source
+
+    with cassette.replaying(
+        fixture_path("antrimandnewtownabbey_gov_uk", "Recycling on a separate weekday")
+    ):
+        rows = Source(id=58105).fetch()
+    pairs = {(row.date, row.type) for row in rows}
+    assert len(rows) == 27
+    assert (datetime.date(2026, 10, 27), "Recycling") in pairs
+    assert (datetime.date(2026, 10, 29), "General Waste") in pairs
+    assert (datetime.date(2026, 10, 29), "Organic Waste") in pairs
+    assert (datetime.date(2026, 10, 27), "General Waste") not in pairs
+
+
+@pytest.mark.parametrize(
+    "today,weekday,expected",
+    [
+        ("2026-11-26", "THURSDAY", "2026-11-27"),
+        ("2026-11-27", "THURSDAY", "2026-11-27"),
+        ("2026-11-27", "FRIDAY", "2026-11-28"),
+        ("2026-12-25", "FRIDAY", "2026-12-26"),
+        ("2027-01-01", "FRIDAY", "2027-01-02"),
+        ("2026-07-03", "FRIDAY", "2026-07-03"),
+        ("2026-05-25", "MONDAY", "2026-05-25"),
+    ],
+)
+def test_lacity_pipeline_keeps_holiday_delay_and_delayed_collection_today(
+    today, weekday, expected
+):
+    from waste_collection_schedule.source.lacity_gov import Source
+
+    response = MagicMock()
+    response.json.return_value = {
+        "status": "exactMatch",
+        "layers": {"merge": {"day": weekday}},
+    }
+    with freeze_time(today):
+        source = Source(street_address="11050 Pendleton Street")
+        source.session.get = MagicMock(return_value=response)
+        entries = source.fetch()
+    assert len(entries) == (9 if today == "2026-11-27" and weekday == "THURSDAY" else 6)
+    assert sum(e.date.isoformat() == expected for e in entries) == 3
+    assert all(e.date.isoformat() >= today for e in entries)
+
+
+def test_lacity_pipeline_rejects_unrecognized_weekday():
+    from waste_collection_schedule.source.lacity_gov import Source
+
+    response = MagicMock()
+    response.json.return_value = {
+        "status": "exactMatch",
+        "layers": {"merge": {"day": "MAYBE"}},
+    }
+    source = Source(street_address="11050 Pendleton Street")
+    source.session.get = MagicMock(return_value=response)
+    with pytest.raises(ValueError, match="Unknown Los Angeles collection day"):
+        source.fetch()
+
+
 class TestGlobalCalendarMigrations:
     def test_iren_published_iso_dates_are_not_dropped(self):
         """The live Roccavione feed publishes three dates separated by semicolons."""
@@ -8919,3 +10078,1190 @@ def test_html_calendar_grid_marker_attributes(
     )
     expected = [(datetime.date(2026, 10, 2), expected_label)] if expected_label else []
     assert parser(response) == expected
+
+
+class TestRollingHtmlCalendarGrid:
+    @staticmethod
+    def _parser():
+        from waste_collection_schedule.parsers import HtmlCalendarGrid
+
+        return HtmlCalendarGrid(
+            table="table",
+            header="th",
+            day=".day",
+            rolling=True,
+            marker=".pickup",
+            attribute=("data-stream", "class"),
+        )
+
+    @staticmethod
+    def _page(header, cells):
+        return SimpleNamespace(
+            text=f"<table><tr><th>{header}</th></tr><tr>{cells}</tr></table>"
+        )
+
+    @pytest.mark.parametrize(
+        "header",
+        [
+            "December - January 2027",
+            "December 2026 - January 2027",
+            "<span>December</span> - <span>January 2027</span>",
+        ],
+    )
+    def test_year_boundary_uses_range_header_even_when_a_day_has_no_pickup(
+        self, header
+    ):
+        response = self._page(
+            header,
+            '<td><div class="day">30</div><span class="pickup red"></span></td><td><div class="day">31</div></td><td><div class="day">1</div><span class="pickup yellow"></span></td>',
+        )
+        assert self._parser()(response) == [
+            (datetime.date(2026, 12, 30), "pickup"),
+            (datetime.date(2027, 1, 1), "pickup"),
+        ]
+
+    def test_single_month_without_year_uses_frozen_current_year(self):
+        with freeze_time("2026-10-25"):
+            assert self._parser()(
+                self._page(
+                    "October",
+                    '<td><div class="day">27</div><span class="pickup"></span></td>',
+                )
+            ) == [(datetime.date(2026, 10, 27), "pickup")]
+
+    def test_multiple_month_boundaries_and_markers_keep_order(self):
+        response = self._page(
+            "October - December 2026",
+            '<td><div class="day">31</div></td><td><div class="day">1</div><span class="pickup" data-stream="first"></span></td><td><div class="day">30</div></td><td><div class="day">1</div><span class="pickup" data-stream="second"></span><img class="pickup" data-stream="third"></td>',
+        )
+        assert self._parser()(response) == [
+            (datetime.date(2026, 11, 1), "first"),
+            (datetime.date(2026, 12, 1), "second"),
+            (datetime.date(2026, 12, 1), "third"),
+        ]
+
+    @pytest.mark.parametrize(
+        "cell, message",
+        [
+            ('<td><span class="pickup"></span></td>', "day number not found"),
+            (
+                '<td><div class="day">unknown</div></td>',
+                "Invalid collection calendar day",
+            ),
+            ('<td><div class="day">32</div></td>', r"day.*range"),
+        ],
+    )
+    def test_explicit_invalid_day_is_not_silently_skipped(self, cell, message):
+        with pytest.raises(ValueError, match=message):
+            self._parser()(self._page("October 2026", cell))
+
+
+class TestAspNetFormRetriever:
+    def test_steps_receive_current_state_and_share_a_verified_neutral_session(self):
+        from waste_collection_schedule.base_source import BaseSource
+        from waste_collection_schedule.service.AspNetForms import AspNetFormRetriever
+
+        source = BaseSource()
+        initial = MagicMock(text="initial-state")
+        intermediate = MagicMock(text="updated-state")
+        final = MagicMock(text="calendar")
+        with patch(
+            "waste_collection_schedule.service.AspNetForms.requests.Session"
+        ) as factory:
+            session = factory.return_value.__enter__.return_value
+            session.get.return_value = initial
+            session.post.side_effect = [intermediate, final]
+            retriever = AspNetFormRetriever(
+                "https://council.test/",
+                steps=(lambda response, **_: {"__VIEWSTATE": response.text},) * 2,
+            )
+            assert retriever(source) is final
+            factory.assert_called_once_with()
+            assert [call.kwargs["data"] for call in session.post.call_args_list] == [
+                {"__VIEWSTATE": "initial-state"},
+                {"__VIEWSTATE": "updated-state"},
+            ]
+            assert session.get.call_args.kwargs.get("verify", True) is True
+            assert all(
+                call.kwargs.get("verify", True) is True
+                for call in session.post.call_args_list
+            )
+            factory.return_value.__exit__.assert_called_once()
+
+    def test_http_failure_stops_the_form_flow(self):
+        import requests
+        from waste_collection_schedule.base_source import BaseSource
+        from waste_collection_schedule.service.AspNetForms import AspNetFormRetriever
+
+        failure = MagicMock()
+        failure.raise_for_status.side_effect = requests.HTTPError("upstream failure")
+        with patch(
+            "waste_collection_schedule.service.AspNetForms.requests.Session"
+        ) as factory:
+            session = factory.return_value.__enter__.return_value
+            session.post.return_value = failure
+            retriever = AspNetFormRetriever(
+                "https://council.test/", steps=(lambda response, **_: {},) * 2
+            )
+            with pytest.raises(requests.HTTPError, match="upstream failure"):
+                retriever(BaseSource())
+            assert session.post.call_count == 1
+
+
+class TestGossFormComponents:
+    @staticmethod
+    def _encoded_response(variable, value):
+        import base64
+
+        encoded = base64.b64encode(json.dumps(value).encode()).decode()
+        return SimpleNamespace(text=f'var {variable} = "{encoded}";')
+
+    @pytest.mark.parametrize("state_fields", [None, ("NONCE",), ()])
+    def test_selected_state_fields_and_rotating_tokens(self, state_fields):
+        from waste_collection_schedule.base_source import BaseSource
+        from waste_collection_schedule.service.GossForm import (
+            GossFormRetriever,
+            GossStep,
+        )
+
+        def page(number):
+            return SimpleNamespace(
+                url="https://council.test/start",
+                text=(
+                    f'<form id="F_FORM" action="/step{number}">'
+                    f'<input name="F_PAGESESSIONID" value="page{number}">'
+                    f'<input name="F_NONCE" value="nonce{number}">'
+                    '<input name="F_OTHER" value="keep-by-default"></form>'
+                ),
+                raise_for_status=MagicMock(),
+            )
+
+        source = BaseSource()
+        source._session = MagicMock()
+        source._session.get.return_value = page(1)
+        final = page(3)
+        source._session.post.side_effect = [page(2), final]
+        retriever = GossFormRetriever(
+            "https://council.test/start",
+            form="F",
+            state_fields=state_fields,
+            steps=(GossStep("NEXT", fields=lambda response, **_: {"ANSWER": "yes"}),)
+            * 2,
+        )
+        assert retriever(source) is final
+        for number, call in enumerate(source._session.post.call_args_list, 1):
+            assert call.args == (f"https://council.test/step{number}",)
+            data = call.kwargs["data"]
+            assert data["F_ANSWER"] == "yes"
+            assert data["F_FORMACTION_NEXT"] == "F_NEXT"
+            expected = {"F_ANSWER", "F_FORMACTION_NEXT"}
+            if state_fields is None:
+                expected |= {"F_PAGESESSIONID", "F_NONCE", "F_OTHER"}
+            else:
+                expected |= {f"F_{name}" for name in state_fields}
+            assert set(data) == expected
+            if "F_NONCE" in data:
+                assert data["F_NONCE"] == f"nonce{number}"
+
+    @pytest.mark.parametrize("wrapped", [False, True])
+    @pytest.mark.parametrize("soap", [False, True])
+    @pytest.mark.parametrize("single", [False, True])
+    def test_whitespace_optional_wrappers_and_single_collection(
+        self, wrapped, soap, single
+    ):
+        from waste_collection_schedule.service.GossForm import GossWhitespaceParser
+
+        record = {"Date": "27/10/2026 00:00:00", "Service": "Recycling"}
+        result = {
+            "SuccessFlag": True,
+            "Collections": {"Collection": record if single else [record]},
+        }
+        if soap:
+            result = {"GetCollectionByUprnAndDateResult": result}
+        if wrapped:
+            result = {"value": result, "scope": "SERVERCLIENT"}
+        response = self._encoded_response(
+            "FSerializedVariables", {"Recordset1": result}
+        )
+        assert GossWhitespaceParser("F")(response) == [record]
+
+    @pytest.mark.parametrize("collections", [None, {}, {"Collection": []}])
+    def test_whitespace_empty_successful_calendar(self, collections):
+        from waste_collection_schedule.service.GossForm import GossWhitespaceParser
+
+        response = self._encoded_response(
+            "FSerializedVariables",
+            {"Recordset1": {"SuccessFlag": True, "Collections": collections}},
+        )
+        assert GossWhitespaceParser("F")(response) == []
+
+    def test_whitespace_api_error_is_not_an_empty_calendar(self):
+        from waste_collection_schedule.service.GossForm import GossWhitespaceParser
+
+        response = self._encoded_response(
+            "FSerializedVariables",
+            {
+                "Recordset1": {
+                    "SuccessFlag": False,
+                    "ErrorDescription": "upstream failed",
+                }
+            },
+        )
+        with pytest.raises(ValueError, match="upstream failed"):
+            GossWhitespaceParser("F")(response)
+
+    def test_whitespace_missing_recordset_is_reported(self):
+        from waste_collection_schedule.service.GossForm import GossWhitespaceParser
+
+        with pytest.raises(ValueError, match="Recordset1"):
+            GossWhitespaceParser("F")(SimpleNamespace(text="<html>redesigned</html>"))
+
+    def test_form_data_follows_page_order_and_ignores_unlisted_pages(self):
+        from waste_collection_schedule.parsers import HtmlParser
+        from waste_collection_schedule.service.GossForm import GossFormDataParser
+
+        response = self._encoded_response(
+            "FFormData",
+            {
+                "_PAGEORDER_": ["SECOND", "FIRST"],
+                "FIRST": {"HTML": "<p>first</p>"},
+                "SECOND": {"HTML": "<p>second</p>"},
+                "UNLISTED": {"HTML": "<p>not a collection</p>"},
+            },
+        )
+        parser = GossFormDataParser("HTML", parser=HtmlParser("p"))
+        assert [tag.get_text() for tag in parser(response)] == ["second", "first"]
+
+    def test_form_data_reads_named_pages_outside_page_order(self):
+        from waste_collection_schedule.parsers import HtmlParser
+        from waste_collection_schedule.service.GossForm import GossFormDataParser
+
+        response = self._encoded_response(
+            "FFormData",
+            {
+                "_PAGEORDER_": ["SEARCH_1"],
+                "SEARCH_1": {"OTHER": "<p>search</p>"},
+                "RESULTS_1": {"HTML": "<p>results</p>"},
+            },
+        )
+        parser = GossFormDataParser("HTML", parser=HtmlParser("p"), pages=["RESULTS_1"])
+        assert [tag.get_text() for tag in parser(response)] == ["results"]
+
+        with pytest.raises(ValueError, match="RESULTS_2"):
+            GossFormDataParser("HTML", parser=HtmlParser("p"), pages=["RESULTS_2"])(
+                response
+            )
+
+    def test_form_data_missing_page_order_is_reported(self):
+        from waste_collection_schedule.parsers import HtmlParser
+        from waste_collection_schedule.service.GossForm import GossFormDataParser
+
+        with pytest.raises(ValueError, match="_PAGEORDER_"):
+            GossFormDataParser("HTML", parser=HtmlParser("p"))(
+                SimpleNamespace(text="no data")
+            )
+
+    @pytest.mark.parametrize(
+        "prefix",
+        ["WASTECOLLECTIONDAYS202627OCT", "WASTECOLLECTIONDAYS202627"],
+    )
+    def test_east_lindsey_form_pattern_accepts_year_and_month_suffix(self, prefix):
+        """East Lindsey's form name is the financial year, plus an optional month
+        suffix after a mid-year route update. Bare field names and the
+        processsubmission action are unchanged; only the prefix differs.
+        """
+        from pathlib import Path
+
+        from waste_collection_schedule.base_source import BaseSource
+        from waste_collection_schedule.service.GossForm import (
+            GossFormRetriever,
+            encode_variables,
+        )
+        from waste_collection_schedule.source.e_lindsey_gov_uk import Source
+
+        fixture = (
+            Path(__file__).parent
+            / "fixtures/e_lindsey_gov_uk/_waste_collection_days_202627oct_form.html"
+        ).read_text()
+        html = fixture.replace("WASTECOLLECTIONDAYS202627OCT", prefix)
+        source = BaseSource()
+        source.params = {"uprn": "100030786099"}
+        source._session = MagicMock()
+        page = SimpleNamespace(
+            url="https://www.e-lindsey.gov.uk/mywastecollections",
+            text=html,
+            raise_for_status=MagicMock(),
+        )
+        source._session.get.return_value = page
+        source._session.post.return_value = page
+        # Use the source's own form pattern and lookup step.
+        prepare = Source.retrieve.prepare
+        assert isinstance(prepare, GossFormRetriever)
+        assert prepare._form_name(page) == prefix
+        result = prepare(source)
+        assert result is page
+        call = source._session.post.call_args
+        assert "processsubmission" in call.args[0]
+        data = call.kwargs["data"]
+        assert data[f"{prefix}_PAGENAME"] == "LOOKUP"
+        assert data[f"{prefix}_LOOKUP_CHOSENADDRESS"] == "100030786099"
+        assert data[f"{prefix}_VARIABLES"] == encode_variables(
+            {"ADDRESSSOURCE": "NLPGEL", "ADDRESSUPRN": "100030786099"}
+        )
+        assert data[f"{prefix}_FORMACTION_NEXT"] == f"{prefix}_LOOKUP_FIELD2"
+
+    def test_east_lindsey_form_pattern_ignores_unrelated_goss_forms(self):
+        from waste_collection_schedule.source.e_lindsey_gov_uk import Source
+
+        html = (
+            '<form id="RESIDENTCOLLECTIONDATES_FORM">'
+            '<input name="RESIDENTCOLLECTIONDATES_PAGENAME" value="SEARCH">'
+            "</form>"
+            '<form id="WASTECOLLECTIONDAYS202627OCT_FORM" action="/processsubmission">'
+            '<input name="WASTECOLLECTIONDAYS202627OCT_PAGENAME" value="LOOKUP">'
+            "</form>"
+        )
+        page = SimpleNamespace(text=html, url="https://council.test/")
+        assert (
+            Source.retrieve.prepare._form_name(page) == "WASTECOLLECTIONDAYS202627OCT"
+        )
+        # A nearby council form must not be selected just because it has _PAGENAME.
+        other = SimpleNamespace(
+            text=(
+                '<form id="RESIDENTCOLLECTIONDATES_FORM" action="/other">'
+                '<input name="RESIDENTCOLLECTIONDATES_PAGENAME" value="SEARCH">'
+                "</form>"
+            ),
+            url="https://council.test/",
+        )
+        assert Source.retrieve.prepare._form_name(other) == ""
+
+
+class TestLinkedAssetRetriever:
+    @pytest.mark.parametrize("page_error", [None, "requests", "curl"])
+    def test_missing_link_or_page_transport_error_uses_fallback(self, page_error):
+        import requests
+        from curl_cffi.requests import RequestsError
+        from waste_collection_schedule.base_source import BaseSource
+        from waste_collection_schedule.retrievers import LinkedAssetRetriever
+
+        source = BaseSource()
+        source._session = MagicMock()
+        asset = MagicMock(text="calendar")
+        if page_error == "requests":
+            page = requests.Timeout("page unavailable")
+        elif page_error == "curl":
+            page = RequestsError("page unavailable")
+        else:
+            page = SimpleNamespace(
+                text="no script link", url="https://council.test/page"
+            )
+        source._session.get.side_effect = [page, asset]
+        retriever = LinkedAssetRetriever(
+            "https://council.test/page",
+            pattern=r'src="([^"]+)"',
+            fallback_url="https://static.test/calendar.js",
+        )
+        assert retriever(source) is asset
+        assert [call.args[0] for call in source._session.get.call_args_list] == [
+            "https://council.test/page",
+            "https://static.test/calendar.js",
+        ]
+        asset.raise_for_status.assert_called_once()
+
+    def test_relative_discovered_asset_wins_over_fallback(self):
+        from waste_collection_schedule.base_source import BaseSource
+        from waste_collection_schedule.retrievers import LinkedAssetRetriever
+
+        source = BaseSource()
+        source._session = MagicMock()
+        source._session.get.side_effect = [
+            SimpleNamespace(
+                text='<script src="../build/calendar.js?v=2"></script>',
+                url="https://council.test/bin/page",
+            ),
+            MagicMock(),
+        ]
+        LinkedAssetRetriever(
+            "https://council.test/bin/page",
+            pattern=r'src="([^"]+)"',
+            fallback_url="https://static.test/old.js",
+        )(source)
+        assert (
+            source._session.get.call_args.args[0]
+            == "https://council.test/build/calendar.js?v=2"
+        )
+
+    def test_asset_http_error_propagates(self):
+        import requests
+        from waste_collection_schedule.base_source import BaseSource
+        from waste_collection_schedule.retrievers import LinkedAssetRetriever
+
+        source = BaseSource()
+        source._session = MagicMock()
+        failed = MagicMock()
+        failed.raise_for_status.side_effect = requests.HTTPError("asset unavailable")
+        source._session.get.side_effect = [
+            SimpleNamespace(text="blocked", url="https://council.test/"),
+            failed,
+        ]
+        with pytest.raises(requests.HTTPError, match="asset unavailable"):
+            LinkedAssetRetriever(
+                "https://council.test/",
+                pattern=r'src="([^"]+)"',
+                fallback_url="https://static.test/calendar.js",
+            )(source)
+
+
+class TestJsObjectParser:
+    def test_unquoted_keys_zero_based_months_and_strings_are_decoded_without_execution(
+        self,
+    ):
+        from waste_collection_schedule.parsers import JsObjectParser
+
+        parser = JsObjectParser({"calendar": r"const data=(.*);"})
+        response = SimpleNamespace(
+            text='const data={zone1:[new Date(2026,0,2),new Date(2026,11,31)],label:"key:new Date(2026,0,1)",nested:{items:["glass","mixed"]}};'
+        )
+        assert parser(response) == {
+            "calendar": {
+                "zone1": ["2026-01-02", "2026-12-31"],
+                "label": "key:new Date(2026,0,1)",
+                "nested": {"items": ["glass", "mixed"]},
+            }
+        }
+
+    def test_missing_object_is_an_error(self):
+        from waste_collection_schedule.parsers import JsObjectParser
+
+        with pytest.raises(ValueError, match="not found"):
+            JsObjectParser({"calendar": r"const data=(.*);"})(
+                SimpleNamespace(text="unrelated script")
+            )
+
+    @pytest.mark.parametrize(
+        "literal", ["{day:new Date(2026,12,1)}", "{day:dangerousFunction()}"]
+    )
+    def test_invalid_dates_and_non_json_expressions_are_rejected(self, literal):
+        from waste_collection_schedule.parsers import JsObjectParser
+
+        with pytest.raises(ValueError):
+            JsObjectParser({"calendar": r"const data=(.*);"})(
+                SimpleNamespace(text=f"const data={literal};")
+            )
+
+
+class TestNamedResponses:
+    def test_each_named_parser_receives_its_response_and_source(self):
+        from waste_collection_schedule.parsers import NamedResponses
+
+        first = MagicMock(return_value={"zones": []})
+        second = MagicMock(return_value={"features": []})
+        source = MagicMock()
+        assert NamedResponses({"calendar": first, "address": second})(
+            ["script", "json"], source
+        ) == [{"calendar": {"zones": []}, "address": {"features": []}}]
+        first.assert_called_once_with("script", source)
+        second.assert_called_once_with("json", source)
+
+    @pytest.mark.parametrize("responses", [[], ["one", "extra"]])
+    def test_missing_or_extra_response_is_an_error(self, responses):
+        from waste_collection_schedule.parsers import NamedResponses
+
+        with pytest.raises(ValueError, match="number of responses"):
+            NamedResponses({"calendar": MagicMock()})(responses)
+
+
+class TestRoutedResponses:
+    def test_each_response_goes_to_the_parser_it_is_routed_to(self):
+        from waste_collection_schedule.parsers import RoutedResponses
+
+        ics = MagicMock(side_effect=lambda r, s: [f"ics:{r}"])
+        pdf = MagicMock(side_effect=lambda r, s: [f"pdf:{r}"])
+        source = MagicMock()
+        parser = RoutedResponses(
+            route=lambda r: "pdf" if r.endswith(".pdf") else "ics",
+            parsers={"ics": ics, "pdf": pdf},
+        )
+        # Any number of responses, in any order, concatenated in order.
+        assert parser(["2026.ics", "plan.pdf", "2027.ics"], source) == [
+            "ics:2026.ics",
+            "pdf:plan.pdf",
+            "ics:2027.ics",
+        ]
+        pdf.assert_called_once_with("plan.pdf", source)
+
+    def test_a_single_response_is_routed_too(self):
+        from waste_collection_schedule.parsers import RoutedResponses
+
+        response = MagicMock(status_code=200)
+        parser = RoutedResponses(
+            route=lambda r: "ics", parsers={"ics": lambda r, s: ["one"]}
+        )
+        assert parser(response) == ["one"]
+
+    def test_a_route_without_parser_is_an_error(self):
+        from waste_collection_schedule.parsers import RoutedResponses
+
+        parser = RoutedResponses(route=lambda r: "xlsx", parsers={"ics": MagicMock()})
+        with pytest.raises(ValueError, match="'xlsx'"):
+            parser(["sheet.xlsx"])
+
+    def test_is_pdf_reads_the_document_header(self):
+        from waste_collection_schedule.parsers import is_pdf
+
+        assert is_pdf(MagicMock(content=b"%PDF-1.7\n..."))
+        assert not is_pdf(MagicMock(content=b"BEGIN:VCALENDAR"))
+
+
+class TestRoundAreaSelector:
+    @staticmethod
+    def _select(params, records, **kwargs):
+        from waste_collection_schedule.preprocessors import RoundAreaSelector
+
+        selector = RoundAreaSelector(
+            rounds={"rest": "Restabfall", "gelb": "Gelbe Tonne"}, **kwargs
+        )
+        return selector(records, MagicMock(params=params))
+
+    def test_keeps_the_rows_of_each_rounds_area(self):
+        import datetime
+
+        day = datetime.date(2027, 1, 4)
+        records = [(day, "Restabfall 1"), (day, "Restabfall 2"), (day, "Gelbe Tonne 3")]
+        assert self._select({"rest": 1, "gelb": 3}, records) == [
+            (day, "Restabfall"),
+            (day, "Gelbe Tonne"),
+        ]
+
+    def test_a_required_round_left_unset_is_not_checked(self):
+        import datetime
+
+        day = datetime.date(2027, 1, 4)
+        # The optional "gelb" field is empty: no Gelbe Tonne rows is fine.
+        assert self._select({"rest": 1, "gelb": None}, [(day, "Restabfall 1")]) == [
+            (day, "Restabfall")
+        ]
+
+    def test_a_set_round_that_never_appears_raises(self):
+        import datetime
+
+        from waste_collection_schedule.exceptions import (
+            SourceArgumentNotFoundWithSuggestions,
+        )
+
+        day = datetime.date(2027, 1, 4)
+        with pytest.raises(SourceArgumentNotFoundWithSuggestions):
+            self._select({"rest": 1, "gelb": 9}, [(day, "Restabfall 1")])
+
+
+class TestSourceSessionImpersonation:
+    @pytest.mark.parametrize("fingerprint", ["chrome", None, "firefox"])
+    def test_configured_fingerprint_is_used_for_cached_per_source_session(
+        self, fingerprint
+    ):
+        from waste_collection_schedule.base_source import BaseSource
+
+        class ConfiguredSource(BaseSource):
+            IMPERSONATE = fingerprint
+
+        with patch("curl_cffi.requests.Session") as factory:
+            first = ConfiguredSource()
+            second = ConfiguredSource()
+            factory.assert_not_called()
+            assert first.session is first.session
+            factory.assert_called_once_with(impersonate=fingerprint)
+            _ = second.session
+            assert factory.call_count == 2
+
+    def test_default_fingerprint_stays_chrome(self):
+        from waste_collection_schedule.base_source import BaseSource
+
+        with patch("curl_cffi.requests.Session") as factory:
+            _ = BaseSource().session
+            factory.assert_called_once_with(impersonate="chrome")
+
+
+class TestSelectedRetrieval:
+    def test_only_selected_flow_runs(self):
+        from waste_collection_schedule.retrievers import SelectRetriever
+
+        direct, address = MagicMock(return_value="calendar"), MagicMock()
+        source = SimpleNamespace(params={"payload": {"id": 1}})
+        retrieve = SelectRetriever(
+            lambda source: "direct" if source.params.get("payload") else "address",
+            {"direct": direct, "address": address},
+        )
+        assert retrieve(source) == "calendar"
+        direct.assert_called_once_with(source)
+        address.assert_not_called()
+
+    def test_failure_does_not_try_other_input_mode(self):
+        from waste_collection_schedule.retrievers import SelectRetriever
+
+        failed, other = MagicMock(side_effect=ValueError("upstream")), MagicMock()
+        with pytest.raises(ValueError, match="upstream"):
+            SelectRetriever(
+                lambda source: "direct", {"direct": failed, "address": other}
+            )(MagicMock())
+        other.assert_not_called()
+
+
+class TestHtmlFormFlow:
+    @staticmethod
+    def response(html="", *, status=200, url="https://council.test/find", headers=None):
+        return SimpleNamespace(
+            text=html,
+            status_code=status,
+            url=url,
+            headers=headers or {},
+            raise_for_status=MagicMock(),
+        )
+
+    def test_preserves_successful_controls_and_only_selected_button(self):
+        from bs4 import BeautifulSoup
+        from waste_collection_schedule.service.HtmlForms import form_values
+
+        form = BeautifulSoup(
+            """<form><input name="csrf" value="token">
+            <input name="checked" type="checkbox" checked value="yes">
+            <input name="unchecked" type="checkbox" value="no">
+            <select name="address"><option value="1">One</option><option selected value="2">Two</option></select>
+            <textarea name="notes">text</textarea><button name="next" value="go">Next</button>
+            <button name="back" value="previous">Back</button></form>""",
+            "html.parser",
+        ).form
+        assert form_values(form, "next") == {
+            "csrf": "token",
+            "checked": "yes",
+            "address": "2",
+            "notes": "text",
+            "next": "go",
+        }
+
+    def test_missing_action_submits_to_current_url_and_carries_new_tokens(self):
+        from waste_collection_schedule.service.HtmlForms import (
+            FormStep,
+            HtmlFormRetriever,
+        )
+
+        first = self.response(
+            '<form><input name="csrf" value="first"><input name="postcode"></form>'
+        )
+        second = self.response(
+            '<form action="/submit"><input name="csrf" value="second"><select name="address"></select></form>'
+        )
+        final = self.response("calendar")
+        source = SimpleNamespace(
+            params={"postcode": "AB1", "address": "7"}, session=MagicMock()
+        )
+        source.session.get.return_value = first
+        source.session.post.side_effect = [second, final]
+        retrieve = HtmlFormRetriever(
+            "https://council.test/find",
+            steps=(
+                FormStep(
+                    'input[name="postcode"]',
+                    lambda response, postcode, **_: {"postcode": postcode},
+                    "postcode",
+                ),
+                FormStep(
+                    'select[name="address"]',
+                    lambda response, address, **_: {"address": address},
+                    "address",
+                ),
+            ),
+        )
+        assert retrieve(source) is final
+        calls = source.session.post.call_args_list
+        assert calls[0].args == ("https://council.test/find",)
+        assert calls[0].kwargs["data"] == {"csrf": "first", "postcode": "AB1"}
+        assert calls[1].args == ("https://council.test/submit",)
+        assert calls[1].kwargs["data"] == {"csrf": "second", "address": "7"}
+
+    @pytest.mark.parametrize("hops", [1, 10, 11])
+    def test_explicit_relative_redirects_are_bounded(self, hops):
+        from waste_collection_schedule.service.HtmlForms import (
+            FormStep,
+            HtmlFormRetriever,
+        )
+
+        initial = self.response(
+            '<form action="/submit"><input name="token" value="x"></form>'
+        )
+        redirect = self.response(status=303, headers={"Location": "/next"})
+        final = self.response("calendar")
+        source = SimpleNamespace(params={}, session=MagicMock())
+        source.session.get.side_effect = [initial] + [redirect] * (hops - 1) + [final]
+        source.session.post.return_value = redirect
+        retrieve = HtmlFormRetriever(
+            "https://council.test/find",
+            steps=(
+                FormStep("form", lambda response, **_: {}, "address", redirects=True),
+            ),
+        )
+        if hops > 10:
+            with pytest.raises(ValueError, match="Too many"):
+                retrieve(source)
+        else:
+            assert retrieve(source) is final
+            assert source.session.get.call_args.args == ("https://council.test/next",)
+            assert source.session.get.call_args.kwargs["allow_redirects"] is False
+
+    def test_http_error_propagates(self):
+        import requests
+        from waste_collection_schedule.service.HtmlForms import HtmlFormRetriever
+
+        response = self.response(status=503)
+        response.raise_for_status.side_effect = requests.HTTPError("unavailable")
+        source = SimpleNamespace(params={}, session=MagicMock())
+        source.session.get.return_value = response
+        with pytest.raises(requests.HTTPError, match="unavailable"):
+            HtmlFormRetriever("https://council.test/find", steps=())(source)
+        source.session.post.assert_not_called()
+
+    def test_missing_form_is_argument_error(self):
+        from waste_collection_schedule.exceptions import SourceArgumentNotFound
+        from waste_collection_schedule.service.HtmlForms import (
+            FormStep,
+            HtmlFormRetriever,
+        )
+
+        source = SimpleNamespace(params={"postcode": "missing"}, session=MagicMock())
+        source.session.get.return_value = self.response("no form")
+        with pytest.raises(SourceArgumentNotFound):
+            HtmlFormRetriever(
+                "https://council.test/find",
+                steps=(FormStep("form", lambda response, **_: {}, "postcode"),),
+            )(source)
+
+
+class TestGossJsonResult:
+    def test_nested_formdata_accepts_omitted_base64_padding(self):
+        import base64
+        import json
+
+        from waste_collection_schedule.service.GossForm import GossJsonParser
+
+        value = {
+            "PAGE3_1": {"FIELD15": {"success": True, "calArray": [{"bin": "Blue"}]}}
+        }
+        raw = base64.b64encode(json.dumps(value).encode()).decode().rstrip("=")
+        assert GossJsonParser("PAGE3_1", "FIELD15")(
+            SimpleNamespace(text=f'var BINDAYSFormData = "{raw}";')
+        ) == [value["PAGE3_1"]["FIELD15"]]
+
+    @pytest.mark.parametrize(
+        "value", [{}, {"PAGE3_1": {}}, {"PAGE3_1": {"FIELD15": []}}]
+    )
+    def test_missing_or_invalid_result_raises(self, value):
+        import base64
+        import json
+
+        from waste_collection_schedule.service.GossForm import GossJsonParser
+
+        raw = base64.b64encode(json.dumps(value).encode()).decode()
+        with pytest.raises(ValueError):
+            GossJsonParser("PAGE3_1", "FIELD15")(
+                SimpleNamespace(text=f'var BINDAYSFormData = "{raw}";')
+            )
+
+
+class TestKmlWeekdayZones:
+    @staticmethod
+    def parser():
+        from waste_collection_schedule.service.KmlZones import KmlWeekdayZoneParser
+
+        return KmlWeekdayZoneParser(
+            folder="RESIDUOS",
+            groups={
+                "general": r"MEZCLADOS\s*\(([^)]+)\)",
+                "recycling": r"RECICLABLES\s*\(([^)]+)\)",
+            },
+            weekdays={"MIERCOLES": 2, "DOMINGO": 6, "MARTES": 1},
+        )
+
+    @staticmethod
+    def responses(
+        x=1, y=1, name="MEZCLADOS (MIÉRCOLES - DOMINGOS) RECICLABLES (MARTES)"
+    ):
+        point = MagicMock()
+        point.json.return_value = [{"lon": str(x), "lat": str(y)}]
+        markup = f"""<kml xmlns="http://www.opengis.net/kml/2.2"><Document><Folder><name>RECOLECCIÓN DE RESIDUOS</name>
+            <Placemark><name>{name}</name><Polygon><outerBoundaryIs><LinearRing><coordinates>0,0,0 2,0,0 2,2,0 0,2,0 0,0,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+            </Folder></Document></kml>"""
+        return [point, SimpleNamespace(content=markup.encode())]
+
+    def test_reads_only_published_days_from_the_matching_polygon(self):
+        assert self.parser()(self.responses()) == [
+            {"weekday": 2, "type": "general"},
+            {"weekday": 6, "type": "general"},
+            {"weekday": 1, "type": "recycling"},
+        ]
+
+    def test_point_outside_zones_is_an_address_error(self):
+        from waste_collection_schedule.exceptions import SourceArgumentNotFound
+
+        with pytest.raises(SourceArgumentNotFound):
+            self.parser()(self.responses(x=5))
+
+    def test_unresolved_address_is_an_address_error(self):
+        from waste_collection_schedule.exceptions import SourceArgumentNotFound
+
+        responses = self.responses()
+        responses[0].json.return_value = []
+        with pytest.raises(SourceArgumentNotFound):
+            self.parser()(responses)
+
+    def test_changed_zone_labels_fail_rather_than_returning_an_empty_calendar(self):
+        with pytest.raises(ValueError, match="no recognised collection zones"):
+            self.parser()(self.responses(name="Unrecognised schedule"))
+
+    def test_missing_kml_document_is_an_error(self):
+        responses = self.responses()
+        responses[1].content = b'<kml xmlns="http://www.opengis.net/kml/2.2"/>'
+        with pytest.raises(ValueError, match="no Document"):
+            self.parser()(responses)
+
+
+@freeze_time("2026-10-26")
+def test_canterbury_bankstown_reads_the_published_anchor():
+    import gzip
+
+    from waste_collection_schedule.preprocessors import RecurrenceExpander
+    from waste_collection_schedule.service.CanterburyBankstown import CalendarParser
+    from waste_collection_schedule.source.cbcity_nsw_gov_au import Source
+
+    record = {
+        "fullAddress": "102 Crinan Street, Hurlstone Park 2193",
+        "tab": "1",
+        "zone": "A",
+        "redServiceDay": "Monday",
+        "yellowServiceDay": "Monday",
+    }
+    response = SimpleNamespace(content=gzip.compress(json.dumps([record]).encode()))
+    source = Source(address=record["fullAddress"])
+    dates = []
+    for anchor in (7, 14):
+        parsed = CalendarParser()(
+            [response, SimpleNamespace(text=f"var cycle=new Date(2021,2,{anchor});")],
+            source,
+        )
+        rows = list(RecurrenceExpander(lambda schedule, _: (schedule,))(parsed, source))
+        dates.append({d for d, key in rows if key == "yellow"})
+    assert dates[0] and dates[1]
+    assert not dates[0] & dates[1]
+    with pytest.raises(ValueError, match="anchor is missing"):
+        CalendarParser()(
+            [response, SimpleNamespace(text="changed application")], source
+        )
+
+
+@freeze_time("2026-10-26")
+def test_sunshine_coast_reads_widget_anchor_and_includes_today():
+    from waste_collection_schedule.preprocessors import RecurrenceExpander
+    from waste_collection_schedule.service.SunshineCoast import CalendarParser
+    from waste_collection_schedule.source.sunshinecoast_qld_gov_au import Source
+
+    response = MagicMock()
+    response.json.return_value = [
+        {"street": "Main St", "locality": "Eumundi", "day": "Monday", "week": "1"}
+    ]
+    source = Source(street_name="Main St", locality="Eumundi")
+    dates = []
+    for anchor in ("2021-12-11", "2021-12-18"):
+        widget = SimpleNamespace(
+            text=f'const O=y("{anchor}"),x=s=>y(s).startOf("week").diff(O,"week")%2===0?"1":"2";'
+        )
+        schedules = CalendarParser()((widget, response), source)
+        rows = list(
+            RecurrenceExpander(lambda schedule, _: (schedule,))(schedules, source)
+        )
+        assert (datetime.date(2026, 10, 26), "general") in rows
+        dates.append({d for d, key in rows if key == "recycling"})
+    assert not dates[0] & dates[1]
+
+
+@pytest.mark.parametrize(
+    "number,expected", [(None, "TUESDAY"), (200, "TUESDAY"), (500, "TUESDAY")]
+)
+def test_stamford_all_range_applies_with_or_without_house_number(number, expected):
+    from bs4 import BeautifulSoup
+    from waste_collection_schedule.service.StamfordCalendar import determine_day
+
+    table = BeautifulSoup(
+        "<table><tr><td>ALL</td><td>PARKER AVE</td><td>TUESDAY</td></tr></table>",
+        "html.parser",
+    ).table
+    assert determine_day(table, "Garbage", "Parker Ave", number) == expected
+
+
+def test_stamford_number_ranges_keep_odd_even_and_no_service():
+    from bs4 import BeautifulSoup
+    from waste_collection_schedule.exceptions import (
+        SourceArgumentRequiredWithSuggestions,
+    )
+    from waste_collection_schedule.service.StamfordCalendar import determine_day
+
+    table = BeautifulSoup(
+        "<table><tr><td>1 TO 100 ODD</td><td>MAIN</td><td>MONDAY</td></tr><tr><td>1 TO 100 EVEN</td><td>MAIN</td><td>THURSDAY</td></tr><tr><td>101 TO 200 BOTH</td><td>MAIN</td><td>NO RECYCLING PICKUP</td></tr></table>",
+        "html.parser",
+    ).table
+    assert determine_day(table, "Recycling", "Main", 51) == "MONDAY"
+    assert determine_day(table, "Recycling", "Main", 52) == "THURSDAY"
+    assert determine_day(table, "Recycling", "Main", 150) is None
+    with pytest.raises(SourceArgumentRequiredWithSuggestions):
+        determine_day(table, "Recycling", "Main", None)
+
+
+@freeze_time("2027-01-01")
+def test_gpsea_precision_uses_the_linked_calendar_year_and_keeps_descriptions():
+    from waste_collection_schedule.preprocessors import RecurrenceExpander
+    from waste_collection_schedule.service.GeoSoftware import schedules
+    from waste_collection_schedule.source.sudestavenir_fr import Source
+
+    record = {
+        "Calendrier": '<a href="/2025/12/collectes-2026.pdf">calendar</a>',
+        "ve_frequen": "QUINZAINE",
+        "ve_jour": "lundi",
+        "ve_precisi": "Janv. : 5 - 19",
+        "om_frequen": "HEBDOMADAIRE",
+        "om_jour": "lundi",
+        "om_am_pm": "AM",
+    }
+    rows = list(RecurrenceExpander(schedules)([record]))
+    assert rows and not any(key.startswith("ve|") for _, key in rows)
+    source = Source(commune="Creteil", street="PL DU GRAND PAVOIS", house_number="1")
+    collection = source.transform(rows[0])
+    assert collection.description == "Matin"
+
+
+@freeze_time("2026-03-01")
+def test_gpsea_bounded_season_does_not_expand_into_the_next_year():
+    from waste_collection_schedule.preprocessors import RecurrenceExpander
+    from waste_collection_schedule.service.GeoSoftware import schedules
+
+    record = {
+        "Calendrier": '<a href="/collectes-2026.pdf">calendar</a>',
+        "dv_frequen": "HEBDOMADAIRE",
+        "dv_jour": "lundi",
+        "dv_precisi": "À partir du 1 mars au 30 novembre",
+    }
+    rows = list(RecurrenceExpander(schedules)([record]))
+    assert rows
+    assert min(d for d, _ in rows) == datetime.date(2026, 3, 2)
+    assert max(d for d, _ in rows) == datetime.date(2026, 11, 30)
+
+
+def test_with_params_binds_provider_without_mutating_source_or_session():
+    from waste_collection_schedule.base_source import BaseSource
+    from waste_collection_schedule.retrievers import WithParams
+
+    source = BaseSource()
+    source.params = {"city": "Wieliczka", "municipality": "saved-other-value"}
+    source._session = SimpleNamespace(marker="original session")
+    observed = []
+
+    def retrieve(view):
+        observed.append(view)
+        return dict(view.params), view.session
+
+    params, session = WithParams(retrieve, municipality="wieliczka")(source)
+    assert params == {"city": "Wieliczka", "municipality": "wieliczka"}
+    assert source.params == {"city": "Wieliczka", "municipality": "saved-other-value"}
+    assert observed[0] is not source
+    assert session is source.session
+
+
+def test_log_once_preserves_rows_and_warns_once(caplog):
+    from waste_collection_schedule.preprocessors import LogOnce
+
+    notice = LogOnce("Use the supported replacement", logger="migration-test")
+    rows = [(datetime.date(2026, 10, 26), "paper")]
+    assert notice(rows) is rows
+    assert notice(rows) is rows
+    assert (
+        sum(r.message == "Use the supported replacement" for r in caplog.records) == 1
+    )
+
+
+@pytest.mark.parametrize("picture", ["https://example.org/bin.png", None])
+def test_json_picture_metadata_survives_combined_type_expansion(picture):
+    from waste_collection_schedule import waste_types as wt
+    from waste_collection_schedule.transformers import JsonTransformer
+
+    transform = JsonTransformer(
+        date_key="date",
+        type_key="type",
+        picture_key=lambda row: row["thumb"].get("url"),
+        type_value_map={"combined": [wt.PAPER, wt.GLASS]},
+    )
+    entries = transform(
+        {"date": "2026-10-26", "type": "combined", "thumb": {"url": picture}}
+    )
+    assert len(entries) == 2
+    assert all(e.picture == picture for e in entries)
+
+
+def test_wolverhampton_dated_calendar_keeps_all_services_and_year_boundary():
+    from waste_collection_schedule.service.DrupalServiceCalendar import (
+        ServiceCalendarParser,
+    )
+
+    html = '<table class="calendar"><thead><tr><th>January 2027</th></tr></thead><tr><td><table class="services-row"><tr><td class="td-date">Sat, 2 Jan</td><td class="service service-row waste"></td><td class="service service-row recycling"></td><td class="service service-row garden"></td><td class="service service-row food"></td></tr></table></td></tr></table>'
+    response = MagicMock()
+    response.json.return_value = [
+        {
+            "command": "insert",
+            "selector": "#bin-collection-calendar-widget--content",
+            "data": html,
+        }
+    ]
+    rows = ServiceCalendarParser()(response)
+    assert rows == [
+        (datetime.date(2027, 1, 2), kind)
+        for kind in ("food", "garden", "recycling", "waste")
+    ]
+    response.json.return_value[0]["data"] = html.replace("Sat, 2 Jan", "Fri, 2 Jan")
+    with pytest.raises(ValueError, match="disagrees"):
+        ServiceCalendarParser()(response)
+
+
+def test_wolverhampton_rejects_missing_calendar_and_unknown_service():
+    from waste_collection_schedule.service.DrupalServiceCalendar import (
+        ServiceCalendarParser,
+    )
+
+    response = MagicMock()
+    response.json.return_value = []
+    with pytest.raises(ValueError, match="unique dated"):
+        ServiceCalendarParser()(response)
+    response.json.return_value = [
+        {
+            "command": "insert",
+            "selector": "#bin-collection-calendar-widget--content",
+            "data": '<table class="calendar"><thead><tr><th>October 2026</th></tr></thead><tr><td><table class="services-row"><tr><td class="td-date">Wed, 28 Oct</td><td class="service service-row changed-bin"></td></tr></table></td></tr></table>',
+        }
+    ]
+    with pytest.raises(ValueError, match="Unknown collection"):
+        ServiceCalendarParser()(response)
+
+
+@pytest.mark.parametrize("module", ["awb_mainz_bingen_de", "kaw_mainz_bingen_de"])
+def test_kaw_mainz_saved_legacy_args_are_accepted_without_unused_form_fields(module):
+    # KAW moved to Müllmax (#8400), which selects the calendar by town alone:
+    # configurations saved with the old bezirk and strasse (and a stray space
+    # around the town) must keep working.
+    from importlib import import_module
+
+    import cassette
+    from fixtures_support import fixture_path
+
+    Source = import_module(f"waste_collection_schedule.source.{module}").Source
+    case = "Stadt Bingen, Bingen-Stadt"
+    args = Source.TEST_CASES[case]
+    path = fixture_path(module, case)
+    with cassette.replaying(path):
+        expected = Source(**args).fetch()
+    with cassette.replaying(path):
+        actual = Source(
+            ort=f"  {args['ort']} ", bezirk="Stadt Bingen", strasse="Hafenstraße"
+        ).fetch()
+    assert expected
+    assert [(e.date, e.waste_type, e.location, e.description) for e in actual] == [
+        (e.date, e.waste_type, e.location, e.description) for e in expected
+    ]
+    fields = {name for param in Source.PARAMS for name in param.fields}
+    assert fields == {"ort"}
+    # Declared as what KAW's calendar yields, not muellmax_de's whole map.
+    assert {e.waste_type.id for e in expected} == {t.id for t in Source.WASTE_TYPES}
+
+
+def test_kaw_mainz_unknown_town_blames_ort_not_the_muellmax_form_fields():
+    import cassette
+    from fixtures_support import error_fixture_path
+    from waste_collection_schedule.exceptions import SourceArgumentExceptionMultiple
+    from waste_collection_schedule.source.awb_mainz_bingen_de import Source
+
+    case = "Unknown town"
+    with (
+        cassette.replaying(error_fixture_path("awb_mainz_bingen_de", case)),
+        pytest.raises(SourceArgumentExceptionMultiple) as error,
+    ):
+        Source(**Source.ERROR_TEST_CASES[case], bezirk="Stadt Bingen").fetch()
+    assert error.value.arguments == ["ort"]
+
+
+def _muellmax_walk(retriever, params, pages):
+    """Run a MuellmaxRetriever over canned pages; return the form posts or the error."""
+    posts: list[dict] = []
+    replies = iter(pages)
+    session = MagicMock()
+    session.get.side_effect = lambda url: SimpleNamespace(text=next(replies))
+
+    def post(url, data):
+        posts.append({"url": url, **data})
+        return SimpleNamespace(text=next(replies, ""))
+
+    session.post.side_effect = post
+    try:
+        retriever(SimpleNamespace(params=params, session=session))
+    except Exception as error:  # the caller asserts on what was raised
+        return posts, error
+    return posts, None
+
+
+def test_muellmax_retriever_reads_and_blames_the_params_a_source_names():
+    # A source that keeps its own argument names (#8400) gets them back in
+    # every error; muellmax_de's own field names stay the default.
+    from waste_collection_schedule.exceptions import (
+        SourceArgumentExceptionMultiple,
+        SourceArgumentNotFoundWithSuggestions,
+    )
+    from waste_collection_schedule.service.MuellmaxDe import MuellmaxRetriever
+
+    token = '<input name="mm_ses" value="t">'
+    numbers = token + (
+        '<select name="mm_frm_hnr_sel"><option value="1;A;5;">5</option>'
+        '<option value="1;B;7;">7</option></select>'
+    )
+    limit = "Abfragelimit wurde überschritten"
+    named = MuellmaxRetriever(
+        service="Abc", city="ort", street="strasse", house_number="nr"
+    )
+    own = {"ort": " Ort ", "strasse": " Weg ", "nr": 7}
+
+    # The fixed service id wins, and the form still gets Müllmax's field names.
+    posts, error = _muellmax_walk(named, own, [token, token, token, numbers])
+    assert {post["url"] for post in posts} == {
+        "https://www.muellmax.de/abfallkalender/abc/res/AbcStart.php"
+    }
+    assert posts[1]["mm_frm_ort_sel"] == "Ort"
+    assert posts[2]["mm_frm_str_name"] == "Weg"
+    assert posts[3]["mm_frm_hnr_sel"] == "1;B;7;"
+    assert isinstance(error, SourceArgumentExceptionMultiple)
+    assert error.arguments == ["ort", "strasse", "nr"]
+
+    # A house number the form wants but nobody gave is asked for by its name.
+    _, error = _muellmax_walk(named, {**own, "nr": None}, [token] * 3 + [numbers])
+    assert isinstance(error, SourceArgumentNotFoundWithSuggestions)
+    assert error.argument == "nr"
+
+    # The 24 h block names only the address params the source declares.
+    _, error = _muellmax_walk(named, {"ort": "Ort"}, [limit])
+    assert isinstance(error, SourceArgumentExceptionMultiple)
+    assert error.arguments == ["ort"]
+    assert "query limit" in str(error)
+
+    # Unchanged for muellmax_de itself.
+    defaults = {
+        "service": " awm ",
+        "mm_frm_ort_sel": None,
+        "mm_frm_str_sel": "Weg",
+        "mm_frm_hnr_sel": None,
+    }
+    posts, error = _muellmax_walk(MuellmaxRetriever(), defaults, [token, token, limit])
+    assert posts[0]["url"].endswith("/abfallkalender/awm/res/AwmStart.php")
+    assert "mm_frm_ort_sel" not in posts[1]
+    assert isinstance(error, SourceArgumentExceptionMultiple)
+    assert error.arguments == ["mm_frm_ort_sel", "mm_frm_str_sel", "mm_frm_hnr_sel"]

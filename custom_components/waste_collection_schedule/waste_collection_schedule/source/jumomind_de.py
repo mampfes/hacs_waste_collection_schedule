@@ -16,7 +16,7 @@ from waste_collection_schedule.service.Jumomind import (
     JumomindParser,
     JumomindRetriever,
 )
-from waste_collection_schedule.transformers import RowTransformer
+from waste_collection_schedule.transformers import JsonTransformer
 
 # Waste-type names come back as open-ended German labels that vary by provider,
 # so this source declares NO per-source type map: the transformer resolves the
@@ -136,7 +136,7 @@ class Source(BaseSource):
         "de": (
             "Wählen Sie die 'service_id' Ihrer Region aus der Liste der Kommunen, "
             "geben Sie dann Ihren Ort ('city') an und, falls erforderlich, die "
-            "Straße ('street') und Hausnummer ('house_number'). Alternativ können "
+            "Straße ('street') und Hausnummer ('house_number'). Alternativ können "  # codespell:ignore alternativ
             "Sie eine bekannte 'city_id' und 'area_id' direkt angeben."
         ),
     }
@@ -153,4 +153,8 @@ class Source(BaseSource):
         area_id="area_id",
     )
     parse = JumomindParser()
-    transform = RowTransformer()
+    # The event "description" carries provider notes such as the stops and
+    # times of a hazardous-waste collection vehicle; empty ones are dropped.
+    transform = JsonTransformer(
+        date_key="date", type_key="type", description_key="description"
+    )

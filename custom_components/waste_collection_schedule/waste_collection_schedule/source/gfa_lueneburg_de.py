@@ -2,12 +2,11 @@
 
 Demonstrates: the Athos "WasteManagementServlet" wizard's plain German
 ``CITYCHANGED``/``STREETCHANGED``/``forward`` progression (see the
-``bmv_at`` docstring), with an explicit ``Zeitraum`` (calendar-year) field
-carried through the address steps and dropped before the final download,
-exactly like the legacy source's own ``del args[...]`` cleanup.
+``bmv_at`` docstring). The year is a ``Zeitraum`` radio on the first page;
+``iterate_field`` runs the wizard once per offered year. ``Zeitraum`` is dropped
+before the final download.
 """
 
-from datetime import datetime
 from typing import ClassVar, final
 
 from waste_collection_schedule import parsers
@@ -61,6 +60,7 @@ class Source(BaseSource):
 
     retrieve = AthosWasteManagementRetriever(
         url=_SERVLET,
+        iterate_field="Zeitraum",
         initial_params={
             "SubmitAction": "wasteDisposalServices",
             "InFrameMode": "FALSE",
@@ -69,7 +69,6 @@ class Source(BaseSource):
             {
                 "submit_action": "CITYCHANGED",
                 "fields": lambda city, street, house_number, **_: {
-                    "Zeitraum": f"Jahresübersicht {datetime.now().year}",
                     "Ort": city,
                     "Strasse": street,
                     "Hausnummer": str(house_number),
@@ -80,7 +79,6 @@ class Source(BaseSource):
             {
                 "submit_action": "STREETCHANGED",
                 "fields": lambda city, street, house_number, **_: {
-                    "Zeitraum": f"Jahresübersicht {datetime.now().year}",
                     "Ort": city,
                     "Strasse": street,
                     "Hausnummer": str(house_number),
@@ -101,7 +99,7 @@ class Source(BaseSource):
             },
         ],
     )
-    parse = parsers.IcsParser()
+    parse = parsers.EachResponse(parsers.IcsParser())
     transform = ICSTransformer(
         type_value_map={
             "Restabfallbehaelter": wt.GENERAL_WASTE,
@@ -111,5 +109,6 @@ class Source(BaseSource):
             "Gruenabfall": wt.GARDEN_WASTE,
             "Biotonne": wt.ORGANIC,
             "Sperrmuell Altmetall": wt.BULKY_WASTE,
+            "Schadstoffe": wt.HAZARDOUS,
         }
     )

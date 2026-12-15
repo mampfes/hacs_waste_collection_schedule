@@ -1,5 +1,3 @@
-import datetime
-import re
 from typing import ClassVar, final
 
 from waste_collection_schedule import date_parsers
@@ -15,12 +13,12 @@ from waste_collection_schedule.service.AchieveForms import (
 from waste_collection_schedule.transformers import RowTransformer
 
 _HOSTNAME = "eastherts-self.achieveservice.com"
-_WEEKDAY_DAY_MONTH = date_parsers.next_weekday("%A %d %B")
-
-
-def _next_date(text: str) -> datetime.date:
-    """ "Tuesday 6th October" -> its next occurrence (no year is given)."""
-    return _WEEKDAY_DAY_MONTH(re.sub(r"(\d+)(?:st|nd|rd|th)\b", r"\1", text))
+# "<Bin>NextDate" is "Wednesday 11th November" (no year): its next occurrence.
+_NEXT_DATE = date_parsers.without_ordinals(date_parsers.next_weekday("%A %d %B"))
+# "<Bin>LastDateRaw" is an ISO timestamp ("2026-11-04T06:00:00+00:00"); only its
+# date part is meaningful, as in the portal's own display logic.
+_LAST_DATE = date_parsers.auto
+_ANY_DATE = date_parsers.first_of(_NEXT_DATE, _LAST_DATE)
 
 
 @final
@@ -56,7 +54,7 @@ class Source(BaseSource):
         service_page="Bins___When_are_my_Bin_Collection_days",
         steps=[
             LookupStep(
-                "683d9ff0e299d",
+                "6accfd6441228",
                 section="Collection Days",
                 form_values=lambda ctx, source: {
                     "inputUPRN": {"value": source.params["uprn"]}
@@ -66,9 +64,13 @@ class Source(BaseSource):
         ],
     )
     parse = AchieveFormsRowsParser()
-    # One row with a "<Bin>NextDate" per bin: "Tuesday 6th October".
+    # One row with a "<Bin>NextDate" per bin ("Tuesday 6th October") and a
+    # "<Bin>LastDateRaw" (ISO timestamp). keep_today uses the latter only when
+    # it is today's collection and NextDate is not already today.
     preprocess = AchieveFormsDynamicRowsPreprocessor(
-        r"^(.+)NextDate$", parse_date=_next_date
+        r"^(.+?)(?:NextDate|LastDateRaw)$",
+        parse_date=_ANY_DATE,
+        keep_today=("LastDateRaw", "NextDate"),
     )
     transform = RowTransformer(
         type_value_map={

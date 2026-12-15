@@ -1,0 +1,57 @@
+{
+  "recorded_at": "2026-12-15",
+  "interactions": [
+    {
+      "key": "POST https://bins.shropshire.gov.uk/api/getPropertySearch e77e998b6b",
+      "method": "POST",
+      "url": "https://bins.shropshire.gov.uk/api/getPropertySearch",
+      "final_url": "https://bins.shropshire.gov.uk/api/getPropertySearch",
+      "body": "{\"body\":{\"councilId\":\"32\",\"searchQuery\":\"TF9 1AA\"}}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "content-type": "application/json",
+        "date": "Tue, 15 Dec 2026 20:12:30 GMT",
+        "x-content-type-options": "nosniff",
+        "vary": "RSC, Next-Router-State-Tree, Next-Router-Prefetch",
+        "x-frame-options": "DENY",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; connect-src 'self' https:; frame-src 'self' https:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none';",
+        "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-xss-protection": "1; mode=block",
+        "x-cache": "Miss from cloudfront",
+        "via": "1.1 e786b3258e0e6728c76b2d16b904adba.cloudfront.net (CloudFront)",
+        "x-amz-cf-pop": "DUS51-P7",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "x-amz-cf-id": "gArc2plTCsEjGslqWeI3UnQnHCbzRaaresH1wEcqK9pLwIoY631cqg=="
+      },
+      "content_b64": "eyJtZXNzYWdlIjoiT0siLCJkYXRhIjpbeyJuYW1lIjoiMSBTVCBNQVJZUyBTVFJFRVQsIE1BUktFVCBEUkFZVE9OLCBURjkgMUFBIiwicG9zdGNvZGUiOiJURjkxQUEiLCJpZCI6IjUxMzIzMDMiLCJ1cHJuIjoiMTAwMDcxMzU4ODUyIn0seyJuYW1lIjoiMyBTVCBNQVJZUyBTVFJFRVQsIE1BUktFVCBEUkFZVE9OLCBURjkgMUFBIiwicG9zdGNvZGUiOiJURjkxQUEiLCJpZCI6IjUwNjIwMzAiLCJ1cHJuIjoiMTAwMDcwMDE3OTczIn0seyJuYW1lIjoiRkxBVCBBVCwgNCBTVCBNQVJZUyBTVFJFRVQsIE1BUktFVCBEUkFZVE9OLCBURjkgMUFBIiwicG9zdGNvZGUiOiJURjkxQUEiLCJpZCI6IjU3NTE5MTciLCJ1cHJuIjoiMTAwOTM3NTEwMTUifSx7Im5hbWUiOiI1IFNUIE1BUllTIFNUUkVFVCwgTUFSS0VUIERSQVlUT04sIFRGOSAxQUEiLCJwb3N0Y29kZSI6IlRGOTFBQSIsImlkIjoiNTEzMjMwNSIsInVwcm4iOiIxMDAwNzEzNTg4NTQifSx7Im5hbWUiOiI3IFNUIE1BUllTIFNUUkVFVCwgTUFSS0VUIERSQVlUT04sIFRGOSAxQUEiLCJwb3N0Y29kZSI6IlRGOTFBQSIsImlkIjoiNTA2MjAzMSIsInVwcm4iOiIxMDAwNzAwMTc5NzQifV0sInR5cGUiOiJQT1NUQ09ERSIsInN0YXR1c0NvZGUiOjIwMH0="
+    },
+    {
+      "key": "POST https://bins.shropshire.gov.uk/api/getCollectionDays d6cbbf502d",
+      "method": "POST",
+      "url": "https://bins.shropshire.gov.uk/api/getCollectionDays",
+      "final_url": "https://bins.shropshire.gov.uk/api/getCollectionDays",
+      "body": "{\"body\":{\"councilId\":\"32\",\"pointId\":\"5062030\",\"pointType\":\"PointAddress\"}}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "content-type": "application/json",
+        "date": "Tue, 15 Dec 2026 20:12:31 GMT",
+        "x-content-type-options": "nosniff",
+        "vary": "RSC, Next-Router-State-Tree, Next-Router-Prefetch",
+        "x-frame-options": "DENY",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; connect-src 'self' https:; frame-src 'self' https:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none';",
+        "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-xss-protection": "1; mode=block",
+        "x-cache": "Miss from cloudfront",
+        "via": "1.1 e786b3258e0e6728c76b2d16b904adba.cloudfront.net (CloudFront)",
+        "x-amz-cf-pop": "DUS51-P7",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "x-amz-cf-id": "1x3TUV7U0xsJuoPMdZQrBHr6aPgUkwXNRD7ZLMglZwsvEzZ7BU6rHA=="
+      },
+      "content_b64": "eyJtZXNzYWdlIjoiT0siLCJwcm9wZXJ0eUluZm8iOnsibmFtZSI6IjMgU1QgTUFSWVMgU1RSRUVULCBNQVJLRVQgRFJBWVRPTiwgVEY5IDFBQSIsInBvc3RDb2RlIjoiVEY5MUFBIiwicG9pbnRUeXBlIjoiUG9pbnRBZGRyZXNzIiwiaWQiOiI1MDYyMDMwIiwic3RyZWV0TmFtZSI6IlNUIE1BUllTIFNUUkVFVCIsInBvc3RUb3duIjoiTUFSS0VUIERSQVlUT04ifSwiYWN0aXZlU2VydmljZXMiOlt7InNlcnZpY2VJZCI6IjQ2NSIsInNlcnZpY2VOYW1lIjoiR2VuZXJhbCBXYXN0ZSBDb2xsZWN0aW9uIiwic2VydmljZUFsdFRleHQiOiJEb21lc3RpYyBSZWZ1c2UgQ29sbGVjdGlvbiIsInNlcnZpY2VJbWFnZSI6IiIsInRhc2tUeXBlSWQiOiIyNzgzIiwidGFza1R5cGVOYW1lIjoiR2VuZXJhbCBXYXN0ZSBDb2xsZWN0aW9uIiwic2NoZWR1bGVEZXNjcmlwdGlvbiI6IkV2ZXJ5IFR1ZXNkYXkgZm9ydG5pZ2h0bHkiLCJzZXJ2aWNlU2NoZWR1bGVzIjpbeyJvcmlnaW5hbFNjaGVkdWxlZERhdGUiOiIyMDI2LTEyLTA4VDAwOjAwOjAwKzAwOjAwIiwiY3VycmVudFNjaGVkdWxlZERhdGUiOiIyMDI2LTEyLTA4VDA3OjAwOjAwKzAwOjAwIiwiY29tcGxldGVkRGF0ZSI6IjIwMjYtMTItMDhUMTA6NDM6MjMrMDA6MDAiLCJzdGF0ZSI6Ikxhc3QgY29sbGVjdGlvbjogQ29tcGxldGVkIiwiY29yZVN0YXRlTmFtZSI6IkNsb3NlZCJ9LHsib3JpZ2luYWxTY2hlZHVsZWREYXRlIjoiMjAyNi0xMi0yMlQwMDowMDowMCswMDowMCIsImN1cnJlbnRTY2hlZHVsZWREYXRlIjoiMjAyNi0xMi0yMVQwNzowMDowMCswMDowMCIsInN0YXRlIjoiQ29sbGVjdGlvbiBpbiBQcm9ncmVzcyIsImNvcmVTdGF0ZU5hbWUiOiJPdXRzdGFuZGluZyIsImFsdGVybmF0ZUZyaWVuZGx5TmFtZSI6IkluZm9ybWF0aW9uIGFib3V0IHRoZSBsYXN0IGNvbGxlY3Rpb24gaXMgbm90IGF2YWlsYWJsZS4ifV0sImdhdGVDaGVja01lc3NhZ2UiOiJVbmZvcnR1bmF0ZWx5LCB5b3UgYXJlIG5vdCBhYmxlIHRvIHJlcG9ydCBhIG1pc3NlZCBjb2xsZWN0aW9uIGZvciB0aGlzIHNlcnZpY2UuIFlvdSBtYXkgb25seSBsb2cgYSBtaXNzZWQgY29sbGVjdGlvbiB3aXRoaW4gMiB3b3JraW5nIGRheXMgb2YgeW91ciBzY2hlZHVsZWQgY29sbGVjdGlvbi4ifSx7InNlcnZpY2VJZCI6IjQ2NyIsInNlcnZpY2VOYW1lIjoiUmVjeWNsaW5nIENvbGxlY3Rpb24iLCJzZXJ2aWNlQWx0VGV4dCI6IkRvbWVzdGljIFJlY3ljbGluZyBDb2xsZWN0aW9uIiwic2VydmljZUltYWdlIjoiIiwidGFza1R5cGVJZCI6IjI3ODgiLCJ0YXNrVHlwZU5hbWUiOiJSZWN5Y2xpbmcgQ29sbGVjdGlvbiIsInNjaGVkdWxlRGVzY3JpcHRpb24iOiJFdmVyeSBUdWVzZGF5IGZvcnRuaWdodGx5Iiwic2VydmljZVNjaGVkdWxlcyI6W3sib3JpZ2luYWxTY2hlZHVsZWREYXRlIjoiMjAyNi0xMi0xNVQwMDowMDowMCswMDowMCIsImN1cnJlbnRTY2hlZHVsZWREYXRlIjoiMjAyNi0xMi0xNVQwNzowMDowMCswMDowMCIsImNvbXBsZXRlZERhdGUiOiIyMDI2LTEyLTE1VDEwOjA2OjMwKzAwOjAwIiwic3RhdGUiOiJOb3QgQ29tcGxldGVkIiwiY29yZVN0YXRlTmFtZSI6IkZhaWxlZCIsInJlYXNvbiI6Ik5vdCBQcmVzZW50ZWQifSx7Im9yaWdpbmFsU2NoZWR1bGVkRGF0ZSI6IjIwMjYtMTItMjlUMDA6MDA6MDArMDA6MDAiLCJjdXJyZW50U2NoZWR1bGVkRGF0ZSI6IjIwMjYtMTItMjlUMDA6MDA6MDArMDA6MDAifV0sImdhdGVDaGVja01lc3NhZ2UiOiJXZSBoYWQgYSBwcm9ibGVtIGNvbGxlY3RpbmcgeW91ciBjb250YWluZXJzLiBJZiB5b3UnZCBsaWtlIHRvIGNhbGwgdXMgdG8gZGlzY3VzcyBvbiAwMzQ1IDY3OCA5MDA3LiJ9XSwicmVsYXRlZFNlcnZpY2VzIjpbeyJyZXBvcnRUeXBlIjoiYXNzaXN0ZWRDb2xsZWN0aW9uIiwic2VydmljZU5hbWUiOiJEb21lc3RpYyBSZWZ1c2UgQ29sbGVjdGlvbiIsInNlcnZpY2VJZCI6IjQ2NSIsImV2ZW50VHlwZU5hbWUiOiJBcHBseSBmb3IgQXNzaXN0ZWQgQ29sbGVjdGlvbiIsImV2ZW50VHlwZUlkIjoiMTgxNiJ9LHsicmVwb3J0VHlwZSI6Im9yZGVyQmlucyIsInNlcnZpY2VOYW1lIjoiQ29udGFpbmVyIE1haW50ZW5hbmNlIiwic2VydmljZUlkIjoiNDczIiwiZXZlbnRUeXBlTmFtZSI6Ik9yZGVyIENvbnRhaW5lcnMiLCJldmVudFR5cGVJZCI6IjE4MjEifV0sImJsb2NrQ29sbGVjdGlvbkZlZWRiYWNrIjpmYWxzZSwic3RhdHVzQ29kZSI6MjAwfQ=="
+    }
+  ]
+}

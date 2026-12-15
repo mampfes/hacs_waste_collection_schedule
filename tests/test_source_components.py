@@ -1,6 +1,7 @@
 import os
 import sys
 from collections.abc import Iterable
+from datetime import date
 from functools import cache
 from importlib import import_module
 from inspect import Parameter, signature
@@ -21,6 +22,115 @@ from update_docu_links import (  # isort:skip
 SOURCES_NO_COUNTRY = [g.split("/")[-1].removesuffix(".md") for g in BLACK_LIST]
 SOURCES_TO_EXCLUDE = ["__init__.py", "example.py"]
 SOURCES_EXCLUDE_TEST_CASE_CHECK = ["multiple"]
+
+
+@pytest.mark.parametrize("case", ["Unknown address", "Uncovered apartment address"])
+def test_stockholm_address_errors_blame_the_entered_address(case):
+    import cassette
+    from fixtures_support import error_fixture_path
+    from waste_collection_schedule.exceptions import SourceArgumentNotFound
+    from waste_collection_schedule.source.stockholmvattenochavfall_se import Source
+
+    args = Source.ERROR_TEST_CASES[case]
+    with (
+        cassette.replaying(error_fixture_path("stockholmvattenochavfall_se", case)),
+        pytest.raises(SourceArgumentNotFound) as error,
+    ):
+        Source(street="Drottninggatan", **args).fetch()
+    assert type(error.value) is SourceArgumentNotFound
+    assert error.value.argument == "address"
+    assert args["address"] in str(error.value)
+    if case == "Uncovered apartment address":
+        assert "villa och radhus" in str(error.value)
+
+
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [
+        ("Storsvängen 1, Hägersten, 12941", "Storsvängen 1, Hägersten, 129 41"),
+        ("Storsvängen 1, Hägersten, 129 41", "Storsvängen 1, Hägersten, 129 41"),
+        ("Storsvängen 1, Hägersten", "Storsvängen 1, Hägersten"),
+        ("Daltorpsvägen 28, Vällingby, 16244", "Daltorpsvägen 28, Vällingby, 162 44"),
+        ("Hjortronvägen 3, Bromma", "Hjortronvägen 3, Bromma"),
+        ("Gamla Tyresövägen 305, Enskededalen", "Gamla Tyresövägen 305, Enskededalen"),
+        ("Storsvängen 1, Hägersten,12941", "Storsvängen 1, Hägersten,129 41"),
+        ("", ""),
+        (None, ""),
+    ],
+)
+def test_stockholm_unspaced_postcode_is_normalised(value, expected):
+    from waste_collection_schedule.source.stockholmvattenochavfall_se import (
+        _space_swedish_postcode,
+    )
+
+    assert _space_swedish_postcode(value) == expected
+
+
+@pytest.mark.parametrize("area_name", [None, ""])
+def test_threer_empty_area_offers_the_top_level(area_name):
+    from waste_collection_schedule.exceptions import (
+        SourceArgumentRequiredWithSuggestions,
+    )
+    from waste_collection_schedule.service import ThreeR
+    from waste_collection_schedule.source.delight_system_com import Source
+
+    args = {"language_code": "en", "municipality": "Shinjuku City"}
+    if area_name is not None:
+        args["area_name"] = area_name
+    with (
+        patch.object(ThreeR, "_resolve_municipality", return_value="shinjukuku"),
+        patch.object(
+            ThreeR,
+            "_fetch_area_list",
+            return_value=[{"area_name": "Aizumi-cho", "area_id": "42"}],
+        ),
+        pytest.raises(SourceArgumentRequiredWithSuggestions) as error,
+    ):
+        Source(**args).fetch()
+    assert error.value.argument == "area_name"
+    assert list(error.value.suggestions) == ["Aizumi-cho"]
+
+
+@pytest.mark.parametrize("failure", ["timeout", "http", "json"])
+def test_threer_registration_failure_is_not_an_address_error(failure):
+    from curl_cffi.requests.exceptions import HTTPError, Timeout
+    from waste_collection_schedule.service import ThreeR
+    from waste_collection_schedule.source.delight_system_com import Source
+
+    error = {
+        "timeout": Timeout("upstream timed out"),
+        "http": HTTPError("503 Service Unavailable"),
+        "json": ValueError("invalid JSON response"),
+    }[failure]
+    with (
+        patch.object(ThreeR, "_resolve_municipality", return_value="shinjukuku"),
+        patch.object(ThreeR, "_resolve_area_id", return_value="42"),
+        patch.object(ThreeR, "_api_get", side_effect=error),
+        pytest.raises(type(error)) as raised,
+    ):
+        Source(
+            language_code="en", municipality="Shinjuku City", area_name="Aizumi-cho"
+        ).fetch()
+    assert raised.value is error
+
+
+def test_threer_registration_area_rejection_still_names_the_argument():
+    from waste_collection_schedule.exceptions import SourceArgumentNotFound
+    from waste_collection_schedule.service import ThreeR
+    from waste_collection_schedule.source.delight_system_com import Source
+
+    with (
+        patch.object(ThreeR, "_resolve_municipality", return_value="shinjukuku"),
+        patch.object(ThreeR, "_resolve_area_id", return_value="42"),
+        patch.object(
+            ThreeR, "_api_get", side_effect=ThreeR.ThreeRError("invalid area")
+        ),
+        pytest.raises(SourceArgumentNotFound) as error,
+    ):
+        Source(
+            language_code="en", municipality="Shinjuku City", area_name="Aizumi-cho"
+        ).fetch()
+    assert error.value.argument == "area_name"
 
 
 def _uses_base_source_init(source_cls: type) -> bool:
@@ -166,6 +276,77 @@ def test_no_extra_ics_mds() -> None:
     source_md = _get_ics_md()
     for source in source_md:
         assert source in sources, f"found orphaned ics markdown file: {source}.md"
+
+
+def _pendle_parse_on(first_date, title="Blue Collection", future=False, garden=True):
+    from waste_collection_schedule.service.PendleCalendar import _CalendarClient
+
+    client = _CalendarClient(
+        postcode="BB9 7LJ",
+        address="Test address",
+        garden_waste_bin=garden,
+        future_collection_dates=future,
+    )
+    item = {"title": title, "frequency": 2}
+    with patch.object(client, "_resolve_next_collection_date", return_value=first_date):
+        return client.parse([item])
+
+
+@pytest.mark.parametrize(
+    "title", ["Blue Collection", "Brown Collection", "Green Collection"]
+)
+@pytest.mark.parametrize(
+    ("day", "active"),
+    [
+        (date(2026, 11, 30), True),
+        (date(2026, 12, 1), False),
+        (date(2027, 1, 1), False),
+        (date(2027, 2, 28), False),
+        (date(2028, 2, 29), False),
+        (date(2027, 3, 1), True),
+    ],
+)
+def test_pendle_garden_waste_is_skipped_in_winter(day, active, title):
+    entries = _pendle_parse_on(day, title)
+    assert any(entry["type"] == "Green Collection" for entry in entries) == active
+    if title != "Green Collection":
+        assert [
+            (entry["date"], entry["type"])
+            for entry in entries
+            if entry["type"] == title
+        ] == [(day, title)]
+
+
+@pytest.mark.parametrize("first_date", [date(2026, 11, 20), date(2027, 2, 19)])
+def test_pendle_future_dates_omit_winter_garden_waste(first_date):
+    from waste_collection_schedule.service.PendleCalendar import _CalendarClient
+
+    entries = _pendle_parse_on(first_date, future=True)
+    expected_dates = _CalendarClient._expand_dates(first_date, 2)
+    assert [
+        entry["date"] for entry in entries if entry["type"] == "Blue Collection"
+    ] == expected_dates
+    assert [
+        entry["date"] for entry in entries if entry["type"] == "Green Collection"
+    ] == [day for day in expected_dates if 3 <= day.month <= 11]
+
+
+def test_pendle_garden_waste_remains_optional():
+    assert {
+        entry["type"] for entry in _pendle_parse_on(date(2027, 3, 1), garden=False)
+    } == {"Blue Collection"}
+
+
+@pytest.mark.parametrize(
+    "title", ["Grey Collection", "Food Collection", "Food Waste Collection"]
+)
+def test_pendle_other_collections_continue_in_winter(title):
+    from waste_collection_schedule.service.PendleCalendar import _CalendarClient
+
+    entries = _pendle_parse_on(date(2027, 1, 1), title, future=True)
+    expected_dates = _CalendarClient._expand_dates(date(2027, 1, 1), 2)
+    assert {entry["type"] for entry in entries} == {title}
+    assert [entry["date"] for entry in entries] == expected_dates
 
 
 def test_enfield_address_match_uses_whole_house_number() -> None:
@@ -537,7 +718,6 @@ def test_ics_source_has_necessary_parameters():
 # should add themselves here and explain why.
 SOURCES_ALLOWED_RAW_ICONS: set[str] = {
     "api_golemio_cz",  # integer keys (Czech API trash-type IDs)
-    "cbcity_nsw_gov_au",  # dynamic ICON_MAP construction
     "insert_it_de",  # nested {region: {waste_type: {icon, name}}} structure
     "landkreis_helmstedt_de",  # computed keys
     "potsdam_de",  # integer keys
@@ -1749,3 +1929,655 @@ def test_doncaster_gov_uk_picks_address_and_parses_collections() -> None:
         ("2026-10-08", "Recycling"),
         ("2026-10-22", "Green Garden Waste Collection Service"),
     ]
+
+
+def test_aregion_district_accepts_one_name_semicolons_or_a_list() -> None:
+    from waste_collection_schedule.service.A_region_ch import _requested_districts
+
+    assert _requested_districts(None) is None
+    assert _requested_districts("Unteres Stadtgebiet") == ["Unteres Stadtgebiet"]
+    # District names contain commas, so only semicolons separate them.
+    assert _requested_districts(
+        "Papier und Karton Bronschhofen, Maugwil; Metall Wil Nord ;"
+    ) == ["Papier und Karton Bronschhofen, Maugwil", "Metall Wil Nord"]
+    assert _requested_districts(["Bioabfuhr Wil Nord", " Metall Wil Nord "]) == [
+        "Bioabfuhr Wil Nord",
+        "Metall Wil Nord",
+    ]
+    assert _requested_districts(" ; ") is None
+
+
+def test_aregion_labels_events_by_their_tour() -> None:
+    from waste_collection_schedule.service.A_region_ch import _tour_label
+
+    assert _tour_label("Kehrichtsammlung Wil Nord", "Kehrichtsammlung ") == (
+        "Kehrichtsammlung"
+    )
+    assert (
+        _tour_label("Hauskehricht: Unteres Stadtgebiet", "Hauskehricht, Sperrgut")
+        == "Hauskehricht, Sperrgut"
+    )
+    # A SUMMARY unrelated to its tour stays as printed.
+    assert _tour_label("Grünabfuhr", "Häckseldienst") == "Grünabfuhr"
+    assert _tour_label("Altmetall", "Altmetall") == "Altmetall"
+
+
+def _aregion_site(pages: dict[str, str]):
+    class Response:
+        def __init__(self, text):
+            self.text = text
+
+        def raise_for_status(self):
+            pass
+
+    class Session:
+        def __init__(self):
+            self.requested: list[str] = []
+
+        def get(self, url, **_):
+            self.requested.append(url)
+            return Response(pages[url.replace("https://zab.citymobile.ch", "")])
+
+    return Session()
+
+
+def _aregion_tile(href: str, title: str) -> str:
+    return (
+        f'<a href="{href}"><div class="badgeIcon"></div>'
+        f'<div class="title">{title}</div></a>'
+    )
+
+
+_AREGION_ICS = "BEGIN:VCALENDAR\nEND:VCALENDAR\n"
+
+
+def _aregion_pages() -> dict[str, str]:
+    return {
+        "/region": _aregion_tile("/t1?apparentid=1", "Kehrichtsammlung")
+        + _aregion_tile("/t2?apparentid=1", "Papier und Karton"),
+        "/t1?apparentid=1": _aregion_tile("/d1?apparentid=2", "Kehrichtsammlung Nord")
+        + _aregion_tile("/d2?apparentid=2", "Kehrichtsammlung Süd"),
+        "/t2?apparentid=1": _aregion_tile("/d3?apparentid=2", "Papier Nord, Ost")
+        + _aregion_tile("/d4?apparentid=2", "Papier Süd"),
+        **{
+            f"/d{n}?apparentid=2": f'<a href="webcal://zab.citymobile.ch/ical.php?{n}">x</a>'
+            for n in range(1, 5)
+        },
+        **{f"/ical.php?{n}": f"{_AREGION_ICS}{n}" for n in range(1, 5)},
+    }
+
+
+def _aregion_fetch(district):
+    from waste_collection_schedule.service.A_region_ch import ARegionRetriever
+
+    session = _aregion_site(_aregion_pages())
+    session.requested = []
+    source = MagicMock(session=session, params={"m": "W", "district": district})
+    retriever = ARegionRetriever(
+        service="zab", municipalities={"W": "/region"}, municipality="m"
+    )
+    return retriever(source), session.requested
+
+
+def test_aregion_reads_one_requested_district_per_tour() -> None:
+    calendars, _ = _aregion_fetch("Kehrichtsammlung Süd; Papier Nord, Ost")
+    assert [(c.tour, c.ics[-1]) for c in calendars] == [
+        ("Kehrichtsammlung", "2"),
+        ("Papier und Karton", "3"),
+    ]
+    # A tour none of whose districts was asked for is left out.
+    calendars, _ = _aregion_fetch(["Papier Süd"])
+    assert [(c.tour, c.ics[-1]) for c in calendars] == [("Papier und Karton", "4")]
+
+
+def test_aregion_reports_the_districts_of_all_tours() -> None:
+    from waste_collection_schedule.exceptions import (
+        SourceArgumentNotFoundWithSuggestions,
+        SourceArgumentRequiredWithSuggestions,
+    )
+
+    everything = [
+        "Kehrichtsammlung Nord",
+        "Kehrichtsammlung Süd",
+        "Papier Nord, Ost",
+        "Papier Süd",
+    ]
+    with pytest.raises(SourceArgumentRequiredWithSuggestions) as required:
+        _aregion_fetch(None)
+    assert required.value.suggestions == everything
+    with pytest.raises(SourceArgumentNotFoundWithSuggestions) as missing:
+        _aregion_fetch("Kehrichtsammlung Nord; Papier West")
+    assert missing.value.suggestions == everything
+    assert "Papier West" in str(missing.value)
+
+
+def test_aregion_warns_about_a_tour_none_of_whose_districts_was_requested(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    with caplog.at_level("WARNING"):
+        _aregion_fetch("Kehrichtsammlung Nord")
+    skipped = [r.getMessage() for r in caplog.records if "skipped" in r.getMessage()]
+    assert len(skipped) == 1
+    assert "Papier" in skipped[0]
+    assert "Papier Nord, Ost; Papier Süd" in skipped[0]
+
+
+def test_aregion_keeps_only_the_tours_of_the_chosen_sector() -> None:
+    from waste_collection_schedule.exceptions import (
+        SourceArgumentNotFoundWithSuggestions,
+        SourceArgumentRequiredWithSuggestions,
+    )
+    from waste_collection_schedule.service.A_region_ch import ARegionRetriever
+
+    retriever = ARegionRetriever(
+        service="gaf",
+        municipalities={"R": "/region"},
+        sectors={"R": {"A": r"\bSektor A\b", "B": r"\bSektor B\b"}},
+    )
+    tours = {
+        "Kehrichtsammlung Sektor A": "/a",
+        "Kehrichtsammlung Sektor B & Augarten": "/b",
+        "Grünguttour Alle Sektoren": "/g",
+        "Papiersammlung": "/p",
+    }
+
+    def kept(municipality, requested):
+        return list(retriever._select_sector(tours, municipality, requested)[0])
+
+    assert kept("R", ["A"]) == [
+        "Kehrichtsammlung Sektor A",
+        "Grünguttour Alle Sektoren",
+        "Papiersammlung",
+    ]
+    assert kept("R", ["B"]) == [
+        "Kehrichtsammlung Sektor B & Augarten",
+        "Grünguttour Alle Sektoren",
+        "Papiersammlung",
+    ]
+    # Both sectors asked for: both tours, the shared ones once.
+    assert len(kept("R", ["A", "B"])) == 4
+    # A municipality without sectors is untouched, and needs no district.
+    assert kept("Other", None) == list(tours)
+    with pytest.raises(SourceArgumentRequiredWithSuggestions) as required:
+        kept("R", None)
+    assert required.value.suggestions == ["A", "B"]
+    with pytest.raises(SourceArgumentNotFoundWithSuggestions) as missing:
+        kept("R", ["C"])
+    assert missing.value.suggestions == ["A", "B"]
+    # The sector names are used up; other names go on to the district matching.
+    assert retriever._select_sector(tours, "R", ["A"])[1] is None
+    assert retriever._select_sector(tours, "R", ["A", "Ost"])[1] == ["Ost"]
+    assert retriever._select_sector(tours, "Other", ["Ost"])[1] == ["Ost"]
+
+
+def test_aregion_maps_a_known_tour_name_followed_by_a_place() -> None:
+    from waste_collection_schedule.service.A_region_ch import _known_label
+
+    assert _known_label("Schredderdienst Liebefeld") == "Schredderdienst"
+    assert (
+        _known_label("Schredderdienst Köniz (nur Ortsteil Köniz)") == "Schredderdienst"
+    )
+    assert _known_label("Metall Sirnach/Wiezikon/Busswil") == "Metall"
+    # The longest known name wins: "Papier und Karton", not a shorter one.
+    assert _known_label("Papier und Karton Wil Nord") == "Papier und Karton"
+    # Word boundary only: no substring or mid-word matches.
+    assert _known_label("Metallware Wil") == "Metallware Wil"
+    assert _known_label("Altes Metall Wil") == "Altes Metall Wil"
+    # Exact and unknown labels are untouched.
+    assert _known_label("Grüntour") == "Grüntour"
+    assert _known_label("Kompostplatz Schönenberg") == "Kompostplatz"
+    assert _known_label("Sammelstelle Schönenberg") == "Sammelstelle Schönenberg"
+
+
+@pytest.mark.parametrize(
+    "address",
+    [
+        "Bragernes Torg 13, Lier",
+        "Bragernes Torg 13, 3414 Drammen",
+        "Lierstranda 78 C, 3414 Lierstranda",
+        "Lierstranda 78",
+    ],
+)
+def test_rfd_calendar_5xx_fallback_rejects_mismatched_address(address: str) -> None:
+    from curl_cffi.requests import Response
+    from waste_collection_schedule.exceptions import (
+        SourceArgumentNotFoundWithSuggestions,
+    )
+    from waste_collection_schedule.service.RfdCalendar import _CalendarClient
+
+    class _SearchResponse:
+        def raise_for_status(self):
+            return None
+
+        def json(self):
+            return {
+                "suggestions": [
+                    {
+                        "street": "Bragernes Torg",
+                        "number": "13",
+                        "postalCode": "3017",
+                        "city": "Drammen",
+                        "label": "Bragernes Torg 13, 3017 Drammen",
+                        "url": "?gate=Bragernes%20Torg&nr=13&postnr=3017",
+                    },
+                    {
+                        "street": "Lierstranda",
+                        "number": "78 A",
+                        "postalCode": "3414",
+                        "city": "Lierstranda",
+                        "label": "Lierstranda 78 A, 3414 Lierstranda",
+                        "url": "?gate=Lierstranda&nr=78A&postnr=3414",
+                    },
+                ]
+            }
+
+    client = _CalendarClient(address)
+    lookup = Response()
+    lookup.status_code = 500
+    client._session = MagicMock()
+    client._session.get.side_effect = [lookup, _SearchResponse()]
+    with pytest.raises(SourceArgumentNotFoundWithSuggestions):
+        client.retrieve()
+    assert client._session.get.call_count == 2
+
+
+@pytest.mark.parametrize(
+    ("address", "result_number", "expected_query"),
+    [
+        (
+            "Lierstranda 112 A og B, 3414 Lierstranda",
+            "112 A og B",
+            "Lierstranda 112a og b",
+        ),
+        ("Lierstranda 112, 3414 Drammen", "112", "Lierstranda 112"),
+    ],
+)
+def test_rfd_calendar_5xx_fallback_matches_number_and_prefers_postcode(
+    address: str, result_number: str, expected_query: str
+) -> None:
+    from curl_cffi.requests import Response
+    from waste_collection_schedule.service.RfdCalendar import (
+        SEARCH_URL,
+        _CalendarClient,
+    )
+
+    class _SearchResponse:
+        def raise_for_status(self):
+            return None
+
+        def json(self):
+            return {
+                "suggestions": [
+                    {
+                        "street": "Lierstranda",
+                        "number": result_number,
+                        "postalCode": "3414",
+                        "city": "Lierstranda",
+                        "label": f"Lierstranda {result_number}, 3414 Lierstranda",
+                        "url": f"?gate=Lierstranda&nr={result_number}&postnr=3414",
+                    }
+                ]
+            }
+
+    class _PrintResponse:
+        text = (
+            '<ul class="navigationlist--pickup">'
+            '<li class="navigationlist__item--title">Restavfall</li>'
+            '<li class="navigationlist__item--pickup">7. desember 2026</li>'
+            "</ul>"
+        )
+
+        def raise_for_status(self):
+            return None
+
+    client = _CalendarClient(address)
+    lookup = Response()
+    lookup.status_code = 500
+    client._session = MagicMock()
+    client._session.get.side_effect = [lookup, _SearchResponse(), _PrintResponse()]
+
+    mode, raw = client.retrieve()
+    assert mode == "html"
+    entries = client.parse((mode, raw))
+
+    assert [entry["type"] for entry in entries] == ["Restavfall"]
+    search_call = client._session.get.call_args_list[1]
+    assert search_call.args == (SEARCH_URL,)
+    assert search_call.kwargs["params"] == {"q": expected_query}
+
+
+def _hastings_hit(location: str, hit_id: int) -> dict:
+    return {
+        "id": hit_id,
+        "property_location": location,
+        "value": f"{location} ({hit_id})",
+        "valuation_id": f"v{hit_id}",
+        "sufi_id": hit_id,
+        "ra_unique_id": hit_id,
+    }
+
+
+def _hastings_parse(day: str):
+    from waste_collection_schedule.service.HastingsCollectionCalendar import (
+        CalendarParser,
+    )
+
+    html = (
+        "<table><tr><th>Rubbish collection</th></tr>"
+        f"<tr><td>{day}. Every Week - Out by 7:00am</td></tr></table>"
+    )
+    response = _OpenCitiesResponse(json_data={"success": True, "html": html})
+    return CalendarParser()(response, _OpenCitiesSource(None, address="1 Main St"))
+
+
+@pytest.mark.parametrize(
+    ("day", "weekdays"),
+    [("THURSDAY", [3]), ("MONDAY/THURSDAY", [0, 3])],
+)
+def test_hastings_parser_uses_the_collection_weekday(day, weekdays) -> None:
+    schedules = _hastings_parse(day)
+
+    assert [schedule.start.weekday() for schedule in schedules] == weekdays
+
+
+def test_hastings_parser_rejects_an_unknown_day_name() -> None:
+    with pytest.raises(ValueError, match="Unknown collection day: SOMEDAY"):
+        _hastings_parse("SOMEDAY")
+
+
+def _hastings_retrieve(address: str, *locations: str) -> _OpenCitiesSource:
+    from waste_collection_schedule.service.HastingsCollectionCalendar import (
+        CalendarRetriever,
+    )
+
+    hits = [_hastings_hit(location, i) for i, location in enumerate(locations, 1)]
+
+    def responder(url, params):
+        if "do_search" in url:
+            return _OpenCitiesResponse(json_data=hits)
+        return _OpenCitiesResponse(json_data={"success": True, "html": "<table/>"})
+
+    source = _OpenCitiesSource(responder, address=address)
+    CalendarRetriever()(source)
+    return source
+
+
+def test_hastings_retriever_selects_exact_address_among_multiple_results() -> None:
+    source = _hastings_retrieve(
+        "200  heretaunga street east",
+        "1200 Heretaunga Street East HASTINGS 4122",
+        "200 Heretaunga Street East HASTINGS 4122",
+    )
+
+    assert source.session.calls[-1][1] == {"v": "v2", "s": 2, "r": 2}
+
+
+def test_hastings_retriever_raises_ambiguous_without_a_single_exact_match() -> None:
+    from waste_collection_schedule.exceptions import (
+        SourceArgAmbiguousWithSuggestions,
+    )
+
+    with pytest.raises(SourceArgAmbiguousWithSuggestions) as error:
+        _hastings_retrieve(
+            "1 Main Street",
+            "1 Main Street HASTINGS 4122",
+            "1 Main Street HAVELOCK NORTH 4130",
+        )
+
+    assert list(error.value.suggestions) == [
+        "1 Main Street HASTINGS 4122 (1)",
+        "1 Main Street HAVELOCK NORTH 4130 (2)",
+    ]
+
+
+@pytest.mark.parametrize(
+    ("address", "locations", "picked"),
+    [
+        (
+            "2 Main Street",
+            ("2 Main Street East HASTINGS 4122", "2 Main Street HASTINGS 4122"),
+            2,
+        ),
+        (
+            "2 Main Street",
+            ("12 Main Street HAVELOCK NORTH 4130", "2 Main Street HAVELOCK NORTH 4130"),
+            2,
+        ),
+        (
+            "2 Main Street",
+            ("12 Main Street 4122", "2 Main Street 4122"),
+            2,
+        ),
+        (
+            "2 main street hastings 4122",
+            ("12 Main Street HASTINGS 4122", "2 Main Street HASTINGS 4122"),
+            2,
+        ),
+    ],
+    ids=["street qualifier", "multi-word town", "no town", "full location"],
+)
+def test_hastings_retriever_matches_the_whole_street_address(
+    address, locations, picked
+) -> None:
+    source = _hastings_retrieve(address, *locations)
+
+    assert source.session.calls[-1][1] == {"v": f"v{picked}", "s": picked, "r": picked}
+
+
+def test_hastings_retriever_does_not_pick_a_qualified_street() -> None:
+    from waste_collection_schedule.exceptions import (
+        SourceArgAmbiguousWithSuggestions,
+    )
+
+    with pytest.raises(SourceArgAmbiguousWithSuggestions):
+        _hastings_retrieve(
+            "2 Main Street",
+            "12 Main Street HASTINGS 4122",
+            "2 Main Street East HASTINGS 4122",
+        )
+
+
+# --- WasteCalendarRetriever (bw_wastecalendar TYPO3 plugin) ---
+
+_BW_PAGE = "https://example.invalid/kalender.html"
+_BW_Q = "tx_bwwastecalendar_pi1"
+
+
+class _BwResponse:
+    def __init__(self, text: str = "", data: Any = None) -> None:
+        self.text = text
+        self._data = data
+
+    def json(self) -> Any:
+        return self._data
+
+    def raise_for_status(self) -> None:
+        return None
+
+
+def _bw_link(label: str, **query: str) -> str:
+    args = "&".join(f"{_BW_Q}[{k}]={v}" for k, v in query.items())
+    return f'<a href="/kalender.html?{args}&amp;cHash=x">{label}</a>'
+
+
+def _bw_page(*links: str) -> str:
+    return f"<html><body>{''.join(links)}</body></html>"
+
+
+_BW_FORM = (
+    "<html><body><form name='demand' action='/kalender.html?post=1'>"
+    "<input name='__trustedProperties' value='tp'>"
+    "</form></body></html>"
+)
+
+
+def _bw_street_link(name: str) -> str:
+    return _bw_link(
+        name, action="street", controller="Calendar", **{"demand][streetname": name}
+    )
+
+
+def _bw_number_link(label: str, ident: str) -> str:
+    return _bw_link(label, action="list", controller="Calendar", streetname=ident)
+
+
+def _bw_feed_link(ident: str) -> str:
+    return _bw_link(
+        "für 2026 als iCal", action="ics", controller="Calendar", streetname=ident
+    )
+
+
+class _BwSession:
+    def __init__(self, autocomplete: list[str], results: str, pages: dict[str, str]):
+        self.autocomplete = autocomplete
+        self.results = results
+        self.pages = pages
+        self.requests: list[str] = []
+
+    def get(self, url, params=None, headers=None):
+        self.requests.append(f"GET {url}")
+        if params and "term" in params:
+            return _BwResponse(data=self.autocomplete)
+        if url == _BW_PAGE:
+            return _BwResponse(_BW_FORM)
+        return _BwResponse(self.pages[url])
+
+    def post(self, url, data=None, headers=None):
+        self.requests.append(f"POST {url}")
+        return _BwResponse(self.results)
+
+
+def _bw_run(session: _BwSession, street: str, house_number: str | None = None):
+    from types import SimpleNamespace
+
+    from waste_collection_schedule.service.BwWasteCalendar import (
+        WasteCalendarRetriever,
+    )
+
+    params = {"street": street}
+    if house_number is not None:
+        params["house_number"] = house_number
+    source = SimpleNamespace(session=session, params=params)
+    retriever = WasteCalendarRetriever(
+        url=_BW_PAGE,
+        base_url="https://example.invalid",
+        house_number_argument="house_number",
+    )
+    return retriever(source)  # type: ignore[arg-type]
+
+
+def _bw_url(**query: str) -> str:
+    args = "&".join(f"{_BW_Q}[{k}]={v}" for k, v in query.items())
+    return f"https://example.invalid/kalender.html?{args}&cHash=x"
+
+
+def _bw_similar_streets_session(followed: str) -> _BwSession:
+    names = ["Briller Höhe", "Höhe", "Höhenstraße"]
+    results = _bw_page(*[_bw_street_link(n) for n in names])
+    pages = {
+        _bw_url(action="street", controller="Calendar", **{"demand][streetname": n}): (
+            followed
+            if n == "Höhe"
+            else _bw_page(_bw_number_link("2", "1"))  # a different street's picker
+        )
+        for n in names
+    }
+    pages[_bw_url(action="ics", controller="Calendar", streetname="814")] = "ICS"
+    return _BwSession(["Höhe"], results, pages)
+
+
+def test_bw_retriever_feeds_on_first_page_cause_no_extra_request() -> None:
+    session = _BwSession(["Höhe"], _bw_page(_bw_feed_link("814")), {})
+    session.pages[_bw_url(action="ics", controller="Calendar", streetname="814")] = "I"
+
+    responses = _bw_run(session, "Höhe")
+
+    assert [r.text for r in responses] == ["I"]
+    assert not any(
+        "action]=street" in r or "action=street" in r for r in session.requests
+    )
+    assert len(session.requests) == 4  # autocomplete, form, post, one feed
+
+
+def test_bw_retriever_street_list_follows_only_the_exact_match() -> None:
+    session = _bw_similar_streets_session(_bw_page(_bw_feed_link("814")))
+
+    responses = _bw_run(session, "höhe")
+
+    assert [r.text for r in responses] == ["ICS"]
+    followed = [r for r in session.requests if "demand][streetname]" in r]
+    url = _bw_url(
+        action="street", controller="Calendar", **{"demand][streetname": "Höhe"}
+    )
+    assert followed == [f"GET {url}"]
+
+
+def test_bw_retriever_street_list_without_exact_match_raises_with_suggestions() -> None:
+    from waste_collection_schedule.exceptions import (
+        SourceArgumentNotFoundWithSuggestions,
+    )
+
+    results = _bw_page(_bw_street_link("Briller Höhe"), _bw_street_link("Höhenstraße"))
+    session = _BwSession(["Höhe"], results, {})
+
+    with pytest.raises(SourceArgumentNotFoundWithSuggestions) as error:
+        _bw_run(session, "Höhe")
+
+    assert error.value.argument == "street"
+    assert list(error.value.suggestions) == ["Briller Höhe", "Höhenstraße"]
+    # Nothing similar was followed.
+    assert not any("demand][streetname]" in r for r in session.requests)
+
+
+@pytest.mark.parametrize(
+    ("house_number", "expected"), [("2a", "ICS-2a"), ("2A", "ICS-2a")]
+)
+def test_bw_retriever_followed_street_page_may_show_a_house_number_picker(
+    house_number, expected
+) -> None:
+    picker = _bw_page(_bw_number_link("2", "10"), _bw_number_link("2a", "11"))
+    session = _bw_similar_streets_session(picker)
+    session.pages[_bw_url(action="list", controller="Calendar", streetname="11")] = (
+        _bw_page(_bw_feed_link("11"))
+    )
+    session.pages[_bw_url(action="ics", controller="Calendar", streetname="11")] = (
+        "ICS-2a"
+    )
+
+    responses = _bw_run(session, "Höhe", house_number)
+
+    assert [r.text for r in responses] == [expected]
+
+
+def test_bw_retriever_followed_picker_without_house_number_raises() -> None:
+    from waste_collection_schedule.exceptions import (
+        SourceArgumentNotFoundWithSuggestions,
+    )
+
+    picker = _bw_page(_bw_number_link("2", "10"), _bw_number_link("2a", "11"))
+    session = _bw_similar_streets_session(picker)
+
+    with pytest.raises(SourceArgumentNotFoundWithSuggestions) as error:
+        _bw_run(session, "Höhe")
+
+    assert error.value.argument == "house_number"
+    assert list(error.value.suggestions) == ["2", "2a"]
+
+
+def test_bw_retriever_direct_house_number_picker_is_unchanged() -> None:
+    results = _bw_page(_bw_number_link("2", "10"), _bw_number_link("2a", "11"))
+    session = _BwSession(
+        ["Briller Höhe"],
+        results,
+        {
+            _bw_url(action="list", controller="Calendar", streetname="11"): _bw_page(
+                _bw_feed_link("11")
+            ),
+            _bw_url(action="ics", controller="Calendar", streetname="11"): "ICS-2a",
+        },
+    )
+
+    responses = _bw_run(session, "Briller Höhe", "2a")
+
+    assert [r.text for r in responses] == ["ICS-2a"]
+    assert not any("action]=street" in r for r in session.requests)

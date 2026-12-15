@@ -1,9 +1,11 @@
 ---
 title: Zweckverband Abfallwirtschaft Oberes Elbtal
 url: https://www.zaoe.de/
+extra_doc: |
+  > ⚠️ ZAOE ends its iCal feed at the end of 2026. Please switch to the [abfall_io_graphql](/doc/source/abfall_io_graphql.md) source, which covers ZAOE via abfall.io.
 howto:
   en: |
-    - Go to <https://www.zaoe.de/abfallkalender/entsorgungstermine/abholtermine/> and select your location.  
+    - Go to <https://www.zaoe.de/abfallkalender/entsorgungstermine/abholtermine/> and select your location.
     - Click on `(als iCal-Abonnement)` to get a webcal link.
     - Use this link as the `url` parameter.
 test_cases:

@@ -44,10 +44,10 @@ Two styles; the guide is `doc/contributing_source.md`.
 Required metadata (class attrs for pipeline, module-level for legacy): `TITLE`, `DESCRIPTION`, `URL`, `COUNTRY`, `TEST_CASES` (non-empty). Strongly encouraged: `SOURCE_CODEOWNERS = ["@handle"]` (ICS YAML: `codeowners:`).
 
 - **`COUNTRY`**: lowercase ISO 3166-1 code from `COUNTRYCODES` in `update_docu_links.py`. UK is `"uk"` (not `"gb"`), Canada `"ca"`, Slovenia `si`. An invalid value silently drops the source from all listings.
-- **Languages**: ISO 639-1 (Slovenian is `sl`, not `si`). Allowed keys: `LANGUAGES` in `update_docu_links.py` (currently `en de it fr nl sl da fi`). For any other language, strip it from the PR and open a separate issue `Add <lang> (xx) language support to PARAM_TRANSLATIONS allowlist`. A language is only added to `LANGUAGES` together with `waste_types.SUPPORTED_LANGUAGES` and complete translations (`waste_types` names, `field_terms` labels, `default_translations.py`).
+- **Languages**: ISO 639-1 (Slovenian is `sl`, not `si`). Allowed keys: `LANGUAGES` in `update_docu_links.py` (currently `en de it fr nl sl da fi sv nb sk hr pl`). For any other language, strip it from the PR and open a separate issue `Add <lang> (xx) language support to PARAM_TRANSLATIONS allowlist`. A language is only added to `LANGUAGES` together with `waste_types.SUPPORTED_LANGUAGES` and complete translations (`waste_types` names, `field_terms` labels, `default_translations.py`).
 - **Pipeline-only rules (gated in `tests/test_new_architecture.py`)**:
   - Declare `WASTE_TYPES` explicitly as what the cassette replay produces (`[]` only for a bare transformer with no `type_value_map`).
-  - One cassette per `TEST_CASES` entry under `tests/fixtures/<module>/`, named by the slugged case key. The backlogs `SOURCES_AWAITING_CASSETTE` / `CASES_AWAITING_CASSETTE` are debt registers: never add to them, delete a line when you record it. Lower `FALLBACK_BUDGET` in `tests/test_offline_fixtures.py` when re-recording.
+  - One cassette per `TEST_CASES` entry under `tests/fixtures/<module>/`, named by the slugged case key. The backlogs `SOURCES_AWAITING_CASSETTE` / `CASES_AWAITING_CASSETTE` are debt registers: never add to them, delete a line when you record it. A login source whose recording would leak the account holder's data goes in `SOURCES_CASSETTE_EXCLUDED_FOR_PRIVACY` (with a reason) instead. Lower `FALLBACK_BUDGET` in `tests/test_offline_fixtures.py` when re-recording.
   - Reuse, don't define: no `Retriever`/`Parser` subclass, step override, or module-level function issuing the provider's HTTP inside a source module. Declare requests with `retrievers.Lookup` / `Request` / `Chain` / `Suggestions` and keep only a pure `pick` in the source. Put the behaviour in a shared component under `service/` (or the retrievers/parsers modules). Never add a source to `SOURCE_LOCAL_STEP_EXCEPTIONS` or `SOURCES_HAND_ROLLING_RETRIEVAL`.
   - Multi-provider coverage via `REGIONS`; a large registry goes in `doc/regions/<source>.yaml` via `regions.from_yaml()`. That is build-time only (`doc/` is not shipped in a HACS install, so `from_yaml()` yields `[]` at runtime): a registry the source needs *while fetching* must stay in Python. Never `EXTRA_INFO`, `PARAM_TRANSLATIONS`, `PARAM_DESCRIPTIONS` or `HOW_TO_GET_ARGUMENTS_DESCRIPTION` (labels come from `field_terms.py`; guidance goes in `HOWTO`).
   - Use `RAISE_ON_EMPTY = True` on address/lookup sources.
@@ -58,22 +58,32 @@ Required metadata (class attrs for pipeline, module-level for legacy): `TITLE`, 
 
 **Never:**
 - hardcoded dates or schedules (fetch live);
-- login-required endpoints;
+- login-required endpoints, unless the account holder maintains the source as a code owner (`SOURCE_CODEOWNERS`) or provides a test account; maintainers never create accounts themselves, and BankID/MitID/2FA flows stay out;
 - `if __name__ == "__main__":` blocks or dummy params like `_`;
 - a new source for a provider already on a shared platform (ICS YAML incl. `recollect.yaml` and `mein_abfallkalender_online.yaml`, `recyclecoach_com`, `c_trace_de`, and every platform in the guide's "Reusable service platforms" table): check first;
 - a dedicated `tests/test_<source>.py`. `TEST_CASES` plus cassettes plus a live `test_sources.py` run is the expected coverage; add one only for logic cases cannot exercise, with network mocked.
 
 ## Generated files: never edit, never run `update_docu_links.py`
 
-CI regenerates these after every push to `master`. If a PR diff touches one, revert with `git checkout upstream/<base> -- <file>`, where `<base>` is the PR's target branch (`master` or `release/3.0.0`):
+CI regenerates these after every push to `master` / `release/**` (the "Update generated documentation" workflow). Fully generated files are marked `linguist-generated=true` in `.gitattributes`. A PR check (`tools/check_generated_files.py`) rejects edits to those files, except the dashboard-card bundle and the docs bot. If a PR diff touches a fully generated file, revert with `git checkout upstream/<base> -- <file>`, where `<base>` is the PR's target branch (`master` or `release/3.0.0`).
 
-- `README.md`, `info.md`
+Fully generated (hard-blocked in PRs):
+
 - `custom_components/waste_collection_schedule/sources.json`, `source_metadata.json`
-- `custom_components/waste_collection_schedule/translations/*.json` (only the `config.step.args_*` sections are generated; `options.step.init` is hand-maintained)
-- `custom_components/waste_collection_schedule/waste_collection_schedule/translations/*.json`
-- `doc/ics/*.md`, and `doc/source/<id>.md` for pipeline sources
+- `.github/source_owners.json`
+- `doc/ics/*.md` (from `doc/ics/yaml/*.yaml`)
+- `doc/source/<id>.md` for pipeline sources that have no hand-written `service` section
 
-Hand-edited: source modules, `doc/source/<id>.md` for legacy sources, `doc/source/ics.md` and `static.md`, `doc/ics/yaml/*.yaml` (list further providers under `regions:`, not the old `extra_info:`; a `howto` may also list per-provider service URLs, which are maintained separately from `regions[].url`), `CHANGELOG.md` and `manifest.json` (release time only).
+Partly generated (warning only; do not edit the generated portions):
+
+- `README.md` and `info.md` (only the country list between the section markers is generated; the intro is hand-maintained). After the next docs CI run, README's country section starts with an HTML comment saying it is generated. `info.md` cannot have an extra comment line inside the table without breaking HACS/GitHub rendering; the existing `<!--Begin of country section-->` marker is the boundary.
+- `custom_components/waste_collection_schedule/translations/*.json` — only `config.step.args_*` / `reconfigure_*` are generated. `options.step.init` and the common UI are hand-maintained; edit `translation_templates/` for a seeded language. These files are *not* hard-blocked so legitimate UI translation edits can land.
+
+The dashboard-card bundle `custom_components/waste_collection_schedule/frontend/waste-collection-cards.js` (and `THIRD-PARTY-NOTICES.txt`) is generated by `npm run build` in `frontend/`. Rebuild and commit it when you change `frontend/src`; the frontend workflow checks that it matches. It is exempt from the generated-file hard block.
+
+Pipeline source docs and `doc/ics/*.md` will gain a `<!-- This file is generated by update_docu_links.py. ... -->` header on the next docs CI run. Do not add that header by hand, and do not run `update_docu_links.py` in a PR.
+
+Hand-edited: source modules, `doc/source/<id>.md` for legacy sources, `doc/source/ics.md`, `static.md` and `multiple.md`, `doc/ics/yaml/*.yaml` (list further providers under `regions:`, not the old `extra_info:`; a `howto` may also list per-provider service URLs, which are maintained separately from `regions[].url`), `CHANGELOG.md` and `manifest.json` (release time only).
 
 ## Git and GitHub
 

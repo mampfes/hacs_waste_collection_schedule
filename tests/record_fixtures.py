@@ -20,8 +20,9 @@ import sys
 
 import dateutil.parser  # noqa: F401
 
-sys.path.insert(
-    0,
+# Appended, not inserted first: the component folder holds HA platform modules
+# such as select.py that would otherwise shadow the standard library.
+sys.path.append(
     os.path.join(
         os.path.dirname(__file__),
         "../custom_components/waste_collection_schedule",
@@ -170,7 +171,12 @@ def record_cascading_choices(module_name: str) -> bool:
     }
     try:
         resolved = []
-        with cassette.recording(path, today, extra=extra):
+        # A process-level rows cache (luxembourg_lu) must not hide the HTTP
+        # this walk is meant to record.
+        if getattr(source_cls, "_choice_rows", "absent") != "absent":
+            source_cls._choice_rows = None
+        scrub = cassette_scrubbers.for_choices(module_name)
+        with cassette.recording(path, today, extra=extra, scrub=scrub):
             selections = dict(context)
             for field in fields:
                 if field not in expected:

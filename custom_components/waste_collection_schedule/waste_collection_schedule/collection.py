@@ -3,7 +3,12 @@ import logging
 from typing import TYPE_CHECKING, Any, Union, overload
 
 from .colors import normalize_color
-from .waste_types import WasteType, display_name
+from .waste_types import (
+    DEFAULT_DISPLAY_LANGUAGE,
+    WasteType,
+    display_name,
+    normalize_language,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -73,11 +78,15 @@ class Collection:
         self._waste_type = waste_type
         self._source_color = normalize_color(color)
         self._color_override: str | None = None
+        self._color_override_source = "customize"
         self._type_override: str | None = None
+        self._customize_key: str | None = None
         self._icon_override: str | None = None
         self._picture: str | None = None
         self._location: str | None = None
         self._description: str | None = None
+        self._original_label: str | None = None
+        self._bin_label: str | None = None
         # True only when _description was filled in by a transformer's
         # carry_raw_label fallback (transformers.BaseTransformer._collections),
         # never when the source set its own description (e.g. via
@@ -86,6 +95,11 @@ class Collection:
         # auto-carried fallback text without ever touching a source's genuine
         # per-event description.
         self._description_is_raw_label_fallback: bool = False
+        # Language of the canonical display name (``type``). Bound by whoever
+        # renders the collection (SourceShell, the config flow) rather than read
+        # from a process-wide setting, so concurrent fetches with different
+        # languages cannot see each other's labels (#7025).
+        self._display_language: str = DEFAULT_DISPLAY_LANGUAGE
 
     @property
     def date(self) -> datetime.date:
@@ -100,8 +114,18 @@ class Collection:
         return self._waste_type
 
     @property
+    def display_language(self) -> str:
+        return self._display_language
+
+    def set_display_language(self, language: str | None) -> None:
+        """Render ``type`` in ``language`` (base code; falls back to English)."""
+        self._display_language = normalize_language(language)
+
+    @property
     def type(self) -> str:
-        return self._type_override or display_name(self._waste_type)
+        return self._type_override or display_name(
+            self._waste_type, self._display_language
+        )
 
     @property
     def icon(self) -> str:
@@ -115,16 +139,17 @@ class Collection:
     @property
     def color_source(self) -> str:
         if self._color_override is not None:
-            return "customize"
+            return self._color_override_source
         return "source" if self._source_color is not None else "default"
 
     def set_source_color(self, color: str | None):
         """Attach a provider's display color without changing the global type."""
         self._source_color = normalize_color(color)
 
-    def set_color(self, color: str | None):
+    def set_color(self, color: str | None, *, source: str = "customize"):
         """Set or clear a user customization, preserving the source default."""
         self._color_override = normalize_color(color)
+        self._color_override_source = source
 
     @property
     def picture(self):
@@ -136,7 +161,49 @@ class Collection:
 
     @property
     def description(self):
+        # A transformer's carry_raw_label fallback that just repeats the
+        # canonical name in the bound display language adds nothing. This is
+        # decided here, at render time, because the transformer runs inside
+        # fetch() and does not know the display language (#7025).
+        if (
+            self._description_is_raw_label_fallback
+            and self._description
+            == display_name(self._waste_type, self._display_language)
+        ):
+            return None
         return self._description
+
+    @property
+    def original_label(self) -> str | None:
+        """Provider label for filtering and metadata, independent of description."""
+        return self._original_label
+
+    def set_original_label(
+        self, label: str | None, *, for_identity: bool = True
+    ) -> None:
+        """Retain the label; use it for bin identity only when the source opts in."""
+        self._original_label = _clean_optional_str(label)
+        self._bin_label = self._original_label if for_identity else None
+
+    @property
+    def _bin_identity(self) -> str:
+        return self._bin_label or self.waste_type.id
+
+    def _merge_description(self, other: "Collection") -> None:
+        # An equal genuine description must promote a fallback too; otherwise
+        # a later language change could hide the source's own metadata.
+        if (
+            other.description
+            and other.description == self.description
+            and not other.description_is_raw_label_fallback
+        ):
+            self._description_is_raw_label_fallback = False
+        if other.description and other.description != self.description:
+            self.set_description(
+                ", ".join(
+                    dict.fromkeys(filter(None, [self.description, other.description]))
+                )
+            )
 
     @property
     def description_is_raw_label_fallback(self) -> bool:
@@ -153,6 +220,8 @@ class Collection:
         ``description_is_raw_label_fallback`` before clearing it.
         """
         self._description = _clean_optional_str(description)
+        if self._original_label is None:
+            self.set_original_label(description)
         self._description_is_raw_label_fallback = True
 
     def set_type(self, t: str):
@@ -179,6 +248,7 @@ class Collection:
             "date": self._date.isoformat(),
             "type": self.type,
             "type_id": self.waste_type.id,
+            "original_label": self.original_label,
             "color": self.color,
             "color_source": self.color_source,
             "icon": self.icon,
@@ -186,9 +256,58 @@ class Collection:
         }
         if self._location is not None:
             d["location"] = self._location
-        if self._description is not None:
-            d["description"] = self._description
+        if self.description is not None:
+            d["description"] = self.description
         return d
+
+    # State that as_dict() (the display view) drops but customize and the
+    # aggregator read, so a stored collection is restored exactly.
+    _STORED_STATE = (
+        "source_color",
+        "color_override",
+        "color_override_source",
+        "type_override",
+        "customize_key",
+        "icon_override",
+        "picture",
+        "location",
+        "description",
+        "original_label",
+        "bin_label",
+        "description_is_raw_label_fallback",
+    )
+
+    def as_storage_dict(self) -> dict:
+        """Return the full state for from_storage_dict().
+
+        Changing the keys needs a version bump of every Store that persists it.
+        """
+        wt = self._waste_type
+        return {
+            "date": self._date.isoformat(),
+            "waste_type": {
+                "id": wt.id,
+                "icon": wt.icon,
+                "color": wt.color,
+                "names": wt.names,
+            },
+            **{k: getattr(self, f"_{k}") for k in self._STORED_STATE},
+        }
+
+    @staticmethod
+    def from_storage_dict(d: dict) -> "Collection":
+        """Rebuild a collection from as_storage_dict()."""
+        from .waste_types import ALL_TYPES
+
+        # canonical types from the catalogue: newer names, icons and colours
+        # apply, and identity checks such as `waste_type is PAPER` hold
+        waste_type = next(
+            (t for t in ALL_TYPES if t.id == d["waste_type"]["id"]), None
+        ) or WasteType(**d["waste_type"])
+        c = Collection(datetime.date.fromisoformat(d["date"]), waste_type)
+        for k in Collection._STORED_STATE:
+            setattr(c, f"_{k}", d[k])
+        return c
 
     def __getitem__(self, key):
         return self.as_dict()[key]
