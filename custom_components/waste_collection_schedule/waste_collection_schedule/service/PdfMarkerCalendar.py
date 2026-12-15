@@ -224,6 +224,10 @@ class MarkerCalendarParser(Parser["list[tuple[datetime.date, str]]"]):
         continuation_pages: reuse a heading page's month columns on its following
             page when that page has no headings (a facing-page calendar).
         include_strokes: retain stroke-only pictograms as well as filled ones.
+        include_images: also read embedded raster images as symbols, one per
+            colour covering at least a fifth of the image (see
+            ``PdfWordLayoutParser``), for a calendar that pastes some marked
+            cells as pictures, such as a day cell split between two colours.
         text_markers: printed annotations such as zone letters mapped to labels;
             they bind to day numbers using the same placement and row reach.
         symbol_text: the source param naming the text printed inside the
@@ -252,6 +256,7 @@ class MarkerCalendarParser(Parser["list[tuple[datetime.date, str]]"]):
         read_headings: bool = True,
         continuation_pages: bool = False,
         include_strokes: bool = False,
+        include_images: bool = False,
         text_markers: Mapping[str, str] | None = None,
         symbol_text: str | None = None,
     ):
@@ -272,6 +277,7 @@ class MarkerCalendarParser(Parser["list[tuple[datetime.date, str]]"]):
         self.read_headings = read_headings
         self.continuation_pages = continuation_pages
         self.include_strokes = include_strokes
+        self.include_images = include_images
         self.text_markers = dict(text_markers or {})
         self.symbol_text = symbol_text
 
@@ -282,6 +288,7 @@ class MarkerCalendarParser(Parser["list[tuple[datetime.date, str]]"]):
             min_words=28,
             include_form_text=self.include_form_text,
             include_strokes=self.include_strokes,
+            include_images=self.include_images,
         )(response, source)[0]
         name = response_shape.source_name(source)
         url = str(getattr(response, "url", "") or "")
