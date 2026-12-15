@@ -1,9 +1,8 @@
 """A UK council "property" bins portal (``/property/{uprn}``).
 
-Bridgend (bridgendportal.azurewebsites.net) and Shropshire
-(bins.shropshire.gov.uk) run the same portal: the page for a UPRN lists one
-table row per service, its name in ``td.service-name`` and its next date in
-``td.next-service`` after a label ("Next Service 01/10/2026")::
+Bridgend (bridgendportal.azurewebsites.net) runs this portal: the page for a
+UPRN lists one table row per service, its name in ``td.service-name`` and its
+next date in ``td.next-service`` after a label ("Next Service 01/10/2026")::
 
     retrieve = HttpGetRetriever(url=lambda uprn, **_: f"{SITE}/property/{uprn}")
     parse = next_service_parser()
