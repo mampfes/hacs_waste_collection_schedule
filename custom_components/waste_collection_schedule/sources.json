@@ -22273,6 +22273,14 @@
       "id": "muellmax_de"
     },
     {
+      "title": "Stadt Mannheim",
+      "module": "abfallnavi_de",
+      "default_params": {
+        "service": "mannheim"
+      },
+      "id": "abfallnavi_de"
+    },
+    {
       "title": "Stadt Memmingen",
       "module": "awido_de",
       "default_params": {
