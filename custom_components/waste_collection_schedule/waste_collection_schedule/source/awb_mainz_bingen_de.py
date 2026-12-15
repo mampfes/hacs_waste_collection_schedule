@@ -20,7 +20,7 @@ class Source(BaseSource):
     PARAMS = KawSource.PARAMS
     WASTE_TYPES = KawSource.WASTE_TYPES
     HOWTO: ClassVar[dict] = {
-        "en": "This legacy source name remains deprecated: KAW moved the calendar of Landkreis Mainz-Bingen to Müllmax. Use muellmax_de with service Mzb and mm_frm_ort_sel set to your town as in the Ort list of https://www.muellmax.de/abfallkalender/mzb/res/MzbStart.php. Existing bezirk, ort and saved strasse arguments remain accepted; only ort is used."
+        "en": "This legacy source name remains deprecated: KAW moved the calendar of Landkreis Mainz-Bingen to Müllmax. Use muellmax_de with service Mzb and mm_frm_ort_sel set to your town as in the Ort list of https://www.muellmax.de/abfallkalender/mzb/res/MzbStart.php. Existing bezirk, ort and saved strasse arguments remain accepted; only ort is used. Sources set up in the UI are switched to muellmax_de automatically (same entities); YAML configurations have to be changed by hand."
     }
     retrieve = KawSource.retrieve
     parse = KawSource.parse

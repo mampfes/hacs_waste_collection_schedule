@@ -500,6 +500,15 @@ async def async_migrate_entry(hass: HomeAssistant, config_entry: ConfigEntry) ->
                 new_data["args"]["street"] = new_data["args"]["strasse"]
                 del new_data["args"]["strasse"]
 
+        if config_entry.version < 4 or (
+            config_entry.version == 4 and config_entry.minor_version < 1
+        ):
+            # KAW moved the Landkreis Mainz-Bingen calendar to Müllmax (#8400).
+            # Both deprecated names already fetch muellmax_de (service Mzb) by
+            # town alone, so switch the entry over with the same town (#8395).
+            # The entry, and with it every entity id, stays the same.
+            _migrate_mainz_bingen_to_muellmax(new_data)
+
         if config_entry.version < 3:
             await _migrate_registry_unique_ids(hass, config_entry, old_registry_base)
 
@@ -523,6 +532,35 @@ async def async_migrate_entry(hass: HomeAssistant, config_entry: ConfigEntry) ->
         _LOGGER.debug("Migration to version %s successful", config_entry.version)
 
     return True
+
+
+_MAINZ_BINGEN_SOURCES = ("awb_mainz_bingen_de", "kaw_mainz_bingen_de")
+
+
+def _migrate_mainz_bingen_to_muellmax(data: dict[str, Any]) -> None:
+    """Point a deprecated Mainz-Bingen entry at muellmax_de (service Mzb).
+
+    Müllmax selects the calendar by town alone: the old `ort` becomes
+    `mm_frm_ort_sel`, and the saved legacy `bezirk` / `strasse` arguments,
+    which both deprecated sources already ignored, are dropped. An entry
+    without a town is left on the deprecated source, which keeps working and
+    logs its deprecation notice.
+    """
+    source_name = data.get(const.CONF_SOURCE_NAME)
+    if source_name not in _MAINZ_BINGEN_SOURCES:
+        return
+    args = data.get(const.CONF_SOURCE_ARGS)
+    ort = str(args.get("ort") or "").strip() if isinstance(args, dict) else ""
+    if not ort:
+        _LOGGER.warning(
+            "Cannot migrate %s to muellmax_de: no ort configured. "
+            "Please reconfigure it as muellmax_de with service Mzb.",
+            source_name,
+        )
+        return
+    _LOGGER.info("Migrating %s to muellmax_de (service Mzb)", source_name)
+    data[const.CONF_SOURCE_NAME] = "muellmax_de"
+    data[const.CONF_SOURCE_ARGS] = {"service": "Mzb", "mm_frm_ort_sel": ort}
 
 
 def _get_source_unique_id(data: Mapping[str, Any]) -> str | None:

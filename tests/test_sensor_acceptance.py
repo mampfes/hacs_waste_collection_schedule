@@ -621,3 +621,104 @@ async def test_remove_entry_clears_only_its_legacy_repair(running_entry, ha):
         is not None
     )
     assert entry.entry_id not in ha.data[DOMAIN]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("old_source", ["awb_mainz_bingen_de", "kaw_mainz_bingen_de"])
+async def test_mainz_bingen_entry_migrates_to_muellmax(ha, old_source):
+    from sensor_fixtures import entry_for
+
+    from custom_components.waste_collection_schedule.const import (
+        CONFIG_MINOR_VERSION,
+        CONFIG_VERSION,
+    )
+    from custom_components.waste_collection_schedule.init_ui import async_migrate_entry
+
+    options = {"sensors": [{"name": "Paper", "types": ["paper"]}]}
+    entry = entry_for(ha, options)
+    ha.config_entries.async_update_entry(
+        entry,
+        data={
+            "name": old_source,
+            "args": {
+                "bezirk": "Stadt Ingelheim",
+                "ort": " Ingelheim Süd ",
+                "strasse": "Bahnhofstraße",
+            },
+        },
+    )
+    entry_id = entry.entry_id
+    assert await async_migrate_entry(ha, entry)
+    assert entry.data == {
+        "name": "muellmax_de",
+        "args": {"service": "Mzb", "mm_frm_ort_sel": "Ingelheim Süd"},
+    }
+    assert (entry.version, entry.minor_version) == (
+        CONFIG_VERSION,
+        CONFIG_MINOR_VERSION,
+    )
+    # Same entry, so every entity keeps its id; sensor records are untouched.
+    assert entry.entry_id == entry_id
+    assert entry.options == options
+
+
+@pytest.mark.asyncio
+async def test_mainz_bingen_v2_entry_migrates_to_muellmax_with_sensor_catalogue(ha):
+    from sensor_fixtures import entry_for
+
+    from custom_components.waste_collection_schedule.init_ui import async_migrate_entry
+
+    entry = entry_for(
+        ha,
+        {
+            "sensors": [
+                {
+                    "name": "Old paper",
+                    "types": [PAPER.names["en"]],
+                    "value_template": LEGACY_VALUE_TEMPLATE,
+                }
+            ]
+        },
+        version=2,
+    )
+    ha.config_entries.async_update_entry(
+        entry,
+        data={
+            "name": "kaw_mainz_bingen_de",
+            "args": {"bezirk": "Verbandsgemeinde Rhein-Selz", "ort": "mOmMenHeiM"},
+        },
+    )
+    assert await async_migrate_entry(ha, entry)
+    assert entry.data == {
+        "name": "muellmax_de",
+        "args": {"service": "Mzb", "mm_frm_ort_sel": "mOmMenHeiM"},
+    }
+    assert entry.options["sensors"][0]["types"] == ["paper"]
+
+
+@pytest.mark.asyncio
+async def test_mainz_bingen_entry_without_town_stays_on_deprecated_source(ha):
+    from sensor_fixtures import entry_for
+
+    from custom_components.waste_collection_schedule.const import CONFIG_MINOR_VERSION
+    from custom_components.waste_collection_schedule.init_ui import async_migrate_entry
+
+    entry = entry_for(ha, {"sensors": []})
+    data = {"name": "awb_mainz_bingen_de", "args": {"bezirk": "Stadt Bingen"}}
+    ha.config_entries.async_update_entry(entry, data=data)
+    assert await async_migrate_entry(ha, entry)
+    assert entry.data == data
+    assert entry.minor_version == CONFIG_MINOR_VERSION
+
+
+@pytest.mark.asyncio
+async def test_minor_version_migration_leaves_other_sources_alone(ha):
+    from sensor_fixtures import entry_for
+
+    from custom_components.waste_collection_schedule.init_ui import async_migrate_entry
+
+    entry = entry_for(ha, {"sensors": []})
+    data = {"name": "muellmax_de", "args": {"service": "Awm", "mm_frm_str_sel": "X"}}
+    ha.config_entries.async_update_entry(entry, data=data)
+    assert await async_migrate_entry(ha, entry)
+    assert entry.data == data
