@@ -60,6 +60,9 @@ def _clean(label: str) -> str:
         return "glas"
     if text.startswith("grüne tonne plus"):
         return "wertstoffe"
+    # ZAOE names its packaging bins by size ("Gelbe Tonne 1.100l Behälter").
+    if text.startswith("gelbe tonne"):
+        return "wertstoffe"
     if text.startswith("sperrmüll"):
         return "sperrmüll"
     if text.startswith("alttextilien"):
