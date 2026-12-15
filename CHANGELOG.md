@@ -4,6 +4,131 @@ All notable changes to this project will be documented in this file.
 
 Releases are listed in reverse chronological order.
 
+## [3.0.0-beta.13] - 2026-12-15
+
+This is a pre-release (beta) following beta.12. It adds 16 new sources and 7 further additions to existing sources, retires the Reinis service and the legacy AVR Kommunal entries, fixes about 60 sources and shared services whose providers changed their sites or APIs, and brings the integration up to date with Home Assistant 2026.12. It includes all fixes from the stable v2.37.0 release (ported to the pipeline, see #8520). If you tried an earlier beta, please update; if you haven't yet, opt in via HACS' "show beta versions" toggle. Please help us test it and report problems as regular GitHub issues. Stable installs are unaffected until 3.0.0 ships. Users skipping earlier betas should also read the migration/breaking-change notes of beta.9 and beta.12.
+
+**This is a pre-release of a major version with breaking changes.** Sources migrated to the BaseSource pipeline report canonical, localised waste-type labels instead of the labels of earlier versions, so exact label strings in automations, templates, customisations and cards may need updating. In this beta the following also need your attention:
+
+- **awv_ot_de** requires a personal `api_key` (request it at https://awv-ot.de/api-zugang), as in v2.37.0.
+- **hvcgroep_nl**: the `reinis` service is gone (see "Removed").
+- **abfall_io**: the AVR Kommunal entries are gone; use `abfall_io_graphql` (see "Removed").
+- Waste-type labels change for awista_kommunal_de ("Wertstoff" is now Recyclables), boston_gov_uk (food waste caddy) and abfall_io_graphql (ZAOE Gelbe Tonne is now Recyclables).
+
+**Upgrade guidance:** back up Home Assistant before updating a beta. Entries migrated to entry version 4 in beta.9 cannot be loaded by older integration versions, so restore a backup before downgrading.
+
+A warm welcome and huge thank-you to our **first-time contributors** in this release:
+@adamszalapski, @adkulik, @AndiLoh81, @anubhavlal07, @bernif68, @danielLutziger, @diksm8, @hoizi89, @jmichelsen, @Jopinder, @joshua-dessol, @JRK0469, @kornelijusp, @LukaszC86, @marcotisi, @OnSerious, @richclev, @Schnillonski, @sebastianmarschall, @smuteau, @synogen and @Till890. 🎉
+Thanks as well to our returning contributors (@5ila5, @alehofde, @aliassar, @awv-ot, @bexem, @cebor, @CodeBrauer, @costajohnt, @dirtyvanity, @dtpazz, @eatoff8, @EveningProgger, @flohzirkus666, @Fr1arSK, @frostaholic, @HoneyBearTech, @iScabrous, @kamaradclimber, @kirill-morozov-n, @m1ckyb, @nisori, @ruaan-deysel, @shaguarger, @sh00t2kill, @Skalar06, @snbd, @thomasgregg, @timocov, @Zaunei, @zivagolee) for the fixes, sources and migrations below.
+
+### Removed
+
+- removed the `reinis` service from hvcgroep_nl: Reinis moved to a new website and its address API answers 404 for every address. Use the generic `ics` source with the per-address subscription link from https://reinis.nl/kalender (#8483)
+- removed the "AVR Kommunal" and "Rhein-Neckar-Kreis" entries (shared dead key) from abfall_io, because AVR Kommunal's legacy abfall.io key returns HTTP 401. **Action needed:** re-add AVR Kommunal with the `abfall_io_graphql` source, which now includes it with resolved bin labels (thanks @CodeBrauer) (#8349)
+
+### Added Sources
+
+- added GAF Fricktal (gaf_fricktal_ch), Switzerland (#8500)
+- added Wetzikon ZH (wetzikon_zh_ch), Switzerland (thanks @danielLutziger) (#8223)
+- added AWB Landkreis Neu-Ulm (awb_neu_ulm_de), Germany (thanks @flohzirkus666) (#8431)
+- added Chiemgau Recycling - Stadt Rosenheim (chiemgau_recycling_rosenheim), Germany (thanks @cebor) (#8423)
+- added Gelbe Tonne München-Ost (Knettenbrech + Gurdulic) (gelbe_tonne_muenchen_ost_de), Germany (thanks @OnSerious) (#8249)
+- added Aurolzmünster (aurolzmuenster_at), Austria (thanks @sebastianmarschall) (#8272)
+- added Kirchham (kirchham_at), Austria (thanks @hoizi89) (#8370)
+- added St. Georgen bei Salzburg (gem_georgen_salzburg_at), Austria (thanks @richclev) (#8461)
+- added Communauté de Communes du Kochersberg et de l'Ackerland (kochersberg_fr), France (thanks @smuteau) (#8348)
+- added Lorient Agglomération (lorient_agglo_bzh), France (thanks @flohzirkus666) (#8491)
+- added Vännäs (vannas_se), Sweden (thanks @synogen) (#8295)
+- added Szelektív Nonprofit Kft. (szelektivkft_hu), Hungary (thanks @adkulik) (#8361)
+- added ZGK Zielona Góra (zgk_net_pl), Poland (thanks @LukaszC86) (#8216)
+- added Donnersbergkreis to the ICS providers, Germany (thanks @Till890) (#8488)
+- added Gmina Górno to the ICS providers, Poland (thanks @adamszalapski) (#8507)
+- added atliekos.uk1s.lt to the ICS providers, Lithuania (thanks @kornelijusp) (#8279)
+- added Stadt Mannheim (regio iT) to abfallnavi_de, Germany (#8512)
+- added Zweckverband Abfallwirtschaft Oberes Elbtal (ZAOE) to abfall_io_graphql, Germany (thanks @AndiLoh81) (#8319)
+- added Hallein to citiesapps_com, Austria (port of #8505) (#8508)
+- added Bromölla to vmab_se, Sweden (#8487)
+- added TEMAB (Tierp) to avfallsapp_se, Sweden (thanks @diksm8) (#8515)
+- added food waste collection to ambervalley_gov_uk (thanks @nisori) (#8421)
+- added the event description (for example stops and times) to jumomind_de collections (#8484)
+
+### Fixed Sources
+
+- ported the remaining v2.37.0 fixes to the pipeline, so this beta includes every fix of the stable v2.37.0 release: the privacy-consent page and UTF-8 User-Agent in the shared AppAbfallplusDe service (thanks @Skalar06, #8286, #8285), a clear Cloudflare-challenge error for every source using the shared `Request` retriever such as westberks_gov_uk (#8123), woollahra_nsw_gov_au scheduled clean-up dates via the shared OpenCities parser (thanks @sh00t2kill, #8220), the awista_kommunal_de action-id scan and rotation handling against HTTP 429 (thanks @Zaunei, #8506) and the geoport_nwm_de file-name variants (#8005) (#8520)
+- fixed awv_ot_de: use the new domain awv-ot.de (thanks @alehofde) (#8463)
+- fixed awv_ot_de: migrated to the official AWV Ostthüringen API. **Action needed:** the source now requires a personal `api_key` (thanks @awv-ot) (#8492)
+- fixed abfall_io_graphql: classify the ZAOE Gelbe Tonne bins as recyclables, and point the zaoe_de ICS entry to it (thanks @AndiLoh81) (#8495)
+- fixed abfall_lro_de, landkreis_verden_de, gfa_lueneburg_de: fetch next year too (thanks @flohzirkus666) (#8502)
+- fixed rsag_de: request the calendar by month index, so it includes next year (thanks @aliassar) (#8469)
+- fixed awb_oldenburg_de: also fetch next year's calendar (thanks @Schnillonski) (#8371)
+- fixed kriftel_de: merge the calendars of all published years (thanks @flohzirkus666) (#8496)
+- fixed rv_de: fetch every offered Zeitraum year (#8481)
+- fixed abfall_wiener_neustadt_at: use the site's per-year schedule pages (#8482)
+- fixed scheibbs_umweltverbaende_at: read the 2027 calendars (thanks @jmichelsen) (#8364)
+- fixed umweltverbaende_at: don't fetch ICS links twice in December (thanks @aliassar) (#8345)
+- fixed landkreis_helmstedt_de: support 2027 calendars, add Gelbe Tonne via PreZero (thanks @shaguarger) (#8373)
+- fixed chartres_metropole_fr: support the 2027 collection changes (thanks @kamaradclimber) (#8511)
+- fixed nuernberger_land_de: migrate to the new Athos WasteManagementServlet portal (thanks @iScabrous) (#8480)
+- fixed awg_wuppertal_de: follow the exact street when the search lists similar ones (thanks @flohzirkus666) (#8493)
+- fixed awista_kommunal_de: classify the renamed "Wertstoff" label as recyclables (#8509)
+- fixed bodenseekreis_de: fetch the calendar through the site's signed links (thanks @joshua-dessol) (#8289)
+- fixed erlangen_hoechstadt_de: follow the provider's change (thanks @EveningProgger) (#8308)
+- fixed potsdam_de: keep schedules available when a rescheduling date is invalid (thanks @thomasgregg) (#8309)
+- fixed karlsruhe_de: use the new calendar address without the year (thanks @HoneyBearTech) (#8334)
+- fixed kaw_mainz_bingen_de: follow KAW Mainz-Bingen's move to Müllmax (thanks @dirtyvanity) (#8417)
+- fixed landkreis_kusel_de: follow the iCal link of the search result page (thanks @snbd) (#8414)
+- fixed stadtreinigung_giessen_de: update the endpoint URL to akal.php (thanks @iScabrous) (#8453)
+- fixed abfallwirtschaft_germersheim_de: send the Origin header on the form POST (thanks @iScabrous) (#8307)
+- fixed zakb_de, ceb_coburg_de, abfallwirtschaft_vechta_de: iterate the offered calendar periods, resolve streets listed once per year, use the new Joomla calendar endpoints (thanks @costajohnt) (#8323, #8325, #8326)
+- fixed bsr_de: map commercial and public BSR waste categories (thanks @costajohnt) (#8324)
+- fixed ashford_gov_uk: use the shared session now the host speaks TLS 1.3 (thanks @costajohnt) (#8322)
+- fixed awido_de: keep GTS/PG collections for azv-hef-rof (thanks @kirill-morozov-n) (#8329)
+- fixed stadtreinigung_hamburg: resolve 'Abfuhr Weihnachtsbäume' (thanks @dirtyvanity) (#8365)
+- fixed gronau_de: add the four-weekly residual waste type (thanks @dirtyvanity) (#8382)
+- fixed waste types: resolve 'Papiertonne 1100' to Paper (thanks @JRK0469) (#8434)
+- fixed umweltprofis (OÖ Umweltverbände): follow the move to www.ooe-umweltverbaende.at (thanks @bernif68) (#8390)
+- fixed kvatg_ch: follow the moved KVA Thurgau plan overview page (thanks @flohzirkus666) (#8363)
+- fixed Publica/Aura sources (West Oxfordshire, Cotswold, Forest of Dean): start the collection flow with the UPRN (thanks @dirtyvanity) (#8377)
+- fixed fcc_environment: don't require the fcc_session_cookie (South Hams no longer sets it) (thanks @dirtyvanity) (#8378)
+- fixed montri_fr: request the Particulier calendar when a contract has profile tags (thanks @dirtyvanity) (#8376)
+- fixed isontinambiente_it: find the calendar header and legend around the new scroll wrapper (thanks @dirtyvanity) (#8379)
+- fixed fredrikstad_no: use the MinRenovasjon service's new folder (thanks @dirtyvanity) (#8385)
+- fixed oslokommune_no: map frequency factor 2500 (every 4 weeks) (#8477)
+- fixed rfd_no: fall back to the website search when addressLookup answers 5xx (thanks @Jopinder) (#8416)
+- fixed olo_sk: adapt the GraphQL query to the Strapi v5 response format (thanks @Fr1arSK) (#8437)
+- fixed rosknroll_fi: migrate to the new oma.rosknroll.fi API (#8475)
+- fixed etraspa_it: use ETRA's per-address calendar endpoint for all ETRA municipalities (thanks @marcotisi) (#8299)
+- fixed ostprignitz_ruppin_de (SiteparkIES): look up full "Street (Place)" labels (HTTP 403) (#8517)
+- fixed shropshire_gov_uk: use the new council API with postcode lookup (#8514)
+- fixed boston_gov_uk: classify the food waste caddy (#8516)
+- fixed blackburn_gov_uk: read the council's iCalendar feed (thanks @bexem) (#8413)
+- fixed cherwell_gov_uk: use the new forms.cherwell.gov.uk bin lookup URL (thanks @frostaholic) (#8311)
+- fixed e_lindsey_gov_uk: include green and food waste (thanks @dtpazz) (#8312)
+- fixed havering_gov_uk: use tls.AIA for the incomplete certificate chain (thanks @iScabrous) (#8474)
+- fixed royalgreenwich_gov_uk: handle "No change" and year rollover in bank holiday dates (thanks @timocov) (#8448)
+- fixed iapp_itouchvision_com: use iTouchVision's rotated AES key and portal guest token (#8462)
+- fixed wm_com: derive holiday shifts from the structured fields (thanks @zivagolee) (#8313)
+- fixed hastingsdc_govt_nz: use the real collection weekday instead of Monday (thanks @HoneyBearTech) (#8333)
+- fixed stirling_wa_gov_au: adopt the council's new apikeylookup header value (thanks @eatoff8) (#8422)
+- fixed wingecarribee_nsw_gov_au: update the ArcGIS BinDayZones endpoint and UTC date parsing (thanks @m1ckyb) (#8415)
+- fixed whittlesea_vic_gov_au: strip the postcode before the address search (#8476)
+- fixed bundaberg_qld_gov_au: read the council's new bin day CSV (#8478)
+- fixed apps_ci_minneapolis_mn_us: report the Cloudflare block clearly (#8479)
+- fixed chiemgau_recycling_lk_rosenheim: reject an unknown district with suggestions (thanks @cebor) (#8430)
+- fixed beachwood_oh_us: parse the street table with pypdf 7.2 (#8293)
+
+### Other
+
+- migrated the UI config entries of kaw_mainz_bingen_de and awb_mainz_bingen_de (Mainz-Bingen) to muellmax_de (service Mzb); the entry and its entities stay the same. The two modules remain deprecated shims for YAML users (#8485)
+- updated the integration for Home Assistant 2026.12 and the Home Assistant Marketplace best practices (thanks @ruaan-deysel) (#8442)
+- avoid the deprecated device registry lookup in the v2 entry migration (thanks @anubhavlal07) (#8253)
+- hvcgroep_nl: silenced a codespell false positive on a Dutch word in the HOWTO (#8510)
+- pinned `holidays` to <0.110 for pip 25 compatibility (#8306)
+- pre-commit: switched to google/yamlfmt and removed useless line breaks from the ICS yaml descriptions (thanks @5ila5) (#8267)
+- fixed the PR target-branch hints for new sources on release/3.0.0 in the docs (#8467)
+- quoted the FUNDING.yaml custom URL so yamlfmt passes (#8470)
+- LICENSE: use the plain MIT text so GitHub and HACS detect it (#8472)
+
 ## [3.0.0-beta.12] - 2026-11-15
 
 This is a pre-release (beta) following beta.11. It retires five named ICS presets in favour of dedicated pipeline sources, migrates `lerum_se` to the BaseSource pipeline, adds one new source, per-waste-type `day_offset`, three new display languages (Slovak, Polish, Croatian) and a number of source fixes. If you tried an earlier beta, please update; if you haven't yet, opt in via HACS' "show beta versions" toggle. Report problems as regular GitHub issues. Stable installs are unaffected until 3.0.0 ships. Users skipping earlier betas should also read the migration/breaking-change notes of beta.9.
