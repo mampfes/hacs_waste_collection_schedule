@@ -33360,10 +33360,14 @@
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
         "data": {
           "calendar_title": "Naziv kalendara",
+          "address": "Adresa",
+          "postcode": "Poštanski broj",
           "uprn": "UPRN"
         },
         "data_description": {
           "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
+          "address": "Vaša potpuna adresa.",
+          "postcode": "Vaš poštanski broj.",
           "uprn": "Vaš Unique Property Reference Number (UPRN). Pronađite ga na {url_www_findmyaddress_co_uk}"
         }
       },
@@ -33372,9 +33376,13 @@
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
         "data": {
           "calendar_title": "Naziv kalendara",
+          "address": "Adresa",
+          "postcode": "Poštanski broj",
           "uprn": "UPRN"
         },
         "data_description": {
+          "address": "Vaša potpuna adresa.",
+          "postcode": "Vaš poštanski broj.",
           "uprn": "Vaš Unique Property Reference Number (UPRN). Pronađite ga na {url_www_findmyaddress_co_uk}"
         }
       },

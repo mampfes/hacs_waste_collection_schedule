@@ -8356,7 +8356,9 @@
   },
   "shropshire_gov_uk": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/shropshire_gov_uk.md",
-    "howto": {},
+    "howto": {
+      "en": "Enter your postcode and, if it has several properties, part of your address as listed at https://bins.shropshire.gov.uk/recycling-rubbish/property-search (e.g. '7 ST MARYS STREET'), or your UPRN. A wrong or ambiguous address lists the matching ones."
+    },
     "urls": {
       "url_www_findmyaddress_co_uk": "https://www.findmyaddress.co.uk/"
     }

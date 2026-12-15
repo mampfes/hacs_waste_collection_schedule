@@ -13,13 +13,21 @@ waste_collection_schedule:
   sources:
     - name: shropshire_gov_uk
       args:
+        postcode: POSTCODE
+        address: ADDRESS
         uprn: UPRN
 ```
 
 ### Configuration Variables
 
-**uprn**  
+**postcode**  
 *(string) (required)*
+
+**address**  
+*(string) (optional)*
+
+**uprn**  
+*(string) (optional)*
 
 ## Example
 
@@ -28,5 +36,10 @@ waste_collection_schedule:
   sources:
     - name: shropshire_gov_uk
       args:
-        uprn: 100070056686
+        postcode: SY8 1AA
+        address: FLAT 1, 19 BULL RING
 ```
+
+## How to get the source arguments
+
+Enter your postcode and, if it has several properties, part of your address as listed at https://bins.shropshire.gov.uk/recycling-rubbish/property-search (e.g. '7 ST MARYS STREET'), or your UPRN. A wrong or ambiguous address lists the matching ones.
