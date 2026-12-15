@@ -1,5 +1,6 @@
 """Compatibility and seasonal actions through the shared real-HA boundaries."""
 
+import json
 from datetime import date
 
 import pytest
@@ -660,6 +661,43 @@ async def test_mainz_bingen_entry_migrates_to_muellmax(ha, old_source):
     # Same entry, so every entity keeps its id; sensor records are untouched.
     assert entry.entry_id == entry_id
     assert entry.options == options
+    # The unique_id matches what the config flow builds for a new muellmax_de
+    # entry, so adding the same town again is caught as a duplicate.
+    assert entry.unique_id == "muellmax_de" + json.dumps(
+        {"service": "Mzb", "mm_frm_ort_sel": "Ingelheim Süd"}
+    )
+
+
+@pytest.mark.asyncio
+async def test_mainz_bingen_migration_keeps_unique_id_on_collision(ha, caplog):
+    from sensor_fixtures import entry_for
+
+    from custom_components.waste_collection_schedule.init_ui import async_migrate_entry
+
+    target = "muellmax_de" + json.dumps(
+        {"service": "Mzb", "mm_frm_ort_sel": "Ingelheim Süd"}
+    )
+    existing = entry_for(ha, {"sensors": []})
+    ha.config_entries.async_update_entry(
+        existing,
+        unique_id=target,
+        data={
+            "name": "muellmax_de",
+            "args": {"service": "Mzb", "mm_frm_ort_sel": "Ingelheim Süd"},
+        },
+        minor_version=1,
+    )
+    entry = entry_for(ha, {"sensors": []})
+    ha.config_entries.async_update_entry(
+        entry,
+        unique_id="kaw_mainz_bingen_de-old",
+        data={"name": "kaw_mainz_bingen_de", "args": {"ort": "Ingelheim Süd"}},
+    )
+    assert await async_migrate_entry(ha, entry)
+    assert entry.data["name"] == "muellmax_de"
+    assert entry.unique_id == "kaw_mainz_bingen_de-old"
+    assert existing.unique_id == target
+    assert existing.entry_id in caplog.text
 
 
 @pytest.mark.asyncio
@@ -709,6 +747,7 @@ async def test_mainz_bingen_entry_without_town_stays_on_deprecated_source(ha):
     assert await async_migrate_entry(ha, entry)
     assert entry.data == data
     assert entry.minor_version == CONFIG_MINOR_VERSION
+    assert entry.unique_id == "fixture"
 
 
 @pytest.mark.asyncio
