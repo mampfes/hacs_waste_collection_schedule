@@ -99,6 +99,7 @@ class Source(BaseSource):
             "Restmüll": wt.GENERAL_WASTE,
             "Bioabfall": wt.ORGANIC,
             "Papier": wt.PAPER,
+            "Wertstoff": wt.RECYCLABLES,
             "Wertstofftonne": wt.RECYCLABLES,
         },
     )
