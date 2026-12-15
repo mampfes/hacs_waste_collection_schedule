@@ -10480,6 +10480,7 @@
         "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
         "data": {
           "calendar_title": "Titre du Calendrier",
+          "api_key": "Clé API",
           "city": "Ville",
           "hnr": "Numéro civique",
           "street": "Rue"
@@ -10493,6 +10494,7 @@
         "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
         "data": {
           "calendar_title": "Titre du Calendrier",
+          "api_key": "Clé API",
           "city": "Ville",
           "hnr": "Numéro civique",
           "street": "Rue"

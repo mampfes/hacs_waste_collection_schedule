@@ -10956,12 +10956,17 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
+          "api_key": "API Key",
           "city": "City",
-          "hnr": "House Number",
+          "hnr": "House number",
           "street": "Street"
         },
         "data_description": {
-          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used."
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
+          "api_key": "Your personal API key (Bearer token) issued by AWV Ostthüringen",
+          "city": "Town / city (1–100 characters)",
+          "hnr": "House number (1–20 characters)",
+          "street": "Street name (1–100 characters)"
         }
       },
       "reconfigure_awv_ot_de": {
@@ -10969,11 +10974,17 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
+          "api_key": "API Key",
           "city": "City",
-          "hnr": "House Number",
+          "hnr": "House number",
           "street": "Street"
         },
-        "data_description": {}
+        "data_description": {
+          "api_key": "Your personal API key (Bearer token) issued by AWV Ostthüringen",
+          "city": "Town / city (1–100 characters)",
+          "hnr": "House number (1–20 characters)",
+          "street": "Street name (1–100 characters)"
+        }
       },
       "args_ics_azv_hof_de": {
         "title": "Configure Source",

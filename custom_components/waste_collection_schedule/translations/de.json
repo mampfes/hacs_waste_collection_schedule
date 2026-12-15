@@ -10571,12 +10571,17 @@
         "description": "Konfiguriere deinen Service Provider. {howto}Mehr details: {docs_url}",
         "data": {
           "calendar_title": "Kalender Titel",
-          "city": "Stadt",
-          "hnr": "Hnr",
+          "api_key": "API-Key",
+          "city": "Ort",
+          "hnr": "Hausnummer",
           "street": "Straße"
         },
         "data_description": {
-          "calendar_title": "Ein lesbarerer oder benutzerfreundlicherer Name für den Müllkalender. Wenn nichts angegeben wird, wird der Name der Quelle verwendet."
+          "calendar_title": "Ein lesbarerer oder benutzerfreundlicherer Name für den Müllkalender. Wenn nichts angegeben wird, wird der Name der Quelle verwendet.",
+          "api_key": "Ihr persönlicher API-Key (Bearer-Token) vom AWV Ostthüringen",
+          "city": "Ort bzw. Ortsteil (1–100 Zeichen, z. B. Gera oder Kraftsdorf OT Oberndorf)",
+          "hnr": "Hausnummer (1–20 Zeichen, z. B. 10, 10/1 oder 15A)",
+          "street": "Straßenname (1–100 Zeichen, z. B. Ebelingstraße)"
         }
       },
       "reconfigure_awv_ot_de": {
@@ -10584,11 +10589,17 @@
         "description": "Konfiguriere deinen Service Provider. {howto}Mehr details: {docs_url}",
         "data": {
           "calendar_title": "Kalender Titel",
-          "city": "Stadt",
-          "hnr": "Hnr",
+          "api_key": "API-Key",
+          "city": "Ort",
+          "hnr": "Hausnummer",
           "street": "Straße"
         },
-        "data_description": {}
+        "data_description": {
+          "api_key": "Ihr persönlicher API-Key (Bearer-Token) vom AWV Ostthüringen",
+          "city": "Ort bzw. Ortsteil (1–100 Zeichen, z. B. Gera oder Kraftsdorf OT Oberndorf)",
+          "hnr": "Hausnummer (1–20 Zeichen, z. B. 10, 10/1 oder 15A)",
+          "street": "Straßenname (1–100 Zeichen, z. B. Ebelingstraße)"
+        }
       },
       "args_ics_azv_hof_de": {
         "title": "Quelle konfigurieren",

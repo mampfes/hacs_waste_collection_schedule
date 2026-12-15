@@ -2416,7 +2416,10 @@
   },
   "awv_ot_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/awv_ot_de.md",
-    "howto": {},
+    "howto": {
+      "de": "Beantragen Sie Ihren persönlichen API-Key (Bearer-Token) unter https://awv-ot.de/api-zugang. Geben Sie Ort, Straße und Hausnummer wie in der AWV-Abfuhrterminauskunft an.",
+      "en": "Request your personal API key (Bearer token) at https://awv-ot.de/api-zugang. Enter city, street and house number as shown in the AWV collection calendar."
+    },
     "urls": {}
   },
   "ics_azv_hof_de": {

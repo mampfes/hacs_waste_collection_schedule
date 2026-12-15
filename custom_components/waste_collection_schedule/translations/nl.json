@@ -10348,6 +10348,7 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
+          "api_key": "Api Key",
           "city": "City",
           "hnr": "House Number",
           "street": "Street"
@@ -10361,6 +10362,7 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
+          "api_key": "Api Key",
           "city": "City",
           "hnr": "House Number",
           "street": "Street"
