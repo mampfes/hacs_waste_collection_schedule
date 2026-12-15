@@ -2062,6 +2062,54 @@ def test_aregion_warns_about_a_tour_none_of_whose_districts_was_requested(
     assert "Papier Nord, Ost; Papier Süd" in skipped[0]
 
 
+def test_aregion_keeps_only_the_tours_of_the_chosen_sector() -> None:
+    from waste_collection_schedule.exceptions import (
+        SourceArgumentNotFoundWithSuggestions,
+        SourceArgumentRequiredWithSuggestions,
+    )
+    from waste_collection_schedule.service.A_region_ch import ARegionRetriever
+
+    retriever = ARegionRetriever(
+        service="gaf",
+        municipalities={"R": "/region"},
+        sectors={"R": {"A": r"\bSektor A\b", "B": r"\bSektor B\b"}},
+    )
+    tours = {
+        "Kehrichtsammlung Sektor A": "/a",
+        "Kehrichtsammlung Sektor B & Augarten": "/b",
+        "Grünguttour Alle Sektoren": "/g",
+        "Papiersammlung": "/p",
+    }
+
+    def kept(municipality, requested):
+        return list(retriever._select_sector(tours, municipality, requested)[0])
+
+    assert kept("R", ["A"]) == [
+        "Kehrichtsammlung Sektor A",
+        "Grünguttour Alle Sektoren",
+        "Papiersammlung",
+    ]
+    assert kept("R", ["B"]) == [
+        "Kehrichtsammlung Sektor B & Augarten",
+        "Grünguttour Alle Sektoren",
+        "Papiersammlung",
+    ]
+    # Both sectors asked for: both tours, the shared ones once.
+    assert len(kept("R", ["A", "B"])) == 4
+    # A municipality without sectors is untouched, and needs no district.
+    assert kept("Other", None) == list(tours)
+    with pytest.raises(SourceArgumentRequiredWithSuggestions) as required:
+        kept("R", None)
+    assert required.value.suggestions == ["A", "B"]
+    with pytest.raises(SourceArgumentNotFoundWithSuggestions) as missing:
+        kept("R", ["C"])
+    assert missing.value.suggestions == ["A", "B"]
+    # The sector names are used up; other names go on to the district matching.
+    assert retriever._select_sector(tours, "R", ["A"])[1] is None
+    assert retriever._select_sector(tours, "R", ["A", "Ost"])[1] == ["Ost"]
+    assert retriever._select_sector(tours, "Other", ["Ost"])[1] == ["Ost"]
+
+
 def test_aregion_maps_a_known_tour_name_followed_by_a_place() -> None:
     from waste_collection_schedule.service.A_region_ch import _known_label
 
