@@ -1,117 +1,138 @@
-"""AWV: Abfall Wirtschaftszweckverband Ostthüringen.
+"""AWV: Abfallwirtschaftszweckverband Ostthüringen.
 
-Demonstrates: the "year-window, stateful POST-then-GET" shape, which is
-``IcsSessionRetriever`` with a single preparatory step. Looking up a year
-submits a form (POST) that stores the address in a server-side session, then
-the actual ICS calendar is read back with a plain GET; both requests share
-``source.session``, and the session cookie is what ties them together.
-December also queries the following year, as the provider publishes it early;
-unlike the current year (a genuine failure there is not swallowed), a failure
-fetching the extra year is tolerated.
-
-The legacy ``ICON_MAP`` mapped four raw ICS summaries to icons. Three already
-match the shared multilingual vocabulary's German aliases exactly
-("Biotonne", "Papiertonne", "Gelbe Tonne"); only "Hausmuelltonne" (an ASCII
-transliteration without the umlaut) does not, so it is the sole explicit
-override kept here — the rest resolve for free, non-lossy either way.
+Uses the official AWV REST API (``/v1/objects/collections``) with a personal
+Bearer token (``api_key``) in a single GET request. Each returned fraction
+holds its upcoming ISO dates in a ``dates`` list, which ``ExplodeList``
+flattens into one record per collection for ``JsonTransformer``.
 """
 
-from typing import ClassVar, final
-from urllib.parse import urlencode
+from typing import Any, ClassVar, TypedDict, final
 
-from waste_collection_schedule import parsers
+from waste_collection_schedule import (
+    date_parsers,
+    parsers,
+    preprocessors,
+    retrievers,
+)
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import city, house_number, street
-from waste_collection_schedule.service.ICS import IcsFeedsParser, IcsSessionRetriever
-from waste_collection_schedule.transformers import ICSTransformer
+from waste_collection_schedule.config_params import api_key, city, house_number, street
+from waste_collection_schedule.exceptions import SourceArgumentException
+from waste_collection_schedule.transformers import JsonTransformer
 
-_API_URL = "https://awv-ot.de/tourenauskunft/auskunftbatix.php"
-_ICS_URL = "https://awv-ot.de/tourenauskunft/ics/ics.php"
+_API_URL = "https://prod.api.awv-ot.de/v1/objects/collections"
 
-_TYPE_VALUE_MAP = {
-    "hausmuelltonne": wt.GENERAL_WASTE,
-}
-
-# Every summary reads "Leerung <bin>"; the group is the bin, trimmed.
-_SUMMARY_RE = r"^(?:Leerung)?\s*(.*?)\s*$"
-
-_NO_ENTRIES = (
-    "No entries found. Make sure the address matches exactly with an address "
-    "suggested here: https://awv-ot.de/abfuhrtermine"
-)
+_REGISTRATION_URL = "https://awv-ot.de/api-zugang"
+_CLIENT_HEADER = "homeassistant-waste-collection-schedule/1.0.0"
 
 
-def _address_form(year: int, city: str, street: str, hnr: str, **_) -> str:
-    """The address form the servlet stores in the session, latin-1 as it wants."""
-    return urlencode(
-        {
-            "JAHR": str(year),
-            "Ort": city,
-            "Strasse": street,
-            "Step": "3",
-            "HSN": hnr,
-        },
-        encoding="latin-1",
-    )
+class _Fraction(TypedDict):
+    """Fields read from each entry of the API's ``fractions`` array."""
+
+    fraction: str
+    dates: list[str]
+
+
+def _normalize_api_key(raw_key: str) -> str:
+    key = raw_key.strip()
+    if key.lower() == "bearer":
+        return ""
+    if key.lower().startswith("bearer "):
+        return key[7:].strip()
+    return key
+
+
+def _request_params(city: str, street: str, hnr: str, **_: Any) -> dict[str, str]:
+    return {
+        "place": city.strip(),
+        "street": street.strip(),
+        "houseNumber": str(hnr).strip(),
+    }
+
+
+def _request_headers(api_key: str, **_: Any) -> dict[str, str]:
+    token = _normalize_api_key(api_key)
+    if not token:
+        raise SourceArgumentException(
+            "api_key",
+            f"Please provide a valid API key (request one at {_REGISTRATION_URL}).",
+        )
+    return {
+        "Authorization": f"Bearer {token}",
+        "Accept": "application/json, application/problem+json",
+        "X-AWV-Client": _CLIENT_HEADER,
+    }
 
 
 @final
 class Source(BaseSource):
-    TITLE = "AWV: Abfall Wirtschaftszweckverband Ostthüringen"
-    DESCRIPTION = "Source for AWV: Abfall Wirtschaftszweckverband Ostthüringen."
+    TITLE = "AWV: Abfallwirtschaftszweckverband Ostthüringen"
+    DESCRIPTION = "Source for AWV Ostthüringen via the official AWV API."
     URL = "https://awv-ot.de/"
     COUNTRY = "de"
+    SOURCE_CODEOWNERS: ClassVar[list[str]] = ["@awv-ot"]
     RAISE_ON_EMPTY = True
 
-    # Only "Hausmuelltonne" is in the map above; the other three summaries
-    # ("Biotonne", "Papiertonne", "Gelbe Tonne") resolve through the shared
-    # vocabulary, so the auto-derived set would miss them. Declare the full
-    # emittable vocabulary explicitly.
-    WASTE_TYPES: ClassVar[list] = [
+    HOWTO: ClassVar[dict[str, str]] = {
+        "en": (
+            f"Request your personal API key (Bearer token) at {_REGISTRATION_URL}. "
+            "Enter city, street and house number as shown in the AWV collection calendar."
+        ),
+        "de": (
+            f"Beantragen Sie Ihren persönlichen API-Key (Bearer-Token) unter {_REGISTRATION_URL}. "
+            "Geben Sie Ort, Straße und Hausnummer wie in der AWV-Abfuhrterminauskunft an."
+        ),
+    }
+
+    WASTE_TYPES: ClassVar[list[wt.WasteType]] = [
         wt.GENERAL_WASTE,
         wt.ORGANIC,
         wt.PAPER,
         wt.RECYCLABLES,
     ]
 
-    TEST_CASES: ClassVar[dict] = {
-        "Bethenhausen Caasen 15A": {
-            "city": "Bethenhausen OT Caasen",
-            "street": "Caasen",
-            "hnr": "15A",
-        },
-        "Kraftsdorf OT Oberndorf, Klosterlausnitzer Straße 5/1": {
-            "city": "Kraftsdorf OT Oberndorf",
-            "street": "Klosterlausnitzer Straße",
-            "hnr": "5/1",
-        },
-        "Gera, Aga Birkenstraße 9": {
+    TEST_CASES: ClassVar[dict[str, dict[str, str]]] = {
+        "Gera, Ebelingstraße 10": {
             "city": "Gera",
-            "street": "Aga Birkenstraße",
-            "hnr": "9",
+            "street": "Ebelingstraße",
+            "hnr": "10",
+            "api_key": "!secret awv_ot_de_api_key",
+        },
+        "Gera, Ebelingstraße 10/1": {
+            "city": "Gera",
+            "street": "Ebelingstraße",
+            "hnr": "10/1",
+            "api_key": "!secret awv_ot_de_api_key",
         },
     }
 
-    PARAMS = (city(), street(), house_number("hnr"))
+    PARAMS = (city(), street(), house_number("hnr"), api_key())
 
-    retrieve = IcsSessionRetriever(
-        steps=[
-            {
-                "method": "POST",
-                "url": _API_URL,
-                "data": _address_form,
-                "headers": {"Content-Type": "application/x-www-form-urlencoded"},
-            }
-        ],
-        feed_url=_ICS_URL,
-        # A per-year emptiness check rather than a combined RAISE_ON_EMPTY at
-        # the end of the pipeline: a genuine failure on the *current* year must
-        # propagate even in December, before the following year is attempted.
-        require_entries=True,
-        empty_message=_NO_ENTRIES,
+    _TYPE_VALUE_MAP: ClassVar[dict[str, wt.WasteType]] = {
+        "Hausmüll": wt.GENERAL_WASTE,
+        "Bio": wt.ORGANIC,
+        "Papier": wt.PAPER,
+        "LVP": wt.RECYCLABLES,
+    }
+
+    retrieve = retrievers.HttpGetRetriever(
+        url=_API_URL,
+        params=_request_params,
+        headers=_request_headers,
+        timeout=15,
     )
 
-    parse = IcsFeedsParser(parsers.IcsParser(regex=_SUMMARY_RE))
+    parse = parsers.JsonParser(
+        "fractions",
+        shape=list[_Fraction],
+        raise_for_status=True,
+    )
 
-    transform = ICSTransformer(type_value_map=_TYPE_VALUE_MAP)
+    preprocess = preprocessors.ExplodeList("dates", into="date")
+
+    transform = JsonTransformer(
+        date_key="date",
+        type_key="fraction",
+        parse_date=date_parsers.for_format("%Y-%m-%d"),
+        type_value_map=_TYPE_VALUE_MAP,
+    )
