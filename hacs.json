@@ -1,5 +1,6 @@
 {
   "name": "Waste Collection Schedule",
   "homeassistant": "2024.4.0",
-  "zip_release": false
+  "zip_release": true,
+  "filename": "waste_collection_schedule.zip"
 }
