@@ -6,12 +6,17 @@ regions:
   - title: Wiedlisbach
     url: https://wiedlisbach.mopage.ch
     country: ch
+  - title: GAF Fricktal
+    url: https://www.abfall-gaf.ch
+    country: ch
 howto:
   en: |
-    - Go to your municipality's mopage.ch waste calendar page.
-    - Find the iCal/ICS subscription link (usually a webcal:// URL).
+    - Go to your municipality's mopage.ch waste calendar page (for example `https://<municipality>.mopage.ch` or, for GAF Fricktal, `https://m.abfall-gaf.ch`).
+    - Find the iCal/ICS subscription link (usually a webcal:// URL of the form `.../appl/ical.php?apid=...&calhome=...`).
     - The generic ICS source automatically converts webcal:// to https://.
     - Use the URL as the `url` parameter.
 test_cases:
   Wiedlisbach:
     url: webcal://wiedlisbach.mopage.ch/appl/ical.php?apid=1366535605&calhome=1341293566
+  GAF Fricktal Rheinfelden Sektor A:
+    url: webcal://m.abfall-gaf.ch/appl/ical.php?apid=976074179&calhome=32056794
