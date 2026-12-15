@@ -46,6 +46,7 @@ from weakref import WeakKeyDictionary
 import requests as _plain_requests
 from bs4 import BeautifulSoup, Tag
 from curl_cffi.requests import RequestsError as _CurlRequestsError
+from curl_cffi.requests.exceptions import HTTPError as _CurlHTTPError
 
 from waste_collection_schedule import tls
 
@@ -1805,6 +1806,28 @@ class YearUrl:
         return response
 
 
+class CloudflareChallengeError(_CurlHTTPError):
+    """The provider answered with a Cloudflare challenge page, not its data.
+
+    A challenge (``cf-mitigated: challenge``, usually HTTP 403) means the site
+    blocks automated clients, so no request this integration can make will get
+    through until the provider changes its settings. Raised in place of the
+    bare ``HTTP Error 403`` so the log says what happened. It is still an
+    ``HTTPError``, so code that handles an error status keeps working.
+    """
+
+
+def _raise_on_cloudflare_challenge(response: Response, url: str) -> None:
+    if response.headers.get("cf-mitigated") == "challenge":
+        raise CloudflareChallengeError(
+            f"{url} answered with a Cloudflare challenge (HTTP "
+            f"{response.status_code}): the provider's website blocks automated "
+            "requests, so collection dates cannot be fetched. This is a change "
+            "on the provider's side.",
+            response=response,
+        )
+
+
 def _with(value: Any, args: tuple, params: Mapping[str, Any]) -> Any:
     """A declared request field: a literal, or ``callable(*args, **params)``."""
     return value(*args, **params) if callable(value) else value
@@ -1872,6 +1895,8 @@ class Request(_BaseRetriever):
         encoding: forced on the response before its ``.text`` is read.
         raise_for_status: raise on an error status (default). Off for a
             provider whose error status is itself the answer a ``pick`` reads.
+            A Cloudflare challenge page raises :class:`CloudflareChallengeError`
+            instead, naming the block rather than a bare 403.
         timeout: request timeout in seconds.
         verify: TLS verification. ``True`` (default) verifies against the
             session's trust store; a path uses that CA bundle
@@ -1969,6 +1994,7 @@ class Request(_BaseRetriever):
         else:
             response = tls.send(source.session.get, url, self.verify, **kwargs)
         if self.raise_for_status:
+            _raise_on_cloudflare_challenge(response, url)
             response.raise_for_status()
         return response
 

@@ -1489,6 +1489,21 @@ class TestDeclaredRequests:
         assert request(source) is pages[2]
         assert source.session.get.call_count == 3
 
+    def test_request_names_a_cloudflare_challenge(self):
+        from curl_cffi.requests.exceptions import HTTPError
+        from waste_collection_schedule import retrievers
+
+        source = self._source()
+        source.session.get.return_value = MagicMock(
+            status_code=403, headers={"cf-mitigated": "challenge"}
+        )
+        with pytest.raises(retrievers.CloudflareChallengeError) as raised:
+            retrievers.Request("https://x/api")(source)
+        # Still an HTTPError, so callers handling an error status keep working.
+        assert isinstance(raised.value, HTTPError)
+        assert "Cloudflare challenge" in str(raised.value)
+        source.session.get.return_value.raise_for_status.assert_not_called()
+
     def test_lookup_picks_from_the_response_with_keys_and_params(self):
         from waste_collection_schedule import retrievers
 
