@@ -2082,7 +2082,7 @@ def test_aregion_keeps_only_the_tours_of_the_chosen_sector() -> None:
     }
 
     def kept(municipality, requested):
-        return list(retriever._select_sector(tours, municipality, requested))
+        return list(retriever._select_sector(tours, municipality, requested)[0])
 
     assert kept("R", ["A"]) == [
         "Kehrichtsammlung Sektor A",
@@ -2104,6 +2104,10 @@ def test_aregion_keeps_only_the_tours_of_the_chosen_sector() -> None:
     with pytest.raises(SourceArgumentNotFoundWithSuggestions) as missing:
         kept("R", ["C"])
     assert missing.value.suggestions == ["A", "B"]
+    # The sector names are used up; other names go on to the district matching.
+    assert retriever._select_sector(tours, "R", ["A"])[1] is None
+    assert retriever._select_sector(tours, "R", ["A", "Ost"])[1] == ["Ost"]
+    assert retriever._select_sector(tours, "Other", ["Ost"])[1] == ["Ost"]
 
 
 def test_aregion_maps_a_known_tour_name_followed_by_a_place() -> None:

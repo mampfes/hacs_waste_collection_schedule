@@ -175,7 +175,7 @@ class ARegionRetriever(RetrieverFunc):
         requested = _requested_districts(params.get(self.district_field))
         waste_type_links = self._get_waste_types(session, base_url, region_url)
         if self.search_url is None:
-            waste_type_links = self._select_sector(
+            waste_type_links, requested = self._select_sector(
                 waste_type_links, params[self.municipality_field], requested
             )
 
@@ -249,34 +249,39 @@ class ARegionRetriever(RetrieverFunc):
         tours: "dict[str, str]",
         municipality: str,
         requested: "list[str] | None",
-    ) -> "dict[str, str]":
+    ) -> "tuple[dict[str, str], list[str] | None]":
         """Drop the tours of the sectors the household did not choose.
 
         Only a municipality declared in ``sectors`` is affected. The sector is
         required there, since the tours of all sectors would otherwise be mixed.
+        The sector names are used up here: only the other requested names go on
+        to the per-tour district matching, so a sector tour that gains district
+        pages later does not treat "Sektor A" as an unknown district.
         """
         sectors = self.sectors.get(municipality)
         if not sectors:
-            return tours
+            return tours, requested
         if requested is None:
             raise SourceArgumentRequiredWithSuggestions(
                 self.district_field,
                 "Multiple sectors found; specify which one to use.",
                 list(sectors),
             )
-        unknown = [name for name in requested if name not in sectors]
-        if unknown:
+        picked = [name for name in requested if name in sectors]
+        if not picked:
             raise SourceArgumentNotFoundWithSuggestions(
-                self.district_field, "; ".join(unknown), list(sectors)
+                self.district_field, "; ".join(requested), list(sectors)
             )
-        chosen = [re.compile(sectors[name]) for name in requested]
-        others = [re.compile(p) for name, p in sectors.items() if name not in requested]
-        return {
+        chosen = [re.compile(sectors[name]) for name in picked]
+        others = [re.compile(p) for name, p in sectors.items() if name not in picked]
+        kept = {
             tour: link
             for tour, link in tours.items()
             if any(p.search(tour) for p in chosen)
             or not any(p.search(tour) for p in others)
         }
+        rest = [name for name in requested if name not in sectors]
+        return kept, rest or None
 
     def _region_url_by_street(self, session: Any, street: str) -> str:
         r = session.get(self.search_url, params={"q": street})

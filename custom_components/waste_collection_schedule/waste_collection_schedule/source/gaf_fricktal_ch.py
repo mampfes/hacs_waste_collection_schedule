@@ -22,7 +22,9 @@ TEST_CASES = {
     "Arisdorf": {"municipality": "Arisdorf"},
     "Rheinfelden Sektor A": {"municipality": "Rheinfelden", "district": "Sektor A"},
     "Rheinfelden Sektor B": {"municipality": "Rheinfelden", "district": "Sektor B"},
+    "Rheinfelden Sektor C": {"municipality": "Rheinfelden", "district": "Sektor C"},
     "Möhlin Nord": {"municipality": "Möhlin", "district": "Nord"},
+    "Möhlin Süd": {"municipality": "Möhlin", "district": "Süd"},
     "Wegenstetten": {"municipality": "Wegenstetten"},
 }
 
