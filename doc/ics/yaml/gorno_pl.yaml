@@ -21,25 +21,6 @@ howto:
     | Skorzeszyce, Krajno Zagórze | `skorzeszyce-krajno-zagorze.ics` |
     | Wola Jachowa, Górno Zawada | `wola-jachowa-gorno-zawada.ics` |
     | Cedzyna 44A, 44B, 44C | `cedzyna-44.ics` |
-  pl: |
-    Gmina publikuje harmonogram tylko jako PDF
-    (<https://www.gorno.pl>, dział "Gospodarka odpadami komunalnymi"), dlatego daty zostały
-    przepisane do utrzymywanych społecznościowo plików ICS (jeden na rejon odbioru, wszystkie
-    opublikowane lata) w <https://github.com/adamszalapski/gorno-waste-ics>.
-    Wybierz plik swojej miejscowości z tabeli i użyj jego adresu jako parametru `url`:
-    `https://raw.githubusercontent.com/adamszalapski/gorno-waste-ics/main/ics/<plik>`
-
-    | Rejon | Plik |
-    |-|-|
-    | Cedzyna | `cedzyna.ics` |
-    | Radlin | `radlin.ics` |
-    | Leszczyny, Górno Osiedle | `leszczyny-gorno-osiedle.ics` |
-    | Górno, Górno Parcele | `gorno-gorno-parcele.ics` |
-    | Bęczków, Podmąchocice | `beczkow-podmachocice.ics` |
-    | Krajno I, Krajno II, Krajno Parcele | `krajno.ics` |
-    | Skorzeszyce, Krajno Zagórze | `skorzeszyce-krajno-zagorze.ics` |
-    | Wola Jachowa, Górno Zawada | `wola-jachowa-gorno-zawada.ics` |
-    | Cedzyna 44A, 44B, 44C | `cedzyna-44.ics` |
 
 test_cases:
   Cedzyna:
