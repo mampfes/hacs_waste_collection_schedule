@@ -4665,6 +4665,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Gmina Grabów nad Prosną](/doc/source/sims_pl.md) / sisms.pl
 - [Gmina Grodków](/doc/source/sims_pl.md) / sisms.pl
 - [Gmina Grodzisk Mazowiecki](/doc/source/sims_pl.md) / sisms.pl
+- [Gmina Górno](/doc/ics/gorno_pl.md) / gorno.pl
 - [Gmina i Miasto Dzierzgoń](/doc/source/sims_pl.md) / sisms.pl
 - [Gmina i Miasto Nowe Skalmierzyce](/doc/source/sims_pl.md) / sisms.pl
 - [Gmina Imielno](/doc/source/tamax_imielno_pl.md) / tamax.net.pl

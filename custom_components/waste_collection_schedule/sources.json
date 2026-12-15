@@ -34128,6 +34128,12 @@
       "id": "sims_pl"
     },
     {
+      "title": "Gmina G\u00f3rno",
+      "module": "ics",
+      "default_params": {},
+      "id": "ics_gorno_pl"
+    },
+    {
       "title": "Gmina i Miasto Dzierzgo\u0144",
       "module": "sims_pl",
       "default_params": {

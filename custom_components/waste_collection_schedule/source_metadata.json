@@ -5299,6 +5299,13 @@
     },
     "urls": {}
   },
+  "ics_gorno_pl": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/ics/gorno_pl.md",
+    "howto": {
+      "en": "Schedules are published by the municipality only as a PDF\n(<https://www.gorno.pl>, section \"Gospodarka odpadami komunalnymi\"), so the dates are\ntranscribed into community-maintained ICS files (one per collection area, covering\nall published years) in <https://github.com/adamszalapski/gorno-waste-ics>.\nPick the file for your village from the table and use its URL as the `url` parameter:\n`https://raw.githubusercontent.com/adamszalapski/gorno-waste-ics/main/ics/<file>`\n\n| Area | File |\n|-|-|\n| Cedzyna | `cedzyna.ics` |\n| Radlin | `radlin.ics` |\n| Leszczyny, Górno Osiedle | `leszczyny-gorno-osiedle.ics` |\n| Górno, Górno Parcele | `gorno-gorno-parcele.ics` |\n| Bęczków, Podmąchocice | `beczkow-podmachocice.ics` |\n| Krajno I, Krajno II, Krajno Parcele | `krajno.ics` |\n| Skorzeszyce, Krajno Zagórze | `skorzeszyce-krajno-zagorze.ics` |\n| Wola Jachowa, Górno Zawada | `wola-jachowa-gorno-zawada.ics` |\n| Cedzyna 44A, 44B, 44C | `cedzyna-44.ics` |\n"
+    },
+    "urls": {}
+  },
   "tamax_imielno_pl": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/tamax_imielno_pl.md",
     "howto": {
