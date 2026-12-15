@@ -4912,6 +4912,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Borlänge Energi](/doc/source/borlange_energi_se.md) / borlange-energi.se/avfall-och-atervinning/sophamtning
 - [Borås](/doc/source/avfallsapp_se.md) / boras.se
 - [Borås Energi och Miljö](/doc/source/edpevent_se.md) / borasem.se
+- [Bromölla](/doc/source/vmab_se.md) / cal-bromolla.vmab.se
 - [Bräcke](/doc/source/vattenmiljoresurs_se.md) / vattenmiljoresurs.se/bracke/avfall-och-atervinning/avfallshamtning/nar-kommer-sopbilen
 - [Dala Vatten och Avfall](/doc/source/avfallsapp_se.md) / dalavatten.se
 - [Danderyds kommun](/doc/source/edpevent_se.md) / danderyd.se
@@ -4991,6 +4992,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Vatten och Miljöresurs](/doc/source/vattenmiljoresurs_se.md) / vattenmiljoresurs.se
 - [Vindeln](/doc/source/vakin_se.md) / vakin.se
 - [VIVAB Sophämtning](/doc/source/vivab_se.md) / vivab.se
+- [VMAB](/doc/source/vmab_se.md) / vmab.se
 - [VMAB](/doc/source/vmab_se.md) / vmab.se
 - [Vänersborg](/doc/source/avfallsapp_se.md) / vanersborg.se
 - [Vännäs](/doc/source/vannas_se.md) / vannas.se/bygga-miljo-och-infrastruktur/avfall-och-atervinning/hemsortering/en--och-tvafamiljshus

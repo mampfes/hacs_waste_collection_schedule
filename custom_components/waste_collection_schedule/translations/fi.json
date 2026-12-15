@@ -24878,6 +24878,31 @@
           "pickup_address": "Koko osoitteesi."
         }
       },
+      "args_vmab_se": {
+        "title": "Määritä lähde",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "region": "Region",
+          "street_address": "Osoite"
+        },
+        "data_description": {
+          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
+          "street_address": "Koko osoitteesi."
+        }
+      },
+      "reconfigure_vmab_se": {
+        "title": "Määritä lähde uudelleen",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "region": "Region",
+          "street_address": "Osoite"
+        },
+        "data_description": {
+          "street_address": "Koko osoitteesi."
+        }
+      },
       "args_fev_se": {
         "title": "Määritä lähde",
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
@@ -25856,29 +25881,6 @@
         "data": {
           "calendar_title": "Kalenterin nimi",
           "building_id": "Building Id",
-          "street_address": "Osoite"
-        },
-        "data_description": {
-          "street_address": "Koko osoitteesi."
-        }
-      },
-      "args_vmab_se": {
-        "title": "Määritä lähde",
-        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalenterin nimi",
-          "street_address": "Osoite"
-        },
-        "data_description": {
-          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
-          "street_address": "Koko osoitteesi."
-        }
-      },
-      "reconfigure_vmab_se": {
-        "title": "Määritä lähde uudelleen",
-        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalenterin nimi",
           "street_address": "Osoite"
         },
         "data_description": {

@@ -103,7 +103,7 @@
   "bundaberg_qld_gov_au": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/bundaberg_qld_gov_au.md",
     "howto": {
-      "en": "Enter the street number and street name (without the street type, e.g. 'Maynard' for Maynard Street), and the suburb in capitals, e.g. 'AVENELL HEIGHTS'. Without a suburb the first matching address is used. General waste is collected weekly and recycling fortnightly."
+      "en": "Enter the street number and street name (without the street type, e.g. 'Maynard' for Maynard Street), and the suburb, e.g. 'AVENELL HEIGHTS'. Without a suburb the first matching address is used. General waste is collected weekly and recycling fortnightly."
     },
     "urls": {}
   },
@@ -5818,6 +5818,13 @@
     },
     "urls": {}
   },
+  "vmab_se": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/vmab_se.md",
+    "howto": {
+      "en": "Enter your street address and city, separated by a comma, exactly as they appear when you search for your address on https://vmab.se/privat/vmabs-tomningskalender, e.g. `Rosenborgsvägen 35, Karlshamn`. For VMAB, only houses with the four-slot bins (Max 1 and Max 2) are covered, not apartment buildings. For Bromölla, choose `bromolla` as the region and use the address as listed on https://cal-bromolla.vmab.se, e.g. `Bergsvägen 34, Sölvesborg`."
+    },
+    "urls": {}
+  },
   "fev_se": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/fev_se.md",
     "howto": {
@@ -6089,13 +6096,6 @@
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/vivab_se.md",
     "howto": {
       "en": "Enter your street address ending in its locality (e.g. 'Östergränd 4, Falkenberg'). Where several buildings share the address, give 'building_id' (the number in brackets in the provider's search) and just 'Varberg' or 'Falkenberg' as the address."
-    },
-    "urls": {}
-  },
-  "vmab_se": {
-    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/vmab_se.md",
-    "howto": {
-      "en": "Enter your street address and city, separated by a comma, exactly as they appear when you search for your address on https://vmab.se/privat/vmabs-tomningskalender, e.g. `Rosenborgsvägen 35, Karlshamn`. Only houses with the four-slot bins (Max 1 and Max 2) are covered, not apartment buildings."
     },
     "urls": {}
   },

@@ -4,7 +4,7 @@
 
 Support for schedules provided by [VMAB](https://vmab.se).
 
-Source for Västblekinge Miljö AB waste collection.
+Source for Västblekinge Miljö AB and Bromölla waste collection.
 
 ## Configuration via configuration.yaml
 
@@ -14,12 +14,16 @@ waste_collection_schedule:
     - name: vmab_se
       args:
         street_address: STREET_ADDRESS
+        region: REGION
 ```
 
 ### Configuration Variables
 
 **street_address**  
 *(string) (required)*
+
+**region**  
+*(string) (optional)*
 
 ## Example
 
@@ -33,4 +37,4 @@ waste_collection_schedule:
 
 ## How to get the source arguments
 
-Enter your street address and city, separated by a comma, exactly as they appear when you search for your address on https://vmab.se/privat/vmabs-tomningskalender, e.g. `Rosenborgsvägen 35, Karlshamn`. Only houses with the four-slot bins (Max 1 and Max 2) are covered, not apartment buildings.
+Enter your street address and city, separated by a comma, exactly as they appear when you search for your address on https://vmab.se/privat/vmabs-tomningskalender, e.g. `Rosenborgsvägen 35, Karlshamn`. For VMAB, only houses with the four-slot bins (Max 1 and Max 2) are covered, not apartment buildings. For Bromölla, choose `bromolla` as the region and use the address as listed on https://cal-bromolla.vmab.se, e.g. `Bergsvägen 34, Sölvesborg`.

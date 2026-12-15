@@ -24940,6 +24940,31 @@
           "pickup_address": "Your full address."
         }
       },
+      "args_vmab_se": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "region": "Region",
+          "street_address": "Address"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
+          "street_address": "Your full address."
+        }
+      },
+      "reconfigure_vmab_se": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "region": "Region",
+          "street_address": "Address"
+        },
+        "data_description": {
+          "street_address": "Your full address."
+        }
+      },
       "args_fev_se": {
         "title": "Configure Source",
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
@@ -25918,29 +25943,6 @@
         "data": {
           "calendar_title": "Calendar Title",
           "building_id": "Building ID",
-          "street_address": "Address"
-        },
-        "data_description": {
-          "street_address": "Your full address."
-        }
-      },
-      "args_vmab_se": {
-        "title": "Configure Source",
-        "description": "Configure your service provider. {howto}More details: {docs_url}.",
-        "data": {
-          "calendar_title": "Calendar Title",
-          "street_address": "Address"
-        },
-        "data_description": {
-          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
-          "street_address": "Your full address."
-        }
-      },
-      "reconfigure_vmab_se": {
-        "title": "Reconfigure Source",
-        "description": "Configure your service provider. {howto}More details: {docs_url}.",
-        "data": {
-          "calendar_title": "Calendar Title",
           "street_address": "Address"
         },
         "data_description": {

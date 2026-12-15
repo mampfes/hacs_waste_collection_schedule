@@ -24871,6 +24871,31 @@
           "pickup_address": "Vaš celoten naslov."
         }
       },
+      "args_vmab_se": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "region": "Region",
+          "street_address": "Naslov"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
+          "street_address": "Vaš celoten naslov."
+        }
+      },
+      "reconfigure_vmab_se": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "region": "Region",
+          "street_address": "Naslov"
+        },
+        "data_description": {
+          "street_address": "Vaš celoten naslov."
+        }
+      },
       "args_fev_se": {
         "title": "Configure Source",
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
@@ -25849,29 +25874,6 @@
         "data": {
           "calendar_title": "Calendar Title",
           "building_id": "Building Id",
-          "street_address": "Naslov"
-        },
-        "data_description": {
-          "street_address": "Vaš celoten naslov."
-        }
-      },
-      "args_vmab_se": {
-        "title": "Configure Source",
-        "description": "Configure your service provider. {howto}More details: {docs_url}.",
-        "data": {
-          "calendar_title": "Calendar Title",
-          "street_address": "Naslov"
-        },
-        "data_description": {
-          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
-          "street_address": "Vaš celoten naslov."
-        }
-      },
-      "reconfigure_vmab_se": {
-        "title": "Reconfigure Source",
-        "description": "Configure your service provider. {howto}More details: {docs_url}.",
-        "data": {
-          "calendar_title": "Calendar Title",
           "street_address": "Naslov"
         },
         "data_description": {

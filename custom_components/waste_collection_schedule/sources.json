@@ -35734,6 +35734,14 @@
       "id": "edpevent_se"
     },
     {
+      "title": "Brom\u00f6lla",
+      "module": "vmab_se",
+      "default_params": {
+        "region": "bromolla"
+      },
+      "id": "vmab_se"
+    },
+    {
       "title": "Br\u00e4cke",
       "module": "vattenmiljoresurs_se",
       "default_params": {
@@ -36277,6 +36285,14 @@
       "title": "VMAB",
       "module": "vmab_se",
       "default_params": {},
+      "id": "vmab_se"
+    },
+    {
+      "title": "VMAB",
+      "module": "vmab_se",
+      "default_params": {
+        "region": "vmab"
+      },
       "id": "vmab_se"
     },
     {

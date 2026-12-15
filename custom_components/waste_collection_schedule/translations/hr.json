@@ -24873,6 +24873,31 @@
           "pickup_address": "Vaša potpuna adresa."
         }
       },
+      "args_vmab_se": {
+        "title": "Konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "region": "Region",
+          "street_address": "Adresa"
+        },
+        "data_description": {
+          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
+          "street_address": "Vaša potpuna adresa."
+        }
+      },
+      "reconfigure_vmab_se": {
+        "title": "Ponovno konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "region": "Region",
+          "street_address": "Adresa"
+        },
+        "data_description": {
+          "street_address": "Vaša potpuna adresa."
+        }
+      },
       "args_fev_se": {
         "title": "Konfiguriraj izvor",
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
@@ -25851,29 +25876,6 @@
         "data": {
           "calendar_title": "Naziv kalendara",
           "building_id": "Building Id",
-          "street_address": "Adresa"
-        },
-        "data_description": {
-          "street_address": "Vaša potpuna adresa."
-        }
-      },
-      "args_vmab_se": {
-        "title": "Konfiguriraj izvor",
-        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
-        "data": {
-          "calendar_title": "Naziv kalendara",
-          "street_address": "Adresa"
-        },
-        "data_description": {
-          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
-          "street_address": "Vaša potpuna adresa."
-        }
-      },
-      "reconfigure_vmab_se": {
-        "title": "Ponovno konfiguriraj izvor",
-        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
-        "data": {
-          "calendar_title": "Naziv kalendara",
           "street_address": "Adresa"
         },
         "data_description": {

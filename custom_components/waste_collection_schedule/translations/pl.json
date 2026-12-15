@@ -24873,6 +24873,31 @@
           "pickup_address": "Twój pełny adres."
         }
       },
+      "args_vmab_se": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "region": "Region",
+          "street_address": "Adres"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "street_address": "Twój pełny adres."
+        }
+      },
+      "reconfigure_vmab_se": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "region": "Region",
+          "street_address": "Adres"
+        },
+        "data_description": {
+          "street_address": "Twój pełny adres."
+        }
+      },
       "args_fev_se": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
@@ -25851,29 +25876,6 @@
         "data": {
           "calendar_title": "Nazwa kalendarza",
           "building_id": "Building Id",
-          "street_address": "Adres"
-        },
-        "data_description": {
-          "street_address": "Twój pełny adres."
-        }
-      },
-      "args_vmab_se": {
-        "title": "Konfiguruj źródło",
-        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
-        "data": {
-          "calendar_title": "Nazwa kalendarza",
-          "street_address": "Adres"
-        },
-        "data_description": {
-          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
-          "street_address": "Twój pełny adres."
-        }
-      },
-      "reconfigure_vmab_se": {
-        "title": "Ponownie skonfiguruj źródło",
-        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
-        "data": {
-          "calendar_title": "Nazwa kalendarza",
           "street_address": "Adres"
         },
         "data_description": {
