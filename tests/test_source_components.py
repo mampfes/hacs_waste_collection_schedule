@@ -1175,6 +1175,70 @@ END:VCALENDAR
     ]
 
 
+def test_kriftel_de_merges_every_year_listed_for_the_district() -> None:
+    """Around New Year the page lists two years; a re-listed file counts once."""
+    import datetime
+
+    module = _get_module("kriftel_de")
+
+    def day(offset: int) -> datetime.date:
+        return datetime.date.today() + datetime.timedelta(days=offset)
+
+    def calendar(*events: tuple[int, str]) -> str:
+        rows = "".join(
+            f"BEGIN:VEVENT\nDTSTART;VALUE=DATE:{day(offset):%Y%m%d}\nSUMMARY:{title}\n"
+            "END:VEVENT\n"
+            for offset, title in events
+        )
+        return f"BEGIN:VCALENDAR\nVERSION:2.0\n{rows}END:VCALENDAR\n"
+
+    files = {
+        "old.ics?cid=a": calendar((5, "Hausmüll")),
+        "new.ics?cid=b": calendar((40, "Hausmüll"), (50, "Christbaumsammlung")),
+        "new.ics?cid=c": calendar((40, "Hausmüll"), (50, "Christbaumsammlung")),
+        "other.ics?cid=d": calendar((6, "Biomüll")),
+    }
+    links = [  # the new year is listed twice, once re-uploaded under a new token
+        ("old.ics?cid=a", "Abfallkalender 2026 (1+3).ics"),
+        ("new.ics?cid=b", "Abfallkalender 2027 (1 + 3).ics"),
+        ("new.ics?cid=b", "Abfallkalender 2027 (1 + 3).ics"),
+        ("new.ics?cid=c", "Abfallkalender 2027 (1 + 3).ics"),
+        ("other.ics?cid=d", "Abfallkalender 2026 (2).ics"),
+    ]
+    page = "".join(
+        f'<a href="{href}" title="iCalendar-Datei „{title}“">x</a>'
+        for href, title in links
+    )
+    requested: list[str] = []
+
+    class _Response:
+        encoding = None
+
+        def __init__(self, text: str) -> None:
+            self.text = text
+
+        @staticmethod
+        def raise_for_status() -> None:
+            return None
+
+    def fake_get(url: str, **_: Any) -> _Response:
+        requested.append(url)
+        if url == module.PAGE_URL:
+            return _Response(page)
+        assert url.startswith(module.PAGE_URL)  # relative links are resolved
+        return _Response(files[url.removeprefix(module.PAGE_URL)])
+
+    with patch.object(module.requests, "get", fake_get):
+        entries = module.Source(district="3").fetch()
+
+    assert [(entry.date, entry.type) for entry in entries] == [
+        (day(5), "Hausmüll"),
+        (day(40), "Hausmüll"),
+        (day(50), "Christbaumsammlung"),
+    ]
+    assert len(requested) == 4  # the page, then each distinct URL once
+
+
 def test_wm_com_parses_service_date_delay() -> None:
     module = _get_module("wm_com")
 
