@@ -24,7 +24,7 @@ SOURCES_TO_EXCLUDE = ["__init__.py", "example.py"]
 SOURCES_EXCLUDE_TEST_CASE_CHECK = ["multiple"]
 
 
-def test_avfallsapp_config_flow_searches_addresses_after_device_registration() -> None:
+def test_avfallsapp_temab_config_flow_searches_addresses_after_device_registration() -> None:
     from waste_collection_schedule.exceptions import (
         SourceArgumentNotFoundWithSuggestions,
         SourceArgumentRequiredWithSuggestions,
@@ -32,7 +32,7 @@ def test_avfallsapp_config_flow_searches_addresses_after_device_registration() -
     from waste_collection_schedule.source.avfallsapp_se import Source
 
     register_response = MagicMock(ok=True, text="")
-    source = Source("soderkoping", street_address="Dro")
+    source = Source("temab", street_address="Palmgatan")
     with (
         patch(
             "waste_collection_schedule.source.avfallsapp_se.requests.post",
@@ -50,16 +50,16 @@ def test_avfallsapp_config_flow_searches_addresses_after_device_registration() -
     search_response.json.return_value = {
         "Stockholm": [
             {
-                "address": "Drottninggatan 1",
-                "zip_city": "Stockholm",
+                "address": "Palmgatan 16",
+                "zip_city": "Tierp",
                 "plant_number": "123",
             }
         ]
     }
     source = Source(
-        "soderkoping",
+        "temab",
         api_key=device_id,
-        street_address="Dro",
+        street_address="Palmgatan",
     )
     with (
         patch(
@@ -71,19 +71,19 @@ def test_avfallsapp_config_flow_searches_addresses_after_device_registration() -
         source.fetch_for_config_flow()
 
     assert address_error.value.argument == "street_address"
-    assert list(address_error.value.suggestions) == ["Drottninggatan 1"]
-    assert get.call_args.kwargs["params"] == {"address": "Dro"}
+    assert list(address_error.value.suggestions) == ["Palmgatan 16"]
+    assert get.call_args.kwargs["params"] == {"address": "Palmgatan"}
     assert get.call_args.kwargs["headers"]["X-App-Identifier"] == device_id
 
 
-def test_avfallsapp_rejects_too_short_address_search_without_request() -> None:
+def test_avfallsapp_temab_rejects_too_short_address_search_without_request() -> None:
     from waste_collection_schedule.exceptions import SourceArgumentException
     from waste_collection_schedule.source.avfallsapp_se import Source
 
     source = Source(
-        "soderkoping",
+        "temab",
         api_key="device-id",
-        street_address="ab",
+        street_address="Pa",
     )
     with (
         patch("waste_collection_schedule.source.avfallsapp_se.requests.get") as get,
@@ -94,15 +94,15 @@ def test_avfallsapp_rejects_too_short_address_search_without_request() -> None:
     get.assert_not_called()
 
 
-def test_avfallsapp_config_flow_registers_selected_address() -> None:
+def test_avfallsapp_temab_config_flow_registers_selected_address() -> None:
     from waste_collection_schedule.source.avfallsapp_se import Source
 
     address_response = MagicMock()
     address_response.json.return_value = {
         "Stockholm": [
             {
-                "address": "Drottninggatan 1",
-                "zip_city": "Stockholm",
+                "address": "Palmgatan 16",
+                "zip_city": "Tierp",
                 "plant_number": "123",
             }
         ]
@@ -113,9 +113,9 @@ def test_avfallsapp_config_flow_registers_selected_address() -> None:
     fetch_response.json.return_value = [{"bins": []}]
     set_status_response = MagicMock(ok=True, text="")
     source = Source(
-        "soderkoping",
+        "temab",
         api_key="device-id",
-        street_address="Drottninggatan 1",
+        street_address="Palmgatan 16",
     )
 
     with (

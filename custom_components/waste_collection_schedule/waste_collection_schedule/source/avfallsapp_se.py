@@ -228,7 +228,7 @@ SERVICE_PROVIDERS = {
         "app_version": "1.0.4",
         "app_token": "p6MxFSL8l5EPujrCOxkDbwYVLq5BDsF5pACWCn3Ucaf805f3",
         "app_token_as_bearer": True,
-    }
+    },
 }
 
 EXTRA_INFO = [
@@ -420,8 +420,7 @@ class Source:
             (
                 candidate
                 for candidate in addresses
-                if "".join(candidate["address"].casefold().split())
-                == normalized_search
+                if "".join(candidate["address"].casefold().split()) == normalized_search
             ),
             None,
         )
