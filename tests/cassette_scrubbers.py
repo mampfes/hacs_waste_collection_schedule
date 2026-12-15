@@ -874,6 +874,7 @@ SCRUBBERS: dict[str, Scrubber] = {
     "koeniz_ch": _citymobile,
     "winterthur_ch": _citymobile,
     "zab_ch": _citymobile,
+    "gaf_fricktal_ch": _citymobile,
     "tamax_net_pl": _tamax,
     "tamax_imielno_pl": _tamax,
     "tamax_janow_pl": _tamax,
