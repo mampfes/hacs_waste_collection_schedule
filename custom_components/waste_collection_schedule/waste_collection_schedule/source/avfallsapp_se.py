@@ -41,6 +41,10 @@ HOW_TO_GET_ARGUMENTS_DESCRIPTION = {
         "You can enter a search address in the street address field and click continue. "
         "You will see an error at the api_key input field. But you should be able to "
         "select a generated key from the dropdown and continue."
+        "Enter at least 3 characters of the street address and continue. Select the "
+        "generated device ID from the api_key suggestions, then continue. If you "
+        "entered only part of the address, select the matching street_address "
+        "suggestion when it appears."
     ),
 }
 
@@ -80,6 +84,10 @@ ICON_MAP = {
     # Teknik i Väst (Arvika/Eda)
     "Mat- och restavfall": Icons.GENERAL_WASTE,
     "Papp och plast": Icons.RECYCLING,
+    # TEMAB (Tierp)
+    "Restavfall": Icons.GENERAL_WASTE,
+    "Matavfall": Icons.BIO_KITCHEN,
+    "Papper plast": Icons.RECYCLING,
 }
 
 SERVICE_PROVIDERS = {
@@ -214,6 +222,16 @@ SERVICE_PROVIDERS = {
         "supports_registration": True,
         "requires_token": False,
     },
+    "temab": {
+        "title": "TEMAB (Tierp)",
+        "url": "https://temab.tierp.se/",
+        "api_url": "https://temab.avfallsapp.se/api/nova/v1/",
+        "supports_registration": True,
+        "requires_token": False,
+        "app_version": "1.0.4",
+        "app_token": "p6MxFSL8l5EPujrCOxkDbwYVLq5BDsF5pACWCn3Ucaf805f3",
+        "app_token_as_bearer": True,
+    },
 }
 
 EXTRA_INFO = [
@@ -258,6 +276,7 @@ class Source:
         self._supports_registration = cfg.get("supports_registration", True)
         self._app_version = cfg.get("app_version")
         self._app_token = cfg.get("app_token")
+        self._app_token_as_bearer = cfg.get("app_token_as_bearer", False)
 
         if self._requires_token and not self._api_key:
             raise SourceArgumentRequired(
@@ -280,7 +299,10 @@ class Source:
             headers["X-App-Version"] = self._app_version
 
         if self._app_token:
-            headers["X-App-Token"] = self._app_token
+            if self._app_token_as_bearer:
+                headers["Authorization"] = f"Bearer {self._app_token}"
+            else:
+                headers["X-App-Token"] = self._app_token
 
         if self._api_key:
             headers["X-App-Identifier"] = self._api_key
@@ -312,11 +334,23 @@ class Source:
 
         device_id = uuid4().hex[:16]
         url = self._url + "/register"
+
+        # Registration happens before self._api_key is set, so include the
+        # newly generated device ID directly.
+        headers = {"Accept": "application/json", "X-App-Identifier": device_id}
+        if self._app_version:
+            headers["X-App-Version"] = self._app_version
+        if self._app_token:
+            if self._app_token_as_bearer:
+                headers["Authorization"] = f"Bearer {self._app_token}"
+            else:
+                headers["X-App-Token"] = self._app_token
+
         payload = {
             "identifier": device_id,
             "uuid": device_id,
             "platform": "android",
-            "version": "2.2.0.0",
+            "version": self._app_version or "2.2.0.0",
             "os_version": "14",
             "model": "sdk_gphone64_x86_64",
             "test": False,
@@ -326,7 +360,7 @@ class Source:
             url,
             json=payload,
             timeout=30,
-            headers={"X-App-Identifier": device_id},
+            headers=headers,
         )
 
         if not response.ok:
@@ -351,7 +385,14 @@ class Source:
                 "street_address", "Street address required to register address"
             )
 
-        params = {"address": self._street_address}
+        search_address = self._street_address.strip()
+        if len(search_address) < 3:
+            raise SourceArgumentException(
+                "street_address",
+                "Enter at least 3 characters to search for an address",
+            )
+
+        params = {"address": search_address}
         url = self._url + "/next-pickup/search"
 
         response = requests.get(
@@ -363,32 +404,35 @@ class Source:
         response.raise_for_status()
         address_data = self._safe_json(response)
 
-        address = None
-        if address_data:
-            addresses = [
-                item
-                for _, address_list in address_data.items()
-                for item in address_list
-            ]
+        if not isinstance(address_data, dict):
+            raise SourceArgumentException(
+                "street_address", "Address search returned an invalid response"
+            )
 
-            for candidate in addresses:
-                if candidate["address"].lower().replace(" ", "") == (
-                    self._street_address.lower().replace(" ", "")
-                ):
-                    address = candidate
-                    break
-
-            if not address:
-                raise SourceArgumentNotFoundWithSuggestions(
-                    "street_address",
-                    self._street_address,
-                    [item["address"] for item in addresses],
-                )
+        addresses = [
+            item
+            for address_list in address_data.values()
+            if isinstance(address_list, list)
+            for item in address_list
+            if isinstance(item, dict)
+            and isinstance(item.get("address"), str)
+            and item.get("plant_number") is not None
+        ]
+        normalized_search = "".join(search_address.casefold().split())
+        address = next(
+            (
+                candidate
+                for candidate in addresses
+                if "".join(candidate["address"].casefold().split()) == normalized_search
+            ),
+            None,
+        )
 
         if not address:
-            raise SourceArgumentException(
+            raise SourceArgumentNotFoundWithSuggestions(
                 "street_address",
-                f"Failed to find building address for: {self._street_address}",
+                search_address,
+                [item["address"] for item in addresses],
             )
 
         payload = {
@@ -417,6 +461,20 @@ class Source:
                 "street_address",
                 f"Failed to register new address: {response.text}",
             )
+
+    def fetch_for_config_flow(self):
+        if not self._api_key:
+            self._register_device()
+            raise SourceArgumentRequiredWithSuggestions(
+                "api_key",
+                "Select the generated api_key from list",
+                [self._api_key],
+            )
+
+        if self._supports_registration and self._street_address:
+            self._register_address()
+
+        return self.fetch()
 
     def _fetch_list(self, endpoint: str):
         url = f"{self._url}/next-pickup/{endpoint}"

@@ -24,6 +24,128 @@ SOURCES_TO_EXCLUDE = ["__init__.py", "example.py"]
 SOURCES_EXCLUDE_TEST_CASE_CHECK = ["multiple"]
 
 
+def test_avfallsapp_temab_config_flow_searches_addresses_after_device_registration() -> (
+    None
+):
+    from waste_collection_schedule.exceptions import (
+        SourceArgumentNotFoundWithSuggestions,
+        SourceArgumentRequiredWithSuggestions,
+    )
+    from waste_collection_schedule.source.avfallsapp_se import Source
+
+    register_response = MagicMock(ok=True, text="")
+    source = Source("temab", street_address="Palmgatan")
+    with (
+        patch(
+            "waste_collection_schedule.source.avfallsapp_se.requests.post",
+            return_value=register_response,
+        ) as post,
+        pytest.raises(SourceArgumentRequiredWithSuggestions) as device_error,
+    ):
+        source.fetch_for_config_flow()
+
+    device_id = next(iter(device_error.value.suggestions))
+    assert device_error.value.argument == "api_key"
+    assert post.call_count == 1
+
+    search_response = MagicMock()
+    search_response.json.return_value = {
+        "Stockholm": [
+            {
+                "address": "Palmgatan 16",
+                "zip_city": "Tierp",
+                "plant_number": "123",
+            }
+        ]
+    }
+    source = Source(
+        "temab",
+        api_key=device_id,
+        street_address="Palmgatan",
+    )
+    with (
+        patch(
+            "waste_collection_schedule.source.avfallsapp_se.requests.get",
+            return_value=search_response,
+        ) as get,
+        pytest.raises(SourceArgumentNotFoundWithSuggestions) as address_error,
+    ):
+        source.fetch_for_config_flow()
+
+    assert address_error.value.argument == "street_address"
+    assert list(address_error.value.suggestions) == ["Palmgatan 16"]
+    assert get.call_args.kwargs["params"] == {"address": "Palmgatan"}
+    assert get.call_args.kwargs["headers"]["X-App-Identifier"] == device_id
+
+
+def test_avfallsapp_temab_rejects_too_short_address_search_without_request() -> None:
+    from waste_collection_schedule.exceptions import SourceArgumentException
+    from waste_collection_schedule.source.avfallsapp_se import Source
+
+    source = Source(
+        "temab",
+        api_key="device-id",
+        street_address="Pa",
+    )
+    with (
+        patch("waste_collection_schedule.source.avfallsapp_se.requests.get") as get,
+        pytest.raises(SourceArgumentException, match="at least 3 characters"),
+    ):
+        source._register_address()
+
+    get.assert_not_called()
+
+
+def test_avfallsapp_temab_config_flow_registers_selected_address() -> None:
+    from waste_collection_schedule.source.avfallsapp_se import Source
+
+    address_response = MagicMock()
+    address_response.json.return_value = {
+        "Stockholm": [
+            {
+                "address": "Palmgatan 16",
+                "zip_city": "Tierp",
+                "plant_number": "123",
+            }
+        ]
+    }
+    empty_list_response = MagicMock()
+    empty_list_response.json.return_value = []
+    fetch_response = MagicMock()
+    fetch_response.json.return_value = [{"bins": []}]
+    set_status_response = MagicMock(ok=True, text="")
+    source = Source(
+        "temab",
+        api_key="device-id",
+        street_address="Palmgatan 16",
+    )
+
+    with (
+        patch(
+            "waste_collection_schedule.source.avfallsapp_se.requests.get",
+            side_effect=[
+                address_response,
+                empty_list_response,
+                empty_list_response,
+                fetch_response,
+            ],
+        ),
+        patch(
+            "waste_collection_schedule.source.avfallsapp_se.requests.post",
+            return_value=set_status_response,
+        ) as post,
+    ):
+        assert source.fetch_for_config_flow() == []
+        assert source.fetch() == []
+
+    assert post.call_count == 1
+    assert post.call_args.kwargs["json"] == {
+        "plant_id": "123",
+        "address_enabled": True,
+        "notification_enabled": False,
+    }
+
+
 @pytest.mark.parametrize("case", ["Unknown address", "Uncovered apartment address"])
 def test_stockholm_address_errors_blame_the_entered_address(case):
     import cassette
