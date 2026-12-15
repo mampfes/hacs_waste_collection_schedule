@@ -75,6 +75,7 @@ ICON_MAP = {
     "Restmüll": Icons.GENERAL_WASTE,
     "Bioabfall": Icons.BIO_KITCHEN,
     "Papier": Icons.PAPER,
+    "Wertstoff": Icons.RECYCLING,
     "Wertstofftonne": Icons.RECYCLING,
 }
 
