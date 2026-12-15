@@ -576,7 +576,8 @@ class Source(BaseSource):
     retrieve = retrievers.HttpGetRetriever(
         url=lambda commune, **_: _page_url(commune),
     )
-    # Each paragraph of the "Jours de collecte" block is one waste-type rule.
+    # The whole "Jours de collecte" block is one record: _describe splits it
+    # into dated sections and treats each paragraph as one waste-type rule.
     parse = parsers.HtmlParser(".fiche-description", require=[".fiche-description"])
     preprocess = Compose(
         RequireRecords(argument="commune"),
