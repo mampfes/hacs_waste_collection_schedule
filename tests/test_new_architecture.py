@@ -1489,6 +1489,21 @@ class TestDeclaredRequests:
         assert request(source) is pages[2]
         assert source.session.get.call_count == 3
 
+    def test_request_names_a_cloudflare_challenge(self):
+        from curl_cffi.requests.exceptions import HTTPError
+        from waste_collection_schedule import retrievers
+
+        source = self._source()
+        source.session.get.return_value = MagicMock(
+            status_code=403, headers={"cf-mitigated": "challenge"}
+        )
+        with pytest.raises(retrievers.CloudflareChallengeError) as raised:
+            retrievers.Request("https://x/api")(source)
+        # Still an HTTPError, so callers handling an error status keep working.
+        assert isinstance(raised.value, HTTPError)
+        assert "Cloudflare challenge" in str(raised.value)
+        source.session.get.return_value.raise_for_status.assert_not_called()
+
     def test_lookup_picks_from_the_response_with_keys_and_params(self):
         from waste_collection_schedule import retrievers
 
@@ -1558,6 +1573,89 @@ class TestDeclaredRequests:
         )
         assert quiet(source) == []
         assert quiet(None) == []
+
+
+class TestNextActionRetriever:
+    """retrievers.NextActionRetriever's bundle scan (port of #8506)."""
+
+    PAGE = (
+        '<script src="/_next/static/chunks/a.js"></script>'
+        '<script src="/_next/static/chunks/b.js"></script>'
+    )
+
+    @staticmethod
+    def _chunk(*ids):
+        text = " ".join(f'"{i}" searchAddressAction' for i in ids)
+        return MagicMock(status_code=200, text=text)
+
+    @staticmethod
+    def _accepted():
+        return MagicMock(status_code=200, text='0:{}\n1:{"id": "k"}')
+
+    def _retriever(self):
+        from waste_collection_schedule import retrievers
+
+        return retrievers.NextActionRetriever(
+            page_url="https://x/page",
+            action_name="searchAddressAction",
+            arguments=["Main St 1"],
+            extract=lambda result, source: result["id"] if result else None,
+            schedule_url=lambda key, **_: f"https://x/{key}.ics",
+        )
+
+    def _source(self, gets, posts):
+        source = MagicMock()
+        source.params = {}
+        source.session.get.side_effect = gets
+        source.session.post.side_effect = posts
+        return source
+
+    def test_stops_downloading_chunks_once_an_id_is_accepted(self):
+        stale, live = "a" * 40, "b" * 40
+        source = self._source(
+            [MagicMock(text=self.PAGE), self._chunk(stale, live), MagicMock()],
+            [MagicMock(status_code=404, text=""), self._accepted()],
+        )
+        self._retriever()(source)
+        urls = [call.args[0] for call in source.session.get.call_args_list]
+        assert urls == [
+            "https://x/page",
+            "https://x/_next/static/chunks/a.js",
+            "https://x/k.ics",
+        ]
+
+    def test_a_rotated_id_triggers_a_fresh_scan(self):
+        old, new = "a" * 40, "b" * 40
+        retriever = self._retriever()
+        source = self._source(
+            [
+                MagicMock(text=self.PAGE),
+                self._chunk(old),
+                MagicMock(),  # schedule
+                MagicMock(text=self.PAGE),
+                self._chunk(new),
+                MagicMock(),  # schedule
+            ],
+            [self._accepted(), MagicMock(status_code=404, text=""), self._accepted()],
+        )
+        retriever(source)
+        retriever(source)
+        sent = [
+            call.kwargs["headers"]["next-action"]
+            for call in source.session.post.call_args_list
+        ]
+        assert sent == [old, old, new]
+
+    def test_rate_limiting_is_raised_not_read_as_a_stale_id(self):
+        limited = MagicMock(status_code=429, text="")
+        limited.raise_for_status.side_effect = RuntimeError("429")
+        source = self._source(
+            [MagicMock(text=self.PAGE), self._chunk("a" * 40, "b" * 40)],
+            [limited],
+        )
+        with pytest.raises(RuntimeError):
+            self._retriever()(source)
+        assert source.session.post.call_count == 1
 
 
 class TestAbfallkalenderRetriever:
@@ -7635,6 +7733,25 @@ class TestIcsYearRetrieverOptionalUrls:
         )
         with self.frozen():
             assert retriever(source) == [main, extra]
+
+    def test_fallback_url_list_is_tried_in_order(self):
+        from waste_collection_schedule.service.ICS import IcsYearRetriever
+
+        source = self._source()
+        found = self._feed()
+        source.session.get.side_effect = [OSError("404"), OSError("404"), found]
+
+        retriever = IcsYearRetriever(
+            url="https://example.com/a.ics",
+            fallback_url=lambda year, **_: [
+                "https://example.com/b.ics",
+                "https://example.com/c.ics",
+            ],
+            lookahead_month=None,
+        )
+        with self.frozen():
+            assert retriever(source) == [found]
+        assert source.session.get.call_args.args[0] == "https://example.com/c.ics"
 
     def test_a_required_year_still_raises_when_nothing_comes_back(self):
         from waste_collection_schedule.service.ICS import IcsYearRetriever

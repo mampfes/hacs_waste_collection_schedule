@@ -33,6 +33,7 @@ if TYPE_CHECKING:
     )
 
     type UrlArgs = Callable[..., str] | str
+    type UrlListArgs = Callable[..., str | Sequence[str]] | str | Sequence[str]
     type QueryArgs = Callable[..., ParamsType] | ParamsType
     type IcsEntries = list[tuple[datetime.date, str]]
 
@@ -945,7 +946,10 @@ class IcsYearRetriever(RetrieverFunc):
             Default 12: in December, next year's calendar is pulled too.
             ``None`` for a rolling feed that is not published per year.
         fallback_url: optional alternative URL, same calling convention as
-            ``url``, retried for a year the first attempt did not satisfy.
+            ``url``, retried for a year the first attempt did not satisfy. It
+            may also resolve to a list of URLs, tried in order until one
+            satisfies, for a provider whose file name spelling changes from
+            year to year.
         fallback_params: optional alternative query arguments for that retry;
             ignored unless ``fallback_url`` is set.
         optional_urls: additional feeds merged into the same year's result, as
@@ -980,7 +984,7 @@ class IcsYearRetriever(RetrieverFunc):
         headers: "HeadersArgs" = None,
         timeout: int = 30,
         lookahead_month: "int | None" = 12,
-        fallback_url: "UrlArgs | None" = None,
+        fallback_url: "UrlListArgs | None" = None,
         fallback_params: "QueryArgs" = None,
         optional_urls: "Callable[..., Sequence[str]] | Sequence[str] | None" = None,
         require_lookahead: bool = True,
@@ -1008,9 +1012,13 @@ class IcsYearRetriever(RetrieverFunc):
     def _fetch_year(self, source: "BaseSource", year: int) -> "list[Response]":
         response = self._attempt(source, year, self.url, self.params)
         if response is None and self.fallback_url is not None:
-            response = self._attempt(
-                source, year, self.fallback_url, self.fallback_params
-            )
+            fallbacks = self._resolve(self.fallback_url, source, year=year)
+            if isinstance(fallbacks, str):
+                fallbacks = [fallbacks]
+            for fallback in fallbacks:
+                response = self._attempt(source, year, fallback, self.fallback_params)
+                if response is not None:
+                    break
         if response is None:
             raise ValueError(f"No ICS entries found for {year}")
         return [response, *self._optional(source, year)]
