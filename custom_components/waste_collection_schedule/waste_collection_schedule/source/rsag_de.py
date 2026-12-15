@@ -1,5 +1,3 @@
-import datetime
-
 import requests
 from waste_collection_schedule import Collection, Icons  # type: ignore[attr-defined]
 from waste_collection_schedule.exceptions import (
@@ -115,14 +113,12 @@ class Source:
         r.raise_for_status()
         waste_type_ids = ",".join(str(w["wastetype_id"]) for w in r.json())
 
-        # 4. Fetch active months — request a rolling 12-month window
-        today = datetime.date.today()
-        months = []
-        for i in range(12):
-            month = today.replace(day=1) + datetime.timedelta(days=32 * i)
-            month = month.replace(day=1)
-            months.append(month.strftime("%Y-%m"))
-        months_param = ",".join(months)
+        # 4. Fetch the months that have a calendar. The calendar path takes
+        #    their numeric "index" values, not "YYYY-MM": with "YYYY-MM" the
+        #    API returns the current month only.
+        r = session.get(f"{API_BASE}/pickup/activemonths")
+        r.raise_for_status()
+        months_param = ",".join(str(m["index"]) for m in r.json())
 
         # 5. Fetch ICS calendar
         ics_url = (
