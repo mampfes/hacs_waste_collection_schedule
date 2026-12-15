@@ -917,8 +917,11 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
                 self._get_source_instance, module, args_input
             )
 
+            config_flow_fetch = getattr(
+                instance, "fetch_for_config_flow", instance.fetch
+            )
             resp: list[Collection] = await self.hass.async_add_executor_job(
-                instance.fetch
+                config_flow_fetch
             )
 
             if len(resp) == 0:

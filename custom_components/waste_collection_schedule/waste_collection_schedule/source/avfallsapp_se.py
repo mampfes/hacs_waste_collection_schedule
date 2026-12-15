@@ -38,9 +38,10 @@ TEST_CASES = {
 
 HOW_TO_GET_ARGUMENTS_DESCRIPTION = {
     "en": (
-        "You can enter a search address in the street address field and click continue. "
-        "You will see an error at the api_key input field. But you should be able to "
-        "select a generated key from the dropdown and continue."
+        "Enter at least 3 characters of the street address and continue. Select the "
+        "generated device ID from the api_key suggestions, then continue. If you "
+        "entered only part of the address, select the matching street_address "
+        "suggestion when it appears."
     ),
 }
 
@@ -381,7 +382,14 @@ class Source:
                 "street_address", "Street address required to register address"
             )
 
-        params = {"address": self._street_address}
+        search_address = self._street_address.strip()
+        if len(search_address) < 3:
+            raise SourceArgumentException(
+                "street_address",
+                "Enter at least 3 characters to search for an address",
+            )
+
+        params = {"address": search_address}
         url = self._url + "/next-pickup/search"
 
         response = requests.get(
@@ -393,32 +401,36 @@ class Source:
         response.raise_for_status()
         address_data = self._safe_json(response)
 
-        address = None
-        if address_data:
-            addresses = [
-                item
-                for _, address_list in address_data.items()
-                for item in address_list
-            ]
+        if not isinstance(address_data, dict):
+            raise SourceArgumentException(
+                "street_address", "Address search returned an invalid response"
+            )
 
-            for candidate in addresses:
-                if candidate["address"].lower().replace(" ", "") == (
-                    self._street_address.lower().replace(" ", "")
-                ):
-                    address = candidate
-                    break
-
-            if not address:
-                raise SourceArgumentNotFoundWithSuggestions(
-                    "street_address",
-                    self._street_address,
-                    [item["address"] for item in addresses],
-                )
+        addresses = [
+            item
+            for address_list in address_data.values()
+            if isinstance(address_list, list)
+            for item in address_list
+            if isinstance(item, dict)
+            and isinstance(item.get("address"), str)
+            and item.get("plant_number") is not None
+        ]
+        normalized_search = "".join(search_address.casefold().split())
+        address = next(
+            (
+                candidate
+                for candidate in addresses
+                if "".join(candidate["address"].casefold().split())
+                == normalized_search
+            ),
+            None,
+        )
 
         if not address:
-            raise SourceArgumentException(
+            raise SourceArgumentNotFoundWithSuggestions(
                 "street_address",
-                f"Failed to find building address for: {self._street_address}",
+                search_address,
+                [item["address"] for item in addresses],
             )
 
         payload = {
@@ -447,6 +459,20 @@ class Source:
                 "street_address",
                 f"Failed to register new address: {response.text}",
             )
+
+    def fetch_for_config_flow(self):
+        if not self._api_key:
+            self._register_device()
+            raise SourceArgumentRequiredWithSuggestions(
+                "api_key",
+                "Select the generated api_key from list",
+                [self._api_key],
+            )
+
+        if self._supports_registration and self._street_address:
+            self._register_address()
+
+        return self.fetch()
 
     def _fetch_list(self, endpoint: str):
         url = f"{self._url}/next-pickup/{endpoint}"
