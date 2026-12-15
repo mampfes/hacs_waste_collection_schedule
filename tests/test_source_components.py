@@ -24,7 +24,9 @@ SOURCES_TO_EXCLUDE = ["__init__.py", "example.py"]
 SOURCES_EXCLUDE_TEST_CASE_CHECK = ["multiple"]
 
 
-def test_avfallsapp_temab_config_flow_searches_addresses_after_device_registration() -> None:
+def test_avfallsapp_temab_config_flow_searches_addresses_after_device_registration() -> (
+    None
+):
     from waste_collection_schedule.exceptions import (
         SourceArgumentNotFoundWithSuggestions,
         SourceArgumentRequiredWithSuggestions,
