@@ -8988,6 +8988,37 @@
         },
         "data_description": {}
       },
+      "args_lorient_agglo_bzh": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "commune": "Municipality",
+          "house_number": "House Number",
+          "street": "Street"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
+          "commune": "The name of your municipality, as shown on the provider's website.",
+          "house_number": "Your house number.",
+          "street": "Your street name."
+        }
+      },
+      "reconfigure_lorient_agglo_bzh": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "commune": "Municipality",
+          "house_number": "House Number",
+          "street": "Street"
+        },
+        "data_description": {
+          "commune": "The name of your municipality, as shown on the provider's website.",
+          "house_number": "Your house number.",
+          "street": "Your street name."
+        }
+      },
       "args_mamirolle_info": {
         "title": "Configure Source",
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
@@ -10614,10 +10645,15 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "id": "Location ID"
+          "city": "City",
+          "house_number": "House Number",
+          "street": "Street"
         },
         "data_description": {
-          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used."
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
+          "city": "Your city or town.",
+          "house_number": "Your house number.",
+          "street": "Your street name."
         }
       },
       "reconfigure_nuernberger_land_de": {
@@ -10625,9 +10661,15 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "id": "Location ID"
+          "city": "City",
+          "house_number": "House Number",
+          "street": "Street"
         },
-        "data_description": {}
+        "data_description": {
+          "city": "Your city or town.",
+          "house_number": "Your house number.",
+          "street": "Your street name."
+        }
       },
       "args_abfallwirtschaft_pforzheim_de": {
         "title": "Configure Source",
@@ -26167,6 +26209,33 @@
           "calendar_title": "Calendar Title"
         },
         "data_description": {}
+      },
+      "args_gaf_fricktal_ch": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "district": "District",
+          "municipality": "Municipality"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
+          "district": "Your district or part of the municipality.",
+          "municipality": "The name of your municipality, as shown on the provider's website."
+        }
+      },
+      "reconfigure_gaf_fricktal_ch": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "district": "District",
+          "municipality": "Municipality"
+        },
+        "data_description": {
+          "district": "Your district or part of the municipality.",
+          "municipality": "The name of your municipality, as shown on the provider's website."
+        }
       },
       "args_data_bs_ch": {
         "title": "Configure Source",

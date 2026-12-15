@@ -8967,6 +8967,37 @@
         },
         "data_description": {}
       },
+      "args_lorient_agglo_bzh": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "commune": "Gmina",
+          "house_number": "Numer domu",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "commune": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
+          "house_number": "Twój numer domu.",
+          "street": "Nazwa Twojej ulicy."
+        }
+      },
+      "reconfigure_lorient_agglo_bzh": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "commune": "Gmina",
+          "house_number": "Numer domu",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "commune": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
+          "house_number": "Twój numer domu.",
+          "street": "Nazwa Twojej ulicy."
+        }
+      },
       "args_mamirolle_info": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
@@ -10593,10 +10624,15 @@
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
         "data": {
           "calendar_title": "Nazwa kalendarza",
-          "id": "ID lokalizacji"
+          "city": "Miasto",
+          "house_number": "Numer domu",
+          "street": "Ulica"
         },
         "data_description": {
-          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło."
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "city": "Twoje miasto lub miejscowość.",
+          "house_number": "Twój numer domu.",
+          "street": "Nazwa Twojej ulicy."
         }
       },
       "reconfigure_nuernberger_land_de": {
@@ -10604,9 +10640,15 @@
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
         "data": {
           "calendar_title": "Nazwa kalendarza",
-          "id": "ID lokalizacji"
+          "city": "Miasto",
+          "house_number": "Numer domu",
+          "street": "Ulica"
         },
-        "data_description": {}
+        "data_description": {
+          "city": "Twoje miasto lub miejscowość.",
+          "house_number": "Twój numer domu.",
+          "street": "Nazwa Twojej ulicy."
+        }
       },
       "args_abfallwirtschaft_pforzheim_de": {
         "title": "Konfiguruj źródło",
@@ -26100,6 +26142,33 @@
           "calendar_title": "Nazwa kalendarza"
         },
         "data_description": {}
+      },
+      "args_gaf_fricktal_ch": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "district": "Dzielnica",
+          "municipality": "Gmina"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "district": "Twoja dzielnica lub część gminy.",
+          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy."
+        }
+      },
+      "reconfigure_gaf_fricktal_ch": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "district": "Dzielnica",
+          "municipality": "Gmina"
+        },
+        "data_description": {
+          "district": "Twoja dzielnica lub część gminy.",
+          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy."
+        }
       },
       "args_data_bs_ch": {
         "title": "Konfiguruj źródło",

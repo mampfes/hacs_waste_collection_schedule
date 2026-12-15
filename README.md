@@ -1381,6 +1381,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Limeil-Brévannes](/doc/source/sudestavenir_fr.md) / sudestavenir.fr
 - [Locquignol](/doc/source/cc_paysdemormal_fr.md) / cc-paysdemormal.fr
 - [Loisy](/doc/source/sivom_louhannais_fr.md) / sivom-louhannais.fr
+- [Lorient Agglomération](/doc/source/lorient_agglo_bzh.md) / calendriercollecte.lorient-agglo.bzh
 - [Louvignies-Quesnoy](/doc/source/cc_paysdemormal_fr.md) / cc-paysdemormal.fr
 - [Lucey](/doc/source/terrestouloises_com.md) / terrestouloises.com
 - [Lucé](/doc/source/chartres_metropole_fr.md) / chartres-metropole.fr/dechets/collectes
@@ -5016,6 +5017,8 @@ If you already have enough information for your municipality/region, you are ver
 - [Andwil](/doc/source/a_region_ch.md) / a-region.ch
 - [Appenzell](/doc/source/a_region_ch.md) / a-region.ch
 - [Arbon](/doc/source/kvatg_ch.md) / kvatg.ch
+- [Arisdorf](/doc/source/gaf_fricktal_ch.md) / abfall-gaf.ch
+- [Augst](/doc/source/gaf_fricktal_ch.md) / abfall-gaf.ch
 - [Basadingen-Schlattingen](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Basel-Stadt](/doc/source/data_bs_ch.md) / data.bs.ch
 - [Beinwil am See](/doc/source/localcities_ch.md) / beinwil-am-see.ch
@@ -5032,6 +5035,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Buch](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Buchegg](/doc/source/buchegg_so_ch.md) / buchegg-so.ch
 - [Bussnang](/doc/source/kvatg_ch.md) / kvatg.ch
+- [Buus](/doc/source/gaf_fricktal_ch.md) / abfall-gaf.ch
 - [Bühler](/doc/source/a_region_ch.md) / a-region.ch
 - [Büren an der Aare](/doc/source/localcities_ch.md) / bueren.ch
 - [Bürglen](/doc/source/kvatg_ch.md) / kvatg.ch
@@ -5053,6 +5057,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Flums](/doc/source/iweb_ch.md) / flums.ch
 - [Frauenfeld](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Gachnang](/doc/source/kvatg_ch.md) / kvatg.ch
+- [GAF Fricktal](/doc/source/gaf_fricktal_ch.md) / abfall-gaf.ch
 - [Gais](/doc/source/a_region_ch.md) / a-region.ch
 - [Gaiserwald](/doc/source/a_region_ch.md) / a-region.ch
 - [Gasel](/doc/source/koeniz_ch.md) / koeniz.citymobile.ch
@@ -5076,9 +5081,11 @@ If you already have enough information for your municipality/region, you are ver
 - [Hauptwil-Gottshaus](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Hefenhofen](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Heiden](/doc/source/a_region_ch.md) / a-region.ch
+- [Hellikon](/doc/source/gaf_fricktal_ch.md) / abfall-gaf.ch
 - [Hemishofen](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Herdern](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Herisau](/doc/source/a_region_ch.md) / a-region.ch
+- [Hersberg](/doc/source/gaf_fricktal_ch.md) / abfall-gaf.ch
 - [Hohentannen](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Homburg](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Horn](/doc/source/a_region_ch.md) / a-region.ch
@@ -5088,6 +5095,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Hüttwilen](/doc/source/kvatg_ch.md) / kvatg.ch
 - [i-web (Swiss municipalities)](/doc/source/iweb_ch.md) / i-web.ch
 - [Jonschwil](/doc/source/zab_ch.md) / zab.citymobile.ch
+- [Kaiseraugst](/doc/source/gaf_fricktal_ch.md) / abfall-gaf.ch
 - [Kemmental](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Kesswil](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Kirchberg](/doc/source/zab_ch.md) / zab.citymobile.ch
@@ -5106,6 +5114,8 @@ If you already have enough information for your municipality/region, you are ver
 - [Lommis](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Lutzenberg](/doc/source/a_region_ch.md) / a-region.ch
 - [Lütisburg](/doc/source/zab_ch.md) / zab.citymobile.ch
+- [Magden](/doc/source/gaf_fricktal_ch.md) / abfall-gaf.ch
+- [Maisprach](/doc/source/gaf_fricktal_ch.md) / abfall-gaf.ch
 - [Mammern](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Matzingen](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Mittelhäusern](/doc/source/koeniz_ch.md) / koeniz.citymobile.ch
@@ -5114,6 +5124,8 @@ If you already have enough information for your municipality/region, you are ver
 - [Mosnang](/doc/source/zab_ch.md) / zab.citymobile.ch
 - [Muolen](/doc/source/a_region_ch.md) / a-region.ch
 - [Märstetten](/doc/source/kvatg_ch.md) / kvatg.ch
+- [Möhlin Nord](/doc/source/gaf_fricktal_ch.md) / abfall-gaf.ch
+- [Möhlin Süd](/doc/source/gaf_fricktal_ch.md) / abfall-gaf.ch
 - [Mörschwil](/doc/source/a_region_ch.md) / a-region.ch
 - [Müllheim](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Münchenstein](/doc/source/muenchenstein_ch.md) / muenchenstein.ch
@@ -5131,6 +5143,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Oberbüren](/doc/source/zab_ch.md) / zab.citymobile.ch
 - [Oberuzwil](/doc/source/zab_ch.md) / zab.citymobile.ch
 - [Oberwangen](/doc/source/koeniz_ch.md) / koeniz.citymobile.ch
+- [Olsberg](/doc/source/gaf_fricktal_ch.md) / abfall-gaf.ch
 - [OpenERZ](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Pfyn-Dettighofen](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Ramsen](/doc/source/kvatg_ch.md) / kvatg.ch
@@ -5140,6 +5153,10 @@ If you already have enough information for your municipality/region, you are ver
 - [Real Luzern](/doc/source/sammelkalender_ch.md) / realluzern.ch
 - [Rehetobel](/doc/source/a_region_ch.md) / a-region.ch
 - [Reinach BL](/doc/source/reinach_bl_ch.md) / reinach-bl.ch
+- [Rheinfelden Sektor A](/doc/source/gaf_fricktal_ch.md) / abfall-gaf.ch
+- [Rheinfelden Sektor B](/doc/source/gaf_fricktal_ch.md) / abfall-gaf.ch
+- [Rheinfelden Sektor C](/doc/source/gaf_fricktal_ch.md) / abfall-gaf.ch
+- [Rheinfelden-Augarten](/doc/source/gaf_fricktal_ch.md) / abfall-gaf.ch
 - [Rickenbach](/doc/source/zab_ch.md) / zab.citymobile.ch
 - [Roggwil](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Romanshorn](/doc/source/kvatg_ch.md) / kvatg.ch
@@ -5191,15 +5208,18 @@ If you already have enough information for your municipality/region, you are ver
 - [Wald](/doc/source/a_region_ch.md) / a-region.ch
 - [Waldkirch](/doc/source/a_region_ch.md) / a-region.ch
 - [Waldstatt](/doc/source/a_region_ch.md) / a-region.ch
+- [Wallbach](/doc/source/gaf_fricktal_ch.md) / abfall-gaf.ch
 - [Wangen bei Olten](/doc/source/localcities_ch.md) / wangen-bei-olten.ch
 - [Warth-Weiningen](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Wattwil](/doc/source/zab_ch.md) / zab.citymobile.ch
+- [Wegenstetten](/doc/source/gaf_fricktal_ch.md) / abfall-gaf.ch
 - [Weinfelden](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Wetzikon ZH](/doc/source/wetzikon_zh_ch.md) / wetzikon.ch
 - [Wiedlisbach](/doc/ics/mopage_ch.md) / wiedlisbach.mopage.ch
 - [Wigoltingen](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Wil](/doc/source/zab_ch.md) / zab.citymobile.ch
 - [Wilen](/doc/source/zab_ch.md) / zab.citymobile.ch
+- [Wintersingen](/doc/source/gaf_fricktal_ch.md) / abfall-gaf.ch
 - [Winterthur](/doc/source/winterthur_ch.md) / winterthur.ch
 - [Wittenbach](/doc/source/a_region_ch.md) / a-region.ch
 - [Wolfhalden](/doc/source/a_region_ch.md) / a-region.ch
@@ -5209,9 +5229,11 @@ If you already have enough information for your municipality/region, you are ver
 - [ZAB Bazenheid](/doc/source/zab_ch.md) / zab.citymobile.ch
 - [ZAKU Entsorgung](/doc/source/sammelkalender_ch.md) / zaku.ch
 - [Zeba](/doc/source/sammelkalender_ch.md) / zebazug.ch
+- [Zeiningen](/doc/source/gaf_fricktal_ch.md) / abfall-gaf.ch
 - [Zihlschlacht-Sitterdorf](/doc/source/kvatg_ch.md) / kvatg.ch
 - [ZKRI](/doc/source/sammelkalender_ch.md) / zkri.ch
 - [Zofingen](/doc/source/localcities_ch.md) / zofingen.ch
+- [Zuzgen](/doc/source/gaf_fricktal_ch.md) / abfall-gaf.ch
 - [Zuzwil](/doc/source/zab_ch.md) / zab.citymobile.ch
 </details>
 

@@ -8829,6 +8829,12 @@
       "id": "sivom_louhannais_fr"
     },
     {
+      "title": "Lorient Agglom\u00e9ration",
+      "module": "lorient_agglo_bzh",
+      "default_params": {},
+      "id": "lorient_agglo_bzh"
+    },
+    {
       "title": "Louvignies-Quesnoy",
       "module": "cc_paysdemormal_fr",
       "default_params": {
@@ -36418,6 +36424,22 @@
       "id": "kvatg_ch"
     },
     {
+      "title": "Arisdorf",
+      "module": "gaf_fricktal_ch",
+      "default_params": {
+        "municipality": "Arisdorf"
+      },
+      "id": "gaf_fricktal_ch"
+    },
+    {
+      "title": "Augst",
+      "module": "gaf_fricktal_ch",
+      "default_params": {
+        "municipality": "Augst"
+      },
+      "id": "gaf_fricktal_ch"
+    },
+    {
       "title": "Basadingen-Schlattingen",
       "module": "kvatg_ch",
       "default_params": {
@@ -36541,6 +36563,14 @@
         "community": "Bussnang"
       },
       "id": "kvatg_ch"
+    },
+    {
+      "title": "Buus",
+      "module": "gaf_fricktal_ch",
+      "default_params": {
+        "municipality": "Buus"
+      },
+      "id": "gaf_fricktal_ch"
     },
     {
       "title": "B\u00fchler",
@@ -36710,6 +36740,12 @@
       "id": "kvatg_ch"
     },
     {
+      "title": "GAF Fricktal",
+      "module": "gaf_fricktal_ch",
+      "default_params": {},
+      "id": "gaf_fricktal_ch"
+    },
+    {
       "title": "Gais",
       "module": "a_region_ch",
       "default_params": {
@@ -36873,6 +36909,14 @@
       "id": "a_region_ch"
     },
     {
+      "title": "Hellikon",
+      "module": "gaf_fricktal_ch",
+      "default_params": {
+        "municipality": "Hellikon"
+      },
+      "id": "gaf_fricktal_ch"
+    },
+    {
       "title": "Hemishofen",
       "module": "kvatg_ch",
       "default_params": {
@@ -36895,6 +36939,14 @@
         "municipality": "Herisau"
       },
       "id": "a_region_ch"
+    },
+    {
+      "title": "Hersberg",
+      "module": "gaf_fricktal_ch",
+      "default_params": {
+        "municipality": "Hersberg"
+      },
+      "id": "gaf_fricktal_ch"
     },
     {
       "title": "Hohentannen",
@@ -36965,6 +37017,14 @@
         "municipality": "Jonschwil"
       },
       "id": "zab_ch"
+    },
+    {
+      "title": "Kaiseraugst",
+      "module": "gaf_fricktal_ch",
+      "default_params": {
+        "municipality": "Kaiseraugst"
+      },
+      "id": "gaf_fricktal_ch"
     },
     {
       "title": "Kemmental",
@@ -37104,6 +37164,22 @@
       "id": "zab_ch"
     },
     {
+      "title": "Magden",
+      "module": "gaf_fricktal_ch",
+      "default_params": {
+        "municipality": "Magden"
+      },
+      "id": "gaf_fricktal_ch"
+    },
+    {
+      "title": "Maisprach",
+      "module": "gaf_fricktal_ch",
+      "default_params": {
+        "municipality": "Maisprach"
+      },
+      "id": "gaf_fricktal_ch"
+    },
+    {
       "title": "Mammern",
       "module": "kvatg_ch",
       "default_params": {
@@ -37165,6 +37241,24 @@
         "community": "M\u00e4rstetten"
       },
       "id": "kvatg_ch"
+    },
+    {
+      "title": "M\u00f6hlin Nord",
+      "module": "gaf_fricktal_ch",
+      "default_params": {
+        "district": "Nord",
+        "municipality": "M\u00f6hlin"
+      },
+      "id": "gaf_fricktal_ch"
+    },
+    {
+      "title": "M\u00f6hlin S\u00fcd",
+      "module": "gaf_fricktal_ch",
+      "default_params": {
+        "district": "S\u00fcd",
+        "municipality": "M\u00f6hlin"
+      },
+      "id": "gaf_fricktal_ch"
     },
     {
       "title": "M\u00f6rschwil",
@@ -37300,6 +37394,14 @@
       "id": "koeniz_ch"
     },
     {
+      "title": "Olsberg",
+      "module": "gaf_fricktal_ch",
+      "default_params": {
+        "municipality": "Olsberg"
+      },
+      "id": "gaf_fricktal_ch"
+    },
+    {
       "title": "OpenERZ",
       "module": "openerz_metaodi_ch",
       "default_params": {},
@@ -37362,6 +37464,41 @@
       "module": "reinach_bl_ch",
       "default_params": {},
       "id": "reinach_bl_ch"
+    },
+    {
+      "title": "Rheinfelden Sektor A",
+      "module": "gaf_fricktal_ch",
+      "default_params": {
+        "district": "Sektor A",
+        "municipality": "Rheinfelden"
+      },
+      "id": "gaf_fricktal_ch"
+    },
+    {
+      "title": "Rheinfelden Sektor B",
+      "module": "gaf_fricktal_ch",
+      "default_params": {
+        "district": "Sektor B",
+        "municipality": "Rheinfelden"
+      },
+      "id": "gaf_fricktal_ch"
+    },
+    {
+      "title": "Rheinfelden Sektor C",
+      "module": "gaf_fricktal_ch",
+      "default_params": {
+        "district": "Sektor C",
+        "municipality": "Rheinfelden"
+      },
+      "id": "gaf_fricktal_ch"
+    },
+    {
+      "title": "Rheinfelden-Augarten",
+      "module": "gaf_fricktal_ch",
+      "default_params": {
+        "municipality": "Rheinfelden-Augarten"
+      },
+      "id": "gaf_fricktal_ch"
     },
     {
       "title": "Rickenbach",
@@ -37767,6 +37904,14 @@
       "id": "a_region_ch"
     },
     {
+      "title": "Wallbach",
+      "module": "gaf_fricktal_ch",
+      "default_params": {
+        "municipality": "Wallbach"
+      },
+      "id": "gaf_fricktal_ch"
+    },
+    {
       "title": "Wangen bei Olten",
       "module": "localcities_ch",
       "default_params": {
@@ -37790,6 +37935,14 @@
         "municipality": "Wattwil"
       },
       "id": "zab_ch"
+    },
+    {
+      "title": "Wegenstetten",
+      "module": "gaf_fricktal_ch",
+      "default_params": {
+        "municipality": "Wegenstetten"
+      },
+      "id": "gaf_fricktal_ch"
     },
     {
       "title": "Weinfelden",
@@ -37834,6 +37987,14 @@
         "municipality": "Wilen"
       },
       "id": "zab_ch"
+    },
+    {
+      "title": "Wintersingen",
+      "module": "gaf_fricktal_ch",
+      "default_params": {
+        "municipality": "Wintersingen"
+      },
+      "id": "gaf_fricktal_ch"
     },
     {
       "title": "Winterthur",
@@ -37904,6 +38065,14 @@
       "id": "sammelkalender_ch"
     },
     {
+      "title": "Zeiningen",
+      "module": "gaf_fricktal_ch",
+      "default_params": {
+        "municipality": "Zeiningen"
+      },
+      "id": "gaf_fricktal_ch"
+    },
+    {
       "title": "Zihlschlacht-Sitterdorf",
       "module": "kvatg_ch",
       "default_params": {
@@ -37927,6 +38096,14 @@
         "municipality_id": "5741"
       },
       "id": "localcities_ch"
+    },
+    {
+      "title": "Zuzgen",
+      "module": "gaf_fricktal_ch",
+      "default_params": {
+        "municipality": "Zuzgen"
+      },
+      "id": "gaf_fricktal_ch"
     },
     {
       "title": "Zuzwil",

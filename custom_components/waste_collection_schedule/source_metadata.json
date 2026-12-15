@@ -2263,6 +2263,14 @@
     },
     "urls": {}
   },
+  "lorient_agglo_bzh": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/lorient_agglo_bzh.md",
+    "howto": {
+      "en": "Look up your address on https://calendriercollecte.lorient-agglo.bzh/ and enter the commune, the street as the list there shows it (for example `RUE DE KERMELO` or `PL DE L EGLISE`) and your house number. On some streets the collection days depend on the side of the street or the number range, so enter the number whenever the address has one; leave it empty only for an address without one, which the provider then treats as the even side. Groix is not covered.",
+      "fr": "Recherchez votre adresse sur https://calendriercollecte.lorient-agglo.bzh/ et indiquez la commune, la voie telle que la liste l'affiche (par exemple `RUE DE KERMELO` ou `PL DE L EGLISE`) et votre numéro. Dans certaines voies, les jours de collecte dépendent du côté de la voie ou de la plage de numéros : indiquez donc le numéro dès que l'adresse en a un, et laissez-le vide seulement pour une adresse sans numéro, que le service traite alors comme le côté pair. Groix n'est pas couverte."
+    },
+    "urls": {}
+  },
   "mamirolle_info": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/mamirolle_info.md",
     "howto": {},
@@ -2600,7 +2608,10 @@
   },
   "nuernberger_land_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/nuernberger_land_de.md",
-    "howto": {},
+    "howto": {
+      "de": "Ort, Straße und Hausnummer genau wie im Abfuhrkalender unter https://abfall.nuernberger-land.de/WasteManagementNuernbergerLand/WasteManagementServlet?SubmitAction=wasteDisposalServices&InFrameMode=TRUE angeben. Straßennamen können abgekürzt sein (z. B. 'Mühlbergstr.'); Hausnummernzusätze werden mit Leerzeichen direkt in der Hausnummer angegeben (z. B. '5 a').",
+      "en": "Enter city, street, and house number exactly as listed in the calendar at https://abfall.nuernberger-land.de/WasteManagementNuernbergerLand/WasteManagementServlet?SubmitAction=wasteDisposalServices&InFrameMode=TRUE. Street names may be abbreviated (e.g. 'Mühlbergstr.'); house number additions are entered directly in the house number with a space (e.g. '5 a')."
+    },
     "urls": {}
   },
   "abfallwirtschaft_pforzheim_de": {
@@ -6161,6 +6172,14 @@
   "alchenstorf_ch": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/alchenstorf_ch.md",
     "howto": {},
+    "urls": {}
+  },
+  "gaf_fricktal_ch": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/gaf_fricktal_ch.md",
+    "howto": {
+      "de": "Wählen Sie Ihre Gemeinde. In Rheinfelden (`Sektor A`, `Sektor B` oder `Sektor C`) und Möhlin (`Nord` oder `Süd`) sind die Haushaltstouren in Sektoren unterteilt: Geben Sie Ihren Sektor als Bezirk an, wie auf https://m.abfall-gaf.ch angezeigt. Rheinfelden-Augarten ist eine eigene Gemeinde.",
+      "en": "Choose your municipality. In Rheinfelden (`Sektor A`, `Sektor B` or `Sektor C`) and Möhlin (`Nord` or `Süd`) the household rounds are split into sectors: enter yours as the district, as shown on https://m.abfall-gaf.ch. Rheinfelden-Augarten is its own municipality."
+    },
     "urls": {}
   },
   "data_bs_ch": {
