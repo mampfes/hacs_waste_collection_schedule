@@ -1,7 +1,9 @@
 import json
 import re
+from collections.abc import Iterator
+from typing import Literal
 
-import requests
+from curl_cffi import requests
 from waste_collection_schedule import Collection, Icons  # type: ignore[attr-defined]
 from waste_collection_schedule.exceptions import (
     SourceArgumentNotFoundWithSuggestions,
@@ -73,11 +75,31 @@ ICON_MAP = {
     "Restmüll": Icons.GENERAL_WASTE,
     "Bioabfall": Icons.BIO_KITCHEN,
     "Papier": Icons.PAPER,
+    "Wertstoff": Icons.RECYCLING,
     "Wertstofftonne": Icons.RECYCLING,
 }
 
 DOMAIN = "https://www.awista-kommunal.de"
 BASE_URL = f"{DOMAIN}/abfallkalender"
+
+# The validated ``searchAddressAction`` id is shared across all instances of
+# this module (i.e. all configured addresses), so subsequent fetches and
+# reloaded instances do not re-scrape the page and its JS chunks.
+_NEXT_ACTION_CACHE: str | None = None
+
+# HTTP status codes indicating WAF challenges, rate limiting, or upstream
+# outages rather than a stale Next.js action id or missing chunk.
+_UPSTREAM_ERROR_STATUSES = (403, 429, 502, 503, 504)
+
+# The site sits behind a Vercel bot protection that answers plain HTTP
+# clients with a 429 challenge based on the TLS fingerprint. Impersonating
+# Chrome (as done e.g. by the ics source's ``impersonate`` argument) passes
+# the challenge.
+IMPERSONATE: Literal["chrome"] = "chrome"
+
+
+def _build_session() -> requests.Session:
+    return requests.Session(impersonate=IMPERSONATE)
 
 
 class Source:
@@ -90,8 +112,6 @@ class Source:
         self._street = street
         self._house_number = house_number
         self._uuid = uuid
-        self._next_action: str | None = None
-        self._action_candidates: list[str] | None = None
         self._ics = ICS()
 
         if not uuid and not (street and house_number):
@@ -100,17 +120,15 @@ class Source:
                 "either 'uuid' or both 'street' and 'house_number' must be provided.",
             )
 
-    def _action_id_candidates(self, session: requests.Session) -> list[str]:
-        """Scrape candidate Next.js server-action ids from the page's JS chunks.
+    def _iter_action_id_candidates(self, session: requests.Session) -> Iterator[str]:
+        """Yield candidate Next.js server-action ids lazily from the page's JS chunks.
 
         The bundles contain several 40+ hex strings tagged ``searchAddressAction``
-        (the current id plus stale ones from older builds), so we collect every
-        candidate rather than trusting the first match and let the caller
-        validate which one the live deployment actually accepts.
+        (the current id plus stale ones from older builds), so we yield each
+        candidate in turn and let the caller stop downloading further chunks as
+        soon as a working id is found (keeping chunk downloads low so we do not
+        trigger the site's HTTP 429 rate limiter).
         """
-        if self._action_candidates is not None:
-            return self._action_candidates
-
         page = session.get(BASE_URL, timeout=30)
         page.raise_for_status()
 
@@ -122,22 +140,27 @@ class Source:
             r'src="(/_next/static/[^"?]+\.js)(?:\?[^"]*)?"', page.text
         )
 
-        candidates: list[str] = []
+        seen: set[str] = set()
         for path in dict.fromkeys(chunk_paths):
             try:
                 chunk = session.get(DOMAIN + path, timeout=30)
                 chunk.raise_for_status()
-            except requests.RequestException:
+            except requests.RequestsError as exc:
+                response = getattr(exc, "response", None)
+                if (
+                    response is not None
+                    and response.status_code in _UPSTREAM_ERROR_STATUSES
+                ):
+                    raise
                 continue
 
             for match in re.finditer(
                 r'"([0-9a-f]{40,})"[\s\S]{0,120}?searchAddressAction', chunk.text
             ):
-                if match.group(1) not in candidates:
-                    candidates.append(match.group(1))
-
-        self._action_candidates = candidates
-        return candidates
+                candidate = match.group(1)
+                if candidate not in seen:
+                    seen.add(candidate)
+                    yield candidate
 
     def _search_address(
         self, session: requests.Session, action: str, address: str
@@ -146,7 +169,8 @@ class Source:
 
         Returns the parsed payload if ``action`` is honored by the live
         deployment, or ``None`` if the id is stale/invalid so the caller can
-        fall through to the next candidate.
+        fall through to the next candidate. Rate-limit and upstream-error
+        responses are raised instead of being treated as stale ids.
         """
         response = session.post(
             BASE_URL,
@@ -158,6 +182,8 @@ class Source:
             data=json.dumps([address]),
             timeout=30,
         )
+        if response.status_code in _UPSTREAM_ERROR_STATUSES:
+            response.raise_for_status()
         if response.status_code != 200:
             return None
 
@@ -167,21 +193,30 @@ class Source:
         return None
 
     def _resolve_uuid(self, session: requests.Session) -> str:
+        global _NEXT_ACTION_CACHE
         address = f"{self._street} {self._house_number}"
 
-        candidates = self._action_id_candidates(session)
-        # Prefer an id already validated on a previous fetch of this instance.
-        if self._next_action and self._next_action in candidates:
-            candidates = [self._next_action] + [
-                c for c in candidates if c != self._next_action
-            ]
-
         payload: dict | None = None
-        for action in candidates:
-            payload = self._search_address(session, action, address)
-            if payload is not None:
-                self._next_action = action
-                break
+        tried: set[str] = set()
+
+        if _NEXT_ACTION_CACHE is not None:
+            cached_action = _NEXT_ACTION_CACHE
+            tried.add(cached_action)
+            payload = self._search_address(session, cached_action, address)
+            if payload is None:
+                # Cached id was rejected; the deployment likely rotated it, so
+                # invalidate and immediately re-scrape below.
+                _NEXT_ACTION_CACHE = None
+
+        if payload is None:
+            for action in self._iter_action_id_candidates(session):
+                if action in tried:
+                    continue
+                tried.add(action)
+                payload = self._search_address(session, action, address)
+                if payload is not None:
+                    _NEXT_ACTION_CACHE = action
+                    break
 
         if payload is None:
             raise RuntimeError(
@@ -203,12 +238,11 @@ class Source:
         return items[0]["id"]
 
     def fetch(self) -> list[Collection]:
-        session = requests.Session()
+        with _build_session() as session:
+            uuid = self._uuid or self._resolve_uuid(session)
 
-        uuid = self._uuid or self._resolve_uuid(session)
-
-        response = session.get(f"{BASE_URL}/{uuid}/calendar.ics", timeout=30)
-        response.raise_for_status()
+            response = session.get(f"{BASE_URL}/{uuid}/calendar.ics", timeout=30)
+            response.raise_for_status()
 
         dates = self._ics.convert(response.text)
 
