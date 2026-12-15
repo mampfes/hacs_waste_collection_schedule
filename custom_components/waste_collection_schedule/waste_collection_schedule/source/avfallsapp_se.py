@@ -38,6 +38,9 @@ TEST_CASES = {
 
 HOW_TO_GET_ARGUMENTS_DESCRIPTION = {
     "en": (
+        "You can enter a search address in the street address field and click continue. "
+        "You will see an error at the api_key input field. But you should be able to "
+        "select a generated key from the dropdown and continue."
         "Enter at least 3 characters of the street address and continue. Select the "
         "generated device ID from the api_key suggestions, then continue. If you "
         "entered only part of the address, select the matching street_address "
