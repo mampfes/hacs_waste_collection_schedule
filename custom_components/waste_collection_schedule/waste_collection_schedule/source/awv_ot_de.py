@@ -17,6 +17,7 @@ SOURCE_CODEOWNERS = ["@awv-ot"]
 
 API_BASE_URL = "https://prod.api.awv-ot.de"
 
+# TODO (AWV): Replace with the final registration URL for personal API keys
 REGISTRATION_URL = "https://awv-ot.de/api-zugang"
 
 TEST_CASES = {
@@ -75,11 +76,18 @@ PARAM_DESCRIPTIONS = {
     },
 }
 
+FRACTION_NAME_MAP = {
+    "Hausmüll": "Hausmuelltonne",
+    "Bio": "Biotonne",
+    "Papier": "Papiertonne",
+    "LVP": "Gelbe Tonne",
+}
+
 ICON_MAP = {
-    "Hausmüll": Icons.GENERAL_WASTE,
-    "Bio": Icons.BIO_KITCHEN,
-    "Papier": Icons.PAPER,
-    "LVP": Icons.PLASTIC_PACKAGING,
+    "Hausmuelltonne": Icons.GENERAL_WASTE,
+    "Biotonne": Icons.BIO_KITCHEN,
+    "Papiertonne": Icons.PAPER,
+    "Gelbe Tonne": Icons.PLASTIC_PACKAGING,
 }
 
 CLIENT_HEADER = "homeassistant-waste-collection-schedule/1.0.0"
@@ -200,11 +208,12 @@ class Source:
             if not isinstance(item, dict):
                 continue
 
-            bin_type = str(item.get("fraction") or "").strip()
+            raw_bin_type = str(item.get("fraction") or "").strip()
             raw_dates = item.get("dates")
-            if not bin_type or not isinstance(raw_dates, list):
+            if not raw_bin_type or not isinstance(raw_dates, list):
                 continue
 
+            bin_type = FRACTION_NAME_MAP.get(raw_bin_type, raw_bin_type)
             icon = ICON_MAP.get(bin_type)
 
             for raw_date in raw_dates:
