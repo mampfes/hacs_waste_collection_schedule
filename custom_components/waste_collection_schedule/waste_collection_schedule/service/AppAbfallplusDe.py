@@ -562,9 +562,11 @@ class AppAbfallplusDe:
             headers["Accept-Language"] = "de-DE,de;q=0.9"
 
         else:
+            # Send the app name (e.g. "MüllALARM") UTF-8 encoded; as a str,
+            # requests would send it Latin-1 encoded, which the API rejects.
             headers["User-Agent"] = USER_AGENT.format(
                 MAP_APP_USERAGENTS.get(self._app_id, "%")
-            )
+            ).encode("utf-8")
             headers["x-abfallplus-client"] = self._client
             headers["x-abfallplus-appid"] = self._app_id
 
@@ -620,6 +622,15 @@ class AppAbfallplusDe:
         self._request("config.xml", base=API_BASE, data=data).raise_for_status()
         r = self._request("login/", base=API_BASE, data=data)
         r.raise_for_status()
+        # Some apps (e.g. de.k4systems.muellalarm) now show a privacy-consent page
+        # before the location setup. Accept it and reload the login page.
+        if 'name="f_datenschutz"' in r.text and 'name="f_id_landkreis"' not in r.text:
+            if consent := re.search(r'awk-data-value="\|([0-9]+)"', r.text):
+                self._request(
+                    "login/", base=API_BASE, data={"f_datenschutz": consent.group(1)}
+                ).raise_for_status()
+                r = self._request("login/", base=API_BASE, data=data)
+                r.raise_for_status()
         soup = BeautifulSoup(r.text, features="html.parser")
         if not (inputs := soup.find_all("input")):
             return None
