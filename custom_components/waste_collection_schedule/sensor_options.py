@@ -564,7 +564,7 @@ class SensorOptionsFlow(OptionsFlow):
                     customizations[key] = values
                 self._customize_select_idx += 1
                 return await self.async_step_customize()
-        schema = get_customize_schema({**current, **(user_input or {})})
+        schema = get_customize_schema(current if user_input is None else user_input)
         schema[vol.Optional("delete", default=False)] = bool
         return self.async_show_form(
             step_id="customize",

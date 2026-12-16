@@ -452,6 +452,43 @@ async def test_customization_form_serializes_and_validates_color(
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "running_entry",
+    [{"options": {"customize": {"paper": {"alias": "Old", "icon": "mdi:newspaper"}}}}],
+    indirect=True,
+)
+async def test_options_keep_cleared_customization_empty_after_an_error(
+    running_entry, ha
+):
+    entry, _ = running_entry
+    options = ha.config_entries.options
+    form = await options.async_init(entry.entry_id)
+    form = await options.async_configure(
+        form["flow_id"], {"next_step_id": "waste_types"}
+    )
+    form = await options.async_configure(form["flow_id"], {"types": ["paper"]})
+
+    def suggested(form):
+        return {
+            str(marker): (marker.description or {}).get("suggested_value")
+            for marker in form["data_schema"].schema
+        }
+
+    assert suggested(form)["alias"] == "Old"
+    assert suggested(form)["icon"] == "mdi:newspaper"
+
+    # The frontend leaves the cleared alias and icon out of the submission.
+    form = await options.async_configure(
+        form["flow_id"], {"show": True, "color": "not-a-color"}
+    )
+
+    assert form["errors"] == {"base": "invalid_sensor"}
+    assert suggested(form)["color"] == "not-a-color"
+    assert suggested(form)["alias"] is None
+    assert suggested(form)["icon"] is None
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize("surface", ["setup", "options"])
 async def test_customization_form_stores_per_type_day_offset(
     running_entry, ha, surface
