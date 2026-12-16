@@ -121,6 +121,9 @@ class Source(BaseSource):
             "city_id": ortsteil,
             "street_id": strasse or "0",
         },
+        # The export answers an unknown district/street id with HTTP 404.
+        argument="strasse",
+        argument_message="Stadt Waldeck does not know this district and street.",
     )
 
     parse = IcsFeedsParser(parsers.IcsParser())
