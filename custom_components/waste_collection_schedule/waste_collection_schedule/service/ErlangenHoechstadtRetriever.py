@@ -1,3 +1,4 @@
+import unicodedata
 from typing import TYPE_CHECKING, Any
 from urllib.parse import urljoin
 
@@ -11,6 +12,19 @@ from waste_collection_schedule.retrievers import RetrieverFunc
 
 if TYPE_CHECKING:
     from waste_collection_schedule.base_source import BaseSource
+
+
+def _normalize(value: str) -> str:
+    """Normalize a string for accent- and case-insensitive matching.
+
+    The website's own autocomplete compares against ASCII-transliterated
+    names (queries with umlauts yield no results there), so accents are
+    stripped the same way here to make source arguments independent of
+    umlaut spelling.
+    """
+    value = unicodedata.normalize("NFKD", value)
+    value = "".join(char for char in value if not unicodedata.combining(char))
+    return value.casefold().strip()
 
 
 class ErlangenHoechstadtRetriever(RetrieverFunc):
@@ -53,7 +67,7 @@ class ErlangenHoechstadtRetriever(RetrieverFunc):
         exact = [
             (value, label)
             for value, label in options
-            if label.casefold() == city.casefold()
+            if _normalize(label) == _normalize(city)
         ]
         if len(exact) == 1:
             return exact[0][0]
@@ -65,7 +79,7 @@ class ErlangenHoechstadtRetriever(RetrieverFunc):
         matches = [
             (value, label)
             for value, label in options
-            if city.casefold() in label.casefold()
+            if _normalize(city) in _normalize(label)
         ]
         if len(matches) == 1:
             return matches[0][0]
@@ -95,15 +109,16 @@ class ErlangenHoechstadtRetriever(RetrieverFunc):
         self, street: str, city: str, pois: list[tuple[str, str]]
     ) -> str:
         def normalized(label: str) -> str:
-            suffix = f" ({city})"
-            if label.casefold().endswith(suffix.casefold()):
-                return label[: -len(suffix)].strip()
-            return label.strip()
+            value = label.strip()
+            head, sep, tail = value.rpartition(" (")
+            if sep and tail.endswith(")") and _normalize(tail[:-1]) == _normalize(city):
+                value = head.strip()
+            return value
 
         exact = [
             (poi_id, label)
             for poi_id, label in pois
-            if normalized(label).casefold() == street.casefold()
+            if _normalize(normalized(label)) == _normalize(street)
         ]
         if len(exact) == 1:
             return exact[0][0]
@@ -115,7 +130,7 @@ class ErlangenHoechstadtRetriever(RetrieverFunc):
         matches = [
             (poi_id, label)
             for poi_id, label in pois
-            if street.casefold() in normalized(label).casefold()
+            if _normalize(street) in _normalize(normalized(label))
         ]
         if len(matches) == 1:
             return matches[0][0]
