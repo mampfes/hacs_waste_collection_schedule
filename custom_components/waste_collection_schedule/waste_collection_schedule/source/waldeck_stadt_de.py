@@ -87,7 +87,7 @@ class Source(BaseSource):
     ]
 
     TEST_CASES: ClassVar[dict] = {
-        "Netze, Marienthalweg": {"ortsteil": "7", "strasse": "11997"},
+        "Sachsenhausen, Ahornstraße": {"ortsteil": "10", "strasse": "12055"},
         "Waldeck, Abelauf": {"ortsteil": "1", "strasse": "12117"},
     }
 
