@@ -342,6 +342,11 @@ class SourceDict(TypedDict):
     id: str
 
 
+def _source_option_value(source: SourceDict) -> str:
+    """Return the dropdown value that identifies a source (or one of its regions)."""
+    return f"{source['module']}\t{source['title']}\t{source['id']}"
+
+
 class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call-arg]
     """Config flow."""
 
@@ -419,7 +424,7 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
         sources = self._sources[self._country]
         sources_options = [SelectOptionDict(value="", label="")] + [
             SelectOptionDict(
-                value=f"{x['module']}\t{x['title']}\t{x['id']}",
+                value=_source_option_value(x),
                 label=f"{x['title']} ({x['module']})",
             )
             for x in sources
@@ -455,9 +460,7 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
                     (
                         x["default_params"]
                         for x in self._sources[self._country]
-                        if info[CONF_SOURCE_NAME].startswith(
-                            f"{x['module']}\t{x['title']}"
-                        )
+                        if info[CONF_SOURCE_NAME] == _source_option_value(x)
                     ),
                     {},
                 )

@@ -1,13 +1,19 @@
 import asyncio
+from typing import Any, cast
+from unittest.mock import AsyncMock
 
+import pytest
 from homeassistant.const import CONF_NAME
 
+from custom_components.waste_collection_schedule import config_flow
 from custom_components.waste_collection_schedule.config_flow import (
+    _SOURCES,
     WasteCollectionConfigFlow,
 )
 from custom_components.waste_collection_schedule.const import (
     CONF_ALIAS,
     CONF_COLLECTION_TYPES,
+    CONF_COUNTRY_NAME,
     CONF_CUSTOMIZE,
     CONF_SENSORS,
     CONF_SOURCE_ARGS,
@@ -56,3 +62,94 @@ def test_sequential_config_flows_do_not_share_options() -> None:
         assert second_options[CONF_SENSORS][0][CONF_COLLECTION_TYPES] == ["Glass"]
 
     asyncio.run(run_flows())
+
+
+# --- selecting a region pre-fills that region's own arguments -----------------
+
+
+class _StubHass:
+    """The slice of HomeAssistant that the source and args steps touch."""
+
+    class config:
+        language = "en"
+
+    @staticmethod
+    async def async_add_executor_job(func, *args):
+        return func(*args)
+
+
+def _open_source_step(country: str) -> tuple[WasteCollectionConfigFlow, list[dict]]:
+    """Pick ``country`` and return the flow plus the source dropdown's options."""
+    flow = WasteCollectionConfigFlow()
+    flow.flow_id = "test"
+    flow.handler = DOMAIN
+    flow.hass = cast(Any, _StubHass())
+    asyncio.run(flow.async_step_user())
+    form = cast(Any, asyncio.run(flow.async_step_user({CONF_COUNTRY_NAME: country})))
+    (selector,) = form["data_schema"].schema.values()
+    # The first option is the empty one shown before anything is selected.
+    return flow, selector.config["options"][1:]
+
+
+@pytest.mark.parametrize(
+    ("country", "module", "title", "field", "expected"),
+    [
+        # "Triesen" is a prefix of "Triesenberg" and is listed first.
+        ("Liechtenstein", "abfalltransport_li", "Triesen", "municipality", "triesen"),
+        (
+            "Liechtenstein",
+            "abfalltransport_li",
+            "Triesenberg",
+            "municipality",
+            "triesenberg",
+        ),
+        ("France", "clissonsevremaine_fr", "Clisson", "commune", "Clisson"),
+        # The provider's own entry has no default_params, so nothing is pre-filled.
+        (
+            "France",
+            "clissonsevremaine_fr",
+            "Clisson Sèvre et Maine Agglo",
+            "commune",
+            None,
+        ),
+    ],
+)
+def test_selected_region_prefills_its_own_arguments(
+    country: str, module: str, title: str, field: str, expected: str | None
+) -> None:
+    flow, options = _open_source_step(country)
+    (value,) = [o["value"] for o in options if o["label"] == f"{title} ({module})"]
+
+    form = cast(Any, asyncio.run(flow.async_step_source({CONF_SOURCE_NAME: value})))
+
+    (marker,) = [m for m in form["data_schema"].schema if m == field]
+    assert (marker.description or {}).get("suggested_value") == expected
+
+
+@pytest.mark.parametrize("country", sorted(_SOURCES))
+def test_every_source_option_resolves_to_its_own_default_params(
+    country: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    flow, options = _open_source_step(country)
+    flow.async_step_args = AsyncMock()  # type: ignore[method-assign]
+    # The step rebuilds its form on every submission, and validating a dropdown of
+    # over 1000 options each time would dominate the runtime. The form is not used.
+    monkeypatch.setattr(config_flow, "SelectSelector", lambda config: str)
+    entries = _SOURCES[country]
+
+    # A few entries share module, title and id and differ only in default_params
+    # (e.g. app_abfallplus_de lists "Prignitz" for three apps). Their dropdown
+    # values are identical, so the flow cannot tell them apart and the first one
+    # wins. That is a gap in the source data; it is expected here, not correct.
+    expected: dict[str, dict[str, Any]] = {}
+    for option, entry in zip(options, entries, strict=True):
+        expected.setdefault(option["value"], entry["default_params"])
+
+    async def select_each_option() -> dict[str, dict[str, Any]]:
+        resolved = {}
+        for value in expected:
+            await flow.async_step_source({CONF_SOURCE_NAME: value})
+            resolved[value] = flow._extra_info_default_params
+        return resolved
+
+    assert asyncio.run(select_each_option()) == expected
