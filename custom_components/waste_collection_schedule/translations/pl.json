@@ -31706,6 +31706,7 @@
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
         "data": {
           "calendar_title": "Nazwa kalendarza",
+          "garden_waste": "Garden Waste",
           "uprn": "UPRN"
         },
         "data_description": {
@@ -31718,6 +31719,7 @@
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
         "data": {
           "calendar_title": "Nazwa kalendarza",
+          "garden_waste": "Garden Waste",
           "uprn": "UPRN"
         },
         "data_description": {
