@@ -120,6 +120,7 @@ GENERAL_WASTE = WasteType(
             "graue tonne",
             "schwarze tonne",
             "hausmüll",
+            "hauskehricht",
             "restmülltonne",
             "restmuell",
         ],

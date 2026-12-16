@@ -27,6 +27,7 @@ _MUNICIPALITIES = (
     ("Rupperswil", "https://www.rupperswil.ch", "rupperswil", "5525"),
     ("Seegräben", "https://www.seegraeben.ch", "seegraeben", "349"),
     ("Solothurn", "https://www.stadt-solothurn.ch", "solothurn", "3625"),
+    ("Oberlunkhofen", "https://www.oberlunkhofen.ch", "oberlunkhofen", "5177"),
 )
 
 
@@ -40,6 +41,7 @@ class Source(BaseSource):
     COUNTRY = "ch"
     RAISE_ON_EMPTY = True
     WASTE_TYPES: ClassVar[list] = [
+        wt.GENERAL_WASTE,
         wt.GARDEN_WASTE,
         wt.CARTONS,
         wt.PAPER,
@@ -118,6 +120,10 @@ class Source(BaseSource):
             "municipality": "solothurn",
             "municipality_id": "3625",
             "zone": "Tour 1",
+        },
+        "Oberlunkhofen": {
+            "municipality": "oberlunkhofen",
+            "municipality_id": "5177",
         },
     }
 
