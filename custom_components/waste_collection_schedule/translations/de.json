@@ -2,7 +2,9 @@
   "title": "Waste Collection Schedule",
   "config": {
     "abort": {
-      "already_configured": "Diese Quelle wurde bereits konfiguriert"
+      "already_configured": "Diese Quelle wurde bereits konfiguriert",
+      "reconfigure_successful": "Die Neukonfiguration war erfolgreich",
+      "reconfigure_failed": "Vorhandener Eintrag kann nicht gefunden werden."
     },
     "step": {
       "user": {

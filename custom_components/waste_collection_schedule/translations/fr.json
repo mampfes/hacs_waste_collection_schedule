@@ -2,7 +2,9 @@
   "title": "Calendrier de Collecte des Déchets",
   "config": {
     "abort": {
-      "already_configured": "Cette source a déjà été configurée."
+      "already_configured": "Cette source a déjà été configurée.",
+      "reconfigure_successful": "La reconfiguration a réussi",
+      "reconfigure_failed": "Impossible de trouver l'entrée existante."
     },
     "step": {
       "user": {
