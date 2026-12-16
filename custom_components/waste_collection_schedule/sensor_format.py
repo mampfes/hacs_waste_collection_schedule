@@ -36,6 +36,9 @@ _TEXT = {
     ),
     "sv": ("I dag", "I morgon", "om {n} dagar", "{types} om {n} dagar", "den {date}"),
     "nb": ("I dag", "I morgen", "om {n} dager", "{types} om {n} dager", "den {date}"),
+    "sk": ("Dnes", "Zajtra", "o {n} dní", "{types} o {n} dní", "{date}"),
+    "hr": ("Danas", "Sutra", "za {n} dana", "{types} za {n} dana", "{date}"),
+    "pl": ("Dzisiaj", "Jutro", "za {n} dni", "{types} za {n} dni", "{date}"),
 }
 _DATES = {
     "dmy": "dd.MM.yyyy",
