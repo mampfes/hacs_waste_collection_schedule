@@ -2,7 +2,9 @@
   "title": "Waste Collection Schedule",
   "config": {
     "abort": {
-      "already_configured": "Deze bron is al geconfigureerd."
+      "already_configured": "Deze bron is al geconfigureerd.",
+      "reconfigure_successful": "De herconfiguratie is gelukt",
+      "reconfigure_failed": "Kan bestaand item niet vinden."
     },
     "step": {
       "user": {

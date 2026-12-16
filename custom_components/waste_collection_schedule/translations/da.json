@@ -2,7 +2,9 @@
   "title": "Waste Collection Schedule",
   "config": {
     "abort": {
-      "already_configured": "Denne kilde er allerede konfigureret."
+      "already_configured": "Denne kilde er allerede konfigureret.",
+      "reconfigure_successful": "Genkonfigurationen lykkedes",
+      "reconfigure_failed": "Den eksisterende post blev ikke fundet."
     },
     "step": {
       "user": {

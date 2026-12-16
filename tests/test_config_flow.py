@@ -1067,3 +1067,52 @@ def test_renamed_catalogue_sensor_is_not_created_again():
         [KIND_LEGACY], {"paper": "Paper", "glass": "Glass"}, existing
     )[0]["types"] == ["glass"]
     assert build_default_sensors([KIND_LEGACY], {"paper": "Paper"}, existing) == []
+
+
+# --- a successful reconfigure ------------------------------------------------
+
+
+@pytest.mark.asyncio
+async def test_reconfigure_keeps_the_title_and_updates_the_arguments(ha) -> None:
+    from sensor_fixtures import entry_for
+
+    entry = entry_for(ha, {})
+    old_args = {"type": "Paper", "dates": ["2099-01-01"]}
+    ha.config_entries.async_update_entry(
+        entry, title="Grandma", data={"name": "static", "args": old_args}
+    )
+    flow = WasteCollectionConfigFlow()
+    flow.hass = ha
+    flow.context = {"source": "reconfigure", "entry_id": entry.entry_id}
+
+    new_args = {"type": "Paper", "dates": ["2099-02-02"]}
+    result = cast(Any, await flow.async_step_reconfigure(dict(new_args)))
+
+    assert (result["type"], result["reason"]) == ("abort", "reconfigure_successful")
+    assert entry.data["args"] == new_args
+    assert entry.title == "Grandma"
+
+
+def test_every_abort_reason_has_a_text_in_every_language() -> None:
+    """The frontend shows the raw key of an abort reason that has no text."""
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parent.parent
+    integration = root / "custom_components/waste_collection_schedule"
+    code = (integration / "config_flow.py").read_text(encoding="utf-8")
+    reasons = set(re.findall(r'\breason="(\w+)"', code))
+    assert "reconfigure_successful" in reasons
+    # Raised inside Home Assistant by _abort_if_unique_id_configured().
+    reasons.add("already_configured")
+
+    # A new language starts as a template; translations/ is generated after the
+    # merge, so check the templates too to catch a gap in the language's own PR.
+    translations = sorted((integration / "translations").glob("*.json"))
+    templates = sorted((root / "translation_templates").glob("*.json"))
+    assert translations and templates
+    for path in translations + templates:
+        texts = json.loads(path.read_text(encoding="utf-8"))["config"]["abort"]
+        missing = sorted(reason for reason in reasons if not texts.get(reason))
+        assert not missing, (
+            f"{path.relative_to(root)}: config.abort has no text for {missing}"
+        )

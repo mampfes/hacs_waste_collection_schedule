@@ -2,7 +2,9 @@
   "title": "Waste Collection Schedule",
   "config": {
     "abort": {
-      "already_configured": "This source has already been configured."
+      "already_configured": "This source has already been configured.",
+      "reconfigure_successful": "Ponovna konfiguracija je bila uspešna",
+      "reconfigure_failed": "Obstoječega vnosa ni mogoče najti."
     },
     "step": {
       "user": {
