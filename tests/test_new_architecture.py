@@ -11382,3 +11382,32 @@ def test_muellmax_retriever_reads_and_blames_the_params_a_source_names():
     assert "mm_frm_ort_sel" not in posts[1]
     assert isinstance(error, SourceArgumentExceptionMultiple)
     assert error.arguments == ["mm_frm_ort_sel", "mm_frm_str_sel", "mm_frm_hnr_sel"]
+
+
+def test_achieveforms_rows_parser_merges_collect_all_responses():
+    # A collect_all retriever returns one response per lookup; when the rows
+    # name their own bins (mid_devon_gov_uk), the parser merges every
+    # response's rows, a skipped step ({}) and an empty rows_data adding none.
+    from waste_collection_schedule.service.AchieveForms import AchieveFormsRowsParser
+
+    def response(rows):
+        return {"integration": {"transformed": {"rows_data": rows}}}
+
+    first = {"display": "21-Dec-26", "CollectionItems": "Blue Food Caddy"}
+    second = {"display": "06-Jan-27", "CollectionItems": "Residual (Black Sack) Waste"}
+    third = {"display": "30-Dec-26", "CollectionItems": "Recycling"}
+    parsed = AchieveFormsRowsParser()(
+        [response({"0": first}), {}, response([]), response([second, third])]
+    )
+    assert parsed == [first, second, third]
+
+    # A single response is still returned unchanged.
+    assert AchieveFormsRowsParser()(response({"0": first})) == {"0": first}
+
+
+def test_achieveforms_rows_parser_flags_a_collect_all_response_without_rows():
+    from waste_collection_schedule.response_shape import ResponseShapeError
+    from waste_collection_schedule.service.AchieveForms import AchieveFormsRowsParser
+
+    with pytest.raises(ResponseShapeError):
+        AchieveFormsRowsParser()([{"integration": {"transformed": {}}}])
