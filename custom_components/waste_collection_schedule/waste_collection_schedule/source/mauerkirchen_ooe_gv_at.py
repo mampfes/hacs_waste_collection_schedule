@@ -36,6 +36,7 @@ class Source(BaseSource):
     DESCRIPTION = "Source for Mauerkirchen, Austria."
     URL = _BASE_URL
     COUNTRY = "at"
+    SOURCE_CODEOWNERS: ClassVar[list] = ["@Switthle"]
     RAISE_ON_EMPTY = True
 
     WASTE_TYPES: ClassVar[list] = [
