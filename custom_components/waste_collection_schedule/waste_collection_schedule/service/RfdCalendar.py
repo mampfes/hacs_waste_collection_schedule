@@ -108,12 +108,19 @@ class _CalendarClient:
             params={"address": self._address, "size": 10, "source": "pickup"},
             timeout=REQUEST_TIMEOUT,
         )
-        if 500 <= response.status_code < 600:
+        server_error = 500 <= response.status_code < 600
+        if server_error:
+            addresses = None
+        else:
+            response.raise_for_status()
+            addresses = response.json().get("addresses")
+        if server_error or addresses == []:
             parsed = _parse_address(self._address)
             if parsed:
                 return "html", self._fetch_from_website(parsed, strict_address=True)
-        response.raise_for_status()
-        address = self._resolve_address(response.json().get("addresses", []))
+            if server_error:
+                response.raise_for_status()
+        address = self._resolve_address(addresses or [])
         args = {
             "address": address["Text"],
             "postCode": address["PostNummer"],
