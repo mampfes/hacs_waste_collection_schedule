@@ -12,6 +12,7 @@ TEST_CASES = {
     "Schwarzenbruck, Mühlbergstraße": {"id": 16952001},
     "Burgthann, Brunhildstr": {"id": 14398001},
     "Kirchensittenbach, Erlenweg": {"id": 15192001},
+    "Id with tour group, as in the calendar link": {"id": "88-14592001"},
 }
 
 API_URL = "https://abfuhrkalender.nuernberger-land.de/waste_calendar"
@@ -32,8 +33,10 @@ class Source:
         self._ics = ICS(split_at="/")
 
     def fetch(self):
-        # the ical id is "<tour group>-<section>"; the group is part of the calendar data
-        r = requests.get(f"{API_URL}/get_calendar_data", params={"id": self._id})
+        # the ical id is "<tour group>-<section>"; the group is part of the calendar
+        # data, which is looked up by section. The configured id may have either format.
+        section = str(self._id).strip().split("-")[-1]
+        r = requests.get(f"{API_URL}/get_calendar_data", params={"id": section})
         r.raise_for_status()
         match = re.search(r'id="tg_group_id"[^>]*value="(\d+)"', r.text)
         if not match:
@@ -41,7 +44,7 @@ class Source:
 
         # fetch the ical
         r = requests.get(
-            f"{API_URL}/ical?id={match.group(1)}-{self._id}&filter={FILTER}"
+            f"{API_URL}/ical?id={match.group(1)}-{section}&filter={FILTER}"
         )
         r.raise_for_status()
 
