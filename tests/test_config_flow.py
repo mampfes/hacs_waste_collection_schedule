@@ -26,6 +26,7 @@ from collections.abc import Mapping  # isort:skip
 # Home Assistant selects its validation implementation during startup. Import it
 # before voluptuous so current HA and the minimum supported version share types.
 from homeassistant.const import CONF_NAME  # isort:skip
+import pytest  # isort:skip
 import voluptuous as vol  # isort:skip
 from homeassistant.helpers.selector import (  # isort:skip
     BooleanSelector,
@@ -39,6 +40,10 @@ from waste_collection_schedule.config_params import (  # isort:skip
     integer,
     uprn,
 )
+from waste_collection_schedule.exceptions import (  # isort:skip
+    SourceArgumentNotFound,
+    SourceArgumentNotFoundWithSuggestions,
+)
 from waste_collection_schedule.source_shell import SourceShell  # isort:skip
 from custom_components.waste_collection_schedule.config_flow import (  # isort:skip
     WasteCollectionConfigFlow,
@@ -46,8 +51,11 @@ from custom_components.waste_collection_schedule.config_flow import (  # isort:s
     _is_new_style_source,
 )
 from custom_components.waste_collection_schedule.const import (  # isort:skip
+    CONF_COUNTRY_NAME,
     CONF_SENSORS,
     CONF_SOURCE_CALENDAR_TITLE,
+    CONF_SOURCE_NAME,
+    DOMAIN,
 )
 from custom_components.waste_collection_schedule.default_sensors import (  # isort:skip
     KIND_LEGACY,
@@ -214,6 +222,181 @@ def test_an_entry_stored_before_the_fix_still_loads() -> None:
     shell = SourceShell.create("koppl_at", {}, {"kwargs": ""})
 
     assert shell is not None
+
+
+# --- the argument form shown again after a validation error -------------------
+
+
+def _reject(monkeypatch: pytest.MonkeyPatch, source: str, error: Exception) -> None:
+    """Let ``source`` answer every fetch with ``error``."""
+    module = importlib.import_module(f"waste_collection_schedule.source.{source}")
+
+    def fetch(self):
+        raise error
+
+    monkeypatch.setattr(module.Source, "fetch", fetch)
+
+
+async def _open_setup_form(ha, country: str, source: str, title: str):
+    """Walk the setup dialog up to the argument form of ``source``."""
+    flows = ha.config_entries.flow
+    form = await flows.async_init(DOMAIN, context={"source": "user"})
+    form = await flows.async_configure(form["flow_id"], {CONF_COUNTRY_NAME: country})
+    return await flows.async_configure(
+        form["flow_id"], {CONF_SOURCE_NAME: f"{source}\t{title}\t{source}"}
+    )
+
+
+async def _open_reconfigure_form(ha, source: str, args: dict):
+    """Open the reconfigure dialog of an entry saved with ``args``."""
+    from sensor_fixtures import entry_for
+
+    entry = entry_for(ha, {})
+    ha.config_entries.async_update_entry(entry, data={"name": source, "args": args})
+    return await ha.config_entries.flow.async_init(
+        DOMAIN, context={"source": "reconfigure", "entry_id": entry.entry_id}
+    )
+
+
+def _suggested_value(form: Mapping, field_name: str):
+    marker, _ = _marker_and_validator(form["data_schema"], field_name)
+    return (marker.description or {}).get("suggested_value")
+
+
+def _dropdown_values(form: Mapping, field_name: str) -> list[str]:
+    _, validator = _marker_and_validator(form["data_schema"], field_name)
+    # An integer field wraps its dropdown to convert the choice to a number.
+    for part in getattr(validator, "validators", [validator]):
+        if isinstance(part, SelectSelector):
+            return [option["value"] for option in part.config["options"]]
+    raise AssertionError(f"{field_name} is not a dropdown")
+
+
+@pytest.mark.asyncio
+async def test_setup_keeps_the_calendar_title_after_an_error(ha, monkeypatch) -> None:
+    _reject(monkeypatch, "ritl_ca", SourceArgumentNotFound("municipality", "Nowhere"))
+    form = await _open_setup_form(ha, "Canada", "ritl_ca", "RITL")
+
+    form = await ha.config_entries.flow.async_configure(
+        form["flow_id"],
+        {CONF_SOURCE_CALENDAR_TITLE: "My bins", "municipality": "Nowhere"},
+    )
+
+    assert form["errors"] == {"municipality": "invalid_arg"}
+    assert _suggested_value(form, CONF_SOURCE_CALENDAR_TITLE) == "My bins"
+
+
+@pytest.mark.asyncio
+async def test_numeric_suggestions_are_offered_and_submitted_as_numbers(
+    ha, monkeypatch
+) -> None:
+    _reject(
+        monkeypatch,
+        "easthants_gov_uk",
+        SourceArgumentNotFoundWithSuggestions("calendar_number", 99, [7, 8]),
+    )
+    form = await _open_setup_form(
+        ha, "United Kingdom", "easthants_gov_uk", "East Hampshire District Council"
+    )
+
+    form = await ha.config_entries.flow.async_configure(
+        form["flow_id"], {"calendar_number": 99}
+    )
+
+    assert form["errors"] == {"calendar_number": "invalid_arg"}
+    assert _dropdown_values(form, "calendar_number") == ["7", "8"]
+    # Both picking a suggestion and leaving the field alone have to be accepted.
+    assert _suggested_value(form, "calendar_number") == "99"
+    for choice, number in (("8", 8), ("99", 99)):
+        submitted = form["data_schema"]({"calendar_number": choice})
+        assert submitted["calendar_number"] == number
+
+
+@pytest.mark.asyncio
+async def test_numeric_suggestions_are_offered_by_a_legacy_source(
+    ha, monkeypatch
+) -> None:
+    _reject(
+        monkeypatch,
+        "mustankorkea_fi",
+        SourceArgumentNotFoundWithSuggestions("contract_id", "1", [7, 8]),
+    )
+    form = await _open_setup_form(ha, "Finland", "mustankorkea_fi", "Mustankorkea")
+
+    form = await ha.config_entries.flow.async_configure(
+        form["flow_id"], {"username": "u", "password": "p", "contract_id": "1"}
+    )
+
+    assert form["errors"] == {"contract_id": "invalid_arg"}
+    assert _dropdown_values(form, "contract_id") == ["7", "8"]
+
+
+@pytest.mark.asyncio
+async def test_reconfigure_offers_the_suggestions_of_the_first_error(
+    ha, monkeypatch
+) -> None:
+    _reject(
+        monkeypatch,
+        "ritl_ca",
+        SourceArgumentNotFoundWithSuggestions("municipality", "Lantie", ["Lantier"]),
+    )
+    form = await _open_reconfigure_form(ha, "ritl_ca", {"municipality": "Val-des-Lacs"})
+
+    form = await ha.config_entries.flow.async_configure(
+        form["flow_id"], {"municipality": "Lantie"}
+    )
+
+    assert form["errors"] == {"municipality": "invalid_arg"}
+    assert _dropdown_values(form, "municipality") == ["Lantier"]
+    assert _suggested_value(form, "municipality") == "Lantie"
+
+
+@pytest.mark.asyncio
+async def test_reconfigure_keeps_a_cleared_field_empty_after_an_error(
+    ha, monkeypatch
+) -> None:
+    _reject(monkeypatch, "ritl_ca", SourceArgumentNotFound("municipality", "Nowhere"))
+    form = await _open_reconfigure_form(
+        ha, "ritl_ca", {"municipality": "Mont-Blanc", "sector": "Secteur Est"}
+    )
+    assert _suggested_value(form, "sector") == "Secteur Est"
+
+    # The frontend leaves a cleared field out of the submission.
+    form = await ha.config_entries.flow.async_configure(
+        form["flow_id"], {"municipality": "Nowhere"}
+    )
+
+    assert form["errors"] == {"municipality": "invalid_arg"}
+    assert _suggested_value(form, "sector") is None
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("step", ["setup", "reconfigure"])
+async def test_an_error_for_a_field_not_on_the_form_is_shown_above_it(
+    ha, monkeypatch, step: str
+) -> None:
+    # The service this source shares with others blames "municipal", which the
+    # source itself calls "region".
+    source = "baden_umweltverbaende_at"
+    _reject(
+        monkeypatch,
+        source,
+        SourceArgumentNotFoundWithSuggestions("municipal", "Allan", ["Alland"]),
+    )
+    if step == "setup":
+        form = await _open_setup_form(ha, "Austria", source, "GVA Baden")
+    else:
+        form = await _open_reconfigure_form(ha, source, {"region": "Alland"})
+
+    form = await ha.config_entries.flow.async_configure(
+        form["flow_id"], {"region": "Allan"}
+    )
+
+    assert form["errors"] == {"base": "invalid_arg"}
+    # There is no field to offer the suggestions, so the message lists them.
+    message = form["description_placeholders"]["invalid_arg_message"]
+    assert "'Allan'" in message
+    assert "'Alland'" in message
 
 
 def test_pipeline_sources_supply_the_url_placeholders_their_form_uses() -> None:
