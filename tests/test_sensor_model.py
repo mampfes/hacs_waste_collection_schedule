@@ -32,11 +32,14 @@ from custom_components.waste_collection_schedule.default_sensors import (
     catalogue,
 )
 from custom_components.waste_collection_schedule.sensor_format import (
+    _TEXT,
     render_date,
     render_state,
 )
 from custom_components.waste_collection_schedule.sensor_migration import migrate_records
 from custom_components.waste_collection_schedule.sensor_model import (
+    LANGUAGES,
+    STATE_FORMATS,
     SensorConfig,
     migrate_filter,
 )
@@ -167,6 +170,9 @@ def test_migrated_date_presets_render_exact_legacy_text(template):
         ("fi", "Tänään", "Huomenna"),
         ("sv", "I dag", "I morgon"),
         ("nb", "I dag", "I morgen"),
+        ("pl", "Dzisiaj", "Jutro"),
+        ("sk", "Dnes", "Zajtra"),
+        ("hr", "Danas", "Sutra"),
     ],
 )
 def test_relative_rendering_is_localized(language, today, tomorrow):
@@ -181,6 +187,40 @@ def test_relative_rendering_is_localized(language, today, tomorrow):
             )
             assert (
                 render_state(collection, "relative", "iso", language, ", ") == expected
+            )
+
+
+@pytest.mark.parametrize("language", [lang for lang in LANGUAGES if lang != "auto"])
+def test_every_offered_language_renders_every_state_format(language):
+    assert language in _TEXT, (
+        f"sensor_model.LANGUAGES offers {language!r}, but sensor_format._TEXT has no "
+        "texts for it: add a row with today, tomorrow, the countdown, the types with "
+        "countdown and the dated text"
+    )
+    with freeze_time("2026-10-31"):
+        for days in (0, 1, 5):
+            collection = CollectionGroup.create(
+                [
+                    Collection(
+                        date=date(2026, 10, 31) + timedelta(days=days), waste_type=PAPER
+                    )
+                ]
+            )
+            # "custom" is rendered from the user's own template instead.
+            states = {
+                style: render_state(collection, style, "iso", language, ", ")
+                for style in STATE_FORMATS
+                if style != "custom"
+            }
+            paper = collection.types[0]
+            assert states["types"] == paper
+            assert states["days"] == str(days)
+            assert collection.date.isoformat() in states["date"]
+            assert str(days) in states["in_days"]
+            assert paper in states["types_in_days"]
+            assert str(days) in states["types_in_days"]
+            assert states["relative"] == (
+                _TEXT[language][days] if days < 2 else states["in_days"]
             )
 
 

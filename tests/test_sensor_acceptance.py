@@ -385,6 +385,39 @@ async def test_reload_picks_up_a_changed_ha_display_language(running_entry, ha):
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "language,countdown",
+    [("pl", "za {} dni"), ("sk", "o {} dní"), ("hr", "za {} dana")],
+)
+async def test_default_sensors_and_editor_preview_render_in_ha_language(
+    running_entry, ha, language, countdown
+):
+    entry, _ = running_entry
+    ha.config.language = language
+    assert await ha.config_entries.async_reload(entry.entry_id)
+    await ha.async_block_till_done()
+    registry = er.async_get(ha)
+    states = {}
+    for record_id in ("type_paper", "next_collection", "days_until"):
+        entity_id = registry.async_get_entity_id(
+            "sensor", DOMAIN, f"{entry.entry_id}_sensor_{record_id}"
+        )
+        states[record_id] = ha.states.get(entity_id)
+    days = states["type_paper"].attributes.get("daysTo")
+    assert {record_id: state.state for record_id, state in states.items()} == {
+        "type_paper": countdown.format(days),
+        "next_collection": PAPER.names[language],
+        "days_until": str(days),
+    }
+
+    flow = SensorOptionsFlow(entry)
+    flow.hass = ha
+    record = next(r for r in entry.options["sensors"] if r["id"] == "type_paper")
+    choices = flow._format_choices(record).config["options"]
+    assert {"value": "relative", "label": countdown.format(3)} in choices
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize("surface", ["setup", "options"])
 async def test_customization_form_serializes_and_validates_color(
     running_entry, ha, surface
