@@ -5148,6 +5148,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Niederhelfenschwil](/doc/source/zab_ch.md) / zab.citymobile.ch
 - [Niederwangen](/doc/source/koeniz_ch.md) / koeniz.citymobile.ch
 - [Oberbüren](/doc/source/zab_ch.md) / zab.citymobile.ch
+- [Oberlunkhofen](/doc/source/localcities_ch.md) / oberlunkhofen.ch
 - [Oberuzwil](/doc/source/zab_ch.md) / zab.citymobile.ch
 - [Oberwangen](/doc/source/koeniz_ch.md) / koeniz.citymobile.ch
 - [Olsberg](/doc/source/gaf_fricktal_ch.md) / abfall-gaf.ch

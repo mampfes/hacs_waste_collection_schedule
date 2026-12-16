@@ -37428,6 +37428,15 @@
       "id": "zab_ch"
     },
     {
+      "title": "Oberlunkhofen",
+      "module": "localcities_ch",
+      "default_params": {
+        "municipality": "oberlunkhofen",
+        "municipality_id": "5177"
+      },
+      "id": "localcities_ch"
+    },
+    {
       "title": "Oberuzwil",
       "module": "zab_ch",
       "default_params": {
