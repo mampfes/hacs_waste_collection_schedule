@@ -4,6 +4,24 @@ All notable changes to this project will be documented in this file.
 
 Releases are listed in reverse chronological order.
 
+## [2.37.1] - 2026-12-16
+
+This is a patch release with fixes only: one source fix and five fixes to the config flow, YAML loading and calendar. There are no breaking changes and no action is needed.
+
+Thanks to our returning contributor @flohzirkus666 for all the fixes below.
+
+### Fixed Sources
+
+- fixed nuernberger_land_de: accept ids that already contain the tour group (thanks @flohzirkus666) (#8537)
+
+### Other
+
+- fixed the config flow: keep the entered input and show errors when a form is shown again (thanks @flohzirkus666) (#8535)
+- fixed the config flow: keep the entry title and show a message on reconfigure (thanks @flohzirkus666) (#8532)
+- fixed the config flow: pre-fill the arguments of the region that was selected (thanks @flohzirkus666) (#8530)
+- fixed YAML configuration: keep `source_index` stable when a source fails to load (thanks @flohzirkus666) (#8528)
+- fixed the calendar: return the event uid as a string (thanks @flohzirkus666) (#8524)
+
 ## [2.37.0] - 2026-12-15
 
 > **3.0.0 beta is available, please help us test it!** The next major version is in public beta (latest: [v3.0.0-beta.12](https://github.com/mampfes/hacs_waste_collection_schedule/releases/tag/v3.0.0-beta.12)). Development is switching to the `release/3.0.0` branch soon, so new sources and breaking changes will land there. To try it via HACS: open Waste Collection Schedule in HACS, choose the three-dot menu, then "Redownload", enable "Show beta versions" and pick `v3.0.0-beta.12`. Please report anything odd in an issue. Thank you!
