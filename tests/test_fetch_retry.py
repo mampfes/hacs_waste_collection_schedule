@@ -191,3 +191,70 @@ def test_yaml_api_retries_all_sources_after_partial_failure() -> None:
     api._fetch()
     assert successful_shell.fetch_count == 2
     assert recovering_shell.fetch_count == 2
+
+
+def test_yaml_source_index_is_stable_when_a_source_fails_to_load(
+    tmp_path, caplog
+) -> None:
+    from homeassistant.core import HomeAssistant
+
+    from custom_components.waste_collection_schedule import init_yaml, sensor
+
+    def static(waste_type: str) -> dict[str, Any]:
+        return {"name": "static", "args": {"type": waste_type, "dates": ["2099-01-01"]}}
+
+    config = init_yaml.CONFIG_SCHEMA(
+        {
+            "waste_collection_schedule": {
+                "sources": [
+                    {"name": "static", "args": {"no_such_argument": 1}},
+                    static("Papier"),
+                    static("Glas"),
+                ],
+                "sensors": [
+                    {"name": "Default index"},
+                    {"name": "Broken", "source_index": 0},
+                    {"name": "Papier", "source_index": 1},
+                    {"name": "Glas", "source_index": 2},
+                    {"name": "Combined", "source_index": [0, 1, 2]},
+                    {"name": "Out of range", "source_index": 3},
+                ],
+            }
+        }
+    )
+
+    async def _run() -> tuple[dict[str, set[str]], int]:
+        hass = HomeAssistant(str(tmp_path))
+        entities: list[sensor.ScheduleSensor] = []
+        try:
+            with patch.object(init_yaml, "async_load_platform", AsyncMock()) as load:
+                assert await init_yaml.async_setup(hass, config)
+            for call in load.await_args_list:
+                platform, discovery_info = call.args[1], call.args[3]
+                if platform != "sensor":
+                    continue
+                setup = sensor.async_setup_platform(
+                    hass, {}, entities.extend, discovery_info
+                )
+                if discovery_info["sensor_config"]["name"] == "Out of range":
+                    with pytest.raises(ValueError, match=r"3 out of range \(0-2\)"):
+                        await setup
+                else:
+                    await setup
+            api = hass.data["waste_collection_schedule"]["YAML_CONFIG"]
+            return {e.unique_id: e._aggregator.types for e in entities}, len(api.shells)
+        finally:
+            await hass.async_stop(force=True)
+
+    types, loaded_sources = asyncio.run(_run())
+
+    assert types == {
+        "Papier": {"Papier"},
+        "Glas": {"Glas"},
+        "Combined": {"Papier", "Glas"},
+    }
+    assert loaded_sources == 2
+    for name in ("Default index", "Broken", "Combined"):
+        assert f"Sensor {name}: no data from source_index 0" in caplog.text
+    for name in ("Papier", "Glas"):
+        assert f"Sensor {name}:" not in caplog.text

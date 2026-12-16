@@ -27,7 +27,9 @@ class WasteCollectionApi:
         day_switch_time: time,
     ):
         self._hass = hass
-        self._source_shells: list[SourceShell] = []
+        # One item per configured source, None if it failed to load: the position
+        # is the source_index of the sensors and must not shift.
+        self._source_shells: list[SourceShell | None] = []
         self._separator = separator
         self._fetch_time = fetch_time
         self._fetch_interval_days = max(1, fetch_interval_days)
@@ -96,8 +98,7 @@ class WasteCollectionApi:
             day_offset=day_offset,
         )
 
-        if new_shell:
-            self._source_shells.append(new_shell)
+        self._source_shells.append(new_shell)
         return new_shell
 
     def _fetch(self, *_):
@@ -110,7 +111,7 @@ class WasteCollectionApi:
             return
 
         fetch_succeeded = True
-        for shell in self._source_shells:
+        for shell in self.shells:
             if not shell.fetch():
                 fetch_succeeded = False
 
@@ -120,10 +121,17 @@ class WasteCollectionApi:
         self._update_sensors_callback()
 
     @property
-    def shells(self):
-        return self._source_shells
+    def shells(self) -> list[SourceShell]:
+        """The sources that were loaded, without the failed ones."""
+        return [shell for shell in self._source_shells if shell is not None]
+
+    @property
+    def source_count(self) -> int:
+        """Number of configured sources, including the failed ones."""
+        return len(self._source_shells)
 
     def get_shell(self, index: int) -> SourceShell | None:
+        """Return the source configured at index, None if there is none loaded."""
         return self._source_shells[index] if index < len(self._source_shells) else None
 
     @callback

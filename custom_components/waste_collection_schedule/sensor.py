@@ -161,13 +161,27 @@ async def async_setup_platform(hass, config, async_add_entities, discovery_info=
         source_index = [source_index]
 
     shells = []
+    failed = []
     for i in source_index:
+        if i >= api.source_count:
+            raise ValueError(
+                f"source_index {i} out of range (0-{api.source_count - 1}) please check your sensor configuration"
+            )
         shell = api.get_shell(i)
         if shell is None:
-            raise ValueError(
-                f"source_index {i} out of range (0-{len(api.shells) - 1}) please check your sensor configuration"
-            )
-        shells.append(shell)
+            failed.append(i)
+        else:
+            shells.append(shell)
+
+    if failed:
+        _LOGGER.error(
+            "Sensor %s: no data from source_index %s, the source failed to load "
+            "(see its own error in the log)",
+            sensor_config[CONF_NAME],
+            ", ".join(map(str, failed)),
+        )
+        if not shells:
+            return
 
     aggregator = CollectionAggregator(shells)
 
