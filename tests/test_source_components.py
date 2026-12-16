@@ -2251,6 +2251,7 @@ def test_aregion_maps_a_known_tour_name_followed_by_a_place() -> None:
     assert _known_label("Sammelstelle Schönenberg") == "Sammelstelle Schönenberg"
 
 
+@pytest.mark.parametrize("lookup_status", [200, 500])
 @pytest.mark.parametrize(
     "address",
     [
@@ -2260,7 +2261,9 @@ def test_aregion_maps_a_known_tour_name_followed_by_a_place() -> None:
         "Lierstranda 78",
     ],
 )
-def test_rfd_calendar_5xx_fallback_rejects_mismatched_address(address: str) -> None:
+def test_rfd_calendar_fallback_rejects_mismatched_address(
+    address: str, lookup_status: int
+) -> None:
     from curl_cffi.requests import Response
     from waste_collection_schedule.exceptions import (
         SourceArgumentNotFoundWithSuggestions,
@@ -2295,7 +2298,9 @@ def test_rfd_calendar_5xx_fallback_rejects_mismatched_address(address: str) -> N
 
     client = _CalendarClient(address)
     lookup = Response()
-    lookup.status_code = 500
+    lookup.status_code = lookup_status
+    if lookup_status == 200:
+        lookup.content = b'{"addresses": []}'
     client._session = MagicMock()
     client._session.get.side_effect = [lookup, _SearchResponse()]
     with pytest.raises(SourceArgumentNotFoundWithSuggestions):
@@ -2303,6 +2308,7 @@ def test_rfd_calendar_5xx_fallback_rejects_mismatched_address(address: str) -> N
     assert client._session.get.call_count == 2
 
 
+@pytest.mark.parametrize("lookup_status", [200, 500])
 @pytest.mark.parametrize(
     ("address", "result_number", "expected_query"),
     [
@@ -2314,8 +2320,8 @@ def test_rfd_calendar_5xx_fallback_rejects_mismatched_address(address: str) -> N
         ("Lierstranda 112, 3414 Drammen", "112", "Lierstranda 112"),
     ],
 )
-def test_rfd_calendar_5xx_fallback_matches_number_and_prefers_postcode(
-    address: str, result_number: str, expected_query: str
+def test_rfd_calendar_fallback_matches_number_and_prefers_postcode(
+    address: str, result_number: str, expected_query: str, lookup_status: int
 ) -> None:
     from curl_cffi.requests import Response
     from waste_collection_schedule.service.RfdCalendar import (
@@ -2354,7 +2360,9 @@ def test_rfd_calendar_5xx_fallback_matches_number_and_prefers_postcode(
 
     client = _CalendarClient(address)
     lookup = Response()
-    lookup.status_code = 500
+    lookup.status_code = lookup_status
+    if lookup_status == 200:
+        lookup.content = b'{"addresses": []}'
     client._session = MagicMock()
     client._session.get.side_effect = [lookup, _SearchResponse(), _PrintResponse()]
 
