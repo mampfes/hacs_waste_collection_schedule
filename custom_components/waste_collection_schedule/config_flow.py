@@ -959,7 +959,6 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
         schema, module = await self.__get_arg_schema(
             source, config_entry.data["args"], args_input, include_title=False
         )
-        title = module.TITLE
         errors: dict[str, str] = {}
         description_placeholders: dict[str, str] = self._get_description_placeholders(
             source
@@ -984,7 +983,6 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
                 merged_options = {**config_entry.options, **options}
                 return self.async_update_reload_and_abort(
                     config_entry,
-                    title=title,
                     unique_id=config_entry.unique_id,
                     data=data,
                     options=merged_options,
