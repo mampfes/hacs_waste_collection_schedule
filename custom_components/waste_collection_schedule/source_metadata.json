@@ -1372,6 +1372,14 @@
     },
     "urls": {}
   },
+  "mauerkirchen_ooe_gv_at": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/mauerkirchen_ooe_gv_at.md",
+    "howto": {
+      "de": "Mauerkirchen veröffentlicht einen einzigen gemeindeweiten Müllkalender: alle Adressen folgen demselben Plan, daher gibt es nichts nachzuschlagen. Beim Restabfall haben Sie eine Auswahl zu treffen: Er wird entweder zweiwöchentlich oder vierwöchentlich abgeholt, je nachdem, welchen Dienst Ihr Haushalt gebucht hat (d. h. wofür Sie zahlen) — das ist keine Eigenschaft Ihrer Adresse. Wählen Sie '2-wöchentlich' oder '4-wöchentlich' für den Restabfall-Service, für den Sie zahlen. Alle anderen Abfallarten (Gelber Sack, Altpapier, Bioabfall) gelten für jeden Haushalt.",
+      "en": "Mauerkirchen publishes one town-wide waste calendar: every address follows the same schedule, so there is nothing to look up. Residual waste (Restabfall) is the one choice you have to make: it is collected either every two weeks or every four weeks, depending on which service your household subscribes to (i.e. pays for) — it is not a property of your address. Select '2-wöchentlich' (fortnightly) or '4-wöchentlich' (every four weeks) for the Restabfall service you pay for. All other waste types (Gelber Sack, Altpapier, Bioabfall) apply to every household."
+    },
+    "urls": {}
+  },
   "ics_mayer_recycling_at": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/ics/mayer_recycling_at.md",
     "howto": {

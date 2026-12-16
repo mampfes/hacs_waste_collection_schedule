@@ -3519,6 +3519,12 @@
       "id": "citiesapps_com"
     },
     {
+      "title": "Mauerkirchen",
+      "module": "mauerkirchen_ooe_gv_at",
+      "default_params": {},
+      "id": "mauerkirchen_ooe_gv_at"
+    },
+    {
       "title": "Mayer Recycling",
       "module": "ics",
       "default_params": {},
