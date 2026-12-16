@@ -15,7 +15,7 @@ waste_collection_schedule:
 ### Configuration Variables
 
 **id**
-_(integer) (required)_ : The unique 11-digit identifier of your street section
+_(string | integer) (required)_ : The identifier of your street section, with or without the tour group in front (`88-14592001` or `14592001`)
 
 ## Example
 
