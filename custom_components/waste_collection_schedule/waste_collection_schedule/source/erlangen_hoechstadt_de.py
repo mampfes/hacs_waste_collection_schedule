@@ -27,6 +27,7 @@ class Source(BaseSource):
         "Höchstadt": {"city": "Höchstadt", "street": "Böhmerwaldstraße"},
         "Brand": {"city": "Eckental", "street": "Eckenhaid, Amselweg"},
         "Ortsteile": {"city": "Wachenroth", "street": "Ort inkl. aller Ortsteile"},
+        "Legacy uppercase": {"city": "HEMHOFEN", "street": "HEMHOFEN"},
     }
 
     PARAMS = (city(), street())
