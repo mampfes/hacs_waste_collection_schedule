@@ -1,4 +1,4 @@
-"""Regression tests for the time range of WasteCollectionCalendar.async_get_events.
+"""Regression tests for WasteCollectionCalendar.async_get_events.
 
 Home Assistant asks a calendar for the events that overlap [start, end): the
 end is exclusive. Collections are all-day events, so a collection on the day
@@ -6,9 +6,11 @@ that starts exactly at ``end`` must not be returned. Otherwise an automation
 that asks for "tomorrow" (midnight to midnight) also gets the day after.
 Today's collection must still be returned when the range starts after
 midnight (#5852).
+The uid of each event must be a string (#8522).
 """
 
 import asyncio
+import json
 import os
 import sys
 from datetime import date, datetime
@@ -16,6 +18,7 @@ from unittest.mock import Mock
 
 import homeassistant.util.dt as dt_util
 import pytest
+from homeassistant.components.calendar import CalendarEvent
 
 sys.path.append(os.path.join(os.path.dirname(__file__), ".."))  # isort:skip
 from custom_components.waste_collection_schedule.calendar import (  # isort:skip
@@ -48,14 +51,17 @@ def _local(day: int, hour: int = 0, minute: int = 0) -> datetime:
     return datetime(2026, 11, day, hour, minute, tzinfo=dt_util.get_time_zone(TZ))
 
 
-def _events(start: datetime, end: datetime) -> list[tuple[date, str]]:
+def _calendar_events(start: datetime, end: datetime) -> list[CalendarEvent]:
     aggregator = Mock()
     aggregator.get_upcoming.return_value = COLLECTIONS
     calendar = WasteCollectionCalendar(
         aggregator=aggregator, name="Test", unique_id="test_calendar"
     )
-    events = asyncio.run(calendar.async_get_events(Mock(), start, end))
-    return [(event.start, event.summary) for event in events]
+    return asyncio.run(calendar.async_get_events(Mock(), start, end))
+
+
+def _events(start: datetime, end: datetime) -> list[tuple[date, str]]:
+    return [(event.start, event.summary) for event in _calendar_events(start, end)]
 
 
 def test_end_is_exclusive():
@@ -92,3 +98,13 @@ def test_range_in_another_time_zone():
         (date(2026, 11, 5), "Organic"),
         (date(2026, 11, 5), "Glass"),
     ]
+
+
+def test_event_uid_is_a_unique_json_serializable_string():
+    # Home Assistant types CalendarEvent.uid as str. json.dumps() rejects a
+    # uuid.UUID instance (#8522).
+    uids = [event.uid for event in _calendar_events(_local(4), _local(7))]
+    assert len(uids) == len(COLLECTIONS)
+    assert all(isinstance(uid, str) for uid in uids)
+    assert len(set(uids)) == len(uids)
+    assert json.loads(json.dumps(uids)) == uids
