@@ -2,7 +2,9 @@
   "title": "Waste Collection Schedule",
   "config": {
     "abort": {
-      "already_configured": "This source has already been configured."
+      "already_configured": "This source has already been configured.",
+      "reconfigure_successful": "Reconfiguration was successful",
+      "reconfigure_failed": "Unable to find existing entry."
     },
     "step": {
       "user": {

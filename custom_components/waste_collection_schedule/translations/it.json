@@ -2,7 +2,9 @@
   "title": "Waste Collection Schedule",
   "config": {
     "abort": {
-      "already_configured": "Questa sorgente e' gia' stata utilizzata."
+      "already_configured": "Questa sorgente e' gia' stata utilizzata.",
+      "reconfigure_successful": "La riconfigurazione è avvenuta con successo",
+      "reconfigure_failed": "Impossibile trovare la voce esistente."
     },
     "step": {
       "user": {

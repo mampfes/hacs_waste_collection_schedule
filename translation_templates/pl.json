@@ -2,7 +2,9 @@
   "title": "Harmonogram wywozu odpadów",
   "config": {
     "abort": {
-      "already_configured": "To źródło jest już skonfigurowane."
+      "already_configured": "To źródło jest już skonfigurowane.",
+      "reconfigure_successful": "Ponowna konfiguracja się powiodła",
+      "reconfigure_failed": "Nie można znaleźć istniejącego wpisu."
     },
     "step": {
       "user": {

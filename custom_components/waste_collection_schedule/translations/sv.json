@@ -2,7 +2,9 @@
   "title": "Waste Collection Schedule",
   "config": {
     "abort": {
-      "already_configured": "Den här källan är redan konfigurerad."
+      "already_configured": "Den här källan är redan konfigurerad.",
+      "reconfigure_successful": "Omkonfigureringen lyckades",
+      "reconfigure_failed": "Det gick inte att hitta den befintliga posten."
     },
     "step": {
       "user": {
