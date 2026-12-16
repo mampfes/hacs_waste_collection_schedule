@@ -11,23 +11,37 @@ from waste_collection_schedule.service.RiSKommunalAT import (
 from waste_collection_schedule.transformers import ICSTransformer
 
 _BASE_URL = "https://www.mauerkirchen.ooe.gv.at"
-RESTABFALL_CADENCES = ["2-wöchentlich", "4-wöchentlich"]
+
+# The town-wide calendar lists both Restabfall series; a household pays for
+# one of them. Which one applies is the subscribed service, not an address
+# property, so the user's selection decides.
+_CADENCES = ("2-wöchentlich", "4-wöchentlich")
+
+
+def _is_unselected_restabfall(label: str, cadence: str) -> bool:
+    """True if ``label`` is a Restabfall cadence line other than ``cadence``.
+
+    A plain "Restabfall" line (no cadence suffix) and every non-Restabfall
+    type are kept: un-suffixed pickups are kept regardless of the selection.
+    """
+    low = label.lower()
+    if "restabfall" not in low:
+        return False
+    return any(c in low and c != cadence.lower() for c in _CADENCES)
 
 
 def _keep_selected(record, source) -> bool:
-    """Keep only the Restabfall cadence the household pays for.
+    """Drop the Restabfall series the household did not choose.
 
     The town-wide calendar lists both Restabfall cadences; which one applies
     is the subscribed (billed) service, not an address property, so the
-    user's ``restabfall`` selection decides. Non-Restabfall labels pass
-    untouched. Runs before the transform, so it sees the raw labels.
+    user's ``restabfall`` selection decides. Runs before the transform, so it
+    sees the raw labels.
     """
-    _, label = record
-    lowered = str(label).casefold()
-    if "restabfall" not in lowered:
+    cadence = source.params.get("restabfall") if source is not None else None
+    if not cadence:
         return True
-    cadence = str(source.params.get("restabfall") or "").casefold() if source else ""
-    return lowered.endswith(cadence)
+    return not _is_unselected_restabfall(record[1], cadence)
 
 
 @final
@@ -51,7 +65,7 @@ class Source(BaseSource):
         "Restabfall 4-wöchentlich": {"restabfall": "4-wöchentlich"},
     }
 
-    PARAMS = (dropdown("restabfall", RESTABFALL_CADENCES),)
+    PARAMS = (dropdown("restabfall", list(_CADENCES)),)
 
     HOWTO: ClassVar[dict] = {
         "en": (
