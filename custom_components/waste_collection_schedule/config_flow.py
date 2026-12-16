@@ -146,6 +146,29 @@ SUPPORTED_ARG_TYPES = {
 }
 
 
+def _bind_errors_to_form(
+    errors: dict[str, str],
+    description_placeholders: dict[str, str],
+    schema: vol.Schema,
+) -> dict[str, str]:
+    """Turn errors for fields that are not on the form into a general error.
+
+    Home Assistant shows an error next to the field it names, so one that names
+    anything else is not shown at all. Such an error has no dropdown to offer its
+    suggestions in either, so its message has to contain them.
+    """
+    full_message = description_placeholders.pop("invalid_arg_full_message", None)
+    form_fields = {"base", *(str(key) for key in schema.schema)}
+    if form_fields.issuperset(errors):
+        return errors
+    if full_message is not None:
+        description_placeholders["invalid_arg_message"] = full_message
+    return {
+        field if field in form_fields else "base": error
+        for field, error in errors.items()
+    }
+
+
 def get_customize_schema(defaults: dict[str, Any] | None = None):
     if defaults is None:
         defaults = {}
@@ -527,12 +550,17 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
         Args:
             source (str): source name
             pre_filled (dict[str, Any]): arguments that are pre-filled (description suggested_value)
-            args_input (dict[str, Any] | None): user input used to pre-fill the form with higher priority than pre_filled
+            args_input (dict[str, Any] | None): user input used to pre-fill the form instead of pre_filled
             include_title (bool, optional): weather to include the title name field (only used on initial configure not on reconfigure). Defaults to True.
 
         Returns:
             Tuple[vol.Schema, types.ModuleType]: schema, module
         """
+        if args_input is not None:
+            # A submitted form leaves out the fields the user cleared. Do not put
+            # their pre-filled values back when the form is shown again.
+            pre_filled = {}
+
         suggestions: dict[str, list[Any]] = {}
         if hasattr(self, "_error_suggestions"):
             suggestions = {
@@ -636,7 +664,9 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
                 field_type = SelectSelector(
                     SelectSelectorConfig(
                         options=[
-                            SelectOptionDict(label=x, value=x)
+                            # The selector only takes strings, but a source may
+                            # suggest numbers.
+                            SelectOptionDict(label=str(x), value=str(x))
                             for x in suggestions[arg_name]
                         ],
                         mode=SelectSelectorMode.DROPDOWN,
@@ -723,6 +753,7 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
             self._error_suggestions.update({e.argument: e.suggestions})
             errors[e.argument] = "invalid_arg"
             description_placeholders["invalid_arg_message"] = e.simple_message
+            description_placeholders["invalid_arg_full_message"] = e.message
             if e.suggestion_type != str and e.suggestion_type != int:
                 description_placeholders["invalid_arg_message"] = e.message
         except SourceArgumentRequired as e:
@@ -737,7 +768,7 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
                 errors["base"] = "invalid_arg"
             else:
                 for arg in e.arguments:
-                    errors[f"{source}_{arg}"] = "invalid_arg"
+                    errors[arg] = "invalid_arg"
         except Exception as e:
             errors["base"] = "fetch_error"
             description_placeholders["fetch_error_message"] = str(e)
@@ -795,11 +826,16 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
             ) = await self.__validate_args_user_input(self._source, args_input, module)
 
             if len(errors) > 0:
+                # The validation took the calendar title out of args_input, so
+                # add it back for the form to keep what the user typed.
                 schema, module = await self.__get_arg_schema(
-                    self._source, self._extra_info_default_params, args_input
+                    self._source,
+                    self._extra_info_default_params,
+                    {**args_input, **options},
                 )
                 # Update placeholders with validation errors
                 description_placeholders.update(validation_placeholders)
+                errors = _bind_errors_to_form(errors, description_placeholders, schema)
             else:
                 self._args_data = {
                     CONF_SOURCE_NAME: self._source,
@@ -978,7 +1014,13 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
             )
             # Update placeholders with validation errors
             description_placeholders.update(validation_placeholders)
-            if len(errors) == 0:
+            if len(errors) > 0:
+                # Rebuild the form, the validation may have found suggestions
+                schema, module = await self.__get_arg_schema(
+                    source, config_entry.data["args"], args_input, include_title=False
+                )
+                errors = _bind_errors_to_form(errors, description_placeholders, schema)
+            else:
                 data = {**config_entry.data}
                 data.update({CONF_SOURCE_NAME: source, CONF_SOURCE_ARGS: args_input})
                 # Preserve existing options (sensors, customizations, etc.)
