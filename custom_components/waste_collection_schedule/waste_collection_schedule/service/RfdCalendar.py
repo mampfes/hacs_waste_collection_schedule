@@ -78,11 +78,17 @@ def _address_forms(address: dict) -> set[str]:
 def _parse_address(value: str) -> dict:
     """Parse an RfD address label into fields used by the website path."""
     match = re.match(
+        # "34 og 40" is one entry, not house 40 in the street "... 34 og".
+        r"(?!.*\d\s*[a-zæøå]?\s+(?:og|-)\s+\d)"
         r"\s*(.+?)\s+(\d+)(?:\s*([a-zæøå](?:\s+og\s+[a-zæøå])*))?"
         r"\s*(?:,\s*(.*))?$",
         value,
         re.IGNORECASE,
     )
+    if match is None:
+        # Shared or named entries, e.g. "1 og 2 v/teknisk etat" or
+        # "8 - Vektergården": keep everything up to the place as designation.
+        match = re.match(r"\s*(.+?)\s+(\d+)(.*?)(?:,\s*([^,]*))?$", value)
     if match is None:
         return {}
     place = match.group(4) or ""
@@ -220,7 +226,8 @@ class _CalendarClient:
             suggestion
             for suggestion in suggestions
             if (
-                _normalize(suggestion["number"]) == _normalize(f"{number}{letter}")
+                _normalize(f"{number}{letter}") == _normalize(suggestion["number"])
+                or _normalize(self._address) == _normalize(suggestion.get("label", ""))
                 if strict_address
                 else _house_number(suggestion["number"])[1] == letter
             )
