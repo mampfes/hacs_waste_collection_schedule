@@ -5,6 +5,7 @@ import json
 import re
 from datetime import date, datetime, timedelta
 from io import BytesIO
+from urllib.parse import urljoin
 
 import requests
 from dateutil.rrule import FR, MO, SA, SU, TH, TU, WE, WEEKLY, rrule
@@ -29,12 +30,12 @@ EVENTS_URL = "https://www.muttenz.ch/abfalldaten"
 # (currently a simple north/south split around Prattelerstrasse /
 # St.-Jakob-Strasse, described in the yearly "Abfallkalender" PDF).
 #
-# That weekday/zone split is intentionally *not* hardcoded in this module:
-# it is discovered fresh on every fetch() by resolving the "Aktueller
-# Abfallkalender" link on this stable info page (the PDF's own filename
-# changes every year) and parsing the current document. If the municipality
-# ever changes which weekday(s) apply, or restructures the document, fetch()
-# raises instead of silently returning stale dates.
+# The weekly dates are projected from the weekday the user configures. That
+# weekday is checked against the official "Abfallkalender" (resolved on every
+# fetch() via the "Aktueller Abfallkalender" link on this stable info page)
+# only if the calendar lists weekdays per zone. The 2027 calendar does not, in
+# which case any weekday name is accepted and users must confirm the weekday
+# for their address in the official calendar.
 INFO_PAGE_URL = "https://www.muttenz.ch/_rte/regelmaessigeranlass/855"
 
 WEEKDAY_RRULE = {
@@ -48,11 +49,9 @@ WEEKDAY_RRULE = {
 }
 GERMAN_WEEKDAYS = list(WEEKDAY_RRULE.keys())
 
-# TEST_CASES reflect the weekdays currently listed in the live Abfallkalender
-# (verified at implementation time). fetch() re-validates this on every run
-# against the current document, so if Muttenz ever changes this split, the
-# test cases (and any existing user configuration using them) will start
-# raising a clear error instead of silently returning wrong dates.
+# TEST_CASES use weekdays that were listed in earlier calendars. fetch()
+# checks the weekday against the official calendar only if that calendar lists
+# weekdays per zone (the 2027 one does not).
 TEST_CASES = {
     "Dienstag": {"zone": "Dienstag"},
     "Mittwoch": {"zone": "Mittwoch"},
@@ -62,24 +61,25 @@ HOW_TO_GET_ARGUMENTS_DESCRIPTION = {
     "en": (
         "The regular household/commercial refuse collection ('Haus- und "
         "Gewerbekehrichtabfuhr') runs once a week, on a fixed German "
-        "weekday that depends on where in Muttenz you live. This source "
-        "fetches the current official 'Abfallkalender' on every update and "
-        "reads the weekday(s) it lists there directly, rather than "
-        "assuming a fixed split. Check the official calendar linked from "
-        "https://www.muttenz.ch/abfalldaten to find out which weekday "
-        "applies to your address, then enter that German weekday name "
-        "(e.g. 'Dienstag' or 'Mittwoch') here."
+        "weekday that depends on where in Muttenz you live. The weekly "
+        "dates are projected from the weekday you enter. The source checks "
+        "that weekday against the official 'Abfallkalender' only if the "
+        "calendar lists weekdays per zone (the 2027 calendar does not), so "
+        "please confirm the weekday for your address in the official "
+        "calendar linked from https://www.muttenz.ch/abfalldaten, then "
+        "enter that German weekday name (e.g. 'Dienstag' or 'Mittwoch') "
+        "here."
     ),
     "de": (
         "Die reguläre Haus- und Gewerbekehrichtabfuhr erfolgt einmal pro "
         "Woche an einem fixen Wochentag, der davon abhängt, wo in Muttenz "
-        "Sie wohnen. Diese Quelle lädt bei jeder Aktualisierung den "
-        "aktuellen offiziellen Abfallkalender und liest die dort "
-        "aufgeführten Wochentage direkt aus, anstatt eine feste Aufteilung "
-        "anzunehmen. Den für Ihre Adresse zutreffenden Wochentag finden "
-        "Sie im offiziellen Abfallkalender, verlinkt ab "
-        "https://www.muttenz.ch/abfalldaten. Geben Sie diesen Wochentag "
-        "(z.B. 'Dienstag' oder 'Mittwoch') hier ein."
+        "Sie wohnen. Die wöchentlichen Termine werden aus dem eingegebenen "
+        "Wochentag berechnet. Der Wochentag wird nur dann mit dem "
+        "offiziellen Abfallkalender abgeglichen, wenn dieser die "
+        "Wochentage pro Zone auflistet (der Kalender 2027 tut das nicht). "
+        "Bitte prüfen Sie den Wochentag für Ihre Adresse im offiziellen "
+        "Abfallkalender, verlinkt ab https://www.muttenz.ch/abfalldaten, "
+        "und geben Sie ihn (z.B. 'Dienstag' oder 'Mittwoch') hier ein."
     ),
 }
 
@@ -92,18 +92,22 @@ PARAM_DESCRIPTIONS = {
     "en": {
         "zone": (
             "The German weekday name of your regular refuse collection day "
-            "(e.g. 'Dienstag' or 'Mittwoch'), as currently shown for your "
-            "address in the official Abfallkalender. Re-validated against "
-            "the live calendar on every update."
+            "(e.g. 'Dienstag' or 'Mittwoch'). Weekly dates are projected "
+            "from it. It is only checked against the official calendar if "
+            "the calendar lists weekdays per zone (the 2027 one does not), "
+            "so confirm the weekday for your address in the official "
+            "calendar."
         )
     },
     "de": {
         "zone": (
             "Der deutsche Wochentagsname Ihres regulären "
-            "Kehrichtabfuhrtags (z.B. 'Dienstag' oder 'Mittwoch'), wie er "
-            "aktuell für Ihre Adresse im offiziellen Abfallkalender "
-            "aufgeführt ist. Wird bei jeder Aktualisierung gegen den "
-            "aktuellen Kalender neu validiert."
+            "Kehrichtabfuhrtags (z.B. 'Dienstag' oder 'Mittwoch'). Die "
+            "wöchentlichen Termine werden daraus berechnet. Er wird nur "
+            "dann mit dem offiziellen Kalender abgeglichen, wenn dieser "
+            "die Wochentage pro Zone auflistet (der Kalender 2027 tut das "
+            "nicht). Bitte prüfen Sie den Wochentag für Ihre Adresse im "
+            "offiziellen Kalender."
         )
     },
 }
@@ -132,12 +136,14 @@ _TAG_RE = re.compile(r"<[^>]+>")
 _DATE_RE = re.compile(r"\d{2}\.\d{2}\.\d{4}")
 _DATA_ENTITIES_RE = re.compile(r'data-entities="([^"]*)"')
 
-# Finds the link to the *current* year's Abfallkalender PDF on the stable
-# info page. Deliberately does not hardcode any filename/year.
+# Finds the link to the *current* year's Abfallkalender on the stable info
+# page. The link either points directly to a PDF or (since Dec 2026) to a
+# publication page that in turn links to the PDF via "/_doc/<id>".
 _CALENDAR_LINK_RE = re.compile(
-    r'href="([^"]+\.pdf)"[^>]*>\s*Aktueller(?:&nbsp;|\s)+Abfallkalender',
+    r'href="([^"]+)"[^>]*>\s*Aktueller(?:&nbsp;|\s)+Abfallkalender',
     re.IGNORECASE,
 )
+_DOC_LINK_RE = re.compile(r'href="([^"]*(?:/_doc/\d+|\.pdf))"', re.IGNORECASE)
 
 # Isolates the "Haus- und Gewerbekehricht" info block in the extracted PDF
 # text, up to the start of the next bin-type paragraph.
@@ -169,56 +175,45 @@ def _icon_for(name: str) -> Icons | None:
     return None
 
 
-def _current_kehricht_zones() -> dict[str, str]:
-    """Discover this year's Kehrichtabfuhr weekday/zone split live.
+def _current_kehricht_zones() -> dict[str, str] | None:
+    """Try to discover this year's Kehrichtabfuhr weekday/zone split live.
 
-    Resolves the "Aktueller Abfallkalender" PDF link from the stable info
-    page (the PDF's own URL changes every year, so it is never hardcoded),
-    downloads it, and parses the weekday -> area-description pairs from the
-    "Haus- und Gewerbekehricht" section. Raises a clear error if the
-    document structure no longer matches what this source expects, instead
-    of silently falling back to a hardcoded assumption.
+    Resolves the "Aktueller Abfallkalender" link from the stable info page
+    (possibly via a publication page), downloads the PDF and parses the
+    weekday -> area-description pairs from the "Haus- und Gewerbekehricht"
+    section. Returns None if the calendar is unavailable or no longer
+    contains that section (the 2027 calendar does not), in which case the
+    zone is not validated against the document.
     """
-    info_response = requests.get(INFO_PAGE_URL, timeout=30)
-    info_response.raise_for_status()
-
-    link_match = _CALENDAR_LINK_RE.search(info_response.text)
-    if not link_match:
-        raise Exception(
-            "Could not find the 'Aktueller Abfallkalender' link on "
-            f"{INFO_PAGE_URL}. The Muttenz website structure may have "
-            "changed; please open an issue at "
-            "https://github.com/mampfes/hacs_waste_collection_schedule/issues."
-        )
-    pdf_url = html.unescape(link_match.group(1))
-
-    pdf_response = requests.get(pdf_url, timeout=30)
-    pdf_response.raise_for_status()
-
-    reader = PdfReader(BytesIO(pdf_response.content))
-    text = "\n".join(page.extract_text() or "" for page in reader.pages)
+    try:
+        info_response = requests.get(INFO_PAGE_URL, timeout=30)
+        info_response.raise_for_status()
+        link_match = _CALENDAR_LINK_RE.search(info_response.text)
+        if not link_match:
+            return None
+        url = urljoin(INFO_PAGE_URL, html.unescape(link_match.group(1)))
+        if not url.lower().endswith(".pdf"):
+            page = requests.get(url, timeout=30)
+            page.raise_for_status()
+            doc_match = _DOC_LINK_RE.search(page.text)
+            if not doc_match:
+                return None
+            url = urljoin(url, html.unescape(doc_match.group(1)))
+        pdf_response = requests.get(url, timeout=30)
+        pdf_response.raise_for_status()
+        reader = PdfReader(BytesIO(pdf_response.content))
+        text = "\n".join(page.extract_text() or "" for page in reader.pages)
+    except Exception:
+        return None
 
     block_match = _KEHRICHT_BLOCK_RE.search(text)
     if not block_match:
-        raise Exception(
-            "Could not find the 'Haus- und Gewerbekehricht' section in the "
-            f"current Abfallkalender ({pdf_url}). The document layout may "
-            "have changed; please open an issue at "
-            "https://github.com/mampfes/hacs_waste_collection_schedule/issues."
-        )
-
+        return None
     zones = {
         day: _normalize_ws(desc)
         for day, desc in _WEEKDAY_PAIR_RE.findall(block_match.group(1))
     }
-    if not zones:
-        raise Exception(
-            "Could not parse any weekday/zone entries from the current "
-            f"Abfallkalender ({pdf_url}). The document layout may have "
-            "changed; please open an issue at "
-            "https://github.com/mampfes/hacs_waste_collection_schedule/issues."
-        )
-    return zones
+    return zones or None
 
 
 class Source:
@@ -227,27 +222,31 @@ class Source:
             raise SourceArgumentNotFoundWithSuggestions(
                 "zone", zone, suggestions=GERMAN_WEEKDAYS
             )
-        # Normalise casing (e.g. "dienstag" -> "Dienstag") but do not
-        # validate against a hardcoded list here -- validity depends on the
-        # live document and is checked in fetch().
+        # Normalise casing (e.g. "dienstag" -> "Dienstag"). The weekday is
+        # validated in fetch() (weekday name always, official calendar only
+        # if it lists weekdays per zone).
         self._zone = zone.strip().capitalize()
 
     def fetch(self) -> list[Collection]:
         entries: list[Collection] = []
 
-        # 1. Regular weekly household/commercial refuse collection. The
-        # weekday/zone split is fetched and parsed fresh from the current
-        # official Abfallkalender on every call.
+        # 1. Regular weekly household/commercial refuse collection,
+        # projected from the configured weekday. The weekday is checked
+        # against the official Abfallkalender only if it lists weekdays per
+        # zone; otherwise (e.g. the 2027 calendar, or if the document is
+        # unavailable) only the weekday name itself is validated.
         current_zones = _current_kehricht_zones()
-        if self._zone not in current_zones:
+        if self._zone not in WEEKDAY_RRULE or (
+            current_zones is not None and self._zone not in current_zones
+        ):
             raise SourceArgumentNotFoundWithSuggestions(
                 "zone",
                 self._zone,
-                suggestions=list(current_zones.keys()),
+                suggestions=list(current_zones or GERMAN_WEEKDAYS),
             )
 
         weekday = WEEKDAY_RRULE[self._zone]
-        zone_description = current_zones[self._zone]
+        zone_description = (current_zones or {}).get(self._zone)
 
         today = date.today()
         for occurrence in rrule(
