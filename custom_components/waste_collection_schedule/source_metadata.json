@@ -3971,7 +3971,8 @@
   "ics_stadt_mainhausen_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/ics/stadt_mainhausen_de.md",
     "howto": {
-      "en": "- Go to <https://www.mainhausen.de/download-muellkalender> and select your street name.\n- Right-click on `Download Kalenderdatei nur Bezirke mit *selected street name*` and copy link address.\n- Use this link as the `url` parameter.\n"
+      "de": "- Suche deine Straße in der Bezirkstabelle im [Abfallkalender der Gemeinde](https://www.mainhausen.de/bauen-umwelt-abfall/abfallwirtschaft/abfallkalender).\n- Wähle unter „Individuellen Abfallkalender erstellen“ die Kachel „Müllabfuhr Bezirk“ mit deiner Bezirksnummer.\n- Klicke auf „Importieren“ und kopiere die Link-Adresse der Schaltfläche „.ics“.\n- Verwende den HTTPS-Link als `url`. Ersetze in bestehenden Konfigurationen die alte Adresse mit `/municipal/subscribe/trash/`.\n",
+      "en": "- Find your street in the district table on the [municipal waste calendar](https://www.mainhausen.de/bauen-umwelt-abfall/abfallwirtschaft/abfallkalender).\n- Under \"Individuellen Abfallkalender erstellen\", select \"Müllabfuhr Bezirk\" with your district number.\n- Click \"Importieren\" and copy the link address of the \".ics\" button.\n- Use the HTTPS link as the `url` parameter. Replace any old `/municipal/subscribe/trash/` URL in your configuration.\n"
     },
     "urls": {}
   },
