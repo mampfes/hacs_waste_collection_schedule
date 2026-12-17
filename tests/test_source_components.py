@@ -149,7 +149,7 @@ def test_avfallsapp_temab_config_flow_registers_selected_address() -> None:
 def test_avfallsapp_tyreso_config_flow_and_waste_type_icons() -> None:
     from waste_collection_schedule import Icons
     from waste_collection_schedule.exceptions import (
-        SourceArgumentNotFoundWithSuggestions,
+        SourceArgumentNotFound,
         SourceArgumentRequiredWithSuggestions,
     )
     from waste_collection_schedule.source.avfallsapp_se import SERVICE_PROVIDERS, Source
@@ -174,7 +174,7 @@ def test_avfallsapp_tyreso_config_flow_and_waste_type_icons() -> None:
     )
     assert post.call_args.kwargs["headers"]["X-App-Version"] == "1.0.4"
 
-    # Empty list response (no matching address) raises SourceArgumentNotFoundWithSuggestions
+    # Empty list response (no matching address) raises SourceArgumentNotFound
     empty_search = MagicMock()
     empty_search.json.return_value = []
     source_no_match = Source("tyreso", api_key=device_id, street_address="NoSuchStreet")
@@ -183,11 +183,10 @@ def test_avfallsapp_tyreso_config_flow_and_waste_type_icons() -> None:
             "waste_collection_schedule.source.avfallsapp_se.requests.get",
             return_value=empty_search,
         ),
-        pytest.raises(SourceArgumentNotFoundWithSuggestions) as no_match_error,
+        pytest.raises(SourceArgumentNotFound) as no_match_error,
     ):
         source_no_match.fetch_for_config_flow()
     assert no_match_error.value.argument == "street_address"
-    assert list(no_match_error.value.suggestions) == []
 
     # Fetch parses Tyresö bin types with canonical icons
     list_response = MagicMock()

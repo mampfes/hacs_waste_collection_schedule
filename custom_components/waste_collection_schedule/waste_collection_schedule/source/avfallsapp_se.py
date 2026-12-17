@@ -7,6 +7,7 @@ from waste_collection_schedule import Collection, Icons
 from waste_collection_schedule.exceptions import (
     SourceArgumentException,
     SourceArgumentExceptionMultiple,
+    SourceArgumentNotFound,
     SourceArgumentNotFoundWithSuggestions,
     SourceArgumentRequired,
     SourceArgumentRequiredWithSuggestions,
@@ -419,12 +420,8 @@ class Source:
         response.raise_for_status()
         address_data = self._safe_json(response)
 
-        if isinstance(address_data, list) and not address_data:
-            raise SourceArgumentNotFoundWithSuggestions(
-                "street_address",
-                search_address,
-                [],
-            )
+        if address_data == []:
+            raise SourceArgumentNotFound("street_address", search_address)
 
         if not isinstance(address_data, dict):
             raise SourceArgumentException(
