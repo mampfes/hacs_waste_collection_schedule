@@ -3,8 +3,9 @@
 A JSON id cascade feeding an ICS download: the city id narrows the street
 list, the street id addresses the calendar, and the calendar path also carries
 every waste-type id and the months wanted. Each level needs the one above it,
-so the shared ``LookupChainRetriever`` runs the three lookups in order and
-builds the download URL from all three. Each lookup is a declared
+so the shared ``LookupChainRetriever`` runs the lookups in order and builds
+the download URL from them, with the indices of the months that have a
+calendar from ``activemonths``. Each lookup is a declared
 ``retrievers.Lookup``; the source only says which field holds the id.
 
 The waste-type labels returned (e.g. "Restmülltonne 4-wö.",
@@ -14,7 +15,6 @@ term the legacy substring-matching ICON_MAP effectively grouped it under
 (Restmüll / Biotonne / Papier / Wertstoff / Weihnachtsbaum) before mapping.
 """
 
-import datetime
 from typing import ClassVar, final
 
 from waste_collection_schedule import waste_types as wt
@@ -73,14 +73,13 @@ def _all_waste_type_ids(response, *keys, **params) -> str:
     return ",".join(str(entry["wastetype_id"]) for entry in response.json())
 
 
-def _months_window() -> str:
-    """The rolling 12-month window the calendar path takes, as ``YYYY-MM`` values."""
-    today = datetime.date.today()
-    months = []
-    for i in range(12):
-        month = today.replace(day=1) + datetime.timedelta(days=32 * i)
-        months.append(month.replace(day=1).strftime("%Y-%m"))
-    return ",".join(months)
+def _month_indices(response, *keys, **params) -> str:
+    """The numeric indices of the months that have a calendar, comma-joined.
+
+    The calendar path takes these ``index`` values from ``activemonths``, not
+    ``YYYY-MM``: with ``YYYY-MM`` the API returns the current month only.
+    """
+    return ",".join(str(entry["index"]) for entry in response.json())
 
 
 @final
@@ -95,6 +94,7 @@ class Source(BaseSource):
         wt.ORGANIC,
         wt.PAPER,
         wt.RECYCLABLES,
+        wt.GARDEN_WASTE,
     ]
 
     TEST_CASES: ClassVar[dict] = {
@@ -141,10 +141,11 @@ class Source(BaseSource):
                 ),
             ),
             Lookup(f"{_API_BASE}/wastetype/all", pick=_all_waste_type_ids),
+            Lookup(f"{_API_BASE}/pickup/activemonths", pick=_month_indices),
         ),
-        url=lambda city_id, street_id, waste_type_ids, **_: (
+        url=lambda city_id, street_id, waste_type_ids, month_indices, **_: (
             f"{_API_BASE}/pickup/filter/{street_id}/{waste_type_ids}"
-            f"/{_months_window()}/ics"
+            f"/{month_indices}/ics"
         ),
         raise_for_status=True,
     )

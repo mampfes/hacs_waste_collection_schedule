@@ -43,4 +43,4 @@ waste_collection_schedule:
 
 ## How to get the source arguments
 
-Enter the street number and street name (without the street type, e.g. 'Maynard' for Maynard Street), and the suburb in capitals, e.g. 'AVENELL HEIGHTS'. Without a suburb the first matching address is used. General waste is collected weekly and recycling fortnightly.
+Enter the street number and street name (without the street type, e.g. 'Maynard' for Maynard Street), and the suburb, e.g. 'AVENELL HEIGHTS'. Without a suburb the first matching address is used. General waste is collected weekly and recycling fortnightly.

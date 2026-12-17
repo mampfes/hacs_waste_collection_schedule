@@ -48,3 +48,7 @@ waste_collection_schedule:
         house_number: '7'
         service: alphenaandenrijn
 ```
+
+## How to get the source arguments
+
+Reinis is no longer available here: its old address API was shut down. Use the generic `ics` source with the per-address subscription link from https://reinis.nl/kalender (`Abonneer op de ophaalkalender`) instead.

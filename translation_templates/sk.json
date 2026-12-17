@@ -2,7 +2,9 @@
   "title": "Harmonogram odvozu odpadu",
   "config": {
     "abort": {
-      "already_configured": "Tento zdroj je už nakonfigurovaný."
+      "already_configured": "Tento zdroj je už nakonfigurovaný.",
+      "reconfigure_successful": "Rekonfigurácia bola úspešná",
+      "reconfigure_failed": "Nie je možné nájsť existujúci záznam."
     },
     "step": {
       "user": {
@@ -85,6 +87,7 @@
           "f_abfallarten": "Druhy odpadu",
           "hpid": "ID domovskej stránky",
           "key": "Kľúč API",
+          "house_number": "Číslo domu",
           "municipality": "Obec",
           "ort": "Okres",
           "realmid": "ID realmu",

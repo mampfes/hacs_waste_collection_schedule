@@ -7,6 +7,12 @@ number), then the wizard advances through the container-selection page
 source posts ``SubmitAction=forward`` back-to-back without touching the
 form state in between, and the live servlet only reaches the calendar page
 after both).
+
+The year is a ``Zeitraum`` radio (``Jahresübersicht <year>``) on the first
+page that the source never sent, so the server's preselection wins -- and
+from late November on that is next year, which leaves the rest of the
+current year missing (#8425). ``iterate_field`` runs the wizard once per
+offered year instead, as ``stadt_bamberg_de`` and ``zke_sb_de`` do.
 """
 
 from typing import ClassVar, final
@@ -66,6 +72,7 @@ class Source(BaseSource):
     retrieve = AthosWasteManagementRetriever(
         url=_SERVLET,
         initial_params={"SubmitAction": "wasteDisposalServices", "InFrameMode": "TRUE"},
+        iterate_field="Zeitraum",
         steps=[
             {
                 "submit_action": "CITYCHANGED",
@@ -86,7 +93,7 @@ class Source(BaseSource):
             },
         ],
     )
-    parse = parsers.IcsParser()
+    parse = parsers.EachResponse(parsers.IcsParser())
     transform = ICSTransformer(
         type_value_map={
             "restmuelltonne": wt.GENERAL_WASTE,

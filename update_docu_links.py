@@ -52,7 +52,6 @@ END_SERVICE_SECTION = "<!--End of service section-->"
 
 LANGUAGES = [
     "en",
-    "es",
     "de",
     "it",
     "fr",
@@ -65,6 +64,7 @@ LANGUAGES = [
     "sk",
     "hr",
     "pl",
+    "es",
 ]
 ARG_TRANSLATIONS_TO_KEEP = ["calendar_title"]
 ARG_DESCRIPTIONS_TO_KEEP = ["calendar_title"]

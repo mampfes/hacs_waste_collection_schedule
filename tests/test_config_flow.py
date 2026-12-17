@@ -20,12 +20,14 @@ sys.path.insert(
 sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
 
 from typing import Any, cast
+from unittest.mock import AsyncMock
 
 from collections.abc import Mapping  # isort:skip
 
 # Home Assistant selects its validation implementation during startup. Import it
 # before voluptuous so current HA and the minimum supported version share types.
 from homeassistant.const import CONF_NAME  # isort:skip
+import pytest  # isort:skip
 import voluptuous as vol  # isort:skip
 from homeassistant.helpers.selector import (  # isort:skip
     BooleanSelector,
@@ -39,15 +41,24 @@ from waste_collection_schedule.config_params import (  # isort:skip
     integer,
     uprn,
 )
+from waste_collection_schedule.exceptions import (  # isort:skip
+    SourceArgumentNotFound,
+    SourceArgumentNotFoundWithSuggestions,
+)
 from waste_collection_schedule.source_shell import SourceShell  # isort:skip
+from custom_components.waste_collection_schedule import config_flow  # isort:skip
 from custom_components.waste_collection_schedule.config_flow import (  # isort:skip
+    _SOURCES,
     WasteCollectionConfigFlow,
     _build_schema_from_params,
     _is_new_style_source,
 )
 from custom_components.waste_collection_schedule.const import (  # isort:skip
+    CONF_COUNTRY_NAME,
     CONF_SENSORS,
     CONF_SOURCE_CALENDAR_TITLE,
+    CONF_SOURCE_NAME,
+    DOMAIN,
 )
 from custom_components.waste_collection_schedule.default_sensors import (  # isort:skip
     KIND_LEGACY,
@@ -216,6 +227,181 @@ def test_an_entry_stored_before_the_fix_still_loads() -> None:
     assert shell is not None
 
 
+# --- the argument form shown again after a validation error -------------------
+
+
+def _reject(monkeypatch: pytest.MonkeyPatch, source: str, error: Exception) -> None:
+    """Let ``source`` answer every fetch with ``error``."""
+    module = importlib.import_module(f"waste_collection_schedule.source.{source}")
+
+    def fetch(self):
+        raise error
+
+    monkeypatch.setattr(module.Source, "fetch", fetch)
+
+
+async def _open_setup_form(ha, country: str, source: str, title: str):
+    """Walk the setup dialog up to the argument form of ``source``."""
+    flows = ha.config_entries.flow
+    form = await flows.async_init(DOMAIN, context={"source": "user"})
+    form = await flows.async_configure(form["flow_id"], {CONF_COUNTRY_NAME: country})
+    return await flows.async_configure(
+        form["flow_id"], {CONF_SOURCE_NAME: f"{source}\t{title}\t{source}"}
+    )
+
+
+async def _open_reconfigure_form(ha, source: str, args: dict):
+    """Open the reconfigure dialog of an entry saved with ``args``."""
+    from sensor_fixtures import entry_for
+
+    entry = entry_for(ha, {})
+    ha.config_entries.async_update_entry(entry, data={"name": source, "args": args})
+    return await ha.config_entries.flow.async_init(
+        DOMAIN, context={"source": "reconfigure", "entry_id": entry.entry_id}
+    )
+
+
+def _suggested_value(form: Mapping, field_name: str):
+    marker, _ = _marker_and_validator(form["data_schema"], field_name)
+    return (marker.description or {}).get("suggested_value")
+
+
+def _dropdown_values(form: Mapping, field_name: str) -> list[str]:
+    _, validator = _marker_and_validator(form["data_schema"], field_name)
+    # An integer field wraps its dropdown to convert the choice to a number.
+    for part in getattr(validator, "validators", [validator]):
+        if isinstance(part, SelectSelector):
+            return [option["value"] for option in part.config["options"]]
+    raise AssertionError(f"{field_name} is not a dropdown")
+
+
+@pytest.mark.asyncio
+async def test_setup_keeps_the_calendar_title_after_an_error(ha, monkeypatch) -> None:
+    _reject(monkeypatch, "ritl_ca", SourceArgumentNotFound("municipality", "Nowhere"))
+    form = await _open_setup_form(ha, "Canada", "ritl_ca", "RITL")
+
+    form = await ha.config_entries.flow.async_configure(
+        form["flow_id"],
+        {CONF_SOURCE_CALENDAR_TITLE: "My bins", "municipality": "Nowhere"},
+    )
+
+    assert form["errors"] == {"municipality": "invalid_arg"}
+    assert _suggested_value(form, CONF_SOURCE_CALENDAR_TITLE) == "My bins"
+
+
+@pytest.mark.asyncio
+async def test_numeric_suggestions_are_offered_and_submitted_as_numbers(
+    ha, monkeypatch
+) -> None:
+    _reject(
+        monkeypatch,
+        "easthants_gov_uk",
+        SourceArgumentNotFoundWithSuggestions("calendar_number", 99, [7, 8]),
+    )
+    form = await _open_setup_form(
+        ha, "United Kingdom", "easthants_gov_uk", "East Hampshire District Council"
+    )
+
+    form = await ha.config_entries.flow.async_configure(
+        form["flow_id"], {"calendar_number": 99}
+    )
+
+    assert form["errors"] == {"calendar_number": "invalid_arg"}
+    assert _dropdown_values(form, "calendar_number") == ["7", "8"]
+    # Both picking a suggestion and leaving the field alone have to be accepted.
+    assert _suggested_value(form, "calendar_number") == "99"
+    for choice, number in (("8", 8), ("99", 99)):
+        submitted = form["data_schema"]({"calendar_number": choice})
+        assert submitted["calendar_number"] == number
+
+
+@pytest.mark.asyncio
+async def test_numeric_suggestions_are_offered_by_a_legacy_source(
+    ha, monkeypatch
+) -> None:
+    _reject(
+        monkeypatch,
+        "mustankorkea_fi",
+        SourceArgumentNotFoundWithSuggestions("contract_id", "1", [7, 8]),
+    )
+    form = await _open_setup_form(ha, "Finland", "mustankorkea_fi", "Mustankorkea")
+
+    form = await ha.config_entries.flow.async_configure(
+        form["flow_id"], {"username": "u", "password": "p", "contract_id": "1"}
+    )
+
+    assert form["errors"] == {"contract_id": "invalid_arg"}
+    assert _dropdown_values(form, "contract_id") == ["7", "8"]
+
+
+@pytest.mark.asyncio
+async def test_reconfigure_offers_the_suggestions_of_the_first_error(
+    ha, monkeypatch
+) -> None:
+    _reject(
+        monkeypatch,
+        "ritl_ca",
+        SourceArgumentNotFoundWithSuggestions("municipality", "Lantie", ["Lantier"]),
+    )
+    form = await _open_reconfigure_form(ha, "ritl_ca", {"municipality": "Val-des-Lacs"})
+
+    form = await ha.config_entries.flow.async_configure(
+        form["flow_id"], {"municipality": "Lantie"}
+    )
+
+    assert form["errors"] == {"municipality": "invalid_arg"}
+    assert _dropdown_values(form, "municipality") == ["Lantier"]
+    assert _suggested_value(form, "municipality") == "Lantie"
+
+
+@pytest.mark.asyncio
+async def test_reconfigure_keeps_a_cleared_field_empty_after_an_error(
+    ha, monkeypatch
+) -> None:
+    _reject(monkeypatch, "ritl_ca", SourceArgumentNotFound("municipality", "Nowhere"))
+    form = await _open_reconfigure_form(
+        ha, "ritl_ca", {"municipality": "Mont-Blanc", "sector": "Secteur Est"}
+    )
+    assert _suggested_value(form, "sector") == "Secteur Est"
+
+    # The frontend leaves a cleared field out of the submission.
+    form = await ha.config_entries.flow.async_configure(
+        form["flow_id"], {"municipality": "Nowhere"}
+    )
+
+    assert form["errors"] == {"municipality": "invalid_arg"}
+    assert _suggested_value(form, "sector") is None
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("step", ["setup", "reconfigure"])
+async def test_an_error_for_a_field_not_on_the_form_is_shown_above_it(
+    ha, monkeypatch, step: str
+) -> None:
+    # The service this source shares with others blames "municipal", which the
+    # source itself calls "region".
+    source = "baden_umweltverbaende_at"
+    _reject(
+        monkeypatch,
+        source,
+        SourceArgumentNotFoundWithSuggestions("municipal", "Allan", ["Alland"]),
+    )
+    if step == "setup":
+        form = await _open_setup_form(ha, "Austria", source, "GVA Baden")
+    else:
+        form = await _open_reconfigure_form(ha, source, {"region": "Alland"})
+
+    form = await ha.config_entries.flow.async_configure(
+        form["flow_id"], {"region": "Allan"}
+    )
+
+    assert form["errors"] == {"base": "invalid_arg"}
+    # There is no field to offer the suggestions, so the message lists them.
+    message = form["description_placeholders"]["invalid_arg_message"]
+    assert "'Allan'" in message
+    assert "'Alland'" in message
+
+
 def test_pipeline_sources_supply_the_url_placeholders_their_form_uses() -> None:
     # The generated translations rewrite a URL in a PARAMS description (e.g.
     # field_terms' UPRN help) to a {url_*} placeholder. Home Assistant's
@@ -256,6 +442,86 @@ def test_pipeline_sources_supply_the_url_placeholders_their_form_uses() -> None:
 
     assert checked, "no pipeline source uses a {url_*} placeholder any more"
     assert not missing
+
+
+# --- selecting a region pre-fills that region's own arguments -----------------
+
+
+def _open_source_step(country: str) -> tuple[WasteCollectionConfigFlow, list[dict]]:
+    """Pick ``country`` and return the flow plus the source dropdown's options."""
+    flow = WasteCollectionConfigFlow()
+    flow.flow_id = "test"
+    flow.handler = DOMAIN
+    flow.hass = cast(Any, _StubHass())
+    asyncio.run(flow.async_step_user())
+    form = cast(Any, asyncio.run(flow.async_step_user({CONF_COUNTRY_NAME: country})))
+    (selector,) = form["data_schema"].schema.values()
+    # The first option is the empty one shown before anything is selected.
+    return flow, selector.config["options"][1:]
+
+
+@pytest.mark.parametrize(
+    ("country", "module", "title", "field", "expected"),
+    [
+        # "Triesen" is a prefix of "Triesenberg" and is listed first.
+        ("Liechtenstein", "abfalltransport_li", "Triesen", "municipality", "triesen"),
+        (
+            "Liechtenstein",
+            "abfalltransport_li",
+            "Triesenberg",
+            "municipality",
+            "triesenberg",
+        ),
+        ("France", "clissonsevremaine_fr", "Clisson", "commune", "Clisson"),
+        # The provider's own entry has no default_params, so nothing is pre-filled.
+        (
+            "France",
+            "clissonsevremaine_fr",
+            "Clisson Sèvre et Maine Agglo",
+            "commune",
+            None,
+        ),
+    ],
+)
+def test_selected_region_prefills_its_own_arguments(
+    country: str, module: str, title: str, field: str, expected: str | None
+) -> None:
+    flow, options = _open_source_step(country)
+    (value,) = [o["value"] for o in options if o["label"] == f"{title} ({module})"]
+
+    form = cast(Any, asyncio.run(flow.async_step_source({CONF_SOURCE_NAME: value})))
+
+    (marker,) = [m for m in form["data_schema"].schema if m == field]
+    assert (marker.description or {}).get("suggested_value") == expected
+
+
+@pytest.mark.parametrize("country", sorted(_SOURCES))
+def test_every_source_option_resolves_to_its_own_default_params(
+    country: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    flow, options = _open_source_step(country)
+    flow.async_step_args = AsyncMock()  # type: ignore[method-assign]
+    # The step rebuilds its form on every submission, and validating a dropdown of
+    # over 1000 options each time would dominate the runtime. The form is not used.
+    monkeypatch.setattr(config_flow, "SelectSelector", lambda config: str)
+    entries = _SOURCES[country]
+
+    # A few entries share module, title and id and differ only in default_params
+    # (e.g. app_abfallplus_de lists "Prignitz" for three apps). Their dropdown
+    # values are identical, so the flow cannot tell them apart and the first one
+    # wins. That is a gap in the source data; it is expected here, not correct.
+    expected: dict[str, dict[str, Any]] = {}
+    for option, entry in zip(options, entries, strict=True):
+        expected.setdefault(option["value"], entry["default_params"])
+
+    async def select_each_option() -> dict[str, dict[str, Any]]:
+        resolved = {}
+        for value in expected:
+            await flow.async_step_source({CONF_SOURCE_NAME: value})
+            resolved[value] = flow._extra_info_default_params
+        return resolved
+
+    assert asyncio.run(select_each_option()) == expected
 
 
 # --- #7444: the customize selection offers the provider's original labels ----
@@ -980,3 +1246,52 @@ def test_renamed_catalogue_sensor_is_not_created_again():
         [KIND_LEGACY], {"paper": "Paper", "glass": "Glass"}, existing
     )[0]["types"] == ["glass"]
     assert build_default_sensors([KIND_LEGACY], {"paper": "Paper"}, existing) == []
+
+
+# --- a successful reconfigure ------------------------------------------------
+
+
+@pytest.mark.asyncio
+async def test_reconfigure_keeps_the_title_and_updates_the_arguments(ha) -> None:
+    from sensor_fixtures import entry_for
+
+    entry = entry_for(ha, {})
+    old_args = {"type": "Paper", "dates": ["2099-01-01"]}
+    ha.config_entries.async_update_entry(
+        entry, title="Grandma", data={"name": "static", "args": old_args}
+    )
+    flow = WasteCollectionConfigFlow()
+    flow.hass = ha
+    flow.context = {"source": "reconfigure", "entry_id": entry.entry_id}
+
+    new_args = {"type": "Paper", "dates": ["2099-02-02"]}
+    result = cast(Any, await flow.async_step_reconfigure(dict(new_args)))
+
+    assert (result["type"], result["reason"]) == ("abort", "reconfigure_successful")
+    assert entry.data["args"] == new_args
+    assert entry.title == "Grandma"
+
+
+def test_every_abort_reason_has_a_text_in_every_language() -> None:
+    """The frontend shows the raw key of an abort reason that has no text."""
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parent.parent
+    integration = root / "custom_components/waste_collection_schedule"
+    code = (integration / "config_flow.py").read_text(encoding="utf-8")
+    reasons = set(re.findall(r'\breason="(\w+)"', code))
+    assert "reconfigure_successful" in reasons
+    # Raised inside Home Assistant by _abort_if_unique_id_configured().
+    reasons.add("already_configured")
+
+    # A new language starts as a template; translations/ is generated after the
+    # merge, so check the templates too to catch a gap in the language's own PR.
+    translations = sorted((integration / "translations").glob("*.json"))
+    templates = sorted((root / "translation_templates").glob("*.json"))
+    assert translations and templates
+    for path in translations + templates:
+        texts = json.loads(path.read_text(encoding="utf-8"))["config"]["abort"]
+        missing = sorted(reason for reason in reasons if not texts.get(reason))
+        assert not missing, (
+            f"{path.relative_to(root)}: config.abort has no text for {missing}"
+        )

@@ -88,7 +88,7 @@ Hand-edited: source modules, `doc/source/<id>.md` for legacy sources, `doc/sourc
 ## Git and GitHub
 
 - PRs go from a feature branch to `mampfes/hacs_waste_collection_schedule`. Never commit to `master` (local, origin or upstream), and never push to your fork's `master`.
-- **PR target during the 3.0.0 window:** new sources and breaking changes go to `release/3.0.0` (branch from `upstream/release/3.0.0`); non-breaking fixes to existing sources go to `master`.
+- **PR target during the 3.0.0 window:** until 3.0.0 is released, every PR (new sources, source fixes, features, docs) targets `release/3.0.0`. `master` (2.x) is frozen: it only takes emergency fixes when the integration as a whole is broken, no matter which source is used (for example, it no longer loads after a Home Assistant update). A source that stops working is not an emergency and is fixed on `release/3.0.0` only. Branch from `upstream/release/3.0.0`. An emergency fix on `master` must also land on `release/3.0.0` if the problem exists there.
 - Maintainers: always show the exact text of reviews, comments, label changes and closes before posting. Fix minor issues (style, lint, missing doc file) yourself and approve; request changes for substantive ones (hardcoded data, no live API, security, wrong approach).
 - Never ask users for their address or identifying data; use existing `TEST_CASES` or public examples.
 - After a merge, `/cleanup`.

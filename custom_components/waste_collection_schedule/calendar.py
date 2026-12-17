@@ -157,7 +157,7 @@ class WasteCollectionCalendar(CalendarEntity):
             end=collection.date + timedelta(days=1),
             description=collection.description,
             location=collection.location,
-            uid=uuid.uuid4(),
+            uid=str(uuid.uuid4()),
         )
 
 

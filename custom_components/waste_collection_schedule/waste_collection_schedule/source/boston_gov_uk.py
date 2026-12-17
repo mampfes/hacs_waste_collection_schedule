@@ -42,6 +42,7 @@ class Source(BaseSource):
         wt.GENERAL_WASTE,
         wt.RECYCLABLES,
         wt.PAPER,
+        wt.FOOD_WASTE,
     ]
 
     TEST_CASES: ClassVar[dict] = {
@@ -96,5 +97,6 @@ class Source(BaseSource):
             "papercardbin": wt.PAPER,
             "greenbin": wt.GARDEN_WASTE,
             "foodbin": wt.FOOD_WASTE,
+            "foodwastecaddy": wt.FOOD_WASTE,
         },
     )

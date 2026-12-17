@@ -2,7 +2,9 @@
   "title": "Calendario de recogida de residuos",
   "config": {
     "abort": {
-      "already_configured": "Esta fuente ya está configurada."
+      "already_configured": "Esta fuente ya está configurada.",
+      "reconfigure_successful": "La reconfiguración se ha completado correctamente",
+      "reconfigure_failed": "No se ha encontrado la entrada existente."
     },
     "step": {
       "user": {
@@ -89,7 +91,8 @@
           "realmid": "ID de dominio",
           "split_bins": "Dividir contenedores en fracciones",
           "wasteTypes": "Tipos de residuo",
-          "zip": "Código postal"
+          "zip": "Código postal",
+          "house_number": "Número"
         },
         "data_description": {
           "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",

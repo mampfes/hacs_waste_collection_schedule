@@ -1,159 +1,123 @@
 """ETRA S.p.A., Veneto, Italy.
 
-ETRA publishes its municipal collection calendars as PDFs whose
-collection-day markers are vector-drawn icons with no extractable text layer;
-the icon positions and fill colours are read by the shared
-``service.EtraSpa.EtraCalendarParser``, which every ETRA municipality using
-the same InDesign template can reuse.
+Every municipality ETRA serves has a "Calendario per la raccolta differenziata"
+page on www.etraspa.it that looks the calendar up by street and house number.
+The page's own requests are reused here:
 
-Where the PDF is published differs per municipality, so each one is a row in
-``_MUNICIPALITIES``:
-
-- San Martino di Lupari links one PDF (zones A and B as sub-columns) from a
-  per-year page on the municipality's own website (``PdfLinkRetriever``).
-- Bassano del Grappa gets one PDF per zone on ETRA's own website, under a file
-  name carrying the year and the zone letter. In early January the new year's
-  file may not be up yet, so the previous year's is tried next
-  (``FirstMatchRetriever``) rather than failing with a 404.
-- Vigonza gets ETRA's A5 booklet (``EtraBookletParser``), linked from ETRA's
-  per-year calendar page under a file name that changes between years. Its
-  four zones pick a collection column (1 and 2: zone A, 3 and 4: zone B) and
-  the glass round labelled with the same number. Until the new year's page is
-  up, last year's page is tried next; its booklet ends with next January.
-
-``FallbackRetriever`` runs only the configured municipality's branches (their
-``when`` also validates the municipality and zone before any request), in
-order until one yields records, and ``FirstNonEmptyBranch`` hands the PDF to
-that municipality's zone layout.
+1. ``/scelta-comune`` lists the municipalities (``COM-...`` ids).
+2. ``/node/164`` (the calendar page) lists the streets of the municipality held
+   in the ``comuneScelto`` cookie (``VIA-...`` ids).
+3. A POST to ``/ajax/action/get-calendario-raccolta-per-zone-rifiuti-per-via``
+   with the street id, house number and suffix returns one table per month
+   (previous, current and next) with ``Data | Zona | Rifiuto`` rows, already
+   narrowed to the zone of that house number. The month and year are only in
+   the id of the table's container (``data122026-content``); the rows carry a
+   weekday and a day ("Mer 02").
 """
 
-from datetime import date
-from typing import Any, ClassVar, NamedTuple, final
+import re
+from typing import Any, ClassVar, final
 
-from waste_collection_schedule import lookups
+from bs4 import BeautifulSoup, Tag
+from waste_collection_schedule import date_parsers, field_terms, lookups, parsers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import dropdown
-from waste_collection_schedule.parsers import FirstNonEmptyBranch
-from waste_collection_schedule.regions import region
+from waste_collection_schedule.config_params import cascading_select, house_number
 from waste_collection_schedule.retrievers import (
-    Branch,
-    FallbackRetriever,
-    FirstMatchRetriever,
-    PdfLinkRetriever,
+    Lookup,
+    LookupChainRetriever,
+    Request,
     Response,
+    detached_source,
 )
-from waste_collection_schedule.service.EtraSpa import (
-    EtraBookletParser,
-    EtraCalendarParser,
+from waste_collection_schedule.transformers import HtmlTransformer
+
+_BASE = "https://www.etraspa.it"
+_CALENDAR_URL = f"{_BASE}/ajax/action/get-calendario-raccolta-per-zone-rifiuti-per-via"
+# Households; ETRA uses UTZ-D-2 for businesses.
+_HOUSEHOLD = "UTZ-D-1"
+
+_MUNICIPALITIES = Request(f"{_BASE}/scelta-comune")
+_STREETS = Request(
+    f"{_BASE}/node/164",
+    cookies=lambda municipality_id, *_, **__: {
+        "comuneScelto": municipality_id,
+        "menu-init": "casa",
+    },
 )
-from waste_collection_schedule.transformers import ICSTransformer
 
-_SAN_MARTINO_PAGE = (
-    "https://www.comune.sanmartinodilupari.pd.it/"
-    "documento_pubblico/calendario-etra-{year}/"
-)
-_BASSANO_PDF = (
-    "https://www.etraspa.it/sites/etraspa.it/files/"
-    "Bassano_CalendA4_2Z_{year}_{zone}.pdf"
-)
-_ETRA_CALENDARS = "https://www.etraspa.it/calendari-la-raccolta-differenziata-{year}"
-_VIGONZA_BOOKLET = r"CALENDARIO_VIGONZA[^/]*?(20\d\d)[^/]*\.pdf$"
+_MONTH_ID = re.compile(r"data(\d{2})(\d{4})-content")
+_DAY = re.compile(r"\d{1,2}")
+_HOUSE_NUMBER = re.compile(r"(\d+)\s*[/-]?\s*([A-Za-z]*)")
 
 
-def _recent_years(**_: Any) -> tuple[int, int]:
-    """This year's calendar first, then last year's while the new one is not up."""
-    year = date.today().year
-    return (year, year - 1)
+def _options(response: Response, selector: str, prefix: str) -> dict[str, str]:
+    """``{name: id}`` for the ``<option>``s whose value starts with ``prefix``."""
+    soup = BeautifulSoup(response.text, "html.parser")
+    return {
+        " ".join(option.get_text().split()): str(option["value"])
+        for option in soup.select(selector)
+        if str(option.get("value", "")).startswith(prefix)
+    }
 
 
-def _is_pdf(response: Response) -> bool:
-    return response.status_code == 200 and response.content.startswith(b"%PDF")
+def _municipalities(response: Response) -> dict[str, str]:
+    found = _options(response, "select option", "COM-")
+    found.pop("ALTRI COMUNI", None)
+    return found
 
 
-def _etra_calendars(years_back: int) -> Any:
-    """ETRA's calendar page for this year (``0``) or an earlier one."""
-    return lambda **_: _ETRA_CALENDARS.format(year=date.today().year - years_back)
+def _streets(response: Response) -> dict[str, str]:
+    return _options(response, "select#address-selector option", "VIA-")
 
 
-class _Municipality(NamedTuple):
-    url: str
-    zones: tuple[str, ...]
-    # Tried in order until one yields records.
-    fetches: tuple[Any, ...]
-    parse: EtraCalendarParser | EtraBookletParser
+def _pick_municipality(response: Response, municipality: Any = None, **_: Any) -> str:
+    return lookups.resolve(
+        _municipalities(response),
+        municipality,
+        argument="municipality",
+        normalize=lookups.normalize_loose,
+    )
 
 
-_MUNICIPALITIES: dict[str, _Municipality] = {
-    "San Martino di Lupari": _Municipality(
-        url="https://www.comune.sanmartinodilupari.pd.it",
-        zones=("A", "B"),
-        fetches=(
-            PdfLinkRetriever(
-                index_url=lambda **_: _SAN_MARTINO_PAGE.format(year=date.today().year),
-                pattern=r"\.pdf$",
-                select="first",
-            ),
-        ),
-        # One PDF with "ZONA A" / "ZONA B" sub-columns.
-        parse=EtraCalendarParser(zone_param="zone"),
-    ),
-    "Bassano del Grappa": _Municipality(
-        url="https://www.comune.bassano.vi.it",
-        zones=("C", "D"),
-        fetches=(
-            FirstMatchRetriever(
-                candidates=_recent_years,
-                url=lambda year, zone, **_: _BASSANO_PDF.format(
-                    year=year, zone=_zone(zone, ("C", "D"))
-                ),
-                accept=_is_pdf,
-            ),
-        ),
-        # One PDF per zone, no sub-columns.
-        parse=EtraCalendarParser(zone_param=None),
-    ),
-    "Vigonza": _Municipality(
-        url="https://www.comune.vigonza.pd.it",
-        zones=("1", "2", "3", "4"),
-        fetches=tuple(
-            PdfLinkRetriever(
-                index_url=_etra_calendars(years_back), pattern=_VIGONZA_BOOKLET
-            )
-            for years_back in (0, 1)
-        ),
-        # A5 booklet: "ZONA A" / "ZONA B" columns plus a glass column whose
-        # rounds are labelled "Zona 1" to "Zona 4".
-        parse=EtraBookletParser(
-            zones={
-                "1": ("ZONA A", "1"),
-                "2": ("ZONA A", "2"),
-                "3": ("ZONA B", "3"),
-                "4": ("ZONA B", "4"),
-            }
-        ),
-    ),
-}
-_DEFAULT_MUNICIPALITY = "San Martino di Lupari"
+def _pick_street(
+    response: Response, municipality_id: str, *, street: Any = None, **_: Any
+) -> str:
+    return lookups.resolve(
+        _streets(response), street, argument="street", normalize=lookups.normalize_loose
+    )
 
 
-def _zone(zone: Any, zones: tuple[str, ...]) -> str:
-    return lookups.resolve({letter: letter for letter in zones}, zone, argument="zone")
+def _calendar_form(street_id: str, house_number: Any) -> dict[str, str]:
+    """The form the page posts: "26/A" or "26A" is number 26, suffix A."""
+    text = str(house_number).strip()
+    match = _HOUSE_NUMBER.fullmatch(text)
+    number, suffix = match.groups() if match else (text, "")
+    return {
+        "via": street_id,
+        "civico": number,
+        "barrato": suffix.upper(),
+        "tipoUtenza": _HOUSEHOLD,
+    }
 
 
-def _serves(name: str) -> Any:
-    """``Branch.when``: is ``name`` the configured municipality (and the zone its)?"""
+def _row_date(row: Tag) -> str:
+    """``dd/mm/yyyy`` from the row's day and its month table's id."""
+    container = row.find_parent("div", id=_MONTH_ID)
+    cell = row.find("td")
+    if container is None or cell is None:
+        return ""
+    month_id = _MONTH_ID.fullmatch(str(container["id"]))
+    day = _DAY.search(cell.get_text())
+    if month_id is None or day is None:
+        return ""
+    month, year = month_id.groups()
+    return f"{day.group()}/{month}/{year}"
 
-    def when(municipality: Any, zone: Any, **_: Any) -> bool:
-        chosen = lookups.resolve(
-            {key: key for key in _MUNICIPALITIES}, municipality, argument="municipality"
-        )
-        if chosen != name:
-            return False
-        _zone(zone, _MUNICIPALITIES[name].zones)
-        return True
 
-    return when
+def _row_label(row: Tag) -> str:
+    cells = row.find_all("td")
+    return " ".join(cells[-1].get_text().split()) if len(cells) == 3 else ""
 
 
 @final
@@ -162,99 +126,113 @@ class Source(BaseSource):
     DESCRIPTION = "Waste collection schedule for ETRA S.p.A. municipalities, Italy."
     URL = "https://www.etraspa.it"
     COUNTRY = "it"
-    SOURCE_CODEOWNERS: ClassVar[list] = ["@jan-tdy"]
+    SOURCE_CODEOWNERS: ClassVar[list] = ["@jan-tdy", "@marcotisi"]
     RAISE_ON_EMPTY = True
 
-    # The vocabulary this feed actually produces (mapped 1:1 in type_value_map
-    # below, so nothing falls through to the shared resolver).
     WASTE_TYPES: ClassVar[list] = [
         wt.GENERAL_WASTE,
+        wt.ORGANIC,
         wt.RECYCLABLES,
         wt.PAPER,
         wt.GLASS,
         wt.GARDEN_WASTE,
-        wt.ORGANIC,
     ]
 
     TEST_CASES: ClassVar[dict] = {
-        "San Martino di Lupari, zone A": {"zone": "A"},
-        "San Martino di Lupari, zone B": {
-            "municipality": "San Martino di Lupari",
-            "zone": "B",
+        "San Martino di Lupari, Via Roma 1": {
+            "municipality": "SAN MARTINO DI LUPARI",
+            "street": "VIA ROMA",
+            "house_number": "1",
         },
-        "Bassano del Grappa, zone C": {
-            "municipality": "Bassano del Grappa",
-            "zone": "C",
+        "Bassano del Grappa, Via Matteotti 2": {
+            "municipality": "BASSANO DEL GRAPPA",
+            "street": "VIA MATTEOTTI",
+            "house_number": "2",
         },
-        "Bassano del Grappa, zone D": {
-            "municipality": "Bassano del Grappa",
-            "zone": "D",
+        "Vigonza, Via Roma 1": {
+            "municipality": "VIGONZA",
+            "street": "VIA ROMA",
+            "house_number": "1",
         },
-        "Vigonza, zone 1": {"municipality": "Vigonza", "zone": "1"},
-        "Vigonza, zone 3": {"municipality": "Vigonza", "zone": "3"},
+        "Cittadella, Via Roma 3/A": {
+            "municipality": "CITTADELLA",
+            "street": "VIA ROMA",
+            "house_number": "3/A",
+        },
+        "Rubano, Via Roma 10": {
+            "municipality": "RUBANO",
+            "street": "VIA ROMA",
+            "house_number": 10,
+        },
     }
 
     PARAMS = (
-        dropdown(
-            "municipality",
-            list(_MUNICIPALITIES),
-            label="Municipality",
-            default=_DEFAULT_MUNICIPALITY,
+        cascading_select(
+            ("municipality", field_terms.MUNICIPALITY),
+            ("street", field_terms.STREET),
         ),
-        dropdown(
-            "zone",
-            sorted(
-                {zone for entry in _MUNICIPALITIES.values() for zone in entry.zones}
-            ),
-            label="Collection zone",
-        ),
-    )
-
-    REGIONS = tuple(
-        region(name, url=entry.url, municipality=name)
-        for name, entry in _MUNICIPALITIES.items()
+        house_number(),
     )
 
     HOWTO: ClassVar[dict] = {
         "en": (
-            "Choose your municipality and its collection zone as printed on the "
-            "ETRA calendar: A or B in San Martino di Lupari, C or D in Bassano "
-            "del Grappa, 1 to 4 in Vigonza (see the street list 'Il territorio' "
-            "at the end of the calendar: zones 1 and 2 are zone A, 3 and 4 "
-            "zone B, and the number also picks your glass round)."
+            "Choose your municipality and street as listed on ETRA's "
+            "'Calendario per la raccolta differenziata' page, then enter your "
+            "house number (with its suffix, e.g. 26/A, if it has one): ETRA "
+            "assigns the collection zone by house number."
         ),
         "it": (
-            "Scegli il comune e la zona di raccolta indicata sul calendario ETRA: "
-            "A o B a San Martino di Lupari, C o D a Bassano del Grappa, da 1 a 4 "
-            "a Vigonza (vedi l'elenco delle vie 'Il territorio' in fondo al "  # codespell:ignore vie
-            "calendario: le zone 1 e 2 sono la zona A, le zone 3 e 4 la zona B, "
-            "e il numero indica anche il giro del vetro)."
+            "Scegli il comune e la via come compaiono nella pagina 'Calendario "
+            "per la raccolta differenziata' di ETRA, poi inserisci il numero "
+            "civico (con il barrato, es. 26/A, se presente): ETRA assegna la "
+            "zona di raccolta in base al civico."
         ),
     }
 
-    retrieve = FallbackRetriever(
-        *(
-            Branch((name, index), fetch, when=_serves(name))
-            for name, entry in _MUNICIPALITIES.items()
-            for index, fetch in enumerate(entry.fetches)
-        )
+    retrieve = LookupChainRetriever(
+        steps=(
+            Lookup(_MUNICIPALITIES, pick=_pick_municipality),
+            Lookup(_STREETS, pick=_pick_street),
+        ),
+        url=_CALENDAR_URL,
+        method="POST",
+        data=lambda municipality_id, street_id, house_number, **_: _calendar_form(
+            street_id, house_number
+        ),
+        raise_for_status=True,
     )
 
-    parse = FirstNonEmptyBranch(
-        {
-            (name, index): entry.parse
-            for name, entry in _MUNICIPALITIES.items()
-            for index in range(len(entry.fetches))
-        }
-    )
+    # The month tabs are always there; an address ETRA publishes no calendar
+    # for (e.g. Asiago) has no month tables, which RAISE_ON_EMPTY reports.
+    parse = parsers.HtmlParser("div.result-content tbody tr", require=["div#tabs"])
 
-    transform = ICSTransformer(
+    transform = HtmlTransformer(
+        date_getter=_row_date,
+        type_getter=_row_label,
+        parse_date=date_parsers.for_format("%d/%m/%Y"),
         type_value_map={
-            "Secco residuo": wt.GENERAL_WASTE,
-            "Plastica e metalli": wt.RECYCLABLES,
+            "Secco": wt.GENERAL_WASTE,
+            "Umido": wt.ORGANIC,
+            "Plastica": wt.RECYCLABLES,
             "Carta e cartone": wt.PAPER,
             "Vetro": wt.GLASS,
             "Verde e ramaglie": wt.GARDEN_WASTE,
-            "Umido organico": wt.ORGANIC,
-        }
+        },
     )
+
+    @classmethod
+    def get_choices(cls, field: str, selections: dict) -> list[str]:
+        """Municipalities, then the chosen municipality's streets, as ETRA spells them."""
+        walker = detached_source()
+        municipalities = _municipalities(_MUNICIPALITIES(walker))
+        if field == "municipality":
+            return sorted(municipalities)
+        if field != "street" or not selections.get("municipality"):
+            return []
+        municipality_id = lookups.resolve(
+            municipalities,
+            selections["municipality"],
+            argument="municipality",
+            normalize=lookups.normalize_loose,
+        )
+        return sorted(_streets(_STREETS(walker, municipality_id)))

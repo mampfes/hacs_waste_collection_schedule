@@ -47,6 +47,17 @@ class Source(BaseSource):
     URL = "https://www.stadtreinigung.hamburg"
     COUNTRY = "de"
 
+    # Declared explicitly: the seasonal "Abfuhr Laubsäcke" and "Abfuhr
+    # Weihnachtsbäume" pickups resolve to GARDEN_WASTE through the shared
+    # vocabulary, not type_value_map, so the auto-derived set would miss it.
+    WASTE_TYPES: ClassVar[list] = [
+        wt.ORGANIC,
+        wt.RECYCLABLES,
+        wt.GENERAL_WASTE,
+        wt.PAPER,
+        wt.GARDEN_WASTE,
+    ]
+
     TEST_CASES: ClassVar[dict] = {
         "Zabelweg 1B": {"hnId": 53814},
     }

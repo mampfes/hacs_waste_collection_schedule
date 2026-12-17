@@ -262,7 +262,7 @@ MENUS = {
         "Tipos de residuo",
         "Editar sensor",
         "Sensores predefinidos",
-        "Controles del dispositivo",
+        "Controles del dispositivo",  # codespell:ignore controles
         "Añadir automáticamente los nuevos tipos detectados",
     ),
     "de": (
@@ -409,6 +409,7 @@ CHOICE_LABELS = {
     "sk": "Slovenčina",
     "hr": "Hrvatski",
     "pl": "Polski",
+    "es": "Español",
     "add_custom": "Add custom sensor",
     "save": "Save",
     "reset": "Reset to defaults",

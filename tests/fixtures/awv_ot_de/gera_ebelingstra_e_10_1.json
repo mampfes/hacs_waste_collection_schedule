@@ -1,0 +1,25 @@
+{
+  "recorded_at": "2026-12-15",
+  "interactions": [
+    {
+      "key": "GET https://prod.api.awv-ot.de/v1/objects/collections 886d2a28d3",
+      "method": "GET",
+      "url": "https://prod.api.awv-ot.de/v1/objects/collections",
+      "final_url": "https://prod.api.awv-ot.de/v1/objects/collections?place=Gera&street=Ebelingstra%C3%9Fe&houseNumber=10%2F1",
+      "body": "{\"params\":[[\"houseNumber\",\"10/1\"],[\"place\",\"Gera\"],[\"street\",\"Ebelingstraße\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "status": "200 OK",
+        "date": "Tue, 15 Dec 2026 06:59:50 GMT",
+        "referrer-policy": "no-referrer",
+        "x-frame-options": "DENY",
+        "x-content-type-options": "nosniff",
+        "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+        "content-encoding": "br"
+      },
+      "content_b64": "eyJwbGFjZSI6IkdlcmEiLCJzdHJlZXQiOiJFYmVsaW5nc3RyYcOfZSIsImhvdXNlTnVtYmVyIjoiMTAvMSIsImZyYWN0aW9ucyI6W3siZnJhY3Rpb24iOiJCaW8iLCJwcmV2aW91c0RhdGUiOiIyMDI2LTEyLTA4IiwiZGF0ZXMiOlsiMjAyNi0xMi0xNSIsIjIwMjYtMTItMjEiLCIyMDI2LTEyLTI5IiwiMjAyNy0wMS0wNSIsIjIwMjctMDEtMTIiLCIyMDI3LTAxLTE5IiwiMjAyNy0wMS0yNiIsIjIwMjctMDItMDIiLCIyMDI3LTAyLTA5IiwiMjAyNy0wMi0xNiIsIjIwMjctMDItMjMiLCIyMDI3LTAzLTAyIiwiMjAyNy0wMy0wOSIsIjIwMjctMDMtMTYiLCIyMDI3LTAzLTIzIiwiMjAyNy0wMy0zMSIsIjIwMjctMDQtMDYiLCIyMDI3LTA0LTEzIiwiMjAyNy0wNC0yMCIsIjIwMjctMDQtMjciLCIyMDI3LTA1LTA0IiwiMjAyNy0wNS0xMSIsIjIwMjctMDUtMTkiLCIyMDI3LTA1LTI1IiwiMjAyNy0wNi0wMSIsIjIwMjctMDYtMDgiLCIyMDI3LTA2LTE1IiwiMjAyNy0wNi0yMiIsIjIwMjctMDYtMjkiLCIyMDI3LTA3LTA2IiwiMjAyNy0wNy0xMyIsIjIwMjctMDctMjAiLCIyMDI3LTA3LTI3IiwiMjAyNy0wOC0wMyIsIjIwMjctMDgtMTAiLCIyMDI3LTA4LTE3IiwiMjAyNy0wOC0yNCIsIjIwMjctMDgtMzEiLCIyMDI3LTA5LTA3IiwiMjAyNy0wOS0xNCIsIjIwMjctMDktMjIiLCIyMDI3LTA5LTI4IiwiMjAyNy0xMC0wNSIsIjIwMjctMTAtMTIiLCIyMDI3LTEwLTE5IiwiMjAyNy0xMC0yNiIsIjIwMjctMTEtMDIiLCIyMDI3LTExLTA5IiwiMjAyNy0xMS0xNiIsIjIwMjctMTEtMjMiLCIyMDI3LTExLTMwIiwiMjAyNy0xMi0wNyIsIjIwMjctMTItMTQiLCIyMDI3LTEyLTIxIiwiMjAyNy0xMi0yOCJdfSx7ImZyYWN0aW9uIjoiSGF1c23DvGxsIiwicHJldmlvdXNEYXRlIjoiMjAyNi0xMi0xMCIsImRhdGVzIjpbIjIwMjYtMTItMTciLCIyMDI2LTEyLTIzIiwiMjAyNi0xMi0zMSIsIjIwMjctMDEtMDciLCIyMDI3LTAxLTE0IiwiMjAyNy0wMS0yMSIsIjIwMjctMDEtMjgiLCIyMDI3LTAyLTA0IiwiMjAyNy0wMi0xMSIsIjIwMjctMDItMTgiLCIyMDI3LTAyLTI1IiwiMjAyNy0wMy0wNCIsIjIwMjctMDMtMTEiLCIyMDI3LTAzLTE4IiwiMjAyNy0wMy0yNSIsIjIwMjctMDQtMDIiLCIyMDI3LTA0LTA4IiwiMjAyNy0wNC0xNSIsIjIwMjctMDQtMjIiLCIyMDI3LTA0LTI5IiwiMjAyNy0wNS0wNyIsIjIwMjctMDUtMTMiLCIyMDI3LTA1LTIxIiwiMjAyNy0wNS0yNyIsIjIwMjctMDYtMDMiLCIyMDI3LTA2LTEwIiwiMjAyNy0wNi0xNyIsIjIwMjctMDYtMjQiLCIyMDI3LTA3LTAxIiwiMjAyNy0wNy0wOCIsIjIwMjctMDctMTUiLCIyMDI3LTA3LTIyIiwiMjAyNy0wNy0yOSIsIjIwMjctMDgtMDUiLCIyMDI3LTA4LTEyIiwiMjAyNy0wOC0xOSIsIjIwMjctMDgtMjYiLCIyMDI3LTA5LTAyIiwiMjAyNy0wOS0wOSIsIjIwMjctMDktMTYiLCIyMDI3LTA5LTI0IiwiMjAyNy0wOS0zMCIsIjIwMjctMTAtMDciLCIyMDI3LTEwLTE0IiwiMjAyNy0xMC0yMSIsIjIwMjctMTAtMjgiLCIyMDI3LTExLTA0IiwiMjAyNy0xMS0xMSIsIjIwMjctMTEtMTgiLCIyMDI3LTExLTI1IiwiMjAyNy0xMi0wMiIsIjIwMjctMTItMDkiLCIyMDI3LTEyLTE2IiwiMjAyNy0xMi0yMyIsIjIwMjctMTItMzAiXX0seyJmcmFjdGlvbiI6IkxWUCIsInByZXZpb3VzRGF0ZSI6IjIwMjYtMTEtMjQiLCJkYXRlcyI6WyIyMDI2LTEyLTIxIiwiMjAyNy0wMS0xOSIsIjIwMjctMDItMTYiLCIyMDI3LTAzLTE2IiwiMjAyNy0wNC0xMyIsIjIwMjctMDUtMTEiLCIyMDI3LTA2LTA4IiwiMjAyNy0wNy0wNiIsIjIwMjctMDgtMDMiLCIyMDI3LTA4LTMxIiwiMjAyNy0wOS0yOCIsIjIwMjctMTAtMjYiLCIyMDI3LTExLTIzIiwiMjAyNy0xMi0yMSJdfSx7ImZyYWN0aW9uIjoiUGFwaWVyIiwicHJldmlvdXNEYXRlIjoiMjAyNi0xMi0wOSIsImRhdGVzIjpbIjIwMjctMDEtMDYiLCIyMDI3LTAyLTAzIiwiMjAyNy0wMy0wMyIsIjIwMjctMDQtMDEiLCIyMDI3LTA0LTI4IiwiMjAyNy0wNS0yNiIsIjIwMjctMDYtMjMiLCIyMDI3LTA3LTIxIiwiMjAyNy0wOC0xOCIsIjIwMjctMDktMTUiLCIyMDI3LTEwLTEzIiwiMjAyNy0xMS0xMCIsIjIwMjctMTItMDgiXX1dfQ=="
+    }
+  ]
+}

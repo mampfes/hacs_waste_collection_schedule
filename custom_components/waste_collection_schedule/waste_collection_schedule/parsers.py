@@ -116,6 +116,12 @@ class EachResponse(Parser["list[Any]"]):
             default, because a response that will not parse is normally the
             provider changing shape, which should be heard about rather than
             silently half-swallowed.
+        skip_failures_from: skip a response that does not parse only from
+            this position (zero-based) on, the earlier ones still failing the
+            fetch. For a ``YearlyRetriever`` whose provider answers a year it
+            has not published with an error page rather than an error status
+            (``skip_failures_from=1``): next year's calendar is optional, this
+            year's is not.
         then: optional preprocessor applied to each response's parsed records
             on their own, before they are concatenated. For a document whose
             records only make sense within it: one PDF per year whose year is
@@ -133,10 +139,12 @@ class EachResponse(Parser["list[Any]"]):
         parser: Parser,
         *,
         skip_failures: bool = False,
+        skip_failures_from: "int | None" = None,
         then: "Callable[..., Iterable[Any]] | None" = None,
     ):
         self.parser = parser
         self.skip_failures = skip_failures
+        self.skip_failures_from = skip_failures_from
         self.then = then
 
     def __call__(
@@ -144,14 +152,16 @@ class EachResponse(Parser["list[Any]"]):
     ) -> "list[Any]":
         responses = [response] if hasattr(response, "status_code") else response  # type: ignore[list-item]
         records: list[Any] = []
-        for item in responses:  # type: ignore[union-attr]
+        for index, item in enumerate(cast("Iterable[Response]", responses)):
             try:
                 parsed = self.parser(item, source)
                 records.extend(
                     self.then(parsed, source) if self.then is not None else parsed
                 )
             except Exception as error:
-                if not self.skip_failures:
+                if not self.skip_failures and (
+                    self.skip_failures_from is None or index < self.skip_failures_from
+                ):
                     raise
                 _LOGGER.debug(
                     "EachResponse: skipping a response that failed: %s", error
@@ -820,6 +830,63 @@ class NamedResponses(Parser["list[dict[str, Any]]"]):
                 )
             }
         ]
+
+
+class RoutedResponses(Parser["list[Any]"]):
+    """Parse each response with the parser its format calls for, concatenated.
+
+    For a fan-out whose responses are not all one format and not a fixed set
+    either: a municipality's ICS feeds (one per published year) plus, only when
+    the user asked for that stream, a contractor's PDF calendar. ``EachResponse``
+    maps one parser over every response and :class:`NamedResponses` needs a
+    known count in a known order; this asks ``route`` which parser each
+    response needs::
+
+        parse = parsers.RoutedResponses(
+            route=lambda response: "pdf" if parsers.is_pdf(response) else "ics",
+            parsers={
+                "ics": parsers.IcsParser(),
+                "pdf": parsers.EachResponse(
+                    parsers.PdfTableParser(), then=preprocessors.PdfMonthColumns(...)
+                ),
+            },
+        )
+
+    Records are concatenated in the order the retriever produced the responses,
+    so a following preprocessor sees one flat list as usual.
+
+    Args:
+        route: ``callable(response) -> name``, a key of ``parsers``. Reads the
+            response (its content type, URL or first bytes) and issues nothing.
+        parsers: ``{name: parser}``. A route naming no parser raises, so a new
+            kind of response is heard about rather than silently dropped.
+    """
+
+    def __init__(
+        self,
+        *,
+        route: "Callable[[Response], str]",
+        parsers: Mapping[str, Parser],
+    ):
+        self.route = route
+        self.parsers = dict(parsers)
+
+    def __call__(
+        self, response: Any, source: "BaseSource | None" = None
+    ) -> "list[Any]":
+        responses = [response] if hasattr(response, "status_code") else response
+        records: list[Any] = []
+        for item in responses:
+            name = self.route(item)
+            if name not in self.parsers:
+                raise ValueError(f"No parser for response routed to {name!r}")
+            records.extend(self.parsers[name](item, source))
+        return records
+
+
+def is_pdf(response: "Response") -> bool:
+    """True when the response body is a PDF document (by its ``%PDF-`` header)."""
+    return bytes(response.content[:5]) == b"%PDF-"  # type: ignore[attr-defined]
 
 
 class DateListParser(Parser["list[tuple[str, str]]"]):
@@ -2428,12 +2495,69 @@ class PdfWordLayout(NamedTuple):
     vectors: list[PdfVector]
 
 
+# Components per pixel of an 8-bit raster, and its PIL mode.
+_RASTER_MODES = {1: "L", 3: "RGB", 4: "CMYK"}
+# A marker is a few dozen pixels a side; a larger picture is artwork or a
+# photo, and is not decoded.
+_MAX_IMAGE_PIXELS = 4_000_000
+
+
+def _image_colors(image: Any) -> list[tuple[float, float, float]]:
+    """The colours covering at least a fifth of an embedded image, as RGB 0..1.
+
+    Reads a JPEG (``DCTDecode``) or an 8-bit grey, RGB or CMYK raster; any
+    other encoding, or an image declaring more than ``_MAX_IMAGE_PIXELS``,
+    yields no colours. The image is reduced to a few colours first, so
+    anti-aliased edges join the area they border.
+    """
+    from io import BytesIO
+
+    from PIL import Image
+
+    stream = image.stream
+    width, height = image.srcsize
+    if width * height > _MAX_IMAGE_PIXELS:  # declared size, before decompressing
+        return []
+    try:
+        picture: Image.Image
+        if any(
+            getattr(name, "name", name) == "DCTDecode"
+            for name, _ in stream.get_filters()
+        ):
+            picture = Image.open(BytesIO(stream.get_rawdata()))
+            picture.draft("RGB", (32, 32))
+        else:
+            data = stream.get_data()
+            modes = {width * height * n: mode for n, mode in _RASTER_MODES.items()}
+            if image.bits != 8 or len(data) not in modes:
+                return []
+            picture = Image.frombytes(modes[len(data)], (width, height), data)
+        picture = picture.convert("RGB")
+        picture.thumbnail((32, 32))
+        reduced = picture.quantize(colors=4)
+    except Exception:  # an encoding PIL cannot read is no colour, not a failure
+        return []
+    palette = reduced.getpalette() or []
+    counts = cast("list[tuple[int, int]]", reduced.getcolors() or [])
+    total = sum(count for count, _ in counts)
+    return [
+        (
+            palette[3 * index] / 255,
+            palette[3 * index + 1] / 255,
+            palette[3 * index + 2] / 255,
+        )
+        for count, index in counts
+        if count * 5 >= total
+    ]
+
+
 def _pdf_word_layout(
     response: Response,
     *,
     include_form_text: bool = False,
     include_strokes: bool = False,
     include_points: bool = False,
+    include_images: bool = False,
     reading_order: bool = True,
 ) -> PdfWordLayout:
     """Retain individual word centres even when lines span several grid cells.
@@ -2451,10 +2575,12 @@ def _pdf_word_layout(
         LTChar,
         LTContainer,
         LTCurve,
+        LTImage,
         LTTextLineHorizontal,
     )
 
     lines, words, vectors = [], [], []
+    image_colors: dict[Any, list[tuple[float, float, float]]] = {}
 
     def visit(item, page):
         if isinstance(item, LTTextLineHorizontal):
@@ -2504,6 +2630,16 @@ def _pdf_word_layout(
                 if include_points
                 else vector
             )
+        elif isinstance(item, LTImage) and include_images:
+            # One area per colour the image paints: a day cell drawn as a
+            # picture split between two colours marks two collections.
+            key = item.stream.objid or id(item.stream)
+            if key not in image_colors:
+                image_colors[key] = _image_colors(item)
+            vectors.extend(
+                PdfVector(page, item.x0, item.y0, item.x1, item.y1, None, color)
+                for color in image_colors[key]
+            )
         elif isinstance(item, LTCurve) and item.stroke and include_strokes:
             # A stroke-only path paints a band around its geometry: report the
             # painted area and only its stroke colour (the fill colour is just
@@ -2549,6 +2685,10 @@ class PdfWordLayoutParser(Parser[list[PdfWordLayout]]):
     The one-item list composes with ``parsers.EachResponse``.
     ``include_points`` retains filled polygon vertices for matching labels on
     a coloured service-area map; bounding boxes alone overlap across areas.
+    ``include_images`` also reports embedded raster images, for a calendar that
+    pastes some of its coloured cells as pictures: each image becomes one
+    vector per colour covering at least a fifth of it (two for a cell split
+    between two colours), over the image's area, its colour in ``fill_color``.
     Set ``reading_order=False`` when the source reads words by their
     coordinates only: it skips pdfminer's reading-order grouping of text boxes,
     which dominates the parse time of a text-dense page.
@@ -2562,6 +2702,7 @@ class PdfWordLayoutParser(Parser[list[PdfWordLayout]]):
         include_form_text: bool = False,
         include_strokes: bool = False,
         include_points: bool = False,
+        include_images: bool = False,
         reading_order: bool = True,
     ):
         self.min_words = min_words
@@ -2569,6 +2710,7 @@ class PdfWordLayoutParser(Parser[list[PdfWordLayout]]):
         self.include_form_text = include_form_text
         self.include_strokes = include_strokes
         self.include_points = include_points
+        self.include_images = include_images
         self.reading_order = reading_order
 
     def __call__(
@@ -2579,6 +2721,7 @@ class PdfWordLayoutParser(Parser[list[PdfWordLayout]]):
             include_form_text=self.include_form_text,
             include_strokes=self.include_strokes,
             include_points=self.include_points,
+            include_images=self.include_images,
             reading_order=self.reading_order,
         )
         response_shape.expect(

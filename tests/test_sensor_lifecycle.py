@@ -111,6 +111,37 @@ async def test_v2_registry_migrates_source_and_sensor_identity_in_one_pass(ha):
 
 
 @pytest.mark.asyncio
+async def test_v2_migration_rekeys_the_entry_device(ha, caplog):
+    from homeassistant.helpers import device_registry as dr
+
+    from custom_components.waste_collection_schedule.init_ui import (
+        _get_source_unique_id,
+    )
+
+    entry = entry_for(
+        ha,
+        {
+            "sensors": [
+                {
+                    "name": "Paper",
+                    "types": [PAPER.names["en"]],
+                    "value_template": LEGACY_VALUE_TEMPLATE,
+                }
+            ]
+        },
+        version=2,
+    )
+    registry = dr.async_get(ha)
+    device = registry.async_get_or_create(
+        config_entry_id=entry.entry_id,
+        identifiers={(DOMAIN, _get_source_unique_id(entry.data))},
+    )
+    assert await async_migrate_entry(ha, entry)
+    assert registry.async_get(device.id).identifiers == {(DOMAIN, entry.entry_id)}
+    assert "async_get_device" not in caplog.text
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize("frozen", [False, True])
 async def test_published_device_preview_sensor_identity_is_migrated(ha, frozen):
     old = {
@@ -562,3 +593,59 @@ async def test_yaml_formats_kinds_and_unique_ids_work_in_both_configuration_path
     assert ha.states.get("sensor.legacy_text").attributes["01/01/2099"] == "Paper"
     classic_id = registry.async_get_entity_id("sensor", DOMAIN, "classic_old_name")
     assert ha.states.get(classic_id).state == "paper"
+
+
+@pytest.mark.asyncio
+async def test_yaml_source_index_is_stable_when_a_source_fails_to_load(
+    ha, tmp_path, caplog
+):
+    from homeassistant.setup import async_setup_component
+
+    components = tmp_path / "custom_components"
+    components.mkdir()
+    (components / DOMAIN).symlink_to(
+        Path(__file__).parents[1] / "custom_components" / DOMAIN,
+        target_is_directory=True,
+    )
+
+    def static(waste_type):
+        return {"name": "static", "args": {"type": waste_type, "dates": ["2099-01-01"]}}
+
+    def sensor(name, source_index):
+        return {
+            "name": name,
+            "source_index": source_index,
+            "value_template": '{{ value.types|sort|join(", ") }}',
+        }
+
+    config = {
+        DOMAIN: {
+            "sources": [
+                {"name": "static", "args": {"no_such_argument": 1}},
+                static("Papier"),
+                static("Glas"),
+            ],
+            "sensors": [
+                {"name": "Default index"},
+                sensor("Broken", 0),
+                sensor("Papier", 1),
+                sensor("Glas", 2),
+                sensor("Combined", [0, 1, 2]),
+                sensor("Out of range", 3),
+            ],
+        }
+    }
+    assert await async_setup_component(ha, DOMAIN, config)
+    await ha.async_block_till_done()
+
+    assert {s.name: s.state for s in ha.states.async_all("sensor")} == {
+        "Papier": "Papier",
+        "Glas": "Glas",
+        "Combined": "Glas, Papier",
+    }
+    for name in ("Default index", "Broken", "Combined"):
+        assert f"Sensor {name}: no data from source_index 0" in caplog.text
+    for name in ("Papier", "Glas"):
+        assert f"Sensor {name}:" not in caplog.text
+    assert "source_index 3 out of range (0-2)" in caplog.text
+    assert len(ha.states.async_all("calendar")) == 2
