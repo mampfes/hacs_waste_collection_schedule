@@ -9738,7 +9738,6 @@ CASES_AWAITING_CASSETTE = {
     "api_hubert_schmid_de::nesselwang_attlesee",
     "app_abfallplus_de::de_k4systems_abfallappnf_ahrenvi_l_alle_stra_en",
     "app_abfallplus_de::de_k4systems_abfallappwug_bergen_hauptstr_1",
-    "app_abfallplus_de::de_k4systems_bonnorange_auf_dem_h_gel",
     "app_abfallplus_de::de_k4systems_leipziglk_brandis_brandis",
     "c_trace_de::roth",
     "cheshire_west_and_chester_gov_uk::knutsford_no_results",

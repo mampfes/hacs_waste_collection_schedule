@@ -2,11 +2,12 @@
 
 import re
 from datetime import date, timedelta
+from difflib import get_close_matches
 from typing import Any
 
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.exceptions import (
-    SourceArgumentNotFound,
+    SourceArgAmbiguousWithSuggestions,
     SourceArgumentNotFoundWithSuggestions,
 )
 from waste_collection_schedule.parsers import Parser
@@ -17,71 +18,150 @@ MUNICIPALITIES = {
     "berg": "https://www.vattenmiljoresurs.se/berg/avfall-och-atervinning/avfallshamtning/nar-kommer-sopbilen",
     "harjedalen": "https://www.vattenmiljoresurs.se/harjedalen/avfall-och-atervinning/avfallshamtning/nar-kommer-sopbilen",
 }
-_INTERVAL_WEEKS = {"h1": 1, "h2": 2, "h4": 4}
-_WEEKDAY_MAP = {"1": 0, "2": 1, "3": 2, "4": 3, "5": 4, "6": 5, "7": 6}
+_ADDRESS_KEY = "hamtstalle"
+_TOWN_KEY = "ort"
+_FREQUENCY_KEY = "tbfurenhkorlistarad_strtomningsfrekvenskod"
+_MAX_SUGGESTIONS = 20
 
 
 def _normalize(text: str) -> str:
-    text = text.lower()
-    text = re.sub("\\s+", " ", text)
-    return text.strip()
+    """Fold case, whitespace and the optional space in "24 A" / "24A"."""
+    text = re.sub(r"\s+", " ", text.lower()).strip()
+    return re.sub(r"(\d) (?=[a-zåäö]\b)", r"\1", text)
 
 
-def _address_matches(search: str, candidate: str) -> bool:
-    """Return True if *search* matches a potentially multi-number *candidate* entry."""
-    search = _normalize(search)
-    candidate = _normalize(candidate)
-    if search == candidate:
-        return True
-    candidate_street = re.sub("\\d.*", "", candidate).strip()
-    search_street = re.sub("\\d.*", "", search).strip()
-    if candidate_street != search_street:
+def _label(entry: dict[str, Any]) -> str:
+    address = re.sub(r"\s+", " ", entry.get(_ADDRESS_KEY) or "").strip()
+    town = (entry.get(_TOWN_KEY) or "").strip()
+    return f"{address}, {town}" if town else address
+
+
+def _matches(search: str, entry: dict[str, Any]) -> bool:
+    """Match the listed address exactly, with or without its town."""
+    address = _normalize(entry.get(_ADDRESS_KEY) or "")
+    town = _normalize(entry.get(_TOWN_KEY) or "")
+    return _normalize(search) in (address, f"{address}, {town}", f"{address} {town}")
+
+
+def _street(text: str) -> str:
+    """Return the part of an address before its house number or town."""
+    return re.split(r"[\d,]", _normalize(text))[0].strip()
+
+
+def _suggestions(search: str, entries: list[dict[str, Any]]) -> list[str]:
+    """List the closest listed addresses, best first.
+
+    A street the provider does not list falls back to similarly spelled ones.
+    Within a street an exact address comes first, then the town given in
+    *search*, then the nearest house numbers.
+    """
+    by_street: dict[str, list[dict[str, Any]]] = {}
+    for entry in entries:
+        by_street.setdefault(_street(entry.get(_ADDRESS_KEY) or ""), []).append(entry)
+    street = _street(search)
+    streets = (
+        [street]
+        if street in by_street
+        else get_close_matches(street, by_street, n=3, cutoff=0.7)
+    )
+    rest = _normalize(search)[len(street) :]
+    number = re.search(r"\d+", rest)
+
+    def rank(entry: dict[str, Any]) -> tuple[bool, bool, int, str]:
+        numbers = re.findall(r"\d+", entry.get(_ADDRESS_KEY) or "")
+        distance = (
+            min((abs(int(n) - int(number.group())) for n in numbers), default=10**6)
+            if number
+            else 0
+        )
+        town = _normalize(entry.get(_TOWN_KEY) or "")
+        return (
+            not _matches(search, entry),
+            not (town and town in rest),
+            distance,
+            _label(entry),
+        )
+
+    labels = [
+        _label(entry) for name in streets for entry in sorted(by_street[name], key=rank)
+    ]
+    return list(dict.fromkeys(labels))[:_MAX_SUGGESTIONS]
+
+
+def _same_house(search: str, entry: dict[str, Any]) -> bool:
+    """Match on street and house number alone, reading "24 -26" as a range."""
+    address = _normalize(entry.get(_ADDRESS_KEY) or "")
+    if _street(search) != _street(address):
         return False
-    candidate_numbers: set[str] = set()
-    for match in re.findall("\\d+(?:\\s*-\\s*\\d+)?", candidate):
-        if "-" in match:
-            start, end = re.split("\\s*-\\s*", match)
-            for n in range(int(start), int(end) + 1):
-                candidate_numbers.add(str(n))
-        else:
-            candidate_numbers.add(match.strip())
-    search_numbers = re.findall("\\d+", search)
-    return any(n in candidate_numbers for n in search_numbers)
+    wanted = [int(n) for n in re.findall(r"\d+", search)]
+    listed = re.findall(r"(\d+)(?:\s*-\s*(\d+))?", address)
+    return any(int(lo) <= n <= int(hi or lo) for lo, hi in listed for n in wanted)
+
+
+def _find_entry(search: str, entries: list[dict[str, Any]]) -> dict[str, Any]:
+    """Return the entry for *search*, or raise with suggestions if it is unclear.
+
+    An exact address wins. Otherwise the entries for the same house number (and
+    town, if given) are accepted as long as they all share one schedule.
+    """
+    query = _normalize(search)
+    towns = {_normalize(entry.get(_TOWN_KEY) or "") for entry in entries} - {""}
+    town = next(
+        (
+            name
+            for name in sorted(towns, key=len, reverse=True)
+            if re.search(rf"[\s,]{re.escape(name)}$", query)
+        ),
+        None,
+    )
+    house = query.removesuffix(town).rstrip(" ,") if town else query
+    candidates = [
+        entry
+        for entry in entries
+        if (town is None or _normalize(entry.get(_TOWN_KEY) or "") == town)
+        and _same_house(house, entry)
+    ]
+    exact = next((entry for entry in entries if _matches(search, entry)), None)
+    if exact is not None:
+        # Only the same house number in another town can still be meant.
+        candidates = [exact] + [
+            entry
+            for entry in candidates
+            if _normalize(entry.get(_TOWN_KEY) or "")
+            != _normalize(exact.get(_TOWN_KEY) or "")
+        ]
+    if not candidates:
+        raise SourceArgumentNotFoundWithSuggestions(
+            "street_address", search, _suggestions(search, entries)
+        )
+    if len({entry.get(_FREQUENCY_KEY) for entry in candidates}) > 1:
+        raise SourceArgAmbiguousWithSuggestions(
+            "street_address", search, _suggestions(search, entries)
+        )
+    return candidates[0]
 
 
 def _collection_dates(freq_code: str) -> list[date]:
-    """Convert a frequency code (e.g. 'h222') to a list of upcoming collection dates."""
-    if len(freq_code) < 4 or not freq_code.startswith("h"):
-        return []
-    interval_key = freq_code[:2]
-    odd_even = freq_code[2]
-    weekday_code = freq_code[3]
-    if weekday_code not in _WEEKDAY_MAP:
-        return []
-    target_weekday = _WEEKDAY_MAP[weekday_code]
-    interval_weeks = _INTERVAL_WEEKS.get(interval_key)
-    if interval_weeks is None:
-        return []
+    """Return a year of collection dates for a provider frequency code.
+
+    The code is ``h<interval><week><weekday>``, e.g. ``h222`` for every other
+    week, even ISO weeks, Tuesday. For ``h4`` the week digit is taken as the ISO
+    week modulo four; the provider's own page does not interpret that interval.
+    """
+    match = re.fullmatch(r"h([124])(\d)([1-7])", freq_code)
+    if match is None:
+        raise ValueError(
+            f"The provider lists this address with the collection code '{freq_code}', which does not describe a weekly pattern. Please ask the provider for the dates."
+        )
+    interval, week, weekday = map(int, match.groups())
     today = date.today()
-    results: list[date] = []
-    for offset in range(366):
-        candidate = today + timedelta(days=offset)
-        if candidate.weekday() != target_weekday:
-            continue
-        week_number = candidate.isocalendar().week
-        if interval_key == "h1":
-            results.append(candidate)
-        elif interval_key == "h2":
-            if (odd_even == "1" and week_number % 2 == 1) or (
-                odd_even == "2" and week_number % 2 == 0
-            ):
-                results.append(candidate)
-        elif interval_key == "h4":
-            week_mod = week_number % 4
-            target_mod = int(odd_even) % 4
-            if week_mod == target_mod:
-                results.append(candidate)
-    return results
+    days = (today + timedelta(days=offset) for offset in range(366))
+    return [
+        day
+        for day in days
+        if day.isoweekday() == weekday
+        and day.isocalendar().week % interval == week % interval
+    ]
 
 
 class _CalendarClient:
@@ -128,20 +208,11 @@ class _CalendarClient:
         return r2
 
     def parse(self, r2):
-        all_addresses = r2.json().get("allAddresses", [])
-        matched = next(
-            (
-                entry
-                for entry in all_addresses
-                if _address_matches(self._street_address, entry.get("hamtstalle", ""))
-            ),
-            None,
-        )
-        if matched is None:
-            raise SourceArgumentNotFound("street_address", self._street_address)
-        freq_code = matched.get("tbfurenhkorlistarad_strtomningsfrekvenskod", "")
-        collection_dates = _collection_dates(freq_code)
-        return [{"date": d, "type": "Hushållsavfall"} for d in collection_dates]
+        entry = _find_entry(self._street_address, r2.json().get("allAddresses", []))
+        return [
+            {"date": day, "type": "Hushållsavfall"}
+            for day in _collection_dates(entry.get(_FREQUENCY_KEY) or "")
+        ]
 
 
 class CalendarRetriever(RetrieverFunc):

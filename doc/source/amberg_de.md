@@ -37,4 +37,4 @@ waste_collection_schedule:
 
 ## How to get the source arguments
 
-Visit https://amberg.de/abfallberatung/abfuhrkalender-2026, look up your street in the table, and note the zone code (e.g. A1). You can then use either the street name or the zone code directly.
+Visit https://amberg.de/abfallberatung/, look up your street in the table, and note the zone code (e.g. A1). You can then use either the street name or the zone code directly.

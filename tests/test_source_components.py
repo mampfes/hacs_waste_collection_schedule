@@ -2859,3 +2859,112 @@ def test_bw_retriever_direct_house_number_picker_is_unchanged() -> None:
 
     assert [r.text for r in responses] == ["ICS-2a"]
     assert not any("action]=street" in r for r in session.requests)
+
+
+# --- SitevisionGarbageCalendar (vattenmiljoresurs_se) ------------------------
+
+_SITEVISION_ROWS = [
+    {
+        "hamtstalle": address,
+        "ort": town,
+        "tbfurenhkorlistarad_strtomningsfrekvenskod": code,
+    }
+    for address, town, code in (
+        ("byvägen 3", "åsarna", "h221"),
+        ("byvägen 3 a", "klövsjö", "h222"),
+        ("gränsgatan 24 -26", "sveg", "h223"),
+        ("gränsgatan 25", "sveg", "h211"),
+        ("gränsgatan 40", "sveg", "h211"),
+        # The provider lists some towns both with and without a trailing space.
+        ("kyrkvägen 1", "hede", "h211"),
+        ("kyrkvägen 1 a", "hede  ", "h212"),
+    )
+]
+
+
+@pytest.mark.parametrize(
+    ("search", "code"),
+    [
+        ("Gränsgatan 25", "h211"),
+        ("gränsgatan  25, Sveg", "h211"),
+        ("Gränsgatan 25 Sveg", "h211"),
+        ("Byvägen 3A, Klövsjö", "h222"),
+        ("Byvägen 3, Åsarna", "h221"),
+        ("Kyrkvägen 1", "h211"),
+        ("Kyrkvägen 1, Hede", "h211"),
+        ("Kyrkvägen 1A, Hede", "h212"),
+        # Not listed verbatim, but every entry for the house agrees.
+        ("Byvägen 3, Klövsjö", "h222"),
+        ("Gränsgatan 26", "h223"),
+    ],
+)
+def test_sitevision_address_gets_its_own_schedule(search, code):
+    from waste_collection_schedule.service import SitevisionGarbageCalendar as sv
+
+    assert sv._find_entry(search, _SITEVISION_ROWS)[sv._FREQUENCY_KEY] == code
+
+
+@pytest.mark.parametrize(
+    ("search", "error", "first_suggestion"),
+    [
+        # Two towns share the address with different schedules.
+        ("Byvägen 3", "SourceArgAmbiguousWithSuggestions", "byvägen 3, åsarna"),
+        # An unlisted address never falls back to another town or house number.
+        (
+            "Gränsgatan 25, Åsarna",
+            "SourceArgumentNotFoundWithSuggestions",
+            "gränsgatan 25, sveg",
+        ),
+        (
+            "Gränsgatan 39",
+            "SourceArgumentNotFoundWithSuggestions",
+            "gränsgatan 40, sveg",
+        ),
+        # A misspelled street still finds its closest listed addresses.
+        (
+            "Gransgatan 25",
+            "SourceArgumentNotFoundWithSuggestions",
+            "gränsgatan 25, sveg",
+        ),
+    ],
+)
+def test_sitevision_unclear_address_raises_suggestions(search, error, first_suggestion):
+    from waste_collection_schedule import exceptions
+    from waste_collection_schedule.service import SitevisionGarbageCalendar as sv
+
+    with pytest.raises(getattr(exceptions, error)) as err:
+        sv._find_entry(search, _SITEVISION_ROWS)
+    assert next(iter(err.value.suggestions)) == first_suggestion
+
+
+@pytest.mark.parametrize(
+    ("today", "code", "expected", "count"),
+    [
+        # 2026 has an ISO week 53, so two odd weeks follow each other.
+        ((2026, 12, 22), "h222", [(2026, 12, 22), (2027, 1, 12), (2027, 1, 26)], 26),
+        ((2026, 12, 29), "h213", [(2026, 12, 30), (2027, 1, 6), (2027, 1, 20)], 27),
+        ((2026, 12, 18), "h114", [(2026, 12, 24), (2026, 12, 31)], 52),
+    ],
+)
+def test_sitevision_collection_dates(monkeypatch, today, code, expected, count):
+    import datetime as dt
+
+    from waste_collection_schedule.service import SitevisionGarbageCalendar as sv
+
+    class FixedDate(dt.date):
+        @classmethod
+        def today(cls):
+            return cls(*today)
+
+    monkeypatch.setattr(sv, "date", FixedDate)
+    dates = sv._collection_dates(code)
+    assert dates[: len(expected)] == [dt.date(*day) for day in expected]
+    assert len(dates) == count
+
+
+@pytest.mark.parametrize("code", ["bud", ""])
+def test_sitevision_unknown_code_is_not_guessed(code):
+    from waste_collection_schedule.service import SitevisionGarbageCalendar as sv
+
+    with pytest.raises(ValueError, match="does not describe a weekly pattern"):
+        sv._collection_dates(code)
