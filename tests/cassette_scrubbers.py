@@ -98,6 +98,29 @@ def _dardanup_wa_gov_au(
         interaction["content_b64"] = base64.b64encode(output.getvalue()).decode("ascii")
 
 
+def _gelbe_tonne_muenchen_west_de(
+    interactions: list[dict], args: dict[str, Any], today: str
+) -> None:
+    """Keep both text pages of each calendar PDF, without the photos and logos."""
+    from io import BytesIO
+
+    from pypdf import PdfReader, PdfWriter
+    from pypdf.constants import ImageType
+
+    for interaction in interactions:
+        if not interaction["url"].lower().endswith(".pdf"):
+            continue
+        raw = base64.b64decode(interaction["content_b64"])
+        writer = PdfWriter(clone_from=PdfReader(BytesIO(raw)))
+        writer.remove_images(ImageType.XOBJECT_IMAGES | ImageType.INLINE_IMAGES)
+        for page in writer.pages:
+            page.compress_content_streams()
+        writer.compress_identical_objects()
+        output = BytesIO()
+        writer.write(output)
+        interaction["content_b64"] = base64.b64encode(output.getvalue()).decode("ascii")
+
+
 def _cbcity_nsw_gov_au(
     interactions: list[dict], args: dict[str, Any], today: str
 ) -> None:
@@ -994,11 +1017,13 @@ SCRUBBERS: dict[str, Scrubber] = {
     "airdrie_ca": _airdrie_ca,
     "tkeliai_lt": _tkeliai_lt,
     "vannas_se": _vannas_se,
+    "gelbe_tonne_muenchen_west_de": _gelbe_tonne_muenchen_west_de,
     "app_abfallplus_de": _app_abfallplus_de,
 }
 
 CHOICE_SCRUBBERS = {
     "luxembourg_lu": _luxembourg_lu_choices,
+    "gelbe_tonne_muenchen_west_de": _gelbe_tonne_muenchen_west_de,
 }
 
 
