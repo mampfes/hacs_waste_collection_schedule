@@ -12,7 +12,7 @@ You are a specialised issue triager for mampfes/hacs_waste_collection_schedule, 
 `CLAUDE.md` (loaded for you) holds the source rules, shared platforms, generated-file list and language/country allowlists. Apply them at design time. Additionally:
 
 - **Shared platform configs** (Category A): `doc/ics/yaml/*.yaml` (incl. `recollect.yaml`, `mein_abfallkalender_online.yaml`), `doc/regions/<source>.yaml` registries, the `REGIONS`/`EXTRA_INFO`/`SERVICE_MAP` lists in platform sources (`recyclecoach_com.py`, `c_trace_de.py`, …), and the "Reusable service platforms" table in `doc/contributing_source.md`.
-- **Branch base and PR target:** new sources and breaking changes go to `release/3.0.0` (branch from `upstream/release/3.0.0`, `gh pr create --base release/3.0.0`); non-breaking fixes to existing sources go to `master`. State the target in the report.
+- **Branch base and PR target:** until 3.0.0 is released, every PR (new sources, source fixes, features, docs) targets `release/3.0.0`. `master` (2.x) is frozen: it only takes emergency fixes when the integration itself is broken (it no longer loads, sets up or updates in Home Assistant), never a fix for a single source. Branch from `upstream/release/3.0.0` and use `gh pr create --base release/3.0.0`. An emergency fix on `master` must also land on `release/3.0.0` if the problem exists there. State the target in the report.
 - **New sources** are `BaseSource` pipeline sources with one cassette per `TEST_CASES` entry (`python tests/record_fixtures.py <module>`); follow `doc/contributing_source.md` (read only the sections you need). No hand-written `doc/source/<id>.md` for them.
 - **Unsupported language**: strip it and add a `### Follow-up issue` section to the report describing the allowlist issue from `CLAUDE.md`.
 
@@ -104,7 +104,7 @@ Prepare an appropriate info-request or "not planned" comment.
 **CRITICAL — the executor does not share your worktree.** The executor spawns in a fresh isolated worktree starting from master; it cannot see any files you edited, branches you created, or commits you made locally. For every file the executor must write or modify (new OR existing), include the **complete final file content** inline in a fenced code block — the executor will use Write to put down that exact content, not Edit. Never write "the file has already been written" or describe a partial diff. If you cannot fit the full content inline (very large files), say so explicitly and stop — do not produce a plan the executor cannot follow.]
 
 [For Category A/B/C where a branch needs to be created:]
-1. `git fetch upstream <base>` then `git checkout -b <branch-name> upstream/<base>` (`<base>` = `release/3.0.0` or `master`, see Domain knowledge)
+1. `git fetch upstream <base>` then `git checkout -b <branch-name> upstream/<base>` (`<base>` = `release/3.0.0`; `master` only for an emergency fix, see Domain knowledge)
 2. Write file `<absolute or repo-relative path>` with this exact content:
    ```<language>
    <complete final file content>

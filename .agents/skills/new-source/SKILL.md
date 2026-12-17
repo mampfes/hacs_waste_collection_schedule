@@ -31,4 +31,4 @@ description: Investigate and implement support for a new waste-collection provid
 2. Inspect the diff and remove generated files listed in `AGENTS.md` from the proposed change. Never run `update_docu_links.py`.
 3. Run the required lint and tests from `AGENTS.md` for every changed file.
 4. Guide contributor-owned branch, commit, push, and PR steps. Do not perform remote actions unless the user explicitly asks.
-5. Base the feature branch on `release/3.0.0` and target `mampfes/hacs_waste_collection_schedule:release/3.0.0` (new sources must target `release/3.0.0` and use the `BaseSource` pipeline; only stable bug fixes target `master`). Use `Add source: <Provider Name> (<module>)` as the PR-title pattern.
+5. Base the feature branch on `release/3.0.0` and target `mampfes/hacs_waste_collection_schedule:release/3.0.0` (new sources must target `release/3.0.0` and use the `BaseSource` pipeline; source fixes go there too; `master` (2.x) only takes emergency fixes for a broken integration). Use `Add source: <Provider Name> (<module>)` as the PR-title pattern.
