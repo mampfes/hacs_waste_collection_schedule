@@ -5,6 +5,7 @@ from typing import ClassVar, final
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import cascading_select
+from waste_collection_schedule.regions import region
 from waste_collection_schedule.service.Gomisuke import (
     GomisukeCalendarParser,
     GomisukeRetriever,
@@ -76,6 +77,17 @@ class Source(BaseSource):
     COUNTRY = "jp"
     RAISE_ON_EMPTY = True
     SOURCE_CODEOWNERS: ClassVar[list] = ["@newb23"]
+    WASTE_TYPES: ClassVar[list] = [
+        wt.GENERAL_WASTE,
+        wt.PAPER,
+        wt.GLASS,
+        wt.GARDEN_WASTE,
+        wt.HAZARDOUS,
+        wt.TEXTILES,
+        wt.METAL,
+        wt.PLASTIC,
+    ]
+    REGIONS = tuple(region(name, app_id=app_id) for app_id, name in APPS.items())
 
     TEST_CASES: ClassVar[dict] = {
         "Musashimurayama Area 1 (Honmachi, Nakato, Chu-o, Shimei)": {
@@ -129,4 +141,7 @@ class Source(BaseSource):
     parse = GomisukeCalendarParser()
     transform = RowTransformer(
         type_value_map=TYPE_VALUE_MAP,
+        # Several categories share a type and a day (e.g. Nagaokakyo's three
+        # glass colours), so keep the provider's label to tell them apart.
+        carry_raw_label=True,
     )

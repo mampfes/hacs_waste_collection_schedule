@@ -22,10 +22,11 @@ resolves the user's area (accepting the id or the neighbourhood name from
 ``GomisukeCalendarParser`` reads it into ``(date, waste type label)`` rows,
 joining the ``typeID`` numbers to the labels of ``type.plist``.
 
-Categories 7 and above of ``type.plist`` are not scheduled collections (bulky
-waste, drop-off points, handling rules, ...) but bookkeeping entries that
-sometimes appear in calendars as informational markers; only ids that hold a
-real pickup schedule are emitted.
+``type.plist`` also lists categories without a pickup schedule (bulky waste,
+drop-off points, handling rules, ...). Their ids differ per municipality and no
+id range separates them from collections (Musashimurayama's PET bottles are 23,
+Koganei's cans 8), so nothing is filtered by id: a category is emitted exactly
+when ``calendar.plist`` schedules it.
 """
 
 import datetime
@@ -44,9 +45,6 @@ if TYPE_CHECKING:
 
 API_BASE = "https://admin.gomisuke.jp/app"
 TIMEOUT = 30
-
-# Lowest typeID that marks a non-collection information entry in type.plist.
-_INFORMATIONAL_TYPE_ID = 7
 
 
 def _plist(response: Any) -> Any:
@@ -127,9 +125,8 @@ class GomisukeCalendarParser(Parser["list[tuple[datetime.date, str]]"]):
     """Read ``calendar.plist`` into ``(date, waste type label)`` rows.
 
     ``type.plist`` is fetched alongside and joined on ``typeID`` so the rows
-    carry the category labels the app displays. Entries whose typeID marks an
-    informational (non-collection) category are dropped, as are days the
-    provider did not schedule at all.
+    carry the category labels the app displays. Days the provider did not
+    schedule, and ids ``type.plist`` does not name, yield no row.
     """
 
     def __call__(self, response, source=None) -> "list[tuple[datetime.date, str]]":
@@ -158,8 +155,6 @@ class GomisukeCalendarParser(Parser["list[tuple[datetime.date, str]]"]):
                     # day as a comma-separated list; others carry one.
                     for type_id in type_ids.split(","):
                         type_id = type_id.strip()
-                        if not type_id or int(type_id) >= _INFORMATIONAL_TYPE_ID:
-                            continue
                         if type_id not in types:
                             continue
                         rows.append(
