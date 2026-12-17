@@ -718,7 +718,6 @@ class AppAbfallplusDe:
             "app_id": self._app_id,
         }
         self._request("config.xml", base=API_BASE, data=data).raise_for_status()
-        r = self._request("login/", base=API_BASE, data={"f_datenschutz": "on"})
         r = self._request("login/", base=API_BASE, data=data)
         r.raise_for_status()
         # Some apps (e.g. de.k4systems.muellalarm) now show a privacy-consent page
