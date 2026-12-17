@@ -7,7 +7,7 @@ import json
 import logging
 import re
 from datetime import date as date_cls
-from datetime import datetime, timedelta
+from datetime import datetime
 from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup
@@ -43,8 +43,17 @@ MONTHS = {
         1,
     )
 }
+WEEKDAYS = (
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
+    "sunday",
+)
 _HOLIDAY_DATE = (
-    r"(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day\s+)?(\d{1,2})(?:st|nd|rd|th)?\s+"
+    r"(?:(" + "|".join(WEEKDAYS) + r")\s+)?(\d{1,2})(?:st|nd|rd|th)?\s+"
     r"(january|february|march|april|may|june|july|august|september|october|november|december)"
     r"(?:\s+(\d{4}))?"
 )
@@ -754,28 +763,28 @@ class Source:
         text = re.sub(r"\s+", " ", text)
         moves = {}
 
-        def pick_year(day, month, year):
-            if year:
-                return date_cls(int(year), month, day)
+        def resolve(weekday, day, month, year, around):
+            """Return the date, taking a missing year as the one nearest around.
+
+            The weekday has to match when the year is missing, so a page left
+            over from last year does not move this year's collections.
+            """
+            years = [int(year)] if year else range(around.year - 1, around.year + 2)
             options = []
-            for y in (today.year - 1, today.year, today.year + 1):
+            for y in years:
                 try:
-                    options.append(date_cls(y, month, day))
+                    option = date_cls(y, MONTHS[month.lower()], int(day))
                 except ValueError:
-                    pass
-            return min(options, key=lambda d: abs((d - today).days))
+                    continue
+                if year or not weekday or WEEKDAYS[option.weekday()] == weekday.lower():
+                    options.append(option)
+            return min(options, key=lambda d: abs((d - around).days), default=None)
 
         for m in HOLIDAY_MOVE_RE.finditer(text):
-            try:
-                d1, m1, y1, d2, m2, y2 = m.groups()
-                src = pick_year(int(d1), MONTHS[m1.lower()], y1)
-                if y2:
-                    dst = date_cls(int(y2), MONTHS[m2.lower()], int(d2))
-                else:
-                    dst = date_cls(src.year, MONTHS[m2.lower()], int(d2))
-                    if dst < src - timedelta(days=14):
-                        dst = date_cls(src.year + 1, dst.month, dst.day)
-            except (ValueError, KeyError):
+            groups = m.groups()
+            src = resolve(*groups[:4], today)
+            dst = resolve(*groups[4:], src) if src else None
+            if src is None or dst is None:
                 continue
             if abs((dst - src).days) <= 14 and src != dst:
                 moves[src] = dst
@@ -789,6 +798,11 @@ class Source:
             try:
                 response = self._session.get(url, timeout=30)
                 if response.status_code != 200:
+                    _LOGGER.warning(
+                        "Sunderland holiday moves fetch failed (%s): HTTP %s",
+                        url,
+                        response.status_code,
+                    )
                     continue
                 text = BeautifulSoup(response.text, "html.parser").get_text(" ")
                 moves = self._parse_holiday_moves(text)
@@ -802,6 +816,10 @@ class Source:
 
     def _apply_holiday_moves(self, collections):
         """Move collections that fall on a council-published holiday date."""
+
+        # The page only covers Christmas / New Year: skip the request otherwise.
+        if not any(collection.date.month in (12, 1) for collection in collections):
+            return collections
 
         try:
             moves = self._holiday_moves()
