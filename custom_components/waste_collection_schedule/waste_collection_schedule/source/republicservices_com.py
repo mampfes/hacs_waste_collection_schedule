@@ -108,12 +108,16 @@ class Source:
                         and item.get("nextServiceDays")
                     ):
                         # Project recurring weekly/fortnightly schedule from seed date
-                        seed = datetime.strptime(
-                            item["nextServiceDays"][0], "%Y-%m-%d"
-                        ).date()
+                        # A service collected more than once per period lists one
+                        # seed per pickup day, so project from every entry.
                         interval = timedelta(weeks=period_length)
-                        current = seed
-                        while current <= end_date:
+                        projected = set()
+                        for day in item["nextServiceDays"]:
+                            current = datetime.strptime(day, "%Y-%m-%d").date()
+                            while current <= end_date:
+                                projected.add(current)
+                                current += interval
+                        for current in sorted(projected):
                             schedule.append(
                                 {
                                     "date": current,
@@ -122,7 +126,6 @@ class Source:
                                     "service": service,
                                 }
                             )
-                            current += interval
                     else:
                         for day in item["nextServiceDays"]:
                             dt = datetime.strptime(day, "%Y-%m-%d").date()
