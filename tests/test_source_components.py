@@ -146,6 +146,90 @@ def test_avfallsapp_temab_config_flow_registers_selected_address() -> None:
     }
 
 
+def test_anne_arundel_normalizes_direction_suffix_and_zip():
+    from waste_collection_schedule.source.anne_arundel_county_md_us import (
+        _parcel_filter,
+    )
+
+    first = _parcel_filter("12A N. Example Road, 01234")
+    second = _parcel_filter("12a Example Rd North, Example City, MD 01234-5678")
+    assert first == second
+    assert "ASST_HOUSE_NO=12 AND ASST_HOUSE_NO_SUF='A'" in first
+    assert "ASST_STREET_DIR='N' AND ASST_STREET_NAME='EXAMPLE'" in first
+    assert "ASST_STREET_TYPE='RD' AND ASST_ZIP_CODE='01234'" in first
+
+
+def test_anne_arundel_preserves_direction_words_in_street_names():
+    from waste_collection_schedule.source.anne_arundel_county_md_us import (
+        _parcel_filter,
+    )
+
+    where = _parcel_filter("12 North Example Road, 01234")
+    assert "ASST_STREET_DIR IS NULL" in where
+    assert "ASST_STREET_NAME='NORTH EXAMPLE'" in where
+
+
+@pytest.mark.parametrize("zipcode", ["012345", "01234-567", "01234-56789"])
+def test_anne_arundel_rejects_malformed_zip(zipcode):
+    from waste_collection_schedule.exceptions import SourceArgumentException
+    from waste_collection_schedule.source.anne_arundel_county_md_us import (
+        _parcel_filter,
+    )
+
+    with pytest.raises(SourceArgumentException, match="ZIP code"):
+        _parcel_filter(f"12 Example Road, {zipcode}")
+
+
+def test_anne_arundel_rolls_published_holiday_move_into_new_year():
+    from bs4 import BeautifulSoup
+    from waste_collection_schedule.source.anne_arundel_county_md_us import (
+        _collection_dates,
+        _holiday_adjustments,
+    )
+
+    tables = BeautifulSoup(
+        """
+        <h2>2026 collection schedule</h2>
+        <table>
+            <tr><th>Holidays</th><th>Curbside Collection</th></tr>
+            <tr><td>Example Holiday DEC 31</td><td>Thursday collections occur Friday</td></tr>
+        </table>
+        <h2>2027 collection schedule</h2>
+        <table>
+            <tr><th>Holidays</th><th>Curbside Collection</th></tr>
+            <tr><td>Example Holiday JAN 1</td><td>Normal collections will occur</td></tr>
+        </table>
+        """,
+        "html.parser",
+    ).select("table")
+    shifts, years = _holiday_adjustments(tables)
+    assert shifts == {date(2026, 12, 31): date(2027, 1, 1)}
+    assert years == {2026, 2027}
+    dates = _collection_dates(3, date(2027, 1, 1), shifts)
+    assert dates[0] == date(2027, 1, 1)
+    assert dates[-1] == date(2027, 3, 25)
+
+
+def test_anne_arundel_clips_the_window_after_moves():
+    from waste_collection_schedule.source.anne_arundel_county_md_us import (
+        _collection_dates,
+    )
+
+    dates = _collection_dates(
+        4,
+        date(2026, 10, 9),
+        {
+            date(2026, 10, 2): date(2026, 10, 9),
+            date(2026, 12, 25): date(2027, 1, 1),
+            date(2027, 1, 1): date(2026, 12, 31),
+        },
+    )
+    assert len(dates) == 12
+    assert dates[0] == date(2026, 10, 9)
+    assert dates[-1] == date(2026, 12, 31)
+    assert date(2026, 12, 25) not in dates
+
+
 @pytest.mark.parametrize("case", ["Unknown address", "Uncovered apartment address"])
 def test_stockholm_address_errors_blame_the_entered_address(case):
     import cassette
