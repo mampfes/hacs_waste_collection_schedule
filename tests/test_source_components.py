@@ -2318,6 +2318,26 @@ def test_rfd_calendar_fallback_rejects_mismatched_address(
             "Lierstranda 112a og b",
         ),
         ("Lierstranda 112, 3414 Drammen", "112", "Lierstranda 112"),
+        (
+            "Lierstranda 1 og 2 v/teknisk etat, 3414 Lierstranda",
+            "1 og 2 v/teknisk etat",
+            "Lierstranda 1 og 2 v/teknisk etat",
+        ),
+        (
+            "Lierstranda 8 - Vektergården, 3414 Lierstranda",
+            "8 - Vektergården",
+            "Lierstranda 8 - vektergården",
+        ),
+        (
+            "Lierstranda 25 B, C, 3414 Lierstranda",
+            "25 B, C",
+            "Lierstranda 25b",
+        ),
+        (
+            "Lierstranda 34 og 40, 3414 Lierstranda",
+            "34 og 40",
+            "Lierstranda 34 og 40",
+        ),
     ],
 )
 def test_rfd_calendar_fallback_matches_number_and_prefers_postcode(
