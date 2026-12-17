@@ -134,8 +134,13 @@ class Source:
                 if not isinstance(cell, str) or cell not in days_of_week:
                     continue
 
+                # WeekStarting is normally the pickup date itself. In holiday
+                # weeks it holds the shifted date (e.g. Friday 2026-12-25 moves
+                # to Saturday 2026-12-26) while the cell keeps the usual weekday
+                # letter ("F"). Never move a pickup backwards, or it would land
+                # on the holiday.
                 waste_day = pickup_date + timedelta(
-                    days=days_of_week.index(cell) - start_weekday
+                    days=max(0, days_of_week.index(cell) - start_weekday)
                 )
 
                 entries.append(
