@@ -11625,39 +11625,6 @@
         },
         "data_description": {}
       },
-      "args_buergerportal_de": {
-        "title": "Konfiguruj źródło",
-        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
-        "data": {
-          "calendar_title": "Nazwa kalendarza",
-          "district": "District",
-          "number": "Numer domu",
-          "operator": "Operator",
-          "street": "Ulica",
-          "subdistrict": "Subdistrict"
-        },
-        "data_description": {
-          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
-          "number": "Twój numer domu.",
-          "street": "Nazwa Twojej ulicy."
-        }
-      },
-      "reconfigure_buergerportal_de": {
-        "title": "Ponownie skonfiguruj źródło",
-        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
-        "data": {
-          "calendar_title": "Nazwa kalendarza",
-          "district": "District",
-          "number": "Numer domu",
-          "operator": "Operator",
-          "street": "Ulica",
-          "subdistrict": "Subdistrict"
-        },
-        "data_description": {
-          "number": "Twój numer domu.",
-          "street": "Nazwa Twojej ulicy."
-        }
-      },
       "args_app_abfallplus_de": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
@@ -11697,6 +11664,39 @@
           "city": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
           "hnr": "Twój numer domu.",
           "strasse": "Nazwa Twojej ulicy."
+        }
+      },
+      "args_buergerportal_de": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "district": "District",
+          "number": "Numer domu",
+          "operator": "Operator",
+          "street": "Ulica",
+          "subdistrict": "Subdistrict"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "number": "Twój numer domu.",
+          "street": "Nazwa Twojej ulicy."
+        }
+      },
+      "reconfigure_buergerportal_de": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "district": "District",
+          "number": "Numer domu",
+          "operator": "Operator",
+          "street": "Ulica",
+          "subdistrict": "Subdistrict"
+        },
+        "data_description": {
+          "number": "Twój numer domu.",
+          "street": "Nazwa Twojej ulicy."
         }
       },
       "args_lobbe_app": {

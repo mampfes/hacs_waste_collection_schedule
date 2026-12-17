@@ -11630,39 +11630,6 @@
         },
         "data_description": {}
       },
-      "args_buergerportal_de": {
-        "title": "Määritä lähde",
-        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalenterin nimi",
-          "district": "District",
-          "number": "Talon numero",
-          "operator": "Operator",
-          "street": "Katu",
-          "subdistrict": "Subdistrict"
-        },
-        "data_description": {
-          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
-          "number": "Talon numero.",
-          "street": "Kadun nimi."
-        }
-      },
-      "reconfigure_buergerportal_de": {
-        "title": "Määritä lähde uudelleen",
-        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalenterin nimi",
-          "district": "District",
-          "number": "Talon numero",
-          "operator": "Operator",
-          "street": "Katu",
-          "subdistrict": "Subdistrict"
-        },
-        "data_description": {
-          "number": "Talon numero.",
-          "street": "Kadun nimi."
-        }
-      },
       "args_app_abfallplus_de": {
         "title": "Määritä lähde",
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
@@ -11702,6 +11669,39 @@
           "city": "Kuntasi nimi palveluntarjoajan verkkosivuston mukaisesti.",
           "hnr": "Talon numero.",
           "strasse": "Kadun nimi."
+        }
+      },
+      "args_buergerportal_de": {
+        "title": "Määritä lähde",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "district": "District",
+          "number": "Talon numero",
+          "operator": "Operator",
+          "street": "Katu",
+          "subdistrict": "Subdistrict"
+        },
+        "data_description": {
+          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
+          "number": "Talon numero.",
+          "street": "Kadun nimi."
+        }
+      },
+      "reconfigure_buergerportal_de": {
+        "title": "Määritä lähde uudelleen",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "district": "District",
+          "number": "Talon numero",
+          "operator": "Operator",
+          "street": "Katu",
+          "subdistrict": "Subdistrict"
+        },
+        "data_description": {
+          "number": "Talon numero.",
+          "street": "Kadun nimi."
         }
       },
       "args_lobbe_app": {

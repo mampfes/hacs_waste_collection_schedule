@@ -11625,39 +11625,6 @@
         },
         "data_description": {}
       },
-      "args_buergerportal_de": {
-        "title": "Konfigurovať zdroj",
-        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
-        "data": {
-          "calendar_title": "Názov kalendára",
-          "district": "District",
-          "number": "Číslo domu",
-          "operator": "Operator",
-          "street": "Ulica",
-          "subdistrict": "Subdistrict"
-        },
-        "data_description": {
-          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
-          "number": "Vaše číslo domu.",
-          "street": "Názov vašej ulice."
-        }
-      },
-      "reconfigure_buergerportal_de": {
-        "title": "Znovu nakonfigurovať zdroj",
-        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
-        "data": {
-          "calendar_title": "Názov kalendára",
-          "district": "District",
-          "number": "Číslo domu",
-          "operator": "Operator",
-          "street": "Ulica",
-          "subdistrict": "Subdistrict"
-        },
-        "data_description": {
-          "number": "Vaše číslo domu.",
-          "street": "Názov vašej ulice."
-        }
-      },
       "args_app_abfallplus_de": {
         "title": "Konfigurovať zdroj",
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
@@ -11697,6 +11664,39 @@
           "city": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa.",
           "hnr": "Vaše číslo domu.",
           "strasse": "Názov vašej ulice."
+        }
+      },
+      "args_buergerportal_de": {
+        "title": "Konfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "district": "District",
+          "number": "Číslo domu",
+          "operator": "Operator",
+          "street": "Ulica",
+          "subdistrict": "Subdistrict"
+        },
+        "data_description": {
+          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
+          "number": "Vaše číslo domu.",
+          "street": "Názov vašej ulice."
+        }
+      },
+      "reconfigure_buergerportal_de": {
+        "title": "Znovu nakonfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "district": "District",
+          "number": "Číslo domu",
+          "operator": "Operator",
+          "street": "Ulica",
+          "subdistrict": "Subdistrict"
+        },
+        "data_description": {
+          "number": "Vaše číslo domu.",
+          "street": "Názov vašej ulice."
         }
       },
       "args_lobbe_app": {

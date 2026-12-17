@@ -11625,39 +11625,6 @@
         },
         "data_description": {}
       },
-      "args_buergerportal_de": {
-        "title": "Konfigurer Kilde",
-        "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalender Titel",
-          "district": "District",
-          "number": "Husnummer",
-          "operator": "Operator",
-          "street": "Gade",
-          "subdistrict": "Subdistrict"
-        },
-        "data_description": {
-          "calendar_title": "Et mere læsevenligt eller brugervenligt navn til affaldskalenderen. Hvis der ikke angives noget, bruges det navn, som kilden returnerer.",
-          "number": "Dit husnummer",
-          "street": "Dit gadenavn"
-        }
-      },
-      "reconfigure_buergerportal_de": {
-        "title": "Omkonfigurer Kilde",
-        "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalender Titel",
-          "district": "District",
-          "number": "Husnummer",
-          "operator": "Operator",
-          "street": "Gade",
-          "subdistrict": "Subdistrict"
-        },
-        "data_description": {
-          "number": "Dit husnummer",
-          "street": "Dit gadenavn"
-        }
-      },
       "args_app_abfallplus_de": {
         "title": "Konfigurer Kilde",
         "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
@@ -11697,6 +11664,39 @@
           "city": "Navnet på din kommune, som vist på din leverandørs hjemmeside.",
           "hnr": "Dit husnummer",
           "strasse": "Dit gadenavn"
+        }
+      },
+      "args_buergerportal_de": {
+        "title": "Konfigurer Kilde",
+        "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalender Titel",
+          "district": "District",
+          "number": "Husnummer",
+          "operator": "Operator",
+          "street": "Gade",
+          "subdistrict": "Subdistrict"
+        },
+        "data_description": {
+          "calendar_title": "Et mere læsevenligt eller brugervenligt navn til affaldskalenderen. Hvis der ikke angives noget, bruges det navn, som kilden returnerer.",
+          "number": "Dit husnummer",
+          "street": "Dit gadenavn"
+        }
+      },
+      "reconfigure_buergerportal_de": {
+        "title": "Omkonfigurer Kilde",
+        "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalender Titel",
+          "district": "District",
+          "number": "Husnummer",
+          "operator": "Operator",
+          "street": "Gade",
+          "subdistrict": "Subdistrict"
+        },
+        "data_description": {
+          "number": "Dit husnummer",
+          "street": "Dit gadenavn"
         }
       },
       "args_lobbe_app": {
