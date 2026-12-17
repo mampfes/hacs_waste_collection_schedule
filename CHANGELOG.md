@@ -4,6 +4,88 @@ All notable changes to this project will be documented in this file.
 
 Releases are listed in reverse chronological order.
 
+## [3.0.0-beta.14] - 2026-12-17
+
+> **This beta is the release candidate for 3.0.0.** The final 3.0.0 is planned for **31 December 2026**. Please test this version now and report problems as [GitHub issues](https://github.com/mampfes/hacs_waste_collection_schedule/issues). Include the integration version, the source name and the relevant logs, and remove addresses and other personal data first.
+>
+> **Changed waste-type names are intended and are not a bug.** Please do not open an issue for them, see "Breaking changes" below.
+
+This is a pre-release (beta) following beta.13. It adds 3 new sources and 3 further additions to existing sources, ports eight fixes from master, and fixes several problems in the setup and reconfigure forms, YAML loading, sensors and the calendar. All fixes from the stable v2.37.1 release that apply to 3.0.0 are included. Stable installs are unaffected until 3.0.0 ships; to try the beta, opt in via HACS' "show beta versions" toggle.
+
+### Breaking changes when coming from 2.x
+
+**1. Waste types now have uniform names**
+
+In 2.x every source passed on the provider's own wording. In 3.0.0 almost all sources use the same standard names, shown in your Home Assistant language where a translation exists. For example, `Restavfall`, `Domestic refuse` and `Black bin` are all "General Waste" in English and "Restmüll" in German.
+
+- **This is intended, not an error.** A changed name does not need an issue.
+- **What you need to do:** check automations, templates, customisations, type filters and dashboard cards that compare an exact waste-type name, and switch them to the new name.
+- Combined rounds can now appear as one entry per waste type, so a day can show more entries than before.
+- Please do report it if a collection is **missing**, has the **wrong date** or is assigned to the **wrong waste type** (for example paper shown as glass).
+
+**2. Sources that need new settings**
+
+- **nuernberger_land_de**: now takes `city`, `street` and `house_number`. The 2.x `id` cannot be converted, so an existing configuration fails with "city: this argument is required" until you set it up again (changed in beta.13, not called out there).
+- **gastrikeatervinnare_se**: needs the customer number and password for the provider's Mina sidor portal.
+- **subiaco_wa_gov_au**: needs an `address` instead of `area` / `day_of_week`.
+- **gotland_se**: `uprn` is now `building_id`.
+- **hvcgroep_nl**: the `reinis` service is gone; use the `ics` source with the link from https://reinis.nl/kalender.
+- **abfallwirtschaft_sonneberg_de, openerz_metaodi_ch, gigu_de, laval_ca, abfall_hdh_de**: no longer presets of the `ics` source; add the source of the same name.
+- **doncaster_gov_uk** (`uprn`), **cheshire_east_gov_uk** (`verify`) and **mamirolle_info** (`_`): remove these arguments from your configuration.
+
+**3. Removed sources**
+
+- **newcastle_gov_uk**: use the ReCollect calendar via the `ics` source
+- **merton_gov_uk**: use the "London Borough of Merton (New)" calendar via the `ics` source
+- **allerdale_gov_uk**: use `cumberland_gov_uk`
+- **dillingen_saar_de**: use `muellmax_de` with `service: Evs`
+- **lrasha_de**: use `app_abfallplus_de`
+
+**4. No direct way back**
+
+Existing UI configurations are converted to a new format that 2.x cannot load. Create a backup before updating; you need it to downgrade.
+
+### New since beta.13
+
+- **mid_devon_gov_uk** now also reports residual and garden waste, not only food waste and recycling. Set `garden_waste` to false if you do not subscribe to garden waste collections.
+
+**Upgrade guidance:** back up Home Assistant before updating a beta. Entries migrated to entry version 4 in beta.9 cannot be loaded by older integration versions, so restore a backup before downgrading.
+
+A warm welcome and huge thank-you to our **first-time contributors** in this release:
+@adamerose, @jpgneves, @moell1987, @newb23, @rsaadrrtx, @Switthle, @timw1977, @tonisch and @wongy123. 🎉
+Thanks as well to our returning contributors (@5ila5, @bbr111, @edwade3, @flohzirkus666, @Jopinder) for the fixes and additions below.
+
+### Added Sources
+
+- added Stadt Waldeck (waldeck_stadt_de), Germany (thanks @moell1987) (#8549)
+- added Mauerkirchen (mauerkirchen_ooe_gv_at), Austria (thanks @Switthle) (#8544)
+- added Gomisuke (ゴミスケ) (gomisuke_jp), Japan (thanks @newb23) (#8550)
+- added Tyresö to avfallsapp_se, Sweden (thanks @jpgneves) (#8551)
+- added Oberlunkhofen to localcities_ch, Switzerland (thanks @flohzirkus666) (#8540)
+- added the Vogtlandkreis, Bodenseekreis and Südbrandenburg (SBAZV) apps to app_abfallplus_de, Germany (thanks @5ila5) (#8557)
+
+### Fixed Sources
+
+- fixed brisbane_qld_gov_au: use the council's open data (port of #8351, thanks @wongy123) (#8562)
+- fixed roundrocktexas_gov: use the new data feed location (port of #8353, thanks @rsaadrrtx) (#8560)
+- fixed sunderland_gov_uk: apply the council's Christmas and New Year collection moves (port of #8426, thanks @timw1977) (#8565)
+- fixed toronto_ca: keep holiday-shifted pickups off the holiday (port of #8433, thanks @adamerose) (#8568)
+- fixed mid_devon_gov_uk: report all waste types, with an optional `garden_waste` argument (port of #8300, thanks @edwade3) (#8548)
+- fixed ajl_mbh_de: fetch next year's calendar in December (port of #8564) (#8566)
+- fixed republicservices_com: keep all pickup days of services collected more than once a week (port of #8567) (#8569)
+- fixed muttenz_ch: stop dropping paper, scrap metal and Christmas tree dates (3.0.0 counterpart of #8559) (#8563)
+- fixed rfd_no: fall back to the website search when the address lookup returns no results (thanks @Jopinder) (#8542), and accept shared and named addresses as listed on rfd.no (#8558)
+- fixed erlangen_hoechstadt_de: match city and street regardless of accents (thanks @tonisch) (#8546)
+
+### Other
+
+- fixed the config flow: keep the entered input and show errors when a form is shown again (thanks @flohzirkus666) (#8534)
+- fixed the config flow: keep the entry title and show a message on reconfigure (thanks @flohzirkus666) (#8531)
+- fixed the config flow: pre-fill the arguments of the region that was selected (thanks @flohzirkus666) (#8529)
+- fixed YAML configuration: keep `source_index` stable when a source fails to load (thanks @flohzirkus666) (#8527)
+- fixed sensors: render states in Polish, Slovak and Croatian (thanks @flohzirkus666) (#8526)
+- fixed the calendar: return the event uid as a string (thanks @flohzirkus666) (#8523)
+
 ## [3.0.0-beta.13] - 2026-12-15
 
 This is a pre-release (beta) following beta.12. It adds 16 new sources and 7 further additions to existing sources, retires the Reinis service and the legacy AVR Kommunal entries, fixes about 60 sources and shared services whose providers changed their sites or APIs, and brings the integration up to date with Home Assistant 2026.12. It includes all fixes from the stable v2.37.0 release (ported to the pipeline, see #8520). If you tried an earlier beta, please update; if you haven't yet, opt in via HACS' "show beta versions" toggle. Please help us test it and report problems as regular GitHub issues. Stable installs are unaffected until 3.0.0 ships. Users skipping earlier betas should also read the migration/breaking-change notes of beta.9 and beta.12.
