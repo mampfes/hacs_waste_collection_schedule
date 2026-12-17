@@ -127,7 +127,8 @@ def _find_entry(search: str, entries: list[dict[str, Any]]) -> dict[str, Any]:
         candidates = [exact] + [
             entry
             for entry in candidates
-            if entry.get(_TOWN_KEY) != exact.get(_TOWN_KEY)
+            if _normalize(entry.get(_TOWN_KEY) or "")
+            != _normalize(exact.get(_TOWN_KEY) or "")
         ]
     if not candidates:
         raise SourceArgumentNotFoundWithSuggestions(

@@ -2875,6 +2875,9 @@ _SITEVISION_ROWS = [
         ("gränsgatan 24 -26", "sveg", "h223"),
         ("gränsgatan 25", "sveg", "h211"),
         ("gränsgatan 40", "sveg", "h211"),
+        # The provider lists some towns both with and without a trailing space.
+        ("kyrkvägen 1", "hede", "h211"),
+        ("kyrkvägen 1 a", "hede  ", "h212"),
     )
 ]
 
@@ -2887,6 +2890,9 @@ _SITEVISION_ROWS = [
         ("Gränsgatan 25 Sveg", "h211"),
         ("Byvägen 3A, Klövsjö", "h222"),
         ("Byvägen 3, Åsarna", "h221"),
+        ("Kyrkvägen 1", "h211"),
+        ("Kyrkvägen 1, Hede", "h211"),
+        ("Kyrkvägen 1A, Hede", "h212"),
         # Not listed verbatim, but every entry for the house agrees.
         ("Byvägen 3, Klövsjö", "h222"),
         ("Gränsgatan 26", "h223"),
