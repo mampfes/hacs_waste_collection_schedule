@@ -7,20 +7,25 @@ labels (KEHRICHT, PAPIER, ...), month-abbreviation header rows with the days of
 collection printed below each month, optional zone labels left of an indented
 grid, weekday rules and holiday shifts in running text. Kreuzlingen's
 household-waste weekdays live only in the city's own zone plan (a map PDF whose
-legend is machine readable), which :func:`city_kehricht_events` reads.
+legend is machine readable), which :func:`city_kehricht_events` reads. Plans
+that print no replacement dates leave those to the KVA's holiday lists
+("Ausfallregelung"), one page per public holiday.
 
-* :func:`plan_link` / :func:`city_plan_link` are the ``pick`` of the index
-  :class:`~retrievers.Lookup` steps.
+* :func:`plan_link` / :func:`city_plan_link` / :func:`holiday_list_links` are
+  the ``pick`` of the index :class:`~retrievers.Lookup` steps.
 * :class:`PlanWordsParser` turns a plan PDF into positioned words.
 * :func:`plan_events` / :func:`city_kehricht_events` decode those words into
   ``(waste type, zone, date)`` events; :func:`select_zone` applies the user's
   zone choice.
+* :func:`holiday_replacements` reads the holiday lists and
+  :func:`move_kehricht` applies them.
 """
 
 from __future__ import annotations
 
 import logging
 import re
+from collections.abc import Collection, Iterable, Mapping
 from datetime import date, timedelta
 from io import BytesIO
 from itertools import pairwise
@@ -69,6 +74,24 @@ def city_plan_link(response: Any, *_keys: Any, **_params: Any) -> str:
     raise ValueError("no Kehricht Abfuhrplan link found on kreuzlingen.ch")
 
 
+def holiday_list_links(response: Any, *_keys: Any, **_params: Any) -> list[str]:
+    """The "Ausfallregelung" PDFs (holiday replacement dates) on the news page."""
+    soup = BeautifulSoup(response.text, "html.parser")
+    links = [
+        urljoin(str(response.url), str(anchor["href"]))
+        for anchor in soup.find_all("a", href=True)
+        if "ausfallregelung" in str(anchor["href"]).lower()
+        and str(anchor["href"]).lower().endswith(".pdf")
+    ]
+    if not links:
+        _LOGGER.warning(
+            "No holiday lists found on %s - collections on public holidays are "
+            "reported on their regular weekday.",
+            response.url,
+        )
+    return list(dict.fromkeys(links))
+
+
 # Month headers print upper-case abbreviations ("JAN", "MÄR"); running text
 # uses the full German names, which also key the weekday rules.
 _MONTH_ABBR = {
@@ -82,6 +105,14 @@ _MONTH_FULL = {
 }
 _WEEKDAYS = {name: number for number, name in enumerate(recurrence.weekday_names("de"))}
 _WD_RE = "|".join(_WEEKDAYS)
+_MONTH_RE = "|".join(_MONTH_FULL)
+
+# Page heading of a holiday list: "Freitag, 26. März 2027 (Karfreitag)"
+_HOLIDAY_HEADING_RE = re.compile(
+    rf"(?:{_WD_RE}),\s*(\d{{1,2}})\.\s*({_MONTH_RE})\s+(20\d{{2}})\s*\("
+)
+# Replacement date below a column of municipalities: "27. März"
+_REPLACEMENT_RE = re.compile(rf"(\d{{1,2}})\.\s*({_MONTH_RE})")
 
 # Holiday-shift lines ("Auffahrt: Freitag, 15.5.2026") must not be mistaken
 # for per-zone weekday rules.
@@ -135,34 +166,17 @@ _TOKEN_RE = re.compile(r"(\d{1,2})\.(?:/(\d{1,2})\.)?(\*{1,2}|[¹²³⁴]|\d)?")
 
 
 class PlanWordsParser(Parser["list[list[dict]]"]):
-    """Words (text, x0, x1, y0, y, size) of the first page of a plan PDF."""
+    """Words (text, x0, x1, y0, y, size) of a plan PDF, one list per page.
+
+    A plan is its first page. Later pages are only kept from a holiday list,
+    which has one page per public holiday.
+    """
 
     def __call__(self, response: Any, source: Any = None) -> list[list[dict]]:
         from pdfminer.high_level import extract_pages
-        from pdfminer.layout import LTChar, LTTextContainer, LTTextLine
 
-        words: list[dict] = []
-        for page in extract_pages(BytesIO(response.content)):
-            for element in page:
-                if not isinstance(element, LTTextContainer):
-                    continue
-                for line in element:
-                    if not isinstance(line, LTTextLine):
-                        continue
-                    current: list[LTChar] = []
-                    for c in line:
-                        if not isinstance(c, LTChar):
-                            continue
-                        if current and (
-                            c.x0 - current[-1].x1 > max(1.2, 0.35 * c.size)
-                            or not c.get_text().strip()
-                        ):
-                            _flush_word(words, current)
-                            current = []
-                        if c.get_text().strip():
-                            current.append(c)
-                    _flush_word(words, current)
-            break  # all KVA Thurgau plans are single-page
+        layouts = extract_pages(BytesIO(response.content))
+        words = _page_words(next(layouts, ()))
         if not words:
             from waste_collection_schedule import response_shape
 
@@ -172,7 +186,36 @@ class PlanWordsParser(Parser["list[list[dict]]"]):
                 detail="plan PDF has no text layer",
                 raw=str(response.url),
             )
-        return [words]
+        pages = [words]
+        if _holiday_of(words) is not None:
+            pages.extend(_page_words(layout) for layout in layouts)
+        return pages
+
+
+def _page_words(page: Iterable[Any]) -> list[dict]:
+    from pdfminer.layout import LTChar, LTTextContainer, LTTextLine
+
+    words: list[dict] = []
+    for element in page:
+        if not isinstance(element, LTTextContainer):
+            continue
+        for line in element:
+            if not isinstance(line, LTTextLine):
+                continue
+            current: list[LTChar] = []
+            for c in line:
+                if not isinstance(c, LTChar):
+                    continue
+                if current and (
+                    c.x0 - current[-1].x1 > max(1.2, 0.35 * c.size)
+                    or not c.get_text().strip()
+                ):
+                    _flush_word(words, current)
+                    current = []
+                if c.get_text().strip():
+                    current.append(c)
+            _flush_word(words, current)
+    return words
 
 
 def _flush_word(words: list[dict], chars: list) -> None:
@@ -563,15 +606,19 @@ def _parse_kehricht_shifts(rows: list[dict], anchors: list[dict]) -> list[date]:
 def _parse_weekly_spans(rows: list[dict]) -> list[dict]:
     """Weekly-collection text rules in two flavours.
 
-    'Von Anfang März bis Ende November wöchentliche Sammlung jeden <WD>'
+    'Von Anfang März bis Ende November wöchentliche Sammlung jeden <WD>' or
+    'Ab 2. März bis Ende November wöchentliche Sammlung jeden <WD>'
     (Kreuzlingen) and 'Vom 6. März bis 27. November 2026 wöchentlich'
     (Gachnang), optionally followed by cancellations like
     'Die Sammlung vom 3. April (Karfreitag) fällt aus.'
     """
     out = []
     for r in rows:
-        m = re.search(r"Von Anfang (\w+) bis Ende (\w+)\s+wöchentliche", r["text"])
-        if m and m.group(1) in _MONTH_FULL and m.group(2) in _MONTH_FULL:
+        m = re.search(
+            r"(?:Von Anfang|Ab (\d{1,2})\.) (\w+) bis Ende (\w+)\s+wöchentliche",
+            r["text"],
+        )
+        if m and m.group(2) in _MONTH_FULL and m.group(3) in _MONTH_FULL:
             wd = None
             m2 = re.search(rf"jeden\s+({_WD_RE})", r["text"])
             if m2:
@@ -587,9 +634,9 @@ def _parse_weekly_spans(rows: list[dict]) -> list[dict]:
                 out.append(
                     {
                         "y": r["y"],
-                        "start": _MONTH_FULL[m.group(1)],
-                        "start_day": None,
-                        "end": _MONTH_FULL[m.group(2)],
+                        "start": _MONTH_FULL[m.group(2)],
+                        "start_day": int(m.group(1)) if m.group(1) else None,
+                        "end": _MONTH_FULL[m.group(3)],
                         "end_day": None,
                         "weekday": wd,
                         "cancels": [],
@@ -674,6 +721,12 @@ def _parse_inline_dates(
         if a["major"] or a["section"] not in ("Metalle", "Häckseldienst", "Christbaum"):
             continue
         if a["section"] in sections_with_grids:
+            continue
+        # "Häckseldienst eingestellt": the dates nearby belong to other blocks
+        if any(
+            "eingestellt" in r["text"]
+            for r in _section_band_rows(rows, a, y_above=8, y_below=8)
+        ):
             continue
         for r in _section_band_rows(rows, a, y_above=100, y_below=30):
             if re.search(r"Ausfall|entfällt|[Kk]eine? |verschoben", r["text"]):
@@ -774,8 +827,100 @@ def city_kehricht_events(words: list[dict], year: int) -> set[Event]:
     return events
 
 
-def plan_events(words: list[dict], community: str) -> tuple[int, set[Event]]:
-    """The plan's year and its ``(waste type, zone, date)`` events."""
+# ---------------------------------------------------------------------------
+# Holiday lists ("Ausfallregelung Kehrichtabfuhr über die Feiertage")
+# ---------------------------------------------------------------------------
+
+
+def _holiday_of(words: list[dict]) -> date | None:
+    """The public holiday a holiday-list page is about, None for any other page."""
+    for row in _rows_from_words(words):
+        if m := _HOLIDAY_HEADING_RE.search(row["text"]):
+            return date(int(m.group(3)), _MONTH_FULL[m.group(2)], int(m.group(1)))
+    return None
+
+
+def holiday_replacements(
+    pages: Iterable[list[dict]], community: str
+) -> dict[date, date | None]:
+    """Every listed holiday with the community's replacement Kehricht date.
+
+    A page names the holiday in its heading, then one column of municipalities
+    per haulier with the replacement date at the bottom of the column. The date
+    is None where the community is not listed (no collection that day).
+    """
+    wanted = normalize(community).split()
+    out: dict[date, date | None] = {}
+    for words in pages:
+        holiday = _holiday_of(words)
+        if holiday is None:
+            _LOGGER.warning(
+                "Skipping a holiday list page without a holiday heading. The "
+                "layout may have changed - please open an issue."
+            )
+            continue
+        out.setdefault(holiday, None)
+        rows = _rows_from_words(words)
+        # the letterhead above the heading names a municipality, too
+        heading = next(
+            i for i, row in enumerate(rows) if _HOLIDAY_HEADING_RE.search(row["text"])
+        )
+        rows = rows[heading + 1 :]
+        name_x = next(
+            (
+                row["words"][i]["x0"]
+                for row in rows
+                for i in range(len(row["words"]) - len(wanted) + 1)
+                if [normalize(w["text"]) for w in row["words"][i : i + len(wanted)]]
+                == wanted
+            ),
+            None,
+        )
+        if name_x is None:
+            continue
+        candidates = [
+            (abs(word["x0"] - name_x), int(m.group(1)), _MONTH_FULL[m.group(2)])
+            for row in rows
+            for word, m in _replacement_cells(row)
+        ]
+        if not candidates:
+            continue
+        _, day, month = min(candidates)
+        # New Year's Day may be brought forward into the previous year
+        out[holiday] = min(
+            (date(holiday.year + offset, month, day) for offset in (-1, 0, 1)),
+            key=lambda d: abs((d - holiday).days),
+        )
+    return out
+
+
+def _replacement_cells(row: dict) -> Iterable[tuple[dict, re.Match[str]]]:
+    """Replacement dates of a row, whether "27. März" is one word or two."""
+    words = row["words"]
+    for i, word in enumerate(words):
+        following = words[i + 1]["text"] if i + 1 < len(words) else ""
+        if m := _REPLACEMENT_RE.match(f"{word['text']} {following}"):
+            yield word, m
+
+
+def move_kehricht(
+    events: set[Event], replacements: Mapping[date, date | None]
+) -> set[Event]:
+    """Move Kehricht events that fall on a holiday to their replacement date."""
+    return {
+        (t, zone, (replacements.get(d) or d) if t == "Kehricht" else d)
+        for t, zone, d in events
+    }
+
+
+def plan_events(
+    words: list[dict], community: str, holidays: Collection[date] = ()
+) -> tuple[int, set[Event]]:
+    """The plan's year and its ``(waste type, zone, date)`` events.
+
+    ``holidays`` are dropped from a calendar-week Grüngut rule when the plan
+    says that tours cancelled by a holiday are not made up for.
+    """
     year = _find_year(words)
     if year is None:
         raise ValueError(
@@ -833,6 +978,8 @@ def plan_events(words: list[dict], community: str) -> tuple[int, set[Event]]:
         )
     elif kw:
         zone_weekdays = kw["zone_weekdays"]
+        not_made_up = any("nicht nachgeholt" in r["text"] for r in rows)
+        cancelled = set(holidays) if not_made_up else set()
         for wd in zone_weekdays:
             zone = f"Zone {wd}" if len(zone_weekdays) > 1 else None
             for week in kw["weeks"]:
@@ -840,7 +987,8 @@ def plan_events(words: list[dict], community: str) -> tuple[int, set[Event]]:
                     d = date.fromisocalendar(year, week, _WEEKDAYS[wd] + 1)
                 except ValueError:
                     continue
-                events.add(("Grüngut", zone, d))
+                if d not in cancelled:
+                    events.add(("Grüngut", zone, d))
 
     # inline dates in the info blocks (Metalle street collections etc.)
     sections_with_grids = {t for t, _, _ in grid_events}
