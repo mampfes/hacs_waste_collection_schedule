@@ -22,6 +22,7 @@ This is a waste collection schedule integration for the Avfallsapp API. Avfallsa
 - `vallentuna`: Vallentuna
 - `dalavatten`: Dala Vatten och Avfall
 - `vafab`: Vafab Miljö
+- `tyreso`: Tyresö
 <!--End of service section-->
 
 ## Current un-supported service providers (Cities)

@@ -7,6 +7,7 @@ from waste_collection_schedule import Collection, Icons
 from waste_collection_schedule.exceptions import (
     SourceArgumentException,
     SourceArgumentExceptionMultiple,
+    SourceArgumentNotFound,
     SourceArgumentNotFoundWithSuggestions,
     SourceArgumentRequired,
     SourceArgumentRequiredWithSuggestions,
@@ -88,6 +89,10 @@ ICON_MAP = {
     "Restavfall": Icons.GENERAL_WASTE,
     "Matavfall": Icons.BIO_KITCHEN,
     "Papper plast": Icons.RECYCLING,
+    # Tyresö
+    "Mat/Rest": Icons.GENERAL_WASTE,
+    "Plast/Papper": Icons.RECYCLING,
+    "Glas OF/FG": Icons.GLASS,
 }
 
 SERVICE_PROVIDERS = {
@@ -230,6 +235,17 @@ SERVICE_PROVIDERS = {
         "requires_token": False,
         "app_version": "1.0.4",
         "app_token": "p6MxFSL8l5EPujrCOxkDbwYVLq5BDsF5pACWCn3Ucaf805f3",
+        "app_token_as_bearer": True,
+    },
+    "tyreso": {
+        "title": "Tyresö",
+        "url": "https://www.tyreso.se/",
+        "api_url": "https://tyreso.avfallsapp.se/api/nova/v1/",
+        "supports_registration": True,
+        "requires_token": False,
+        "app_version": "1.0.4",
+        # Public client token shipped inside the Tyresö app, not a user secret.
+        "app_token": "MymvVG6ww3RNGsWlvUMvJ4LFi5tIWkZJG3WD0yaQ3235c7ec",
         "app_token_as_bearer": True,
     },
 }
@@ -403,6 +419,9 @@ class Source:
         )
         response.raise_for_status()
         address_data = self._safe_json(response)
+
+        if address_data == []:
+            raise SourceArgumentNotFound("street_address", search_address)
 
         if not isinstance(address_data, dict):
             raise SourceArgumentException(
