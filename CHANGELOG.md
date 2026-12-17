@@ -4,6 +4,76 @@ All notable changes to this project will be documented in this file.
 
 Releases are listed in reverse chronological order.
 
+## [2.37.2] - 2026-12-17
+
+> **The release candidate for 3.0.0 is out, please help us test it!** This is one of the last 2.x releases. The release candidate is [v3.0.0-beta.14](https://github.com/mampfes/hacs_waste_collection_schedule/releases/tag/v3.0.0-beta.14). To try it via HACS: open Waste Collection Schedule in HACS, choose the three-dot menu, then "Redownload", enable "Show beta versions" and pick `v3.0.0-beta.14`. **Create a Home Assistant backup first.** Please report problems as [GitHub issues](https://github.com/mampfes/hacs_waste_collection_schedule/issues), with the integration version, the source name and the relevant logs, but without addresses or other personal data.
+>
+> **Schedule for the switch to 3.x**
+>
+> - 17 December 2026: release candidate v3.0.0-beta.14
+> - 31 December 2026: final 3.0.0 (planned)
+>
+> 3.0.0 has breaking changes. Please read "Moving to 3.x" below before you switch. They do not affect v2.37.2.
+
+This is a patch release with fixes to eight existing sources, several of them for the turn of the year. There are no breaking changes. Please check two sources after updating:
+
+- **brisbane_qld_gov_au** now looks up addresses in the council's open data. If your address is no longer found, use the spelling from the council's [collection-days dataset](https://data.brisbane.qld.gov.au/explore/dataset/waste-collection-days-collection-days/) (for example `Park Rd`, or `8/1` for a unit).
+- **muttenz_ch** can no longer check your weekday against the council's 2027 calendar. Please confirm the weekday for your address in the [official calendar](https://www.muttenz.ch/abfalldaten).
+
+A warm welcome and huge thank-you to our **first-time contributors** in this release:
+@adamerose, @rsaadrrtx, @timw1977 and @wongy123. 🎉
+Thanks as well to our returning contributor @bbr111 for the fixes below.
+
+### Fixed Sources
+
+- fixed brisbane_qld_gov_au: use the council's open data; arguments and waste-type names stay the same (thanks @wongy123) (#8351)
+- fixed roundrocktexas_gov: use the new data feed location (thanks @rsaadrrtx) (#8353)
+- fixed sunderland_gov_uk: apply the council's Christmas and New Year collection moves (thanks @timw1977) (#8426)
+- fixed toronto_ca: keep holiday-shifted pickups off the holiday (thanks @adamerose) (#8433)
+- fixed muttenz_ch: follow the new calendar link, and accept any German weekday name if the calendar does not list weekdays per zone (#8559)
+- fixed ajl_mbh_de: fetch next year's calendar in December (#8564)
+- fixed republicservices_com: keep all pickup days of services collected more than once a week (#8567)
+- fixed awg_de: add a 30 s timeout to all requests, so an unreachable server no longer holds up the Home Assistant start for minutes (#8572)
+
+### Other
+
+- impactapps_com_au no longer offers Brisbane City Council for new setups; use brisbane_qld_gov_au instead. Existing configurations keep working (thanks @wongy123) (#8351)
+
+### Moving to 3.x: breaking changes
+
+This section is about the switch to 3.x only. Nothing here changes in v2.37.2. The [v3.0.0-beta.14 release notes](https://github.com/mampfes/hacs_waste_collection_schedule/releases/tag/v3.0.0-beta.14) have the details.
+
+**1. Waste types get uniform names**
+
+In 2.x every source passes on the provider's own wording. In 3.x almost all sources use the same standard names, shown in your Home Assistant language where a translation exists. For example, `Restavfall`, `Domestic refuse` and `Black bin` are all "General Waste" in English and "Restmüll" in German.
+
+- **This is intended, not an error.** A changed name does not need an issue.
+- **What you need to do:** check automations, templates, customisations, type filters and dashboard cards that compare an exact waste-type name, and switch them to the new name.
+- Combined rounds can appear as one entry per waste type, so a day can show more entries than before.
+- Please do report it if a collection is **missing**, has the **wrong date** or is assigned to the **wrong waste type** (for example paper shown as glass).
+
+**2. Sources that need new settings**
+
+- **nuernberger_land_de**: takes `city`, `street` and `house_number`. The 2.x `id` cannot be converted, so you have to set the source up again.
+- **gastrikeatervinnare_se**: needs the customer number and password for the provider's Mina sidor portal.
+- **subiaco_wa_gov_au**: needs an `address` instead of `area` / `day_of_week`.
+- **gotland_se**: `uprn` becomes `building_id`.
+- **hvcgroep_nl**: the `reinis` service is gone; use the `ics` source with the link from https://reinis.nl/kalender.
+- **abfallwirtschaft_sonneberg_de, openerz_metaodi_ch, gigu_de, laval_ca, abfall_hdh_de**: no longer presets of the `ics` source; add the source of the same name.
+- **doncaster_gov_uk** (`uprn`), **cheshire_east_gov_uk** (`verify`) and **mamirolle_info** (`_`): remove these arguments from your configuration.
+
+**3. Removed sources**
+
+- **newcastle_gov_uk**: use the ReCollect calendar via the `ics` source
+- **merton_gov_uk**: use the "London Borough of Merton (New)" calendar via the `ics` source
+- **allerdale_gov_uk**: use `cumberland_gov_uk`
+- **dillingen_saar_de**: use `muellmax_de` with `service: Evs`
+- **lrasha_de**: use `app_abfallplus_de`
+
+**4. No direct way back**
+
+3.x converts existing UI configurations to a new format that 2.x cannot load. Create a backup before switching; you need it to downgrade.
+
 ## [2.37.1] - 2026-12-16
 
 This is a patch release with fixes only: one source fix and five fixes to the config flow, YAML loading and calendar. There are no breaking changes and no action is needed.
