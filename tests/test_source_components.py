@@ -1681,10 +1681,24 @@ def test_brisbane_missing_ambiguous_and_unit_identity():
             module.Source("Example", "Test Rd", "1").fetch()
         session.get.return_value.json.return_value = {
             "total_count": 2,
-            "results": [record, record],
+            "results": [record, {**record, "collection_day": "FRIDAY"}],
         }
         with pytest.raises(module.SourceArgAmbiguousWithSuggestions):
             module.Source("Example", "Test Rd", "8/1").fetch()
+
+        # Duplicate records that agree on the schedule are not ambiguous.
+        session.get.return_value.json.side_effect = [
+            {
+                "total_count": 2,
+                "results": [record, {**record, "property_id": "duplicate"}],
+            },
+            {
+                "total_count": 1,
+                "results": [{"week_starting": "2099-01-05", "zone": "Zone 1"}],
+            },
+        ]
+        entries = module.Source("Example", "Test Rd", "8/1").fetch()
+        assert [e.type for e in entries] == ["Rubbish", "Recycling"]
 
 
 def test_brisbane_pagination_and_upstream_errors():

@@ -104,15 +104,20 @@ class Source:
                     self.street_number,
                     sorted({_street_number(record) for record in properties}),
                 )
-            if len(matches) != 1:
+            # The register lists some addresses more than once; that only matters
+            # when the records disagree on the schedule.
+            schedules = {
+                (_normalise(record["collection_day"]), _normalise(record["zone"]))
+                for record in matches
+            }
+            if len(schedules) != 1:
                 raise SourceArgAmbiguousWithSuggestions(
                     "street_number",
                     self.street_number,
                     sorted({_street_number(record) for record in matches}),
                 )
-            property_record = matches[0]
-            weekday = WEEKDAYS.index(_normalise(property_record["collection_day"]))
-            zone = _normalise(property_record["zone"])
+            collection_day, zone = schedules.pop()
+            weekday = WEEKDAYS.index(collection_day)
             if zone not in {"ZONE 1", "ZONE 2"}:
                 raise ValueError(f"Unknown Brisbane collection zone: {zone}")
             monday = today - timedelta(days=today.weekday())
