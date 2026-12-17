@@ -3,7 +3,6 @@
 HTTP uses the pipeline session; parsers emit dated records for a transformer.
 """
 
-import re
 from datetime import date, timedelta
 from typing import Any
 
@@ -31,19 +30,36 @@ WASTE_COLUMNS = {
 _EXCEL_EPOCH = date(1899, 12, 30)
 # Columns A..N of the Dateneingabe sheet (date, ..., zone letter, waste columns).
 _MAX_COLS = 14
-_ABFALL_PAGE = "https://amberg.de/abfallberatung/"
-_STREET_DIR_URL = "https://amberg.de/fileadmin/Abfallberatung/Abfuhrkalender/{year}/ICS/{year}_Strassenverzeichnis.json"
-_XLSX_URL = "https://amberg.de/fileadmin/Abfallberatung/Abfuhrkalender/{year}/ICS/Abfuhrkalender_{year}_Online{zone}.xlsx"
+# For 2027 the city dropped the year from its file names, so both known naming
+# schemes are tried for the current and the next year.
+_STREET_DIR_URLS = (
+    "https://amberg.de/fileadmin/Abfallberatung/Abfuhrkalender/{year}/ICS/{year}_Strassenverzeichnis.json",
+    "https://amberg.de/fileadmin/Abfallberatung/Abfuhrkalender/{year}/ICS/Strassenverzeichnis.json",
+)
+_XLSX_URLS = (
+    "https://amberg.de/fileadmin/Abfallberatung/Abfuhrkalender/{year}/ICS/Abfuhrkalender_{year}_Online{zone}.xlsx",
+    "https://amberg.de/fileadmin/Abfallberatung/Abfuhrkalender/{year}/ICS/Abfuhrkalender_Online{zone}.xlsx",
+)
 
 
-def _discover_year(session) -> str:
-    """Discover the current Abfuhrkalender year from the Abfallberatung overview page."""
-    response = session.get(_ABFALL_PAGE, timeout=30)
-    response.raise_for_status()
-    match = re.search("/abfallberatung/abfuhrkalender-(\\d{4})", response.text)
-    if match:
-        return match.group(1)
-    return str(date.today().year)
+def _years() -> list[int]:
+    today = date.today()
+    return [today.year, today.year + 1]
+
+
+def _get_published(session, urls: tuple[str, ...], timeout: int, **fmt) -> Any | None:
+    """Return the first URL variant that exists, or None if all of them are 404.
+
+    Only a 404 means "not published"; any other error is raised, so an outage
+    cannot silently drop a year.
+    """
+    for template in urls:
+        response = session.get(template.format(**fmt), timeout=timeout)
+        if response.status_code == 404:
+            continue
+        response.raise_for_status()
+        return response
+    return None
 
 
 def _parse_xlsx(
@@ -75,51 +91,52 @@ def _retrieve(source: BaseSource) -> Any:
         raise SourceArgumentRequired(
             "street or zone", "Either 'street' or 'zone' must be provided."
         )
-    year = _discover_year(source.session)
-    zone: str
-    if source.params["street"] is not None:
-        dir_url = _STREET_DIR_URL.format(year=year)
-        resp = source.session.get(dir_url, timeout=30)
-        resp.raise_for_status()
-        directory = resp.json()
-        street_key = (
-            next((k for k in directory[0].keys() if k != "gebiet"), None)
-            if directory
-            else None
-        )
-        if street_key is None:
-            raise ValueError("Unexpected street directory format")
-        match = next(
-            (
-                entry
-                for entry in directory
-                if entry[street_key] == source.params["street"]
-            ),
-            None,
-        )
-        if match is None:
-            all_streets = sorted(
-                entry[street_key] for entry in directory if street_key in entry
+    street_name = source.params["street"]
+    zone_param = source.params["zone"]
+    responses: list[tuple[Any, str, str]] = []
+    for year in _years():
+        zone: str
+        if street_name is not None:
+            resp = _get_published(source.session, _STREET_DIR_URLS, 30, year=year)
+            if resp is None:
+                continue
+            directory = resp.json()
+            street_key = (
+                next((k for k in directory[0].keys() if k != "gebiet"), None)
+                if directory
+                else None
             )
-            raise SourceArgumentNotFoundWithSuggestions(
-                "street", source.params["street"], all_streets
+            if street_key is None:
+                raise ValueError("Unexpected street directory format")
+            match = next(
+                (entry for entry in directory if entry[street_key] == street_name),
+                None,
             )
-        zone = match["gebiet"].upper()
-    else:
-        zone = str(source.params["zone"]).upper()
-        if zone not in VALID_ZONES:
-            raise SourceArgumentNotFoundWithSuggestions("zone", zone, VALID_ZONES)
-    zone_letter = zone[0]
-    sub_number = zone[1]
-    xlsx_url = _XLSX_URL.format(year=year, zone=zone)
-    resp = source.session.get(xlsx_url, timeout=60)
-    resp.raise_for_status()
-    return (resp, zone_letter, sub_number)
+            if match is None:
+                all_streets = sorted(
+                    entry[street_key] for entry in directory if street_key in entry
+                )
+                raise SourceArgumentNotFoundWithSuggestions(
+                    "street", street_name, all_streets
+                )
+            zone = match["gebiet"].upper()
+        else:
+            zone = str(zone_param).upper()
+            if zone not in VALID_ZONES:
+                raise SourceArgumentNotFoundWithSuggestions("zone", zone, VALID_ZONES)
+        xlsx = _get_published(source.session, _XLSX_URLS, 60, year=year, zone=zone)
+        if xlsx is not None:
+            responses.append((xlsx, zone[0], zone[1]))
+    if not responses:
+        raise ValueError("No Amberg calendar published for the current or next year")
+    return responses
 
 
 def _parse(source: BaseSource, raw) -> list[dict[str, Any]]:
-    resp, zone_letter, sub_number = raw
-    return _parse_xlsx(resp, zone_letter, sub_number, source)
+    collections: list[dict[str, Any]] = []
+    for resp, zone_letter, sub_number in raw:
+        collections.extend(_parse_xlsx(resp, zone_letter, sub_number, source))
+    return collections
 
 
 class CalendarRetriever(RetrieverFunc):
