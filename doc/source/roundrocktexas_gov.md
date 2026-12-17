@@ -31,4 +31,4 @@ waste_collection_schedule:
 ## Neighborhood Names
 
 The spelling, capitalisation, and punctuation used for the neighborhood should match one of the _"Neighborhood Name"_ entries found here: 
-https://devcorrpublicdatahub.blob.core.usgovcloudapi.net/garbage-recycling/garbagerecyclingzones.json
+https://corrdevstorage.blob.core.windows.net/garbage-recycling/garbagerecyclingzones.json
