@@ -2116,6 +2116,97 @@ class TestArcGisComponents:
             ]
 
 
+class TestPublishedHolidayMoves:
+    """Moves announced on a council's notice page, on synthetic pages."""
+
+    CHRISTMAS = datetime.date(2026, 12, 25)
+
+    @staticmethod
+    def _source(*responses):
+        source = MagicMock()
+        source.session.get.side_effect = responses
+        return source
+
+    @staticmethod
+    def _page(*cells):
+        page = MagicMock()
+        page.text = "".join(f"<td>{cell}</td>" for cell in cells)
+        return page
+
+    @pytest.mark.parametrize(
+        "text,expected",
+        [
+            (
+                "Friday 25 December 2026 | Collections move to Monday 28 December 2026",
+                {CHRISTMAS: datetime.date(2026, 12, 28)},
+            ),
+            (
+                "Friday 1 January Collections move to Monday 4 January",
+                {datetime.date(2027, 1, 1): datetime.date(2027, 1, 4)},
+            ),
+            (
+                "Thursday 31 December moves to Saturday 2 January",
+                {datetime.date(2026, 12, 31): datetime.date(2027, 1, 2)},
+            ),
+            (
+                "Friday 25 December No change "
+                "Monday 28 December Collections move to Tuesday 29 December",
+                {datetime.date(2026, 12, 28): datetime.date(2026, 12, 29)},
+            ),
+            ("Friday 25 December 2026 move to Friday 22 January 2027", {}),
+        ],
+    )
+    def test_reads_moves_from_the_page_text(self, text, expected):
+        from waste_collection_schedule.service.HolidayNotice import published_moves
+
+        assert published_moves(text, datetime.date(2026, 12, 18)) == expected
+
+    def test_last_years_undated_page_does_not_move_this_years_rows(self):
+        from waste_collection_schedule.service.HolidayNotice import published_moves
+
+        moves = published_moves(
+            "Thursday 25 December Collections move to Saturday 27 December",
+            self.CHRISTMAS,
+        )
+        assert self.CHRISTMAS not in moves
+
+    def test_moves_matching_rows_from_the_fallback_page(self):
+        from waste_collection_schedule.service.HolidayNotice import (
+            PublishedHolidayMoves,
+        )
+
+        source = self._source(
+            OSError("HTTP Error 403"),
+            self._page("Friday 25 December 2026", "Move to Monday 28 December 2026"),
+        )
+        rows = [(datetime.date(2026, 12, 18), "a"), (self.CHRISTMAS, "b")]
+        assert list(
+            PublishedHolidayMoves("https://x/1", "https://x/2")(rows, source)
+        ) == [
+            (datetime.date(2026, 12, 18), "a"),
+            (datetime.date(2026, 12, 28), "b"),
+        ]
+
+    def test_unavailable_page_leaves_the_rows_unchanged(self):
+        from waste_collection_schedule.service.HolidayNotice import (
+            PublishedHolidayMoves,
+        )
+
+        rows = [(self.CHRISTMAS, "a")]
+        source = self._source(OSError("HTTP Error 403"))
+        assert list(PublishedHolidayMoves("https://x")(rows, source)) == rows
+
+    def test_page_is_not_requested_outside_its_months(self):
+        from waste_collection_schedule.service.HolidayNotice import (
+            PublishedHolidayMoves,
+        )
+
+        rows = [(datetime.date(2026, 11, 4), "a")]
+        source = self._source()
+        assert list(PublishedHolidayMoves("https://x")(rows, source)) == rows
+        source.session.get.assert_not_called()
+
+
 class TestPreprocessors:
     """Shared preprocessors, tested directly on synthetic records."""
 

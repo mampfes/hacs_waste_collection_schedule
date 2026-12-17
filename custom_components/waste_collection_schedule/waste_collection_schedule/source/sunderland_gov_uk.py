@@ -10,6 +10,7 @@ from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import postcode, street_address
 from waste_collection_schedule.exceptions import SourceArgumentNotFoundWithSuggestions
 from waste_collection_schedule.service.GossForm import GossJsonParser
+from waste_collection_schedule.service.HolidayNotice import PublishedHolidayMoves
 from waste_collection_schedule.service.HtmlForms import FormStep, HtmlFormRetriever
 from waste_collection_schedule.transformers import RowTransformer
 
@@ -145,7 +146,16 @@ class Source(BaseSource):
         ),
     )
     parse = GossJsonParser("ADDRESSSEARCH_1")
-    preprocess = preprocessors.ExplodeList(_rows)
+    # The schedule keeps the normal pattern over Christmas and New Year; the
+    # revised days are only on the council's Christmas page.
+    preprocess = preprocessors.Compose(
+        preprocessors.ExplodeList(_rows),
+        PublishedHolidayMoves(
+            "https://www.sunderland.gov.uk/christmas-bins",
+            "https://www.sunderland.gov.uk/article/14902/Christmas-bin-days",
+        ),
+        preprocessors.Deduplicate(),
+    )
     transform = RowTransformer(
         clean=_label,
         type_value_map={

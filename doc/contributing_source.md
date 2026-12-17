@@ -508,6 +508,8 @@ Use `parsers.JsObjectParser({name: pattern, ...})` for object literals captured 
 
 `service.GossForm.GossJsonParser(*path)` reads a result object from the page's base64-encoded `FormData`, including omitted base64 padding. Missing paths or empty result objects raise. This differs from `GossVariablesParser`, which reads `SerializedVariables`.
 
+`service.HolidayNotice.PublishedHolidayMoves(url, ...)` is a preprocess step for a council whose schedule keeps the normal pattern over Christmas and announces the revised days on a page of its own ("Friday 25 December | Collections move to Monday 28 December"). It requests the page only when a row falls in `months` (default December and January), moves the matching `(date, key)` rows, and logs and passes the rows through when the page is unavailable. See `sunderland_gov_uk`.
+
 `service.MyArea.MyAreaParser` reads My Area bin-summary cards or the linked WebAspx round calendar. Pair `calendar_uprn` with `FanOutRetriever(include_prepared=True)` to fetch a linked calendar only when one is advertised. When a calendar is present, its dates replace the summary dates, which can conflate alternating rounds.
 
 `service.KmlZones.KmlWeekdayZoneParser` combines a Nominatim point response and a KML map response. Configure the folder name, the label patterns that capture each service's weekday list, and the provider's weekday vocabulary. It selects the first published polygon covering the point and returns weekday/type records for `RecurrenceExpander`. Invalid addresses and addresses outside the zones raise argument errors; missing or unrecognised zone data raises a shape error instead of returning an empty calendar.
