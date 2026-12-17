@@ -3,7 +3,7 @@
 The public OpenERZ API (https://openerz.metaodi.ch) publishes iCal feeds for
 Zürich and partner municipalities. Regions and collection areas are listed by
 ``/api/parameter/regions`` and ``/api/parameter/areas``; a postcode is required
-for some regions (e.g. Zürich, Langnau) and unused for others (e.g. Basel).
+for some regions (e.g. Zürich) and unused for others (e.g. Basel, St. Gallen).
 
 The calendar is requested as ``/api/calendar.ics`` with a start/end window
 computed from the calendar year (current year plus the next, when published).
@@ -25,6 +25,7 @@ from waste_collection_schedule import field_terms, parsers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import cascading_select, text_field
+from waste_collection_schedule.regions import region
 from waste_collection_schedule.service.ICS import IcsFeedsParser, IcsSessionRetriever
 from waste_collection_schedule.transformers import ICSTransformer
 
@@ -45,7 +46,7 @@ _REGION_LABELS = {
     "hombrechtikon": "Hombrechtikon",
     "horgen": "Horgen",
     "kilchberg": "Kilchberg",
-    "langnau": "Langnau",
+    "langnau": "Langnau am Albis",
     "oberrieden": "Oberrieden",
     "richterswil": "Richterswil",
     "rueschlikon": "Rüschlikon",
@@ -104,6 +105,10 @@ class Source(BaseSource):
     SOURCE_CODEOWNERS: ClassVar[list[str]] = ["@bbr111"]
     RAISE_ON_EMPTY = True
 
+    REGIONS = tuple(
+        region(label, region=slug) for slug, label in _REGION_LABELS.items()
+    )
+
     WASTE_TYPES: ClassVar[list] = [
         wt.GENERAL_WASTE,
         wt.ORGANIC,
@@ -120,6 +125,7 @@ class Source(BaseSource):
         "Zürich 8048": {"region": "zurich", "zip": "8048", "area": "8048"},
         "Langnau 8135": {"region": "langnau", "zip": "8135"},
         "Wädenswil area C": {"region": "waedenswil", "area": "C"},
+        "St. Gallen area A": {"region": "stgallen", "area": "A"},
     }
 
     ERROR_TEST_CASES: ClassVar[dict] = {
@@ -129,23 +135,23 @@ class Source(BaseSource):
     HOWTO: ClassVar[dict[str, str]] = {
         "en": (
             "Select your region. Enter a postcode if the region uses one "
-            "(for example Zürich or Langnau); some regions such as Basel do "
-            "not. Then pick a collection area if the region has any — the "
-            "field is skipped when the API lists none."
+            "(for example Zürich); leave it empty for regions that do not, "
+            "such as Basel or St. Gallen. Then pick a collection area if the "
+            "region has any — the field is skipped when the API lists none."
         ),
         "de": (
             "Wählen Sie Ihre Region. Geben Sie eine Postleitzahl ein, wenn "
-            "die Region eine verwendet (zum Beispiel Zürich oder Langnau); "
-            "einige Regionen wie Basel tun das nicht. Anschließend wählen "
-            "Sie ein Sammelgebiet, falls die Region welche anbietet — das "
-            "Feld entfällt, wenn die API keines listet."
+            "die Region eine verwendet (zum Beispiel Zürich); bei Regionen "
+            "ohne Postleitzahl wie Basel oder St. Gallen lassen Sie das Feld "
+            "leer. Anschließend wählen Sie ein Sammelgebiet, falls die Region "
+            "welche anbietet — das Feld entfällt, wenn die API keines listet."
         ),
         "fr": (
             "Sélectionnez votre région. Saisissez un code postal si la région "
-            "en utilise un (tels que Zurich ou Langnau) ; certaines "
-            "régions comme Bâle n'en ont pas. Choisissez ensuite une zone de "
-            "collecte si la région en propose — le champ est masqué lorsque "
-            "l'API n'en liste aucune."
+            "en utilise un (comme Zurich) ; laissez le champ vide pour les "
+            "régions sans code postal, comme Bâle ou Saint-Gall. Choisissez "
+            "ensuite une zone de collecte si la région en propose — le champ "
+            "est masqué lorsque l'API n'en liste aucune."
         ),
     }
 
