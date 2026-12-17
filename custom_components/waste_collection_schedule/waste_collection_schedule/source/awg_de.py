@@ -51,6 +51,8 @@ ICON_MAP = {
 }
 
 
+TIMEOUT = 30  # seconds; requests has no default timeout and would block HA startup
+
 API_URL = (
     "https://wastemanagement.awg.de/WasteManagementDonauwald/WasteManagementServlet"
 )
@@ -111,13 +113,21 @@ class Source:
             init_request, action="CITYCHANGED", period=calendar, **kwargs
         )
         city_response = session.post(
-            API_URL, headers=self._headers(), data=payload, verify=False
+            API_URL,
+            headers=self._headers(),
+            data=payload,
+            verify=False,
+            timeout=TIMEOUT,
         )
         payload = self._payload(
             city_response.text, action="forward", period=calendar, **self._address()
         )
         final_response = session.post(
-            API_URL, headers=self._headers(), data=payload, verify=False
+            API_URL,
+            headers=self._headers(),
+            data=payload,
+            verify=False,
+            timeout=TIMEOUT,
         )
 
         payload = self._payload(
@@ -128,7 +138,11 @@ class Source:
         )
 
         ics_response = session.post(
-            API_URL, headers=self._headers(), data=payload, verify=False
+            API_URL,
+            headers=self._headers(),
+            data=payload,
+            verify=False,
+            timeout=TIMEOUT,
         )
         return self._ics.convert(ics_response.text)
 
@@ -138,6 +152,7 @@ class Source:
         init_request = session.get(
             f"{API_URL}?SubmitAction=wasteDisposalServices&InFrameMode=true",
             verify=False,
+            timeout=TIMEOUT,
         ).text
         if calendars := re.findall('NAME="Zeitraum" VALUE="([^"]+?)"', init_request):
             dates = [
