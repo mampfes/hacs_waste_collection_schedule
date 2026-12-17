@@ -4990,6 +4990,7 @@ If you already have enough information for your municipality/region, you are ver
 - [TEMAB (Tierp)](/doc/source/avfallsapp_se.md) / temab.tierp.se
 - [Timrå kommun](/doc/source/timra_se.md) / timra.se
 - [Trollhättan Energi](/doc/source/trollhattanenergi_se.md) / trollhattanenergi.se
+- [Tyresö](/doc/source/avfallsapp_se.md) / tyreso.se
 - [Uddevalla Energi](/doc/source/uddevallaenergi_se.md) / uddevallaenergi.se/privat/sophamtning.html
 - [Umeå](/doc/source/vakin_se.md) / vakin.se
 - [Upplands-Bro](/doc/source/avfallsapp_se.md) / upplands-bro.se

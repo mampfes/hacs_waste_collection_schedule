@@ -36270,6 +36270,14 @@
       "id": "trollhattanenergi_se"
     },
     {
+      "title": "Tyres\u00f6",
+      "module": "avfallsapp_se",
+      "default_params": {
+        "service_provider": "tyreso"
+      },
+      "id": "avfallsapp_se"
+    },
+    {
       "title": "Uddevalla Energi",
       "module": "uddevallaenergi_se",
       "default_params": {},
