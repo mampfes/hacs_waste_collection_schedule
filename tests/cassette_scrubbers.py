@@ -412,7 +412,8 @@ def _vattenmiljoresurs_se(
 ) -> None:
     """Keep the address rows used by the Sitevision widget's calendar."""
     from waste_collection_schedule.service.SitevisionGarbageCalendar import (
-        _address_matches,
+        _matches,
+        _same_house,
     )
 
     for interaction in interactions:
@@ -422,7 +423,8 @@ def _vattenmiljoresurs_se(
         payload["allAddresses"] = [
             entry
             for entry in payload.get("allAddresses", [])
-            if _address_matches(args["street_address"], entry.get("hamtstalle", ""))
+            if _matches(args["street_address"], entry)
+            or _same_house(args["street_address"], entry)
         ]
         _set_json(interaction, payload)
 
