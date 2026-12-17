@@ -34,6 +34,39 @@ def _set_json(interaction: dict, value: Any) -> None:
     interaction["content_b64"] = base64.b64encode(raw.encode("utf-8")).decode("ascii")
 
 
+def _app_abfallplus_de(
+    interactions: list[dict], args: dict[str, Any], today: str
+) -> None:
+    """Pin the wall-clock consent timestamp the wizard sends to ``finish/``.
+
+    ``f_datenschutz`` (sent with the wizard's final ``finish/`` request) is
+    ``datetime.now()`` at recording time, but replay freezes the clock to the recording date (midnight), so the recorded request would
+    never match. Rewrite it to midnight of the recording day and recompute the
+    key hash the way ``cassette._prepared_key`` does.
+    """
+    import hashlib
+
+    import requests
+
+    for interaction in interactions:
+        if not interaction["url"].endswith("/finish/"):
+            continue
+        payload = json.loads(interaction["body"])
+        pairs = [
+            (k, today.replace("-", "") + "000000" if k == "f_datenschutz" else v)
+            for k, v in payload["body"]
+        ]
+        payload["body"] = [list(pair) for pair in pairs]
+        interaction["body"] = json.dumps(
+            payload, ensure_ascii=False, separators=(",", ":")
+        )
+        prepared = requests.Request(
+            interaction["method"], interaction["url"], data=pairs
+        ).prepare()
+        digest = hashlib.sha1(repr(prepared.body).encode("utf-8")).hexdigest()[:10]
+        interaction["key"] = f"{interaction['method']} {interaction['url']} {digest}"
+
+
 def _dardanup_wa_gov_au(
     interactions: list[dict], args: dict[str, Any], today: str
 ) -> None:
@@ -959,6 +992,7 @@ SCRUBBERS: dict[str, Scrubber] = {
     "airdrie_ca": _airdrie_ca,
     "tkeliai_lt": _tkeliai_lt,
     "vannas_se": _vannas_se,
+    "app_abfallplus_de": _app_abfallplus_de,
 }
 
 CHOICE_SCRUBBERS = {

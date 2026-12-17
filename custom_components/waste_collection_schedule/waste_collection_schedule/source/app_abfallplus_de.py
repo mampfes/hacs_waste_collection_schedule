@@ -28,6 +28,44 @@ from waste_collection_schedule.transformers import JsonTransformer
 # discoverable README / sources.json listings only; it pre-fills the app id, and
 # the rest of the cascade is resolved live.
 
+# Bonn (de.k4systems.bonnorange). The app returns "Gelbe Großbehälter" and
+# "Graue Großbehälter" for every address compared so far, whether or not the
+# household has such containers. They must not be merged into the regular yellow
+# and residual types, or households without them get wrong dates, so each gets
+# its own source-mapped type (auto_resolve=False: resolve() never returns them).
+_GELBE_GROSSBEHAELTER = wt.WasteType(
+    id="app_abfallplus_de:gelbe_grossbehaelter",
+    icon=wt.RECYCLABLES.icon,
+    color=wt.RECYCLABLES.color,
+    names={"en": "Yellow large containers", "de": "Gelbe Großbehälter"},
+    auto_resolve=False,
+)
+_GRAUE_GROSSBEHAELTER = wt.WasteType(
+    id="app_abfallplus_de:graue_grossbehaelter",
+    icon=wt.GENERAL_WASTE.icon,
+    color=wt.GENERAL_WASTE.color,
+    names={"en": "Grey large containers", "de": "Graue Großbehälter"},
+    auto_resolve=False,
+)
+
+# Bonn labels; every one also comes as "<label> (verlegt)" (rescheduled
+# pickup), which is the same stream and so maps to the same type.
+_BONN_TYPES = {
+    "Bioabfallbehälter": wt.ORGANIC,
+    "Papierbehälter": wt.PAPER,
+    "Restabfallbehälter": wt.GENERAL_WASTE,
+    "Gelbe Behälter": wt.RECYCLABLES,
+    "Gelbe Großbehälter": _GELBE_GROSSBEHAELTER,
+    "Graue Großbehälter": _GRAUE_GROSSBEHAELTER,
+    "Sperrmüll": wt.BULKY_WASTE,
+    "Weihnachtsbäume": wt.GARDEN_WASTE,
+}
+_BONN_TYPE_MAP = {
+    label + suffix: waste_type
+    for label, waste_type in _BONN_TYPES.items()
+    for suffix in ("", " (verlegt)")
+}
+
 
 @final
 class Source(BaseSource):
@@ -47,6 +85,9 @@ class Source(BaseSource):
         wt.RECYCLABLES,
         wt.GARDEN_WASTE,
         wt.HAZARDOUS,
+        wt.BULKY_WASTE,
+        _GELBE_GROSSBEHAELTER,
+        _GRAUE_GROSSBEHAELTER,
     ]
 
     TEST_CASES: ClassVar[dict] = {
@@ -139,6 +180,7 @@ class Source(BaseSource):
             "Schad- und Problemstoffannahme": wt.HAZARDOUS,
             "Gewerbetour 14-täglich -": wt.GENERAL_WASTE,
             "Gewerbetour wöchentlich -": wt.GENERAL_WASTE,
+            **_BONN_TYPE_MAP,
         },
     )
 
