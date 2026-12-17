@@ -97,7 +97,9 @@
   },
   "brisbane_qld_gov_au": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/brisbane_qld_gov_au.md",
-    "howto": {},
+    "howto": {
+      "en": "Enter the suburb, the street name with its abbreviated type (e.g. 'Park Rd') and the street number as listed in the council's open data at https://data.brisbane.qld.gov.au/explore/dataset/waste-collection-days-collection-days/. Put a unit number before the house number ('8/1') and any suffix after it ('12A'). Green bin days are listed for every address, including units without a green bin."
+    },
     "urls": {}
   },
   "bundaberg_qld_gov_au": {

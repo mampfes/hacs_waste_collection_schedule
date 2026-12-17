@@ -163,14 +163,6 @@
       "id": "brisbane_qld_gov_au"
     },
     {
-      "title": "Brisbane City Council",
-      "module": "impactapps_com_au",
-      "default_params": {
-        "service": "Brisbane City Council"
-      },
-      "id": "impactapps_com_au"
-    },
-    {
       "title": "Bundaberg Regional Council",
       "module": "bundaberg_qld_gov_au",
       "default_params": {},
