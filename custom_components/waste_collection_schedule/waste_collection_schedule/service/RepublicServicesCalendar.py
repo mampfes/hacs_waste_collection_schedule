@@ -86,13 +86,18 @@ class _CalendarClient:
                         and period_unit.lower() in ("w", "week")
                         and item.get("nextServiceDays")
                     ):
-                        seed = datetime.strptime(
-                            item["nextServiceDays"][0], "%Y-%m-%d"
-                        ).date()
+                        # A service collected more than once per period lists one
+                        # seed per pickup day, so project from every entry.
                         interval = timedelta(weeks=period_length)
-                        for current in recurrence.recurring_within(
-                            seed, interval, not_before=seed, until=end_date
-                        ):
+                        projected: set[date] = set()
+                        for day in item["nextServiceDays"]:
+                            seed = datetime.strptime(day, "%Y-%m-%d").date()
+                            projected.update(
+                                recurrence.recurring_within(
+                                    seed, interval, not_before=seed, until=end_date
+                                )
+                            )
+                        for current in sorted(projected):
                             schedule.append(
                                 {
                                     "date": current,
