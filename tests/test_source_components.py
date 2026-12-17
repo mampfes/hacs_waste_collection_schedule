@@ -552,6 +552,53 @@ def test_pendle_other_collections_continue_in_winter(title):
     assert [entry["date"] for entry in entries] == expected_dates
 
 
+@pytest.mark.parametrize(
+    ("area", "expected"),
+    [
+        (
+            "Friday2",
+            [
+                # New Year's Day: Friday Jan 2 moved to Saturday Jan 3.
+                (date(2026, 1, 3), "GreenBin"),
+                (date(2026, 1, 9), "GreenBin"),
+                (date(2026, 1, 9), "Garbage"),
+                (date(2026, 1, 9), "ChristmasTree"),
+                # Christmas Day: Friday Dec 25 moved to Saturday Dec 26.
+                (date(2026, 12, 26), "GreenBin"),
+                (date(2026, 12, 26), "Garbage"),
+            ],
+        ),
+        (
+            "Thursday1",
+            [
+                # New Year's Day: Thursday Jan 1 moved to Friday Jan 2.
+                (date(2026, 1, 2), "GreenBin"),
+                (date(2026, 1, 2), "Garbage"),
+                (date(2026, 1, 8), "GreenBin"),
+                (date(2026, 1, 8), "Recycling"),
+            ],
+        ),
+    ],
+)
+def test_toronto_holiday_shifted_pickups_stay_off_the_holiday(area, expected) -> None:
+    """WeekStarting holds the shifted date; the cells keep the usual weekday."""
+    module = import_module("waste_collection_schedule.service.TorontoSwms")
+    source = MagicMock()
+    response = MagicMock(
+        text=(
+            "_id,Calendar,WeekStarting,GreenBin,Garbage,Recycling,YardWaste,"
+            " ChristmasTree\n"
+            "209,Thursday1,2026-01-02,R,R,0,0,0\n"
+            "210,Thursday1,2026-01-08,R,0,R,0,0\n"
+            "367,Friday2,2026-01-03,F,0,0,0,0\n"
+            "368,Friday2,2026-01-09,F,F,0,0,F\n"
+            "418,Friday2,2026-12-26,F,F,0,0,0\n"
+        )
+    )
+    with patch.dict(module._AREAS, {source: area}):
+        assert module.TorontoSwmsParser()(response, source) == expected
+
+
 def test_enfield_address_match_uses_whole_house_number() -> None:
     module = import_module("waste_collection_schedule.service.EnfieldCalendar")
     normalized_input = module._CalendarClient._normalize_address(
