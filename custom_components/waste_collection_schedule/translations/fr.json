@@ -17536,6 +17536,33 @@
         },
         "data_description": {}
       },
+      "args_waldeck_stadt_de": {
+        "title": "Configurer la Source",
+        "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
+        "data": {
+          "calendar_title": "Titre du Calendrier",
+          "ortsteil": "Quartier",
+          "strasse": "Rue"
+        },
+        "data_description": {
+          "calendar_title": "Un nom plus lisible ou convivial pour le calendrier des déchets. Si aucun n'est fourni, le nom renvoyé par la source sera utilisé.",
+          "ortsteil": "Votre quartier ou partie de la commune.",
+          "strasse": "Le nom de votre rue."
+        }
+      },
+      "reconfigure_waldeck_stadt_de": {
+        "title": "Reconfigurer la Source",
+        "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
+        "data": {
+          "calendar_title": "Titre du Calendrier",
+          "ortsteil": "Quartier",
+          "strasse": "Rue"
+        },
+        "data_description": {
+          "ortsteil": "Votre quartier ou partie de la commune.",
+          "strasse": "Le nom de votre rue."
+        }
+      },
       "args_ics_wetzlar_de": {
         "title": "Configurer la Source",
         "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
@@ -20357,6 +20384,28 @@
           "calendar_title": "Titre du Calendrier",
           "district": "District",
           "domestic": "Domestic"
+        },
+        "data_description": {}
+      },
+      "args_gomisuke_jp": {
+        "title": "Configurer la Source",
+        "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
+        "data": {
+          "calendar_title": "Titre du Calendrier",
+          "app_id": "App Id",
+          "area": "Zone"
+        },
+        "data_description": {
+          "calendar_title": "Un nom plus lisible ou convivial pour le calendrier des déchets. Si aucun n'est fourni, le nom renvoyé par la source sera utilisé."
+        }
+      },
+      "reconfigure_gomisuke_jp": {
+        "title": "Reconfigurer la Source",
+        "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
+        "data": {
+          "calendar_title": "Titre du Calendrier",
+          "app_id": "App Id",
+          "area": "Zone"
         },
         "data_description": {}
       },

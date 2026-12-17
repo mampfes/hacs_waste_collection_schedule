@@ -17536,6 +17536,33 @@
         },
         "data_description": {}
       },
+      "args_waldeck_stadt_de": {
+        "title": "Konfigurera källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "ortsteil": "Distrikt",
+          "strasse": "Gata"
+        },
+        "data_description": {
+          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
+          "ortsteil": "Ditt distrikt eller del av kommunen.",
+          "strasse": "Ditt gatunamn."
+        }
+      },
+      "reconfigure_waldeck_stadt_de": {
+        "title": "Konfigurera om källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "ortsteil": "Distrikt",
+          "strasse": "Gata"
+        },
+        "data_description": {
+          "ortsteil": "Ditt distrikt eller del av kommunen.",
+          "strasse": "Ditt gatunamn."
+        }
+      },
       "args_ics_wetzlar_de": {
         "title": "Konfigurera källa",
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
@@ -20357,6 +20384,28 @@
           "calendar_title": "Kalendernamn",
           "district": "Distrikt",
           "domestic": "Domestic"
+        },
+        "data_description": {}
+      },
+      "args_gomisuke_jp": {
+        "title": "Konfigurera källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "app_id": "App Id",
+          "area": "Area"
+        },
+        "data_description": {
+          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger."
+        }
+      },
+      "reconfigure_gomisuke_jp": {
+        "title": "Konfigurera om källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "app_id": "App Id",
+          "area": "Area"
         },
         "data_description": {}
       },

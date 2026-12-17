@@ -3026,6 +3026,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Stadt Unterschleißheim](/doc/source/awido_de.md) / unterschleissheim.de
 - [Stadt Verl](/doc/source/verl_de.md) / verl.de
 - [Stadt Vlotho](/doc/ics/abfall_export_vcal.md) / vlotho.de
+- [Stadt Waldeck](/doc/source/waldeck_stadt_de.md) / waldeck-stadt.de
 - [Stadt Wetzlar](/doc/ics/wetzlar_de.md) / wetzlar.de
 - [Stadt Wittenberge (Landkreis Prignitz)](/doc/source/abfall_io.md) / landkreis-prignitz.de
 - [Stadtbetrieb Frechen](/doc/ics/stadtbetrieb_frechen_de.md) / stadtbetrieb-frechen.de
@@ -4344,8 +4345,12 @@ If you already have enough information for your municipality/region, you are ver
 <details>
 <summary>Japan</summary>
 
+- [Gomisuke (ゴミスケ)](/doc/source/gomisuke_jp.md) / gomisuke.jp
 - [Osaka City (大阪市)](/doc/source/city_osaka_lg_jp.md) / city.osaka.lg.jp/kankyo/page/0000370521.html
 - [ThreeR](/doc/source/delight_system_com.md) / threer1.delight-system.com
+- [小金井市 / Koganei](/doc/source/gomisuke_jp.md) / gomisuke.jp
+- [武蔵村山市 / Musashimurayama](/doc/source/gomisuke_jp.md) / gomisuke.jp
+- [長岡京市 / Nagaokakyo](/doc/source/gomisuke_jp.md) / gomisuke.jp
 </details>
 
 <details>

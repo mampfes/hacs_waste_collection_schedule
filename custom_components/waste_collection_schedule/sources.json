@@ -22391,6 +22391,12 @@
       "id": "ics_abfall_export_vcal"
     },
     {
+      "title": "Stadt Waldeck",
+      "module": "waldeck_stadt_de",
+      "default_params": {},
+      "id": "waldeck_stadt_de"
+    },
+    {
       "title": "Stadt Wetzlar",
       "module": "ics",
       "default_params": {},
@@ -32057,6 +32063,12 @@
   ],
   "Japan": [
     {
+      "title": "Gomisuke (\u30b4\u30df\u30b9\u30b1)",
+      "module": "gomisuke_jp",
+      "default_params": {},
+      "id": "gomisuke_jp"
+    },
+    {
       "title": "Osaka City (\u5927\u962a\u5e02)",
       "module": "city_osaka_lg_jp",
       "default_params": {},
@@ -32067,6 +32079,30 @@
       "module": "delight_system_com",
       "default_params": {},
       "id": "delight_system_com"
+    },
+    {
+      "title": "\u5c0f\u91d1\u4e95\u5e02 / Koganei",
+      "module": "gomisuke_jp",
+      "default_params": {
+        "app_id": "0013"
+      },
+      "id": "gomisuke_jp"
+    },
+    {
+      "title": "\u6b66\u8535\u6751\u5c71\u5e02 / Musashimurayama",
+      "module": "gomisuke_jp",
+      "default_params": {
+        "app_id": "0034"
+      },
+      "id": "gomisuke_jp"
+    },
+    {
+      "title": "\u9577\u5ca1\u4eac\u5e02 / Nagaokakyo",
+      "module": "gomisuke_jp",
+      "default_params": {
+        "app_id": "0027"
+      },
+      "id": "gomisuke_jp"
     }
   ],
   "Liechtenstein": [

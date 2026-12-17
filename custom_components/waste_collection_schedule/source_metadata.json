@@ -4003,6 +4003,14 @@
     },
     "urls": {}
   },
+  "waldeck_stadt_de": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/waldeck_stadt_de.md",
+    "howto": {
+      "de": "Wählen Sie Ihren Ortsteil und anschließend Ihre Straße aus der Liste, die für diesen Ortsteil geladen wird.",
+      "en": "Select your district (Ortsteil), then your street from the list that loads for that district."
+    },
+    "urls": {}
+  },
   "ics_wetzlar_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/ics/wetzlar_de.md",
     "howto": {
@@ -4671,6 +4679,13 @@
     "howto": {
       "en": "Visit [https://araccolta.it/#calendario](https://araccolta.it/#calendario) and select your district (Quartiere) write the argument exactly like in the URL after clicking on your district.",
       "it": "Visita [https://araccolta.it/#calendario](https://araccolta.it/#calendario) e seleziona il tuo quartiere, scrivi l'argomento esattamente come nell'URL dopo aver cliccato sul tuo quartiere."
+    },
+    "urls": {}
+  },
+  "gomisuke_jp": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/gomisuke_jp.md",
+    "howto": {
+      "en": "Select your municipality and then your collection area. The area is shown in the municipality's Gomisuke app after selecting your neighbourhood (e.g. `1` for the first area, or the neighbourhood name like `本町、中藤、中央、神明、学園3丁目`)."
     },
     "urls": {}
   },
