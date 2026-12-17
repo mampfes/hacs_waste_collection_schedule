@@ -2266,6 +2266,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Garlebsen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Gehrenrode](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Gelbe Tonne München-Ost (Knettenbrech + Gurdulic)](/doc/source/gelbe_tonne_muenchen_ost_de.md) / gelbe-tonne-muenchen-ost.de
+- [Gelbe Tonne München-West](/doc/source/gelbe_tonne_muenchen_west_de.md) / rmg-gmbh.de
 - [Gelber Sack Stuttgart](/doc/ics/gelbersack_stuttgart_de.md) / gelbersack-stuttgart.de
 - [Geldern](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Gelnhausen (MyMuell App)](/doc/source/jumomind_de.md) / mymuell.de

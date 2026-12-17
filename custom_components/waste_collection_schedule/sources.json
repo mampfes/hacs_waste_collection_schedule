@@ -16103,6 +16103,12 @@
       "id": "gelbe_tonne_muenchen_ost_de"
     },
     {
+      "title": "Gelbe Tonne M\u00fcnchen-West",
+      "module": "gelbe_tonne_muenchen_west_de",
+      "default_params": {},
+      "id": "gelbe_tonne_muenchen_west_de"
+    },
+    {
       "title": "Gelber Sack Stuttgart",
       "module": "ics",
       "default_params": {},
