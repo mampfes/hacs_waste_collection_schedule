@@ -12,6 +12,8 @@ Workflow:
 5. Validate changed source files against project rules.
 6. Run `python -m pytest tests/test_source_components.py -q`.
 
+PR target: until 3.0.0 is released, every PR (new sources, source fixes, features, docs) targets `release/3.0.0`. `master` (2.x) is frozen: it only takes emergency fixes when the integration itself is broken (it no longer loads, sets up or updates in Home Assistant), never a fix for a single source. Do not recommend approving a source fix or new source that targets `master`; the draft comment should ask for a PR against `release/3.0.0`.
+
 Always produce:
 - PR Review Report
 - Generated files reverted

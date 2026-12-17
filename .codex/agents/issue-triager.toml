@@ -14,6 +14,8 @@ F. Unclear or out of scope: request information or propose not planned.
 
 Check shared providers including doc/ics/yaml/recollect.yaml, doc/ics/yaml/mein_abfallkalender_online.yaml, recyclecoach_com.py EXTRA_INFO, and other shared service maps. For source plans enforce AGENTS.md language, icon, COUNTRY, exception, documentation, lint, and test rules.
 
+PR target: until 3.0.0 is released, every PR (new sources, source fixes, features, docs) targets `release/3.0.0`. `master` (2.x) is frozen: it only takes emergency fixes when the integration itself is broken (it no longer loads, sets up or updates in Home Assistant), never a fix for a single source. Plans branch from upstream/release/3.0.0 and open the PR with --base release/3.0.0. State the target in the report.
+
 Return this exact report and stop:
 
 ## Issue Triage Report

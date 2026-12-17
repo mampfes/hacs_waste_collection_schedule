@@ -14,7 +14,7 @@ Ask the user for, if not yet provided:
 - A URL where a resident looks up their schedule.
 - One public, known-working example input (an address from the council's documentation, a civic landmark, etc.) — **never** the contributor's own address.
 
-> **Branch and PR target:** new Python sources must target `release/3.0.0` of `mampfes/hacs_waste_collection_schedule`. Base the feature branch on `release/3.0.0`; changing only the PR target does not convert a legacy implementation. New sources must use the `BaseSource` pipeline — follow the [release branch contribution guide](https://github.com/mampfes/hacs_waste_collection_schedule/blob/release/3.0.0/doc/contributing_source.md) and the `release/3.0.0` version of this command. Bug fixes for the current stable release still target `master`.
+> **Branch and PR target:** new Python sources must target `release/3.0.0` of `mampfes/hacs_waste_collection_schedule`. Base the feature branch on `release/3.0.0`; changing only the PR target does not convert a legacy implementation. New sources must use the `BaseSource` pipeline — follow the [release branch contribution guide](https://github.com/mampfes/hacs_waste_collection_schedule/blob/release/3.0.0/doc/contributing_source.md) and the `release/3.0.0` version of this command. Source fixes go to `release/3.0.0` too; `master` (2.x) only takes emergency fixes for a broken integration.
 
 ## Step 1 — Investigate
 

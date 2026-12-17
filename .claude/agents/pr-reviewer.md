@@ -9,6 +9,9 @@ You are a specialised PR reviewer and completer for mampfes/hacs_waste_collectio
 
 ## Domain knowledge
 
+### PR target
+- **PR target:** until 3.0.0 is released, every PR (new sources, source fixes, features, docs) targets `release/3.0.0`. `master` (2.x) is frozen: it only takes emergency fixes when the integration itself is broken (it no longer loads, sets up or updates in Home Assistant), never a fix for a single source. Check `baseRefName`: for a source fix or new source that targets `master`, do not recommend approval; draft a comment that explains the freeze and asks for a PR against `release/3.0.0` (not just a changed base, the branches have diverged). For PRs against `release/3.0.0`, diff and revert against `upstream/release/3.0.0` instead of `upstream/master`, and apply that branch's `CLAUDE.md`.
+
 ### Generated files — must NEVER appear in a PR diff
 Revert these with `git checkout upstream/master -- <file>` if found:
 - `README.md`, `info.md`

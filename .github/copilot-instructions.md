@@ -40,7 +40,7 @@ ruff check --fix <path> && ruff format <path>                    # lint + format
 pre-commit install                                               # activate git hook (run once after cloning)
 ```
 
-New-source PRs target `release/3.0.0` of `mampfes/hacs_waste_collection_schedule`. Bug fixes for the current stable release target `master`; existing legacy sources do not require migration for a fix.
+Until 3.0.0 is released, every PR (new sources, source fixes, features, docs) targets `release/3.0.0`. `master` (2.x) is frozen: it only takes emergency fixes when the integration itself is broken (it no longer loads, sets up or updates in Home Assistant), never a fix for a single source. The repository is `mampfes/hacs_waste_collection_schedule`; base the feature branch on `release/3.0.0`. Existing legacy sources do not require migration for a fix.
 
 ## Copilot commands and agents
 
