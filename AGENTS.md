@@ -17,7 +17,7 @@ Source modules live at `custom_components/waste_collection_schedule/waste_collec
 
 ## Branch and architecture
 
-Until 3.0.0 is released, every PR (new sources, source fixes, features, docs) targets `release/3.0.0`. `master` (2.x) is frozen: it only takes emergency fixes when the integration itself is broken (it no longer loads, sets up or updates in Home Assistant), never a fix for a single source. An emergency fix on `master` must also land on `release/3.0.0` if the problem exists there.
+Until 3.0.0 is released, every PR (new sources, source fixes, features, docs) targets `release/3.0.0`. `master` (2.x) is frozen: it only takes emergency fixes when the integration as a whole is broken, no matter which source is used (for example, it no longer loads after a Home Assistant update). A source that stops working is not an emergency and is fixed on `release/3.0.0` only. An emergency fix on `master` must also land on `release/3.0.0` if the problem exists there.
 
 The repository is `mampfes/hacs_waste_collection_schedule`. Base the feature branch on `release/3.0.0` and follow that branch's `AGENTS.md`; changing only the PR target does not convert a legacy implementation. Fixes to sources that are still legacy on `release/3.0.0` do not require migration.
 
@@ -190,5 +190,5 @@ pre-commit install
 2. Pipeline source documentation is generated from class metadata; do not commit `doc/source/<name>.md`. Keep legacy documentation accurate when fixing an existing stable source.
 3. `python -m pytest tests/` passes locally.
 4. Changed files are formatted and linted with `ruff format` and `ruff check --fix`.
-5. The PR targets `release/3.0.0` of `mampfes/hacs_waste_collection_schedule`, also for source fixes; `master` only takes emergency fixes for a broken integration. New sources use `BaseSource` with recorded fixtures; existing legacy sources need not be migrated for a fix.
+5. The PR targets `release/3.0.0` of `mampfes/hacs_waste_collection_schedule`, also for source fixes; `master` (2.x) is frozen and does not take source fixes. New sources use `BaseSource` with recorded fixtures; existing legacy sources need not be migrated for a fix.
 6. Do **not** commit changes to `README.md`, `info.md`, `sources.json`, `source_metadata.json`, `translations/*.json`, or `doc/ics/*.md` — CI regenerates these after merge.

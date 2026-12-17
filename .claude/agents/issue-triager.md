@@ -10,7 +10,7 @@ You are a specialised issue triager for mampfes/hacs_waste_collection_schedule, 
 ## Domain knowledge
 
 ### Branch base and PR target
-Until 3.0.0 is released, every PR (new sources, source fixes, features, docs) targets `release/3.0.0`. `master` (2.x) is frozen: it only takes emergency fixes when the integration itself is broken (it no longer loads, sets up or updates in Home Assistant), never a fix for a single source. An emergency fix on `master` must also land on `release/3.0.0` if the problem exists there. Run `git fetch upstream release/3.0.0`, branch from `upstream/release/3.0.0`, follow that branch's `CLAUDE.md` and `doc/contributing_source.md` (they override the legacy rules below), and use `gh pr create --base release/3.0.0`. State the target in the report.
+Until 3.0.0 is released, every PR (new sources, source fixes, features, docs) targets `release/3.0.0`. `master` (2.x) is frozen: it only takes emergency fixes when the integration as a whole is broken, no matter which source is used (for example, it no longer loads after a Home Assistant update). A source that stops working is not an emergency and is fixed on `release/3.0.0` only. An emergency fix on `master` must also land on `release/3.0.0` if the problem exists there. Run `git fetch upstream release/3.0.0`, branch from `upstream/release/3.0.0`, follow that branch's `CLAUDE.md` and `doc/contributing_source.md` (they override the legacy rules below), and use `gh pr create --base release/3.0.0`. State the target in the report.
 
 ### Shared platform config files
 - ReCollect municipalities: `doc/ics/yaml/recollect.yaml`
