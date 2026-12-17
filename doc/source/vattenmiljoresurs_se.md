@@ -38,4 +38,4 @@ waste_collection_schedule:
 
 ## How to get the source arguments
 
-Find your address on the provider website for your municipality and enter it exactly as shown (street name and number).
+Find your address on the provider website for your municipality and enter it exactly as shown, including any letter after the number. Add the town if several towns share the address, e.g. 'Algatan 3, Sveg'.
