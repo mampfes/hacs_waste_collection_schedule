@@ -13,6 +13,7 @@ Classify issues into:
 - Unclear/out of scope
 
 Rules:
+- Until 3.0.0 is released, every PR (new sources, source fixes, features, docs) targets `release/3.0.0`. `master` (2.x) is frozen: it only takes emergency fixes when the integration as a whole is broken, no matter which source is used (for example, it no longer loads after a Home Assistant update). A source that stops working is not an emergency and is fixed on `release/3.0.0` only. Base the branch on `upstream/release/3.0.0` and state the target in the report.
 - Follow source contract and repository invariants.
 - Do not use unsupported translation language keys (only `en`, `de`, `it`, `fr`).
 - Use `Icons` enum in ICON_MAP.

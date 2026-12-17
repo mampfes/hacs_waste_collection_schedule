@@ -193,7 +193,7 @@ Return a structured report:
 ### Next steps for the contributor
 1. Eyeball the diff: `git diff`
 2. Stage and commit on a feature branch (do NOT push to your fork's master)
-3. Push to your fork and open a PR against `mampfes/hacs_waste_collection_schedule:release/3.0.0` (new sources must target `release/3.0.0` and use the `BaseSource` pipeline; only stable bug fixes target `master`)
+3. Push to your fork and open a PR against `mampfes/hacs_waste_collection_schedule:release/3.0.0` (new sources must target `release/3.0.0` and use the `BaseSource` pipeline; source fixes go there too; `master` (2.x) is frozen and does not take source fixes)
 4. Title format: `Add source: <Provider Name> (<module>)`
 ```
 

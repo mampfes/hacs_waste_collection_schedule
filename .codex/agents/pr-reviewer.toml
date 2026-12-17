@@ -4,9 +4,10 @@ sandbox_mode = "read-only"
 developer_instructions = """
 Review a PR on mampfes/hacs_waste_collection_schedule without checking it out or changing local or GitHub state. Read AGENTS.md first and treat it as authoritative.
 
-Fetch PR metadata, the full diff, reviews, inline review comments, and issue comments. Read every thread. Identify changed files and compare them with upstream/master as needed.
+Fetch PR metadata, the full diff, reviews, inline review comments, and issue comments. Read every thread. Identify changed files and compare them with the PR's base branch (upstream/<baseRefName>) as needed.
 
 Review priorities:
+- PR target: until 3.0.0 is released, every PR (new sources, source fixes, features, docs) targets `release/3.0.0`. `master` (2.x) is frozen: it only takes emergency fixes when the integration as a whole is broken, no matter which source is used (for example, it no longer loads after a Home Assistant update). A source that stops working is not an emergency and is fixed on `release/3.0.0` only. Do not recommend approving a source fix or new source that targets master; the draft comment should ask for a PR against release/3.0.0.
 - Generated files listed in AGENTS.md must not remain in the PR diff.
 - Validate every changed source against the current Source contract in AGENTS.md.
 - Check supported language keys, canonical Icons enum use, valid lowercase COUNTRY, live upstream data, TEST_CASES, exceptions, documentation, and absence of main blocks or dummy parameters.
