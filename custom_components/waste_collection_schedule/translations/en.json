@@ -22626,7 +22626,7 @@
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
-          "zone": "The German weekday name of your regular refuse collection day (e.g. 'Dienstag' or 'Mittwoch'), as currently shown for your address in the official Abfallkalender. Re-validated against the live calendar on every update."
+          "zone": "The German weekday name of your regular refuse collection day (e.g. 'Dienstag' or 'Mittwoch'). Weekly dates are projected from it. It is only checked against the official calendar if the calendar lists weekdays per zone (the 2027 one does not), so confirm the weekday for your address in the official calendar."
         }
       },
       "reconfigure_muttenz_ch": {
@@ -22637,7 +22637,7 @@
           "zone": "Collection weekday"
         },
         "data_description": {
-          "zone": "The German weekday name of your regular refuse collection day (e.g. 'Dienstag' or 'Mittwoch'), as currently shown for your address in the official Abfallkalender. Re-validated against the live calendar on every update."
+          "zone": "The German weekday name of your regular refuse collection day (e.g. 'Dienstag' or 'Mittwoch'). Weekly dates are projected from it. It is only checked against the official calendar if the calendar lists weekdays per zone (the 2027 one does not), so confirm the weekday for your address in the official calendar."
         }
       },
       "args_seuzach_ch": {

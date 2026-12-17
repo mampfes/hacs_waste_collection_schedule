@@ -21881,7 +21881,7 @@
         },
         "data_description": {
           "calendar_title": "Ein lesbarerer oder benutzerfreundlicherer Name für den Müllkalender. Wenn nichts angegeben wird, wird der Name der Quelle verwendet.",
-          "zone": "Der deutsche Wochentagsname Ihres regulären Kehrichtabfuhrtags (z.B. 'Dienstag' oder 'Mittwoch'), wie er aktuell für Ihre Adresse im offiziellen Abfallkalender aufgeführt ist. Wird bei jeder Aktualisierung gegen den aktuellen Kalender neu validiert."
+          "zone": "Der deutsche Wochentagsname Ihres regulären Kehrichtabfuhrtags (z.B. 'Dienstag' oder 'Mittwoch'). Die wöchentlichen Termine werden daraus berechnet. Er wird nur dann mit dem offiziellen Kalender abgeglichen, wenn dieser die Wochentage pro Zone auflistet (der Kalender 2027 tut das nicht). Bitte prüfen Sie den Wochentag für Ihre Adresse im offiziellen Kalender."
         }
       },
       "reconfigure_muttenz_ch": {
@@ -21892,7 +21892,7 @@
           "zone": "Abfuhrtag"
         },
         "data_description": {
-          "zone": "Der deutsche Wochentagsname Ihres regulären Kehrichtabfuhrtags (z.B. 'Dienstag' oder 'Mittwoch'), wie er aktuell für Ihre Adresse im offiziellen Abfallkalender aufgeführt ist. Wird bei jeder Aktualisierung gegen den aktuellen Kalender neu validiert."
+          "zone": "Der deutsche Wochentagsname Ihres regulären Kehrichtabfuhrtags (z.B. 'Dienstag' oder 'Mittwoch'). Die wöchentlichen Termine werden daraus berechnet. Er wird nur dann mit dem offiziellen Kalender abgeglichen, wenn dieser die Wochentage pro Zone auflistet (der Kalender 2027 tut das nicht). Bitte prüfen Sie den Wochentag für Ihre Adresse im offiziellen Kalender."
         }
       },
       "args_seuzach_ch": {
