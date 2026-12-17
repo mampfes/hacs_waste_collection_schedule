@@ -144,6 +144,27 @@ class Source:
                     )
                 street_id = match_s
 
+        # In December, also fetch next year's calendar to avoid a gap at the
+        # year change. Failures for next year are ignored.
+        years = [year, year + 1] if today.month == 12 else [year]
+        entries: list[Collection] = []
+        for i, y in enumerate(years):
+            if i == 0:
+                entries.extend(self._fetch_year(town_id, street_id, y))
+                continue
+            try:
+                entries.extend(self._fetch_year(town_id, street_id, y, strict=True))
+            except Exception:
+                pass
+        return entries
+
+    def _fetch_year(
+        self,
+        town_id: int,
+        street_id: int | None,
+        year: int,
+        strict: bool = False,
+    ) -> list[Collection]:
         # Fetch calendar page
         params: dict[str, int | str] = {"year": year, "town": town_id}
         if street_id is not None:
@@ -160,6 +181,10 @@ class Source:
             m = re.search(r"(\d{4})", heading.get_text())
             if m:
                 cal_year = int(m.group(1))
+
+        if strict and cal_year != year:
+            # Requested year not published yet
+            return []
 
         # Find the calenderview div
         cal_div = soup.find("div", id="calenderview")
