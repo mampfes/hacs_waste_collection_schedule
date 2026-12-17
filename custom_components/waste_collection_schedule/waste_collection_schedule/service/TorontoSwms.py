@@ -12,6 +12,10 @@ household's area is found through the city's address geocoder in two calls::
 ``(date, stream)`` row per stream collected that week. A stream's cell holds
 the letter of its weekday in the row's week (``M T W R F S X`` for Monday to
 Sunday; ``0`` for none).
+
+In a holiday week ``WeekStarting`` holds the shifted pickup date (Friday
+2026-12-25 moves to Saturday 2026-12-26) while the cells keep the usual weekday
+letter (``F``), so a pickup is never moved to before ``WeekStarting``.
 """
 
 import csv
@@ -131,13 +135,7 @@ class TorontoSwmsParser(Parser["list[tuple[datetime.date, str]]"]):
                 letter = row.get(stream)
                 if letter not in tuple(_WEEKDAY_LETTERS):
                     continue
-                found.append(
-                    (
-                        week
-                        + datetime.timedelta(
-                            days=_WEEKDAY_LETTERS.index(letter) - week.weekday()
-                        ),
-                        stream,
-                    )
-                )
+                # Never backwards: that would put a shifted pickup on the holiday.
+                offset = max(0, _WEEKDAY_LETTERS.index(letter) - week.weekday())
+                found.append((week + datetime.timedelta(days=offset), stream))
         return found

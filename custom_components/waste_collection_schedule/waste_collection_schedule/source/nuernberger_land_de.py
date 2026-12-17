@@ -1,34 +1,38 @@
 """Abfallwirtschaft Nürnberger Land (nuernberger-land.de).
 
-Demonstrates: the plain-vanilla ICS shape plus one extended ``IcsParser``
-option — a single static GET keyed by an opaque location id, with
-``split_at`` because one VEVENT covers several bin types separated by
-"/". HttpGetRetriever + the extended IcsParser + ICSTransformer do all the
-work; this module only supplies the URL template and the waste-type map.
+From 2027 onwards the district moved its collection calendar from the legacy
+Bisping & Bisping portal (``abfuhrkalender.nuernberger-land.de``) to the Athos
+``WasteManagementServlet`` wizard at ``abfall.nuernberger-land.de``.
+
+Flow (walked live): GET the servlet, POST ``CITYCHANGED`` with ``Ort``,
+``STREETCHANGED`` with ``Strasse``, ``forward`` with ``Hausnummer`` and all five
+``ContainerGewaehlt_1..5`` checkboxes, then ``filedownload_ICAL`` with
+``ApplicationName=com.athos.kd.nuernbergerland.abfuhrtermine.AbfuhrTerminModel``.
+Plain spaces in ``Ort`` (e.g. ``Altdorf b. Nürnberg``) are accepted even though
+the ``<select>`` options use non-breaking spaces. House-number additions are
+part of ``Hausnummer`` separated by a space (e.g. ``5 a``).
+
+An unknown city, street, or house number is not rejected by HTTP status: the
+final POST answers 200 with the HTML form instead of an ICS, which
+``AthosCalendarRequired`` turns into an argument error.
 """
 
-import re
 from typing import ClassVar, final
 
 from waste_collection_schedule import parsers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import location_id
-from waste_collection_schedule.exceptions import SourceArgumentNotFound
-from waste_collection_schedule.retrievers import TwoStepRetriever
+from waste_collection_schedule.config_params import city, house_number, street
+from waste_collection_schedule.retrievers import AthosWasteManagementRetriever
+from waste_collection_schedule.service.AthosWasteManagement import (
+    AthosCalendarRequired,
+)
 from waste_collection_schedule.transformers import ICSTransformer
 
-_API_URL = "https://abfuhrkalender.nuernberger-land.de/waste_calendar"
-_FILTER = "rm:bio:p:dsd:poison"
-_GROUP_RE = re.compile(r'id="tg_group_id"\s+value="(\d+)"')
-
-
-def _group_prefixed_id(response, source) -> str:
-    """Prefix a bare section id with its tour group, as the calendar page shows it."""
-    match = _GROUP_RE.search(response.text)
-    if not match:
-        raise SourceArgumentNotFound("id", source.params["id"])
-    return f"{match.group(1)}-{source.params['id']}"
+_SERVLET = (
+    "https://abfall.nuernberger-land.de/"
+    "WasteManagementNuernbergerLand/WasteManagementServlet"
+)
 
 
 @final
@@ -38,38 +42,120 @@ class Source(BaseSource):
     URL = "https://nuernberger-land.de"
     COUNTRY = "de"
 
+    RAISE_ON_EMPTY = True
+
+    WASTE_TYPES: ClassVar[list] = [
+        wt.GENERAL_WASTE,
+        wt.ORGANIC,
+        wt.PAPER,
+        wt.RECYCLABLES,
+        wt.HAZARDOUS,
+    ]
+
     TEST_CASES: ClassVar[dict] = {
-        "Schwarzenbruck, Mühlbergstraße": {"id": "40-16952001"},
-        "Burgthann, Brunhildstr": {"id": "39-14398001"},
-        "Kirchensittenbach, Erlenweg": {"id": "12-15192001"},
-        # Bare section id from before the feed required the tour-group prefix.
-        "Schwarzenbruck, Mühlbergstraße (ohne Gruppe)": {"id": 16952001},
+        "Schwarzenbruck, Mühlbergstr. 1": {
+            "city": "Schwarzenbruck",
+            "street": "Mühlbergstr.",
+            "house_number": 1,
+        },
+        "Schwarzenbruck, Mühlbergstr. 5 a": {
+            "city": "Schwarzenbruck",
+            "street": "Mühlbergstr.",
+            "house_number": "5 a",
+        },
+        "Burgthann, Brunhildstr. 1": {
+            "city": "Burgthann",
+            "street": "Brunhildstr.",
+            "house_number": "1",
+        },
+        "Kirchensittenbach, Erlenweg 1": {
+            "city": "Kirchensittenbach",
+            "street": "Erlenweg",
+            "house_number": 1,
+        },
+        "Altdorf b. Nürnberg, Nürnberger Str. 1": {
+            "city": "Altdorf b. Nürnberg",
+            "street": "Nürnberger Str.",
+            "house_number": "1",
+        },
     }
 
-    PARAMS = (location_id(field="id"),)
+    ERROR_TEST_CASES: ClassVar[dict] = {
+        "Unknown street": {
+            "city": "Schwarzenbruck",
+            "street": "Nichtvorhanden",
+            "house_number": "1",
+        },
+    }
 
-    # The feed wants "<tour group>-<section>". An id that already has the
-    # group prefix is used as is; an older bare section id has its group looked
-    # up on the calendar page.
-    retrieve = TwoStepRetriever(
-        direct_key=lambda source: (
-            str(source.params["id"]) if "-" in str(source.params["id"]) else None
+    HOWTO: ClassVar[dict[str, str]] = {
+        "de": (
+            "Ort, Straße und Hausnummer genau wie im Abfuhrkalender unter "
+            "https://abfall.nuernberger-land.de/WasteManagementNuernbergerLand/WasteManagementServlet?SubmitAction=wasteDisposalServices&InFrameMode=TRUE "
+            "angeben. Straßennamen können abgekürzt sein (z. B. 'Mühlbergstr.'); "
+            "Hausnummernzusätze werden mit Leerzeichen direkt in der Hausnummer "
+            "angegeben (z. B. '5 a'). "
+            "Umstieg von 2.x: Die frühere Kalender-ID (`id`) gibt es im neuen "
+            "Portal nicht mehr und lässt sich nicht automatisch umrechnen. Eine "
+            "Konfiguration mit `id` muss mit Ort, Straße und Hausnummer neu "
+            "eingerichtet werden."
         ),
-        lookup_url=lambda id, **_: f"{_API_URL}/get_calendar_data?id={id}&cid=",
-        extract=_group_prefixed_id,
-        schedule_url=lambda key, **_: f"{_API_URL}/ical?id={key}&filter={_FILTER}",
+        "en": (
+            "Enter city, street, and house number exactly as listed in the "
+            "calendar at "
+            "https://abfall.nuernberger-land.de/WasteManagementNuernbergerLand/WasteManagementServlet?SubmitAction=wasteDisposalServices&InFrameMode=TRUE. "
+            "Street names may be abbreviated (e.g. 'Mühlbergstr.'); house number "
+            "additions are entered directly in the house number with a space "
+            "(e.g. '5 a'). "
+            "Upgrading from 2.x: the former calendar id (`id`) no longer exists "
+            "in the new portal and cannot be converted automatically. A "
+            "configuration using `id` has to be set up again with city, street "
+            "and house number."
+        ),
+    }
+
+    PARAMS = (
+        city(),
+        street(),
+        house_number(),
     )
-    # Only the combined rounds ("Restmüll/Biotonne") are several bins in one
-    # event. A "Giftmobil <village>/<stop>" title is a single hazardous-waste
-    # pickup whose second part names where the van stands, so it stays whole.
-    parse = parsers.IcsParser(split_at=r"(?<=Restmüll)/|(?<=Papier)/")
+
+    retrieve = AthosWasteManagementRetriever(
+        url=_SERVLET,
+        initial_params={"SubmitAction": "wasteDisposalServices", "InFrameMode": "TRUE"},
+        iterate_field="Zeitraum",
+        steps=[
+            {
+                "submit_action": "CITYCHANGED",
+                "fields": lambda city, **_: {"Ort": city},
+            },
+            {
+                "submit_action": "STREETCHANGED",
+                "fields": lambda street, **_: {"Strasse": street},
+            },
+            {
+                "submit_action": "forward",
+                "fields": lambda house_number, **_: {
+                    "Hausnummer": str(house_number),
+                    **{f"ContainerGewaehlt_{i}": "on" for i in range(1, 6)},
+                },
+            },
+            {
+                "submit_action": "filedownload_ICAL",
+                "fields": lambda **_: {
+                    "ApplicationName": "com.athos.kd.nuernbergerland.abfuhrtermine.AbfuhrTerminModel",
+                },
+                "validate": AthosCalendarRequired("city", "street", "house_number"),
+            },
+        ],
+    )
+    parse = parsers.EachResponse(parsers.IcsParser())
     transform = ICSTransformer(
-        clean=lambda label: "Giftmobil" if label.startswith("Giftmobil") else label,
         type_value_map={
-            "Restmüll": wt.GENERAL_WASTE,
+            "Restmülltonne 2-Rad": wt.GENERAL_WASTE,
             "Biotonne": wt.ORGANIC,
+            "Papiertonne 2-Rad": wt.PAPER,
             "Gelber Sack": wt.RECYCLABLES,
-            "Papier": wt.PAPER,
             "Giftmobil": wt.HAZARDOUS,
         },
     )

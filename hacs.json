@@ -1,9 +1,5 @@
 {
   "name": "Waste Collection Schedule",
-  "domains": [
-    "sensor"
-  ],
-  "iot_class": "cloud_polling",
   "homeassistant": "2024.4.0",
   "zip_release": true,
   "filename": "waste_collection_schedule.zip"

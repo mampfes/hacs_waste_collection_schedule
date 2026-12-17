@@ -18,12 +18,10 @@ class Source(BaseSource):
     URL = "https://www.hastingsdc.govt.nz/"
     COUNTRY = "nz"
     TEST_CASES: ClassVar[dict] = {
+        "Test1": {"address": "200 Heretaunga Street East"},
         "Test2": {"address": "805 Fitzroy Avenue"},
         "Test3": {"address": "704 Park Road South"},
         "Test4": {"address": "21 Drovers Way"},
-    }
-    ERROR_TEST_CASES: ClassVar[dict] = {
-        "Ambiguous Heretaunga address": {"address": "200 Heretaunga Street East"}
     }
     PARAMS = (street_address(),)
 

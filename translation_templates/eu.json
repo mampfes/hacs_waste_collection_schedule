@@ -2,7 +2,9 @@
   "title": "Hondakinen bilketa-egutegia",
   "config": {
     "abort": {
-      "already_configured": "Iturri hau konfiguratuta dago dagoeneko."
+      "already_configured": "Iturri hau konfiguratuta dago dagoeneko.",
+      "reconfigure_successful": "Birkonfigurazioa behar bezala osatu da",
+      "reconfigure_failed": "Ezin izan da lehendik zegoen sarrera aurkitu."
     },
     "step": {
       "user": {
@@ -89,7 +91,8 @@
           "realmid": "Domeinuaren IDa",
           "split_bins": "Zatitu edukiontziak frakzioetan",
           "wasteTypes": "Hondakin motak",
-          "zip": "Posta-kodea"
+          "zip": "Posta-kodea",
+          "house_number": "Etxe-zenbakia"
         },
         "data_description": {
           "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",

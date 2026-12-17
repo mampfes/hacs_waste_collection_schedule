@@ -2,6 +2,7 @@
 
 import asyncio
 import importlib
+import json
 import logging
 from collections.abc import Mapping
 from typing import Any
@@ -188,9 +189,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     entry.async_on_unload(entry.add_update_listener(async_update_listener))
 
     # Register new Service fetch_data
-    hass.services.async_register(
-        const.DOMAIN, "fetch_data", get_fetch_all_service(hass), schema=vol.Schema({})
-    )
+    if not hass.services.has_service(const.DOMAIN, "fetch_data"):
+        hass.services.async_register(
+            const.DOMAIN,
+            "fetch_data",
+            get_fetch_all_service(hass),
+            schema=vol.Schema({}),
+        )
 
     if reuse_schedule or restored:
         # Keep cached entities available while retrying any due fetch. The entry
@@ -496,6 +501,19 @@ async def async_migrate_entry(hass: HomeAssistant, config_entry: ConfigEntry) ->
                 new_data["args"]["street"] = new_data["args"]["strasse"]
                 del new_data["args"]["strasse"]
 
+        update_kwargs: dict[str, Any] = {}
+        if config_entry.version < 4 or (
+            config_entry.version == 4 and config_entry.minor_version < 1
+        ):
+            # KAW moved the Landkreis Mainz-Bingen calendar to Müllmax (#8400).
+            # Both deprecated names already fetch muellmax_de (service Mzb) by
+            # town alone, so switch the entry over with the same town (#8395).
+            # The entry, and with it every entity id, stays the same.
+            if _migrate_mainz_bingen_to_muellmax(new_data):
+                new_unique_id = _migrated_unique_id(hass, config_entry, new_data)
+                if new_unique_id is not None:
+                    update_kwargs["unique_id"] = new_unique_id
+
         if config_entry.version < 3:
             await _migrate_registry_unique_ids(hass, config_entry, old_registry_base)
 
@@ -514,11 +532,74 @@ async def async_migrate_entry(hass: HomeAssistant, config_entry: ConfigEntry) ->
             data=new_data,
             version=const.CONFIG_VERSION,
             minor_version=const.CONFIG_MINOR_VERSION,
+            **update_kwargs,
         )
 
         _LOGGER.debug("Migration to version %s successful", config_entry.version)
 
     return True
+
+
+_MAINZ_BINGEN_SOURCES = ("awb_mainz_bingen_de", "kaw_mainz_bingen_de")
+
+
+def _migrate_mainz_bingen_to_muellmax(data: dict[str, Any]) -> bool:
+    """Point a deprecated Mainz-Bingen entry at muellmax_de (service Mzb).
+
+    Müllmax selects the calendar by town alone: the old `ort` becomes
+    `mm_frm_ort_sel`, and the saved legacy `bezirk` / `strasse` arguments,
+    which both deprecated sources already ignored, are dropped. An entry
+    without a town is left on the deprecated source, which keeps working and
+    logs its deprecation notice.
+
+    Returns True when the entry was switched to muellmax_de.
+    """
+    source_name = data.get(const.CONF_SOURCE_NAME)
+    if source_name not in _MAINZ_BINGEN_SOURCES:
+        return False
+    args = data.get(const.CONF_SOURCE_ARGS)
+    ort = str(args.get("ort") or "").strip() if isinstance(args, dict) else ""
+    if not ort:
+        _LOGGER.warning(
+            "Cannot migrate %s to muellmax_de: no ort configured. "
+            "Please reconfigure it as muellmax_de with service Mzb.",
+            source_name,
+        )
+        return False
+    _LOGGER.info("Migrating %s to muellmax_de (service Mzb)", source_name)
+    data[const.CONF_SOURCE_NAME] = "muellmax_de"
+    data[const.CONF_SOURCE_ARGS] = {"service": "Mzb", "mm_frm_ort_sel": ort}
+    return True
+
+
+def _migrated_unique_id(
+    hass: HomeAssistant, config_entry: ConfigEntry, data: Mapping[str, Any]
+) -> str | None:
+    """Return the unique_id a new entry for the migrated source would get.
+
+    Built the same way as the config flow (`source + json.dumps(args)`), so
+    duplicate detection recognises the migrated entry. Returns None when the
+    id is unchanged, or when another entry already owns it; the old id is kept
+    then, so two entries never share one.
+    """
+    new_unique_id = data[const.CONF_SOURCE_NAME] + json.dumps(
+        data[const.CONF_SOURCE_ARGS]
+    )
+    if new_unique_id == config_entry.unique_id:
+        return None
+    for other in hass.config_entries.async_entries(const.DOMAIN):
+        if other.entry_id != config_entry.entry_id and other.unique_id == new_unique_id:
+            _LOGGER.warning(
+                "Keeping the unique id of migrated entry %s (%s): entry %s (%s) "
+                "is already configured for %s",
+                config_entry.entry_id,
+                config_entry.title,
+                other.entry_id,
+                other.title,
+                new_unique_id,
+            )
+            return None
+    return new_unique_id
 
 
 def _get_source_unique_id(data: Mapping[str, Any]) -> str | None:
@@ -563,11 +644,11 @@ async def _migrate_registry_unique_ids(
     await er.async_migrate_entries(hass, config_entry.entry_id, _update_unique_id)
 
     device_registry = dr.async_get(hass)
-    device_entry = device_registry.async_get_device(
-        identifiers={(const.DOMAIN, old_base)}
-    )
-    if device_entry is not None:
-        device_registry.async_update_device(
-            device_entry.id,
-            new_identifiers={(const.DOMAIN, new_base)},
-        )
+    for device_entry in dr.async_entries_for_config_entry(
+        device_registry, config_entry.entry_id
+    ):
+        if (const.DOMAIN, old_base) in device_entry.identifiers:
+            device_registry.async_update_device(
+                device_entry.id,
+                new_identifiers={(const.DOMAIN, new_base)},
+            )

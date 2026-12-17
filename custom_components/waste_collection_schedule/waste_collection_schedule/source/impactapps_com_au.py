@@ -148,9 +148,12 @@ class Source(BaseSource):
         house_number("street_number", optional=True),
     )
 
+    # Brisbane has a dedicated source on the council's open data. It stays in
+    # COUNCILS so that existing configurations keep resolving.
     REGIONS = tuple(
         regions.region(council.name, url=council.website, service=council.name)
         for council in COUNCILS
+        if council.name != "Brisbane City Council"
     )
 
     HOWTO: ClassVar[dict] = {

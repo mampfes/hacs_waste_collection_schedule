@@ -15,7 +15,7 @@ from waste_collection_schedule.preprocessors import (
 )
 from waste_collection_schedule.transformers import ICSTransformer
 
-BASE_URL = "https://devcorrpublicdatahub.blob.core.usgovcloudapi.net/garbage-recycling"
+BASE_URL = "https://corrdevstorage.blob.core.windows.net/garbage-recycling"
 ZONES_URL = f"{BASE_URL}/garbagerecyclingzones.json"
 DAYS_URL = f"{BASE_URL}/garbagerecyclingdays.json"
 

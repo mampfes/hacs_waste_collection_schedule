@@ -781,6 +781,23 @@ DEFAULT_PARAM_TRANSLATIONS = {
         "zone_id": "Zone-ID",
         "zusatz": "Toevoeging",
     },
+    "eu": {
+        "address": "Helbidea",
+        "bill_number": "Faktura-zenbakia",
+        "calendar_title": "Egutegiaren izenburua",
+        "city": "Herria",
+        "district": "Barrutia",
+        "house_number": "Etxe-zenbakia",
+        "municipality": "Udalerria",
+        "password": "Pasahitza",
+        "postcode": "Posta-kodea",
+        "street": "Kalea",
+        "town": "Herria",
+        "types": "Hondakin motak",
+        "url": "URLa",
+        "username": "Erabiltzaile-izena",
+        "zone": "Eremua",
+    },
 }
 
 

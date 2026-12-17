@@ -2,7 +2,9 @@
   "title": "Waste Collection Schedule",
   "config": {
     "abort": {
-      "already_configured": "Denne kilden er allerede konfigurert."
+      "already_configured": "Denne kilden er allerede konfigurert.",
+      "reconfigure_successful": "Omkonfigurering vellykket",
+      "reconfigure_failed": "Kunne ikke finne eksisterende oppføring."
     },
     "step": {
       "user": {
@@ -86,6 +88,7 @@
           "f_abfallarten": "Avfallstyper",
           "hpid": "Hjemmeside-ID",
           "key": "API-nøkkel",
+          "house_number": "Husnummer",
           "municipality": "Kommune",
           "ort": "Område",
           "realmid": "Realm-ID",

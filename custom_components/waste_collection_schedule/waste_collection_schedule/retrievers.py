@@ -46,6 +46,7 @@ from weakref import WeakKeyDictionary
 import requests as _plain_requests
 from bs4 import BeautifulSoup, Tag
 from curl_cffi.requests import RequestsError as _CurlRequestsError
+from curl_cffi.requests.exceptions import HTTPError as _CurlHTTPError
 
 from waste_collection_schedule import tls
 
@@ -531,8 +532,8 @@ class FirstMatchRetriever(_BaseRetriever):
 
     For a provider that serves one address's calendar from more than one place
     and will only tell you which of them is live by answering: a load-balanced
-    pair of hosts, a per-year path where next year's file appears at its own
-    time, or, as with karlsruhe_de, both axes at once. The candidates are
+    pair of hosts (as with karlsruhe_de), a per-year path where next year's file
+    appears at its own time, or both axes at once. The candidates are
     equivalent, so unlike :class:`LookupChainRetriever` there is nothing to
     resolve up front, and unlike :class:`FanOutRetriever` (which fetches every
     target and keeps them all) the search stops at the first response that is
@@ -554,10 +555,8 @@ class FirstMatchRetriever(_BaseRetriever):
     error re-raised::
 
         retrieve = retrievers.FirstMatchRetriever(
-            candidates=_years_by_host,
-            url=lambda candidate, **_: API_URL.format(
-                year=candidate[0], i=candidate[1]
-            ),
+            candidates=[4, 6],
+            url=lambda candidate, **_: API_URL.format(i=candidate),
             method="POST",
             data=lambda candidate, street, **_: {"strasse_n": street},
             accept=_has_events,
@@ -833,6 +832,11 @@ class FallbackRetriever(_BaseRetriever):
 NEXT_CHUNK_PATTERN = r'src="([^"]*/_next/static/[^"?]+\.js)(?:\?[^"]*)?"'
 
 
+# Statuses that mean a block, a rate limit or an outage rather than a stale
+# Next.js action id or a missing chunk.
+_UPSTREAM_ERROR_STATUSES = (403, 429, 502, 503, 504)
+
+
 class NextActionRetriever(_BaseRetriever):
     """Call a Next.js "server action", then fetch the schedule with its result.
 
@@ -847,14 +851,21 @@ class NextActionRetriever(_BaseRetriever):
 
     1. GET ``page_url`` and collect the JS chunk hrefs it loads
        (``chunk_pattern``, resolved against the page URL).
-    2. GET each chunk and regex out every action id tagged with ``action_name``.
-       Several stale ids from older deployments usually sit alongside the
-       current one, and a chunk that fails to download is skipped.
+    2. GET the chunks one at a time and regex out every action id tagged with
+       ``action_name``. Several stale ids from older deployments usually sit
+       alongside the current one, and a chunk that fails to download is
+       skipped.
     3. POST ``arguments`` to ``page_url`` as a JSON array with the
-       ``next-action`` header set to a candidate id, until one is accepted
-       (HTTP 200). The winning id is remembered on the source instance, so a
-       long-lived source (Home Assistant re-polls the same instance) skips the
-       bundle scan on later fetches.
+       ``next-action`` header set to each candidate id as it is found, until
+       one is accepted (HTTP 200); the chunks after it are never downloaded.
+       The winning id is remembered on the source instance, so a long-lived
+       source (Home Assistant re-polls the same instance) skips the bundle scan
+       on later fetches. When the remembered id is rejected (a new deployment
+       rotated it), the bundle is scanned again straight away.
+
+    A 403, 429, 502, 503 or 504 on a chunk or on the action call is raised
+    rather than read as a stale id: it is a block, rate limit or outage, and
+    trying more candidates would only add to the burst.
     4. Decode the RSC "flight" line prefixed ``result_prefix`` into the action's
        return value, hand it to ``extract`` to pull out the key, and GET
        ``schedule_url(key, **source.params)``.
@@ -920,47 +931,52 @@ class NextActionRetriever(_BaseRetriever):
         self.headers = headers
         self.timeout = timeout
         # A retriever is a class attribute shared by every instance of the
-        # source, so the scan results are kept per source instance (weakly, so
+        # source, so the accepted id is kept per source instance (weakly, so
         # a discarded source is not held alive by its cache entry).
         self._cache_by_source: WeakKeyDictionary[BaseSource, dict[str, Any]] = (
             WeakKeyDictionary()
         )
 
     def _cache(self, source: BaseSource) -> dict[str, Any]:
-        """Per-source-instance store for the bundle scan's results."""
+        """Per-source-instance store for the accepted action id."""
         cache = self._cache_by_source.get(source)
         if cache is None:
-            cache = {"candidates": None, "winner": None}
+            cache = {"winner": None}
             self._cache_by_source[source] = cache
         return cache
 
-    def _candidates(
+    def _iter_candidates(
         self, source: BaseSource, page_url: str, headers: HeadersType
-    ) -> list[str]:
-        cache = self._cache(source)
-        if cache["candidates"] is not None:
-            return cache["candidates"]
+    ) -> Iterator[str]:
+        """Yield the bundle's action ids one by one, downloading chunks lazily.
 
+        The caller stops as soon as an id is accepted, so the remaining chunks
+        are never fetched: fewer requests keep a rate-limited host (AWISTA's
+        Vercel front answers bursts with HTTP 429) from blocking the lookup.
+        """
         page = source.session.get(page_url, headers=headers, timeout=self.timeout)
         page.raise_for_status()
 
-        candidates: list[str] = []
+        seen: set[str] = set()
         for href in dict.fromkeys(self.chunk_pattern.findall(page.text)):
             try:
                 chunk = source.session.get(
                     urljoin(page_url, href), headers=headers, timeout=self.timeout
                 )
-                chunk.raise_for_status()
             # A single unavailable chunk must not sink the whole lookup: the
             # action id is only ever in one of them, and which one varies.
             except Exception:
                 continue
+            if chunk.status_code in _UPSTREAM_ERROR_STATUSES:
+                # A block or an outage, not a missing chunk: the next chunk
+                # would fail the same way.
+                chunk.raise_for_status()
+            if chunk.status_code != 200:
+                continue
             for match in self.action_pattern.finditer(chunk.text):
-                if match.group(1) not in candidates:
-                    candidates.append(match.group(1))
-
-        cache["candidates"] = candidates
-        return candidates
+                if match.group(1) not in seen:
+                    seen.add(match.group(1))
+                    yield match.group(1)
 
     def _invoke(
         self,
@@ -981,6 +997,10 @@ class NextActionRetriever(_BaseRetriever):
             data=body,
             timeout=self.timeout,
         )
+        if response.status_code in _UPSTREAM_ERROR_STATUSES:
+            # Rate limiting or an outage says nothing about the id; trying the
+            # next candidate would only add to the burst.
+            response.raise_for_status()
         if response.status_code != 200:
             return None
         for line in response.text.splitlines():
@@ -994,12 +1014,19 @@ class NextActionRetriever(_BaseRetriever):
         body = json.dumps(self._resolve(self.arguments, source))
         cache = self._cache(source)
 
-        candidates = self._candidates(source, page_url, headers)
-        winner = cache["winner"]
-        if winner and winner in candidates:
-            candidates = [winner] + [c for c in candidates if c != winner]
+        tried: set[str] = set()
+        if winner := cache["winner"]:
+            tried.add(winner)
+            result = self._invoke(source, page_url, winner, body, headers)
+            if result is not None:
+                return result
+            # The deployment rotated the id: scan the current bundle again.
+            cache["winner"] = None
 
-        for action in candidates:
+        for action in self._iter_candidates(source, page_url, headers):
+            if action in tried:
+                continue
+            tried.add(action)
             result = self._invoke(source, page_url, action, body, headers)
             if result is not None:
                 cache["winner"] = action
@@ -1807,6 +1834,29 @@ class YearUrl:
         return response
 
 
+class CloudflareChallengeError(_CurlHTTPError):
+    """The provider answered with a Cloudflare challenge page, not its data.
+
+    A challenge (``cf-mitigated: challenge``, usually HTTP 403) means the site
+    blocks automated clients, so no request this integration can make will get
+    through until the provider changes its settings. Raised in place of the
+    bare ``HTTP Error 403`` so the log says what happened. It is still an
+    ``HTTPError``, so code that handles an error status keeps working.
+    """
+
+
+def _raise_on_cloudflare_challenge(response: Response, url: str) -> None:
+    headers = getattr(response, "headers", None) or {}
+    if headers.get("cf-mitigated") == "challenge":
+        raise CloudflareChallengeError(
+            f"{url} answered with a Cloudflare challenge (HTTP "
+            f"{response.status_code}): the provider's website blocks automated "
+            "requests, so collection dates cannot be fetched. This is a change "
+            "on the provider's side.",
+            response=response,
+        )
+
+
 def _with(value: Any, args: tuple, params: Mapping[str, Any]) -> Any:
     """A declared request field: a literal, or ``callable(*args, **params)``."""
     return value(*args, **params) if callable(value) else value
@@ -1874,6 +1924,8 @@ class Request(_BaseRetriever):
         encoding: forced on the response before its ``.text`` is read.
         raise_for_status: raise on an error status (default). Off for a
             provider whose error status is itself the answer a ``pick`` reads.
+            A Cloudflare challenge page raises :class:`CloudflareChallengeError`
+            instead, naming the block rather than a bare 403.
         timeout: request timeout in seconds.
         verify: TLS verification. ``True`` (default) verifies against the
             session's trust store; a path uses that CA bundle
@@ -1971,6 +2023,7 @@ class Request(_BaseRetriever):
         else:
             response = tls.send(source.session.get, url, self.verify, **kwargs)
         if self.raise_for_status:
+            _raise_on_cloudflare_challenge(response, url)
             response.raise_for_status()
         return response
 

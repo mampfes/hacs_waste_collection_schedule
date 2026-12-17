@@ -2,7 +2,9 @@
   "title": "Waste Collection Schedule",
   "config": {
     "abort": {
-      "already_configured": "Tämä lähde on jo määritetty."
+      "already_configured": "Tämä lähde on jo määritetty.",
+      "reconfigure_successful": "Uudelleenmääritys onnistui",
+      "reconfigure_failed": "Olemassa olevaa merkintää ei löydy."
     },
     "step": {
       "user": {
@@ -86,6 +88,7 @@
           "f_abfallarten": "Jätelajit",
           "hpid": "Kotisivun tunnus",
           "key": "API-avain",
+          "house_number": "Talon numero",
           "municipality": "Kunta",
           "ort": "Alue",
           "realmid": "Realm-tunnus",

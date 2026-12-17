@@ -118,7 +118,7 @@ The contributor handles the git steps themselves (you can guide). Walk them thro
 
 Remind the contributor:
 
-- Target branch is `mampfes/hacs_waste_collection_schedule:release/3.0.0` (new sources go there during the 3.0.0 window). Never their fork's master.
+- Target branch is `mampfes/hacs_waste_collection_schedule:release/3.0.0` (all PRs go there during the 3.0.0 window). Never their fork's master.
 - Don't run `update_docu_links.py`. CI handles it post-merge.
 - A maintainer will review. They may push small fixes (style, doc tweaks) directly to the contributor's branch; that's normal.
 

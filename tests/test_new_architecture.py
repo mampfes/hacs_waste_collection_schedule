@@ -171,6 +171,25 @@ class TestWasteTypeResolution:
 
         assert wt.resolve("  RESTMÜLL  ") is wt.GENERAL_WASTE
 
+    def test_resolve_christmas_tree_pickup(self):
+        """``Abfuhr Weihnachtsbäume`` is garden waste, like ``Abfuhr Laubsäcke`` (#8356)."""
+        from waste_collection_schedule import waste_types as wt
+
+        assert wt.resolve("Abfuhr Weihnachtsbäume") is wt.GARDEN_WASTE
+
+    def test_resolve_papiertonne_1100_is_paper_8388(self):
+        from waste_collection_schedule import waste_types as wt
+
+        # abfallnavi_de (nuernberg) sends the 1,100 l paper container as its
+        # own label next to the plain "Papiertonne".
+        assert wt.resolve("Papiertonne 1100") is wt.PAPER
+
+    def test_resolve_christbaumsammlung_is_garden_waste(self):
+        from waste_collection_schedule import waste_types as wt
+
+        # kriftel_de's 2027 calendars label the Christmas-tree round this way.
+        assert wt.resolve("Christbaumsammlung") is wt.GARDEN_WASTE
+
     def test_resolve_unknown_returns_none(self):
         from waste_collection_schedule import waste_types as wt
 
@@ -1470,6 +1489,21 @@ class TestDeclaredRequests:
         assert request(source) is pages[2]
         assert source.session.get.call_count == 3
 
+    def test_request_names_a_cloudflare_challenge(self):
+        from curl_cffi.requests.exceptions import HTTPError
+        from waste_collection_schedule import retrievers
+
+        source = self._source()
+        source.session.get.return_value = MagicMock(
+            status_code=403, headers={"cf-mitigated": "challenge"}
+        )
+        with pytest.raises(retrievers.CloudflareChallengeError) as raised:
+            retrievers.Request("https://x/api")(source)
+        # Still an HTTPError, so callers handling an error status keep working.
+        assert isinstance(raised.value, HTTPError)
+        assert "Cloudflare challenge" in str(raised.value)
+        source.session.get.return_value.raise_for_status.assert_not_called()
+
     def test_lookup_picks_from_the_response_with_keys_and_params(self):
         from waste_collection_schedule import retrievers
 
@@ -1539,6 +1573,89 @@ class TestDeclaredRequests:
         )
         assert quiet(source) == []
         assert quiet(None) == []
+
+
+class TestNextActionRetriever:
+    """retrievers.NextActionRetriever's bundle scan (port of #8506)."""
+
+    PAGE = (
+        '<script src="/_next/static/chunks/a.js"></script>'
+        '<script src="/_next/static/chunks/b.js"></script>'
+    )
+
+    @staticmethod
+    def _chunk(*ids):
+        text = " ".join(f'"{i}" searchAddressAction' for i in ids)
+        return MagicMock(status_code=200, text=text)
+
+    @staticmethod
+    def _accepted():
+        return MagicMock(status_code=200, text='0:{}\n1:{"id": "k"}')
+
+    def _retriever(self):
+        from waste_collection_schedule import retrievers
+
+        return retrievers.NextActionRetriever(
+            page_url="https://x/page",
+            action_name="searchAddressAction",
+            arguments=["Main St 1"],
+            extract=lambda result, source: result["id"] if result else None,
+            schedule_url=lambda key, **_: f"https://x/{key}.ics",
+        )
+
+    def _source(self, gets, posts):
+        source = MagicMock()
+        source.params = {}
+        source.session.get.side_effect = gets
+        source.session.post.side_effect = posts
+        return source
+
+    def test_stops_downloading_chunks_once_an_id_is_accepted(self):
+        stale, live = "a" * 40, "b" * 40
+        source = self._source(
+            [MagicMock(text=self.PAGE), self._chunk(stale, live), MagicMock()],
+            [MagicMock(status_code=404, text=""), self._accepted()],
+        )
+        self._retriever()(source)
+        urls = [call.args[0] for call in source.session.get.call_args_list]
+        assert urls == [
+            "https://x/page",
+            "https://x/_next/static/chunks/a.js",
+            "https://x/k.ics",
+        ]
+
+    def test_a_rotated_id_triggers_a_fresh_scan(self):
+        old, new = "a" * 40, "b" * 40
+        retriever = self._retriever()
+        source = self._source(
+            [
+                MagicMock(text=self.PAGE),
+                self._chunk(old),
+                MagicMock(),  # schedule
+                MagicMock(text=self.PAGE),
+                self._chunk(new),
+                MagicMock(),  # schedule
+            ],
+            [self._accepted(), MagicMock(status_code=404, text=""), self._accepted()],
+        )
+        retriever(source)
+        retriever(source)
+        sent = [
+            call.kwargs["headers"]["next-action"]
+            for call in source.session.post.call_args_list
+        ]
+        assert sent == [old, old, new]
+
+    def test_rate_limiting_is_raised_not_read_as_a_stale_id(self):
+        limited = MagicMock(status_code=429, text="")
+        limited.raise_for_status.side_effect = RuntimeError("429")
+        source = self._source(
+            [MagicMock(text=self.PAGE), self._chunk("a" * 40, "b" * 40)],
+            [limited],
+        )
+        with pytest.raises(RuntimeError):
+            self._retriever()(source)
+        assert source.session.post.call_count == 1
 
 
 class TestAbfallkalenderRetriever:
@@ -1997,6 +2114,97 @@ class TestArcGisComponents:
                 (datetime.date(2026, 6, 30), "ORDURES"),
                 (datetime.date(2026, 6, 30), "COMPOST"),
             ]
+
+
+class TestPublishedHolidayMoves:
+    """Moves announced on a council's notice page, on synthetic pages."""
+
+    CHRISTMAS = datetime.date(2026, 12, 25)
+
+    @staticmethod
+    def _source(*responses):
+        source = MagicMock()
+        source.session.get.side_effect = responses
+        return source
+
+    @staticmethod
+    def _page(*cells):
+        page = MagicMock()
+        page.text = "".join(f"<td>{cell}</td>" for cell in cells)
+        return page
+
+    @pytest.mark.parametrize(
+        "text,expected",
+        [
+            (
+                "Friday 25 December 2026 | Collections move to Monday 28 December 2026",
+                {CHRISTMAS: datetime.date(2026, 12, 28)},
+            ),
+            (
+                "Friday 1 January Collections move to Monday 4 January",
+                {datetime.date(2027, 1, 1): datetime.date(2027, 1, 4)},
+            ),
+            (
+                "Thursday 31 December moves to Saturday 2 January",
+                {datetime.date(2026, 12, 31): datetime.date(2027, 1, 2)},
+            ),
+            (
+                "Friday 25 December No change "
+                "Monday 28 December Collections move to Tuesday 29 December",
+                {datetime.date(2026, 12, 28): datetime.date(2026, 12, 29)},
+            ),
+            ("Friday 25 December 2026 move to Friday 22 January 2027", {}),
+        ],
+    )
+    def test_reads_moves_from_the_page_text(self, text, expected):
+        from waste_collection_schedule.service.HolidayNotice import published_moves
+
+        assert published_moves(text, datetime.date(2026, 12, 18)) == expected
+
+    def test_last_years_undated_page_does_not_move_this_years_rows(self):
+        from waste_collection_schedule.service.HolidayNotice import published_moves
+
+        moves = published_moves(
+            "Thursday 25 December Collections move to Saturday 27 December",
+            self.CHRISTMAS,
+        )
+        assert self.CHRISTMAS not in moves
+
+    def test_moves_matching_rows_from_the_fallback_page(self):
+        from waste_collection_schedule.service.HolidayNotice import (
+            PublishedHolidayMoves,
+        )
+
+        source = self._source(
+            OSError("HTTP Error 403"),
+            self._page("Friday 25 December 2026", "Move to Monday 28 December 2026"),
+        )
+        rows = [(datetime.date(2026, 12, 18), "a"), (self.CHRISTMAS, "b")]
+        assert list(
+            PublishedHolidayMoves("https://x/1", "https://x/2")(rows, source)
+        ) == [
+            (datetime.date(2026, 12, 18), "a"),
+            (datetime.date(2026, 12, 28), "b"),
+        ]
+
+    def test_unavailable_page_leaves_the_rows_unchanged(self):
+        from waste_collection_schedule.service.HolidayNotice import (
+            PublishedHolidayMoves,
+        )
+
+        rows = [(self.CHRISTMAS, "a")]
+        source = self._source(OSError("HTTP Error 403"))
+        assert list(PublishedHolidayMoves("https://x")(rows, source)) == rows
+
+    def test_page_is_not_requested_outside_its_months(self):
+        from waste_collection_schedule.service.HolidayNotice import (
+            PublishedHolidayMoves,
+        )
+
+        rows = [(datetime.date(2026, 11, 4), "a")]
+        source = self._source()
+        assert list(PublishedHolidayMoves("https://x")(rows, source)) == rows
+        source.session.get.assert_not_called()
 
 
 class TestPreprocessors:
@@ -5108,6 +5316,56 @@ class TestMpdcGovtNzCalendarFiltering:
         ]
 
 
+class TestKriftelDeYearChange:
+    """Around New Year the Kriftel page lists two years of calendars at once."""
+
+    @staticmethod
+    def _calendar(*events):
+        rows = "".join(
+            f"BEGIN:VEVENT\nDTSTART;VALUE=DATE:{day}\nSUMMARY:{title}\nEND:VEVENT\n"
+            for day, title in events
+        )
+        return f"BEGIN:VCALENDAR\nVERSION:2.0\n{rows}END:VCALENDAR\n"
+
+    @freeze_time("2027-12-20")
+    def test_every_year_of_the_district_is_merged(self):
+        from waste_collection_schedule.source.kriftel_de import Source
+
+        page = "https://www.kriftel.de/rathaus-politik/verwaltung/abfall/"
+        files = {
+            "2027-1-3": self._calendar(("20271222", "Hausmüll")),
+            "2028-1-3": self._calendar(
+                ("20280104", "Hausmüll"), ("20280107", "Christbaumsammlung")
+            ),
+            "2027-2": self._calendar(("20271223", "Biomüll")),
+        }
+        links = [  # the 2028 file is listed twice, under a second access token
+            ("2027-1-3", "Abfallkalender 2027 (1+3).ics", "cid=a"),
+            ("2028-1-3", "Abfallkalender 2028 (1 + 3).ics", "cid=b"),
+            ("2028-1-3", "Abfallkalender 2028 (1 + 3).ics", "cid=c"),
+            ("2027-2", "Abfallkalender 2027 (2).ics", "cid=d"),
+        ]
+        html = "".join(
+            f'<a href="{name}.ics?{cid}" title="iCalendar-Datei „{title}“">x</a>'
+            for name, title, cid in links
+        )
+        responses = {page: html}
+        responses.update({f"{page}{n}.ics?{c}": files[n] for n, _, c in links})
+
+        def get(url, **_):
+            return MagicMock(text=responses[url], raise_for_status=MagicMock())
+
+        source = Source(district="3")
+        source._session = MagicMock(get=get)
+        entries = source.fetch()
+
+        assert [(e.date.isoformat(), e.waste_type.id) for e in entries] == [
+            ("2027-12-22", "general_waste"),
+            ("2028-01-04", "general_waste"),
+            ("2028-01-07", "garden_waste"),
+        ]
+
+
 class TestConfigParamValidation:
     """Defaults, alternatives, and validate() rules for ConfigParam."""
 
@@ -7129,6 +7387,28 @@ class TestPdfMonthColumns:
             (datetime.date(2026, 8, 4), "Grüngut"),
         ]
 
+    def test_headings_that_print_their_year(self):
+        import datetime
+
+        from waste_collection_schedule.preprocessors import PdfMonthColumns
+
+        rows = [
+            self._row(800, ("Abfuhrkalender Gelbe Tonne 2027", 10)),
+            # codespell:ignore-next-line februar
+            self._row(780, ("Januar 2027", 20), ("Februar 2027", 120)),
+            self._row(
+                770, ("Do", 10), ("7", 30), ("🟡 1", 50), ("Do", 110), ("4", 130)
+            ),
+        ]
+        records = list(
+            PdfMonthColumns(
+                read_cell=lambda cell, source: ["Gelbe Tonne"] if "🟡" in cell else [],
+                day_pattern=r"\b(?:mo|di|mi|do|fr|sa|so)\s+(\d{1,2})\b",
+                year_pattern=r"Gelbe Tonne (\d{4})",
+            )(rows)
+        )
+        assert records == [(datetime.date(2027, 1, 7), "Gelbe Tonne")]
+
 
 class TestPdfLayoutParser:
     """PdfLayoutParser exposes positioned pypdf text and pdfminer vectors."""
@@ -7254,6 +7534,154 @@ class TestPdfWordLayoutParser:
         assert (vector.y0, vector.y1) == pytest.approx((44, 56))
         assert vector.stroke_color == pytest.approx((0.2, 0.4, 0.6))
         assert vector.fill_color is None
+
+    @staticmethod
+    def image_response(
+        data, *, width=4, height=4, space="/DeviceRGB", bits=8, filt=None
+    ):
+        """A page whose only content is one 40 x 40 pt image XObject."""
+        from io import BytesIO
+
+        from pypdf import PdfWriter
+        from pypdf.generic import (
+            ArrayObject,
+            DecodedStreamObject,
+            DictionaryObject,
+            NameObject,
+            NumberObject,
+        )
+
+        writer = PdfWriter()
+        page = writer.add_blank_page(width=200, height=100)
+        image = DecodedStreamObject()
+        image.set_data(data)
+        image.update(
+            {
+                NameObject("/Type"): NameObject("/XObject"),
+                NameObject("/Subtype"): NameObject("/Image"),
+                NameObject("/Width"): NumberObject(width),
+                NameObject("/Height"): NumberObject(height),
+                NameObject("/ColorSpace"): NameObject(space),
+                NameObject("/BitsPerComponent"): NumberObject(bits),
+            }
+        )
+        if filt:
+            image[NameObject("/Filter")] = ArrayObject([NameObject(filt)])
+        page[NameObject("/Resources")] = DictionaryObject(
+            {
+                NameObject("/XObject"): DictionaryObject(
+                    {NameObject("/Im1"): writer._add_object(image)}
+                )
+            }
+        )
+        content = DecodedStreamObject()
+        content.set_data(b"q 40 0 0 40 10 10 cm /Im1 Do Q")
+        page[NameObject("/Contents")] = writer._add_object(content)
+        output = BytesIO()
+        writer.write(output)
+        return SimpleNamespace(content=output.getvalue(), status_code=200)
+
+    BLUE = (10, 70, 112)
+    YELLOW = (250, 176, 64)
+
+    def test_images_are_ignored_unless_asked_for(self):
+        from waste_collection_schedule.parsers import PdfWordLayoutParser
+
+        response = self.image_response(bytes(self.BLUE) * 16)
+        assert PdfWordLayoutParser(min_words=0)(response)[0].vectors == []
+        assert (
+            PdfWordLayoutParser(min_words=0, include_images=False)(response)[0].vectors
+            == []
+        )
+
+    def test_include_images_reports_a_one_colour_image_once(self):
+        from waste_collection_schedule.parsers import PdfWordLayoutParser
+
+        response = self.image_response(bytes(self.BLUE) * 16)
+        (vector,) = PdfWordLayoutParser(min_words=0, include_images=True)(response)[
+            0
+        ].vectors
+        assert (vector.x0, vector.x1) == pytest.approx((10, 50))
+        assert (vector.y0, vector.y1) == pytest.approx((10, 50))
+        assert vector.fill_color == pytest.approx(
+            tuple(c / 255 for c in self.BLUE), abs=0.02
+        )
+        assert vector.stroke_color is None
+
+    def test_include_images_reports_each_colour_of_a_split_image(self):
+        from waste_collection_schedule.parsers import PdfWordLayoutParser
+
+        # 4 x 4 pixels, the left half blue and the right half yellow.
+        row = bytes(self.BLUE) * 2 + bytes(self.YELLOW) * 2
+        response = self.image_response(row * 4)
+        vectors = PdfWordLayoutParser(min_words=0, include_images=True)(response)[
+            0
+        ].vectors
+        assert len(vectors) == 2
+        assert {tuple(round(c * 255) for c in v.fill_color) for v in vectors} == {
+            self.BLUE,
+            self.YELLOW,
+        }
+        assert {(v.x0, v.y0, v.x1, v.y1) for v in vectors} == {(10, 10, 50, 50)}
+
+    def test_include_images_reads_grey_and_cmyk_rasters(self):
+        from waste_collection_schedule.parsers import PdfWordLayoutParser
+
+        parser = PdfWordLayoutParser(min_words=0, include_images=True)
+        (grey,) = parser(self.image_response(b"\x80" * 16, space="/DeviceGray"))[
+            0
+        ].vectors
+        assert grey.fill_color == pytest.approx((0.5, 0.5, 0.5), abs=0.02)
+        # Pure cyan, with no black.
+        (cyan,) = parser(
+            self.image_response(bytes((255, 0, 0, 0)) * 16, space="/DeviceCMYK")
+        )[0].vectors
+        assert cyan.fill_color[0] < 0.1 < 0.5 < cyan.fill_color[2]
+
+    def test_include_images_ignores_a_stray_edge_colour(self):
+        from waste_collection_schedule.parsers import PdfWordLayoutParser
+
+        # One stray pixel in 16 is below a fifth of the image.
+        data = bytes(self.BLUE) * 15 + bytes(self.YELLOW)
+        response = self.image_response(data)
+        vectors = PdfWordLayoutParser(min_words=0, include_images=True)(response)[
+            0
+        ].vectors
+        assert len(vectors) == 1
+
+    def test_include_images_skips_an_image_above_the_size_cap(self, monkeypatch):
+        from waste_collection_schedule import parsers
+        from waste_collection_schedule.parsers import PdfWordLayoutParser
+
+        parser = PdfWordLayoutParser(min_words=0, include_images=True)
+        response = self.image_response(bytes(self.BLUE) * 16)
+        # The declared 4 x 4 pixels decide, before any pixel is decoded.
+        monkeypatch.setattr(parsers, "_MAX_IMAGE_PIXELS", 16)
+        assert len(parser(response)[0].vectors) == 1
+        monkeypatch.setattr(parsers, "_MAX_IMAGE_PIXELS", 15)
+        assert parser(response)[0].vectors == []
+
+    @pytest.mark.parametrize(
+        "kwargs",
+        [
+            # Not a JPEG although it says so.
+            {"data": b"not a jpeg", "filt": "/DCTDecode"},
+            # Pixel data of the wrong length for the declared size.
+            {"data": b"\x00" * 5},
+            # 16 bits per component is not read.
+            {"data": b"\x00" * 96, "bits": 16},
+            # An encoding PIL cannot read as a raster.
+            {"data": b"garbage", "filt": "/CCITTFaxDecode"},
+        ],
+    )
+    def test_include_images_skips_an_unreadable_image(self, kwargs):
+        from waste_collection_schedule.parsers import PdfWordLayoutParser
+
+        response = self.image_response(**kwargs)
+        assert (
+            PdfWordLayoutParser(min_words=0, include_images=True)(response)[0].vectors
+            == []
+        )
 
     def test_minimum_counts_reject_incomplete_layout(self):
         from waste_collection_schedule.parsers import PdfWordLayoutParser
@@ -7396,6 +7824,25 @@ class TestIcsYearRetrieverOptionalUrls:
         )
         with self.frozen():
             assert retriever(source) == [main, extra]
+
+    def test_fallback_url_list_is_tried_in_order(self):
+        from waste_collection_schedule.service.ICS import IcsYearRetriever
+
+        source = self._source()
+        found = self._feed()
+        source.session.get.side_effect = [OSError("404"), OSError("404"), found]
+
+        retriever = IcsYearRetriever(
+            url="https://example.com/a.ics",
+            fallback_url=lambda year, **_: [
+                "https://example.com/b.ics",
+                "https://example.com/c.ics",
+            ],
+            lookahead_month=None,
+        )
+        with self.frozen():
+            assert retriever(source) == [found]
+        assert source.session.get.call_args.args[0] == "https://example.com/c.ics"
 
     def test_a_required_year_still_raises_when_nothing_comes_back(self):
         from waste_collection_schedule.service.ICS import IcsYearRetriever
@@ -10333,6 +10780,89 @@ class TestNamedResponses:
             NamedResponses({"calendar": MagicMock()})(responses)
 
 
+class TestRoutedResponses:
+    def test_each_response_goes_to_the_parser_it_is_routed_to(self):
+        from waste_collection_schedule.parsers import RoutedResponses
+
+        ics = MagicMock(side_effect=lambda r, s: [f"ics:{r}"])
+        pdf = MagicMock(side_effect=lambda r, s: [f"pdf:{r}"])
+        source = MagicMock()
+        parser = RoutedResponses(
+            route=lambda r: "pdf" if r.endswith(".pdf") else "ics",
+            parsers={"ics": ics, "pdf": pdf},
+        )
+        # Any number of responses, in any order, concatenated in order.
+        assert parser(["2026.ics", "plan.pdf", "2027.ics"], source) == [
+            "ics:2026.ics",
+            "pdf:plan.pdf",
+            "ics:2027.ics",
+        ]
+        pdf.assert_called_once_with("plan.pdf", source)
+
+    def test_a_single_response_is_routed_too(self):
+        from waste_collection_schedule.parsers import RoutedResponses
+
+        response = MagicMock(status_code=200)
+        parser = RoutedResponses(
+            route=lambda r: "ics", parsers={"ics": lambda r, s: ["one"]}
+        )
+        assert parser(response) == ["one"]
+
+    def test_a_route_without_parser_is_an_error(self):
+        from waste_collection_schedule.parsers import RoutedResponses
+
+        parser = RoutedResponses(route=lambda r: "xlsx", parsers={"ics": MagicMock()})
+        with pytest.raises(ValueError, match="'xlsx'"):
+            parser(["sheet.xlsx"])
+
+    def test_is_pdf_reads_the_document_header(self):
+        from waste_collection_schedule.parsers import is_pdf
+
+        assert is_pdf(MagicMock(content=b"%PDF-1.7\n..."))
+        assert not is_pdf(MagicMock(content=b"BEGIN:VCALENDAR"))
+
+
+class TestRoundAreaSelector:
+    @staticmethod
+    def _select(params, records, **kwargs):
+        from waste_collection_schedule.preprocessors import RoundAreaSelector
+
+        selector = RoundAreaSelector(
+            rounds={"rest": "Restabfall", "gelb": "Gelbe Tonne"}, **kwargs
+        )
+        return selector(records, MagicMock(params=params))
+
+    def test_keeps_the_rows_of_each_rounds_area(self):
+        import datetime
+
+        day = datetime.date(2027, 1, 4)
+        records = [(day, "Restabfall 1"), (day, "Restabfall 2"), (day, "Gelbe Tonne 3")]
+        assert self._select({"rest": 1, "gelb": 3}, records) == [
+            (day, "Restabfall"),
+            (day, "Gelbe Tonne"),
+        ]
+
+    def test_a_required_round_left_unset_is_not_checked(self):
+        import datetime
+
+        day = datetime.date(2027, 1, 4)
+        # The optional "gelb" field is empty: no Gelbe Tonne rows is fine.
+        assert self._select({"rest": 1, "gelb": None}, [(day, "Restabfall 1")]) == [
+            (day, "Restabfall")
+        ]
+
+    def test_a_set_round_that_never_appears_raises(self):
+        import datetime
+
+        from waste_collection_schedule.exceptions import (
+            SourceArgumentNotFoundWithSuggestions,
+        )
+
+        day = datetime.date(2027, 1, 4)
+        with pytest.raises(SourceArgumentNotFoundWithSuggestions):
+            self._select({"rest": 1, "gelb": 9}, [(day, "Restabfall 1")])
+
+
 class TestSourceSessionImpersonation:
     @pytest.mark.parametrize("fingerprint", ["chrome", None, "firefox"])
     def test_configured_fingerprint_is_used_for_cached_per_source_session(
@@ -10825,19 +11355,150 @@ def test_wolverhampton_rejects_missing_calendar_and_unknown_service():
         ServiceCalendarParser()(response)
 
 
-def test_awb_mainz_saved_legacy_street_is_accepted_without_unused_form_field():
+@pytest.mark.parametrize("module", ["awb_mainz_bingen_de", "kaw_mainz_bingen_de"])
+def test_kaw_mainz_saved_legacy_args_are_accepted_without_unused_form_fields(module):
+    # KAW moved to Müllmax (#8400), which selects the calendar by town alone:
+    # configurations saved with the old bezirk and strasse (and a stray space
+    # around the town) must keep working.
+    from importlib import import_module
+
     import cassette
     from fixtures_support import fixture_path
-    from waste_collection_schedule.source.awb_mainz_bingen_de import Source
 
+    Source = import_module(f"waste_collection_schedule.source.{module}").Source
     case = "Stadt Bingen, Bingen-Stadt"
     args = Source.TEST_CASES[case]
-    path = fixture_path("awb_mainz_bingen_de", case)
+    path = fixture_path(module, case)
     with cassette.replaying(path):
         expected = Source(**args).fetch()
     with cassette.replaying(path):
-        actual = Source(**args, strasse="Hafenstraße").fetch()
+        actual = Source(
+            ort=f"  {args['ort']} ", bezirk="Stadt Bingen", strasse="Hafenstraße"
+        ).fetch()
+    assert expected
     assert [(e.date, e.waste_type, e.location, e.description) for e in actual] == [
         (e.date, e.waste_type, e.location, e.description) for e in expected
     ]
-    assert "strasse" not in {name for param in Source.PARAMS for name in param.fields}
+    fields = {name for param in Source.PARAMS for name in param.fields}
+    assert fields == {"ort"}
+    # Declared as what KAW's calendar yields, not muellmax_de's whole map.
+    assert {e.waste_type.id for e in expected} == {t.id for t in Source.WASTE_TYPES}
+
+
+def test_kaw_mainz_unknown_town_blames_ort_not_the_muellmax_form_fields():
+    import cassette
+    from fixtures_support import error_fixture_path
+    from waste_collection_schedule.exceptions import SourceArgumentExceptionMultiple
+    from waste_collection_schedule.source.awb_mainz_bingen_de import Source
+
+    case = "Unknown town"
+    with (
+        cassette.replaying(error_fixture_path("awb_mainz_bingen_de", case)),
+        pytest.raises(SourceArgumentExceptionMultiple) as error,
+    ):
+        Source(**Source.ERROR_TEST_CASES[case], bezirk="Stadt Bingen").fetch()
+    assert error.value.arguments == ["ort"]
+
+
+def _muellmax_walk(retriever, params, pages):
+    """Run a MuellmaxRetriever over canned pages; return the form posts or the error."""
+    posts: list[dict] = []
+    replies = iter(pages)
+    session = MagicMock()
+    session.get.side_effect = lambda url: SimpleNamespace(text=next(replies))
+
+    def post(url, data):
+        posts.append({"url": url, **data})
+        return SimpleNamespace(text=next(replies, ""))
+
+    session.post.side_effect = post
+    try:
+        retriever(SimpleNamespace(params=params, session=session))
+    except Exception as error:  # the caller asserts on what was raised
+        return posts, error
+    return posts, None
+
+
+def test_muellmax_retriever_reads_and_blames_the_params_a_source_names():
+    # A source that keeps its own argument names (#8400) gets them back in
+    # every error; muellmax_de's own field names stay the default.
+    from waste_collection_schedule.exceptions import (
+        SourceArgumentExceptionMultiple,
+        SourceArgumentNotFoundWithSuggestions,
+    )
+    from waste_collection_schedule.service.MuellmaxDe import MuellmaxRetriever
+
+    token = '<input name="mm_ses" value="t">'
+    numbers = token + (
+        '<select name="mm_frm_hnr_sel"><option value="1;A;5;">5</option>'
+        '<option value="1;B;7;">7</option></select>'
+    )
+    limit = "Abfragelimit wurde überschritten"
+    named = MuellmaxRetriever(
+        service="Abc", city="ort", street="strasse", house_number="nr"
+    )
+    own = {"ort": " Ort ", "strasse": " Weg ", "nr": 7}
+
+    # The fixed service id wins, and the form still gets Müllmax's field names.
+    posts, error = _muellmax_walk(named, own, [token, token, token, numbers])
+    assert {post["url"] for post in posts} == {
+        "https://www.muellmax.de/abfallkalender/abc/res/AbcStart.php"
+    }
+    assert posts[1]["mm_frm_ort_sel"] == "Ort"
+    assert posts[2]["mm_frm_str_name"] == "Weg"
+    assert posts[3]["mm_frm_hnr_sel"] == "1;B;7;"
+    assert isinstance(error, SourceArgumentExceptionMultiple)
+    assert error.arguments == ["ort", "strasse", "nr"]
+
+    # A house number the form wants but nobody gave is asked for by its name.
+    _, error = _muellmax_walk(named, {**own, "nr": None}, [token] * 3 + [numbers])
+    assert isinstance(error, SourceArgumentNotFoundWithSuggestions)
+    assert error.argument == "nr"
+
+    # The 24 h block names only the address params the source declares.
+    _, error = _muellmax_walk(named, {"ort": "Ort"}, [limit])
+    assert isinstance(error, SourceArgumentExceptionMultiple)
+    assert error.arguments == ["ort"]
+    assert "query limit" in str(error)
+
+    # Unchanged for muellmax_de itself.
+    defaults = {
+        "service": " awm ",
+        "mm_frm_ort_sel": None,
+        "mm_frm_str_sel": "Weg",
+        "mm_frm_hnr_sel": None,
+    }
+    posts, error = _muellmax_walk(MuellmaxRetriever(), defaults, [token, token, limit])
+    assert posts[0]["url"].endswith("/abfallkalender/awm/res/AwmStart.php")
+    assert "mm_frm_ort_sel" not in posts[1]
+    assert isinstance(error, SourceArgumentExceptionMultiple)
+    assert error.arguments == ["mm_frm_ort_sel", "mm_frm_str_sel", "mm_frm_hnr_sel"]
+
+
+def test_achieveforms_rows_parser_merges_collect_all_responses():
+    # A collect_all retriever returns one response per lookup; when the rows
+    # name their own bins (mid_devon_gov_uk), the parser merges every
+    # response's rows, a skipped step ({}) and an empty rows_data adding none.
+    from waste_collection_schedule.service.AchieveForms import AchieveFormsRowsParser
+
+    def response(rows):
+        return {"integration": {"transformed": {"rows_data": rows}}}
+
+    first = {"display": "21-Dec-26", "CollectionItems": "Blue Food Caddy"}
+    second = {"display": "06-Jan-27", "CollectionItems": "Residual (Black Sack) Waste"}
+    third = {"display": "30-Dec-26", "CollectionItems": "Recycling"}
+    parsed = AchieveFormsRowsParser()(
+        [response({"0": first}), {}, response([]), response([second, third])]
+    )
+    assert parsed == [first, second, third]
+
+    # A single response is still returned unchanged.
+    assert AchieveFormsRowsParser()(response({"0": first})) == {"0": first}
+
+
+def test_achieveforms_rows_parser_flags_a_collect_all_response_without_rows():
+    from waste_collection_schedule.response_shape import ResponseShapeError
+    from waste_collection_schedule.service.AchieveForms import AchieveFormsRowsParser
+
+    with pytest.raises(ResponseShapeError):
+        AchieveFormsRowsParser()([{"integration": {"transformed": {}}}])

@@ -5,7 +5,10 @@ from datetime import datetime
 from typing import Any
 
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.exceptions import SourceArgumentNotFound
+from waste_collection_schedule.exceptions import (
+    SourceArgumentException,
+    SourceArgumentNotFound,
+)
 from waste_collection_schedule.parsers import Parser
 from waste_collection_schedule.retrievers import RetrieverFunc
 
@@ -112,10 +115,22 @@ SERVICE_MAP = [
         "api_url": "https://www.mijnafvalzaken.nl",
         "icons": {},
     },
-    {"title": "Reinis", "api_url": "https://reinis.nl", "icons": {}},
     {"title": "RWM", "api_url": "https://rwm.nl", "icons": {}},
     {"title": "ZRD", "api_url": "https://www.zrd.nl", "icons": {}},
 ]
+
+
+# Services whose HVC-style address API was shut down, with the replacement.
+# Reinis moved to a new website in late 2026 and /adressen/<postcode>:<nr>
+# answers 404 for every address (#8221); it now publishes a per-address ICS
+# subscription that the generic ics source reads.
+RETIRED_SERVICES = {
+    "reinis": (
+        "Reinis shut down the address API this source used. Remove this source "
+        "and add the generic 'ics' source instead, with the per-address link "
+        "from https://reinis.nl/kalender ('Abonneer op de ophaalkalender') as url."
+    ),
+}
 
 
 def extract_service_name(api_url):
@@ -147,6 +162,8 @@ class _CalendarClient:
         self.house_number = house_number
         self.house_letter = house_letter
         self.suffix = suffix
+        if service in RETIRED_SERVICES:
+            raise SourceArgumentException("service", RETIRED_SERVICES[service])
         self._url, self._icons = get_service_name_map()[service]
 
     def retrieve(self):

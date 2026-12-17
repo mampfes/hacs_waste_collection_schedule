@@ -409,6 +409,7 @@ CHOICE_LABELS = {
     "sk": "Slovenčina",
     "hr": "Hrvatski",
     "pl": "Polski",
+    "eu": "Euskara",
     "add_custom": "Add custom sensor",
     "save": "Save",
     "reset": "Reset to defaults",

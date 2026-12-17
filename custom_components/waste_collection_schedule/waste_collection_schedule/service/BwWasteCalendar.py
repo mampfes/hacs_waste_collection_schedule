@@ -12,7 +12,9 @@ plugin. Every deployment presents the same three surfaces:
   schedule is several feeds rather than one — unless the street has more than
   one calendar (its house numbers split across collection areas), in which
   case the plugin renders one link per house number instead and the retriever
-  needs a house number to pick one.
+  needs a house number to pick one. A street whose name also occurs inside
+  other street names ("Höhe", "Briller Höhe") gets neither: the plugin lists
+  the similar streets, each linking to its own results page.
 
 None of that is council-specific, so the whole flow is this retriever and a
 source on the platform declares only its URLs::
@@ -60,6 +62,11 @@ HOUSE_NUMBER_LINK_STREETNAME = "tx_bwwastecalendar_pi1[streetname]"
 #: ``action=list``; accept both.
 HOUSE_NUMBER_LINK_ACTIONS = (["month"], ["list"])
 
+#: The action and street argument on each link of the similar-streets list the
+#: plugin renders when the posted street also matches other street names.
+STREET_LINK_ACTION = "street"
+STREET_LINK_STREETNAME = "tx_bwwastecalendar_pi1[demand][streetname]"
+
 
 class WasteCalendarRetriever(RetrieverFunc):
     """Confirm the street against the plugin's autocomplete, then fetch its feeds.
@@ -83,13 +90,19 @@ class WasteCalendarRetriever(RetrieverFunc):
        rejects the request without, so the form must be scraped rather than
        synthesised.
     4. GET every "als iCal" link the results page lists and return the
-       responses, in page order. If the street has more than one calendar,
-       there are no feed links yet: instead the page lists one link per house
-       number, each already pointing straight at that house number's own
-       calendar. Confirm ``house_number_argument`` against those link labels
-       the same way the street is confirmed, GET the matching link, and read
-       the feed links from the page it returns. No house number, or one that
-       does not match any label, raises
+       responses, in page order. If the street's name also occurs in other
+       street names, there are no feed links yet: instead the page lists the
+       similar streets, each linking to its own results page. Follow only the
+       link whose text equals the confirmed street ignoring case and spaces,
+       and carry on with the page it returns; no such link raises
+       ``SourceArgumentNotFoundWithSuggestions`` with the listed streets.
+       If the street has more than one calendar, the results page (or the
+       page the street link led to) has no feed links either: instead it
+       lists one link per house number, each already pointing straight at
+       that house number's own calendar. Confirm ``house_number_argument``
+       against those link labels the same way the street is confirmed, GET
+       the matching link, and read the feed links from the page it returns.
+       No house number, or one that does not match any label, raises
        ``SourceArgumentNotFoundWithSuggestions`` for that argument with the
        labels the page offered.
 
@@ -204,6 +217,42 @@ class WasteCalendarRetriever(RetrieverFunc):
             responses.append(r)
         return responses
 
+    # --- similar-street disambiguation ---
+
+    @staticmethod
+    def _is_street_link(href: str) -> bool:
+        query = parse_qs(urlparse(href).query)
+        return (
+            query.get(HOUSE_NUMBER_LINK_CONTROLLER) == ["Calendar"]
+            and query.get(HOUSE_NUMBER_LINK_ACTION) == [STREET_LINK_ACTION]
+            and STREET_LINK_STREETNAME in query
+        )
+
+    def _street_links(self, soup: BeautifulSoup) -> dict[str, str]:
+        """Street label -> absolute URL, in the order the page lists them."""
+        links: dict[str, str] = {}
+        for a in soup.find_all("a", href=True):
+            href = str(a["href"])
+            if not self._is_street_link(href):
+                continue
+            label = a.get_text(strip=True)
+            if label:
+                links[label] = self._absolute(href)
+        return links
+
+    def _street_page(
+        self, source: BaseSource, street: str, candidates: dict[str, str]
+    ) -> BeautifulSoup:
+        """Follow the listed street equal to ``street``; never a similar one."""
+        for label, href in candidates.items():
+            if self._same_street(street, label):
+                page = source.session.get(href, headers=self.headers)
+                page.raise_for_status()
+                return BeautifulSoup(page.text, "html.parser")
+        raise SourceArgumentNotFoundWithSuggestions(
+            self.argument, street, list(candidates)
+        )
+
     # --- house-number disambiguation ---
 
     @staticmethod
@@ -248,7 +297,17 @@ class WasteCalendarRetriever(RetrieverFunc):
         soup = BeautifulSoup(self._results_page(source, street), "html.parser")
 
         responses = self._feed_responses(source, soup)
-        if responses or self.house_number_argument is None:
+        if responses:
+            return responses
+
+        streets = self._street_links(soup)
+        if streets:
+            soup = self._street_page(source, street, streets)
+            responses = self._feed_responses(source, soup)
+            if responses:
+                return responses
+
+        if self.house_number_argument is None:
             return responses
 
         house_numbers = self._house_number_links(soup)

@@ -385,6 +385,11 @@ class OpenCitiesParser(Parser["list[dict[str, Any]]"]):
             coming from the note ("Verge Collection 2026-2027") or, failing
             that, from the next occurrence. Gosnells reports verge collections
             this way.
+        embedded_date_formats: fallback ``strptime`` formats tried against a
+            "D Month YYYY" fragment found anywhere inside the date text, used
+            only when ``date_format`` does not match. Woollahra dates its
+            scheduled clean-ups "Your summer scheduled clean-up service is on:
+            Mon 4 January 2027" rather than "Mon 23/11/2026".
     """
 
     def __init__(
@@ -395,9 +400,11 @@ class OpenCitiesParser(Parser["list[dict[str, Any]]"]):
         exclude_type_prefixes: tuple[str, ...] = (),
         approximate_dates: bool = False,
         weekday_dates: bool = False,
+        embedded_date_formats: tuple[str, ...] = (),
     ):
         self.weekday_dates = weekday_dates
         self.date_format = date_format
+        self.embedded_date_formats = embedded_date_formats
         self.require_date_precise = require_date_precise
         self.exclude_type_prefixes = exclude_type_prefixes
         self.approximate_dates = approximate_dates
@@ -467,6 +474,13 @@ class OpenCitiesParser(Parser["list[dict[str, Any]]"]):
             return datetime.datetime.strptime(text, self.date_format).date()
         except ValueError:
             pass
+        if self.embedded_date_formats and (match := _EMBEDDED_DATE_RE.search(text)):
+            fragment = " ".join(match.group(0).split())
+            for fmt in self.embedded_date_formats:
+                try:
+                    return datetime.datetime.strptime(fragment, fmt).date()
+                except ValueError:
+                    continue
         # A recurring service described as "Every <Weekday>" carries no date at
         # all: resolve it to the next occurrence of that weekday.
         parts = text.split()
@@ -477,6 +491,8 @@ class OpenCitiesParser(Parser["list[dict[str, Any]]"]):
             return _approximate_date(text, note, today)
         return None
 
+
+_EMBEDDED_DATE_RE = re.compile(r"\b\d{1,2}\s+[A-Za-z]+\s+\d{4}\b")
 
 _WEEKDAY_NAME_RE = re.compile(
     r"\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b", re.IGNORECASE

@@ -6,7 +6,10 @@ districts and year on its website ("Abfallkalender 2026 (1+3).ics" covers
 districts 1 and 3), and regenerates each download link (with a fresh access
 token in the query string) every year, so the current link is always
 discovered rather than hardcoded. ``label`` returns every district a file
-serves, and the user's district selects the file that carries it.
+serves, and the user's district selects the file that carries it. Around the
+turn of the year the page lists the old and the new year side by side, so
+``every_match`` fetches every year's file for the district and the parser
+merges them.
 """
 
 import re
@@ -21,8 +24,11 @@ from waste_collection_schedule.transformers import ICSTransformer
 
 _PAGE_URL = "https://www.kriftel.de/rathaus-politik/verwaltung/abfall/"
 
-# Matches title text like "iCalendar-Datei „Abfallkalender 2026 (1+3).ics"
-_CALENDAR_LINK_PATTERN = re.compile(r"Abfallkalender\s+\d{4}\s+\(([0-9+]+)\)\.ics")
+# Matches title text like "iCalendar-Datei „Abfallkalender 2026 (1+3).ics",
+# also with spaces inside the parentheses ("(1 + 3)")
+_CALENDAR_LINK_PATTERN = re.compile(
+    r"Abfallkalender\s+\d{4}\s*\(\s*([0-9+\s]+?)\s*\)\.ics", re.IGNORECASE
+)
 
 
 _TYPE_VALUE_MAP = {
@@ -42,7 +48,9 @@ def _districts(anchor) -> list[str] | None:
     match = _CALENDAR_LINK_PATTERN.search(label)
     if not match:
         return None
-    return [district.strip() for district in match.group(1).split("+")]
+    return [
+        district.strip() for district in match.group(1).split("+") if district.strip()
+    ]
 
 
 @final
@@ -81,8 +89,10 @@ class Source(BaseSource):
         pattern=r"\.ics",
         label=_districts,
         argument="district",
+        every_match=True,
     )
 
-    parse = IcsFeedsParser(parsers.IcsParser())
+    # A re-uploaded year listed next to the original repeats its collections.
+    parse = IcsFeedsParser(parsers.IcsParser(), dedupe=True)
 
     transform = ICSTransformer(type_value_map=_TYPE_VALUE_MAP)

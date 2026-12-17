@@ -2,6 +2,7 @@
 
 import datetime
 import logging
+import re
 from typing import TYPE_CHECKING, Any
 
 import requests
@@ -81,8 +82,9 @@ class JumomindClient:
 # JumomindRetriever performs the multi-request acquisition and returns the two
 # *raw* payloads it gathered, bundled: the ``dates`` feed and the ``trash``
 # reference list. JumomindParser does no I/O - it cross-references the two into
-# ``(date, label)`` rows. Acquisition (many requests) and interpretation stay
-# separate; classify() then maps each label onto a canonical type.
+# ``{date, type, description}`` rows. Acquisition (many requests) and
+# interpretation stay separate; the transformer then maps each label onto a
+# canonical type and carries the description onto the Collection.
 # --------------------------------------------------------------------------- #
 
 
@@ -213,18 +215,30 @@ class JumomindRetriever(RetrieverFunc):
         return str(value).lower().strip().lstrip("0") if value else None
 
 
-class JumomindParser(Parser["list[tuple[datetime.date, str]]"]):
-    """Decode the raw ``dates`` feed into ``(date, label)`` rows.
+_BR_RE = re.compile(r"<br\s*/?>", re.IGNORECASE)
+_TAG_RE = re.compile(r"<[^>]+>")
+
+
+def _description_text(value: Any) -> str | None:
+    """Plain text of an event description (the feed uses ``<br>`` line breaks)."""
+    if not isinstance(value, str):
+        return None
+    return _TAG_RE.sub("", _BR_RE.sub("\n", value)).strip() or None
+
+
+class JumomindParser(Parser["list[dict[str, Any]]"]):
+    """Decode the raw ``dates`` feed into ``{date, type, description}`` rows.
 
     Cross-references each entry's ``trash_name`` against the ``trash`` reference
-    list gathered by the retriever (mapping it to the display ``title``). Does no
-    I/O, so it runs standalone against a cached ``{"dates": ..., "trash": ...}``
-    fixture.
+    list gathered by the retriever (mapping it to the display ``title``) and
+    carries the event's free-text ``description`` (e.g. the stops and times of
+    a hazardous-waste collection vehicle). Does no I/O, so it runs standalone
+    against a cached ``{"dates": ..., "trash": ...}`` fixture.
     """
 
     def __call__(
         self, raw: dict[str, Any], source: "BaseSource | None" = None
-    ) -> "list[tuple[datetime.date, str]]":
+    ) -> "list[dict[str, Any]]":
         from waste_collection_schedule import response_shape
 
         response_shape.expect(
@@ -240,11 +254,13 @@ class JumomindParser(Parser["list[tuple[datetime.date, str]]"]):
             if bin_type["_name"] not in bin_name_map:
                 bin_name_map[bin_type["_name"]] = bin_type["title"]
 
-        rows: list[tuple[datetime.date, str]] = []
+        rows: list[dict[str, Any]] = []
         for event in raw["dates"]:
-            label = bin_name_map[event["trash_name"]]
-            collection_date = datetime.datetime.strptime(
-                event["day"], "%Y-%m-%d"
-            ).date()
-            rows.append((collection_date, label))
+            rows.append(
+                {
+                    "date": datetime.datetime.strptime(event["day"], "%Y-%m-%d").date(),
+                    "type": bin_name_map[event["trash_name"]],
+                    "description": _description_text(event.get("description")),
+                }
+            )
         return rows

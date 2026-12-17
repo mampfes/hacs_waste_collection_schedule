@@ -1,5 +1,6 @@
 """Compatibility and seasonal actions through the shared real-HA boundaries."""
 
+import json
 from datetime import date
 
 import pytest
@@ -384,6 +385,39 @@ async def test_reload_picks_up_a_changed_ha_display_language(running_entry, ha):
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "language,countdown",
+    [("pl", "za {} dni"), ("sk", "o {} dní"), ("hr", "za {} dana")],
+)
+async def test_default_sensors_and_editor_preview_render_in_ha_language(
+    running_entry, ha, language, countdown
+):
+    entry, _ = running_entry
+    ha.config.language = language
+    assert await ha.config_entries.async_reload(entry.entry_id)
+    await ha.async_block_till_done()
+    registry = er.async_get(ha)
+    states = {}
+    for record_id in ("type_paper", "next_collection", "days_until"):
+        entity_id = registry.async_get_entity_id(
+            "sensor", DOMAIN, f"{entry.entry_id}_sensor_{record_id}"
+        )
+        states[record_id] = ha.states.get(entity_id)
+    days = states["type_paper"].attributes.get("daysTo")
+    assert {record_id: state.state for record_id, state in states.items()} == {
+        "type_paper": countdown.format(days),
+        "next_collection": PAPER.names[language],
+        "days_until": str(days),
+    }
+
+    flow = SensorOptionsFlow(entry)
+    flow.hass = ha
+    record = next(r for r in entry.options["sensors"] if r["id"] == "type_paper")
+    choices = flow._format_choices(record).config["options"]
+    assert {"value": "relative", "label": countdown.format(3)} in choices
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize("surface", ["setup", "options"])
 async def test_customization_form_serializes_and_validates_color(
     running_entry, ha, surface
@@ -415,6 +449,43 @@ async def test_customization_form_serializes_and_validates_color(
     saved = await flow.async_step_customize({"color": "#abcdef"})
     options = saved["data"] if surface == "options" else saved["options"]
     assert options["customize"]["paper"]["color"] == "#ABCDEF"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "running_entry",
+    [{"options": {"customize": {"paper": {"alias": "Old", "icon": "mdi:newspaper"}}}}],
+    indirect=True,
+)
+async def test_options_keep_cleared_customization_empty_after_an_error(
+    running_entry, ha
+):
+    entry, _ = running_entry
+    options = ha.config_entries.options
+    form = await options.async_init(entry.entry_id)
+    form = await options.async_configure(
+        form["flow_id"], {"next_step_id": "waste_types"}
+    )
+    form = await options.async_configure(form["flow_id"], {"types": ["paper"]})
+
+    def suggested(form):
+        return {
+            str(marker): (marker.description or {}).get("suggested_value")
+            for marker in form["data_schema"].schema
+        }
+
+    assert suggested(form)["alias"] == "Old"
+    assert suggested(form)["icon"] == "mdi:newspaper"
+
+    # The frontend leaves the cleared alias and icon out of the submission.
+    form = await options.async_configure(
+        form["flow_id"], {"show": True, "color": "not-a-color"}
+    )
+
+    assert form["errors"] == {"base": "invalid_sensor"}
+    assert suggested(form)["color"] == "not-a-color"
+    assert suggested(form)["alias"] is None
+    assert suggested(form)["icon"] is None
 
 
 @pytest.mark.asyncio
@@ -621,3 +692,142 @@ async def test_remove_entry_clears_only_its_legacy_repair(running_entry, ha):
         is not None
     )
     assert entry.entry_id not in ha.data[DOMAIN]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("old_source", ["awb_mainz_bingen_de", "kaw_mainz_bingen_de"])
+async def test_mainz_bingen_entry_migrates_to_muellmax(ha, old_source):
+    from sensor_fixtures import entry_for
+
+    from custom_components.waste_collection_schedule.const import (
+        CONFIG_MINOR_VERSION,
+        CONFIG_VERSION,
+    )
+    from custom_components.waste_collection_schedule.init_ui import async_migrate_entry
+
+    options = {"sensors": [{"name": "Paper", "types": ["paper"]}]}
+    entry = entry_for(ha, options)
+    ha.config_entries.async_update_entry(
+        entry,
+        data={
+            "name": old_source,
+            "args": {
+                "bezirk": "Stadt Ingelheim",
+                "ort": " Ingelheim Süd ",
+                "strasse": "Bahnhofstraße",
+            },
+        },
+    )
+    entry_id = entry.entry_id
+    assert await async_migrate_entry(ha, entry)
+    assert entry.data == {
+        "name": "muellmax_de",
+        "args": {"service": "Mzb", "mm_frm_ort_sel": "Ingelheim Süd"},
+    }
+    assert (entry.version, entry.minor_version) == (
+        CONFIG_VERSION,
+        CONFIG_MINOR_VERSION,
+    )
+    # Same entry, so every entity keeps its id; sensor records are untouched.
+    assert entry.entry_id == entry_id
+    assert entry.options == options
+    # The unique_id matches what the config flow builds for a new muellmax_de
+    # entry, so adding the same town again is caught as a duplicate.
+    assert entry.unique_id == "muellmax_de" + json.dumps(
+        {"service": "Mzb", "mm_frm_ort_sel": "Ingelheim Süd"}
+    )
+
+
+@pytest.mark.asyncio
+async def test_mainz_bingen_migration_keeps_unique_id_on_collision(ha, caplog):
+    from sensor_fixtures import entry_for
+
+    from custom_components.waste_collection_schedule.init_ui import async_migrate_entry
+
+    target = "muellmax_de" + json.dumps(
+        {"service": "Mzb", "mm_frm_ort_sel": "Ingelheim Süd"}
+    )
+    existing = entry_for(ha, {"sensors": []})
+    ha.config_entries.async_update_entry(
+        existing,
+        unique_id=target,
+        data={
+            "name": "muellmax_de",
+            "args": {"service": "Mzb", "mm_frm_ort_sel": "Ingelheim Süd"},
+        },
+        minor_version=1,
+    )
+    entry = entry_for(ha, {"sensors": []})
+    ha.config_entries.async_update_entry(
+        entry,
+        unique_id="kaw_mainz_bingen_de-old",
+        data={"name": "kaw_mainz_bingen_de", "args": {"ort": "Ingelheim Süd"}},
+    )
+    assert await async_migrate_entry(ha, entry)
+    assert entry.data["name"] == "muellmax_de"
+    assert entry.unique_id == "kaw_mainz_bingen_de-old"
+    assert existing.unique_id == target
+    assert existing.entry_id in caplog.text
+
+
+@pytest.mark.asyncio
+async def test_mainz_bingen_v2_entry_migrates_to_muellmax_with_sensor_catalogue(ha):
+    from sensor_fixtures import entry_for
+
+    from custom_components.waste_collection_schedule.init_ui import async_migrate_entry
+
+    entry = entry_for(
+        ha,
+        {
+            "sensors": [
+                {
+                    "name": "Old paper",
+                    "types": [PAPER.names["en"]],
+                    "value_template": LEGACY_VALUE_TEMPLATE,
+                }
+            ]
+        },
+        version=2,
+    )
+    ha.config_entries.async_update_entry(
+        entry,
+        data={
+            "name": "kaw_mainz_bingen_de",
+            "args": {"bezirk": "Verbandsgemeinde Rhein-Selz", "ort": "mOmMenHeiM"},
+        },
+    )
+    assert await async_migrate_entry(ha, entry)
+    assert entry.data == {
+        "name": "muellmax_de",
+        "args": {"service": "Mzb", "mm_frm_ort_sel": "mOmMenHeiM"},
+    }
+    assert entry.options["sensors"][0]["types"] == ["paper"]
+
+
+@pytest.mark.asyncio
+async def test_mainz_bingen_entry_without_town_stays_on_deprecated_source(ha):
+    from sensor_fixtures import entry_for
+
+    from custom_components.waste_collection_schedule.const import CONFIG_MINOR_VERSION
+    from custom_components.waste_collection_schedule.init_ui import async_migrate_entry
+
+    entry = entry_for(ha, {"sensors": []})
+    data = {"name": "awb_mainz_bingen_de", "args": {"bezirk": "Stadt Bingen"}}
+    ha.config_entries.async_update_entry(entry, data=data)
+    assert await async_migrate_entry(ha, entry)
+    assert entry.data == data
+    assert entry.minor_version == CONFIG_MINOR_VERSION
+    assert entry.unique_id == "fixture"
+
+
+@pytest.mark.asyncio
+async def test_minor_version_migration_leaves_other_sources_alone(ha):
+    from sensor_fixtures import entry_for
+
+    from custom_components.waste_collection_schedule.init_ui import async_migrate_entry
+
+    entry = entry_for(ha, {"sensors": []})
+    data = {"name": "muellmax_de", "args": {"service": "Awm", "mm_frm_str_sel": "X"}}
+    ha.config_entries.async_update_entry(entry, data=data)
+    assert await async_migrate_entry(ha, entry)
+    assert entry.data == data

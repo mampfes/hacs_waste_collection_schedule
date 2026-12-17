@@ -3,7 +3,7 @@ from datetime import date
 from typing import ClassVar, final
 
 from bs4 import BeautifulSoup
-from waste_collection_schedule import field_terms, parsers, retrievers
+from waste_collection_schedule import field_terms, parsers, preprocessors, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import text_field
@@ -50,8 +50,9 @@ def _street_id(response, *_, street, **kwargs):
     )
 
 
-def _calendar_params(town_id, street_id=None, **_):
-    params = {"year": date.today().year, "town": town_id}
+def _calendar_params(year, keys, **_):
+    town_id, street_id = keys
+    params = {"year": year, "town": town_id}
     if street_id is not None:
         params["street"] = street_id
     return params
@@ -117,8 +118,8 @@ class Source(BaseSource):
         wt.HAZARDOUS,
         wt.GARDEN_WASTE,
     ]
-    retrieve = retrievers.LookupChainRetriever(
-        steps=(
+    retrieve = retrievers.YearlyRetriever(
+        prepare=retrievers.Chain(
             retrievers.Lookup(
                 BASE_URL,
                 pick=_town_id,
@@ -126,7 +127,10 @@ class Source(BaseSource):
             ),
             retrievers.Lookup(
                 BASE_URL,
-                params=_calendar_params,
+                params=lambda town_id, **_: {
+                    "year": date.today().year,
+                    "town": town_id,
+                },
                 pick=_street_id,
                 given=lambda *_, street=None, **kwargs: (
                     street if isinstance(street, int) else None
@@ -134,12 +138,13 @@ class Source(BaseSource):
                 when=lambda *_, street=None, **kwargs: street is not None,
             ),
         ),
-        url=BASE_URL,
-        params=_calendar_params,
-        raise_for_status=True,
+        fetch=retrievers.Request(BASE_URL, params=_calendar_params),
     )
-    parse = parsers.HtmlParser("html")
-    preprocess = staticmethod(_events)
+    parse = parsers.EachResponse(
+        parsers.HtmlParser("html"), skip_failures_from=1, then=_events
+    )
+    # A year AJL has not published yet is answered with the current year's page.
+    preprocess = preprocessors.Deduplicate()
     transform = RowTransformer(
         type_value_map={
             "Gelbe Tonne": wt.RECYCLABLES,

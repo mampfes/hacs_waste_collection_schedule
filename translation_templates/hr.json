@@ -2,7 +2,9 @@
   "title": "Raspored odvoza otpada",
   "config": {
     "abort": {
-      "already_configured": "Ovaj je izvor već konfiguriran."
+      "already_configured": "Ovaj je izvor već konfiguriran.",
+      "reconfigure_successful": "Ponovna konfiguracija bila je uspješna",
+      "reconfigure_failed": "Nije moguće pronaći postojeći unos."
     },
     "step": {
       "user": {
@@ -85,6 +87,7 @@
           "f_abfallarten": "Vrste otpada",
           "hpid": "ID početne stranice",
           "key": "API ključ",
+          "house_number": "Kućni broj",
           "municipality": "Općina",
           "ort": "Četvrt",
           "realmid": "ID realma",

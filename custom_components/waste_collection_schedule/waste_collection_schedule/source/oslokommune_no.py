@@ -24,6 +24,7 @@ _FREQUENCY_DAYS = {
     20000: 4,  # 2 ganger pr. uke (twice weekly, approximate)
     30000: 3,  # 3 ganger pr. uke (three times weekly, approximate)
     40000: 14,  # annenhver uke (every other week)
+    2500: 28,  # hver 4. uke (every fourth week)
     50000: 28,  # 1 gang pr. maaned (monthly)
 }
 _DEFAULT_INTERVAL_DAYS = 7

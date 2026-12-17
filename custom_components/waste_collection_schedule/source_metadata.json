@@ -97,13 +97,15 @@
   },
   "brisbane_qld_gov_au": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/brisbane_qld_gov_au.md",
-    "howto": {},
+    "howto": {
+      "en": "Enter the suburb, the street name with its abbreviated type (e.g. 'Park Rd') and the street number as listed in the council's open data at https://data.brisbane.qld.gov.au/explore/dataset/waste-collection-days-collection-days/. Put a unit number before the house number ('8/1') and any suffix after it ('12A'). Green bin days are listed for every address, including units without a green bin."
+    },
     "urls": {}
   },
   "bundaberg_qld_gov_au": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/bundaberg_qld_gov_au.md",
     "howto": {
-      "en": "Enter the street number and street name (without the street type, e.g. 'Maynard' for Maynard Street), and the suburb in capitals, e.g. 'AVENELL HEIGHTS'. Without a suburb the first matching address is used. General waste is collected weekly and recycling fortnightly."
+      "en": "Enter the street number and street name (without the street type, e.g. 'Maynard' for Maynard Street), and the suburb, e.g. 'AVENELL HEIGHTS'. Without a suburb the first matching address is used. General waste is collected weekly and recycling fortnightly."
     },
     "urls": {}
   },
@@ -1275,6 +1277,11 @@
     "howto": {},
     "urls": {}
   },
+  "kirchham_at": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/kirchham_at.md",
+    "howto": {},
+    "urls": {}
+  },
   "koppl_at": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/koppl_at.md",
     "howto": {},
@@ -1367,6 +1374,14 @@
     },
     "urls": {}
   },
+  "mauerkirchen_ooe_gv_at": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/mauerkirchen_ooe_gv_at.md",
+    "howto": {
+      "de": "Mauerkirchen veröffentlicht einen einzigen gemeindeweiten Müllkalender: alle Adressen folgen demselben Plan, daher gibt es nichts nachzuschlagen. Beim Restabfall haben Sie eine Auswahl zu treffen: Er wird entweder zweiwöchentlich oder vierwöchentlich abgeholt, je nachdem, welchen Dienst Ihr Haushalt gebucht hat (d. h. wofür Sie zahlen) — das ist keine Eigenschaft Ihrer Adresse. Wählen Sie '2-wöchentlich' oder '4-wöchentlich' für den Restabfall-Service, für den Sie zahlen. Alle anderen Abfallarten (Gelber Sack, Altpapier, Bioabfall) gelten für jeden Haushalt.",
+      "en": "Mauerkirchen publishes one town-wide waste calendar: every address follows the same schedule, so there is nothing to look up. Residual waste (Restabfall) is the one choice you have to make: it is collected either every two weeks or every four weeks, depending on which service your household subscribes to (i.e. pays for) — it is not a property of your address. Select '2-wöchentlich' (fortnightly) or '4-wöchentlich' (every four weeks) for the Restabfall service you pay for. All other waste types (Gelber Sack, Altpapier, Bioabfall) apply to every household."
+    },
+    "urls": {}
+  },
   "ics_mayer_recycling_at": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/ics/mayer_recycling_at.md",
     "howto": {
@@ -1433,6 +1448,11 @@
   },
   "schaerding_ooe_gv_at": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/schaerding_ooe_gv_at.md",
+    "howto": {},
+    "urls": {}
+  },
+  "gem_georgen_salzburg_at": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/gem_georgen_salzburg_at.md",
     "howto": {},
     "urls": {}
   },
@@ -2126,6 +2146,14 @@
     "howto": {},
     "urls": {}
   },
+  "kochersberg_fr": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/kochersberg_fr.md",
+    "howto": {
+      "en": "Enter your commune as it is listed on https://www.kochersberg.fr/Vivre/Dechets-menagers/Jours-collecte.html (for example 'Truchtersheim' or 'Fessenheim-le-Bas'; delegated communes such as 'Behlenheim' have their own calendar). Case, accents and hyphens are ignored.",
+      "fr": "Saisissez votre commune telle qu'elle figure sur https://www.kochersberg.fr/Vivre/Dechets-menagers/Jours-collecte.html (par exemple « Truchtersheim » ou « Fessenheim-le-Bas » ; les communes déléguées comme « Behlenheim » ont leur propre calendrier). La casse, les accents et les traits d'union sont ignorés."
+    },
+    "urls": {}
+  },
   "cc-montesquieu_fr": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/cc-montesquieu_fr.md",
     "howto": {
@@ -2242,6 +2270,14 @@
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/grandlieu_fr.md",
     "howto": {
       "en": "Select your commune. This source supports the shared six-commune calendar for Le Bignon, Geneston, La Limouzinière, Montbert, Saint Colomban and Saint Lumine de Coutais. Grey and yellow bins use the same dates. Public-holiday collections move to the Saturday specified by the calendar. Other communes and special drop-off events use separate calendars and are not included."
+    },
+    "urls": {}
+  },
+  "lorient_agglo_bzh": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/lorient_agglo_bzh.md",
+    "howto": {
+      "en": "Look up your address on https://calendriercollecte.lorient-agglo.bzh/ and enter the commune, the street as the list there shows it (for example `RUE DE KERMELO` or `PL DE L EGLISE`) and your house number. On some streets the collection days depend on the side of the street or the number range, so enter the number whenever the address has one; leave it empty only for an address without one, which the provider then treats as the even side. Groix is not covered.",
+      "fr": "Recherchez votre adresse sur https://calendriercollecte.lorient-agglo.bzh/ et indiquez la commune, la voie telle que la liste l'affiche (par exemple `RUE DE KERMELO` ou `PL DE L EGLISE`) et votre numéro. Dans certaines voies, les jours de collecte dépendent du côté de la voie ou de la plage de numéros : indiquez donc le numéro dès que l'adresse en a un, et laissez-le vide seulement pour une adresse sans numéro, que le service traite alors comme le côté pair. Groix n'est pas couverte."
     },
     "urls": {}
   },
@@ -2582,7 +2618,10 @@
   },
   "nuernberger_land_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/nuernberger_land_de.md",
-    "howto": {},
+    "howto": {
+      "de": "Ort, Straße und Hausnummer genau wie im Abfuhrkalender unter https://abfall.nuernberger-land.de/WasteManagementNuernbergerLand/WasteManagementServlet?SubmitAction=wasteDisposalServices&InFrameMode=TRUE angeben. Straßennamen können abgekürzt sein (z. B. 'Mühlbergstr.'); Hausnummernzusätze werden mit Leerzeichen direkt in der Hausnummer angegeben (z. B. '5 a'). Umstieg von 2.x: Die frühere Kalender-ID (`id`) gibt es im neuen Portal nicht mehr und lässt sich nicht automatisch umrechnen. Eine Konfiguration mit `id` muss mit Ort, Straße und Hausnummer neu eingerichtet werden.",
+      "en": "Enter city, street, and house number exactly as listed in the calendar at https://abfall.nuernberger-land.de/WasteManagementNuernbergerLand/WasteManagementServlet?SubmitAction=wasteDisposalServices&InFrameMode=TRUE. Street names may be abbreviated (e.g. 'Mühlbergstr.'); house number additions are entered directly in the house number with a space (e.g. '5 a'). Upgrading from 2.x: the former calendar id (`id`) no longer exists in the new portal and cannot be converted automatically. A configuration using `id` has to be set up again with city, street and house number."
+    },
     "urls": {}
   },
   "abfallwirtschaft_pforzheim_de": {
@@ -2697,7 +2736,7 @@
   "awb_mainz_bingen_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/awb_mainz_bingen_de.md",
     "howto": {
-      "en": "This legacy source name remains deprecated; prefer kaw_mainz_bingen_de. Existing bezirk, ort and saved strasse arguments remain accepted. The current KAW API only needs district and municipality. Collection dates and canonical waste types are unchanged."
+      "en": "This legacy source name remains deprecated: KAW moved the calendar of Landkreis Mainz-Bingen to Müllmax. Use muellmax_de with service Mzb and mm_frm_ort_sel set to your town as in the Ort list of https://www.muellmax.de/abfallkalender/mzb/res/MzbStart.php. Existing bezirk, ort and saved strasse arguments remain accepted; only ort is used. Sources set up in the UI are switched to muellmax_de automatically (same entities); YAML configurations have to be changed by hand."
     },
     "urls": {}
   },
@@ -2765,17 +2804,17 @@
     },
     "urls": {}
   },
+  "app_abfallplus_de": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/app_abfallplus_de.md",
+    "howto": {},
+    "urls": {}
+  },
   "buergerportal_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/buergerportal_de.md",
     "howto": {
       "de": "1. Öffne das Bürgerportal deines Betreibers und wähle 'Abfuhrkalender'.\n2. Wähle deinen Ort (district). Enthält er ein Komma (z. B. 'Bullay, Bullay'), trenne ihn auf: der Teil vor dem Komma ist `district`, der Teil danach `subdistrict` — auch wenn beide gleich sind. Lasse `subdistrict` nur leer, wenn kein Komma vorhanden ist.\n3. Wähle Straße und Hausnummer.",
       "en": "1. Open your operator's Bürgerportal and select 'Abfuhrkalender'.\n2. Choose your district (Ort). If it contains a comma (e.g. 'Bullay, Bullay'), split it: the part before the comma is `district`, the part after is `subdistrict` — even if both parts are identical. Leave `subdistrict` empty only if there is no comma.\n3. Choose your street and house number."
     },
-    "urls": {}
-  },
-  "app_abfallplus_de": {
-    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/app_abfallplus_de.md",
-    "howto": {},
     "urls": {}
   },
   "lobbe_app": {
@@ -2794,6 +2833,14 @@
   "regioentsorgung_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/regioentsorgung_de.md",
     "howto": {},
+    "urls": {}
+  },
+  "awb_neu_ulm_de": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/awb_neu_ulm_de.md",
+    "howto": {
+      "de": "Geben Sie Ihre Gemeinde so an, wie sie auf https://www.awb-neu-ulm.de/abfuhrtermine aufgeführt ist, zum Beispiel `Illertissen` oder `Kellmünz a. d. Iller`. Illertissen, Weißenhorn, Buch und Pfaffenhofen a. d. Roth sind in Abfuhrbezirke eingeteilt: Öffnen Sie den Kalender Ihrer Gemeinde, suchen Sie Ihre Straße oder Ihren Ortsteil im Kopf des Kalenders und geben Sie die Nummer des Bezirks an, zum Beispiel `1`. Bei den übrigen Gemeinden bleibt der Bezirk leer. Unterstützt werden nur die auf dieser Seite aufgeführten Gemeinden; für die Stadt Neu-Ulm gibt es die eigene Quelle `neu_ulm_de`.",
+      "en": "Enter your municipality as listed on https://www.awb-neu-ulm.de/abfuhrtermine, for example `Illertissen` or `Kellmünz a. d. Iller`. Illertissen, Weißenhorn, Buch and Pfaffenhofen a. d. Roth are divided into collection districts: open your municipality's calendar, look up your street or village in its header and enter the number of its `Bezirk`, for example `1`. Leave the district empty for the other municipalities. Only the municipalities listed on that page are covered; the city of Neu-Ulm has its own source, `neu_ulm_de`."
+    },
     "urls": {}
   },
   "jumomind_de": {
@@ -2855,7 +2902,10 @@
   },
   "abfallwirtschaft_vechta_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/abfallwirtschaft_vechta_de.md",
-    "howto": {},
+    "howto": {
+      "de": "Verwenden Sie Stadt und Straße so, wie sie der Abfuhrkalender auf https://www.abfallwirtschaft-vechta.de/ anbietet. Gibt es einen Straßennamen in mehreren Ortsteilen, hängen Sie den Ortsteil in Klammern an, z. B. `Füchtel (Oythe)`.",
+      "en": "Use the city and street as offered by the calendar on https://www.abfallwirtschaft-vechta.de/. If a city has the same street name in several districts (Ortsteile), add the district in brackets, e.g. `Füchtel (Oythe)`."
+    },
     "urls": {}
   },
   "awb_ammerland_de": {
@@ -2948,7 +2998,10 @@
   },
   "awv_ot_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/awv_ot_de.md",
-    "howto": {},
+    "howto": {
+      "de": "Beantragen Sie Ihren persönlichen API-Key (Bearer-Token) unter https://awv-ot.de/api-zugang. Geben Sie Ort, Straße und Hausnummer wie in der AWV-Abfuhrterminauskunft an.",
+      "en": "Request your personal API key (Bearer token) at https://awv-ot.de/api-zugang. Enter city, street and house number as shown in the AWV collection calendar."
+    },
     "urls": {}
   },
   "ics_azv_hof_de": {
@@ -3071,6 +3124,14 @@
     "howto": {},
     "urls": {}
   },
+  "chiemgau_recycling_rosenheim": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/chiemgau_recycling_rosenheim.md",
+    "howto": {
+      "de": "Suchen Sie Ihre Straße in 'Zonen nach Straßen' für die Stadt Rosenheim unter https://chiemgau-recycling.de/#abfuhrplaene und geben Sie die Nummer der Zone ein, z.B. 1.",
+      "en": "Look up your street in 'Zonen nach Straßen' for Stadt Rosenheim at https://chiemgau-recycling.de/#abfuhrplaene and enter the zone number, e.g. 1."
+    },
+    "urls": {}
+  },
   "karlsruhe_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/karlsruhe_de.md",
     "howto": {},
@@ -3083,7 +3144,18 @@
   },
   "ceb_coburg_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/ceb_coburg_de.md",
-    "howto": {},
+    "howto": {
+      "de": "Geben Sie den Straßennamen genau so ein, wie er auf https://abfuhrkalender.ceb-coburg.de/ steht. Führt die Seite Ihre Straße einmal pro Jahr auf (z. B. `Rother Weg 2026` und `Rother Weg 2027`), lassen Sie die Jahreszahl weg (`Rother Weg`), um alle Jahre zu erhalten.",
+      "en": "Use the street name exactly as listed on https://abfuhrkalender.ceb-coburg.de/. If the site lists your street once per year (e.g. `Rother Weg 2026` and `Rother Weg 2027`), enter it without the year (`Rother Weg`) to get every year."
+    },
+    "urls": {}
+  },
+  "ics_donnersbergkreis_de": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/ics/donnersbergkreis_de.md",
+    "howto": {
+      "de": "Die Termine kommen aus der \"Abfall-App Donnersbergkreis\" (Softwareentwicklung Roth). Für den Donnersbergkreis gibt es keine Kalender-Webseite, der Link wird daher von Hand zusammengesetzt:\n\n`https://abfallapp.softwareentwicklung-roth.de/2026/KIB/<Ort>/ics/de?abfallart_Restabfall=on&abfallart_Bioabfall=on&abfallart_Papier=on&abfallart_GelberSack=on&abfallart_GelbeTonne=on`\n\n- Ersetzen Sie `<Ort>` durch Ihren Ort, so wie er in der Abfall-App steht.\n- Orte, die in der App nach Straßen aufgeteilt sind (Eisenberg, Kirchheimbolanden, Rockenhausen, Winnweiler), brauchen zusätzlich die Straße: `.../KIB/<Ort>/<Straße>/ics/de?...`.\n- Die genaue Schreibweise von Ort und Straße im Link (z. B. `Alte_B_40`, `Albrecht-Duerer-Strasse`) steht in der Ortsliste <https://abfallapp.softwareentwicklung-roth.de/2026/KIB/> bzw. in deren `strassen`-Links, jeweils unter `muellkalender`.\n- Nicht benötigte Abfallarten können Sie aus dem Link entfernen.\n- Die Jahreszahl im Link bitte nicht durch `{%Y}` ersetzen: Jeder Jahrespfad liefert alle kommenden Termine, und im Dezember würden sonst zwei Jahrespfade abgefragt und alle Termine doppelt angelegt. Ältere Jahrespfade bleiben laut Entwickler gültig.\n- Der Entwickler der App bittet, höchstens einmal pro Woche abzufragen. Bitte setzen Sie `fetch_interval_days: 7`.\n",
+      "en": "The dates come from the \"Abfall-App Donnersbergkreis\" (Softwareentwicklung Roth). Donnersbergkreis has no calendar web page, so the link is put together by hand:\n\n`https://abfallapp.softwareentwicklung-roth.de/2026/KIB/<town>/ics/de?abfallart_Restabfall=on&abfallart_Bioabfall=on&abfallart_Papier=on&abfallart_GelberSack=on&abfallart_GelbeTonne=on`\n\n- Replace `<town>` with your town as shown in the app.\n- Towns that the app splits into streets (Eisenberg, Kirchheimbolanden, Rockenhausen, Winnweiler) also need the street: `.../KIB/<town>/<street>/ics/de?...`.\n- The exact spelling of town and street in the link (e.g. `Alte_B_40`, `Albrecht-Duerer-Strasse`) is in the town list <https://abfallapp.softwareentwicklung-roth.de/2026/KIB/> and its `strassen` links, under `muellkalender`.\n- Remove waste types you don't need from the link.\n- Don't replace the year in the link with `{%Y}`: each year path returns all upcoming dates, so in December two year paths would be fetched and every date would appear twice. According to the developer, older year paths stay valid.\n- The app's developer asks to be queried at most once a week. Please set `fetch_interval_days: 7`.\n"
+    },
     "urls": {}
   },
   "ead_darmstadt_de": {
@@ -3241,6 +3313,14 @@
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/ics/floersheim_umweltkalender_de.md",
     "howto": {
       "en": "- Visit <https://www.floersheim-umweltkalender.de/abfuhrtermine.html> and select your location.\n- Richt click -> copy link address on `Kalender für das ganze Jahr im iCal (ics) Format herunterladen` to get the ical link.\n- Use this link as the `url` parameter.\n- You might want to add regex `(.*?, .*?), .*?` to remove some unwanted information from the event title.\n"
+    },
+    "urls": {}
+  },
+  "gelbe_tonne_muenchen_ost_de": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/gelbe_tonne_muenchen_ost_de.md",
+    "howto": {
+      "de": "Straße wie unter https://www.gelbe-tonne-muenchen-ost.de/abfuhrkalender eingeben (z.B. 'Balanstr.'). Eine Hausnummer ist nur bei Straßen nötig, die auf mehrere Abfuhrbezirke aufgeteilt sind; ohne sie bietet das Formular die gültigen Bereiche an.",
+      "en": "Enter the street as listed at https://www.gelbe-tonne-muenchen-ost.de/abfuhrkalender (e.g. 'Balanstr.'). A house number is only needed for streets split between collection districts; without it the form offers the valid ranges."
     },
     "urls": {}
   },
@@ -3402,7 +3482,9 @@
   },
   "kaw_mainz_bingen_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/kaw_mainz_bingen_de.md",
-    "howto": {},
+    "howto": {
+      "en": "This source is deprecated: KAW moved the calendar of Landkreis Mainz-Bingen to Müllmax. Use muellmax_de with service Mzb and mm_frm_ort_sel set to your town as in the Ort list of https://www.muellmax.de/abfallkalender/mzb/res/MzbStart.php. Existing bezirk, ort and saved strasse arguments remain accepted; only ort is used. Sources set up in the UI are switched to muellmax_de automatically (same entities); YAML configurations have to be changed by hand."
+    },
     "urls": {}
   },
   "ics_kecl_de": {
@@ -3502,7 +3584,8 @@
   "landkreis_helmstedt_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/landkreis_helmstedt_de.md",
     "howto": {
-      "en": "Visit https://www.landkreis-helmstedt.de/portal/seiten/abfuhrkalender-900000002-34150.html and first get the name of the ICS calendar on the website for your municipal, then open the related PDF calendar and find the collection areas."
+      "de": "Öffne https://www.landkreis-helmstedt.de/portal/seiten/abfuhrkalender-900000002-34150.html und finde den Namen des ICS-Kalenders deiner Gemeinde heraus (ohne Jahr und Dateiendung). Öffne danach den PDF-Kalender und suche die passenden Abfuhrgebiete. Für die Gelbe Tonne öffne den Kalender deiner Gemeinde auf https://prezero.com/de/landkreis-helmstedt und suche dein Gebiet in der Straßenliste auf der letzten Seite. Gelber Sack wird nur genutzt, solange der Kalender des Landkreises ihn enthält.",
+      "en": "Visit https://www.landkreis-helmstedt.de/portal/seiten/abfuhrkalender-900000002-34150.html and get the name of the ICS calendar for your municipality (without year and file extension), then open the related PDF calendar and find the collection areas. For the Gelbe Tonne, open your municipality's calendar on https://prezero.com/de/landkreis-helmstedt and look up your area (Gebiet) in the street list on its last page. Gelber Sack is only used while the county calendar still lists it."
     },
     "urls": {}
   },
@@ -3591,10 +3674,11 @@
     "howto": {},
     "urls": {}
   },
-  "ics_bodenseekreis_de": {
-    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/ics/bodenseekreis_de.md",
+  "bodenseekreis_de": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/bodenseekreis_de.md",
     "howto": {
-      "en": "- Go to <https://www.bodenseekreis.de/umwelt-landnutzung/abfallentsorgung-privat/termine/abfuhrkalender/> and select your municipality.\n- Click on `iCal-Kalender` and copy link address.\n- Remove the last part \"&cHash=...\" from URL\n- Use this URL as the `url` argument.\n"
+      "de": "Geben Sie Ihren Wohnort und Abfuhrbezirk wie auf <https://www.bodenseekreis.de/umwelt-landnutzung/abfallentsorgung-privat/termine/abfuhrkalender/> an. Hat Ihr Wohnort nur einen Bezirk, bleibt das Feld leer. Der Kalender enthält Restmüll und Bioabfall in beiden Rhythmen. Für nur die eigenen Tonnen die Abfallarten wie auf der Seite benannt kommagetrennt eintragen, z. B. 'Restmüll 4-wöchentlich, Bioabfall 2-wöchentlich, Gelber Sack'. Bleibt das Feld leer, sind alle Abfallarten enthalten außer dem Papiercontainer nach Anmeldung.",
+      "en": "Enter your municipality and collection district as listed on <https://www.bodenseekreis.de/umwelt-landnutzung/abfallentsorgung-privat/termine/abfuhrkalender/>. Leave the district empty if your municipality has only one. The calendar lists both rhythms of Restmüll and of Bioabfall. To get only your own bins, enter the waste types as named on that page, comma separated, e.g. 'Restmüll 4-wöchentlich, Bioabfall 2-wöchentlich, Gelber Sack'. Left empty, every type is included except the paper container that needs registering."
     },
     "urls": {}
   },
@@ -3887,7 +3971,8 @@
   "ics_stadt_mainhausen_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/ics/stadt_mainhausen_de.md",
     "howto": {
-      "en": "- Go to <https://www.mainhausen.de/download-muellkalender> and select your street name.\n- Right-click on `Download Kalenderdatei nur Bezirke mit *selected street name*` and copy link address.\n- Use this link as the `url` parameter.\n"
+      "de": "- Suche deine Straße in der Bezirkstabelle im [Abfallkalender der Gemeinde](https://www.mainhausen.de/bauen-umwelt-abfall/abfallwirtschaft/abfallkalender).\n- Wähle unter „Individuellen Abfallkalender erstellen“ die Kachel „Müllabfuhr Bezirk“ mit deiner Bezirksnummer.\n- Klicke auf „Importieren“ und kopiere die Link-Adresse der Schaltfläche „.ics“.\n- Verwende den HTTPS-Link als `url`. Ersetze in bestehenden Konfigurationen die alte Adresse mit `/municipal/subscribe/trash/`.\n",
+      "en": "- Find your street in the district table on the [municipal waste calendar](https://www.mainhausen.de/bauen-umwelt-abfall/abfallwirtschaft/abfallkalender).\n- Under \"Individuellen Abfallkalender erstellen\", select \"Müllabfuhr Bezirk\" with your district number.\n- Click \"Importieren\" and copy the link address of the \".ics\" button.\n- Use the HTTPS link as the `url` parameter. Replace any old `/municipal/subscribe/trash/` URL in your configuration.\n"
     },
     "urls": {}
   },
@@ -3918,6 +4003,14 @@
     "howto": {
       "de": "Ihre Abfuhrbezirksnummer (1-5). Ermitteln Sie Ihren Bezirk unter https://www.verl.de/rathaus/aktuelles/digitaler-umweltkalender/abfallbezirke",
       "en": "Your collection district number (1-5). Find yours at https://www.verl.de/rathaus/aktuelles/digitaler-umweltkalender/abfallbezirke"
+    },
+    "urls": {}
+  },
+  "waldeck_stadt_de": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/waldeck_stadt_de.md",
+    "howto": {
+      "de": "Wählen Sie Ihren Ortsteil und anschließend Ihre Straße aus der Liste, die für diesen Ortsteil geladen wird.",
+      "en": "Select your district (Ortsteil), then your street from the list that loads for that district."
     },
     "urls": {}
   },
@@ -4283,6 +4376,13 @@
     },
     "urls": {}
   },
+  "szelektivkft_hu": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/szelektivkft_hu.md",
+    "howto": {
+      "en": "Enter your settlement as listed on https://szelektivkft.hu/telepulesek (accents optional, e.g. 'Szirák'). Leave 'District' empty unless your town's calendar has several districts or programmes (e.g. Bátonyterenye: 'Kisterenye'; Jászberény: 'B. program; 3. program', the selective and the green-waste programme separated by ';'). Towns that publish only a street plan (Eger, Hatvan) are not supported."
+    },
+    "urls": {}
+  },
   "eth_erd_hu": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/eth_erd_hu.md",
     "howto": {},
@@ -4416,14 +4516,6 @@
     },
     "urls": {}
   },
-  "etraspa_it": {
-    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/etraspa_it.md",
-    "howto": {
-      "en": "Choose your municipality and its collection zone as printed on the ETRA calendar: A or B in San Martino di Lupari, C or D in Bassano del Grappa, 1 to 4 in Vigonza (see the street list 'Il territorio' at the end of the calendar: zones 1 and 2 are zone A, 3 and 4 zone B, and the number also picks your glass round).",
-      "it": "Scegli il comune e la zona di raccolta indicata sul calendario ETRA: A o B a San Martino di Lupari, C o D a Bassano del Grappa, da 1 a 4 a Vigonza (vedi l'elenco delle vie 'Il territorio' in fondo al calendario: le zone 1 e 2 sono la zona A, le zone 3 e 4 la zona B, e il numero indica anche il giro del vetro)."
-    },
-    "urls": {}
-  },
   "castelnovetto_pv_it": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/castelnovetto_pv_it.md",
     "howto": {
@@ -4475,6 +4567,14 @@
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/ics/ecolan_it.md",
     "howto": {
       "en": "Use the Google Calendar ICS feed URL below. This calendar covers the Lanciano area served by Ecolan.\n"
+    },
+    "urls": {}
+  },
+  "etraspa_it": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/etraspa_it.md",
+    "howto": {
+      "en": "Choose your municipality and street as listed on ETRA's 'Calendario per la raccolta differenziata' page, then enter your house number (with its suffix, e.g. 26/A, if it has one): ETRA assigns the collection zone by house number.",
+      "it": "Scegli il comune e la via come compaiono nella pagina 'Calendario per la raccolta differenziata' di ETRA, poi inserisci il numero civico (con il barrato, es. 26/A, se presente): ETRA assegna la zona di raccolta in base al civico."
     },
     "urls": {}
   },
@@ -4582,6 +4682,13 @@
     "howto": {
       "en": "Visit [https://araccolta.it/#calendario](https://araccolta.it/#calendario) and select your district (Quartiere) write the argument exactly like in the URL after clicking on your district.",
       "it": "Visita [https://araccolta.it/#calendario](https://araccolta.it/#calendario) e seleziona il tuo quartiere, scrivi l'argomento esattamente come nell'URL dopo aver cliccato sul tuo quartiere."
+    },
+    "urls": {}
+  },
+  "gomisuke_jp": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/gomisuke_jp.md",
+    "howto": {
+      "en": "Select your municipality and then your collection area. The area is shown in the municipality's Gomisuke app after selecting your neighbourhood (e.g. `1` for the first area, or the neighbourhood name like `本町、中藤、中央、神明、学園3丁目`)."
     },
     "urls": {}
   },
@@ -4746,7 +4853,10 @@
   },
   "hvcgroep_nl": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/hvcgroep_nl.md",
-    "howto": {},
+    "howto": {
+      "en": "Reinis is no longer available here: its old address API was shut down. Use the generic `ics` source with the per-address subscription link from https://reinis.nl/kalender (`Abonneer op de ophaalkalender`) instead.",
+      "nl": "Reinis is hier niet meer beschikbaar: de oude adres-API is uitgeschakeld. Gebruik in plaats daarvan de generieke `ics`-bron met de abonnementslink per adres van https://reinis.nl/kalender (`Abonneer op de ophaalkalender`)."
+    },
     "urls": {}
   },
   "burgerportaal_nl": {
@@ -5220,6 +5330,13 @@
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/segreguj_gliwice_eu.md",
     "howto": {
       "en": "Enter your street exactly as listed in the single-family housing schedule (Harmonogram_Gliwice_Zabudowa_Jednorodzina) on https://segreguj.gliwice.eu/harmonogram-wywozu-pliki-do-pobrania/. Streets split by house number are listed once per range, e.g. 'Rolników od nr 237 nieparzyste'; enter the whole entry."
+    },
+    "urls": {}
+  },
+  "ics_gorno_pl": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/ics/gorno_pl.md",
+    "howto": {
+      "en": "Schedules are published by the municipality only as a PDF\n(<https://www.gorno.pl>, section \"Gospodarka odpadami komunalnymi\"), so the dates are\ntranscribed into community-maintained ICS files (one per collection area, covering\nall published years) in <https://github.com/adamszalapski/gorno-waste-ics>.\nPick the file for your village from the table and use its URL as the `url` parameter:\n`https://raw.githubusercontent.com/adamszalapski/gorno-waste-ics/main/ics/<file>`\n\n| Area | File |\n|-|-|\n| Cedzyna | `cedzyna.ics` |\n| Radlin | `radlin.ics` |\n| Leszczyny, Górno Osiedle | `leszczyny-gorno-osiedle.ics` |\n| Górno, Górno Parcele | `gorno-gorno-parcele.ics` |\n| Bęczków, Podmąchocice | `beczkow-podmachocice.ics` |\n| Krajno I, Krajno II, Krajno Parcele | `krajno.ics` |\n| Skorzeszyce, Krajno Zagórze | `skorzeszyce-krajno-zagorze.ics` |\n| Wola Jachowa, Górno Zawada | `wola-jachowa-gorno-zawada.ics` |\n| Cedzyna 44A, 44B, 44C | `cedzyna-44.ics` |\n"
     },
     "urls": {}
   },
@@ -5717,7 +5834,7 @@
   "avfallsapp_se": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/avfallsapp_se.md",
     "howto": {
-      "en": "You can enter a search address in the street address field and click continue. You will see an error at the api_key input field. But you should be able to select a generated key from the dropdown and continue."
+      "en": "You can enter a search address in the street address field and click continue. You will see an error at the api_key input field. But you should be able to select a generated key from the dropdown and continue.Enter at least 3 characters of the street address and continue. Select the generated device ID from the api_key suggestions, then continue. If you entered only part of the address, select the matching street_address suggestion when it appears."
     },
     "urls": {}
   },
@@ -5739,6 +5856,13 @@
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/borlange_energi_se.md",
     "howto": {
       "en": "Enter your pickup address as it appears in the 'När kommer sopbilen?' search on the [Borlänge Energi waste page](https://www.borlange-energi.se/avfall-och-atervinning/sophamtning), e.g. `Mats Knuts Väg 100`."
+    },
+    "urls": {}
+  },
+  "vmab_se": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/vmab_se.md",
+    "howto": {
+      "en": "Enter your street address and city, separated by a comma, exactly as they appear when you search for your address on https://vmab.se/privat/vmabs-tomningskalender, e.g. `Rosenborgsvägen 35, Karlshamn`. For VMAB, only houses with the four-slot bins (Max 1 and Max 2) are covered, not apartment buildings. For Bromölla, choose `bromolla` as the region and use the address as listed on https://cal-bromolla.vmab.se, e.g. `Bergsvägen 34, Sölvesborg`."
     },
     "urls": {}
   },
@@ -6016,10 +6140,11 @@
     },
     "urls": {}
   },
-  "vmab_se": {
-    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/vmab_se.md",
+  "vannas_se": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/vannas_se.md",
     "howto": {
-      "en": "Enter your street address and city, separated by a comma, exactly as they appear when you search for your address on https://vmab.se/privat/vmabs-tomningskalender, e.g. `Rosenborgsvägen 35, Karlshamn`. Only houses with the four-slot bins (Max 1 and Max 2) are covered, not apartment buildings."
+      "en": "Type the street and house number as the municipality's address search lists it, including any letter suffix ('Strandgatan 17 A').",
+      "sv": "Ange gatuadress och husnummer som kommunens adressökning visar den, inklusive eventuell bokstav ('Strandgatan 17 A')."
     },
     "urls": {}
   },
@@ -6080,14 +6205,22 @@
   "kvatg_ch": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/kvatg_ch.md",
     "howto": {
-      "de": "Suchen Sie Ihre Gemeinde auf https://www.kvatg.ch/fuer-private/entsorgungsplaene-1/ und geben Sie deren Namen ein. Falls der Entsorgungsplan Ihrer Gemeinde eine Sammlung nach Zonen unterteilt (z. B. die Grüngut-Gebiete in Kreuzlingen oder die Abfuhrgebiete in Frauenfeld), können Sie optional den Zonennamen wie im Plan gedruckt angeben; bei einem ungültigen Wert wird eine Liste der gültigen Namen angezeigt. Nur für Kreuzlingen wählt kehricht_zone die Kehricht-Zone des städtischen Zonenplans ('Süd & Tägerwilen', 'Nord und Ost' oder 'Zentrum'); leer lassen für alle drei.",
-      "en": "Find your community on https://www.kvatg.ch/fuer-private/entsorgungsplaene-1/ and enter its name. If your community's disposal plan splits a collection by zone (e.g. the green waste districts in Kreuzlingen or the collection areas in Frauenfeld), you can optionally enter the zone name as printed in the plan; an invalid value shows a list of the valid names. Only for Kreuzlingen, kehricht_zone selects the household-waste zone of the city's own zone plan ('Süd & Tägerwilen', 'Nord und Ost' or 'Zentrum'); leave it empty to get all three."
+      "de": "Suchen Sie Ihre Gemeinde auf https://www.kvatg.ch/fuer-private/entsorgungsplaene/ und geben Sie deren Namen ein. Falls der Entsorgungsplan Ihrer Gemeinde eine Sammlung nach Zonen unterteilt (z. B. die Grüngut-Gebiete in Kreuzlingen oder die Abfuhrgebiete in Frauenfeld), können Sie optional den Zonennamen wie im Plan gedruckt angeben; bei einem ungültigen Wert wird eine Liste der gültigen Namen angezeigt. Nur für Kreuzlingen wählt kehricht_zone die Kehricht-Zone des städtischen Zonenplans ('Süd & Tägerwilen', 'Nord und Ost' oder 'Zentrum'); leer lassen für alle drei.",
+      "en": "Find your community on https://www.kvatg.ch/fuer-private/entsorgungsplaene/ and enter its name. If your community's disposal plan splits a collection by zone (e.g. the green waste districts in Kreuzlingen or the collection areas in Frauenfeld), you can optionally enter the zone name as printed in the plan; an invalid value shows a list of the valid names. Only for Kreuzlingen, kehricht_zone selects the household-waste zone of the city's own zone plan ('Süd & Tägerwilen', 'Nord und Ost' or 'Zentrum'); leave it empty to get all three."
     },
     "urls": {}
   },
   "alchenstorf_ch": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/alchenstorf_ch.md",
     "howto": {},
+    "urls": {}
+  },
+  "gaf_fricktal_ch": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/gaf_fricktal_ch.md",
+    "howto": {
+      "de": "Wählen Sie Ihre Gemeinde. In Rheinfelden (`Sektor A`, `Sektor B` oder `Sektor C`) und Möhlin (`Nord` oder `Süd`) sind die Haushaltstouren in Sektoren unterteilt: Geben Sie Ihren Sektor als Bezirk an, wie auf https://m.abfall-gaf.ch angezeigt. Rheinfelden-Augarten ist eine eigene Gemeinde.",
+      "en": "Choose your municipality. In Rheinfelden (`Sektor A`, `Sektor B` or `Sektor C`) and Möhlin (`Nord` or `Süd`) the household rounds are split into sectors: enter yours as the district, as shown on https://m.abfall-gaf.ch. Rheinfelden-Augarten is its own municipality."
+    },
     "urls": {}
   },
   "data_bs_ch": {
@@ -6535,7 +6668,9 @@
   },
   "blackburn_gov_uk": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/blackburn_gov_uk.md",
-    "howto": {},
+    "howto": {
+      "en": "Look up your UPRN at https://www.findmyaddress.co.uk/, or search your postcode on https://blackburn.gov.uk/waste-collection-schedule and copy the number from the 'Add to iCalendar' link."
+    },
     "urls": {
       "url_www_findmyaddress_co_uk": "https://www.findmyaddress.co.uk/"
     }
@@ -8247,7 +8382,9 @@
   },
   "shropshire_gov_uk": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/shropshire_gov_uk.md",
-    "howto": {},
+    "howto": {
+      "en": "Enter your postcode and, if it has several properties, part of your address as listed at https://bins.shropshire.gov.uk/recycling-rubbish/property-search (e.g. '7 ST MARYS STREET'), or your UPRN. A wrong or ambiguous address lists the matching ones."
+    },
     "urls": {
       "url_www_findmyaddress_co_uk": "https://www.findmyaddress.co.uk/"
     }
