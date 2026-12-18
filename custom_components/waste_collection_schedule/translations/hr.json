@@ -26284,6 +26284,33 @@
         },
         "data_description": {}
       },
+      "args_openerz_metaodi_ch": {
+        "title": "Konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "area": "Area",
+          "region": "Regija",
+          "zip": "Poštanski broj"
+        },
+        "data_description": {
+          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
+          "zip": "Vaš poštanski broj."
+        }
+      },
+      "reconfigure_openerz_metaodi_ch": {
+        "title": "Ponovno konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "area": "Area",
+          "region": "Regija",
+          "zip": "Poštanski broj"
+        },
+        "data_description": {
+          "zip": "Vaš poštanski broj."
+        }
+      },
       "args_kvatg_ch": {
         "title": "Konfiguriraj izvor",
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
@@ -26920,33 +26947,6 @@
           "year_field": "Year Field"
         },
         "data_description": {}
-      },
-      "args_openerz_metaodi_ch": {
-        "title": "Konfiguriraj izvor",
-        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
-        "data": {
-          "calendar_title": "Naziv kalendara",
-          "area": "Area",
-          "region": "Regija",
-          "zip": "Poštanski broj"
-        },
-        "data_description": {
-          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
-          "zip": "Vaš poštanski broj."
-        }
-      },
-      "reconfigure_openerz_metaodi_ch": {
-        "title": "Ponovno konfiguriraj izvor",
-        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
-        "data": {
-          "calendar_title": "Naziv kalendara",
-          "area": "Area",
-          "region": "Regija",
-          "zip": "Poštanski broj"
-        },
-        "data_description": {
-          "zip": "Vaš poštanski broj."
-        }
       },
       "args_rapperswil_be_ch": {
         "title": "Konfiguriraj izvor",
@@ -36974,6 +36974,7 @@
         "sk": "Slovački",
         "hr": "Hrvatski",
         "pl": "Poljski",
+        "es": "Španjolski",
         "add_custom": "Dodaj prilagođeni senzor",
         "save": "Spremi",
         "reset": "Vrati na zadane vrijednosti",
@@ -37036,6 +37037,7 @@
         "sk": "Slovački",
         "hr": "Hrvatski",
         "pl": "Poljski",
+        "es": "Španjolski",
         "add_custom": "Dodaj prilagođeni senzor",
         "save": "Spremi",
         "reset": "Vrati na zadane vrijednosti",
@@ -37079,6 +37081,7 @@
         "sk": "Slovački",
         "hr": "Hrvatski",
         "pl": "Poljski",
+        "es": "Španjolski",
         "add_custom": "Dodaj prilagođeni senzor",
         "save": "Spremi",
         "reset": "Vrati na zadane vrijednosti",
@@ -37122,6 +37125,7 @@
         "sk": "Slovački",
         "hr": "Hrvatski",
         "pl": "Poljski",
+        "es": "Španjolski",
         "add_custom": "Dodaj prilagođeni senzor",
         "save": "Spremi",
         "reset": "Vrati na zadane vrijednosti",
@@ -37165,6 +37169,7 @@
         "sk": "Slovački",
         "hr": "Hrvatski",
         "pl": "Poljski",
+        "es": "Španjolski",
         "add_custom": "Dodaj prilagođeni senzor",
         "save": "Spremi",
         "reset": "Vrati na zadane vrijednosti",
@@ -37208,6 +37213,7 @@
         "sk": "Slovački",
         "hr": "Hrvatski",
         "pl": "Poljski",
+        "es": "Španjolski",
         "add_custom": "Dodaj prilagođeni senzor",
         "save": "Spremi",
         "reset": "Vrati na zadane vrijednosti",
@@ -37268,6 +37274,7 @@
           "sk": "Slovački",
           "hr": "Hrvatski",
           "pl": "Poljski",
+          "es": "Španjolski",
           "add_custom": "Dodaj prilagođeni senzor",
           "save": "Spremi",
           "reset": "Vrati na zadane vrijednosti",
@@ -37312,6 +37319,7 @@
           "sk": "Slovački",
           "hr": "Hrvatski",
           "pl": "Poljski",
+          "es": "Španjolski",
           "add_custom": "Dodaj prilagođeni senzor",
           "save": "Spremi",
           "reset": "Vrati na zadane vrijednosti",
@@ -37356,6 +37364,7 @@
           "sk": "Slovački",
           "hr": "Hrvatski",
           "pl": "Poljski",
+          "es": "Španjolski",
           "add_custom": "Dodaj prilagođeni senzor",
           "save": "Spremi",
           "reset": "Vrati na zadane vrijednosti",
@@ -37400,6 +37409,7 @@
           "sk": "Slovački",
           "hr": "Hrvatski",
           "pl": "Poljski",
+          "es": "Španjolski",
           "add_custom": "Dodaj prilagođeni senzor",
           "save": "Spremi",
           "reset": "Vrati na zadane vrijednosti",

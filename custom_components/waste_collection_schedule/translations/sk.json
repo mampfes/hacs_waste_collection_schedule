@@ -26284,6 +26284,33 @@
         },
         "data_description": {}
       },
+      "args_openerz_metaodi_ch": {
+        "title": "Konfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "area": "Area",
+          "region": "Región",
+          "zip": "Poštové smerovacie číslo"
+        },
+        "data_description": {
+          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
+          "zip": "Vaše Poštové smerovacie číslo."
+        }
+      },
+      "reconfigure_openerz_metaodi_ch": {
+        "title": "Znovu nakonfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "area": "Area",
+          "region": "Región",
+          "zip": "Poštové smerovacie číslo"
+        },
+        "data_description": {
+          "zip": "Vaše Poštové smerovacie číslo."
+        }
+      },
       "args_kvatg_ch": {
         "title": "Konfigurovať zdroj",
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
@@ -26920,33 +26947,6 @@
           "year_field": "Year Field"
         },
         "data_description": {}
-      },
-      "args_openerz_metaodi_ch": {
-        "title": "Konfigurovať zdroj",
-        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
-        "data": {
-          "calendar_title": "Názov kalendára",
-          "area": "Area",
-          "region": "Región",
-          "zip": "Poštové smerovacie číslo"
-        },
-        "data_description": {
-          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
-          "zip": "Vaše Poštové smerovacie číslo."
-        }
-      },
-      "reconfigure_openerz_metaodi_ch": {
-        "title": "Znovu nakonfigurovať zdroj",
-        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
-        "data": {
-          "calendar_title": "Názov kalendára",
-          "area": "Area",
-          "region": "Región",
-          "zip": "Poštové smerovacie číslo"
-        },
-        "data_description": {
-          "zip": "Vaše Poštové smerovacie číslo."
-        }
       },
       "args_rapperswil_be_ch": {
         "title": "Konfigurovať zdroj",
@@ -36974,6 +36974,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Španielčina",
         "add_custom": "Pridať vlastný senzor",
         "save": "Uložiť",
         "reset": "Obnoviť predvolené hodnoty",
@@ -37036,6 +37037,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Španielčina",
         "add_custom": "Pridať vlastný senzor",
         "save": "Uložiť",
         "reset": "Obnoviť predvolené hodnoty",
@@ -37079,6 +37081,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Španielčina",
         "add_custom": "Pridať vlastný senzor",
         "save": "Uložiť",
         "reset": "Obnoviť predvolené hodnoty",
@@ -37122,6 +37125,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Španielčina",
         "add_custom": "Pridať vlastný senzor",
         "save": "Uložiť",
         "reset": "Obnoviť predvolené hodnoty",
@@ -37165,6 +37169,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Španielčina",
         "add_custom": "Pridať vlastný senzor",
         "save": "Uložiť",
         "reset": "Obnoviť predvolené hodnoty",
@@ -37208,6 +37213,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Španielčina",
         "add_custom": "Pridať vlastný senzor",
         "save": "Uložiť",
         "reset": "Obnoviť predvolené hodnoty",
@@ -37268,6 +37274,7 @@
           "sk": "Slovenčina",
           "hr": "Hrvatski",
           "pl": "Polski",
+          "es": "Španielčina",
           "add_custom": "Pridať vlastný senzor",
           "save": "Uložiť",
           "reset": "Obnoviť predvolené hodnoty",
@@ -37312,6 +37319,7 @@
           "sk": "Slovenčina",
           "hr": "Hrvatski",
           "pl": "Polski",
+          "es": "Španielčina",
           "add_custom": "Pridať vlastný senzor",
           "save": "Uložiť",
           "reset": "Obnoviť predvolené hodnoty",
@@ -37356,6 +37364,7 @@
           "sk": "Slovenčina",
           "hr": "Hrvatski",
           "pl": "Polski",
+          "es": "Španielčina",
           "add_custom": "Pridať vlastný senzor",
           "save": "Uložiť",
           "reset": "Obnoviť predvolené hodnoty",
@@ -37400,6 +37409,7 @@
           "sk": "Slovenčina",
           "hr": "Hrvatski",
           "pl": "Polski",
+          "es": "Španielčina",
           "add_custom": "Pridať vlastný senzor",
           "save": "Uložiť",
           "reset": "Obnoviť predvolené hodnoty",

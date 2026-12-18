@@ -26284,6 +26284,33 @@
         },
         "data_description": {}
       },
+      "args_openerz_metaodi_ch": {
+        "title": "Configurazione Sorgente",
+        "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "area": "Area",
+          "region": "Regione",
+          "zip": "CAP"
+        },
+        "data_description": {
+          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
+          "zip": "Il vostro codice postale (CAP)."
+        }
+      },
+      "reconfigure_openerz_metaodi_ch": {
+        "title": "Riconfigurazione Sorgente",
+        "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Per maggiori informazioni: {docs_url}.",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "area": "Area",
+          "region": "Regione",
+          "zip": "CAP"
+        },
+        "data_description": {
+          "zip": "Il vostro codice postale (CAP)."
+        }
+      },
       "args_kvatg_ch": {
         "title": "Configurazione Sorgente",
         "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
@@ -26920,33 +26947,6 @@
           "year_field": "Year Field"
         },
         "data_description": {}
-      },
-      "args_openerz_metaodi_ch": {
-        "title": "Configurazione Sorgente",
-        "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
-        "data": {
-          "calendar_title": "Nome Calendario",
-          "area": "Area",
-          "region": "Regione",
-          "zip": "CAP"
-        },
-        "data_description": {
-          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
-          "zip": "Il vostro codice postale (CAP)."
-        }
-      },
-      "reconfigure_openerz_metaodi_ch": {
-        "title": "Riconfigurazione Sorgente",
-        "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Per maggiori informazioni: {docs_url}.",
-        "data": {
-          "calendar_title": "Nome Calendario",
-          "area": "Area",
-          "region": "Regione",
-          "zip": "CAP"
-        },
-        "data_description": {
-          "zip": "Il vostro codice postale (CAP)."
-        }
       },
       "args_rapperswil_be_ch": {
         "title": "Configurazione Sorgente",
@@ -36979,6 +36979,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Spagnolo",
         "add_custom": "Aggiungi sensore personalizzato",
         "save": "Salva",
         "reset": "Ripristina valori predefiniti",
@@ -37041,6 +37042,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Spagnolo",
         "add_custom": "Aggiungi sensore personalizzato",
         "save": "Salva",
         "reset": "Ripristina valori predefiniti",
@@ -37084,6 +37086,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Spagnolo",
         "add_custom": "Aggiungi sensore personalizzato",
         "save": "Salva",
         "reset": "Ripristina valori predefiniti",
@@ -37127,6 +37130,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Spagnolo",
         "add_custom": "Aggiungi sensore personalizzato",
         "save": "Salva",
         "reset": "Ripristina valori predefiniti",
@@ -37170,6 +37174,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Spagnolo",
         "add_custom": "Aggiungi sensore personalizzato",
         "save": "Salva",
         "reset": "Ripristina valori predefiniti",
@@ -37213,6 +37218,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Spagnolo",
         "add_custom": "Aggiungi sensore personalizzato",
         "save": "Salva",
         "reset": "Ripristina valori predefiniti",
@@ -37273,6 +37279,7 @@
           "sk": "Slovenčina",
           "hr": "Hrvatski",
           "pl": "Polski",
+          "es": "Spagnolo",
           "add_custom": "Aggiungi sensore personalizzato",
           "save": "Salva",
           "reset": "Ripristina valori predefiniti",
@@ -37317,6 +37324,7 @@
           "sk": "Slovenčina",
           "hr": "Hrvatski",
           "pl": "Polski",
+          "es": "Spagnolo",
           "add_custom": "Aggiungi sensore personalizzato",
           "save": "Salva",
           "reset": "Ripristina valori predefiniti",
@@ -37361,6 +37369,7 @@
           "sk": "Slovenčina",
           "hr": "Hrvatski",
           "pl": "Polski",
+          "es": "Spagnolo",
           "add_custom": "Aggiungi sensore personalizzato",
           "save": "Salva",
           "reset": "Ripristina valori predefiniti",
@@ -37405,6 +37414,7 @@
           "sk": "Slovenčina",
           "hr": "Hrvatski",
           "pl": "Polski",
+          "es": "Spagnolo",
           "add_custom": "Aggiungi sensore personalizzato",
           "save": "Salva",
           "reset": "Ripristina valori predefiniti",

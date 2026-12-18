@@ -37342,6 +37342,14 @@
       "id": "aarberg_ch"
     },
     {
+      "title": "Adliswil",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "adliswil"
+      },
+      "id": "openerz_metaodi_ch"
+    },
+    {
       "title": "Affeltrangen",
       "module": "kvatg_ch",
       "default_params": {
@@ -37428,10 +37436,26 @@
       "id": "kvatg_ch"
     },
     {
+      "title": "Basel",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "basel"
+      },
+      "id": "openerz_metaodi_ch"
+    },
+    {
       "title": "Basel-Stadt",
       "module": "data_bs_ch",
       "default_params": {},
       "id": "data_bs_ch"
+    },
+    {
+      "title": "Bassersdorf",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "bassersdorf"
+      },
+      "id": "openerz_metaodi_ch"
     },
     {
       "title": "Beinwil am See",
@@ -37610,6 +37634,14 @@
       "id": "kvatg_ch"
     },
     {
+      "title": "D\u00fcbendorf",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "duebendorf"
+      },
+      "id": "openerz_metaodi_ch"
+    },
+    {
       "title": "Ebnat-Kappel",
       "module": "zab_ch",
       "default_params": {
@@ -37632,6 +37664,14 @@
         "community": "Egnach"
       },
       "id": "kvatg_ch"
+    },
+    {
+      "title": "Embrach",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "embrach"
+      },
+      "id": "openerz_metaodi_ch"
     },
     {
       "title": "Entsorgung + Recycling Stadt Bern",
@@ -37820,6 +37860,14 @@
       "id": "ics_gossau_zh_ch"
     },
     {
+      "title": "Gossau ZH",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "gossau-zh"
+      },
+      "id": "openerz_metaodi_ch"
+    },
+    {
       "title": "Gottlieben",
       "module": "kvatg_ch",
       "default_params": {
@@ -37937,12 +37985,28 @@
       "id": "kvatg_ch"
     },
     {
+      "title": "Hombrechtikon",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "hombrechtikon"
+      },
+      "id": "openerz_metaodi_ch"
+    },
+    {
       "title": "Homburg",
       "module": "kvatg_ch",
       "default_params": {
         "community": "Homburg"
       },
       "id": "kvatg_ch"
+    },
+    {
+      "title": "Horgen",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "horgen"
+      },
+      "id": "openerz_metaodi_ch"
     },
     {
       "title": "Horn",
@@ -38023,6 +38087,14 @@
       "id": "kvatg_ch"
     },
     {
+      "title": "Kilchberg",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "kilchberg"
+      },
+      "id": "openerz_metaodi_ch"
+    },
+    {
       "title": "Kirchberg",
       "module": "zab_ch",
       "default_params": {
@@ -38065,6 +38137,14 @@
         "municipality": "K\u00f6niz"
       },
       "id": "koeniz_ch"
+    },
+    {
+      "title": "Langnau am Albis",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "langnau"
+      },
+      "id": "openerz_metaodi_ch"
     },
     {
       "title": "Langrickenbach",
@@ -38367,6 +38447,14 @@
       "id": "localcities_ch"
     },
     {
+      "title": "Oberrieden",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "oberrieden"
+      },
+      "id": "openerz_metaodi_ch"
+    },
+    {
       "title": "Oberuzwil",
       "module": "zab_ch",
       "default_params": {
@@ -38490,6 +38578,14 @@
       "id": "gaf_fricktal_ch"
     },
     {
+      "title": "Richterswil",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "richterswil"
+      },
+      "id": "openerz_metaodi_ch"
+    },
+    {
       "title": "Rickenbach",
       "module": "zab_ch",
       "default_params": {
@@ -38537,6 +38633,14 @@
         "municipality_id": "5525"
       },
       "id": "localcities_ch"
+    },
+    {
+      "title": "R\u00fcschlikon",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "rueschlikon"
+      },
+      "id": "openerz_metaodi_ch"
     },
     {
       "title": "Salenstein",
@@ -38611,6 +38715,14 @@
     },
     {
       "title": "Seon",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "seon"
+      },
+      "id": "openerz_metaodi_ch"
+    },
+    {
+      "title": "Seon",
       "module": "ics",
       "default_params": {},
       "id": "ics_seon_ch"
@@ -38655,6 +38767,14 @@
         "municipality": "Spiegel"
       },
       "id": "koeniz_ch"
+    },
+    {
+      "title": "St. Gallen",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "stgallen"
+      },
+      "id": "openerz_metaodi_ch"
     },
     {
       "title": "Stadt B\u00fclach",
@@ -38737,6 +38857,14 @@
         "municipality": "Thal"
       },
       "id": "a_region_ch"
+    },
+    {
+      "title": "Thalwil",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "thalwil"
+      },
+      "id": "openerz_metaodi_ch"
     },
     {
       "title": "Therwil",
@@ -38828,6 +38956,14 @@
       "id": "a_region_ch"
     },
     {
+      "title": "Uster",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "uster"
+      },
+      "id": "openerz_metaodi_ch"
+    },
+    {
       "title": "Uttwil",
       "module": "kvatg_ch",
       "default_params": {
@@ -38910,6 +39046,14 @@
       "id": "localcities_ch"
     },
     {
+      "title": "Wangen-Br\u00fcttisellen",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "wangen-bruttisellen"
+      },
+      "id": "openerz_metaodi_ch"
+    },
+    {
       "title": "Warth-Weiningen",
       "module": "kvatg_ch",
       "default_params": {
@@ -38942,6 +39086,14 @@
       "id": "kvatg_ch"
     },
     {
+      "title": "Wetzikon",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "wetzikon"
+      },
+      "id": "openerz_metaodi_ch"
+    },
+    {
       "title": "Wetzikon ZH",
       "module": "wetzikon_zh_ch",
       "default_params": {},
@@ -38952,6 +39104,14 @@
       "module": "ics",
       "default_params": {},
       "id": "ics_mopage_ch"
+    },
+    {
+      "title": "Wiesendangen",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "wiesendangen"
+      },
+      "id": "openerz_metaodi_ch"
     },
     {
       "title": "Wigoltingen",
@@ -38987,6 +39147,14 @@
     },
     {
       "title": "Winterthur",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "winterthur"
+      },
+      "id": "openerz_metaodi_ch"
+    },
+    {
+      "title": "Winterthur",
       "module": "winterthur_ch",
       "default_params": {},
       "id": "winterthur_ch"
@@ -39014,6 +39182,14 @@
         "municipality": "Wuppenau"
       },
       "id": "zab_ch"
+    },
+    {
+      "title": "W\u00e4denswil",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "waedenswil"
+      },
+      "id": "openerz_metaodi_ch"
     },
     {
       "title": "W\u00e4ldi",
@@ -39101,6 +39277,14 @@
         "municipality": "Zuzwil"
       },
       "id": "zab_ch"
+    },
+    {
+      "title": "Z\u00fcrich",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "zurich"
+      },
+      "id": "openerz_metaodi_ch"
     }
   ],
   "United Kingdom": [

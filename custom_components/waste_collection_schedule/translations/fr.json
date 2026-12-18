@@ -26284,6 +26284,33 @@
         },
         "data_description": {}
       },
+      "args_openerz_metaodi_ch": {
+        "title": "Configurer la Source",
+        "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
+        "data": {
+          "calendar_title": "Titre du Calendrier",
+          "area": "Area",
+          "region": "Région",
+          "zip": "Code postal"
+        },
+        "data_description": {
+          "calendar_title": "Un nom plus lisible ou convivial pour le calendrier des déchets. Si aucun n'est fourni, le nom renvoyé par la source sera utilisé.",
+          "zip": "Votre code postal."
+        }
+      },
+      "reconfigure_openerz_metaodi_ch": {
+        "title": "Reconfigurer la Source",
+        "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
+        "data": {
+          "calendar_title": "Titre du Calendrier",
+          "area": "Area",
+          "region": "Région",
+          "zip": "Code postal"
+        },
+        "data_description": {
+          "zip": "Votre code postal."
+        }
+      },
       "args_kvatg_ch": {
         "title": "Configurer la Source",
         "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
@@ -26920,33 +26947,6 @@
           "year_field": "Year Field"
         },
         "data_description": {}
-      },
-      "args_openerz_metaodi_ch": {
-        "title": "Configurer la Source",
-        "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
-        "data": {
-          "calendar_title": "Titre du Calendrier",
-          "area": "Area",
-          "region": "Région",
-          "zip": "Code postal"
-        },
-        "data_description": {
-          "calendar_title": "Un nom plus lisible ou convivial pour le calendrier des déchets. Si aucun n'est fourni, le nom renvoyé par la source sera utilisé.",
-          "zip": "Votre code postal."
-        }
-      },
-      "reconfigure_openerz_metaodi_ch": {
-        "title": "Reconfigurer la Source",
-        "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
-        "data": {
-          "calendar_title": "Titre du Calendrier",
-          "area": "Area",
-          "region": "Région",
-          "zip": "Code postal"
-        },
-        "data_description": {
-          "zip": "Votre code postal."
-        }
       },
       "args_rapperswil_be_ch": {
         "title": "Configurer la Source",
@@ -36855,6 +36855,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Espagnol",
         "add_custom": "Ajouter un capteur personnalisé",
         "save": "Enregistrer",
         "reset": "Rétablir les valeurs par défaut",
@@ -36898,6 +36899,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Espagnol",
         "add_custom": "Ajouter un capteur personnalisé",
         "save": "Enregistrer",
         "reset": "Rétablir les valeurs par défaut",
@@ -36941,6 +36943,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Espagnol",
         "add_custom": "Ajouter un capteur personnalisé",
         "save": "Enregistrer",
         "reset": "Rétablir les valeurs par défaut",
@@ -36984,6 +36987,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Espagnol",
         "add_custom": "Ajouter un capteur personnalisé",
         "save": "Enregistrer",
         "reset": "Rétablir les valeurs par défaut",
@@ -37027,6 +37031,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Espagnol",
         "add_custom": "Ajouter un capteur personnalisé",
         "save": "Enregistrer",
         "reset": "Rétablir les valeurs par défaut",
@@ -37070,6 +37075,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Espagnol",
         "add_custom": "Ajouter un capteur personnalisé",
         "save": "Enregistrer",
         "reset": "Rétablir les valeurs par défaut",
@@ -37197,6 +37203,7 @@
           "sk": "Slovenčina",
           "hr": "Hrvatski",
           "pl": "Polski",
+          "es": "Espagnol",
           "add_custom": "Ajouter un capteur personnalisé",
           "save": "Enregistrer",
           "reset": "Rétablir les valeurs par défaut",
@@ -37241,6 +37248,7 @@
           "sk": "Slovenčina",
           "hr": "Hrvatski",
           "pl": "Polski",
+          "es": "Espagnol",
           "add_custom": "Ajouter un capteur personnalisé",
           "save": "Enregistrer",
           "reset": "Rétablir les valeurs par défaut",
@@ -37285,6 +37293,7 @@
           "sk": "Slovenčina",
           "hr": "Hrvatski",
           "pl": "Polski",
+          "es": "Espagnol",
           "add_custom": "Ajouter un capteur personnalisé",
           "save": "Enregistrer",
           "reset": "Rétablir les valeurs par défaut",
@@ -37329,6 +37338,7 @@
           "sk": "Slovenčina",
           "hr": "Hrvatski",
           "pl": "Polski",
+          "es": "Espagnol",
           "add_custom": "Ajouter un capteur personnalisé",
           "save": "Enregistrer",
           "reset": "Rétablir les valeurs par défaut",

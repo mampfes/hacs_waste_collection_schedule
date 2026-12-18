@@ -26351,6 +26351,33 @@
         },
         "data_description": {}
       },
+      "args_openerz_metaodi_ch": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "area": "Area",
+          "region": "Region",
+          "zip": "Postcode"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
+          "zip": "Your postcode."
+        }
+      },
+      "reconfigure_openerz_metaodi_ch": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "area": "Area",
+          "region": "Region",
+          "zip": "Postcode"
+        },
+        "data_description": {
+          "zip": "Your postcode."
+        }
+      },
       "args_kvatg_ch": {
         "title": "Configure Source",
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
@@ -26987,33 +27014,6 @@
           "year_field": "Year field"
         },
         "data_description": {}
-      },
-      "args_openerz_metaodi_ch": {
-        "title": "Configure Source",
-        "description": "Configure your service provider. {howto}More details: {docs_url}.",
-        "data": {
-          "calendar_title": "Calendar Title",
-          "area": "Area",
-          "region": "Region",
-          "zip": "Postcode"
-        },
-        "data_description": {
-          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
-          "zip": "Your postcode."
-        }
-      },
-      "reconfigure_openerz_metaodi_ch": {
-        "title": "Reconfigure Source",
-        "description": "Configure your service provider. {howto}More details: {docs_url}.",
-        "data": {
-          "calendar_title": "Calendar Title",
-          "area": "Area",
-          "region": "Region",
-          "zip": "Postcode"
-        },
-        "data_description": {
-          "zip": "Your postcode."
-        }
       },
       "args_rapperswil_be_ch": {
         "title": "Configure Source",
@@ -37057,6 +37057,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Spanish",
         "add_custom": "Add custom sensor",
         "save": "Save",
         "reset": "Reset to defaults",
@@ -37119,6 +37120,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Spanish",
         "add_custom": "Add custom sensor",
         "save": "Save",
         "reset": "Reset to defaults",
@@ -37162,6 +37164,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Spanish",
         "add_custom": "Add custom sensor",
         "save": "Save",
         "reset": "Reset to defaults",
@@ -37205,6 +37208,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Spanish",
         "add_custom": "Add custom sensor",
         "save": "Save",
         "reset": "Reset to defaults",
@@ -37248,6 +37252,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Spanish",
         "add_custom": "Add custom sensor",
         "save": "Save",
         "reset": "Reset to defaults",
@@ -37291,6 +37296,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Spanish",
         "add_custom": "Add custom sensor",
         "save": "Save",
         "reset": "Reset to defaults",
@@ -37351,6 +37357,7 @@
           "sk": "Slovenčina",
           "hr": "Hrvatski",
           "pl": "Polski",
+          "es": "Spanish",
           "add_custom": "Add custom sensor",
           "save": "Save",
           "reset": "Reset to defaults",
@@ -37395,6 +37402,7 @@
           "sk": "Slovenčina",
           "hr": "Hrvatski",
           "pl": "Polski",
+          "es": "Spanish",
           "add_custom": "Add custom sensor",
           "save": "Save",
           "reset": "Reset to defaults",
@@ -37439,6 +37447,7 @@
           "sk": "Slovenčina",
           "hr": "Hrvatski",
           "pl": "Polski",
+          "es": "Spanish",
           "add_custom": "Add custom sensor",
           "save": "Save",
           "reset": "Reset to defaults",
@@ -37483,6 +37492,7 @@
           "sk": "Slovenčina",
           "hr": "Hrvatski",
           "pl": "Polski",
+          "es": "Spanish",
           "add_custom": "Add custom sensor",
           "save": "Save",
           "reset": "Reset to defaults",

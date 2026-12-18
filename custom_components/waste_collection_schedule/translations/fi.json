@@ -26289,6 +26289,33 @@
         },
         "data_description": {}
       },
+      "args_openerz_metaodi_ch": {
+        "title": "Määritä lähde",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "area": "Area",
+          "region": "Alue",
+          "zip": "Postinumero"
+        },
+        "data_description": {
+          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
+          "zip": "Postinumerosi."
+        }
+      },
+      "reconfigure_openerz_metaodi_ch": {
+        "title": "Määritä lähde uudelleen",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "area": "Area",
+          "region": "Alue",
+          "zip": "Postinumero"
+        },
+        "data_description": {
+          "zip": "Postinumerosi."
+        }
+      },
       "args_kvatg_ch": {
         "title": "Määritä lähde",
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
@@ -26925,33 +26952,6 @@
           "year_field": "Year Field"
         },
         "data_description": {}
-      },
-      "args_openerz_metaodi_ch": {
-        "title": "Määritä lähde",
-        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalenterin nimi",
-          "area": "Area",
-          "region": "Alue",
-          "zip": "Postinumero"
-        },
-        "data_description": {
-          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
-          "zip": "Postinumerosi."
-        }
-      },
-      "reconfigure_openerz_metaodi_ch": {
-        "title": "Määritä lähde uudelleen",
-        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalenterin nimi",
-          "area": "Area",
-          "region": "Alue",
-          "zip": "Postinumero"
-        },
-        "data_description": {
-          "zip": "Postinumerosi."
-        }
       },
       "args_rapperswil_be_ch": {
         "title": "Määritä lähde",
@@ -36979,6 +36979,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Espanja",
         "add_custom": "Lisää mukautettu anturi",
         "save": "Tallenna",
         "reset": "Palauta oletukset",
@@ -37041,6 +37042,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Espanja",
         "add_custom": "Lisää mukautettu anturi",
         "save": "Tallenna",
         "reset": "Palauta oletukset",
@@ -37084,6 +37086,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Espanja",
         "add_custom": "Lisää mukautettu anturi",
         "save": "Tallenna",
         "reset": "Palauta oletukset",
@@ -37127,6 +37130,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Espanja",
         "add_custom": "Lisää mukautettu anturi",
         "save": "Tallenna",
         "reset": "Palauta oletukset",
@@ -37170,6 +37174,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Espanja",
         "add_custom": "Lisää mukautettu anturi",
         "save": "Tallenna",
         "reset": "Palauta oletukset",
@@ -37213,6 +37218,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Espanja",
         "add_custom": "Lisää mukautettu anturi",
         "save": "Tallenna",
         "reset": "Palauta oletukset",
@@ -37273,6 +37279,7 @@
           "sk": "Slovenčina",
           "hr": "Hrvatski",
           "pl": "Polski",
+          "es": "Espanja",
           "add_custom": "Lisää mukautettu anturi",
           "save": "Tallenna",
           "reset": "Palauta oletukset",
@@ -37317,6 +37324,7 @@
           "sk": "Slovenčina",
           "hr": "Hrvatski",
           "pl": "Polski",
+          "es": "Espanja",
           "add_custom": "Lisää mukautettu anturi",
           "save": "Tallenna",
           "reset": "Palauta oletukset",
@@ -37361,6 +37369,7 @@
           "sk": "Slovenčina",
           "hr": "Hrvatski",
           "pl": "Polski",
+          "es": "Espanja",
           "add_custom": "Lisää mukautettu anturi",
           "save": "Tallenna",
           "reset": "Palauta oletukset",
@@ -37405,6 +37414,7 @@
           "sk": "Slovenčina",
           "hr": "Hrvatski",
           "pl": "Polski",
+          "es": "Espanja",
           "add_custom": "Lisää mukautettu anturi",
           "save": "Tallenna",
           "reset": "Palauta oletukset",

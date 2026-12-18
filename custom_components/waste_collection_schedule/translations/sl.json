@@ -26282,6 +26282,33 @@
         },
         "data_description": {}
       },
+      "args_openerz_metaodi_ch": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "area": "Area",
+          "region": "Regija",
+          "zip": "Poštna številka"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
+          "zip": "Vaša poštna številka."
+        }
+      },
+      "reconfigure_openerz_metaodi_ch": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "area": "Area",
+          "region": "Regija",
+          "zip": "Poštna številka"
+        },
+        "data_description": {
+          "zip": "Vaša poštna številka."
+        }
+      },
       "args_kvatg_ch": {
         "title": "Configure Source",
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
@@ -26918,33 +26945,6 @@
           "year_field": "Year Field"
         },
         "data_description": {}
-      },
-      "args_openerz_metaodi_ch": {
-        "title": "Configure Source",
-        "description": "Configure your service provider. {howto}More details: {docs_url}.",
-        "data": {
-          "calendar_title": "Calendar Title",
-          "area": "Area",
-          "region": "Regija",
-          "zip": "Poštna številka"
-        },
-        "data_description": {
-          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
-          "zip": "Vaša poštna številka."
-        }
-      },
-      "reconfigure_openerz_metaodi_ch": {
-        "title": "Reconfigure Source",
-        "description": "Configure your service provider. {howto}More details: {docs_url}.",
-        "data": {
-          "calendar_title": "Calendar Title",
-          "area": "Area",
-          "region": "Regija",
-          "zip": "Poštna številka"
-        },
-        "data_description": {
-          "zip": "Vaša poštna številka."
-        }
       },
       "args_rapperswil_be_ch": {
         "title": "Configure Source",
@@ -36978,6 +36978,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Španščina",
         "add_custom": "Dodaj senzor po meri",
         "save": "Shrani",
         "reset": "Ponastavi na privzeto",
@@ -37034,6 +37035,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Španščina",
         "add_custom": "Dodaj senzor po meri",
         "save": "Shrani",
         "reset": "Ponastavi na privzeto",
@@ -37077,6 +37079,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Španščina",
         "add_custom": "Dodaj senzor po meri",
         "save": "Shrani",
         "reset": "Ponastavi na privzeto",
@@ -37120,6 +37123,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Španščina",
         "add_custom": "Dodaj senzor po meri",
         "save": "Shrani",
         "reset": "Ponastavi na privzeto",
@@ -37163,6 +37167,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Španščina",
         "add_custom": "Dodaj senzor po meri",
         "save": "Shrani",
         "reset": "Ponastavi na privzeto",
@@ -37206,6 +37211,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Španščina",
         "add_custom": "Dodaj senzor po meri",
         "save": "Shrani",
         "reset": "Ponastavi na privzeto",
@@ -37266,6 +37272,7 @@
           "sk": "Slovenčina",
           "hr": "Hrvatski",
           "pl": "Polski",
+          "es": "Španščina",
           "add_custom": "Dodaj senzor po meri",
           "save": "Shrani",
           "reset": "Ponastavi na privzeto",
@@ -37310,6 +37317,7 @@
           "sk": "Slovenčina",
           "hr": "Hrvatski",
           "pl": "Polski",
+          "es": "Španščina",
           "add_custom": "Dodaj senzor po meri",
           "save": "Shrani",
           "reset": "Ponastavi na privzeto",
@@ -37354,6 +37362,7 @@
           "sk": "Slovenčina",
           "hr": "Hrvatski",
           "pl": "Polski",
+          "es": "Španščina",
           "add_custom": "Dodaj senzor po meri",
           "save": "Shrani",
           "reset": "Ponastavi na privzeto",
@@ -37398,6 +37407,7 @@
           "sk": "Slovenčina",
           "hr": "Hrvatski",
           "pl": "Polski",
+          "es": "Španščina",
           "add_custom": "Dodaj senzor po meri",
           "save": "Shrani",
           "reset": "Ponastavi na privzeto",

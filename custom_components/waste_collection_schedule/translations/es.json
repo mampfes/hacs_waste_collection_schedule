@@ -14257,6 +14257,33 @@
           "street": "El nombre de tu calle."
         }
       },
+      "args_gelbe_tonne_muenchen_west_de": {
+        "title": "Configurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "district": "Distrito",
+          "street": "Calle"
+        },
+        "data_description": {
+          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
+          "district": "Tu distrito o zona del municipio.",
+          "street": "El nombre de tu calle."
+        }
+      },
+      "reconfigure_gelbe_tonne_muenchen_west_de": {
+        "title": "Reconfigurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "district": "Distrito",
+          "street": "Calle"
+        },
+        "data_description": {
+          "district": "Tu distrito o zona del municipio.",
+          "street": "El nombre de tu calle."
+        }
+      },
       "args_ics_gelbersack_stuttgart_de": {
         "title": "Configurar fuente",
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
@@ -26257,6 +26284,33 @@
         },
         "data_description": {}
       },
+      "args_openerz_metaodi_ch": {
+        "title": "Configurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "area": "Area",
+          "region": "Región",
+          "zip": "Código postal"
+        },
+        "data_description": {
+          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
+          "zip": "Tu código postal."
+        }
+      },
+      "reconfigure_openerz_metaodi_ch": {
+        "title": "Reconfigurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "area": "Area",
+          "region": "Región",
+          "zip": "Código postal"
+        },
+        "data_description": {
+          "zip": "Tu código postal."
+        }
+      },
       "args_kvatg_ch": {
         "title": "Configurar fuente",
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
@@ -26893,33 +26947,6 @@
           "year_field": "Year Field"
         },
         "data_description": {}
-      },
-      "args_openerz_metaodi_ch": {
-        "title": "Configurar fuente",
-        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
-        "data": {
-          "calendar_title": "Título del calendario",
-          "area": "Area",
-          "region": "Región",
-          "zip": "Código postal"
-        },
-        "data_description": {
-          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
-          "zip": "Tu código postal."
-        }
-      },
-      "reconfigure_openerz_metaodi_ch": {
-        "title": "Reconfigurar fuente",
-        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
-        "data": {
-          "calendar_title": "Título del calendario",
-          "area": "Area",
-          "region": "Región",
-          "zip": "Código postal"
-        },
-        "data_description": {
-          "zip": "Tu código postal."
-        }
       },
       "args_rapperswil_be_ch": {
         "title": "Configurar fuente",

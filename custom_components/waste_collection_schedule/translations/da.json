@@ -26284,6 +26284,33 @@
         },
         "data_description": {}
       },
+      "args_openerz_metaodi_ch": {
+        "title": "Konfigurer Kilde",
+        "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalender Titel",
+          "area": "Area",
+          "region": "Region",
+          "zip": "Postnummer"
+        },
+        "data_description": {
+          "calendar_title": "Et mere læsevenligt eller brugervenligt navn til affaldskalenderen. Hvis der ikke angives noget, bruges det navn, som kilden returnerer.",
+          "zip": "Dit postnummer"
+        }
+      },
+      "reconfigure_openerz_metaodi_ch": {
+        "title": "Omkonfigurer Kilde",
+        "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalender Titel",
+          "area": "Area",
+          "region": "Region",
+          "zip": "Postnummer"
+        },
+        "data_description": {
+          "zip": "Dit postnummer"
+        }
+      },
       "args_kvatg_ch": {
         "title": "Konfigurer Kilde",
         "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
@@ -26920,33 +26947,6 @@
           "year_field": "Year Field"
         },
         "data_description": {}
-      },
-      "args_openerz_metaodi_ch": {
-        "title": "Konfigurer Kilde",
-        "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalender Titel",
-          "area": "Area",
-          "region": "Region",
-          "zip": "Postnummer"
-        },
-        "data_description": {
-          "calendar_title": "Et mere læsevenligt eller brugervenligt navn til affaldskalenderen. Hvis der ikke angives noget, bruges det navn, som kilden returnerer.",
-          "zip": "Dit postnummer"
-        }
-      },
-      "reconfigure_openerz_metaodi_ch": {
-        "title": "Omkonfigurer Kilde",
-        "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalender Titel",
-          "area": "Area",
-          "region": "Region",
-          "zip": "Postnummer"
-        },
-        "data_description": {
-          "zip": "Dit postnummer"
-        }
       },
       "args_rapperswil_be_ch": {
         "title": "Konfigurer Kilde",
@@ -36980,6 +36980,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Spansk",
         "add_custom": "Tilføj brugerdefineret sensor",
         "save": "Gem",
         "reset": "Gendan standarder",
@@ -37042,6 +37043,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Spansk",
         "add_custom": "Tilføj brugerdefineret sensor",
         "save": "Gem",
         "reset": "Gendan standarder",
@@ -37085,6 +37087,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Spansk",
         "add_custom": "Tilføj brugerdefineret sensor",
         "save": "Gem",
         "reset": "Gendan standarder",
@@ -37128,6 +37131,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Spansk",
         "add_custom": "Tilføj brugerdefineret sensor",
         "save": "Gem",
         "reset": "Gendan standarder",
@@ -37171,6 +37175,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Spansk",
         "add_custom": "Tilføj brugerdefineret sensor",
         "save": "Gem",
         "reset": "Gendan standarder",
@@ -37214,6 +37219,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Spansk",
         "add_custom": "Tilføj brugerdefineret sensor",
         "save": "Gem",
         "reset": "Gendan standarder",
@@ -37274,6 +37280,7 @@
           "sk": "Slovenčina",
           "hr": "Hrvatski",
           "pl": "Polski",
+          "es": "Spansk",
           "add_custom": "Tilføj brugerdefineret sensor",
           "save": "Gem",
           "reset": "Gendan standarder",
@@ -37318,6 +37325,7 @@
           "sk": "Slovenčina",
           "hr": "Hrvatski",
           "pl": "Polski",
+          "es": "Spansk",
           "add_custom": "Tilføj brugerdefineret sensor",
           "save": "Gem",
           "reset": "Gendan standarder",
@@ -37362,6 +37370,7 @@
           "sk": "Slovenčina",
           "hr": "Hrvatski",
           "pl": "Polski",
+          "es": "Spansk",
           "add_custom": "Tilføj brugerdefineret sensor",
           "save": "Gem",
           "reset": "Gendan standarder",
@@ -37406,6 +37415,7 @@
           "sk": "Slovenčina",
           "hr": "Hrvatski",
           "pl": "Polski",
+          "es": "Spansk",
           "add_custom": "Tilføj brugerdefineret sensor",
           "save": "Gem",
           "reset": "Gendan standarder",

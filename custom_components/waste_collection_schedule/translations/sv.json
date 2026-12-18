@@ -26284,6 +26284,33 @@
         },
         "data_description": {}
       },
+      "args_openerz_metaodi_ch": {
+        "title": "Konfigurera källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "area": "Area",
+          "region": "Region",
+          "zip": "Postnummer"
+        },
+        "data_description": {
+          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
+          "zip": "Ditt postnummer."
+        }
+      },
+      "reconfigure_openerz_metaodi_ch": {
+        "title": "Konfigurera om källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "area": "Area",
+          "region": "Region",
+          "zip": "Postnummer"
+        },
+        "data_description": {
+          "zip": "Ditt postnummer."
+        }
+      },
       "args_kvatg_ch": {
         "title": "Konfigurera källa",
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
@@ -26920,33 +26947,6 @@
           "year_field": "Year Field"
         },
         "data_description": {}
-      },
-      "args_openerz_metaodi_ch": {
-        "title": "Konfigurera källa",
-        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalendernamn",
-          "area": "Area",
-          "region": "Region",
-          "zip": "Postnummer"
-        },
-        "data_description": {
-          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
-          "zip": "Ditt postnummer."
-        }
-      },
-      "reconfigure_openerz_metaodi_ch": {
-        "title": "Konfigurera om källa",
-        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalendernamn",
-          "area": "Area",
-          "region": "Region",
-          "zip": "Postnummer"
-        },
-        "data_description": {
-          "zip": "Ditt postnummer."
-        }
       },
       "args_rapperswil_be_ch": {
         "title": "Konfigurera källa",
@@ -36980,6 +36980,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Spanska",
         "add_custom": "Lägg till egen sensor",
         "save": "Spara",
         "reset": "Återställ standardvärden",
@@ -37042,6 +37043,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Spanska",
         "add_custom": "Lägg till egen sensor",
         "save": "Spara",
         "reset": "Återställ standardvärden",
@@ -37085,6 +37087,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Spanska",
         "add_custom": "Lägg till egen sensor",
         "save": "Spara",
         "reset": "Återställ standardvärden",
@@ -37128,6 +37131,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Spanska",
         "add_custom": "Lägg till egen sensor",
         "save": "Spara",
         "reset": "Återställ standardvärden",
@@ -37171,6 +37175,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Spanska",
         "add_custom": "Lägg till egen sensor",
         "save": "Spara",
         "reset": "Återställ standardvärden",
@@ -37214,6 +37219,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Spanska",
         "add_custom": "Lägg till egen sensor",
         "save": "Spara",
         "reset": "Återställ standardvärden",
@@ -37274,6 +37280,7 @@
           "sk": "Slovenčina",
           "hr": "Hrvatski",
           "pl": "Polski",
+          "es": "Spanska",
           "add_custom": "Lägg till egen sensor",
           "save": "Spara",
           "reset": "Återställ standardvärden",
@@ -37318,6 +37325,7 @@
           "sk": "Slovenčina",
           "hr": "Hrvatski",
           "pl": "Polski",
+          "es": "Spanska",
           "add_custom": "Lägg till egen sensor",
           "save": "Spara",
           "reset": "Återställ standardvärden",
@@ -37362,6 +37370,7 @@
           "sk": "Slovenčina",
           "hr": "Hrvatski",
           "pl": "Polski",
+          "es": "Spanska",
           "add_custom": "Lägg till egen sensor",
           "save": "Spara",
           "reset": "Återställ standardvärden",
@@ -37406,6 +37415,7 @@
           "sk": "Slovenčina",
           "hr": "Hrvatski",
           "pl": "Polski",
+          "es": "Spanska",
           "add_custom": "Lägg till egen sensor",
           "save": "Spara",
           "reset": "Återställ standardvärden",
