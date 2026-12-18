@@ -3515,3 +3515,33 @@ def test_marker_calendar_symbol_text_cannot_be_used_with_cell_placement():
     with pytest.raises(ValueError, match="symbol_text"):
         MarkerCalendarParser([], placement="cell", symbol_text="bezirk")
     MarkerCalendarParser([], placement="below", symbol_text="bezirk")
+
+
+def test_kositeast_2027_calendar_reads_roku_year_new_glass_and_split_cells():
+    import cassette
+    from fixtures_support import fixture_path
+    from waste_collection_schedule import waste_types as wt
+    from waste_collection_schedule.service import KositCalendar as kosit
+    from waste_collection_schedule.source.kositeast_sk import Source
+
+    parser = Source.parse
+    assert parser.year_pattern.search("ROK 2026").group(1) == "2026"
+    assert parser.year_pattern.search("V ROKU 2027").group(1) == "2027"
+    assert parser._label((0.451, 0.89, 0.008)) == kosit.GLASS
+    assert parser._label((0.235, 0.604, 0.055)) == kosit.GLASS
+
+    case = "Adidovce"
+    with cassette.replaying(fixture_path("kositeast_sk", case)):
+        rows = Source(**Source.TEST_CASES[case]).fetch()
+
+    pairs = {(r.date, r.waste_type.id) for r in rows}
+    assert len(rows) == 57
+    assert {r.date.year for r in rows} == {2027}
+    assert sum(1 for r in rows if r.waste_type.id == wt.GLASS.id) == 6
+    # Half-width split cells (~0.010 of A3 page width) share a single day.
+    assert (D(2027, 2, 10), wt.FOOD_WASTE.id) in pairs
+    assert (D(2027, 2, 10), wt.GENERAL_WASTE.id) in pairs
+    assert (D(2027, 4, 5), wt.FOOD_WASTE.id) in pairs
+    assert (D(2027, 4, 5), wt.RECYCLABLES.id) in pairs
+    assert (D(2027, 6, 3), wt.FOOD_WASTE.id) in pairs
+    assert (D(2027, 6, 3), wt.RECYCLABLES.id) in pairs

@@ -196,7 +196,7 @@ class CalendarParser(Parser["list[tuple[date, str]]"]):
 
     def _page(self, page, year, lines_iter, rect_type, name) -> list[tuple[date, str]]:
         page_w, page_h = page.bbox[2], page.bbox[3]
-        min_w, max_w = page_w * 0.011, page_w * self.max_rect_width
+        min_w, max_w = page_w * 0.008, page_w * self.max_rect_width
         min_h, max_h = page_h * 0.005, page_h * 0.016
 
         lines = list(lines_iter)

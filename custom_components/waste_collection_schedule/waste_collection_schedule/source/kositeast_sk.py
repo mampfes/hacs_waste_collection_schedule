@@ -51,7 +51,10 @@ class Source(BaseSource):
         rows=2,
         max_rect_width=0.026,
         match_horizontal_overlap=False,
-        year_pattern=r"ROK\s+(\d{4})",
+        year_pattern=r"ROKU?\s+(\d{4})",
+        extra_colours={
+            (0.235, 0.604, 0.055): kosit.GLASS,
+        },
     )
     transform = ICSTransformer(
         type_value_map={
