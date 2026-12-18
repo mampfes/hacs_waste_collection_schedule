@@ -4482,6 +4482,14 @@
     },
     "urls": {}
   },
+  "satservizi_it": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/satservizi_it.md",
+    "howto": {
+      "en": "Enter your municipality as named on satservizi.org. Only municipalities split into collection areas need the area, exactly as SAT names it (for example 'UD centro storico'); leave it empty otherwise. The dates are the days waste is put out. Borghetto Santo Spirito, Casanova Lerrone, Castelvecchio di Rocca Barbena, Massimino, Piana Crixia, Tovo San Giacomo and Villanova d'Albenga have no calendar published by SAT yet.",
+      "it": "Inserisci il comune come indicato su satservizi.org. La zona serve solo per i comuni divisi in aree di raccolta, con il nome esatto usato da SAT (per esempio 'UD centro storico'); altrimenti lasciala vuota. Le date sono i giorni di esposizione dei rifiuti. Borghetto Santo Spirito, Casanova Lerrone, Castelvecchio di Rocca Barbena, Massimino, Piana Crixia, Tovo San Giacomo e Villanova d'Albenga non hanno ancora un calendario pubblicato da SAT."
+    },
+    "urls": {}
+  },
   "amsa_it": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/amsa_it.md",
     "howto": {
