@@ -262,16 +262,16 @@ class SelectHousehold:
                         index = entry.weekday - (5 - len(days))
                     elif sunday.year > last and monday.year == last:
                         index = entry.weekday
+                    elif len(days) == 5:
+                        index = entry.weekday
                     else:
-                        index = entry.weekday if len(days) == 5 else None
-                        if index is None:
-                            # a week the utility painted on fewer days (a
-                            # sacrificed holiday never happens to leave fewer
-                            # than five): fall back to the weekday itself
-                            same = [d for d in days if d.weekday() == entry.weekday]
-                            if same:
-                                yield same[0], label
-                            continue
+                        # a week the utility painted on fewer days (a
+                        # sacrificed holiday never happens to leave fewer
+                        # than five): fall back to the weekday itself
+                        same = [d for d in days if d.weekday() == entry.weekday]
+                        if same:
+                            yield same[0], label
+                        continue
                     if 0 <= index < len(days):
                         yield days[index], label
 
