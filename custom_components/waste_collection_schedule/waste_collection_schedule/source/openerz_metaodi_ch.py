@@ -104,6 +104,9 @@ class Source(BaseSource):
     COUNTRY = "ch"
     SOURCE_CODEOWNERS: ClassVar[list[str]] = ["@bbr111"]
     RAISE_ON_EMPTY = True
+    # Paper and cardboard share one waste type and some regions (Winterthur)
+    # collect both on the same day.
+    IGNORE_DUPLICATES_DEFAULT = True
 
     REGIONS = tuple(
         region(label, region=slug) for slug, label in _REGION_LABELS.items()
@@ -111,13 +114,15 @@ class Source(BaseSource):
 
     WASTE_TYPES: ClassVar[list] = [
         wt.GENERAL_WASTE,
+        wt.RECYCLABLES,
         wt.ORGANIC,
         wt.PAPER,
-        wt.CARTONS,
         wt.GARDEN_WASTE,
         wt.BULKY_WASTE,
         wt.HAZARDOUS,
+        wt.TEXTILES,
         wt.METAL,
+        wt.PLASTIC,
         wt.OTHER,
     ]
 
@@ -126,6 +131,8 @@ class Source(BaseSource):
         "Langnau 8135": {"region": "langnau", "zip": "8135"},
         "Wädenswil area C": {"region": "waedenswil", "area": "C"},
         "St. Gallen area A": {"region": "stgallen", "area": "A"},
+        "Bassersdorf": {"region": "bassersdorf"},
+        "Uster area 1": {"region": "uster", "area": "1"},
     }
 
     ERROR_TEST_CASES: ClassVar[dict] = {
@@ -178,11 +185,17 @@ class Source(BaseSource):
             "General waste collection": wt.GENERAL_WASTE,
             "Organic waste collection": wt.ORGANIC,
             "Paper waste collection": wt.PAPER,
-            "Cardboard waste collection": wt.CARTONS,
+            # Corrugated cardboard ("Karton"), not beverage cartons.
+            "Cardboard waste collection": wt.PAPER,
             "Chipping Service": wt.GARDEN_WASTE,
             "Bulky Goods waste collection": wt.BULKY_WASTE,
             "Special waste collection": wt.HAZARDOUS,
             "Metal waste collection": wt.METAL,
+            "Plastic waste collection": wt.PLASTIC,
+            "Textile waste collection": wt.TEXTILES,
+            # Mobile collection point for mixed recyclables (Bassersdorf,
+            # Dübendorf): glass, tins, PET, paper, small appliances, …
+            "Ökibus": wt.RECYCLABLES,
             "Incombustible waste collection": wt.OTHER,
             "Mobile": wt.OTHER,
         },
