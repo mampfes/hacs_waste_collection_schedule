@@ -24714,6 +24714,37 @@
           "uprn": "Twój Unique Property Reference Number (UPRN). Znajdziesz go na stronie {url_www_findmyaddress_co_uk}"
         }
       },
+      "args_okp_si": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "house_number": "Numer domu",
+          "municipality": "Gmina",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "house_number": "Twój numer domu.",
+          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
+          "street": "Nazwa Twojej ulicy."
+        }
+      },
+      "reconfigure_okp_si": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "house_number": "Numer domu",
+          "municipality": "Gmina",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "house_number": "Twój numer domu.",
+          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
+          "street": "Nazwa Twojej ulicy."
+        }
+      },
       "args_prodnik_si": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",

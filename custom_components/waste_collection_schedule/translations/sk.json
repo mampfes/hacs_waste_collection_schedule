@@ -24714,6 +24714,37 @@
           "uprn": "Vaše Unikátne referenčné číslo nehnuteľnosti (UPRN). Nájdete ho na {url_www_findmyaddress_co_uk}"
         }
       },
+      "args_okp_si": {
+        "title": "Konfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "house_number": "Číslo domu",
+          "municipality": "Obec",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
+          "house_number": "Vaše číslo domu.",
+          "municipality": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa.",
+          "street": "Názov vašej ulice."
+        }
+      },
+      "reconfigure_okp_si": {
+        "title": "Znovu nakonfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "house_number": "Číslo domu",
+          "municipality": "Obec",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "house_number": "Vaše číslo domu.",
+          "municipality": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa.",
+          "street": "Názov vašej ulice."
+        }
+      },
       "args_prodnik_si": {
         "title": "Konfigurovať zdroj",
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",

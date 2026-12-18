@@ -5771,6 +5771,14 @@
       "url_www_findmyaddress_co_uk": "https://www.findmyaddress.co.uk/"
     }
   },
+  "okp_si": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/okp_si.md",
+    "howto": {
+      "en": "Enter the municipality (Rogaška Slatina, Rogatec, Šmarje pri Jelšah, Podčetrtek, Kozje or Bistrica ob Sotli) and the settlement or street as listed on https://odvoz.okp.si/iskalnik/index. A house number is only needed where a settlement is collected on several days (marked 'del*' in the schedule).",
+      "sl": "Vpišite občino (Rogaška Slatina, Rogatec, Šmarje pri Jelšah, Podčetrtek, Kozje ali Bistrica ob Sotli) ter naselje ali ulico, kot je zapisana na https://odvoz.okp.si/iskalnik/index. Hišna številka je potrebna le, kadar je odvoz v naselju razdeljen na več dni (oznaka 'del*' v urniku)."
+    },
+    "urls": {}
+  },
   "prodnik_si": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/prodnik_si.md",
     "howto": {

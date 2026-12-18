@@ -4991,6 +4991,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Kostak Krško](/doc/source/kostak_si.md) / kostak.si
 - [KSP Ljutomer](/doc/source/ksp_ljutomer_si.md) / ksp-ljutomer.si
 - [Moji odpadki, Ljubljana](/doc/source/mojiodpadki_si.md) / mojiodpadki.si
+- [OKP Rogaška Slatina](/doc/source/okp_si.md) / okp.si
 - [Pivka](/doc/ics/publicus_si.md) / pivka.si
 - [Postojna](/doc/ics/publicus_si.md) / postojna.si
 - [Prodnik](/doc/source/prodnik_si.md) / prodnik.si

@@ -24714,6 +24714,37 @@
           "uprn": "El número de referencia único de tu inmueble (UPRN). Puedes encontrarlo en {url_www_findmyaddress_co_uk}"
         }
       },
+      "args_okp_si": {
+        "title": "Configurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "house_number": "Número",
+          "municipality": "Municipio",
+          "street": "Calle"
+        },
+        "data_description": {
+          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
+          "house_number": "El número de tu domicilio.",
+          "municipality": "El nombre de tu municipio, tal como aparece en el sitio web del proveedor.",
+          "street": "El nombre de tu calle."
+        }
+      },
+      "reconfigure_okp_si": {
+        "title": "Reconfigurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "house_number": "Número",
+          "municipality": "Municipio",
+          "street": "Calle"
+        },
+        "data_description": {
+          "house_number": "El número de tu domicilio.",
+          "municipality": "El nombre de tu municipio, tal como aparece en el sitio web del proveedor.",
+          "street": "El nombre de tu calle."
+        }
+      },
       "args_prodnik_si": {
         "title": "Configurar fuente",
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",

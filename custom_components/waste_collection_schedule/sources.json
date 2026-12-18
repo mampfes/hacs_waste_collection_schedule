@@ -36556,6 +36556,12 @@
       "id": "mojiodpadki_si"
     },
     {
+      "title": "OKP Roga\u0161ka Slatina",
+      "module": "okp_si",
+      "default_params": {},
+      "id": "okp_si"
+    },
+    {
       "title": "Pivka",
       "module": "ics",
       "default_params": {},
