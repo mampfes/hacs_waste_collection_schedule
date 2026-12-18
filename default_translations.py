@@ -781,6 +781,23 @@ DEFAULT_PARAM_TRANSLATIONS = {
         "zone_id": "Zone-ID",
         "zusatz": "Toevoeging",
     },
+    "es": {
+        "address": "Dirección",
+        "bill_number": "Número de factura",
+        "calendar_title": "Nombre del calendario",
+        "city": "Localidad",
+        "district": "Distrito",
+        "house_number": "Número",
+        "municipality": "Municipio",
+        "password": "Contraseña",
+        "postcode": "Código postal",
+        "street": "Calle",  # codespell:ignore Calle,calle
+        "town": "Localidad",
+        "types": "Tipos de residuos",
+        "url": "URL",
+        "username": "Nombre de usuario",
+        "zone": "Zona",
+    },
 }
 
 

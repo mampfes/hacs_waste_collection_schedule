@@ -35,6 +35,7 @@ LANGUAGES = (
     "sk",
     "hr",
     "pl",
+    "es",
 )
 KINDS = ("schedule", "days_to", "last_update")
 DETAILS_FORMATS = ("upcoming", "appointment_types", "generic", "hidden")
