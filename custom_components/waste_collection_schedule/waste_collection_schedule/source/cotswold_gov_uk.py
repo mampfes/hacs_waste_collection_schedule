@@ -1,6 +1,7 @@
 import re
 from typing import ClassVar, final
 
+from waste_collection_schedule import tls
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import street_address
@@ -61,7 +62,14 @@ class Source(BaseSource):
         ),
     }
 
-    retrieve = AuraWasteEnquiryRetriever("community.cotswold.gov.uk", client_code="CDC")
+    # community.cotswold.gov.uk sends only its leaf certificate, omitting the
+    # GlobalSign RSA OV SSL CA 2018 intermediate; tls.AIA completes and
+    # validates the chain via the leaf's AIA caIssuers URL.
+    retrieve = AuraWasteEnquiryRetriever(
+        "community.cotswold.gov.uk",
+        client_code="CDC",
+        verify=tls.AIA,
+    )
     parse = AuraWasteTableParser()
     transform = RowTransformer(
         clean=_without_size, type_value_map=_TYPE_MAP, carry_raw_label=True
