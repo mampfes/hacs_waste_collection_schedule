@@ -37,7 +37,7 @@ import json
 import re
 from typing import TYPE_CHECKING, Any
 
-from waste_collection_schedule import date_parsers, response_shape
+from waste_collection_schedule import date_parsers, response_shape, tls
 from waste_collection_schedule.exceptions import (
     SourceArgumentException,
     SourceArgumentNotFoundWithSuggestions,
@@ -67,6 +67,9 @@ class AuraWasteEnquiryRetriever(RetrieverFunc):
         client_code: the council's ``vClientCode``.
         address: the ``source.params`` field holding the full address, as the
             portal's own look-up spells it.
+        verify: TLS verification for all requests: ``True`` (default), a CA
+            bundle path (:func:`tls.ca_bundle`), or :data:`tls.AIA` for a host
+            that omits its intermediate certificate.
         timeout: request timeout in seconds.
     """
 
@@ -76,16 +79,21 @@ class AuraWasteEnquiryRetriever(RetrieverFunc):
         *,
         client_code: str,
         address: str = "address",
+        verify: tls.Verify = True,
         timeout: int = 30,
     ):
         self.host = host
         self.client_code = client_code
         self.address = address
+        self.verify = verify
         self.timeout = timeout
 
     def _context(self, source: BaseSource) -> str:
-        page = source.session.get(
-            f"https://{self.host}{_PAGE_URI}", timeout=self.timeout
+        page = tls.send(
+            source.session.get,
+            f"https://{self.host}{_PAGE_URI}",
+            self.verify,
+            timeout=self.timeout,
         )
         page.raise_for_status()
         match = _AURA_CONFIG.search(page.text)
@@ -116,8 +124,10 @@ class AuraWasteEnquiryRetriever(RetrieverFunc):
         method: str,
         action: dict[str, Any],
     ) -> Response:
-        response = source.session.post(
+        response = tls.send(
+            source.session.post,
             f"https://{self.host}/s/sfsites/aura",
+            self.verify,
             params={"r": counter, method: 1},
             data={
                 "message": json.dumps({"actions": [action]}),
