@@ -175,17 +175,17 @@
 - title: Spotorno (UD Zona a monte circonvallazione)
   municipality: Spotorno
   area: UD Zona a monte circonvallazione
-- title: Stella (UD Casette)
+- title: Stella (UD Casette) # codespell:ignore casette
   municipality: Stella
-  area: UD Casette
+  area: UD Casette # codespell:ignore casette
 - title: Stella (UD Mastello)
   municipality: Stella
   area: UD Mastello
 - title: Toirano
   municipality: Toirano
-- title: Urbe (UD Casette)
+- title: Urbe (UD Casette) # codespell:ignore casette
   municipality: Urbe
-  area: UD Casette
+  area: UD Casette # codespell:ignore casette
 - title: Urbe (UD Porta a Porta)
   municipality: Urbe
   area: UD Porta a Porta
