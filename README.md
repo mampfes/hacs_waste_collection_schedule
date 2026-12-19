@@ -815,7 +815,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Treffen am Ossiacher See](/doc/ics/muellapp_com.md) / muellapp.com
 - [Trofaiach](/doc/source/citiesapps_com.md) / trofaiach.gv.at
 - [Tulln an der Donau](/doc/source/citiesapps_com.md) / tulln.at
-- [Umweltprofis](/doc/source/data_umweltprofis_at.md) / umweltprofis.at
+- [Umweltprofis](/doc/source/data_umweltprofis_at.md) / ooe-umweltverbaende.at
 - [Umweltv](/doc/ics/abfallv_zerowaste_io.md) / abfallv.zerowaste.io
 - [Unterfrauenhaid](/doc/source/citiesapps_com.md) / unterfrauenhaid.at
 - [Unterkohlstätten](/doc/source/citiesapps_com.md) / unterkohlstaetten.at
