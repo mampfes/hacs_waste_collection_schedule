@@ -84,8 +84,10 @@
         "data": {
           "calendar_title": "Calendar Title",
           "app_id": "App Id",
+          "exclude": "Routes met deze tekst uitsluiten",
           "f_abfallarten": "Afvalsoorten",
           "hpid": "Homepage-ID",
+          "include": "Routes met deze tekst opnemen",
           "key": "API-sleutel",
           "house_number": "Huisnummer",
           "municipality": "Gemeente",
@@ -97,7 +99,9 @@
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
-          "f_abfallarten": "Optioneel filter: de op te nemen afvalsoorten."
+          "exclude": "Optioneel: tekst uit de beschrijving van een route, gescheiden door komma's. Een route die er een bevat, wordt weggelaten.",
+          "f_abfallarten": "Optioneel filter: de op te nemen afvalsoorten.",
+          "include": "Optioneel: tekst uit de beschrijving van een route, gescheiden door komma's. Een route die er een bevat, krijgt voorrang voor haar afvalsoort."
         }
       },
       "reconfigure": {

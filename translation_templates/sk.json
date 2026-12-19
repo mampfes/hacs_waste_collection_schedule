@@ -84,8 +84,10 @@
         "data": {
           "calendar_title": "Názov kalendára",
           "app_id": "ID aplikácie",
+          "exclude": "Vylúčiť trasy s textom",
           "f_abfallarten": "Druhy odpadu",
           "hpid": "ID domovskej stránky",
+          "include": "Zahrnúť trasy s textom",
           "key": "Kľúč API",
           "house_number": "Číslo domu",
           "municipality": "Obec",
@@ -97,7 +99,9 @@
         },
         "data_description": {
           "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
-          "f_abfallarten": "Voliteľný filter: druhy odpadu, ktoré sa majú zahrnúť."
+          "exclude": "Voliteľné: texty z popisu trasy oddelené čiarkami. Trasa, ktorá obsahuje niektorý z nich, sa vynechá.",
+          "f_abfallarten": "Voliteľný filter: druhy odpadu, ktoré sa majú zahrnúť.",
+          "include": "Voliteľné: texty z popisu trasy oddelené čiarkami. Trasa, ktorá obsahuje niektorý z nich, má pri svojom druhu odpadu prednosť."
         }
       },
       "reconfigure": {
