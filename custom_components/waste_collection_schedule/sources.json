@@ -21019,39 +21019,39 @@
       "id": "abfall_neunkirchen_siegerland_de"
     },
     {
-      "title": "Neustadt",
+      "title": "Neustadt (Hessen)",
       "module": "buergerportal_de",
       "default_params": {
-        "district": "Neustadt",
+        "district": "Neustadt (Hessen)",
         "operator": "biedenkopf"
       },
       "id": "buergerportal_de"
     },
     {
-      "title": "Neustadt (Mengsberg)",
+      "title": "Neustadt (Hessen) (Mengsberg)",
       "module": "buergerportal_de",
       "default_params": {
-        "district": "Neustadt",
+        "district": "Neustadt (Hessen)",
         "operator": "biedenkopf",
         "subdistrict": "Mengsberg"
       },
       "id": "buergerportal_de"
     },
     {
-      "title": "Neustadt (Momberg)",
+      "title": "Neustadt (Hessen) (Momberg)",
       "module": "buergerportal_de",
       "default_params": {
-        "district": "Neustadt",
+        "district": "Neustadt (Hessen)",
         "operator": "biedenkopf",
         "subdistrict": "Momberg"
       },
       "id": "buergerportal_de"
     },
     {
-      "title": "Neustadt (Speckswinkel)",
+      "title": "Neustadt (Hessen) (Speckswinkel)",
       "module": "buergerportal_de",
       "default_params": {
-        "district": "Neustadt",
+        "district": "Neustadt (Hessen)",
         "operator": "biedenkopf",
         "subdistrict": "Speckswinkel"
       },
