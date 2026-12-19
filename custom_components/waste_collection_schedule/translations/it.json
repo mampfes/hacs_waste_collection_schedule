@@ -84,8 +84,10 @@
         "data": {
           "calendar_title": "Nome Calendario",
           "app_id": "App Id",
+          "exclude": "Escludi i percorsi che contengono",
           "f_abfallarten": "Tipi di rifiuto",
           "hpid": "ID Homepage",
+          "include": "Includi i percorsi che contengono",
           "key": "Chiave API",
           "house_number": "Numero civico",
           "municipality": "Comune",
@@ -97,7 +99,9 @@
         },
         "data_description": {
           "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
-          "f_abfallarten": "Filtro facoltativo: i tipi di rifiuto da includere."
+          "exclude": "Facoltativo: frasi dalla descrizione di un percorso, separate da virgole. Un percorso che ne contiene una viene escluso.",
+          "f_abfallarten": "Filtro facoltativo: i tipi di rifiuto da includere.",
+          "include": "Facoltativo: frasi dalla descrizione di un percorso, separate da virgole. Un percorso che ne contiene una ha la precedenza per il suo tipo di rifiuto."
         }
       },
       "reconfigure": {
@@ -24584,6 +24588,37 @@
         },
         "data_description": {
           "street": "Il nome della vostra via."
+        }
+      },
+      "args_jkpg_si": {
+        "title": "Configurazione Sorgente",
+        "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "exclude": "Exclude",
+          "include": "Include",
+          "municipality": "Comune",
+          "settlement": "Quartiere"
+        },
+        "data_description": {
+          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
+          "municipality": "Il nome del vostro comune, come indicato sul sito del fornitore.",
+          "settlement": "Il vostro quartiere o parte del comune."
+        }
+      },
+      "reconfigure_jkpg_si": {
+        "title": "Riconfigurazione Sorgente",
+        "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Per maggiori informazioni: {docs_url}.",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "exclude": "Exclude",
+          "include": "Include",
+          "municipality": "Comune",
+          "settlement": "Quartiere"
+        },
+        "data_description": {
+          "municipality": "Il nome del vostro comune, come indicato sul sito del fornitore.",
+          "settlement": "Il vostro quartiere o parte del comune."
         }
       },
       "args_ics_publicus_si": {

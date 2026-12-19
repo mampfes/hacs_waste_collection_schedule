@@ -84,8 +84,10 @@
         "data": {
           "calendar_title": "Calendar Title",
           "app_id": "App ID",
+          "exclude": "Exclude routes containing",
           "f_abfallarten": "Waste Types",
           "hpid": "Homepage ID",
+          "include": "Include routes containing",
           "key": "API Key",
           "house_number": "House Number",
           "municipality": "Municipality",
@@ -97,7 +99,9 @@
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
-          "f_abfallarten": "Optional filter: the waste types to include."
+          "exclude": "Optional: phrases from a route description, comma-separated. A route containing one is dropped.",
+          "f_abfallarten": "Optional filter: the waste types to include.",
+          "include": "Optional: phrases from a route description, comma-separated. A route containing one is preferred for its waste type."
         }
       },
       "reconfigure": {
@@ -24630,6 +24634,37 @@
         },
         "data_description": {
           "street": "Your street name."
+        }
+      },
+      "args_jkpg_si": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "exclude": "Exclude routes containing",
+          "include": "Include routes containing",
+          "municipality": "Municipality",
+          "settlement": "District"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
+          "municipality": "The name of your municipality, as shown on the provider's website.",
+          "settlement": "Your district or part of the municipality."
+        }
+      },
+      "reconfigure_jkpg_si": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "exclude": "Exclude routes containing",
+          "include": "Include routes containing",
+          "municipality": "Municipality",
+          "settlement": "District"
+        },
+        "data_description": {
+          "municipality": "The name of your municipality, as shown on the provider's website.",
+          "settlement": "Your district or part of the municipality."
         }
       },
       "args_ics_publicus_si": {
