@@ -57,7 +57,6 @@ If you already have enough information for your municipality/region, you are ver
 - [Blue Mountains City Council](/doc/source/impactapps_com_au.md) / bmcc.nsw.gov.au
 - [Brimbank City Council](/doc/source/brimbank_vic_gov_au.md) / brimbank.vic.gov.au
 - [Brisbane City Council](/doc/source/brisbane_qld_gov_au.md) / brisbane.qld.gov.au
-- [Brisbane City Council](/doc/source/impactapps_com_au.md) / brisbane.qld.gov.au
 - [Bundaberg Regional Council](/doc/source/bundaberg_qld_gov_au.md) / bundaberg.qld.gov.au
 - [Burwood City Council](/doc/source/impactapps_com_au.md) / burwood.nsw.gov.au
 - [Byron Shire Council](/doc/source/byron_nsw_gov_au.md) / byron.nsw.gov.au/Residential-Services/Waste-Recycling/Bin-Collection-Services/Bin-Collection-Schedules
@@ -816,7 +815,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Treffen am Ossiacher See](/doc/ics/muellapp_com.md) / muellapp.com
 - [Trofaiach](/doc/source/citiesapps_com.md) / trofaiach.gv.at
 - [Tulln an der Donau](/doc/source/citiesapps_com.md) / tulln.at
-- [Umweltprofis](/doc/source/data_umweltprofis_at.md) / umweltprofis.at
+- [Umweltprofis](/doc/source/data_umweltprofis_at.md) / ooe-umweltverbaende.at
 - [Umweltv](/doc/ics/abfallv_zerowaste_io.md) / abfallv.zerowaste.io
 - [Unterfrauenhaid](/doc/source/citiesapps_com.md) / unterfrauenhaid.at
 - [Unterkohlstätten](/doc/source/citiesapps_com.md) / unterkohlstaetten.at
@@ -1719,7 +1718,9 @@ If you already have enough information for your municipality/region, you are ver
 - [AJL - Abfallwirtschaftsgesellschaft Jerichower Land mbH](/doc/source/ajl_mbh_de.md) / ajl-mbh.de
 - [ALBA Berlin](/doc/source/abfall_io_graphql.md) / berlin.alba.info
 - [ALBA Braunschweig](/doc/ics/alba_bs_de.md) / alba-bs.de
+- [Albaching](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Albrechtshausen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
+- [Aldenhoven](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Alf](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Alf (Alf)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [ALF Lahn-Fulda](/doc/source/app_abfallplus_de.md) / abfallplus.de
@@ -1737,6 +1738,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Allmendingen (Pfraunstetten)](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Allmendingen (Schwörzkirch)](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Allmendingen (Weilersteußl.)](/doc/source/buergerportal_de.md) / aw-adk.de
+- [Alpen](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Alsdorf](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Alsdorf](/doc/source/regioentsorgung_de.md) / regioentsorgung.de
 - [Altena](/doc/source/lobbe_app.md) / lobbe.app
@@ -1758,6 +1760,7 @@ If you already have enough information for your municipality/region, you are ver
 - [AMBnet](/doc/ics/ambnet_biz.md) / ambnet.biz
 - [Amelith](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Amelsen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
+- [Amerang](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Amstetten](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Amstetten (Bräunisheim)](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Amstetten (Hofstett-Emerbuch)](/doc/source/buergerportal_de.md) / aw-adk.de
@@ -1791,6 +1794,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Asselfingen](/doc/source/buergerportal_de.md) / aw-adk.de
 - [ASTO (Abfall- Sammel- und Transportverband Oberberg)](/doc/ics/asto_de.md) / asto.de
 - [ATHOS GmbH](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Attendorn](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Attendorn](/doc/ics/abfuhrtermine_info.md) / attendorn.de
 - [Auderath (Auderath)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Augsburg](/doc/source/app_abfallplus_de.md) / abfallplus.de
@@ -1825,6 +1829,8 @@ If you already have enough information for your municipality/region, you are ver
 - [AWV: Abfallwirtschaftszweckverband Ostthüringen](/doc/source/awv_ot_de.md) / awv-ot.de
 - [AZV Stadt und Landkreis Hof](/doc/ics/azv_hof_de.md) / azv-hof.de
 - [Aßling](/doc/source/awido_de.md) / lra-ebe.de
+- [Babensham](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Bad Aibling](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Bad Arolsen](/doc/source/lobbe_app.md) / lobbe.app
 - [Bad Arolsen (MyMuell App)](/doc/source/jumomind_de.md) / mymuell.de
 - [Bad Berleburg](/doc/source/lobbe_app.md) / lobbe.app
@@ -1841,9 +1847,11 @@ If you already have enough information for your municipality/region, you are ver
 - [Bad Endbach (Hülshof)](/doc/source/buergerportal_de.md) / mzv-biedenkopf.de
 - [Bad Endbach (Schlierbach)](/doc/source/buergerportal_de.md) / mzv-biedenkopf.de
 - [Bad Endbach (Wommelshausen)](/doc/source/buergerportal_de.md) / mzv-biedenkopf.de
+- [Bad Feilnbach](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Bad Gandersheim](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Bad Homburg vdH](/doc/source/jumomind_de.md) / bad-homburg.de
 - [Bad Kissingen](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Bad Münstereifel](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Bad Münstereifel](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Bad Nauheim](/doc/ics/mein_abfallkalender_online.md) / bad-nauheim.de
 - [Bad Oeynhausen](/doc/source/abfallkalender_prezero_network.md) / abfallkalender.prezero.network/bad-oeynhausen
@@ -1879,6 +1887,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Bedburg (Oppendorf)](/doc/source/buergerportal_de.md) / bedburg.de
 - [Bedburg (Pütz)](/doc/source/buergerportal_de.md) / bedburg.de
 - [Bedburg (Rath)](/doc/source/buergerportal_de.md) / bedburg.de
+- [Bedburg-Hau](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Behrensen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Beilstein (Beilstein)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Beimerstetten](/doc/source/buergerportal_de.md) / aw-adk.de
@@ -1887,6 +1896,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Bellenberg](/doc/source/heimat_info_de.md) / heimat-info.de/gemeinden/bellenberg/abfallkalender
 - [Beltershausen](/doc/source/123abfallkalender_de.md) / 123abfallkalender.de/abfallkalender/rpecasvg-ebsdorfergrund/1-beltershausen
 - [Bentierode](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
+- [Bergheim](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Berghülen](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Berghülen (Bühlenhausen)](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Berghülen (Treffensbuch)](/doc/source/buergerportal_de.md) / aw-adk.de
@@ -1919,6 +1929,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Binningen (Binningen)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Bishausen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Blankenhagen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
+- [Blankenheim](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Blankenrath](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Blankenrath (Blankenrath)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Blaubeuren](/doc/source/buergerportal_de.md) / aw-adk.de
@@ -1946,6 +1957,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Blaustein (Weidach)](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Blaustein (Wippingen)](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Bodenfelde](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
+- [Bodenseekreis](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Bodman-Ludwigshafen](/doc/source/muellmann_app_de.md) / bodman.muellmann-app.de
 - [Bogenschütz Entsorgung](/doc/source/infeo_at.md) / bogenschuetz-entsorgung.de
 - [Bollensen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
@@ -1955,6 +1967,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Brachtendorf (Brachtendorf)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Brakel](/doc/source/lobbe_app.md) / lobbe.app
 - [Brandenburg an der Havel](/doc/ics/brandenburg_an_der_havel.md) / stadt-brandenburg.de
+- [Brannenburg](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Braunschweig](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Breckerfeld](/doc/source/lobbe_app.md) / lobbe.app
 - [Breidenbach](/doc/source/buergerportal_de.md) / mzv-biedenkopf.de
@@ -1988,11 +2001,13 @@ If you already have enough information for your municipality/region, you are ver
 - [Bromskirchen](/doc/source/lobbe_app.md) / lobbe.app
 - [Bruchhof](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Bruck](/doc/source/awido_de.md) / lra-ebe.de
+- [Bruckmühl](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Brunsen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Brunstein](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Bruttig-Fankel](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Bruttig-Fankel (Bruttig)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Bruttig-Fankel (Fankel)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
+- [Brüggen](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Buch](/doc/source/awb_neu_ulm_de.md) / awb-neu-ulm.de
 - [Buch](/doc/source/heimat_info_de.md) / heimat-info.de/gemeinden/buch/abfallkalender
 - [Buensen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
@@ -2031,6 +2046,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Cölbe (Reddehausen)](/doc/source/buergerportal_de.md) / mzv-biedenkopf.de
 - [Cölbe (Schwarzenborn)](/doc/source/buergerportal_de.md) / mzv-biedenkopf.de
 - [Cölbe (Schönstadt)](/doc/source/buergerportal_de.md) / mzv-biedenkopf.de
+- [Dahlem](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Dahlem](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Dankelsheim](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Dannhausen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
@@ -2072,8 +2088,9 @@ If you already have enough information for your municipality/region, you are ver
 - [Dornstadt (Scharenstetten)](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Dornstadt (Temmenhausen)](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Dornstadt (Tomerdingen)](/doc/source/buergerportal_de.md) / aw-adk.de
+- [Dortmund](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Dreihausen](/doc/source/123abfallkalender_de.md) / 123abfallkalender.de/abfallkalender/rpecasvg-ebsdorfergrund/2-dreihausen
-- [Drekopf](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Drolshagen](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Drolshagen](/doc/ics/abfuhrtermine_info.md) / drolshagen.de
 - [Drüber](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Duisburg](/doc/source/app_abfallplus_de.md) / abfallplus.de
@@ -2100,6 +2117,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Ediger-Eller](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Ediger-Eller (Ediger)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Ediger-Eller (Eller)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
+- [Edling](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Egelsbach](/doc/ics/mein_abfallkalender_online.md) / egelsbach.de
 - [Egmating](/doc/source/awido_de.md) / lra-ebe.de
 - [EGN Abfallkalender](/doc/source/egn_abfallkalender_de.md) / egn-abfallkalender.de
@@ -2144,6 +2162,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Eilensen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Einbeck (Bezirk 1)](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Einbeck (Bezirk 2)](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
+- [Eiselfing](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Eisingen](/doc/source/heimat_info_de.md) / heimat-info.de/gemeinden/eisingen/abfallkalender
 - [EKM Mittelsachsen GmbH](/doc/ics/ekm_mittelsachsen_de.md) / ekm-mittelsachsen.de
 - [Ellensen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
@@ -2159,9 +2178,9 @@ If you already have enough information for your municipality/region, you are ver
 - [Emeringen](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Emerkingen](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Emerkingen (Köhlberg)](/doc/source/buergerportal_de.md) / aw-adk.de
+- [Emmerich am Rhein](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Emmering](/doc/source/awido_de.md) / lra-ebe.de
 - [ENNI Energie & Umwelt Niederrhein (Moers)](/doc/ics/abfallkalender_enni_de.md) / abfallkalender.enni.de
-- [Entsorgung Dortmund GmbH (EDG)](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Entsorgungs- und Wirtschaftsbetrieb Landau in der Pfalz](/doc/source/c_trace_de.md) / ew-landau.de
 - [Entsorgungsbetrieb Märkisch-Oderland](/doc/ics/entsorgungsbetrieb_mol_de.md) / entsorgungsbetrieb-mol.de
 - [Entsorgungsbetrieb Stadt Mainz](/doc/source/muellmax_de.md) / eb-mainz.de
@@ -2181,8 +2200,10 @@ If you already have enough information for your municipality/region, you are ver
 - [Erbach (Ringingen - Steinenfeld)](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Erbach (Ringingen)](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Erbach (Wernau)](/doc/source/buergerportal_de.md) / aw-adk.de
+- [Erftstadt](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Erftstadt (inoffical)](/doc/ics/abfallkalender_erftstadt_de.md) / abfallkalender-erftstadt.de
 - [Erichsburg](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
+- [Erkelenz](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Erlangen](/doc/ics/mein_abfallkalender_online.md) / erlangen.de
 - [Erlensee](/doc/source/sperrmuell_erlensee_de.md) / sperrmuell.erlensee.de
 - [Ernst](/doc/source/buergerportal_de.md) / cochem-zell-online.de
@@ -2196,33 +2217,38 @@ If you already have enough information for your municipality/region, you are ver
 - [Eschweiler](/doc/source/regioentsorgung_de.md) / regioentsorgung.de
 - [Esens (MyMuell App)](/doc/source/jumomind_de.md) / mymuell.de
 - [ESG Soest - Entsorgungswirtschaft Soest GmbH](/doc/ics/esg_soest_de.md) / esg-soest.de
+- [Eslohe](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Eslohe](/doc/source/lobbe_app.md) / lobbe.app
 - [Espol](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Essen](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Eulgem](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Eulgem (Eulgem)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
+- [Euskirchen](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [EUV Stadtbetrieb Castrop-Rauxel](/doc/ics/euv_stadtbetrieb_de.md) / euv-stadtbetrieb.de
 - [EVA Abfallentsorgung](/doc/ics/eva_abfallentsorgung_de.md) / eva-abfallentsorgung.de
 - [EVS Entsorgungsverband Saar](/doc/source/muellmax_de.md) / evs.de
 - [Faid](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Faid (Faid)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Feichten a. d. Alz](/doc/source/heimat_info_de.md) / heimat-info.de/gemeinden/feichten-alz/abfallkalender
+- [Feldkirchen-Westerham](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [FES Frankfurter Entsorgungs- und Service GmbH](/doc/ics/fes_frankfurt_de.md) / frankfurtplus.de
 - [Filz (Filz)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
+- [Finnentrop](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Finnentrop](/doc/ics/abfuhrtermine_info.md) / finnentrop.info
 - [Flensburg (MyMuell App)](/doc/source/jumomind_de.md) / mymuell.de
+- [Flintsbach](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Flörsheim Am Main](/doc/ics/floersheim_umweltkalender_de.md) / floersheim-umweltkalender.de
 - [Forst (Eifel)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Forst (Eifel) (Forst (Eifel))](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Forst (Hunsrück) (Forst (Hunsrück))](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Forstinning](/doc/source/awido_de.md) / lra-ebe.de
 - [Frankenau](/doc/source/lobbe_app.md) / lobbe.app
-- [Frankfurt (Oder)](/doc/source/app_abfallplus_de.md) / abfallplus.de
-- [Frankfurt (Oder)](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Frasdorf](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Frauenberg](/doc/source/123abfallkalender_de.md) / 123abfallkalender.de/abfallkalender/rpecasvg-ebsdorfergrund/4-frauenberg
 - [Frauenneuharting](/doc/source/awido_de.md) / lra-ebe.de
 - [Fredelsloh](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Freiburg im Breisgau](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Freudenberg](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Friedrichsdorf](/doc/ics/mein_abfallkalender_online.md) / friedrichsdorf.de
 - [Fronhausen](/doc/source/buergerportal_de.md) / mzv-biedenkopf.de
 - [Fronhausen (Bellnhausen)](/doc/source/buergerportal_de.md) / mzv-biedenkopf.de
@@ -2236,10 +2262,13 @@ If you already have enough information for your municipality/region, you are ver
 - [Gailingen am Hochrhein](/doc/source/muellmann_app_de.md) / gailingen.muellmann-app.de
 - [Gaimersheim](/doc/source/heimat_info_de.md) / heimat-info.de/gemeinden/gaimersheim/abfallkalender
 - [Gamlen (Gamlen)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
+- [Gangelt](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Garlebsen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Gehrenrode](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Gelbe Tonne München-Ost (Knettenbrech + Gurdulic)](/doc/source/gelbe_tonne_muenchen_ost_de.md) / gelbe-tonne-muenchen-ost.de
+- [Gelbe Tonne München-West](/doc/source/gelbe_tonne_muenchen_west_de.md) / rmg-gmbh.de
 - [Gelber Sack Stuttgart](/doc/ics/gelbersack_stuttgart_de.md) / gelbersack-stuttgart.de
+- [Geldern](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Gelnhausen (MyMuell App)](/doc/source/jumomind_de.md) / mymuell.de
 - [Gelsendienste Gelsenkirchen](/doc/ics/gelsendienste_de.md) / gelsendienste.de
 - [Gemeinde Groß Pankow (Landkreis Prignitz)](/doc/source/abfall_io.md) / landkreis-prignitz.de
@@ -2286,6 +2315,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Gladenbach (Weitershausen)](/doc/source/buergerportal_de.md) / mzv-biedenkopf.de
 - [Glashütten (MyMuell App)](/doc/source/jumomind_de.md) / mymuell.de
 - [Glonn](/doc/source/awido_de.md) / lra-ebe.de
+- [Goch](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Goseplack](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Grafing](/doc/source/awido_de.md) / lra-ebe.de
 - [Greene](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
@@ -2293,9 +2323,12 @@ If you already have enough information for your municipality/region, you are ver
 - [Greimersburg (Greimersburg)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Gremsheim](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Grenderich (Grenderich)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
+- [Grevenbroich](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Griesingen](/doc/source/buergerportal_de.md) / aw-adk.de
+- [Griesstätt](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Gronau](/doc/source/gronau_de.md) / abfallkalender.regioit.de/kalender-wml
 - [Großenrode](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
+- [Großkarolinenfeld](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Großkrotzenburg (MyMuell App)](/doc/source/jumomind_de.md) / mymuell.de
 - [Grundsheim](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Gräfelfing](/doc/ics/mein_abfallkalender_online.md) / graefelfing.de
@@ -2308,6 +2341,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Hagen](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Haieshausen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Hainburg (MyMuell App)](/doc/source/jumomind_de.md) / mymuell.de
+- [Halfing](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Hallenberg](/doc/source/lobbe_app.md) / lobbe.app
 - [Hallensen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Hallesche Wasser und Stadtwirtschaft GmbH](/doc/ics/hws_halle_de.md) / hws-halle.de
@@ -2316,6 +2350,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Halver](/doc/source/lobbe_app.md) / lobbe.app
 - [Hambuch (Hambuch)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Hammenstedt](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
+- [Hamminkeln](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Hardegsen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Harriehausen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Haserich (Haserich)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
@@ -2331,8 +2366,10 @@ If you already have enough information for your municipality/region, you are ver
 - [Heimat-Info](/doc/source/heimat_info_de.md) / heimat-info.de
 - [Heimbach](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Heimbach](/doc/source/regioentsorgung_de.md) / regioentsorgung.de
+- [Heinsberg](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Heinz-Entsorgung (Landkreis Freising)](/doc/ics/heinz_entsorgung_de.md) / abfallkalender.heinz-entsorgung.de
 - [Heinz-Entsorgung (Landkreis Freising)](/doc/source/heinz_entsorgung_de.md) / abfallkalender.heinz-entsorgung.de
+- [Hellenthal](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Hellenthal](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Helmscherode](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Hemer](/doc/source/lobbe_app.md) / lobbe.app
@@ -2340,6 +2377,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Heroldstatt (Breithülen)](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Heroldstatt (Ennabeuren)](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Heroldstatt (Sontheim)](/doc/source/buergerportal_de.md) / aw-adk.de
+- [Herscheid](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Herten (durth-roos.de)](/doc/ics/herten_de.md) / herten.de
 - [Herzogenrath](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Herzogenrath](/doc/source/regioentsorgung_de.md) / regioentsorgung.de
@@ -2370,7 +2408,9 @@ If you already have enough information for your municipality/region, you are ver
 - [Hunnesrück](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Höchst](/doc/source/reso_gmbh_de.md) / reso-gmbh.de
 - [Höckelheim](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
+- [Höslwang](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Höxter](/doc/source/jumomind_de.md) / abfallservice.kreis-hoexter.de
+- [Hückelhoven](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Hürtgenwald](/doc/source/heimat_info_de.md) / heimat-info.de/gemeinden/hurtgenwald/abfallkalender
 - [Hüttisheim](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Hüttisheim (Humlangen)](/doc/source/buergerportal_de.md) / aw-adk.de
@@ -2399,8 +2439,11 @@ If you already have enough information for your municipality/region, you are ver
 - [Insert IT Apps](/doc/source/insert_it_de.md) / insert-infotech.de
 - [Ippensen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Iserlohn](/doc/source/lobbe_app.md) / lobbe.app
+- [Issum](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Juliusmühle](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Jumomind](/doc/source/jumomind_de.md) / jumomind.de
+- [Jüchen](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Kaarst](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [KAEV Niederlausitz](/doc/source/kaev_niederlausitz.md) / kaev.de
 - [Kaifenheim (Kaifenheim)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Kail (Kail)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
@@ -2409,6 +2452,8 @@ If you already have enough information for your municipality/region, you are ver
 - [Kaisersesch (Neuhof)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Kalefeld](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Kalenborn (Kalenborn)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
+- [Kalkar](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Kall](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Kall](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Kammerborn](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Kamp-Lintfort (MyMuell App)](/doc/source/jumomind_de.md) / mymuell.de
@@ -2422,10 +2467,16 @@ If you already have enough information for your municipality/region, you are ver
 - [Kelkheim (Taunus)](/doc/ics/kelkheim_de.md) / kelkheim.de/mod_abfallkalender
 - [KELL Kommunalentsorgung Landkreis Leipzig GmbH](/doc/source/abfall_io_graphql.md) / kell-gmbh.de
 - [Kellmünz a. d. Iller](/doc/source/awb_neu_ulm_de.md) / awb-neu-ulm.de
+- [Kempen](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Kerken](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Kerpen](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Kevelaer](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Kiefersfelden](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Kierspe](/doc/source/lobbe_app.md) / lobbe.app
 - [Kirchberg](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Kirchdorf (MyMuell App)](/doc/source/jumomind_de.md) / mymuell.de
 - [Kirchhain](/doc/ics/abfall_export_vcal.md) / kirchhain.de
+- [Kirchhundem](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Kirchseeon](/doc/source/awido_de.md) / lra-ebe.de
 - [Kirchweidach](/doc/source/heimat_info_de.md) / heimat-info.de/gemeinden/kirchweidach/abfallkalender
 - [Kleve](/doc/source/buergerportal_de.md) / buerger-app-klevestadt.azurewebsites.net/calendar
@@ -2438,9 +2489,12 @@ If you already have enough information for your municipality/region, you are ver
 - [Klotten (Landkern-Kavelocher Hof)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Knittel Entsorgung](/doc/ics/knittel_entsorgung_com.md) / knittel-entsorgung.com
 - [Kohnsen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
+- [Kolbermoor](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Kommunalservice Landkreis Börde AöR](/doc/source/ks_boerde_de.md) / ks-boerde.de
 - [Konstanz](/doc/source/muellmann_app_de.md) / konstanz.muellmann-app.de
 - [Korbach](/doc/source/lobbe_app.md) / lobbe.app
+- [Korschenbroich](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Krefeld](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Kreiensen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Kreis Ahrweiler](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Kreis Augsburg](/doc/source/app_abfallplus_de.md) / abfallplus.de
@@ -2457,7 +2511,6 @@ If you already have enough information for your municipality/region, you are ver
 - [Kreis Diepholz](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Kreis Emmendingen](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Kreis Emsland](/doc/source/app_abfallplus_de.md) / abfallplus.de
-- [Kreis Euskirchen](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Kreis Freudenstadt](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Kreis Fürth](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Kreis Garmisch-Partenkirchen](/doc/source/app_abfallplus_de.md) / abfallplus.de
@@ -2499,6 +2552,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Kreis Südwestpfalz](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Kreis Traunstein](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Kreis Uelzen](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Kreis Unterallgäu](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Kreis Vechta](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Kreis Verden](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Kreis Viersen](/doc/source/abfallnavi_de.md) / kreis-viersen.de
@@ -2513,6 +2567,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Kreisstadt St. Wendel](/doc/source/c_trace_de.md) / sankt-wendel.de
 - [Kreiswerke Schmalkalden-Meiningen GmbH](/doc/source/hausmuell_info.md) / kwsm.de
 - [Kreiswirtschaftsbetriebe Goslar](/doc/source/kwb_goslar_de.md) / kwb-goslar.de
+- [Kreuztal](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Kreuztal](/doc/ics/abfuhrtermine_info.md) / kreuztal.de
 - [Krimmensen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Kronberg im Taunus](/doc/source/abfallnavi_de.md) / kronberg.de
@@ -2656,6 +2711,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Leienkaul (Laubach)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Leienkaul (Leienkaul)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Leinetal](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
+- [Lennestadt](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Lennestadt](/doc/ics/abfuhrtermine_info.md) / lennestadt.de
 - [Leverkusen](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Levershausen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
@@ -2715,12 +2771,15 @@ If you already have enough information for your municipality/region, you are ver
 - [Masburg](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Masburg (Masburg)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Mechernich](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Mechernich](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Medebach](/doc/source/lobbe_app.md) / lobbe.app
+- [Meerbusch](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Mein-Abfallkalender.online](/doc/ics/mein_abfallkalender_online.md) / mein-abfallkalender.online
 - [Meinerzhagen](/doc/source/lobbe_app.md) / lobbe.app
 - [Menden](/doc/source/lobbe_app.md) / lobbe.app
 - [Merklingen](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Merklingen (Widderstall)](/doc/source/buergerportal_de.md) / aw-adk.de
+- [Merzenich](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Merzig](/doc/ics/mein_abfallkalender_online.md) / merzig.de
 - [Meschede](/doc/source/lobbe_app.md) / lobbe.app
 - [Mesenich](/doc/source/buergerportal_de.md) / cochem-zell-online.de
@@ -2784,10 +2843,14 @@ If you already have enough information for your municipality/region, you are ver
 - [Nenndorf (MyMuell App)](/doc/source/jumomind_de.md) / mymuell.de
 - [Nerenstetten](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Nerenstetten (Wettingen)](/doc/source/buergerportal_de.md) / aw-adk.de
+- [Nettersheim](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Neu-Anspach](/doc/ics/mein_abfallkalender_online.md) / neu-anspach.de
 - [Neu-Ulm](/doc/source/neu_ulm_de.md) / nu.neu-ulm.de/buerger-service/leben-in-neu-ulm/abfall-sauberkeit/abfallkalender
+- [Neubeuern](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Neuenrade](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Neuenrade](/doc/ics/neuenrade_de.md) / neuenrade.de
 - [Neuhof (Neuhof)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
+- [Neukirchen-Vluyn](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Neumünster (MyMuell App)](/doc/source/jumomind_de.md) / mymuell.de
 - [Neunkirchen Siegerland](/doc/source/abfall_neunkirchen_siegerland_de.md) / neunkirchen-siegerland.de
 - [Neustadt](/doc/source/buergerportal_de.md) / mzv-biedenkopf.de
@@ -2806,9 +2869,11 @@ If you already have enough information for your municipality/region, you are ver
 - [Nordsachsen](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Northeim (Bezirk 1)](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Northeim (Bezirk 2)](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
+- [Nußdorf](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Nörten-Hardenberg](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Nörvenich](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Nörvenich](/doc/source/regioentsorgung_de.md) / regioentsorgung.de
+- [Oberaudorf](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Oberdischingen](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Oberhavel](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Oberhavel AWU](/doc/ics/awu_oberhavel_de.md) / awu-oberhavel.de
@@ -2831,11 +2896,13 @@ If you already have enough information for your municipality/region, you are ver
 - [Obertshausen](/doc/ics/mein_abfallkalender_online.md) / obertshausen.de
 - [Oberzent](/doc/source/reso_gmbh_de.md) / reso-gmbh.de
 - [Odagsen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
+- [Odenthal](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Offensen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Oldenburg](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Oldenrode (Kalefeld)](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Oldenrode (Moringen)](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Oldershausen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
+- [Olpe](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Olpe](/doc/ics/abfuhrtermine_info.md) / olpe.de
 - [Olsberg](/doc/source/lobbe_app.md) / lobbe.app
 - [Olxheim](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
@@ -2857,6 +2924,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Peterswald-Löffelscheid (Peterswald-Löffelscheid)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Pfaffenhausen](/doc/source/heimat_info_de.md) / heimat-info.de/gemeinden/pfaffenhausen/abfallkalender
 - [Pfaffenhofen a. d. Roth](/doc/source/awb_neu_ulm_de.md) / awb-neu-ulm.de
+- [Pfaffing](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Pirmasens](/doc/ics/mein_abfallkalender_online.md) / pirmasens.de
 - [Planegg](/doc/ics/mein_abfallkalender_online.md) / planegg.de
 - [Plettenberg](/doc/source/lobbe_app.md) / lobbe.app
@@ -2870,23 +2938,25 @@ If you already have enough information for your municipality/region, you are ver
 - [Potsdam](/doc/source/potsdam_de.md) / potsdam.de
 - [PreZero](/doc/source/abfallkalender_prezero_network.md) / abfallkalender.prezero.network
 - [Prignitz](/doc/source/app_abfallplus_de.md) / abfallplus.de
-- [Prignitz](/doc/source/app_abfallplus_de.md) / abfallplus.de
-- [Prignitz](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Prutting](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Pulheim](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Pullach im Isartal](/doc/source/awido_de.md) / pullach.de
 - [Pöring (Zorneding)](/doc/source/awido_de.md) / lra-ebe.de
 - [Pünderich (Pünderich)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Radolfzell am Bodensee](/doc/source/muellmann_app_de.md) / radolfzell.muellmann-app.de
+- [Ramerberg](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Rammingen](/doc/source/buergerportal_de.md) / aw-adk.de
+- [Raubling](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Rauischholzhausen](/doc/source/123abfallkalender_de.md) / 123abfallkalender.de/abfallkalender/rpecasvg-ebsdorfergrund/10-rauischholzhausen
 - [Rechtenstein](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Recklinghausen](/doc/source/jumomind_de.md) / zbh-ksr.de
+- [Rees](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [RegioEntsorgung Städteregion Aachen](/doc/source/regioentsorgung_de.md) / regioentsorgung.de
 - [Reichelsheim](/doc/source/reso_gmbh_de.md) / reso-gmbh.de
 - [Reichenau](/doc/source/muellmann_app_de.md) / reichenau.muellmann-app.de
 - [Reidenhausen](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Reidenhausen (Reidenhausen)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Relliehausen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
-- [Remondis Rheinland](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Rengershausen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [RESO](/doc/source/reso_gmbh_de.md) / reso-gmbh.de
 - [Reutlingen](/doc/source/app_abfallplus_de.md) / abfallplus.de
@@ -2895,6 +2965,8 @@ If you already have enough information for your municipality/region, you are ver
 - [Rhein-Lahn Kreis](/doc/ics/rhein_lahn_kreis_abfallwirtschaft_de.md) / rhein-lahn-kreis-abfallwirtschaft.de
 - [Rhein-Neckar-Kreis](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Rhein-Pfalz-Kreis](/doc/ics/abfall_app_net.md) / rhein-pfalz-kreis.de
+- [Rheurdt](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Riedering](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Rimmerode](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Rittierode](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Rodenbach](/doc/ics/mein_abfallkalender_online.md) / rodenbach.de
@@ -2905,14 +2977,16 @@ If you already have enough information for your municipality/region, you are ver
 - [Roetgen](/doc/source/regioentsorgung_de.md) / regioentsorgung.de
 - [Roggenburg](/doc/source/awb_neu_ulm_de.md) / awb-neu-ulm.de
 - [Roggenburg](/doc/source/heimat_info_de.md) / heimat-info.de/gemeinden/roggenburg/abfallkalender
+- [Rohrdorf](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Rommerskirchen](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Rosbach Vor Der Höhe](/doc/source/jumomind_de.md) / rosbach-hessen.de
+- [Rosenheim](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Rosenplänter](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Rosenthal](/doc/source/lobbe_app.md) / lobbe.app
 - [Rotenkirchen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
+- [Rott](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Rottenacker](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Rottenacker (Neudorf)](/doc/source/buergerportal_de.md) / aw-adk.de
-- [Rottweil](/doc/source/app_abfallplus_de.md) / abfallplus.de
-- [Rottweil](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Roßberg](/doc/source/123abfallkalender_de.md) / 123abfallkalender.de/abfallkalender/rpecasvg-ebsdorfergrund/11-rossberg
 - [RSAG Rhein-Sieg Abfallwirtschaftsgesellschaft](/doc/source/rsag_de.md) / rsag.de
 - [Rödermark](/doc/ics/mein_abfallkalender_online.md) / roedermark.de
@@ -2923,11 +2997,13 @@ If you already have enough information for your municipality/region, you are ver
 - [Salzderhelden](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Salzgitter (MyMuell App)](/doc/source/jumomind_de.md) / mymuell.de
 - [Salzlandkreis](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Samerberg](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Sankt Aldegund](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Sankt Aldegund (Sankt Aldegund)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Schachtenbeck](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Schalksmühle](/doc/source/lobbe_app.md) / lobbe.app
 - [Schauren (Schauren)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
+- [Schechen](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Schelklingen](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Schelklingen (Gundershofen - Springen)](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Schelklingen (Gundershofen)](/doc/source/buergerportal_de.md) / aw-adk.de
@@ -2942,7 +3018,9 @@ If you already have enough information for your municipality/region, you are ver
 - [Schelklingen (Urspring)](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Schlarpe](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Schleiden](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Schleiden](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Schleswig-Flensburg (ASF)](/doc/ics/asf_online_de.md) / asf-online.de
+- [Schmallenberg](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Schmitt](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Schmitt (Schmitt)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Schmitten im Taunus (MyMuell App)](/doc/source/jumomind_de.md) / mymuell.de
@@ -2951,6 +3029,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Schnürpflingen (Ammerstetten)](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Schnürpflingen (Beuren)](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Schoningen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
+- [Schonstett](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Schwabach](/doc/source/abfuhrplan_schwabach_de.md) / abfuhrplan-schwabach.de
 - [Schwalbach am Taunus](/doc/ics/schwalbach_am_taunus_de.md) / schwalbach.de
 - [Schwarze Elster](/doc/source/app_abfallplus_de.md) / abfallplus.de
@@ -2958,11 +3037,11 @@ If you already have enough information for your municipality/region, you are ver
 - [Schäftlarn](/doc/source/heimat_info_de.md) / heimat-info.de/gemeinden/schaftlarn/abfallkalender
 - [Schöneck (MyMuell App)](/doc/source/jumomind_de.md) / mymuell.de
 - [Schönhagen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
-- [Schönmackers](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [sds Schwerin](/doc/ics/sds_schwerin_de.md) / sds-schwerin.de
 - [Sebexen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Seboldshausen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Sector 27 - Datteln, Marl, Oer-Erkenschwick](/doc/source/sector27_de.md) / muellkalender.sector27.de
+- [Selfkant](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Seligenstadt (MyMuell App)](/doc/source/jumomind_de.md) / mymuell.de
 - [Senden (MyMuell App)](/doc/source/jumomind_de.md) / mymuell.de
 - [Senheim](/doc/source/buergerportal_de.md) / cochem-zell-online.de
@@ -2976,7 +3055,9 @@ If you already have enough information for your municipality/region, you are ver
 - [Simmerath](/doc/source/regioentsorgung_de.md) / regioentsorgung.de
 - [Singen (Hohentwiel)](/doc/source/muellmann_app_de.md) / singenah.muellmann-app.de
 - [Sohlingen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
+- [Sonsbeck](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Sosberg (Sosberg)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
+- [Soyen](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [St Ingbert](/doc/ics/mein_abfallkalender_online.md) / st-ingbert.de
 - [St. Ingbert](/doc/ics/mein_abfallkalender_online.md) / st-ingbert.de
 - [Stadt Aachen](/doc/source/abfallnavi_de.md) / aachen.de
@@ -3026,6 +3107,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Stadt Unterschleißheim](/doc/source/awido_de.md) / unterschleissheim.de
 - [Stadt Verl](/doc/source/verl_de.md) / verl.de
 - [Stadt Vlotho](/doc/ics/abfall_export_vcal.md) / vlotho.de
+- [Stadt Waldeck](/doc/source/waldeck_stadt_de.md) / waldeck-stadt.de
 - [Stadt Wetzlar](/doc/ics/wetzlar_de.md) / wetzlar.de
 - [Stadt Wittenberge (Landkreis Prignitz)](/doc/source/abfall_io.md) / landkreis-prignitz.de
 - [Stadtbetrieb Frechen](/doc/ics/stadtbetrieb_frechen_de.md) / stadtbetrieb-frechen.de
@@ -3059,10 +3141,12 @@ If you already have enough information for your municipality/region, you are ver
 - [Steffenberg (Steinperf)](/doc/source/buergerportal_de.md) / mzv-biedenkopf.de
 - [Steinheim](/doc/source/lobbe_app.md) / lobbe.app
 - [Steinhöring](/doc/source/awido_de.md) / lra-ebe.de
+- [Stephanskirchen](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [STL Lüdenscheid](/doc/source/abfallnavi_de.md) / stl-luedenscheid.de
 - [Stockach](/doc/source/muellmann_app_de.md) / stockach.muellmann-app.de
 - [Stolberg](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Stolberg](/doc/source/regioentsorgung_de.md) / regioentsorgung.de
+- [Straelen](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Strodthagen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Stroit](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Städteservice Raunheim Rüsselsheim](/doc/source/staedteservice_de.md) / staedteservice.de
@@ -3071,9 +3155,12 @@ If you already have enough information for your municipality/region, you are ver
 - [Sudershausen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Sudheim](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Sulzbach](/doc/ics/mein_abfallkalender_online.md) / sulzbach-taunus.de
+- [Sundern](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Sundern](/doc/source/lobbe_app.md) / lobbe.app
 - [Suterode](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [SWK Herford](/doc/ics/swk_herford_de.md) / swk.herford.de
+- [Söchtenau](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Südbrandenburg](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Südbrandenburgischer Abfallzweckverband](/doc/ics/sbazv_de.md) / sbazv.de/entsorgungstermine/restmuell-papier-gelbesaecke-laubsaecke-weihnachtsbaeume
 - [Sülbeck](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [TBR Remscheid](/doc/source/muellmax_de.md) / tbr-info.de
@@ -3090,14 +3177,14 @@ If you already have enough information for your municipality/region, you are ver
 - [Treis-Karden (Kardener Berg)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Treis-Karden (Treis)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Trögen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
-- [Tuttlingen](/doc/source/app_abfallplus_de.md) / abfallplus.de
-- [Tuttlingen](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Tuntenhausen](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Tuttlingen](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Twistetal](/doc/source/lobbe_app.md) / lobbe.app
 - [Tönnieshof](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Tübingen](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [UBZ Umwelt- und Servicebetrieb Zweibrücken](/doc/source/ubzzw_de.md) / ubzzw.com
 - [Uckermark](/doc/source/jumomind_de.md) / udg-uckermark.de
+- [Uedem](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Uelzen (Landkreis)](/doc/ics/muellkalender_uelzen_de.md) / muellkalender-uelzen.de
 - [ULM (EBU)](/doc/ics/ebu_ulm_de.md) / ebu-ulm.de
 - [Ulm (MyMuell App)](/doc/source/jumomind_de.md) / mymuell.de
@@ -3131,8 +3218,12 @@ If you already have enough information for your municipality/region, you are ver
 - [Vettweiß](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Vettweiß](/doc/source/regioentsorgung_de.md) / regioentsorgung.de
 - [VEVG Vorpommern-Greifswald](/doc/source/vevg_karlsburg_de.md) / vevg-karlsburg.de
+- [Viersen](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Vlotho](/doc/ics/vlotho_de.md) / vlotho.de
+- [Voerde](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Vogelbeck](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
+- [Vogtareuth](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Vogtlandkreis](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Voldagsen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Volkmarsen (MyMuell App)](/doc/source/jumomind_de.md) / mymuell.de
 - [Volksen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
@@ -3144,29 +3235,33 @@ If you already have enough information for your municipality/region, you are ver
 - [Wachenhausen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Wagenhausen (Wagenhausen)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Wahmbeck](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
-- [Waldshut](/doc/source/app_abfallplus_de.md) / abfallplus.de
-- [Waldshut](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Walhausen (Walhausen)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Warburg](/doc/source/lobbe_app.md) / lobbe.app
 - [Warstein](/doc/source/lobbe_app.md) / lobbe.app
+- [Wasserburg](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Wasserburg](/doc/ics/mein_abfallkalender_online.md) / wasserburg.de
 - [WBL Lünen](/doc/ics/wbl_luenen_de.md) / wbl.de
 - [WBO Wirtschaftsbetriebe Oberhausen](/doc/source/abfallnavi_de.md) / wbo-online.de
 - [Weddehagen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
+- [Weeze](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Wegberg](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Wegberg (MyMuell App)](/doc/source/jumomind_de.md) / mymuell.de
 - [Weidenstetten](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Weidenstetten (Schechstetten)](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Weiler (Weiler)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Weilerswist](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Weilerswist](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Weilrod](/doc/ics/mein_abfallkalender_online.md) / weilrod.de
 - [Weimarer Land](/doc/source/muellabfuhr_de.md) / portal.muellabfuhr-deutschland.de
 - [Weißenhorn](/doc/source/awb_neu_ulm_de.md) / awb-neu-ulm.de
 - [Wellersen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
+- [Wenden](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Wenden](/doc/ics/abfuhrtermine_info.md) / gemeinde-wenden.de
 - [Wenzen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Werdohl](/doc/source/lobbe_app.md) / lobbe.app
 - [Wermelskirchen](/doc/source/wermelskirchen_de.md) / bavweb.de/Bergischer-Abfallwirtschaftsverband/Abfuhrkalender-Service/Wermelskirchen
 - [Wermertshausen](/doc/source/123abfallkalender_de.md) / 123abfallkalender.de/abfallkalender/rpecasvg-ebsdorfergrund/12-wermertshausen
+- [Wesseling](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Westerheim](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Westerheim (Heuberg)](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Westerhof](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
@@ -3196,6 +3291,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Willebadessen](/doc/source/lobbe_app.md) / lobbe.app
 - [Willershausen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Willingen](/doc/source/lobbe_app.md) / lobbe.app
+- [Wilnsdorf](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Wilnsdorf](/doc/ics/wilnsdorf_de.md) / wilnsdorf.de
 - [Winterberg](/doc/source/lobbe_app.md) / lobbe.app
 - [Wirfus (Wirfus)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
@@ -3217,6 +3313,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Würselen](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Würselen](/doc/source/regioentsorgung_de.md) / regioentsorgung.de
 - [Würzburg](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Xanten](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [ZAH Hildesheim](/doc/ics/zah_hildesheim_de.md) / zah-hildesheim.de
 - [ZAK Kempten](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [zav Zweckverband Abfallwirtschaft Vogelsbergkres](/doc/ics/mein_abfallkalender_online.md) / zav-online.de
@@ -3249,8 +3346,10 @@ If you already have enough information for your municipality/region, you are ver
 - [Zweckverband Abfallwirtschaft Südwestsachsen (ZAS)](/doc/ics/za_sws_de.md) / za-sws.de
 - [Zweckverband München-Südost](/doc/source/awido_de.md) / zvmso.de
 - [Zülpich](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Zülpich](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Öllingen](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Öpfingen](/doc/source/buergerportal_de.md) / aw-adk.de
+- [Übach-Palenberg](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Üssinghausen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 </details>
 
@@ -3311,7 +3410,16 @@ If you already have enough information for your municipality/region, you are ver
 - [Aicurzio](/doc/source/cem_ambiente_it.md) / cemambiente.it
 - [Aicurzio](/doc/source/siunet_it.md) / siunet.it
 - [Airuno](/doc/source/siunet_it.md) / siunet.it
+- [Alassio (UD Sopra Ferrovia Condomini)](/doc/source/satservizi_it.md) / satservizi.org
+- [Alassio (UD sopra Ferrovia porta a porta)](/doc/source/satservizi_it.md) / satservizi.org
+- [Alassio (UD sotto Ferrovia)](/doc/source/satservizi_it.md) / satservizi.org
+- [Albenga (UD centro storico)](/doc/source/satservizi_it.md) / satservizi.org
+- [Albenga (UD porta a porta frazioni)](/doc/source/satservizi_it.md) / satservizi.org
 - [Albiate](/doc/source/siunet_it.md) / siunet.it
+- [Albisola Superiore (UD Resto territorio)](/doc/source/satservizi_it.md) / satservizi.org
+- [Albisola Superiore (UD Zona mare e Loc. Ellera)](/doc/source/satservizi_it.md) / satservizi.org
+- [Albissola Marina (UD Centro storico)](/doc/source/satservizi_it.md) / satservizi.org
+- [Albissola Marina (UD Esterne Centro storico)](/doc/source/satservizi_it.md) / satservizi.org
 - [Albosaggia](/doc/source/siunet_it.md) / siunet.it
 - [Alessano](/doc/source/siunet_it.md) / siunet.it
 - [Alezio](/doc/source/siunet_it.md) / siunet.it
@@ -3319,6 +3427,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Alice bel Colle](/doc/source/econetsrl_eu.md) / econetsrl.eu
 - [Alife - CZETA Spa](/doc/source/junker_app.md) / junker.app
 - [Alliste](/doc/source/siunet_it.md) / siunet.it
+- [Altare](/doc/source/satservizi_it.md) / satservizi.org
 - [Altavilla Irpina](/doc/source/junker_app.md) / junker.app
 - [Altavilla Vicentina](/doc/source/siunet_it.md) / siunet.it
 - [Amag Ambiente](/doc/source/junker_app.md) / junker.app
@@ -3346,6 +3455,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Ardea - DM Technology Srl](/doc/source/junker_app.md) / junker.app
 - [Argelato](/doc/source/geovest_it.md) / geovest.bluemilk.dev
 - [Armeno](/doc/source/consorziomedionovarese_it.md) / consorziomedionovarese.it
+- [Arnasco](/doc/source/satservizi_it.md) / satservizi.org
 - [ARO Figulinas - DLR Ambiente - Ciclat](/doc/source/junker_app.md) / junker.app
 - [Arona (zona C)](/doc/source/consorziomedionovarese_it.md) / consorziomedionovarese.it
 - [Arona (zona D)](/doc/source/consorziomedionovarese_it.md) / consorziomedionovarese.it
@@ -3371,9 +3481,11 @@ If you already have enough information for your municipality/region, you are ver
 - [Bagno a Ripoli](/doc/source/aliaserviziambientali_it.md) / aliaserviziambientali.it
 - [Bagnolo San Vito](/doc/source/mantovaambiente_it.md) / mantovaambiente.it/comuni/bagnolo-san-vito
 - [Bagnone (ERSU)](/doc/source/portapporta_it.md) / portapporta.webmapp.it
+- [Balestrino](/doc/source/satservizi_it.md) / satservizi.org
 - [Ballabio](/doc/source/siunet_it.md) / siunet.it
 - [Barberino di Mugello](/doc/source/aliaserviziambientali_it.md) / aliaserviziambientali.it
 - [Barberino Tavarnelle](/doc/source/aliaserviziambientali_it.md) / aliaserviziambientali.it
+- [Bardineto](/doc/source/satservizi_it.md) / satservizi.org
 - [Bari - Amiu Puglia](/doc/source/junker_app.md) / junker.app
 - [Barlassina](/doc/source/siunet_it.md) / siunet.it
 - [Barzago](/doc/source/siunet_it.md) / siunet.it
@@ -3392,6 +3504,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Bellunum Srl](/doc/source/junker_app.md) / junker.app
 - [Bellusco](/doc/source/cem_ambiente_it.md) / cemambiente.it
 - [Bellusco](/doc/source/siunet_it.md) / siunet.it
+- [Bergeggi](/doc/source/satservizi_it.md) / satservizi.org
 - [Bernareggio](/doc/source/cem_ambiente_it.md) / cemambiente.it
 - [Bernareggio](/doc/source/siunet_it.md) / siunet.it
 - [Besana In Brianza](/doc/source/siunet_it.md) / siunet.it
@@ -3405,9 +3518,11 @@ If you already have enough information for your municipality/region, you are ver
 - [Boca](/doc/source/consorziomedionovarese_it.md) / consorziomedionovarese.it
 - [Boffalora Sopra Ticino](/doc/source/siunet_it.md) / siunet.it
 - [Bogogno](/doc/source/consorziomedionovarese_it.md) / consorziomedionovarese.it
+- [Boissano](/doc/source/satservizi_it.md) / satservizi.org
 - [Bolzano Novarese](/doc/source/consorziomedionovarese_it.md) / consorziomedionovarese.it
 - [Bolzano Vicentino](/doc/source/siunet_it.md) / siunet.it
 - [Borghetto di Borbera](/doc/source/junker_app.md) / junker.app
+- [Borgio Verezzi](/doc/source/satservizi_it.md) / satservizi.org
 - [Borgo Mantovano](/doc/source/mantovaambiente_it.md) / mantovaambiente.it/comuni/borgo-mantovano-1
 - [Borgo San Giovanni](/doc/source/cem_ambiente_it.md) / cemambiente.it
 - [Borgo San Giovanni](/doc/source/siunet_it.md) / siunet.it
@@ -3419,6 +3534,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Borgomanero (zona C)](/doc/source/consorziomedionovarese_it.md) / consorziomedionovarese.it
 - [Borgomaro](/doc/source/junker_app.md) / junker.app
 - [Borgosesia - Seso Srl](/doc/source/junker_app.md) / junker.app
+- [Bormida](/doc/source/satservizi_it.md) / satservizi.org
 - [Bosio](/doc/source/econetsrl_eu.md) / econetsrl.eu
 - [Bosisio Parini](/doc/source/siunet_it.md) / siunet.it
 - [Bovisio Masciago](/doc/source/siunet_it.md) / siunet.it
@@ -3450,11 +3566,16 @@ If you already have enough information for your municipality/region, you are ver
 - [C.C.S. - Consorzio Campale Stabile](/doc/source/junker_app.md) / junker.app
 - [Cabiate](/doc/source/siunet_it.md) / siunet.it
 - [Cabras](/doc/source/junker_app.md) / junker.app
+- [Cairo Montenotte (UD centro storico)](/doc/source/satservizi_it.md) / satservizi.org
+- [Cairo Montenotte (UD Zona A)](/doc/source/satservizi_it.md) / satservizi.org
+- [Cairo Montenotte (UD Zona B)](/doc/source/satservizi_it.md) / satservizi.org
 - [Calatafimi Segesta](/doc/source/junker_app.md) / junker.app
 - [Calco](/doc/source/siunet_it.md) / siunet.it
 - [Calderara di Reno](/doc/source/geovest_it.md) / geovest.bluemilk.dev
 - [Caldogno](/doc/source/siunet_it.md) / siunet.it
 - [Calenzano](/doc/source/aliaserviziambientali_it.md) / aliaserviziambientali.it
+- [Calice Ligure](/doc/source/satservizi_it.md) / satservizi.org
+- [Calizzano](/doc/source/satservizi_it.md) / satservizi.org
 - [Calolziocorte](/doc/source/siunet_it.md) / siunet.it
 - [Calvi Dell'Umbria](/doc/source/siunet_it.md) / siunet.it
 - [Calvi Risorta - Isola Verde Ecologia](/doc/source/junker_app.md) / junker.app
@@ -3485,6 +3606,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Capriano del Colle](/doc/source/cbbo_it.md) / cbbo.it
 - [Capua - CZETA Spa - Ciclat](/doc/source/junker_app.md) / junker.app
 - [Carate Brianza](/doc/source/siunet_it.md) / siunet.it
+- [Carcare](/doc/source/satservizi_it.md) / satservizi.org
 - [Carenno](/doc/source/siunet_it.md) / siunet.it
 - [Carini - Senesi SpA](/doc/source/junker_app.md) / junker.app
 - [Carmignano](/doc/source/aliaserviziambientali_it.md) / aliaserviziambientali.it
@@ -3535,6 +3657,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Castel Maggiore](/doc/source/geovest_it.md) / geovest.bluemilk.dev
 - [Castel Volturno - WM Magenta Srl](/doc/source/junker_app.md) / junker.app
 - [Castelbelforte](/doc/source/mantovaambiente_it.md) / mantovaambiente.it/comuni/castelbelforte-1
+- [Castelbianco](/doc/source/satservizi_it.md) / satservizi.org
 - [Castelbuono - Castelbuono Ambiente srl](/doc/source/junker_app.md) / junker.app
 - [Castelfiorentino](/doc/source/aliaserviziambientali_it.md) / aliaserviziambientali.it
 - [Castelforte](/doc/source/junker_app.md) / junker.app
@@ -3561,8 +3684,13 @@ If you already have enough information for your municipality/region, you are ver
 - [Cavenago Di Brianza](/doc/source/cem_ambiente_it.md) / cemambiente.it
 - [Cavenago Di Brianza](/doc/source/siunet_it.md) / siunet.it
 - [Cecina (REA)](/doc/source/portapporta_it.md) / portapporta.webmapp.it
+- [Celle Ligure (UD Centro storico)](/doc/source/satservizi_it.md) / satservizi.org
+- [Celle Ligure (UD condominiale e singole)](/doc/source/satservizi_it.md) / satservizi.org
 - [CEM Ambiente](/doc/source/cem_ambiente_it.md) / cemambiente.it
+- [Cengio](/doc/source/satservizi_it.md) / satservizi.org
 - [Ceresara](/doc/source/mantovaambiente_it.md) / mantovaambiente.it/comuni/ceresara
+- [Ceriale (UD Zona A)](/doc/source/satservizi_it.md) / satservizi.org
+- [Ceriale (UD Zona B)](/doc/source/satservizi_it.md) / satservizi.org
 - [Ceriano Laghetto](/doc/source/siunet_it.md) / siunet.it
 - [Cernusco Lombardone](/doc/source/siunet_it.md) / siunet.it
 - [Cernusco Sul Naviglio](/doc/source/cem_ambiente_it.md) / cemambiente.it
@@ -3590,6 +3718,7 @@ If you already have enough information for your municipality/region, you are ver
 - [CIDIU S.p.A.](/doc/source/cidiu_it.md) / cidiu.it
 - [Cinisello Balsamo - Nord Milano Ambiente S.P.A.](/doc/source/junker_app.md) / junker.app
 - [CISA](/doc/source/junker_app.md) / junker.app
+- [Cisano sul Neva](/doc/source/satservizi_it.md) / satservizi.org
 - [Cisterna di Latina - Cisterna Ambiente](/doc/source/junker_app.md) / junker.app
 - [Cisternino](/doc/source/junker_app.md) / junker.app
 - [Cisternino](/doc/source/siunet_it.md) / siunet.it
@@ -3636,6 +3765,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Cortenova](/doc/source/siunet_it.md) / siunet.it
 - [Cosir Srl](/doc/source/junker_app.md) / junker.app
 - [Cosp Tecno Service](/doc/source/junker_app.md) / junker.app
+- [Cosseria](/doc/source/satservizi_it.md) / satservizi.org
 - [Costa Masnaga](/doc/source/siunet_it.md) / siunet.it
 - [Cosvega](/doc/source/junker_app.md) / junker.app
 - [Covar14](/doc/source/junker_app.md) / junker.app
@@ -3652,6 +3782,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Cusano Milanino](/doc/source/siunet_it.md) / siunet.it
 - [Dairago](/doc/source/siunet_it.md) / siunet.it
 - [Decimoputzu - Formula Ambiente Spa](/doc/source/junker_app.md) / junker.app
+- [Dego](/doc/source/satservizi_it.md) / satservizi.org
 - [Dervio](/doc/source/siunet_it.md) / siunet.it
 - [Desio](/doc/source/siunet_it.md) / siunet.it
 - [Diano Arentino](/doc/source/siunet_it.md) / siunet.it
@@ -3677,6 +3808,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Enna - Eco Enna Servizi](/doc/source/junker_app.md) / junker.app
 - [Entratico](/doc/source/junker_app.md) / junker.app
 - [Erbè](/doc/source/siunet_it.md) / siunet.it
+- [Erli](/doc/source/satservizi_it.md) / satservizi.org
 - [Erve](/doc/source/siunet_it.md) / siunet.it
 - [Esino Lario](/doc/source/siunet_it.md) / siunet.it
 - [ETRA S.p.A.](/doc/source/etraspa_it.md) / etraspa.it
@@ -3689,6 +3821,9 @@ If you already have enough information for your municipality/region, you are ver
 - [Figline e Incisa Valdarno](/doc/source/aliaserviziambientali_it.md) / aliaserviziambientali.it
 - [Filattiera (ERSU)](/doc/source/portapporta_it.md) / portapporta.webmapp.it
 - [Finale Emilia](/doc/source/geovest_it.md) / geovest.bluemilk.dev
+- [Finale Ligure (UD con tessera elettronica)](/doc/source/satservizi_it.md) / satservizi.org
+- [Finale Ligure (UD Condominiali)](/doc/source/satservizi_it.md) / satservizi.org
+- [Finale Ligure (UD mastelli)](/doc/source/satservizi_it.md) / satservizi.org
 - [Firenze](/doc/source/aliaserviziambientali_it.md) / aliaserviziambientali.it
 - [Fiuggi](/doc/source/junker_app.md) / junker.app
 - [Fivizzano (ERSU)](/doc/source/portapporta_it.md) / portapporta.webmapp.it
@@ -3714,6 +3849,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Garfagnana Ecologia Ambiente - GEA](/doc/source/junker_app.md) / junker.app
 - [Gargallo](/doc/source/consorziomedionovarese_it.md) / consorziomedionovarese.it
 - [Garlate](/doc/source/siunet_it.md) / siunet.it
+- [Garlenda](/doc/source/satservizi_it.md) / satservizi.org
 - [Gattico-Veruno](/doc/source/consorziomedionovarese_it.md) / consorziomedionovarese.it
 - [Gavorrano](/doc/source/junker_app.md) / junker.app
 - [Gazzo Veronese](/doc/source/siunet_it.md) / siunet.it
@@ -3732,6 +3868,8 @@ If you already have enough information for your municipality/region, you are ver
 - [Ginosa](/doc/source/junker_app.md) / junker.app
 - [Gioiosa Ionica](/doc/source/junker_app.md) / junker.app
 - [Gioiosa Marea - Pizzo Pippo](/doc/source/junker_app.md) / junker.app
+- [Giustenice](/doc/source/satservizi_it.md) / satservizi.org
+- [Giusvalla](/doc/source/satservizi_it.md) / satservizi.org
 - [Goito](/doc/source/mantovaambiente_it.md) / mantovaambiente.it/comuni/goito
 - [Gonnesa - De Vizia Transfer Spa](/doc/source/junker_app.md) / junker.app
 - [Gonzaga](/doc/source/mantovaambiente_it.md) / mantovaambiente.it/comuni/gonzaga
@@ -3804,6 +3942,8 @@ If you already have enough information for your municipality/region, you are ver
 - [Junker APP](/doc/source/junker_app.md) / junker.app
 - [La Valletta Brianza](/doc/source/siunet_it.md) / siunet.it
 - [Lacco Ameno - SuperEco SRL](/doc/source/junker_app.md) / junker.app
+- [Laigueglia (UD Centro storico e via dei Pini)](/doc/source/satservizi_it.md) / satservizi.org
+- [Laigueglia (UD)](/doc/source/satservizi_it.md) / satservizi.org
 - [Lamporecchio](/doc/source/aliaserviziambientali_it.md) / aliaserviziambientali.it
 - [Larciano](/doc/source/aliaserviziambientali_it.md) / aliaserviziambientali.it
 - [Lasnigo](/doc/source/siunet_it.md) / siunet.it
@@ -3830,6 +3970,8 @@ If you already have enough information for your municipality/region, you are ver
 - [Liscate](/doc/source/cem_ambiente_it.md) / cemambiente.it
 - [Liscate](/doc/source/siunet_it.md) / siunet.it
 - [Lissone](/doc/source/siunet_it.md) / siunet.it
+- [Loano (UD Zona centro)](/doc/source/satservizi_it.md) / satservizi.org
+- [Loano (UD Zona esterna)](/doc/source/satservizi_it.md) / satservizi.org
 - [Locate Di Triulzi](/doc/source/siunet_it.md) / siunet.it
 - [Lodi](/doc/source/junker_app.md) / junker.app
 - [Lodè - Eco Flap - Ciclat](/doc/source/junker_app.md) / junker.app
@@ -3845,9 +3987,11 @@ If you already have enough information for your municipality/region, you are ver
 - [Macherio](/doc/source/siunet_it.md) / siunet.it
 - [Magenta](/doc/source/siunet_it.md) / siunet.it
 - [Maggiora](/doc/source/consorziomedionovarese_it.md) / consorziomedionovarese.it
+- [Magliolo](/doc/source/satservizi_it.md) / satservizi.org
 - [Magnacavallo](/doc/source/mantovaambiente_it.md) / mantovaambiente.it/comuni/magnacavallo
 - [Magnago](/doc/source/siunet_it.md) / siunet.it
 - [Malgrate](/doc/source/siunet_it.md) / siunet.it
+- [Mallare](/doc/source/satservizi_it.md) / satservizi.org
 - [Mandas - C.A.P.R.I.](/doc/source/junker_app.md) / junker.app
 - [Mandello Del Lario](/doc/source/siunet_it.md) / siunet.it
 - [Manduria](/doc/source/siunet_it.md) / siunet.it
@@ -3897,8 +4041,10 @@ If you already have enough information for your municipality/region, you are ver
 - [Mezzago](/doc/source/cem_ambiente_it.md) / cemambiente.it
 - [Mezzago](/doc/source/siunet_it.md) / siunet.it
 - [Miasino](/doc/source/consorziomedionovarese_it.md) / consorziomedionovarese.it
+- [Millesimo](/doc/source/satservizi_it.md) / satservizi.org
 - [Minerva Ambiente](/doc/source/junker_app.md) / junker.app
 - [Minturno](/doc/source/junker_app.md) / junker.app
+- [Mioglia](/doc/source/satservizi_it.md) / satservizi.org
 - [Miramare Service Srl](/doc/source/junker_app.md) / junker.app
 - [Misinto](/doc/source/siunet_it.md) / siunet.it
 - [Missaglia](/doc/source/siunet_it.md) / siunet.it
@@ -3959,13 +4105,16 @@ If you already have enough information for your municipality/region, you are ver
 - [Mulazzo (ERSU)](/doc/source/portapporta_it.md) / portapporta.webmapp.it
 - [Municipium](/doc/source/municipium_it.md) / municipiumapp.it
 - [Muraca Srl](/doc/source/junker_app.md) / junker.app
+- [Murialdo](/doc/source/satservizi_it.md) / satservizi.org
 - [Narni](/doc/source/siunet_it.md) / siunet.it
+- [Nasino](/doc/source/satservizi_it.md) / satservizi.org
 - [Nebbiuno](/doc/source/consorziomedionovarese_it.md) / consorziomedionovarese.it
 - [NET SpA - Udine](/doc/source/junker_app.md) / junker.app
 - [Nibionno](/doc/source/siunet_it.md) / siunet.it
 - [Nicosia - Leukosia](/doc/source/junker_app.md) / junker.app
 - [Nogara](/doc/source/siunet_it.md) / siunet.it
 - [Nogarole Rocca](/doc/source/siunet_it.md) / siunet.it
+- [Noli](/doc/source/satservizi_it.md) / satservizi.org
 - [Nonantola](/doc/source/geovest_it.md) / geovest.bluemilk.dev
 - [Nova Milanese](/doc/source/siunet_it.md) / siunet.it
 - [Novara](/doc/source/junker_app.md) / junker.app
@@ -3979,15 +4128,19 @@ If you already have enough information for your municipality/region, you are ver
 - [Olgiate Molgora](/doc/source/siunet_it.md) / siunet.it
 - [Olginate](/doc/source/siunet_it.md) / siunet.it
 - [Oliveto Lario](/doc/source/siunet_it.md) / siunet.it
+- [Onzo](/doc/source/satservizi_it.md) / satservizi.org
 - [Oppeano](/doc/source/siunet_it.md) / siunet.it
 - [Orciano Pisano](/doc/source/junker_app.md) / junker.app
 - [Orciano Pisano (REA)](/doc/source/portapporta_it.md) / portapporta.webmapp.it
+- [Orco Feglino](/doc/source/satservizi_it.md) / satservizi.org
 - [Oristano - Formula Ambiente Spa](/doc/source/junker_app.md) / junker.app
 - [Ornago](/doc/source/cem_ambiente_it.md) / cemambiente.it
 - [Ornago](/doc/source/siunet_it.md) / siunet.it
 - [Orosei - Sceas - Ciclat](/doc/source/junker_app.md) / junker.app
 - [Orsara](/doc/source/econetsrl_eu.md) / econetsrl.eu
 - [Orta San Giulio](/doc/source/consorziomedionovarese_it.md) / consorziomedionovarese.it
+- [Ortovero](/doc/source/satservizi_it.md) / satservizi.org
+- [Osiglia](/doc/source/satservizi_it.md) / satservizi.org
 - [Osimo - Astea](/doc/source/junker_app.md) / junker.app
 - [Osnago](/doc/source/siunet_it.md) / siunet.it
 - [Ossago Lodigiano](/doc/source/junker_app.md) / junker.app
@@ -3998,6 +4151,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Paderno D'Adda](/doc/source/siunet_it.md) / siunet.it
 - [Pagnona](/doc/source/siunet_it.md) / siunet.it
 - [Palata](/doc/source/junker_app.md) / junker.app
+- [Pallare](/doc/source/satservizi_it.md) / satservizi.org
 - [Palombara Sabina](/doc/source/junker_app.md) / junker.app
 - [Palù](/doc/source/siunet_it.md) / siunet.it
 - [Pantigliate](/doc/source/cem_ambiente_it.md) / cemambiente.it
@@ -4022,6 +4176,8 @@ If you already have enough information for your municipality/region, you are ver
 - [Pessano Con Bornago](/doc/source/siunet_it.md) / siunet.it
 - [Pettenasco](/doc/source/consorziomedionovarese_it.md) / consorziomedionovarese.it
 - [Piazza Brembana](/doc/source/junker_app.md) / junker.app
+- [Pietra Ligure (UD Levante Maremola)](/doc/source/satservizi_it.md) / satservizi.org
+- [Pietra Ligure (UD Ponente Maremola)](/doc/source/satservizi_it.md) / satservizi.org
 - [Pietrabruna](/doc/source/junker_app.md) / junker.app
 - [Pietrasanta (ERSU)](/doc/source/portapporta_it.md) / portapporta.webmapp.it
 - [Pieve a Nievole](/doc/source/aliaserviziambientali_it.md) / aliaserviziambientali.it
@@ -4029,6 +4185,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Pimonte - Ecogin Srl](/doc/source/junker_app.md) / junker.app
 - [Pisano](/doc/source/consorziomedionovarese_it.md) / consorziomedionovarese.it
 - [Pistoia](/doc/source/aliaserviziambientali_it.md) / aliaserviziambientali.it
+- [Plodio](/doc/source/satservizi_it.md) / satservizi.org
 - [Podenzana (ERSU)](/doc/source/portapporta_it.md) / portapporta.webmapp.it
 - [Poggiardo](/doc/source/siunet_it.md) / siunet.it
 - [Poggio a Caiano](/doc/source/aliaserviziambientali_it.md) / aliaserviziambientali.it
@@ -4041,6 +4198,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Poncarale](/doc/source/cbbo_it.md) / cbbo.it
 - [Ponte Buggianese](/doc/source/aliaserviziambientali_it.md) / aliaserviziambientali.it
 - [Ponti sul Mincio](/doc/source/mantovaambiente_it.md) / mantovaambiente.it/comuni/ponti-sul-mincio
+- [Pontinvrea](/doc/source/satservizi_it.md) / satservizi.org
 - [Pontremoli (ERSU)](/doc/source/portapporta_it.md) / portapporta.webmapp.it
 - [PortAPPorta (ERSU, ASMIU, REA, ESA)](/doc/source/portapporta_it.md) / portapporta.webmapp.it
 - [Porto Mantovano](/doc/source/mantovaambiente_it.md) / mantovaambiente.it/comuni/porto-mantovano
@@ -4063,6 +4221,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Pusiano](/doc/source/siunet_it.md) / siunet.it
 - [Quarrata](/doc/source/aliaserviziambientali_it.md) / aliaserviziambientali.it
 - [Quarto - DM Technology Srl](/doc/source/junker_app.md) / junker.app
+- [Quiliano](/doc/source/satservizi_it.md) / satservizi.org
 - [Quingentole](/doc/source/mantovaambiente_it.md) / mantovaambiente.it/comuni/quingentole
 - [Quinto Vicentino](/doc/source/siunet_it.md) / siunet.it
 - [Quistello](/doc/source/mantovaambiente_it.md) / mantovaambiente.it/comuni/quistello
@@ -4076,6 +4235,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Rescaldina](/doc/source/junker_app.md) / junker.app
 - [Rescaldina](/doc/source/siunet_it.md) / siunet.it
 - [Rho - A.Se.R SpA](/doc/source/junker_app.md) / junker.app
+- [Rialto](/doc/source/satservizi_it.md) / satservizi.org
 - [Ricaldone](/doc/source/econetsrl_eu.md) / econetsrl.eu
 - [Rieco - Abruzzo](/doc/source/junker_app.md) / junker.app
 - [Rieco - Lazio](/doc/source/junker_app.md) / junker.app
@@ -4096,6 +4256,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Robecchetto Con Induno](/doc/source/siunet_it.md) / siunet.it
 - [Rocca di Papa - DM Technology Srl](/doc/source/junker_app.md) / junker.app
 - [Rocca Grimalda](/doc/source/econetsrl_eu.md) / econetsrl.eu
+- [Roccavignale](/doc/source/satservizi_it.md) / satservizi.org
 - [Roccella Ionica - Jonica Multiservizi Spa](/doc/source/junker_app.md) / junker.app
 - [Rodano](/doc/source/cem_ambiente_it.md) / cemambiente.it
 - [Rodano](/doc/source/siunet_it.md) / siunet.it
@@ -4165,6 +4326,9 @@ If you already have enough information for your municipality/region, you are ver
 - [Saprodir](/doc/source/junker_app.md) / junker.app
 - [Sardegna Ecology - Ciclat](/doc/source/junker_app.md) / junker.app
 - [Sasom](/doc/source/junker_app.md) / junker.app
+- [Sassello (UD Porta a Porta)](/doc/source/satservizi_it.md) / satservizi.org
+- [Sassello (UD raccolta di prossimità)](/doc/source/satservizi_it.md) / satservizi.org
+- [SAT Servizi Ambientali Territoriali](/doc/source/satservizi_it.md) / satservizi.org
 - [Savno Servizi](/doc/source/savnoservizi_it.md) / savnoservizi.it
 - [Scalea](/doc/source/junker_app.md) / junker.app
 - [Scandicci](/doc/source/aliaserviziambientali_it.md) / aliaserviziambientali.it
@@ -4208,10 +4372,14 @@ If you already have enough information for your municipality/region, you are ver
 - [Soriso](/doc/source/consorziomedionovarese_it.md) / consorziomedionovarese.it
 - [Sovico](/doc/source/siunet_it.md) / siunet.it
 - [Spoltore - Rieco](/doc/source/junker_app.md) / junker.app
+- [Spotorno (UD Zona a monte circonvallazione)](/doc/source/satservizi_it.md) / satservizi.org
+- [Spotorno (UD Zona Centro storico e valle circonvallazione)](/doc/source/satservizi_it.md) / satservizi.org
 - [Squillace - Sieco Spa](/doc/source/junker_app.md) / junker.app
 - [Stagno (REA)](/doc/source/portapporta_it.md) / portapporta.webmapp.it
 - [Stazzema (ERSU)](/doc/source/portapporta_it.md) / portapporta.webmapp.it
 - [Stefanaconi](/doc/source/junker_app.md) / junker.app
+- [Stella (UD Casette)](/doc/source/satservizi_it.md) / satservizi.org
+- [Stella (UD Mastello)](/doc/source/satservizi_it.md) / satservizi.org
 - [Stellanello](/doc/source/siunet_it.md) / siunet.it
 - [Stradella](/doc/source/junker_app.md) / junker.app
 - [Strevi](/doc/source/econetsrl_eu.md) / econetsrl.eu
@@ -4236,6 +4404,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Testico](/doc/source/siunet_it.md) / siunet.it
 - [Tiggiano](/doc/source/siunet_it.md) / siunet.it
 - [Tivoli - ASA Tivoli Spa](/doc/source/junker_app.md) / junker.app
+- [Toirano](/doc/source/satservizi_it.md) / satservizi.org
 - [Toro](/doc/source/junker_app.md) / junker.app
 - [Torpè - Eco Flap - Ciclat](/doc/source/junker_app.md) / junker.app
 - [Torre De' Busi](/doc/source/siunet_it.md) / siunet.it
@@ -4273,10 +4442,14 @@ If you already have enough information for your municipality/region, you are ver
 - [Unione dei Comuni del Guilcier - Cosir Srl](/doc/source/junker_app.md) / junker.app
 - [Unione dei Comuni di Valmalenco](/doc/source/junker_app.md) / junker.app
 - [Unione Terra dei Castelli](/doc/source/junker_app.md) / junker.app
+- [Urbe (UD Casette)](/doc/source/satservizi_it.md) / satservizi.org
+- [Urbe (UD Porta a Porta)](/doc/source/satservizi_it.md) / satservizi.org
+- [Urbe (UD Vara)](/doc/source/satservizi_it.md) / satservizi.org
 - [Usmate Velate](/doc/source/cem_ambiente_it.md) / cemambiente.it
 - [Usmate Velate](/doc/source/siunet_it.md) / siunet.it
 - [Ussita](/doc/source/junker_app.md) / junker.app
 - [Uzzano](/doc/source/aliaserviziambientali_it.md) / aliaserviziambientali.it
+- [Vado Ligure](/doc/source/satservizi_it.md) / satservizi.org
 - [Vaglia](/doc/source/aliaserviziambientali_it.md) / aliaserviziambientali.it
 - [Vaiano](/doc/source/aliaserviziambientali_it.md) / aliaserviziambientali.it
 - [Valfornace](/doc/source/junker_app.md) / junker.app
@@ -4288,18 +4461,21 @@ If you already have enough information for your municipality/region, you are ver
 - [Vaprio D'Adda](/doc/source/cem_ambiente_it.md) / cemambiente.it
 - [Vaprio D'Adda](/doc/source/siunet_it.md) / siunet.it
 - [Varallo Pombia](/doc/source/consorziomedionovarese_it.md) / consorziomedionovarese.it
+- [Varazze](/doc/source/satservizi_it.md) / satservizi.org
 - [Varedo](/doc/source/siunet_it.md) / siunet.it
 - [Varenna](/doc/source/siunet_it.md) / siunet.it
 - [Vasto - Pulchra Ambiente Srl](/doc/source/junker_app.md) / junker.app
 - [Vedano Al Lambro](/doc/source/cem_ambiente_it.md) / cemambiente.it
 - [Vedano Al Lambro](/doc/source/siunet_it.md) / siunet.it
 - [Veduggio Con Colzano](/doc/source/siunet_it.md) / siunet.it
+- [Vendone](/doc/source/satservizi_it.md) / satservizi.org
 - [Verano Brianza](/doc/source/siunet_it.md) / siunet.it
 - [Vercurago](/doc/source/siunet_it.md) / siunet.it
 - [Verderio](/doc/source/siunet_it.md) / siunet.it
 - [Vernate](/doc/source/siunet_it.md) / siunet.it
 - [Vernio](/doc/source/aliaserviziambientali_it.md) / aliaserviziambientali.it
 - [Vezzano sul Crostolo](/doc/source/junker_app.md) / junker.app
+- [Vezzi Portio](/doc/source/satservizi_it.md) / satservizi.org
 - [Viagrande](/doc/source/junker_app.md) / junker.app
 - [Vicarello (REA)](/doc/source/portapporta_it.md) / portapporta.webmapp.it
 - [Vicchio](/doc/source/aliaserviziambientali_it.md) / aliaserviziambientali.it
@@ -4339,13 +4515,18 @@ If you already have enough information for your municipality/region, you are ver
 - [Zeri (ERSU)](/doc/source/portapporta_it.md) / portapporta.webmapp.it
 - [Zevio](/doc/source/siunet_it.md) / siunet.it
 - [Zibido San Giacomo](/doc/source/siunet_it.md) / siunet.it
+- [Zuccarello](/doc/source/satservizi_it.md) / satservizi.org
 </details>
 
 <details>
 <summary>Japan</summary>
 
+- [Gomisuke (ゴミスケ)](/doc/source/gomisuke_jp.md) / gomisuke.jp
 - [Osaka City (大阪市)](/doc/source/city_osaka_lg_jp.md) / city.osaka.lg.jp/kankyo/page/0000370521.html
 - [ThreeR](/doc/source/delight_system_com.md) / threer1.delight-system.com
+- [小金井市 / Koganei](/doc/source/gomisuke_jp.md) / gomisuke.jp
+- [武蔵村山市 / Musashimurayama](/doc/source/gomisuke_jp.md) / gomisuke.jp
+- [長岡京市 / Nagaokakyo](/doc/source/gomisuke_jp.md) / gomisuke.jp
 </details>
 
 <details>
@@ -4888,6 +5069,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Kostak Krško](/doc/source/kostak_si.md) / kostak.si
 - [KSP Ljutomer](/doc/source/ksp_ljutomer_si.md) / ksp-ljutomer.si
 - [Moji odpadki, Ljubljana](/doc/source/mojiodpadki_si.md) / mojiodpadki.si
+- [OKP Rogaška Slatina](/doc/source/okp_si.md) / okp.si
 - [Pivka](/doc/ics/publicus_si.md) / pivka.si
 - [Postojna](/doc/ics/publicus_si.md) / postojna.si
 - [Prodnik](/doc/source/prodnik_si.md) / prodnik.si
@@ -4985,6 +5167,7 @@ If you already have enough information for your municipality/region, you are ver
 - [TEMAB (Tierp)](/doc/source/avfallsapp_se.md) / temab.tierp.se
 - [Timrå kommun](/doc/source/timra_se.md) / timra.se
 - [Trollhättan Energi](/doc/source/trollhattanenergi_se.md) / trollhattanenergi.se
+- [Tyresö](/doc/source/avfallsapp_se.md) / tyreso.se
 - [Uddevalla Energi](/doc/source/uddevallaenergi_se.md) / uddevallaenergi.se/privat/sophamtning.html
 - [Umeå](/doc/source/vakin_se.md) / vakin.se
 - [Upplands-Bro](/doc/source/avfallsapp_se.md) / upplands-bro.se
@@ -5017,6 +5200,7 @@ If you already have enough information for your municipality/region, you are ver
 - [A-Region](/doc/source/a_region_ch.md) / a-region.ch
 - [Aadorf](/doc/source/zab_ch.md) / zab.citymobile.ch
 - [Aarberg](/doc/source/aarberg_ch.md) / aarberg.ch
+- [Adliswil](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Affeltrangen](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Alchenstorf](/doc/source/alchenstorf_ch.md) / alchenstorf.ch
 - [Altnau](/doc/source/kvatg_ch.md) / kvatg.ch
@@ -5028,7 +5212,9 @@ If you already have enough information for your municipality/region, you are ver
 - [Arisdorf](/doc/source/gaf_fricktal_ch.md) / abfall-gaf.ch
 - [Augst](/doc/source/gaf_fricktal_ch.md) / abfall-gaf.ch
 - [Basadingen-Schlattingen](/doc/source/kvatg_ch.md) / kvatg.ch
+- [Basel](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Basel-Stadt](/doc/source/data_bs_ch.md) / data.bs.ch
+- [Bassersdorf](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Beinwil am See](/doc/source/localcities_ch.md) / beinwil-am-see.ch
 - [Berg](/doc/source/a_region_ch.md) / a-region.ch
 - [Berg](/doc/source/kvatg_ch.md) / kvatg.ch
@@ -5051,9 +5237,11 @@ If you already have enough information for your municipality/region, you are ver
 - [Degersheim](/doc/source/zab_ch.md) / zab.citymobile.ch
 - [Diessenhofen](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Dozwil](/doc/source/kvatg_ch.md) / kvatg.ch
+- [Dübendorf](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Ebnat-Kappel](/doc/source/zab_ch.md) / zab.citymobile.ch
 - [Eggersriet](/doc/source/a_region_ch.md) / a-region.ch
 - [Egnach](/doc/source/kvatg_ch.md) / kvatg.ch
+- [Embrach](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Entsorgung + Recycling Stadt Bern](/doc/source/bern_ch.md) / bern.ch/themen/umwelt-natur-und-energie/abfall-und-recycling
 - [Erlen](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Ermatingen](/doc/source/kvatg_ch.md) / kvatg.ch
@@ -5080,6 +5268,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Goldach](/doc/source/a_region_ch.md) / a-region.ch
 - [Gossau](/doc/source/zab_ch.md) / zab.citymobile.ch
 - [Gossau ZH](/doc/ics/gossau_zh_ch.md) / gossau-zh.ch
+- [Gossau ZH](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Gottlieben](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Grenchen](/doc/source/localcities_ch.md) / grenchen.ch
 - [Grenchen (CH)](/doc/source/grenchen_ch.md) / grenchen.ch
@@ -5095,7 +5284,9 @@ If you already have enough information for your municipality/region, you are ver
 - [Herisau](/doc/source/a_region_ch.md) / a-region.ch
 - [Hersberg](/doc/source/gaf_fricktal_ch.md) / abfall-gaf.ch
 - [Hohentannen](/doc/source/kvatg_ch.md) / kvatg.ch
+- [Hombrechtikon](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Homburg](/doc/source/kvatg_ch.md) / kvatg.ch
+- [Horgen](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Horn](/doc/source/a_region_ch.md) / a-region.ch
 - [Hundwil](/doc/source/a_region_ch.md) / a-region.ch
 - [Häggenschwil](/doc/source/a_region_ch.md) / a-region.ch
@@ -5106,12 +5297,14 @@ If you already have enough information for your municipality/region, you are ver
 - [Kaiseraugst](/doc/source/gaf_fricktal_ch.md) / abfall-gaf.ch
 - [Kemmental](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Kesswil](/doc/source/kvatg_ch.md) / kvatg.ch
+- [Kilchberg](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Kirchberg](/doc/source/zab_ch.md) / zab.citymobile.ch
 - [Kradolf-Schönenberg](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Kreuzlingen](/doc/source/kvatg_ch.md) / kvatg.ch
 - [KVA Thurgau](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Köniz](/doc/source/koeniz_ch.md) / koeniz.citymobile.ch
 - [Köniz](/doc/source/koeniz_ch.md) / koeniz.citymobile.ch
+- [Langnau am Albis](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Langrickenbach](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Lengwil](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Lichtensteig](/doc/source/zab_ch.md) / zab.citymobile.ch
@@ -5150,6 +5343,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Niederwangen](/doc/source/koeniz_ch.md) / koeniz.citymobile.ch
 - [Oberbüren](/doc/source/zab_ch.md) / zab.citymobile.ch
 - [Oberlunkhofen](/doc/source/localcities_ch.md) / oberlunkhofen.ch
+- [Oberrieden](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Oberuzwil](/doc/source/zab_ch.md) / zab.citymobile.ch
 - [Oberwangen](/doc/source/koeniz_ch.md) / koeniz.citymobile.ch
 - [Olsberg](/doc/source/gaf_fricktal_ch.md) / abfall-gaf.ch
@@ -5166,12 +5360,14 @@ If you already have enough information for your municipality/region, you are ver
 - [Rheinfelden Sektor B](/doc/source/gaf_fricktal_ch.md) / abfall-gaf.ch
 - [Rheinfelden Sektor C](/doc/source/gaf_fricktal_ch.md) / abfall-gaf.ch
 - [Rheinfelden-Augarten](/doc/source/gaf_fricktal_ch.md) / abfall-gaf.ch
+- [Richterswil](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Rickenbach](/doc/source/zab_ch.md) / zab.citymobile.ch
 - [Roggwil](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Romanshorn](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Rorschach](/doc/source/a_region_ch.md) / a-region.ch
 - [Rorschacherberg](/doc/source/a_region_ch.md) / a-region.ch
 - [Rupperswil](/doc/source/localcities_ch.md) / rupperswil.ch
+- [Rüschlikon](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Salenstein](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Salmsach](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Sammelkalender.ch](/doc/source/sammelkalender_ch.md) / info.sammelkalender.ch
@@ -5181,12 +5377,14 @@ If you already have enough information for your municipality/region, you are ver
 - [Schönengrund](/doc/source/a_region_ch.md) / a-region.ch
 - [Schönholzerswilen](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Seegräben](/doc/source/localcities_ch.md) / seegraeben.ch
+- [Seon](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Seon](/doc/ics/seon_ch.md) / seon.ch
 - [Sirnach](/doc/source/zab_ch.md) / zab.citymobile.ch
 - [Solothurn](/doc/source/localcities_ch.md) / stadt-solothurn.ch
 - [Sommeri](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Speicher](/doc/source/a_region_ch.md) / a-region.ch
 - [Spiegel](/doc/source/koeniz_ch.md) / koeniz.citymobile.ch
+- [St. Gallen](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Stadt Bülach](/doc/ics/buelach_ch.md) / buelach.ch
 - [Staffelbach](/doc/source/staffelbach_ch.md) / staffelbach.ch
 - [Steckborn](/doc/source/kvatg_ch.md) / kvatg.ch
@@ -5198,6 +5396,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Sulgen](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Teufen](/doc/source/a_region_ch.md) / a-region.ch
 - [Thal](/doc/source/a_region_ch.md) / a-region.ch
+- [Thalwil](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Therwil](/doc/source/localcities_ch.md) / therwil.ch
 - [Thundorf](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Thörishaus](/doc/source/koeniz_ch.md) / koeniz.citymobile.ch
@@ -5209,6 +5408,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Uetikon am See](/doc/source/iweb_ch.md) / uetikonamsee.ch
 - [Untereggen](/doc/source/a_region_ch.md) / a-region.ch
 - [Urnäsch](/doc/source/a_region_ch.md) / a-region.ch
+- [Uster](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Uttwil](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Uzwil](/doc/source/zab_ch.md) / zab.citymobile.ch
 - [Volketswil](/doc/source/localcities_ch.md) / volketswil.ch
@@ -5219,20 +5419,25 @@ If you already have enough information for your municipality/region, you are ver
 - [Waldstatt](/doc/source/a_region_ch.md) / a-region.ch
 - [Wallbach](/doc/source/gaf_fricktal_ch.md) / abfall-gaf.ch
 - [Wangen bei Olten](/doc/source/localcities_ch.md) / wangen-bei-olten.ch
+- [Wangen-Brüttisellen](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Warth-Weiningen](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Wattwil](/doc/source/zab_ch.md) / zab.citymobile.ch
 - [Wegenstetten](/doc/source/gaf_fricktal_ch.md) / abfall-gaf.ch
 - [Weinfelden](/doc/source/kvatg_ch.md) / kvatg.ch
+- [Wetzikon](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Wetzikon ZH](/doc/source/wetzikon_zh_ch.md) / wetzikon.ch
 - [Wiedlisbach](/doc/ics/mopage_ch.md) / wiedlisbach.mopage.ch
+- [Wiesendangen](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Wigoltingen](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Wil](/doc/source/zab_ch.md) / zab.citymobile.ch
 - [Wilen](/doc/source/zab_ch.md) / zab.citymobile.ch
 - [Wintersingen](/doc/source/gaf_fricktal_ch.md) / abfall-gaf.ch
+- [Winterthur](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Winterthur](/doc/source/winterthur_ch.md) / winterthur.ch
 - [Wittenbach](/doc/source/a_region_ch.md) / a-region.ch
 - [Wolfhalden](/doc/source/a_region_ch.md) / a-region.ch
 - [Wuppenau](/doc/source/zab_ch.md) / zab.citymobile.ch
+- [Wädenswil](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Wäldi](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Wängi](/doc/source/zab_ch.md) / zab.citymobile.ch
 - [ZAB Bazenheid](/doc/source/zab_ch.md) / zab.citymobile.ch
@@ -5244,6 +5449,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Zofingen](/doc/source/localcities_ch.md) / zofingen.ch
 - [Zuzgen](/doc/source/gaf_fricktal_ch.md) / abfall-gaf.ch
 - [Zuzwil](/doc/source/zab_ch.md) / zab.citymobile.ch
+- [Zürich](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 </details>
 
 <details>

@@ -40,3 +40,7 @@ waste_collection_schedule:
         street_name: Moordale St
         street_number: '3'
 ```
+
+## How to get the source arguments
+
+Enter the suburb, the street name with its abbreviated type (e.g. 'Park Rd') and the street number as listed in the council's open data at https://data.brisbane.qld.gov.au/explore/dataset/waste-collection-days-collection-days/. Put a unit number before the house number ('8/1') and any suffix after it ('12A'). Green bin days are listed for every address, including units without a green bin.

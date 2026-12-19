@@ -11625,39 +11625,6 @@
         },
         "data_description": {}
       },
-      "args_buergerportal_de": {
-        "title": "Konfigurera källa",
-        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalendernamn",
-          "district": "District",
-          "number": "Husnummer",
-          "operator": "Operator",
-          "street": "Gata",
-          "subdistrict": "Subdistrict"
-        },
-        "data_description": {
-          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
-          "number": "Ditt husnummer.",
-          "street": "Ditt gatunamn."
-        }
-      },
-      "reconfigure_buergerportal_de": {
-        "title": "Konfigurera om källa",
-        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalendernamn",
-          "district": "District",
-          "number": "Husnummer",
-          "operator": "Operator",
-          "street": "Gata",
-          "subdistrict": "Subdistrict"
-        },
-        "data_description": {
-          "number": "Ditt husnummer.",
-          "street": "Ditt gatunamn."
-        }
-      },
       "args_app_abfallplus_de": {
         "title": "Konfigurera källa",
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
@@ -11697,6 +11664,39 @@
           "city": "Namnet på din kommun, som det visas på leverantörens webbplats.",
           "hnr": "Ditt husnummer.",
           "strasse": "Ditt gatunamn."
+        }
+      },
+      "args_buergerportal_de": {
+        "title": "Konfigurera källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "district": "District",
+          "number": "Husnummer",
+          "operator": "Operator",
+          "street": "Gata",
+          "subdistrict": "Subdistrict"
+        },
+        "data_description": {
+          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
+          "number": "Ditt husnummer.",
+          "street": "Ditt gatunamn."
+        }
+      },
+      "reconfigure_buergerportal_de": {
+        "title": "Konfigurera om källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "district": "District",
+          "number": "Husnummer",
+          "operator": "Operator",
+          "street": "Gata",
+          "subdistrict": "Subdistrict"
+        },
+        "data_description": {
+          "number": "Ditt husnummer.",
+          "street": "Ditt gatunamn."
         }
       },
       "args_lobbe_app": {
@@ -14254,6 +14254,33 @@
         },
         "data_description": {
           "house_number": "Ditt husnummer.",
+          "street": "Ditt gatunamn."
+        }
+      },
+      "args_gelbe_tonne_muenchen_west_de": {
+        "title": "Konfigurera källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "district": "Distrikt",
+          "street": "Gata"
+        },
+        "data_description": {
+          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
+          "district": "Ditt distrikt eller del av kommunen.",
+          "street": "Ditt gatunamn."
+        }
+      },
+      "reconfigure_gelbe_tonne_muenchen_west_de": {
+        "title": "Konfigurera om källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "district": "Distrikt",
+          "street": "Gata"
+        },
+        "data_description": {
+          "district": "Ditt distrikt eller del av kommunen.",
           "street": "Ditt gatunamn."
         }
       },
@@ -17536,6 +17563,33 @@
         },
         "data_description": {}
       },
+      "args_waldeck_stadt_de": {
+        "title": "Konfigurera källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "ortsteil": "Distrikt",
+          "strasse": "Gata"
+        },
+        "data_description": {
+          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
+          "ortsteil": "Ditt distrikt eller del av kommunen.",
+          "strasse": "Ditt gatunamn."
+        }
+      },
+      "reconfigure_waldeck_stadt_de": {
+        "title": "Konfigurera om källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "ortsteil": "Distrikt",
+          "strasse": "Gata"
+        },
+        "data_description": {
+          "ortsteil": "Ditt distrikt eller del av kommunen.",
+          "strasse": "Ditt gatunamn."
+        }
+      },
       "args_ics_wetzlar_de": {
         "title": "Konfigurera källa",
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
@@ -19635,6 +19689,33 @@
           "municipality": "Namnet på din kommun, som det visas på leverantörens webbplats."
         }
       },
+      "args_satservizi_it": {
+        "title": "Konfigurera källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "area": "Distrikt",
+          "municipality": "Kommun"
+        },
+        "data_description": {
+          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
+          "area": "Ditt distrikt eller del av kommunen.",
+          "municipality": "Namnet på din kommun, som det visas på leverantörens webbplats."
+        }
+      },
+      "reconfigure_satservizi_it": {
+        "title": "Konfigurera om källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "area": "Distrikt",
+          "municipality": "Kommun"
+        },
+        "data_description": {
+          "area": "Ditt distrikt eller del av kommunen.",
+          "municipality": "Namnet på din kommun, som det visas på leverantörens webbplats."
+        }
+      },
       "args_amsa_it": {
         "title": "Konfigurera källa",
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
@@ -20357,6 +20438,28 @@
           "calendar_title": "Kalendernamn",
           "district": "Distrikt",
           "domestic": "Domestic"
+        },
+        "data_description": {}
+      },
+      "args_gomisuke_jp": {
+        "title": "Konfigurera källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "app_id": "App Id",
+          "area": "Area"
+        },
+        "data_description": {
+          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger."
+        }
+      },
+      "reconfigure_gomisuke_jp": {
+        "title": "Konfigurera om källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "app_id": "App Id",
+          "area": "Area"
         },
         "data_description": {}
       },
@@ -24638,6 +24741,37 @@
           "uprn": "Ditt Unique Property Reference Number. Hitta det på {url_www_findmyaddress_co_uk}"
         }
       },
+      "args_okp_si": {
+        "title": "Konfigurera källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "house_number": "Husnummer",
+          "municipality": "Kommun",
+          "street": "Gata"
+        },
+        "data_description": {
+          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
+          "house_number": "Ditt husnummer.",
+          "municipality": "Namnet på din kommun, som det visas på leverantörens webbplats.",
+          "street": "Ditt gatunamn."
+        }
+      },
+      "reconfigure_okp_si": {
+        "title": "Konfigurera om källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "house_number": "Husnummer",
+          "municipality": "Kommun",
+          "street": "Gata"
+        },
+        "data_description": {
+          "house_number": "Ditt husnummer.",
+          "municipality": "Namnet på din kommun, som det visas på leverantörens webbplats.",
+          "street": "Ditt gatunamn."
+        }
+      },
       "args_prodnik_si": {
         "title": "Konfigurera källa",
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
@@ -26208,6 +26342,33 @@
         },
         "data_description": {}
       },
+      "args_openerz_metaodi_ch": {
+        "title": "Konfigurera källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "area": "Area",
+          "region": "Region",
+          "zip": "Postnummer"
+        },
+        "data_description": {
+          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
+          "zip": "Ditt postnummer."
+        }
+      },
+      "reconfigure_openerz_metaodi_ch": {
+        "title": "Konfigurera om källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "area": "Area",
+          "region": "Region",
+          "zip": "Postnummer"
+        },
+        "data_description": {
+          "zip": "Ditt postnummer."
+        }
+      },
       "args_kvatg_ch": {
         "title": "Konfigurera källa",
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
@@ -26844,33 +27005,6 @@
           "year_field": "Year Field"
         },
         "data_description": {}
-      },
-      "args_openerz_metaodi_ch": {
-        "title": "Konfigurera källa",
-        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalendernamn",
-          "area": "Area",
-          "region": "Region",
-          "zip": "Postnummer"
-        },
-        "data_description": {
-          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
-          "zip": "Ditt postnummer."
-        }
-      },
-      "reconfigure_openerz_metaodi_ch": {
-        "title": "Konfigurera om källa",
-        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalendernamn",
-          "area": "Area",
-          "region": "Region",
-          "zip": "Postnummer"
-        },
-        "data_description": {
-          "zip": "Ditt postnummer."
-        }
       },
       "args_rapperswil_be_ch": {
         "title": "Konfigurera källa",
@@ -36904,6 +37038,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Spanska",
         "add_custom": "Lägg till egen sensor",
         "save": "Spara",
         "reset": "Återställ standardvärden",
@@ -36966,6 +37101,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Spanska",
         "add_custom": "Lägg till egen sensor",
         "save": "Spara",
         "reset": "Återställ standardvärden",
@@ -37009,6 +37145,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Spanska",
         "add_custom": "Lägg till egen sensor",
         "save": "Spara",
         "reset": "Återställ standardvärden",
@@ -37052,6 +37189,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Spanska",
         "add_custom": "Lägg till egen sensor",
         "save": "Spara",
         "reset": "Återställ standardvärden",
@@ -37095,6 +37233,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Spanska",
         "add_custom": "Lägg till egen sensor",
         "save": "Spara",
         "reset": "Återställ standardvärden",
@@ -37138,6 +37277,7 @@
         "sk": "Slovenčina",
         "hr": "Hrvatski",
         "pl": "Polski",
+        "es": "Spanska",
         "add_custom": "Lägg till egen sensor",
         "save": "Spara",
         "reset": "Återställ standardvärden",
@@ -37198,6 +37338,7 @@
           "sk": "Slovenčina",
           "hr": "Hrvatski",
           "pl": "Polski",
+          "es": "Spanska",
           "add_custom": "Lägg till egen sensor",
           "save": "Spara",
           "reset": "Återställ standardvärden",
@@ -37242,6 +37383,7 @@
           "sk": "Slovenčina",
           "hr": "Hrvatski",
           "pl": "Polski",
+          "es": "Spanska",
           "add_custom": "Lägg till egen sensor",
           "save": "Spara",
           "reset": "Återställ standardvärden",
@@ -37286,6 +37428,7 @@
           "sk": "Slovenčina",
           "hr": "Hrvatski",
           "pl": "Polski",
+          "es": "Spanska",
           "add_custom": "Lägg till egen sensor",
           "save": "Spara",
           "reset": "Återställ standardvärden",
@@ -37330,6 +37473,7 @@
           "sk": "Slovenčina",
           "hr": "Hrvatski",
           "pl": "Polski",
+          "es": "Spanska",
           "add_custom": "Lägg till egen sensor",
           "save": "Spara",
           "reset": "Återställ standardvärden",

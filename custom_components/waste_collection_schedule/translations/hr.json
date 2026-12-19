@@ -11625,39 +11625,6 @@
         },
         "data_description": {}
       },
-      "args_buergerportal_de": {
-        "title": "Konfiguriraj izvor",
-        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
-        "data": {
-          "calendar_title": "Naziv kalendara",
-          "district": "District",
-          "number": "Kućni broj",
-          "operator": "Operator",
-          "street": "Ulica",
-          "subdistrict": "Subdistrict"
-        },
-        "data_description": {
-          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
-          "number": "Vaš kućni broj.",
-          "street": "Naziv vaše ulice."
-        }
-      },
-      "reconfigure_buergerportal_de": {
-        "title": "Ponovno konfiguriraj izvor",
-        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
-        "data": {
-          "calendar_title": "Naziv kalendara",
-          "district": "District",
-          "number": "Kućni broj",
-          "operator": "Operator",
-          "street": "Ulica",
-          "subdistrict": "Subdistrict"
-        },
-        "data_description": {
-          "number": "Vaš kućni broj.",
-          "street": "Naziv vaše ulice."
-        }
-      },
       "args_app_abfallplus_de": {
         "title": "Konfiguriraj izvor",
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
@@ -11697,6 +11664,39 @@
           "city": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge.",
           "hnr": "Vaš kućni broj.",
           "strasse": "Naziv vaše ulice."
+        }
+      },
+      "args_buergerportal_de": {
+        "title": "Konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "district": "District",
+          "number": "Kućni broj",
+          "operator": "Operator",
+          "street": "Ulica",
+          "subdistrict": "Subdistrict"
+        },
+        "data_description": {
+          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
+          "number": "Vaš kućni broj.",
+          "street": "Naziv vaše ulice."
+        }
+      },
+      "reconfigure_buergerportal_de": {
+        "title": "Ponovno konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "district": "District",
+          "number": "Kućni broj",
+          "operator": "Operator",
+          "street": "Ulica",
+          "subdistrict": "Subdistrict"
+        },
+        "data_description": {
+          "number": "Vaš kućni broj.",
+          "street": "Naziv vaše ulice."
         }
       },
       "args_lobbe_app": {
@@ -14254,6 +14254,33 @@
         },
         "data_description": {
           "house_number": "Vaš kućni broj.",
+          "street": "Naziv vaše ulice."
+        }
+      },
+      "args_gelbe_tonne_muenchen_west_de": {
+        "title": "Konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "district": "Četvrt",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
+          "district": "Vaša četvrt ili dio općine.",
+          "street": "Naziv vaše ulice."
+        }
+      },
+      "reconfigure_gelbe_tonne_muenchen_west_de": {
+        "title": "Ponovno konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "district": "Četvrt",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "district": "Vaša četvrt ili dio općine.",
           "street": "Naziv vaše ulice."
         }
       },
@@ -17536,6 +17563,33 @@
         },
         "data_description": {}
       },
+      "args_waldeck_stadt_de": {
+        "title": "Konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "ortsteil": "Četvrt",
+          "strasse": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
+          "ortsteil": "Vaša četvrt ili dio općine.",
+          "strasse": "Naziv vaše ulice."
+        }
+      },
+      "reconfigure_waldeck_stadt_de": {
+        "title": "Ponovno konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "ortsteil": "Četvrt",
+          "strasse": "Ulica"
+        },
+        "data_description": {
+          "ortsteil": "Vaša četvrt ili dio općine.",
+          "strasse": "Naziv vaše ulice."
+        }
+      },
       "args_ics_wetzlar_de": {
         "title": "Konfiguriraj izvor",
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
@@ -19635,6 +19689,33 @@
           "municipality": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge."
         }
       },
+      "args_satservizi_it": {
+        "title": "Konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "area": "Četvrt",
+          "municipality": "Općina"
+        },
+        "data_description": {
+          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
+          "area": "Vaša četvrt ili dio općine.",
+          "municipality": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge."
+        }
+      },
+      "reconfigure_satservizi_it": {
+        "title": "Ponovno konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "area": "Četvrt",
+          "municipality": "Općina"
+        },
+        "data_description": {
+          "area": "Vaša četvrt ili dio općine.",
+          "municipality": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge."
+        }
+      },
       "args_amsa_it": {
         "title": "Konfiguriraj izvor",
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
@@ -20357,6 +20438,28 @@
           "calendar_title": "Naziv kalendara",
           "district": "Četvrt",
           "domestic": "Domestic"
+        },
+        "data_description": {}
+      },
+      "args_gomisuke_jp": {
+        "title": "Konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "app_id": "App Id",
+          "area": "Area"
+        },
+        "data_description": {
+          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor."
+        }
+      },
+      "reconfigure_gomisuke_jp": {
+        "title": "Ponovno konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "app_id": "App Id",
+          "area": "Area"
         },
         "data_description": {}
       },
@@ -24638,6 +24741,37 @@
           "uprn": "Vaš Unique Property Reference Number (UPRN). Pronađite ga na {url_www_findmyaddress_co_uk}"
         }
       },
+      "args_okp_si": {
+        "title": "Konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "house_number": "Kućni broj",
+          "municipality": "Općina",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
+          "house_number": "Vaš kućni broj.",
+          "municipality": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge.",
+          "street": "Naziv vaše ulice."
+        }
+      },
+      "reconfigure_okp_si": {
+        "title": "Ponovno konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "house_number": "Kućni broj",
+          "municipality": "Općina",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "house_number": "Vaš kućni broj.",
+          "municipality": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge.",
+          "street": "Naziv vaše ulice."
+        }
+      },
       "args_prodnik_si": {
         "title": "Konfiguriraj izvor",
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
@@ -26208,6 +26342,33 @@
         },
         "data_description": {}
       },
+      "args_openerz_metaodi_ch": {
+        "title": "Konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "area": "Area",
+          "region": "Regija",
+          "zip": "Poštanski broj"
+        },
+        "data_description": {
+          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
+          "zip": "Vaš poštanski broj."
+        }
+      },
+      "reconfigure_openerz_metaodi_ch": {
+        "title": "Ponovno konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "area": "Area",
+          "region": "Regija",
+          "zip": "Poštanski broj"
+        },
+        "data_description": {
+          "zip": "Vaš poštanski broj."
+        }
+      },
       "args_kvatg_ch": {
         "title": "Konfiguriraj izvor",
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
@@ -26844,33 +27005,6 @@
           "year_field": "Year Field"
         },
         "data_description": {}
-      },
-      "args_openerz_metaodi_ch": {
-        "title": "Konfiguriraj izvor",
-        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
-        "data": {
-          "calendar_title": "Naziv kalendara",
-          "area": "Area",
-          "region": "Regija",
-          "zip": "Poštanski broj"
-        },
-        "data_description": {
-          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
-          "zip": "Vaš poštanski broj."
-        }
-      },
-      "reconfigure_openerz_metaodi_ch": {
-        "title": "Ponovno konfiguriraj izvor",
-        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
-        "data": {
-          "calendar_title": "Naziv kalendara",
-          "area": "Area",
-          "region": "Regija",
-          "zip": "Poštanski broj"
-        },
-        "data_description": {
-          "zip": "Vaš poštanski broj."
-        }
       },
       "args_rapperswil_be_ch": {
         "title": "Konfiguriraj izvor",
@@ -36898,6 +37032,7 @@
         "sk": "Slovački",
         "hr": "Hrvatski",
         "pl": "Poljski",
+        "es": "Španjolski",
         "add_custom": "Dodaj prilagođeni senzor",
         "save": "Spremi",
         "reset": "Vrati na zadane vrijednosti",
@@ -36960,6 +37095,7 @@
         "sk": "Slovački",
         "hr": "Hrvatski",
         "pl": "Poljski",
+        "es": "Španjolski",
         "add_custom": "Dodaj prilagođeni senzor",
         "save": "Spremi",
         "reset": "Vrati na zadane vrijednosti",
@@ -37003,6 +37139,7 @@
         "sk": "Slovački",
         "hr": "Hrvatski",
         "pl": "Poljski",
+        "es": "Španjolski",
         "add_custom": "Dodaj prilagođeni senzor",
         "save": "Spremi",
         "reset": "Vrati na zadane vrijednosti",
@@ -37046,6 +37183,7 @@
         "sk": "Slovački",
         "hr": "Hrvatski",
         "pl": "Poljski",
+        "es": "Španjolski",
         "add_custom": "Dodaj prilagođeni senzor",
         "save": "Spremi",
         "reset": "Vrati na zadane vrijednosti",
@@ -37089,6 +37227,7 @@
         "sk": "Slovački",
         "hr": "Hrvatski",
         "pl": "Poljski",
+        "es": "Španjolski",
         "add_custom": "Dodaj prilagođeni senzor",
         "save": "Spremi",
         "reset": "Vrati na zadane vrijednosti",
@@ -37132,6 +37271,7 @@
         "sk": "Slovački",
         "hr": "Hrvatski",
         "pl": "Poljski",
+        "es": "Španjolski",
         "add_custom": "Dodaj prilagođeni senzor",
         "save": "Spremi",
         "reset": "Vrati na zadane vrijednosti",
@@ -37192,6 +37332,7 @@
           "sk": "Slovački",
           "hr": "Hrvatski",
           "pl": "Poljski",
+          "es": "Španjolski",
           "add_custom": "Dodaj prilagođeni senzor",
           "save": "Spremi",
           "reset": "Vrati na zadane vrijednosti",
@@ -37236,6 +37377,7 @@
           "sk": "Slovački",
           "hr": "Hrvatski",
           "pl": "Poljski",
+          "es": "Španjolski",
           "add_custom": "Dodaj prilagođeni senzor",
           "save": "Spremi",
           "reset": "Vrati na zadane vrijednosti",
@@ -37280,6 +37422,7 @@
           "sk": "Slovački",
           "hr": "Hrvatski",
           "pl": "Poljski",
+          "es": "Španjolski",
           "add_custom": "Dodaj prilagođeni senzor",
           "save": "Spremi",
           "reset": "Vrati na zadane vrijednosti",
@@ -37324,6 +37467,7 @@
           "sk": "Slovački",
           "hr": "Hrvatski",
           "pl": "Poljski",
+          "es": "Španjolski",
           "add_custom": "Dodaj prilagođeni senzor",
           "save": "Spremi",
           "reset": "Vrati na zadane vrijednosti",

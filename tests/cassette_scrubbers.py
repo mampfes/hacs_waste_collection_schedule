@@ -34,6 +34,39 @@ def _set_json(interaction: dict, value: Any) -> None:
     interaction["content_b64"] = base64.b64encode(raw.encode("utf-8")).decode("ascii")
 
 
+def _app_abfallplus_de(
+    interactions: list[dict], args: dict[str, Any], today: str
+) -> None:
+    """Pin the wall-clock consent timestamp the wizard sends to ``finish/``.
+
+    ``f_datenschutz`` (sent with the wizard's final ``finish/`` request) is
+    ``datetime.now()`` at recording time, but replay freezes the clock to the recording date (midnight), so the recorded request would
+    never match. Rewrite it to midnight of the recording day and recompute the
+    key hash the way ``cassette._prepared_key`` does.
+    """
+    import hashlib
+
+    import requests
+
+    for interaction in interactions:
+        if not interaction["url"].endswith("/finish/"):
+            continue
+        payload = json.loads(interaction["body"])
+        pairs = [
+            (k, today.replace("-", "") + "000000" if k == "f_datenschutz" else v)
+            for k, v in payload["body"]
+        ]
+        payload["body"] = [list(pair) for pair in pairs]
+        interaction["body"] = json.dumps(
+            payload, ensure_ascii=False, separators=(",", ":")
+        )
+        prepared = requests.Request(
+            interaction["method"], interaction["url"], data=pairs
+        ).prepare()
+        digest = hashlib.sha1(repr(prepared.body).encode("utf-8")).hexdigest()[:10]
+        interaction["key"] = f"{interaction['method']} {interaction['url']} {digest}"
+
+
 def _dardanup_wa_gov_au(
     interactions: list[dict], args: dict[str, Any], today: str
 ) -> None:
@@ -56,6 +89,29 @@ def _dardanup_wa_gov_au(
             raise ValueError(
                 "Expected all five Dardanup calendar pages before trimming"
             )
+        writer.remove_images(ImageType.XOBJECT_IMAGES | ImageType.INLINE_IMAGES)
+        for page in writer.pages:
+            page.compress_content_streams()
+        writer.compress_identical_objects()
+        output = BytesIO()
+        writer.write(output)
+        interaction["content_b64"] = base64.b64encode(output.getvalue()).decode("ascii")
+
+
+def _gelbe_tonne_muenchen_west_de(
+    interactions: list[dict], args: dict[str, Any], today: str
+) -> None:
+    """Keep both text pages of each calendar PDF, without the photos and logos."""
+    from io import BytesIO
+
+    from pypdf import PdfReader, PdfWriter
+    from pypdf.constants import ImageType
+
+    for interaction in interactions:
+        if not interaction["url"].lower().endswith(".pdf"):
+            continue
+        raw = base64.b64decode(interaction["content_b64"])
+        writer = PdfWriter(clone_from=PdfReader(BytesIO(raw)))
         writer.remove_images(ImageType.XOBJECT_IMAGES | ImageType.INLINE_IMAGES)
         for page in writer.pages:
             page.compress_content_streams()
@@ -412,7 +468,8 @@ def _vattenmiljoresurs_se(
 ) -> None:
     """Keep the address rows used by the Sitevision widget's calendar."""
     from waste_collection_schedule.service.SitevisionGarbageCalendar import (
-        _address_matches,
+        _matches,
+        _same_house,
     )
 
     for interaction in interactions:
@@ -422,7 +479,8 @@ def _vattenmiljoresurs_se(
         payload["allAddresses"] = [
             entry
             for entry in payload.get("allAddresses", [])
-            if _address_matches(args["street_address"], entry.get("hamtstalle", ""))
+            if _matches(args["street_address"], entry)
+            or _same_house(args["street_address"], entry)
         ]
         _set_json(interaction, payload)
 
@@ -972,10 +1030,13 @@ SCRUBBERS: dict[str, Scrubber] = {
     "airdrie_ca": _airdrie_ca,
     "tkeliai_lt": _tkeliai_lt,
     "vannas_se": _vannas_se,
+    "gelbe_tonne_muenchen_west_de": _gelbe_tonne_muenchen_west_de,
+    "app_abfallplus_de": _app_abfallplus_de,
 }
 
 CHOICE_SCRUBBERS = {
     "luxembourg_lu": _luxembourg_lu_choices,
+    "gelbe_tonne_muenchen_west_de": _gelbe_tonne_muenchen_west_de,
 }
 
 

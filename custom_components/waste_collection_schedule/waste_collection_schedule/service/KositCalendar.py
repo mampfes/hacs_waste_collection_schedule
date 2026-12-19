@@ -51,6 +51,7 @@ HAZARDOUS = "Nebezpečný odpad"
 COLOURS: dict[tuple[float, ...], str] = {
     (1.0, 1.0, 0.0): PLASTICS,
     (0.451, 0.89, 0.008): GLASS,
+    (0.235, 0.604, 0.055): GLASS,  # darker green used from the 2027 calendars
     (0.584, 0.729, 1.0): PAPER,
     (1.0, 0.702, 0.4): OIL,
     (0.741, 0.494, 0.984): HAZARDOUS,
@@ -121,6 +122,8 @@ class CalendarParser(Parser["list[tuple[date, str]]"]):
             column (EAST).
         colours: fill colour to label; ``extra_colours`` adds shades.
         ignored: fills that are page decoration, not markers.
+        min_rect_width: narrowest marker, as a fraction of the page width (a
+            day shared by two waste types is drawn as two half-width markers).
         year_pattern: regex whose first group is the schedule year.
     """
 
@@ -132,12 +135,14 @@ class CalendarParser(Parser["list[tuple[date, str]]"]):
         max_rect_width: float,
         match_horizontal_overlap: bool,
         year_pattern: str,
+        min_rect_width: float = 0.011,
         extra_colours: Mapping[tuple[float, ...], str] | None = None,
         ignored: Sequence[tuple[float, ...]] = (),
     ):
         self.columns = columns
         self.rows = rows
         self.max_rect_width = max_rect_width
+        self.min_rect_width = min_rect_width
         self.match_horizontal_overlap = match_horizontal_overlap
         self.year_pattern = re.compile(year_pattern, re.IGNORECASE)
         self.colours = {**COLOURS, **(extra_colours or {})}
@@ -196,7 +201,7 @@ class CalendarParser(Parser["list[tuple[date, str]]"]):
 
     def _page(self, page, year, lines_iter, rect_type, name) -> list[tuple[date, str]]:
         page_w, page_h = page.bbox[2], page.bbox[3]
-        min_w, max_w = page_w * 0.011, page_w * self.max_rect_width
+        min_w, max_w = page_w * self.min_rect_width, page_w * self.max_rect_width
         min_h, max_h = page_h * 0.005, page_h * 0.016
 
         lines = list(lines_iter)

@@ -39,6 +39,7 @@ _TEXT = {
     "sk": ("Dnes", "Zajtra", "o {n} dní", "{types} o {n} dní", "{date}"),
     "hr": ("Danas", "Sutra", "za {n} dana", "{types} za {n} dana", "{date}"),
     "pl": ("Dzisiaj", "Jutro", "za {n} dni", "{types} za {n} dni", "{date}"),
+    "es": ("Hoy", "Mañana", "en {n} días", "{types} en {n} días", "el {date}"),
 }
 _DATES = {
     "dmy": "dd.MM.yyyy",

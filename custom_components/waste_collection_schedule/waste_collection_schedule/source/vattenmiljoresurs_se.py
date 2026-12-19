@@ -34,7 +34,7 @@ class Source(BaseSource):
         },
     }
     HOWTO: ClassVar[dict] = {
-        "en": "Find your address on the provider website for your municipality and enter it exactly as shown (street name and number)."
+        "en": "Find your address on the provider website for your municipality and enter it exactly as shown, including any letter after the number. Add the town if several towns share the address, e.g. 'Algatan 3, Sveg'."
     }
     REGIONS = (
         Region(

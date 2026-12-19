@@ -163,14 +163,6 @@
       "id": "brisbane_qld_gov_au"
     },
     {
-      "title": "Brisbane City Council",
-      "module": "impactapps_com_au",
-      "default_params": {
-        "service": "Brisbane City Council"
-      },
-      "id": "impactapps_com_au"
-    },
-    {
       "title": "Bundaberg Regional Council",
       "module": "bundaberg_qld_gov_au",
       "default_params": {},
@@ -11342,12 +11334,30 @@
       "id": "ics_alba_bs_de"
     },
     {
+      "title": "Albaching",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Albaching"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
       "title": "Albrechtshausen",
       "module": "nerdbridge_de",
       "default_params": {
         "municipality": "Albrechtshausen"
       },
       "id": "nerdbridge_de"
+    },
+    {
+      "title": "Aldenhoven",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
+        "city": "Aldenhoven"
+      },
+      "id": "app_abfallplus_de"
     },
     {
       "title": "Alf",
@@ -11506,6 +11516,15 @@
         "subdistrict": "Weilersteu\u00dfl."
       },
       "id": "buergerportal_de"
+    },
+    {
+      "title": "Alpen",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
+        "city": "Alpen"
+      },
+      "id": "app_abfallplus_de"
     },
     {
       "title": "Alsdorf",
@@ -11680,6 +11699,15 @@
         "municipality": "Amelsen"
       },
       "id": "nerdbridge_de"
+    },
+    {
+      "title": "Amerang",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Amerang"
+      },
+      "id": "app_abfallplus_de"
     },
     {
       "title": "Amstetten",
@@ -11972,6 +12000,15 @@
     },
     {
       "title": "Attendorn",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Attendorn"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
+      "title": "Attendorn",
       "module": "ics",
       "default_params": {},
       "id": "ics_abfuhrtermine_info"
@@ -12208,6 +12245,24 @@
       "id": "awido_de"
     },
     {
+      "title": "Babensham",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Babensham"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
+      "title": "Bad Aibling",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Bad Aibling"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
       "title": "Bad Arolsen",
       "module": "lobbe_app",
       "default_params": {
@@ -12361,6 +12416,15 @@
       "id": "buergerportal_de"
     },
     {
+      "title": "Bad Feilnbach",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Bad Feilnbach"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
       "title": "Bad Gandersheim",
       "module": "nerdbridge_de",
       "default_params": {
@@ -12390,6 +12454,15 @@
       "module": "app_abfallplus_de",
       "default_params": {
         "app_id": "de.k4systems.abfallinfoapp",
+        "city": "Bad M\u00fcnstereifel"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
+      "title": "Bad M\u00fcnstereifel",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
         "city": "Bad M\u00fcnstereifel"
       },
       "id": "app_abfallplus_de"
@@ -12696,6 +12769,15 @@
       "id": "buergerportal_de"
     },
     {
+      "title": "Bedburg-Hau",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
+        "city": "Bedburg-Hau"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
       "title": "Behrensen",
       "module": "nerdbridge_de",
       "default_params": {
@@ -12765,6 +12847,15 @@
         "municipality": "Bentierode"
       },
       "id": "nerdbridge_de"
+    },
+    {
+      "title": "Bergheim",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Bergheim"
+      },
+      "id": "app_abfallplus_de"
     },
     {
       "title": "Bergh\u00fclen",
@@ -13044,6 +13135,15 @@
       "id": "nerdbridge_de"
     },
     {
+      "title": "Blankenheim",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
+        "city": "Blankenheim"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
       "title": "Blankenrath",
       "module": "buergerportal_de",
       "default_params": {
@@ -13306,6 +13406,15 @@
       "id": "nerdbridge_de"
     },
     {
+      "title": "Bodenseekreis",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.abfallplus.bodenseekreis",
+        "city": "Bodenseekreis"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
       "title": "Bodman-Ludwigshafen",
       "module": "muellmann_app_de",
       "default_params": {
@@ -13380,6 +13489,15 @@
       "module": "ics",
       "default_params": {},
       "id": "ics_brandenburg_an_der_havel"
+    },
+    {
+      "title": "Brannenburg",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Brannenburg"
+      },
+      "id": "app_abfallplus_de"
     },
     {
       "title": "Braunschweig",
@@ -13689,6 +13807,15 @@
       "id": "awido_de"
     },
     {
+      "title": "Bruckm\u00fchl",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Bruckm\u00fchl"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
       "title": "Brunsen",
       "module": "nerdbridge_de",
       "default_params": {
@@ -13732,6 +13859,15 @@
         "subdistrict": "Fankel"
       },
       "id": "buergerportal_de"
+    },
+    {
+      "title": "Br\u00fcggen",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
+        "city": "Br\u00fcggen"
+      },
+      "id": "app_abfallplus_de"
     },
     {
       "title": "Buch",
@@ -14060,6 +14196,15 @@
       "module": "app_abfallplus_de",
       "default_params": {
         "app_id": "de.k4systems.abfallinfoapp",
+        "city": "Dahlem"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
+      "title": "Dahlem",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
         "city": "Dahlem"
       },
       "id": "app_abfallplus_de"
@@ -14424,6 +14569,15 @@
       "id": "buergerportal_de"
     },
     {
+      "title": "Dortmund",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.edg.abfallapp",
+        "city": "Dortmund"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
       "title": "Dreihausen",
       "module": "123abfallkalender_de",
       "default_params": {
@@ -14432,11 +14586,11 @@
       "id": "123abfallkalender_de"
     },
     {
-      "title": "Drekopf",
+      "title": "Drolshagen",
       "module": "app_abfallplus_de",
       "default_params": {
-        "app_id": "de.drekopf.abfallplaner",
-        "city": "Drekopf"
+        "app_id": "de.remondis.rheinland",
+        "city": "Drolshagen"
       },
       "id": "app_abfallplus_de"
     },
@@ -14651,6 +14805,15 @@
         "subdistrict": "Eller"
       },
       "id": "buergerportal_de"
+    },
+    {
+      "title": "Edling",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Edling"
+      },
+      "id": "app_abfallplus_de"
     },
     {
       "title": "Egelsbach",
@@ -15061,6 +15224,15 @@
       "id": "nerdbridge_de"
     },
     {
+      "title": "Eiselfing",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Eiselfing"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
       "title": "Eisingen",
       "module": "heimat_info_de",
       "default_params": {
@@ -15190,6 +15362,15 @@
       "id": "buergerportal_de"
     },
     {
+      "title": "Emmerich am Rhein",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
+        "city": "Emmerich am Rhein"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
       "title": "Emmering",
       "module": "awido_de",
       "default_params": {
@@ -15203,15 +15384,6 @@
       "module": "ics",
       "default_params": {},
       "id": "ics_abfallkalender_enni_de"
-    },
-    {
-      "title": "Entsorgung Dortmund GmbH (EDG)",
-      "module": "app_abfallplus_de",
-      "default_params": {
-        "app_id": "de.edg.abfallapp",
-        "city": "Entsorgung Dortmund GmbH (EDG)"
-      },
-      "id": "app_abfallplus_de"
     },
     {
       "title": "Entsorgungs- und Wirtschaftsbetrieb Landau in der Pfalz",
@@ -15375,6 +15547,15 @@
       "id": "buergerportal_de"
     },
     {
+      "title": "Erftstadt",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Erftstadt"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
       "title": "Erftstadt (inoffical)",
       "module": "ics",
       "default_params": {
@@ -15389,6 +15570,15 @@
         "municipality": "Erichsburg"
       },
       "id": "nerdbridge_de"
+    },
+    {
+      "title": "Erkelenz",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
+        "city": "Erkelenz"
+      },
+      "id": "app_abfallplus_de"
     },
     {
       "title": "Erlangen",
@@ -15490,6 +15680,15 @@
     },
     {
       "title": "Eslohe",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Eslohe"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
+      "title": "Eslohe",
       "module": "lobbe_app",
       "default_params": {
         "city": "Eslohe",
@@ -15532,6 +15731,15 @@
         "subdistrict": "Eulgem"
       },
       "id": "buergerportal_de"
+    },
+    {
+      "title": "Euskirchen",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
+        "city": "Euskirchen"
+      },
+      "id": "app_abfallplus_de"
     },
     {
       "title": "EUV Stadtbetrieb Castrop-Rauxel",
@@ -15583,6 +15791,15 @@
       "id": "heimat_info_de"
     },
     {
+      "title": "Feldkirchen-Westerham",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Feldkirchen-Westerham"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
       "title": "FES Frankfurter Entsorgungs- und Service GmbH",
       "module": "ics",
       "default_params": {
@@ -15602,6 +15819,15 @@
     },
     {
       "title": "Finnentrop",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Finnentrop"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
+      "title": "Finnentrop",
       "module": "ics",
       "default_params": {},
       "id": "ics_abfuhrtermine_info"
@@ -15613,6 +15839,15 @@
         "service_id": "mymuell"
       },
       "id": "jumomind_de"
+    },
+    {
+      "title": "Flintsbach",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Flintsbach"
+      },
+      "id": "app_abfallplus_de"
     },
     {
       "title": "Fl\u00f6rsheim Am Main",
@@ -15668,20 +15903,11 @@
       "id": "lobbe_app"
     },
     {
-      "title": "Frankfurt (Oder)",
+      "title": "Frasdorf",
       "module": "app_abfallplus_de",
       "default_params": {
-        "app_id": "de.k4systems.unterallgaeu",
-        "city": "Frankfurt (Oder)"
-      },
-      "id": "app_abfallplus_de"
-    },
-    {
-      "title": "Frankfurt (Oder)",
-      "module": "app_abfallplus_de",
-      "default_params": {
-        "app_id": "de.k4systems.willkommen",
-        "city": "Frankfurt (Oder)"
+        "app_id": "de.remondis.rheinland",
+        "city": "Frasdorf"
       },
       "id": "app_abfallplus_de"
     },
@@ -15716,6 +15942,15 @@
       "default_params": {
         "app_id": "de.k4systems.asf",
         "city": "Freiburg im Breisgau"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
+      "title": "Freudenberg",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Freudenberg"
       },
       "id": "app_abfallplus_de"
     },
@@ -15837,6 +16072,15 @@
       "id": "buergerportal_de"
     },
     {
+      "title": "Gangelt",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
+        "city": "Gangelt"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
       "title": "Garlebsen",
       "module": "nerdbridge_de",
       "default_params": {
@@ -15859,10 +16103,25 @@
       "id": "gelbe_tonne_muenchen_ost_de"
     },
     {
+      "title": "Gelbe Tonne M\u00fcnchen-West",
+      "module": "gelbe_tonne_muenchen_west_de",
+      "default_params": {},
+      "id": "gelbe_tonne_muenchen_west_de"
+    },
+    {
       "title": "Gelber Sack Stuttgart",
       "module": "ics",
       "default_params": {},
       "id": "ics_gelbersack_stuttgart_de"
+    },
+    {
+      "title": "Geldern",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
+        "city": "Geldern"
+      },
+      "id": "app_abfallplus_de"
     },
     {
       "title": "Gelnhausen (MyMuell App)",
@@ -16244,6 +16503,15 @@
       "id": "awido_de"
     },
     {
+      "title": "Goch",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
+        "city": "Goch"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
       "title": "Goseplack",
       "module": "nerdbridge_de",
       "default_params": {
@@ -16306,6 +16574,15 @@
       "id": "buergerportal_de"
     },
     {
+      "title": "Grevenbroich",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
+        "city": "Grevenbroich"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
       "title": "Griesingen",
       "module": "buergerportal_de",
       "default_params": {
@@ -16313,6 +16590,15 @@
         "operator": "alb_donau"
       },
       "id": "buergerportal_de"
+    },
+    {
+      "title": "Griesst\u00e4tt",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Griesst\u00e4tt"
+      },
+      "id": "app_abfallplus_de"
     },
     {
       "title": "Gronau",
@@ -16327,6 +16613,15 @@
         "municipality": "Gro\u00dfenrode"
       },
       "id": "nerdbridge_de"
+    },
+    {
+      "title": "Gro\u00dfkarolinenfeld",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Gro\u00dfkarolinenfeld"
+      },
+      "id": "app_abfallplus_de"
     },
     {
       "title": "Gro\u00dfkrotzenburg (MyMuell App)",
@@ -16425,6 +16720,15 @@
       "id": "jumomind_de"
     },
     {
+      "title": "Halfing",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Halfing"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
       "title": "Hallenberg",
       "module": "lobbe_app",
       "default_params": {
@@ -16489,6 +16793,15 @@
         "municipality": "Hammenstedt"
       },
       "id": "nerdbridge_de"
+    },
+    {
+      "title": "Hamminkeln",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.drekopf.abfallplaner",
+        "city": "Hamminkeln"
+      },
+      "id": "app_abfallplus_de"
     },
     {
       "title": "Hardegsen",
@@ -16611,6 +16924,15 @@
       "id": "regioentsorgung_de"
     },
     {
+      "title": "Heinsberg",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
+        "city": "Heinsberg"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
       "title": "Heinz-Entsorgung (Landkreis Freising)",
       "module": "ics",
       "default_params": {},
@@ -16627,6 +16949,15 @@
       "module": "app_abfallplus_de",
       "default_params": {
         "app_id": "de.k4systems.abfallinfoapp",
+        "city": "Hellenthal"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
+      "title": "Hellenthal",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
         "city": "Hellenthal"
       },
       "id": "app_abfallplus_de"
@@ -16686,6 +17017,15 @@
         "subdistrict": "Sontheim"
       },
       "id": "buergerportal_de"
+    },
+    {
+      "title": "Herscheid",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Herscheid"
+      },
+      "id": "app_abfallplus_de"
     },
     {
       "title": "Herten (durth-roos.de)",
@@ -16922,12 +17262,30 @@
       "id": "nerdbridge_de"
     },
     {
+      "title": "H\u00f6slwang",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "H\u00f6slwang"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
       "title": "H\u00f6xter",
       "module": "jumomind_de",
       "default_params": {
         "service_id": "hox"
       },
       "id": "jumomind_de"
+    },
+    {
+      "title": "H\u00fcckelhoven",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
+        "city": "H\u00fcckelhoven"
+      },
+      "id": "app_abfallplus_de"
     },
     {
       "title": "H\u00fcrtgenwald",
@@ -17181,6 +17539,15 @@
       "id": "lobbe_app"
     },
     {
+      "title": "Issum",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
+        "city": "Issum"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
       "title": "Juliusm\u00fchle",
       "module": "nerdbridge_de",
       "default_params": {
@@ -17193,6 +17560,24 @@
       "module": "jumomind_de",
       "default_params": {},
       "id": "jumomind_de"
+    },
+    {
+      "title": "J\u00fcchen",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
+        "city": "J\u00fcchen"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
+      "title": "Kaarst",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
+        "city": "Kaarst"
+      },
+      "id": "app_abfallplus_de"
     },
     {
       "title": "KAEV Niederlausitz",
@@ -17268,10 +17653,28 @@
       "id": "buergerportal_de"
     },
     {
+      "title": "Kalkar",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
+        "city": "Kalkar"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
       "title": "Kall",
       "module": "app_abfallplus_de",
       "default_params": {
         "app_id": "de.k4systems.abfallinfoapp",
+        "city": "Kall"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
+      "title": "Kall",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
         "city": "Kall"
       },
       "id": "app_abfallplus_de"
@@ -17366,6 +17769,51 @@
       "id": "awb_neu_ulm_de"
     },
     {
+      "title": "Kempen",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
+        "city": "Kempen"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
+      "title": "Kerken",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
+        "city": "Kerken"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
+      "title": "Kerpen",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
+        "city": "Kerpen"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
+      "title": "Kevelaer",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
+        "city": "Kevelaer"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
+      "title": "Kiefersfelden",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Kiefersfelden"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
       "title": "Kierspe",
       "module": "lobbe_app",
       "default_params": {
@@ -17395,6 +17843,15 @@
       "module": "ics",
       "default_params": {},
       "id": "ics_abfall_export_vcal"
+    },
+    {
+      "title": "Kirchhundem",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Kirchhundem"
+      },
+      "id": "app_abfallplus_de"
     },
     {
       "title": "Kirchseeon",
@@ -17506,6 +17963,15 @@
       "id": "nerdbridge_de"
     },
     {
+      "title": "Kolbermoor",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Kolbermoor"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
       "title": "Kommunalservice Landkreis B\u00f6rde A\u00f6R",
       "module": "ks_boerde_de",
       "default_params": {},
@@ -17528,6 +17994,24 @@
         "state": "Hessen"
       },
       "id": "lobbe_app"
+    },
+    {
+      "title": "Korschenbroich",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
+        "city": "Korschenbroich"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
+      "title": "Krefeld",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
+        "city": "Krefeld"
+      },
+      "id": "app_abfallplus_de"
     },
     {
       "title": "Kreiensen",
@@ -17668,15 +18152,6 @@
       "default_params": {
         "app_id": "de.k4systems.awbemsland",
         "city": "Kreis Emsland"
-      },
-      "id": "app_abfallplus_de"
-    },
-    {
-      "title": "Kreis Euskirchen",
-      "module": "app_abfallplus_de",
-      "default_params": {
-        "app_id": "de.k4systems.abfallinfoapp",
-        "city": "Kreis Euskirchen"
       },
       "id": "app_abfallplus_de"
     },
@@ -18044,6 +18519,15 @@
       "id": "app_abfallplus_de"
     },
     {
+      "title": "Kreis Unterallg\u00e4u",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.unterallgaeu",
+        "city": "Kreis Unterallg\u00e4u"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
       "title": "Kreis Vechta",
       "module": "app_abfallplus_de",
       "default_params": {
@@ -18157,6 +18641,15 @@
       "module": "kwb_goslar_de",
       "default_params": {},
       "id": "kwb_goslar_de"
+    },
+    {
+      "title": "Kreuztal",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Kreuztal"
+      },
+      "id": "app_abfallplus_de"
     },
     {
       "title": "Kreuztal",
@@ -19306,6 +19799,15 @@
     },
     {
       "title": "Lennestadt",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Lennestadt"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
+      "title": "Lennestadt",
       "module": "ics",
       "default_params": {},
       "id": "ics_abfuhrtermine_info"
@@ -19821,6 +20323,15 @@
       "id": "app_abfallplus_de"
     },
     {
+      "title": "Mechernich",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
+        "city": "Mechernich"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
       "title": "Medebach",
       "module": "lobbe_app",
       "default_params": {
@@ -19828,6 +20339,15 @@
         "state": "Nordrhein-Westfalen"
       },
       "id": "lobbe_app"
+    },
+    {
+      "title": "Meerbusch",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
+        "city": "Meerbusch"
+      },
+      "id": "app_abfallplus_de"
     },
     {
       "title": "Mein-Abfallkalender.online",
@@ -19871,6 +20391,15 @@
         "subdistrict": "Widderstall"
       },
       "id": "buergerportal_de"
+    },
+    {
+      "title": "Merzenich",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
+        "city": "Merzenich"
+      },
+      "id": "app_abfallplus_de"
     },
     {
       "title": "Merzig",
@@ -20412,6 +20941,15 @@
       "id": "buergerportal_de"
     },
     {
+      "title": "Nettersheim",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
+        "city": "Nettersheim"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
       "title": "Neu-Anspach",
       "module": "ics",
       "default_params": {},
@@ -20422,6 +20960,24 @@
       "module": "neu_ulm_de",
       "default_params": {},
       "id": "neu_ulm_de"
+    },
+    {
+      "title": "Neubeuern",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Neubeuern"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
+      "title": "Neuenrade",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Neuenrade"
+      },
+      "id": "app_abfallplus_de"
     },
     {
       "title": "Neuenrade",
@@ -20438,6 +20994,15 @@
         "subdistrict": "Neuhof"
       },
       "id": "buergerportal_de"
+    },
+    {
+      "title": "Neukirchen-Vluyn",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
+        "city": "Neukirchen-Vluyn"
+      },
+      "id": "app_abfallplus_de"
     },
     {
       "title": "Neum\u00fcnster (MyMuell App)",
@@ -20590,6 +21155,15 @@
       "id": "nerdbridge_de"
     },
     {
+      "title": "Nu\u00dfdorf",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Nu\u00dfdorf"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
       "title": "N\u00f6rten-Hardenberg",
       "module": "nerdbridge_de",
       "default_params": {
@@ -20613,6 +21187,15 @@
         "city": "N\u00f6rvenich"
       },
       "id": "regioentsorgung_de"
+    },
+    {
+      "title": "Oberaudorf",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Oberaudorf"
+      },
+      "id": "app_abfallplus_de"
     },
     {
       "title": "Oberdischingen",
@@ -20812,6 +21395,15 @@
       "id": "nerdbridge_de"
     },
     {
+      "title": "Odenthal",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Odenthal"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
       "title": "Offensen",
       "module": "nerdbridge_de",
       "default_params": {
@@ -20851,6 +21443,15 @@
         "municipality": "Oldershausen"
       },
       "id": "nerdbridge_de"
+    },
+    {
+      "title": "Olpe",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Olpe"
+      },
+      "id": "app_abfallplus_de"
     },
     {
       "title": "Olpe",
@@ -21027,6 +21628,15 @@
       "id": "awb_neu_ulm_de"
     },
     {
+      "title": "Pfaffing",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Pfaffing"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
       "title": "Pirmasens",
       "module": "ics",
       "default_params": {},
@@ -21132,20 +21742,20 @@
       "id": "app_abfallplus_de"
     },
     {
-      "title": "Prignitz",
+      "title": "Prutting",
       "module": "app_abfallplus_de",
       "default_params": {
-        "app_id": "de.k4systems.unterallgaeu",
-        "city": "Prignitz"
+        "app_id": "de.remondis.rheinland",
+        "city": "Prutting"
       },
       "id": "app_abfallplus_de"
     },
     {
-      "title": "Prignitz",
+      "title": "Pulheim",
       "module": "app_abfallplus_de",
       "default_params": {
-        "app_id": "de.k4systems.willkommen",
-        "city": "Prignitz"
+        "app_id": "de.remondis.rheinland",
+        "city": "Pulheim"
       },
       "id": "app_abfallplus_de"
     },
@@ -21186,6 +21796,15 @@
       "id": "muellmann_app_de"
     },
     {
+      "title": "Ramerberg",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Ramerberg"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
       "title": "Rammingen",
       "module": "buergerportal_de",
       "default_params": {
@@ -21193,6 +21812,15 @@
         "operator": "alb_donau"
       },
       "id": "buergerportal_de"
+    },
+    {
+      "title": "Raubling",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Raubling"
+      },
+      "id": "app_abfallplus_de"
     },
     {
       "title": "Rauischholzhausen",
@@ -21218,6 +21846,15 @@
         "service_id": "ksr"
       },
       "id": "jumomind_de"
+    },
+    {
+      "title": "Rees",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
+        "city": "Rees"
+      },
+      "id": "app_abfallplus_de"
     },
     {
       "title": "RegioEntsorgung St\u00e4dteregion Aachen",
@@ -21267,15 +21904,6 @@
         "municipality": "Relliehausen"
       },
       "id": "nerdbridge_de"
-    },
-    {
-      "title": "Remondis Rheinland",
-      "module": "app_abfallplus_de",
-      "default_params": {
-        "app_id": "de.remondis.rheinland",
-        "city": "Remondis Rheinland"
-      },
-      "id": "app_abfallplus_de"
     },
     {
       "title": "Rengershausen",
@@ -21334,6 +21962,24 @@
       "module": "ics",
       "default_params": {},
       "id": "ics_abfall_app_net"
+    },
+    {
+      "title": "Rheurdt",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
+        "city": "Rheurdt"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
+      "title": "Riedering",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Riedering"
+      },
+      "id": "app_abfallplus_de"
     },
     {
       "title": "Rimmerode",
@@ -21416,12 +22062,39 @@
       "id": "heimat_info_de"
     },
     {
+      "title": "Rohrdorf",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Rohrdorf"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
+      "title": "Rommerskirchen",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
+        "city": "Rommerskirchen"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
       "title": "Rosbach Vor Der H\u00f6he",
       "module": "jumomind_de",
       "default_params": {
         "service_id": "ros"
       },
       "id": "jumomind_de"
+    },
+    {
+      "title": "Rosenheim",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Rosenheim"
+      },
+      "id": "app_abfallplus_de"
     },
     {
       "title": "Rosenpl\u00e4nter",
@@ -21449,6 +22122,15 @@
       "id": "nerdbridge_de"
     },
     {
+      "title": "Rott",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Rott"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
       "title": "Rottenacker",
       "module": "buergerportal_de",
       "default_params": {
@@ -21466,24 +22148,6 @@
         "subdistrict": "Neudorf"
       },
       "id": "buergerportal_de"
-    },
-    {
-      "title": "Rottweil",
-      "module": "app_abfallplus_de",
-      "default_params": {
-        "app_id": "de.k4systems.unterallgaeu",
-        "city": "Rottweil"
-      },
-      "id": "app_abfallplus_de"
-    },
-    {
-      "title": "Rottweil",
-      "module": "app_abfallplus_de",
-      "default_params": {
-        "app_id": "de.k4systems.willkommen",
-        "city": "Rottweil"
-      },
-      "id": "app_abfallplus_de"
     },
     {
       "title": "Ro\u00dfberg",
@@ -21564,6 +22228,15 @@
       "id": "app_abfallplus_de"
     },
     {
+      "title": "Samerberg",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Samerberg"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
       "title": "Sankt Aldegund",
       "module": "buergerportal_de",
       "default_params": {
@@ -21608,6 +22281,15 @@
         "subdistrict": "Schauren"
       },
       "id": "buergerportal_de"
+    },
+    {
+      "title": "Schechen",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Schechen"
+      },
+      "id": "app_abfallplus_de"
     },
     {
       "title": "Schelklingen",
@@ -21746,10 +22428,28 @@
       "id": "app_abfallplus_de"
     },
     {
+      "title": "Schleiden",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
+        "city": "Schleiden"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
       "title": "Schleswig-Flensburg (ASF)",
       "module": "ics",
       "default_params": {},
       "id": "ics_asf_online_de"
+    },
+    {
+      "title": "Schmallenberg",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Schmallenberg"
+      },
+      "id": "app_abfallplus_de"
     },
     {
       "title": "Schmitt",
@@ -21824,6 +22524,15 @@
       "id": "nerdbridge_de"
     },
     {
+      "title": "Schonstett",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Schonstett"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
       "title": "Schwabach",
       "module": "abfuhrplan_schwabach_de",
       "default_params": {},
@@ -21878,15 +22587,6 @@
       "id": "nerdbridge_de"
     },
     {
-      "title": "Sch\u00f6nmackers",
-      "module": "app_abfallplus_de",
-      "default_params": {
-        "app_id": "de.k4systems.muellalarm",
-        "city": "Sch\u00f6nmackers"
-      },
-      "id": "app_abfallplus_de"
-    },
-    {
       "title": "sds Schwerin",
       "module": "ics",
       "default_params": {},
@@ -21913,6 +22613,15 @@
       "module": "sector27_de",
       "default_params": {},
       "id": "sector27_de"
+    },
+    {
+      "title": "Selfkant",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
+        "city": "Selfkant"
+      },
+      "id": "app_abfallplus_de"
     },
     {
       "title": "Seligenstadt (MyMuell App)",
@@ -22025,6 +22734,15 @@
       "id": "nerdbridge_de"
     },
     {
+      "title": "Sonsbeck",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
+        "city": "Sonsbeck"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
       "title": "Sosberg (Sosberg)",
       "module": "buergerportal_de",
       "default_params": {
@@ -22033,6 +22751,15 @@
         "subdistrict": "Sosberg"
       },
       "id": "buergerportal_de"
+    },
+    {
+      "title": "Soyen",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Soyen"
+      },
+      "id": "app_abfallplus_de"
     },
     {
       "title": "St Ingbert",
@@ -22391,6 +23118,12 @@
       "id": "ics_abfall_export_vcal"
     },
     {
+      "title": "Stadt Waldeck",
+      "module": "waldeck_stadt_de",
+      "default_params": {},
+      "id": "waldeck_stadt_de"
+    },
+    {
       "title": "Stadt Wetzlar",
       "module": "ics",
       "default_params": {},
@@ -22654,6 +23387,15 @@
       "id": "awido_de"
     },
     {
+      "title": "Stephanskirchen",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Stephanskirchen"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
       "title": "STL L\u00fcdenscheid",
       "module": "abfallnavi_de",
       "default_params": {
@@ -22686,6 +23428,15 @@
         "city": "Stolberg"
       },
       "id": "regioentsorgung_de"
+    },
+    {
+      "title": "Straelen",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
+        "city": "Straelen"
+      },
+      "id": "app_abfallplus_de"
     },
     {
       "title": "Strodthagen",
@@ -22747,6 +23498,15 @@
     },
     {
       "title": "Sundern",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Sundern"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
+      "title": "Sundern",
       "module": "lobbe_app",
       "default_params": {
         "city": "Sundern",
@@ -22769,6 +23529,24 @@
         "regex": "HF (.*?),? \\d{1} w\u00f6chentlich.*"
       },
       "id": "ics_swk_herford_de"
+    },
+    {
+      "title": "S\u00f6chtenau",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "S\u00f6chtenau"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
+      "title": "S\u00fcdbrandenburg",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.abfallplus.sbazv",
+        "city": "S\u00fcdbrandenburg"
+      },
+      "id": "app_abfallplus_de"
     },
     {
       "title": "S\u00fcdbrandenburgischer Abfallzweckverband",
@@ -22896,28 +23674,19 @@
       "id": "nerdbridge_de"
     },
     {
+      "title": "Tuntenhausen",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Tuntenhausen"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
       "title": "Tuttlingen",
       "module": "app_abfallplus_de",
       "default_params": {
         "app_id": "de.abfallwecker",
-        "city": "Tuttlingen"
-      },
-      "id": "app_abfallplus_de"
-    },
-    {
-      "title": "Tuttlingen",
-      "module": "app_abfallplus_de",
-      "default_params": {
-        "app_id": "de.k4systems.unterallgaeu",
-        "city": "Tuttlingen"
-      },
-      "id": "app_abfallplus_de"
-    },
-    {
-      "title": "Tuttlingen",
-      "module": "app_abfallplus_de",
-      "default_params": {
-        "app_id": "de.k4systems.willkommen",
         "city": "Tuttlingen"
       },
       "id": "app_abfallplus_de"
@@ -22961,6 +23730,15 @@
         "service_id": "udg"
       },
       "id": "jumomind_de"
+    },
+    {
+      "title": "Uedem",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
+        "city": "Uedem"
+      },
+      "id": "app_abfallplus_de"
     },
     {
       "title": "Uelzen (Landkreis)",
@@ -23253,10 +24031,28 @@
       "id": "vevg_karlsburg_de"
     },
     {
+      "title": "Viersen",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
+        "city": "Viersen"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
       "title": "Vlotho",
       "module": "ics",
       "default_params": {},
       "id": "ics_vlotho_de"
+    },
+    {
+      "title": "Voerde",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
+        "city": "Voerde"
+      },
+      "id": "app_abfallplus_de"
     },
     {
       "title": "Vogelbeck",
@@ -23265,6 +24061,24 @@
         "municipality": "Vogelbeck"
       },
       "id": "nerdbridge_de"
+    },
+    {
+      "title": "Vogtareuth",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Vogtareuth"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
+      "title": "Vogtlandkreis",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.abfallplus.abfallappv",
+        "city": "Vogtlandkreis"
+      },
+      "id": "app_abfallplus_de"
     },
     {
       "title": "Voldagsen",
@@ -23356,24 +24170,6 @@
       "id": "nerdbridge_de"
     },
     {
-      "title": "Waldshut",
-      "module": "app_abfallplus_de",
-      "default_params": {
-        "app_id": "de.k4systems.unterallgaeu",
-        "city": "Waldshut"
-      },
-      "id": "app_abfallplus_de"
-    },
-    {
-      "title": "Waldshut",
-      "module": "app_abfallplus_de",
-      "default_params": {
-        "app_id": "de.k4systems.willkommen",
-        "city": "Waldshut"
-      },
-      "id": "app_abfallplus_de"
-    },
-    {
       "title": "Walhausen (Walhausen)",
       "module": "buergerportal_de",
       "default_params": {
@@ -23403,6 +24199,15 @@
     },
     {
       "title": "Wasserburg",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Wasserburg"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
+      "title": "Wasserburg",
       "module": "ics",
       "default_params": {},
       "id": "ics_mein_abfallkalender_online"
@@ -23428,6 +24233,24 @@
         "municipality": "Weddehagen"
       },
       "id": "nerdbridge_de"
+    },
+    {
+      "title": "Weeze",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
+        "city": "Weeze"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
+      "title": "Wegberg",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
+        "city": "Wegberg"
+      },
+      "id": "app_abfallplus_de"
     },
     {
       "title": "Wegberg (MyMuell App)",
@@ -23476,6 +24299,15 @@
       "id": "app_abfallplus_de"
     },
     {
+      "title": "Weilerswist",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
+        "city": "Weilerswist"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
       "title": "Weilrod",
       "module": "ics",
       "default_params": {},
@@ -23504,6 +24336,15 @@
         "municipality": "Wellersen"
       },
       "id": "nerdbridge_de"
+    },
+    {
+      "title": "Wenden",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Wenden"
+      },
+      "id": "app_abfallplus_de"
     },
     {
       "title": "Wenden",
@@ -23541,6 +24382,15 @@
         "district": "Wermertshausen"
       },
       "id": "123abfallkalender_de"
+    },
+    {
+      "title": "Wesseling",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Wesseling"
+      },
+      "id": "app_abfallplus_de"
     },
     {
       "title": "Westerheim",
@@ -23806,6 +24656,15 @@
     },
     {
       "title": "Wilnsdorf",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.remondis.rheinland",
+        "city": "Wilnsdorf"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
+      "title": "Wilnsdorf",
       "module": "ics",
       "default_params": {
         "regex": "(.+):.*",
@@ -23982,6 +24841,15 @@
       "default_params": {
         "app_id": "de.k4systems.wuerzburg",
         "city": "W\u00fcrzburg"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
+      "title": "Xanten",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
+        "city": "Xanten"
       },
       "id": "app_abfallplus_de"
     },
@@ -24233,6 +25101,15 @@
       "id": "app_abfallplus_de"
     },
     {
+      "title": "Z\u00fclpich",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
+        "city": "Z\u00fclpich"
+      },
+      "id": "app_abfallplus_de"
+    },
+    {
       "title": "\u00d6llingen",
       "module": "buergerportal_de",
       "default_params": {
@@ -24249,6 +25126,15 @@
         "operator": "alb_donau"
       },
       "id": "buergerportal_de"
+    },
+    {
+      "title": "\u00dcbach-Palenberg",
+      "module": "app_abfallplus_de",
+      "default_params": {
+        "app_id": "de.k4systems.muellalarm",
+        "city": "\u00dcbach-Palenberg"
+      },
+      "id": "app_abfallplus_de"
     },
     {
       "title": "\u00dcssinghausen",
@@ -24542,12 +25428,93 @@
       "id": "siunet_it"
     },
     {
+      "title": "Alassio (UD Sopra Ferrovia Condomini)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Sopra Ferrovia Condomini",
+        "municipality": "Alassio"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Alassio (UD sopra Ferrovia porta a porta)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD sopra Ferrovia porta a porta",
+        "municipality": "Alassio"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Alassio (UD sotto Ferrovia)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD sotto Ferrovia",
+        "municipality": "Alassio"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Albenga (UD centro storico)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD centro storico",
+        "municipality": "Albenga"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Albenga (UD porta a porta frazioni)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD porta a porta frazioni",
+        "municipality": "Albenga"
+      },
+      "id": "satservizi_it"
+    },
+    {
       "title": "Albiate",
       "module": "siunet_it",
       "default_params": {
         "comune": "ALBIATE"
       },
       "id": "siunet_it"
+    },
+    {
+      "title": "Albisola Superiore (UD Resto territorio)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Resto territorio",
+        "municipality": "Albisola Superiore"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Albisola Superiore (UD Zona mare e Loc. Ellera)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Zona mare e Loc. Ellera",
+        "municipality": "Albisola Superiore"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Albissola Marina (UD Centro storico)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Centro storico",
+        "municipality": "Albissola Marina"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Albissola Marina (UD Esterne Centro storico)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Esterne Centro storico",
+        "municipality": "Albissola Marina"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Albosaggia",
@@ -24600,6 +25567,14 @@
         "comune": "ALLISTE"
       },
       "id": "siunet_it"
+    },
+    {
+      "title": "Altare",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Altare"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Altavilla Irpina",
@@ -24792,6 +25767,14 @@
       "id": "consorziomedionovarese_it"
     },
     {
+      "title": "Arnasco",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Arnasco"
+      },
+      "id": "satservizi_it"
+    },
+    {
       "title": "ARO Figulinas - DLR Ambiente - Ciclat",
       "module": "junker_app",
       "default_params": {},
@@ -24962,6 +25945,14 @@
       "id": "portapporta_it"
     },
     {
+      "title": "Balestrino",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Balestrino"
+      },
+      "id": "satservizi_it"
+    },
+    {
       "title": "Ballabio",
       "module": "siunet_it",
       "default_params": {
@@ -24984,6 +25975,14 @@
         "municipality": "Barberino Tavarnelle"
       },
       "id": "aliaserviziambientali_it"
+    },
+    {
+      "title": "Bardineto",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Bardineto"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Bari - Amiu Puglia",
@@ -25122,6 +26121,14 @@
       "id": "siunet_it"
     },
     {
+      "title": "Bergeggi",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Bergeggi"
+      },
+      "id": "satservizi_it"
+    },
+    {
       "title": "Bernareggio",
       "module": "cem_ambiente_it",
       "default_params": {
@@ -25220,6 +26227,14 @@
       "id": "consorziomedionovarese_it"
     },
     {
+      "title": "Boissano",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Boissano"
+      },
+      "id": "satservizi_it"
+    },
+    {
       "title": "Bolzano Novarese",
       "module": "consorziomedionovarese_it",
       "default_params": {
@@ -25240,6 +26255,14 @@
       "module": "junker_app",
       "default_params": {},
       "id": "junker_app"
+    },
+    {
+      "title": "Borgio Verezzi",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Borgio Verezzi"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Borgo Mantovano",
@@ -25324,6 +26347,14 @@
       "module": "junker_app",
       "default_params": {},
       "id": "junker_app"
+    },
+    {
+      "title": "Bormida",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Bormida"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Bosio",
@@ -25554,6 +26585,33 @@
       "id": "junker_app"
     },
     {
+      "title": "Cairo Montenotte (UD centro storico)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD centro storico",
+        "municipality": "Cairo Montenotte"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Cairo Montenotte (UD Zona A)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Zona A",
+        "municipality": "Cairo Montenotte"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Cairo Montenotte (UD Zona B)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Zona B",
+        "municipality": "Cairo Montenotte"
+      },
+      "id": "satservizi_it"
+    },
+    {
       "title": "Calatafimi Segesta",
       "module": "junker_app",
       "default_params": {},
@@ -25590,6 +26648,22 @@
         "municipality": "Calenzano"
       },
       "id": "aliaserviziambientali_it"
+    },
+    {
+      "title": "Calice Ligure",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Calice Ligure"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Calizzano",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Calizzano"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Calolziocorte",
@@ -25813,6 +26887,14 @@
         "comune": "CARATE BRIANZA"
       },
       "id": "siunet_it"
+    },
+    {
+      "title": "Carcare",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Carcare"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Carenno",
@@ -26201,6 +27283,14 @@
       "id": "mantovaambiente_it"
     },
     {
+      "title": "Castelbianco",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Castelbianco"
+      },
+      "id": "satservizi_it"
+    },
+    {
       "title": "Castelbuono - Castelbuono Ambiente srl",
       "module": "junker_app",
       "default_params": {},
@@ -26392,10 +27482,36 @@
       "id": "portapporta_it"
     },
     {
+      "title": "Celle Ligure (UD Centro storico)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Centro storico",
+        "municipality": "Celle Ligure"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Celle Ligure (UD condominiale e singole)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD condominiale e singole",
+        "municipality": "Celle Ligure"
+      },
+      "id": "satservizi_it"
+    },
+    {
       "title": "CEM Ambiente",
       "module": "cem_ambiente_it",
       "default_params": {},
       "id": "cem_ambiente_it"
+    },
+    {
+      "title": "Cengio",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Cengio"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Ceresara",
@@ -26404,6 +27520,24 @@
         "comune": "Ceresara"
       },
       "id": "mantovaambiente_it"
+    },
+    {
+      "title": "Ceriale (UD Zona A)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Zona A",
+        "municipality": "Ceriale"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Ceriale (UD Zona B)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Zona B",
+        "municipality": "Ceriale"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Ceriano Laghetto",
@@ -26598,6 +27732,14 @@
       "module": "junker_app",
       "default_params": {},
       "id": "junker_app"
+    },
+    {
+      "title": "Cisano sul Neva",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Cisano sul Neva"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Cisterna di Latina - Cisterna Ambiente",
@@ -26930,6 +28072,14 @@
       "id": "junker_app"
     },
     {
+      "title": "Cosseria",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Cosseria"
+      },
+      "id": "satservizi_it"
+    },
+    {
       "title": "Costa Masnaga",
       "module": "siunet_it",
       "default_params": {
@@ -27046,6 +28196,14 @@
       "module": "junker_app",
       "default_params": {},
       "id": "junker_app"
+    },
+    {
+      "title": "Dego",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Dego"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Dervio",
@@ -27230,6 +28388,14 @@
       "id": "siunet_it"
     },
     {
+      "title": "Erli",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Erli"
+      },
+      "id": "satservizi_it"
+    },
+    {
       "title": "Erve",
       "module": "siunet_it",
       "default_params": {
@@ -27319,6 +28485,33 @@
         "town_id": "1"
       },
       "id": "geovest_it"
+    },
+    {
+      "title": "Finale Ligure (UD con tessera elettronica)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD con tessera elettronica",
+        "municipality": "Finale Ligure"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Finale Ligure (UD Condominiali)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Condominiali",
+        "municipality": "Finale Ligure"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Finale Ligure (UD mastelli)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD mastelli",
+        "municipality": "Finale Ligure"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Firenze",
@@ -27504,6 +28697,14 @@
       "id": "siunet_it"
     },
     {
+      "title": "Garlenda",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Garlenda"
+      },
+      "id": "satservizi_it"
+    },
+    {
       "title": "Gattico-Veruno",
       "module": "consorziomedionovarese_it",
       "default_params": {
@@ -27626,6 +28827,22 @@
       "module": "junker_app",
       "default_params": {},
       "id": "junker_app"
+    },
+    {
+      "title": "Giustenice",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Giustenice"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Giusvalla",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Giusvalla"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Goito",
@@ -28114,6 +29331,24 @@
       "id": "junker_app"
     },
     {
+      "title": "Laigueglia (UD Centro storico e via dei Pini)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Centro storico e via dei Pini",
+        "municipality": "Laigueglia"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Laigueglia (UD)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD",
+        "municipality": "Laigueglia"
+      },
+      "id": "satservizi_it"
+    },
+    {
       "title": "Lamporecchio",
       "module": "aliaserviziambientali_it",
       "default_params": {
@@ -28305,6 +29540,24 @@
       "id": "siunet_it"
     },
     {
+      "title": "Loano (UD Zona centro)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Zona centro",
+        "municipality": "Loano"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Loano (UD Zona esterna)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Zona esterna",
+        "municipality": "Loano"
+      },
+      "id": "satservizi_it"
+    },
+    {
       "title": "Locate Di Triulzi",
       "module": "siunet_it",
       "default_params": {
@@ -28409,6 +29662,14 @@
       "id": "consorziomedionovarese_it"
     },
     {
+      "title": "Magliolo",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Magliolo"
+      },
+      "id": "satservizi_it"
+    },
+    {
       "title": "Magnacavallo",
       "module": "mantovaambiente_it",
       "default_params": {
@@ -28431,6 +29692,14 @@
         "comune": "MALGRATE"
       },
       "id": "siunet_it"
+    },
+    {
+      "title": "Mallare",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Mallare"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Mandas - C.A.P.R.I.",
@@ -28807,6 +30076,14 @@
       "id": "consorziomedionovarese_it"
     },
     {
+      "title": "Millesimo",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Millesimo"
+      },
+      "id": "satservizi_it"
+    },
+    {
       "title": "Minerva Ambiente",
       "module": "junker_app",
       "default_params": {},
@@ -28817,6 +30094,14 @@
       "module": "junker_app",
       "default_params": {},
       "id": "junker_app"
+    },
+    {
+      "title": "Mioglia",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Mioglia"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Miramare Service Srl",
@@ -29255,12 +30540,28 @@
       "id": "junker_app"
     },
     {
+      "title": "Murialdo",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Murialdo"
+      },
+      "id": "satservizi_it"
+    },
+    {
       "title": "Narni",
       "module": "siunet_it",
       "default_params": {
         "comune": "NARNI"
       },
       "id": "siunet_it"
+    },
+    {
+      "title": "Nasino",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Nasino"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Nebbiuno",
@@ -29305,6 +30606,14 @@
         "comune": "NOGAROLE ROCCA"
       },
       "id": "siunet_it"
+    },
+    {
+      "title": "Noli",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Noli"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Nonantola",
@@ -29405,6 +30714,14 @@
       "id": "siunet_it"
     },
     {
+      "title": "Onzo",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Onzo"
+      },
+      "id": "satservizi_it"
+    },
+    {
       "title": "Oppeano",
       "module": "siunet_it",
       "default_params": {
@@ -29426,6 +30743,14 @@
         "gestore": "rea"
       },
       "id": "portapporta_it"
+    },
+    {
+      "title": "Orco Feglino",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Orco Feglino"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Oristano - Formula Ambiente Spa",
@@ -29470,6 +30795,22 @@
         "municipality": "Orta San Giulio"
       },
       "id": "consorziomedionovarese_it"
+    },
+    {
+      "title": "Ortovero",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Ortovero"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Osiglia",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Osiglia"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Osimo - Astea",
@@ -29547,6 +30888,14 @@
       "module": "junker_app",
       "default_params": {},
       "id": "junker_app"
+    },
+    {
+      "title": "Pallare",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Pallare"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Palombara Sabina",
@@ -29727,6 +31076,24 @@
       "id": "junker_app"
     },
     {
+      "title": "Pietra Ligure (UD Levante Maremola)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Levante Maremola",
+        "municipality": "Pietra Ligure"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Pietra Ligure (UD Ponente Maremola)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Ponente Maremola",
+        "municipality": "Pietra Ligure"
+      },
+      "id": "satservizi_it"
+    },
+    {
       "title": "Pietrabruna",
       "module": "junker_app",
       "default_params": {},
@@ -29778,6 +31145,14 @@
         "municipality": "Pistoia"
       },
       "id": "aliaserviziambientali_it"
+    },
+    {
+      "title": "Plodio",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Plodio"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Podenzana (ERSU)",
@@ -29874,6 +31249,14 @@
         "comune": "Ponti sul Mincio"
       },
       "id": "mantovaambiente_it"
+    },
+    {
+      "title": "Pontinvrea",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Pontinvrea"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Pontremoli (ERSU)",
@@ -30038,6 +31421,14 @@
       "id": "junker_app"
     },
     {
+      "title": "Quiliano",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Quiliano"
+      },
+      "id": "satservizi_it"
+    },
+    {
       "title": "Quingentole",
       "module": "mantovaambiente_it",
       "default_params": {
@@ -30134,6 +31525,14 @@
       "module": "junker_app",
       "default_params": {},
       "id": "junker_app"
+    },
+    {
+      "title": "Rialto",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Rialto"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Ricaldone",
@@ -30276,6 +31675,14 @@
         "comune": "Rocca Grimalda"
       },
       "id": "econetsrl_eu"
+    },
+    {
+      "title": "Roccavignale",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Roccavignale"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Roccella Ionica - Jonica Multiservizi Spa",
@@ -30788,6 +32195,30 @@
       "id": "junker_app"
     },
     {
+      "title": "Sassello (UD Porta a Porta)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Porta a Porta",
+        "municipality": "Sassello"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Sassello (UD raccolta di prossimit\u00e0)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD raccolta di prossimit\u00e0",
+        "municipality": "Sassello"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "SAT Servizi Ambientali Territoriali",
+      "module": "satservizi_it",
+      "default_params": {},
+      "id": "satservizi_it"
+    },
+    {
       "title": "Savno Servizi",
       "module": "savnoservizi_it",
       "default_params": {},
@@ -31097,6 +32528,24 @@
       "id": "junker_app"
     },
     {
+      "title": "Spotorno (UD Zona a monte circonvallazione)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Zona a monte circonvallazione",
+        "municipality": "Spotorno"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Spotorno (UD Zona Centro storico e valle circonvallazione)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Zona Centro storico e valle circonvallazione",
+        "municipality": "Spotorno"
+      },
+      "id": "satservizi_it"
+    },
+    {
       "title": "Squillace - Sieco Spa",
       "module": "junker_app",
       "default_params": {},
@@ -31125,6 +32574,24 @@
       "module": "junker_app",
       "default_params": {},
       "id": "junker_app"
+    },
+    {
+      "title": "Stella (UD Casette)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Casette",
+        "municipality": "Stella"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Stella (UD Mastello)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Mastello",
+        "municipality": "Stella"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Stellanello",
@@ -31301,6 +32768,14 @@
       "module": "junker_app",
       "default_params": {},
       "id": "junker_app"
+    },
+    {
+      "title": "Toirano",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Toirano"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Toro",
@@ -31564,6 +33039,33 @@
       "id": "junker_app"
     },
     {
+      "title": "Urbe (UD Casette)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Casette",
+        "municipality": "Urbe"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Urbe (UD Porta a Porta)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Porta a Porta",
+        "municipality": "Urbe"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Urbe (UD Vara)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Vara",
+        "municipality": "Urbe"
+      },
+      "id": "satservizi_it"
+    },
+    {
       "title": "Usmate Velate",
       "module": "cem_ambiente_it",
       "default_params": {
@@ -31592,6 +33094,14 @@
         "municipality": "Uzzano"
       },
       "id": "aliaserviziambientali_it"
+    },
+    {
+      "title": "Vado Ligure",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Vado Ligure"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Vaglia",
@@ -31676,6 +33186,14 @@
       "id": "consorziomedionovarese_it"
     },
     {
+      "title": "Varazze",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Varazze"
+      },
+      "id": "satservizi_it"
+    },
+    {
       "title": "Varedo",
       "module": "siunet_it",
       "default_params": {
@@ -31722,6 +33240,14 @@
       "id": "siunet_it"
     },
     {
+      "title": "Vendone",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Vendone"
+      },
+      "id": "satservizi_it"
+    },
+    {
       "title": "Verano Brianza",
       "module": "siunet_it",
       "default_params": {
@@ -31766,6 +33292,14 @@
       "module": "junker_app",
       "default_params": {},
       "id": "junker_app"
+    },
+    {
+      "title": "Vezzi Portio",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Vezzi Portio"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Viagrande",
@@ -32053,9 +33587,23 @@
         "comune": "ZIBIDO SAN GIACOMO"
       },
       "id": "siunet_it"
+    },
+    {
+      "title": "Zuccarello",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Zuccarello"
+      },
+      "id": "satservizi_it"
     }
   ],
   "Japan": [
+    {
+      "title": "Gomisuke (\u30b4\u30df\u30b9\u30b1)",
+      "module": "gomisuke_jp",
+      "default_params": {},
+      "id": "gomisuke_jp"
+    },
     {
       "title": "Osaka City (\u5927\u962a\u5e02)",
       "module": "city_osaka_lg_jp",
@@ -32067,6 +33615,30 @@
       "module": "delight_system_com",
       "default_params": {},
       "id": "delight_system_com"
+    },
+    {
+      "title": "\u5c0f\u91d1\u4e95\u5e02 / Koganei",
+      "module": "gomisuke_jp",
+      "default_params": {
+        "app_id": "0013"
+      },
+      "id": "gomisuke_jp"
+    },
+    {
+      "title": "\u6b66\u8535\u6751\u5c71\u5e02 / Musashimurayama",
+      "module": "gomisuke_jp",
+      "default_params": {
+        "app_id": "0034"
+      },
+      "id": "gomisuke_jp"
+    },
+    {
+      "title": "\u9577\u5ca1\u4eac\u5e02 / Nagaokakyo",
+      "module": "gomisuke_jp",
+      "default_params": {
+        "app_id": "0027"
+      },
+      "id": "gomisuke_jp"
     }
   ],
   "Liechtenstein": [
@@ -35640,6 +37212,12 @@
       "id": "mojiodpadki_si"
     },
     {
+      "title": "OKP Roga\u0161ka Slatina",
+      "module": "okp_si",
+      "default_params": {},
+      "id": "okp_si"
+    },
+    {
       "title": "Pivka",
       "module": "ics",
       "default_params": {},
@@ -36234,6 +37812,14 @@
       "id": "trollhattanenergi_se"
     },
     {
+      "title": "Tyres\u00f6",
+      "module": "avfallsapp_se",
+      "default_params": {
+        "service_provider": "tyreso"
+      },
+      "id": "avfallsapp_se"
+    },
+    {
       "title": "Uddevalla Energi",
       "module": "uddevallaenergi_se",
       "default_params": {},
@@ -36418,6 +38004,14 @@
       "id": "aarberg_ch"
     },
     {
+      "title": "Adliswil",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "adliswil"
+      },
+      "id": "openerz_metaodi_ch"
+    },
+    {
       "title": "Affeltrangen",
       "module": "kvatg_ch",
       "default_params": {
@@ -36504,10 +38098,26 @@
       "id": "kvatg_ch"
     },
     {
+      "title": "Basel",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "basel"
+      },
+      "id": "openerz_metaodi_ch"
+    },
+    {
       "title": "Basel-Stadt",
       "module": "data_bs_ch",
       "default_params": {},
       "id": "data_bs_ch"
+    },
+    {
+      "title": "Bassersdorf",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "bassersdorf"
+      },
+      "id": "openerz_metaodi_ch"
     },
     {
       "title": "Beinwil am See",
@@ -36686,6 +38296,14 @@
       "id": "kvatg_ch"
     },
     {
+      "title": "D\u00fcbendorf",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "duebendorf"
+      },
+      "id": "openerz_metaodi_ch"
+    },
+    {
       "title": "Ebnat-Kappel",
       "module": "zab_ch",
       "default_params": {
@@ -36708,6 +38326,14 @@
         "community": "Egnach"
       },
       "id": "kvatg_ch"
+    },
+    {
+      "title": "Embrach",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "embrach"
+      },
+      "id": "openerz_metaodi_ch"
     },
     {
       "title": "Entsorgung + Recycling Stadt Bern",
@@ -36896,6 +38522,14 @@
       "id": "ics_gossau_zh_ch"
     },
     {
+      "title": "Gossau ZH",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "gossau-zh"
+      },
+      "id": "openerz_metaodi_ch"
+    },
+    {
       "title": "Gottlieben",
       "module": "kvatg_ch",
       "default_params": {
@@ -37013,12 +38647,28 @@
       "id": "kvatg_ch"
     },
     {
+      "title": "Hombrechtikon",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "hombrechtikon"
+      },
+      "id": "openerz_metaodi_ch"
+    },
+    {
       "title": "Homburg",
       "module": "kvatg_ch",
       "default_params": {
         "community": "Homburg"
       },
       "id": "kvatg_ch"
+    },
+    {
+      "title": "Horgen",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "horgen"
+      },
+      "id": "openerz_metaodi_ch"
     },
     {
       "title": "Horn",
@@ -37099,6 +38749,14 @@
       "id": "kvatg_ch"
     },
     {
+      "title": "Kilchberg",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "kilchberg"
+      },
+      "id": "openerz_metaodi_ch"
+    },
+    {
       "title": "Kirchberg",
       "module": "zab_ch",
       "default_params": {
@@ -37141,6 +38799,14 @@
         "municipality": "K\u00f6niz"
       },
       "id": "koeniz_ch"
+    },
+    {
+      "title": "Langnau am Albis",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "langnau"
+      },
+      "id": "openerz_metaodi_ch"
     },
     {
       "title": "Langrickenbach",
@@ -37443,6 +39109,14 @@
       "id": "localcities_ch"
     },
     {
+      "title": "Oberrieden",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "oberrieden"
+      },
+      "id": "openerz_metaodi_ch"
+    },
+    {
       "title": "Oberuzwil",
       "module": "zab_ch",
       "default_params": {
@@ -37566,6 +39240,14 @@
       "id": "gaf_fricktal_ch"
     },
     {
+      "title": "Richterswil",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "richterswil"
+      },
+      "id": "openerz_metaodi_ch"
+    },
+    {
       "title": "Rickenbach",
       "module": "zab_ch",
       "default_params": {
@@ -37613,6 +39295,14 @@
         "municipality_id": "5525"
       },
       "id": "localcities_ch"
+    },
+    {
+      "title": "R\u00fcschlikon",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "rueschlikon"
+      },
+      "id": "openerz_metaodi_ch"
     },
     {
       "title": "Salenstein",
@@ -37687,6 +39377,14 @@
     },
     {
       "title": "Seon",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "seon"
+      },
+      "id": "openerz_metaodi_ch"
+    },
+    {
+      "title": "Seon",
       "module": "ics",
       "default_params": {},
       "id": "ics_seon_ch"
@@ -37731,6 +39429,14 @@
         "municipality": "Spiegel"
       },
       "id": "koeniz_ch"
+    },
+    {
+      "title": "St. Gallen",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "stgallen"
+      },
+      "id": "openerz_metaodi_ch"
     },
     {
       "title": "Stadt B\u00fclach",
@@ -37813,6 +39519,14 @@
         "municipality": "Thal"
       },
       "id": "a_region_ch"
+    },
+    {
+      "title": "Thalwil",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "thalwil"
+      },
+      "id": "openerz_metaodi_ch"
     },
     {
       "title": "Therwil",
@@ -37904,6 +39618,14 @@
       "id": "a_region_ch"
     },
     {
+      "title": "Uster",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "uster"
+      },
+      "id": "openerz_metaodi_ch"
+    },
+    {
       "title": "Uttwil",
       "module": "kvatg_ch",
       "default_params": {
@@ -37986,6 +39708,14 @@
       "id": "localcities_ch"
     },
     {
+      "title": "Wangen-Br\u00fcttisellen",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "wangen-bruttisellen"
+      },
+      "id": "openerz_metaodi_ch"
+    },
+    {
       "title": "Warth-Weiningen",
       "module": "kvatg_ch",
       "default_params": {
@@ -38018,6 +39748,14 @@
       "id": "kvatg_ch"
     },
     {
+      "title": "Wetzikon",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "wetzikon"
+      },
+      "id": "openerz_metaodi_ch"
+    },
+    {
       "title": "Wetzikon ZH",
       "module": "wetzikon_zh_ch",
       "default_params": {},
@@ -38028,6 +39766,14 @@
       "module": "ics",
       "default_params": {},
       "id": "ics_mopage_ch"
+    },
+    {
+      "title": "Wiesendangen",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "wiesendangen"
+      },
+      "id": "openerz_metaodi_ch"
     },
     {
       "title": "Wigoltingen",
@@ -38063,6 +39809,14 @@
     },
     {
       "title": "Winterthur",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "winterthur"
+      },
+      "id": "openerz_metaodi_ch"
+    },
+    {
+      "title": "Winterthur",
       "module": "winterthur_ch",
       "default_params": {},
       "id": "winterthur_ch"
@@ -38090,6 +39844,14 @@
         "municipality": "Wuppenau"
       },
       "id": "zab_ch"
+    },
+    {
+      "title": "W\u00e4denswil",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "waedenswil"
+      },
+      "id": "openerz_metaodi_ch"
     },
     {
       "title": "W\u00e4ldi",
@@ -38177,6 +39939,14 @@
         "municipality": "Zuzwil"
       },
       "id": "zab_ch"
+    },
+    {
+      "title": "Z\u00fcrich",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "zurich"
+      },
+      "id": "openerz_metaodi_ch"
     }
   ],
   "United Kingdom": [

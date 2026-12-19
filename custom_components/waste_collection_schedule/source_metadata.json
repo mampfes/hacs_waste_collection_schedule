@@ -97,7 +97,9 @@
   },
   "brisbane_qld_gov_au": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/brisbane_qld_gov_au.md",
-    "howto": {},
+    "howto": {
+      "en": "Enter the suburb, the street name with its abbreviated type (e.g. 'Park Rd') and the street number as listed in the council's open data at https://data.brisbane.qld.gov.au/explore/dataset/waste-collection-days-collection-days/. Put a unit number before the house number ('8/1') and any suffix after it ('12A'). Green bin days are listed for every address, including units without a green bin."
+    },
     "urls": {}
   },
   "bundaberg_qld_gov_au": {
@@ -1512,8 +1514,8 @@
   "data_umweltprofis_at": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/data_umweltprofis_at.md",
     "howto": {
-      "de": "Geben Sie Ihre Adresse genau so an, wie sie unter https://www.umweltprofis.at/allgemein/module/wann_wird_mein_abfall_abgeholt.html angeboten wird: Bezirk, Gemeinde, Straße und Hausnummer. Wird eine Abfallart in mehreren Intervallen angeboten (z. B. Restabfall 2- oder 4-wöchentlich), wird das erste auf der Seite genannte verwendet.",
-      "en": "Enter your address exactly as it is offered at https://www.umweltprofis.at/allgemein/module/wann_wird_mein_abfall_abgeholt.html: district (Bezirk), municipality, street and house number. Where a type is offered at several intervals (for example Restabfall 2- or 4-weekly), the first one the page lists is used."
+      "de": "Geben Sie Ihre Adresse genau so an, wie sie unter https://www.ooe-umweltverbaende.at/allgemein/module/wann_wird_mein_abfall_abgeholt.html angeboten wird: Bezirk, Gemeinde, Straße und Hausnummer. Wird eine Abfallart in mehreren Intervallen angeboten (z. B. Restabfall 2- oder 4-wöchentlich), wird das erste auf der Seite genannte verwendet.",
+      "en": "Enter your address exactly as it is offered at https://www.ooe-umweltverbaende.at/allgemein/module/wann_wird_mein_abfall_abgeholt.html: district (Bezirk), municipality, street and house number. Where a type is offered at several intervals (for example Restabfall 2- or 4-weekly), the first one the page lists is used."
     },
     "urls": {}
   },
@@ -2802,17 +2804,17 @@
     },
     "urls": {}
   },
+  "app_abfallplus_de": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/app_abfallplus_de.md",
+    "howto": {},
+    "urls": {}
+  },
   "buergerportal_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/buergerportal_de.md",
     "howto": {
       "de": "1. Öffne das Bürgerportal deines Betreibers und wähle 'Abfuhrkalender'.\n2. Wähle deinen Ort (district). Enthält er ein Komma (z. B. 'Bullay, Bullay'), trenne ihn auf: der Teil vor dem Komma ist `district`, der Teil danach `subdistrict` — auch wenn beide gleich sind. Lasse `subdistrict` nur leer, wenn kein Komma vorhanden ist.\n3. Wähle Straße und Hausnummer.",
       "en": "1. Open your operator's Bürgerportal and select 'Abfuhrkalender'.\n2. Choose your district (Ort). If it contains a comma (e.g. 'Bullay, Bullay'), split it: the part before the comma is `district`, the part after is `subdistrict` — even if both parts are identical. Leave `subdistrict` empty only if there is no comma.\n3. Choose your street and house number."
     },
-    "urls": {}
-  },
-  "app_abfallplus_de": {
-    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/app_abfallplus_de.md",
-    "howto": {},
     "urls": {}
   },
   "lobbe_app": {
@@ -2859,8 +2861,8 @@
   "amberg_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/amberg_de.md",
     "howto": {
-      "de": "Besuchen Sie https://amberg.de/abfallberatung/abfuhrkalender-2026, suchen Sie Ihre Straße in der Tabelle, und notieren Sie das Abfuhrgebiet (z. B. A1). Sie können dann entweder den Straßennamen oder das Abfuhrgebiet direkt verwenden.",
-      "en": "Visit https://amberg.de/abfallberatung/abfuhrkalender-2026, look up your street in the table, and note the zone code (e.g. A1). You can then use either the street name or the zone code directly."
+      "de": "Besuchen Sie https://amberg.de/abfallberatung/, suchen Sie Ihre Straße in der Tabelle, und notieren Sie das Abfuhrgebiet (z. B. A1). Sie können dann entweder den Straßennamen oder das Abfuhrgebiet direkt verwenden.",
+      "en": "Visit https://amberg.de/abfallberatung/, look up your street in the table, and note the zone code (e.g. A1). You can then use either the street name or the zone code directly."
     },
     "urls": {}
   },
@@ -3320,6 +3322,11 @@
       "de": "Straße wie unter https://www.gelbe-tonne-muenchen-ost.de/abfuhrkalender eingeben (z.B. 'Balanstr.'). Eine Hausnummer ist nur bei Straßen nötig, die auf mehrere Abfuhrbezirke aufgeteilt sind; ohne sie bietet das Formular die gültigen Bereiche an.",
       "en": "Enter the street as listed at https://www.gelbe-tonne-muenchen-ost.de/abfuhrkalender (e.g. 'Balanstr.'). A house number is only needed for streets split between collection districts; without it the form offers the valid ranges."
     },
+    "urls": {}
+  },
+  "gelbe_tonne_muenchen_west_de": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/gelbe_tonne_muenchen_west_de.md",
+    "howto": {},
     "urls": {}
   },
   "ics_gelbersack_stuttgart_de": {
@@ -3969,7 +3976,8 @@
   "ics_stadt_mainhausen_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/ics/stadt_mainhausen_de.md",
     "howto": {
-      "en": "- Go to <https://www.mainhausen.de/download-muellkalender> and select your street name.\n- Right-click on `Download Kalenderdatei nur Bezirke mit *selected street name*` and copy link address.\n- Use this link as the `url` parameter.\n"
+      "de": "- Suche deine Straße in der Bezirkstabelle im [Abfallkalender der Gemeinde](https://www.mainhausen.de/bauen-umwelt-abfall/abfallwirtschaft/abfallkalender).\n- Wähle unter „Individuellen Abfallkalender erstellen“ die Kachel „Müllabfuhr Bezirk“ mit deiner Bezirksnummer.\n- Klicke auf „Importieren“ und kopiere die Link-Adresse der Schaltfläche „.ics“.\n- Verwende den HTTPS-Link als `url`. Ersetze in bestehenden Konfigurationen die alte Adresse mit `/municipal/subscribe/trash/`.\n",
+      "en": "- Find your street in the district table on the [municipal waste calendar](https://www.mainhausen.de/bauen-umwelt-abfall/abfallwirtschaft/abfallkalender).\n- Under \"Individuellen Abfallkalender erstellen\", select \"Müllabfuhr Bezirk\" with your district number.\n- Click \"Importieren\" and copy the link address of the \".ics\" button.\n- Use the HTTPS link as the `url` parameter. Replace any old `/municipal/subscribe/trash/` URL in your configuration.\n"
     },
     "urls": {}
   },
@@ -4000,6 +4008,14 @@
     "howto": {
       "de": "Ihre Abfuhrbezirksnummer (1-5). Ermitteln Sie Ihren Bezirk unter https://www.verl.de/rathaus/aktuelles/digitaler-umweltkalender/abfallbezirke",
       "en": "Your collection district number (1-5). Find yours at https://www.verl.de/rathaus/aktuelles/digitaler-umweltkalender/abfallbezirke"
+    },
+    "urls": {}
+  },
+  "waldeck_stadt_de": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/waldeck_stadt_de.md",
+    "howto": {
+      "de": "Wählen Sie Ihren Ortsteil und anschließend Ihre Straße aus der Liste, die für diesen Ortsteil geladen wird.",
+      "en": "Select your district (Ortsteil), then your street from the list that loads for that district."
     },
     "urls": {}
   },
@@ -4466,6 +4482,14 @@
     },
     "urls": {}
   },
+  "satservizi_it": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/satservizi_it.md",
+    "howto": {
+      "en": "Enter your municipality as named on satservizi.org. Only municipalities split into collection areas need the area, exactly as SAT names it (for example 'UD centro storico'); leave it empty otherwise. The dates are the days waste is put out. Borghetto Santo Spirito, Casanova Lerrone, Castelvecchio di Rocca Barbena, Massimino, Piana Crixia, Tovo San Giacomo and Villanova d'Albenga have no calendar published by SAT yet.",
+      "it": "Inserisci il comune come indicato su satservizi.org. La zona serve solo per i comuni divisi in aree di raccolta, con il nome esatto usato da SAT (per esempio 'UD centro storico'); altrimenti lasciala vuota. Le date sono i giorni di esposizione dei rifiuti. Borghetto Santo Spirito, Casanova Lerrone, Castelvecchio di Rocca Barbena, Massimino, Piana Crixia, Tovo San Giacomo e Villanova d'Albenga non hanno ancora un calendario pubblicato da SAT."
+    },
+    "urls": {}
+  },
   "amsa_it": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/amsa_it.md",
     "howto": {
@@ -4671,6 +4695,13 @@
     "howto": {
       "en": "Visit [https://araccolta.it/#calendario](https://araccolta.it/#calendario) and select your district (Quartiere) write the argument exactly like in the URL after clicking on your district.",
       "it": "Visita [https://araccolta.it/#calendario](https://araccolta.it/#calendario) e seleziona il tuo quartiere, scrivi l'argomento esattamente come nell'URL dopo aver cliccato sul tuo quartiere."
+    },
+    "urls": {}
+  },
+  "gomisuke_jp": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/gomisuke_jp.md",
+    "howto": {
+      "en": "Select your municipality and then your collection area. The area is shown in the municipality's Gomisuke app after selecting your neighbourhood (e.g. `1` for the first area, or the neighbourhood name like `本町、中藤、中央、神明、学園3丁目`)."
     },
     "urls": {}
   },
@@ -5748,6 +5779,14 @@
       "url_www_findmyaddress_co_uk": "https://www.findmyaddress.co.uk/"
     }
   },
+  "okp_si": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/okp_si.md",
+    "howto": {
+      "en": "Enter the municipality (Rogaška Slatina, Rogatec, Šmarje pri Jelšah, Podčetrtek, Kozje or Bistrica ob Sotli) and the settlement or street as listed on https://odvoz.okp.si/iskalnik/index. A house number is only needed where a settlement is collected on several days (marked 'del*' in the schedule).",
+      "sl": "Vpišite občino (Rogaška Slatina, Rogatec, Šmarje pri Jelšah, Podčetrtek, Kozje ali Bistrica ob Sotli) ter naselje ali ulico, kot je zapisana na https://odvoz.okp.si/iskalnik/index. Hišna številka je potrebna le, kadar je odvoz v naselju razdeljen na več dni (oznaka 'del*' v urniku)."
+    },
+    "urls": {}
+  },
   "prodnik_si": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/prodnik_si.md",
     "howto": {
@@ -5823,7 +5862,7 @@
   "vattenmiljoresurs_se": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/vattenmiljoresurs_se.md",
     "howto": {
-      "en": "Find your address on the provider website for your municipality and enter it exactly as shown (street name and number)."
+      "en": "Find your address on the provider website for your municipality and enter it exactly as shown, including any letter after the number. Add the town if several towns share the address, e.g. 'Algatan 3, Sveg'."
     },
     "urls": {}
   },
@@ -6184,6 +6223,15 @@
     },
     "urls": {}
   },
+  "openerz_metaodi_ch": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/openerz_metaodi_ch.md",
+    "howto": {
+      "de": "Wählen Sie Ihre Region. Geben Sie eine Postleitzahl ein, wenn die Region eine verwendet (zum Beispiel Zürich); bei Regionen ohne Postleitzahl wie Basel oder St. Gallen lassen Sie das Feld leer. Anschließend wählen Sie ein Sammelgebiet, falls die Region welche anbietet — das Feld entfällt, wenn die API keines listet.",
+      "en": "Select your region. Enter a postcode if the region uses one (for example Zürich); leave it empty for regions that do not, such as Basel or St. Gallen. Then pick a collection area if the region has any — the field is skipped when the API lists none.",
+      "fr": "Sélectionnez votre région. Saisissez un code postal si la région en utilise un (comme Zurich) ; laissez le champ vide pour les régions sans code postal, comme Bâle ou Saint-Gall. Choisissez ensuite une zone de collecte si la région en propose — le champ est masqué lorsque l'API n'en liste aucune."
+    },
+    "urls": {}
+  },
   "kvatg_ch": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/kvatg_ch.md",
     "howto": {
@@ -6363,15 +6411,6 @@
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/ics/muensingen_ch.md",
     "howto": {
       "en": "- Go to [Abfallkalender](https://www.muensingen.ch/de/verwaltung/dienstleistungen/detail/detail.php?i=90) to get the url of the ICal file.\n- Replace the URL in the Example section with the url of the ICal file.\n- Replace the year in the url with `{%Y}`.\n"
-    },
-    "urls": {}
-  },
-  "openerz_metaodi_ch": {
-    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/openerz_metaodi_ch.md",
-    "howto": {
-      "de": "Wählen Sie Ihre Region. Geben Sie eine Postleitzahl ein, wenn die Region eine verwendet (zum Beispiel Zürich oder Langnau); einige Regionen wie Basel tun das nicht. Anschließend wählen Sie ein Sammelgebiet, falls die Region welche anbietet — das Feld entfällt, wenn die API keines listet.",
-      "en": "Select your region. Enter a postcode if the region uses one (for example Zürich or Langnau); some regions such as Basel do not. Then pick a collection area if the region has any — the field is skipped when the API lists none.",
-      "fr": "Sélectionnez votre région. Saisissez un code postal si la région en utilise un (tels que Zurich ou Langnau) ; certaines régions comme Bâle n'en ont pas. Choisissez ensuite une zone de collecte si la région en propose — le champ est masqué lorsque l'API n'en liste aucune."
     },
     "urls": {}
   },

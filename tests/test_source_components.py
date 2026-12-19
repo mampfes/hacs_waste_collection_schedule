@@ -282,6 +282,87 @@ def test_anne_arundel_clips_the_window_after_moves():
     assert date(2026, 12, 25) not in dates
 
 
+def test_avfallsapp_tyreso_config_flow_and_waste_type_icons() -> None:
+    from waste_collection_schedule import Icons
+    from waste_collection_schedule.exceptions import (
+        SourceArgumentNotFound,
+        SourceArgumentRequiredWithSuggestions,
+    )
+    from waste_collection_schedule.source.avfallsapp_se import SERVICE_PROVIDERS, Source
+
+    expected_token = SERVICE_PROVIDERS["tyreso"]["app_token"]
+
+    register_response = MagicMock(ok=True, text="")
+    source = Source("tyreso", street_address="Bollmoravägen")
+    with (
+        patch(
+            "waste_collection_schedule.source.avfallsapp_se.requests.post",
+            return_value=register_response,
+        ) as post,
+        pytest.raises(SourceArgumentRequiredWithSuggestions) as device_error,
+    ):
+        source.fetch_for_config_flow()
+
+    device_id = next(iter(device_error.value.suggestions))
+    assert post.call_args.args[0] == "https://tyreso.avfallsapp.se/api/nova/v1/register"
+    assert (
+        post.call_args.kwargs["headers"]["Authorization"] == f"Bearer {expected_token}"
+    )
+    assert post.call_args.kwargs["headers"]["X-App-Version"] == "1.0.4"
+
+    # Empty list response (no matching address) raises SourceArgumentNotFound
+    empty_search = MagicMock()
+    empty_search.json.return_value = []
+    source_no_match = Source("tyreso", api_key=device_id, street_address="NoSuchStreet")
+    with (
+        patch(
+            "waste_collection_schedule.source.avfallsapp_se.requests.get",
+            return_value=empty_search,
+        ),
+        pytest.raises(SourceArgumentNotFound) as no_match_error,
+    ):
+        source_no_match.fetch_for_config_flow()
+    assert no_match_error.value.argument == "street_address"
+
+    # Fetch parses Tyresö bin types with canonical icons
+    list_response = MagicMock()
+    list_response.json.return_value = [
+        {
+            "address": "Bollmoravägen 10 -12",
+            "city": "Tyresö",
+            "bins": [
+                {"type": "Matavfall", "pickup_date": "2026-12-21"},
+                {"type": "Restavfall", "pickup_date": "2026-12-17"},
+                {"type": "Mat/Rest", "pickup_date": "2026-12-22"},
+                {"type": "Plast/Papper", "pickup_date": "2026-12-23"},
+                {"type": "Glas OF/FG", "pickup_date": "2026-12-24"},
+            ],
+        }
+    ]
+    source_fetch = Source("tyreso", api_key=device_id)
+    with patch(
+        "waste_collection_schedule.source.avfallsapp_se.requests.get",
+        return_value=list_response,
+    ) as get:
+        collections = source_fetch.fetch()
+
+    assert (
+        get.call_args.args[0]
+        == "https://tyreso.avfallsapp.se/api/nova/v1/next-pickup/list"
+    )
+    assert (
+        get.call_args.kwargs["headers"]["Authorization"] == f"Bearer {expected_token}"
+    )
+    assert get.call_args.kwargs["headers"]["X-App-Identifier"] == device_id
+    assert [(c.type, c.date, c.icon) for c in collections] == [
+        ("Matavfall", date(2026, 12, 21), Icons.BIO_KITCHEN),
+        ("Restavfall", date(2026, 12, 17), Icons.GENERAL_WASTE),
+        ("Mat/Rest", date(2026, 12, 22), Icons.GENERAL_WASTE),
+        ("Plast/Papper", date(2026, 12, 23), Icons.RECYCLING),
+        ("Glas OF/FG", date(2026, 12, 24), Icons.GLASS),
+    ]
+
+
 @pytest.mark.parametrize("case", ["Unknown address", "Uncovered apartment address"])
 def test_stockholm_address_errors_blame_the_entered_address(case):
     import cassette
@@ -605,6 +686,53 @@ def test_pendle_other_collections_continue_in_winter(title):
     expected_dates = _CalendarClient._expand_dates(date(2027, 1, 1), 2)
     assert {entry["type"] for entry in entries} == {title}
     assert [entry["date"] for entry in entries] == expected_dates
+
+
+@pytest.mark.parametrize(
+    ("area", "expected"),
+    [
+        (
+            "Friday2",
+            [
+                # New Year's Day: Friday Jan 2 moved to Saturday Jan 3.
+                (date(2026, 1, 3), "GreenBin"),
+                (date(2026, 1, 9), "GreenBin"),
+                (date(2026, 1, 9), "Garbage"),
+                (date(2026, 1, 9), "ChristmasTree"),
+                # Christmas Day: Friday Dec 25 moved to Saturday Dec 26.
+                (date(2026, 12, 26), "GreenBin"),
+                (date(2026, 12, 26), "Garbage"),
+            ],
+        ),
+        (
+            "Thursday1",
+            [
+                # New Year's Day: Thursday Jan 1 moved to Friday Jan 2.
+                (date(2026, 1, 2), "GreenBin"),
+                (date(2026, 1, 2), "Garbage"),
+                (date(2026, 1, 8), "GreenBin"),
+                (date(2026, 1, 8), "Recycling"),
+            ],
+        ),
+    ],
+)
+def test_toronto_holiday_shifted_pickups_stay_off_the_holiday(area, expected) -> None:
+    """WeekStarting holds the shifted date; the cells keep the usual weekday."""
+    module = import_module("waste_collection_schedule.service.TorontoSwms")
+    source = MagicMock()
+    response = MagicMock(
+        text=(
+            "_id,Calendar,WeekStarting,GreenBin,Garbage,Recycling,YardWaste,"
+            " ChristmasTree\n"
+            "209,Thursday1,2026-01-02,R,R,0,0,0\n"
+            "210,Thursday1,2026-01-08,R,0,R,0,0\n"
+            "367,Friday2,2026-01-03,F,0,0,0,0\n"
+            "368,Friday2,2026-01-09,F,F,0,0,F\n"
+            "418,Friday2,2026-12-26,F,F,0,0,0\n"
+        )
+    )
+    with patch.dict(module._AREAS, {source: area}):
+        assert module.TorontoSwmsParser()(response, source) == expected
 
 
 def test_enfield_address_match_uses_whole_house_number() -> None:
@@ -2454,6 +2582,26 @@ def test_rfd_calendar_fallback_rejects_mismatched_address(
             "Lierstranda 112a og b",
         ),
         ("Lierstranda 112, 3414 Drammen", "112", "Lierstranda 112"),
+        (
+            "Lierstranda 1 og 2 v/teknisk etat, 3414 Lierstranda",
+            "1 og 2 v/teknisk etat",
+            "Lierstranda 1 og 2 v/teknisk etat",
+        ),
+        (
+            "Lierstranda 8 - Vektergården, 3414 Lierstranda",
+            "8 - Vektergården",
+            "Lierstranda 8 - vektergården",
+        ),
+        (
+            "Lierstranda 25 B, C, 3414 Lierstranda",
+            "25 B, C",
+            "Lierstranda 25b",
+        ),
+        (
+            "Lierstranda 34 og 40, 3414 Lierstranda",
+            "34 og 40",
+            "Lierstranda 34 og 40",
+        ),
     ],
 )
 def test_rfd_calendar_fallback_matches_number_and_prefers_postcode(
@@ -2847,3 +2995,112 @@ def test_bw_retriever_direct_house_number_picker_is_unchanged() -> None:
 
     assert [r.text for r in responses] == ["ICS-2a"]
     assert not any("action]=street" in r for r in session.requests)
+
+
+# --- SitevisionGarbageCalendar (vattenmiljoresurs_se) ------------------------
+
+_SITEVISION_ROWS = [
+    {
+        "hamtstalle": address,
+        "ort": town,
+        "tbfurenhkorlistarad_strtomningsfrekvenskod": code,
+    }
+    for address, town, code in (
+        ("byvägen 3", "åsarna", "h221"),
+        ("byvägen 3 a", "klövsjö", "h222"),
+        ("gränsgatan 24 -26", "sveg", "h223"),
+        ("gränsgatan 25", "sveg", "h211"),
+        ("gränsgatan 40", "sveg", "h211"),
+        # The provider lists some towns both with and without a trailing space.
+        ("kyrkvägen 1", "hede", "h211"),
+        ("kyrkvägen 1 a", "hede  ", "h212"),
+    )
+]
+
+
+@pytest.mark.parametrize(
+    ("search", "code"),
+    [
+        ("Gränsgatan 25", "h211"),
+        ("gränsgatan  25, Sveg", "h211"),
+        ("Gränsgatan 25 Sveg", "h211"),
+        ("Byvägen 3A, Klövsjö", "h222"),
+        ("Byvägen 3, Åsarna", "h221"),
+        ("Kyrkvägen 1", "h211"),
+        ("Kyrkvägen 1, Hede", "h211"),
+        ("Kyrkvägen 1A, Hede", "h212"),
+        # Not listed verbatim, but every entry for the house agrees.
+        ("Byvägen 3, Klövsjö", "h222"),
+        ("Gränsgatan 26", "h223"),
+    ],
+)
+def test_sitevision_address_gets_its_own_schedule(search, code):
+    from waste_collection_schedule.service import SitevisionGarbageCalendar as sv
+
+    assert sv._find_entry(search, _SITEVISION_ROWS)[sv._FREQUENCY_KEY] == code
+
+
+@pytest.mark.parametrize(
+    ("search", "error", "first_suggestion"),
+    [
+        # Two towns share the address with different schedules.
+        ("Byvägen 3", "SourceArgAmbiguousWithSuggestions", "byvägen 3, åsarna"),
+        # An unlisted address never falls back to another town or house number.
+        (
+            "Gränsgatan 25, Åsarna",
+            "SourceArgumentNotFoundWithSuggestions",
+            "gränsgatan 25, sveg",
+        ),
+        (
+            "Gränsgatan 39",
+            "SourceArgumentNotFoundWithSuggestions",
+            "gränsgatan 40, sveg",
+        ),
+        # A misspelled street still finds its closest listed addresses.
+        (
+            "Gransgatan 25",
+            "SourceArgumentNotFoundWithSuggestions",
+            "gränsgatan 25, sveg",
+        ),
+    ],
+)
+def test_sitevision_unclear_address_raises_suggestions(search, error, first_suggestion):
+    from waste_collection_schedule import exceptions
+    from waste_collection_schedule.service import SitevisionGarbageCalendar as sv
+
+    with pytest.raises(getattr(exceptions, error)) as err:
+        sv._find_entry(search, _SITEVISION_ROWS)
+    assert next(iter(err.value.suggestions)) == first_suggestion
+
+
+@pytest.mark.parametrize(
+    ("today", "code", "expected", "count"),
+    [
+        # 2026 has an ISO week 53, so two odd weeks follow each other.
+        ((2026, 12, 22), "h222", [(2026, 12, 22), (2027, 1, 12), (2027, 1, 26)], 26),
+        ((2026, 12, 29), "h213", [(2026, 12, 30), (2027, 1, 6), (2027, 1, 20)], 27),
+        ((2026, 12, 18), "h114", [(2026, 12, 24), (2026, 12, 31)], 52),
+    ],
+)
+def test_sitevision_collection_dates(monkeypatch, today, code, expected, count):
+    import datetime as dt
+
+    from waste_collection_schedule.service import SitevisionGarbageCalendar as sv
+
+    class FixedDate(dt.date):
+        @classmethod
+        def today(cls):
+            return cls(*today)
+
+    monkeypatch.setattr(sv, "date", FixedDate)
+    dates = sv._collection_dates(code)
+    assert dates[: len(expected)] == [dt.date(*day) for day in expected]
+    assert len(dates) == count
+
+
+@pytest.mark.parametrize("code", ["bud", ""])
+def test_sitevision_unknown_code_is_not_guessed(code):
+    from waste_collection_schedule.service import SitevisionGarbageCalendar as sv
+
+    with pytest.raises(ValueError, match="does not describe a weekly pattern"):
+        sv._collection_dates(code)
