@@ -442,13 +442,35 @@ class SourceDict(TypedDict):
     id: str
 
 
+def _source_difference(source: SourceDict, namesakes: list[SourceDict]) -> str:
+    """Describe what sets a source apart from entries sharing its title and module."""
+    if any(other["id"] != source["id"] for other in namesakes):
+        return source["id"]
+    return ", ".join(
+        str(value)
+        for key, value in source["default_params"].items()
+        if any(other["default_params"].get(key) != value for other in namesakes)
+    )
+
+
 def _source_options(sources: list[SourceDict]) -> dict[str, SourceDict]:
     """Map the searchable picker's visible values to their catalog entries."""
     titles = Counter(source["title"] for source in sources)
+    namesakes: dict[tuple[str, str], list[SourceDict]] = {}
+    for source in sources:
+        namesakes.setdefault((source["title"], source["module"]), []).append(source)
     options: dict[str, SourceDict] = {}
     for source in sources:
         title = source["title"]
-        base = title if titles[title] == 1 else f"{title} ({source['module']})"
+        base = title
+        if titles[title] > 1:
+            module = source["module"]
+            difference = _source_difference(source, namesakes[title, module])
+            base = (
+                f"{title} ({module}: {difference})"
+                if difference
+                else f"{title} ({module})"
+            )
         label = base
         number = 2
         while label in options or (label != title and label in titles):
