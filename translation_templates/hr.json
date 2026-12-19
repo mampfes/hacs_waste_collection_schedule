@@ -84,8 +84,10 @@
         "data": {
           "calendar_title": "Naziv kalendara",
           "app_id": "ID aplikacije",
+          "exclude": "Isključi rute s tekstom",
           "f_abfallarten": "Vrste otpada",
           "hpid": "ID početne stranice",
+          "include": "Uključi rute s tekstom",
           "key": "API ključ",
           "house_number": "Kućni broj",
           "municipality": "Općina",
@@ -97,7 +99,9 @@
         },
         "data_description": {
           "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
-          "f_abfallarten": "Neobavezni filtar: vrste otpada koje treba uključiti."
+          "exclude": "Neobavezno: tekstovi iz opisa rute, odvojeni zarezima. Ruta koja sadrži jedan od njih se izostavlja.",
+          "f_abfallarten": "Neobavezni filtar: vrste otpada koje treba uključiti.",
+          "include": "Neobavezno: tekstovi iz opisa rute, odvojeni zarezima. Ruta koja sadrži jedan od njih ima prednost za svoju vrstu otpada."
         }
       },
       "reconfigure": {

@@ -84,8 +84,10 @@
         "data": {
           "calendar_title": "Calendar Title",
           "app_id": "App ID",
+          "exclude": "Exclude routes containing",
           "f_abfallarten": "Waste Types",
           "hpid": "Homepage ID",
+          "include": "Include routes containing",
           "key": "API Key",
           "house_number": "House Number",
           "municipality": "Municipality",
@@ -97,7 +99,9 @@
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
-          "f_abfallarten": "Optional filter: the waste types to include."
+          "exclude": "Optional: phrases from a route description, comma-separated. A route containing one is dropped.",
+          "f_abfallarten": "Optional filter: the waste types to include.",
+          "include": "Optional: phrases from a route description, comma-separated. A route containing one is preferred for its waste type."
         }
       },
       "reconfigure": {
