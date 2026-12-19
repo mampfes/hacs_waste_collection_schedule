@@ -210,7 +210,7 @@
   "issues": {
     "fetch_failed": {
       "title": "{title}: ya no se pueden obtener las fechas de recogida",
-      "description": "No se han podido obtener nuevas fechas de recogida para **{title}**. Las fechas que aún se muestran pueden estar desactualizadas.\n\nÚltima obtención correcta: {last_success}\n\nError: {error}\n\nRevisa los ajustes de esta entrada y usa *Reconfigurar* para corregirlos. Este mensaje desaparece tras la próxima obtención correcta."
+      "description": "No se han podido obtener nuevas fechas de recogida para **{title}**. Las fechas que aún se muestran pueden estar desactualizadas.\n\nÚltima obtención correcta: {last_success}\n\nError:\n\n> {error}\n\nRevisa los ajustes de esta entrada y usa *Reconfigurar* para corregirlos. Este mensaje desaparece tras la próxima obtención correcta."
     }
   }
 }

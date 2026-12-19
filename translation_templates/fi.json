@@ -285,7 +285,7 @@
   "issues": {
     "fetch_failed": {
       "title": "{title}: tyhjennyspäiviä ei voida enää hakea",
-      "description": "Uusia tyhjennyspäiviä ei voitu hakea kohteelle **{title}**. Vielä näkyvät päivät voivat olla vanhentuneita.\n\nViimeisin onnistunut haku: {last_success}\n\nVirhe: {error}\n\nTarkista tämän merkinnän asetukset ja korjaa ne valitsemalla *Määritä uudelleen*. Tämä viesti poistuu seuraavan onnistuneen haun jälkeen."
+      "description": "Uusia tyhjennyspäiviä ei voitu hakea kohteelle **{title}**. Vielä näkyvät päivät voivat olla vanhentuneita.\n\nViimeisin onnistunut haku: {last_success}\n\nVirhe:\n\n> {error}\n\nTarkista tämän merkinnän asetukset ja korjaa ne valitsemalla *Määritä uudelleen*. Tämä viesti poistuu seuraavan onnistuneen haun jälkeen."
     }
   }
 }
