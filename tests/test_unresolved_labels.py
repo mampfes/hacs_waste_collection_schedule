@@ -215,7 +215,6 @@ LABELS_AWAITING_VOCABULARY = {
     "junker_app::Napkins",
     "kaev_niederlausitz::Gelber Wertstoffbehälter",
     "kaev_niederlausitz::Strauchwerkbündel",
-    "mpo_krakow_pl::Beczka - odpady kuchenne",
     "mzv_rotenburg_bebra_de::[vtext(b'bioabfall'), vtext(b' entsorgung bioabfall')]",
     "mzv_rotenburg_bebra_de::[vtext(b'gelbe tonne'), vtext(b' entsorgung gelbe tonne')]",
     "mzv_rotenburg_bebra_de::[vtext(b'k\\xc3\\xbchlger\\xc3\\xa4te'), vtext(b' entsorgung k\\xc3\\xbchlger\\xc3\\xa4te')]",
