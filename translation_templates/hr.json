@@ -515,6 +515,10 @@
           }
         }
       }
+    },
+    "fetch_failed": {
+      "title": "{title}: datumi odvoza više se ne mogu dohvatiti",
+      "description": "Za **{title}** nije bilo moguće dohvatiti nove datume odvoza. Datumi koji se još prikazuju mogu biti zastarjeli.\n\nZadnje uspješno dohvaćanje: {last_success}\n\nPogreška: {error}\n\nProvjerite postavke ovog unosa i ispravite ih pomoću opcije *Ponovno konfiguriraj*. Ova poruka nestaje nakon sljedećeg uspješnog dohvaćanja."
     }
   },
   "entity": {

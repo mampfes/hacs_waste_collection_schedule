@@ -1,7 +1,7 @@
 import asyncio
 import os
 import sys
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from threading import Event
 from typing import Any, cast
 from unittest.mock import AsyncMock, Mock, patch
@@ -15,6 +15,7 @@ sys.path.append(
 )
 
 from waste_collection_schedule import Collection  # isort:skip
+from waste_collection_schedule.exceptions import SourcePermanentError  # isort:skip
 from waste_collection_schedule.source_shell import SourceShell  # isort:skip
 from waste_collection_schedule.waste_types import PAPER  # isort:skip
 
@@ -711,3 +712,204 @@ async def test_setup_retry_rebinds_adopted_entries_without_changing_previous_she
     finally:
         await previous.async_shutdown()
         await retry.async_shutdown()
+
+
+def _fetch_issue(ha, entry):
+    from homeassistant.helpers import issue_registry as ir
+
+    from custom_components.waste_collection_schedule.const import DOMAIN
+    from custom_components.waste_collection_schedule.wcs_coordinator import (
+        fetch_issue_id,
+    )
+
+    return ir.async_get(ha).async_get_issue(DOMAIN, fetch_issue_id(entry.entry_id))
+
+
+OUTAGE = RuntimeError("Synthetic provider outage")
+RETIRED_KEY = SourcePermanentError("Synthetic retired key")
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("error", "interval_days", "last_success_age_days", "raised"),
+    [
+        pytest.param(OUTAGE, 1, 2.9, False, id="short outage"),
+        pytest.param(OUTAGE, 1, 3.1, True, id="past the threshold"),
+        pytest.param(OUTAGE, 7, 8.9, False, id="long interval, short outage"),
+        pytest.param(OUTAGE, 7, 9.1, True, id="long interval, past the threshold"),
+        pytest.param(OUTAGE, 1, None, False, id="never succeeded"),
+        pytest.param(RETIRED_KEY, 1, 1, True, id="permanent error"),
+        pytest.param(RETIRED_KEY, 1, None, True, id="permanent, never succeeded"),
+    ],
+)
+async def test_failed_fetch_raises_a_repair_issue(
+    ha, error, interval_days, last_success_age_days, raised
+):
+    from sensor_fixtures import entry_for
+
+    from custom_components.waste_collection_schedule import wcs_coordinator
+
+    source = Mock()
+    source.fetch.side_effect = error
+    shell = SourceShell(source, {}, "Test", "Test", None, None, "issue", 0)
+    if last_success_age_days is not None:
+        shell._refreshtime = datetime.now() - timedelta(days=last_success_age_days)
+    entry = entry_for(ha, {})
+    coordinator = wcs_coordinator.WCSCoordinator(
+        ha, entry, shell, ", ", "01:00", interval_days, 0, "10:00"
+    )
+    try:
+        assert not await coordinator._fetch_now()
+        issue = _fetch_issue(ha, entry)
+        assert (issue is not None) is raised
+        if raised:
+            assert issue.translation_placeholders == {
+                "title": "My collection",
+                "error": f"{type(error).__name__}: {error}",
+                "last_success": (
+                    shell.refreshtime.strftime("%Y-%m-%d %H:%M")
+                    if shell.refreshtime
+                    else "unknown"
+                ),
+            }
+    finally:
+        await coordinator.async_shutdown()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("cleared_by", ["success", "unload", "removal"])
+async def test_fetch_repair_issue_is_cleared(
+    running_entry, ha, monkeypatch, cleared_by
+):
+    from custom_components.waste_collection_schedule.const import DOMAIN
+
+    entry, source = running_entry
+    coordinator = ha.data[DOMAIN][entry.entry_id]
+    coordinator._last_fetch_date = None
+    with monkeypatch.context() as outage:
+        outage.setattr(source, "fetch", Mock(side_effect=RETIRED_KEY))
+        assert not await coordinator._fetch_now()
+    assert _fetch_issue(ha, entry) is not None
+
+    if cleared_by == "success":
+        assert await coordinator._fetch_now()
+    elif cleared_by == "unload":
+        assert await ha.config_entries.async_unload(entry.entry_id)
+    else:
+        await ha.config_entries.async_remove(entry.entry_id)
+    assert _fetch_issue(ha, entry) is None
+
+
+@pytest.mark.asyncio
+async def test_last_success_age_survives_a_restart(running_entry, ha, monkeypatch):
+    from homeassistant.config_entries import ConfigEntryState
+
+    from custom_components.waste_collection_schedule import wcs_coordinator
+    from custom_components.waste_collection_schedule.const import DOMAIN
+
+    entry, source = running_entry
+    assert await ha.config_entries.async_unload(entry.entry_id)
+    ha.data[DOMAIN].pop(entry.entry_id)
+    store = wcs_coordinator.cache_store(ha, entry.entry_id)
+    last_success = (datetime.now() - timedelta(days=4)).isoformat()
+    await store.async_save({**await store.async_load(), "refreshtime": last_success})
+
+    monkeypatch.setattr(source, "fetch", Mock(side_effect=OUTAGE))
+    assert await ha.config_entries.async_setup(entry.entry_id)
+    await ha.async_block_till_done(wait_background_tasks=True)
+    assert entry.state is ConfigEntryState.LOADED
+    assert _fetch_issue(ha, entry) is not None
+
+
+@pytest.mark.asyncio
+async def test_permanent_error_during_setup_is_reported_until_removal(
+    running_entry, ha, monkeypatch
+):
+    from homeassistant.config_entries import ConfigEntryState
+
+    from custom_components.waste_collection_schedule import wcs_coordinator
+    from custom_components.waste_collection_schedule.const import DOMAIN
+
+    entry, source = running_entry
+    assert await ha.config_entries.async_unload(entry.entry_id)
+    ha.data[DOMAIN].pop(entry.entry_id)
+    await wcs_coordinator.cache_store(ha, entry.entry_id).async_remove()
+
+    monkeypatch.setattr(source, "fetch", Mock(side_effect=RETIRED_KEY))
+    assert not await ha.config_entries.async_setup(entry.entry_id)
+    assert entry.state is ConfigEntryState.SETUP_RETRY
+    assert _fetch_issue(ha, entry) is not None
+    await ha.config_entries.async_remove(entry.entry_id)
+    assert _fetch_issue(ha, entry) is None
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("removed", [False, True])
+async def test_permanent_error_after_the_setup_timeout_is_reported(
+    running_entry, ha, monkeypatch, removed
+):
+    from homeassistant.config_entries import ConfigEntryState
+
+    from custom_components.waste_collection_schedule import init_ui, wcs_coordinator
+    from custom_components.waste_collection_schedule.const import DOMAIN
+
+    entry, source = running_entry
+    assert await ha.config_entries.async_unload(entry.entry_id)
+    ha.data[DOMAIN].pop(entry.entry_id)
+    await wcs_coordinator.cache_store(ha, entry.entry_id).async_remove()
+
+    release = Event()
+
+    def fetch():
+        assert release.wait(10)
+        raise RETIRED_KEY
+
+    monkeypatch.setattr(source, "fetch", fetch)
+    monkeypatch.setattr(init_ui, "FIRST_FETCH_TIMEOUT", 0.1)
+    try:
+        assert not await ha.config_entries.async_setup(entry.entry_id)
+        assert entry.state is ConfigEntryState.SETUP_RETRY
+        assert _fetch_issue(ha, entry) is None
+        if removed:
+            await ha.config_entries.async_remove(entry.entry_id)
+    finally:
+        release.set()
+        await ha.async_block_till_done(wait_background_tasks=True)
+    assert (_fetch_issue(ha, entry) is None) is removed
+
+
+@pytest.mark.asyncio
+async def test_removed_entry_whose_unload_failed_raises_no_repair_issue(
+    running_entry, ha, monkeypatch
+):
+    from custom_components.waste_collection_schedule import init_ui
+    from custom_components.waste_collection_schedule.const import DOMAIN
+
+    entry, source = running_entry
+    coordinator = ha.data[DOMAIN][entry.entry_id]
+    monkeypatch.setattr(
+        ha.config_entries, "async_unload_platforms", AsyncMock(return_value=False)
+    )
+    assert not await init_ui.async_unload_entry(ha, entry)
+    await init_ui.async_remove_entry(ha, entry)
+    try:
+        coordinator._last_fetch_date = None
+        monkeypatch.setattr(source, "fetch", Mock(side_effect=RETIRED_KEY))
+        assert not await coordinator._fetch_now()
+        assert _fetch_issue(ha, entry) is None
+    finally:
+        await coordinator.async_shutdown()
+
+
+def test_abfall_io_reports_a_rejected_key_as_permanent() -> None:
+    from waste_collection_schedule.service.AbfallIO import AbfallIoRetriever
+    from waste_collection_schedule.service.AbfallIOGraphQL import (
+        AbfallIoGraphQLRetriever,
+    )
+
+    source = Mock(params={"key": "retired", "idHouseNumber": 1})
+    source.session.get.return_value.status_code = 401
+    source.session.post.return_value.status_code = 401
+    for retriever in (AbfallIoRetriever(), AbfallIoGraphQLRetriever()):
+        with pytest.raises(SourcePermanentError, match="retired"):
+            retriever(source)

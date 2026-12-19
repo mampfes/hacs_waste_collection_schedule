@@ -37374,6 +37374,10 @@
           }
         }
       }
+    },
+    "fetch_failed": {
+      "title": "{title}: collection dates can no longer be fetched",
+      "description": "No new collection dates could be fetched for **{title}**. Dates that are still shown may be outdated.\n\nLast successful fetch: {last_success}\n\nError: {error}\n\nCheck the settings of this entry and use *Reconfigure* to correct them. This message disappears after the next successful fetch."
     }
   },
   "entity": {

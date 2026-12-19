@@ -515,6 +515,10 @@
           }
         }
       }
+    },
+    "fetch_failed": {
+      "title": "{title}: nie można już pobrać terminów odbioru",
+      "description": "Nie udało się pobrać nowych terminów odbioru dla **{title}**. Nadal wyświetlane terminy mogą być nieaktualne.\n\nOstatnie udane pobranie: {last_success}\n\nBłąd: {error}\n\nSprawdź ustawienia tego wpisu i popraw je za pomocą opcji *Skonfiguruj ponownie*. Ten komunikat zniknie po następnym udanym pobraniu."
     }
   },
   "entity": {

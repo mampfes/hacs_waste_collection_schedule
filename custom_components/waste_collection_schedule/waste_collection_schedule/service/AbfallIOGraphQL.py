@@ -1,7 +1,7 @@
 import datetime
 from typing import TYPE_CHECKING, Any
 
-from ..exceptions import SourceArgumentRequired
+from ..exceptions import SourceArgumentRequired, SourcePermanentError
 from ..parsers import Parser
 from ..retrievers import RetrieverFunc
 
@@ -218,7 +218,7 @@ class AbfallIoGraphQLRetriever(RetrieverFunc):
 
         r = session.get(INIT_URL, params={"key": key}, headers=HEADERS)
         if r.status_code == 401:
-            raise ValueError(
+            raise SourcePermanentError(
                 f"API key '{key}' is not valid for the abfall.io v3 GraphQL API. "
                 "Please check that you are using the correct key for your provider."
             )

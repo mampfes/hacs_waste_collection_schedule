@@ -282,5 +282,10 @@
       }
     }
   },
-  "issues": {}
+  "issues": {
+    "fetch_failed": {
+      "title": "{title}: hämtningsdatum kan inte längre hämtas",
+      "description": "Inga nya hämtningsdatum kunde hämtas för **{title}**. Datum som fortfarande visas kan vara inaktuella.\n\nSenaste lyckade hämtning: {last_success}\n\nFel: {error}\n\nKontrollera inställningarna för den här posten och använd *Konfigurera om* för att rätta dem. Meddelandet försvinner efter nästa lyckade hämtning."
+    }
+  }
 }
