@@ -777,6 +777,31 @@ async def test_failed_fetch_raises_a_repair_issue(
 
 
 @pytest.mark.asyncio
+async def test_fetch_repair_issue_keeps_the_error_short_and_on_one_line(ha):
+    from sensor_fixtures import entry_for
+
+    from custom_components.waste_collection_schedule import wcs_coordinator
+
+    source = Mock()
+    source.fetch.side_effect = SourcePermanentError(
+        "Rejected:\n\n<html>\r\n\t" + "x" * 1000
+    )
+    shell = SourceShell(source, {}, "Test", "Test", None, None, "issue", 0)
+    entry = entry_for(ha, {})
+    coordinator = wcs_coordinator.WCSCoordinator(
+        ha, entry, shell, ", ", "01:00", 1, 0, "10:00"
+    )
+    try:
+        assert not await coordinator._fetch_now()
+        error = _fetch_issue(ha, entry).translation_placeholders["error"]
+        assert error.startswith("SourcePermanentError: Rejected: <html> xxx")
+        assert error.endswith("x…")
+        assert len(error) == wcs_coordinator.FETCH_ISSUE_ERROR_LENGTH
+    finally:
+        await coordinator.async_shutdown()
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize("cleared_by", ["success", "unload", "removal"])
 async def test_fetch_repair_issue_is_cleared(
     running_entry, ha, monkeypatch, cleared_by

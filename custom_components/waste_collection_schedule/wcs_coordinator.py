@@ -35,6 +35,8 @@ FETCH_STATES = f"{const.DOMAIN}_fetch_states"
 CACHE_RETRY_MINUTES = (5, 15, 60)
 # days without a successful fetch, on top of the fetch interval, before a repair
 FETCH_ISSUE_GRACE_DAYS = 2
+# characters of the error shown in a repair; the log has all of it
+FETCH_ISSUE_ERROR_LENGTH = 300
 # options that shape the fetched entries besides customize, see SourceShell.create
 CACHE_KEY_OPTIONS = (
     const.CONF_DAY_OFFSET,
@@ -347,6 +349,10 @@ class WCSCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         )
         if not overdue and not isinstance(error, SourcePermanentError):
             return
+        # a blank line would end the quote around the error in the issue text
+        message = " ".join(f"{type(error).__name__}: {error}".split())
+        if len(message) > FETCH_ISSUE_ERROR_LENGTH:
+            message = f"{message[: FETCH_ISSUE_ERROR_LENGTH - 1]}…"
         ir.async_create_issue(
             self._hass,
             const.DOMAIN,
@@ -356,7 +362,7 @@ class WCSCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             translation_key="fetch_failed",
             translation_placeholders={
                 "title": self.config_entry.title,
-                "error": f"{type(error).__name__}: {error}",
+                "error": message,
                 "last_success": (
                     last_success.strftime("%Y-%m-%d %H:%M")
                     if last_success
