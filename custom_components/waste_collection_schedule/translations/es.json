@@ -84,8 +84,10 @@
         "data": {
           "calendar_title": "Título del calendario",
           "app_id": "ID de la aplicación",
+          "exclude": "Excluir rutas con el texto",
           "f_abfallarten": "Tipos de residuo",
           "hpid": "ID de la página de inicio",
+          "include": "Incluir rutas con el texto",
           "key": "Clave de API",
           "municipality": "Municipio",
           "ort": "Distrito",
@@ -97,7 +99,9 @@
         },
         "data_description": {
           "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
-          "f_abfallarten": "Filtro opcional: los tipos de residuo que quieres incluir."
+          "exclude": "Opcional: fragmentos de la descripción de una ruta, separados por comas. Una ruta que contenga alguno se descarta.",
+          "f_abfallarten": "Filtro opcional: los tipos de residuo que quieres incluir.",
+          "include": "Opcional: fragmentos de la descripción de una ruta, separados por comas. Una ruta que contenga alguno tiene prioridad para su tipo de residuo."
         }
       },
       "reconfigure": {
@@ -24584,6 +24588,37 @@
         },
         "data_description": {
           "street": "El nombre de tu calle."
+        }
+      },
+      "args_jkpg_si": {
+        "title": "Configurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "exclude": "Exclude",
+          "include": "Include",
+          "municipality": "Municipio",
+          "settlement": "Distrito"
+        },
+        "data_description": {
+          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
+          "municipality": "El nombre de tu municipio, tal como aparece en el sitio web del proveedor.",
+          "settlement": "Tu distrito o zona del municipio."
+        }
+      },
+      "reconfigure_jkpg_si": {
+        "title": "Reconfigurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "exclude": "Exclude",
+          "include": "Include",
+          "municipality": "Municipio",
+          "settlement": "Distrito"
+        },
+        "data_description": {
+          "municipality": "El nombre de tu municipio, tal como aparece en el sitio web del proveedor.",
+          "settlement": "Tu distrito o zona del municipio."
         }
       },
       "args_ics_publicus_si": {

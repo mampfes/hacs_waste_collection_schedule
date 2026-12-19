@@ -5062,6 +5062,7 @@ If you already have enough information for your municipality/region, you are ver
 <details>
 <summary>Slovenia</summary>
 
+- [JKP Grosuplje](/doc/source/jkpg_si.md) / jkpg.si
 - [Kamnik](/doc/ics/publicus_si.md) / kamnik.si
 - [Komenda](/doc/ics/publicus_si.md) / komenda.si
 - [Komunala Kranj](/doc/source/komunala_kranj_si.md) / komunala-kranj.si

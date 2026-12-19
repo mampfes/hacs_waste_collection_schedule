@@ -37170,6 +37170,12 @@
   ],
   "Slovenia": [
     {
+      "title": "JKP Grosuplje",
+      "module": "jkpg_si",
+      "default_params": {},
+      "id": "jkpg_si"
+    },
+    {
       "title": "Kamnik",
       "module": "ics",
       "default_params": {},

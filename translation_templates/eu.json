@@ -83,8 +83,10 @@
         "data": {
           "calendar_title": "Egutegiaren izenburua",
           "app_id": "Aplikazioaren IDa",
+          "exclude": "Baztertu testu hau duten ibilbideak",
           "f_abfallarten": "Hondakin motak",
           "hpid": "Hasiera-orriaren IDa",
+          "include": "Sartu testu hau duten ibilbideak",
           "key": "API gakoa",
           "municipality": "Udalerria",
           "ort": "Barrutia",
@@ -96,7 +98,9 @@
         },
         "data_description": {
           "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
-          "f_abfallarten": "Aukerako iragazkia: sartu nahi dituzun hondakin motak."
+          "exclude": "Aukerakoa: ibilbidearen deskribapeneko testu zatiak, komaz bereizita. Horietakoren bat duen ibilbidea baztertu egingo da.",
+          "f_abfallarten": "Aukerako iragazkia: sartu nahi dituzun hondakin motak.",
+          "include": "Aukerakoa: ibilbidearen deskribapeneko testu zatiak, komaz bereizita. Horietakoren bat duen ibilbideak lehentasuna izango du dagokion hondakin motarako."
         }
       },
       "reconfigure": {
