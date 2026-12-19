@@ -5884,6 +5884,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Homer Glen, IL](/doc/source/mydisposal_com.md) / mydisposal.com/towns/homer-glen
 - [Homewood Disposal Service (NuWay)](/doc/source/mydisposal_com.md) / mydisposal.com
 - [Hoover, AL](/doc/source/hoover_al_us.md) / hooveralabama.gov
+- [Howard County, MD](/doc/source/howard_county_md_us.md) / howardcountymd.gov/trash-recycling
 - [Jacksonville, FL](/doc/source/jacksonville_fl_us.md) / myjax.custhelp.com/app/hauler
 - [Kansas City, MO](/doc/source/kansas_city_mo_us.md) / kcmo.gov/city-hall/trash
 - [Lakeshore Recycling Systems (LRS)](/doc/source/lrsrecycles_com.md) / lrsrecycles.com

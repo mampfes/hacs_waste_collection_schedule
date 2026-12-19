@@ -36249,6 +36249,29 @@
           "address": "Tu dirección completa."
         }
       },
+      "args_howard_county_md_us": {
+        "title": "Configurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "address": "Dirección"
+        },
+        "data_description": {
+          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
+          "address": "Tu dirección completa."
+        }
+      },
+      "reconfigure_howard_county_md_us": {
+        "title": "Reconfigurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "address": "Dirección"
+        },
+        "data_description": {
+          "address": "Tu dirección completa."
+        }
+      },
       "args_jacksonville_fl_us": {
         "title": "Configurar fuente",
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
