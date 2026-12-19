@@ -7,7 +7,10 @@ replaced the older ``data.umweltprofis.at`` open-data export, which is gone.
 
 The module resolves an address one level at a time (district, municipality,
 street, house number), each level as a small JSON endpoint whose URL (with its
-TYPO3 ``cHash``) is embedded in the page. The chosen location is then POSTed to
+TYPO3 ``cHash``) is embedded in the page. The parent level's id is POSTed to
+that endpoint as ``tx_ecxumweltprofis_pi2[<level>]`` (until December 2026 it
+was a placeholder inside the URL, which is still honoured when present). The
+chosen location is then POSTed to
 the module, which stores it in the session and answers with a redirect to the
 district's own sub-site, where the schedule is rendered as a table.
 
@@ -113,22 +116,29 @@ class UmweltprofisRetriever(RetrieverFunc):
         }
         district_id = _pick(self.district, params[self.district], districts)
 
-        def lookup(action: str, key: Any) -> "dict[str, Any]":
+        def lookup(action: str, field: str, key: Any) -> "dict[str, Any]":
             template = next(
                 (u for u in _ENDPOINT_RE.findall(markup) if action in u), None
             )
             if template is None:
                 raise ValueError(f"Umweltprofis page carries no {action} endpoint.")
-            url = html.unescape(template).replace(_PLACEHOLDER, str(key))
-            response = session.get(url)
+            url = html.unescape(template)
+            if _PLACEHOLDER in url:
+                # Up to December 2026: the parent id was part of the URL.
+                response = session.get(url.replace(_PLACEHOLDER, str(key)))
+            else:
+                # Since then the page POSTs it, as its LocationOverlay.js does.
+                response = session.post(
+                    url, data={f"tx_ecxumweltprofis_pi2[{field}]": str(key)}
+                )
             response.raise_for_status()
             return {item["title"].strip(): item["uid"] for item in response.json()}
 
-        cities = lookup("ajaxGetCities", district_id)
+        cities = lookup("ajaxGetCities", "district", district_id)
         city_id = _pick(self.city, params[self.city], cities)
-        streets = lookup("ajaxGetStreets", city_id)
+        streets = lookup("ajaxGetStreets", "city", city_id)
         street_id = _pick(self.street, params[self.street], streets)
-        numbers = lookup("ajaxGetHouseNumbers", street_id)
+        numbers = lookup("ajaxGetHouseNumbers", "street", street_id)
         number_id = _pick(self.house_number, params[self.house_number], numbers)
 
         form = soup.find("form", action=re.compile("ajaxChooseLocation"))
