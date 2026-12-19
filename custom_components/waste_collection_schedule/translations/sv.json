@@ -84,8 +84,10 @@
         "data": {
           "calendar_title": "Kalendernamn",
           "app_id": "App-ID",
+          "exclude": "Uteslut rutter med texten",
           "f_abfallarten": "Avfallstyper",
           "hpid": "Hemsido-ID",
+          "include": "Ta med rutter med texten",
           "key": "API-nyckel",
           "house_number": "Husnummer",
           "municipality": "Kommun",
@@ -97,7 +99,9 @@
         },
         "data_description": {
           "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
-          "f_abfallarten": "Valfritt filter: de avfallstyper som ska tas med."
+          "exclude": "Valfritt: text ur en rutts beskrivning, kommaseparerad. En rutt som innehåller någon av dem utesluts.",
+          "f_abfallarten": "Valfritt filter: de avfallstyper som ska tas med.",
+          "include": "Valfritt: text ur en rutts beskrivning, kommaseparerad. En rutt som innehåller någon av dem prioriteras för sin avfallstyp."
         }
       },
       "reconfigure": {
@@ -24584,6 +24588,37 @@
         },
         "data_description": {
           "street": "Ditt gatunamn."
+        }
+      },
+      "args_jkpg_si": {
+        "title": "Konfigurera källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "exclude": "Exclude",
+          "include": "Include",
+          "municipality": "Kommun",
+          "settlement": "Distrikt"
+        },
+        "data_description": {
+          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
+          "municipality": "Namnet på din kommun, som det visas på leverantörens webbplats.",
+          "settlement": "Ditt distrikt eller del av kommunen."
+        }
+      },
+      "reconfigure_jkpg_si": {
+        "title": "Konfigurera om källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "exclude": "Exclude",
+          "include": "Include",
+          "municipality": "Kommun",
+          "settlement": "Distrikt"
+        },
+        "data_description": {
+          "municipality": "Namnet på din kommun, som det visas på leverantörens webbplats.",
+          "settlement": "Ditt distrikt eller del av kommunen."
         }
       },
       "args_ics_publicus_si": {

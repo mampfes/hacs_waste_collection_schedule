@@ -24590,6 +24590,37 @@
           "street": "Il nome della vostra via."
         }
       },
+      "args_jkpg_si": {
+        "title": "Configurazione Sorgente",
+        "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "exclude": "Exclude",
+          "include": "Include",
+          "municipality": "Comune",
+          "settlement": "Quartiere"
+        },
+        "data_description": {
+          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
+          "municipality": "Il nome del vostro comune, come indicato sul sito del fornitore.",
+          "settlement": "Il vostro quartiere o parte del comune."
+        }
+      },
+      "reconfigure_jkpg_si": {
+        "title": "Riconfigurazione Sorgente",
+        "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Per maggiori informazioni: {docs_url}.",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "exclude": "Exclude",
+          "include": "Include",
+          "municipality": "Comune",
+          "settlement": "Quartiere"
+        },
+        "data_description": {
+          "municipality": "Il nome del vostro comune, come indicato sul sito del fornitore.",
+          "settlement": "Il vostro quartiere o parte del comune."
+        }
+      },
       "args_ics_publicus_si": {
         "title": "Configurazione Sorgente",
         "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",

@@ -84,8 +84,10 @@
         "data": {
           "calendar_title": "Kalenterin nimi",
           "app_id": "Sovelluksen tunnus",
+          "exclude": "Jätä pois reitit, joissa on teksti",
           "f_abfallarten": "Jätelajit",
           "hpid": "Kotisivun tunnus",
+          "include": "Sisällytä reitit, joissa on teksti",
           "key": "API-avain",
           "house_number": "Talon numero",
           "municipality": "Kunta",
@@ -97,7 +99,9 @@
         },
         "data_description": {
           "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
-          "f_abfallarten": "Valinnainen suodatin: sisällytettävät jätelajit."
+          "exclude": "Valinnainen: tekstejä reitin kuvauksesta pilkuilla erotettuina. Reitti, jossa on jokin niistä, jätetään pois.",
+          "f_abfallarten": "Valinnainen suodatin: sisällytettävät jätelajit.",
+          "include": "Valinnainen: tekstejä reitin kuvauksesta pilkuilla erotettuina. Reitti, jossa on jokin niistä, on etusijalla jätelajinsa osalta."
         }
       },
       "reconfigure": {
@@ -24589,6 +24593,37 @@
         },
         "data_description": {
           "street": "Kadun nimi."
+        }
+      },
+      "args_jkpg_si": {
+        "title": "Määritä lähde",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "exclude": "Exclude",
+          "include": "Include",
+          "municipality": "Kunta",
+          "settlement": "Kaupunginosa"
+        },
+        "data_description": {
+          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
+          "municipality": "Kuntasi nimi palveluntarjoajan verkkosivuston mukaisesti.",
+          "settlement": "Kaupunginosasi tai kunnan osa."
+        }
+      },
+      "reconfigure_jkpg_si": {
+        "title": "Määritä lähde uudelleen",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "exclude": "Exclude",
+          "include": "Include",
+          "municipality": "Kunta",
+          "settlement": "Kaupunginosa"
+        },
+        "data_description": {
+          "municipality": "Kuntasi nimi palveluntarjoajan verkkosivuston mukaisesti.",
+          "settlement": "Kaupunginosasi tai kunnan osa."
         }
       },
       "args_ics_publicus_si": {

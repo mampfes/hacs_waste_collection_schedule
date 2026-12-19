@@ -84,8 +84,10 @@
         "data": {
           "calendar_title": "Naziv kalendara",
           "app_id": "ID aplikacije",
+          "exclude": "Isključi rute s tekstom",
           "f_abfallarten": "Vrste otpada",
           "hpid": "ID početne stranice",
+          "include": "Uključi rute s tekstom",
           "key": "API ključ",
           "house_number": "Kućni broj",
           "municipality": "Općina",
@@ -97,7 +99,9 @@
         },
         "data_description": {
           "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
-          "f_abfallarten": "Neobavezni filtar: vrste otpada koje treba uključiti."
+          "exclude": "Neobavezno: tekstovi iz opisa rute, odvojeni zarezima. Ruta koja sadrži jedan od njih se izostavlja.",
+          "f_abfallarten": "Neobavezni filtar: vrste otpada koje treba uključiti.",
+          "include": "Neobavezno: tekstovi iz opisa rute, odvojeni zarezima. Ruta koja sadrži jedan od njih ima prednost za svoju vrstu otpada."
         }
       },
       "reconfigure": {
@@ -24584,6 +24588,37 @@
         },
         "data_description": {
           "street": "Naziv vaše ulice."
+        }
+      },
+      "args_jkpg_si": {
+        "title": "Konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "exclude": "Exclude",
+          "include": "Include",
+          "municipality": "Općina",
+          "settlement": "Četvrt"
+        },
+        "data_description": {
+          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
+          "municipality": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge.",
+          "settlement": "Vaša četvrt ili dio općine."
+        }
+      },
+      "reconfigure_jkpg_si": {
+        "title": "Ponovno konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "exclude": "Exclude",
+          "include": "Include",
+          "municipality": "Općina",
+          "settlement": "Četvrt"
+        },
+        "data_description": {
+          "municipality": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge.",
+          "settlement": "Vaša četvrt ili dio općine."
         }
       },
       "args_ics_publicus_si": {

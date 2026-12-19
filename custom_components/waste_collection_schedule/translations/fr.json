@@ -24590,6 +24590,37 @@
           "street": "Le nom de votre rue."
         }
       },
+      "args_jkpg_si": {
+        "title": "Configurer la Source",
+        "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
+        "data": {
+          "calendar_title": "Titre du Calendrier",
+          "exclude": "Exclude",
+          "include": "Include",
+          "municipality": "Commune",
+          "settlement": "Quartier"
+        },
+        "data_description": {
+          "calendar_title": "Un nom plus lisible ou convivial pour le calendrier des déchets. Si aucun n'est fourni, le nom renvoyé par la source sera utilisé.",
+          "municipality": "Le nom de votre commune, tel qu'il apparaît sur le site du fournisseur.",
+          "settlement": "Votre quartier ou partie de la commune."
+        }
+      },
+      "reconfigure_jkpg_si": {
+        "title": "Reconfigurer la Source",
+        "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
+        "data": {
+          "calendar_title": "Titre du Calendrier",
+          "exclude": "Exclude",
+          "include": "Include",
+          "municipality": "Commune",
+          "settlement": "Quartier"
+        },
+        "data_description": {
+          "municipality": "Le nom de votre commune, tel qu'il apparaît sur le site du fournisseur.",
+          "settlement": "Votre quartier ou partie de la commune."
+        }
+      },
       "args_ics_publicus_si": {
         "title": "Configurer la Source",
         "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",

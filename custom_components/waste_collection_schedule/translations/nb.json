@@ -84,8 +84,10 @@
         "data": {
           "calendar_title": "Kalendernavn",
           "app_id": "App-ID",
+          "exclude": "Utelat ruter med teksten",
           "f_abfallarten": "Avfallstyper",
           "hpid": "Hjemmeside-ID",
+          "include": "Ta med ruter med teksten",
           "key": "API-nøkkel",
           "house_number": "Husnummer",
           "municipality": "Kommune",
@@ -97,7 +99,9 @@
         },
         "data_description": {
           "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
-          "f_abfallarten": "Valgfritt filter: avfallstypene som skal tas med."
+          "exclude": "Valgfritt: tekst fra beskrivelsen av en rute, kommaseparert. En rute som inneholder en av dem, utelates.",
+          "f_abfallarten": "Valgfritt filter: avfallstypene som skal tas med.",
+          "include": "Valgfritt: tekst fra beskrivelsen av en rute, kommaseparert. En rute som inneholder en av dem, foretrekkes for sin avfallstype."
         }
       },
       "reconfigure": {
@@ -24584,6 +24588,37 @@
         },
         "data_description": {
           "street": "Gatenavnet ditt."
+        }
+      },
+      "args_jkpg_si": {
+        "title": "Konfigurer kilde",
+        "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "exclude": "Exclude",
+          "include": "Include",
+          "municipality": "Kommune",
+          "settlement": "Område"
+        },
+        "data_description": {
+          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
+          "municipality": "Navnet på kommunen din, slik det står på leverandørens nettside.",
+          "settlement": "Bydelen eller delen av kommunen du bor i."
+        }
+      },
+      "reconfigure_jkpg_si": {
+        "title": "Konfigurer kilde på nytt",
+        "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "exclude": "Exclude",
+          "include": "Include",
+          "municipality": "Kommune",
+          "settlement": "Område"
+        },
+        "data_description": {
+          "municipality": "Navnet på kommunen din, slik det står på leverandørens nettside.",
+          "settlement": "Bydelen eller delen av kommunen du bor i."
         }
       },
       "args_ics_publicus_si": {
