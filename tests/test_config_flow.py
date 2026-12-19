@@ -471,6 +471,43 @@ def test_provider_picker_submits_the_displayed_name() -> None:
     } in options
 
 
+@pytest.mark.parametrize(
+    ("country", "title", "labels"),
+    [
+        # Same module and ID: the differing default parameter tells them apart.
+        (
+            "Germany",
+            "Kall",
+            {
+                "Kall (app_abfallplus_de: de.k4systems.abfallinfoapp)",
+                "Kall (app_abfallplus_de: de.k4systems.muellalarm)",
+            },
+        ),
+        # Same module, different catalog IDs, plus an unrelated module.
+        (
+            "Netherlands",
+            "Gemeente Venray",
+            {
+                "Gemeente Venray (ics: ics_afvalkalender_venray_nl)",
+                "Gemeente Venray (ics: ics_venray_nl)",
+                "Gemeente Venray (hvcgroep_nl)",
+            },
+        ),
+        # The provider's own entry has nothing to show; its region does.
+        (
+            "Switzerland",
+            "Köniz",
+            {"Köniz (koeniz_ch)", "Köniz (koeniz_ch: Köniz)"},
+        ),
+    ],
+)
+def test_provider_picker_names_the_difference_between_namesakes(
+    country: str, title: str, labels: set[str]
+) -> None:
+    _, options = _open_source_step(country)
+    assert {o["label"] for o in options if o["label"].startswith(title)} == labels
+
+
 def test_provider_picker_rejects_text_outside_the_catalog(monkeypatch) -> None:
     flow, _ = _open_source_step("United States of America")
     next_step = AsyncMock()
