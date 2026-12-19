@@ -1,4 +1,5 @@
 import os
+import sqlite3
 import sys
 from collections.abc import Iterable
 from datetime import date
@@ -153,10 +154,61 @@ def test_anne_arundel_normalizes_direction_suffix_and_zip():
 
     first = _parcel_filter("12A N. Example Road, 01234")
     second = _parcel_filter("12a Example Rd North, Example City, MD 01234-5678")
-    assert first == second
-    assert "ASST_HOUSE_NO=12 AND ASST_HOUSE_NO_SUF='A'" in first
-    assert "ASST_STREET_DIR='N' AND ASST_STREET_NAME='EXAMPLE'" in first
-    assert "ASST_STREET_TYPE='RD' AND ASST_ZIP_CODE='01234'" in first
+    for where in (first, second):
+        assert "ASST_HOUSE_NO=12" in where
+        assert "ASST_HOUSE_NO_SUF='A'" in where
+        assert "ASST_STREET_DIR='N' AND ASST_STREET_NAME='EXAMPLE'" in where
+        assert "ASST_STREET_TYPE='RD'" in where
+        assert "ASST_ZIP_CODE='01234'" in where
+
+
+@pytest.mark.parametrize(
+    ("street", "name", "street_type", "direction"),
+    [
+        ("Wilson Boulevard", "WILSON", "BLV", ""),
+        ("Wilson Blvd", "WILSON", "BLV", ""),
+        ("Wilson Blv", "WILSON", "BLVD", ""),
+        ("Scorton Harbour", "SCORTON HARBOUR", None, ""),
+        ("Sudlersville South", "SUDLERSVILLE SOUTH", " ", ""),
+        ("Coachway", "COACHWAY", "", ""),
+        ("W B & A Road", "W B & A", "RD", ""),
+        ("Ritchie Highway", "RITCHIE", "HWY", ""),
+        ("N. Example Road", "EXAMPLE", "RD", "N"),
+        ("O'Connor Road", "O'CONNOR", "RD", ""),
+    ],
+)
+def test_anne_arundel_matches_county_street_fields(
+    street, name, street_type, direction
+):
+    from contextlib import closing
+
+    from waste_collection_schedule.source.anne_arundel_county_md_us import (
+        _parcel_filter,
+    )
+
+    with closing(sqlite3.connect(":memory:")) as parcels:
+        parcels.execute(
+            """CREATE TABLE parcels (
+                id INTEGER, ASST_HOUSE_NO INTEGER, ASST_HOUSE_NO_SUF TEXT,
+                ASST_ZIP_CODE TEXT, ASST_STREET_DIR TEXT,
+                ASST_STREET_NAME TEXT, ASST_STREET_TYPE TEXT
+            )"""
+        )
+        parcels.executemany(
+            "INSERT INTO parcels VALUES (?, ?, ?, ?, ?, ?, ?)",
+            [
+                (1, 12, "A", "01234", direction, name, street_type),
+                (2, 13, "A", "01234", direction, name, street_type),
+                (3, 12, "B", "01234", direction, name, street_type),
+                (4, 12, "A", "01235", direction, name, street_type),
+                (5, 12, "A", "01234", "SW", name, street_type),
+                (6, 12, "A", "01234", direction, name, "CT"),
+            ],
+        )
+
+        where = _parcel_filter(f"12A {street}, 01234")
+        matches = parcels.execute(f"SELECT id FROM parcels WHERE {where}").fetchall()  # nosec B608
+    assert matches == [(1,)]
 
 
 def test_anne_arundel_preserves_direction_words_in_street_names():

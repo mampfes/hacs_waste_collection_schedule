@@ -36,10 +36,12 @@ _ADDRESS = re.compile(
 )
 _STREET_TYPES = {
     "AVENUE": "AVE",
+    "BLV": "BLVD",
     "BOULEVARD": "BLVD",
     "CIRCLE": "CIR",
     "COURT": "CT",
     "DRIVE": "DR",
+    "HIGHWAY": "HWY",
     "LANE": "LN",
     "PARKWAY": "PKWY",
     "PLACE": "PL",
@@ -87,37 +89,59 @@ def _sql_match(field: str, value: str) -> str:
     return f"{field}='{quoted}'"
 
 
+def _street_match(name: str, *, street_type: str = "", direction: str = "") -> str:
+    type_match = (
+        "ASST_STREET_TYPE IN ('BLVD', 'BLV')"
+        if street_type == "BLVD"
+        else _sql_match("ASST_STREET_TYPE", street_type)
+    )
+    return (
+        "("
+        + " AND ".join(
+            (
+                _sql_match("ASST_STREET_DIR", direction),
+                _sql_match("ASST_STREET_NAME", name),
+                type_match,
+            )
+        )
+        + ")"
+    )
+
+
 def _parcel_filter(address: str, **_: Any) -> str:
     match = _ADDRESS.fullmatch(address.strip())
     parts = match["street"].upper().replace(".", "").split() if match else []
-    if match is None or len(parts) < 2:
+    if match is None or not parts:
         raise SourceArgumentException(
-            "address", "Enter a house number, street with its suffix, and ZIP code."
+            "address",
+            "Enter a house number and street, followed by a comma and ZIP code.",
         )
 
-    trailing = _DIRECTIONS.get(parts[-1]) if len(parts) > 2 else None
-    if trailing is not None:
+    # Some parcels store the entire street name without a separate street type.
+    street_matches = [_street_match(" ".join(parts))]
+    trailing = _DIRECTIONS.get(parts[-1], "") if len(parts) > 2 else ""
+    if trailing:
         parts.pop()
-    street_type = parts.pop()
-    # In assessor data, a leading word like "North" can be part of the name.
-    leading = (
-        parts.pop(0)
-        if len(parts) > 1 and parts[0] in _DIRECTION_ABBREVIATIONS
-        else None
-    )
-    if leading is not None and trailing is not None:
-        raise SourceArgumentException(
-            "address", "Specify the street direction only once."
+    if len(parts) > 1:
+        suffix = parts.pop()
+        street_type = _STREET_TYPES.get(suffix, suffix)
+        street_matches.append(
+            _street_match(" ".join(parts), street_type=street_type, direction=trailing)
         )
+        # A leading abbreviation can be a direction or part of the name (W B & A).
+        if not trailing and len(parts) > 1 and parts[0] in _DIRECTION_ABBREVIATIONS:
+            street_matches.append(
+                _street_match(
+                    " ".join(parts[1:]), street_type=street_type, direction=parts[0]
+                )
+            )
 
     return " AND ".join(
         (
             f"ASST_HOUSE_NO={int(match['number'])}",
             _sql_match("ASST_HOUSE_NO_SUF", match["house_suffix"].upper()),
-            _sql_match("ASST_STREET_DIR", leading or trailing or ""),
-            _sql_match("ASST_STREET_NAME", " ".join(parts)),
-            _sql_match("ASST_STREET_TYPE", _STREET_TYPES.get(street_type, street_type)),
             _sql_match("ASST_ZIP_CODE", match["zip"]),
+            "(" + " OR ".join(street_matches) + ")",
         )
     )
 
@@ -271,8 +295,9 @@ class Source(BaseSource):
     WASTE_TYPES: ClassVar[list[wt.WasteType]] = _CURBSIDE_TYPES
     HOWTO: ClassVar[dict[str, str]] = {
         "en": (
-            "Enter the assessor's street address, including its street suffix, "
-            "followed by a comma and ZIP code. City and state are optional. "
+            "Enter the house number and street as shown in county records, followed "
+            "by a comma and ZIP code. Include a street suffix if the address has one. "
+            "City and state are optional. "
             "Abbreviate a directional prefix, such as N or NW. "
             "Dates for years without a published county holiday schedule are provisional."
         )
