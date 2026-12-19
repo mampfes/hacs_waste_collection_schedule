@@ -28,6 +28,7 @@ class Source(BaseSource):
     DESCRIPTION = "Source for JKP Grosuplje: Grosuplje, Ivančna Gorica and Dobrepolje."
     URL = "https://jkpg.si"
     COUNTRY = "si"
+    SOURCE_CODEOWNERS: ClassVar[list[str]] = ["@army113"]
     RAISE_ON_EMPTY = True
 
     TEST_CASES: ClassVar[dict] = {
@@ -97,8 +98,17 @@ class Source(BaseSource):
             "and exclude 'severno od Adamičeve' south of Adamičeva cesta or "
             "'južno od Adamičeve' north of it. Some settlements (for example "
             "Šmarje-Sap) are on no published bio waste route; the source shows "
-            "no bio waste dates for them. If your settlement is on no route, or "
-            "on several routes of one waste type, the error lists the routes."
+            "no bio waste dates for them. Paper and glass go to the public "
+            "containers at the recycling points (ekološki otoki), so their dates "
+            "are most likely when those containers are emptied, not collections "
+            "at your door. If your settlement is on no route, the error lists "
+            "the routes. It also lists them when one waste type has several "
+            "routes with different collection days that name your settlement or "
+            "contain an 'include' phrase. Routes that only list your local "
+            "community, or cover the whole municipality, are merged. JKP takes "
+            "hazardous waste and electronics in collection campaigns with stops "
+            "in several settlements. For these, several routes that name your "
+            "settlement cause no error, and the source keeps all their dates."
         ),
         "sl": (
             "Izberite občino in naselje. Vir prebere poti odvoza, objavljene na "
@@ -119,8 +129,17 @@ class Source(BaseSource):
             "Adamičeve ceste oziroma 'južno od Adamičeve' severno od nje. "
             "Nekatera naselja (na primer Šmarje-Sap) niso na nobeni objavljeni "
             "poti bioloških odpadkov; zanje vir ne pokaže datumov bioloških "
-            "odpadkov. Če naselje ni na nobeni poti ali je na več poteh iste "
-            "vrste odpadkov, sporočilo o napaki našteje poti."
+            "odpadkov. Papir in steklo odlagamo v javne zabojnike na ekoloških "
+            "otokih, zato so njuni datumi najverjetneje dnevi praznjenja "
+            "zabojnikov, ne odvozi izpred hiše. Če vaše naselje ni na nobeni "
+            "poti, sporočilo o napaki našteje poti. Našteje jih tudi, če ima ena "
+            "vrsta odpadkov več poti z različnimi dnevi odvoza, ki navajajo vaše "
+            "naselje ali vsebujejo besedilo iz polja 'include'. Poti, ki "
+            "naštevajo le vašo krajevno skupnost ali veljajo za celo občino, vir "
+            "združi. Nevarne odpadke ter odpadno električno in elektronsko opremo "
+            "JKP prevzema v zbirnih akcijah s postajami v več naseljih. Zato pri "
+            "njih več poti, ki navajajo vaše naselje, ne sproži napake, vir pa "
+            "obdrži vse njihove datume."
         ),
     }
 

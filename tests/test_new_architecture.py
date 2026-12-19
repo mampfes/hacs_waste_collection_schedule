@@ -11775,6 +11775,50 @@ def test_jkpg_si_include_and_exclude_pick_routes():
     assert no_route.value.argument == "settlement"
 
 
+def test_jkpg_si_keeps_every_campaign_stop(caplog):
+    # Hazardous waste and electronics come in campaigns: one afternoon, stops in
+    # named settlements. Stops of one settlement on two days are no conflict, and
+    # the regular collections stay; for a regular waste type they are one.
+    import logging
+
+    from waste_collection_schedule.exceptions import SourceArgumentException
+    from waste_collection_schedule.service.JkpgSi import SettlementRoutes
+
+    def stops(category):
+        return [
+            {
+                "start_date": f"{day} 00:00:00",
+                "title": f"{category} &#8211; Občina Dobrepolje",
+                "description": f"<p>{text}</p>",
+                "categories": [{"name": category}],
+                "venue": {"venue": "Občina Dobrepolje"},
+            }
+            for day, text in (
+                ("2027-01-15", "Hočevje, parkirišče pri gasilnem domu"),
+                ("2027-01-16", "Hočevje, parkirišče pri šoli"),
+            )
+        ]
+
+    source = SimpleNamespace(
+        params={"municipality": "Dobrepolje", "settlement": "Hočevje"}
+    )
+    hazardous = "Nevarni odpadki iz gospodinjstev"
+    with caplog.at_level(
+        logging.WARNING, logger="waste_collection_schedule.service.JkpgSi"
+    ):
+        rows = SettlementRoutes()(_jkpg_events() + stops(hazardous), source)
+        days = {(day.isoformat(), category) for day, category in rows}
+    assert days == {
+        ("2026-12-22", "Preostanek odpadkov"),
+        ("2027-01-15", hazardous),
+        ("2027-01-16", hazardous),
+    }
+    assert hazardous in caplog.text
+
+    with pytest.raises(SourceArgumentException):
+        list(SettlementRoutes()(_jkpg_events() + stops("Steklena embalaža"), source))
+
+
 def test_jkpg_si_resolves_and_lists_settlements():
     from waste_collection_schedule.exceptions import (
         SourceArgumentNotFoundWithSuggestions,
