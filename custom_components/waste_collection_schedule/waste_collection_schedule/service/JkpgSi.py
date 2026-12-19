@@ -741,6 +741,13 @@ def _phrases(value: Any) -> list[tuple[str, str]]:
     return [(written, folded) for written, folded in phrases if folded]
 
 
+# JKP collects these in campaigns: one afternoon, stops in several settlements,
+# each with its own time slot. Two stops of one settlement are no conflict.
+CAMPAIGNS = frozenset(
+    {"Nevarni odpadki iz gospodinjstev", "Odpadna električna in elektronska oprema"}
+)
+
+
 class SettlementRoutes:
     """Keep the collections of the routes that serve the user's settlement.
 
@@ -752,7 +759,8 @@ class SettlementRoutes:
             exclude phrase is in no route of the municipality.
         SourceArgumentException: several routes of one waste type name the
             settlement and collect on different days (Grosuplje town), and the
-            include phrases do not pick one.
+            include phrases do not pick one. A waste type of ``campaigns``
+            keeps the days of all those routes and logs a warning instead.
     """
 
     def __init__(
@@ -761,11 +769,13 @@ class SettlementRoutes:
         settlement: str = "settlement",
         include: str = "include",
         exclude: str = "exclude",
+        campaigns: Iterable[str] = CAMPAIGNS,
     ):
         self._municipality = municipality
         self._settlement = settlement
         self._include = include
         self._exclude = exclude
+        self._campaigns = frozenset(campaigns)
 
     def __call__(
         self, events: Iterable[TribeEvent], source: BaseSource | None = None
@@ -818,8 +828,15 @@ class SettlementRoutes:
             top = [route for key, route in candidates if key == best]
             named = best[0] > 0 or best[1] == _NAMED
             if named and len({frozenset(route.dates) for route in top}) > 1:
-                conflicts.append(_listing(top))
-                continue
+                if category not in self._campaigns:
+                    conflicts.append(_listing(top))
+                    continue
+                _LOGGER.warning(
+                    "jkpg.si: several %s routes name %s, keeping the days of all: %s",
+                    category,
+                    place.settlement,
+                    _listing(top),
+                )
             chosen.extend(top)
         if conflicts:
             raise SourceArgumentException(
