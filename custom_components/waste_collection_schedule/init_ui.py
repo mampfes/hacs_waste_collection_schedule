@@ -26,7 +26,7 @@ from .waste_collection_schedule.service.DeviceKeyStore import (
     initialize_device_key_store,
 )
 from .waste_collection_schedule.source_shell import calc_unique_source_id
-from .wcs_coordinator import FETCH_STATES, WCSCoordinator, cache_store
+from .wcs_coordinator import FETCH_STATES, WCSCoordinator, cache_store, fetch_issue_id
 
 from . import const  # type: ignore # isort:skip
 from .waste_collection_schedule import SourceShell, Customize  # type: ignore # isort:skip
@@ -230,6 +230,8 @@ async def async_update_listener(hass: HomeAssistant, entry: ConfigEntry) -> None
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry):
     """Unload a config entry."""
+    from homeassistant.helpers import issue_registry as ir
+
     coordinator = hass.data.get(const.DOMAIN, {}).get(entry.entry_id)
     # Unload the platforms that were loaded, even when this edit turns the controls off.
     platforms = PLATFORMS + (
@@ -240,6 +242,7 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry):
     unloaded = await hass.config_entries.async_unload_platforms(entry, platforms)
     if unloaded and coordinator:
         await coordinator.async_shutdown()
+        ir.async_delete_issue(hass, const.DOMAIN, fetch_issue_id(entry.entry_id))
     return unloaded
 
 
@@ -250,6 +253,7 @@ async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry):
     hass.data.get(const.DOMAIN, {}).pop(entry.entry_id, None)
     state = hass.data.get(FETCH_STATES, {}).pop(entry.entry_id, None)
     ir.async_delete_issue(hass, const.DOMAIN, "legacy_sensors_" + entry.entry_id)
+    ir.async_delete_issue(hass, const.DOMAIN, fetch_issue_id(entry.entry_id))
     async with state.cache_lock if state else asyncio.Lock():
         await cache_store(hass, entry.entry_id).async_remove()
 

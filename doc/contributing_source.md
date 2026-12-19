@@ -662,6 +662,7 @@ A source must not silently return an empty list when the input did not resolve:
 | `SourceArgAmbiguousWithSuggestions` | an argument matches several entries; offer suggestions |
 | `SourceArgumentRequired` | a required argument is missing |
 | `SourceArgumentRequiredWithSuggestions` | as above, with suggested values |
+| `SourcePermanentError` | fetching cannot work again until the user changes the configuration, e.g. a retired API key; raises a repair issue right away, so not for errors that can be temporary (such as a generic 403) |
 
 ### Error handling policy: a bad record vs a changed response
 

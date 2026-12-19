@@ -282,5 +282,10 @@
       }
     }
   },
-  "issues": {}
+  "issues": {
+    "fetch_failed": {
+      "title": "{title}: hentedatoer kan ikke lenger hentes",
+      "description": "Ingen nye hentedatoer kunne hentes for **{title}**. Datoer som fortsatt vises, kan være utdaterte.\n\nSiste vellykkede henting: {last_success}\n\nFeil:\n\n> {error}\n\nKontroller innstillingene for denne oppføringen og bruk *Konfigurer på nytt* for å rette dem. Meldingen forsvinner etter neste vellykkede henting."
+    }
+  }
 }
