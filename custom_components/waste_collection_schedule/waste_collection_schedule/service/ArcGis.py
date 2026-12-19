@@ -854,6 +854,8 @@ class ArcGisFeatureParser(Parser[list[dict[str, Any]]]):
         suggestions: callable ``(source) -> list`` producing the values the user
             could have used, typically :class:`ArcGisDistinctValues`. Only
             consulted when ``argument`` is set.
+        require_complete: treat an ArcGIS error or a transfer-limited result as
+            a failed fetch. Use when all matches are needed to resolve an input.
     """
 
     def __init__(
@@ -861,16 +863,25 @@ class ArcGisFeatureParser(Parser[list[dict[str, Any]]]):
         *,
         argument: str | None = None,
         suggestions: Callable[..., list] | None = None,
+        require_complete: bool = False,
     ):
         self.argument = argument
         self.suggestions = suggestions
+        self.require_complete = require_complete
 
     def __call__(
         self, response: Response, source: BaseSource | None = None
     ) -> list[dict[str, Any]]:
         response.raise_for_status()
+        payload = response.json()
+        if self.require_complete and isinstance(payload, Mapping):
+            response_shape.expect(
+                "error" not in payload and not payload.get("exceededTransferLimit"),
+                source_name=response_shape.source_name(source),
+                detail="ArcGIS request failed or its feature results are incomplete",
+            )
         data = response_shape.validate(
-            response.json(),
+            payload,
             FeatureEnvelope,
             source_name=response_shape.source_name(source),
         )

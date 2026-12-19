@@ -1884,6 +1884,23 @@ class TestArcGisComponents:
         resp.json.return_value = {"features": []}
         assert ArcGis.ArcGisFeatureParser()(resp) == []
 
+    @pytest.mark.parametrize(
+        "payload",
+        [
+            {"error": {"code": 400}},
+            {"features": [{"attributes": {"a": 1}}], "exceededTransferLimit": True},
+        ],
+    )
+    def test_feature_parser_can_require_complete_results(self, payload):
+        from waste_collection_schedule.response_shape import ResponseShapeError
+        from waste_collection_schedule.service import ArcGis
+
+        resp = MagicMock()
+        resp.json.return_value = payload
+        parser = ArcGis.ArcGisFeatureParser(argument="address", require_complete=True)
+        with pytest.raises(ResponseShapeError, match="feature results are incomplete"):
+            parser(resp)
+
     # --- two-step lookup across two layers (fredrikstad_no) ---------------- #
 
     @staticmethod
