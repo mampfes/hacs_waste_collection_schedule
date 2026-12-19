@@ -11501,3 +11501,320 @@ def test_achieveforms_rows_parser_flags_a_collect_all_response_without_rows():
 
     with pytest.raises(ResponseShapeError):
         AchieveFormsRowsParser()([{"integration": {"transformed": {}}}])
+
+
+def _tribe_session(pages):
+    """A session serving canned Tribe REST pages; records each request."""
+    calls: list[tuple[str, dict]] = []
+
+    def get(url, params, timeout):
+        endpoint = url.rsplit("/", 1)[1]
+        calls.append((endpoint, dict(params)))
+        body = pages[endpoint][params["page"] - 1]
+        return SimpleNamespace(json=lambda: body, raise_for_status=lambda: None)
+
+    return SimpleNamespace(get=get), calls
+
+
+def test_tribe_events_retriever_pages_every_venue_without_a_venue_param():
+    # jkpg_si's venues are whole municipalities: it reads every event and picks
+    # the routes from their descriptions itself.
+    from waste_collection_schedule.service.TribeEvents import TribeEventsRetriever
+
+    pages = {
+        "events": [
+            {"events": [{"id": 1}], "total_pages": 2},
+            {"events": [{"id": 2}], "total_pages": 2},
+        ]
+    }
+    session, calls = _tribe_session(pages)
+    retriever = TribeEventsRetriever(base_url="https://example.si/", venue=None)
+    responses = retriever(SimpleNamespace(params={}, session=session))
+
+    assert [response.json()["events"] for response in responses] == [
+        [{"id": 1}],
+        [{"id": 2}],
+    ]
+    assert calls == [
+        ("events", {"per_page": 50, "page": 1}),
+        ("events", {"per_page": 50, "page": 2}),
+    ]
+
+
+def test_tribe_events_retriever_blames_the_venue_param_it_reads():
+    from waste_collection_schedule.exceptions import (
+        SourceArgumentNotFoundWithSuggestions,
+    )
+    from waste_collection_schedule.service.TribeEvents import TribeEventsRetriever
+
+    venues = {
+        "venues": [
+            {"id": 3, "venue": "Sondershausen &#8211; Tour 3"},
+            {"id": 7, "venue": "Ebeleben"},
+        ],
+        "total_pages": 1,
+    }
+    session, calls = _tribe_session({"venues": [venues]})
+    retriever = TribeEventsRetriever(base_url="https://example.de", venue="ort")
+    with pytest.raises(SourceArgumentNotFoundWithSuggestions) as raised:
+        retriever(SimpleNamespace(params={"ort": "Sondershausen"}, session=session))
+
+    assert raised.value.argument == "ort"
+    assert list(raised.value.suggestions) == ["Sondershausen – Tour 3"]
+    assert [endpoint for endpoint, _ in calls] == ["venues"]
+
+
+# Route descriptions as jkpg.si published them in December 2026, typos and all:
+# (municipality, waste type, day, description).
+_JKPG_ROUTES = (
+    (
+        "Dobrepolje",
+        "Preostanek odpadkov",
+        "2026-12-21",
+        "Vsa naselje v občini razen Hočevja",
+    ),
+    ("Dobrepolje", "Preostanek odpadkov", "2026-12-22", "Naselje Hočevje"),
+    (
+        "Ivančna Gorica",
+        "Mešana embalaža",
+        "2026-12-21",
+        "KS Ivančna Gorica, brez naselja Spodnja Draga",
+    ),
+    (
+        "Ivančna Gorica",
+        "Mešana embalaža",
+        "2026-12-22",
+        "KS Ambrus, KS Krka, KS Višnja Gora, KS Zagradec, KS Muljava- brez naselij; "
+        "Bojavni Vrh, Velike in Male Kompolje, Sušica in Trebež",
+    ),
+    (
+        "Ivančna Gorica",
+        "Mešana embalaža",
+        "2026-12-23",
+        "Naselje Spodnja Draga, KS Dob, KS Sobrače, KS Temenica, KS Muljava – "
+        "naselja; Bojani Vrh, Velike in Male Kompolje, Sušica in Trebež",
+    ),
+    (
+        "Ivančna Gorica",
+        "Biološki odpadki",
+        "2026-12-21",
+        "KS Dob, KS Šentvid, KS Stična, KS Metnaj, KS Muljava, KS Krka, KS Zagradec, "
+        "KS Ambrus, KS Sobtače, KSTemenica, KS Višnja Gora – okolica, brez naselja "
+        "Višnja Gora.",
+    ),
+    (
+        "Ivančna Gorica",
+        "Biološki odpadki",
+        "2026-12-23",
+        "KS Ivančna Gorica, KS Višnja Gora – naselja Višnja Gora",
+    ),
+    (
+        "Grosuplje",
+        "Mešana embalaža",
+        "2026-12-21",
+        "Grosuplje; območje severno od Adamičeve c. in zahodno od potoka "
+        "Grosupeljščica ter naselje Brvace.",
+    ),
+    (
+        "Grosuplje",
+        "Mešana embalaža",
+        "2026-12-22",
+        "Grosuplje; območje južno od Adamičeve ceste, KS Polica – Mala Stara vas in "  # codespell:ignore vas
+        "Velika Stara vas",  # codespell:ignore vas
+    ),
+    (
+        "Grosuplje",
+        "Mešana embalaža",
+        "2026-12-23",
+        "KS Grosuplje – okolica; Brezje, Hrastje, Gatina, Sp. Blato, Praproče , Sp. "
+        "Duplice, Jerova vas, Perovo in naselje Grosuplje severno od Adamičeve ceste "  # codespell:ignore vas
+        "in vzhodno od potoka Grosupeljščica",
+    ),
+    (
+        "Grosuplje",
+        "Mešana embalaža",
+        "2026-12-23",
+        "KS Spodnja Slivnica, KS Šmarje-Sap in KS Račna",
+    ),
+    (
+        "Grosuplje",
+        "Biološki odpadki",
+        "2026-12-24",
+        "Grosuplje; območje južno od Adamičeve c., Metelkovi, Kajuhovi, Valvazorjev "
+        "dvor ter Preska, KS Šmarje-Sap; Mali Vrh in Veliki vrh, Tlake Zgornja "
+        "Slivnica, KS Polica-naselje Dole, M. in V. Stara vas, KS Spodnja Slivnica, "  # codespell:ignore vas
+        "KS Grosuplje; naselje Gatina, Sp. Blato, Praproče, Brezje pri Grosupljem, "
+        "Sončni Dvori, KS Polica",
+    ),
+    (
+        "Grosuplje",
+        "Biološki odpadki",
+        "2026-12-25",
+        "KS Šmarje-Sap; Cikava, Paradišče, Sela pri Šmarju, KS Št.Jurij, KS Škocjan, "
+        "KS Mlačevo, KS Žalna, KS Račna",
+    ),
+)
+
+
+def _jkpg_events():
+    events = [
+        {
+            "start_date": f"{day} 00:00:00",
+            "title": f"{category} &#8211; Občina {municipality}",
+            "description": f"<p>{text}</p>",
+            "categories": [{"name": category}],
+            "venue": {"venue": f"Občina {municipality}"},
+        }
+        for municipality, category, day, text in _JKPG_ROUTES
+    ]
+    # An event without a venue names its municipality only in the title.
+    events[1]["venue"] = []
+    return events
+
+
+def _jkpg_days(municipality, settlement, **params):
+    """The (day, waste type) rows SettlementRoutes keeps for a settlement."""
+    from waste_collection_schedule.service.JkpgSi import SettlementRoutes
+
+    source = SimpleNamespace(
+        params={"municipality": municipality, "settlement": settlement, **params}
+    )
+    return {
+        (day.isoformat(), category)
+        for day, category in SettlementRoutes()(_jkpg_events(), source)
+    }
+
+
+def test_jkpg_si_keeps_the_most_specific_route_of_each_waste_type():
+    # A route naming the settlement beats one listing its local community,
+    # which beats one for the whole municipality; "brez"/"razen" leave
+    # settlements out.
+    assert _jkpg_days("Dobrepolje", "Hočevje") == {
+        ("2026-12-22", "Preostanek odpadkov")
+    }
+    assert _jkpg_days("Dobrepolje", "Podpeč") == {("2026-12-21", "Preostanek odpadkov")}
+    assert _jkpg_days("Ivančna Gorica", "Malo Hudo") == {
+        ("2026-12-21", "Mešana embalaža"),
+        ("2026-12-23", "Biološki odpadki"),
+    }
+    assert _jkpg_days("Ivančna Gorica", "Spodnja Draga") == {
+        ("2026-12-23", "Mešana embalaža"),
+        ("2026-12-23", "Biološki odpadki"),
+    }
+    assert _jkpg_days("Ivančna Gorica", "Mevce") == {
+        ("2026-12-22", "Mešana embalaža"),
+        ("2026-12-21", "Biološki odpadki"),
+    }
+    assert _jkpg_days("Ivančna Gorica", "Višnja Gora") == {
+        ("2026-12-22", "Mešana embalaža"),
+        ("2026-12-23", "Biološki odpadki"),
+    }
+
+
+def test_jkpg_si_reads_hand_typed_route_texts():
+    # "Bojani Vrh"/"Bojavni Vrh" for Bojanji Vrh, a shared noun ("Velike in Male
+    # Kompolje"), "KS Sobtače", "KSTemenica".
+    for settlement in ("Bojanji Vrh", "Male Kompolje", "Sušica", "Sobrače", "Temenica"):
+        assert _jkpg_days("Ivančna Gorica", settlement) == {
+            ("2026-12-23", "Mešana embalaža"),
+            ("2026-12-21", "Biološki odpadki"),
+        }, settlement
+    # Abbreviations ("Sp. Blato", "M. in V." for Mala and Velika); a first part
+    # alone ("Mali Vrh", "Hrastje") names the settlement when no other shares it.
+    assert _jkpg_days("Grosuplje", "Mala Stara vas") == {  # codespell:ignore vas
+        ("2026-12-22", "Mešana embalaža"),
+        ("2026-12-24", "Biološki odpadki"),
+    }
+    assert _jkpg_days("Grosuplje", "Spodnje Blato") == {
+        ("2026-12-23", "Mešana embalaža"),
+        ("2026-12-24", "Biološki odpadki"),
+    }
+    assert _jkpg_days("Grosuplje", "Mali Vrh pri Šmarju") == {
+        ("2026-12-23", "Mešana embalaža"),
+        ("2026-12-24", "Biološki odpadki"),
+    }
+    assert _jkpg_days("Grosuplje", "Hrastje pri Grosupljem") == {
+        ("2026-12-23", "Mešana embalaža")
+    }
+    assert _jkpg_days("Grosuplje", "Brvace") == {("2026-12-21", "Mešana embalaža")}
+    # The "c." of "Adamičeve c." is no abbreviation of Cikava.
+    assert _jkpg_days("Grosuplje", "Cikava") == {
+        ("2026-12-23", "Mešana embalaža"),
+        ("2026-12-25", "Biološki odpadki"),
+    }
+
+
+def test_jkpg_si_include_and_exclude_pick_routes():
+    from waste_collection_schedule.exceptions import (
+        SourceArgumentException,
+        SourceArgumentNotFound,
+    )
+
+    # Grosuplje town is split by streets: three packaging routes name it.
+    with pytest.raises(SourceArgumentException) as split:
+        _jkpg_days("Grosuplje", "Grosuplje")
+    assert type(split.value) is SourceArgumentException
+    assert split.value.argument == "include"
+    south = {("2026-12-22", "Mešana embalaža"), ("2026-12-24", "Biološki odpadki")}
+    assert _jkpg_days("Grosuplje", "Grosuplje", include="juzno od adamiceve") == south
+    assert (
+        _jkpg_days("Grosuplje", "Grosuplje", exclude=["severno od Adamičeve"]) == south
+    )
+    # No published bio waste route names Šmarje-Sap; include can still pick one.
+    assert _jkpg_days("Grosuplje", "Šmarje-Sap") == {("2026-12-23", "Mešana embalaža")}
+    assert _jkpg_days("Grosuplje", "Šmarje-Sap", include="Mali Vrh in Veliki vrh") == {
+        ("2026-12-23", "Mešana embalaža"),
+        ("2026-12-24", "Biološki odpadki"),
+    }
+
+    with pytest.raises(SourceArgumentNotFound) as unknown_phrase:
+        _jkpg_days("Grosuplje", "Grosuplje", include="Adamičeve stavbe")
+    assert unknown_phrase.value.argument == "include"
+    with pytest.raises(SourceArgumentNotFound) as no_route:
+        _jkpg_days("Grosuplje", "Velika Ilova Gora")
+    assert no_route.value.argument == "settlement"
+
+
+def test_jkpg_si_resolves_and_lists_settlements():
+    from waste_collection_schedule.exceptions import (
+        SourceArgumentNotFoundWithSuggestions,
+        SourceArgumentRequiredWithSuggestions,
+    )
+    from waste_collection_schedule.service.JkpgSi import (
+        SETTLEMENTS,
+        resolve,
+        settlement_choices,
+    )
+
+    assert resolve("Občina Grosuplje", "smarje sap") == (
+        "Grosuplje",
+        "Šmarje-Sap",
+        "Šmarje - Sap",
+    )
+    with pytest.raises(SourceArgumentRequiredWithSuggestions) as missing:
+        resolve(" ", "Sušica")
+    assert missing.value.argument == "municipality"
+    with pytest.raises(SourceArgumentNotFoundWithSuggestions) as elsewhere:
+        resolve("Dobrepolje", "Sušica")
+    assert elsewhere.value.argument == "settlement"
+    assert "Hočevje" in elsewhere.value.suggestions
+
+    assert settlement_choices("municipality", {}) == [
+        "Dobrepolje",
+        "Grosuplje",
+        "Ivančna Gorica",
+    ]
+    dobrepolje = settlement_choices("settlement", {"municipality": "Dobrepolje"})
+    assert len(dobrepolje) == 24
+    # Slovene alphabetical order: Č after C.
+    assert dobrepolje[:4] == [
+        "Bruhanja vas",  # codespell:ignore vas
+        "Cesta",
+        "Četež pri Strugah",
+        "Hočevje",
+    ]
+    assert settlement_choices("settlement", {"municipality": "Ljubljana"}) == []
+    # A settlement listed under two communities would silently lose one.
+    for municipality, communities in SETTLEMENTS.items():
+        names = [name for settlements in communities.values() for name in settlements]
+        assert len(names) == len(set(names)), municipality

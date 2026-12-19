@@ -84,8 +84,10 @@
         "data": {
           "calendar_title": "Kalender Titel",
           "app_id": "App Id",
+          "exclude": "Touren mit diesem Text ausschließen",
           "f_abfallarten": "Abfallarten",
           "hpid": "Homepage-ID",
+          "include": "Touren mit diesem Text einschließen",
           "key": "API-Schlüssel",
           "house_number": "Hausnummer",
           "municipality": "Gemeinde",
@@ -97,7 +99,9 @@
         },
         "data_description": {
           "calendar_title": "Ein lesbarerer oder benutzerfreundlicherer Name für den Müllkalender. Wenn nichts angegeben wird, wird der Name der Quelle verwendet.",
-          "f_abfallarten": "Optionaler Filter: die einzuschließenden Abfallarten."
+          "exclude": "Optional: Textstellen aus einer Tourbeschreibung, durch Kommas getrennt. Eine Tour, die eine davon enthält, wird verworfen.",
+          "f_abfallarten": "Optionaler Filter: die einzuschließenden Abfallarten.",
+          "include": "Optional: Textstellen aus einer Tourbeschreibung, durch Kommas getrennt. Eine Tour, die eine davon enthält, wird für ihre Abfallart bevorzugt."
         }
       },
       "reconfigure": {
