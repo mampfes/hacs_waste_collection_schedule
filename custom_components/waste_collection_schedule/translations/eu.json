@@ -14257,6 +14257,33 @@
           "street": "Zure kalearen izena."
         }
       },
+      "args_gelbe_tonne_muenchen_west_de": {
+        "title": "Konfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "district": "Barrutia",
+          "street": "Kalea"
+        },
+        "data_description": {
+          "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
+          "district": "Zure barrutia edo udalerriko eremua.",
+          "street": "Zure kalearen izena."
+        }
+      },
+      "reconfigure_gelbe_tonne_muenchen_west_de": {
+        "title": "Birkonfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "district": "Barrutia",
+          "street": "Kalea"
+        },
+        "data_description": {
+          "district": "Zure barrutia edo udalerriko eremua.",
+          "street": "Zure kalearen izena."
+        }
+      },
       "args_ics_gelbersack_stuttgart_de": {
         "title": "Konfiguratu iturria",
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
@@ -19662,6 +19689,33 @@
           "municipality": "Zure udalerriaren izena, hornitzailearen webgunean agertzen den bezala."
         }
       },
+      "args_satservizi_it": {
+        "title": "Konfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "area": "Barrutia",
+          "municipality": "Udalerria"
+        },
+        "data_description": {
+          "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
+          "area": "Zure barrutia edo udalerriko eremua.",
+          "municipality": "Zure udalerriaren izena, hornitzailearen webgunean agertzen den bezala."
+        }
+      },
+      "reconfigure_satservizi_it": {
+        "title": "Birkonfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "area": "Barrutia",
+          "municipality": "Udalerria"
+        },
+        "data_description": {
+          "area": "Zure barrutia edo udalerriko eremua.",
+          "municipality": "Zure udalerriaren izena, hornitzailearen webgunean agertzen den bezala."
+        }
+      },
       "args_amsa_it": {
         "title": "Konfiguratu iturria",
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
@@ -24687,6 +24741,37 @@
           "uprn": "Zure higiezinaren erreferentzia-zenbaki bakarra (UPRN). {url_www_findmyaddress_co_uk} helbidean aurki dezakezu."
         }
       },
+      "args_okp_si": {
+        "title": "Konfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "house_number": "Etxe-zenbakia",
+          "municipality": "Udalerria",
+          "street": "Kalea"
+        },
+        "data_description": {
+          "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
+          "house_number": "Zure etxearen zenbakia.",
+          "municipality": "Zure udalerriaren izena, hornitzailearen webgunean agertzen den bezala.",
+          "street": "Zure kalearen izena."
+        }
+      },
+      "reconfigure_okp_si": {
+        "title": "Birkonfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "house_number": "Etxe-zenbakia",
+          "municipality": "Udalerria",
+          "street": "Kalea"
+        },
+        "data_description": {
+          "house_number": "Zure etxearen zenbakia.",
+          "municipality": "Zure udalerriaren izena, hornitzailearen webgunean agertzen den bezala.",
+          "street": "Zure kalearen izena."
+        }
+      },
       "args_prodnik_si": {
         "title": "Konfiguratu iturria",
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
@@ -26257,6 +26342,33 @@
         },
         "data_description": {}
       },
+      "args_openerz_metaodi_ch": {
+        "title": "Konfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "area": "Area",
+          "region": "Eskualdea",
+          "zip": "Posta-kodea"
+        },
+        "data_description": {
+          "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
+          "zip": "Zure posta-kodea."
+        }
+      },
+      "reconfigure_openerz_metaodi_ch": {
+        "title": "Birkonfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "area": "Area",
+          "region": "Eskualdea",
+          "zip": "Posta-kodea"
+        },
+        "data_description": {
+          "zip": "Zure posta-kodea."
+        }
+      },
       "args_kvatg_ch": {
         "title": "Konfiguratu iturria",
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
@@ -26893,33 +27005,6 @@
           "year_field": "Year Field"
         },
         "data_description": {}
-      },
-      "args_openerz_metaodi_ch": {
-        "title": "Konfiguratu iturria",
-        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
-        "data": {
-          "calendar_title": "Egutegiaren izenburua",
-          "area": "Area",
-          "region": "Eskualdea",
-          "zip": "Posta-kodea"
-        },
-        "data_description": {
-          "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
-          "zip": "Zure posta-kodea."
-        }
-      },
-      "reconfigure_openerz_metaodi_ch": {
-        "title": "Birkonfiguratu iturria",
-        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
-        "data": {
-          "calendar_title": "Egutegiaren izenburua",
-          "area": "Area",
-          "region": "Eskualdea",
-          "zip": "Posta-kodea"
-        },
-        "data_description": {
-          "zip": "Zure posta-kodea."
-        }
       },
       "args_rapperswil_be_ch": {
         "title": "Konfiguratu iturria",
@@ -36966,6 +37051,7 @@
         "sk": "Eslovakiera",
         "hr": "Kroaziera",
         "pl": "Poloniera",
+        "es": "Gaztelania",
         "eu": "Euskara",
         "add_custom": "Gehitu sentsore pertsonalizatua",
         "save": "Gorde",
@@ -37010,6 +37096,7 @@
         "sk": "Eslovakiera",
         "hr": "Kroaziera",
         "pl": "Poloniera",
+        "es": "Gaztelania",
         "eu": "Euskara",
         "add_custom": "Gehitu sentsore pertsonalizatua",
         "save": "Gorde",
@@ -37054,6 +37141,7 @@
         "sk": "Eslovakiera",
         "hr": "Kroaziera",
         "pl": "Poloniera",
+        "es": "Gaztelania",
         "eu": "Euskara",
         "add_custom": "Gehitu sentsore pertsonalizatua",
         "save": "Gorde",
@@ -37098,6 +37186,7 @@
         "sk": "Eslovakiera",
         "hr": "Kroaziera",
         "pl": "Poloniera",
+        "es": "Gaztelania",
         "eu": "Euskara",
         "add_custom": "Gehitu sentsore pertsonalizatua",
         "save": "Gorde",
@@ -37142,6 +37231,7 @@
         "sk": "Eslovakiera",
         "hr": "Kroaziera",
         "pl": "Poloniera",
+        "es": "Gaztelania",
         "eu": "Euskara",
         "add_custom": "Gehitu sentsore pertsonalizatua",
         "save": "Gorde",
@@ -37186,6 +37276,7 @@
         "sk": "Eslovakiera",
         "hr": "Kroaziera",
         "pl": "Poloniera",
+        "es": "Gaztelania",
         "eu": "Euskara",
         "add_custom": "Gehitu sentsore pertsonalizatua",
         "save": "Gorde",
@@ -37247,6 +37338,7 @@
           "sk": "Eslovakiera",
           "hr": "Kroaziera",
           "pl": "Poloniera",
+          "es": "Gaztelania",
           "eu": "Euskara",
           "add_custom": "Gehitu sentsore pertsonalizatua",
           "save": "Gorde",
@@ -37292,6 +37384,7 @@
           "sk": "Eslovakiera",
           "hr": "Kroaziera",
           "pl": "Poloniera",
+          "es": "Gaztelania",
           "eu": "Euskara",
           "add_custom": "Gehitu sentsore pertsonalizatua",
           "save": "Gorde",
@@ -37337,6 +37430,7 @@
           "sk": "Eslovakiera",
           "hr": "Kroaziera",
           "pl": "Poloniera",
+          "es": "Gaztelania",
           "eu": "Euskara",
           "add_custom": "Gehitu sentsore pertsonalizatua",
           "save": "Gorde",
@@ -37382,6 +37476,7 @@
           "sk": "Eslovakiera",
           "hr": "Kroaziera",
           "pl": "Poloniera",
+          "es": "Gaztelania",
           "eu": "Euskara",
           "add_custom": "Gehitu sentsore pertsonalizatua",
           "save": "Gorde",

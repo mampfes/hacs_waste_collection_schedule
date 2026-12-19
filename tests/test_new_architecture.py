@@ -4967,7 +4967,7 @@ class TestDisplayLanguage:
         assert c.display_language == "de"
         assert c.type == "Restmüll"
         # An unsupported language falls back to English, as does None.
-        c.set_display_language("es")
+        c.set_display_language("cs")
         assert c.type == "General Waste"
         c.set_display_language(None)
         assert c.type == "General Waste"
@@ -4982,7 +4982,7 @@ class TestDisplayLanguage:
         assert w.display_name(w.PAPER) == w.PAPER.names["en"]
         assert w.display_name(w.PAPER, "de") == w.PAPER.names["de"]
         assert w.display_name(w.PAPER, "fr-CA") == w.PAPER.names["fr"]
-        assert w.display_name(w.PAPER, "es") == w.PAPER.names["en"]
+        assert w.display_name(w.PAPER, "cs") == w.PAPER.names["en"]
         assert w.display_name(w.PAPER, None) == w.PAPER.names["en"]
         nameless = w.WasteType(id="x", icon="mdi:x", color="#000000", names={})
         assert w.display_name(nameless, "de") == "x"
@@ -5098,9 +5098,9 @@ class TestDisplayLanguage:
         assert shell.display_language == "en"
         assert shell.fetch()
         assert shell._entries[0].type == "General Waste"
-        shell_es = self._shell("es")
-        assert shell_es.fetch()
-        assert shell_es._entries[0].type == "General Waste"  # English fallback
+        shell_cs = self._shell("cs")
+        assert shell_cs.fetch()
+        assert shell_cs._entries[0].type == "General Waste"  # English fallback
         # A reload after the UI language changed re-renders without a fetch.
         shell.set_display_language("nl-BE")
         assert shell._entries[0].type == w.GENERAL_WASTE.names["nl"]
@@ -9738,7 +9738,6 @@ CASES_AWAITING_CASSETTE = {
     "api_hubert_schmid_de::nesselwang_attlesee",
     "app_abfallplus_de::de_k4systems_abfallappnf_ahrenvi_l_alle_stra_en",
     "app_abfallplus_de::de_k4systems_abfallappwug_bergen_hauptstr_1",
-    "app_abfallplus_de::de_k4systems_bonnorange_auf_dem_h_gel",
     "app_abfallplus_de::de_k4systems_leipziglk_brandis_brandis",
     "c_trace_de::roth",
     "cheshire_west_and_chester_gov_uk::knutsford_no_results",

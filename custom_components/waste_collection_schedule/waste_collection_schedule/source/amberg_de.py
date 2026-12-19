@@ -22,8 +22,8 @@ class Source(BaseSource):
         "Street: Barbarastr. (zone B2)": {"street": "Barbarastr."},
     }
     HOWTO: ClassVar[dict[str, str]] = {
-        "en": "Visit https://amberg.de/abfallberatung/abfuhrkalender-2026, look up your street in the table, and note the zone code (e.g. A1). You can then use either the street name or the zone code directly.",
-        "de": "Besuchen Sie https://amberg.de/abfallberatung/abfuhrkalender-2026, suchen Sie Ihre Straße in der Tabelle, und notieren Sie das Abfuhrgebiet (z. B. A1). Sie können dann entweder den Straßennamen oder das Abfuhrgebiet direkt verwenden.",
+        "en": "Visit https://amberg.de/abfallberatung/, look up your street in the table, and note the zone code (e.g. A1). You can then use either the street name or the zone code directly.",
+        "de": "Besuchen Sie https://amberg.de/abfallberatung/, suchen Sie Ihre Straße in der Tabelle, und notieren Sie das Abfuhrgebiet (z. B. A1). Sie können dann entweder den Straßennamen oder das Abfuhrgebiet direkt verwenden.",
     }
     PARAMS = (
         street(optional=True),

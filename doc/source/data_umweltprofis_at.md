@@ -2,7 +2,7 @@
 
 # Umweltprofis
 
-Support for schedules provided by [Umweltprofis](https://www.umweltprofis.at).
+Support for schedules provided by [Umweltprofis](https://www.ooe-umweltverbaende.at).
 
 Source for Umweltprofis
 
@@ -48,4 +48,4 @@ waste_collection_schedule:
 
 ## How to get the source arguments
 
-Enter your address exactly as it is offered at https://www.umweltprofis.at/allgemein/module/wann_wird_mein_abfall_abgeholt.html: district (Bezirk), municipality, street and house number. Where a type is offered at several intervals (for example Restabfall 2- or 4-weekly), the first one the page lists is used.
+Enter your address exactly as it is offered at https://www.ooe-umweltverbaende.at/allgemein/module/wann_wird_mein_abfall_abgeholt.html: district (Bezirk), municipality, street and house number. Where a type is offered at several intervals (for example Restabfall 2- or 4-weekly), the first one the page lists is used.

@@ -35,6 +35,7 @@ LANGUAGES = (
     "sk",
     "hr",
     "pl",
+    "es",
     "eu",
 )
 KINDS = ("schedule", "days_to", "last_update")

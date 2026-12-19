@@ -31,6 +31,7 @@ class Source(BaseSource):
     TEST_CASES: ClassVar[dict] = {
         "Adidovce": {"town": "Adidovce"},
         "Andrejová": {"town": "Andrejová"},
+        "Sliepkovce": {"town": "Sliepkovce"},
     }
 
     PARAMS = (municipality("town"),)
@@ -49,9 +50,10 @@ class Source(BaseSource):
     parse = kosit.CalendarParser(
         columns=6,
         rows=2,
+        min_rect_width=0.008,
         max_rect_width=0.026,
         match_horizontal_overlap=False,
-        year_pattern=r"ROK\s+(\d{4})",
+        year_pattern=r"ROKU?\s+(\d{4})",
     )
     transform = ICSTransformer(
         type_value_map={

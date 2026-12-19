@@ -16103,6 +16103,12 @@
       "id": "gelbe_tonne_muenchen_ost_de"
     },
     {
+      "title": "Gelbe Tonne M\u00fcnchen-West",
+      "module": "gelbe_tonne_muenchen_west_de",
+      "default_params": {},
+      "id": "gelbe_tonne_muenchen_west_de"
+    },
+    {
       "title": "Gelber Sack Stuttgart",
       "module": "ics",
       "default_params": {},
@@ -25422,12 +25428,93 @@
       "id": "siunet_it"
     },
     {
+      "title": "Alassio (UD Sopra Ferrovia Condomini)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Sopra Ferrovia Condomini",
+        "municipality": "Alassio"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Alassio (UD sopra Ferrovia porta a porta)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD sopra Ferrovia porta a porta",
+        "municipality": "Alassio"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Alassio (UD sotto Ferrovia)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD sotto Ferrovia",
+        "municipality": "Alassio"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Albenga (UD centro storico)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD centro storico",
+        "municipality": "Albenga"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Albenga (UD porta a porta frazioni)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD porta a porta frazioni",
+        "municipality": "Albenga"
+      },
+      "id": "satservizi_it"
+    },
+    {
       "title": "Albiate",
       "module": "siunet_it",
       "default_params": {
         "comune": "ALBIATE"
       },
       "id": "siunet_it"
+    },
+    {
+      "title": "Albisola Superiore (UD Resto territorio)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Resto territorio",
+        "municipality": "Albisola Superiore"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Albisola Superiore (UD Zona mare e Loc. Ellera)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Zona mare e Loc. Ellera",
+        "municipality": "Albisola Superiore"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Albissola Marina (UD Centro storico)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Centro storico",
+        "municipality": "Albissola Marina"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Albissola Marina (UD Esterne Centro storico)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Esterne Centro storico",
+        "municipality": "Albissola Marina"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Albosaggia",
@@ -25480,6 +25567,14 @@
         "comune": "ALLISTE"
       },
       "id": "siunet_it"
+    },
+    {
+      "title": "Altare",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Altare"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Altavilla Irpina",
@@ -25672,6 +25767,14 @@
       "id": "consorziomedionovarese_it"
     },
     {
+      "title": "Arnasco",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Arnasco"
+      },
+      "id": "satservizi_it"
+    },
+    {
       "title": "ARO Figulinas - DLR Ambiente - Ciclat",
       "module": "junker_app",
       "default_params": {},
@@ -25842,6 +25945,14 @@
       "id": "portapporta_it"
     },
     {
+      "title": "Balestrino",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Balestrino"
+      },
+      "id": "satservizi_it"
+    },
+    {
       "title": "Ballabio",
       "module": "siunet_it",
       "default_params": {
@@ -25864,6 +25975,14 @@
         "municipality": "Barberino Tavarnelle"
       },
       "id": "aliaserviziambientali_it"
+    },
+    {
+      "title": "Bardineto",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Bardineto"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Bari - Amiu Puglia",
@@ -26002,6 +26121,14 @@
       "id": "siunet_it"
     },
     {
+      "title": "Bergeggi",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Bergeggi"
+      },
+      "id": "satservizi_it"
+    },
+    {
       "title": "Bernareggio",
       "module": "cem_ambiente_it",
       "default_params": {
@@ -26100,6 +26227,14 @@
       "id": "consorziomedionovarese_it"
     },
     {
+      "title": "Boissano",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Boissano"
+      },
+      "id": "satservizi_it"
+    },
+    {
       "title": "Bolzano Novarese",
       "module": "consorziomedionovarese_it",
       "default_params": {
@@ -26120,6 +26255,14 @@
       "module": "junker_app",
       "default_params": {},
       "id": "junker_app"
+    },
+    {
+      "title": "Borgio Verezzi",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Borgio Verezzi"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Borgo Mantovano",
@@ -26204,6 +26347,14 @@
       "module": "junker_app",
       "default_params": {},
       "id": "junker_app"
+    },
+    {
+      "title": "Bormida",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Bormida"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Bosio",
@@ -26434,6 +26585,33 @@
       "id": "junker_app"
     },
     {
+      "title": "Cairo Montenotte (UD centro storico)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD centro storico",
+        "municipality": "Cairo Montenotte"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Cairo Montenotte (UD Zona A)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Zona A",
+        "municipality": "Cairo Montenotte"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Cairo Montenotte (UD Zona B)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Zona B",
+        "municipality": "Cairo Montenotte"
+      },
+      "id": "satservizi_it"
+    },
+    {
       "title": "Calatafimi Segesta",
       "module": "junker_app",
       "default_params": {},
@@ -26470,6 +26648,22 @@
         "municipality": "Calenzano"
       },
       "id": "aliaserviziambientali_it"
+    },
+    {
+      "title": "Calice Ligure",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Calice Ligure"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Calizzano",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Calizzano"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Calolziocorte",
@@ -26693,6 +26887,14 @@
         "comune": "CARATE BRIANZA"
       },
       "id": "siunet_it"
+    },
+    {
+      "title": "Carcare",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Carcare"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Carenno",
@@ -27081,6 +27283,14 @@
       "id": "mantovaambiente_it"
     },
     {
+      "title": "Castelbianco",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Castelbianco"
+      },
+      "id": "satservizi_it"
+    },
+    {
       "title": "Castelbuono - Castelbuono Ambiente srl",
       "module": "junker_app",
       "default_params": {},
@@ -27272,10 +27482,36 @@
       "id": "portapporta_it"
     },
     {
+      "title": "Celle Ligure (UD Centro storico)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Centro storico",
+        "municipality": "Celle Ligure"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Celle Ligure (UD condominiale e singole)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD condominiale e singole",
+        "municipality": "Celle Ligure"
+      },
+      "id": "satservizi_it"
+    },
+    {
       "title": "CEM Ambiente",
       "module": "cem_ambiente_it",
       "default_params": {},
       "id": "cem_ambiente_it"
+    },
+    {
+      "title": "Cengio",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Cengio"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Ceresara",
@@ -27284,6 +27520,24 @@
         "comune": "Ceresara"
       },
       "id": "mantovaambiente_it"
+    },
+    {
+      "title": "Ceriale (UD Zona A)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Zona A",
+        "municipality": "Ceriale"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Ceriale (UD Zona B)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Zona B",
+        "municipality": "Ceriale"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Ceriano Laghetto",
@@ -27478,6 +27732,14 @@
       "module": "junker_app",
       "default_params": {},
       "id": "junker_app"
+    },
+    {
+      "title": "Cisano sul Neva",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Cisano sul Neva"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Cisterna di Latina - Cisterna Ambiente",
@@ -27810,6 +28072,14 @@
       "id": "junker_app"
     },
     {
+      "title": "Cosseria",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Cosseria"
+      },
+      "id": "satservizi_it"
+    },
+    {
       "title": "Costa Masnaga",
       "module": "siunet_it",
       "default_params": {
@@ -27926,6 +28196,14 @@
       "module": "junker_app",
       "default_params": {},
       "id": "junker_app"
+    },
+    {
+      "title": "Dego",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Dego"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Dervio",
@@ -28110,6 +28388,14 @@
       "id": "siunet_it"
     },
     {
+      "title": "Erli",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Erli"
+      },
+      "id": "satservizi_it"
+    },
+    {
       "title": "Erve",
       "module": "siunet_it",
       "default_params": {
@@ -28199,6 +28485,33 @@
         "town_id": "1"
       },
       "id": "geovest_it"
+    },
+    {
+      "title": "Finale Ligure (UD con tessera elettronica)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD con tessera elettronica",
+        "municipality": "Finale Ligure"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Finale Ligure (UD Condominiali)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Condominiali",
+        "municipality": "Finale Ligure"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Finale Ligure (UD mastelli)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD mastelli",
+        "municipality": "Finale Ligure"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Firenze",
@@ -28384,6 +28697,14 @@
       "id": "siunet_it"
     },
     {
+      "title": "Garlenda",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Garlenda"
+      },
+      "id": "satservizi_it"
+    },
+    {
       "title": "Gattico-Veruno",
       "module": "consorziomedionovarese_it",
       "default_params": {
@@ -28506,6 +28827,22 @@
       "module": "junker_app",
       "default_params": {},
       "id": "junker_app"
+    },
+    {
+      "title": "Giustenice",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Giustenice"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Giusvalla",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Giusvalla"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Goito",
@@ -28994,6 +29331,24 @@
       "id": "junker_app"
     },
     {
+      "title": "Laigueglia (UD Centro storico e via dei Pini)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Centro storico e via dei Pini",
+        "municipality": "Laigueglia"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Laigueglia (UD)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD",
+        "municipality": "Laigueglia"
+      },
+      "id": "satservizi_it"
+    },
+    {
       "title": "Lamporecchio",
       "module": "aliaserviziambientali_it",
       "default_params": {
@@ -29185,6 +29540,24 @@
       "id": "siunet_it"
     },
     {
+      "title": "Loano (UD Zona centro)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Zona centro",
+        "municipality": "Loano"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Loano (UD Zona esterna)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Zona esterna",
+        "municipality": "Loano"
+      },
+      "id": "satservizi_it"
+    },
+    {
       "title": "Locate Di Triulzi",
       "module": "siunet_it",
       "default_params": {
@@ -29289,6 +29662,14 @@
       "id": "consorziomedionovarese_it"
     },
     {
+      "title": "Magliolo",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Magliolo"
+      },
+      "id": "satservizi_it"
+    },
+    {
       "title": "Magnacavallo",
       "module": "mantovaambiente_it",
       "default_params": {
@@ -29311,6 +29692,14 @@
         "comune": "MALGRATE"
       },
       "id": "siunet_it"
+    },
+    {
+      "title": "Mallare",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Mallare"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Mandas - C.A.P.R.I.",
@@ -29687,6 +30076,14 @@
       "id": "consorziomedionovarese_it"
     },
     {
+      "title": "Millesimo",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Millesimo"
+      },
+      "id": "satservizi_it"
+    },
+    {
       "title": "Minerva Ambiente",
       "module": "junker_app",
       "default_params": {},
@@ -29697,6 +30094,14 @@
       "module": "junker_app",
       "default_params": {},
       "id": "junker_app"
+    },
+    {
+      "title": "Mioglia",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Mioglia"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Miramare Service Srl",
@@ -30135,12 +30540,28 @@
       "id": "junker_app"
     },
     {
+      "title": "Murialdo",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Murialdo"
+      },
+      "id": "satservizi_it"
+    },
+    {
       "title": "Narni",
       "module": "siunet_it",
       "default_params": {
         "comune": "NARNI"
       },
       "id": "siunet_it"
+    },
+    {
+      "title": "Nasino",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Nasino"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Nebbiuno",
@@ -30185,6 +30606,14 @@
         "comune": "NOGAROLE ROCCA"
       },
       "id": "siunet_it"
+    },
+    {
+      "title": "Noli",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Noli"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Nonantola",
@@ -30285,6 +30714,14 @@
       "id": "siunet_it"
     },
     {
+      "title": "Onzo",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Onzo"
+      },
+      "id": "satservizi_it"
+    },
+    {
       "title": "Oppeano",
       "module": "siunet_it",
       "default_params": {
@@ -30306,6 +30743,14 @@
         "gestore": "rea"
       },
       "id": "portapporta_it"
+    },
+    {
+      "title": "Orco Feglino",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Orco Feglino"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Oristano - Formula Ambiente Spa",
@@ -30350,6 +30795,22 @@
         "municipality": "Orta San Giulio"
       },
       "id": "consorziomedionovarese_it"
+    },
+    {
+      "title": "Ortovero",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Ortovero"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Osiglia",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Osiglia"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Osimo - Astea",
@@ -30427,6 +30888,14 @@
       "module": "junker_app",
       "default_params": {},
       "id": "junker_app"
+    },
+    {
+      "title": "Pallare",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Pallare"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Palombara Sabina",
@@ -30607,6 +31076,24 @@
       "id": "junker_app"
     },
     {
+      "title": "Pietra Ligure (UD Levante Maremola)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Levante Maremola",
+        "municipality": "Pietra Ligure"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Pietra Ligure (UD Ponente Maremola)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Ponente Maremola",
+        "municipality": "Pietra Ligure"
+      },
+      "id": "satservizi_it"
+    },
+    {
       "title": "Pietrabruna",
       "module": "junker_app",
       "default_params": {},
@@ -30658,6 +31145,14 @@
         "municipality": "Pistoia"
       },
       "id": "aliaserviziambientali_it"
+    },
+    {
+      "title": "Plodio",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Plodio"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Podenzana (ERSU)",
@@ -30754,6 +31249,14 @@
         "comune": "Ponti sul Mincio"
       },
       "id": "mantovaambiente_it"
+    },
+    {
+      "title": "Pontinvrea",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Pontinvrea"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Pontremoli (ERSU)",
@@ -30918,6 +31421,14 @@
       "id": "junker_app"
     },
     {
+      "title": "Quiliano",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Quiliano"
+      },
+      "id": "satservizi_it"
+    },
+    {
       "title": "Quingentole",
       "module": "mantovaambiente_it",
       "default_params": {
@@ -31014,6 +31525,14 @@
       "module": "junker_app",
       "default_params": {},
       "id": "junker_app"
+    },
+    {
+      "title": "Rialto",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Rialto"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Ricaldone",
@@ -31156,6 +31675,14 @@
         "comune": "Rocca Grimalda"
       },
       "id": "econetsrl_eu"
+    },
+    {
+      "title": "Roccavignale",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Roccavignale"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Roccella Ionica - Jonica Multiservizi Spa",
@@ -31668,6 +32195,30 @@
       "id": "junker_app"
     },
     {
+      "title": "Sassello (UD Porta a Porta)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Porta a Porta",
+        "municipality": "Sassello"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Sassello (UD raccolta di prossimit\u00e0)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD raccolta di prossimit\u00e0",
+        "municipality": "Sassello"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "SAT Servizi Ambientali Territoriali",
+      "module": "satservizi_it",
+      "default_params": {},
+      "id": "satservizi_it"
+    },
+    {
       "title": "Savno Servizi",
       "module": "savnoservizi_it",
       "default_params": {},
@@ -31977,6 +32528,24 @@
       "id": "junker_app"
     },
     {
+      "title": "Spotorno (UD Zona a monte circonvallazione)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Zona a monte circonvallazione",
+        "municipality": "Spotorno"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Spotorno (UD Zona Centro storico e valle circonvallazione)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Zona Centro storico e valle circonvallazione",
+        "municipality": "Spotorno"
+      },
+      "id": "satservizi_it"
+    },
+    {
       "title": "Squillace - Sieco Spa",
       "module": "junker_app",
       "default_params": {},
@@ -32005,6 +32574,24 @@
       "module": "junker_app",
       "default_params": {},
       "id": "junker_app"
+    },
+    {
+      "title": "Stella (UD Casette)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Casette",
+        "municipality": "Stella"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Stella (UD Mastello)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Mastello",
+        "municipality": "Stella"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Stellanello",
@@ -32181,6 +32768,14 @@
       "module": "junker_app",
       "default_params": {},
       "id": "junker_app"
+    },
+    {
+      "title": "Toirano",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Toirano"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Toro",
@@ -32444,6 +33039,33 @@
       "id": "junker_app"
     },
     {
+      "title": "Urbe (UD Casette)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Casette",
+        "municipality": "Urbe"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Urbe (UD Porta a Porta)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Porta a Porta",
+        "municipality": "Urbe"
+      },
+      "id": "satservizi_it"
+    },
+    {
+      "title": "Urbe (UD Vara)",
+      "module": "satservizi_it",
+      "default_params": {
+        "area": "UD Vara",
+        "municipality": "Urbe"
+      },
+      "id": "satservizi_it"
+    },
+    {
       "title": "Usmate Velate",
       "module": "cem_ambiente_it",
       "default_params": {
@@ -32472,6 +33094,14 @@
         "municipality": "Uzzano"
       },
       "id": "aliaserviziambientali_it"
+    },
+    {
+      "title": "Vado Ligure",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Vado Ligure"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Vaglia",
@@ -32556,6 +33186,14 @@
       "id": "consorziomedionovarese_it"
     },
     {
+      "title": "Varazze",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Varazze"
+      },
+      "id": "satservizi_it"
+    },
+    {
       "title": "Varedo",
       "module": "siunet_it",
       "default_params": {
@@ -32602,6 +33240,14 @@
       "id": "siunet_it"
     },
     {
+      "title": "Vendone",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Vendone"
+      },
+      "id": "satservizi_it"
+    },
+    {
       "title": "Verano Brianza",
       "module": "siunet_it",
       "default_params": {
@@ -32646,6 +33292,14 @@
       "module": "junker_app",
       "default_params": {},
       "id": "junker_app"
+    },
+    {
+      "title": "Vezzi Portio",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Vezzi Portio"
+      },
+      "id": "satservizi_it"
     },
     {
       "title": "Viagrande",
@@ -32933,6 +33587,14 @@
         "comune": "ZIBIDO SAN GIACOMO"
       },
       "id": "siunet_it"
+    },
+    {
+      "title": "Zuccarello",
+      "module": "satservizi_it",
+      "default_params": {
+        "municipality": "Zuccarello"
+      },
+      "id": "satservizi_it"
     }
   ],
   "Japan": [
@@ -36550,6 +37212,12 @@
       "id": "mojiodpadki_si"
     },
     {
+      "title": "OKP Roga\u0161ka Slatina",
+      "module": "okp_si",
+      "default_params": {},
+      "id": "okp_si"
+    },
+    {
       "title": "Pivka",
       "module": "ics",
       "default_params": {},
@@ -37336,6 +38004,14 @@
       "id": "aarberg_ch"
     },
     {
+      "title": "Adliswil",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "adliswil"
+      },
+      "id": "openerz_metaodi_ch"
+    },
+    {
       "title": "Affeltrangen",
       "module": "kvatg_ch",
       "default_params": {
@@ -37422,10 +38098,26 @@
       "id": "kvatg_ch"
     },
     {
+      "title": "Basel",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "basel"
+      },
+      "id": "openerz_metaodi_ch"
+    },
+    {
       "title": "Basel-Stadt",
       "module": "data_bs_ch",
       "default_params": {},
       "id": "data_bs_ch"
+    },
+    {
+      "title": "Bassersdorf",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "bassersdorf"
+      },
+      "id": "openerz_metaodi_ch"
     },
     {
       "title": "Beinwil am See",
@@ -37604,6 +38296,14 @@
       "id": "kvatg_ch"
     },
     {
+      "title": "D\u00fcbendorf",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "duebendorf"
+      },
+      "id": "openerz_metaodi_ch"
+    },
+    {
       "title": "Ebnat-Kappel",
       "module": "zab_ch",
       "default_params": {
@@ -37626,6 +38326,14 @@
         "community": "Egnach"
       },
       "id": "kvatg_ch"
+    },
+    {
+      "title": "Embrach",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "embrach"
+      },
+      "id": "openerz_metaodi_ch"
     },
     {
       "title": "Entsorgung + Recycling Stadt Bern",
@@ -37814,6 +38522,14 @@
       "id": "ics_gossau_zh_ch"
     },
     {
+      "title": "Gossau ZH",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "gossau-zh"
+      },
+      "id": "openerz_metaodi_ch"
+    },
+    {
       "title": "Gottlieben",
       "module": "kvatg_ch",
       "default_params": {
@@ -37931,12 +38647,28 @@
       "id": "kvatg_ch"
     },
     {
+      "title": "Hombrechtikon",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "hombrechtikon"
+      },
+      "id": "openerz_metaodi_ch"
+    },
+    {
       "title": "Homburg",
       "module": "kvatg_ch",
       "default_params": {
         "community": "Homburg"
       },
       "id": "kvatg_ch"
+    },
+    {
+      "title": "Horgen",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "horgen"
+      },
+      "id": "openerz_metaodi_ch"
     },
     {
       "title": "Horn",
@@ -38017,6 +38749,14 @@
       "id": "kvatg_ch"
     },
     {
+      "title": "Kilchberg",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "kilchberg"
+      },
+      "id": "openerz_metaodi_ch"
+    },
+    {
       "title": "Kirchberg",
       "module": "zab_ch",
       "default_params": {
@@ -38059,6 +38799,14 @@
         "municipality": "K\u00f6niz"
       },
       "id": "koeniz_ch"
+    },
+    {
+      "title": "Langnau am Albis",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "langnau"
+      },
+      "id": "openerz_metaodi_ch"
     },
     {
       "title": "Langrickenbach",
@@ -38361,6 +39109,14 @@
       "id": "localcities_ch"
     },
     {
+      "title": "Oberrieden",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "oberrieden"
+      },
+      "id": "openerz_metaodi_ch"
+    },
+    {
       "title": "Oberuzwil",
       "module": "zab_ch",
       "default_params": {
@@ -38484,6 +39240,14 @@
       "id": "gaf_fricktal_ch"
     },
     {
+      "title": "Richterswil",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "richterswil"
+      },
+      "id": "openerz_metaodi_ch"
+    },
+    {
       "title": "Rickenbach",
       "module": "zab_ch",
       "default_params": {
@@ -38531,6 +39295,14 @@
         "municipality_id": "5525"
       },
       "id": "localcities_ch"
+    },
+    {
+      "title": "R\u00fcschlikon",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "rueschlikon"
+      },
+      "id": "openerz_metaodi_ch"
     },
     {
       "title": "Salenstein",
@@ -38605,6 +39377,14 @@
     },
     {
       "title": "Seon",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "seon"
+      },
+      "id": "openerz_metaodi_ch"
+    },
+    {
+      "title": "Seon",
       "module": "ics",
       "default_params": {},
       "id": "ics_seon_ch"
@@ -38649,6 +39429,14 @@
         "municipality": "Spiegel"
       },
       "id": "koeniz_ch"
+    },
+    {
+      "title": "St. Gallen",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "stgallen"
+      },
+      "id": "openerz_metaodi_ch"
     },
     {
       "title": "Stadt B\u00fclach",
@@ -38731,6 +39519,14 @@
         "municipality": "Thal"
       },
       "id": "a_region_ch"
+    },
+    {
+      "title": "Thalwil",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "thalwil"
+      },
+      "id": "openerz_metaodi_ch"
     },
     {
       "title": "Therwil",
@@ -38822,6 +39618,14 @@
       "id": "a_region_ch"
     },
     {
+      "title": "Uster",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "uster"
+      },
+      "id": "openerz_metaodi_ch"
+    },
+    {
       "title": "Uttwil",
       "module": "kvatg_ch",
       "default_params": {
@@ -38904,6 +39708,14 @@
       "id": "localcities_ch"
     },
     {
+      "title": "Wangen-Br\u00fcttisellen",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "wangen-bruttisellen"
+      },
+      "id": "openerz_metaodi_ch"
+    },
+    {
       "title": "Warth-Weiningen",
       "module": "kvatg_ch",
       "default_params": {
@@ -38936,6 +39748,14 @@
       "id": "kvatg_ch"
     },
     {
+      "title": "Wetzikon",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "wetzikon"
+      },
+      "id": "openerz_metaodi_ch"
+    },
+    {
       "title": "Wetzikon ZH",
       "module": "wetzikon_zh_ch",
       "default_params": {},
@@ -38946,6 +39766,14 @@
       "module": "ics",
       "default_params": {},
       "id": "ics_mopage_ch"
+    },
+    {
+      "title": "Wiesendangen",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "wiesendangen"
+      },
+      "id": "openerz_metaodi_ch"
     },
     {
       "title": "Wigoltingen",
@@ -38981,6 +39809,14 @@
     },
     {
       "title": "Winterthur",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "winterthur"
+      },
+      "id": "openerz_metaodi_ch"
+    },
+    {
+      "title": "Winterthur",
       "module": "winterthur_ch",
       "default_params": {},
       "id": "winterthur_ch"
@@ -39008,6 +39844,14 @@
         "municipality": "Wuppenau"
       },
       "id": "zab_ch"
+    },
+    {
+      "title": "W\u00e4denswil",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "waedenswil"
+      },
+      "id": "openerz_metaodi_ch"
     },
     {
       "title": "W\u00e4ldi",
@@ -39095,6 +39939,14 @@
         "municipality": "Zuzwil"
       },
       "id": "zab_ch"
+    },
+    {
+      "title": "Z\u00fcrich",
+      "module": "openerz_metaodi_ch",
+      "default_params": {
+        "region": "zurich"
+      },
+      "id": "openerz_metaodi_ch"
     }
   ],
   "United Kingdom": [

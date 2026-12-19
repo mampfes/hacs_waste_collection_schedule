@@ -103,6 +103,26 @@ def _day_number(vec: parsers.PdfVector, words) -> int | None:
     return best
 
 
+def _is_covered(vec: parsers.PdfVector, later: list[parsers.PdfVector]) -> bool:
+    """Whether a filled shape drawn after ``vec`` paints over its centre.
+
+    The 2027 calendar was built on the 2026 one: the old grid is still in the
+    PDF, hidden under a white panel with the new grid drawn on top. Its cells
+    sit about 1.5pt off the new ones and carry 2026's dates, so reading them
+    would add the day after almost every real collection. Vectors come in
+    drawing order, so a cell that a later filled shape at least its size
+    covers is not visible on the printed calendar.
+    """
+    cx, cy = (vec.x0 + vec.x1) / 2, (vec.y0 + vec.y1) / 2
+    return any(
+        other.fill_color is not None
+        and min(other.x1 - other.x0, other.y1 - other.y0) >= _MIN_CELL
+        and other.x0 <= cx <= other.x1
+        and other.y0 <= cy <= other.y1
+        for other in later
+    )
+
+
 def collection_rows(
     layouts: list[parsers.PdfWordLayout], source: BaseSource
 ) -> Iterable[tuple[date, str]]:
@@ -119,14 +139,15 @@ def collection_rows(
     assert year is not None
 
     headers = [w for w in first_page if w.text in MONTHS_DE]
+    vectors = [v for v in layout.vectors if v.page == 0]
     events: set[tuple[date, str]] = set()
-    for vec in layout.vectors:
-        if vec.page != 0:
-            continue
+    for index, vec in enumerate(vectors):
         label = _label_for_colour(vec.fill_color)
         # Day cells are 15x15 squares; the smaller 13x13 shapes in the same
         # colour mark the weekly Monday round and are not collection days.
         if label is None or min(vec.x1 - vec.x0, vec.y1 - vec.y0) < _MIN_CELL:
+            continue
+        if _is_covered(vec, vectors[index + 1 :]):
             continue
         month = _nearest_month((vec.x0 + vec.x1) / 2, (vec.y0 + vec.y1) / 2, headers)
         day = _day_number(vec, first_page)
@@ -148,6 +169,8 @@ def collection_rows(
     note_text = "\n".join(line.text for line in layout.lines if line.page > 0)
     mondays = weekly_mondays(year)
     for shifted in holiday_shifts(note_text):
+        if shifted.year != year:  # a covered note from an older template
+            continue
         mondays.discard(shifted - timedelta(days=shifted.weekday()))
         mondays.add(shifted)
     events.update((d, HAUSKEHRICHT) for d in mondays)
@@ -182,11 +205,25 @@ class Source(BaseSource):
         "de": "Keine Angaben nötig: Feuerthalen veröffentlicht einen Abfallkalender für die ganze Gemeinde.",
     }
 
-    retrieve = retrievers.PdfLinkRetriever(
-        index_url=_PRODUCT_URL, pattern=r"\.pdf", select="first"
+    # Around the turn of the year the page lists both the current and the next
+    # calendar ("Abfallkalender 2026", "Abfallkalender 2027"). Read every one
+    # from this year on, so the rest of this year is kept when next year's
+    # appears; a next-year PDF that does not parse is skipped.
+    retrieve = retrievers.FanOutRetriever(
+        prepare=retrievers.Lookup(
+            # The year sits right before ".pdf"; the href's "%20" (encoded
+            # space) would otherwise read as a year in "Abfallkalender%202027".
+            _PRODUCT_URL,
+            pick=retrievers.yearly_links(r"(20\d\d)\.pdf"),
+        ),
+        targets=lambda source, urls: urls,
+        fetch=retrievers.Request(lambda url, urls, **_: url),
     )
-    parse = parsers.PdfWordLayoutParser(min_words=50, min_vectors=1)
-    preprocess = staticmethod(collection_rows)
+    parse = parsers.EachResponse(
+        parsers.PdfWordLayoutParser(min_words=50, min_vectors=1),
+        then=collection_rows,
+        skip_failures_from=1,
+    )
     transform = ICSTransformer(
         type_value_map={
             HAUSKEHRICHT: wt.GENERAL_WASTE,

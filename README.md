@@ -815,7 +815,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Treffen am Ossiacher See](/doc/ics/muellapp_com.md) / muellapp.com
 - [Trofaiach](/doc/source/citiesapps_com.md) / trofaiach.gv.at
 - [Tulln an der Donau](/doc/source/citiesapps_com.md) / tulln.at
-- [Umweltprofis](/doc/source/data_umweltprofis_at.md) / umweltprofis.at
+- [Umweltprofis](/doc/source/data_umweltprofis_at.md) / ooe-umweltverbaende.at
 - [Umweltv](/doc/ics/abfallv_zerowaste_io.md) / abfallv.zerowaste.io
 - [Unterfrauenhaid](/doc/source/citiesapps_com.md) / unterfrauenhaid.at
 - [Unterkohlstätten](/doc/source/citiesapps_com.md) / unterkohlstaetten.at
@@ -2266,6 +2266,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Garlebsen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Gehrenrode](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Gelbe Tonne München-Ost (Knettenbrech + Gurdulic)](/doc/source/gelbe_tonne_muenchen_ost_de.md) / gelbe-tonne-muenchen-ost.de
+- [Gelbe Tonne München-West](/doc/source/gelbe_tonne_muenchen_west_de.md) / rmg-gmbh.de
 - [Gelber Sack Stuttgart](/doc/ics/gelbersack_stuttgart_de.md) / gelbersack-stuttgart.de
 - [Geldern](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Gelnhausen (MyMuell App)](/doc/source/jumomind_de.md) / mymuell.de
@@ -3409,7 +3410,16 @@ If you already have enough information for your municipality/region, you are ver
 - [Aicurzio](/doc/source/cem_ambiente_it.md) / cemambiente.it
 - [Aicurzio](/doc/source/siunet_it.md) / siunet.it
 - [Airuno](/doc/source/siunet_it.md) / siunet.it
+- [Alassio (UD Sopra Ferrovia Condomini)](/doc/source/satservizi_it.md) / satservizi.org
+- [Alassio (UD sopra Ferrovia porta a porta)](/doc/source/satservizi_it.md) / satservizi.org
+- [Alassio (UD sotto Ferrovia)](/doc/source/satservizi_it.md) / satservizi.org
+- [Albenga (UD centro storico)](/doc/source/satservizi_it.md) / satservizi.org
+- [Albenga (UD porta a porta frazioni)](/doc/source/satservizi_it.md) / satservizi.org
 - [Albiate](/doc/source/siunet_it.md) / siunet.it
+- [Albisola Superiore (UD Resto territorio)](/doc/source/satservizi_it.md) / satservizi.org
+- [Albisola Superiore (UD Zona mare e Loc. Ellera)](/doc/source/satservizi_it.md) / satservizi.org
+- [Albissola Marina (UD Centro storico)](/doc/source/satservizi_it.md) / satservizi.org
+- [Albissola Marina (UD Esterne Centro storico)](/doc/source/satservizi_it.md) / satservizi.org
 - [Albosaggia](/doc/source/siunet_it.md) / siunet.it
 - [Alessano](/doc/source/siunet_it.md) / siunet.it
 - [Alezio](/doc/source/siunet_it.md) / siunet.it
@@ -3417,6 +3427,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Alice bel Colle](/doc/source/econetsrl_eu.md) / econetsrl.eu
 - [Alife - CZETA Spa](/doc/source/junker_app.md) / junker.app
 - [Alliste](/doc/source/siunet_it.md) / siunet.it
+- [Altare](/doc/source/satservizi_it.md) / satservizi.org
 - [Altavilla Irpina](/doc/source/junker_app.md) / junker.app
 - [Altavilla Vicentina](/doc/source/siunet_it.md) / siunet.it
 - [Amag Ambiente](/doc/source/junker_app.md) / junker.app
@@ -3444,6 +3455,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Ardea - DM Technology Srl](/doc/source/junker_app.md) / junker.app
 - [Argelato](/doc/source/geovest_it.md) / geovest.bluemilk.dev
 - [Armeno](/doc/source/consorziomedionovarese_it.md) / consorziomedionovarese.it
+- [Arnasco](/doc/source/satservizi_it.md) / satservizi.org
 - [ARO Figulinas - DLR Ambiente - Ciclat](/doc/source/junker_app.md) / junker.app
 - [Arona (zona C)](/doc/source/consorziomedionovarese_it.md) / consorziomedionovarese.it
 - [Arona (zona D)](/doc/source/consorziomedionovarese_it.md) / consorziomedionovarese.it
@@ -3469,9 +3481,11 @@ If you already have enough information for your municipality/region, you are ver
 - [Bagno a Ripoli](/doc/source/aliaserviziambientali_it.md) / aliaserviziambientali.it
 - [Bagnolo San Vito](/doc/source/mantovaambiente_it.md) / mantovaambiente.it/comuni/bagnolo-san-vito
 - [Bagnone (ERSU)](/doc/source/portapporta_it.md) / portapporta.webmapp.it
+- [Balestrino](/doc/source/satservizi_it.md) / satservizi.org
 - [Ballabio](/doc/source/siunet_it.md) / siunet.it
 - [Barberino di Mugello](/doc/source/aliaserviziambientali_it.md) / aliaserviziambientali.it
 - [Barberino Tavarnelle](/doc/source/aliaserviziambientali_it.md) / aliaserviziambientali.it
+- [Bardineto](/doc/source/satservizi_it.md) / satservizi.org
 - [Bari - Amiu Puglia](/doc/source/junker_app.md) / junker.app
 - [Barlassina](/doc/source/siunet_it.md) / siunet.it
 - [Barzago](/doc/source/siunet_it.md) / siunet.it
@@ -3490,6 +3504,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Bellunum Srl](/doc/source/junker_app.md) / junker.app
 - [Bellusco](/doc/source/cem_ambiente_it.md) / cemambiente.it
 - [Bellusco](/doc/source/siunet_it.md) / siunet.it
+- [Bergeggi](/doc/source/satservizi_it.md) / satservizi.org
 - [Bernareggio](/doc/source/cem_ambiente_it.md) / cemambiente.it
 - [Bernareggio](/doc/source/siunet_it.md) / siunet.it
 - [Besana In Brianza](/doc/source/siunet_it.md) / siunet.it
@@ -3503,9 +3518,11 @@ If you already have enough information for your municipality/region, you are ver
 - [Boca](/doc/source/consorziomedionovarese_it.md) / consorziomedionovarese.it
 - [Boffalora Sopra Ticino](/doc/source/siunet_it.md) / siunet.it
 - [Bogogno](/doc/source/consorziomedionovarese_it.md) / consorziomedionovarese.it
+- [Boissano](/doc/source/satservizi_it.md) / satservizi.org
 - [Bolzano Novarese](/doc/source/consorziomedionovarese_it.md) / consorziomedionovarese.it
 - [Bolzano Vicentino](/doc/source/siunet_it.md) / siunet.it
 - [Borghetto di Borbera](/doc/source/junker_app.md) / junker.app
+- [Borgio Verezzi](/doc/source/satservizi_it.md) / satservizi.org
 - [Borgo Mantovano](/doc/source/mantovaambiente_it.md) / mantovaambiente.it/comuni/borgo-mantovano-1
 - [Borgo San Giovanni](/doc/source/cem_ambiente_it.md) / cemambiente.it
 - [Borgo San Giovanni](/doc/source/siunet_it.md) / siunet.it
@@ -3517,6 +3534,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Borgomanero (zona C)](/doc/source/consorziomedionovarese_it.md) / consorziomedionovarese.it
 - [Borgomaro](/doc/source/junker_app.md) / junker.app
 - [Borgosesia - Seso Srl](/doc/source/junker_app.md) / junker.app
+- [Bormida](/doc/source/satservizi_it.md) / satservizi.org
 - [Bosio](/doc/source/econetsrl_eu.md) / econetsrl.eu
 - [Bosisio Parini](/doc/source/siunet_it.md) / siunet.it
 - [Bovisio Masciago](/doc/source/siunet_it.md) / siunet.it
@@ -3548,11 +3566,16 @@ If you already have enough information for your municipality/region, you are ver
 - [C.C.S. - Consorzio Campale Stabile](/doc/source/junker_app.md) / junker.app
 - [Cabiate](/doc/source/siunet_it.md) / siunet.it
 - [Cabras](/doc/source/junker_app.md) / junker.app
+- [Cairo Montenotte (UD centro storico)](/doc/source/satservizi_it.md) / satservizi.org
+- [Cairo Montenotte (UD Zona A)](/doc/source/satservizi_it.md) / satservizi.org
+- [Cairo Montenotte (UD Zona B)](/doc/source/satservizi_it.md) / satservizi.org
 - [Calatafimi Segesta](/doc/source/junker_app.md) / junker.app
 - [Calco](/doc/source/siunet_it.md) / siunet.it
 - [Calderara di Reno](/doc/source/geovest_it.md) / geovest.bluemilk.dev
 - [Caldogno](/doc/source/siunet_it.md) / siunet.it
 - [Calenzano](/doc/source/aliaserviziambientali_it.md) / aliaserviziambientali.it
+- [Calice Ligure](/doc/source/satservizi_it.md) / satservizi.org
+- [Calizzano](/doc/source/satservizi_it.md) / satservizi.org
 - [Calolziocorte](/doc/source/siunet_it.md) / siunet.it
 - [Calvi Dell'Umbria](/doc/source/siunet_it.md) / siunet.it
 - [Calvi Risorta - Isola Verde Ecologia](/doc/source/junker_app.md) / junker.app
@@ -3583,6 +3606,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Capriano del Colle](/doc/source/cbbo_it.md) / cbbo.it
 - [Capua - CZETA Spa - Ciclat](/doc/source/junker_app.md) / junker.app
 - [Carate Brianza](/doc/source/siunet_it.md) / siunet.it
+- [Carcare](/doc/source/satservizi_it.md) / satservizi.org
 - [Carenno](/doc/source/siunet_it.md) / siunet.it
 - [Carini - Senesi SpA](/doc/source/junker_app.md) / junker.app
 - [Carmignano](/doc/source/aliaserviziambientali_it.md) / aliaserviziambientali.it
@@ -3633,6 +3657,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Castel Maggiore](/doc/source/geovest_it.md) / geovest.bluemilk.dev
 - [Castel Volturno - WM Magenta Srl](/doc/source/junker_app.md) / junker.app
 - [Castelbelforte](/doc/source/mantovaambiente_it.md) / mantovaambiente.it/comuni/castelbelforte-1
+- [Castelbianco](/doc/source/satservizi_it.md) / satservizi.org
 - [Castelbuono - Castelbuono Ambiente srl](/doc/source/junker_app.md) / junker.app
 - [Castelfiorentino](/doc/source/aliaserviziambientali_it.md) / aliaserviziambientali.it
 - [Castelforte](/doc/source/junker_app.md) / junker.app
@@ -3659,8 +3684,13 @@ If you already have enough information for your municipality/region, you are ver
 - [Cavenago Di Brianza](/doc/source/cem_ambiente_it.md) / cemambiente.it
 - [Cavenago Di Brianza](/doc/source/siunet_it.md) / siunet.it
 - [Cecina (REA)](/doc/source/portapporta_it.md) / portapporta.webmapp.it
+- [Celle Ligure (UD Centro storico)](/doc/source/satservizi_it.md) / satservizi.org
+- [Celle Ligure (UD condominiale e singole)](/doc/source/satservizi_it.md) / satservizi.org
 - [CEM Ambiente](/doc/source/cem_ambiente_it.md) / cemambiente.it
+- [Cengio](/doc/source/satservizi_it.md) / satservizi.org
 - [Ceresara](/doc/source/mantovaambiente_it.md) / mantovaambiente.it/comuni/ceresara
+- [Ceriale (UD Zona A)](/doc/source/satservizi_it.md) / satservizi.org
+- [Ceriale (UD Zona B)](/doc/source/satservizi_it.md) / satservizi.org
 - [Ceriano Laghetto](/doc/source/siunet_it.md) / siunet.it
 - [Cernusco Lombardone](/doc/source/siunet_it.md) / siunet.it
 - [Cernusco Sul Naviglio](/doc/source/cem_ambiente_it.md) / cemambiente.it
@@ -3688,6 +3718,7 @@ If you already have enough information for your municipality/region, you are ver
 - [CIDIU S.p.A.](/doc/source/cidiu_it.md) / cidiu.it
 - [Cinisello Balsamo - Nord Milano Ambiente S.P.A.](/doc/source/junker_app.md) / junker.app
 - [CISA](/doc/source/junker_app.md) / junker.app
+- [Cisano sul Neva](/doc/source/satservizi_it.md) / satservizi.org
 - [Cisterna di Latina - Cisterna Ambiente](/doc/source/junker_app.md) / junker.app
 - [Cisternino](/doc/source/junker_app.md) / junker.app
 - [Cisternino](/doc/source/siunet_it.md) / siunet.it
@@ -3734,6 +3765,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Cortenova](/doc/source/siunet_it.md) / siunet.it
 - [Cosir Srl](/doc/source/junker_app.md) / junker.app
 - [Cosp Tecno Service](/doc/source/junker_app.md) / junker.app
+- [Cosseria](/doc/source/satservizi_it.md) / satservizi.org
 - [Costa Masnaga](/doc/source/siunet_it.md) / siunet.it
 - [Cosvega](/doc/source/junker_app.md) / junker.app
 - [Covar14](/doc/source/junker_app.md) / junker.app
@@ -3750,6 +3782,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Cusano Milanino](/doc/source/siunet_it.md) / siunet.it
 - [Dairago](/doc/source/siunet_it.md) / siunet.it
 - [Decimoputzu - Formula Ambiente Spa](/doc/source/junker_app.md) / junker.app
+- [Dego](/doc/source/satservizi_it.md) / satservizi.org
 - [Dervio](/doc/source/siunet_it.md) / siunet.it
 - [Desio](/doc/source/siunet_it.md) / siunet.it
 - [Diano Arentino](/doc/source/siunet_it.md) / siunet.it
@@ -3775,6 +3808,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Enna - Eco Enna Servizi](/doc/source/junker_app.md) / junker.app
 - [Entratico](/doc/source/junker_app.md) / junker.app
 - [Erbè](/doc/source/siunet_it.md) / siunet.it
+- [Erli](/doc/source/satservizi_it.md) / satservizi.org
 - [Erve](/doc/source/siunet_it.md) / siunet.it
 - [Esino Lario](/doc/source/siunet_it.md) / siunet.it
 - [ETRA S.p.A.](/doc/source/etraspa_it.md) / etraspa.it
@@ -3787,6 +3821,9 @@ If you already have enough information for your municipality/region, you are ver
 - [Figline e Incisa Valdarno](/doc/source/aliaserviziambientali_it.md) / aliaserviziambientali.it
 - [Filattiera (ERSU)](/doc/source/portapporta_it.md) / portapporta.webmapp.it
 - [Finale Emilia](/doc/source/geovest_it.md) / geovest.bluemilk.dev
+- [Finale Ligure (UD con tessera elettronica)](/doc/source/satservizi_it.md) / satservizi.org
+- [Finale Ligure (UD Condominiali)](/doc/source/satservizi_it.md) / satservizi.org
+- [Finale Ligure (UD mastelli)](/doc/source/satservizi_it.md) / satservizi.org
 - [Firenze](/doc/source/aliaserviziambientali_it.md) / aliaserviziambientali.it
 - [Fiuggi](/doc/source/junker_app.md) / junker.app
 - [Fivizzano (ERSU)](/doc/source/portapporta_it.md) / portapporta.webmapp.it
@@ -3812,6 +3849,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Garfagnana Ecologia Ambiente - GEA](/doc/source/junker_app.md) / junker.app
 - [Gargallo](/doc/source/consorziomedionovarese_it.md) / consorziomedionovarese.it
 - [Garlate](/doc/source/siunet_it.md) / siunet.it
+- [Garlenda](/doc/source/satservizi_it.md) / satservizi.org
 - [Gattico-Veruno](/doc/source/consorziomedionovarese_it.md) / consorziomedionovarese.it
 - [Gavorrano](/doc/source/junker_app.md) / junker.app
 - [Gazzo Veronese](/doc/source/siunet_it.md) / siunet.it
@@ -3830,6 +3868,8 @@ If you already have enough information for your municipality/region, you are ver
 - [Ginosa](/doc/source/junker_app.md) / junker.app
 - [Gioiosa Ionica](/doc/source/junker_app.md) / junker.app
 - [Gioiosa Marea - Pizzo Pippo](/doc/source/junker_app.md) / junker.app
+- [Giustenice](/doc/source/satservizi_it.md) / satservizi.org
+- [Giusvalla](/doc/source/satservizi_it.md) / satservizi.org
 - [Goito](/doc/source/mantovaambiente_it.md) / mantovaambiente.it/comuni/goito
 - [Gonnesa - De Vizia Transfer Spa](/doc/source/junker_app.md) / junker.app
 - [Gonzaga](/doc/source/mantovaambiente_it.md) / mantovaambiente.it/comuni/gonzaga
@@ -3902,6 +3942,8 @@ If you already have enough information for your municipality/region, you are ver
 - [Junker APP](/doc/source/junker_app.md) / junker.app
 - [La Valletta Brianza](/doc/source/siunet_it.md) / siunet.it
 - [Lacco Ameno - SuperEco SRL](/doc/source/junker_app.md) / junker.app
+- [Laigueglia (UD Centro storico e via dei Pini)](/doc/source/satservizi_it.md) / satservizi.org
+- [Laigueglia (UD)](/doc/source/satservizi_it.md) / satservizi.org
 - [Lamporecchio](/doc/source/aliaserviziambientali_it.md) / aliaserviziambientali.it
 - [Larciano](/doc/source/aliaserviziambientali_it.md) / aliaserviziambientali.it
 - [Lasnigo](/doc/source/siunet_it.md) / siunet.it
@@ -3928,6 +3970,8 @@ If you already have enough information for your municipality/region, you are ver
 - [Liscate](/doc/source/cem_ambiente_it.md) / cemambiente.it
 - [Liscate](/doc/source/siunet_it.md) / siunet.it
 - [Lissone](/doc/source/siunet_it.md) / siunet.it
+- [Loano (UD Zona centro)](/doc/source/satservizi_it.md) / satservizi.org
+- [Loano (UD Zona esterna)](/doc/source/satservizi_it.md) / satservizi.org
 - [Locate Di Triulzi](/doc/source/siunet_it.md) / siunet.it
 - [Lodi](/doc/source/junker_app.md) / junker.app
 - [Lodè - Eco Flap - Ciclat](/doc/source/junker_app.md) / junker.app
@@ -3943,9 +3987,11 @@ If you already have enough information for your municipality/region, you are ver
 - [Macherio](/doc/source/siunet_it.md) / siunet.it
 - [Magenta](/doc/source/siunet_it.md) / siunet.it
 - [Maggiora](/doc/source/consorziomedionovarese_it.md) / consorziomedionovarese.it
+- [Magliolo](/doc/source/satservizi_it.md) / satservizi.org
 - [Magnacavallo](/doc/source/mantovaambiente_it.md) / mantovaambiente.it/comuni/magnacavallo
 - [Magnago](/doc/source/siunet_it.md) / siunet.it
 - [Malgrate](/doc/source/siunet_it.md) / siunet.it
+- [Mallare](/doc/source/satservizi_it.md) / satservizi.org
 - [Mandas - C.A.P.R.I.](/doc/source/junker_app.md) / junker.app
 - [Mandello Del Lario](/doc/source/siunet_it.md) / siunet.it
 - [Manduria](/doc/source/siunet_it.md) / siunet.it
@@ -3995,8 +4041,10 @@ If you already have enough information for your municipality/region, you are ver
 - [Mezzago](/doc/source/cem_ambiente_it.md) / cemambiente.it
 - [Mezzago](/doc/source/siunet_it.md) / siunet.it
 - [Miasino](/doc/source/consorziomedionovarese_it.md) / consorziomedionovarese.it
+- [Millesimo](/doc/source/satservizi_it.md) / satservizi.org
 - [Minerva Ambiente](/doc/source/junker_app.md) / junker.app
 - [Minturno](/doc/source/junker_app.md) / junker.app
+- [Mioglia](/doc/source/satservizi_it.md) / satservizi.org
 - [Miramare Service Srl](/doc/source/junker_app.md) / junker.app
 - [Misinto](/doc/source/siunet_it.md) / siunet.it
 - [Missaglia](/doc/source/siunet_it.md) / siunet.it
@@ -4057,13 +4105,16 @@ If you already have enough information for your municipality/region, you are ver
 - [Mulazzo (ERSU)](/doc/source/portapporta_it.md) / portapporta.webmapp.it
 - [Municipium](/doc/source/municipium_it.md) / municipiumapp.it
 - [Muraca Srl](/doc/source/junker_app.md) / junker.app
+- [Murialdo](/doc/source/satservizi_it.md) / satservizi.org
 - [Narni](/doc/source/siunet_it.md) / siunet.it
+- [Nasino](/doc/source/satservizi_it.md) / satservizi.org
 - [Nebbiuno](/doc/source/consorziomedionovarese_it.md) / consorziomedionovarese.it
 - [NET SpA - Udine](/doc/source/junker_app.md) / junker.app
 - [Nibionno](/doc/source/siunet_it.md) / siunet.it
 - [Nicosia - Leukosia](/doc/source/junker_app.md) / junker.app
 - [Nogara](/doc/source/siunet_it.md) / siunet.it
 - [Nogarole Rocca](/doc/source/siunet_it.md) / siunet.it
+- [Noli](/doc/source/satservizi_it.md) / satservizi.org
 - [Nonantola](/doc/source/geovest_it.md) / geovest.bluemilk.dev
 - [Nova Milanese](/doc/source/siunet_it.md) / siunet.it
 - [Novara](/doc/source/junker_app.md) / junker.app
@@ -4077,15 +4128,19 @@ If you already have enough information for your municipality/region, you are ver
 - [Olgiate Molgora](/doc/source/siunet_it.md) / siunet.it
 - [Olginate](/doc/source/siunet_it.md) / siunet.it
 - [Oliveto Lario](/doc/source/siunet_it.md) / siunet.it
+- [Onzo](/doc/source/satservizi_it.md) / satservizi.org
 - [Oppeano](/doc/source/siunet_it.md) / siunet.it
 - [Orciano Pisano](/doc/source/junker_app.md) / junker.app
 - [Orciano Pisano (REA)](/doc/source/portapporta_it.md) / portapporta.webmapp.it
+- [Orco Feglino](/doc/source/satservizi_it.md) / satservizi.org
 - [Oristano - Formula Ambiente Spa](/doc/source/junker_app.md) / junker.app
 - [Ornago](/doc/source/cem_ambiente_it.md) / cemambiente.it
 - [Ornago](/doc/source/siunet_it.md) / siunet.it
 - [Orosei - Sceas - Ciclat](/doc/source/junker_app.md) / junker.app
 - [Orsara](/doc/source/econetsrl_eu.md) / econetsrl.eu
 - [Orta San Giulio](/doc/source/consorziomedionovarese_it.md) / consorziomedionovarese.it
+- [Ortovero](/doc/source/satservizi_it.md) / satservizi.org
+- [Osiglia](/doc/source/satservizi_it.md) / satservizi.org
 - [Osimo - Astea](/doc/source/junker_app.md) / junker.app
 - [Osnago](/doc/source/siunet_it.md) / siunet.it
 - [Ossago Lodigiano](/doc/source/junker_app.md) / junker.app
@@ -4096,6 +4151,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Paderno D'Adda](/doc/source/siunet_it.md) / siunet.it
 - [Pagnona](/doc/source/siunet_it.md) / siunet.it
 - [Palata](/doc/source/junker_app.md) / junker.app
+- [Pallare](/doc/source/satservizi_it.md) / satservizi.org
 - [Palombara Sabina](/doc/source/junker_app.md) / junker.app
 - [Palù](/doc/source/siunet_it.md) / siunet.it
 - [Pantigliate](/doc/source/cem_ambiente_it.md) / cemambiente.it
@@ -4120,6 +4176,8 @@ If you already have enough information for your municipality/region, you are ver
 - [Pessano Con Bornago](/doc/source/siunet_it.md) / siunet.it
 - [Pettenasco](/doc/source/consorziomedionovarese_it.md) / consorziomedionovarese.it
 - [Piazza Brembana](/doc/source/junker_app.md) / junker.app
+- [Pietra Ligure (UD Levante Maremola)](/doc/source/satservizi_it.md) / satservizi.org
+- [Pietra Ligure (UD Ponente Maremola)](/doc/source/satservizi_it.md) / satservizi.org
 - [Pietrabruna](/doc/source/junker_app.md) / junker.app
 - [Pietrasanta (ERSU)](/doc/source/portapporta_it.md) / portapporta.webmapp.it
 - [Pieve a Nievole](/doc/source/aliaserviziambientali_it.md) / aliaserviziambientali.it
@@ -4127,6 +4185,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Pimonte - Ecogin Srl](/doc/source/junker_app.md) / junker.app
 - [Pisano](/doc/source/consorziomedionovarese_it.md) / consorziomedionovarese.it
 - [Pistoia](/doc/source/aliaserviziambientali_it.md) / aliaserviziambientali.it
+- [Plodio](/doc/source/satservizi_it.md) / satservizi.org
 - [Podenzana (ERSU)](/doc/source/portapporta_it.md) / portapporta.webmapp.it
 - [Poggiardo](/doc/source/siunet_it.md) / siunet.it
 - [Poggio a Caiano](/doc/source/aliaserviziambientali_it.md) / aliaserviziambientali.it
@@ -4139,6 +4198,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Poncarale](/doc/source/cbbo_it.md) / cbbo.it
 - [Ponte Buggianese](/doc/source/aliaserviziambientali_it.md) / aliaserviziambientali.it
 - [Ponti sul Mincio](/doc/source/mantovaambiente_it.md) / mantovaambiente.it/comuni/ponti-sul-mincio
+- [Pontinvrea](/doc/source/satservizi_it.md) / satservizi.org
 - [Pontremoli (ERSU)](/doc/source/portapporta_it.md) / portapporta.webmapp.it
 - [PortAPPorta (ERSU, ASMIU, REA, ESA)](/doc/source/portapporta_it.md) / portapporta.webmapp.it
 - [Porto Mantovano](/doc/source/mantovaambiente_it.md) / mantovaambiente.it/comuni/porto-mantovano
@@ -4161,6 +4221,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Pusiano](/doc/source/siunet_it.md) / siunet.it
 - [Quarrata](/doc/source/aliaserviziambientali_it.md) / aliaserviziambientali.it
 - [Quarto - DM Technology Srl](/doc/source/junker_app.md) / junker.app
+- [Quiliano](/doc/source/satservizi_it.md) / satservizi.org
 - [Quingentole](/doc/source/mantovaambiente_it.md) / mantovaambiente.it/comuni/quingentole
 - [Quinto Vicentino](/doc/source/siunet_it.md) / siunet.it
 - [Quistello](/doc/source/mantovaambiente_it.md) / mantovaambiente.it/comuni/quistello
@@ -4174,6 +4235,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Rescaldina](/doc/source/junker_app.md) / junker.app
 - [Rescaldina](/doc/source/siunet_it.md) / siunet.it
 - [Rho - A.Se.R SpA](/doc/source/junker_app.md) / junker.app
+- [Rialto](/doc/source/satservizi_it.md) / satservizi.org
 - [Ricaldone](/doc/source/econetsrl_eu.md) / econetsrl.eu
 - [Rieco - Abruzzo](/doc/source/junker_app.md) / junker.app
 - [Rieco - Lazio](/doc/source/junker_app.md) / junker.app
@@ -4194,6 +4256,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Robecchetto Con Induno](/doc/source/siunet_it.md) / siunet.it
 - [Rocca di Papa - DM Technology Srl](/doc/source/junker_app.md) / junker.app
 - [Rocca Grimalda](/doc/source/econetsrl_eu.md) / econetsrl.eu
+- [Roccavignale](/doc/source/satservizi_it.md) / satservizi.org
 - [Roccella Ionica - Jonica Multiservizi Spa](/doc/source/junker_app.md) / junker.app
 - [Rodano](/doc/source/cem_ambiente_it.md) / cemambiente.it
 - [Rodano](/doc/source/siunet_it.md) / siunet.it
@@ -4263,6 +4326,9 @@ If you already have enough information for your municipality/region, you are ver
 - [Saprodir](/doc/source/junker_app.md) / junker.app
 - [Sardegna Ecology - Ciclat](/doc/source/junker_app.md) / junker.app
 - [Sasom](/doc/source/junker_app.md) / junker.app
+- [Sassello (UD Porta a Porta)](/doc/source/satservizi_it.md) / satservizi.org
+- [Sassello (UD raccolta di prossimità)](/doc/source/satservizi_it.md) / satservizi.org
+- [SAT Servizi Ambientali Territoriali](/doc/source/satservizi_it.md) / satservizi.org
 - [Savno Servizi](/doc/source/savnoservizi_it.md) / savnoservizi.it
 - [Scalea](/doc/source/junker_app.md) / junker.app
 - [Scandicci](/doc/source/aliaserviziambientali_it.md) / aliaserviziambientali.it
@@ -4306,10 +4372,14 @@ If you already have enough information for your municipality/region, you are ver
 - [Soriso](/doc/source/consorziomedionovarese_it.md) / consorziomedionovarese.it
 - [Sovico](/doc/source/siunet_it.md) / siunet.it
 - [Spoltore - Rieco](/doc/source/junker_app.md) / junker.app
+- [Spotorno (UD Zona a monte circonvallazione)](/doc/source/satservizi_it.md) / satservizi.org
+- [Spotorno (UD Zona Centro storico e valle circonvallazione)](/doc/source/satservizi_it.md) / satservizi.org
 - [Squillace - Sieco Spa](/doc/source/junker_app.md) / junker.app
 - [Stagno (REA)](/doc/source/portapporta_it.md) / portapporta.webmapp.it
 - [Stazzema (ERSU)](/doc/source/portapporta_it.md) / portapporta.webmapp.it
 - [Stefanaconi](/doc/source/junker_app.md) / junker.app
+- [Stella (UD Casette)](/doc/source/satservizi_it.md) / satservizi.org
+- [Stella (UD Mastello)](/doc/source/satservizi_it.md) / satservizi.org
 - [Stellanello](/doc/source/siunet_it.md) / siunet.it
 - [Stradella](/doc/source/junker_app.md) / junker.app
 - [Strevi](/doc/source/econetsrl_eu.md) / econetsrl.eu
@@ -4334,6 +4404,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Testico](/doc/source/siunet_it.md) / siunet.it
 - [Tiggiano](/doc/source/siunet_it.md) / siunet.it
 - [Tivoli - ASA Tivoli Spa](/doc/source/junker_app.md) / junker.app
+- [Toirano](/doc/source/satservizi_it.md) / satservizi.org
 - [Toro](/doc/source/junker_app.md) / junker.app
 - [Torpè - Eco Flap - Ciclat](/doc/source/junker_app.md) / junker.app
 - [Torre De' Busi](/doc/source/siunet_it.md) / siunet.it
@@ -4371,10 +4442,14 @@ If you already have enough information for your municipality/region, you are ver
 - [Unione dei Comuni del Guilcier - Cosir Srl](/doc/source/junker_app.md) / junker.app
 - [Unione dei Comuni di Valmalenco](/doc/source/junker_app.md) / junker.app
 - [Unione Terra dei Castelli](/doc/source/junker_app.md) / junker.app
+- [Urbe (UD Casette)](/doc/source/satservizi_it.md) / satservizi.org
+- [Urbe (UD Porta a Porta)](/doc/source/satservizi_it.md) / satservizi.org
+- [Urbe (UD Vara)](/doc/source/satservizi_it.md) / satservizi.org
 - [Usmate Velate](/doc/source/cem_ambiente_it.md) / cemambiente.it
 - [Usmate Velate](/doc/source/siunet_it.md) / siunet.it
 - [Ussita](/doc/source/junker_app.md) / junker.app
 - [Uzzano](/doc/source/aliaserviziambientali_it.md) / aliaserviziambientali.it
+- [Vado Ligure](/doc/source/satservizi_it.md) / satservizi.org
 - [Vaglia](/doc/source/aliaserviziambientali_it.md) / aliaserviziambientali.it
 - [Vaiano](/doc/source/aliaserviziambientali_it.md) / aliaserviziambientali.it
 - [Valfornace](/doc/source/junker_app.md) / junker.app
@@ -4386,18 +4461,21 @@ If you already have enough information for your municipality/region, you are ver
 - [Vaprio D'Adda](/doc/source/cem_ambiente_it.md) / cemambiente.it
 - [Vaprio D'Adda](/doc/source/siunet_it.md) / siunet.it
 - [Varallo Pombia](/doc/source/consorziomedionovarese_it.md) / consorziomedionovarese.it
+- [Varazze](/doc/source/satservizi_it.md) / satservizi.org
 - [Varedo](/doc/source/siunet_it.md) / siunet.it
 - [Varenna](/doc/source/siunet_it.md) / siunet.it
 - [Vasto - Pulchra Ambiente Srl](/doc/source/junker_app.md) / junker.app
 - [Vedano Al Lambro](/doc/source/cem_ambiente_it.md) / cemambiente.it
 - [Vedano Al Lambro](/doc/source/siunet_it.md) / siunet.it
 - [Veduggio Con Colzano](/doc/source/siunet_it.md) / siunet.it
+- [Vendone](/doc/source/satservizi_it.md) / satservizi.org
 - [Verano Brianza](/doc/source/siunet_it.md) / siunet.it
 - [Vercurago](/doc/source/siunet_it.md) / siunet.it
 - [Verderio](/doc/source/siunet_it.md) / siunet.it
 - [Vernate](/doc/source/siunet_it.md) / siunet.it
 - [Vernio](/doc/source/aliaserviziambientali_it.md) / aliaserviziambientali.it
 - [Vezzano sul Crostolo](/doc/source/junker_app.md) / junker.app
+- [Vezzi Portio](/doc/source/satservizi_it.md) / satservizi.org
 - [Viagrande](/doc/source/junker_app.md) / junker.app
 - [Vicarello (REA)](/doc/source/portapporta_it.md) / portapporta.webmapp.it
 - [Vicchio](/doc/source/aliaserviziambientali_it.md) / aliaserviziambientali.it
@@ -4437,6 +4515,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Zeri (ERSU)](/doc/source/portapporta_it.md) / portapporta.webmapp.it
 - [Zevio](/doc/source/siunet_it.md) / siunet.it
 - [Zibido San Giacomo](/doc/source/siunet_it.md) / siunet.it
+- [Zuccarello](/doc/source/satservizi_it.md) / satservizi.org
 </details>
 
 <details>
@@ -4990,6 +5069,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Kostak Krško](/doc/source/kostak_si.md) / kostak.si
 - [KSP Ljutomer](/doc/source/ksp_ljutomer_si.md) / ksp-ljutomer.si
 - [Moji odpadki, Ljubljana](/doc/source/mojiodpadki_si.md) / mojiodpadki.si
+- [OKP Rogaška Slatina](/doc/source/okp_si.md) / okp.si
 - [Pivka](/doc/ics/publicus_si.md) / pivka.si
 - [Postojna](/doc/ics/publicus_si.md) / postojna.si
 - [Prodnik](/doc/source/prodnik_si.md) / prodnik.si
@@ -5120,6 +5200,7 @@ If you already have enough information for your municipality/region, you are ver
 - [A-Region](/doc/source/a_region_ch.md) / a-region.ch
 - [Aadorf](/doc/source/zab_ch.md) / zab.citymobile.ch
 - [Aarberg](/doc/source/aarberg_ch.md) / aarberg.ch
+- [Adliswil](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Affeltrangen](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Alchenstorf](/doc/source/alchenstorf_ch.md) / alchenstorf.ch
 - [Altnau](/doc/source/kvatg_ch.md) / kvatg.ch
@@ -5131,7 +5212,9 @@ If you already have enough information for your municipality/region, you are ver
 - [Arisdorf](/doc/source/gaf_fricktal_ch.md) / abfall-gaf.ch
 - [Augst](/doc/source/gaf_fricktal_ch.md) / abfall-gaf.ch
 - [Basadingen-Schlattingen](/doc/source/kvatg_ch.md) / kvatg.ch
+- [Basel](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Basel-Stadt](/doc/source/data_bs_ch.md) / data.bs.ch
+- [Bassersdorf](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Beinwil am See](/doc/source/localcities_ch.md) / beinwil-am-see.ch
 - [Berg](/doc/source/a_region_ch.md) / a-region.ch
 - [Berg](/doc/source/kvatg_ch.md) / kvatg.ch
@@ -5154,9 +5237,11 @@ If you already have enough information for your municipality/region, you are ver
 - [Degersheim](/doc/source/zab_ch.md) / zab.citymobile.ch
 - [Diessenhofen](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Dozwil](/doc/source/kvatg_ch.md) / kvatg.ch
+- [Dübendorf](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Ebnat-Kappel](/doc/source/zab_ch.md) / zab.citymobile.ch
 - [Eggersriet](/doc/source/a_region_ch.md) / a-region.ch
 - [Egnach](/doc/source/kvatg_ch.md) / kvatg.ch
+- [Embrach](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Entsorgung + Recycling Stadt Bern](/doc/source/bern_ch.md) / bern.ch/themen/umwelt-natur-und-energie/abfall-und-recycling
 - [Erlen](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Ermatingen](/doc/source/kvatg_ch.md) / kvatg.ch
@@ -5183,6 +5268,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Goldach](/doc/source/a_region_ch.md) / a-region.ch
 - [Gossau](/doc/source/zab_ch.md) / zab.citymobile.ch
 - [Gossau ZH](/doc/ics/gossau_zh_ch.md) / gossau-zh.ch
+- [Gossau ZH](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Gottlieben](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Grenchen](/doc/source/localcities_ch.md) / grenchen.ch
 - [Grenchen (CH)](/doc/source/grenchen_ch.md) / grenchen.ch
@@ -5198,7 +5284,9 @@ If you already have enough information for your municipality/region, you are ver
 - [Herisau](/doc/source/a_region_ch.md) / a-region.ch
 - [Hersberg](/doc/source/gaf_fricktal_ch.md) / abfall-gaf.ch
 - [Hohentannen](/doc/source/kvatg_ch.md) / kvatg.ch
+- [Hombrechtikon](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Homburg](/doc/source/kvatg_ch.md) / kvatg.ch
+- [Horgen](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Horn](/doc/source/a_region_ch.md) / a-region.ch
 - [Hundwil](/doc/source/a_region_ch.md) / a-region.ch
 - [Häggenschwil](/doc/source/a_region_ch.md) / a-region.ch
@@ -5209,12 +5297,14 @@ If you already have enough information for your municipality/region, you are ver
 - [Kaiseraugst](/doc/source/gaf_fricktal_ch.md) / abfall-gaf.ch
 - [Kemmental](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Kesswil](/doc/source/kvatg_ch.md) / kvatg.ch
+- [Kilchberg](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Kirchberg](/doc/source/zab_ch.md) / zab.citymobile.ch
 - [Kradolf-Schönenberg](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Kreuzlingen](/doc/source/kvatg_ch.md) / kvatg.ch
 - [KVA Thurgau](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Köniz](/doc/source/koeniz_ch.md) / koeniz.citymobile.ch
 - [Köniz](/doc/source/koeniz_ch.md) / koeniz.citymobile.ch
+- [Langnau am Albis](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Langrickenbach](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Lengwil](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Lichtensteig](/doc/source/zab_ch.md) / zab.citymobile.ch
@@ -5253,6 +5343,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Niederwangen](/doc/source/koeniz_ch.md) / koeniz.citymobile.ch
 - [Oberbüren](/doc/source/zab_ch.md) / zab.citymobile.ch
 - [Oberlunkhofen](/doc/source/localcities_ch.md) / oberlunkhofen.ch
+- [Oberrieden](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Oberuzwil](/doc/source/zab_ch.md) / zab.citymobile.ch
 - [Oberwangen](/doc/source/koeniz_ch.md) / koeniz.citymobile.ch
 - [Olsberg](/doc/source/gaf_fricktal_ch.md) / abfall-gaf.ch
@@ -5269,12 +5360,14 @@ If you already have enough information for your municipality/region, you are ver
 - [Rheinfelden Sektor B](/doc/source/gaf_fricktal_ch.md) / abfall-gaf.ch
 - [Rheinfelden Sektor C](/doc/source/gaf_fricktal_ch.md) / abfall-gaf.ch
 - [Rheinfelden-Augarten](/doc/source/gaf_fricktal_ch.md) / abfall-gaf.ch
+- [Richterswil](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Rickenbach](/doc/source/zab_ch.md) / zab.citymobile.ch
 - [Roggwil](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Romanshorn](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Rorschach](/doc/source/a_region_ch.md) / a-region.ch
 - [Rorschacherberg](/doc/source/a_region_ch.md) / a-region.ch
 - [Rupperswil](/doc/source/localcities_ch.md) / rupperswil.ch
+- [Rüschlikon](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Salenstein](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Salmsach](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Sammelkalender.ch](/doc/source/sammelkalender_ch.md) / info.sammelkalender.ch
@@ -5284,12 +5377,14 @@ If you already have enough information for your municipality/region, you are ver
 - [Schönengrund](/doc/source/a_region_ch.md) / a-region.ch
 - [Schönholzerswilen](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Seegräben](/doc/source/localcities_ch.md) / seegraeben.ch
+- [Seon](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Seon](/doc/ics/seon_ch.md) / seon.ch
 - [Sirnach](/doc/source/zab_ch.md) / zab.citymobile.ch
 - [Solothurn](/doc/source/localcities_ch.md) / stadt-solothurn.ch
 - [Sommeri](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Speicher](/doc/source/a_region_ch.md) / a-region.ch
 - [Spiegel](/doc/source/koeniz_ch.md) / koeniz.citymobile.ch
+- [St. Gallen](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Stadt Bülach](/doc/ics/buelach_ch.md) / buelach.ch
 - [Staffelbach](/doc/source/staffelbach_ch.md) / staffelbach.ch
 - [Steckborn](/doc/source/kvatg_ch.md) / kvatg.ch
@@ -5301,6 +5396,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Sulgen](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Teufen](/doc/source/a_region_ch.md) / a-region.ch
 - [Thal](/doc/source/a_region_ch.md) / a-region.ch
+- [Thalwil](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Therwil](/doc/source/localcities_ch.md) / therwil.ch
 - [Thundorf](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Thörishaus](/doc/source/koeniz_ch.md) / koeniz.citymobile.ch
@@ -5312,6 +5408,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Uetikon am See](/doc/source/iweb_ch.md) / uetikonamsee.ch
 - [Untereggen](/doc/source/a_region_ch.md) / a-region.ch
 - [Urnäsch](/doc/source/a_region_ch.md) / a-region.ch
+- [Uster](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Uttwil](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Uzwil](/doc/source/zab_ch.md) / zab.citymobile.ch
 - [Volketswil](/doc/source/localcities_ch.md) / volketswil.ch
@@ -5322,20 +5419,25 @@ If you already have enough information for your municipality/region, you are ver
 - [Waldstatt](/doc/source/a_region_ch.md) / a-region.ch
 - [Wallbach](/doc/source/gaf_fricktal_ch.md) / abfall-gaf.ch
 - [Wangen bei Olten](/doc/source/localcities_ch.md) / wangen-bei-olten.ch
+- [Wangen-Brüttisellen](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Warth-Weiningen](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Wattwil](/doc/source/zab_ch.md) / zab.citymobile.ch
 - [Wegenstetten](/doc/source/gaf_fricktal_ch.md) / abfall-gaf.ch
 - [Weinfelden](/doc/source/kvatg_ch.md) / kvatg.ch
+- [Wetzikon](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Wetzikon ZH](/doc/source/wetzikon_zh_ch.md) / wetzikon.ch
 - [Wiedlisbach](/doc/ics/mopage_ch.md) / wiedlisbach.mopage.ch
+- [Wiesendangen](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Wigoltingen](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Wil](/doc/source/zab_ch.md) / zab.citymobile.ch
 - [Wilen](/doc/source/zab_ch.md) / zab.citymobile.ch
 - [Wintersingen](/doc/source/gaf_fricktal_ch.md) / abfall-gaf.ch
+- [Winterthur](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Winterthur](/doc/source/winterthur_ch.md) / winterthur.ch
 - [Wittenbach](/doc/source/a_region_ch.md) / a-region.ch
 - [Wolfhalden](/doc/source/a_region_ch.md) / a-region.ch
 - [Wuppenau](/doc/source/zab_ch.md) / zab.citymobile.ch
+- [Wädenswil](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Wäldi](/doc/source/kvatg_ch.md) / kvatg.ch
 - [Wängi](/doc/source/zab_ch.md) / zab.citymobile.ch
 - [ZAB Bazenheid](/doc/source/zab_ch.md) / zab.citymobile.ch
@@ -5347,6 +5449,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Zofingen](/doc/source/localcities_ch.md) / zofingen.ch
 - [Zuzgen](/doc/source/gaf_fricktal_ch.md) / abfall-gaf.ch
 - [Zuzwil](/doc/source/zab_ch.md) / zab.citymobile.ch
+- [Zürich](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 </details>
 
 <details>
