@@ -530,9 +530,9 @@ class Source(BaseSource):
             "som den visas där, t.ex. "  # codespell:ignore som
             "'Slaggatan 14, Falun'. Alternativt kan du lämna båda tomma och ange "
             "käll-id och adressreferens från Sopdags API. Sopdag är en "
-            "oberoende tjänst som samlar uppgifter från flera avfallsbolag. "
+            "oberoende tjänst som samlar uppgifter från flera avfallsbolag. "  # codespell:ignore som
             "Ditt avfallsbolag kan också ha en egen källa här; välj i så fall "
-            "den om den fungerar för din adress. Fel eller saknade datum "
+            "den om den fungerar för din adress. Fel eller saknade datum "  # codespell:ignore adress
             "anmäler du till Sopdag: kontakt@sopdag.se."
         ),
     }
