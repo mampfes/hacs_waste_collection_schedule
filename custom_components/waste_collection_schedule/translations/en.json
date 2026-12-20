@@ -23,16 +23,40 @@
           "name": "Source"
         }
       },
+      "flow_type_modes": {
+        "title": "Select Configuration Details",
+        "description": "Standard resets type customizations and calendar colors; disabling keeps them. Individual opens the saved settings.",
+        "data": {
+          "default_sensors": "Default sensors",
+          "general_waste": "General Waste",
+          "recyclables": "Recycling",
+          "organic": "Organic Waste",
+          "paper": "Paper & Cardboard",
+          "glass": "Glass",
+          "food_waste": "Food Waste",
+          "garden_waste": "Garden Waste",
+          "bulky_waste": "Bulky Waste",
+          "hazardous": "Hazardous Waste",
+          "electronics": "Electronic Waste",
+          "textiles": "Textiles",
+          "metal": "Metal",
+          "plastic": "Plastic",
+          "cartons": "Food and beverage cartons",
+          "other": "Other"
+        }
+      },
       "flow_type": {
         "title": "Select Configuration Details",
         "description": "Select How detailed you want to configure this integration. Leave empty if you only want to configure a basic calendar.",
         "data": {
           "show_customize_config": "Show Collection Event Customize Configurations",
-          "default_sensors": "Default sensors"
+          "default_sensors": "Default sensors",
+          "enabled_types": "Collection types"
         },
         "data_description": {
           "show_customize_config": "Select this if you want to customize the collection types.",
-          "default_sensors": "Choose which default sensors to create. They can be combined with your own sensors."
+          "default_sensors": "Choose which default sensors to create. They can be combined with your own sensors.",
+          "enabled_types": "Choose the collection types to include in your calendars and sensors."
         }
       },
       "customize_select": {
@@ -37009,6 +37033,7 @@
       "fetch_error": "The source returned an invalid response: \"{fetch_error_message}\". Please check the provided arguments and try again.",
       "invalid_arg": "Argument is invalid: \"{invalid_arg_message}\"",
       "fetch_empty": "The source returned an empty response. Please check the provided arguments and try again.",
+      "invalid_waste_selection": "Select at least one valid collection type.",
       "invalid_template": "The template is invalid. Please check the syntax and try again.",
       "skip_additional": "You cannot skip the current and add additional sensors at the same time.",
       "name_exists": "The sensor name already exists. Please choose a different name.",
@@ -37116,14 +37141,37 @@
           "color": "Color (#RRGGBB; empty = default)"
         }
       },
+      "waste_types_modes": {
+        "title": "Waste types",
+        "description": "Standard resets type customizations and calendar colors; disabling keeps them. Individual opens the saved settings.",
+        "data": {
+          "general_waste": "General Waste",
+          "recyclables": "Recycling",
+          "organic": "Organic Waste",
+          "paper": "Paper & Cardboard",
+          "glass": "Glass",
+          "food_waste": "Food Waste",
+          "garden_waste": "Garden Waste",
+          "bulky_waste": "Bulky Waste",
+          "hazardous": "Hazardous Waste",
+          "electronics": "Electronic Waste",
+          "textiles": "Textiles",
+          "metal": "Metal",
+          "plastic": "Plastic",
+          "cartons": "Food and beverage cartons",
+          "other": "Other"
+        }
+      },
       "waste_types": {
         "title": "Waste types",
         "data": {
-          "types": "Waste types"
+          "enabled_types": "Enabled collection types",
+          "types": "Customize collection types (optional)"
         }
       }
     },
     "error": {
+      "invalid_waste_selection": "Select at least one valid collection type.",
       "time_format": "Times must be given in HH:MM format.",
       "invalid_template": "The template is invalid. Please check the syntax and try again.",
       "name_exists": "The sensor name already exists. Please choose a different name.",
@@ -37137,6 +37185,13 @@
     }
   },
   "selector": {
+    "waste_type_mode": {
+      "options": {
+        "disabled": "Disabled",
+        "standard": "Enabled – standard",
+        "individual": "Enabled – individual"
+      }
+    },
     "details_format": {
       "options": {
         "types_in_days": "Types and countdown",

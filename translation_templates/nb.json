@@ -29,12 +29,14 @@
         "data": {
           "show_customize_config": "Vis tilpasning av tømmetyper",
           "show_sensor_config": "Vis sensorkonfigurasjon",
-          "default_sensors": "Standardsensorer"
+          "default_sensors": "Standardsensorer",
+          "enabled_types": "Avfallstyper"
         },
         "data_description": {
           "show_customize_config": "Velg dette hvis du vil tilpasse tømmetypene.",
           "show_sensor_config": "Velg dette hvis du vil konfigurere sensorer.",
-          "default_sensors": "Velg hvilke standardsensorer som skal opprettes. De kan kombineres med dine egne sensorer."
+          "default_sensors": "Velg hvilke standardsensorer som skal opprettes. De kan kombineres med dine egne sensorer.",
+          "enabled_types": "Velg avfallstypene som skal inkluderes i kalendere og sensorer."
         }
       },
       "customize_select": {
@@ -150,6 +152,7 @@
       "fetch_error": "Kilden ga et ugyldig svar: \"{fetch_error_message}\". Kontroller argumentene og prøv igjen.",
       "invalid_arg": "Ugyldig argument: \"{invalid_arg_message}\"",
       "fetch_empty": "Kilden ga et tomt svar. Kontroller argumentene og prøv igjen.",
+      "invalid_waste_selection": "Velg minst én gyldig avfallstype.",
       "invalid_template": "Malen er ugyldig. Kontroller syntaksen og prøv igjen.",
       "skip_additional": "Du kan ikke hoppe over denne sensoren og samtidig legge til flere sensorer.",
       "name_exists": "Sensornavnet finnes allerede. Velg et annet navn.",

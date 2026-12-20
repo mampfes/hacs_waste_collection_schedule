@@ -28,11 +28,13 @@
         "description": "Odaberite koliko detaljno želite konfigurirati ovu integraciju. Ostavite prazno ako želite postaviti samo osnovni kalendar.",
         "data": {
           "show_customize_config": "Prikaži postavke prilagodbe događaja odvoza",
-          "default_sensors": "Zadani senzori"
+          "default_sensors": "Zadani senzori",
+          "enabled_types": "Vrste otpada"
         },
         "data_description": {
           "show_customize_config": "Označite ako želite prilagoditi vrste odvoza.",
-          "default_sensors": "Odaberite zadane senzore koje želite stvoriti. Možete ih kombinirati s vlastitim senzorima."
+          "default_sensors": "Odaberite zadane senzore koje želite stvoriti. Možete ih kombinirati s vlastitim senzorima.",
+          "enabled_types": "Odaberite vrste otpada koje želite uključiti u kalendare i senzore."
         }
       },
       "customize_select": {
@@ -120,6 +122,7 @@
       "fetch_error": "Izvor je vratio nevažeći odgovor: „{fetch_error_message}“. Provjerite unesene argumente i pokušajte ponovno.",
       "invalid_arg": "Nevažeći argument: „{invalid_arg_message}“",
       "fetch_empty": "Izvor je vratio prazan odgovor. Provjerite unesene argumente i pokušajte ponovno.",
+      "invalid_waste_selection": "Odaberite barem jednu valjanu vrstu otpada.",
       "invalid_template": "Predložak nije valjan. Provjerite sintaksu i pokušajte ponovno.",
       "skip_additional": "Ne možete istodobno preskočiti trenutačni senzor i dodati dodatne senzore.",
       "name_exists": "Naziv senzora već postoji. Odaberite drugi naziv.",

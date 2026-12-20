@@ -29,12 +29,14 @@
         "data": {
           "show_customize_config": "Visa anpassning av hämtningstyper",
           "show_sensor_config": "Visa sensorkonfiguration",
-          "default_sensors": "Standardsensorer"
+          "default_sensors": "Standardsensorer",
+          "enabled_types": "Avfallstyper"
         },
         "data_description": {
           "show_customize_config": "Välj detta om du vill anpassa hämtningstyperna.",
           "show_sensor_config": "Välj detta om du vill konfigurera sensorer.",
-          "default_sensors": "Välj vilka standardsensorer som ska skapas. De kan kombineras med dina egna sensorer."
+          "default_sensors": "Välj vilka standardsensorer som ska skapas. De kan kombineras med dina egna sensorer.",
+          "enabled_types": "Välj de avfallstyper som ska ingå i kalendrar och sensorer."
         }
       },
       "customize_select": {
@@ -150,6 +152,7 @@
       "fetch_error": "Källan gav ett ogiltigt svar: \"{fetch_error_message}\". Kontrollera argumenten och försök igen.",
       "invalid_arg": "Ogiltigt argument: \"{invalid_arg_message}\"",
       "fetch_empty": "Källan gav ett tomt svar. Kontrollera argumenten och försök igen.",
+      "invalid_waste_selection": "Välj minst en giltig avfallstyp.",
       "invalid_template": "Mallen är ogiltig. Kontrollera syntaxen och försök igen.",
       "skip_additional": "Du kan inte hoppa över den här sensorn och samtidigt lägga till fler sensorer.",
       "name_exists": "Sensornamnet finns redan. Välj ett annat namn.",

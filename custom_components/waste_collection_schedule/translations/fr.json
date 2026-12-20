@@ -23,16 +23,40 @@
           "name": "Source"
         }
       },
+      "flow_type_modes": {
+        "title": "Sélectionner les Détails de la Configuration",
+        "description": "Le mode standard réinitialise les personnalisations et les couleurs des calendriers; la désactivation les conserve. Le mode personnalisé ouvre les réglages enregistrés.",
+        "data": {
+          "default_sensors": "Capteurs par défaut",
+          "general_waste": "Ordures ménagères",
+          "recyclables": "Recyclage",
+          "organic": "Biodéchets",
+          "paper": "Papier",
+          "glass": "Verre",
+          "food_waste": "Déchets alimentaires",
+          "garden_waste": "Déchets verts",
+          "bulky_waste": "Encombrants",
+          "hazardous": "Déchets dangereux",
+          "electronics": "Déchets électroniques",
+          "textiles": "Textiles",
+          "metal": "Métal",
+          "plastic": "Plastique",
+          "cartons": "Briques alimentaires et boissons",
+          "other": "Autres"
+        }
+      },
       "flow_type": {
         "title": "Sélectionner les Détails de la Configuration",
         "description": "Choisissez le niveau de détail souhaité pour cette intégration. Laissez vide si vous souhaitez simplement configurer un calendrier de base.",
         "data": {
           "show_customize_config": "Afficher les Configurations Personnalisées des Événements de Collecte",
-          "default_sensors": "Capteurs par défaut"
+          "default_sensors": "Capteurs par défaut",
+          "enabled_types": "Types de déchets"
         },
         "data_description": {
           "show_customize_config": "Sélectionnez ceci si vous souhaitez personnaliser les types de collecte.",
-          "default_sensors": "Choisissez les capteurs par défaut à créer. Ils peuvent être combinés avec vos propres capteurs."
+          "default_sensors": "Choisissez les capteurs par défaut à créer. Ils peuvent être combinés avec vos propres capteurs.",
+          "enabled_types": "Sélectionnez les types de déchets à inclure dans les calendriers et les capteurs."
         }
       },
       "customize_select": {
@@ -36925,10 +36949,18 @@
       }
     },
     "error": {
+      "invalid_waste_selection": "Sélectionnez au moins un type de déchet valide.",
       "invalid_sensor": "Vérifiez les paramètres du capteur, les modèles et la couleur #RRGGBB."
     }
   },
   "selector": {
+    "waste_type_mode": {
+      "options": {
+        "disabled": "Désactivé",
+        "standard": "Activé – standard",
+        "individual": "Activé – personnalisé"
+      }
+    },
     "default_sensors": {
       "options": {
         "legacy": "Un capteur par type de déchet",
@@ -37256,14 +37288,37 @@
           "color": "Couleur (#RRGGBB ; vide = valeur par défaut)"
         }
       },
+      "waste_types_modes": {
+        "title": "Types de déchets",
+        "description": "Le mode standard réinitialise les personnalisations et les couleurs des calendriers; la désactivation les conserve. Le mode personnalisé ouvre les réglages enregistrés.",
+        "data": {
+          "general_waste": "Ordures ménagères",
+          "recyclables": "Recyclage",
+          "organic": "Biodéchets",
+          "paper": "Papier",
+          "glass": "Verre",
+          "food_waste": "Déchets alimentaires",
+          "garden_waste": "Déchets verts",
+          "bulky_waste": "Encombrants",
+          "hazardous": "Déchets dangereux",
+          "electronics": "Déchets électroniques",
+          "textiles": "Textiles",
+          "metal": "Métal",
+          "plastic": "Plastique",
+          "cartons": "Briques alimentaires et boissons",
+          "other": "Autres"
+        }
+      },
       "waste_types": {
         "title": "Types de déchets",
         "data": {
-          "types": "Types de déchets"
+          "enabled_types": "Types de déchets",
+          "types": "Personnalisation des Types de Collecte : Sélectionner (optionnel)"
         }
       }
     },
     "error": {
+      "invalid_waste_selection": "Sélectionnez au moins un type de déchet valide.",
       "invalid_sensor": "Vérifiez les paramètres du capteur, les modèles et la couleur #RRGGBB."
     }
   },

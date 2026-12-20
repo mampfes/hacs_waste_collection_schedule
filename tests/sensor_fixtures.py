@@ -116,6 +116,8 @@ async def running_entry(ha, tmp_path, request):
     source = FixtureSource()
     initial = getattr(request, "param", {})
     source.types = initial.get("types", [PAPER])
+    for key, value in initial.get("source_attributes", {}).items():
+        setattr(source, key, value)
     shell = SourceShell(
         source=source,
         customize={

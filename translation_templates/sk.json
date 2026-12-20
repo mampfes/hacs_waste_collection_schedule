@@ -28,11 +28,13 @@
         "description": "Vyberte, do akej miery chcete túto integráciu nakonfigurovať. Ak chcete nastaviť iba základný kalendár, ponechajte pole prázdne.",
         "data": {
           "show_customize_config": "Zobraziť nastavenia prispôsobenia udalostí odvozu",
-          "default_sensors": "Predvolené senzory"
+          "default_sensors": "Predvolené senzory",
+          "enabled_types": "Druhy odpadu"
         },
         "data_description": {
           "show_customize_config": "Začiarknite, ak chcete prispôsobiť typy odvozu.",
-          "default_sensors": "Vyberte základné senzory, ktoré chcete vytvoriť. Môžete ich kombinovať s vlastnými senzormi."
+          "default_sensors": "Vyberte základné senzory, ktoré chcete vytvoriť. Môžete ich kombinovať s vlastnými senzormi.",
+          "enabled_types": "Vyberte druhy odpadu, ktoré sa majú zahrnúť do kalendárov a senzorov."
         }
       },
       "customize_select": {
@@ -120,6 +122,7 @@
       "fetch_error": "Zdroj vrátil neplatnú odpoveď: „{fetch_error_message}“. Skontrolujte zadané argumenty a skúste to znova.",
       "invalid_arg": "Neplatný argument: „{invalid_arg_message}“",
       "fetch_empty": "Zdroj vrátil prázdnu odpoveď. Skontrolujte zadané argumenty a skúste to znova.",
+      "invalid_waste_selection": "Vyberte aspoň jeden platný druh odpadu.",
       "invalid_template": "Šablóna je neplatná. Skontrolujte syntax a skúste to znova.",
       "skip_additional": "Nie je možné súčasne preskočiť aktuálny senzor a pridať ďalšie senzory.",
       "name_exists": "Názov senzora už existuje. Vyberte iný názov.",

@@ -4,6 +4,128 @@ from copy import deepcopy
 
 from sensor_translation_labels import COMMON_LABELS
 
+WASTE_MODE_STRINGS = {
+    "en": (
+        "Disabled",
+        "Enabled – standard",
+        "Enabled – individual",
+        "Standard resets type customizations and calendar colors; disabling keeps them. Individual opens the saved settings.",
+    ),
+    "de": (
+        "Deaktiviert",
+        "Aktiv – Standard",
+        "Aktiv – individuell",
+        "Standard setzt Typ-Anpassungen und Kalenderfarben zurück; Deaktivieren behält sie. Individuell öffnet die gespeicherten Einstellungen.",
+    ),
+    "fr": (
+        "Désactivé",
+        "Activé – standard",
+        "Activé – personnalisé",
+        "Le mode standard réinitialise les personnalisations et les couleurs des calendriers; la désactivation les conserve. Le mode personnalisé ouvre les réglages enregistrés.",
+    ),
+    "it": (
+        "Disattivato",
+        "Attivo – standard",
+        "Attivo – personalizzato",
+        "Standard ripristina le personalizzazioni e i colori dei calendari; disattivare le conserva. Personalizzato apre le impostazioni salvate.",
+    ),
+    "nl": (
+        "Uitgeschakeld",
+        "Actief – standaard",
+        "Actief – aangepast",
+        "Standaard herstelt de type-instellingen en kalenderkleuren; uitschakelen bewaart ze. Aangepast opent de opgeslagen instellingen.",
+    ),
+    "sl": (
+        "Onemogočeno",
+        "Omogočeno – privzeto",
+        "Omogočeno – po meri",
+        "Privzeto ponastavi prilagoditve in barve koledarjev; onemogočanje jih ohrani. Po meri odpre shranjene nastavitve.",
+    ),
+    "da": (
+        "Deaktiveret",
+        "Aktiv – standard",
+        "Aktiv – tilpasset",
+        "Standard nulstiller tilpasninger og kalenderfarver; deaktivering bevarer dem. Tilpasset åbner de gemte indstillinger.",
+    ),
+    "fi": (
+        "Ei käytössä",
+        "Käytössä – oletus",
+        "Käytössä – mukautettu",
+        "Oletus palauttaa lajikohtaiset asetukset ja kalenterivärit; poistaminen käytöstä säilyttää ne. Mukautettu avaa tallennetut asetukset.",
+    ),
+    "sv": (
+        "Inaktiverad",
+        "Aktiv – standard",
+        "Aktiv – anpassad",
+        "Standard återställer anpassningar och kalenderfärger; inaktivering bevarar dem. Anpassad öppnar sparade inställningar.",
+    ),
+    "nb": (
+        "Deaktivert",
+        "Aktiv – standard",
+        "Aktiv – tilpasset",
+        "Standard tilbakestiller tilpasninger og kalenderfarger; deaktivering beholder dem. Tilpasset åpner lagrede innstillinger.",
+    ),
+    "sk": (
+        "Vypnuté",
+        "Aktívne – štandard",
+        "Aktívne – individuálne",
+        "Štandard obnoví predvolené nastavenia a farby kalendárov; vypnutie ich zachová. Individuálne otvorí uložené nastavenia.",
+    ),
+    "hr": (
+        "Onemogućeno",
+        "Aktivno – standardno",
+        "Aktivno – prilagođeno",
+        "Standardno poništava prilagodbe i boje kalendara; onemogućavanje ih čuva. Prilagođeno otvara spremljene postavke.",
+    ),
+    "pl": (
+        "Wyłączone",
+        "Aktywne – standardowe",
+        "Aktywne – indywidualne",
+        "Tryb standardowy resetuje dostosowania i kolory kalendarzy; wyłączenie je zachowuje. Tryb indywidualny otwiera zapisane ustawienia.",
+    ),
+    "es": (
+        "Desactivado",
+        "Activo – estándar",
+        "Activo – personalizado",
+        "Estándar restablece los ajustes del tipo y los colores del calendario; desactivar los conserva. Personalizado abre los ajustes guardados.",
+    ),
+}
+
+
+def apply_waste_mode_translations(translations, language):
+    from waste_collection_schedule.waste_types import ALL_TYPES, display_name
+
+    disabled, standard, individual, description = WASTE_MODE_STRINGS.get(
+        language, WASTE_MODE_STRINGS["en"]
+    )
+    config = translations["config"]["step"]
+    options = translations["options"]["step"]
+    data = {t.id: display_name(t, language) for t in ALL_TYPES}
+    # The canonical category labels remain stable even when a user renames calendars.
+    config["flow_type_modes"] = {
+        "title": config["flow_type"]["title"],
+        "description": description,
+        "data": {
+            "default_sensors": config["flow_type"]
+            .get("data", {})
+            .get("default_sensors", "Default sensors"),
+            **data,
+        },
+    }
+    options["waste_types_modes"] = {
+        "title": options["waste_types"]["title"],
+        "description": description,
+        "data": data,
+    }
+    translations.setdefault("selector", {})["waste_type_mode"] = {
+        "options": {
+            "disabled": disabled,
+            "standard": standard,
+            "individual": individual,
+        }
+    }
+
+
 FIELD_LABELS = {
     "en": (
         "Name",
@@ -469,7 +591,32 @@ def apply_sensor_translations(translations, language):
         for key in ("event_index", "value_template", "date_template", "color")
     }
     options["sensor_advanced"] = {"title": labels["advanced"], "data": advanced_labels}
-    options["waste_types"] = {"title": waste, "data": {"types": labels["types"]}}
+    config_steps = translations["config"]["step"]
+    enabled_label = (
+        config_steps.get("flow_type", {}).get("data", {}).get("enabled_types", waste)
+    )
+    customize_label = config_steps.get("customize_select", {}).get(
+        "title", labels["types"]
+    )
+    options["waste_types"] = {
+        "title": waste,
+        "data": {
+            "enabled_types": {
+                "de": "Aktivierte Abfallarten",
+                "en": "Enabled collection types",
+            }.get(language, enabled_label),
+            "types": {
+                "de": "Abfallarten individuell anpassen (optional)",
+                "en": "Customize collection types (optional)",
+            }.get(language, customize_label),
+        },
+    }
+    translations["options"].setdefault("error", {})["invalid_waste_selection"] = (
+        translations["config"]
+        .get("error", {})
+        .get("invalid_waste_selection", "Select at least one valid collection type.")
+    )
+    apply_waste_mode_translations(translations, language)
     options.pop("sensor", None)
     for context in ("config", "options"):
         translations.setdefault(context, {}).setdefault("error", {})[

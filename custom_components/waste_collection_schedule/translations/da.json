@@ -23,16 +23,40 @@
           "name": "Kilde"
         }
       },
+      "flow_type_modes": {
+        "title": "Konfigurations Detaljer",
+        "description": "Standard nulstiller tilpasninger og kalenderfarver; deaktivering bevarer dem. Tilpasset åbner de gemte indstillinger.",
+        "data": {
+          "default_sensors": "Standard sensorer",
+          "general_waste": "Restaffald",
+          "recyclables": "Genanvendeligt affald",
+          "organic": "Organisk affald",
+          "paper": "Pap og papir",
+          "glass": "Glas",
+          "food_waste": "Madaffald",
+          "garden_waste": "Haveaffald",
+          "bulky_waste": "Storskrald",
+          "hazardous": "Farligt affald",
+          "electronics": "Elektronikaffald",
+          "textiles": "Tekstiler",
+          "metal": "Metal",
+          "plastic": "Plastik",
+          "cartons": "Mad- og drikkekartoner",
+          "other": "Andet"
+        }
+      },
       "flow_type": {
         "title": "Konfigurations Detaljer",
         "description": "Vælg hvordan du vil konfigurere denne integration. Lad den være tom hvis du bare vil konfigurere en standard kalender.",
         "data": {
           "show_customize_config": "Vis Afhentnings Tilpasnings Indstillinger",
-          "default_sensors": "Standard sensorer"
+          "default_sensors": "Standard sensorer",
+          "enabled_types": "Affaldstyper"
         },
         "data_description": {
           "show_customize_config": "Vælg dette hvis du vil tilpasse dine afhentnings typer.",
-          "default_sensors": "Vælg hvilke standard sensorer du vil oprette. De kan kombineres med dine egne sensorer."
+          "default_sensors": "Vælg hvilke standard sensorer du vil oprette. De kan kombineres med dine egne sensorer.",
+          "enabled_types": "Vælg de affaldstyper, der skal medtages i kalendere og sensorer."
         }
       },
       "customize_select": {
@@ -36932,6 +36956,7 @@
       "fetch_error": "Kilden returnerede et ugyldigt svar: \"{fetch_error_message}\". Tjek venligst dine argumenter og prøv igen.",
       "invalid_arg": "Argumentet er ugyldigt: \"{invalid_arg_message}\"",
       "fetch_empty": "Kilden returnerede et tomt svar. Tjek venligst dine argumenter og prøv igen.",
+      "invalid_waste_selection": "Vælg mindst én gyldig affaldstype.",
       "invalid_template": "Skabelonen er ugyldig. Tjek venligst din syntax og prøv igen.",
       "skip_additional": "Du kan ikke springe den nuværende og tilføje flere sensorer på samme tid.",
       "name_exists": "Sensor navnet findes allerede. Vælg venligst et andet navn.",
@@ -37039,14 +37064,37 @@
           "color": "Farve (#RRGGBB; tom = standard)"
         }
       },
+      "waste_types_modes": {
+        "title": "Affaldstyper",
+        "description": "Standard nulstiller tilpasninger og kalenderfarver; deaktivering bevarer dem. Tilpasset åbner de gemte indstillinger.",
+        "data": {
+          "general_waste": "Restaffald",
+          "recyclables": "Genanvendeligt affald",
+          "organic": "Organisk affald",
+          "paper": "Pap og papir",
+          "glass": "Glas",
+          "food_waste": "Madaffald",
+          "garden_waste": "Haveaffald",
+          "bulky_waste": "Storskrald",
+          "hazardous": "Farligt affald",
+          "electronics": "Elektronikaffald",
+          "textiles": "Tekstiler",
+          "metal": "Metal",
+          "plastic": "Plastik",
+          "cartons": "Mad- og drikkekartoner",
+          "other": "Andet"
+        }
+      },
       "waste_types": {
         "title": "Affaldstyper",
         "data": {
-          "types": "Affaldstyper"
+          "enabled_types": "Affaldstyper",
+          "types": "Afhentnings Type Tilpasning: Vælg (Valgfri)"
         }
       }
     },
     "error": {
+      "invalid_waste_selection": "Vælg mindst én gyldig affaldstype.",
       "time_format": "Tid skal angives i HH:MM format.",
       "invalid_template": "Skabelonen er ugyldig. Tjek venligst din syntax og prøv igen.",
       "name_exists": "Sensor navnet findes allerede. Vælg venligst et andet navn.",
@@ -37060,6 +37108,13 @@
     }
   },
   "selector": {
+    "waste_type_mode": {
+      "options": {
+        "disabled": "Deaktiveret",
+        "standard": "Aktiv – standard",
+        "individual": "Aktiv – tilpasset"
+      }
+    },
     "details_format": {
       "options": {
         "types_in_days": "Typer og nedtælling",

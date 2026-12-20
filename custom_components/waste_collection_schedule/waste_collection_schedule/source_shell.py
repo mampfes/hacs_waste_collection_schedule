@@ -235,9 +235,25 @@ def apply_day_offset(entry: Collection, day_offset: int) -> Collection:
     return entry
 
 
-def raw_labels_of(entries: Iterable[Collection]) -> list[str]:
-    """Retained provider labels, independently of visible descriptions."""
-    return sorted({e.original_label for e in entries if e.original_label})
+def technical_waste_type_labels(source: object) -> tuple | frozenset | set:
+    labels = getattr(source, "TECHNICAL_WASTE_TYPE_LABELS", ())
+    return labels if isinstance(labels, (tuple, frozenset, set)) else ()
+
+
+def raw_labels_of(entries: Iterable[Collection], source: object = None) -> list[str]:
+    """Provider labels suitable for UI choices, independently of descriptions.
+
+    Technical codes remain in Collection metadata for filtering and identity,
+    but an opted-in source can exclude them from user-facing selectors.
+    """
+    technical = technical_waste_type_labels(source)
+    return sorted(
+        {
+            e.original_label
+            for e in entries
+            if e.original_label and e.original_label not in technical
+        }
+    )
 
 
 class SourceShell:
@@ -304,7 +320,11 @@ class SourceShell:
     @property
     def raw_labels(self) -> list[str]:
         """Original provider labels seen in the last fetch (#7444)."""
-        return self._raw_labels
+        return [
+            label
+            for label in self._raw_labels
+            if label not in technical_waste_type_labels(self._source)
+        ]
 
     @property
     def refreshtime(self):
@@ -378,7 +398,7 @@ class SourceShell:
 
         # Remember the raw labels before any of them are hidden below, so the
         # config flow can offer them in the customize selection (#7444).
-        self._raw_labels = raw_labels_of(entries)
+        self._raw_labels = raw_labels_of(entries, self._source)
 
         # filter hidden entries
         visible = filter(lambda x: filter_function(x, self._customize), entries)
@@ -444,6 +464,32 @@ class SourceShell:
                 types.add(key)
 
         return types
+
+    @property
+    def selectable_waste_types(self):
+        """All declared categories, including those hidden from the schedule."""
+        if getattr(self._source, "SELECT_WASTE_TYPES", False) is True:
+            return getattr(self._source, "WASTE_TYPES", ())
+        return ()
+
+    @property
+    def standalone_dedicated_calendars(self) -> bool:
+        """Whether dedicated calendars should use their name without a device prefix."""
+        return getattr(self._source, "STANDALONE_DEDICATED_CALENDARS", False) is True
+
+    @property
+    def calendar_colors(self) -> dict[str, str]:
+        """Source opt-in palette, independent of stored user customizations."""
+        colors = getattr(self._source, "CALENDAR_COLORS", {})
+        return dict(colors) if isinstance(colors, dict) else {}
+
+    def get_initial_calendar_color(self, waste_type: str) -> str | None:
+        """Opt-in source palette, overridden by an explicit type customization."""
+        colors = self.calendar_colors
+        if waste_type not in colors:
+            return None
+        c = match_customize(self._customize, waste_type)
+        return (c.color if c is not None else None) or colors[waste_type]
 
     def get_calendar_title_for_type(self, type: str) -> str:
         """Return calendar title for waste type (used for dedicated calendars)."""

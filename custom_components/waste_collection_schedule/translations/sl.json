@@ -23,14 +23,38 @@
           "name": "Source"
         }
       },
+      "flow_type_modes": {
+        "title": "Select Configuration Details",
+        "description": "Privzeto ponastavi prilagoditve in barve koledarjev; onemogočanje jih ohrani. Po meri odpre shranjene nastavitve.",
+        "data": {
+          "default_sensors": "Default sensors",
+          "general_waste": "Mešani komunalni odpadki",
+          "recyclables": "Mešana embalaža",
+          "organic": "Biološki odpadki",
+          "paper": "Papir",
+          "glass": "Steklo",
+          "food_waste": "Ostanki hrane",
+          "garden_waste": "Zeleni odrez",
+          "bulky_waste": "Kosovni odpadki",
+          "hazardous": "Nevarni odpadki",
+          "electronics": "Elektronski odpadki",
+          "textiles": "Tekstil",
+          "metal": "Kovina",
+          "plastic": "Plastika",
+          "cartons": "Kartonska embalaža za živila in pijače",
+          "other": "Drugo"
+        }
+      },
       "flow_type": {
         "title": "Select Configuration Details",
         "description": "Select How detailed you want to configure this integration. Leave empty if you only want to configure a basic calendar.",
         "data": {
-          "show_customize_config": "Show Collection Event Customize Configurations"
+          "show_customize_config": "Show Collection Event Customize Configurations",
+          "enabled_types": "Vrste odpadkov"
         },
         "data_description": {
-          "show_customize_config": "Select this if you want to customize the collection types."
+          "show_customize_config": "Select this if you want to customize the collection types.",
+          "enabled_types": "Izberite vrste odpadkov, ki bodo vključene v koledarje in senzorje."
         }
       },
       "customize_select": {
@@ -36923,6 +36947,7 @@
       }
     },
     "error": {
+      "invalid_waste_selection": "Izberite vsaj eno veljavno vrsto odpadkov.",
       "invalid_weekday": "Invalid weekday. Please provide a valid weekday (MO, TU, WE, TH, FR, SA, SU).",
       "invalid_count": "Invalid count. Please provide a valid number.",
       "invalid_weekdays": "Invalid Weekday format please proivde one (MO, TU, WE, TH, FR, SA, SU) or a dictonary like MO: 1.",
@@ -37037,14 +37062,37 @@
           "color": "Barva (#RRGGBB; prazno = privzeto)"
         }
       },
+      "waste_types_modes": {
+        "title": "Vrste odpadkov",
+        "description": "Privzeto ponastavi prilagoditve in barve koledarjev; onemogočanje jih ohrani. Po meri odpre shranjene nastavitve.",
+        "data": {
+          "general_waste": "Mešani komunalni odpadki",
+          "recyclables": "Mešana embalaža",
+          "organic": "Biološki odpadki",
+          "paper": "Papir",
+          "glass": "Steklo",
+          "food_waste": "Ostanki hrane",
+          "garden_waste": "Zeleni odrez",
+          "bulky_waste": "Kosovni odpadki",
+          "hazardous": "Nevarni odpadki",
+          "electronics": "Elektronski odpadki",
+          "textiles": "Tekstil",
+          "metal": "Kovina",
+          "plastic": "Plastika",
+          "cartons": "Kartonska embalaža za živila in pijače",
+          "other": "Drugo"
+        }
+      },
       "waste_types": {
         "title": "Vrste odpadkov",
         "data": {
-          "types": "Vrste odpadkov"
+          "enabled_types": "Vrste odpadkov",
+          "types": "Collection Type Customization: Select (optional)"
         }
       }
     },
     "error": {
+      "invalid_waste_selection": "Izberite vsaj eno veljavno vrsto odpadkov.",
       "time_format": "Times must be given in HH:MM format.",
       "invalid_template": "The template is invalid. Please check the syntax and try again.",
       "name_exists": "The sensor name already exists. Please choose a different name.",
@@ -37058,6 +37106,13 @@
     }
   },
   "selector": {
+    "waste_type_mode": {
+      "options": {
+        "disabled": "Onemogočeno",
+        "standard": "Omogočeno – privzeto",
+        "individual": "Omogočeno – po meri"
+      }
+    },
     "details_format": {
       "options": {
         "types_in_days": "Vrste in odštevanje",
