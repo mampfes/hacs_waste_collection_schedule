@@ -441,6 +441,37 @@ def test_generated_common_translations_cover_project_language_contract():
         json.dumps(content)
 
 
+def test_common_translation_generator_does_not_need_runtime_dependencies():
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    # Mirror hassfest, where neither Home Assistant nor the WCS wheel is
+    # installed. -S skips site-packages and -I excludes PYTHONPATH/user site.
+    root = Path(__file__).resolve().parents[1]
+    subprocess.run(
+        [
+            sys.executable,
+            "-I",
+            "-S",
+            "-c",
+            """
+import json
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path.cwd()))
+from sensor_translations import apply_sensor_translations
+for path in Path("custom_components/waste_collection_schedule/translations").glob("*.json"):
+    content = json.loads(path.read_text(encoding="utf-8"))
+    apply_sensor_translations(content, path.stem)
+    assert content["options"]["step"]["waste_types_modes"]["data"]["paper"]
+""",
+        ],
+        cwd=root,
+        check=True,
+    )
+
+
 @pytest.mark.asyncio
 @pytest.mark.parametrize(
     "running_entry",

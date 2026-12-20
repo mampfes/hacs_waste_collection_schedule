@@ -1,6 +1,9 @@
 """Maintained common sensor UI strings applied before provider generation."""
 
 from copy import deepcopy
+from functools import cache
+from pathlib import Path
+from runpy import run_path
 
 from sensor_translation_labels import COMMON_LABELS
 
@@ -92,15 +95,30 @@ WASTE_MODE_STRINGS = {
 }
 
 
+@cache
+def _waste_types_namespace():
+    # The hassfest translation step runs in a bare Python checkout, before
+    # installing the package or its runtime dependencies. The canonical
+    # waste_types module itself is stdlib-only; load it without package init.
+    return run_path(
+        str(
+            Path(__file__).parent
+            / "custom_components/waste_collection_schedule/waste_collection_schedule/waste_types.py"
+        )
+    )
+
+
 def apply_waste_mode_translations(translations, language):
-    from waste_collection_schedule.waste_types import ALL_TYPES, display_name
+    namespace = _waste_types_namespace()
+    all_types = namespace["ALL_TYPES"]
+    display_name = namespace["display_name"]
 
     disabled, standard, individual, description = WASTE_MODE_STRINGS.get(
         language, WASTE_MODE_STRINGS["en"]
     )
     config = translations["config"]["step"]
     options = translations["options"]["step"]
-    data = {t.id: display_name(t, language) for t in ALL_TYPES}
+    data = {t.id: display_name(t, language) for t in all_types}
     # The canonical category labels remain stable even when a user renames calendars.
     config["flow_type_modes"] = {
         "title": config["flow_type"]["title"],
