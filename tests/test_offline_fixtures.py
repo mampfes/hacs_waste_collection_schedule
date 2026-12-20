@@ -39,6 +39,7 @@ from fixtures_support import (
 from offline_replay import assert_fallback_budget
 from test_declared_waste_types import assert_returned_waste_types_declared
 from waste_collection_schedule import exceptions as exceptions_module
+from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.collection import Collection
 
 _FIXTURES = discover_fixtures()
@@ -127,6 +128,27 @@ def offline_throttle(module_name):
         yield
 
 
+def _check_petawawa_friday(rows) -> None:
+    """The published icons keep the New Year and Good Friday shifts."""
+    pairs = {(r.date, r.waste_type.id) for r in rows}
+    assert (datetime.date(2026, 1, 3), wt.GENERAL_WASTE.id) in pairs
+    assert any(day == datetime.date(2026, 7, 4) for day, _ in pairs)
+    assert (datetime.date(2027, 3, 27), wt.GENERAL_WASTE.id) in pairs
+    shifted = (datetime.date(2026, 1, 2), datetime.date(2027, 3, 26))
+    assert not any(day in shifted for day, _ in pairs)
+    trees = [r for r in rows if r.waste_type.id == wt.GARDEN_WASTE.id]
+    assert len(trees) == 2
+    assert all(r.description == "Natural Christmas trees only" for r in trees)
+
+
+# Extra assertions on the collections of one replayed case. Only for a case whose
+# replay is too slow to run a second time in a test of its own (this PDF takes
+# 30-40 seconds to parse in CI).
+_CASE_CHECKS = {
+    ("ovwrc_com", "petawawa_friday_route"): _check_petawawa_friday,
+}
+
+
 @pytest.mark.parametrize(
     "module_name,case_slug,path",
     _FIXTURES,
@@ -147,6 +169,9 @@ def test_offline_replay(module_name, case_slug, path, offline_throttle):
         assert isinstance(r, Collection)
         assert isinstance(r.date, datetime.date)
         assert r.waste_type is not None
+    case_check = _CASE_CHECKS.get((module_name, case_slug))
+    if case_check is not None:
+        case_check(results)
     _COMPLETED.add(os.path.abspath(path))
 
 
@@ -248,6 +273,11 @@ def _replay_cascading_choices(cls, meta, path):
             selections[field] = expected[field]
     assert any_resolved, "no cascade level resolved any options"
     _COMPLETED.add(os.path.abspath(path))
+
+
+def test_every_case_check_has_a_cassette():
+    """A renamed or removed case must not silently drop its extra assertions."""
+    assert _CASE_CHECKS.keys() <= {(m, c) for m, c, _ in _FIXTURES}
 
 
 def test_the_unpinned_interaction_count_only_goes_down():
