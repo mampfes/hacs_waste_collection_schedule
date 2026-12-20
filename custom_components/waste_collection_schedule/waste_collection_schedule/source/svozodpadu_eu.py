@@ -2,14 +2,19 @@
 
 from typing import ClassVar, TypedDict, final
 
-from waste_collection_schedule import date_parsers, parsers, retrievers
+from waste_collection_schedule import date_parsers, parsers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import city_id
+from waste_collection_schedule.config_params import cascading_select
 from waste_collection_schedule.exceptions import SourceArgumentNotFound
+from waste_collection_schedule.field_terms import CITY_ID
+from waste_collection_schedule.service.KtsEkologie import (
+    API,
+    KtsRetriever,
+    city_choices,
+)
 from waste_collection_schedule.transformers import JsonTransformer
 
-_API = "https://svozodpadu.eu/api"
 _TYPE_MAP = {
     "1": wt.PLASTIC,
     "2": wt.PAPER,
@@ -30,14 +35,14 @@ class _Collection(TypedDict):
     note: str | None
 
 
-def _schedule_url(city_id: str, **_) -> str:
+def _schedule_url(city_id: str | None = None, **_) -> str:
     try:
         area = int(city_id)
     except (TypeError, ValueError):
         raise SourceArgumentNotFound("city_id", city_id) from None
     if area < 1:
         raise SourceArgumentNotFound("city_id", city_id)
-    return f"{_API}/cities/{area}/collections"
+    return f"{API}/cities/{area}/collections"
 
 
 def _waste_type(record: _Collection) -> str:
@@ -52,14 +57,14 @@ class Source(BaseSource):
     URL = "https://svozodpadu.eu"
     COUNTRY = "cz"
 
-    PARAMS = (city_id(),)
+    PARAMS = (cascading_select(("city_id", CITY_ID)),)
     TEST_CASES: ClassVar[dict] = {
         "Holasice": {"city_id": "15"},
         "Blučina": {"city_id": "5"},
     }
     HOWTO: ClassVar[dict] = {
         "en": (
-            "Find the numeric ID of your collection area in the public "
+            "Select your collection area. For YAML configuration, find its ID in the public "
             "[KTS area list](https://svozodpadu.eu/api/cities). "
             "For example, enter 15 for Holasice."
         ),
@@ -74,11 +79,14 @@ class Source(BaseSource):
         wt.HAZARDOUS,
     ]
 
-    retrieve = retrievers.HttpGetRetriever(
-        url=_schedule_url,
-        headers={"User-Agent": "ha-kts-wcs/1.0"},
-        timeout=15,
-    )
+    @classmethod
+    def get_choices(
+        cls, field: str, selections: dict[str, str]
+    ) -> list[tuple[str, str]]:
+        """Populate the area selector from the public KTS area list."""
+        return city_choices() if field == "city_id" else []
+
+    retrieve = KtsRetriever(_schedule_url)
     parse = parsers.JsonParser(
         "collections", shape=list[_Collection], raise_for_status=True
     )
