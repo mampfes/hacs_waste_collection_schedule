@@ -171,7 +171,6 @@ LABELS_AWAITING_VOCABULARY = {
     "c_trace_de::Wertstoff",
     "c_trace_de::Wertstoffhof geschlossen",
     "c_trace_de::Wertstofftonne / Gelber Container",
-    "cmcitymedia_de::Grüngut",
     "cmcitymedia_de::Sondermüll Rewe-Parkplatz",
     "ecoharmonogram_pl::MYCIE I DEZYNFEKCJA POJEMNIKÓW - BIO",
     "ecoharmonogram_pl::MYCIE I DEZYNFEKCJA POJEMNIKÓW - ODPADY ZMIESZANE",
