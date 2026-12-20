@@ -84,8 +84,10 @@
         "data": {
           "calendar_title": "Nazwa kalendarza",
           "app_id": "ID aplikacji",
+          "exclude": "Wyklucz trasy z tekstem",
           "f_abfallarten": "Rodzaje odpadów",
           "hpid": "ID strony głównej",
+          "include": "Uwzględnij trasy z tekstem",
           "key": "Klucz API",
           "house_number": "Numer domu",
           "municipality": "Gmina",
@@ -97,7 +99,9 @@
         },
         "data_description": {
           "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
-          "f_abfallarten": "Opcjonalny filtr: rodzaje odpadów, które mają zostać uwzględnione."
+          "exclude": "Opcjonalnie: fragmenty opisu trasy oddzielone przecinkami. Trasa zawierająca któryś z nich jest pomijana.",
+          "f_abfallarten": "Opcjonalny filtr: rodzaje odpadów, które mają zostać uwzględnione.",
+          "include": "Opcjonalnie: fragmenty opisu trasy oddzielone przecinkami. Trasa zawierająca któryś z nich ma pierwszeństwo dla swojego rodzaju odpadów."
         }
       },
       "reconfigure": {
@@ -24586,6 +24590,37 @@
           "street": "Nazwa Twojej ulicy."
         }
       },
+      "args_jkpg_si": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "exclude": "Exclude",
+          "include": "Include",
+          "municipality": "Gmina",
+          "settlement": "Dzielnica"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
+          "settlement": "Twoja dzielnica lub część gminy."
+        }
+      },
+      "reconfigure_jkpg_si": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "exclude": "Exclude",
+          "include": "Include",
+          "municipality": "Gmina",
+          "settlement": "Dzielnica"
+        },
+        "data_description": {
+          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
+          "settlement": "Twoja dzielnica lub część gminy."
+        }
+      },
       "args_ics_publicus_si": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
@@ -36204,6 +36239,29 @@
         }
       },
       "reconfigure_hoover_al_us": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "address": "Adres"
+        },
+        "data_description": {
+          "address": "Twój pełny adres."
+        }
+      },
+      "args_howard_county_md_us": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "address": "Adres"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "address": "Twój pełny adres."
+        }
+      },
+      "reconfigure_howard_county_md_us": {
         "title": "Ponownie skonfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
         "data": {

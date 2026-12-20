@@ -3,6 +3,7 @@ import inspect
 import json
 import logging
 import types
+from collections import Counter
 from datetime import date, datetime
 from pathlib import Path
 from typing import Any, Literal, TypedDict, Union, cast, get_origin
@@ -441,9 +442,42 @@ class SourceDict(TypedDict):
     id: str
 
 
-def _source_option_value(source: SourceDict) -> str:
-    """Return the dropdown value that identifies a source (or one of its regions)."""
-    return f"{source['module']}\t{source['title']}\t{source['id']}"
+def _source_difference(source: SourceDict, namesakes: list[SourceDict]) -> str:
+    """Describe what sets a source apart from entries sharing its title and module."""
+    if any(other["id"] != source["id"] for other in namesakes):
+        return source["id"]
+    return ", ".join(
+        str(value)
+        for key, value in source["default_params"].items()
+        if any(other["default_params"].get(key) != value for other in namesakes)
+    )
+
+
+def _source_options(sources: list[SourceDict]) -> dict[str, SourceDict]:
+    """Map the searchable picker's visible values to their catalog entries."""
+    titles = Counter(source["title"] for source in sources)
+    namesakes: dict[tuple[str, str], list[SourceDict]] = {}
+    for source in sources:
+        namesakes.setdefault((source["title"], source["module"]), []).append(source)
+    options: dict[str, SourceDict] = {}
+    for source in sources:
+        title = source["title"]
+        base = title
+        if titles[title] > 1:
+            module = source["module"]
+            difference = _source_difference(source, namesakes[title, module])
+            base = (
+                f"{title} ({module}: {difference})"
+                if difference
+                else f"{title} ({module})"
+            )
+        label = base
+        number = 2
+        while label in options or (label != title and label in titles):
+            label = f"{base} ({number})"
+            number += 1
+        options[label] = source
+    return options
 
 
 class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call-arg]
@@ -565,13 +599,22 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
         self, info: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         self._country = cast(str, self._country)
-        sources = self._sources[self._country]
+        options = _source_options(self._sources[self._country])
+        errors = {}
+        if info is not None:
+            source = options.get(info[CONF_SOURCE_NAME])
+            if source is not None:
+                self._source = source["module"]
+                self._title = source["title"]
+                self._id = source["id"]
+                self._extra_info_default_params = source["default_params"]
+                return await self.async_step_args()
+            errors[CONF_SOURCE_NAME] = "invalid_source"
+
+        # HA's searchable picker can render the submitted value after selection.
+        # Use the human-readable label for both, and accept catalog entries only.
         sources_options = [SelectOptionDict(value="", label="")] + [
-            SelectOptionDict(
-                value=_source_option_value(x),
-                label=f"{x['title']} ({x['module']})",
-            )
-            for x in sources
+            SelectOptionDict(value=label, label=label) for label in options
         ]
 
         SCHEMA = vol.Schema(
@@ -587,28 +630,6 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
                 )
             }
         )
-
-        errors = {}
-        if info is not None:
-            if not (
-                "\t" in info[CONF_SOURCE_NAME]
-                and info[CONF_SOURCE_NAME].split("\t")[0]
-                in [x["module"] for x in sources]
-            ):
-                errors[CONF_SOURCE_NAME] = "invalid_source"
-            else:
-                self._source = info[CONF_SOURCE_NAME].split("\t")[0]
-                self._title = info[CONF_SOURCE_NAME].split("\t")[1]
-                self._id = info[CONF_SOURCE_NAME].split("\t")[2]
-                self._extra_info_default_params = next(
-                    (
-                        x["default_params"]
-                        for x in self._sources[self._country]
-                        if info[CONF_SOURCE_NAME] == _source_option_value(x)
-                    ),
-                    {},
-                )
-                return await self.async_step_args()
 
         return self.async_show_form(step_id="source", data_schema=SCHEMA, errors=errors)
 

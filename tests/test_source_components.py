@@ -363,6 +363,143 @@ def test_avfallsapp_tyreso_config_flow_and_waste_type_icons() -> None:
     ]
 
 
+@pytest.mark.parametrize(
+    ("entered", "stored"),
+    [
+        ("University Boulevard", "UNIVERSITY BLV"),
+        ("University Blvd.", "UNIVERSITY BLV"),
+        ("University Blv", "UNIVERSITY BLVD"),
+        ("University Blvd W", "UNIVERSITY BLVD W"),
+        ("University Boulevard", "UNIVERSITY BLVD"),
+        ("Coachway", "COACHWAY"),
+        ("Scorton Harbour", "SCORTON HARBOUR"),
+        ("Sudlersville South", "SUDLERSVILLE SOUTH"),
+        ("Highway", "HIGHWAY"),
+        ("W B & A Road", "W B & A RD"),
+        ("Ritchie Highway", "RITCHIE HWY"),
+        ("Ritchie Hwy", "RITCHIE HWY"),
+    ],
+)
+def test_howard_county_street_names(entered, stored):
+    from waste_collection_schedule.source.howard_county_md_us import (
+        _lookup_payload,
+        _pick_address,
+    )
+
+    address = f"12 {entered}, 01234"
+    street = f"12 {stored}"
+    # The county filters by prefix before we can compare exact matches.
+    assert street.startswith(_lookup_payload({}, address=address)["prefix"])
+    response = MagicMock()
+    response.json.return_value = {"d": [f"{street}-EXAMPLE CITY-01234-100-0-0-0-0"]}
+    assert _pick_address(response, {}, address=address).street == street
+
+
+def test_howard_county_address_lookup_requires_an_exact_unambiguous_match():
+    from waste_collection_schedule.exceptions import (
+        SourceArgAmbiguousWithSuggestions,
+        SourceArgumentException,
+        SourceArgumentNotFound,
+        SourceArgumentNotFoundWithSuggestions,
+    )
+    from waste_collection_schedule.source.howard_county_md_us import (
+        _lookup_payload,
+        _pick_address,
+    )
+
+    response = MagicMock()
+    response.json.return_value = {
+        "d": [
+            "12 EXAMPLE RD-EXAMPLE CITY-01234-100-0-0-0-0",
+            "12 EXAMPLE RD-OTHER CITY-05678-101-0-0-0-0",
+            "123 EXAMPLE RD-EXAMPLE CITY-01234-102-0-0-0-0",
+        ]
+    }
+    address = "12 Example Road, Example City, MD 01234-5678"
+    assert _lookup_payload({}, address=address) == {"prefix": "12 EXAMPLE RD"}
+    assert _pick_address(response, {}, address=address).key == "100"
+    with pytest.raises(SourceArgumentException, match="ZIP code"):
+        _lookup_payload({}, address="12 Example Road, 012345")
+    for invalid in (
+        "1 Example Road",
+        "12 Example Road, 99999",
+        "12 Example Road, Wrong City",
+    ):
+        with pytest.raises(SourceArgumentNotFoundWithSuggestions):
+            _pick_address(response, {}, address=invalid)
+    with pytest.raises(SourceArgAmbiguousWithSuggestions) as error:
+        _pick_address(response, {}, address="12 Example Road")
+    assert list(error.value.suggestions) == [
+        "12 EXAMPLE RD, EXAMPLE CITY, 01234",
+        "12 EXAMPLE RD, OTHER CITY, 05678",
+    ]
+    response.json.return_value = {"d": []}
+    with pytest.raises(SourceArgumentNotFound):
+        _pick_address(response, {}, address=address)
+
+
+def test_howard_county_uses_separate_trash_and_recycling_days():
+    import cassette
+    from fixtures_support import fixture_path
+    from freezegun import freeze_time
+    from waste_collection_schedule.source.howard_county_md_us import Source
+
+    case = "Cherry Brae sales model"
+    with (
+        cassette.replaying(fixture_path("howard_county_md_us", case)),
+        freeze_time("2026-12-15"),
+    ):
+        entries = Source(**Source.TEST_CASES[case]).fetch()
+
+    assert len(entries) == 24
+    assert sorted((entry.date, entry.waste_type.id) for entry in entries)[:2] == [
+        (date(2026, 12, 15), "general_waste"),
+        (date(2026, 12, 17), "recyclables"),
+    ]
+
+
+def test_howard_county_applies_holiday_shifts_to_each_original_pickup():
+    import cassette
+    from fixtures_support import fixture_path
+    from freezegun import freeze_time
+    from waste_collection_schedule.source.howard_county_md_us import Source
+
+    case = "Historic Ellicott City bookstore"
+    with (
+        cassette.replaying(fixture_path("howard_county_md_us", case)),
+        freeze_time("2026-11-25"),
+    ):
+        entries = Source(**Source.TEST_CASES[case]).fetch()
+
+    trash = {entry.date for entry in entries if entry.waste_type.id == "general_waste"}
+    recycling = {
+        entry.date for entry in entries if entry.waste_type.id == "recyclables"
+    }
+    assert date(2026, 11, 26) not in trash
+    assert {date(2026, 11, 27), date(2026, 11, 28)} <= trash
+    assert {date(2026, 11, 27), date(2026, 12, 25), date(2027, 1, 1)}.isdisjoint(
+        recycling
+    )
+    assert {date(2026, 11, 28), date(2026, 12, 26), date(2027, 1, 2)} <= recycling
+
+
+def test_howard_county_reports_addresses_without_curbside_service():
+    import cassette
+    from fixtures_support import error_fixture_path
+    from waste_collection_schedule.exceptions import SourceArgumentException
+    from waste_collection_schedule.source.howard_county_md_us import Source
+
+    case = "County office without curbside service"
+    with (
+        cassette.replaying(error_fixture_path("howard_county_md_us", case)),
+        pytest.raises(
+            SourceArgumentException, match="no curbside trash or recycling"
+        ) as error,
+    ):
+        Source(**Source.ERROR_TEST_CASES[case]).fetch()
+    assert error.value.argument == "address"
+
+
 @pytest.mark.parametrize("case", ["Unknown address", "Uncovered apartment address"])
 def test_stockholm_address_errors_blame_the_entered_address(case):
     import cassette

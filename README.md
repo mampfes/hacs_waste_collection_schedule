@@ -2853,10 +2853,10 @@ If you already have enough information for your municipality/region, you are ver
 - [Neukirchen-Vluyn](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Neumünster (MyMuell App)](/doc/source/jumomind_de.md) / mymuell.de
 - [Neunkirchen Siegerland](/doc/source/abfall_neunkirchen_siegerland_de.md) / neunkirchen-siegerland.de
-- [Neustadt](/doc/source/buergerportal_de.md) / mzv-biedenkopf.de
-- [Neustadt (Mengsberg)](/doc/source/buergerportal_de.md) / mzv-biedenkopf.de
-- [Neustadt (Momberg)](/doc/source/buergerportal_de.md) / mzv-biedenkopf.de
-- [Neustadt (Speckswinkel)](/doc/source/buergerportal_de.md) / mzv-biedenkopf.de
+- [Neustadt (Hessen)](/doc/source/buergerportal_de.md) / mzv-biedenkopf.de
+- [Neustadt (Hessen) (Mengsberg)](/doc/source/buergerportal_de.md) / mzv-biedenkopf.de
+- [Neustadt (Hessen) (Momberg)](/doc/source/buergerportal_de.md) / mzv-biedenkopf.de
+- [Neustadt (Hessen) (Speckswinkel)](/doc/source/buergerportal_de.md) / mzv-biedenkopf.de
 - [Neustadt a.d. Waldnaab](/doc/source/awido_de.md) / neustadt.de
 - [Neustadt an der Weinstraße](/doc/source/jumomind_de.md) / neustadt.eu
 - [Nidderau](/doc/ics/mein_abfallkalender_online.md) / nidderau.de
@@ -5062,6 +5062,7 @@ If you already have enough information for your municipality/region, you are ver
 <details>
 <summary>Slovenia</summary>
 
+- [JKP Grosuplje](/doc/source/jkpg_si.md) / jkpg.si
 - [Kamnik](/doc/ics/publicus_si.md) / kamnik.si
 - [Komenda](/doc/ics/publicus_si.md) / komenda.si
 - [Komunala Kranj](/doc/source/komunala_kranj_si.md) / komunala-kranj.si
@@ -5883,6 +5884,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Homer Glen, IL](/doc/source/mydisposal_com.md) / mydisposal.com/towns/homer-glen
 - [Homewood Disposal Service (NuWay)](/doc/source/mydisposal_com.md) / mydisposal.com
 - [Hoover, AL](/doc/source/hoover_al_us.md) / hooveralabama.gov
+- [Howard County, MD](/doc/source/howard_county_md_us.md) / howardcountymd.gov/trash-recycling
 - [Jacksonville, FL](/doc/source/jacksonville_fl_us.md) / myjax.custhelp.com/app/hauler
 - [Kansas City, MO](/doc/source/kansas_city_mo_us.md) / kcmo.gov/city-hall/trash
 - [Lakeshore Recycling Systems (LRS)](/doc/source/lrsrecycles_com.md) / lrsrecycles.com

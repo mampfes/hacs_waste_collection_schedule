@@ -1,0 +1,57 @@
+{
+  "recorded_at": "2026-12-19",
+  "interactions": [
+    {
+      "key": "GET https://data.howardcountymd.gov/DataExplorer/Search.aspx?Application=TrashRecycling ",
+      "method": "GET",
+      "url": "https://data.howardcountymd.gov/DataExplorer/Search.aspx?Application=TrashRecycling",
+      "final_url": "https://data.howardcountymd.gov/DataExplorer/Search.aspx?Application=TrashRecycling",
+      "body": "",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "content-type": "text/html; charset=utf-8"
+      },
+      "content_b64": "PGZvcm0gYWN0aW9uPSIuL1NlYXJjaC5hc3B4P0FwcGxpY2F0aW9uPVRyYXNoUmVjeWNsaW5nIiBpZD0iZm9ybTEiIG1ldGhvZD0icG9zdCI+PGlucHV0IGlkPSJDb250ZW50UGxhY2VIb2xkZXIxX2hmUEtBZGRyZXNzIiBuYW1lPSJjdGwwMCRDb250ZW50UGxhY2VIb2xkZXIxJGhmUEtBZGRyZXNzIiB0eXBlPSJoaWRkZW4iLz48aW5wdXQgYXV0b2NvbXBsZXRlPSJvZmYiIGNsYXNzPSJBZGRyZXNzY2xzIGZvcm0tY29udHJvbCBpbnB1dC1sZyIgaWQ9IkNvbnRlbnRQbGFjZUhvbGRlcjFfdHh0U2VhcmNoIiBuYW1lPSJjdGwwMCRDb250ZW50UGxhY2VIb2xkZXIxJHR4dFNlYXJjaCIgdHlwZT0idGV4dCIvPjxpbnB1dCBjbGFzcz0iYnRuYWRkcmVzc3NlYXJjaCBidG4gYnRuLXByaW1hcnkgYnRuLWxnIiBpZD0iQ29udGVudFBsYWNlSG9sZGVyMV9idG5TZWFyY2giIG5hbWU9ImN0bDAwJENvbnRlbnRQbGFjZUhvbGRlcjEkYnRuU2VhcmNoIiB0eXBlPSJzdWJtaXQiIHZhbHVlPSJTZWFyY2ggQWRkcmVzcyIvPjwvZm9ybT4="
+    },
+    {
+      "key": "POST https://data.howardcountymd.gov/DataExplorer/Search.aspx/FetchAddress 1c44405b92",
+      "method": "POST",
+      "url": "https://data.howardcountymd.gov/DataExplorer/Search.aspx/FetchAddress",
+      "final_url": "https://data.howardcountymd.gov/DataExplorer/Search.aspx/FetchAddress",
+      "body": "{\"body\":{\"prefix\":\"11935 SIMPSON RD\"}}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "content-type": "application/json; charset=utf-8"
+      },
+      "content_b64": "eyJkIjpbIjExOTM1IFNJTVBTT04gUkQtQ0xBUktTVklMTEUtMjEwMjktMTA4MzIxLS0tLSJdfQ=="
+    },
+    {
+      "key": "POST https://data.howardcountymd.gov/DataExplorer/Search.aspx?Application=TrashRecycling 69f74aab42",
+      "method": "POST",
+      "url": "https://data.howardcountymd.gov/DataExplorer/Search.aspx?Application=TrashRecycling",
+      "final_url": "https://data.howardcountymd.gov/DataExplorer/TrashRecycling.aspx",
+      "body": "{\"body\":[[\"ctl00$ContentPlaceHolder1$btnSearch\",\"Search Address\"],[\"ctl00$ContentPlaceHolder1$hfPKAddress\",\"108321\"],[\"ctl00$ContentPlaceHolder1$txtSearch\",\"11935 SIMPSON RD\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "content-type": "text/html; charset=utf-8"
+      },
+      "content_b64": "PHNwYW4gY2xhc3M9ImxibCIgaWQ9IkNvbnRlbnRQbGFjZUhvbGRlcjFfbGJsX0FkZHJlc3MiPjExOTM1IFNJTVBTT04gUkQ8L3NwYW4+CjxzcGFuIGlkPSJDb250ZW50UGxhY2VIb2xkZXIxX2xibF9UcmFzaFNlcnZpY2VTdW1tYXJ5IiBzdHlsZT0iZm9udC13ZWlnaHQ6IGJvbGQiPkxhYmVsPC9zcGFuPgo8YSBocmVmPSJodHRwczovL3d3dy5ob3dhcmRjb3VudHltZC5nb3YvYnVyZWF1LWVudmlyb25tZW50YWwtc2VydmljZXMvdHJhc2gtY29sbGVjdGlvbiIgaWQ9IkNvbnRlbnRQbGFjZUhvbGRlcjFfbG5rVHJhc2hEYXkiIHRhcmdldD0iX2JsYW5rIj5UdWVzZGF5PC9hPgo8YSBocmVmPSJodHRwczovL3d3dy5ob3dhcmRjb3VudHltZC5nb3YvYnVyZWF1LWVudmlyb25tZW50YWwtc2VydmljZXMvcmVjeWNsaW5nLWNvbGxlY3Rpb24iIGlkPSJDb250ZW50UGxhY2VIb2xkZXIxX2xua1JlY3ljbGluZ0RheSIgdGFyZ2V0PSJfYmxhbmsiPlRodXJzZGF5PC9hPg=="
+    },
+    {
+      "key": "GET https://www.howardcountymd.gov/bureau-environmental-services/holidayinclement-weather-trash-recycling-schedule ",
+      "method": "GET",
+      "url": "https://www.howardcountymd.gov/bureau-environmental-services/holidayinclement-weather-trash-recycling-schedule",
+      "final_url": "https://www.howardcountymd.gov/bureau-environmental-services/holidayinclement-weather-trash-recycling-schedule",
+      "body": "",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "content-type": "text/html; charset=UTF-8"
+      },
+      "content_b64": "PHRhYmxlPgo8dGhlYWQ+Cjx0cj4KPHRoPkhvbGlkYXk8L3RoPgo8dGg+Q3VyYnNpZGUgQ29sbGVjdGlvbnM8L3RoPgo8L3RyPgo8L3RoZWFkPgo8dGJvZHk+Cjx0cj4KPHRkPgo8cD48c3Ryb25nPk5ldyBZZWFyJ3MgRGF5ICgyMDI2KTwvc3Ryb25nPsKgPC9wPgo8cD5UaHVyc2RheSwgSmFudWFyeSAxLCAyMDI2PC9wPgo8L3RkPgo8dGQ+CjxwPlRodXJzZGF5IGNvbGxlY3Rpb25zIHNsaWRlIHRvIEZyaWRheTwvcD4KPHA+RnJpZGF5IGNvbGxlY3Rpb25zIHNsaWRlIHRvIFNhdHVyZGF5PC9wPgo8L3RkPgo8L3RyPgo8dHI+Cjx0ZD4KPHA+PHN0cm9uZz5NZW1vcmlhbCBEYXk8L3N0cm9uZz48L3A+CjxwPk1vbmRheSwgTWF5IDI1LCAyMDI2PC9wPgo8L3RkPgo8dGQ+CjxwPk1vbmRheSBjb2xsZWN0aW9ucyBzbGlkZSB0byBUdWVzZGF5PC9wPgo8cD5UdWVzZGF5IGNvbGxlY3Rpb25zIHNsaWRlIHRvIFdlZG5lc2RheTwvcD4KPHA+V2VkbmVzZGF5IGNvbGxlY3Rpb25zIHNsaWRlIHRvIFRodXJzZGF5PC9wPgo8cD5UaHVyc2RheSBjb2xsZWN0aW9ucyBzbGlkZSB0byBGcmlkYXk8L3A+CjxwPkZyaWRheSBjb2xsZWN0aW9ucyBzbGlkZSB0byBTYXR1cmRheTwvcD4KPC90ZD4KPC90cj4KPHRyPgo8dGQ+CjxwPjxzdHJvbmc+SW5kZXBlbmRlbmNlIERheTwvc3Ryb25nPjwvcD4KPHA+U2F0dXJkYXksIEp1bHkgNCwgMjAyNjwvcD4KPC90ZD4KPHRkPgo8cD48c3Ryb25nPk5vIGNoYW5nZSB0byBjb2xsZWN0aW9uczwvc3Ryb25nPjwvcD4KPC90ZD4KPC90cj4KPHRyPgo8dGQ+CjxwPjxzdHJvbmc+TGFib3IgRGF5PC9zdHJvbmc+PC9wPgo8cD5Nb25kYXksIFNlcHRlbWJlciA3LCAyMDI2PC9wPgo8L3RkPgo8dGQ+CjxwPk1vbmRheSBjb2xsZWN0aW9ucyBzbGlkZSB0byBUdWVzZGF5PC9wPgo8cD5UdWVzZGF5IGNvbGxlY3Rpb25zIHNsaWRlIHRvIFdlZG5lc2RheTwvcD4KPHA+V2VkbmVzZGF5IGNvbGxlY3Rpb25zIHNsaWRlIHRvIFRodXJzZGF5PC9wPgo8cD5UaHVyc2RheSBjb2xsZWN0aW9ucyBzbGlkZSB0byBGcmlkYXk8L3A+CjxwPkZyaWRheSBjb2xsZWN0aW9ucyBzbGlkZSB0byBTYXR1cmRheTwvcD4KPC90ZD4KPC90cj4KPHRyPgo8dGQ+CjxwPjxzdHJvbmc+VGhhbmtzZ2l2aW5nPC9zdHJvbmc+PC9wPgo8cD5UaHVyc2RheSwgTm92ZW1iZXIgMjYsIDIwMjY8L3A+CjwvdGQ+Cjx0ZD4KPHA+VGh1cnNkYXkgY29sbGVjdGlvbnMgc2xpZGUgdG8gRnJpZGF5PC9wPgo8cD5GcmlkYXkgY29sbGVjdGlvbnMgc2xpZGUgdG8gU2F0dXJkYXk8L3A+CjwvdGQ+CjwvdHI+Cjx0cj4KPHRkPgo8cD48c3Ryb25nPkNocmlzdG1hcyBEYXk8L3N0cm9uZz48L3A+CjxwPkZyaWRheSwgRGVjZW1iZXIgMjUsIDIwMjY8L3A+CjwvdGQ+Cjx0ZD4KPHA+RnJpZGF5IGNvbGxlY3Rpb25zIHNsaWRlIHRvIFNhdHVyZGF5PC9wPgo8L3RkPgo8L3RyPgo8dHI+Cjx0ZD4KPHA+PHN0cm9uZz5OZXcgWWVhcidzIERheSAoMjAyNyk8L3N0cm9uZz48L3A+CjxwPkZyaWRheSwgSmFudWFyeSAxLCAyMDI3PC9wPgo8L3RkPgo8dGQ+CjxwPkZyaWRheSBjb2xsZWN0aW9ucyBzbGlkZSB0byBTYXR1cmRheTwvcD4KPC90ZD4KPC90cj4KPC90Ym9keT4KPC90YWJsZT4="
+    }
+  ]
+}

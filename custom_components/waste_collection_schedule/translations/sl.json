@@ -82,8 +82,10 @@
         "data": {
           "calendar_title": "Naslov koledarja",
           "app_id": "ID aplikacije",
+          "exclude": "Izpusti poti z besedilom",
           "f_abfallarten": "Tipi odpadkov",
           "hpid": "ID domače strani",
+          "include": "Vključi poti z besedilom",
           "key": "API ključ",
           "house_number": "Hišna številka",
           "municipality": "Občina",
@@ -95,7 +97,9 @@
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
-          "f_abfallarten": "Opcijski filter: tipi odpadkov, ki naj bodo vključeni."
+          "exclude": "Neobvezno: besedila iz opisa poti, ločena z vejicami. Pot, ki vsebuje eno od njih, se izpusti.",
+          "f_abfallarten": "Opcijski filter: tipi odpadkov, ki naj bodo vključeni.",
+          "include": "Neobvezno: besedila iz opisa poti, ločena z vejicami. Pot, ki vsebuje eno od njih, ima pri svoji vrsti odpadkov prednost."
         }
       },
       "reconfigure": {
@@ -24584,6 +24588,37 @@
           "street": "Ime vaše ulice."
         }
       },
+      "args_jkpg_si": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "exclude": "Exclude",
+          "include": "Include",
+          "municipality": "Občina",
+          "settlement": "Naselje"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
+          "municipality": "Ime vaše občine, kot je prikazano na spletni strani ponudnika.",
+          "settlement": "Vaše naselje ali del občine."
+        }
+      },
+      "reconfigure_jkpg_si": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "exclude": "Exclude",
+          "include": "Include",
+          "municipality": "Občina",
+          "settlement": "Naselje"
+        },
+        "data_description": {
+          "municipality": "Ime vaše občine, kot je prikazano na spletni strani ponudnika.",
+          "settlement": "Vaše naselje ali del občine."
+        }
+      },
       "args_ics_publicus_si": {
         "title": "Configure Source",
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
@@ -36208,6 +36243,29 @@
         }
       },
       "reconfigure_hoover_al_us": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "address": "Naslov"
+        },
+        "data_description": {
+          "address": "Vaš celoten naslov."
+        }
+      },
+      "args_howard_county_md_us": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "address": "Naslov"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
+          "address": "Vaš celoten naslov."
+        }
+      },
+      "reconfigure_howard_county_md_us": {
         "title": "Reconfigure Source",
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {

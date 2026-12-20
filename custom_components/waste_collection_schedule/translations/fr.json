@@ -84,8 +84,10 @@
         "data": {
           "calendar_title": "Titre du Calendrier",
           "app_id": "App Id",
+          "exclude": "Exclure les tournées contenant",
           "f_abfallarten": "Types de déchets",
           "hpid": "ID de la page d'accueil",
+          "include": "Inclure les tournées contenant",
           "key": "Clé API",
           "house_number": "Numéro",
           "municipality": "Commune",
@@ -97,7 +99,9 @@
         },
         "data_description": {
           "calendar_title": "Un nom plus lisible ou convivial pour le calendrier des déchets. Si aucun n'est fourni, le nom renvoyé par la source sera utilisé.",
-          "f_abfallarten": "Filtre facultatif : les types de déchets à inclure."
+          "exclude": "Facultatif : des extraits de la description d'une tournée, séparés par des virgules. Une tournée qui en contient un est ignorée.",
+          "f_abfallarten": "Filtre facultatif : les types de déchets à inclure.",
+          "include": "Facultatif : des extraits de la description d'une tournée, séparés par des virgules. Une tournée qui en contient un est privilégiée pour son type de déchets."
         }
       },
       "reconfigure": {
@@ -24586,6 +24590,37 @@
           "street": "Le nom de votre rue."
         }
       },
+      "args_jkpg_si": {
+        "title": "Configurer la Source",
+        "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
+        "data": {
+          "calendar_title": "Titre du Calendrier",
+          "exclude": "Exclude",
+          "include": "Include",
+          "municipality": "Commune",
+          "settlement": "Quartier"
+        },
+        "data_description": {
+          "calendar_title": "Un nom plus lisible ou convivial pour le calendrier des déchets. Si aucun n'est fourni, le nom renvoyé par la source sera utilisé.",
+          "municipality": "Le nom de votre commune, tel qu'il apparaît sur le site du fournisseur.",
+          "settlement": "Votre quartier ou partie de la commune."
+        }
+      },
+      "reconfigure_jkpg_si": {
+        "title": "Reconfigurer la Source",
+        "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
+        "data": {
+          "calendar_title": "Titre du Calendrier",
+          "exclude": "Exclude",
+          "include": "Include",
+          "municipality": "Commune",
+          "settlement": "Quartier"
+        },
+        "data_description": {
+          "municipality": "Le nom de votre commune, tel qu'il apparaît sur le site du fournisseur.",
+          "settlement": "Votre quartier ou partie de la commune."
+        }
+      },
       "args_ics_publicus_si": {
         "title": "Configurer la Source",
         "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
@@ -36210,6 +36245,29 @@
         }
       },
       "reconfigure_hoover_al_us": {
+        "title": "Reconfigurer la Source",
+        "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
+        "data": {
+          "calendar_title": "Titre du Calendrier",
+          "address": "Adresse"
+        },
+        "data_description": {
+          "address": "Votre adresse complète."
+        }
+      },
+      "args_howard_county_md_us": {
+        "title": "Configurer la Source",
+        "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
+        "data": {
+          "calendar_title": "Titre du Calendrier",
+          "address": "Adresse"
+        },
+        "data_description": {
+          "calendar_title": "Un nom plus lisible ou convivial pour le calendrier des déchets. Si aucun n'est fourni, le nom renvoyé par la source sera utilisé.",
+          "address": "Votre adresse complète."
+        }
+      },
+      "reconfigure_howard_county_md_us": {
         "title": "Reconfigurer la Source",
         "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
         "data": {

@@ -84,8 +84,10 @@
         "data": {
           "calendar_title": "Kalender Titel",
           "app_id": "App ID",
+          "exclude": "Udelad ruter med teksten",
           "f_abfallarten": "Affaldstyper",
           "hpid": "Homepage ID",
+          "include": "Medtag ruter med teksten",
           "key": "API Nøgle",
           "house_number": "Husnummer",
           "municipality": "Kommune",
@@ -97,7 +99,9 @@
         },
         "data_description": {
           "calendar_title": "Et mere læsevenligt eller brugervenligt navn til affaldskalenderen. Hvis der ikke angives noget, bruges det navn, som kilden returnerer.",
-          "f_abfallarten": "Valgfrit filter: affaldstyperne du vil inkludere."
+          "exclude": "Valgfrit: tekst fra en rutes beskrivelse, adskilt med kommaer. En rute, der indeholder en af dem, udelades.",
+          "f_abfallarten": "Valgfrit filter: affaldstyperne du vil inkludere.",
+          "include": "Valgfrit: tekst fra en rutes beskrivelse, adskilt med kommaer. En rute, der indeholder en af dem, foretrækkes for sin affaldstype."
         }
       },
       "reconfigure": {
@@ -24586,6 +24590,37 @@
           "street": "Dit gadenavn"
         }
       },
+      "args_jkpg_si": {
+        "title": "Konfigurer Kilde",
+        "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalender Titel",
+          "exclude": "Exclude",
+          "include": "Include",
+          "municipality": "Kommune",
+          "settlement": "Distrikt"
+        },
+        "data_description": {
+          "calendar_title": "Et mere læsevenligt eller brugervenligt navn til affaldskalenderen. Hvis der ikke angives noget, bruges det navn, som kilden returnerer.",
+          "municipality": "Navnet på din kommune, som vist på din leverandørs hjemmeside.",
+          "settlement": "Dit distrikt eller del af kommunen"
+        }
+      },
+      "reconfigure_jkpg_si": {
+        "title": "Omkonfigurer Kilde",
+        "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalender Titel",
+          "exclude": "Exclude",
+          "include": "Include",
+          "municipality": "Kommune",
+          "settlement": "Distrikt"
+        },
+        "data_description": {
+          "municipality": "Navnet på din kommune, som vist på din leverandørs hjemmeside.",
+          "settlement": "Dit distrikt eller del af kommunen"
+        }
+      },
       "args_ics_publicus_si": {
         "title": "Konfigurer Kilde",
         "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
@@ -36210,6 +36245,29 @@
         }
       },
       "reconfigure_hoover_al_us": {
+        "title": "Omkonfigurer Kilde",
+        "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalender Titel",
+          "address": "Adresse"
+        },
+        "data_description": {
+          "address": "Din fulde adresse"
+        }
+      },
+      "args_howard_county_md_us": {
+        "title": "Konfigurer Kilde",
+        "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalender Titel",
+          "address": "Adresse"
+        },
+        "data_description": {
+          "calendar_title": "Et mere læsevenligt eller brugervenligt navn til affaldskalenderen. Hvis der ikke angives noget, bruges det navn, som kilden returnerer.",
+          "address": "Din fulde adresse"
+        }
+      },
+      "reconfigure_howard_county_md_us": {
         "title": "Omkonfigurer Kilde",
         "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
         "data": {

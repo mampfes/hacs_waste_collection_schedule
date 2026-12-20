@@ -21019,39 +21019,39 @@
       "id": "abfall_neunkirchen_siegerland_de"
     },
     {
-      "title": "Neustadt",
+      "title": "Neustadt (Hessen)",
       "module": "buergerportal_de",
       "default_params": {
-        "district": "Neustadt",
+        "district": "Neustadt (Hessen)",
         "operator": "biedenkopf"
       },
       "id": "buergerportal_de"
     },
     {
-      "title": "Neustadt (Mengsberg)",
+      "title": "Neustadt (Hessen) (Mengsberg)",
       "module": "buergerportal_de",
       "default_params": {
-        "district": "Neustadt",
+        "district": "Neustadt (Hessen)",
         "operator": "biedenkopf",
         "subdistrict": "Mengsberg"
       },
       "id": "buergerportal_de"
     },
     {
-      "title": "Neustadt (Momberg)",
+      "title": "Neustadt (Hessen) (Momberg)",
       "module": "buergerportal_de",
       "default_params": {
-        "district": "Neustadt",
+        "district": "Neustadt (Hessen)",
         "operator": "biedenkopf",
         "subdistrict": "Momberg"
       },
       "id": "buergerportal_de"
     },
     {
-      "title": "Neustadt (Speckswinkel)",
+      "title": "Neustadt (Hessen) (Speckswinkel)",
       "module": "buergerportal_de",
       "default_params": {
-        "district": "Neustadt",
+        "district": "Neustadt (Hessen)",
         "operator": "biedenkopf",
         "subdistrict": "Speckswinkel"
       },
@@ -37170,6 +37170,12 @@
   ],
   "Slovenia": [
     {
+      "title": "JKP Grosuplje",
+      "module": "jkpg_si",
+      "default_params": {},
+      "id": "jkpg_si"
+    },
+    {
       "title": "Kamnik",
       "module": "ics",
       "default_params": {},
@@ -42610,6 +42616,12 @@
       "module": "hoover_al_us",
       "default_params": {},
       "id": "hoover_al_us"
+    },
+    {
+      "title": "Howard County, MD",
+      "module": "howard_county_md_us",
+      "default_params": {},
+      "id": "howard_county_md_us"
     },
     {
       "title": "Jacksonville, FL",
