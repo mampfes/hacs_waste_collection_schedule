@@ -406,6 +406,15 @@ def _address_refs(response, kommun, address: str, **_) -> list[tuple[str, str]]:
     return [(hit["sourceId"], hit["ref"]) for hit in matches]
 
 
+def _unknown_source_id(response, source: BaseSource | None = None) -> list:
+    """404: Sopdag has no operator with this id (422: no dates for the address)."""
+    raise SourceArgumentNotFound(
+        "source_id",
+        source.params.get("source_id") if source is not None else None,
+        "please check the source id on https://sopdag.se.",
+    )
+
+
 def _streams(container, _source) -> list[str]:
     """The waste streams of a bin; its label where Sopdag could not classify it."""
     label = container["label"]
@@ -477,6 +486,7 @@ class Source(BaseSource):
             "kommun": "Stockholm",
             "address": "Storgatan 1, Stockholm",
         },
+        "Unknown source id": {"source_id": "falun", "ref": "Slaggatan 14|FALUN"},
     }
 
     PARAMS = (
@@ -508,14 +518,22 @@ class Source(BaseSource):
             "Search for your address on https://sopdag.se. Enter the municipality "
             "(name or 4-digit SCB code) and the address as shown there, e.g. "
             "'Slaggatan 14, Falun'. Alternatively, leave both empty and enter the "
-            "source id and address reference from Sopdag's API."
+            "source id and address reference from Sopdag's API. Sopdag is an "
+            "independent third-party aggregator, not a waste operator. Your "
+            "operator may also have a dedicated source here; prefer that one if "
+            "it works for your address. Please report wrong or missing dates to "
+            "Sopdag: kontakt@sopdag.se."
         ),
         "sv": (
             "Sök adressen på https://sopdag.se. Ange kommun (namn eller "
             "fyrsiffrig kommunkod) och adressen "
             "som den visas där, t.ex. "  # codespell:ignore som
             "'Slaggatan 14, Falun'. Alternativt kan du lämna båda tomma och ange "
-            "käll-id och adressreferens från Sopdags API."
+            "käll-id och adressreferens från Sopdags API. Sopdag är en "
+            "oberoende tjänst som samlar uppgifter från flera avfallsbolag. "
+            "Ditt avfallsbolag kan också ha en egen källa här; välj i så fall "
+            "den om den fungerar för din adress. Fel eller saknade datum "
+            "anmäler du till Sopdag: kontakt@sopdag.se."
         ),
     }
 
@@ -530,7 +548,7 @@ class Source(BaseSource):
             pick=_address_refs,
         ),
         targets=lambda source, refs: refs,
-        # 404 and 422 mean "no dates for this ref"; the parser raises on the rest.
+        # 422 means "no dates for this ref"; the parser raises on the rest.
         fetch=retrievers.Request(
             f"{_API}/schedule",
             params=lambda target, refs, **_: {"source": target[0], "ref": target[1]},
@@ -539,8 +557,11 @@ class Source(BaseSource):
     )
 
     parse = parsers.RoutedResponses(
-        route=lambda r: "no_dates" if r.status_code in (404, 422) else "schedule",
+        route=lambda r: {404: "unknown_source_id", 422: "no_dates"}.get(
+            r.status_code, "schedule"
+        ),
         parsers={
+            "unknown_source_id": _unknown_source_id,
             "no_dates": lambda response, source=None: [],
             "schedule": parsers.JsonParser(
                 "schedule", "containers", shape=list[_Container], raise_for_status=True
