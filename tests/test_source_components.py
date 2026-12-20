@@ -3105,3 +3105,59 @@ def test_sitevision_unknown_code_is_not_guessed(code):
 
     with pytest.raises(ValueError, match="does not describe a weekly pattern"):
         sv._collection_dates(code)
+
+
+def _brighton_hove_fetch(rows, **params):
+    """Brighton & Hove collections for a jobs reply holding ``rows``.
+
+    Each row is ``(Collection_type, BartecStatus, BartecJobID, IsPast, date)``,
+    shaped like the portal's ``Collections.CollectionsReturned`` objects.
+    """
+    import datetime as dt
+    from types import SimpleNamespace
+
+    from waste_collection_schedule.source.brighton_hove_gov_uk import Source
+
+    def stamp(day):
+        moment = dt.datetime.combine(day, dt.time(), dt.UTC)
+        return int(moment.timestamp() * 1000)
+
+    objects = [
+        {
+            "objectType": "Collections.CollectionsReturned",
+            "guid": str(n),
+            "attributes": {
+                "Collection_type": {"value": kind},
+                "BartecStatus": {"value": status},
+                "BartecJobID": {"value": job},
+                "IsPast": {"value": past},
+                "collectionDateParse": {"value": stamp(day)},
+            },
+        }
+        for n, (kind, status, job, past, day) in enumerate(rows)
+    ]
+    reply = SimpleNamespace(json=lambda: {"objects": objects, "changes": {}})
+    source = Source(postcode="BN2 0GD", uprn="000022064770", **params)
+    source.retrieve = lambda _source: reply
+    return sorted((c.date, c.type) for c in source.fetch())
+
+
+_BRIGHTON_NOT_SUBSCRIBED = "You are not currently subscribed to garden waste"
+_BRIGHTON_ROWS = [
+    ("Refuse", "Not Started", "23448542", False, date(2027, 1, 5)),
+    ("Garden Waste", _BRIGHTON_NOT_SUBSCRIBED, None, False, date(2027, 1, 8)),
+    ("Garden Waste", _BRIGHTON_NOT_SUBSCRIBED, None, True, date(2026, 12, 25)),
+]
+
+
+def test_brighton_hove_leaves_out_garden_waste_without_a_subscription():
+    assert _brighton_hove_fetch(_BRIGHTON_ROWS) == [(date(2027, 1, 5), "General Waste")]
+
+
+def test_brighton_hove_can_show_garden_waste_without_a_subscription():
+    assert _brighton_hove_fetch(
+        _BRIGHTON_ROWS, show_unsubscribed_garden_waste=True
+    ) == [
+        (date(2027, 1, 5), "General Waste"),
+        (date(2027, 1, 8), "Garden Waste (not subscribed)"),
+    ]
