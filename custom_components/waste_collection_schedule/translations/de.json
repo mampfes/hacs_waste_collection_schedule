@@ -37079,8 +37079,9 @@
       },
       "waste_types": {
         "title": "Abfallarten",
+        "description": "Standard entfernt die individuelle Regel. Deaktivieren erhält ihre Einstellungen. Über die optionale erweiterte Auswahl lassen sich einzelne Regeln oder Platzhalterregeln statt der Übersicht bearbeiten.",
         "data": {
-          "types": "Abfallarten"
+          "types": "Erweiterte Regelauswahl (optional)"
         }
       }
     },
@@ -37098,6 +37099,14 @@
     }
   },
   "selector": {
+    "waste_type_mode": {
+      "options": {
+        "disabled": "Deaktiviert",
+        "standard": "Aktiv – Standard",
+        "individual": "Aktiv – individuell",
+        "keep": "Bestehende Regeln (separat bearbeiten)"
+      }
+    },
     "details_format": {
       "options": {
         "types_in_days": "Arten und Countdown",

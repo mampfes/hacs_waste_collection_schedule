@@ -25,7 +25,9 @@ from .sensor_model import (
     STATE_FORMATS,
     SensorConfig,
 )
+from .waste_type_overview import KEEP, MODES, apply_modes, overview_rows
 from .waste_collection_schedule.source_shell import (
+    _load_source_class,
     default_ignore_duplicates,
     source_supports_show_original_label,
 )
@@ -505,26 +507,99 @@ class SensorOptionsFlow(OptionsFlow):
         return self._finish_sensor_options()
 
     async def async_step_waste_types(self, user_input=None):
-        labels = {**self.type_labels}
-        labels.update({label: label for label in self.raw_labels})
-        labels.update({key: key for key in self._entry.options.get("customize", {})})
-        if user_input is not None:
+        from waste_collection_schedule.waste_types import ALL_TYPES, display_name
+
+        # An explicit advanced selection continues to use the previous editor.
+        # In particular, arbitrary YAML-style patterns remain editable.
+        if user_input is not None and user_input.get("types"):
             self._options = deepcopy(dict(self._entry.options))
             self._customize_base = deepcopy(self._options.get("customize", {}))
-            self._customize_select = user_input.get("types", [])
+            self._customize_select = user_input["types"]
+            self._customize_changes = []
             self._customize_select_idx = 0
             return await self.async_step_customize()
+
+        if user_input is None or not hasattr(self, "_overview_rows"):
+            self._options = deepcopy(dict(self._entry.options))
+            self._customize_base = deepcopy(self._options.get("customize", {}))
+            shell = self.manager.coordinator.shell if self.manager else None
+            candidates = shell.type_candidates if shell else {}
+            if shell:
+                source_cls = type(shell._source)
+            else:
+                source_cls, _ = await self.hass.async_add_executor_job(
+                    _load_source_class, self._entry.data["name"]
+                )
+            language = self.hass.config.language
+            known = {wt.id: display_name(wt, language) for wt in ALL_TYPES}
+            labels = {
+                wt.id: display_name(wt, language)
+                for wt in (getattr(source_cls, "WASTE_TYPES", None) or [])
+            }
+            for key, groups in candidates.items():
+                if not groups:
+                    continue
+                first = min(groups)
+                labels.setdefault(
+                    key, known.get(key, first[1] if len(first) > 1 else key)
+                )
+            # Retained sensor types also give the offline editor a useful
+            # catalogue before the first successful fetch.
+            for key, label in self.type_labels.items():
+                if key.startswith("legacy_"):
+                    raw = key.removeprefix("legacy_")
+                    labels.setdefault(raw, raw)
+                else:
+                    labels.setdefault(key, known.get(key, label))
+            rows = overview_rows(labels, candidates, self._customize_base)
+            self._overview_rows = {}
+            for key, (label, target, default) in rows.items():
+                field = label
+                if field == "types" or field in self._overview_rows:
+                    field = f"{label} ({key})"
+                while field in self._overview_rows:
+                    field += " "
+                self._overview_rows[field] = (label, target, default)
+
+        if user_input is not None:
+            draft, self._customize_changes, self._customize_select = apply_modes(
+                self._overview_rows, self._customize_base, user_input
+            )
+            self._options["customize"] = draft
+            self._customize_select_idx = 0
+            return await self.async_step_customize()
+
+        mode_labels = {
+            "disabled": "Disabled",
+            "standard": "Enabled (defaults)",
+            "individual": "Enabled (customized)",
+            KEEP: "Existing rules (edit separately)",
+        }
+        schema = {
+            vol.Optional(field, default=default): SelectSelector(
+                SelectSelectorConfig(
+                    options=[
+                        {
+                            "value": mode,
+                            "label": self._label(
+                                "waste_type_mode", mode, mode_labels[mode]
+                            ),
+                        }
+                        for mode in ((KEEP,) if target is None else MODES)
+                    ],
+                    mode=SelectSelectorMode.DROPDOWN,
+                )
+            )
+            for field, (_, target, default) in self._overview_rows.items()
+        }
+        schema[vol.Optional("types")] = choices(
+            [{"value": key, "label": key} for key in self._customize_base],
+            multiple=True,
+            custom_value=True,
+        )
         return self.async_show_form(
             step_id="waste_types",
-            data_schema=vol.Schema(
-                {
-                    vol.Optional("types"): choices(
-                        [{"value": k, "label": v} for k, v in labels.items()],
-                        multiple=True,
-                        custom_value=True,
-                    )
-                }
-            ),
+            data_schema=vol.Schema(schema),
         )
 
     async def async_step_customize(self, user_input=None):
@@ -532,7 +607,9 @@ class SensorOptionsFlow(OptionsFlow):
 
         if self._customize_select_idx >= len(self._customize_select):
             current = deepcopy(dict(self._entry.options.get("customize", {})))
-            for key in self._customize_select:
+            for key in dict.fromkeys(
+                [*getattr(self, "_customize_changes", []), *self._customize_select]
+            ):
                 if key in self._options.get("customize", {}):
                     current[key] = _merge_fields(
                         self._customize_base.get(key, {}),
