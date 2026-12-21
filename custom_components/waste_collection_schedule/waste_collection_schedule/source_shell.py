@@ -263,6 +263,7 @@ class SourceShell:
         self._calendar_title = calendar_title
         self._unique_id = unique_id
         self._refreshtime: datetime.datetime | None = None
+        self._last_error: Exception | None = None
         self._entries: list[Collection] = []
         self._sensor_entries: list[Collection] = []
         self._day_offset = day_offset
@@ -311,6 +312,11 @@ class SourceShell:
         return self._refreshtime
 
     @property
+    def last_error(self) -> Exception | None:
+        """Error of the last fetch, None if it succeeded."""
+        return self._last_error
+
+    @property
     def title(self):
         return self._title
 
@@ -339,11 +345,13 @@ class SourceShell:
         try:
             # fetch returns a list of Collection's
             entries: Iterable[Collection] = self._source.fetch()
-        except Exception:
+        except Exception as err:
+            self._last_error = err
             _LOGGER.error(
                 f"fetch failed for source {self._title}:\n{traceback.format_exc()}"
             )
             return False
+        self._last_error = None
         # Provider I/O stays outside the lock. Language binding, customization
         # and publication form one operation with respect to language changes.
         entries = list(entries)

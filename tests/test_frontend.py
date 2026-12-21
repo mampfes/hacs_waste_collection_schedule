@@ -200,7 +200,10 @@ def _remove_entry(hass, entries, removed):
     ):
         asyncio.run(init_ui.async_remove_entry(hass, removed))
         store.return_value.async_remove.assert_awaited_once()
-        delete_issue.assert_called_once()
+        assert {call.args[2] for call in delete_issue.call_args_list} == {
+            f"legacy_sensors_{removed.entry_id}",
+            f"fetch_failed_{removed.entry_id}",
+        }
     return drop
 
 
