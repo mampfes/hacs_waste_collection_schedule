@@ -37113,6 +37113,13 @@
     }
   },
   "selector": {
+    "collection_plan": {
+      "options": {
+        "none": "Nema odvoza",
+        "free": "Besplatan odvoz",
+        "paid": "Plaćeni odvoz"
+      }
+    },
     "details_format": {
       "options": {
         "types_in_days": "Vrste i odbrojavanje",

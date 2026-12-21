@@ -20,7 +20,7 @@ sys.path.insert(
 sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
 
 from typing import Any, cast
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock, Mock
 
 from collections.abc import Mapping  # isort:skip
 
@@ -31,6 +31,7 @@ import pytest  # isort:skip
 import voluptuous as vol  # isort:skip
 from homeassistant.helpers.selector import (  # isort:skip
     BooleanSelector,
+    LocationSelector,
     SelectSelector,
 )
 
@@ -39,6 +40,7 @@ from waste_collection_schedule.config_params import (  # isort:skip
     boolean,
     dropdown,
     integer,
+    location,
     uprn,
 )
 from waste_collection_schedule.exceptions import (  # isort:skip
@@ -87,6 +89,62 @@ def test_legnica_provider_prefills_an_app_accepted_by_the_gui():
     _, selector = _marker_and_validator(schema, "app")
     assert selector("legnica") == "legnica"
     assert provider.params["app"] == "legnica"
+
+
+def test_location_param_is_localized_for_every_supported_language():
+    from waste_collection_schedule.waste_types import SUPPORTED_LANGUAGES
+
+    param = location(field="collection_point")
+
+    assert set(param.labels) == set(SUPPORTED_LANGUAGES)
+    assert set(param.descriptions) == set(SUPPORTED_LANGUAGES)
+    assert all(
+        param.labels[language]["collection_point"]
+        and param.descriptions[language]["collection_point"]
+        for language in SUPPORTED_LANGUAGES
+    )
+
+
+def test_toulouse_initial_form_uses_a_map_point_and_garden_plan_dropdown():
+    from pathlib import Path
+
+    from waste_collection_schedule.source.toulouse_metropole_fr import Source
+
+    schema = _build_schema_from_params(
+        Source.PARAMS, pre_filled={}, args_input=None, include_title=False
+    )
+    _, selector = _marker_and_validator(schema, "location")
+    assert isinstance(selector, LocationSelector)
+    _, plan_selector = _marker_and_validator(schema, "garden_waste_plan")
+    assert isinstance(plan_selector, SelectSelector)
+    assert not plan_selector.config["custom_value"]
+    assert Source.PARAMS[1].labels["fr"]["garden_waste_plan"] == (
+        "Collecte des déchets végétaux"
+    )
+    values = [option["value"] for option in plan_selector.config["options"]]
+    key = plan_selector.config["translation_key"]
+    assert key == "collection_plan"
+    translations = (
+        Path(__file__).resolve().parent.parent
+        / "custom_components/waste_collection_schedule/translations"
+    )
+    for language, labels in {
+        "en": ["No collection", "Free collection", "Paid collection"],
+        "fr": ["Pas de collecte", "Collecte gratuite", "Collecte payante"],
+    }.items():
+        strings = json.loads((translations / f"{language}.json").read_text("utf-8"))
+        translated_options = strings["selector"][key]["options"]
+        assert [translated_options[value] for value in values] == labels
+
+    point = {"latitude": 43.6137, "longitude": 1.436}
+    assert schema({"location": point}) == {
+        "location": point,
+        "garden_waste_plan": "free",
+    }
+    assert schema({"street_name": "Rue de la Paix"}) == {
+        "street_name": "Rue de la Paix",
+        "garden_waste_plan": "free",
+    }
 
 
 def test_integer_selector_coerces_submitted_value() -> None:
@@ -276,6 +334,35 @@ def _dropdown_values(form: Mapping, field_name: str) -> list[str]:
         if isinstance(part, SelectSelector):
             return [option["value"] for option in part.config["options"]]
     raise AssertionError(f"{field_name} is not a dropdown")
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "args",
+    [
+        {},
+        {
+            "location": {"latitude": 43.6137, "longitude": 1.436},
+            "street_name": "Rue de la Paix",
+        },
+    ],
+    ids=["neither", "both"],
+)
+async def test_toulouse_setup_requires_exactly_one_location_input(
+    ha, monkeypatch, args
+) -> None:
+    from waste_collection_schedule.source.toulouse_metropole_fr import Source
+
+    fetch = Mock(return_value=[])
+    monkeypatch.setattr(Source, "fetch", fetch)
+    form = await _open_setup_form(ha, "France", Source.TITLE)
+    form = await ha.config_entries.flow.async_configure(form["flow_id"], args)
+
+    assert form["errors"] == {
+        "location": "invalid_arg",
+        "street_name": "invalid_arg",
+    }
+    fetch.assert_not_called()
 
 
 @pytest.mark.asyncio

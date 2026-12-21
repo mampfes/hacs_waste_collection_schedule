@@ -20,10 +20,10 @@ import yaml
 # Map a ConfigParam widget to the type label shown in the doc, mirroring the
 # phrasing used in the existing hand-written files (e.g. "(string)"). Listed
 # explicitly (rather than defaulting silently) so a new widget is a visible
-# omission here. All text-like inputs are "string"; only the map picker yields
-# floats (a latitude and a longitude).
+# omission here. The map widgets yield either separate coordinates or a mapping.
 _WIDGET_TYPE: dict[str, str] = {
     "map": "float",
+    "location": "mapping",
     "uprn_lookup": "string",
     "postcode": "string",
     "address": "string",
@@ -142,10 +142,21 @@ def render_source_doc(source_id: str, source_cls: Any) -> str:
     # Flatten PARAMS into ordered (field_name, type_label, required) entries.
     fields: list[tuple[str, str, bool]] = []
     for param in params:
-        type_label = _field_type(getattr(param, "widget", "text"))
+        widget = getattr(param, "widget", "text")
         required = getattr(param, "required", True)
+        member_widgets = {
+            field_name: member.widget
+            for member in getattr(param, "members", ())
+            for field_name in member.fields
+        }
         for field_name in getattr(param, "fields", {}):
-            fields.append((field_name, type_label, required))
+            fields.append(
+                (
+                    field_name,
+                    _field_type(member_widgets.get(field_name, widget)),
+                    required,
+                )
+            )
 
     lines: list[str] = [GENERATED_MD_HEADER.rstrip("\n"), ""]
 
@@ -218,9 +229,12 @@ def render_source_doc(source_id: str, source_cls: Any) -> str:
     lines.append("## Example")
     lines.append("")
     if alt_groups:
+        required_base = _base_fields(
+            [param for param in params if getattr(param, "required", True)]
+        )
         for group in alt_groups:
             field_names = base + list(group)
-            kwargs = _test_case_for(test_cases, field_names)
+            kwargs = _test_case_for(test_cases, required_base + list(group))
             if not kwargs:
                 continue
             lines.append(f"### Using {_human_join(group)}")

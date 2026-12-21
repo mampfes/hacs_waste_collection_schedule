@@ -37118,6 +37118,13 @@
     }
   },
   "selector": {
+    "collection_plan": {
+      "options": {
+        "none": "Nessuna raccolta",
+        "free": "Raccolta gratuita",
+        "paid": "Raccolta a pagamento"
+      }
+    },
     "details_format": {
       "options": {
         "types_in_days": "Tipi e conto alla rovescia",

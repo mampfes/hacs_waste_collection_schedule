@@ -19,6 +19,7 @@ from homeassistant.core import callback
 from homeassistant.helpers.selector import (
     BooleanSelector,
     IconSelector,
+    LocationSelector,
     NumberSelector,
     NumberSelectorConfig,
     NumberSelectorMode,
@@ -264,6 +265,9 @@ def _build_schema_from_params(
                 if param.widget == "select" and param.options
                 else None
             )
+            translation_key = (
+                param.translation_key if select_options is not None else None
+            )
             options = (
                 dependent_options.get(field_name)
                 or error_suggestions.get(field_name)
@@ -291,18 +295,19 @@ def _build_schema_from_params(
                 # An option is either a plain value (label == stored value) or a
                 # (label, value) pair, so a cascade can show a name but store an id.
                 # The selector only takes strings, but a source may suggest numbers.
-                selector = SelectSelector(
-                    SelectSelectorConfig(
-                        options=[
-                            SelectOptionDict(label=opt[0], value=opt[1])
-                            if isinstance(opt, tuple)
-                            else SelectOptionDict(label=str(opt), value=str(opt))
-                            for opt in options
-                        ],
-                        mode=SelectSelectorMode.DROPDOWN,
-                        custom_value=True,
-                    )
+                selector_config = SelectSelectorConfig(
+                    options=[
+                        SelectOptionDict(label=opt[0], value=opt[1])
+                        if isinstance(opt, tuple)
+                        else SelectOptionDict(label=str(opt), value=str(opt))
+                        for opt in options
+                    ],
+                    mode=SelectSelectorMode.DROPDOWN,
+                    custom_value=not translation_key,
                 )
+                if translation_key:
+                    selector_config["translation_key"] = translation_key
+                selector = SelectSelector(selector_config)
                 # An integer field with suggestions still has to submit an int.
                 vol_args[key] = (
                     vol.All(vol.Coerce(str), selector, vol.Coerce(int))
@@ -320,6 +325,8 @@ def _build_schema_from_params(
             elif param.widget == "boolean":
                 # config_params.boolean(): a true/false toggle.
                 vol_args[key] = BooleanSelector()
+            elif param.widget == "location":
+                vol_args[key] = LocationSelector()
             elif param.widget == "object":
                 # config_params.raw_object(): an arbitrary dict/YAML field
                 # (e.g. extra POST params or HTTP headers).

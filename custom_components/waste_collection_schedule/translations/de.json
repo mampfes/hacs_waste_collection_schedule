@@ -37118,6 +37118,13 @@
     }
   },
   "selector": {
+    "collection_plan": {
+      "options": {
+        "none": "Keine Abholung",
+        "free": "Kostenlose Abholung",
+        "paid": "Kostenpflichtige Abholung"
+      }
+    },
     "details_format": {
       "options": {
         "types_in_days": "Arten und Countdown",

@@ -37118,6 +37118,13 @@
     }
   },
   "selector": {
+    "collection_plan": {
+      "options": {
+        "none": "Ei keräystä",
+        "free": "Maksuton keräys",
+        "paid": "Maksullinen keräys"
+      }
+    },
     "details_format": {
       "options": {
         "types_in_days": "Tyypit ja lähtölaskenta",

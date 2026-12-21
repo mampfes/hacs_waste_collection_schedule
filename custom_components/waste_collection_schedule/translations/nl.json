@@ -37119,6 +37119,13 @@
     }
   },
   "selector": {
+    "collection_plan": {
+      "options": {
+        "none": "Geen inzameling",
+        "free": "Gratis inzameling",
+        "paid": "Betaalde inzameling"
+      }
+    },
     "details_format": {
       "options": {
         "types_in_days": "Typen en aftelling",
