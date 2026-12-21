@@ -129,5 +129,11 @@ class Source(BaseSource):
             "Heckenschnitt": wt.GARDEN_WASTE,
             "Papier": wt.PAPER,
             "Problemmüll": wt.HAZARDOUS,
-        }
+        },
+        # "Problemmüll 11:00 - 13:00 Uhr, Bellheim, Festplatz": the stop's time
+        # and place are part of the label; carry_raw_label keeps them visible.
+        clean=lambda label: (
+            "Problemmüll" if label.startswith("Problemmüll ") else label
+        ),
+        carry_raw_label=True,
     )

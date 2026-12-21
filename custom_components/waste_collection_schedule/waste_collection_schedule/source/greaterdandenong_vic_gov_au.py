@@ -16,9 +16,8 @@ from waste_collection_schedule.transformers import ICSTransformer
 # form). Waste day is a bare weekday name (weekly); Garden/Recycling carry an
 # explicit "<weekday>, <date>" next-collection value (fortnightly); Street
 # Sweep is a single explicit date. Street Sweep has no matching canonical
-# waste type, so it is left out of the type map: the transformer preserves
-# "Street Sweep" verbatim rather than forcing it into GENERAL_WASTE the way
-# the legacy ICON_MAP did. The only source-specific code is _describe, which
+# waste type, so it maps to OTHER and carry_raw_label keeps its name visible.
+# The only source-specific code is _describe, which
 # tells the columns apart and reads each one's date/cadence.
 
 INTRAMAPS_CONFIG = IntegrationClientConfig(
@@ -38,6 +37,7 @@ _TYPE_MAP = {
     _WEEKLY_COLUMN: wt.GENERAL_WASTE,
     "garden_day": wt.GARDEN_WASTE,
     "recycle_day": wt.RECYCLABLES,
+    "Street Sweep": wt.OTHER,
 }
 
 _SWEEP_DATE_FORMAT = date_parsers.for_format("%d %B %Y")
@@ -70,8 +70,6 @@ def _describe(record, source):
             event_date = _SWEEP_DATE_FORMAT(text)
         except (ValueError, TypeError):
             return
-        # Distinct, readable label; not in _TYPE_MAP so the transformer
-        # preserves "Street Sweep" rather than resolving/forcing a type.
         yield Schedule("Street Sweep", event_date, count=1)
 
 
@@ -107,4 +105,4 @@ class Source(BaseSource):
     parse = IntegrationPanelParser()
     preprocess = RecurrenceExpander(_describe)
 
-    transform = ICSTransformer(type_value_map=_TYPE_MAP)
+    transform = ICSTransformer(type_value_map=_TYPE_MAP, carry_raw_label=True)

@@ -151,5 +151,7 @@ class Source(BaseSource):
             "Restmülltonne 4-wl.": wt.GENERAL_WASTE,
             "Papiertonne": wt.PAPER,
             "Schadstoffsammlung": wt.HAZARDOUS,
-        }
+            "Biotonne-Reinigung": wt.OTHER,  # bin washing
+        },
+        carry_raw_label=True,
     )

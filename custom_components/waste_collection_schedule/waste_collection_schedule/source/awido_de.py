@@ -12,7 +12,38 @@ from waste_collection_schedule.config_params import (
 from waste_collection_schedule.field_terms import SERVICE_ID
 from waste_collection_schedule.retrievers import LookupChainRetriever
 from waste_collection_schedule.service import Awido
-from waste_collection_schedule.transformers import JsonTransformer
+from waste_collection_schedule.transformers import (
+    JsonTransformer,
+    german_bin_label_cleaner,
+)
+
+_TYPE_VALUE_MAP: dict = {
+    "RM-Container": wt.GENERAL_WASTE,  # Tübingen: Restmüllcontainer
+    "RM-Container Zusatzleerung": wt.GENERAL_WASTE,
+    "Altpapier-Bündel": wt.PAPER,
+    "Altpapiersammlung der Vereine": wt.PAPER,
+    "Bündelsammlung Papier": wt.PAPER,
+    "Bündelsammlung Kleidung": wt.TEXTILES,
+    "Papier & Glas": [wt.PAPER, wt.GLASS],
+    "Grünrückstände": wt.GARDEN_WASTE,
+    "Giftmobil Recyclinghof": wt.HAZARDOUS,
+    "Problemmüll (gewerblich)": wt.HAZARDOUS,
+    "Problemmüllsammlung (PM)": wt.HAZARDOUS,
+    "Schadstoffsammlung Gießen": wt.HAZARDOUS,
+    # The ordinary opening days of a permanent drop-off are not collections.
+    "Schadstoffannahme stationär": None,
+    "Schadstoffsammlung AWZ": None,
+    # Community events some clients keep in the same calendar.
+    "Flohmarkt": None,
+    "Kinderflohmarkt": None,
+    "Modeflohmarkt": None,
+    "Putzete": None,
+    "Repair Café": None,
+    "RepairCafes": None,
+    "ReparaturCafé": None,
+    "Veranstaltung": None,
+    "WarenTauschTage": None,
+}
 
 # AWIDO (Cubefour) is one web service for dozens of German districts and towns,
 # one ``customer`` id each. The address walk (place, street, house number) and
@@ -31,10 +62,12 @@ class Source(BaseSource):
         wt.BULKY_WASTE,
         wt.GARDEN_WASTE,
         wt.GENERAL_WASTE,
+        wt.GLASS,
         wt.HAZARDOUS,
         wt.ORGANIC,
         wt.PAPER,
         wt.RECYCLABLES,
+        wt.TEXTILES,
     ]
 
     TEST_CASES: ClassVar[dict] = {
@@ -124,4 +157,9 @@ class Source(BaseSource):
         type_key="type",
         description_key="description",
         parse_date=date_parsers.for_format("%Y%m%d"),
+        type_value_map=_TYPE_VALUE_MAP,
+        clean=german_bin_label_cleaner(_TYPE_VALUE_MAP),
+        carry_raw_label=True,
     )
+    # A street lists every rhythm and size of a bin, often on the same day.
+    IGNORE_DUPLICATES_DEFAULT = True

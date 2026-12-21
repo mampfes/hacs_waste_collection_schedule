@@ -30,6 +30,8 @@ TYPE_VALUE_MAP = {
     "Plastic and metals": RECYCLABLES,
     "Light packaging": RECYCLABLES,
     "Plastic crates": RECYCLABLES,
+    # Junker's own translation of "pannolini/pannoloni": nappies, not paper.
+    "Napkins": GENERAL_WASTE,
 }
 
 
