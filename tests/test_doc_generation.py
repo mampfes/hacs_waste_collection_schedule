@@ -36,7 +36,6 @@ from doc_generator import (
     GENERATED_SECTION_NOTICE,
     render_source_doc,
 )
-
 from sensor_translations import apply_sensor_translations
 
 
