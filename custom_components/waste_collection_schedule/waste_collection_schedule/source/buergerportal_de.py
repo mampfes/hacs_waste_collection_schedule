@@ -36,14 +36,14 @@ from waste_collection_schedule.transformers import JsonTransformer
 
 _TERMIN_DIGITS = re.compile(r"\d+")
 
-TYPE_VALUE_MAP: dict[str, wt.WasteType] = {
+TYPE_VALUE_MAP: dict[str, wt.WasteType | list[wt.WasteType]] = {
     # Not covered by an existing alias: c-trace's own generic label for a
     # green-waste round, distinct from "Grünschnitt" (which already resolves).
     "Grüngut": wt.GARDEN_WASTE,
     # klevestadt appends where/how the round is organised to the waste name
     # rather than using the plain term the shared vocabulary matches.
     "Schadstoffmobil siehe Entsorgungsorte": wt.HAZARDOUS,
-    "Wertstoffe nach tel. Anmeldung": wt.RECYCLABLES,
+    "Wertstoffe nach tel. Anmeldung": [wt.TEXTILES, wt.METAL, wt.ELECTRONICS],
 }
 
 
@@ -80,6 +80,9 @@ class Source(BaseSource):
         wt.GARDEN_WASTE,
         wt.GLASS,
         wt.HAZARDOUS,
+        wt.TEXTILES,
+        wt.METAL,
+        wt.ELECTRONICS,
     ]
 
     TEST_CASES: ClassVar[dict] = {
