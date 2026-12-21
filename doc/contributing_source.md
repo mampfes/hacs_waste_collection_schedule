@@ -291,7 +291,7 @@ Two consequences worth knowing. An empty string counts as unset, so a field the 
 
 `cascading_select(*levels)` is the N-level generalisation, for a wizard deeper than two levels (e.g. kommune to district to street to house number). The source implements `get_choices(field, selections) -> list[str] | list[(label, value)]`, returning one level's options given the levels chosen so far. A `(label, value)` pair shows a human name while storing an opaque id (so the stored config and `TEST_CASES` can stay id-based); a level whose `get_choices` returns `[]` for the current selections is not applicable and is skipped. Pair it with `RAISE_ON_EMPTY = True`. See `abfall_io.py`.
 
-**Field labels and translations.** A config field is a standard *concept*; the only thing that varies per source is the *wire name* (the property the value is sent as / the `__init__` kwarg). Use the standard field factories and bind each to its wire name. The localised label and per-field help come from the shared catalogue (`field_terms.py`) in every supported language (en/de/fr/it/nl/sl/da/fi/sv/nb/sk/hr/pl/es), so you never hand-write a label, a translation, or a HOWTO for a standard field:
+**Field labels and translations.** A config field is a standard *concept*; the only thing that varies per source is the *wire name* (the property the value is sent as / the `__init__` kwarg). Use the standard field factories and bind each to its wire name. The localised label and per-field help come from the shared catalogue (`field_terms.py`) in every supported language (en/de/fr/it/nl/sl/da/fi/sv/nb/sk/hr/pl/es/eu), so you never hand-write a label, a translation, or a HOWTO for a standard field:
 
 ```python
 PARAMS = [
@@ -363,6 +363,8 @@ The label is **never** silently collapsed to `OTHER`. An unknown label is preser
 | one any provider in that language might send (`Silofolien`, `Leicht- und Metallverpackungen`) | add an alias to `waste_types.py`, so the next source on that language's providers gets it free |
 | this provider's own naming (`Altpapier Haushalt`, `Restmüll Abfuhrbereich 1`) | map it in the source's `type_value_map` |
 | not a collection event at all (`Recyclinghof`, a recycling centre's opening days) | map it to `None`, which drops the record and states that you know what the label is |
+
+A German label that only adds a rhythm or a container size to a known stream ("Restabfall 2wö 1100", "Restmüll Container wöchentlich", "Gelbe Tonne (verlegt)") needs neither: pass `clean=transformers.german_bin_label_cleaner(type_value_map)` together with `carry_raw_label=True`. The cleaner drops such qualifiers from the end until the rest resolves, and otherwise returns the label whole; carrying the raw label keeps the variants apart for filtering, since a street often lists several rhythms of one bin. Set `IGNORE_DUPLICATES_DEFAULT = True` when those variants can fall on the same day (`abfallnavi_de`, `awido_de`, `jumomind_de`).
 
 Prefer the first wherever the label generalises: a map entry helps one source, an alias helps all of them. `LABELS_AWAITING_VOCABULARY` in that test is the backlog as it stood when the gate went in; it only shrinks, and nothing may be added to it.
 
@@ -662,6 +664,7 @@ A source must not silently return an empty list when the input did not resolve:
 | `SourceArgAmbiguousWithSuggestions` | an argument matches several entries; offer suggestions |
 | `SourceArgumentRequired` | a required argument is missing |
 | `SourceArgumentRequiredWithSuggestions` | as above, with suggested values |
+| `SourcePermanentError` | fetching cannot work again until the user changes the configuration, e.g. a retired API key; raises a repair issue right away, so not for errors that can be temporary (such as a generic 403) |
 
 ### Error handling policy: a bad record vs a changed response
 

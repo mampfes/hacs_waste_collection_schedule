@@ -40,6 +40,7 @@ class Source(BaseSource):
         wt.GENERAL_WASTE,
         wt.HAZARDOUS,
         wt.ORGANIC,
+        wt.OTHER,
         wt.PAPER,
         wt.RECYCLABLES,
     ]
@@ -102,5 +103,7 @@ class Source(BaseSource):
             "restmüll 1,1 m³ (3-wöchentlich)": wt.GENERAL_WASTE,
             "restmüll 1,1 m³ (4-wöchentlich)": wt.GENERAL_WASTE,
             "schadstoffsammlung (achtung: nur selbstanlieferung)": wt.HAZARDOUS,
-        }
+            "altreifen (achtung: nur selbstanlieferung)": wt.OTHER,
+        },
+        carry_raw_label=True,
     )

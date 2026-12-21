@@ -12,6 +12,7 @@ import homeassistant.util.dt as dt_util
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import CALLBACK_TYPE, HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.dispatcher import dispatcher_send
 from homeassistant.helpers.event import (
@@ -32,6 +33,10 @@ CACHE_STORAGE_VERSION = 1
 FETCH_STATES = f"{const.DOMAIN}_fetch_states"
 # minutes between fetch retries while running on cached data; the last repeats
 CACHE_RETRY_MINUTES = (5, 15, 60)
+# days without a successful fetch, on top of the fetch interval, before a repair
+FETCH_ISSUE_GRACE_DAYS = 2
+# characters of the error shown in a repair; the log has all of it
+FETCH_ISSUE_ERROR_LENGTH = 300
 # options that shape the fetched entries besides customize, see SourceShell.create
 CACHE_KEY_OPTIONS = (
     const.CONF_DAY_OFFSET,
@@ -55,6 +60,11 @@ def cache_store(hass: HomeAssistant, entry_id: str) -> Store:
     return Store(
         hass, CACHE_STORAGE_VERSION, f"{const.DOMAIN}.cache.{entry_id}", private=True
     )
+
+
+def fetch_issue_id(entry_id: str) -> str:
+    """Return the ID of the repair issue for an entry that keeps failing."""
+    return f"fetch_failed_{entry_id}"
 
 
 class WCSCoordinator(DataUpdateCoordinator[dict[str, Any]]):
@@ -321,6 +331,46 @@ class WCSCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             )
         )
 
+    @callback
+    def _report_failed_fetch(self) -> None:
+        """Raise a repair issue if the source is unlikely to recover on its own."""
+        # same package as the sources, whose exceptions are checked here
+        from waste_collection_schedule.exceptions import SourcePermanentError
+
+        error = self.shell.last_error
+        last_success = self.shell.refreshtime
+        max_age = datetime.timedelta(
+            days=self._fetch_interval_days + FETCH_ISSUE_GRACE_DAYS
+        )
+        # without a last success Home Assistant already shows the failed setup
+        overdue = (
+            last_success is not None
+            and datetime.datetime.now() - last_success > max_age
+        )
+        if not overdue and not isinstance(error, SourcePermanentError):
+            return
+        # a blank line would end the quote around the error in the issue text
+        message = " ".join(f"{type(error).__name__}: {error}".split())
+        if len(message) > FETCH_ISSUE_ERROR_LENGTH:
+            message = f"{message[: FETCH_ISSUE_ERROR_LENGTH - 1]}…"
+        ir.async_create_issue(
+            self._hass,
+            const.DOMAIN,
+            fetch_issue_id(self.config_entry.entry_id),
+            is_fixable=False,
+            severity=ir.IssueSeverity.WARNING,
+            translation_key="fetch_failed",
+            translation_placeholders={
+                "title": self.config_entry.title,
+                "error": message,
+                "last_success": (
+                    last_success.strftime("%Y-%m-%d %H:%M")
+                    if last_success
+                    else "unknown"
+                ),
+            },
+        )
+
     async def _async_fetch_locked(self) -> bool:
         try:
             if self._shutdown_requested:
@@ -376,6 +426,11 @@ class WCSCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     self._fetch_state.last_success = self
                     async with self._fetch_state.cache_lock:
                         if not self._superseded:
+                            ir.async_delete_issue(
+                                self._hass,
+                                const.DOMAIN,
+                                fetch_issue_id(self.config_entry.entry_id),
+                            )
                             await self._store.async_save(
                                 {
                                     "key": self._cache_key,
@@ -390,6 +445,10 @@ class WCSCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                                     "raw_labels": self.shell.raw_labels,
                                 }
                             )
+                elif not self._superseded and (
+                    self._setup_timed_out or not self._shutdown_requested
+                ):
+                    self._report_failed_fetch()
                 if self._shutdown_requested:
                     return False
                 if fetch_succeeded:

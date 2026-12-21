@@ -1,4 +1,5 @@
 import os
+import sqlite3
 import sys
 from collections.abc import Iterable
 from datetime import date
@@ -144,6 +145,141 @@ def test_avfallsapp_temab_config_flow_registers_selected_address() -> None:
         "address_enabled": True,
         "notification_enabled": False,
     }
+
+
+def test_anne_arundel_normalizes_direction_suffix_and_zip():
+    from waste_collection_schedule.source.anne_arundel_county_md_us import (
+        _parcel_filter,
+    )
+
+    first = _parcel_filter("12A N. Example Road, 01234")
+    second = _parcel_filter("12a Example Rd North, Example City, MD 01234-5678")
+    for where in (first, second):
+        assert "ASST_HOUSE_NO=12" in where
+        assert "ASST_HOUSE_NO_SUF='A'" in where
+        assert "ASST_STREET_DIR='N' AND ASST_STREET_NAME='EXAMPLE'" in where
+        assert "ASST_STREET_TYPE='RD'" in where
+        assert "ASST_ZIP_CODE='01234'" in where
+
+
+@pytest.mark.parametrize(
+    ("street", "name", "street_type", "direction"),
+    [
+        ("Wilson Boulevard", "WILSON", "BLV", ""),
+        ("Wilson Blvd", "WILSON", "BLV", ""),
+        ("Wilson Blv", "WILSON", "BLVD", ""),
+        ("Scorton Harbour", "SCORTON HARBOUR", None, ""),
+        ("Sudlersville South", "SUDLERSVILLE SOUTH", " ", ""),
+        ("Coachway", "COACHWAY", "", ""),
+        ("W B & A Road", "W B & A", "RD", ""),
+        ("Ritchie Highway", "RITCHIE", "HWY", ""),
+        ("N. Example Road", "EXAMPLE", "RD", "N"),
+        ("O'Connor Road", "O'CONNOR", "RD", ""),
+    ],
+)
+def test_anne_arundel_matches_county_street_fields(
+    street, name, street_type, direction
+):
+    from contextlib import closing
+
+    from waste_collection_schedule.source.anne_arundel_county_md_us import (
+        _parcel_filter,
+    )
+
+    with closing(sqlite3.connect(":memory:")) as parcels:
+        parcels.execute(
+            """CREATE TABLE parcels (
+                id INTEGER, ASST_HOUSE_NO INTEGER, ASST_HOUSE_NO_SUF TEXT,
+                ASST_ZIP_CODE TEXT, ASST_STREET_DIR TEXT,
+                ASST_STREET_NAME TEXT, ASST_STREET_TYPE TEXT
+            )"""
+        )
+        parcels.executemany(
+            "INSERT INTO parcels VALUES (?, ?, ?, ?, ?, ?, ?)",
+            [
+                (1, 12, "A", "01234", direction, name, street_type),
+                (2, 13, "A", "01234", direction, name, street_type),
+                (3, 12, "B", "01234", direction, name, street_type),
+                (4, 12, "A", "01235", direction, name, street_type),
+                (5, 12, "A", "01234", "SW", name, street_type),
+                (6, 12, "A", "01234", direction, name, "CT"),
+            ],
+        )
+
+        where = _parcel_filter(f"12A {street}, 01234")
+        matches = parcels.execute(f"SELECT id FROM parcels WHERE {where}").fetchall()  # nosec B608
+    assert matches == [(1,)]
+
+
+def test_anne_arundel_preserves_direction_words_in_street_names():
+    from waste_collection_schedule.source.anne_arundel_county_md_us import (
+        _parcel_filter,
+    )
+
+    where = _parcel_filter("12 North Example Road, 01234")
+    assert "ASST_STREET_DIR IS NULL" in where
+    assert "ASST_STREET_NAME='NORTH EXAMPLE'" in where
+
+
+@pytest.mark.parametrize("zipcode", ["012345", "01234-567", "01234-56789"])
+def test_anne_arundel_rejects_malformed_zip(zipcode):
+    from waste_collection_schedule.exceptions import SourceArgumentException
+    from waste_collection_schedule.source.anne_arundel_county_md_us import (
+        _parcel_filter,
+    )
+
+    with pytest.raises(SourceArgumentException, match="ZIP code"):
+        _parcel_filter(f"12 Example Road, {zipcode}")
+
+
+def test_anne_arundel_rolls_published_holiday_move_into_new_year():
+    from bs4 import BeautifulSoup
+    from waste_collection_schedule.source.anne_arundel_county_md_us import (
+        _collection_dates,
+        _holiday_adjustments,
+    )
+
+    tables = BeautifulSoup(
+        """
+        <h2>2026 collection schedule</h2>
+        <table>
+            <tr><th>Holidays</th><th>Curbside Collection</th></tr>
+            <tr><td>Example Holiday DEC 31</td><td>Thursday collections occur Friday</td></tr>
+        </table>
+        <h2>2027 collection schedule</h2>
+        <table>
+            <tr><th>Holidays</th><th>Curbside Collection</th></tr>
+            <tr><td>Example Holiday JAN 1</td><td>Normal collections will occur</td></tr>
+        </table>
+        """,
+        "html.parser",
+    ).select("table")
+    shifts, years = _holiday_adjustments(tables)
+    assert shifts == {date(2026, 12, 31): date(2027, 1, 1)}
+    assert years == {2026, 2027}
+    dates = _collection_dates(3, date(2027, 1, 1), shifts)
+    assert dates[0] == date(2027, 1, 1)
+    assert dates[-1] == date(2027, 3, 25)
+
+
+def test_anne_arundel_clips_the_window_after_moves():
+    from waste_collection_schedule.source.anne_arundel_county_md_us import (
+        _collection_dates,
+    )
+
+    dates = _collection_dates(
+        4,
+        date(2026, 10, 9),
+        {
+            date(2026, 10, 2): date(2026, 10, 9),
+            date(2026, 12, 25): date(2027, 1, 1),
+            date(2027, 1, 1): date(2026, 12, 31),
+        },
+    )
+    assert len(dates) == 12
+    assert dates[0] == date(2026, 10, 9)
+    assert dates[-1] == date(2026, 12, 31)
+    assert date(2026, 12, 25) not in dates
 
 
 def test_avfallsapp_tyreso_config_flow_and_waste_type_icons() -> None:
@@ -3105,3 +3241,59 @@ def test_sitevision_unknown_code_is_not_guessed(code):
 
     with pytest.raises(ValueError, match="does not describe a weekly pattern"):
         sv._collection_dates(code)
+
+
+def _brighton_hove_fetch(rows, **params):
+    """Brighton & Hove collections for a jobs reply holding ``rows``.
+
+    Each row is ``(Collection_type, BartecStatus, BartecJobID, IsPast, date)``,
+    shaped like the portal's ``Collections.CollectionsReturned`` objects.
+    """
+    import datetime as dt
+    from types import SimpleNamespace
+
+    from waste_collection_schedule.source.brighton_hove_gov_uk import Source
+
+    def stamp(day):
+        moment = dt.datetime.combine(day, dt.time(), dt.UTC)
+        return int(moment.timestamp() * 1000)
+
+    objects = [
+        {
+            "objectType": "Collections.CollectionsReturned",
+            "guid": str(n),
+            "attributes": {
+                "Collection_type": {"value": kind},
+                "BartecStatus": {"value": status},
+                "BartecJobID": {"value": job},
+                "IsPast": {"value": past},
+                "collectionDateParse": {"value": stamp(day)},
+            },
+        }
+        for n, (kind, status, job, past, day) in enumerate(rows)
+    ]
+    reply = SimpleNamespace(json=lambda: {"objects": objects, "changes": {}})
+    source = Source(postcode="BN2 0GD", uprn="000022064770", **params)
+    source.retrieve = lambda _source: reply
+    return sorted((c.date, c.type) for c in source.fetch())
+
+
+_BRIGHTON_NOT_SUBSCRIBED = "You are not currently subscribed to garden waste"
+_BRIGHTON_ROWS = [
+    ("Refuse", "Not Started", "23448542", False, date(2027, 1, 5)),
+    ("Garden Waste", _BRIGHTON_NOT_SUBSCRIBED, None, False, date(2027, 1, 8)),
+    ("Garden Waste", _BRIGHTON_NOT_SUBSCRIBED, None, True, date(2026, 12, 25)),
+]
+
+
+def test_brighton_hove_leaves_out_garden_waste_without_a_subscription():
+    assert _brighton_hove_fetch(_BRIGHTON_ROWS) == [(date(2027, 1, 5), "General Waste")]
+
+
+def test_brighton_hove_can_show_garden_waste_without_a_subscription():
+    assert _brighton_hove_fetch(
+        _BRIGHTON_ROWS, show_unsubscribed_garden_waste=True
+    ) == [
+        (date(2027, 1, 5), "General Waste"),
+        (date(2027, 1, 8), "Garden Waste (not subscribed)"),
+    ]

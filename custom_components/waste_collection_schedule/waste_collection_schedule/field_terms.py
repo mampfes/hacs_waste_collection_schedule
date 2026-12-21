@@ -43,6 +43,7 @@ _LANGS = (
     "hr",
     "pl",
     "es",
+    "eu",
 )
 
 
@@ -109,12 +110,15 @@ def _term(
     hr: str,
     pl: str,
     es: str,
+    eu: str,
     *,
-    desc: tuple[str, str, str, str, str, str, str, str, str, str, str, str, str, str]
+    desc: tuple[
+        str, str, str, str, str, str, str, str, str, str, str, str, str, str, str
+    ]
     | None = None,
     coerce: "Callable[[Any], Any] | None" = None,
 ) -> FieldTerm:
-    """Define a term. ``desc`` is the help text as ``(en, de, fr, it, nl, sl, da, fi, sv, nb, sk, hr, pl, es)``."""
+    """Define a term. ``desc`` is the help text as ``(en, de, fr, it, nl, sl, da, fi, sv, nb, sk, hr, pl, es, eu)``."""
     return FieldTerm(
         key=key,
         labels={
@@ -132,6 +136,7 @@ def _term(
             "hr": hr,
             "pl": pl,
             "es": es,
+            "eu": eu,
         },
         descriptions=dict(zip(_LANGS, desc, strict=True)) if desc else {},
         coerce=coerce,
@@ -155,6 +160,7 @@ MUNICIPALITY = _term(
     "Općina",
     "Gmina",
     "Municipio",
+    "Udalerria",
     desc=(
         "The name of your municipality, as shown on the provider's website.",
         "Der Name Ihrer Gemeinde, wie auf der Website des Anbieters angezeigt.",
@@ -170,6 +176,7 @@ MUNICIPALITY = _term(
         "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge.",
         "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
         "El nombre de tu municipio, tal como aparece en el sitio web del proveedor.",
+        "Zure udalerriaren izena, hornitzailearen webgunean agertzen den bezala.",
     ),
 )
 CITY = _term(
@@ -188,6 +195,7 @@ CITY = _term(
     "Grad",
     "Miasto",
     "Localidad",
+    "Herria",
     desc=(
         "Your city or town.",
         "Ihre Stadt oder Gemeinde.",
@@ -203,6 +211,7 @@ CITY = _term(
         "Vaš grad ili mjesto.",
         "Twoje miasto lub miejscowość.",
         "Tu ciudad o localidad.",
+        "Zure hiria edo herria.",
     ),
 )
 DISTRICT = _term(
@@ -221,6 +230,7 @@ DISTRICT = _term(
     "Četvrt",
     "Dzielnica",
     "Distrito",
+    "Barrutia",
     desc=(
         "Your district or part of the municipality.",
         "Ihr Ortsteil oder Stadtteil.",
@@ -236,6 +246,7 @@ DISTRICT = _term(
         "Vaša četvrt ili dio općine.",
         "Twoja dzielnica lub część gminy.",
         "Tu distrito o zona del municipio.",
+        "Zure barrutia edo udalerriko eremua.",
     ),
 )
 STREET = _term(
@@ -254,6 +265,7 @@ STREET = _term(
     "Ulica",
     "Ulica",
     "Calle",  # codespell:ignore Calle,calle
+    "Kalea",
     desc=(
         "Your street name.",
         "Ihr Straßenname.",
@@ -269,6 +281,7 @@ STREET = _term(
         "Naziv vaše ulice.",
         "Nazwa Twojej ulicy.",
         "El nombre de tu calle.",  # codespell:ignore calle
+        "Zure kalearen izena.",
     ),
 )
 HOUSE_NUMBER = _term(
@@ -287,6 +300,7 @@ HOUSE_NUMBER = _term(
     "Kućni broj",
     "Numer domu",
     "Número",
+    "Etxe-zenbakia",
     desc=(
         "Your house number.",
         "Ihre Hausnummer.",
@@ -302,6 +316,7 @@ HOUSE_NUMBER = _term(
         "Vaš kućni broj.",
         "Twój numer domu.",
         "El número de tu domicilio.",
+        "Zure etxearen zenbakia.",
     ),
     # YAML types a bare `4` as an int, and a house number is text everywhere it
     # is sent (it may be "4a"), so normalise rather than leave each source to.
@@ -323,6 +338,7 @@ POSTCODE = _term(
     "Poštanski broj",
     "Kod pocztowy",
     "Código postal",
+    "Posta-kodea",
     desc=(
         "Your postcode.",
         "Ihre Postleitzahl.",
@@ -338,6 +354,7 @@ POSTCODE = _term(
         "Vaš poštanski broj.",
         "Twój kod pocztowy.",
         "Tu código postal.",
+        "Zure posta-kodea.",
     ),
 )
 ADDRESS = _term(
@@ -356,6 +373,7 @@ ADDRESS = _term(
     "Adresa",
     "Adres",  # codespell:ignore adres
     "Dirección",
+    "Helbidea",
     desc=(
         "Your full address.",
         "Ihre vollständige Adresse.",
@@ -371,6 +389,7 @@ ADDRESS = _term(
         "Vaša potpuna adresa.",
         "Twój pełny adres.",  # codespell:ignore adres
         "Tu dirección completa.",
+        "Zure helbide osoa.",
     ),
     # A pasted address routinely carries leading or trailing whitespace, which
     # breaks an exact-match lookup for a reason the user cannot see.
@@ -392,6 +411,7 @@ REGION = _term(
     "Regija",
     "Region",
     "Región",
+    "Eskualdea",
 )
 # Administrative levels above the municipality (used by German platforms whose
 # cascade is Bundesland -> Landkreis -> Kommune). fr/it/nl labels keep the
@@ -412,6 +432,7 @@ STATE = _term(
     "Savezna država",
     "Województwo",
     "Estado federado",
+    "Estatu federatua",
 )
 # COUNTY and DISTRICT sit at opposite ends of the same hierarchy, so keep the
 # English labels distinct: a COUNTY (Landkreis) contains municipalities, while a
@@ -434,6 +455,7 @@ COUNTY = _term(
     "Županija",
     "Powiat",
     "Condado",
+    "Konderria",
 )
 
 # --- Coordinates -------------------------------------------------------------
@@ -452,6 +474,7 @@ _MAP_HELP = (
     "Odaberite svoju lokaciju na karti.",
     "Wybierz swoją lokalizację na mapie.",
     "Selecciona tu ubicación en el mapa.",
+    "Hautatu zure kokapena mapan.",
 )
 LATITUDE = _term(
     "latitude",
@@ -469,6 +492,7 @@ LATITUDE = _term(
     "Geografska širina",
     "Szerokość geograficzna",
     "Latitud",
+    "Latitudea",
     desc=_MAP_HELP,
 )
 LONGITUDE = _term(
@@ -487,12 +511,14 @@ LONGITUDE = _term(
     "Geografska dužina",
     "Długość geograficzna",
     "Longitud",
+    "Longitudea",
     desc=_MAP_HELP,
 )
 
 # --- Identifiers -------------------------------------------------------------
 UPRN = _term(
     "uprn",
+    "UPRN",
     "UPRN",
     "UPRN",
     "UPRN",
@@ -522,6 +548,7 @@ UPRN = _term(
         "Vaš Unique Property Reference Number (UPRN). Pronađite ga na https://www.findmyaddress.co.uk/",
         "Twój Unique Property Reference Number (UPRN). Znajdziesz go na stronie https://www.findmyaddress.co.uk/",
         "El número de referencia único de tu inmueble (UPRN). Puedes encontrarlo en https://www.findmyaddress.co.uk/",
+        "Zure higiezinaren erreferentzia-zenbaki bakarra (UPRN). https://www.findmyaddress.co.uk/ helbidean aurki dezakezu.",
     ),
     # A UPRN is a run of digits, but YAML types an unquoted one as an int and
     # every provider wants it as text. This was the single most repeated
@@ -544,6 +571,7 @@ LOCATION_ID = _term(
     "ID lokacije",
     "ID lokalizacji",
     "ID de ubicación",
+    "Kokapenaren IDa",
 )
 AREA_ID = _term(
     "area_id",
@@ -561,6 +589,7 @@ AREA_ID = _term(
     "ID područja",
     "ID obszaru",
     "ID de zona",
+    "Eremuaren IDa",
 )
 CITY_ID = _term(
     "city_id",
@@ -578,6 +607,7 @@ CITY_ID = _term(
     "ID grada",
     "ID miasta",
     "ID de localidad",
+    "Herriaren IDa",
 )
 SERVICE_ID = _term(
     "service_id",
@@ -595,6 +625,7 @@ SERVICE_ID = _term(
     "ID usluge",
     "ID usługi",
     "ID del servicio",
+    "Zerbitzuaren IDa",
 )
 CUSTOMER_NUMBER = _term(
     "customer_number",
@@ -612,6 +643,7 @@ CUSTOMER_NUMBER = _term(
     "Broj korisnika",
     "Numer klienta",
     "Número de cliente",  # codespell:ignore cliente
+    "Bezero-zenbakia",
 )
 API_KEY = _term(
     "api_key",
@@ -629,6 +661,7 @@ API_KEY = _term(
     "API ključ",
     "Klucz API",
     "Clave de API",
+    "API gakoa",
 )
 
 # --- Waste-specific ----------------------------------------------------------
@@ -648,6 +681,7 @@ WASTE_TYPES = _term(
     "Vrste otpada",
     "Rodzaje odpadów",
     "Tipos de residuos",
+    "Hondakin motak",
     desc=(
         "Optional filter: the waste types to include.",
         "Optionaler Filter: die einzuschließenden Abfallarten.",
@@ -663,6 +697,7 @@ WASTE_TYPES = _term(
         "Neobavezni filtar: vrste otpada koje treba uključiti.",
         "Opcjonalny filtr: rodzaje odpadów, które mają zostać uwzględnione.",
         "Filtro opcional: los tipos de residuos que se incluirán.",
+        "Aukerako iragazkia: sartu beharreko hondakin motak.",
     ),
     # Rendered as a plain text field (no generic multi-select), so the
     # config-flow UI stores what the visitor typed as one comma separated
@@ -687,6 +722,7 @@ WASTE_SECTOR = _term(
     "Sektor otpada",
     "Sektor odpadów",
     "Sector de residuos",
+    "Hondakinen sektorea",
     desc=(
         "This is the default sector.",
         "Dies ist der Standardsektor.",
@@ -702,6 +738,7 @@ WASTE_SECTOR = _term(
         "Ovo je zadani sektor.",
         "To jest domyślny sektor.",
         "Este es el sector predeterminado.",
+        "Hau da sektore lehenetsia.",
     ),
 )
 
@@ -722,6 +759,7 @@ RECYCLING_SECTOR = _term(
     "Sektor reciklabilnog otpada",
     "Sektor recyklingu",
     "Sector de reciclaje",
+    "Birziklatzearen sektorea",
     desc=(
         "If value is different from waste sector.",
         "Wenn der Wert vom Abfallsektor abweicht.",
@@ -737,6 +775,7 @@ RECYCLING_SECTOR = _term(
         "Ako se vrijednost razlikuje od sektora otpada.",
         "Jeśli wartość różni się od sektora odpadów.",
         "Si el valor es distinto del sector de residuos.",
+        "Balioa hondakinen sektorearen ezberdina bada.",
     ),
 )
 
@@ -757,6 +796,7 @@ BULKY_ITEMS_SECTOR = _term(
     "Sektor glomaznog otpada",
     "Sektor odpadów wielkogabarytowych",
     "Sector de residuos voluminosos",
+    "Hondakin handien sektorea",
     desc=(
         "If value is different from waste sector.",
         "Wenn der Wert vom Abfallsektor abweicht.",
@@ -772,6 +812,7 @@ BULKY_ITEMS_SECTOR = _term(
         "Ako se vrijednost razlikuje od sektora otpada.",
         "Jeśli wartość różni się od sektora odpadów.",
         "Si el valor es distinto del sector de residuos.",
+        "Balioa hondakinen sektorearen ezberdina bada.",
     ),
 )
 
@@ -792,6 +833,7 @@ FOOD_WASTE_SECTOR = _term(
     "Sektor kuhinjskog otpada",
     "Sektor odpadów kuchennych",
     "Sector de residuos alimentarios",
+    "Elikagai-hondakinen sektorea",
     desc=(
         "If value is different from waste sector.",
         "Wenn der Wert vom Abfallsektor abweicht.",
@@ -807,6 +849,7 @@ FOOD_WASTE_SECTOR = _term(
         "Ako se vrijednost razlikuje od sektora otpada.",
         "Jeśli wartość różni się od sektora odpadów.",
         "Si el valor es distinto del sector de residuos.",
+        "Balioa hondakinen sektorearen ezberdina bada.",
     ),
 )
 
@@ -827,6 +870,7 @@ GREEN_WASTE_SECTOR = _term(
     "Sektor zelenog otpada i lišća",
     "Sektor odpadów zielonych i liści",
     "Sector de residuos vegetales y hojas",
+    "Hondakin berdeen eta hostoen sektorea",
     desc=(
         "If value is different from waste sector.",
         "Wenn der Wert vom Abfallsektor abweicht.",
@@ -842,6 +886,7 @@ GREEN_WASTE_SECTOR = _term(
         "Ako se vrijednost razlikuje od sektora otpada.",
         "Jeśli wartość różni się od sektora odpadów.",
         "Si el valor es distinto del sector de residuos.",
+        "Balioa hondakinen sektorearen ezberdina bada.",
     ),
 )
 

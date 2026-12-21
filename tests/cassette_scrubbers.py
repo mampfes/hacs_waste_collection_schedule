@@ -7,9 +7,9 @@ case. A scrubber registered here is run by ``record_fixtures.py`` on the live
 interactions before they are written, and cuts such a response down to what the
 test case actually reads, so re-recording reproduces the same trimmed cassette.
 
-A scrubber only *removes* records or unused document pages from a recorded
-response; it never invents collection data. Register one only for a feed that
-cannot be filtered server side.
+A scrubber only *removes* records, unused document pages or sensitive headers
+from a recorded response; it never invents collection data. Keep trimming
+limited to data the provider cannot filter server side.
 """
 
 from __future__ import annotations
@@ -970,6 +970,18 @@ def _shropshire_gov_uk(
             _set_json(interaction, _drop_service_images(_json(interaction)))
 
 
+def _without_response_cookies(
+    interactions: list[dict], _args: dict[str, Any], _today: str
+) -> None:
+    """Drop response cookies that the source does not use during replay."""
+    for interaction in interactions:
+        interaction["headers"] = {
+            name: value
+            for name, value in interaction["headers"].items()
+            if name.casefold() != "set-cookie"
+        }
+
+
 def _howard_county_md_us(
     interactions: list[dict], _args: dict[str, Any], _today: str
 ) -> None:
@@ -1019,6 +1031,7 @@ SCRUBBERS: dict[str, Scrubber] = {
     "howard_county_md_us": _howard_county_md_us,
     "shropshire_gov_uk": _shropshire_gov_uk,
     "a_region_ch": _citymobile,
+    "anne_arundel_county_md_us": _without_response_cookies,
     "koeniz_ch": _citymobile,
     "winterthur_ch": _citymobile,
     "zab_ch": _citymobile,

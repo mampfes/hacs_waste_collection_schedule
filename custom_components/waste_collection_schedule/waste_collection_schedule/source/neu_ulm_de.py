@@ -50,7 +50,12 @@ class Source(BaseSource):
     DESCRIPTION = "Source for Neu-Ulm."
     URL = "https://nu.neu-ulm.de/buerger-service/leben-in-neu-ulm/abfall-sauberkeit/abfallkalender"
     COUNTRY = "de"
-    WASTE_TYPES: ClassVar[list] = [wt.ORGANIC, wt.PAPER, wt.RECYCLABLES]
+    WASTE_TYPES: ClassVar[list] = [
+        wt.GENERAL_WASTE,
+        wt.ORGANIC,
+        wt.PAPER,
+        wt.RECYCLABLES,
+    ]
 
     TEST_CASES: ClassVar[dict] = {
         "Bezirk 1": {"region": "Bezirk 1"},
@@ -71,6 +76,8 @@ class Source(BaseSource):
         type_value_map={
             "Gelber Sack": wt.RECYCLABLES,
             "Grüngut": wt.ORGANIC,
+            "Rest- und Biomüll": [wt.GENERAL_WASTE, wt.ORGANIC],
+            "Wertstoffhof geschlossen": None,
         },
         clean=lambda label: label.replace("Abfuhr ", "").strip(),
     )
