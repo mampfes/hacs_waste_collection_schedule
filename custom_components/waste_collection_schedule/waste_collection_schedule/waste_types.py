@@ -210,7 +210,6 @@ RECYCLABLES = WasteType(
             "lvp",
             "verpackungen",
             "wertstoffsack",
-            "gelbe tonne / container",
             # Silage wrap and the other agricultural films rural Austrian and
             # German municipalities collect for plastics recycling.
             "silofolie",
@@ -272,7 +271,6 @@ ORGANIC = WasteType(
             "bio odpadki",
             "biološki",
             "bioloski",
-            "bio",
             "bio.",
         ],
         "da": ["organisk"],
@@ -328,8 +326,6 @@ PAPER = WasteType(
             "papiertonne / container",
             "kartonagensammlung",
             "ppk",
-            "papiertonne / container",
-            "kartonagensammlung",
         ],
         "fr": ["carton", "papiers", "papier et carton"],
         "it": ["carta", "cartone"],
@@ -347,7 +343,6 @@ PAPER = WasteType(
             "papp, papir og kartong",
         ],
         "hr": [
-            "papir",
             "karton",
             "papir i karton",
         ],
@@ -479,7 +474,6 @@ GARDEN_WASTE = WasteType(
             "gehölzschnitt",
             "grüngut",
             "grüngutbündelsammlung",
-            "grüngut",
             "grünabfallsammlung",
             "baumschnitt",
             "häckselgut",
@@ -588,7 +582,6 @@ HAZARDOUS = WasteType(
             "schadstoffsammlung",
             "umweltmobil",
             "mobile schadstoffsammlung",
-            "umweltmobil",
         ],
         "fr": ["déchets toxiques"],
         "nl": ["kca", "chemisch afval", "klein chemisch afval"],
