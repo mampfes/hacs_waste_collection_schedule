@@ -90,7 +90,9 @@ def test_legnica_provider_prefills_an_app_accepted_by_the_gui():
     assert provider.params["app"] == "legnica"
 
 
-def test_toulouse_initial_form_uses_only_the_optional_map_point():
+def test_toulouse_initial_form_uses_a_map_point_and_garden_plan_dropdown():
+    from pathlib import Path
+
     from waste_collection_schedule.source.toulouse_metropole_fr import Source
 
     schema = _build_schema_from_params(
@@ -98,10 +100,41 @@ def test_toulouse_initial_form_uses_only_the_optional_map_point():
     )
     _, selector = _marker_and_validator(schema, "location")
     assert isinstance(selector, LocationSelector)
+    _, plan_selector = _marker_and_validator(schema, "garden_waste_plan")
+    assert isinstance(plan_selector, SelectSelector)
+    assert not plan_selector.config["custom_value"]
+    values = [option["value"] for option in plan_selector.config["options"]]
+    key = plan_selector.config["translation_key"]
+    translations = (
+        Path(__file__).resolve().parent.parent
+        / "custom_components/waste_collection_schedule/translations"
+    )
+    for language, labels in {
+        "en": ["No collection", "Free collection", "Paid collection"],
+        "fr": ["Pas de collecte", "Collecte gratuite", "Collecte payante"],
+    }.items():
+        strings = json.loads((translations / f"{language}.json").read_text("utf-8"))
+        translated_options = strings["selector"][key]["options"]
+        assert [translated_options[value] for value in values] == labels
 
     point = {"latitude": 43.6137, "longitude": 1.436}
-    assert schema({}) == {}
-    assert schema({"location": point}) == {"location": point}
+    assert schema({"location": point}) == {
+        "location": point,
+        "garden_waste_plan": "free",
+    }
+
+
+def test_toulouse_prefills_a_previously_saved_garden_plan():
+    from waste_collection_schedule.source.toulouse_metropole_fr import Source
+
+    schema = _build_schema_from_params(
+        Source.PARAMS,
+        pre_filled={"garden_waste_plan": "Collecte payante"},
+        args_input=None,
+        include_title=False,
+    )
+    marker, _ = _marker_and_validator(schema, "garden_waste_plan")
+    assert marker.description["suggested_value"] == "paid"
 
 
 def test_integer_selector_coerces_submitted_value() -> None:

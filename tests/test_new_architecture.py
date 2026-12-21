@@ -5348,12 +5348,14 @@ class TestToulouseStreetSections:
             },
         }
 
-    def _source(self, *, latitude=43.6137, conflicting=False):
+    def _source(
+        self, *, latitude=43.6137, conflicting=False, garden_sectors=(), **args
+    ):
         from waste_collection_schedule.source.toulouse_metropole_fr import Source
 
         household = "Ordure ménagère"
         recycling = "Collecte sélective"
-        source = Source(location={"longitude": 1.436, "latitude": latitude})
+        source = Source(location={"longitude": 1.436, "latitude": latitude}, **args)
         source._session = MagicMock()
         source._session.get.side_effect = [
             MagicMock(
@@ -5382,6 +5384,7 @@ class TestToulouseStreetSections:
                     }
                 }
             ),
+            MagicMock(**{"json.return_value": {"results": list(garden_sectors)}}),
         ]
         return source
 
@@ -5393,13 +5396,107 @@ class TestToulouseStreetSections:
             ("recyclables", 3),
         }
         assert len(entries) == 16
-        for request in source._session.get.call_args_list:
+        *street_requests, garden_request = source._session.get.call_args_list
+        assert len(street_requests) == 2
+        for request in street_requests:
             assert request.args[0].endswith("/records")
             assert request.kwargs["params"] == {
                 "where": ("within_distance(geo_shape,geom'POINT(1.436 43.6137)',100m)"),
                 "limit": 100,
                 "select": "libelle_voie,geo_shape,infobulle_pdi,flux",
             }
+        assert garden_request.args[0].endswith("/dppd_collecte_dv/records")
+        assert garden_request.kwargs["params"]["where"] == (
+            "intersects(geo_shape,geom'POINT(1.436 43.6137)')"
+        )
+
+    @staticmethod
+    def _garden_sector():
+        return {
+            "forfait_payant_jours_collecte": "Lundi semaine paire",
+            "forfait_payant_sans_collecte": "Semaines 32 - 33 - 51 et 52",
+            "forfait_gratuit_mars": "11/03/2027",
+            "forfait_gratuit_avril": "08/04/2027",
+            "forfait_gratuit_mai": "06/05/2027",
+            "forfait_gratuit_juin": "03/06/2027",
+            "forfait_gratuit_octobre": "07/10/2027",
+            "forfait_gratuit_novembre": "04/11/2027",
+        }
+
+    @freeze_time("2027-01-01")
+    def test_free_garden_plan_uses_all_six_published_dates(self):
+        sector = self._garden_sector()
+        source = self._source(garden_sectors=[sector, sector])
+        assert [
+            entry.date.isoformat()
+            for entry in source.fetch()
+            if entry.waste_type.id == "garden_waste"
+        ] == [
+            "2027-03-11",
+            "2027-04-08",
+            "2027-05-06",
+            "2027-06-03",
+            "2027-10-07",
+            "2027-11-04",
+        ]
+
+    @freeze_time("2026-07-26")
+    def test_paid_garden_plan_respects_parity_and_skips_cancelled_weeks(self):
+        source = self._source(
+            garden_sectors=[self._garden_sector()], garden_waste_plan="paid"
+        )
+        assert [
+            entry.date.isoformat()
+            for entry in source.fetch()
+            if entry.waste_type.id == "garden_waste"
+        ] == ["2026-08-17", "2026-08-31", "2026-09-14"]
+
+    @pytest.mark.parametrize("plan", ["none", "Pas de déchets verts"])
+    def test_disabled_garden_plan_does_not_fetch_garden_data(self, plan):
+        source = self._source(garden_waste_plan=plan)
+        assert {entry.waste_type.id for entry in source.fetch()} == {
+            "general_waste",
+            "recyclables",
+        }
+        assert source._session.get.call_count == 2
+
+    def test_rejects_overlapping_garden_sectors_with_different_dates(self):
+        from waste_collection_schedule.exceptions import SourceArgumentException
+
+        sector = self._garden_sector()
+        source = self._source(
+            garden_sectors=[sector, {**sector, "forfait_gratuit_mars": "15/03/2027"}]
+        )
+        with pytest.raises(SourceArgumentException, match="Garden waste sectors"):
+            source.fetch()
+
+    def test_legacy_street_name_still_fetches_only_the_original_calendars(self):
+        from waste_collection_schedule.source.toulouse_metropole_fr import Source
+
+        source = Source(street_name="Rue de la Paix")
+        source._session = MagicMock()
+        source._session.get.side_effect = [
+            MagicMock(
+                **{
+                    "json.return_value": {
+                        "results": [{"flux": flux, "infobulle_pdi": day}]
+                    }
+                }
+            )
+            for flux, day in [
+                ("Ordure ménagère", "Lundi"),
+                ("Collecte sélective", "Jeudi"),
+            ]
+        ]
+        assert {(e.waste_type.id, e.date.weekday()) for e in source.fetch()} == {
+            ("general_waste", 0),
+            ("recyclables", 3),
+        }
+        assert source._session.get.call_count == 2
+        assert all(
+            request.kwargs["params"]["refine"] == 'libelle_voie:"Rue de la Paix"'
+            for request in source._session.get.call_args_list
+        )
 
     @pytest.mark.parametrize(
         ("latitude", "conflicting", "message"),

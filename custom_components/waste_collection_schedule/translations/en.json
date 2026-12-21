@@ -37193,6 +37193,13 @@
     }
   },
   "selector": {
+    "toulouse_garden_waste_plan": {
+      "options": {
+        "none": "No collection",
+        "free": "Free collection",
+        "paid": "Paid collection"
+      }
+    },
     "details_format": {
       "options": {
         "types_in_days": "Types and countdown",

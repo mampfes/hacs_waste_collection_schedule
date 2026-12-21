@@ -36985,6 +36985,13 @@
     }
   },
   "selector": {
+    "toulouse_garden_waste_plan": {
+      "options": {
+        "none": "Pas de collecte",
+        "free": "Collecte gratuite",
+        "paid": "Collecte payante"
+      }
+    },
     "default_sensors": {
       "options": {
         "legacy": "Un capteur par type de déchet",

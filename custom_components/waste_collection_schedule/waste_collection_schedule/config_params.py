@@ -85,10 +85,12 @@ class ConfigParam:
     groups: tuple[tuple[str, ...], ...] = ()
 
     # For a "select" widget (``dropdown``): the fixed option list the config
-    # flow renders as a dropdown. Empty for other widgets. The selector keeps
-    # custom_value on and ``validate`` does not enforce membership, so a value
-    # outside the list is still accepted.
+    # flow renders as a dropdown. Empty for other widgets. By default the
+    # selector accepts custom values; a translated dropdown is a fixed list.
     options: list[str] = field(default_factory=list)
+
+    # Optional key under Home Assistant's selector translations for the options.
+    option_translation_key: str | None = None
 
     # For an "alternatives" widget: the flattened member params, each keeping its
     # own widget/options. The config-flow schema builder renders each member
