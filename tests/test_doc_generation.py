@@ -352,3 +352,19 @@ def test_readme_country_section_is_prefixed_with_a_notice(tmp_path, monkeypatch)
     assert text.index(GENERATED_SECTION_NOTICE) < text.index(
         "<!--End of country section-->"
     )
+
+
+def test_coords_ui_translations_use_location_while_yaml_doc_keeps_lat_lon():
+    import update_docu_links as generator
+
+    source_cls = _load_source("bendigo_vic_gov_au")
+    assert generator._ui_param_names(source_cls.PARAMS) == ["location"]
+    labels = generator._params_labels(source_cls, "labels")
+    descriptions = generator._params_labels(source_cls, "descriptions")
+    assert labels["en"] == {"location": "Collection location"}
+    assert labels["de"] == {"location": "Abholort"}
+    assert descriptions["en"]["location"]
+
+    doc = render_source_doc("bendigo_vic_gov_au", source_cls)
+    assert "**latitude**" in doc
+    assert "**longitude**" in doc
