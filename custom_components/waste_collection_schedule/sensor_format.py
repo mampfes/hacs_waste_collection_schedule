@@ -40,6 +40,13 @@ _TEXT = {
     "hr": ("Danas", "Sutra", "za {n} dana", "{types} za {n} dana", "{date}"),
     "pl": ("Dzisiaj", "Jutro", "za {n} dni", "{types} za {n} dni", "{date}"),
     "es": ("Hoy", "Mañana", "en {n} días", "{types} en {n} días", "el {date}"),
+    "eu": (
+        "Gaur",
+        "Bihar",
+        "{n} egun barru",
+        "{types}: {n} egun barru",
+        "{date} egunean",
+    ),
 }
 _DATES = {
     "dmy": "dd.MM.yyyy",

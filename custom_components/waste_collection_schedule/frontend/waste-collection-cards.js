@@ -1287,6 +1287,38 @@ var Z = {
 		icon: "Icono",
 		color: "Color",
 		picture: "URL de la imagen"
+	},
+	eu: {
+		appearance: "Itxura",
+		filters: "Iragazkiak",
+		next: "Hurrengo bilketa",
+		schedule: "Bilketa-egutegia",
+		bins: "Zure edukiontziak",
+		loading: "Bilketak kargatzen…",
+		empty: "Ez dago bilketarik aldi honetan",
+		choose: "Hautatu hondakinen bilketa-egutegiak txartelaren editorean.",
+		error: "Ezin izan dira bilketak kargatu",
+		partial: "Ezin izan dira egutegi batzuk kargatu",
+		retry: "Saiatu berriro",
+		calendar: "Egutegia",
+		title: "Izenburua",
+		entities: "Egutegiak",
+		days: "Aurrerapen-egunak",
+		max_items: "Gehieneko elementu kopurua",
+		show_countdown: "Erakutsi atzerako kontaketa",
+		show_date: "Erakutsi data",
+		show_icons: "Erakutsi ikonoak",
+		show_pictures: "Erakutsi irudiak",
+		show_colors: "Erakutsi koloreak",
+		types: "Hondakin moten itxura pertsonalizatu",
+		include_types: "Hondakin mota hauek soilik",
+		exclude_types: "Ezkutatu hondakin mota hauek",
+		language: "Hizkuntza (aukerakoa)",
+		type: "Hornitzailearen hondakin mota",
+		name: "Bistaratzeko izena",
+		icon: "Ikonoa",
+		color: "Kolorea",
+		picture: "Irudiaren URLa"
 	}
 };
 function Q(e, t) {
