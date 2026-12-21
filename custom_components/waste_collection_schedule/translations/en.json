@@ -37157,13 +37157,15 @@
       },
       "waste_types": {
         "title": "Waste types",
-        "description": "Defaults remove the individual rule. Disabling retains its settings. Use the optional advanced selection to edit specific or wildcard rules instead of the overview.",
+        "description": "Defaults remove the individual rule and its dedicated calendar, if any. Disabling retains its settings. Use the optional advanced selection to edit existing or wildcard rules separately from overview changes.",
         "data": {
           "types": "Advanced rule selection (optional)"
         }
       }
     },
     "error": {
+      "invalid_waste_type_mode": "Choose a valid waste type mode.",
+      "waste_type_selection_conflict": "Change the overview or use the advanced selection, not both at once.",
       "time_format": "Times must be given in HH:MM format.",
       "invalid_template": "The template is invalid. Please check the syntax and try again.",
       "name_exists": "The sensor name already exists. Please choose a different name.",

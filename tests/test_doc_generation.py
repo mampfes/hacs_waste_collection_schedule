@@ -113,19 +113,47 @@ def test_ui_template_has_all_common_keys_and_matching_placeholders(lang):
     compare(english, translated)
 
 
-@pytest.mark.parametrize("lang", ["fi", "sv", "nb", "sk", "hr", "pl", "es", "eu"])
+@pytest.mark.parametrize(
+    "lang",
+    [
+        "en",
+        "de",
+        "fr",
+        "it",
+        "nl",
+        "sl",
+        "da",
+        "fi",
+        "sv",
+        "nb",
+        "sk",
+        "hr",
+        "pl",
+        "es",
+        "eu",
+    ],
+)
 def test_waste_type_overview_translation_survives_generation(lang):
     """The maintained overview strings must survive repeated generation."""
     root = pathlib.Path(__file__).resolve().parent.parent
-    translated = json.loads(
-        (root / f"translation_templates/{lang}.json").read_text(encoding="utf-8")
-    )
+    path = root / f"translation_templates/{lang}.json"
+    if not path.exists():
+        path = (
+            root
+            / f"custom_components/waste_collection_schedule/translations/{lang}.json"
+        )
+    translated = json.loads(path.read_text(encoding="utf-8"))
     expected_step = translated["options"]["step"]["waste_types"].copy()
     expected_selector = translated["selector"]["waste_type_mode"].copy()
+    error_keys = ("invalid_waste_type_mode", "waste_type_selection_conflict")
+    expected_errors = {key: translated["options"]["error"][key] for key in error_keys}
     for _ in range(2):
         apply_sensor_translations(translated, lang)
         assert translated["options"]["step"]["waste_types"] == expected_step
         assert translated["selector"]["waste_type_mode"] == expected_selector
+        assert {
+            key: translated["options"]["error"][key] for key in error_keys
+        } == expected_errors
 
 
 def test_waste_type_overview_translation_fallback():

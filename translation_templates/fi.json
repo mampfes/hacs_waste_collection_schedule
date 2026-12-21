@@ -162,7 +162,7 @@
     "step": {
       "waste_types": {
         "title": "Jätelajit",
-        "description": "Oletusasetukset poistavat yksilöllisen säännön. Käytöstä poistaminen säilyttää sen asetukset. Valinnaisella lisävalinnalla voit muokata yksittäisiä sääntöjä tai yleismerkkisääntöjä yleisnäkymän sijaan.",
+        "description": "Oletusasetukset poistavat yksilöllisen säännön ja sen erillisen kalenterin, jos sellainen on. Käytöstä poistaminen säilyttää asetukset. Valinnaisella lisävalinnalla voit muokata nykyisiä sääntöjä tai yleismerkkisääntöjä erillään yleisnäkymän muutoksista.",
         "data": {
           "types": "Sääntöjen lisävalinta (valinnainen)"
         }
@@ -255,6 +255,8 @@
       }
     },
     "error": {
+      "invalid_waste_type_mode": "Valitse kelvollinen jätelajin tila.",
+      "waste_type_selection_conflict": "Muuta yleisnäkymää tai käytä lisävalintaa, älä molempia yhtä aikaa.",
       "time_format": "Ajat on annettava muodossa HH:MM.",
       "invalid_template": "Malli on virheellinen. Tarkista syntaksi ja yritä uudelleen.",
       "name_exists": "Anturin nimi on jo käytössä. Valitse toinen nimi.",

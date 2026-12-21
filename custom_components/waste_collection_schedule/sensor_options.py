@@ -509,16 +509,6 @@ class SensorOptionsFlow(OptionsFlow):
     async def async_step_waste_types(self, user_input=None):
         from waste_collection_schedule.waste_types import ALL_TYPES, display_name
 
-        # An explicit advanced selection continues to use the previous editor.
-        # In particular, arbitrary YAML-style patterns remain editable.
-        if user_input is not None and user_input.get("types"):
-            self._options = deepcopy(dict(self._entry.options))
-            self._customize_base = deepcopy(self._options.get("customize", {}))
-            self._customize_select = user_input["types"]
-            self._customize_changes = []
-            self._customize_select_idx = 0
-            return await self.async_step_customize()
-
         if user_input is None or not hasattr(self, "_overview_rows"):
             self._options = deepcopy(dict(self._entry.options))
             self._customize_base = deepcopy(self._options.get("customize", {}))
@@ -530,7 +520,7 @@ class SensorOptionsFlow(OptionsFlow):
                 source_cls, _ = await self.hass.async_add_executor_job(
                     _load_source_class, self._entry.data["name"]
                 )
-            language = self.hass.config.language
+            language = shell.display_language if shell else self.hass.config.language
             known = {wt.id: display_name(wt, language) for wt in ALL_TYPES}
             labels = {
                 wt.id: display_name(wt, language)
@@ -561,45 +551,49 @@ class SensorOptionsFlow(OptionsFlow):
                     field += " "
                 self._overview_rows[field] = (label, target, default)
 
+        errors = {}
         if user_input is not None:
-            draft, self._customize_changes, self._customize_select = apply_modes(
-                self._overview_rows, self._customize_base, user_input
-            )
-            self._options["customize"] = draft
-            self._customize_select_idx = 0
-            return await self.async_step_customize()
+            try:
+                draft, changed, edits = apply_modes(
+                    self._overview_rows, self._customize_base, user_input
+                )
+            except ValueError:
+                errors["base"] = "invalid_waste_type_mode"
+            else:
+                advanced = user_input.get("types", [])
+                if advanced and (changed or edits):
+                    errors["base"] = "waste_type_selection_conflict"
+                else:
+                    self._options["customize"] = draft
+                    self._customize_changes = changed
+                    self._customize_select = advanced or edits
+                    self._customize_select_idx = 0
+                    return await self.async_step_customize()
 
-        mode_labels = {
-            "disabled": "Disabled",
-            "standard": "Enabled (defaults)",
-            "individual": "Enabled (customized)",
-            KEEP: "Existing rules (edit separately)",
-        }
-        schema = {
-            vol.Optional(field, default=default): SelectSelector(
+        schema = {}
+        for field, (_, target, default) in self._overview_rows.items():
+            modes = (KEEP,) if target is None else MODES
+            selected = (user_input or {}).get(field, default)
+            schema[
+                vol.Optional(field, default=selected if selected in modes else default)
+            ] = SelectSelector(
                 SelectSelectorConfig(
-                    options=[
-                        {
-                            "value": mode,
-                            "label": self._label(
-                                "waste_type_mode", mode, mode_labels[mode]
-                            ),
-                        }
-                        for mode in ((KEEP,) if target is None else MODES)
-                    ],
+                    options=list(modes),
                     mode=SelectSelectorMode.DROPDOWN,
+                    translation_key="waste_type_mode",
                 )
             )
-            for field, (_, target, default) in self._overview_rows.items()
-        }
-        schema[vol.Optional("types")] = choices(
-            [{"value": key, "label": key} for key in self._customize_base],
-            multiple=True,
-            custom_value=True,
+        schema[vol.Optional("types", default=(user_input or {}).get("types", []))] = (
+            choices(
+                [{"value": key, "label": key} for key in self._customize_base],
+                multiple=True,
+                custom_value=True,
+            )
         )
         return self.async_show_form(
             step_id="waste_types",
             data_schema=vol.Schema(schema),
+            errors=errors,
         )
 
     async def async_step_customize(self, user_input=None):

@@ -131,7 +131,7 @@
     "step": {
       "waste_types": {
         "title": "Hondakin motak",
-        "description": "Lehenetsitako ezarpenek banakako araua kentzen dute. Desgaitzeak haren ezarpenak mantentzen ditu. Erabili aukerako hautaketa aurreratua arau zehatzak edo komodinak dituzten arauak editatzeko, ikuspegi orokorraren ordez.",
+        "description": "Lehenetsitako ezarpenek banakako araua eta haren egutegi bereizia kentzen dituzte, halakorik badago. Desgaitzeak ezarpenak mantentzen ditu. Erabili aukerako hautaketa aurreratua dauden arauak edo komodinak dituzten arauak ikuspegi orokorreko aldaketetatik bereizita editatzeko.",
         "data": {
           "types": "Arauen hautaketa aurreratua (aukerakoa)"
         }
@@ -189,6 +189,8 @@
       }
     },
     "error": {
+      "invalid_waste_type_mode": "Hautatu baliozko hondakin mota modua.",
+      "waste_type_selection_conflict": "Aldatu ikuspegi orokorra edo erabili hautaketa aurreratua, ez biak batera.",
       "time_format": "Orduak HH:MM formatuan adierazi behar dira.",
       "invalid_template": "Txantiloia ez da baliozkoa. Egiaztatu sintaxia eta saiatu berriro.",
       "name_exists": "Badago izen hori duen sentsore bat. Aukeratu beste izen bat.",

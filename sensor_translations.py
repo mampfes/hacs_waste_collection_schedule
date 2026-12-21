@@ -514,9 +514,9 @@ def apply_sensor_translations(translations, language):
         "title": waste,
         "description": overview.get(
             "description",
-            "Defaults remove the individual rule. Disabling retains its settings. "
-            "Use the optional advanced selection to edit specific or wildcard rules "
-            "instead of the overview.",
+            "Defaults remove the individual rule and its dedicated calendar, if any. "
+            "Disabling retains its settings. Use the optional advanced selection to edit "
+            "existing or wildcard rules separately from overview changes.",
         ),
         "data": {
             "types": overview.get("data", {}).get(
@@ -524,6 +524,12 @@ def apply_sensor_translations(translations, language):
             )
         },
     }
+    errors = translations["options"].setdefault("error", {})
+    errors.setdefault("invalid_waste_type_mode", "Choose a valid waste type mode.")
+    errors.setdefault(
+        "waste_type_selection_conflict",
+        "Change the overview or use the advanced selection, not both at once.",
+    )
     options.pop("sensor", None)
     for context in ("config", "options"):
         translations.setdefault(context, {}).setdefault("error", {})[

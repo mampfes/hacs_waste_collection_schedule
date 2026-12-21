@@ -37078,12 +37078,15 @@
       },
       "waste_types": {
         "title": "Vrste odpadkov",
+        "description": "Privzete nastavitve odstranijo posamezno pravilo in njegov ločeni koledar, če obstaja. Onemogočanje ohrani nastavitve. Z izbirnim naprednim izborom urejajte obstoječa pravila ali pravila z nadomestnimi znaki ločeno od sprememb pregleda.",
         "data": {
-          "types": "Vrste odpadkov"
+          "types": "Napredni izbor pravil (izbirno)"
         }
       }
     },
     "error": {
+      "invalid_waste_type_mode": "Izberite veljaven način za vrsto odpadkov.",
+      "waste_type_selection_conflict": "Spremenite pregled ali uporabite napredni izbor, ne obojega hkrati.",
       "time_format": "Times must be given in HH:MM format.",
       "invalid_template": "The template is invalid. Please check the syntax and try again.",
       "name_exists": "The sensor name already exists. Please choose a different name.",
@@ -37097,6 +37100,14 @@
     }
   },
   "selector": {
+    "waste_type_mode": {
+      "options": {
+        "disabled": "Onemogočeno",
+        "standard": "Omogočeno (privzeto)",
+        "individual": "Omogočeno (prilagojeno)",
+        "keep": "Obstoječa pravila (uredi ločeno)"
+      }
+    },
     "details_format": {
       "options": {
         "types_in_days": "Vrste in odštevanje",

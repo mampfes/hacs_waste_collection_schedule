@@ -162,7 +162,7 @@
     "step": {
       "waste_types": {
         "title": "Avfallstyper",
-        "description": "Standard tar bort den individuella regeln. Inaktivering behåller dess inställningar. Använd det valfria avancerade urvalet för att redigera enskilda regler eller jokerteckenregler i stället för översikten.",
+        "description": "Standard tar bort den individuella regeln och dess separata kalender, om en sådan finns. Inaktivering behåller inställningarna. Använd det valfria avancerade urvalet för att redigera befintliga regler eller jokerteckenregler separat från ändringar i översikten.",
         "data": {
           "types": "Avancerat regelurval (valfritt)"
         }
@@ -255,6 +255,8 @@
       }
     },
     "error": {
+      "invalid_waste_type_mode": "Välj ett giltigt läge för avfallstypen.",
+      "waste_type_selection_conflict": "Ändra översikten eller använd det avancerade urvalet, inte båda samtidigt.",
       "time_format": "Tider måste anges i formatet HH:MM.",
       "invalid_template": "Mallen är ogiltig. Kontrollera syntaxen och försök igen.",
       "name_exists": "Sensornamnet finns redan. Välj ett annat namn.",

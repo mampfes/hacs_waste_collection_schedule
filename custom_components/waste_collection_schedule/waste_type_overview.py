@@ -85,6 +85,8 @@ def apply_modes(rows, rules, submitted):
             continue
         if selected not in MODES:
             raise ValueError("Invalid waste type mode")
+        if selected == default:
+            continue
         if selected == STANDARD:
             draft.pop(key, None)
         elif selected == DISABLED:

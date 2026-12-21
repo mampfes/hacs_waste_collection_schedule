@@ -229,13 +229,15 @@
       },
       "waste_types": {
         "title": "Rodzaje odpadów",
-        "description": "Ustawienia domyślne usuwają indywidualną regułę. Wyłączenie zachowuje jej ustawienia. Użyj opcjonalnego zaawansowanego wyboru, aby edytować poszczególne reguły lub reguły ze znakami wieloznacznymi zamiast przeglądu.",
+        "description": "Ustawienia domyślne usuwają indywidualną regułę oraz jej osobny kalendarz, jeśli istnieje. Wyłączenie zachowuje ustawienia. Użyj opcjonalnego zaawansowanego wyboru, aby edytować istniejące reguły lub reguły ze znakami wieloznacznymi niezależnie od zmian w przeglądzie.",
         "data": {
           "types": "Zaawansowany wybór reguł (opcjonalnie)"
         }
       }
     },
     "error": {
+      "invalid_waste_type_mode": "Wybierz prawidłowy tryb rodzaju odpadów.",
+      "waste_type_selection_conflict": "Zmień przegląd lub użyj zaawansowanego wyboru, nie obu jednocześnie.",
       "time_format": "Czas należy podawać w formacie HH:MM.",
       "invalid_template": "Szablon jest nieprawidłowy. Sprawdź składnię i spróbuj ponownie.",
       "name_exists": "Nazwa sensora już istnieje. Wybierz inną nazwę.",

@@ -37079,12 +37079,15 @@
       },
       "waste_types": {
         "title": "Tipi di rifiuti",
+        "description": "Le impostazioni predefinite rimuovono la regola individuale e il relativo calendario dedicato, se presente. La disattivazione conserva le impostazioni. Usa la selezione avanzata facoltativa per modificare le regole esistenti o con caratteri jolly separatamente dalle modifiche alla panoramica.",
         "data": {
-          "types": "Tipi di rifiuti"
+          "types": "Selezione avanzata delle regole (facoltativa)"
         }
       }
     },
     "error": {
+      "invalid_waste_type_mode": "Seleziona una modalità valida per il tipo di rifiuto.",
+      "waste_type_selection_conflict": "Modifica la panoramica o usa la selezione avanzata, non entrambe contemporaneamente.",
       "time_format": "Gli orari devono essere forniti nel formato HH:MM.",
       "invalid_template": "Il modello non è valido. Si prega di controllare la sintassi e riprovare.",
       "name_exists": "Il nome del sensore esiste già. Si prega di scegliere un nome diverso.",
@@ -37098,6 +37101,14 @@
     }
   },
   "selector": {
+    "waste_type_mode": {
+      "options": {
+        "disabled": "Disattivato",
+        "standard": "Attivo (predefinito)",
+        "individual": "Attivo (personalizzato)",
+        "keep": "Regole esistenti (modifica separatamente)"
+      }
+    },
     "details_format": {
       "options": {
         "types_in_days": "Tipi e conto alla rovescia",

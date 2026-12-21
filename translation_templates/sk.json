@@ -229,13 +229,15 @@
       },
       "waste_types": {
         "title": "Druhy odpadu",
-        "description": "Predvolené nastavenia odstránia individuálne pravidlo. Vypnutie zachová jeho nastavenia. Voliteľný rozšírený výber umožňuje upravovať jednotlivé pravidlá alebo pravidlá so zástupnými znakmi namiesto prehľadu.",
+        "description": "Predvolené nastavenia odstránia individuálne pravidlo a jeho samostatný kalendár, ak existuje. Vypnutie zachová nastavenia. Voliteľný rozšírený výber umožňuje upravovať existujúce pravidlá alebo pravidlá so zástupnými znakmi oddelene od zmien v prehľade.",
         "data": {
           "types": "Rozšírený výber pravidiel (voliteľné)"
         }
       }
     },
     "error": {
+      "invalid_waste_type_mode": "Vyberte platný režim pre druh odpadu.",
+      "waste_type_selection_conflict": "Upravte prehľad alebo použite rozšírený výber, nie oboje naraz.",
       "time_format": "Časy treba zadávať vo formáte HH:MM.",
       "invalid_template": "Šablóna je neplatná. Skontrolujte syntax a skúste to znova.",
       "name_exists": "Názov senzora už existuje. Vyberte iný názov.",

@@ -37080,12 +37080,15 @@
       },
       "waste_types": {
         "title": "Afvaltypen",
+        "description": "Standaardinstellingen verwijderen de individuele regel en de bijbehorende aparte kalender, indien aanwezig. Uitschakelen behoudt de instellingen. Gebruik de optionele geavanceerde selectie om bestaande regels of regels met jokertekens los van wijzigingen in het overzicht te bewerken.",
         "data": {
-          "types": "Afvaltypen"
+          "types": "Geavanceerde regelselectie (optioneel)"
         }
       }
     },
     "error": {
+      "invalid_waste_type_mode": "Kies een geldige modus voor het afvaltype.",
+      "waste_type_selection_conflict": "Wijzig het overzicht of gebruik de geavanceerde selectie, niet beide tegelijk.",
       "time_format": "Tijden moeten in het HH:MM-formaat worden opgegeven.",
       "invalid_template": "De template is ongeldig. Controleer de syntax en probeer het opnieuw.",
       "name_exists": "De sensornaam bestaat al. Kies een andere naam.",
@@ -37099,6 +37102,14 @@
     }
   },
   "selector": {
+    "waste_type_mode": {
+      "options": {
+        "disabled": "Uitgeschakeld",
+        "standard": "Ingeschakeld (standaard)",
+        "individual": "Ingeschakeld (aangepast)",
+        "keep": "Bestaande regels (apart bewerken)"
+      }
+    },
     "details_format": {
       "options": {
         "types_in_days": "Typen en aftelling",
