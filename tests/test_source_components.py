@@ -3316,3 +3316,99 @@ def test_brighton_hove_can_show_garden_waste_without_a_subscription():
         (date(2027, 1, 5), "General Waste"),
         (date(2027, 1, 8), "Garden Waste (not subscribed)"),
     ]
+
+
+def _memotri_dates(case: str, today: str) -> dict[str, set[date]]:
+    """The dates per waste type of one recorded Mémotri page, seen on ``today``."""
+    import cassette
+    from fixtures_support import fixture_path
+    from freezegun import freeze_time
+    from waste_collection_schedule.source.memotri_agglo_pau_fr import Source
+
+    with (
+        cassette.replaying(fixture_path("memotri_agglo_pau_fr", case)),
+        freeze_time(today),
+    ):
+        entries = Source(**Source.TEST_CASES[case]).fetch()
+    dates: dict[str, set[date]] = {}
+    for entry in entries:
+        dates.setdefault(entry.waste_type.id, set()).add(entry.date)
+    return dates
+
+
+def test_memotri_catches_up_a_weekly_round_on_the_saturday_after_a_holiday():
+    """Friday rounds move as announced for Christmas 2026 and New Year 2027."""
+    general = _memotri_dates("Idron - Rue de l'Industrie", "2026-12-21")[
+        "general_waste"
+    ]
+    assert {date(2026, 12, 26), date(2027, 1, 2), date(2027, 1, 8)} <= general
+    assert {date(2026, 12, 25), date(2027, 1, 1)}.isdisjoint(general)
+
+
+def test_memotri_keeps_a_caught_up_collection_on_the_day_itself():
+    general = _memotri_dates("Idron - Rue de l'Industrie", "2026-12-26")[
+        "general_waste"
+    ]
+    assert min(general) == date(2026, 12, 26)
+
+
+def test_memotri_fortnightly_round_keeps_its_rhythm_after_a_53_week_year():
+    """Weeks 53 and 1 are both odd, but the round does not run in both.
+
+    Idron was recorded with the 2026 calendar ("semaine impaire"), Billère with
+    the 2027 one ("semaine paire"); it is the same Tuesday round.
+    """
+    expected = {date(2026, 12, 29), date(2027, 1, 12), date(2027, 1, 26)}
+    for case in ("Idron - Rue de l'Industrie", "Billère - Mairie"):
+        recyclables = _memotri_dates(case, "2026-12-21")["recyclables"]
+        assert {day for day in recyclables if day < date(2027, 2, 1)} == expected
+
+
+def test_memotri_collects_compostables_monthly_in_winter():
+    organic = _memotri_dates("Idron - Rue de l'Industrie", "2026-12-07")["organic"]
+    assert sorted(day for day in organic if day < date(2027, 4, 6)) == [
+        date(2026, 12, 7),
+        date(2027, 1, 4),
+        date(2027, 2, 1),
+        date(2027, 3, 1),
+        date(2027, 3, 15),
+        date(2027, 3, 22),
+        # Easter Monday (29 March) is not caught up for this bin.
+        date(2027, 4, 5),
+    ]
+
+
+def test_memotri_drops_the_holiday_of_a_round_collected_twice_a_week():
+    general = _memotri_dates("Billère - Mairie", "2026-12-21")["general_waste"]
+    assert sorted(general)[:5] == [
+        date(2026, 12, 21),
+        date(2026, 12, 28),
+        date(2027, 1, 4),
+        date(2027, 1, 8),
+        date(2027, 1, 11),
+    ]
+
+
+@pytest.mark.parametrize(
+    "schedule,weekdays,parity",
+    [
+        ("mercredi matin", (2,), None),
+        ("lundi, vendredi matin", (0, 4), None),
+        ("tous les matins", (0, 1, 2, 3, 4, 5), None),
+        ("vendredi matin semaine impaire", (4,), "odd"),
+        ("lundi après-midi semaine paire", (0,), "even"),
+    ],
+)
+def test_memotri_reads_every_schedule_wording(schedule, weekdays, parity):
+    from types import SimpleNamespace
+
+    from waste_collection_schedule.service.MemotriPau import CalendarParser
+
+    page = (
+        '<div class="memotri"><b>Ordures ménagères</b>'
+        f'<p class="chapo"> {schedule} <br><span>Cette semaine est paire !</span></p>'
+        '</div><div class="memotri"><b>Matières compostables</b>'
+        '<p class="chapo">Optez pour un composteur</p></div>'
+    )
+    (round_,) = CalendarParser()(SimpleNamespace(text=page))
+    assert (round_.weekdays, round_.parity) == (weekdays, parity)
