@@ -1031,6 +1031,7 @@ If you already have enough information for your municipality/region, you are ver
 <summary>Czech Republic</summary>
 
 - [Dětmarovice (part Glembovec)](/doc/ics/detmarovice_glembovec_cz.md) / detmarovice.cz
+- [KTS Ekologie](/doc/source/svozodpadu_eu.md) / svozodpadu.eu
 - [Litovel](/doc/ics/svoz_litovle_cz.md) / svoz.litovle.cz
 - [Lysá nad Labem](/doc/ics/zhleatherworks_cz.md) / zhleatherworks.cz/waste_calendar
 - [Lázně Bohdaneč](/doc/source/laznebohdanec_cz.md) / lazne.bohdanec.cz/svozovy%2Dkalendar/ms-2523

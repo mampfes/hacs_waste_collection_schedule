@@ -6232,6 +6232,12 @@
       "id": "ics_detmarovice_glembovec_cz"
     },
     {
+      "title": "KTS Ekologie",
+      "module": "svozodpadu_eu",
+      "default_params": {},
+      "id": "svozodpadu_eu"
+    },
+    {
       "title": "Litovel",
       "module": "ics",
       "default_params": {},

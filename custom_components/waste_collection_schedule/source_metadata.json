@@ -1891,6 +1891,13 @@
     },
     "urls": {}
   },
+  "svozodpadu_eu": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/svozodpadu_eu.md",
+    "howto": {
+      "en": "Select your collection area. For YAML configuration, find its ID in the public [KTS area list](https://svozodpadu.eu/api/cities). For example, enter 15 for Holasice."
+    },
+    "urls": {}
+  },
   "ics_svoz_litovle_cz": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/ics/svoz_litovle_cz.md",
     "howto": {
