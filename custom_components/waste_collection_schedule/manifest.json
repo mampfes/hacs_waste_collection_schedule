@@ -23,5 +23,5 @@
     "Babel>=2.12.0",
     "holidays>=0.40,!=0.110"
   ],
-  "version": "3.0.0-beta.14"
+  "version": "3.0.0-beta.15"
 }
