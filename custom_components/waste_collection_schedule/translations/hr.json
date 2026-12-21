@@ -13652,49 +13652,32 @@
         },
         "data_description": {}
       },
-      "args_ics_ekm_mittelsachsen_de": {
+      "args_ekm_mittelsachsen_de": {
         "title": "Konfiguriraj izvor",
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
         "data": {
           "calendar_title": "Naziv kalendara",
-          "file": "File",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Method",
-          "offset": "Offset",
-          "params": "Params",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "URL",
-          "verify_ssl": "Verify Ssl",
-          "version": "Version",
-          "year_field": "Year Field"
+          "city": "Grad",
+          "street": "Ulica"
         },
         "data_description": {
-          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor."
+          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
+          "city": "Vaš grad ili mjesto.",
+          "street": "Naziv vaše ulice."
         }
       },
-      "reconfigure_ics_ekm_mittelsachsen_de": {
+      "reconfigure_ekm_mittelsachsen_de": {
         "title": "Ponovno konfiguriraj izvor",
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
         "data": {
           "calendar_title": "Naziv kalendara",
-          "file": "File",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Method",
-          "offset": "Offset",
-          "params": "Params",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "URL",
-          "verify_ssl": "Verify Ssl",
-          "version": "Version",
-          "year_field": "Year Field"
+          "city": "Grad",
+          "street": "Ulica"
         },
-        "data_description": {}
+        "data_description": {
+          "city": "Vaš grad ili mjesto.",
+          "street": "Naziv vaše ulice."
+        }
       },
       "args_ics_elw_de": {
         "title": "Konfiguriraj izvor",

@@ -15241,10 +15241,10 @@
       "id": "heimat_info_de"
     },
     {
-      "title": "EKM Mittelsachsen GmbH",
-      "module": "ics",
+      "title": "EKM Mittelsachsen",
+      "module": "ekm_mittelsachsen_de",
       "default_params": {},
-      "id": "ics_ekm_mittelsachsen_de"
+      "id": "ekm_mittelsachsen_de"
     },
     {
       "title": "Ellensen",

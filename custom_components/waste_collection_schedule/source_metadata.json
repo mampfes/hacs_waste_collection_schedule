@@ -3212,10 +3212,11 @@
     },
     "urls": {}
   },
-  "ics_ekm_mittelsachsen_de": {
-    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/ics/ekm_mittelsachsen_de.md",
+  "ekm_mittelsachsen_de": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/ekm_mittelsachsen_de.md",
     "howto": {
-      "en": "- Go to <https://www.ekm-mittelsachsen.de/service-dienstleistungen/entsorgungstermine-abfallkalender>\n- Select a year and your location.\n- Right-click on `Digitalen Kalender exportieren` to copy the link.\n- Use this link as the `url` parameter.\n- Replace the year in the pasted link by {%Y}\n"
+      "de": "Wähle den vollständigen Ortsnamen und, falls erforderlich, die Straße. Kalenderjahr und Anbieter-IDs werden automatisch ermittelt.",
+      "en": "Select the full locality name and, if requested, the street. The calendar year and provider IDs are resolved automatically."
     },
     "urls": {}
   },

@@ -2164,7 +2164,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Einbeck (Bezirk 2)](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Eiselfing](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Eisingen](/doc/source/heimat_info_de.md) / heimat-info.de/gemeinden/eisingen/abfallkalender
-- [EKM Mittelsachsen GmbH](/doc/ics/ekm_mittelsachsen_de.md) / ekm-mittelsachsen.de
+- [EKM Mittelsachsen](/doc/source/ekm_mittelsachsen_de.md) / ekm-mittelsachsen.de/service-dienstleistungen/entsorgungstermine-abfallkalender
 - [Ellensen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Ellenz-Poltersdorf](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Ellenz-Poltersdorf (Ellenz)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
