@@ -6807,7 +6807,7 @@
   "brighton_hove_gov_uk": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/brighton_hove_gov_uk.md",
     "howto": {
-      "en": "Enter your postcode and your property's UPRN (https://www.findmyaddress.co.uk/). The council only publishes the next couple of weeks. Garden waste is listed only when the property is subscribed."
+      "en": "Enter your postcode and your property's UPRN (https://www.findmyaddress.co.uk/). The council only publishes the next couple of weeks. Garden waste is listed only when the property is subscribed. Turn on show_unsubscribed_garden_waste to also get its dates as Garden Waste (not subscribed) when it is not, for example to notice a subscription that has lapsed."
     },
     "urls": {
       "url_www_findmyaddress_co_uk": "https://www.findmyaddress.co.uk/"

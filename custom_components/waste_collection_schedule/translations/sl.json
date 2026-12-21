@@ -28374,6 +28374,7 @@
         "data": {
           "calendar_title": "Calendar Title",
           "postcode": "Poštna številka",
+          "show_unsubscribed_garden_waste": "Show Unsubscribed Garden Waste",
           "uprn": "UPRN"
         },
         "data_description": {
@@ -28388,6 +28389,7 @@
         "data": {
           "calendar_title": "Calendar Title",
           "postcode": "Poštna številka",
+          "show_unsubscribed_garden_waste": "Show Unsubscribed Garden Waste",
           "uprn": "UPRN"
         },
         "data_description": {

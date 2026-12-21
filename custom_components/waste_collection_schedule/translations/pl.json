@@ -28376,6 +28376,7 @@
         "data": {
           "calendar_title": "Nazwa kalendarza",
           "postcode": "Kod pocztowy",
+          "show_unsubscribed_garden_waste": "Show Unsubscribed Garden Waste",
           "uprn": "UPRN"
         },
         "data_description": {
@@ -28390,6 +28391,7 @@
         "data": {
           "calendar_title": "Nazwa kalendarza",
           "postcode": "Kod pocztowy",
+          "show_unsubscribed_garden_waste": "Show Unsubscribed Garden Waste",
           "uprn": "UPRN"
         },
         "data_description": {

@@ -28381,6 +28381,7 @@
         "data": {
           "calendar_title": "Kalenterin nimi",
           "postcode": "Postinumero",
+          "show_unsubscribed_garden_waste": "Show Unsubscribed Garden Waste",
           "uprn": "UPRN"
         },
         "data_description": {
@@ -28395,6 +28396,7 @@
         "data": {
           "calendar_title": "Kalenterin nimi",
           "postcode": "Postinumero",
+          "show_unsubscribed_garden_waste": "Show Unsubscribed Garden Waste",
           "uprn": "UPRN"
         },
         "data_description": {

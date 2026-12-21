@@ -28443,6 +28443,7 @@
         "data": {
           "calendar_title": "Calendar Title",
           "postcode": "Postcode",
+          "show_unsubscribed_garden_waste": "Show garden waste without a subscription",
           "uprn": "UPRN"
         },
         "data_description": {
@@ -28457,6 +28458,7 @@
         "data": {
           "calendar_title": "Calendar Title",
           "postcode": "Postcode",
+          "show_unsubscribed_garden_waste": "Show garden waste without a subscription",
           "uprn": "UPRN"
         },
         "data_description": {
