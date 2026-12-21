@@ -4,6 +4,58 @@ All notable changes to this project will be documented in this file.
 
 Releases are listed in reverse chronological order.
 
+## [3.0.0-beta.15] - 2026-12-21
+
+> **This beta is the release candidate for 3.0.0.** The final 3.0.0 is planned for **31 December 2026**. Please test this version now and report problems as [GitHub issues](https://github.com/mampfes/hacs_waste_collection_schedule/issues). Include the integration version, the source name and the relevant logs, and remove addresses and other personal data first.
+>
+> **Changed waste-type names are intended and are not a bug.** Please do not open an issue for them, see "Breaking changes when coming from 2.x" under beta.14 below.
+
+This is a pre-release (beta) following beta.14. It adds 8 new sources and 2 further additions to existing sources, fixes a number of sources, adds Basque and Spanish translations, and raises a repair issue in Home Assistant when a source keeps failing. There are no new breaking changes and nothing is removed or deprecated; the breaking changes listed under beta.14 still apply. Stable installs are unaffected until 3.0.0 ships; to try the beta, opt in via HACS' "show beta versions" toggle.
+
+A warm welcome and huge thank-you to our **first-time contributors** in this release:
+@army113, @AxaliaN, @Dennis90BW, @echopro-create, @ElDany90, @jokinzengotita, @oh-supra, @satu, @sclutzo and @tiefflieger666. 🎉
+Thanks as well to our returning contributors (@bbr111, @bernif68, @bloodscript, @chaudis, @CodeBrauer, @flohzirkus666, @iScabrous, @ksandig, @mhelff) for the fixes and additions below.
+
+### Added Sources
+
+- added EKM Mittelsachsen (ekm_mittelsachsen_de), Germany (thanks @ksandig) (#8619)
+- added Gelbe Tonne München-West (gelbe_tonne_muenchen_west_de), Germany (thanks @mhelff) (#8574)
+- added SAT Servizi Ambientali Territoriali (satservizi_it), Italy, for the province of Savona (thanks @ElDany90) (#8586)
+- added Sopdag (sopdag_se), Sweden (thanks @echopro-create) (#8525)
+- added JKP Grosuplje (jkpg_si), Slovenia, for Grosuplje, Ivančna Gorica and Dobrepolje (thanks @army113) (#8601, follow-up #8609)
+- added OKP Rogaška Slatina (okp_si), Slovenia (thanks @tiefflieger666) (#8589)
+- added Anne Arundel County, MD (anne_arundel_county_md_us), USA (thanks @sclutzo) (#8555)
+- added Howard County, MD (howard_county_md_us), USA (thanks @sclutzo) (#8603)
+- added a `garden_waste` option to brighton_hove_gov_uk to show garden waste without a subscription (thanks @satu) (#8617)
+- added the labelled municipalities of openerz_metaodi_ch as regions (thanks @flohzirkus666) (#8580)
+
+### Fixed Sources
+
+- fixed buergerportal_de: match street names case-insensitively (thanks @AxaliaN) (#8620), classify Kleve's bookable Wertstoffe round correctly (thanks @AxaliaN) (#8621), and refresh the region registry (#8608)
+- fixed the AWIDO Rems-Murr-Kreis (rmk) waste-type labels (thanks @Dennis90BW) (#8614)
+- fixed the waste-type labels that were still unresolved across several sources (#8627)
+- fixed crawley_gov_uk: roll year-less dates into the next year in December (#8629)
+- fixed flintshire_gov_uk: complete the missing intermediate certificate via tls.AIA (#8628)
+- fixed westoxon_gov_uk and cotswold_gov_uk: use tls.AIA for an incomplete certificate chain (thanks @iScabrous) (#8592)
+- fixed mpo_krakow_pl: use the new harmonogram.mpo.krakow.pl JSON API (#8610)
+- fixed kositeast_sk: support 2027 calendars (#8596)
+- fixed kvatg_ch: correct holiday and weekly collections in the 2027 plans (thanks @flohzirkus666) (#8581)
+- fixed amberg_de: support the renamed 2027 calendar files and fetch the current and next year (#8583)
+- fixed app_abfallplus_de: map the Bonn waste types, merge "(verlegt)" and add a Bonn test recording (#8584)
+- fixed vattenmiljoresurs_se: match the right address and suggest alternatives (thanks @chaudis) (#8578)
+- fixed umweltprofis: send the parent id of the lookups by POST (thanks @bernif68) (#8599), and point the URL and HOWTO at www.ooe-umweltverbaende.at (thanks @bernif68) (#8600)
+- fixed feuerthalen: read every current calendar PDF and ignore the hidden old grid (thanks @oh-supra) (#8591)
+- fixed the Mainhausen ICS instructions and feeds for all four districts (thanks @bloodscript) (#8575)
+
+### Other
+
+- added a repair issue in Home Assistant when a source keeps failing (thanks @CodeBrauer) (#8597)
+- added Basque translations (thanks @jokinzengotita) (#8420, #8630) and Spanish translations (thanks @jokinzengotita) (#8418)
+- fixed the config flow: show readable provider names after selection (thanks @sclutzo) (#8605) and name the difference between identically titled providers (#8607)
+- fixed the schedule cache: preserve schedules when exact customization rules are reordered (thanks @ksandig) (#8618)
+- fixed the `holidays` requirement: allow 0.111 and exclude only 0.110 (#8606)
+- tests and docs: Petawawa holiday-shift check (#8611), codespell handling for satservizi_it (#8594), and 2.x is now frozen, all PRs target `release/3.0.0` (#8576)
+
 ## [3.0.0-beta.14] - 2026-12-17
 
 > **This beta is the release candidate for 3.0.0.** The final 3.0.0 is planned for **31 December 2026**. Please test this version now and report problems as [GitHub issues](https://github.com/mampfes/hacs_waste_collection_schedule/issues). Include the integration version, the source name and the relevant logs, and remove addresses and other personal data first.
