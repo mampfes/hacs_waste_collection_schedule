@@ -9408,10 +9408,13 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
+          "garden_waste_plan": "Zbiranje zelenega odpada",
+          "location": "Lokacija zbiranja",
           "street_name": "Ulica"
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
+          "location": "Izberite svojo lokacijo na zemljevidu.",
           "street_name": "Ime vaše ulice."
         }
       },
@@ -9420,9 +9423,12 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
+          "garden_waste_plan": "Zbiranje zelenega odpada",
+          "location": "Lokacija zbiranja",
           "street_name": "Ulica"
         },
         "data_description": {
+          "location": "Izberite svojo lokacijo na zemljevidu.",
           "street_name": "Ime vaše ulice."
         }
       },

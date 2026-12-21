@@ -9410,10 +9410,13 @@
         "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernavn",
+          "garden_waste_plan": "Hageavfallsinnsamling",
+          "location": "Hentested",
           "street_name": "Gate"
         },
         "data_description": {
           "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
+          "location": "Velg posisjonen din på kartet.",
           "street_name": "Gatenavnet ditt."
         }
       },
@@ -9422,9 +9425,12 @@
         "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernavn",
+          "garden_waste_plan": "Hageavfallsinnsamling",
+          "location": "Hentested",
           "street_name": "Gate"
         },
         "data_description": {
+          "location": "Velg posisjonen din på kartet.",
           "street_name": "Gatenavnet ditt."
         }
       },

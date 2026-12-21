@@ -9410,10 +9410,13 @@
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
         "data": {
           "calendar_title": "Título del calendario",
+          "garden_waste_plan": "Recogida de residuos de jardín",
+          "location": "Lugar de recogida",
           "street_name": "Calle"
         },
         "data_description": {
           "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
+          "location": "Selecciona tu ubicación en el mapa.",
           "street_name": "El nombre de tu calle."
         }
       },
@@ -9422,9 +9425,12 @@
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
         "data": {
           "calendar_title": "Título del calendario",
+          "garden_waste_plan": "Recogida de residuos de jardín",
+          "location": "Lugar de recogida",
           "street_name": "Calle"
         },
         "data_description": {
+          "location": "Selecciona tu ubicación en el mapa.",
           "street_name": "El nombre de tu calle."
         }
       },

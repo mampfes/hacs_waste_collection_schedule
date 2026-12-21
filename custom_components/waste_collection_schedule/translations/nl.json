@@ -9410,10 +9410,13 @@
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
         "data": {
           "calendar_title": "Kalendertitel",
+          "garden_waste_plan": "Inzameling van tuinafval",
+          "location": "Locatie van afvalinzameling",
           "street_name": "Straat"
         },
         "data_description": {
           "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
+          "location": "Selecteer uw locatie op de kaart.",
           "street_name": "Uw straatnaam."
         }
       },
@@ -9422,9 +9425,12 @@
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
         "data": {
           "calendar_title": "Kalendertitel",
+          "garden_waste_plan": "Inzameling van tuinafval",
+          "location": "Locatie van afvalinzameling",
           "street_name": "Straat"
         },
         "data_description": {
+          "location": "Selecteer uw locatie op de kaart.",
           "street_name": "Uw straatnaam."
         }
       },

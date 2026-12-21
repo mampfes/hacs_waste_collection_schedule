@@ -9410,10 +9410,13 @@
         "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
         "data": {
           "calendar_title": "Titre du Calendrier",
+          "garden_waste_plan": "Collecte des déchets végétaux",
+          "location": "Point de collecte",
           "street_name": "Rue"
         },
         "data_description": {
           "calendar_title": "Un nom plus lisible ou convivial pour le calendrier des déchets. Si aucun n'est fourni, le nom renvoyé par la source sera utilisé.",
+          "location": "Sélectionnez votre emplacement sur la carte.",
           "street_name": "Le nom de votre rue."
         }
       },
@@ -9422,9 +9425,12 @@
         "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
         "data": {
           "calendar_title": "Titre du Calendrier",
+          "garden_waste_plan": "Collecte des déchets végétaux",
+          "location": "Point de collecte",
           "street_name": "Rue"
         },
         "data_description": {
+          "location": "Sélectionnez votre emplacement sur la carte.",
           "street_name": "Le nom de votre rue."
         }
       },

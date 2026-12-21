@@ -9410,10 +9410,13 @@
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
         "data": {
           "calendar_title": "Naziv kalendara",
+          "garden_waste_plan": "Odvoz vrtnog otpada",
+          "location": "Lokacija odvoza",
           "street_name": "Ulica"
         },
         "data_description": {
           "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
+          "location": "Odaberite svoju lokaciju na karti.",
           "street_name": "Naziv vaše ulice."
         }
       },
@@ -9422,9 +9425,12 @@
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
         "data": {
           "calendar_title": "Naziv kalendara",
+          "garden_waste_plan": "Odvoz vrtnog otpada",
+          "location": "Lokacija odvoza",
           "street_name": "Ulica"
         },
         "data_description": {
+          "location": "Odaberite svoju lokaciju na karti.",
           "street_name": "Naziv vaše ulice."
         }
       },

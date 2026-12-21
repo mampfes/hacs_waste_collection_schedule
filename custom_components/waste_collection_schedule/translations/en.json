@@ -9431,10 +9431,13 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
+          "garden_waste_plan": "Garden waste collection",
+          "location": "Collection location",
           "street_name": "Street"
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
+          "location": "Select your location on the map.",
           "street_name": "Your street name."
         }
       },
@@ -9443,9 +9446,12 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
+          "garden_waste_plan": "Garden waste collection",
+          "location": "Collection location",
           "street_name": "Street"
         },
         "data_description": {
+          "location": "Select your location on the map.",
           "street_name": "Your street name."
         }
       },

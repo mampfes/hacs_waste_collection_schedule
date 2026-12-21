@@ -9410,10 +9410,13 @@
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernamn",
+          "garden_waste_plan": "Trädgårdsavfallsinsamling",
+          "location": "Hämtningsplats",
           "street_name": "Gata"
         },
         "data_description": {
           "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
+          "location": "Välj din plats på kartan.",
           "street_name": "Ditt gatunamn."
         }
       },
@@ -9422,9 +9425,12 @@
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernamn",
+          "garden_waste_plan": "Trädgårdsavfallsinsamling",
+          "location": "Hämtningsplats",
           "street_name": "Gata"
         },
         "data_description": {
+          "location": "Välj din plats på kartan.",
           "street_name": "Ditt gatunamn."
         }
       },

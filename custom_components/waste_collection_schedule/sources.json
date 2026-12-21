@@ -22818,9 +22818,7 @@
     {
       "title": "Stadt B\u00fcnde",
       "module": "ics",
-      "default_params": {
-        "regex": "B\u00dc (.*): B\u00fcnde"
-      },
+      "default_params": {},
       "id": "ics_buende_de"
     },
     {

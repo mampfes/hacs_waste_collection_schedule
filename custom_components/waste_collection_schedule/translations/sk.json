@@ -9410,10 +9410,13 @@
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
         "data": {
           "calendar_title": "Názov kalendára",
+          "garden_waste_plan": "Zber záhradného odpadu",
+          "location": "Miesto zberu",
           "street_name": "Ulica"
         },
         "data_description": {
           "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
+          "location": "Vyberte svoju polohu na mape.",
           "street_name": "Názov vašej ulice."
         }
       },
@@ -9422,9 +9425,12 @@
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
         "data": {
           "calendar_title": "Názov kalendára",
+          "garden_waste_plan": "Zber záhradného odpadu",
+          "location": "Miesto zberu",
           "street_name": "Ulica"
         },
         "data_description": {
+          "location": "Vyberte svoju polohu na mape.",
           "street_name": "Názov vašej ulice."
         }
       },

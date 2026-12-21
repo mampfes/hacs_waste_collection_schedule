@@ -9415,10 +9415,13 @@
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi",
+          "garden_waste_plan": "Puutarhajätteen keräys",
+          "location": "Keräyspaikka",
           "street_name": "Katu"
         },
         "data_description": {
           "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
+          "location": "Valitse sijaintisi kartalta.",
           "street_name": "Kadun nimi."
         }
       },
@@ -9427,9 +9430,12 @@
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi",
+          "garden_waste_plan": "Puutarhajätteen keräys",
+          "location": "Keräyspaikka",
           "street_name": "Katu"
         },
         "data_description": {
+          "location": "Valitse sijaintisi kartalta.",
           "street_name": "Kadun nimi."
         }
       },

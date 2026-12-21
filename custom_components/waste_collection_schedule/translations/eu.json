@@ -9410,10 +9410,13 @@
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
         "data": {
           "calendar_title": "Egutegiaren izenburua",
+          "garden_waste_plan": "Lorategiko hondakinen bilketa",
+          "location": "Bilketako kokapena",
           "street_name": "Kalea"
         },
         "data_description": {
           "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
+          "location": "Hautatu zure kokapena mapan.",
           "street_name": "Zure kalearen izena."
         }
       },
@@ -9422,9 +9425,12 @@
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
         "data": {
           "calendar_title": "Egutegiaren izenburua",
+          "garden_waste_plan": "Lorategiko hondakinen bilketa",
+          "location": "Bilketako kokapena",
           "street_name": "Kalea"
         },
         "data_description": {
+          "location": "Hautatu zure kokapena mapan.",
           "street_name": "Zure kalearen izena."
         }
       },

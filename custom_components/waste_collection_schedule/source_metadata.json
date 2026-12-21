@@ -2400,8 +2400,8 @@
   "toulouse_metropole_fr": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/toulouse_metropole_fr.md",
     "howto": {
-      "en": "Enter your street name exactly as it appears on the Toulouse Métropole open data portal. You can look it up at: https://data.toulouse-metropole.fr/explore/dataset/dechets-collecte-des-ordures-menageres/table/",
-      "fr": "Saisissez le nom de votre voie tel qu'il apparaît sur le portail open data de Toulouse Métropole. Vous pouvez le retrouver ici : https://data.toulouse-metropole.fr/explore/dataset/dechets-collecte-des-ordures-menageres/table/"
+      "en": "Choose one method: select a point on the map (recommended) or enter a street name. Place the pin where your bins are collected, within 100 m of a collection street. Use the map to distinguish streets with the same name or different collection sections. In YAML, use `location` with numeric `latitude` and `longitude`, or use `street_name` instead. Street-name lookup only provides household waste and recycling dates. With a map point, garden waste dates are included for the free plan by default. Select 'No collection' to skip this calendar or 'Paid collection' if subscribed. In YAML, use `garden_waste_plan: none`, `free`, or `paid`.",
+      "fr": "Choisissez une seule méthode : sélectionnez un point sur la carte (recommandé) ou saisissez un nom de rue. Placez le repère à l'endroit où vos bacs sont collectés, à moins de 100 m d'une voie collectée. Utilisez la carte pour distinguer les rues de même nom ou les différents tronçons de collecte. En YAML, utilisez `location` avec `latitude` et `longitude` en nombres, ou utilisez `street_name` à la place. La recherche par nom de rue ne fournit que les dates des ordures ménagères et de la collecte sélective. Avec un point sur la carte, le calendrier des déchets végétaux utilise le forfait gratuit par défaut. Sélectionnez « Pas de collecte » pour ne pas afficher ce calendrier, ou « Collecte payante » si vous y êtes abonné. En YAML, utilisez `garden_waste_plan: none`, `free` ou `paid`."
     },
     "urls": {}
   },
@@ -3901,8 +3901,8 @@
   "ics_buende_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/ics/buende_de.md",
     "howto": {
-      "de": "- Besuchen Sie <https://www.buende.de/Stadtleben/Umwelt-I-Klima/Abfall/Abfallkalender-online/> und wählen Sie Ihre Straße.\n- Klicken Sie mit der rechten Maustaste auf \"Export in Kalenderanwendung\" und kopieren Sie die Linkadresse, um die ICAL-URL zu erhalten.\n- Verwenden Sie diesen Link als `url`-Parameter.\n- Ersetzen Sie das Jahr (`vJ=2025`) durch `{%Y}` in der URL.\n- Sie können den `regex`-Parameter auf \"BÜ (.*): Bünde\" setzen, um bessere Titel zu erhalten.\n",
-      "en": "- Visit <https://www.buende.de/Stadtleben/Umwelt-I-Klima/Abfall/Abfallkalender-online/> and select your street.\n- Right-click \"Export in Kalenderanwendung\" and copy the link address to get an ICAL link.\n- Use this link as the `url` parameter.\n- Replace the year (`vJ=2025`) with `{%Y}` in the URL.\n- You may want to set the `regex` parameter to \"BÜ (.*): Bünde\" to get better titles.\n"
+      "de": "- Besuchen Sie <https://www.buende.de/abfallkalender> und wählen Sie Ihre Straße.\n- Suchen Sie in der Adresse der Ergebnisseite nach `pois=` und notieren Sie den Wert dahinter, das ist die ID Ihrer Straße (z. B. `3850.3` für die Adalbert-Stifter-Straße).\n- Verwenden Sie `https://www.buende.de/output/options.php?ModID=48&call=ical&pois=STRASSEN_ID` als `url`-Parameter und ersetzen Sie `STRASSEN_ID` durch Ihren Wert.\n- Fügen Sie keinen `monat`-Parameter hinzu, er blendet alle Abholungen vor diesem Monat aus.\n",
+      "en": "- Visit <https://www.buende.de/abfallkalender> and select your street.\n- Look for `pois=` in the address of the result page and note the value behind it, this is the ID of your street (e.g. `3850.3` for Adalbert-Stifter-Straße).\n- Use `https://www.buende.de/output/options.php?ModID=48&call=ical&pois=STREET_ID` as the `url` parameter and replace `STREET_ID` with your value.\n- Do not add a `monat` parameter, it hides all collections before that month.\n"
     },
     "urls": {}
   },

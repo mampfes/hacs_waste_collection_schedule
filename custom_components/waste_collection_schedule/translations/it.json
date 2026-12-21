@@ -9410,10 +9410,13 @@
         "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
         "data": {
           "calendar_title": "Nome Calendario",
+          "garden_waste_plan": "Raccolta dei rifiuti vegetali",
+          "location": "Posizione di raccolta",
           "street_name": "Via"
         },
         "data_description": {
           "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
+          "location": "Selezionate la vostra posizione sulla mappa.",
           "street_name": "Il nome della vostra via."
         }
       },
@@ -9422,9 +9425,12 @@
         "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Per maggiori informazioni: {docs_url}.",
         "data": {
           "calendar_title": "Nome Calendario",
+          "garden_waste_plan": "Raccolta dei rifiuti vegetali",
+          "location": "Posizione di raccolta",
           "street_name": "Via"
         },
         "data_description": {
+          "location": "Selezionate la vostra posizione sulla mappa.",
           "street_name": "Il nome della vostra via."
         }
       },

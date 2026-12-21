@@ -9410,10 +9410,13 @@
         "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
         "data": {
           "calendar_title": "Kalender Titel",
+          "garden_waste_plan": "Haveaffaldsindsamling",
+          "location": "Afhentningssted",
           "street_name": "Gade"
         },
         "data_description": {
           "calendar_title": "Et mere læsevenligt eller brugervenligt navn til affaldskalenderen. Hvis der ikke angives noget, bruges det navn, som kilden returnerer.",
+          "location": "Vælg din lokation på kortet.",
           "street_name": "Dit gadenavn"
         }
       },
@@ -9422,9 +9425,12 @@
         "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
         "data": {
           "calendar_title": "Kalender Titel",
+          "garden_waste_plan": "Haveaffaldsindsamling",
+          "location": "Afhentningssted",
           "street_name": "Gade"
         },
         "data_description": {
+          "location": "Vælg din lokation på kortet.",
           "street_name": "Dit gadenavn"
         }
       },
