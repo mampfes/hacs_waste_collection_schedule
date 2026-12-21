@@ -9045,6 +9045,13 @@
     },
     "urls": {}
   },
+  "anne_arundel_county_md_us": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/anne_arundel_county_md_us.md",
+    "howto": {
+      "en": "Enter the house number and street as shown in county records, followed by a comma and ZIP code. Include a street suffix if the address has one. City and state are optional. Abbreviate a directional prefix, such as N or NW. Dates for years without a published county holiday schedule are provisional."
+    },
+    "urls": {}
+  },
   "baltimore_county_md_us": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/baltimore_county_md_us.md",
     "howto": {

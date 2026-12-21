@@ -35674,6 +35674,29 @@
           "address": "Zure helbide osoa."
         }
       },
+      "args_anne_arundel_county_md_us": {
+        "title": "Konfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "address": "Helbidea"
+        },
+        "data_description": {
+          "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
+          "address": "Zure helbide osoa."
+        }
+      },
+      "reconfigure_anne_arundel_county_md_us": {
+        "title": "Birkonfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "address": "Helbidea"
+        },
+        "data_description": {
+          "address": "Zure helbide osoa."
+        }
+      },
       "args_baltimore_county_md_us": {
         "title": "Konfiguratu iturria",
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",

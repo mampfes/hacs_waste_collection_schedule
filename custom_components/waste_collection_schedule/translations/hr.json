@@ -35674,6 +35674,29 @@
           "address": "Vaša potpuna adresa."
         }
       },
+      "args_anne_arundel_county_md_us": {
+        "title": "Konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "address": "Adresa"
+        },
+        "data_description": {
+          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
+          "address": "Vaša potpuna adresa."
+        }
+      },
+      "reconfigure_anne_arundel_county_md_us": {
+        "title": "Ponovno konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "address": "Adresa"
+        },
+        "data_description": {
+          "address": "Vaša potpuna adresa."
+        }
+      },
       "args_baltimore_county_md_us": {
         "title": "Konfiguriraj izvor",
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
