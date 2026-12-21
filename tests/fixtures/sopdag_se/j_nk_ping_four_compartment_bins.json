@@ -1,0 +1,63 @@
+{
+  "recorded_at": "2026-12-15",
+  "interactions": [
+    {
+      "key": "GET https://sopdag.se/api/v1/search 5e2bca0727",
+      "method": "GET",
+      "url": "https://sopdag.se/api/v1/search",
+      "final_url": "https://sopdag.se/api/v1/search?kommun=0680&q=Bj%C3%B6rkv%C3%A4gen+3%2C+J%C3%B6nk%C3%B6ping",
+      "body": "{\"params\":[[\"kommun\",\"0680\"],[\"q\",\"Bj\u00f6rkv\u00e4gen 3, J\u00f6nk\u00f6ping\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "date": "Tue, 15 Dec 2026 12:45:51 GMT",
+        "content-type": "application/json",
+        "cache-control": "public, max-age=300",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "cross-origin-opener-policy": "same-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), interest-cohort=()",
+        "referrer-policy": "same-origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=c%2B4%2BSDMplj1oWIt8BZeyEJObFSVeSnwA0ebu8mCi36ShVmm%2FvYf2wu9v1P%2BOeFUvaJdZDKjegqnsyw%2FlUZYJEi7AiEhAL6u1XH9yWUIQTA9%2FkcwhG64t9i3fGfA%3D\"}]}",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "content-encoding": "zstd",
+        "server": "cloudflare",
+        "cf-ray": "a6a58c3d3ddf3ca8-CPH",
+        "alt-svc": "h3=\":443\"; ma=86400"
+      },
+      "content_b64": "eyJoaXRzIjpbeyJzb3VyY2VJZCI6Imp1bmUiLCJyZWYiOiJCasO2cmt2w6RnZW4gMywgSsOWTkvDllBJTkcgKDI3NDI4KSIsImxhYmVsIjoiQmrDtnJrdsOkZ2VuIDMsIErDtm5rw7ZwaW5nIiwic3RyZWV0IjoiQmrDtnJrdsOkZ2VuIDMiLCJsb2NhbGl0eSI6IkrDtm5rw7ZwaW5nIn1dLCJzdXBwb3J0ZWQiOnRydWUsInBhcnRpYWwiOmZhbHNlfQ=="
+    },
+    {
+      "key": "GET https://sopdag.se/api/v1/schedule 60113c1789",
+      "method": "GET",
+      "url": "https://sopdag.se/api/v1/schedule",
+      "final_url": "https://sopdag.se/api/v1/schedule?source=june&ref=Bj%C3%B6rkv%C3%A4gen+3%2C+J%C3%96NK%C3%96PING+%2827428%29",
+      "body": "{\"params\":[[\"ref\",\"Bj\u00f6rkv\u00e4gen 3, J\u00d6NK\u00d6PING (27428)\"],[\"source\",\"june\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "date": "Tue, 15 Dec 2026 12:45:53 GMT",
+        "content-type": "application/json",
+        "cache-control": "private, max-age=600",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "cross-origin-opener-policy": "same-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), interest-cohort=()",
+        "referrer-policy": "same-origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=%2F6i4l4eeVSLfttVo7AZk2Uw69xPTDhe8i2EgbbTQj9KurPAiAi3lfIozDxXICJqb5IgI06KPKKEC1JBCjEsh2PbkSP7EMDlIUVCW5%2FlDYkIMFCGEXm5uplcvX90%3D\"}]}",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "content-encoding": "zstd",
+        "server": "cloudflare",
+        "cf-ray": "a6a58c3d8e5a3ca8-CPH",
+        "alt-svc": "h3=\":443\"; ma=86400"
+      },
+      "content_b64": "eyJzY2hlZHVsZSI6eyJzb3VyY2VJZCI6Imp1bmUiLCJyZWYiOiJCasO2cmt2w6RnZW4gMywgSsOWTkvDllBJTkcgKDI3NDI4KSIsImFkZHJlc3MiOiJCasO2cmt2w6RnZW4gMywgSsO2bmvDtnBpbmciLCJjb250YWluZXJzIjpbeyJpZCI6IjAtRk5JIEvDpHJsIDEiLCJsYWJlbCI6IkZ5cmZhY2tza8OkcmwgMSIsImZyYWN0aW9ucyI6WyJtYXQiLCJyZXN0IiwidGlkbmluZ2FyIiwiZ2xhc19mYXJnYXQiXSwic2l6ZUxpdHJlcyI6MzcwLCJmcmVxdWVuY3lUZXh0IjoiRnJlZGFnIGrDpG1uIHZlY2thLCBoZWzDpXIiLCJwaWNrdXBzUGVyWWVhciI6MjYsInBpY2t1cHMiOlt7ImRhdGUiOiIyMDI2LTEyLTIzIiwib3JpZ2luIjoic291cmNlIiwibW92ZWRGcm9tIjoiMjAyNi0xMi0yNSJ9XX0seyJpZCI6IjEtRk5JIEvDpHJsIDIiLCJsYWJlbCI6IkZ5cmZhY2tza8OkcmwgMiIsImZyYWN0aW9ucyI6WyJwYXBwZXIiLCJwbGFzdCIsIm1ldGFsbCIsImdsYXNfb2ZhcmdhdCJdLCJzaXplTGl0cmVzIjozNzAsImZyZXF1ZW5jeVRleHQiOiJPbnNkYWcgasOkbW4gdmFyIDQ6ZSB2ZWNrYSBzdGFydHZlY2thIDIsIGhlbMOlciIsInBpY2t1cHNQZXJZZWFyIjoxMywicGlja3VwcyI6W3siZGF0ZSI6IjIwMjctMDEtMTMiLCJvcmlnaW4iOiJzb3VyY2UifSx7ImRhdGUiOiIyMDI3LTAyLTEwIiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTAzLTEwIiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTA0LTA3Iiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTA1LTA1Iiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTA2LTAyIiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTA2LTMwIiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTA3LTI4Iiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTA4LTI1Iiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTA5LTIyIiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTEwLTIwIiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTExLTE3Iiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTEyLTE1Iiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI4LTAxLTEyIiwib3JpZ2luIjoiY29tcHV0ZWQifV19XSwiZmV0Y2hlZEF0IjoiMjAyNi0xMi0xNVQxMjo0NTo1My4yNzRaIn0sInNvdXJjZSI6eyJpZCI6Imp1bmUiLCJuYW1lIjoiSnVuZSBBdmZhbGwgJiBNaWxqw7YiLCJ3ZWJzaXRlIjoiaHR0cHM6Ly93d3cuanVuZWF2ZmFsbC5zZS9zb3BoYW10bmluZy9uYXIta29tbWVyLXNvcGJpbGVuL3Nvay1kaW4tdG9tbmluZ3NkYWciLCJob2xpZGF5UG9saWN5IjoibW92ZXMifSwia29tbXVuIjoiMDY4MCJ9"
+    }
+  ]
+}
