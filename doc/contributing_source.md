@@ -666,6 +666,12 @@ A source must not silently return an empty list when the input did not resolve:
 | `SourceArgumentRequiredWithSuggestions` | as above, with suggested values |
 | `SourcePermanentError` | fetching cannot work again until the user changes the configuration, e.g. a retired API key; raises a repair issue right away, so not for errors that can be temporary (such as a generic 403) |
 
+### Providers that drop the current year early
+
+Some providers only offer next year's schedule from December on, so a successful fetch would remove the remaining dates of the current year. If the provider still offers the current year in any way the source can request, request both years and merge them in the source. Only if it really stops offering the current year, set `KEEP_CURRENT_YEAR = True`.
+
+`SourceShell` then keeps the remaining current-year collections of the previous fetch until December 31, as long as the new fetch is not empty and contains no date in the current year. As soon as it contains one, the new data replaces the old completely, so a moved or cancelled date is never overridden.
+
 ### Error handling policy: a bad record vs a changed response
 
 Distinguish one malformed record from a provider whose whole response shape has
@@ -705,6 +711,7 @@ On a pipeline source the metadata lives on the class:
 | `PARAMS` | list | Typed `ConfigParam` descriptors driving the config flow and validation. |
 | `HOWTO` | dict | Optional per-language guidance shown above the config form. Keys must be in the supported set: `en`, `de`, `it`, `fr`, `nl`, `sl`, `da`, `fi`, `sv`, `nb`, `sk`, `hr`. |
 | `RAISE_ON_EMPTY` | bool | Optional. `True` for address/lookup sources so an empty result raises. |
+| `KEEP_CURRENT_YEAR` | bool | Optional. Default `False`. `True` only for a provider that stops offering the current year early (see "Providers that drop the current year early", above). |
 | `IGNORE_DUPLICATES_DEFAULT` | bool | Optional. Default `False`. The source's own recommendation for the end-user "Ignore Duplicate Entries per Day" option (`ignore_duplicates`) — the value it's preselected with the first time a user opens this source's config-entry options, before they've explicitly chosen either way. A legacy source declares the same name as a plain module-level variable instead (no `BaseSource` class to hang it on). Set `True` when a `type_value_map` collapses labels whose underlying schedules can land on the same day for some occurrences (see "Carrying the provider's raw label", above); leave unset otherwise. Never changes anything on its own — the actual merge happens in `SourceShell`, keyed on the user's stored choice (or this default, until they make one), never inside `fetch()` itself, so a bare `Source().fetch()` call (offline fixtures, `test_sources.py -l`, `dump_collections.py`) always sees the raw, un-merged output. |
 | `SOURCE_CODEOWNERS` | list | Optional. GitHub handles (each starting with `@`) who maintain this source. Feeds `.github/source_owners.json` and the notify-source-owners workflow. Strongly encouraged. |
 | `REGIONS` | list or callable | Optional. The regions one structure covers, as `region(title, **params)` entries (`waste_collection_schedule.regions`); each becomes its own README / `sources.json` listing with its `params` pre-filled. Inline for a handful (see `mulhouse_alsace_fr.py`); `regions.from_yaml(...)` for a registry (see below, and `abfall_io.py`). |

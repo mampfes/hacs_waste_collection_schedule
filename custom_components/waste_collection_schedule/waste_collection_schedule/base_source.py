@@ -120,6 +120,11 @@ class BaseSource(ABC, Generic[ParserType, TransformerType]):
     # legitimately have no collections in the current window.
     RAISE_ON_EMPTY: bool = False
 
+    # When True, SourceShell keeps the rest of the current year from the previous
+    # fetch while a new one only has later years. Only for providers that stop
+    # offering the current year early and cannot be asked for both years.
+    KEEP_CURRENT_YEAR: bool = False
+
     # Declarative default for the user-facing "Ignore Duplicate Entries per
     # Day" option (SourceShell's ``ignore_duplicates``, set in the HA options
     # flow). Read by SourceShell.create()/the config flow as the pre-filled
