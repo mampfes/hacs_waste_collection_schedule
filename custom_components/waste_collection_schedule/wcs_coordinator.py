@@ -1,7 +1,5 @@
 import asyncio
 import datetime
-import hashlib
-import json
 import logging
 from copy import copy
 from dataclasses import dataclass, field
@@ -24,6 +22,7 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, Upda
 
 from . import const
 from .waste_collection_schedule import CollectionAggregator, SourceShell
+from .waste_collection_schedule.schedule_cache_key import ScheduleCacheKey
 from .waste_collection_schedule.service.DeviceKeyStore import get_device_key_store
 
 _LOGGER = logging.getLogger(__name__)
@@ -124,14 +123,12 @@ class WCSCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._setup_timed_out = False
         # Fixed at creation: a fetch that outlives a reconfigure must not save
         # the old address's schedule under the new configuration's key.
-        shaping = [
+        self._schedule_cache_key = ScheduleCacheKey(
             source,
             {k: config_entry.options.get(k) for k in CACHE_KEY_OPTIONS},
-            # pairs, not a dict: glob rules match in definition order
-            list(config_entry.options.get(const.CONF_CUSTOMIZE, {}).items()),
-        ]
-        dump = json.dumps(shaping, sort_keys=True, default=str)
-        self._cache_key = hashlib.sha256(dump.encode()).hexdigest()
+            config_entry.options.get(const.CONF_CUSTOMIZE, {}),
+        )
+        self._cache_key = self._schedule_cache_key.digest
         self._fetch_tracker: CALLBACK_TYPE | None = None
         self._day_switch_tracker: CALLBACK_TYPE | None = None
         self._midnight_tracker: CALLBACK_TYPE | None = None
@@ -173,7 +170,9 @@ class WCSCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             async with self._fetch_state.cache_lock:
                 data = await self._store.async_load()
             # a reconfigured entry keeps its ID; never show the old address's dates
-            if not isinstance(data, dict) or data.get("key") != self._cache_key:
+            if not isinstance(data, dict) or not self._schedule_cache_key.matches(
+                data.get("key")
+            ):
                 return False
             entries, sensor_entries = (
                 [Collection.from_storage_dict(e) for e in data[key]]

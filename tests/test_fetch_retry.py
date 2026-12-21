@@ -938,3 +938,166 @@ def test_abfall_io_reports_a_rejected_key_as_permanent() -> None:
     for retriever in (AbfallIoRetriever(), AbfallIoGraphQLRetriever()):
         with pytest.raises(SourcePermanentError, match="retired"):
             retriever(source)
+
+
+def _legacy_schedule_key(source, options, rules):
+    import hashlib
+    import json
+
+    dump = json.dumps(
+        [source, options, list(rules.items())], sort_keys=True, default=str
+    )
+    return hashlib.sha256(dump.encode()).hexdigest()
+
+
+def test_schedule_cache_key_recovers_reordered_exact_rules():
+    from waste_collection_schedule.schedule_cache_key import ScheduleCacheKey
+
+    source = {"name": "fixture", "args": {"city": "Falkenau"}}
+    options = {
+        "day_offset": None,
+        "ignore_duplicates": None,
+        "show_original_label": None,
+    }
+    rules = {
+        "general_waste": {"alias": "Restmüll", "show": True},
+        "paper": {"alias": "Papier", "show": True},
+        "recyclables": {"alias": "Leichtstoffe", "show": True},
+        "organic": {"show": False},
+    }
+    old = _legacy_schedule_key(source, options, rules)
+    reordered = dict(sorted(rules.items()))
+    before = ScheduleCacheKey(source, options, rules)
+    after = ScheduleCacheKey(source, options, reordered)
+    assert old != after.digest
+    assert before.digest == after.digest
+    assert after.matches(old)
+    assert not ScheduleCacheKey(
+        {**source, "args": {"city": "Other"}}, options, reordered
+    ).matches(old)
+    assert not ScheduleCacheKey(
+        source, {**options, "day_offset": 1}, reordered
+    ).matches(old)
+    assert not ScheduleCacheKey(
+        source, options, {**reordered, "organic": {"show": True}}
+    ).matches(old)
+    assert not after.matches(None)
+    rules["organic"]["show"] = True
+    assert before.digest == after.digest and before.matches(old)
+
+
+def test_schedule_cache_key_keeps_wildcard_priority_and_bounds_legacy_search():
+    from waste_collection_schedule.schedule_cache_key import ScheduleCacheKey
+
+    original = {
+        "paper": {"alias": "A"},
+        "P*": {"show": False},
+        "?aper": {"show": True},
+        "organic": {"show": False},
+    }
+    source, options = {}, {}
+    old = _legacy_schedule_key(source, options, original)
+    same_priority = {k: original[k] for k in ("organic", "P*", "paper", "?aper")}
+    different_priority = {k: original[k] for k in ("?aper", "paper", "P*", "organic")}
+    first = ScheduleCacheKey(source, options, original)
+    second = ScheduleCacheKey(source, options, same_priority)
+    reversed_globs = ScheduleCacheKey(source, options, different_priority)
+    assert first.digest == second.digest
+    assert second.matches(old)
+    assert reversed_globs.digest != first.digest
+    assert not reversed_globs.matches(old)
+    assert not reversed_globs.matches(first.digest)
+    many = {str(i): {"show": True} for i in range(7)}
+    descending = dict(reversed(many.items()))
+    assert (
+        ScheduleCacheKey(source, options, many).digest
+        == ScheduleCacheKey(source, options, descending).digest
+    )
+    assert not ScheduleCacheKey(source, options, many).matches(
+        _legacy_schedule_key(source, options, descending)
+    )
+    assert ScheduleCacheKey(source, options, descending).matches(
+        _legacy_schedule_key(source, options, descending)
+    )
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("legacy", [False, True])
+@pytest.mark.parametrize(
+    "running_entry",
+    [
+        {
+            "options": {
+                "customize": {
+                    "general_waste": {"show": True},
+                    "paper": {"show": True, "use_dedicated_calendar": True},
+                    "recyclables": {"show": True},
+                    "organic": {"show": False},
+                }
+            }
+        }
+    ],
+    indirect=True,
+)
+async def test_restart_after_config_storage_reorders_exact_rules(
+    running_entry, ha, monkeypatch, legacy
+):
+    import json
+
+    from homeassistant.config_entries import ConfigEntryState
+    from homeassistant.helpers import entity_registry as er
+
+    from custom_components.waste_collection_schedule import init_ui, wcs_coordinator
+    from custom_components.waste_collection_schedule.const import DOMAIN
+
+    entry, source = running_entry
+    shell = ha.data[DOMAIN][entry.entry_id].shell
+    registry = er.async_get(ha)
+    ids = {
+        e.entity_id
+        for e in er.async_entries_for_config_entry(registry, entry.entry_id)
+        if ha.states.get(e.entity_id) is not None
+    }
+    assert ids
+    store = wcs_coordinator.cache_store(ha, entry.entry_id)
+    saved = await store.async_load()
+    options = dict(entry.options)
+    if legacy:
+        saved["key"] = _legacy_schedule_key(
+            dict(entry.data),
+            {k: options.get(k) for k in wcs_coordinator.CACHE_KEY_OPTIONS},
+            options["customize"],
+        )
+        await store.async_save(saved)
+    assert await ha.config_entries.async_unload(entry.entry_id)
+    ha.data[DOMAIN].pop(entry.entry_id)
+    # Model HA's on-disk JSON sort and a fresh ConfigEntry on boot. Update the
+    # unloaded test entry via an intermediate value because HA ignores purely
+    # order-only dict changes in async_update_entry.
+    persisted = json.loads(json.dumps(options, sort_keys=True))
+    assert list(options["customize"]) != list(persisted["customize"])
+    ha.config_entries.async_update_entry(entry, options={**options, "customize": {}})
+    ha.config_entries.async_update_entry(entry, options=persisted)
+    assert list(entry.options["customize"]) == list(persisted["customize"])
+    shell._entries = []
+    shell._sensor_entries = []
+    release = Event()
+
+    def unavailable():
+        assert release.wait(10)
+        raise RuntimeError("Synthetic provider outage")
+
+    monkeypatch.setattr(source, "fetch", unavailable)
+    monkeypatch.setattr(init_ui, "FIRST_FETCH_TIMEOUT", 0.1)
+    try:
+        async with asyncio.timeout(5):
+            assert await ha.config_entries.async_setup(entry.entry_id)
+        assert entry.state is ConfigEntryState.LOADED
+        assert [e.date for e in shell._entries] == [date(2099, 1, 1)]
+        assert all(
+            ha.states.get(eid) is not None and ha.states.get(eid).state != "unavailable"
+            for eid in ids
+        )
+    finally:
+        release.set()
+        await ha.async_block_till_done()
