@@ -82,7 +82,13 @@ class Source(BaseSource):
     DESCRIPTION = "Source for Kommunaler Abfallverband Niederlausitz waste collection."
     URL = "https://www.kaev.de/"
     COUNTRY = "de"
-    WASTE_TYPES: ClassVar[list] = [wt.GENERAL_WASTE, wt.ORGANIC, wt.PAPER]
+    WASTE_TYPES: ClassVar[list] = [
+        wt.GARDEN_WASTE,
+        wt.GENERAL_WASTE,
+        wt.ORGANIC,
+        wt.PAPER,
+        wt.RECYCLABLES,
+    ]
 
     TEST_CASES: ClassVar[dict] = {
         "Luckau / OT Zieckau": {"abf_suche": "Luckau / OT Zieckau"},

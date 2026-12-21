@@ -40,7 +40,8 @@ Every transformer also accepts:
     with ``parsers.IcsEventsParser`` it carries the ICS LOCATION/DESCRIPTION
     through automatically.
   * ``clean=`` — a label normaliser applied before mapping/resolving; build one
-    with ``label_cleaner(strip_suffixes=..., remap=...)``.
+    with ``label_cleaner(strip_suffixes=..., remap=...)``, or
+    ``german_bin_label_cleaner(...)`` for German rhythm/size suffixes.
   * a date value that is already a ``datetime.date`` (used as-is, not parsed).
 
 For sources that genuinely don't fit any of these, implement classify() instead.
@@ -48,6 +49,7 @@ For sources that genuinely don't fit any of these, implement classify() instead.
 
 import datetime
 import logging
+import re
 from abc import ABC, abstractmethod
 from collections.abc import Callable, Iterable, Mapping
 from typing import Any, Generic, TypeVar
@@ -693,5 +695,62 @@ def label_cleaner(
                 text = text[: -len(suffix)].strip()
                 break
         return lowered_remap.get(text.lower(), text)
+
+    return clean
+
+
+# One trailing qualifier of a German bin label: the rhythm, the container size
+# or type, or the "(verlegt)" marker of a moved round. Only these are known to
+# leave the waste stream unchanged; other text ("(entfällt)") must survive.
+_GERMAN_SIZE = r"(?:\d+(?:\.\d+)*\s*(?:l|liter)|\d{3,4}|\d\.\d{3})"
+_GERMAN_QUALIFIER = (
+    r"(?:"
+    r"(?:\d+\s*-?\s*)?(?:wöchentliche?|wchtl\.?|wö\.?|tägliche?|tägl\.?|tägig)"
+    r"(?:\s+(?:abfuhr|leerung))?"
+    r"|\d+\s*-?w"
+    r"|\d+x\s*/\s*wo\."
+    rf"|>?\s*{_GERMAN_SIZE}(?:\s*-\s*{_GERMAN_SIZE})?"
+    r"|(?:\d-/)?\d-radbehälter"
+    r"|tonnen und container|tonne|container|großbehälter"
+    r")"
+)
+_GERMAN_QUALIFIER_RE = re.compile(
+    rf"(?:[\s,-]+{_GERMAN_QUALIFIER}|\s*\((?:{_GERMAN_QUALIFIER}|verlegt)\))[\s,.-]*$",
+    re.IGNORECASE,
+)
+
+
+def german_bin_label_cleaner(
+    type_value_map: "Mapping[str, TypeMapValue | None] | None" = None,
+) -> Callable[[str], str]:
+    """Build a ``clean`` callable dropping rhythm and size from German labels.
+
+    "Restabfall 4wö 1100", "Restmüll Container wöchentlich" and "Gelbe Tonne
+    (verlegt)" name a stream the vocabulary knows plus a qualifier it rightly
+    does not list. Qualifiers are dropped from the end one at a time until the
+    rest is in ``type_value_map`` (pass the transformer's own) or resolves
+    through the vocabulary. A label that never gets there is returned whole.
+
+    Variants of one stream often run on different dates, so always combine it
+    with ``carry_raw_label=True``: the full label then stays visible and users
+    can still filter on their own bin.
+    """
+    known = {key.strip().lower() for key in type_value_map or {}}
+
+    def clean(label: str) -> str:
+        text = re.sub(r"^großbehälter\s+", "", label.strip(), flags=re.IGNORECASE)
+        # Exact matches win, so a map entry can always override the stripping.
+        for candidate in (label.strip(), text):
+            if candidate.lower() in known or resolve(candidate) is not None:
+                return candidate
+        text = text.rstrip(" ,-")
+        while text:
+            if text.lower() in known or resolve(text) is not None:
+                return text
+            stripped = _GERMAN_QUALIFIER_RE.sub("", text)
+            if stripped == text:
+                break
+            text = stripped
+        return label
 
     return clean

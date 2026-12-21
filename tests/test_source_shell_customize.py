@@ -3,6 +3,8 @@ import os
 import sys
 from datetime import date
 
+import pytest
+
 # Make the core library importable as `waste_collection_schedule`.
 sys.path.append(
     os.path.join(
@@ -116,6 +118,26 @@ _JUNKER_FIXTURE = os.path.join(
 _JUNKER_ARGS = {"municipality": "Udine", "area": "Zona 2-4-5-6 - Utenze domestiche"}
 
 
+@pytest.fixture
+def junker_without_napkins(monkeypatch):
+    """Junker as it was for #7117, when "Napkins" was still unresolved.
+
+    The source now maps it, so the preserved-type tests take it out of the map
+    again to keep a label the vocabulary does not know.
+    """
+    from waste_collection_schedule.service.junker_app import TYPE_VALUE_MAP
+    from waste_collection_schedule.source import junker_app
+    from waste_collection_schedule.transformers import RowTransformer
+
+    monkeypatch.setattr(
+        junker_app.Source,
+        "transform",
+        RowTransformer(
+            type_value_map={k: v for k, v in TYPE_VALUE_MAP.items() if k != "Napkins"}
+        ),
+    )
+
+
 def _junker_labels(customize: dict[str, Customize], language: str = "it") -> set[str]:
     """Replay the Udine cassette through SourceShell and return the labels shown,
     localised to Italian as #7117 was."""
@@ -128,7 +150,7 @@ def _junker_labels(customize: dict[str, Customize], language: str = "it") -> set
     return {entry.type for entry in shell._entries}
 
 
-def test_junker_cassette_shows_the_reporters_italian_labels():
+def test_junker_cassette_shows_the_reporters_italian_labels(junker_without_napkins):
     """Guard the premise of the tests below: these are the labels #7117 is about."""
     labels = _junker_labels({})
 
@@ -158,7 +180,15 @@ def test_alias_keyed_on_the_canonical_id_still_applies():
     assert "Differenziata" not in labels
 
 
-def test_a_preserved_type_is_customisable_by_both_of_its_keys():
+def test_junker_napkins_are_residual_waste():
+    """Junker's "Napkins" is its translation of nappies, residual waste."""
+    labels = _junker_labels({})
+
+    assert "Napkins" not in labels
+    assert "Rifiuto indifferenziato" in labels
+
+
+def test_a_preserved_type_is_customisable_by_both_of_its_keys(junker_without_napkins):
     # A preserved type reaches the same fallback by a different route: the id is
     # "preserved:Napkins" and the display label is the bare "Napkins".
     by_label = _junker_labels({"Napkins": Customize("Napkins", alias="Tovaglioli")})

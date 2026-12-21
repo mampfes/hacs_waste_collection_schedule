@@ -101,7 +101,9 @@ class Source(BaseSource):
             "Altpapier": wt.PAPER,
             "Gelbe Tonne": wt.RECYCLABLES,
             "Sonderabfall": wt.HAZARDOUS,
-        }
+            "Altreifensammlung": wt.OTHER,
+        },
+        carry_raw_label=True,
     )
 
     def __init__(self, tour: int) -> None:

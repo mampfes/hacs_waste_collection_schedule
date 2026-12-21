@@ -74,7 +74,9 @@ class Source(BaseSource):
         url=lambda district, zip_code, **_: _build_url(district, zip_code)
     )
     parse = parsers.IcsParser(
-        regex=r"^A.R.T. Abfuhrtermin: (.*)",
+        # "A.R.T. Abfuhrtermin: Altpapier & Gelber Sack", or the newer
+        # "Altpapier & Gelber Sack - Dreis - A.R.T. Abfuhrtermin".
+        regex=r"^(?:A\.R\.T\. Abfuhrtermin: )?(.*?)(?: - .* - A\.R\.T\. Abfuhrtermin)?\s*$",
         split_at=r" & ",
     )
     transform = ICSTransformer(

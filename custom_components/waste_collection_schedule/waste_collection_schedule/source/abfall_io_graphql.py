@@ -45,6 +45,7 @@ def _clean(label: str) -> str:
     if (
         "biomüll" in text
         or "bioabfall" in text
+        or "biotonne" in text
         or "komposttonne" in text
         or "braune tonne" in text
     ):

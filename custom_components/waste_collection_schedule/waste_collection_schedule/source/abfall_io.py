@@ -129,6 +129,15 @@ class Source(BaseSource):
             "Sperrmüll + Altholz": wt.BULKY_WASTE,
             "Glasbox": wt.GLASS,
             "Alttextilien + Schuhe (2-wöchentlich)": wt.TEXTILES,
+            "Biogut Typ B": wt.ORGANIC,
+            # Shrub cuttings picked up for chipping (Landshut).
+            "Hackgutabholdienst": wt.GARDEN_WASTE,
+            # A fee deadline and the recycling centres' opening days
+            # (Ludwigshafen) are not collections.
+            "Fälligkeit Abfallgebühr": None,
+            "Wertstoffhof Nord": None,
+            "Wertstoffhof Süd": None,
+            "Wertstoffhof West": None,
         },
     )
 
