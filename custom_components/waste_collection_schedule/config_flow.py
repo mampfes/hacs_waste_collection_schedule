@@ -230,8 +230,8 @@ def _coords_to_location(
     values: Mapping[str, Any], lat_field: str, lon_field: str
 ) -> dict[str, float] | None:
     """Build a LocationSelector value from separate lat/lon fields, if valid."""
-    lat = values.get(lat_field)
-    lon = values.get(lon_field)
+    lat: Any = values.get(lat_field)
+    lon: Any = values.get(lon_field)
     if lat in (None, "") or lon in (None, ""):
         return None
     try:
@@ -350,11 +350,11 @@ def _build_schema_from_params(
                 suggested = dict(pre_filled[form_key])
             else:
                 suggested = _coords_to_location(pre_filled, lat_field, lon_field)
-            description = (
+            map_description = (
                 {"suggested_value": suggested} if suggested is not None else None
             )
             marker = vol.Optional if param_optional else vol.Required
-            vol_args[marker(form_key, description=description)] = LocationSelector()
+            vol_args[marker(form_key, description=map_description)] = LocationSelector()
             return
 
         for field_name in param.fields:
