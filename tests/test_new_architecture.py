@@ -5334,6 +5334,85 @@ class TestMpdcGovtNzCalendarFiltering:
         ]
 
 
+class TestToulouseStreetSections:
+    @staticmethod
+    def _record(flux, schedule, lat, start=1.435, end=1.437):
+        return {
+            "flux": flux,
+            "infobulle_pdi": schedule,
+            "geo_shape": {
+                "geometry": {
+                    "type": "MultiLineString",
+                    "coordinates": [[[start, lat], [end, lat]]],
+                }
+            },
+        }
+
+    def _source(self, *, latitude=43.6137, conflicting=False):
+        from waste_collection_schedule.source.toulouse_metropole_fr import Source
+
+        household = "Ordure ménagère"
+        recycling = "Collecte sélective"
+        source = Source(location={"longitude": 1.436, "latitude": latitude})
+        source._session = MagicMock()
+        source._session.get.side_effect = [
+            MagicMock(
+                **{
+                    "json.return_value": {
+                        "results": [
+                            self._record(household, "Jeudi", 43.5884),
+                            self._record(household, "Mardi", 43.6138, 1.436, 1.437),
+                            self._record(household, "Lundi", 43.6137),
+                            self._record(
+                                household,
+                                "Vendredi" if conflicting else "Le lundi",
+                                43.6137,
+                            ),
+                        ]
+                    }
+                }
+            ),
+            MagicMock(
+                **{
+                    "json.return_value": {
+                        "results": [
+                            self._record(recycling, "Vendredi", 43.5884),
+                            self._record(recycling, "Jeudi", 43.61372),
+                        ]
+                    }
+                }
+            ),
+        ]
+        return source
+
+    def test_selects_closest_line_for_each_collection_type(self):
+        source = self._source()
+        entries = source.fetch()
+        assert {(e.waste_type.id, e.date.weekday()) for e in entries} == {
+            ("general_waste", 0),
+            ("recyclables", 3),
+        }
+        assert len(entries) == 16
+        for request in source._session.get.call_args_list:
+            assert request.args[0].endswith("/records")
+            assert request.kwargs["params"] == {
+                "where": ("within_distance(geo_shape,geom'POINT(1.436 43.6137)',100m)"),
+                "limit": 100,
+                "select": "libelle_voie,geo_shape,infobulle_pdi,flux",
+            }
+
+    @pytest.mark.parametrize(
+        ("latitude", "conflicting", "message"),
+        [(43.62, False, "within 100 m"), (43.6137, True, "different schedules")],
+    )
+    def test_rejects_unresolvable_map_point(self, latitude, conflicting, message):
+        from waste_collection_schedule.exceptions import SourceArgumentException
+
+        with pytest.raises(SourceArgumentException, match=message) as error:
+            self._source(latitude=latitude, conflicting=conflicting).fetch()
+        assert error.value.argument == "location"
+
+
 class TestKriftelDeYearChange:
     """Around New Year the Kriftel page lists two years of calendars at once."""
 

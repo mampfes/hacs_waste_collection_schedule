@@ -31,6 +31,7 @@ import pytest  # isort:skip
 import voluptuous as vol  # isort:skip
 from homeassistant.helpers.selector import (  # isort:skip
     BooleanSelector,
+    LocationSelector,
     SelectSelector,
 )
 
@@ -87,6 +88,20 @@ def test_legnica_provider_prefills_an_app_accepted_by_the_gui():
     _, selector = _marker_and_validator(schema, "app")
     assert selector("legnica") == "legnica"
     assert provider.params["app"] == "legnica"
+
+
+def test_toulouse_initial_form_uses_only_the_optional_map_point():
+    from waste_collection_schedule.source.toulouse_metropole_fr import Source
+
+    schema = _build_schema_from_params(
+        Source.PARAMS, pre_filled={}, args_input=None, include_title=False
+    )
+    _, selector = _marker_and_validator(schema, "location")
+    assert isinstance(selector, LocationSelector)
+
+    point = {"latitude": 43.6137, "longitude": 1.436}
+    assert schema({}) == {}
+    assert schema({"location": point}) == {"location": point}
 
 
 def test_integer_selector_coerces_submitted_value() -> None:
