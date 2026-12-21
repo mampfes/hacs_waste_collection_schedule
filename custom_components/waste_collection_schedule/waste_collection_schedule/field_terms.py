@@ -514,6 +514,43 @@ LONGITUDE = _term(
     "Longitudea",
     desc=_MAP_HELP,
 )
+LOCATION = _term(
+    "location",
+    "Collection location",
+    "Abholort",
+    "Point de collecte",
+    "Posizione di raccolta",
+    "Locatie van afvalinzameling",
+    "Lokacija zbiranja",
+    "Afhentningssted",
+    "Keräyspaikka",
+    "Hämtningsplats",
+    "Hentested",
+    "Miesto zberu",
+    "Lokacija odvoza",
+    "Miejsce odbioru",
+    "Lugar de recogida",
+    "Bilketako kokapena",
+    desc=_MAP_HELP,
+)
+GARDEN_WASTE_PLAN = _term(
+    "garden_waste_plan",
+    "Garden waste collection",
+    "Grüngutabholung",
+    "Collecte des déchets végétaux",
+    "Raccolta dei rifiuti vegetali",
+    "Inzameling van tuinafval",
+    "Zbiranje zelenega odpada",
+    "Haveaffaldsindsamling",
+    "Puutarhajätteen keräys",
+    "Trädgårdsavfallsinsamling",
+    "Hageavfallsinnsamling",
+    "Zber záhradného odpadu",
+    "Odvoz vrtnog otpada",
+    "Odbiór odpadów zielonych",
+    "Recogida de residuos de jardín",
+    "Lorategiko hondakinen bilketa",
+)
 
 # --- Identifiers -------------------------------------------------------------
 UPRN = _term(

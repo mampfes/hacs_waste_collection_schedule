@@ -25,6 +25,7 @@ from waste_collection_schedule.field_terms import (
     DISTRICT,
     HOUSE_NUMBER,
     LATITUDE,
+    LOCATION,
     LOCATION_ID,
     LONGITUDE,
     MUNICIPALITY,
@@ -90,7 +91,7 @@ class ConfigParam:
     options: list[str] = field(default_factory=list)
 
     # Optional key under Home Assistant's selector translations for the options.
-    option_translation_key: str | None = None
+    translation_key: str | None = None
 
     # For an "alternatives" widget: the flattened member params, each keeping its
     # own widget/options. The config-flow schema builder renders each member
@@ -272,23 +273,7 @@ def coords(lat: str = "lat", lon: str = "lon") -> ConfigParam:
 
 def location(field: str = "location", *, optional: bool = False) -> ConfigParam:
     """Map picker storing latitude and longitude together under one field."""
-    return ConfigParam(
-        fields={field: "Collection location"},
-        labels={
-            "en": {field: "Collection location"},
-            "fr": {field: "Point de collecte"},
-        },
-        descriptions={
-            "en": {
-                field: "A map point. In YAML, supply numeric `latitude` and `longitude`."
-            },
-            "fr": {
-                field: "Un point sur la carte. En YAML, indiquez `latitude` et `longitude` en nombres."
-            },
-        },
-        widget="location",
-        required=not optional,
-    )
+    return _compose("location", (LOCATION, field), optional=optional)
 
 
 def uprn(field_name: str = "uprn") -> ConfigParam:
@@ -397,9 +382,10 @@ def waste_types(field: str = "waste_types", *, optional: bool = True) -> ConfigP
 def dropdown(
     field_name: str,
     options: list[str],
-    label: str | None = None,
+    label: str | FieldTerm | None = None,
     optional: bool = False,
     default: str | None = None,
+    translation_key: str | None = None,
 ) -> ConfigParam:
     """Select from a fixed list of options.
 
@@ -409,16 +395,22 @@ def dropdown(
     the field optional, as it does everywhere else, and belongs here rather than
     in an ``__init__`` signature so ``PARAMS`` stays the single source of truth.
     """
-    display = _title(field_name, label)
+    if isinstance(label, FieldTerm):
+        fields, labels, descriptions = _term_label_maps([(field_name, label)])
+    else:
+        display = _title(field_name, label)
+        fields = {field_name: display}
+        labels = {"en": {field_name: display}}
+        descriptions = {}
     return ConfigParam(
-        fields={field_name: display},
+        fields=fields,
         widget="select",
-        labels={
-            "en": {field_name: display},
-        },
+        labels=labels,
+        descriptions=descriptions,
         defaults={field_name: default} if default is not None else {},
         required=default is None and not optional,
         options=list(options),
+        translation_key=translation_key,
     )
 
 

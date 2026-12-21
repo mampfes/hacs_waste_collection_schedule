@@ -37116,6 +37116,13 @@
     }
   },
   "selector": {
+    "collection_plan": {
+      "options": {
+        "none": "Ingen hämtning",
+        "free": "Kostnadsfri hämtning",
+        "paid": "Betald hämtning"
+      }
+    },
     "details_format": {
       "options": {
         "types_in_days": "Typer och nedräkning",

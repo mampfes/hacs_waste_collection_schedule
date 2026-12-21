@@ -266,15 +266,8 @@ def _build_schema_from_params(
                 else None
             )
             translation_key = (
-                param.option_translation_key if select_options is not None else None
+                param.translation_key if select_options is not None else None
             )
-            if (
-                translation_key
-                and description is not None
-                and description["suggested_value"] is not None
-                and (coerce := param.coercions.get(field_name)) is not None
-            ):
-                description["suggested_value"] = coerce(description["suggested_value"])
             options = (
                 dependent_options.get(field_name)
                 or error_suggestions.get(field_name)

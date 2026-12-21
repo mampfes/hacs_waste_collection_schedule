@@ -8,11 +8,12 @@ from typing import Any, ClassVar, Literal, final
 from waste_collection_schedule import date_parsers, parsers, recurrence, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import ConfigParam, location
+from waste_collection_schedule.config_params import dropdown, location
 from waste_collection_schedule.exceptions import (
     SourceArgumentException,
     SourceArgumentNotFound,
 )
+from waste_collection_schedule.field_terms import GARDEN_WASTE_PLAN
 from waste_collection_schedule.preprocessors import (
     Compose,
     Deduplicate,
@@ -32,11 +33,6 @@ _GARDEN_NONE = "none"
 _GARDEN_FREE = "free"
 _GARDEN_PAID = "paid"
 _GARDEN_PLANS = (_GARDEN_NONE, _GARDEN_FREE, _GARDEN_PAID)
-_LEGACY_GARDEN_PLANS = {
-    "Pas de déchets verts": _GARDEN_NONE,
-    "Collecte gratuite": _GARDEN_FREE,
-    "Collecte payante": _GARDEN_PAID,
-}
 _PAID_DAY = "forfait_payant_jours_collecte"
 _PAID_BREAKS = "forfait_payant_sans_collecte"
 _FREE_DATES = tuple(
@@ -51,10 +47,6 @@ _WEEKS_AHEAD = 8
 _WORD = re.compile(r"[^\W\d_]+")
 _MAX_DISTANCE_M = 100
 _TIE_DISTANCE_M = 1
-
-
-def _normalize_garden_plan(value: object) -> object:
-    return _LEGACY_GARDEN_PLANS.get(value, value) if isinstance(value, str) else value
 
 
 def _week_pattern(text: str) -> tuple[set[int], Literal["even", "odd"] | None]:
@@ -309,18 +301,12 @@ class Source(BaseSource):
 
     PARAMS = (
         location(optional=True),
-        ConfigParam(
-            fields={"garden_waste_plan": "Garden waste collection"},
-            labels={
-                "en": {"garden_waste_plan": "Garden waste collection"},
-                "fr": {"garden_waste_plan": "Collecte des déchets végétaux"},
-            },
-            widget="select",
-            required=False,
-            defaults={"garden_waste_plan": _GARDEN_FREE},
-            coercions={"garden_waste_plan": _normalize_garden_plan},
-            options=list(_GARDEN_PLANS),
-            option_translation_key="toulouse_garden_waste_plan",
+        dropdown(
+            "garden_waste_plan",
+            list(_GARDEN_PLANS),
+            label=GARDEN_WASTE_PLAN,
+            default=_GARDEN_FREE,
+            translation_key="collection_plan",
         ),
     )
 

@@ -5451,7 +5451,7 @@ class TestToulouseStreetSections:
             if entry.waste_type.id == "garden_waste"
         ] == ["2026-08-17", "2026-08-31", "2026-09-14"]
 
-    @pytest.mark.parametrize("plan", ["none", "Pas de déchets verts"])
+    @pytest.mark.parametrize("plan", ["none"])
     def test_disabled_garden_plan_does_not_fetch_garden_data(self, plan):
         source = self._source(garden_waste_plan=plan)
         assert {entry.waste_type.id for entry in source.fetch()} == {

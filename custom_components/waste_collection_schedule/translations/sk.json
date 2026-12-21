@@ -37110,6 +37110,13 @@
     }
   },
   "selector": {
+    "collection_plan": {
+      "options": {
+        "none": "Žiadny zber",
+        "free": "Bezplatný zber",
+        "paid": "Platený zber"
+      }
+    },
     "details_format": {
       "options": {
         "types_in_days": "Typy a odpočítavanie",

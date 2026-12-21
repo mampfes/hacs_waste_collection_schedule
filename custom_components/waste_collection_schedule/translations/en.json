@@ -37193,7 +37193,7 @@
     }
   },
   "selector": {
-    "toulouse_garden_waste_plan": {
+    "collection_plan": {
       "options": {
         "none": "No collection",
         "free": "Free collection",

@@ -37114,6 +37114,13 @@
     }
   },
   "selector": {
+    "collection_plan": {
+      "options": {
+        "none": "Brez odvoza",
+        "free": "Brezplačen odvoz",
+        "paid": "Plačljiv odvoz"
+      }
+    },
     "details_format": {
       "options": {
         "types_in_days": "Vrste in odštevanje",

@@ -37116,6 +37116,13 @@
     }
   },
   "selector": {
+    "collection_plan": {
+      "options": {
+        "none": "Ingen afhentning",
+        "free": "Gratis afhentning",
+        "paid": "Betalt afhentning"
+      }
+    },
     "details_format": {
       "options": {
         "types_in_days": "Typer og nedtælling",

@@ -191,6 +191,13 @@
     }
   },
   "selector": {
+    "collection_plan": {
+      "options": {
+        "none": "Sin recogida",
+        "free": "Recogida gratuita",
+        "paid": "Recogida de pago"
+      }
+    },
     "default_sensors": {
       "options": {
         "legacy": "Un sensor por tipo de residuo",

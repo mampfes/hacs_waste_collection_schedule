@@ -37110,6 +37110,13 @@
     }
   },
   "selector": {
+    "collection_plan": {
+      "options": {
+        "none": "Brak odbioru",
+        "free": "Bezpłatny odbiór",
+        "paid": "Płatny odbiór"
+      }
+    },
     "details_format": {
       "options": {
         "types_in_days": "Rodzaje i odliczanie",

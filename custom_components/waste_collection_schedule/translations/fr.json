@@ -36985,7 +36985,7 @@
     }
   },
   "selector": {
-    "toulouse_garden_waste_plan": {
+    "collection_plan": {
       "options": {
         "none": "Pas de collecte",
         "free": "Collecte gratuite",
