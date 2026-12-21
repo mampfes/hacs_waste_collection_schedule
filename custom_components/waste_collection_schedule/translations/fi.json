@@ -25003,6 +25003,37 @@
           "address": "Koko osoitteesi."
         }
       },
+      "args_sopdag_se": {
+        "title": "Määritä lähde",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "address": "Osoite",
+          "kommun": "Kunta",
+          "ref": "Ref",
+          "source_id": "Source Id"
+        },
+        "data_description": {
+          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
+          "address": "Koko osoitteesi.",
+          "kommun": "Kuntasi nimi palveluntarjoajan verkkosivuston mukaisesti."
+        }
+      },
+      "reconfigure_sopdag_se": {
+        "title": "Määritä lähde uudelleen",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "address": "Osoite",
+          "kommun": "Kunta",
+          "ref": "Ref",
+          "source_id": "Source Id"
+        },
+        "data_description": {
+          "address": "Koko osoitteesi.",
+          "kommun": "Kuntasi nimi palveluntarjoajan verkkosivuston mukaisesti."
+        }
+      },
       "args_aen_minasidor_se": {
         "title": "Määritä lähde",
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
@@ -28350,6 +28381,7 @@
         "data": {
           "calendar_title": "Kalenterin nimi",
           "postcode": "Postinumero",
+          "show_unsubscribed_garden_waste": "Show Unsubscribed Garden Waste",
           "uprn": "UPRN"
         },
         "data_description": {
@@ -28364,6 +28396,7 @@
         "data": {
           "calendar_title": "Kalenterin nimi",
           "postcode": "Postinumero",
+          "show_unsubscribed_garden_waste": "Show Unsubscribed Garden Waste",
           "uprn": "UPRN"
         },
         "data_description": {
@@ -35648,6 +35681,29 @@
           "address": "Koko osoitteesi."
         }
       },
+      "args_anne_arundel_county_md_us": {
+        "title": "Määritä lähde",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "address": "Osoite"
+        },
+        "data_description": {
+          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
+          "address": "Koko osoitteesi."
+        }
+      },
+      "reconfigure_anne_arundel_county_md_us": {
+        "title": "Määritä lähde uudelleen",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "address": "Osoite"
+        },
+        "data_description": {
+          "address": "Koko osoitteesi."
+        }
+      },
       "args_baltimore_county_md_us": {
         "title": "Määritä lähde",
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
@@ -37096,6 +37152,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Espanja",
+        "eu": "Baski",
         "add_custom": "Lisää mukautettu anturi",
         "save": "Tallenna",
         "reset": "Palauta oletukset",
@@ -37159,6 +37216,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Espanja",
+        "eu": "Baski",
         "add_custom": "Lisää mukautettu anturi",
         "save": "Tallenna",
         "reset": "Palauta oletukset",
@@ -37203,6 +37261,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Espanja",
+        "eu": "Baski",
         "add_custom": "Lisää mukautettu anturi",
         "save": "Tallenna",
         "reset": "Palauta oletukset",
@@ -37247,6 +37306,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Espanja",
+        "eu": "Baski",
         "add_custom": "Lisää mukautettu anturi",
         "save": "Tallenna",
         "reset": "Palauta oletukset",
@@ -37291,6 +37351,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Espanja",
+        "eu": "Baski",
         "add_custom": "Lisää mukautettu anturi",
         "save": "Tallenna",
         "reset": "Palauta oletukset",
@@ -37335,6 +37396,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Espanja",
+        "eu": "Baski",
         "add_custom": "Lisää mukautettu anturi",
         "save": "Tallenna",
         "reset": "Palauta oletukset",
@@ -37344,6 +37406,10 @@
     }
   },
   "issues": {
+    "fetch_failed": {
+      "title": "{title}: tyhjennyspäiviä ei voida enää hakea",
+      "description": "Uusia tyhjennyspäiviä ei voitu hakea kohteelle **{title}**. Vielä näkyvät päivät voivat olla vanhentuneita.\n\nViimeisin onnistunut haku: {last_success}\n\nVirhe:\n\n> {error}\n\nTarkista tämän merkinnän asetukset ja korjaa ne valitsemalla *Määritä uudelleen*. Tämä viesti poistuu seuraavan onnistuneen haun jälkeen."
+    },
     "legacy_sensors": {
       "title": "Aiemmista uudelleennimeämisistä jääneet anturit",
       "fix_flow": {
@@ -37396,6 +37462,7 @@
           "hr": "Hrvatski",
           "pl": "Polski",
           "es": "Espanja",
+          "eu": "Baski",
           "add_custom": "Lisää mukautettu anturi",
           "save": "Tallenna",
           "reset": "Palauta oletukset",
@@ -37441,6 +37508,7 @@
           "hr": "Hrvatski",
           "pl": "Polski",
           "es": "Espanja",
+          "eu": "Baski",
           "add_custom": "Lisää mukautettu anturi",
           "save": "Tallenna",
           "reset": "Palauta oletukset",
@@ -37486,6 +37554,7 @@
           "hr": "Hrvatski",
           "pl": "Polski",
           "es": "Espanja",
+          "eu": "Baski",
           "add_custom": "Lisää mukautettu anturi",
           "save": "Tallenna",
           "reset": "Palauta oletukset",
@@ -37531,6 +37600,7 @@
           "hr": "Hrvatski",
           "pl": "Polski",
           "es": "Espanja",
+          "eu": "Baski",
           "add_custom": "Lisää mukautettu anturi",
           "save": "Tallenna",
           "reset": "Palauta oletukset",

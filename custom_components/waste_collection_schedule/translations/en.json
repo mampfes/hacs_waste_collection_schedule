@@ -25049,6 +25049,37 @@
           "address": "Your full address."
         }
       },
+      "args_sopdag_se": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "address": "Address",
+          "kommun": "Municipality",
+          "ref": "Sopdag address reference",
+          "source_id": "Sopdag source id"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
+          "address": "Your full address.",
+          "kommun": "The name of your municipality, as shown on the provider's website."
+        }
+      },
+      "reconfigure_sopdag_se": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "address": "Address",
+          "kommun": "Municipality",
+          "ref": "Sopdag address reference",
+          "source_id": "Sopdag source id"
+        },
+        "data_description": {
+          "address": "Your full address.",
+          "kommun": "The name of your municipality, as shown on the provider's website."
+        }
+      },
       "args_aen_minasidor_se": {
         "title": "Configure Source",
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
@@ -28412,6 +28443,7 @@
         "data": {
           "calendar_title": "Calendar Title",
           "postcode": "Postcode",
+          "show_unsubscribed_garden_waste": "Show garden waste without a subscription",
           "uprn": "UPRN"
         },
         "data_description": {
@@ -28426,6 +28458,7 @@
         "data": {
           "calendar_title": "Calendar Title",
           "postcode": "Postcode",
+          "show_unsubscribed_garden_waste": "Show garden waste without a subscription",
           "uprn": "UPRN"
         },
         "data_description": {
@@ -35723,6 +35756,29 @@
           "address": "Your full address."
         }
       },
+      "args_anne_arundel_county_md_us": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "address": "Address"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
+          "address": "Your full address."
+        }
+      },
+      "reconfigure_anne_arundel_county_md_us": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "address": "Address"
+        },
+        "data_description": {
+          "address": "Your full address."
+        }
+      },
       "args_baltimore_county_md_us": {
         "title": "Configure Source",
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
@@ -37174,6 +37230,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spanish",
+        "eu": "Basque",
         "add_custom": "Add custom sensor",
         "save": "Save",
         "reset": "Reset to defaults",
@@ -37237,6 +37294,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spanish",
+        "eu": "Basque",
         "add_custom": "Add custom sensor",
         "save": "Save",
         "reset": "Reset to defaults",
@@ -37281,6 +37339,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spanish",
+        "eu": "Basque",
         "add_custom": "Add custom sensor",
         "save": "Save",
         "reset": "Reset to defaults",
@@ -37325,6 +37384,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spanish",
+        "eu": "Basque",
         "add_custom": "Add custom sensor",
         "save": "Save",
         "reset": "Reset to defaults",
@@ -37369,6 +37429,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spanish",
+        "eu": "Basque",
         "add_custom": "Add custom sensor",
         "save": "Save",
         "reset": "Reset to defaults",
@@ -37413,6 +37474,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spanish",
+        "eu": "Basque",
         "add_custom": "Add custom sensor",
         "save": "Save",
         "reset": "Reset to defaults",
@@ -37432,6 +37494,10 @@
           }
         }
       }
+    },
+    "fetch_failed": {
+      "title": "{title}: collection dates can no longer be fetched",
+      "description": "No new collection dates could be fetched for **{title}**. Dates that are still shown may be outdated.\n\nLast successful fetch: {last_success}\n\nError:\n\n> {error}\n\nCheck the settings of this entry and use *Reconfigure* to correct them. This message disappears after the next successful fetch."
     }
   },
   "entity": {
@@ -37474,6 +37540,7 @@
           "hr": "Hrvatski",
           "pl": "Polski",
           "es": "Spanish",
+          "eu": "Basque",
           "add_custom": "Add custom sensor",
           "save": "Save",
           "reset": "Reset to defaults",
@@ -37519,6 +37586,7 @@
           "hr": "Hrvatski",
           "pl": "Polski",
           "es": "Spanish",
+          "eu": "Basque",
           "add_custom": "Add custom sensor",
           "save": "Save",
           "reset": "Reset to defaults",
@@ -37564,6 +37632,7 @@
           "hr": "Hrvatski",
           "pl": "Polski",
           "es": "Spanish",
+          "eu": "Basque",
           "add_custom": "Add custom sensor",
           "save": "Save",
           "reset": "Reset to defaults",
@@ -37609,6 +37678,7 @@
           "hr": "Hrvatski",
           "pl": "Polski",
           "es": "Spanish",
+          "eu": "Basque",
           "add_custom": "Add custom sensor",
           "save": "Save",
           "reset": "Reset to defaults",

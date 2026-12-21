@@ -17,6 +17,7 @@ Some clients have no street level at all (the place is the whole address), and
 some streets have no house numbers; both resolve to the next-narrower key.
 """
 
+import html
 import logging
 from collections.abc import Iterable
 from typing import Any
@@ -119,7 +120,13 @@ class AwidoParser(Parser["list[dict[str, Any]]"]):
         data = response.json()
         client = source.params.get("customer") if source is not None else None
         names = dict(EXTRA_FRACTIONS.get(str(client or "").lower(), {}))
-        names.update({fraction["snm"]: fraction["nm"] for fraction in data["fracts"]})
+        names.update(
+            {
+                # Long names carry soft hyphens ("Weihnachts&shy;bäume").
+                fraction["snm"]: html.unescape(fraction["nm"]).replace("\u00ad", "")
+                for fraction in data["fracts"]
+            }
+        )
         records: list[dict[str, Any]] = []
         # Some clients put codes in the calendar that are named neither in
         # ``fracts`` nor in EXTRA_FRACTIONS. A missing name used to KeyError

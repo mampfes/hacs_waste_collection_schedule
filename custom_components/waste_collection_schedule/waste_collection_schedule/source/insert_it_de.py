@@ -64,7 +64,7 @@ _PROVIDERS = [
         "regex": r"Leerung:\s+(.*)",
         "types": {
             "Rest": "Restmüll",
-            "Wertstoff": "Sack/Tonne gelb",
+            "Wertstoff": "Wertstofftonne",
             "Bio": "Biomüll",
             "Papier": "Altpapier",
             "Grünschnitt": "Grünschnitt",
@@ -95,6 +95,7 @@ class Source(BaseSource):
         wt.GENERAL_WASTE,
         wt.ORGANIC,
         wt.PAPER,
+        wt.RECYCLABLES,
     ]
 
     TEST_CASES: ClassVar[dict] = {

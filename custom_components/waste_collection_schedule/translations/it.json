@@ -24998,6 +24998,37 @@
           "address": "Il vostro indirizzo completo."
         }
       },
+      "args_sopdag_se": {
+        "title": "Configurazione Sorgente",
+        "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "address": "Indirizzo",
+          "kommun": "Comune",
+          "ref": "Ref",
+          "source_id": "Source Id"
+        },
+        "data_description": {
+          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
+          "address": "Il vostro indirizzo completo.",
+          "kommun": "Il nome del vostro comune, come indicato sul sito del fornitore."
+        }
+      },
+      "reconfigure_sopdag_se": {
+        "title": "Riconfigurazione Sorgente",
+        "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Per maggiori informazioni: {docs_url}.",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "address": "Indirizzo",
+          "kommun": "Comune",
+          "ref": "Ref",
+          "source_id": "Source Id"
+        },
+        "data_description": {
+          "address": "Il vostro indirizzo completo.",
+          "kommun": "Il nome del vostro comune, come indicato sul sito del fornitore."
+        }
+      },
       "args_aen_minasidor_se": {
         "title": "Configurazione Sorgente",
         "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
@@ -28345,6 +28376,7 @@
         "data": {
           "calendar_title": "Nome Calendario",
           "postcode": "CAP",
+          "show_unsubscribed_garden_waste": "Show Unsubscribed Garden Waste",
           "uprn": "UPRN"
         },
         "data_description": {
@@ -28359,6 +28391,7 @@
         "data": {
           "calendar_title": "Nome Calendario",
           "postcode": "CAP",
+          "show_unsubscribed_garden_waste": "Show Unsubscribed Garden Waste",
           "uprn": "UPRN"
         },
         "data_description": {
@@ -35649,6 +35682,29 @@
           "address": "Il vostro indirizzo completo."
         }
       },
+      "args_anne_arundel_county_md_us": {
+        "title": "Configurazione Sorgente",
+        "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "address": "Indirizzo"
+        },
+        "data_description": {
+          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
+          "address": "Il vostro indirizzo completo."
+        }
+      },
+      "reconfigure_anne_arundel_county_md_us": {
+        "title": "Riconfigurazione Sorgente",
+        "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Per maggiori informazioni: {docs_url}.",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "address": "Indirizzo"
+        },
+        "data_description": {
+          "address": "Il vostro indirizzo completo."
+        }
+      },
       "args_baltimore_county_md_us": {
         "title": "Configurazione Sorgente",
         "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
@@ -37096,6 +37152,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spagnolo",
+        "eu": "Basco",
         "add_custom": "Aggiungi sensore personalizzato",
         "save": "Salva",
         "reset": "Ripristina valori predefiniti",
@@ -37159,6 +37216,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spagnolo",
+        "eu": "Basco",
         "add_custom": "Aggiungi sensore personalizzato",
         "save": "Salva",
         "reset": "Ripristina valori predefiniti",
@@ -37203,6 +37261,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spagnolo",
+        "eu": "Basco",
         "add_custom": "Aggiungi sensore personalizzato",
         "save": "Salva",
         "reset": "Ripristina valori predefiniti",
@@ -37247,6 +37306,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spagnolo",
+        "eu": "Basco",
         "add_custom": "Aggiungi sensore personalizzato",
         "save": "Salva",
         "reset": "Ripristina valori predefiniti",
@@ -37291,6 +37351,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spagnolo",
+        "eu": "Basco",
         "add_custom": "Aggiungi sensore personalizzato",
         "save": "Salva",
         "reset": "Ripristina valori predefiniti",
@@ -37335,6 +37396,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spagnolo",
+        "eu": "Basco",
         "add_custom": "Aggiungi sensore personalizzato",
         "save": "Salva",
         "reset": "Ripristina valori predefiniti",
@@ -37396,6 +37458,7 @@
           "hr": "Hrvatski",
           "pl": "Polski",
           "es": "Spagnolo",
+          "eu": "Basco",
           "add_custom": "Aggiungi sensore personalizzato",
           "save": "Salva",
           "reset": "Ripristina valori predefiniti",
@@ -37441,6 +37504,7 @@
           "hr": "Hrvatski",
           "pl": "Polski",
           "es": "Spagnolo",
+          "eu": "Basco",
           "add_custom": "Aggiungi sensore personalizzato",
           "save": "Salva",
           "reset": "Ripristina valori predefiniti",
@@ -37486,6 +37550,7 @@
           "hr": "Hrvatski",
           "pl": "Polski",
           "es": "Spagnolo",
+          "eu": "Basco",
           "add_custom": "Aggiungi sensore personalizzato",
           "save": "Salva",
           "reset": "Ripristina valori predefiniti",
@@ -37531,6 +37596,7 @@
           "hr": "Hrvatski",
           "pl": "Polski",
           "es": "Spagnolo",
+          "eu": "Basco",
           "add_custom": "Aggiungi sensore personalizzato",
           "save": "Salva",
           "reset": "Ripristina valori predefiniti",

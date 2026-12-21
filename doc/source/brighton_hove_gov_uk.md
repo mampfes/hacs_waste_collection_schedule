@@ -15,6 +15,7 @@ waste_collection_schedule:
       args:
         postcode: POSTCODE
         uprn: UPRN
+        show_unsubscribed_garden_waste: SHOW_UNSUBSCRIBED_GARDEN_WASTE
 ```
 
 ### Configuration Variables
@@ -24,6 +25,9 @@ waste_collection_schedule:
 
 **uprn**  
 *(string) (required)*
+
+**show_unsubscribed_garden_waste**  
+*(string) (optional)*
 
 ## Example
 
@@ -38,4 +42,4 @@ waste_collection_schedule:
 
 ## How to get the source arguments
 
-Enter your postcode and your property's UPRN (https://www.findmyaddress.co.uk/). The council only publishes the next couple of weeks. Garden waste is listed only when the property is subscribed.
+Enter your postcode and your property's UPRN (https://www.findmyaddress.co.uk/). The council only publishes the next couple of weeks. Garden waste is listed only when the property is subscribed. Turn on show_unsubscribed_garden_waste to also get its dates as Garden Waste (not subscribed) when it is not, for example to notice a subscription that has lapsed.

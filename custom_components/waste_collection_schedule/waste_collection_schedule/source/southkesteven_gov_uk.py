@@ -64,5 +64,6 @@ class Source(BaseSource):
             "gray": wt.RECYCLABLES,
             "green": wt.ORGANIC,
             "purple": wt.PAPER,
+            "23lt Food Caddy": wt.FOOD_WASTE,
         },
     )

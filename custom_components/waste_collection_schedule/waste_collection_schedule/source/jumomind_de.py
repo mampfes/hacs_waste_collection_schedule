@@ -16,7 +16,21 @@ from waste_collection_schedule.service.Jumomind import (
     JumomindParser,
     JumomindRetriever,
 )
-from waste_collection_schedule.transformers import JsonTransformer
+from waste_collection_schedule.transformers import (
+    JsonTransformer,
+    german_bin_label_cleaner,
+)
+
+_TYPE_VALUE_MAP: dict = {
+    "GelberSack": wt.RECYCLABLES,
+    "Papier/Blaue Tonne": wt.PAPER,
+    "Papier Handabholung": wt.PAPER,
+    # Dated drop-offs for hazardous waste (Neustadt, Minden).
+    "Abgabe Problemabfall WSH": wt.HAZARDOUS,
+    "Schadstoffanlieferung": wt.HAZARDOUS,
+    # MyMüll's bin service round: a real date, but not a waste stream.
+    "Mülltonnenservice": wt.OTHER,
+}
 
 # Waste-type names come back as open-ended German labels that vary by provider,
 # so this source declares NO per-source type map: the transformer resolves the
@@ -40,6 +54,7 @@ class Source(BaseSource):
         wt.GLASS,
         wt.HAZARDOUS,
         wt.ORGANIC,
+        wt.OTHER,
         wt.PAPER,
         wt.RECYCLABLES,
     ]
@@ -156,5 +171,12 @@ class Source(BaseSource):
     # The event "description" carries provider notes such as the stops and
     # times of a hazardous-waste collection vehicle; empty ones are dropped.
     transform = JsonTransformer(
-        date_key="date", type_key="type", description_key="description"
+        date_key="date",
+        type_key="type",
+        description_key="description",
+        type_value_map=_TYPE_VALUE_MAP,
+        clean=german_bin_label_cleaner(_TYPE_VALUE_MAP),
+        carry_raw_label=True,
     )
+    # A street lists every rhythm and size of a bin, often on the same day.
+    IGNORE_DUPLICATES_DEFAULT = True

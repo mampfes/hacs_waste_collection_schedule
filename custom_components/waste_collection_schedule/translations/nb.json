@@ -24998,6 +24998,37 @@
           "address": "Hele adressen din."
         }
       },
+      "args_sopdag_se": {
+        "title": "Konfigurer kilde",
+        "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "address": "Adresse",
+          "kommun": "Kommune",
+          "ref": "Ref",
+          "source_id": "Source Id"
+        },
+        "data_description": {
+          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
+          "address": "Hele adressen din.",
+          "kommun": "Navnet på kommunen din, slik det står på leverandørens nettside."
+        }
+      },
+      "reconfigure_sopdag_se": {
+        "title": "Konfigurer kilde på nytt",
+        "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "address": "Adresse",
+          "kommun": "Kommune",
+          "ref": "Ref",
+          "source_id": "Source Id"
+        },
+        "data_description": {
+          "address": "Hele adressen din.",
+          "kommun": "Navnet på kommunen din, slik det står på leverandørens nettside."
+        }
+      },
       "args_aen_minasidor_se": {
         "title": "Konfigurer kilde",
         "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
@@ -28345,6 +28376,7 @@
         "data": {
           "calendar_title": "Kalendernavn",
           "postcode": "Postnummer",
+          "show_unsubscribed_garden_waste": "Show Unsubscribed Garden Waste",
           "uprn": "UPRN"
         },
         "data_description": {
@@ -28359,6 +28391,7 @@
         "data": {
           "calendar_title": "Kalendernavn",
           "postcode": "Postnummer",
+          "show_unsubscribed_garden_waste": "Show Unsubscribed Garden Waste",
           "uprn": "UPRN"
         },
         "data_description": {
@@ -35649,6 +35682,29 @@
           "address": "Hele adressen din."
         }
       },
+      "args_anne_arundel_county_md_us": {
+        "title": "Konfigurer kilde",
+        "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "address": "Adresse"
+        },
+        "data_description": {
+          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
+          "address": "Hele adressen din."
+        }
+      },
+      "reconfigure_anne_arundel_county_md_us": {
+        "title": "Konfigurer kilde på nytt",
+        "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "address": "Adresse"
+        },
+        "data_description": {
+          "address": "Hele adressen din."
+        }
+      },
       "args_baltimore_county_md_us": {
         "title": "Konfigurer kilde",
         "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
@@ -37097,6 +37153,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spansk",
+        "eu": "Baskisk",
         "add_custom": "Legg til egendefinert sensor",
         "save": "Lagre",
         "reset": "Gjenopprett standardverdier",
@@ -37160,6 +37217,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spansk",
+        "eu": "Baskisk",
         "add_custom": "Legg til egendefinert sensor",
         "save": "Lagre",
         "reset": "Gjenopprett standardverdier",
@@ -37204,6 +37262,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spansk",
+        "eu": "Baskisk",
         "add_custom": "Legg til egendefinert sensor",
         "save": "Lagre",
         "reset": "Gjenopprett standardverdier",
@@ -37248,6 +37307,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spansk",
+        "eu": "Baskisk",
         "add_custom": "Legg til egendefinert sensor",
         "save": "Lagre",
         "reset": "Gjenopprett standardverdier",
@@ -37292,6 +37352,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spansk",
+        "eu": "Baskisk",
         "add_custom": "Legg til egendefinert sensor",
         "save": "Lagre",
         "reset": "Gjenopprett standardverdier",
@@ -37336,6 +37397,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spansk",
+        "eu": "Baskisk",
         "add_custom": "Legg til egendefinert sensor",
         "save": "Lagre",
         "reset": "Gjenopprett standardverdier",
@@ -37345,6 +37407,10 @@
     }
   },
   "issues": {
+    "fetch_failed": {
+      "title": "{title}: hentedatoer kan ikke lenger hentes",
+      "description": "Ingen nye hentedatoer kunne hentes for **{title}**. Datoer som fortsatt vises, kan være utdaterte.\n\nSiste vellykkede henting: {last_success}\n\nFeil:\n\n> {error}\n\nKontroller innstillingene for denne oppføringen og bruk *Konfigurer på nytt* for å rette dem. Meldingen forsvinner etter neste vellykkede henting."
+    },
     "legacy_sensors": {
       "title": "Sensorer fra tidligere navneendringer",
       "fix_flow": {
@@ -37397,6 +37463,7 @@
           "hr": "Hrvatski",
           "pl": "Polski",
           "es": "Spansk",
+          "eu": "Baskisk",
           "add_custom": "Legg til egendefinert sensor",
           "save": "Lagre",
           "reset": "Gjenopprett standardverdier",
@@ -37442,6 +37509,7 @@
           "hr": "Hrvatski",
           "pl": "Polski",
           "es": "Spansk",
+          "eu": "Baskisk",
           "add_custom": "Legg til egendefinert sensor",
           "save": "Lagre",
           "reset": "Gjenopprett standardverdier",
@@ -37487,6 +37555,7 @@
           "hr": "Hrvatski",
           "pl": "Polski",
           "es": "Spansk",
+          "eu": "Baskisk",
           "add_custom": "Legg til egendefinert sensor",
           "save": "Lagre",
           "reset": "Gjenopprett standardverdier",
@@ -37532,6 +37601,7 @@
           "hr": "Hrvatski",
           "pl": "Polski",
           "es": "Spansk",
+          "eu": "Baskisk",
           "add_custom": "Legg til egendefinert sensor",
           "save": "Lagre",
           "reset": "Gjenopprett standardverdier",

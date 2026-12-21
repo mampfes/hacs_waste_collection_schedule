@@ -2,10 +2,10 @@
 # This is based on the elmbridge_gov_uk source
 
 import re
-from datetime import date, datetime
+from datetime import datetime
 from typing import Any, ClassVar, final
 
-from dateutil.parser import parse as _parse_dayfirst_date
+from waste_collection_schedule import date_parsers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import text_field, uprn
@@ -39,14 +39,9 @@ _AUTH_HOSTNAME = "my.crawley.gov.uk"
 _DATE_KEY_RE = re.compile(r"^(.+?)Date(?:Current|Next)$")
 
 
-def _parse_dayfirst(*args: str) -> date:
-    """dateutil auto-parse with dayfirst=True, matching the legacy source.
-
-    ``date_parsers`` has no dayfirst-aware auto parser, and this module is
-    off-limits to change -- a small local parser keeps the exact legacy
-    ambiguous-date resolution (DD/MM over MM/DD) without touching it.
-    """
-    return _parse_dayfirst_date(str(args[-1]).strip(), dayfirst=True).date()
+# The council prints "Wednesday 08 July" with no year: pick the year nearest
+# today so January dates seen in December land in the new year.
+_parse_dayfirst = date_parsers.nearest_year("%A %d %B")
 
 
 def _form_values(context: dict[str, Any], source: BaseSource) -> dict:

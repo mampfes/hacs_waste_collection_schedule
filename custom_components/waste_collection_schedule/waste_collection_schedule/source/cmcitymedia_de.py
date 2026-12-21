@@ -88,6 +88,7 @@ class Source(BaseSource):
     # vocabulary; the canonical types the enabled providers actually emit
     # (verified by cassette replay) are declared here.
     WASTE_TYPES: ClassVar[list] = [
+        wt.GARDEN_WASTE,
         wt.GENERAL_WASTE,
         wt.HAZARDOUS,
         wt.ORGANIC,
@@ -112,7 +113,10 @@ class Source(BaseSource):
     retrieve = CMCityMediaRetriever()
     parse = CMCityMediaParser()
     transform = JsonTransformer(
-        date_key="date", type_key="name", parse_date=date_parsers.for_format("%Y-%m-%d")
+        date_key="date",
+        type_key="name",
+        parse_date=date_parsers.for_format("%Y-%m-%d"),
+        type_value_map={"Sondermüll Rewe-Parkplatz": wt.HAZARDOUS},
     )
 
     @staticmethod

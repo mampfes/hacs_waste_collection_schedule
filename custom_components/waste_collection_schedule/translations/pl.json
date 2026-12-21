@@ -24998,6 +24998,37 @@
           "address": "Twój pełny adres."
         }
       },
+      "args_sopdag_se": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "address": "Adres",
+          "kommun": "Gmina",
+          "ref": "Ref",
+          "source_id": "Source Id"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "address": "Twój pełny adres.",
+          "kommun": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy."
+        }
+      },
+      "reconfigure_sopdag_se": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "address": "Adres",
+          "kommun": "Gmina",
+          "ref": "Ref",
+          "source_id": "Source Id"
+        },
+        "data_description": {
+          "address": "Twój pełny adres.",
+          "kommun": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy."
+        }
+      },
       "args_aen_minasidor_se": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
@@ -28345,6 +28376,7 @@
         "data": {
           "calendar_title": "Nazwa kalendarza",
           "postcode": "Kod pocztowy",
+          "show_unsubscribed_garden_waste": "Show Unsubscribed Garden Waste",
           "uprn": "UPRN"
         },
         "data_description": {
@@ -28359,6 +28391,7 @@
         "data": {
           "calendar_title": "Nazwa kalendarza",
           "postcode": "Kod pocztowy",
+          "show_unsubscribed_garden_waste": "Show Unsubscribed Garden Waste",
           "uprn": "UPRN"
         },
         "data_description": {
@@ -35643,6 +35676,29 @@
           "address": "Twój pełny adres."
         }
       },
+      "args_anne_arundel_county_md_us": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "address": "Adres"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "address": "Twój pełny adres."
+        }
+      },
+      "reconfigure_anne_arundel_county_md_us": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "address": "Adres"
+        },
+        "data_description": {
+          "address": "Twój pełny adres."
+        }
+      },
       "args_baltimore_county_md_us": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
@@ -37091,6 +37147,7 @@
         "hr": "Chorwacki",
         "pl": "Polski",
         "es": "Hiszpański",
+        "eu": "Baskijski",
         "add_custom": "Dodaj własny sensor",
         "save": "Zapisz",
         "reset": "Przywróć wartości domyślne",
@@ -37154,6 +37211,7 @@
         "hr": "Chorwacki",
         "pl": "Polski",
         "es": "Hiszpański",
+        "eu": "Baskijski",
         "add_custom": "Dodaj własny sensor",
         "save": "Zapisz",
         "reset": "Przywróć wartości domyślne",
@@ -37198,6 +37256,7 @@
         "hr": "Chorwacki",
         "pl": "Polski",
         "es": "Hiszpański",
+        "eu": "Baskijski",
         "add_custom": "Dodaj własny sensor",
         "save": "Zapisz",
         "reset": "Przywróć wartości domyślne",
@@ -37242,6 +37301,7 @@
         "hr": "Chorwacki",
         "pl": "Polski",
         "es": "Hiszpański",
+        "eu": "Baskijski",
         "add_custom": "Dodaj własny sensor",
         "save": "Zapisz",
         "reset": "Przywróć wartości domyślne",
@@ -37286,6 +37346,7 @@
         "hr": "Chorwacki",
         "pl": "Polski",
         "es": "Hiszpański",
+        "eu": "Baskijski",
         "add_custom": "Dodaj własny sensor",
         "save": "Zapisz",
         "reset": "Przywróć wartości domyślne",
@@ -37330,6 +37391,7 @@
         "hr": "Chorwacki",
         "pl": "Polski",
         "es": "Hiszpański",
+        "eu": "Baskijski",
         "add_custom": "Dodaj własny sensor",
         "save": "Zapisz",
         "reset": "Przywróć wartości domyślne",
@@ -37349,6 +37411,10 @@
           }
         }
       }
+    },
+    "fetch_failed": {
+      "title": "{title}: nie można już pobrać terminów odbioru",
+      "description": "Nie udało się pobrać nowych terminów odbioru dla **{title}**. Nadal wyświetlane terminy mogą być nieaktualne.\n\nOstatnie udane pobranie: {last_success}\n\nBłąd:\n\n> {error}\n\nSprawdź ustawienia tego wpisu i popraw je za pomocą opcji *Skonfiguruj ponownie*. Ten komunikat zniknie po następnym udanym pobraniu."
     }
   },
   "entity": {
@@ -37391,6 +37457,7 @@
           "hr": "Chorwacki",
           "pl": "Polski",
           "es": "Hiszpański",
+          "eu": "Baskijski",
           "add_custom": "Dodaj własny sensor",
           "save": "Zapisz",
           "reset": "Przywróć wartości domyślne",
@@ -37436,6 +37503,7 @@
           "hr": "Chorwacki",
           "pl": "Polski",
           "es": "Hiszpański",
+          "eu": "Baskijski",
           "add_custom": "Dodaj własny sensor",
           "save": "Zapisz",
           "reset": "Przywróć wartości domyślne",
@@ -37481,6 +37549,7 @@
           "hr": "Chorwacki",
           "pl": "Polski",
           "es": "Hiszpański",
+          "eu": "Baskijski",
           "add_custom": "Dodaj własny sensor",
           "save": "Zapisz",
           "reset": "Przywróć wartości domyślne",
@@ -37526,6 +37595,7 @@
           "hr": "Chorwacki",
           "pl": "Polski",
           "es": "Hiszpański",
+          "eu": "Baskijski",
           "add_custom": "Dodaj własny sensor",
           "save": "Zapisz",
           "reset": "Przywróć wartości domyślne",

@@ -42,6 +42,7 @@ TYPE_VALUE_MAP = {
     # Koganei (0013) labels
     "燃やすごみ": wt.GENERAL_WASTE,
     "燃やさないごみ": wt.GENERAL_WASTE,
+    "不燃ごみ": wt.GENERAL_WASTE,
     "プラスチックごみ": wt.PLASTIC,
     "びん": wt.GLASS,
     "有害ごみ": wt.HAZARDOUS,

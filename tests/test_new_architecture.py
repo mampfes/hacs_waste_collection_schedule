@@ -15,6 +15,7 @@ import calendar  # noqa: F401 — must import stdlib calendar FIRST
 import datetime
 import json
 import os
+import re
 import sys
 from dataclasses import FrozenInstanceError
 from types import SimpleNamespace
@@ -1883,6 +1884,23 @@ class TestArcGisComponents:
         resp.raise_for_status.return_value = None
         resp.json.return_value = {"features": []}
         assert ArcGis.ArcGisFeatureParser()(resp) == []
+
+    @pytest.mark.parametrize(
+        "payload",
+        [
+            {"error": {"code": 400}},
+            {"features": [{"attributes": {"a": 1}}], "exceededTransferLimit": True},
+        ],
+    )
+    def test_feature_parser_can_require_complete_results(self, payload):
+        from waste_collection_schedule.response_shape import ResponseShapeError
+        from waste_collection_schedule.service import ArcGis
+
+        resp = MagicMock()
+        resp.json.return_value = payload
+        parser = ArcGis.ArcGisFeatureParser(argument="address", require_complete=True)
+        with pytest.raises(ResponseShapeError, match="feature results are incomplete"):
+            parser(resp)
 
     # --- two-step lookup across two layers (fredrikstad_no) ---------------- #
 
@@ -7711,6 +7729,50 @@ class TestPdfWordLayoutParser:
         assert _pdf_color(0.5) == (0.5,)
 
 
+class TestGermanBinLabelCleaner:
+    """Rhythm and size leave a label only when the rest is a known stream."""
+
+    @pytest.mark.parametrize(
+        "label,expected",
+        [
+            ("Restabfall -2 wö.-", "general_waste"),
+            ("Restmüll 2W", "general_waste"),
+            ("Restmülltonne 60 l - 1.100 l, 2 wö", "general_waste"),
+            ("Restabfall 2wö 1100", "general_waste"),
+            ("Restmüll Tonnen und Container 14-täglich", "general_waste"),
+            ("Restmüll 1.100l, wöchentliche Abfuhr -", "general_waste"),
+            ("Restmülltonne 4-wöchentliche Leerung", "general_waste"),
+            ("Großbehälter Papier 1x/Wo.", "paper"),
+            ("Gelbe Tonne (verlegt)", "recyclables"),
+            ("Grüne Tonne plus 4-Radbehälter wöchentlich", "recyclables"),
+        ],
+    )
+    def test_qualifier_is_dropped(self, label, expected):
+        from waste_collection_schedule import waste_types as wt
+        from waste_collection_schedule.transformers import (
+            ICSTransformer,
+            german_bin_label_cleaner,
+        )
+
+        known = {"Grüne Tonne plus": wt.RECYCLABLES}
+        transform = ICSTransformer(
+            type_value_map=known,
+            clean=german_bin_label_cleaner(known),
+            carry_raw_label=True,
+        )
+        collection = transform((datetime.date(2026, 1, 5), label))
+        assert collection.waste_type.id == expected
+        assert collection.original_label == label
+
+    @pytest.mark.parametrize(
+        "label", ["Gelbe Tonne (entfällt)", "Flohmarkt 2wö", "Gelbe Großbehälter", ""]
+    )
+    def test_anything_else_is_returned_whole(self, label):
+        from waste_collection_schedule.transformers import german_bin_label_cleaner
+
+        assert german_bin_label_cleaner()(label) == label
+
+
 class TestIcsRepairs:
     """Unconditional repairs applied to every feed before it is converted."""
 
@@ -7718,6 +7780,20 @@ class TestIcsRepairs:
         from waste_collection_schedule.service.ICS import _repair_ics_data
 
         return _repair_ics_data(ics_data)
+
+    def test_repeated_summary_keeps_the_first_and_spares_the_alarm(self):
+        """A repeated SUMMARY reached the title as the repr of a list."""
+        repaired = self._repair(
+            "BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nSUMMARY:Papier\r\n"
+            "DTSTART;VALUE=DATE:20260709\r\n"
+            "SUMMARY: Entsorgung\r\n  Papier\r\nDESCRIPTION:eins\r\n"
+            "BEGIN:VALARM\r\nSUMMARY:Alarm\r\nDESCRIPTION:Erinnerung\r\n"
+            "END:VALARM\r\nEND:VEVENT\r\n"
+            "BEGIN:VEVENT\r\nSUMMARY:Bio\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+        )
+        assert re.findall(r"SUMMARY:(.*)\r", repaired) == ["Papier", "Alarm", "Bio"]
+        assert "Entsorgung" not in repaired
+        assert "DESCRIPTION:eins" in repaired and "DESCRIPTION:Erinnerung" in repaired
 
     def test_empty_vtimezone_and_its_references_are_dropped(self):
         """A VTIMEZONE with no STANDARD/DAYLIGHT defines no offset at all."""

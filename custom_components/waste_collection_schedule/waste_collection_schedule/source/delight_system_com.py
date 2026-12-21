@@ -1,5 +1,7 @@
+import re
 from typing import ClassVar, final
 
+from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import (
     dropdown,
@@ -15,6 +17,21 @@ from waste_collection_schedule.transformers import RowTransformer
 
 # The ThreeR app's whole conversation (municipality, area tree, throwaway user,
 # calendar) is the platform's, in ``service/ThreeR.py``.
+
+
+_TYPE_VALUE_MAP = {
+    # Shinjuku (English)
+    "Burning garbage": wt.GENERAL_WASTE,
+    "Metal, pottery, glass garbage": wt.GENERAL_WASTE,  # non-burnable
+    "Bottle, can, PET bottles": wt.RECYCLABLES,
+    "Recyclable Plastic": wt.PLASTIC,
+    "Spray can, cassette gas cylinders, batteries": wt.HAZARDOUS,
+    "used paper": wt.PAPER,
+    # Osaka (Japanese)
+    "普通ごみ": wt.GENERAL_WASTE,
+    "資源ごみ": wt.RECYCLABLES,  # cans, bottles, PET bottles
+    "プラスチック資源": wt.PLASTIC,
+}
 
 
 @final
@@ -70,4 +87,9 @@ class Source(BaseSource):
 
     retrieve = ThreeRRetriever()
     parse = ThreeRCalendarParser()
-    transform = RowTransformer()
+    transform = RowTransformer(
+        type_value_map=_TYPE_VALUE_MAP,
+        # Osaka appends the time window: "普通ごみ（8:30～10:30）".
+        clean=lambda label: re.sub(r"（[\d:～]+）$", "", label.strip()),
+        carry_raw_label=True,
+    )
