@@ -92,8 +92,10 @@ class Source(BaseSource):
     COUNTRY = "de"
 
     WASTE_TYPES: ClassVar[list] = [
+        wt.GENERAL_WASTE,
         wt.HAZARDOUS,
         wt.ORGANIC,
+        wt.PAPER,
         wt.RECYCLABLES,
     ]
 
@@ -118,4 +120,12 @@ class Source(BaseSource):
 
     parse = IcsFeedsParser(parsers.IcsParser())
 
-    transform = ICSTransformer()
+    # Each paper contractor runs its own dates; the label says whose they are.
+    transform = ICSTransformer(
+        type_value_map={
+            "Papiertonne GER": wt.PAPER,
+            "Papiertonne Gollan": wt.PAPER,
+            "Papiertonne Veolia": wt.PAPER,
+        },
+        carry_raw_label=True,
+    )

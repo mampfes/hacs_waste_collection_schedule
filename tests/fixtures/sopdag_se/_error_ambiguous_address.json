@@ -1,0 +1,38 @@
+{
+  "recorded_at": "2026-12-15",
+  "interactions": [
+    {
+      "key": "GET https://sopdag.se/api/v1/search 42c4d80feb",
+      "method": "GET",
+      "url": "https://sopdag.se/api/v1/search",
+      "final_url": "https://sopdag.se/api/v1/search?kommun=0680&q=Bj%C3%B6rkv%C3%A4gen+3",
+      "body": "{\"params\":[[\"kommun\",\"0680\"],[\"q\",\"Bj\u00f6rkv\u00e4gen 3\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "date": "Tue, 15 Dec 2026 12:45:57 GMT",
+        "content-type": "application/json",
+        "cache-control": "public, max-age=300",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "cross-origin-opener-policy": "same-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), interest-cohort=()",
+        "referrer-policy": "same-origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=ammihRQB00h1qreUxm7sh9tUvsTMCN41rRX0zOGBHHkTK%2F6YVKwYwwDdwth7KhOSRIC9QJdcln6L6KR5TvjdTBk92axgsc8bKxM1rj1%2BUI4b5U8DOUN3JlXhpuM%3D\"}]}",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "content-encoding": "zstd",
+        "server": "cloudflare",
+        "cf-ray": "a6a58c635c7b6c90-CPH",
+        "alt-svc": "h3=\":443\"; ma=86400"
+      },
+      "content_b64": "eyJoaXRzIjpbeyJzb3VyY2VJZCI6Imp1bmUiLCJyZWYiOiJCasO2cmt2w6RnZW4gMywgQmFua2VyeWQgKDI0MjgyKSIsImxhYmVsIjoiQmrDtnJrdsOkZ2VuIDMsIEJhbmtlcnlkIiwic3RyZWV0IjoiQmrDtnJrdsOkZ2VuIDMiLCJsb2NhbGl0eSI6IkJhbmtlcnlkIn0seyJzb3VyY2VJZCI6Imp1bmUiLCJyZWYiOiJCasO2cmt2w6RnZW4gMywgR1LDhE5OQSAoMjIwOTIpIiwibGFiZWwiOiJCasO2cmt2w6RnZW4gMywgR3LDpG5uYSIsInN0cmVldCI6IkJqw7Zya3bDpGdlbiAzIiwibG9jYWxpdHkiOiJHcsOkbm5hIn0seyJzb3VyY2VJZCI6Imp1bmUiLCJyZWYiOiJCasO2cmt2w6RnZW4gMywgSsOWTkvDllBJTkcgKDI3NDI4KSIsImxhYmVsIjoiQmrDtnJrdsOkZ2VuIDMsIErDtm5rw7ZwaW5nIiwic3RyZWV0IjoiQmrDtnJrdsOkZ2VuIDMiLCJsb2NhbGl0eSI6IkrDtm5rw7ZwaW5nIn0seyJzb3VyY2VJZCI6Imp1bmUiLCJyZWYiOiJCasO2cmt2w6RnZW4gMzAsIErDlk5Lw5ZQSU5HICgyMDQzMSkiLCJsYWJlbCI6IkJqw7Zya3bDpGdlbiAzMCwgSsO2bmvDtnBpbmciLCJzdHJlZXQiOiJCasO2cmt2w6RnZW4gMzAiLCJsb2NhbGl0eSI6IkrDtm5rw7ZwaW5nIn1dLCJzdXBwb3J0ZWQiOnRydWUsInBhcnRpYWwiOmZhbHNlfQ=="
+    }
+  ],
+  "expected_error": {
+    "type": "SourceArgAmbiguousWithSuggestions",
+    "message": "Multiple values found for the argument 'address' with the value 'Bj\u00f6rkv\u00e4gen 3', please specify one of: ['Bj\u00f6rkv\u00e4gen 3, Bankeryd', 'Bj\u00f6rkv\u00e4gen 3, Gr\u00e4nna', 'Bj\u00f6rkv\u00e4gen 3, J\u00f6nk\u00f6ping']"
+  }
+}

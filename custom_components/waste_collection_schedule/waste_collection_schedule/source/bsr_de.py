@@ -24,7 +24,7 @@ FILTERTEMPLATE_PICKUPS = (
 )
 
 # BSR category code -> (canonical WasteType, German display label). The label is
-# the verbatim text BSR uses; it is shown unchanged when another company runs
+# the verbatim text BSR uses; it is carried along when another company runs
 # the round, so the codes map straight to a type here rather than going through
 # the shared resolver. Names for the commercial/public codes come from the
 # "divisionTitle" map in the bsr.de website bundle. A ``None`` type has no
@@ -132,9 +132,12 @@ class Source(BaseSource):
         )
         company = record.get("disposalComp")
         if company and company != "BSR":
-            # Another company runs this round: keep the verbatim, company-tagged
-            # label rather than collapsing it onto the canonical type.
-            return Collection(
-                date=date, waste_type=wt.preserved(f"{label} ({company})")
+            # Another company runs this round: keep the company-tagged label
+            # visible and filterable next to the canonical type.
+            tagged = f"{label} ({company})"
+            collection = Collection(
+                date=date, waste_type=waste_type or wt.preserved(tagged)
             )
+            collection.set_description_from_raw_label(tagged)
+            return collection
         return Collection(date=date, waste_type=waste_type or wt.preserved(label))

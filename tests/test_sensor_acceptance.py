@@ -213,14 +213,26 @@ def test_noncarried_provider_labels_remain_filterable_with_type_based_uniqueness
     same_day,
     aliased,
 ):
-    from waste_collection_schedule.source.ecoharmonogram_pl import Source as EcoSource
+    from waste_collection_schedule.source.ecoharmonogram_pl import (
+        TYPE_VALUE_MAP,
+        _strip_frequency_suffix,
+    )
+    from waste_collection_schedule.transformers import JsonTransformer
 
+    # Ecoharmonogram's own map and suffix stripping, without carry_raw_label
+    # (the source itself carries its labels), so the label is not a description.
+    transform = JsonTransformer(
+        date_key="date",
+        type_key="type",
+        type_value_map=TYPE_VALUE_MAP,
+        clean=_strip_frequency_suffix,
+    )
     labels = ["ODPADY ZMIESZANE", "ODPADY ZMIESZANE (2 x miesiąc)"]
 
     class Source:
         def fetch(self):
             return [
-                EcoSource.transform(
+                transform(
                     {"date": f"2099-01-0{1 if same_day else index}", "type": label}
                 )
                 for index, label in enumerate(labels, 1)

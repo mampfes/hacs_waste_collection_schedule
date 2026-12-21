@@ -5846,6 +5846,14 @@
     },
     "urls": {}
   },
+  "sopdag_se": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/sopdag_se.md",
+    "howto": {
+      "en": "Search for your address on https://sopdag.se. Enter the municipality (name or 4-digit SCB code) and the address as shown there, e.g. 'Slaggatan 14, Falun'. Alternatively, leave both empty and enter the source id and address reference from Sopdag's API. Sopdag is an independent third-party aggregator, not a waste operator. Your operator may also have a dedicated source here; prefer that one if it works for your address. Please report wrong or missing dates to Sopdag: kontakt@sopdag.se.",
+      "sv": "Sök adressen på https://sopdag.se. Ange kommun (namn eller fyrsiffrig kommunkod) och adressen som den visas där, t.ex. 'Slaggatan 14, Falun'. Alternativt kan du lämna båda tomma och ange käll-id och adressreferens från Sopdags API. Sopdag är en oberoende tjänst som samlar uppgifter från flera avfallsbolag. Ditt avfallsbolag kan också ha en egen källa här; välj i så fall den om den fungerar för din adress. Fel eller saknade datum anmäler du till Sopdag: kontakt@sopdag.se."
+    },
+    "urls": {}
+  },
   "aen_minasidor_se": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/aen_minasidor_se.md",
     "howto": {
@@ -6799,7 +6807,7 @@
   "brighton_hove_gov_uk": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/brighton_hove_gov_uk.md",
     "howto": {
-      "en": "Enter your postcode and your property's UPRN (https://www.findmyaddress.co.uk/). The council only publishes the next couple of weeks. Garden waste is listed only when the property is subscribed."
+      "en": "Enter your postcode and your property's UPRN (https://www.findmyaddress.co.uk/). The council only publishes the next couple of weeks. Garden waste is listed only when the property is subscribed. Turn on show_unsubscribed_garden_waste to also get its dates as Garden Waste (not subscribed) when it is not, for example to notice a subscription that has lapsed."
     },
     "urls": {
       "url_www_findmyaddress_co_uk": "https://www.findmyaddress.co.uk/"
@@ -9034,6 +9042,13 @@
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/alexandria_va_us.md",
     "howto": {
       "en": "Enter your full street address including city and state (e.g. '301 King St, Alexandria, VA 22314')."
+    },
+    "urls": {}
+  },
+  "anne_arundel_county_md_us": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/anne_arundel_county_md_us.md",
+    "howto": {
+      "en": "Enter the house number and street as shown in county records, followed by a comma and ZIP code. Include a street suffix if the address has one. City and state are optional. Abbreviate a directional prefix, such as N or NW. Dates for years without a published county holiday schedule are provisional."
     },
     "urls": {}
   },

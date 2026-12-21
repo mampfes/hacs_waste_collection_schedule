@@ -5092,107 +5092,235 @@ If you already have enough information for your municipality/region, you are ver
 <summary>Sweden</summary>
 
 - [Affärsverken](/doc/source/affarsverken_se.md) / affarsverken.se
+- [Ale (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Aneby Miljö & Vatten](/doc/source/aen_minasidor_se.md) / aen.minasidor.info
+- [Arboga (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Avfall & Återvinning Skaraborg](/doc/source/skaraborg_se.md) / avfallskaraborg.se
 - [Avfallsapp.se - Multi Source](/doc/source/avfallsapp_se.md) / avfallsapp.se
 - [Berg](/doc/source/vattenmiljoresurs_se.md) / vattenmiljoresurs.se/berg/avfall-och-atervinning/avfallshamtning/nar-kommer-sopbilen
+- [Berg (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Bjuv (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Boden](/doc/source/edpevent_se.md) / boden.se
+- [Boden (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Borlänge (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Borlänge Energi](/doc/source/borlange_energi_se.md) / borlange-energi.se/avfall-och-atervinning/sophamtning
 - [Borås](/doc/source/avfallsapp_se.md) / boras.se
+- [Borås (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Borås Energi och Miljö](/doc/source/edpevent_se.md) / borasem.se
+- [Botkyrka (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Bromölla](/doc/source/vmab_se.md) / cal-bromolla.vmab.se
 - [Bräcke](/doc/source/vattenmiljoresurs_se.md) / vattenmiljoresurs.se/bracke/avfall-och-atervinning/avfallshamtning/nar-kommer-sopbilen
+- [Bräcke (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Burlöv (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Båstad (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Dala Vatten och Avfall](/doc/source/avfallsapp_se.md) / dalavatten.se
+- [Danderyd (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Danderyds kommun](/doc/source/edpevent_se.md) / danderyd.se
 - [EDPEvent - Multi Source](/doc/source/edpevent_se.md) / edpevent.se
+- [Ekerö (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Enköping (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Fagersta (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Falkenberg (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Falu Energi & Vatten (FEV)](/doc/source/fev_se.md) / fev.se
+- [Falun (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Finspång](/doc/source/avfallsapp_se.md) / finspang.se
+- [Gislaved (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Gnosjö (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Gotland (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Gästrike Återvinnare](/doc/source/gastrikeatervinnare_se.md) / minasidor.gastrikeatervinnare.se
+- [Habo (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Hallstahammar (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Haninge (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Heby (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Hedemora (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Hedemora Energi](/doc/source/hedemora_energi_se.md) / hedemoraenergi.se
+- [Helsingborg (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Herrljunga & Vårgårda kommun](/doc/source/edpevent_se.md) / remondisrecycling.se/hushallsavfall/herrljunga-vargarda
+- [Herrljunga (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Huddinge (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Hudiksvall](/doc/source/hudiksvall_se.md) / hudiksvall.se
+- [Hällefors (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Härjedalen](/doc/source/vattenmiljoresurs_se.md) / vattenmiljoresurs.se/harjedalen/avfall-och-atervinning/avfallshamtning/nar-kommer-sopbilen
+- [Härjedalen (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Hässleholm (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Hässleholm Miljö](/doc/source/hassleholm_miljo_se.md) / hassleholmmiljo.se
 - [Håbo](/doc/source/avfallsapp_se.md) / habo.se
+- [Höganäs (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Jönköping (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Jönköping - June Avfall & Miljö](/doc/source/juneavfall_se.md) / juneavfall.se
+- [Kalmar (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Karlshamn (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Karlskrona (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Kil](/doc/source/avfallsapp_se.md) / kil.se
 - [Kinda](/doc/source/avfallsapp_se.md) / kinda.se
+- [Kiruna (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Kiruna - Tekniska Verken](/doc/source/edpevent_se.md) / tekniskaverkenikiruna.se
+- [Klippan (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Knivsta](/doc/source/avfallsapp_se.md) / knivsta.se
 - [Kretslopp Sydost](/doc/source/edpevent_se.md) / kretsloppsydost.se
 - [Kretslopp Sydost](/doc/source/kretsloppsydost_se.md) / kretsloppsydost.se
+- [Kristianstad (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Kristianstad Renhållning](/doc/source/renhallningen_kristianstad_se.md) / renhallningen-kristianstad.se
 - [Krokom](/doc/source/krokom_se.md) / krokom.se/bo-trafik-och-miljo/avfall-och-atervinning/avfallshamtning.html
 - [Kungsbacka](/doc/source/avfallsapp_se.md) / kungsbacka.se
+- [Kungsbacka (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Kungsbacka kommun](/doc/source/kungsbacka_se.md) / sjalvservice.kungsbacka.se
+- [Kungsör (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Kungälv (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Kungälvs kommun Avfallshantering](/doc/source/kungalv_se.md) / kungalv.se/Bygga--bo--miljo/avfall-och-atervinning/avfall-fran-hushall
+- [Kävlinge (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Köping (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Landskrona (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Landskrona - Svalövs Renhållning](/doc/source/lsr_nu.md) / lsr.nu
 - [Lerum Vatten och Avlopp](/doc/source/lerum_se.md) / vatjanst.lerum.se
+- [Lessebo (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Lidingö (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Lidköping (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Lidköpings kommun](/doc/source/edpevent_se.md) / lidkoping.se
+- [Lilla Edet (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Lindesberg (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Ljungby (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Ljungby kommun](/doc/source/edpevent_se.md) / ljungby.se
 - [Ljusdal Energi](/doc/source/ljusdalenergi_se.md) / ljusdalenergi.se
+- [Ljusnarsberg (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Lomma (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Ludvika (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Luleå](/doc/source/lumire_se.md) / lumire.se
+- [Luleå (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Lund (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Lund Waste Collection](/doc/source/lund_se.md) / eservice431601.lund.se
+- [Lycksele (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Lycksele Kommun](/doc/source/edpevent_se.md) / lycksele.se
+- [Lysekil (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Malmö (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Mark (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Markaryd (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Marks kommun](/doc/source/edpevent_se.md) / mark.se
 - [Mittsverige Vatten & Avfall](/doc/source/msva_se.md) / msva.se
 - [Motala](/doc/source/avfallsapp_se.md) / motala.se
+- [Mullsjö (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Munkedal (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Mölndal](/doc/source/molndal_se.md) / molndal.se
+- [Mölndal (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Mörbylånga (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Nodra (Norrköping)](/doc/source/avfallsapp_se.md) / nodra.se
+- [Nora (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Norberg (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Nordmaling](/doc/source/vakin_se.md) / vakin.se
+- [Nordmaling (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Norrtälje (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Norrtälje Vatten & Avfall](/doc/source/nvaa_se.md) / sjalvservice.nvaa.se
 - [North / Middle Bohuslän - Rambo AB](/doc/source/rambo_se.md) / rambo.se
 - [NSR - Nordvästra Skånes Renhållnings AB](/doc/source/nsr_se.md) / nsr.se
 - [NVOA - Nacka Vatten och Avfall](/doc/source/edpevent_se.md) / nacka.se/nackavattenavfall/avfall/sophamtning/tomningsdag
+- [Nybro (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Nynäshamn (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Nårab - Norra Åsbo Renhållnings AB](/doc/source/narab_se.md) / narab.se
+- [Olofström (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Orust (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Orust kommun](/doc/source/edpevent_se.md) / orust.se
+- [Oskarshamn (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Partille (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Partille kommun](/doc/source/partille_se.md) / vatjanst.partille.se
+- [Perstorp (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Pireva](/doc/source/pireva_se.md) / pireva.se
+- [Piteå (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Region Gotland](/doc/source/gotland_se.md) / gotland.se
+- [Ronneby (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Ronneby Miljöteknik](/doc/source/miljoteknik_se.md) / fyrfackronneby.se
 - [Roslagsvatten](/doc/source/edpevent_se.md) / roslagsvatten.se
 - [Roslagsvatten](/doc/source/roslagsvatten_se.md) / roslagsvatten.se
+- [Sala (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Salem (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Samverkan Återvinning Miljö (SÅM)](/doc/source/samiljo_se.md) / samiljo.se
 - [Sigtuna (Sivab)](/doc/source/avfallsapp_se.md) / sivab.se
+- [Simrishamn (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Sjöbo (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Sjöbo kommun](/doc/source/sjobo_se.md) / sjobo.se
 - [Skellefteå](/doc/source/edpevent_se.md) / skelleftea.se
+- [Skellefteå (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Skinnskatteberg (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Smedjebacken (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Sopdag](/doc/source/sopdag_se.md) / sopdag.se
+- [Sotenäs (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [SRV Återvinning](/doc/source/srvatervinning_se.md) / srvatervinning.se
 - [SSAM (Deprecated)](/doc/source/ssam_se.md) / ssam.se
 - [SSAM Södra Smalånds Avfall & Miljö](/doc/source/edpevent_se.md) / ssam.se
+- [Stenungsund (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Stenungsunds kommun](/doc/source/edpevent_se.md) / stenungsund.se
+- [Stockholm (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Stockholm Vatten och Avfall](/doc/source/stockholmvattenochavfall_se.md) / stockholmvattenochavfall.se
+- [Sundsvall (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Surahammar (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Svalöv (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Svedala (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Svenljunga (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Sysav Sophämntning](/doc/source/sysav_se.md) / sysav.se
+- [Sävsjö (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Söderhamn (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Söderköping](/doc/source/avfallsapp_se.md) / soderkoping.se
+- [Södertälje (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Sölvesborg (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Tanum (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Teknik i Väst (Arvika/Eda)](/doc/source/avfallsapp_se.md) / teknikivast.se
 - [Telge Återvinning](/doc/source/telge_se.md) / telge.se
 - [TEMAB (Tierp)](/doc/source/avfallsapp_se.md) / temab.tierp.se
+- [Timrå (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Timrå kommun](/doc/source/timra_se.md) / timra.se
+- [Tingsryd (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Tomelilla (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Torsås (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Trollhättan Energi](/doc/source/trollhattanenergi_se.md) / trollhattanenergi.se
 - [Tyresö](/doc/source/avfallsapp_se.md) / tyreso.se
+- [Täby (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Uddevalla (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Uddevalla Energi](/doc/source/uddevallaenergi_se.md) / uddevallaenergi.se/privat/sophamtning.html
 - [Umeå](/doc/source/vakin_se.md) / vakin.se
+- [Umeå (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Upplands-Bro](/doc/source/avfallsapp_se.md) / upplands-bro.se
+- [Uppsala (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Uppsala Vatten](/doc/source/edpevent_se.md) / uppsalavatten.se
 - [Uppsala Vatten och Avfall AB (Deprecated)](/doc/source/uppsalavatten_se.md) / uppsalavatten.se
+- [Uppvidinge (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [VA Syd Sophämntning](/doc/source/vasyd_se.md) / vasyd.se
 - [Vafab Miljö](/doc/source/avfallsapp_se.md) / vafabmiljo.se
 - [Vafab Miljö](/doc/source/edpevent_se.md) / vafabmiljo.se
+- [Vaggeryd (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Vakin](/doc/source/vakin_se.md) / vakin.se
 - [Vallentuna](/doc/source/avfallsapp_se.md) / vallentuna.se
+- [Varberg (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Vatten och Miljöresurs](/doc/source/vattenmiljoresurs_se.md) / vattenmiljoresurs.se
+- [Vaxholm (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Vetlanda (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Vindeln](/doc/source/vakin_se.md) / vakin.se
+- [Vindeln (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [VIVAB Sophämtning](/doc/source/vivab_se.md) / vivab.se
 - [VMAB](/doc/source/vmab_se.md) / vmab.se
 - [VMAB](/doc/source/vmab_se.md) / vmab.se
 - [Vänersborg](/doc/source/avfallsapp_se.md) / vanersborg.se
 - [Vännäs](/doc/source/vannas_se.md) / vannas.se/bygga-miljo-och-infrastruktur/avfall-och-atervinning/hemsortering/en--och-tvafamiljshus
+- [Värmdö (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Värmdö Sophämtning](/doc/source/varmdo_se.md) / varmdo.se
+- [Värnamo (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Västervik (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Västervik Miljö & Energi](/doc/source/vmeab_se.md) / vmeab.se
+- [Västerås (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Växjö (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Vårgårda (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Älmhult (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Älvsbyn (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Älvsbyns Energi](/doc/source/alvsbyns_energi_se.md) / alvsbynsenergi.se
+- [Ängelholm (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Åstorp (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Åtvidaberg](/doc/source/avfallsapp_se.md) / atvidaberg.se
 - [Ökrab Sophämntning](/doc/source/okrab_se.md) / okrab.se
+- [Örebro (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Örebro kommun](/doc/source/edpevent_se.md) / orebro.se
+- [Örkelljunga (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Örnsköldsvik (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
+- [Östersund (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Östersunds kommun](/doc/source/ostersund_se.md) / ostersund.se
+- [Österåker (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 </details>
 
 <details>
@@ -5837,6 +5965,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Abilene, TX](/doc/source/abilene_tx_us.md) / abilenetx.gov/426/Solid-Waste-Recycling
 - [Albuquerque, New Mexico, USA](/doc/source/recyclecoach_com.md) / recyclecoach.com/cities/usa-nm-city-of-albuquerque
 - [Alexandria, VA](/doc/source/alexandria_va_us.md) / alexandriava.gov/RefuseCollection
+- [Anne Arundel County, MD](/doc/source/anne_arundel_county_md_us.md) / aacounty.org/public-works/waste-management/curbside-collection
 - [Atlantic Waste Services, GA](/doc/ics/recollect.md) / atlanticwaste.com
 - [Baltimore County](/doc/source/baltimore_county_md_us.md) / baltimorecountymd.gov/departments/public-works/solid-waste/collection-schedule
 - [Baton Rouge, LA](/doc/source/baton_rouge_la_us.md) / brla.gov/337/Garbage-Collection

@@ -61,13 +61,18 @@ _COLLECTION_LABELS = {
     "FA": "FA",
 }
 
+# The divided bin 2: food waste, residual waste, newspapers and coloured glass.
+_KARL_2 = [wt.ORGANIC, wt.GENERAL_WASTE, wt.PAPER, wt.GLASS]
+
 # Canonical type per collection code. The shared vocabulary does not read
-# Swedish, so map the single-fraction codes directly. The mixed BEDA Kärl 2 /
-# LILLBEDA bins (food + residual + newspapers + coloured glass) and the genuinely
-# ambiguous codes (latrin, sludge, fat) are intentionally left out: they fall
-# through to preserved(), keeping their descriptive label rather than collapsing
-# to one canonical type. A Swedish speaker should sanity-check these.
-_CODE_TYPES = {
+# Swedish, so map the codes directly; a divided bin yields one collection per
+# fraction. The genuinely ambiguous codes (latrin, sludge, fat) are intentionally
+# left out: they fall through to preserved(), keeping their descriptive label.
+# A Swedish speaker should sanity-check these.
+_CODE_TYPES: dict[str, wt.WasteType | list[wt.WasteType]] = {
+    "B2": _KARL_2,
+    "LB": _KARL_2,
+    "HASD": [wt.GENERAL_WASTE, wt.ORGANIC],
     "KK": wt.GENERAL_WASTE,
     "HAS": wt.GENERAL_WASTE,
     "HAO": wt.GENERAL_WASTE,
@@ -207,7 +212,7 @@ class Source(BaseSource):
         header='td[colspan="7"]',
     )
 
-    def classify(self, record: tuple) -> Collection | None:
+    def classify(self, record: tuple) -> Collection | list[Collection] | None:
         collection_date, marker = record
 
         # The class is e.g. "MAT", "MAT-F" or "MAT-H" (moved/holiday markers);
@@ -220,4 +225,6 @@ class Source(BaseSource):
         waste_type = (
             _CODE_TYPES.get(base_code) or wt.resolve(label) or wt.preserved(label)
         )
+        if isinstance(waste_type, list):
+            return [Collection(date=collection_date, waste_type=t) for t in waste_type]
         return Collection(date=collection_date, waste_type=waste_type)

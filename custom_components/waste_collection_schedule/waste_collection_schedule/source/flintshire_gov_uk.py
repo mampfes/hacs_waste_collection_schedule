@@ -1,10 +1,9 @@
 from typing import ClassVar, final
 
-from waste_collection_schedule import date_parsers, parsers
+from waste_collection_schedule import date_parsers, parsers, retrievers, tls
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import uprn
-from waste_collection_schedule.retrievers import HttpPostRetriever
 from waste_collection_schedule.transformers import RowTransformer
 
 
@@ -29,10 +28,15 @@ class Source(BaseSource):
 
     PARAMS = (uprn(),)
 
-    retrieve = HttpPostRetriever(
-        url=lambda uprn, **_: (
-            f"https://digital.flintshire.gov.uk/FCC_BinDay/Home/Details2/{uprn}"
+    # The host sends its leaf certificate without the Sectigo intermediate, so
+    # certifi cannot build a chain; verify=tls.AIA completes it from the leaf's
+    # AIA URL and keeps verification on.
+    retrieve = retrievers.Request(
+        lambda uprn, **_: (
+            f"https://digital.flintshire.gov.uk/FCC_BinDay/Home/Details2/{str(uprn).strip()}"
         ),
+        method="POST",
+        verify=tls.AIA,
     )
     # One row per date: date, weekday, then the rounds separated by "/".
     parse = parsers.HtmlLabelledDates(

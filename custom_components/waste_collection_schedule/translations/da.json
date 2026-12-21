@@ -24998,6 +24998,37 @@
           "address": "Din fulde adresse"
         }
       },
+      "args_sopdag_se": {
+        "title": "Konfigurer Kilde",
+        "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalender Titel",
+          "address": "Adresse",
+          "kommun": "Kommune",
+          "ref": "Ref",
+          "source_id": "Source Id"
+        },
+        "data_description": {
+          "calendar_title": "Et mere læsevenligt eller brugervenligt navn til affaldskalenderen. Hvis der ikke angives noget, bruges det navn, som kilden returnerer.",
+          "address": "Din fulde adresse",
+          "kommun": "Navnet på din kommune, som vist på din leverandørs hjemmeside."
+        }
+      },
+      "reconfigure_sopdag_se": {
+        "title": "Omkonfigurer Kilde",
+        "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalender Titel",
+          "address": "Adresse",
+          "kommun": "Kommune",
+          "ref": "Ref",
+          "source_id": "Source Id"
+        },
+        "data_description": {
+          "address": "Din fulde adresse",
+          "kommun": "Navnet på din kommune, som vist på din leverandørs hjemmeside."
+        }
+      },
       "args_aen_minasidor_se": {
         "title": "Konfigurer Kilde",
         "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
@@ -28345,6 +28376,7 @@
         "data": {
           "calendar_title": "Kalender Titel",
           "postcode": "Postnummer",
+          "show_unsubscribed_garden_waste": "Show Unsubscribed Garden Waste",
           "uprn": "UPRN"
         },
         "data_description": {
@@ -28359,6 +28391,7 @@
         "data": {
           "calendar_title": "Kalender Titel",
           "postcode": "Postnummer",
+          "show_unsubscribed_garden_waste": "Show Unsubscribed Garden Waste",
           "uprn": "UPRN"
         },
         "data_description": {
@@ -35649,6 +35682,29 @@
           "address": "Din fulde adresse"
         }
       },
+      "args_anne_arundel_county_md_us": {
+        "title": "Konfigurer Kilde",
+        "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalender Titel",
+          "address": "Adresse"
+        },
+        "data_description": {
+          "calendar_title": "Et mere læsevenligt eller brugervenligt navn til affaldskalenderen. Hvis der ikke angives noget, bruges det navn, som kilden returnerer.",
+          "address": "Din fulde adresse"
+        }
+      },
+      "reconfigure_anne_arundel_county_md_us": {
+        "title": "Omkonfigurer Kilde",
+        "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalender Titel",
+          "address": "Adresse"
+        },
+        "data_description": {
+          "address": "Din fulde adresse"
+        }
+      },
       "args_baltimore_county_md_us": {
         "title": "Konfigurer Kilde",
         "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
@@ -37097,6 +37153,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spansk",
+        "eu": "Baskisk",
         "add_custom": "Tilføj brugerdefineret sensor",
         "save": "Gem",
         "reset": "Gendan standarder",
@@ -37160,6 +37217,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spansk",
+        "eu": "Baskisk",
         "add_custom": "Tilføj brugerdefineret sensor",
         "save": "Gem",
         "reset": "Gendan standarder",
@@ -37204,6 +37262,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spansk",
+        "eu": "Baskisk",
         "add_custom": "Tilføj brugerdefineret sensor",
         "save": "Gem",
         "reset": "Gendan standarder",
@@ -37248,6 +37307,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spansk",
+        "eu": "Baskisk",
         "add_custom": "Tilføj brugerdefineret sensor",
         "save": "Gem",
         "reset": "Gendan standarder",
@@ -37292,6 +37352,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spansk",
+        "eu": "Baskisk",
         "add_custom": "Tilføj brugerdefineret sensor",
         "save": "Gem",
         "reset": "Gendan standarder",
@@ -37336,6 +37397,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spansk",
+        "eu": "Baskisk",
         "add_custom": "Tilføj brugerdefineret sensor",
         "save": "Gem",
         "reset": "Gendan standarder",
@@ -37397,6 +37459,7 @@
           "hr": "Hrvatski",
           "pl": "Polski",
           "es": "Spansk",
+          "eu": "Baskisk",
           "add_custom": "Tilføj brugerdefineret sensor",
           "save": "Gem",
           "reset": "Gendan standarder",
@@ -37442,6 +37505,7 @@
           "hr": "Hrvatski",
           "pl": "Polski",
           "es": "Spansk",
+          "eu": "Baskisk",
           "add_custom": "Tilføj brugerdefineret sensor",
           "save": "Gem",
           "reset": "Gendan standarder",
@@ -37487,6 +37551,7 @@
           "hr": "Hrvatski",
           "pl": "Polski",
           "es": "Spansk",
+          "eu": "Baskisk",
           "add_custom": "Tilføj brugerdefineret sensor",
           "save": "Gem",
           "reset": "Gendan standarder",
@@ -37532,6 +37597,7 @@
           "hr": "Hrvatski",
           "pl": "Polski",
           "es": "Spansk",
+          "eu": "Baskisk",
           "add_custom": "Tilføj brugerdefineret sensor",
           "save": "Gem",
           "reset": "Gendan standarder",
