@@ -129,6 +129,13 @@
   },
   "options": {
     "step": {
+      "waste_types": {
+        "title": "Hondakin motak",
+        "description": "Lehenetsitako ezarpenek banakako araua kentzen dute. Desgaitzeak haren ezarpenak mantentzen ditu. Erabili aukerako hautaketa aurreratua arau zehatzak edo komodinak dituzten arauak editatzeko, ikuspegi orokorraren ordez.",
+        "data": {
+          "types": "Arauen hautaketa aurreratua (aukerakoa)"
+        }
+      },
       "init": {
         "title": "Hondakinen bilketa-egutegia"
       },
@@ -191,6 +198,14 @@
     }
   },
   "selector": {
+    "waste_type_mode": {
+      "options": {
+        "disabled": "Desgaituta",
+        "standard": "Gaituta (lehenetsia)",
+        "individual": "Gaituta (pertsonalizatua)",
+        "keep": "Dauden arauak (editatu bereizita)"
+      }
+    },
     "default_sensors": {
       "options": {
         "legacy": "Sentsore bat hondakin mota bakoitzeko",

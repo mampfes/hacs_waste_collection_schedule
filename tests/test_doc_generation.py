@@ -36,6 +36,7 @@ from doc_generator import (
     GENERATED_SECTION_NOTICE,
     render_source_doc,
 )
+
 from sensor_translations import apply_sensor_translations
 
 
@@ -111,6 +112,39 @@ def test_ui_template_has_all_common_keys_and_matching_placeholders(lang):
             assert expected == actual
 
     compare(english, translated)
+
+
+@pytest.mark.parametrize("lang", ["fi", "sv", "nb", "sk", "hr", "pl", "es", "eu"])
+def test_waste_type_overview_translation_survives_generation(lang):
+    """The maintained overview strings must survive repeated generation."""
+    root = pathlib.Path(__file__).resolve().parent.parent
+    translated = json.loads(
+        (root / f"translation_templates/{lang}.json").read_text(encoding="utf-8")
+    )
+    expected_step = translated["options"]["step"]["waste_types"].copy()
+    expected_selector = translated["selector"]["waste_type_mode"].copy()
+    for _ in range(2):
+        apply_sensor_translations(translated, lang)
+        assert translated["options"]["step"]["waste_types"] == expected_step
+        assert translated["selector"]["waste_type_mode"] == expected_selector
+
+
+def test_waste_type_overview_translation_fallback():
+    """Older UI files acquire a complete overview instead of the old form."""
+    translated = {
+        "config": {"step": {}},
+        "options": {"step": {"waste_types": {"data": {"types": "Old label"}}}},
+    }
+    apply_sensor_translations(translated, "en")
+    step = translated["options"]["step"]["waste_types"]
+    assert step["data"]["types"] == "Advanced rule selection (optional)"
+    assert step["description"]
+    assert set(translated["selector"]["waste_type_mode"]["options"]) == {
+        "disabled",
+        "standard",
+        "individual",
+        "keep",
+    }
 
 
 # (source_id, expects_howto)

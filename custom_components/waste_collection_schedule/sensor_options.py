@@ -25,12 +25,12 @@ from .sensor_model import (
     STATE_FORMATS,
     SensorConfig,
 )
-from .waste_type_overview import KEEP, MODES, apply_modes, overview_rows
 from .waste_collection_schedule.source_shell import (
     _load_source_class,
     default_ignore_duplicates,
     source_supports_show_original_label,
 )
+from .waste_type_overview import KEEP, MODES, apply_modes, overview_rows
 
 
 def choices(values, *, multiple=False, custom_value=False):

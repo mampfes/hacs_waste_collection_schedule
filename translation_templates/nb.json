@@ -160,6 +160,13 @@
   },
   "options": {
     "step": {
+      "waste_types": {
+        "title": "Avfallstyper",
+        "description": "Standard fjerner den individuelle regelen. Deaktivering beholder innstillingene. Bruk det valgfrie avanserte utvalget for å redigere enkeltregler eller jokertegnregler i stedet for oversikten.",
+        "data": {
+          "types": "Avansert regelutvalg (valgfritt)"
+        }
+      },
       "init": {
         "description": "Oppdater innstillingene for Waste Collection Schedule.",
         "data": {
@@ -258,6 +265,14 @@
     "abort": {}
   },
   "selector": {
+    "waste_type_mode": {
+      "options": {
+        "disabled": "Deaktivert",
+        "standard": "Aktivert (standard)",
+        "individual": "Aktivert (tilpasset)",
+        "keep": "Eksisterende regler (rediger separat)"
+      }
+    },
     "details_format": {
       "options": {
         "upcoming": "Kommende",

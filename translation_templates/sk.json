@@ -229,8 +229,9 @@
       },
       "waste_types": {
         "title": "Druhy odpadu",
+        "description": "Predvolené nastavenia odstránia individuálne pravidlo. Vypnutie zachová jeho nastavenia. Voliteľný rozšírený výber umožňuje upravovať jednotlivé pravidlá alebo pravidlá so zástupnými znakmi namiesto prehľadu.",
         "data": {
-          "types": "Druhy odpadu"
+          "types": "Rozšírený výber pravidiel (voliteľné)"
         }
       }
     },
@@ -248,6 +249,14 @@
     }
   },
   "selector": {
+    "waste_type_mode": {
+      "options": {
+        "disabled": "Vypnuté",
+        "standard": "Zapnuté (predvolené)",
+        "individual": "Zapnuté (prispôsobené)",
+        "keep": "Existujúce pravidlá (upraviť samostatne)"
+      }
+    },
     "details_format": {
       "options": {
         "types_in_days": "Typy a odpočítavanie",

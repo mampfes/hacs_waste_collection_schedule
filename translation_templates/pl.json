@@ -229,8 +229,9 @@
       },
       "waste_types": {
         "title": "Rodzaje odpadów",
+        "description": "Ustawienia domyślne usuwają indywidualną regułę. Wyłączenie zachowuje jej ustawienia. Użyj opcjonalnego zaawansowanego wyboru, aby edytować poszczególne reguły lub reguły ze znakami wieloznacznymi zamiast przeglądu.",
         "data": {
-          "types": "Rodzaje odpadów"
+          "types": "Zaawansowany wybór reguł (opcjonalnie)"
         }
       }
     },
@@ -248,6 +249,14 @@
     }
   },
   "selector": {
+    "waste_type_mode": {
+      "options": {
+        "disabled": "Wyłączone",
+        "standard": "Włączone (domyślne)",
+        "individual": "Włączone (indywidualne)",
+        "keep": "Istniejące reguły (edytuj osobno)"
+      }
+    },
     "details_format": {
       "options": {
         "types_in_days": "Rodzaje i odliczanie",

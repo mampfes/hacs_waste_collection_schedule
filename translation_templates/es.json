@@ -129,6 +129,13 @@
   },
   "options": {
     "step": {
+      "waste_types": {
+        "title": "Tipos de residuo",
+        "description": "Los valores predeterminados eliminan la regla individual. La desactivación conserva su configuración. Utiliza la selección avanzada opcional para editar reglas específicas o con comodines en lugar de la vista general.",
+        "data": {
+          "types": "Selección avanzada de reglas (opcional)"
+        }
+      },
       "init": {
         "title": "Calendario de recogida de residuos"
       },
@@ -191,6 +198,14 @@
     }
   },
   "selector": {
+    "waste_type_mode": {
+      "options": {
+        "disabled": "Desactivado",
+        "standard": "Activado (predeterminado)",
+        "individual": "Activado (personalizado)",
+        "keep": "Reglas existentes (editar por separado)"
+      }
+    },
     "default_sensors": {
       "options": {
         "legacy": "Un sensor por tipo de residuo",

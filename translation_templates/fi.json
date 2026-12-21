@@ -160,6 +160,13 @@
   },
   "options": {
     "step": {
+      "waste_types": {
+        "title": "Jätelajit",
+        "description": "Oletusasetukset poistavat yksilöllisen säännön. Käytöstä poistaminen säilyttää sen asetukset. Valinnaisella lisävalinnalla voit muokata yksittäisiä sääntöjä tai yleismerkkisääntöjä yleisnäkymän sijaan.",
+        "data": {
+          "types": "Sääntöjen lisävalinta (valinnainen)"
+        }
+      },
       "init": {
         "description": "Päivitä Waste Collection Schedule -asetukset.",
         "data": {
@@ -258,6 +265,14 @@
     "abort": {}
   },
   "selector": {
+    "waste_type_mode": {
+      "options": {
+        "disabled": "Pois käytöstä",
+        "standard": "Käytössä (oletusasetukset)",
+        "individual": "Käytössä (mukautettu)",
+        "keep": "Nykyiset säännöt (muokkaa erikseen)"
+      }
+    },
     "details_format": {
       "options": {
         "upcoming": "Tulevat keräykset",
