@@ -23,40 +23,16 @@
           "name": "Sorgente"
         }
       },
-      "flow_type_modes": {
-        "title": "Seleziona i Dettagli della Configurazione",
-        "description": "Standard ripristina le personalizzazioni e i colori dei calendari; disattivare le conserva. Personalizzato apre le impostazioni salvate.",
-        "data": {
-          "default_sensors": "Sensori predefiniti",
-          "general_waste": "Rifiuto indifferenziato",
-          "recyclables": "Differenziata",
-          "organic": "Organico",
-          "paper": "Carta e cartone",
-          "glass": "Vetro",
-          "food_waste": "Rifiuto alimentare",
-          "garden_waste": "Rifiuto verde",
-          "bulky_waste": "Ingombranti",
-          "hazardous": "Rifiuti pericolosi",
-          "electronics": "Rifiuti elettronici",
-          "textiles": "Abiti usati",
-          "metal": "Metallo",
-          "plastic": "Plastica",
-          "cartons": "Cartoni per alimenti e bevande",
-          "other": "Altro"
-        }
-      },
       "flow_type": {
         "title": "Seleziona i Dettagli della Configurazione",
         "description": "Seleziona quanto dettagliata vuoi che sia la configurazione di questa integrazione. Lascia vuoto se desideri configurare solo un semplice calendario.",
         "data": {
           "show_customize_config": "Mostra Configurazioni di Personalizzazione Eventi di Raccolta",
-          "default_sensors": "Sensori predefiniti",
-          "enabled_types": "Tipi di rifiuti"
+          "default_sensors": "Sensori predefiniti"
         },
         "data_description": {
           "show_customize_config": "Seleziona questo se vuoi personalizzare i tipi di raccolta.",
-          "default_sensors": "Scegli quali sensori predefiniti creare. Possono essere combinati con sensori personalizzati.",
-          "enabled_types": "Seleziona i tipi di rifiuti da includere nei calendari e nei sensori."
+          "default_sensors": "Scegli quali sensori predefiniti creare. Possono essere combinati con sensori personalizzati."
         }
       },
       "customize_select": {
@@ -36949,7 +36925,6 @@
       }
     },
     "error": {
-      "invalid_waste_selection": "Seleziona almeno un tipo di rifiuto valido.",
       "invalid_weekday": "Giorno della settimana non valido. Si prega di fornire un giorno della settimana valido (MO, TU, WE, TH, FR, SA, SU).",
       "invalid_count": "Conteggio non valido. Si prega di fornire un numero valido.",
       "invalid_weekdays": "Formato del giorno della settimana non valido. Si prega di fornire uno (MO, TU, WE, TH, FR, SA, SU) o un dizionario come MO: 1.",
@@ -37063,37 +37038,14 @@
           "color": "Colore (#RRGGBB; vuoto = predefinito)"
         }
       },
-      "waste_types_modes": {
-        "title": "Tipi di rifiuti",
-        "description": "Standard ripristina le personalizzazioni e i colori dei calendari; disattivare le conserva. Personalizzato apre le impostazioni salvate.",
-        "data": {
-          "general_waste": "Rifiuto indifferenziato",
-          "recyclables": "Differenziata",
-          "organic": "Organico",
-          "paper": "Carta e cartone",
-          "glass": "Vetro",
-          "food_waste": "Rifiuto alimentare",
-          "garden_waste": "Rifiuto verde",
-          "bulky_waste": "Ingombranti",
-          "hazardous": "Rifiuti pericolosi",
-          "electronics": "Rifiuti elettronici",
-          "textiles": "Abiti usati",
-          "metal": "Metallo",
-          "plastic": "Plastica",
-          "cartons": "Cartoni per alimenti e bevande",
-          "other": "Altro"
-        }
-      },
       "waste_types": {
         "title": "Tipi di rifiuti",
         "data": {
-          "enabled_types": "Tipi di rifiuti",
-          "types": "Personalizzazione Tipo di Raccolta: Seleziona (opzionale)"
+          "types": "Tipi di rifiuti"
         }
       }
     },
     "error": {
-      "invalid_waste_selection": "Seleziona almeno un tipo di rifiuto valido.",
       "time_format": "Gli orari devono essere forniti nel formato HH:MM.",
       "invalid_template": "Il modello non è valido. Si prega di controllare la sintassi e riprovare.",
       "name_exists": "Il nome del sensore esiste già. Si prega di scegliere un nome diverso.",
@@ -37107,13 +37059,6 @@
     }
   },
   "selector": {
-    "waste_type_mode": {
-      "options": {
-        "disabled": "Disattivato",
-        "standard": "Attivo – standard",
-        "individual": "Attivo – personalizzato"
-      }
-    },
     "details_format": {
       "options": {
         "types_in_days": "Tipi e conto alla rovescia",

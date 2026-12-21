@@ -23,40 +23,16 @@
           "name": "Bron"
         }
       },
-      "flow_type_modes": {
-        "title": "Configuratieopties kiezen",
-        "description": "Standaard herstelt de type-instellingen en kalenderkleuren; uitschakelen bewaart ze. Aangepast opent de opgeslagen instellingen.",
-        "data": {
-          "default_sensors": "Standaardsensoren",
-          "general_waste": "Restafval",
-          "recyclables": "Recycling",
-          "organic": "GFT-afval",
-          "paper": "Papier en karton",
-          "glass": "Glas",
-          "food_waste": "Etensresten",
-          "garden_waste": "Tuinafval",
-          "bulky_waste": "Grofvuil",
-          "hazardous": "Klein chemisch afval",
-          "electronics": "Elektronisch afval",
-          "textiles": "Textiel",
-          "metal": "Metaal",
-          "plastic": "Plastic",
-          "cartons": "Drank- en voedselkartons",
-          "other": "Overig"
-        }
-      },
       "flow_type": {
         "title": "Configuratieopties kiezen",
         "description": "Kies hoe gedetailleerd je deze integratie wilt configureren. Laat leeg als je alleen een basiskalender wilt.",
         "data": {
           "show_customize_config": "Aanpassingen van ophaaltypes tonen",
-          "default_sensors": "Standaardsensoren",
-          "enabled_types": "Afvaltypen"
+          "default_sensors": "Standaardsensoren"
         },
         "data_description": {
           "show_customize_config": "Selecteer dit als je de ophaaltypes wilt aanpassen.",
-          "default_sensors": "Kies welke standaardsensoren worden aangemaakt. Ze kunnen worden gecombineerd met eigen sensoren.",
-          "enabled_types": "Selecteer de afvaltypen die in de kalenders en sensoren moeten worden opgenomen."
+          "default_sensors": "Kies welke standaardsensoren worden aangemaakt. Ze kunnen worden gecombineerd met eigen sensoren."
         }
       },
       "customize_select": {
@@ -36949,7 +36925,6 @@
       }
     },
     "error": {
-      "invalid_waste_selection": "Selecteer ten minste één geldig afvaltype.",
       "invalid_weekday": "Ongeldige dag van de week. Geef een geldige dag van de week op (MO, TU, WE, TH, FR, SA, SU).",
       "invalid_count": "Ongeldig aantal. Geef een geldig getal op.",
       "invalid_weekdays": "Ongeldig formaat voor dag van de week. Geef een dag op (MO, TU, WE, TH, FR, SA, SU) of een dictionary zoals MO: 1.",
@@ -37064,37 +37039,14 @@
           "color": "Kleur (#RRGGBB; leeg = standaard)"
         }
       },
-      "waste_types_modes": {
-        "title": "Afvaltypen",
-        "description": "Standaard herstelt de type-instellingen en kalenderkleuren; uitschakelen bewaart ze. Aangepast opent de opgeslagen instellingen.",
-        "data": {
-          "general_waste": "Restafval",
-          "recyclables": "Recycling",
-          "organic": "GFT-afval",
-          "paper": "Papier en karton",
-          "glass": "Glas",
-          "food_waste": "Etensresten",
-          "garden_waste": "Tuinafval",
-          "bulky_waste": "Grofvuil",
-          "hazardous": "Klein chemisch afval",
-          "electronics": "Elektronisch afval",
-          "textiles": "Textiel",
-          "metal": "Metaal",
-          "plastic": "Plastic",
-          "cartons": "Drank- en voedselkartons",
-          "other": "Overig"
-        }
-      },
       "waste_types": {
         "title": "Afvaltypen",
         "data": {
-          "enabled_types": "Afvaltypen",
-          "types": "Ophaaltypes aanpassen: kiezen (optioneel)"
+          "types": "Afvaltypen"
         }
       }
     },
     "error": {
-      "invalid_waste_selection": "Selecteer ten minste één geldig afvaltype.",
       "time_format": "Tijden moeten in het HH:MM-formaat worden opgegeven.",
       "invalid_template": "De template is ongeldig. Controleer de syntax en probeer het opnieuw.",
       "name_exists": "De sensornaam bestaat al. Kies een andere naam.",
@@ -37108,13 +37060,6 @@
     }
   },
   "selector": {
-    "waste_type_mode": {
-      "options": {
-        "disabled": "Uitgeschakeld",
-        "standard": "Actief – standaard",
-        "individual": "Actief – aangepast"
-      }
-    },
     "details_format": {
       "options": {
         "types_in_days": "Typen en aftelling",

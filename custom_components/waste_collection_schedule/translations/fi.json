@@ -23,28 +23,6 @@
           "name": "Lähde"
         }
       },
-      "flow_type_modes": {
-        "title": "Valitse määrityksen yksityiskohdat",
-        "description": "Oletus palauttaa lajikohtaiset asetukset ja kalenterivärit; poistaminen käytöstä säilyttää ne. Mukautettu avaa tallennetut asetukset.",
-        "data": {
-          "default_sensors": "Oletusanturit",
-          "general_waste": "Sekajäte",
-          "recyclables": "Kierrätettävä jäte",
-          "organic": "Biojäte",
-          "paper": "Paperi ja kartonki",
-          "glass": "Lasi",
-          "food_waste": "Ruokajäte",
-          "garden_waste": "Puutarhajäte",
-          "bulky_waste": "Suurikokoinen jäte",
-          "hazardous": "Vaarallinen jäte",
-          "electronics": "Sähkö- ja elektroniikkaromu",
-          "textiles": "Tekstiilit",
-          "metal": "Metalli",
-          "plastic": "Muovi",
-          "cartons": "Elintarvike- ja juomapakkaukset",
-          "other": "Muu jäte"
-        }
-      },
       "flow_type": {
         "title": "Valitse määrityksen yksityiskohdat",
         "description": "Valitse, kuinka yksityiskohtaisesti haluat määrittää integraation. Jätä tyhjäksi, jos haluat vain peruskalenterin.",
@@ -37060,37 +37038,14 @@
           "color": "Väri (#RRGGBB; tyhjä = oletus)"
         }
       },
-      "waste_types_modes": {
-        "title": "Jätelajit",
-        "description": "Oletus palauttaa lajikohtaiset asetukset ja kalenterivärit; poistaminen käytöstä säilyttää ne. Mukautettu avaa tallennetut asetukset.",
-        "data": {
-          "general_waste": "Sekajäte",
-          "recyclables": "Kierrätettävä jäte",
-          "organic": "Biojäte",
-          "paper": "Paperi ja kartonki",
-          "glass": "Lasi",
-          "food_waste": "Ruokajäte",
-          "garden_waste": "Puutarhajäte",
-          "bulky_waste": "Suurikokoinen jäte",
-          "hazardous": "Vaarallinen jäte",
-          "electronics": "Sähkö- ja elektroniikkaromu",
-          "textiles": "Tekstiilit",
-          "metal": "Metalli",
-          "plastic": "Muovi",
-          "cartons": "Elintarvike- ja juomapakkaukset",
-          "other": "Muu jäte"
-        }
-      },
       "waste_types": {
         "title": "Jätelajit",
         "data": {
-          "enabled_types": "Jätelajit",
-          "types": "Jätelajien mukautus: valitse (valinnainen)"
+          "types": "Jätelajit"
         }
       }
     },
     "error": {
-      "invalid_waste_selection": "Select at least one valid collection type.",
       "time_format": "Ajat on annettava muodossa HH:MM.",
       "invalid_template": "Malli on virheellinen. Tarkista syntaksi ja yritä uudelleen.",
       "name_exists": "Anturin nimi on jo käytössä. Valitse toinen nimi.",
@@ -37104,13 +37059,6 @@
     }
   },
   "selector": {
-    "waste_type_mode": {
-      "options": {
-        "disabled": "Ei käytössä",
-        "standard": "Käytössä – oletus",
-        "individual": "Käytössä – mukautettu"
-      }
-    },
     "details_format": {
       "options": {
         "types_in_days": "Tyypit ja lähtölaskenta",

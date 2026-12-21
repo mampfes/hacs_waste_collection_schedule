@@ -27,16 +27,7 @@ class Source(BaseSource):
     URL = URL
     COUNTRY = "de"
     RAISE_ON_EMPTY = True
-    SELECT_WASTE_TYPES = True
-    # These are API codes, not names of separate bins or collection services.
-    TECHNICAL_WASTE_TYPE_LABELS = frozenset({"r", "p", "l", "b"})
-    STANDALONE_DEDICATED_CALENDARS = True
-    CALENDAR_COLORS: ClassVar[dict[str, str]] = {
-        wt.GENERAL_WASTE.id: "#757575",
-        wt.PAPER.id: "#2196F3",
-        wt.RECYCLABLES.id: "#FBC02D",
-        wt.ORGANIC.id: "#795548",
-    }
+    SOURCE_CODEOWNERS: ClassVar[list[str]] = ["@ksandig"]
 
     WASTE_TYPES: ClassVar[list] = [
         wt.GENERAL_WASTE,
@@ -60,10 +51,10 @@ class Source(BaseSource):
     parse = build_parser()
     transform = RowTransformer(
         type_value_map={
-            "r": wt.GENERAL_WASTE,
-            "p": wt.PAPER,
-            "l": wt.RECYCLABLES,
-            "b": wt.ORGANIC,
+            "Restmüll": wt.GENERAL_WASTE,
+            "Papier": wt.PAPER,
+            "Leichtstoffe": wt.RECYCLABLES,
+            "Bioabfall": wt.ORGANIC,
         }
     )
 

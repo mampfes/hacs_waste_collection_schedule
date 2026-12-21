@@ -23,28 +23,6 @@
           "name": "Källa"
         }
       },
-      "flow_type_modes": {
-        "title": "Välj konfigurationsnivå",
-        "description": "Standard återställer anpassningar och kalenderfärger; inaktivering bevarar dem. Anpassad öppnar sparade inställningar.",
-        "data": {
-          "default_sensors": "Standardsensorer",
-          "general_waste": "Restavfall",
-          "recyclables": "Förpackningar",
-          "organic": "Organiskt avfall",
-          "paper": "Papper och kartong",
-          "glass": "Glasförpackningar",
-          "food_waste": "Matavfall",
-          "garden_waste": "Trädgårdsavfall",
-          "bulky_waste": "Grovavfall",
-          "hazardous": "Farligt avfall",
-          "electronics": "Elavfall",
-          "textiles": "Textil",
-          "metal": "Metallförpackningar",
-          "plastic": "Plastförpackningar",
-          "cartons": "Mat- och dryckeskartonger",
-          "other": "Övrigt"
-        }
-      },
       "flow_type": {
         "title": "Välj konfigurationsnivå",
         "description": "Välj hur detaljerat du vill konfigurera integrationen. Lämna tomt om du bara vill konfigurera en enkel kalender.",
@@ -37061,37 +37039,14 @@
           "color": "Färg (#RRGGBB; tomt = standard)"
         }
       },
-      "waste_types_modes": {
-        "title": "Avfallstyper",
-        "description": "Standard återställer anpassningar och kalenderfärger; inaktivering bevarar dem. Anpassad öppnar sparade inställningar.",
-        "data": {
-          "general_waste": "Restavfall",
-          "recyclables": "Förpackningar",
-          "organic": "Organiskt avfall",
-          "paper": "Papper och kartong",
-          "glass": "Glasförpackningar",
-          "food_waste": "Matavfall",
-          "garden_waste": "Trädgårdsavfall",
-          "bulky_waste": "Grovavfall",
-          "hazardous": "Farligt avfall",
-          "electronics": "Elavfall",
-          "textiles": "Textil",
-          "metal": "Metallförpackningar",
-          "plastic": "Plastförpackningar",
-          "cartons": "Mat- och dryckeskartonger",
-          "other": "Övrigt"
-        }
-      },
       "waste_types": {
         "title": "Avfallstyper",
         "data": {
-          "enabled_types": "Avfallstyper",
-          "types": "Anpassa hämtningstyper: välj (valfritt)"
+          "types": "Avfallstyper"
         }
       }
     },
     "error": {
-      "invalid_waste_selection": "Select at least one valid collection type.",
       "time_format": "Tider måste anges i formatet HH:MM.",
       "invalid_template": "Mallen är ogiltig. Kontrollera syntaxen och försök igen.",
       "name_exists": "Sensornamnet finns redan. Välj ett annat namn.",
@@ -37105,13 +37060,6 @@
     }
   },
   "selector": {
-    "waste_type_mode": {
-      "options": {
-        "disabled": "Inaktiverad",
-        "standard": "Aktiv – standard",
-        "individual": "Aktiv – anpassad"
-      }
-    },
     "details_format": {
       "options": {
         "types_in_days": "Typer och nedräkning",

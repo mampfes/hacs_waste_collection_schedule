@@ -29,14 +29,12 @@
         "data": {
           "show_customize_config": "Näytä jätelajien mukautusasetukset",
           "show_sensor_config": "Näytä anturiasetukset",
-          "default_sensors": "Oletusanturit",
-          "enabled_types": "Jätelajit"
+          "default_sensors": "Oletusanturit"
         },
         "data_description": {
           "show_customize_config": "Valitse tämä, jos haluat mukauttaa jätelajeja.",
           "show_sensor_config": "Valitse tämä, jos haluat määrittää antureita.",
-          "default_sensors": "Valitse luotavat oletusanturit. Niitä voi käyttää yhdessä omien antureiden kanssa.",
-          "enabled_types": "Valitse kalentereihin ja antureihin sisällytettävät jätelajit."
+          "default_sensors": "Valitse luotavat oletusanturit. Niitä voi käyttää yhdessä omien antureiden kanssa."
         }
       },
       "customize_select": {
@@ -152,7 +150,6 @@
       "fetch_error": "Lähde palautti virheellisen vastauksen: \"{fetch_error_message}\". Tarkista parametrit ja yritä uudelleen.",
       "invalid_arg": "Virheellinen parametri: \"{invalid_arg_message}\"",
       "fetch_empty": "Lähde palautti tyhjän vastauksen. Tarkista parametrit ja yritä uudelleen.",
-      "invalid_waste_selection": "Valitse vähintään yksi kelvollinen jätelaji.",
       "invalid_template": "Malli on virheellinen. Tarkista syntaksi ja yritä uudelleen.",
       "skip_additional": "Et voi ohittaa nykyistä anturia ja lisätä muita antureita samanaikaisesti.",
       "name_exists": "Anturin nimi on jo käytössä. Valitse toinen nimi.",

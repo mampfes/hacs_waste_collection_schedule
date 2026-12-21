@@ -23,28 +23,6 @@
           "name": "Źródło"
         }
       },
-      "flow_type_modes": {
-        "title": "Wybierz szczegóły konfiguracji",
-        "description": "Tryb standardowy resetuje dostosowania i kolory kalendarzy; wyłączenie je zachowuje. Tryb indywidualny otwiera zapisane ustawienia.",
-        "data": {
-          "default_sensors": "Domyślne sensory",
-          "general_waste": "Zmieszane odpady komunalne",
-          "recyclables": "Odpady recyklingowe",
-          "organic": "Odpady biodegradowalne",
-          "paper": "Papier i tektura",
-          "glass": "Szkło",
-          "food_waste": "Odpady kuchenne",
-          "garden_waste": "Odpady zielone",
-          "bulky_waste": "Odpady wielkogabarytowe",
-          "hazardous": "Odpady niebezpieczne",
-          "electronics": "Elektroodpady",
-          "textiles": "Tekstylia",
-          "metal": "Metale",
-          "plastic": "Tworzywa sztuczne",
-          "cartons": "Kartony po napojach",
-          "other": "Inne"
-        }
-      },
       "flow_type": {
         "title": "Wybierz szczegóły konfiguracji",
         "description": "Wybierz, jak szczegółowo chcesz skonfigurować tę integrację. Pozostaw puste, jeśli chcesz skonfigurować tylko podstawowy kalendarz.",
@@ -37055,37 +37033,14 @@
           "color": "Kolor (#RRGGBB; pusty = domyślny)"
         }
       },
-      "waste_types_modes": {
-        "title": "Rodzaje odpadów",
-        "description": "Tryb standardowy resetuje dostosowania i kolory kalendarzy; wyłączenie je zachowuje. Tryb indywidualny otwiera zapisane ustawienia.",
-        "data": {
-          "general_waste": "Zmieszane odpady komunalne",
-          "recyclables": "Odpady recyklingowe",
-          "organic": "Odpady biodegradowalne",
-          "paper": "Papier i tektura",
-          "glass": "Szkło",
-          "food_waste": "Odpady kuchenne",
-          "garden_waste": "Odpady zielone",
-          "bulky_waste": "Odpady wielkogabarytowe",
-          "hazardous": "Odpady niebezpieczne",
-          "electronics": "Elektroodpady",
-          "textiles": "Tekstylia",
-          "metal": "Metale",
-          "plastic": "Tworzywa sztuczne",
-          "cartons": "Kartony po napojach",
-          "other": "Inne"
-        }
-      },
       "waste_types": {
         "title": "Rodzaje odpadów",
         "data": {
-          "enabled_types": "Rodzaje odpadów",
-          "types": "Dostosowanie rodzaju wywozu: wybierz (opcjonalnie)"
+          "types": "Rodzaje odpadów"
         }
       }
     },
     "error": {
-      "invalid_waste_selection": "Select at least one valid collection type.",
       "time_format": "Czas należy podawać w formacie HH:MM.",
       "invalid_template": "Szablon jest nieprawidłowy. Sprawdź składnię i spróbuj ponownie.",
       "name_exists": "Nazwa sensora już istnieje. Wybierz inną nazwę.",
@@ -37099,13 +37054,6 @@
     }
   },
   "selector": {
-    "waste_type_mode": {
-      "options": {
-        "disabled": "Wyłączone",
-        "standard": "Aktywne – standardowe",
-        "individual": "Aktywne – indywidualne"
-      }
-    },
     "details_format": {
       "options": {
         "types_in_days": "Rodzaje i odliczanie",

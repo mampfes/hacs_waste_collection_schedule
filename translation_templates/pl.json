@@ -28,13 +28,11 @@
         "description": "Wybierz, jak szczegółowo chcesz skonfigurować tę integrację. Pozostaw puste, jeśli chcesz skonfigurować tylko podstawowy kalendarz.",
         "data": {
           "show_customize_config": "Pokaż ustawienia dostosowywania zdarzeń wywozu",
-          "default_sensors": "Domyślne sensory",
-          "enabled_types": "Rodzaje odpadów"
+          "default_sensors": "Domyślne sensory"
         },
         "data_description": {
           "show_customize_config": "Zaznacz, jeśli chcesz dostosować rodzaje wywozu.",
-          "default_sensors": "Wybierz, które domyślne sensory mają zostać utworzone. Można je łączyć z własnymi sensorami.",
-          "enabled_types": "Wybierz rodzaje odpadów, które mają być uwzględnione w kalendarzach i czujnikach."
+          "default_sensors": "Wybierz, które domyślne sensory mają zostać utworzone. Można je łączyć z własnymi sensorami."
         }
       },
       "customize_select": {
@@ -122,7 +120,6 @@
       "fetch_error": "Źródło zwróciło nieprawidłową odpowiedź: „{fetch_error_message}”. Sprawdź podane argumenty i spróbuj ponownie.",
       "invalid_arg": "Nieprawidłowy argument: „{invalid_arg_message}”",
       "fetch_empty": "Źródło zwróciło pustą odpowiedź. Sprawdź podane argumenty i spróbuj ponownie.",
-      "invalid_waste_selection": "Wybierz co najmniej jeden prawidłowy rodzaj odpadów.",
       "invalid_template": "Szablon jest nieprawidłowy. Sprawdź składnię i spróbuj ponownie.",
       "skip_additional": "Nie można jednocześnie pominąć bieżącego sensora i dodać kolejnych sensorów.",
       "name_exists": "Nazwa sensora już istnieje. Wybierz inną nazwę.",

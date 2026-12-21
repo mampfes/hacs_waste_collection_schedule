@@ -70,11 +70,6 @@ from .default_sensors import (
     default_sensors_selector,
 )
 from .waste_collection_schedule.colors import validate_color
-from .waste_collection_schedule.waste_type_modes import (
-    MODES,
-    apply_waste_type_modes,
-    waste_type_mode,
-)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -386,59 +381,23 @@ def _get_waste_types_for_customize(source_cls, language: str | None) -> list[str
     return [display_name(wt, language) for wt in waste_types]
 
 
-def waste_type_mode_fields(selectable, current):
-    """One native dropdown per category; values and labels are translatable."""
-    return {
-        vol.Required(
-            key, default=waste_type_mode(current.get(key, {}))
-        ): SelectSelector(
-            SelectSelectorConfig(
-                options=list(MODES),
-                mode=SelectSelectorMode.DROPDOWN,
-                translation_key="waste_type_mode",
-            )
-        )
-        for key in selectable
-    }
-
-
-CUSTOMIZE_OPTIONAL_OVERRIDES = (
-    CONF_ALIAS,
-    CONF_ICON,
-    CONF_PICTURE,
-    "color",
-    CONF_DEDICATED_CALENDAR_TITLE,
-    CONF_DAY_OFFSET,
-)
-
-
-def normalize_customize_input(values: dict[str, Any]) -> dict[str, Any]:
-    """An empty optional override means inherit, not an empty name or icon."""
-    return {
-        key: value
-        for key, value in values.items()
-        if key not in CUSTOMIZE_OPTIONAL_OVERRIDES
-        or (value is not None and not (isinstance(value, str) and not value.strip()))
-    }
-
-
 def get_customize_schema(defaults: dict[str, Any] | None = None):
     if defaults is None:
         defaults = {}
 
-    defaults = normalize_customize_input(defaults)
-
     def suggested(key):
-        # A suggested value pre-fills the actual HA form, but unlike a schema
-        # default it is not restored by validation when the user clears it.
-        return {"suggested_value": defaults.get(key)}
+        return (
+            {"suggested_value": defaults[key]}
+            if defaults.get(key) is not None
+            else None
+        )
 
     schema = {
-        vol.Optional(CONF_ALIAS, description=suggested(CONF_ALIAS)): TextSelector(),
+        vol.Optional(CONF_ALIAS, description=suggested(CONF_ALIAS)): str,
         vol.Optional(CONF_SHOW, default=defaults.get(CONF_SHOW, True)): cv.boolean,
         vol.Optional(CONF_ICON, description=suggested(CONF_ICON)): IconSelector(),
-        vol.Optional(CONF_PICTURE, description=suggested(CONF_PICTURE)): TextSelector(),
-        vol.Optional("color", description=suggested("color")): TextSelector(),
+        vol.Optional(CONF_PICTURE, description=suggested(CONF_PICTURE)): str,
+        vol.Optional("color", description=suggested("color")): str,
         vol.Optional(
             CONF_USE_DEDICATED_CALENDAR,
             default=defaults.get(CONF_USE_DEDICATED_CALENDAR, UNDEFINED),
@@ -446,7 +405,7 @@ def get_customize_schema(defaults: dict[str, Any] | None = None):
         vol.Optional(
             CONF_DEDICATED_CALENDAR_TITLE,
             description=suggested(CONF_DEDICATED_CALENDAR_TITLE),
-        ): TextSelector(),
+        ): str,
         # Empty = not set: the source-level day_offset applies. A value
         # (including 0) replaces it for this collection type.
         vol.Optional(CONF_DAY_OFFSET, description=suggested(CONF_DAY_OFFSET)): int,
@@ -1059,22 +1018,13 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
                     for wt in getattr(source_cls, "WASTE_TYPES", ())
                 }
             )
-            self._selectable_waste_types = {}
-            if getattr(source_cls, "SELECT_WASTE_TYPES", False):
-                # Present the provider's declared order, followed by any
-                # additional categories discovered during this fetch.
-                self._selectable_waste_types = {
-                    wt.id: customize_labels[wt.id]
-                    for wt in getattr(source_cls, "WASTE_TYPES", ())
-                }
-                self._selectable_waste_types.update(customize_labels)
             self._customize_targets = [
                 {"value": key, "label": f"{label} ({key})"}
                 for key, label in customize_labels.items()
             ]
             self._customize_targets.extend(
                 {"value": label, "label": label}
-                for label in raw_labels_of(resp, source_cls)
+                for label in raw_labels_of(resp)
                 if label not in customize_labels
             )
         except SourceArgumentSuggestionsExceptionBase as e:
@@ -1471,51 +1421,24 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
     async def async_step_flow_type(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
-        selectable = getattr(self, "_selectable_waste_types", {})
-        fields: dict[Any, Any] = {}
-        current = self._options.get(CONF_CUSTOMIZE, {})
-        if not selectable:
-            fields[vol.Optional("show_customize_config", default=cast(Any, False))] = (
-                bool
-            )
-        fields[
-            vol.Optional(
-                "default_sensors", default=cast(Any, list(DEFAULT_SENSOR_KINDS))
-            )
-        ] = default_sensors_selector()
-        if selectable:
-            fields.update(waste_type_mode_fields(selectable, current))
-        schema = vol.Schema(fields)
-        step_id = "flow_type_modes" if selectable else "flow_type"
+        schema = vol.Schema(
+            {
+                vol.Optional("show_customize_config", default=cast(Any, False)): bool,
+                vol.Optional(
+                    "default_sensors", default=cast(Any, list(DEFAULT_SENSOR_KINDS))
+                ): default_sensors_selector(),
+            }
+        )
+
         if user_input is not None:
+            self._show_customize_config = user_input.get("show_customize_config", False)
             self._default_sensor_kinds = user_input.get(
                 "default_sensors", list(DEFAULT_SENSOR_KINDS)
             )
-            if selectable:
-                try:
-                    draft, edits = apply_waste_type_modes(
-                        selectable, current, user_input
-                    )
-                except ValueError:
-                    return self.async_show_form(
-                        step_id=step_id,
-                        data_schema=self.add_suggested_values_to_schema(
-                            schema, user_input
-                        ),
-                        errors={"base": "invalid_waste_selection"},
-                    )
-                self._options[CONF_CUSTOMIZE] = draft
-                self._customize_types = edits
-                self._customize_index = 0
-                return await self.async_step_customize()
-            self._show_customize_config = user_input.get("show_customize_config", False)
             if self._show_customize_config:
                 return await self.async_step_customize_select()
             return await self.finish()
-        return self.async_show_form(step_id=step_id, data_schema=schema)
-
-    async def async_step_flow_type_modes(self, user_input=None) -> ConfigFlowResult:
-        return await self.async_step_flow_type(user_input)
+        return self.async_show_form(step_id="flow_type", data_schema=schema)
 
     async def async_step_customize_select(
         self, user_input: dict[str, Any] | None = None
@@ -1557,7 +1480,7 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
         errors = {}
 
         if user_input is not None:
-            user_input = normalize_customize_input(user_input)
+            user_input = dict(user_input)
             try:
                 if user_input.get("color"):
                     user_input["color"] = validate_color(user_input["color"])
@@ -1572,28 +1495,18 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
                     "dedicated_calendar_title_without_use_dedicated_calendar"
                 )
             if not errors:
-                if getattr(self, "_selectable_waste_types", {}):
-                    user_input[CONF_SHOW] = True
-                    user_input.setdefault(CONF_USE_DEDICATED_CALENDAR, True)
                 self._options[CONF_CUSTOMIZE][types[self._customize_index]] = user_input
                 self._customize_index += 1
                 return await self.async_step_customize()
 
-        fields = get_customize_schema(
-            self._options[CONF_CUSTOMIZE].get(types[self._customize_index])
-        )
-        if getattr(self, "_selectable_waste_types", {}):
-            fields.pop(vol.Optional(CONF_SHOW), None)
-        schema = vol.Schema(fields)
+        schema = vol.Schema(get_customize_schema())
         if errors:
             schema = self.add_suggested_values_to_schema(schema, user_input)
         return self.async_show_form(
             step_id="customize",
             data_schema=schema,
             description_placeholders={
-                "type": getattr(self, "_selectable_waste_types", {}).get(
-                    types[self._customize_index], types[self._customize_index]
-                ),
+                "type": types[self._customize_index],
                 "index": str(self._customize_index + 1),
                 "total": str(len(types)),
             },
@@ -1613,7 +1526,6 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
         labels = {
             key: category_customizations.get(key, {}).get("alias") or label
             for key, label in labels.items()
-            if category_customizations.get(key, {}).get(CONF_SHOW, True)
         }
         self._options[CONF_SENSORS] = build_default_sensors(kinds, labels)
         self._options["auto_add_types"] = KIND_LEGACY in kinds

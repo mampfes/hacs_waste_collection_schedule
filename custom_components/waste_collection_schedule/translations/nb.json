@@ -23,28 +23,6 @@
           "name": "Kilde"
         }
       },
-      "flow_type_modes": {
-        "title": "Velg konfigurasjonsnivå",
-        "description": "Standard tilbakestiller tilpasninger og kalenderfarger; deaktivering beholder dem. Tilpasset åpner lagrede innstillinger.",
-        "data": {
-          "default_sensors": "Standardsensorer",
-          "general_waste": "Restavfall",
-          "recyclables": "Gjenvinning",
-          "organic": "Bioavfall",
-          "paper": "Papp og papir",
-          "glass": "Glassemballasje",
-          "food_waste": "Matavfall",
-          "garden_waste": "Hageavfall",
-          "bulky_waste": "Grovavfall",
-          "hazardous": "Farlig avfall",
-          "electronics": "EE-avfall",
-          "textiles": "Tekstiler",
-          "metal": "Metallemballasje",
-          "plastic": "Plastemballasje",
-          "cartons": "Drikkekartong",
-          "other": "Annet"
-        }
-      },
       "flow_type": {
         "title": "Velg konfigurasjonsnivå",
         "description": "Velg hvor detaljert du vil konfigurere integrasjonen. La feltet stå tomt hvis du bare vil sette opp en enkel kalender.",
@@ -37061,37 +37039,14 @@
           "color": "Farge (#RRGGBB; tomt = standard)"
         }
       },
-      "waste_types_modes": {
-        "title": "Avfallstyper",
-        "description": "Standard tilbakestiller tilpasninger og kalenderfarger; deaktivering beholder dem. Tilpasset åpner lagrede innstillinger.",
-        "data": {
-          "general_waste": "Restavfall",
-          "recyclables": "Gjenvinning",
-          "organic": "Bioavfall",
-          "paper": "Papp og papir",
-          "glass": "Glassemballasje",
-          "food_waste": "Matavfall",
-          "garden_waste": "Hageavfall",
-          "bulky_waste": "Grovavfall",
-          "hazardous": "Farlig avfall",
-          "electronics": "EE-avfall",
-          "textiles": "Tekstiler",
-          "metal": "Metallemballasje",
-          "plastic": "Plastemballasje",
-          "cartons": "Drikkekartong",
-          "other": "Annet"
-        }
-      },
       "waste_types": {
         "title": "Avfallstyper",
         "data": {
-          "enabled_types": "Avfallstyper",
-          "types": "Tilpass tømmetyper: velg (valgfritt)"
+          "types": "Avfallstyper"
         }
       }
     },
     "error": {
-      "invalid_waste_selection": "Select at least one valid collection type.",
       "time_format": "Tidspunkter må oppgis i formatet HH:MM.",
       "invalid_template": "Malen er ugyldig. Kontroller syntaksen og prøv igjen.",
       "name_exists": "Sensornavnet finnes allerede. Velg et annet navn.",
@@ -37105,13 +37060,6 @@
     }
   },
   "selector": {
-    "waste_type_mode": {
-      "options": {
-        "disabled": "Deaktivert",
-        "standard": "Aktiv – standard",
-        "individual": "Aktiv – tilpasset"
-      }
-    },
     "details_format": {
       "options": {
         "types_in_days": "Typer og nedtelling",

@@ -23,28 +23,6 @@
           "name": "Izvor"
         }
       },
-      "flow_type_modes": {
-        "title": "Odaberite pojedinosti konfiguracije",
-        "description": "Standardno poništava prilagodbe i boje kalendara; onemogućavanje ih čuva. Prilagođeno otvara spremljene postavke.",
-        "data": {
-          "default_sensors": "Zadani senzori",
-          "general_waste": "Miješani komunalni otpad",
-          "recyclables": "Ambalažni otpad",
-          "organic": "Biorazgradivi otpad",
-          "paper": "Papir i karton",
-          "glass": "Staklo",
-          "food_waste": "Kuhinjski otpad",
-          "garden_waste": "Vrtni otpad",
-          "bulky_waste": "Glomazni otpad",
-          "hazardous": "Opasni otpad",
-          "electronics": "Elektronički otpad",
-          "textiles": "Tekstil",
-          "metal": "Metal",
-          "plastic": "Plastika",
-          "cartons": "Kartonska ambalaža za piće",
-          "other": "Ostalo"
-        }
-      },
       "flow_type": {
         "title": "Odaberite pojedinosti konfiguracije",
         "description": "Odaberite koliko detaljno želite konfigurirati ovu integraciju. Ostavite prazno ako želite postaviti samo osnovni kalendar.",
@@ -37055,37 +37033,14 @@
           "color": "Boja (#RRGGBB; zadana ako je prazno)"
         }
       },
-      "waste_types_modes": {
-        "title": "Vrste otpada",
-        "description": "Standardno poništava prilagodbe i boje kalendara; onemogućavanje ih čuva. Prilagođeno otvara spremljene postavke.",
-        "data": {
-          "general_waste": "Miješani komunalni otpad",
-          "recyclables": "Ambalažni otpad",
-          "organic": "Biorazgradivi otpad",
-          "paper": "Papir i karton",
-          "glass": "Staklo",
-          "food_waste": "Kuhinjski otpad",
-          "garden_waste": "Vrtni otpad",
-          "bulky_waste": "Glomazni otpad",
-          "hazardous": "Opasni otpad",
-          "electronics": "Elektronički otpad",
-          "textiles": "Tekstil",
-          "metal": "Metal",
-          "plastic": "Plastika",
-          "cartons": "Kartonska ambalaža za piće",
-          "other": "Ostalo"
-        }
-      },
       "waste_types": {
         "title": "Vrste otpada",
         "data": {
-          "enabled_types": "Vrste otpada",
-          "types": "Prilagodba vrste odvoza: odabir (neobavezno)"
+          "types": "Vrste otpada"
         }
       }
     },
     "error": {
-      "invalid_waste_selection": "Select at least one valid collection type.",
       "time_format": "Vrijeme mora biti uneseno u formatu HH:MM.",
       "invalid_template": "Predložak nije valjan. Provjerite sintaksu i pokušajte ponovno.",
       "name_exists": "Naziv senzora već postoji. Odaberite drugi naziv.",
@@ -37099,13 +37054,6 @@
     }
   },
   "selector": {
-    "waste_type_mode": {
-      "options": {
-        "disabled": "Onemogućeno",
-        "standard": "Aktivno – standardno",
-        "individual": "Aktivno – prilagođeno"
-      }
-    },
     "details_format": {
       "options": {
         "types_in_days": "Vrste i odbrojavanje",

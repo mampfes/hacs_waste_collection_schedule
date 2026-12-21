@@ -28,13 +28,11 @@
         "description": "Selecciona con qué nivel de detalle quieres configurar esta integración. Déjalo vacío si solo quieres configurar un calendario básico.",
         "data": {
           "show_customize_config": "Mostrar la personalización de las recogidas",
-          "default_sensors": "Sensores predeterminados",
-          "enabled_types": "Tipos de residuos"
+          "default_sensors": "Sensores predeterminados"
         },
         "data_description": {
           "show_customize_config": "Selecciona esta opción si quieres personalizar los tipos de recogida.",
-          "default_sensors": "Elige qué sensores predeterminados quieres crear. Puedes combinarlos con tus propios sensores.",
-          "enabled_types": "Selecciona los tipos de residuos que se incluirán en los calendarios y sensores."
+          "default_sensors": "Elige qué sensores predeterminados quieres crear. Puedes combinarlos con tus propios sensores."
         }
       },
       "customize_select": {
@@ -121,7 +119,6 @@
       "fetch_error": "La fuente ha devuelto una respuesta no válida: \"{fetch_error_message}\". Revisa los argumentos indicados y vuelve a intentarlo.",
       "invalid_arg": "El argumento no es válido: \"{invalid_arg_message}\"",
       "fetch_empty": "La fuente ha devuelto una respuesta vacía. Revisa los argumentos indicados y vuelve a intentarlo.",
-      "invalid_waste_selection": "Selecciona al menos un tipo de residuo válido.",
       "invalid_template": "La plantilla no es válida. Revisa la sintaxis y vuelve a intentarlo.",
       "skip_additional": "No puedes omitir el sensor actual y añadir más sensores a la vez.",
       "name_exists": "Ya existe un sensor con ese nombre. Elige otro nombre.",

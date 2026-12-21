@@ -23,40 +23,16 @@
           "name": "Quelle"
         }
       },
-      "flow_type_modes": {
-        "title": "Konfigurations-detailgrad auswählen",
-        "description": "Standard setzt Typ-Anpassungen und Kalenderfarben zurück; Deaktivieren behält sie. Individuell öffnet die gespeicherten Einstellungen.",
-        "data": {
-          "default_sensors": "Standard-Sensoren",
-          "general_waste": "Restmüll",
-          "recyclables": "Wertstoffe",
-          "organic": "Biomüll",
-          "paper": "Altpapier",
-          "glass": "Glas",
-          "food_waste": "Lebensmittelabfall",
-          "garden_waste": "Grünschnitt",
-          "bulky_waste": "Sperrmüll",
-          "hazardous": "Problemstoff",
-          "electronics": "Elektroschrott",
-          "textiles": "Altkleider",
-          "metal": "Metall",
-          "plastic": "Plastik",
-          "cartons": "Lebensmittel- und Getränkekartons",
-          "other": "Sonstiges"
-        }
-      },
       "flow_type": {
         "title": "Konfigurations-detailgrad auswählen",
         "description": "Wähle den Detailgrad der Konfiguration aus. Leer lassen, für einen Einfachen Kalender ohne Anpassungen und Sensoren.",
         "data": {
           "show_customize_config": "Mülltyp Anpassungsmenü Anzeigen",
-          "default_sensors": "Standard-Sensoren",
-          "enabled_types": "Abfallarten"
+          "default_sensors": "Standard-Sensoren"
         },
         "data_description": {
           "show_customize_config": "Wähle dies, wenn du Mülltypen anpassen möchtest.",
-          "default_sensors": "Wähle, welche Standard-Sensoren angelegt werden. Können mit eigenen Sensoren kombiniert werden.",
-          "enabled_types": "Wähle die Abfallarten, die in Kalendern und Sensoren berücksichtigt werden sollen."
+          "default_sensors": "Wähle, welche Standard-Sensoren angelegt werden. Können mit eigenen Sensoren kombiniert werden."
         }
       },
       "customize_select": {
@@ -36956,7 +36932,6 @@
       "fetch_error": "Die Quelle hat eine ungültige Antwort zurückgegeben: \"{fetch_error_message}\". Bitte überprüfe die Argumente und versuche es erneut.",
       "invalid_arg": "Argument ist ungültig: \"{invalid_arg_message}\"",
       "fetch_empty": "Die Quelle hat eine leere Antwort zurückgegeben. Bitte überprüfe die Argumente und versuche es erneut.",
-      "invalid_waste_selection": "Wähle mindestens eine gültige Abfallart aus.",
       "invalid_template": "Das Template ist ungültig. Bitte überprüfe die Syntax und versuche es erneut.",
       "skip_additional": "Du kannst nicht den aktuellen Sensor und gleichzeitig einen zusätzliche Sensoren hinzufügen.",
       "name_exists": "Der Sensorenname existiert bereits. Bitte wähle einen anderen Namen.",
@@ -37063,37 +37038,14 @@
           "color": "Farbe (#RRGGBB; leer = Standard)"
         }
       },
-      "waste_types_modes": {
-        "title": "Abfallarten",
-        "description": "Standard setzt Typ-Anpassungen und Kalenderfarben zurück; Deaktivieren behält sie. Individuell öffnet die gespeicherten Einstellungen.",
-        "data": {
-          "general_waste": "Restmüll",
-          "recyclables": "Wertstoffe",
-          "organic": "Biomüll",
-          "paper": "Altpapier",
-          "glass": "Glas",
-          "food_waste": "Lebensmittelabfall",
-          "garden_waste": "Grünschnitt",
-          "bulky_waste": "Sperrmüll",
-          "hazardous": "Problemstoff",
-          "electronics": "Elektroschrott",
-          "textiles": "Altkleider",
-          "metal": "Metall",
-          "plastic": "Plastik",
-          "cartons": "Lebensmittel- und Getränkekartons",
-          "other": "Sonstiges"
-        }
-      },
       "waste_types": {
         "title": "Abfallarten",
         "data": {
-          "enabled_types": "Aktivierte Abfallarten",
-          "types": "Abfallarten individuell anpassen (optional)"
+          "types": "Abfallarten"
         }
       }
     },
     "error": {
-      "invalid_waste_selection": "Wähle mindestens eine gültige Abfallart aus.",
       "time_format": "Zeiten müssen im HH:MM Format angegeben werden.",
       "invalid_template": "Das Template ist ungültig. Bitte überprüfe die Syntax und versuche es erneut.",
       "name_exists": "Der Sensorenname existiert bereits. Bitte wähle einen anderen Namen.",
@@ -37107,13 +37059,6 @@
     }
   },
   "selector": {
-    "waste_type_mode": {
-      "options": {
-        "disabled": "Deaktiviert",
-        "standard": "Aktiv – Standard",
-        "individual": "Aktiv – individuell"
-      }
-    },
     "details_format": {
       "options": {
         "types_in_days": "Arten und Countdown",

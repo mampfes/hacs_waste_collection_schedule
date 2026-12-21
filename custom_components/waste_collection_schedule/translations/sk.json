@@ -23,28 +23,6 @@
           "name": "Zdroj"
         }
       },
-      "flow_type_modes": {
-        "title": "Vyberte podrobnosti konfigurácie",
-        "description": "Štandard obnoví predvolené nastavenia a farby kalendárov; vypnutie ich zachová. Individuálne otvorí uložené nastavenia.",
-        "data": {
-          "default_sensors": "Predvolené senzory",
-          "general_waste": "Zmesový komunálny odpad",
-          "recyclables": "Recyklovateľný odpad",
-          "organic": "Biologický odpad",
-          "paper": "Papier",
-          "glass": "Sklo",
-          "food_waste": "Kuchynský bioodpad",
-          "garden_waste": "Záhradný bioodpad",
-          "bulky_waste": "Objemný odpad",
-          "hazardous": "Nebezpečný odpad",
-          "electronics": "Elektroodpad",
-          "textiles": "Textil",
-          "metal": "Kovy",
-          "plastic": "Plast",
-          "cartons": "Nápojové kartóny",
-          "other": "Iné"
-        }
-      },
       "flow_type": {
         "title": "Vyberte podrobnosti konfigurácie",
         "description": "Vyberte, do akej miery chcete túto integráciu nakonfigurovať. Ak chcete nastaviť iba základný kalendár, ponechajte pole prázdne.",
@@ -37055,37 +37033,14 @@
           "color": "Farba (#RRGGBB; predvolená pri prázdnom poli)"
         }
       },
-      "waste_types_modes": {
-        "title": "Druhy odpadu",
-        "description": "Štandard obnoví predvolené nastavenia a farby kalendárov; vypnutie ich zachová. Individuálne otvorí uložené nastavenia.",
-        "data": {
-          "general_waste": "Zmesový komunálny odpad",
-          "recyclables": "Recyklovateľný odpad",
-          "organic": "Biologický odpad",
-          "paper": "Papier",
-          "glass": "Sklo",
-          "food_waste": "Kuchynský bioodpad",
-          "garden_waste": "Záhradný bioodpad",
-          "bulky_waste": "Objemný odpad",
-          "hazardous": "Nebezpečný odpad",
-          "electronics": "Elektroodpad",
-          "textiles": "Textil",
-          "metal": "Kovy",
-          "plastic": "Plast",
-          "cartons": "Nápojové kartóny",
-          "other": "Iné"
-        }
-      },
       "waste_types": {
         "title": "Druhy odpadu",
         "data": {
-          "enabled_types": "Druhy odpadu",
-          "types": "Prispôsobenie typu odvozu: vyberte (voliteľné)"
+          "types": "Druhy odpadu"
         }
       }
     },
     "error": {
-      "invalid_waste_selection": "Select at least one valid collection type.",
       "time_format": "Časy treba zadávať vo formáte HH:MM.",
       "invalid_template": "Šablóna je neplatná. Skontrolujte syntax a skúste to znova.",
       "name_exists": "Názov senzora už existuje. Vyberte iný názov.",
@@ -37099,13 +37054,6 @@
     }
   },
   "selector": {
-    "waste_type_mode": {
-      "options": {
-        "disabled": "Vypnuté",
-        "standard": "Aktívne – štandard",
-        "individual": "Aktívne – individuálne"
-      }
-    },
     "details_format": {
       "options": {
         "types_in_days": "Typy a odpočítavanie",

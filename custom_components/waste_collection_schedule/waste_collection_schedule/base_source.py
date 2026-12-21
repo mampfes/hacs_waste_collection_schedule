@@ -97,9 +97,6 @@ class BaseSource(ABC, Generic[ParserType, TransformerType]):
     # Explicit declaration takes precedence, and a classify()-based source has
     # no derivation at all.
     WASTE_TYPES: ClassVar[list[WasteType]] = []
-    # Opt in to a checklist of canonical collection types during initial setup.
-    # The selection uses the standard customize/show options, not source args.
-    SELECT_WASTE_TYPES: bool = False
 
     def __init_subclass__(cls, **kwargs):
         """Auto-derive WASTE_TYPES from the transform when not explicitly declared."""

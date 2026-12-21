@@ -18,7 +18,12 @@ URL = (
     "entsorgungstermine-abfallkalender"
 )
 EVENT_YEAR_FIELD = "tx_ekmabfallkalender_events[year]"
-WASTE_KEYS = frozenset({"r", "p", "l", "b"})
+WASTE_LABELS = {
+    "r": "Restmüll",
+    "p": "Papier",
+    "l": "Leichtstoffe",
+    "b": "Bioabfall",
+}
 
 
 class EkmResponseError(ValueError):
@@ -180,7 +185,7 @@ def parse_events(payload: Any, year: int) -> list[tuple[date, str]]:
     for item in _items(body.get("events"), "getEvents.events"):
         group = _record(item, "event group")
         key = group.get("key")
-        if not isinstance(key, str) or key not in WASTE_KEYS:
+        if not isinstance(key, str) or key not in WASTE_LABELS:
             raise EkmResponseError(f"unknown waste type: {key!r}")
         dates = group.get("dates")
         if not isinstance(dates, list):
@@ -199,7 +204,7 @@ def parse_events(payload: Any, year: int) -> list[tuple[date, str]]:
                 raise EkmResponseError(
                     f"event date {day} does not match requested year {year}"
                 )
-            entries.add((day, key))
+            entries.add((day, WASTE_LABELS[key]))
     if not entries:
         raise EkmResponseError("getEvents: no collection dates")
     return sorted(entries)
