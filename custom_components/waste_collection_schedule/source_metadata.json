@@ -5846,6 +5846,14 @@
     },
     "urls": {}
   },
+  "sopdag_se": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/sopdag_se.md",
+    "howto": {
+      "en": "Search for your address on https://sopdag.se. Enter the municipality (name or 4-digit SCB code) and the address as shown there, e.g. 'Slaggatan 14, Falun'. Alternatively, leave both empty and enter the source id and address reference from Sopdag's API. Sopdag is an independent third-party aggregator, not a waste operator. Your operator may also have a dedicated source here; prefer that one if it works for your address. Please report wrong or missing dates to Sopdag: kontakt@sopdag.se.",
+      "sv": "Sök adressen på https://sopdag.se. Ange kommun (namn eller fyrsiffrig kommunkod) och adressen som den visas där, t.ex. 'Slaggatan 14, Falun'. Alternativt kan du lämna båda tomma och ange käll-id och adressreferens från Sopdags API. Sopdag är en oberoende tjänst som samlar uppgifter från flera avfallsbolag. Ditt avfallsbolag kan också ha en egen källa här; välj i så fall den om den fungerar för din adress. Fel eller saknade datum anmäler du till Sopdag: kontakt@sopdag.se."
+    },
+    "urls": {}
+  },
   "aen_minasidor_se": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/aen_minasidor_se.md",
     "howto": {

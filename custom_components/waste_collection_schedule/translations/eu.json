@@ -24590,6 +24590,37 @@
           "street": "Zure kalearen izena."
         }
       },
+      "args_jkpg_si": {
+        "title": "Konfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "exclude": "Exclude",
+          "include": "Include",
+          "municipality": "Udalerria",
+          "settlement": "Barrutia"
+        },
+        "data_description": {
+          "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
+          "municipality": "Zure udalerriaren izena, hornitzailearen webgunean agertzen den bezala.",
+          "settlement": "Zure barrutia edo udalerriko eremua."
+        }
+      },
+      "reconfigure_jkpg_si": {
+        "title": "Birkonfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "exclude": "Exclude",
+          "include": "Include",
+          "municipality": "Udalerria",
+          "settlement": "Barrutia"
+        },
+        "data_description": {
+          "municipality": "Zure udalerriaren izena, hornitzailearen webgunean agertzen den bezala.",
+          "settlement": "Zure barrutia edo udalerriko eremua."
+        }
+      },
       "args_ics_publicus_si": {
         "title": "Konfiguratu iturria",
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
@@ -24965,6 +24996,37 @@
         },
         "data_description": {
           "address": "Zure helbide osoa."
+        }
+      },
+      "args_sopdag_se": {
+        "title": "Konfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "address": "Helbidea",
+          "kommun": "Udalerria",
+          "ref": "Ref",
+          "source_id": "Source Id"
+        },
+        "data_description": {
+          "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
+          "address": "Zure helbide osoa.",
+          "kommun": "Zure udalerriaren izena, hornitzailearen webgunean agertzen den bezala."
+        }
+      },
+      "reconfigure_sopdag_se": {
+        "title": "Birkonfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "address": "Helbidea",
+          "kommun": "Udalerria",
+          "ref": "Ref",
+          "source_id": "Source Id"
+        },
+        "data_description": {
+          "address": "Zure helbide osoa.",
+          "kommun": "Zure udalerriaren izena, hornitzailearen webgunean agertzen den bezala."
         }
       },
       "args_aen_minasidor_se": {
@@ -36208,6 +36270,29 @@
         }
       },
       "reconfigure_hoover_al_us": {
+        "title": "Birkonfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "address": "Helbidea"
+        },
+        "data_description": {
+          "address": "Zure helbide osoa."
+        }
+      },
+      "args_howard_county_md_us": {
+        "title": "Konfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "address": "Helbidea"
+        },
+        "data_description": {
+          "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
+          "address": "Zure helbide osoa."
+        }
+      },
+      "reconfigure_howard_county_md_us": {
         "title": "Birkonfiguratu iturria",
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
         "data": {

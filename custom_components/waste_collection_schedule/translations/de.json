@@ -24998,6 +24998,37 @@
           "address": "Ihre vollständige Adresse."
         }
       },
+      "args_sopdag_se": {
+        "title": "Quelle konfigurieren",
+        "description": "Konfiguriere deinen Service Provider. {howto}Mehr details: {docs_url}",
+        "data": {
+          "calendar_title": "Kalender Titel",
+          "address": "Adresse",
+          "kommun": "Gemeinde",
+          "ref": "Ref",
+          "source_id": "Source Id"
+        },
+        "data_description": {
+          "calendar_title": "Ein lesbarerer oder benutzerfreundlicherer Name für den Müllkalender. Wenn nichts angegeben wird, wird der Name der Quelle verwendet.",
+          "address": "Ihre vollständige Adresse.",
+          "kommun": "Der Name Ihrer Gemeinde, wie auf der Website des Anbieters angezeigt."
+        }
+      },
+      "reconfigure_sopdag_se": {
+        "title": "Quelle Neu Konfigurieren",
+        "description": "Konfiguriere deinen Service Provider. {howto}Mehr details: {docs_url}",
+        "data": {
+          "calendar_title": "Kalender Titel",
+          "address": "Adresse",
+          "kommun": "Gemeinde",
+          "ref": "Ref",
+          "source_id": "Source Id"
+        },
+        "data_description": {
+          "address": "Ihre vollständige Adresse.",
+          "kommun": "Der Name Ihrer Gemeinde, wie auf der Website des Anbieters angezeigt."
+        }
+      },
       "args_aen_minasidor_se": {
         "title": "Quelle konfigurieren",
         "description": "Konfiguriere deinen Service Provider. {howto}Mehr details: {docs_url}",
@@ -37096,6 +37127,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spanisch",
+        "eu": "Baskisch",
         "add_custom": "Eigenen Sensor hinzufügen",
         "save": "Speichern",
         "reset": "Auf Standard zurücksetzen",
@@ -37159,6 +37191,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spanisch",
+        "eu": "Baskisch",
         "add_custom": "Eigenen Sensor hinzufügen",
         "save": "Speichern",
         "reset": "Auf Standard zurücksetzen",
@@ -37203,6 +37236,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spanisch",
+        "eu": "Baskisch",
         "add_custom": "Eigenen Sensor hinzufügen",
         "save": "Speichern",
         "reset": "Auf Standard zurücksetzen",
@@ -37247,6 +37281,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spanisch",
+        "eu": "Baskisch",
         "add_custom": "Eigenen Sensor hinzufügen",
         "save": "Speichern",
         "reset": "Auf Standard zurücksetzen",
@@ -37291,6 +37326,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spanisch",
+        "eu": "Baskisch",
         "add_custom": "Eigenen Sensor hinzufügen",
         "save": "Speichern",
         "reset": "Auf Standard zurücksetzen",
@@ -37335,6 +37371,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spanisch",
+        "eu": "Baskisch",
         "add_custom": "Eigenen Sensor hinzufügen",
         "save": "Speichern",
         "reset": "Auf Standard zurücksetzen",
@@ -37396,6 +37433,7 @@
           "hr": "Hrvatski",
           "pl": "Polski",
           "es": "Spanisch",
+          "eu": "Baskisch",
           "add_custom": "Eigenen Sensor hinzufügen",
           "save": "Speichern",
           "reset": "Auf Standard zurücksetzen",
@@ -37441,6 +37479,7 @@
           "hr": "Hrvatski",
           "pl": "Polski",
           "es": "Spanisch",
+          "eu": "Baskisch",
           "add_custom": "Eigenen Sensor hinzufügen",
           "save": "Speichern",
           "reset": "Auf Standard zurücksetzen",
@@ -37486,6 +37525,7 @@
           "hr": "Hrvatski",
           "pl": "Polski",
           "es": "Spanisch",
+          "eu": "Baskisch",
           "add_custom": "Eigenen Sensor hinzufügen",
           "save": "Speichern",
           "reset": "Auf Standard zurücksetzen",
@@ -37531,6 +37571,7 @@
           "hr": "Hrvatski",
           "pl": "Polski",
           "es": "Spanisch",
+          "eu": "Baskisch",
           "add_custom": "Eigenen Sensor hinzufügen",
           "save": "Speichern",
           "reset": "Auf Standard zurücksetzen",

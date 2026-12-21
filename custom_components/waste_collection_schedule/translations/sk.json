@@ -24998,6 +24998,37 @@
           "address": "Vaša úplná adresa."
         }
       },
+      "args_sopdag_se": {
+        "title": "Konfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "address": "Adresa",
+          "kommun": "Obec",
+          "ref": "Ref",
+          "source_id": "Source Id"
+        },
+        "data_description": {
+          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
+          "address": "Vaša úplná adresa.",
+          "kommun": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa."
+        }
+      },
+      "reconfigure_sopdag_se": {
+        "title": "Znovu nakonfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "address": "Adresa",
+          "kommun": "Obec",
+          "ref": "Ref",
+          "source_id": "Source Id"
+        },
+        "data_description": {
+          "address": "Vaša úplná adresa.",
+          "kommun": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa."
+        }
+      },
       "args_aen_minasidor_se": {
         "title": "Konfigurovať zdroj",
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
@@ -37091,6 +37122,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Španielčina",
+        "eu": "Baskičtina",
         "add_custom": "Pridať vlastný senzor",
         "save": "Uložiť",
         "reset": "Obnoviť predvolené hodnoty",
@@ -37154,6 +37186,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Španielčina",
+        "eu": "Baskičtina",
         "add_custom": "Pridať vlastný senzor",
         "save": "Uložiť",
         "reset": "Obnoviť predvolené hodnoty",
@@ -37198,6 +37231,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Španielčina",
+        "eu": "Baskičtina",
         "add_custom": "Pridať vlastný senzor",
         "save": "Uložiť",
         "reset": "Obnoviť predvolené hodnoty",
@@ -37242,6 +37276,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Španielčina",
+        "eu": "Baskičtina",
         "add_custom": "Pridať vlastný senzor",
         "save": "Uložiť",
         "reset": "Obnoviť predvolené hodnoty",
@@ -37286,6 +37321,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Španielčina",
+        "eu": "Baskičtina",
         "add_custom": "Pridať vlastný senzor",
         "save": "Uložiť",
         "reset": "Obnoviť predvolené hodnoty",
@@ -37330,6 +37366,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Španielčina",
+        "eu": "Baskičtina",
         "add_custom": "Pridať vlastný senzor",
         "save": "Uložiť",
         "reset": "Obnoviť predvolené hodnoty",
@@ -37349,6 +37386,10 @@
           }
         }
       }
+    },
+    "fetch_failed": {
+      "title": "{title}: dátumy odvozu už nie je možné načítať",
+      "description": "Pre **{title}** sa nepodarilo načítať nové dátumy odvozu. Dátumy, ktoré sa ešte zobrazujú, môžu byť neaktuálne.\n\nPosledné úspešné načítanie: {last_success}\n\nChyba:\n\n> {error}\n\nSkontrolujte nastavenia tohto záznamu a opravte ich pomocou možnosti *Prekonfigurovať*. Táto správa zmizne po ďalšom úspešnom načítaní."
     }
   },
   "entity": {
@@ -37391,6 +37432,7 @@
           "hr": "Hrvatski",
           "pl": "Polski",
           "es": "Španielčina",
+          "eu": "Baskičtina",
           "add_custom": "Pridať vlastný senzor",
           "save": "Uložiť",
           "reset": "Obnoviť predvolené hodnoty",
@@ -37436,6 +37478,7 @@
           "hr": "Hrvatski",
           "pl": "Polski",
           "es": "Španielčina",
+          "eu": "Baskičtina",
           "add_custom": "Pridať vlastný senzor",
           "save": "Uložiť",
           "reset": "Obnoviť predvolené hodnoty",
@@ -37481,6 +37524,7 @@
           "hr": "Hrvatski",
           "pl": "Polski",
           "es": "Španielčina",
+          "eu": "Baskičtina",
           "add_custom": "Pridať vlastný senzor",
           "save": "Uložiť",
           "reset": "Obnoviť predvolené hodnoty",
@@ -37526,6 +37570,7 @@
           "hr": "Hrvatski",
           "pl": "Polski",
           "es": "Španielčina",
+          "eu": "Baskičtina",
           "add_custom": "Pridať vlastný senzor",
           "save": "Uložiť",
           "reset": "Obnoviť predvolené hodnoty",

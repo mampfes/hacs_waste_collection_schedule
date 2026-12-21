@@ -25049,6 +25049,37 @@
           "address": "Your full address."
         }
       },
+      "args_sopdag_se": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "address": "Address",
+          "kommun": "Municipality",
+          "ref": "Sopdag address reference",
+          "source_id": "Sopdag source id"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
+          "address": "Your full address.",
+          "kommun": "The name of your municipality, as shown on the provider's website."
+        }
+      },
+      "reconfigure_sopdag_se": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "address": "Address",
+          "kommun": "Municipality",
+          "ref": "Sopdag address reference",
+          "source_id": "Sopdag source id"
+        },
+        "data_description": {
+          "address": "Your full address.",
+          "kommun": "The name of your municipality, as shown on the provider's website."
+        }
+      },
       "args_aen_minasidor_se": {
         "title": "Configure Source",
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
@@ -37174,6 +37205,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spanish",
+        "eu": "Basque",
         "add_custom": "Add custom sensor",
         "save": "Save",
         "reset": "Reset to defaults",
@@ -37237,6 +37269,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spanish",
+        "eu": "Basque",
         "add_custom": "Add custom sensor",
         "save": "Save",
         "reset": "Reset to defaults",
@@ -37281,6 +37314,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spanish",
+        "eu": "Basque",
         "add_custom": "Add custom sensor",
         "save": "Save",
         "reset": "Reset to defaults",
@@ -37325,6 +37359,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spanish",
+        "eu": "Basque",
         "add_custom": "Add custom sensor",
         "save": "Save",
         "reset": "Reset to defaults",
@@ -37369,6 +37404,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spanish",
+        "eu": "Basque",
         "add_custom": "Add custom sensor",
         "save": "Save",
         "reset": "Reset to defaults",
@@ -37413,6 +37449,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spanish",
+        "eu": "Basque",
         "add_custom": "Add custom sensor",
         "save": "Save",
         "reset": "Reset to defaults",
@@ -37478,6 +37515,7 @@
           "hr": "Hrvatski",
           "pl": "Polski",
           "es": "Spanish",
+          "eu": "Basque",
           "add_custom": "Add custom sensor",
           "save": "Save",
           "reset": "Reset to defaults",
@@ -37523,6 +37561,7 @@
           "hr": "Hrvatski",
           "pl": "Polski",
           "es": "Spanish",
+          "eu": "Basque",
           "add_custom": "Add custom sensor",
           "save": "Save",
           "reset": "Reset to defaults",
@@ -37568,6 +37607,7 @@
           "hr": "Hrvatski",
           "pl": "Polski",
           "es": "Spanish",
+          "eu": "Basque",
           "add_custom": "Add custom sensor",
           "save": "Save",
           "reset": "Reset to defaults",
@@ -37613,6 +37653,7 @@
           "hr": "Hrvatski",
           "pl": "Polski",
           "es": "Spanish",
+          "eu": "Basque",
           "add_custom": "Add custom sensor",
           "save": "Save",
           "reset": "Reset to defaults",

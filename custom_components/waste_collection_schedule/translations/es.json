@@ -24998,6 +24998,37 @@
           "address": "Tu dirección completa."
         }
       },
+      "args_sopdag_se": {
+        "title": "Configurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "address": "Dirección",
+          "kommun": "Municipio",
+          "ref": "Ref",
+          "source_id": "Source Id"
+        },
+        "data_description": {
+          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
+          "address": "Tu dirección completa.",
+          "kommun": "El nombre de tu municipio, tal como aparece en el sitio web del proveedor."
+        }
+      },
+      "reconfigure_sopdag_se": {
+        "title": "Reconfigurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "address": "Dirección",
+          "kommun": "Municipio",
+          "ref": "Ref",
+          "source_id": "Source Id"
+        },
+        "data_description": {
+          "address": "Tu dirección completa.",
+          "kommun": "El nombre de tu municipio, tal como aparece en el sitio web del proveedor."
+        }
+      },
       "args_aen_minasidor_se": {
         "title": "Configurar fuente",
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
@@ -37110,6 +37141,7 @@
         "hr": "Croata",
         "pl": "Polaco",
         "es": "Español",
+        "eu": "Euskera",
         "add_custom": "Añadir sensor personalizado",
         "save": "Guardar",
         "reset": "Restablecer valores predeterminados",
@@ -37154,6 +37186,7 @@
         "hr": "Croata",
         "pl": "Polaco",
         "es": "Español",
+        "eu": "Euskera",
         "add_custom": "Añadir sensor personalizado",
         "save": "Guardar",
         "reset": "Restablecer valores predeterminados",
@@ -37198,6 +37231,7 @@
         "hr": "Croata",
         "pl": "Polaco",
         "es": "Español",
+        "eu": "Euskera",
         "add_custom": "Añadir sensor personalizado",
         "save": "Guardar",
         "reset": "Restablecer valores predeterminados",
@@ -37242,6 +37276,7 @@
         "hr": "Croata",
         "pl": "Polaco",
         "es": "Español",
+        "eu": "Euskera",
         "add_custom": "Añadir sensor personalizado",
         "save": "Guardar",
         "reset": "Restablecer valores predeterminados",
@@ -37286,6 +37321,7 @@
         "hr": "Croata",
         "pl": "Polaco",
         "es": "Español",
+        "eu": "Euskera",
         "add_custom": "Añadir sensor personalizado",
         "save": "Guardar",
         "reset": "Restablecer valores predeterminados",
@@ -37330,6 +37366,7 @@
         "hr": "Croata",
         "pl": "Polaco",
         "es": "Español",
+        "eu": "Euskera",
         "add_custom": "Añadir sensor personalizado",
         "save": "Guardar",
         "reset": "Restablecer valores predeterminados",
@@ -37339,6 +37376,10 @@
     }
   },
   "issues": {
+    "fetch_failed": {
+      "title": "{title}: ya no se pueden obtener las fechas de recogida",
+      "description": "No se han podido obtener nuevas fechas de recogida para **{title}**. Las fechas que aún se muestran pueden estar desactualizadas.\n\nÚltima obtención correcta: {last_success}\n\nError:\n\n> {error}\n\nRevisa los ajustes de esta entrada y usa *Reconfigurar* para corregirlos. Este mensaje desaparece tras la próxima obtención correcta."
+    },
     "legacy_sensors": {
       "title": "Sensores sobrantes de cambios de nombre anteriores",
       "fix_flow": {
@@ -37391,6 +37432,7 @@
           "hr": "Croata",
           "pl": "Polaco",
           "es": "Español",
+          "eu": "Euskera",
           "add_custom": "Añadir sensor personalizado",
           "save": "Guardar",
           "reset": "Restablecer valores predeterminados",
@@ -37436,6 +37478,7 @@
           "hr": "Croata",
           "pl": "Polaco",
           "es": "Español",
+          "eu": "Euskera",
           "add_custom": "Añadir sensor personalizado",
           "save": "Guardar",
           "reset": "Restablecer valores predeterminados",
@@ -37481,6 +37524,7 @@
           "hr": "Croata",
           "pl": "Polaco",
           "es": "Español",
+          "eu": "Euskera",
           "add_custom": "Añadir sensor personalizado",
           "save": "Guardar",
           "reset": "Restablecer valores predeterminados",
@@ -37526,6 +37570,7 @@
           "hr": "Croata",
           "pl": "Polaco",
           "es": "Español",
+          "eu": "Euskera",
           "add_custom": "Añadir sensor personalizado",
           "save": "Guardar",
           "reset": "Restablecer valores predeterminados",

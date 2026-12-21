@@ -24998,6 +24998,37 @@
           "address": "Vaša potpuna adresa."
         }
       },
+      "args_sopdag_se": {
+        "title": "Konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "address": "Adresa",
+          "kommun": "Općina",
+          "ref": "Ref",
+          "source_id": "Source Id"
+        },
+        "data_description": {
+          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
+          "address": "Vaša potpuna adresa.",
+          "kommun": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge."
+        }
+      },
+      "reconfigure_sopdag_se": {
+        "title": "Ponovno konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "address": "Adresa",
+          "kommun": "Općina",
+          "ref": "Ref",
+          "source_id": "Source Id"
+        },
+        "data_description": {
+          "address": "Vaša potpuna adresa.",
+          "kommun": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge."
+        }
+      },
       "args_aen_minasidor_se": {
         "title": "Konfiguriraj izvor",
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
@@ -37091,6 +37122,7 @@
         "hr": "Hrvatski",
         "pl": "Poljski",
         "es": "Španjolski",
+        "eu": "Baskijski",
         "add_custom": "Dodaj prilagođeni senzor",
         "save": "Spremi",
         "reset": "Vrati na zadane vrijednosti",
@@ -37154,6 +37186,7 @@
         "hr": "Hrvatski",
         "pl": "Poljski",
         "es": "Španjolski",
+        "eu": "Baskijski",
         "add_custom": "Dodaj prilagođeni senzor",
         "save": "Spremi",
         "reset": "Vrati na zadane vrijednosti",
@@ -37198,6 +37231,7 @@
         "hr": "Hrvatski",
         "pl": "Poljski",
         "es": "Španjolski",
+        "eu": "Baskijski",
         "add_custom": "Dodaj prilagođeni senzor",
         "save": "Spremi",
         "reset": "Vrati na zadane vrijednosti",
@@ -37242,6 +37276,7 @@
         "hr": "Hrvatski",
         "pl": "Poljski",
         "es": "Španjolski",
+        "eu": "Baskijski",
         "add_custom": "Dodaj prilagođeni senzor",
         "save": "Spremi",
         "reset": "Vrati na zadane vrijednosti",
@@ -37286,6 +37321,7 @@
         "hr": "Hrvatski",
         "pl": "Poljski",
         "es": "Španjolski",
+        "eu": "Baskijski",
         "add_custom": "Dodaj prilagođeni senzor",
         "save": "Spremi",
         "reset": "Vrati na zadane vrijednosti",
@@ -37330,6 +37366,7 @@
         "hr": "Hrvatski",
         "pl": "Poljski",
         "es": "Španjolski",
+        "eu": "Baskijski",
         "add_custom": "Dodaj prilagođeni senzor",
         "save": "Spremi",
         "reset": "Vrati na zadane vrijednosti",
@@ -37349,6 +37386,10 @@
           }
         }
       }
+    },
+    "fetch_failed": {
+      "title": "{title}: datumi odvoza više se ne mogu dohvatiti",
+      "description": "Za **{title}** nije bilo moguće dohvatiti nove datume odvoza. Datumi koji se još prikazuju mogu biti zastarjeli.\n\nZadnje uspješno dohvaćanje: {last_success}\n\nPogreška:\n\n> {error}\n\nProvjerite postavke ovog unosa i ispravite ih pomoću opcije *Ponovno konfiguriraj*. Ova poruka nestaje nakon sljedećeg uspješnog dohvaćanja."
     }
   },
   "entity": {
@@ -37391,6 +37432,7 @@
           "hr": "Hrvatski",
           "pl": "Poljski",
           "es": "Španjolski",
+          "eu": "Baskijski",
           "add_custom": "Dodaj prilagođeni senzor",
           "save": "Spremi",
           "reset": "Vrati na zadane vrijednosti",
@@ -37436,6 +37478,7 @@
           "hr": "Hrvatski",
           "pl": "Poljski",
           "es": "Španjolski",
+          "eu": "Baskijski",
           "add_custom": "Dodaj prilagođeni senzor",
           "save": "Spremi",
           "reset": "Vrati na zadane vrijednosti",
@@ -37481,6 +37524,7 @@
           "hr": "Hrvatski",
           "pl": "Poljski",
           "es": "Španjolski",
+          "eu": "Baskijski",
           "add_custom": "Dodaj prilagođeni senzor",
           "save": "Spremi",
           "reset": "Vrati na zadane vrijednosti",
@@ -37526,6 +37570,7 @@
           "hr": "Hrvatski",
           "pl": "Poljski",
           "es": "Španjolski",
+          "eu": "Baskijski",
           "add_custom": "Dodaj prilagođeni senzor",
           "save": "Spremi",
           "reset": "Vrati na zadane vrijednosti",

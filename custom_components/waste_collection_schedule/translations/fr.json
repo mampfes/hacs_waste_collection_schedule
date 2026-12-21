@@ -24998,6 +24998,37 @@
           "address": "Votre adresse complète."
         }
       },
+      "args_sopdag_se": {
+        "title": "Configurer la Source",
+        "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
+        "data": {
+          "calendar_title": "Titre du Calendrier",
+          "address": "Adresse",
+          "kommun": "Commune",
+          "ref": "Ref",
+          "source_id": "Source Id"
+        },
+        "data_description": {
+          "calendar_title": "Un nom plus lisible ou convivial pour le calendrier des déchets. Si aucun n'est fourni, le nom renvoyé par la source sera utilisé.",
+          "address": "Votre adresse complète.",
+          "kommun": "Le nom de votre commune, tel qu'il apparaît sur le site du fournisseur."
+        }
+      },
+      "reconfigure_sopdag_se": {
+        "title": "Reconfigurer la Source",
+        "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
+        "data": {
+          "calendar_title": "Titre du Calendrier",
+          "address": "Adresse",
+          "kommun": "Commune",
+          "ref": "Ref",
+          "source_id": "Source Id"
+        },
+        "data_description": {
+          "address": "Votre adresse complète.",
+          "kommun": "Le nom de votre commune, tel qu'il apparaît sur le site du fournisseur."
+        }
+      },
       "args_aen_minasidor_se": {
         "title": "Configurer la Source",
         "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
@@ -36972,6 +37003,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Espagnol",
+        "eu": "Basque",
         "add_custom": "Ajouter un capteur personnalisé",
         "save": "Enregistrer",
         "reset": "Rétablir les valeurs par défaut",
@@ -37016,6 +37048,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Espagnol",
+        "eu": "Basque",
         "add_custom": "Ajouter un capteur personnalisé",
         "save": "Enregistrer",
         "reset": "Rétablir les valeurs par défaut",
@@ -37060,6 +37093,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Espagnol",
+        "eu": "Basque",
         "add_custom": "Ajouter un capteur personnalisé",
         "save": "Enregistrer",
         "reset": "Rétablir les valeurs par défaut",
@@ -37104,6 +37138,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Espagnol",
+        "eu": "Basque",
         "add_custom": "Ajouter un capteur personnalisé",
         "save": "Enregistrer",
         "reset": "Rétablir les valeurs par défaut",
@@ -37148,6 +37183,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Espagnol",
+        "eu": "Basque",
         "add_custom": "Ajouter un capteur personnalisé",
         "save": "Enregistrer",
         "reset": "Rétablir les valeurs par défaut",
@@ -37192,6 +37228,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Espagnol",
+        "eu": "Basque",
         "add_custom": "Ajouter un capteur personnalisé",
         "save": "Enregistrer",
         "reset": "Rétablir les valeurs par défaut",
@@ -37320,6 +37357,7 @@
           "hr": "Hrvatski",
           "pl": "Polski",
           "es": "Espagnol",
+          "eu": "Basque",
           "add_custom": "Ajouter un capteur personnalisé",
           "save": "Enregistrer",
           "reset": "Rétablir les valeurs par défaut",
@@ -37365,6 +37403,7 @@
           "hr": "Hrvatski",
           "pl": "Polski",
           "es": "Espagnol",
+          "eu": "Basque",
           "add_custom": "Ajouter un capteur personnalisé",
           "save": "Enregistrer",
           "reset": "Rétablir les valeurs par défaut",
@@ -37410,6 +37449,7 @@
           "hr": "Hrvatski",
           "pl": "Polski",
           "es": "Espagnol",
+          "eu": "Basque",
           "add_custom": "Ajouter un capteur personnalisé",
           "save": "Enregistrer",
           "reset": "Rétablir les valeurs par défaut",
@@ -37455,6 +37495,7 @@
           "hr": "Hrvatski",
           "pl": "Polski",
           "es": "Espagnol",
+          "eu": "Basque",
           "add_custom": "Ajouter un capteur personnalisé",
           "save": "Enregistrer",
           "reset": "Rétablir les valeurs par défaut",

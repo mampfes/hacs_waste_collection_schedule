@@ -24998,6 +24998,37 @@
           "address": "Uw volledige adres."
         }
       },
+      "args_sopdag_se": {
+        "title": "Bron configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "address": "Adres",
+          "kommun": "Gemeente",
+          "ref": "Ref",
+          "source_id": "Source Id"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
+          "address": "Uw volledige adres.",
+          "kommun": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder."
+        }
+      },
+      "reconfigure_sopdag_se": {
+        "title": "Bron opnieuw configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "address": "Adres",
+          "kommun": "Gemeente",
+          "ref": "Ref",
+          "source_id": "Source Id"
+        },
+        "data_description": {
+          "address": "Uw volledige adres.",
+          "kommun": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder."
+        }
+      },
       "args_aen_minasidor_se": {
         "title": "Bron configureren",
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
@@ -37097,6 +37128,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spaans",
+        "eu": "Baskisch",
         "add_custom": "Eigen sensor toevoegen",
         "save": "Opslaan",
         "reset": "Standaardwaarden herstellen",
@@ -37160,6 +37192,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spaans",
+        "eu": "Baskisch",
         "add_custom": "Eigen sensor toevoegen",
         "save": "Opslaan",
         "reset": "Standaardwaarden herstellen",
@@ -37204,6 +37237,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spaans",
+        "eu": "Baskisch",
         "add_custom": "Eigen sensor toevoegen",
         "save": "Opslaan",
         "reset": "Standaardwaarden herstellen",
@@ -37248,6 +37282,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spaans",
+        "eu": "Baskisch",
         "add_custom": "Eigen sensor toevoegen",
         "save": "Opslaan",
         "reset": "Standaardwaarden herstellen",
@@ -37292,6 +37327,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spaans",
+        "eu": "Baskisch",
         "add_custom": "Eigen sensor toevoegen",
         "save": "Opslaan",
         "reset": "Standaardwaarden herstellen",
@@ -37336,6 +37372,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spaans",
+        "eu": "Baskisch",
         "add_custom": "Eigen sensor toevoegen",
         "save": "Opslaan",
         "reset": "Standaardwaarden herstellen",
@@ -37397,6 +37434,7 @@
           "hr": "Hrvatski",
           "pl": "Polski",
           "es": "Spaans",
+          "eu": "Baskisch",
           "add_custom": "Eigen sensor toevoegen",
           "save": "Opslaan",
           "reset": "Standaardwaarden herstellen",
@@ -37442,6 +37480,7 @@
           "hr": "Hrvatski",
           "pl": "Polski",
           "es": "Spaans",
+          "eu": "Baskisch",
           "add_custom": "Eigen sensor toevoegen",
           "save": "Opslaan",
           "reset": "Standaardwaarden herstellen",
@@ -37487,6 +37526,7 @@
           "hr": "Hrvatski",
           "pl": "Polski",
           "es": "Spaans",
+          "eu": "Baskisch",
           "add_custom": "Eigen sensor toevoegen",
           "save": "Opslaan",
           "reset": "Standaardwaarden herstellen",
@@ -37532,6 +37572,7 @@
           "hr": "Hrvatski",
           "pl": "Polski",
           "es": "Spaans",
+          "eu": "Baskisch",
           "add_custom": "Eigen sensor toevoegen",
           "save": "Opslaan",
           "reset": "Standaardwaarden herstellen",

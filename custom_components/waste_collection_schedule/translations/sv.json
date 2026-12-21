@@ -24998,6 +24998,37 @@
           "address": "Din fullständiga adress."
         }
       },
+      "args_sopdag_se": {
+        "title": "Konfigurera källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "address": "Adress",
+          "kommun": "Kommun",
+          "ref": "Ref",
+          "source_id": "Source Id"
+        },
+        "data_description": {
+          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
+          "address": "Din fullständiga adress.",
+          "kommun": "Namnet på din kommun, som det visas på leverantörens webbplats."
+        }
+      },
+      "reconfigure_sopdag_se": {
+        "title": "Konfigurera om källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "address": "Adress",
+          "kommun": "Kommun",
+          "ref": "Ref",
+          "source_id": "Source Id"
+        },
+        "data_description": {
+          "address": "Din fullständiga adress.",
+          "kommun": "Namnet på din kommun, som det visas på leverantörens webbplats."
+        }
+      },
       "args_aen_minasidor_se": {
         "title": "Konfigurera källa",
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
@@ -37097,6 +37128,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spanska",
+        "eu": "Baskiska",
         "add_custom": "Lägg till egen sensor",
         "save": "Spara",
         "reset": "Återställ standardvärden",
@@ -37160,6 +37192,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spanska",
+        "eu": "Baskiska",
         "add_custom": "Lägg till egen sensor",
         "save": "Spara",
         "reset": "Återställ standardvärden",
@@ -37204,6 +37237,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spanska",
+        "eu": "Baskiska",
         "add_custom": "Lägg till egen sensor",
         "save": "Spara",
         "reset": "Återställ standardvärden",
@@ -37248,6 +37282,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spanska",
+        "eu": "Baskiska",
         "add_custom": "Lägg till egen sensor",
         "save": "Spara",
         "reset": "Återställ standardvärden",
@@ -37292,6 +37327,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spanska",
+        "eu": "Baskiska",
         "add_custom": "Lägg till egen sensor",
         "save": "Spara",
         "reset": "Återställ standardvärden",
@@ -37336,6 +37372,7 @@
         "hr": "Hrvatski",
         "pl": "Polski",
         "es": "Spanska",
+        "eu": "Baskiska",
         "add_custom": "Lägg till egen sensor",
         "save": "Spara",
         "reset": "Återställ standardvärden",
@@ -37345,6 +37382,10 @@
     }
   },
   "issues": {
+    "fetch_failed": {
+      "title": "{title}: hämtningsdatum kan inte längre hämtas",
+      "description": "Inga nya hämtningsdatum kunde hämtas för **{title}**. Datum som fortfarande visas kan vara inaktuella.\n\nSenaste lyckade hämtning: {last_success}\n\nFel:\n\n> {error}\n\nKontrollera inställningarna för den här posten och använd *Konfigurera om* för att rätta dem. Meddelandet försvinner efter nästa lyckade hämtning."
+    },
     "legacy_sensors": {
       "title": "Sensorer från tidigare namnbyten",
       "fix_flow": {
@@ -37397,6 +37438,7 @@
           "hr": "Hrvatski",
           "pl": "Polski",
           "es": "Spanska",
+          "eu": "Baskiska",
           "add_custom": "Lägg till egen sensor",
           "save": "Spara",
           "reset": "Återställ standardvärden",
@@ -37442,6 +37484,7 @@
           "hr": "Hrvatski",
           "pl": "Polski",
           "es": "Spanska",
+          "eu": "Baskiska",
           "add_custom": "Lägg till egen sensor",
           "save": "Spara",
           "reset": "Återställ standardvärden",
@@ -37487,6 +37530,7 @@
           "hr": "Hrvatski",
           "pl": "Polski",
           "es": "Spanska",
+          "eu": "Baskiska",
           "add_custom": "Lägg till egen sensor",
           "save": "Spara",
           "reset": "Återställ standardvärden",
@@ -37532,6 +37576,7 @@
           "hr": "Hrvatski",
           "pl": "Polski",
           "es": "Spanska",
+          "eu": "Baskiska",
           "add_custom": "Lägg till egen sensor",
           "save": "Spara",
           "reset": "Återställ standardvärden",

@@ -37294,10 +37294,26 @@
       "id": "affarsverken_se"
     },
     {
+      "title": "Ale (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Ale"
+      },
+      "id": "sopdag_se"
+    },
+    {
       "title": "Aneby Milj\u00f6 & Vatten",
       "module": "aen_minasidor_se",
       "default_params": {},
       "id": "aen_minasidor_se"
+    },
+    {
+      "title": "Arboga (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Arboga"
+      },
+      "id": "sopdag_se"
     },
     {
       "title": "Avfall & \u00c5tervinning Skaraborg",
@@ -37320,12 +37336,44 @@
       "id": "vattenmiljoresurs_se"
     },
     {
+      "title": "Berg (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Berg"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Bjuv (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Bjuv"
+      },
+      "id": "sopdag_se"
+    },
+    {
       "title": "Boden",
       "module": "edpevent_se",
       "default_params": {
         "service_provider": "boden"
       },
       "id": "edpevent_se"
+    },
+    {
+      "title": "Boden (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Boden"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Borl\u00e4nge (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Borl\u00e4nge"
+      },
+      "id": "sopdag_se"
     },
     {
       "title": "Borl\u00e4nge Energi",
@@ -37342,12 +37390,28 @@
       "id": "avfallsapp_se"
     },
     {
+      "title": "Bor\u00e5s (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Bor\u00e5s"
+      },
+      "id": "sopdag_se"
+    },
+    {
       "title": "Bor\u00e5s Energi och Milj\u00f6",
       "module": "edpevent_se",
       "default_params": {
         "service_provider": "boras"
       },
       "id": "edpevent_se"
+    },
+    {
+      "title": "Botkyrka (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Botkyrka"
+      },
+      "id": "sopdag_se"
     },
     {
       "title": "Brom\u00f6lla",
@@ -37366,12 +37430,44 @@
       "id": "vattenmiljoresurs_se"
     },
     {
+      "title": "Br\u00e4cke (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Br\u00e4cke"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Burl\u00f6v (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Burl\u00f6v"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "B\u00e5stad (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "B\u00e5stad"
+      },
+      "id": "sopdag_se"
+    },
+    {
       "title": "Dala Vatten och Avfall",
       "module": "avfallsapp_se",
       "default_params": {
         "service_provider": "dalavatten"
       },
       "id": "avfallsapp_se"
+    },
+    {
+      "title": "Danderyd (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Danderyd"
+      },
+      "id": "sopdag_se"
     },
     {
       "title": "Danderyds kommun",
@@ -37388,10 +37484,50 @@
       "id": "edpevent_se"
     },
     {
+      "title": "Eker\u00f6 (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Eker\u00f6"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Enk\u00f6ping (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Enk\u00f6ping"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Fagersta (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Fagersta"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Falkenberg (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Falkenberg"
+      },
+      "id": "sopdag_se"
+    },
+    {
       "title": "Falu Energi & Vatten (FEV)",
       "module": "fev_se",
       "default_params": {},
       "id": "fev_se"
+    },
+    {
+      "title": "Falun (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Falun"
+      },
+      "id": "sopdag_se"
     },
     {
       "title": "Finsp\u00e5ng",
@@ -37402,16 +37538,88 @@
       "id": "avfallsapp_se"
     },
     {
+      "title": "Gislaved (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Gislaved"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Gnosj\u00f6 (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Gnosj\u00f6"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Gotland (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Gotland"
+      },
+      "id": "sopdag_se"
+    },
+    {
       "title": "G\u00e4strike \u00c5tervinnare",
       "module": "gastrikeatervinnare_se",
       "default_params": {},
       "id": "gastrikeatervinnare_se"
     },
     {
+      "title": "Habo (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Habo"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Hallstahammar (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Hallstahammar"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Haninge (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Haninge"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Heby (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Heby"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Hedemora (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Hedemora"
+      },
+      "id": "sopdag_se"
+    },
+    {
       "title": "Hedemora Energi",
       "module": "hedemora_energi_se",
       "default_params": {},
       "id": "hedemora_energi_se"
+    },
+    {
+      "title": "Helsingborg (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Helsingborg"
+      },
+      "id": "sopdag_se"
     },
     {
       "title": "Herrljunga & V\u00e5rg\u00e5rda kommun",
@@ -37422,10 +37630,34 @@
       "id": "edpevent_se"
     },
     {
+      "title": "Herrljunga (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Herrljunga"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Huddinge (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Huddinge"
+      },
+      "id": "sopdag_se"
+    },
+    {
       "title": "Hudiksvall",
       "module": "hudiksvall_se",
       "default_params": {},
       "id": "hudiksvall_se"
+    },
+    {
+      "title": "H\u00e4llefors (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "H\u00e4llefors"
+      },
+      "id": "sopdag_se"
     },
     {
       "title": "H\u00e4rjedalen",
@@ -37434,6 +37666,22 @@
         "municipality": "harjedalen"
       },
       "id": "vattenmiljoresurs_se"
+    },
+    {
+      "title": "H\u00e4rjedalen (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "H\u00e4rjedalen"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "H\u00e4ssleholm (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "H\u00e4ssleholm"
+      },
+      "id": "sopdag_se"
     },
     {
       "title": "H\u00e4ssleholm Milj\u00f6",
@@ -37450,10 +37698,50 @@
       "id": "avfallsapp_se"
     },
     {
+      "title": "H\u00f6gan\u00e4s (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "H\u00f6gan\u00e4s"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "J\u00f6nk\u00f6ping (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "J\u00f6nk\u00f6ping"
+      },
+      "id": "sopdag_se"
+    },
+    {
       "title": "J\u00f6nk\u00f6ping - June Avfall & Milj\u00f6",
       "module": "juneavfall_se",
       "default_params": {},
       "id": "juneavfall_se"
+    },
+    {
+      "title": "Kalmar (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Kalmar"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Karlshamn (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Karlshamn"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Karlskrona (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Karlskrona"
+      },
+      "id": "sopdag_se"
     },
     {
       "title": "Kil",
@@ -37472,12 +37760,28 @@
       "id": "avfallsapp_se"
     },
     {
+      "title": "Kiruna (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Kiruna"
+      },
+      "id": "sopdag_se"
+    },
+    {
       "title": "Kiruna - Tekniska Verken",
       "module": "edpevent_se",
       "default_params": {
         "service_provider": "kiruna-kommun"
       },
       "id": "edpevent_se"
+    },
+    {
+      "title": "Klippan (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Klippan"
+      },
+      "id": "sopdag_se"
     },
     {
       "title": "Knivsta",
@@ -37502,6 +37806,14 @@
       "id": "kretsloppsydost_se"
     },
     {
+      "title": "Kristianstad (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Kristianstad"
+      },
+      "id": "sopdag_se"
+    },
+    {
       "title": "Kristianstad Renh\u00e5llning",
       "module": "renhallningen_kristianstad_se",
       "default_params": {},
@@ -37522,16 +37834,64 @@
       "id": "avfallsapp_se"
     },
     {
+      "title": "Kungsbacka (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Kungsbacka"
+      },
+      "id": "sopdag_se"
+    },
+    {
       "title": "Kungsbacka kommun",
       "module": "kungsbacka_se",
       "default_params": {},
       "id": "kungsbacka_se"
     },
     {
+      "title": "Kungs\u00f6r (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Kungs\u00f6r"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Kung\u00e4lv (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Kung\u00e4lv"
+      },
+      "id": "sopdag_se"
+    },
+    {
       "title": "Kung\u00e4lvs kommun Avfallshantering",
       "module": "kungalv_se",
       "default_params": {},
       "id": "kungalv_se"
+    },
+    {
+      "title": "K\u00e4vlinge (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "K\u00e4vlinge"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "K\u00f6ping (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "K\u00f6ping"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Landskrona (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Landskrona"
+      },
+      "id": "sopdag_se"
     },
     {
       "title": "Landskrona - Sval\u00f6vs Renh\u00e5llning",
@@ -37546,12 +37906,60 @@
       "id": "lerum_se"
     },
     {
+      "title": "Lessebo (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Lessebo"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Liding\u00f6 (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Liding\u00f6"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Lidk\u00f6ping (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Lidk\u00f6ping"
+      },
+      "id": "sopdag_se"
+    },
+    {
       "title": "Lidk\u00f6pings kommun",
       "module": "edpevent_se",
       "default_params": {
         "service_provider": "lidkopings-kommun"
       },
       "id": "edpevent_se"
+    },
+    {
+      "title": "Lilla Edet (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Lilla Edet"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Lindesberg (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Lindesberg"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Ljungby (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Ljungby"
+      },
+      "id": "sopdag_se"
     },
     {
       "title": "Ljungby kommun",
@@ -37568,10 +37976,50 @@
       "id": "ljusdalenergi_se"
     },
     {
+      "title": "Ljusnarsberg (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Ljusnarsberg"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Lomma (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Lomma"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Ludvika (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Ludvika"
+      },
+      "id": "sopdag_se"
+    },
+    {
       "title": "Lule\u00e5",
       "module": "lumire_se",
       "default_params": {},
       "id": "lumire_se"
+    },
+    {
+      "title": "Lule\u00e5 (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Lule\u00e5"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Lund (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Lund"
+      },
+      "id": "sopdag_se"
     },
     {
       "title": "Lund Waste Collection",
@@ -37580,12 +38028,52 @@
       "id": "lund_se"
     },
     {
+      "title": "Lycksele (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Lycksele"
+      },
+      "id": "sopdag_se"
+    },
+    {
       "title": "Lycksele Kommun",
       "module": "edpevent_se",
       "default_params": {
         "service_provider": "lycksele-kommun"
       },
       "id": "edpevent_se"
+    },
+    {
+      "title": "Lysekil (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Lysekil"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Malm\u00f6 (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Malm\u00f6"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Mark (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Mark"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Markaryd (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Markaryd"
+      },
+      "id": "sopdag_se"
     },
     {
       "title": "Marks kommun",
@@ -37610,10 +38098,42 @@
       "id": "avfallsapp_se"
     },
     {
+      "title": "Mullsj\u00f6 (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Mullsj\u00f6"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Munkedal (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Munkedal"
+      },
+      "id": "sopdag_se"
+    },
+    {
       "title": "M\u00f6lndal",
       "module": "molndal_se",
       "default_params": {},
       "id": "molndal_se"
+    },
+    {
+      "title": "M\u00f6lndal (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "M\u00f6lndal"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "M\u00f6rbyl\u00e5nga (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "M\u00f6rbyl\u00e5nga"
+      },
+      "id": "sopdag_se"
     },
     {
       "title": "Nodra (Norrk\u00f6ping)",
@@ -37624,10 +38144,42 @@
       "id": "avfallsapp_se"
     },
     {
+      "title": "Nora (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Nora"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Norberg (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Norberg"
+      },
+      "id": "sopdag_se"
+    },
+    {
       "title": "Nordmaling",
       "module": "vakin_se",
       "default_params": {},
       "id": "vakin_se"
+    },
+    {
+      "title": "Nordmaling (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Nordmaling"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Norrt\u00e4lje (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Norrt\u00e4lje"
+      },
+      "id": "sopdag_se"
     },
     {
       "title": "Norrt\u00e4lje Vatten & Avfall",
@@ -37656,10 +38208,42 @@
       "id": "edpevent_se"
     },
     {
+      "title": "Nybro (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Nybro"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Nyn\u00e4shamn (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Nyn\u00e4shamn"
+      },
+      "id": "sopdag_se"
+    },
+    {
       "title": "N\u00e5rab - Norra \u00c5sbo Renh\u00e5llnings AB",
       "module": "narab_se",
       "default_params": {},
       "id": "narab_se"
+    },
+    {
+      "title": "Olofstr\u00f6m (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Olofstr\u00f6m"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Orust (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Orust"
+      },
+      "id": "sopdag_se"
     },
     {
       "title": "Orust kommun",
@@ -37670,10 +38254,34 @@
       "id": "edpevent_se"
     },
     {
+      "title": "Oskarshamn (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Oskarshamn"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Partille (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Partille"
+      },
+      "id": "sopdag_se"
+    },
+    {
       "title": "Partille kommun",
       "module": "partille_se",
       "default_params": {},
       "id": "partille_se"
+    },
+    {
+      "title": "Perstorp (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Perstorp"
+      },
+      "id": "sopdag_se"
     },
     {
       "title": "Pireva",
@@ -37682,10 +38290,26 @@
       "id": "pireva_se"
     },
     {
+      "title": "Pite\u00e5 (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Pite\u00e5"
+      },
+      "id": "sopdag_se"
+    },
+    {
       "title": "Region Gotland",
       "module": "gotland_se",
       "default_params": {},
       "id": "gotland_se"
+    },
+    {
+      "title": "Ronneby (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Ronneby"
+      },
+      "id": "sopdag_se"
     },
     {
       "title": "Ronneby Milj\u00f6teknik",
@@ -37708,6 +38332,22 @@
       "id": "roslagsvatten_se"
     },
     {
+      "title": "Sala (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Sala"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Salem (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Salem"
+      },
+      "id": "sopdag_se"
+    },
+    {
       "title": "Samverkan \u00c5tervinning Milj\u00f6 (S\u00c5M)",
       "module": "samiljo_se",
       "default_params": {},
@@ -37722,6 +38362,22 @@
       "id": "avfallsapp_se"
     },
     {
+      "title": "Simrishamn (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Simrishamn"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Sj\u00f6bo (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Sj\u00f6bo"
+      },
+      "id": "sopdag_se"
+    },
+    {
       "title": "Sj\u00f6bo kommun",
       "module": "sjobo_se",
       "default_params": {},
@@ -37734,6 +38390,44 @@
         "service_provider": "skelleftea"
       },
       "id": "edpevent_se"
+    },
+    {
+      "title": "Skellefte\u00e5 (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Skellefte\u00e5"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Skinnskatteberg (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Skinnskatteberg"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Smedjebacken (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Smedjebacken"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Sopdag",
+      "module": "sopdag_se",
+      "default_params": {},
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Soten\u00e4s (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Soten\u00e4s"
+      },
+      "id": "sopdag_se"
     },
     {
       "title": "SRV \u00c5tervinning",
@@ -37756,6 +38450,14 @@
       "id": "edpevent_se"
     },
     {
+      "title": "Stenungsund (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Stenungsund"
+      },
+      "id": "sopdag_se"
+    },
+    {
       "title": "Stenungsunds kommun",
       "module": "edpevent_se",
       "default_params": {
@@ -37764,10 +38466,58 @@
       "id": "edpevent_se"
     },
     {
+      "title": "Stockholm (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Stockholm"
+      },
+      "id": "sopdag_se"
+    },
+    {
       "title": "Stockholm Vatten och Avfall",
       "module": "stockholmvattenochavfall_se",
       "default_params": {},
       "id": "stockholmvattenochavfall_se"
+    },
+    {
+      "title": "Sundsvall (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Sundsvall"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Surahammar (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Surahammar"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Sval\u00f6v (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Sval\u00f6v"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Svedala (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Svedala"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Svenljunga (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Svenljunga"
+      },
+      "id": "sopdag_se"
     },
     {
       "title": "Sysav Soph\u00e4mntning",
@@ -37776,12 +38526,52 @@
       "id": "sysav_se"
     },
     {
+      "title": "S\u00e4vsj\u00f6 (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "S\u00e4vsj\u00f6"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "S\u00f6derhamn (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "S\u00f6derhamn"
+      },
+      "id": "sopdag_se"
+    },
+    {
       "title": "S\u00f6derk\u00f6ping",
       "module": "avfallsapp_se",
       "default_params": {
         "service_provider": "soderkoping"
       },
       "id": "avfallsapp_se"
+    },
+    {
+      "title": "S\u00f6dert\u00e4lje (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "S\u00f6dert\u00e4lje"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "S\u00f6lvesborg (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "S\u00f6lvesborg"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Tanum (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Tanum"
+      },
+      "id": "sopdag_se"
     },
     {
       "title": "Teknik i V\u00e4st (Arvika/Eda)",
@@ -37806,10 +38596,42 @@
       "id": "avfallsapp_se"
     },
     {
+      "title": "Timr\u00e5 (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Timr\u00e5"
+      },
+      "id": "sopdag_se"
+    },
+    {
       "title": "Timr\u00e5 kommun",
       "module": "timra_se",
       "default_params": {},
       "id": "timra_se"
+    },
+    {
+      "title": "Tingsryd (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Tingsryd"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Tomelilla (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Tomelilla"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Tors\u00e5s (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Tors\u00e5s"
+      },
+      "id": "sopdag_se"
     },
     {
       "title": "Trollh\u00e4ttan Energi",
@@ -37826,6 +38648,22 @@
       "id": "avfallsapp_se"
     },
     {
+      "title": "T\u00e4by (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "T\u00e4by"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Uddevalla (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Uddevalla"
+      },
+      "id": "sopdag_se"
+    },
+    {
       "title": "Uddevalla Energi",
       "module": "uddevallaenergi_se",
       "default_params": {},
@@ -37838,12 +38676,28 @@
       "id": "vakin_se"
     },
     {
+      "title": "Ume\u00e5 (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Ume\u00e5"
+      },
+      "id": "sopdag_se"
+    },
+    {
       "title": "Upplands-Bro",
       "module": "avfallsapp_se",
       "default_params": {
         "service_provider": "upplands-bro"
       },
       "id": "avfallsapp_se"
+    },
+    {
+      "title": "Uppsala (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Uppsala"
+      },
+      "id": "sopdag_se"
     },
     {
       "title": "Uppsala Vatten",
@@ -37858,6 +38712,14 @@
       "module": "uppsalavatten_se",
       "default_params": {},
       "id": "uppsalavatten_se"
+    },
+    {
+      "title": "Uppvidinge (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Uppvidinge"
+      },
+      "id": "sopdag_se"
     },
     {
       "title": "VA Syd Soph\u00e4mntning",
@@ -37882,6 +38744,14 @@
       "id": "edpevent_se"
     },
     {
+      "title": "Vaggeryd (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Vaggeryd"
+      },
+      "id": "sopdag_se"
+    },
+    {
       "title": "Vakin",
       "module": "vakin_se",
       "default_params": {},
@@ -37896,16 +38766,48 @@
       "id": "avfallsapp_se"
     },
     {
+      "title": "Varberg (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Varberg"
+      },
+      "id": "sopdag_se"
+    },
+    {
       "title": "Vatten och Milj\u00f6resurs",
       "module": "vattenmiljoresurs_se",
       "default_params": {},
       "id": "vattenmiljoresurs_se"
     },
     {
+      "title": "Vaxholm (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Vaxholm"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "Vetlanda (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Vetlanda"
+      },
+      "id": "sopdag_se"
+    },
+    {
       "title": "Vindeln",
       "module": "vakin_se",
       "default_params": {},
       "id": "vakin_se"
+    },
+    {
+      "title": "Vindeln (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "Vindeln"
+      },
+      "id": "sopdag_se"
     },
     {
       "title": "VIVAB Soph\u00e4mtning",
@@ -37942,10 +38844,34 @@
       "id": "vannas_se"
     },
     {
+      "title": "V\u00e4rmd\u00f6 (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "V\u00e4rmd\u00f6"
+      },
+      "id": "sopdag_se"
+    },
+    {
       "title": "V\u00e4rmd\u00f6 Soph\u00e4mtning",
       "module": "varmdo_se",
       "default_params": {},
       "id": "varmdo_se"
+    },
+    {
+      "title": "V\u00e4rnamo (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "V\u00e4rnamo"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "V\u00e4stervik (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "V\u00e4stervik"
+      },
+      "id": "sopdag_se"
     },
     {
       "title": "V\u00e4stervik Milj\u00f6 & Energi",
@@ -37954,10 +38880,66 @@
       "id": "vmeab_se"
     },
     {
+      "title": "V\u00e4ster\u00e5s (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "V\u00e4ster\u00e5s"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "V\u00e4xj\u00f6 (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "V\u00e4xj\u00f6"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "V\u00e5rg\u00e5rda (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "V\u00e5rg\u00e5rda"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "\u00c4lmhult (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "\u00c4lmhult"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "\u00c4lvsbyn (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "\u00c4lvsbyn"
+      },
+      "id": "sopdag_se"
+    },
+    {
       "title": "\u00c4lvsbyns Energi",
       "module": "alvsbyns_energi_se",
       "default_params": {},
       "id": "alvsbyns_energi_se"
+    },
+    {
+      "title": "\u00c4ngelholm (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "\u00c4ngelholm"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "\u00c5storp (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "\u00c5storp"
+      },
+      "id": "sopdag_se"
     },
     {
       "title": "\u00c5tvidaberg",
@@ -37974,6 +38956,14 @@
       "id": "okrab_se"
     },
     {
+      "title": "\u00d6rebro (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "\u00d6rebro"
+      },
+      "id": "sopdag_se"
+    },
+    {
       "title": "\u00d6rebro kommun",
       "module": "edpevent_se",
       "default_params": {
@@ -37982,10 +38972,42 @@
       "id": "edpevent_se"
     },
     {
+      "title": "\u00d6rkelljunga (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "\u00d6rkelljunga"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "\u00d6rnsk\u00f6ldsvik (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "\u00d6rnsk\u00f6ldsvik"
+      },
+      "id": "sopdag_se"
+    },
+    {
+      "title": "\u00d6stersund (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "\u00d6stersund"
+      },
+      "id": "sopdag_se"
+    },
+    {
       "title": "\u00d6stersunds kommun",
       "module": "ostersund_se",
       "default_params": {},
       "id": "ostersund_se"
+    },
+    {
+      "title": "\u00d6ster\u00e5ker (Sopdag)",
+      "module": "sopdag_se",
+      "default_params": {
+        "kommun": "\u00d6ster\u00e5ker"
+      },
+      "id": "sopdag_se"
     }
   ],
   "Switzerland": [
