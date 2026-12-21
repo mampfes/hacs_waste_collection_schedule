@@ -1243,3 +1243,11 @@ async def test_kept_current_year_survives_a_restart_and_the_next_fetch(ha):
     finally:
         await first.async_shutdown()
         await restarted.async_shutdown()
+
+
+def test_aw_harburg_de_keeps_the_current_year() -> None:
+    from waste_collection_schedule.base_source import BaseSource
+    from waste_collection_schedule.source.aw_harburg_de import Source
+
+    assert BaseSource.KEEP_CURRENT_YEAR is False
+    assert Source.KEEP_CURRENT_YEAR is True
