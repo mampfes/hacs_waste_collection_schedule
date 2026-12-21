@@ -127,6 +127,11 @@ GENERAL_WASTE = WasteType(
             "hauskehricht",
             "restmülltonne",
             "restmuell",
+            # Frequency-suffixed AWIDO labels, Rems-Murr-Kreis (rmk)
+            "restmülltonne 2-wöchentliche leerung",
+            "restmülltonne 4-wöchentliche leerung",
+            "restmüllcontainer wöchentliche leerung",
+            "restmüllcontainer 2-wöchentliche leerung",
             "restabfalltonne",
             "restmüllcontainer",
             "restabfallcontainer",
