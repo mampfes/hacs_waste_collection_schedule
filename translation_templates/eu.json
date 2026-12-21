@@ -210,5 +210,11 @@
         "sensor_select_add_new": "Gehitu sentsore berria"
       }
     }
+  },
+  "issues": {
+    "fetch_failed": {
+      "title": "{title}: ezin dira bilketa-datak gehiago eskuratu",
+      "description": "Ezin izan da bilketa-data berririk eskuratu **{title}** sarrerarako. Oraindik erakusten diren datak zaharkituta egon daitezke.\n\nAzken eskuratze arrakastatsua: {last_success}\n\nErrorea:\n\n> {error}\n\nEgiaztatu sarrera honen ezarpenak eta erabili *Birkonfiguratu* zuzentzeko. Mezu hau hurrengo eskuratze arrakastatsuaren ondoren desagertuko da."
+    }
   }
 }
