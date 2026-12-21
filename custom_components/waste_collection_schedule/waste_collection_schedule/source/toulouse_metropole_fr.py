@@ -8,7 +8,12 @@ from typing import Any, ClassVar, Literal, final
 from waste_collection_schedule import date_parsers, parsers, recurrence, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import dropdown, location
+from waste_collection_schedule.config_params import (
+    alternatives,
+    dropdown,
+    location,
+    street,
+)
 from waste_collection_schedule.exceptions import (
     SourceArgumentException,
     SourceArgumentNotFound,
@@ -119,17 +124,16 @@ def _request_params(
     url: str,
     context: Any,
     location: dict[str, float] | None,
-    street_name: str | None = None,
+    street_name: str | None,
     **_: Any,
 ) -> dict[str, str | int]:
-    if location is None and street_name:
+    if location is None:
+        assert street_name is not None  # The source requires one of the two inputs.
         return {
             "refine": f'libelle_voie:"{street_name.strip()}"',
             "limit": 20,
             "select": "libelle_voie,infobulle_pdi,flux",
         }
-    if location is None:
-        raise SourceArgumentException("location", "Select your collection point.")
     point = f"geom'POINT({location['longitude']} {location['latitude']})'"
     if url == _GARDEN_DATASET:
         return {
@@ -195,12 +199,9 @@ def _select_collection_records(
 ) -> list[dict]:
     if source is None:
         raise ValueError("Selecting Toulouse collection records requires a source.")
-    point = source.params.get("location")
+    point = source.params["location"]
     if point is None:
-        # Keep older YAML configurations and saved street-name arguments valid.
-        if source.params.get("street_name"):
-            return records
-        raise SourceArgumentException("location", "Select your collection point.")
+        return records
     if not records:
         raise SourceArgumentException(
             "location", "No collection street was found nearby."
@@ -300,7 +301,7 @@ class Source(BaseSource):
     }
 
     PARAMS = (
-        location(optional=True),
+        alternatives([location()], [street(field="street_name")]),
         dropdown(
             "garden_waste_plan",
             list(_GARDEN_PLANS),
@@ -312,25 +313,25 @@ class Source(BaseSource):
 
     HOWTO: ClassVar[dict] = {
         "en": (
-            "Find your address on the map or place the pin where your bins are collected. "
-            "The street and collection section are identified from the selected point. "
-            "The point must be within 100 m of a collection street. "
-            "Garden waste dates are included for the free plan by default. "
+            "Choose one method: select a point on the map (recommended) or enter a street name. "
+            "Place the pin where your bins are collected, within 100 m of a collection street. "
+            "Use the map to distinguish streets with the same name or different collection sections. "
+            "In YAML, use `location` with numeric `latitude` and `longitude`, or use `street_name` instead. "
+            "Street-name lookup only provides household waste and recycling dates. "
+            "With a map point, garden waste dates are included for the free plan by default. "
             "Select 'No collection' to skip this calendar or 'Paid collection' if subscribed. "
-            "In YAML, use `garden_waste_plan: none`, `free`, or `paid`. "
-            "Older YAML configurations using `street_name` must switch to `location` "
-            "to receive garden waste dates."
+            "In YAML, use `garden_waste_plan: none`, `free`, or `paid`."
         ),
         "fr": (
-            "Recherchez votre adresse sur la carte ou placez le repère à l'endroit "
-            "où vos bacs sont collectés. La voie et le tronçon sont identifiés "
-            "à partir du point choisi, qui doit se trouver à moins de 100 m d'une voie collectée. "
-            "Le calendrier des déchets végétaux utilise le forfait gratuit par défaut. "
+            "Choisissez une seule méthode : sélectionnez un point sur la carte (recommandé) ou saisissez un nom de rue. "
+            "Placez le repère à l'endroit où vos bacs sont collectés, à moins de 100 m d'une voie collectée. "
+            "Utilisez la carte pour distinguer les rues de même nom ou les différents tronçons de collecte. "
+            "En YAML, utilisez `location` avec `latitude` et `longitude` en nombres, ou utilisez `street_name` à la place. "
+            "La recherche par nom de rue ne fournit que les dates des ordures ménagères et de la collecte sélective. "
+            "Avec un point sur la carte, le calendrier des déchets végétaux utilise le forfait gratuit par défaut. "
             "Sélectionnez « Pas de collecte » pour ne pas afficher ce calendrier, "
             "ou « Collecte payante » si vous y êtes abonné. "
-            "En YAML, utilisez `garden_waste_plan: none`, `free` ou `paid`. "
-            "Dans une ancienne configuration YAML, remplacez `street_name` par `location` "
-            "pour recevoir les dates de collecte des déchets végétaux."
+            "En YAML, utilisez `garden_waste_plan: none`, `free` ou `paid`."
         ),
     }
 

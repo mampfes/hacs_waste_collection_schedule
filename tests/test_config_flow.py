@@ -20,7 +20,7 @@ sys.path.insert(
 sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
 
 from typing import Any, cast
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock, Mock
 
 from collections.abc import Mapping  # isort:skip
 
@@ -139,6 +139,10 @@ def test_toulouse_initial_form_uses_a_map_point_and_garden_plan_dropdown():
     point = {"latitude": 43.6137, "longitude": 1.436}
     assert schema({"location": point}) == {
         "location": point,
+        "garden_waste_plan": "free",
+    }
+    assert schema({"street_name": "Rue de la Paix"}) == {
+        "street_name": "Rue de la Paix",
         "garden_waste_plan": "free",
     }
 
@@ -330,6 +334,35 @@ def _dropdown_values(form: Mapping, field_name: str) -> list[str]:
         if isinstance(part, SelectSelector):
             return [option["value"] for option in part.config["options"]]
     raise AssertionError(f"{field_name} is not a dropdown")
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "args",
+    [
+        {},
+        {
+            "location": {"latitude": 43.6137, "longitude": 1.436},
+            "street_name": "Rue de la Paix",
+        },
+    ],
+    ids=["neither", "both"],
+)
+async def test_toulouse_setup_requires_exactly_one_location_input(
+    ha, monkeypatch, args
+) -> None:
+    from waste_collection_schedule.source.toulouse_metropole_fr import Source
+
+    fetch = Mock(return_value=[])
+    monkeypatch.setattr(Source, "fetch", fetch)
+    form = await _open_setup_form(ha, "France", Source.TITLE)
+    form = await ha.config_entries.flow.async_configure(form["flow_id"], args)
+
+    assert form["errors"] == {
+        "location": "invalid_arg",
+        "street_name": "invalid_arg",
+    }
+    fetch.assert_not_called()
 
 
 @pytest.mark.asyncio

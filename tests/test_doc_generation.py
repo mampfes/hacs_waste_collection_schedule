@@ -16,6 +16,7 @@ import sys
 from string import Formatter
 
 import pytest
+import yaml
 
 # Ensure the inner package path is importable. As in tests/test_new_architecture.py,
 # stdlib `calendar` is imported above BEFORE this path is added, because HA's
@@ -227,6 +228,21 @@ def test_render_alternatives_source_renders_per_group():
     # Canonical 2-space mapping indentation in every config block.
     assert "\n  sources:\n" in doc
     assert "\n    sources:\n" not in doc
+
+
+def test_render_toulouse_keeps_the_map_example_and_documents_street_name():
+    source_id = "toulouse_metropole_fr"
+    doc = render_source_doc(source_id, _load_source(source_id))
+
+    assert "Provide one of: `location` or `street_name`." in doc
+    assert "**location**  \n*(mapping) (alternative)*" in doc
+    assert "**street_name**  \n*(string) (alternative)*" in doc
+    example = (
+        doc.split("## Example\n", 1)[1].split("```yaml\n", 1)[1].split("```", 1)[0]
+    )
+    args = yaml.safe_load(example)["waste_collection_schedule"]["sources"][0]["args"]
+    assert set(args["location"]) == {"latitude", "longitude"}
+    assert "street_name" not in args
 
 
 # --------------------------------------------------------------------------- #
