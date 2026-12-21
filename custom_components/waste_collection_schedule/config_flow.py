@@ -19,6 +19,7 @@ from homeassistant.core import callback
 from homeassistant.helpers.selector import (
     BooleanSelector,
     IconSelector,
+    LocationSelector,
     NumberSelector,
     NumberSelectorConfig,
     NumberSelectorMode,
@@ -320,6 +321,8 @@ def _build_schema_from_params(
             elif param.widget == "boolean":
                 # config_params.boolean(): a true/false toggle.
                 vol_args[key] = BooleanSelector()
+            elif param.widget == "location":
+                vol_args[key] = LocationSelector()
             elif param.widget == "object":
                 # config_params.raw_object(): an arbitrary dict/YAML field
                 # (e.g. extra POST params or HTTP headers).

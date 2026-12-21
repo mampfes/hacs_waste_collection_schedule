@@ -54,7 +54,7 @@ class ConfigParam:
     descriptions: dict[str, dict[str, str]] = field(default_factory=dict)
 
     # The widget type the config flow should render. One of: "text", "select",
-    # "map", "uprn_lookup", "postcode", "address", "dependent_select",
+    # "map", "location", "uprn_lookup", "postcode", "address", "dependent_select",
     # "cascading_select", "alternatives", "integer" (NumberSelector, box mode),
     # "boolean" (BooleanSelector), "object" (ObjectSelector, arbitrary
     # dict/YAML). This is the discriminator the config-flow schema builder
@@ -266,6 +266,27 @@ def validate(params: Sequence[ConfigParam], values: dict) -> None:
 def coords(lat: str = "lat", lon: str = "lon") -> ConfigParam:
     """Location by map/coordinates. Framework shows a map picker."""
     return _compose("map", (LATITUDE, lat), (LONGITUDE, lon))
+
+
+def location(field: str = "location", *, optional: bool = False) -> ConfigParam:
+    """Map picker storing latitude and longitude together under one field."""
+    return ConfigParam(
+        fields={field: "Collection location"},
+        labels={
+            "en": {field: "Collection location"},
+            "fr": {field: "Point de collecte"},
+        },
+        descriptions={
+            "en": {
+                field: "A map point. In YAML, supply numeric `latitude` and `longitude`."
+            },
+            "fr": {
+                field: "Un point sur la carte. En YAML, indiquez `latitude` et `longitude` en nombres."
+            },
+        },
+        widget="location",
+        required=not optional,
+    )
 
 
 def uprn(field_name: str = "uprn") -> ConfigParam:
