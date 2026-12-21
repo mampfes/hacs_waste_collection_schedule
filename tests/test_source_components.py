@@ -3105,3 +3105,22 @@ def test_sitevision_unknown_code_is_not_guessed(code):
 
     with pytest.raises(ValueError, match="does not describe a weekly pattern"):
         sv._collection_dates(code)
+
+
+@pytest.mark.parametrize(
+    ("street", "expected"),
+    [("Ackerstraße", 2), ("ACKERSTRAßE", 2), ("minoritenplatz", 3)],
+)
+def test_buergerportal_street_ignores_case(street, expected):
+    from waste_collection_schedule.service import Buergerportal
+
+    source = MagicMock()
+    source.params = {"operator": "klevestadt", "district": "Kleve", "street": street}
+    source.session.get.return_value.json.return_value = {
+        "d": [
+            {"Name": "ACKERSHEIDE", "StrassenId": 1},
+            {"Name": "ACKERSTRAßE", "StrassenId": 2},
+            {"Name": "Minoritenplatz", "StrassenId": 3},
+        ]
+    }
+    assert Buergerportal.resolve_street(source, 1) == expected
