@@ -68,7 +68,7 @@ _ERROR_FIXTURES = discover_error_fixtures()
 #    property of the committed fixtures, so it is exactly reproducible, and
 #    re-recording a source is the only thing that moves it. Lower it every time
 #    you re-record: that is how the debt gets paid off.
-UNPINNED_INTERACTIONS = 1380
+UNPINNED_INTERACTIONS = 1187
 
 # 2. The ceiling. How many requests a full replay may serve off the loose
 #    method+url fallback rather than the exact key. This catches what the
@@ -76,13 +76,13 @@ UNPINNED_INTERACTIONS = 1380
 #    back, which is what a request-building regression looks like.
 #
 #    Unlike the ratchet this figure is not exactly reproducible. Measured
-#    over the full tree it currently lands around 173, because two
+#    over the full tree it currently lands around 157, because two
 #    sources do not issue identical requests twice: app_abfallplus_de puts a
 #    fresh uuid4 in its POST body (AppAbfallplusDe._client), and lobbe_app
 #    varies by one on three cassettes. Nine cassettes are involved, so the
 #    ceiling carries a margin of that order and no more. Never raise it for any
 #    other reason: a refactor that unpins a source adds far more than nine.
-FALLBACK_BUDGET = 182
+FALLBACK_BUDGET = 166
 
 # Cassettes this run replayed to completion. The ceiling is only meaningful over
 # a full pass, so a filtered run (``-k``) or one with a failing replay skips it
