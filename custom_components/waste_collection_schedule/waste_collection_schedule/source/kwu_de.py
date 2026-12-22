@@ -70,6 +70,7 @@ class Source(BaseSource):
     DESCRIPTION = "Source for KWU Entsorgung, Germany"
     URL = "https://www.kwu-entsorgung.de/"
     COUNTRY = "de"
+    SOURCE_CODEOWNERS: ClassVar[list[str]] = ["@ifi1234"]
     RAISE_ON_EMPTY = True
     WASTE_TYPES: ClassVar[list] = [
         wt.GENERAL_WASTE,
