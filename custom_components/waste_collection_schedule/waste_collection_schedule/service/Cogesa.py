@@ -182,7 +182,8 @@ class CogesaRetriever(YearlyRetriever):
         # No candidate answered: surface the last status (a 404 while
         # next year's calendar is not up yet is skipped by the yearly
         # rollover; for the current year it is a real error).
-        last.raise_for_status()
+        if last is not None:
+            last.raise_for_status()
         return last
 
 
