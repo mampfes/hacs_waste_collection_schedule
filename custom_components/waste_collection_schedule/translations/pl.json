@@ -19525,6 +19525,37 @@
           "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy."
         }
       },
+      "args_apricaspa_it": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "address": "Ulica",
+          "city": "Miasto",
+          "house_number": "Numer domu"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "address": "Nazwa Twojej ulicy.",
+          "city": "Twoje miasto lub miejscowość.",
+          "house_number": "Twój numer domu."
+        }
+      },
+      "reconfigure_apricaspa_it": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "address": "Ulica",
+          "city": "Miasto",
+          "house_number": "Numer domu"
+        },
+        "data_description": {
+          "address": "Nazwa Twojej ulicy.",
+          "city": "Twoje miasto lub miejscowość.",
+          "house_number": "Twój numer domu."
+        }
+      },
       "args_siunet_it": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
@@ -19550,6 +19581,66 @@
           "comune": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy."
         }
       },
+      "args_irenambiente_it": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "city": "Miasto",
+          "house_number": "Numer domu",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "city": "Twoje miasto lub miejscowość.",
+          "house_number": "Twój numer domu.",
+          "street": "Nazwa Twojej ulicy."
+        }
+      },
+      "reconfigure_irenambiente_it": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "city": "Miasto",
+          "house_number": "Numer domu",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "city": "Twoje miasto lub miejscowość.",
+          "house_number": "Twój numer domu.",
+          "street": "Nazwa Twojej ulicy."
+        }
+      },
+      "args_cogesa_it": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "area": "Dzielnica",
+          "municipality": "Gmina",
+          "user_type": "User Type"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "area": "Twoja dzielnica lub część gminy.",
+          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy."
+        }
+      },
+      "reconfigure_cogesa_it": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "area": "Dzielnica",
+          "municipality": "Gmina",
+          "user_type": "User Type"
+        },
+        "data_description": {
+          "area": "Twoja dzielnica lub część gminy.",
+          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy."
+        }
+      },
       "args_cbbo_it": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
@@ -19571,6 +19662,37 @@
         },
         "data_description": {
           "comune": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy."
+        }
+      },
+      "args_ilrifiutologo_it": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "house_number": "Numer domu",
+          "street": "Ulica",
+          "town": "Miasto"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "house_number": "Twój numer domu.",
+          "street": "Nazwa Twojej ulicy.",
+          "town": "Twoje miasto lub miejscowość."
+        }
+      },
+      "reconfigure_ilrifiutologo_it": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "house_number": "Numer domu",
+          "street": "Ulica",
+          "town": "Miasto"
+        },
+        "data_description": {
+          "house_number": "Twój numer domu.",
+          "street": "Nazwa Twojej ulicy.",
+          "town": "Twoje miasto lub miejscowość."
         }
       },
       "args_mantovaambiente_it": {
@@ -19600,6 +19722,35 @@
           "zona": "Twoja dzielnica lub część gminy."
         }
       },
+      "args_idealservice_it": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "area": "Dzielnica",
+          "municipality": "Gmina",
+          "user_type": "User Type"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "area": "Twoja dzielnica lub część gminy.",
+          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy."
+        }
+      },
+      "reconfigure_idealservice_it": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "area": "Dzielnica",
+          "municipality": "Gmina",
+          "user_type": "User Type"
+        },
+        "data_description": {
+          "area": "Twoja dzielnica lub część gminy.",
+          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy."
+        }
+      },
       "args_econetsrl_eu": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
@@ -19626,6 +19777,26 @@
           "comune": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
           "zona": "Twoja dzielnica lub część gminy."
         }
+      },
+      "args_gespaspa_it": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "calendar": "Calendar"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło."
+        }
+      },
+      "reconfigure_gespaspa_it": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "calendar": "Calendar"
+        },
+        "data_description": {}
       },
       "args_aliaserviziambientali_it": {
         "title": "Konfiguruj źródło",
@@ -19729,6 +19900,26 @@
           "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy."
         }
       },
+      "args_contarina_it": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "zone": "Strefa"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło."
+        }
+      },
+      "reconfigure_contarina_it": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "zone": "Strefa"
+        },
+        "data_description": {}
+      },
       "args_amsa_it": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
@@ -19759,6 +19950,28 @@
           "city": "Twoje miasto lub miejscowość.",
           "house_number": "Twój numer domu."
         }
+      },
+      "args_gruppoveritas_it": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "pdf_url": "Pdf Url",
+          "year": "Year"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło."
+        }
+      },
+      "reconfigure_gruppoveritas_it": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "pdf_url": "Pdf Url",
+          "year": "Year"
+        },
+        "data_description": {}
       },
       "args_geovest_it": {
         "title": "Konfiguruj źródło",
@@ -19797,37 +20010,6 @@
           "address_name": "Nazwa Twojej ulicy.",
           "numbers": "Twój numer domu.",
           "town_id": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy."
-        }
-      },
-      "args_apricaspa_it": {
-        "title": "Konfiguruj źródło",
-        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
-        "data": {
-          "calendar_title": "Nazwa kalendarza",
-          "address": "Ulica",
-          "city": "Miasto",
-          "house_number": "Numer domu"
-        },
-        "data_description": {
-          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
-          "address": "Nazwa Twojej ulicy.",
-          "city": "Twoje miasto lub miejscowość.",
-          "house_number": "Twój numer domu."
-        }
-      },
-      "reconfigure_apricaspa_it": {
-        "title": "Ponownie skonfiguruj źródło",
-        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
-        "data": {
-          "calendar_title": "Nazwa kalendarza",
-          "address": "Ulica",
-          "city": "Miasto",
-          "house_number": "Numer domu"
-        },
-        "data_description": {
-          "address": "Nazwa Twojej ulicy.",
-          "city": "Twoje miasto lub miejscowość.",
-          "house_number": "Twój numer domu."
         }
       },
       "args_asm_pv_it": {
@@ -19886,6 +20068,37 @@
         "data_description": {
           "comune": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
           "zona": "Twoja dzielnica lub część gminy."
+        }
+      },
+      "args_etraspa_it": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "house_number": "Numer domu",
+          "municipality": "Gmina",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "house_number": "Twój numer domu.",
+          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
+          "street": "Nazwa Twojej ulicy."
+        }
+      },
+      "reconfigure_etraspa_it": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "house_number": "Numer domu",
+          "municipality": "Gmina",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "house_number": "Twój numer domu.",
+          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
+          "street": "Nazwa Twojej ulicy."
         }
       },
       "args_castelnovetto_pv_it": {
@@ -20088,37 +20301,6 @@
         },
         "data_description": {}
       },
-      "args_etraspa_it": {
-        "title": "Konfiguruj źródło",
-        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
-        "data": {
-          "calendar_title": "Nazwa kalendarza",
-          "house_number": "Numer domu",
-          "municipality": "Gmina",
-          "street": "Ulica"
-        },
-        "data_description": {
-          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
-          "house_number": "Twój numer domu.",
-          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
-          "street": "Nazwa Twojej ulicy."
-        }
-      },
-      "reconfigure_etraspa_it": {
-        "title": "Ponownie skonfiguruj źródło",
-        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
-        "data": {
-          "calendar_title": "Nazwa kalendarza",
-          "house_number": "Numer domu",
-          "municipality": "Gmina",
-          "street": "Ulica"
-        },
-        "data_description": {
-          "house_number": "Twój numer domu.",
-          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
-          "street": "Nazwa Twojej ulicy."
-        }
-      },
       "args_gelsiambiente_it": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
@@ -20138,90 +20320,6 @@
           "zone": "Strefa"
         },
         "data_description": {}
-      },
-      "args_gruppoveritas_it": {
-        "title": "Konfiguruj źródło",
-        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
-        "data": {
-          "calendar_title": "Nazwa kalendarza",
-          "pdf_url": "Pdf Url",
-          "year": "Year"
-        },
-        "data_description": {
-          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło."
-        }
-      },
-      "reconfigure_gruppoveritas_it": {
-        "title": "Ponownie skonfiguruj źródło",
-        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
-        "data": {
-          "calendar_title": "Nazwa kalendarza",
-          "pdf_url": "Pdf Url",
-          "year": "Year"
-        },
-        "data_description": {}
-      },
-      "args_ilrifiutologo_it": {
-        "title": "Konfiguruj źródło",
-        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
-        "data": {
-          "calendar_title": "Nazwa kalendarza",
-          "house_number": "Numer domu",
-          "street": "Ulica",
-          "town": "Miasto"
-        },
-        "data_description": {
-          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
-          "house_number": "Twój numer domu.",
-          "street": "Nazwa Twojej ulicy.",
-          "town": "Twoje miasto lub miejscowość."
-        }
-      },
-      "reconfigure_ilrifiutologo_it": {
-        "title": "Ponownie skonfiguruj źródło",
-        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
-        "data": {
-          "calendar_title": "Nazwa kalendarza",
-          "house_number": "Numer domu",
-          "street": "Ulica",
-          "town": "Miasto"
-        },
-        "data_description": {
-          "house_number": "Twój numer domu.",
-          "street": "Nazwa Twojej ulicy.",
-          "town": "Twoje miasto lub miejscowość."
-        }
-      },
-      "args_irenambiente_it": {
-        "title": "Konfiguruj źródło",
-        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
-        "data": {
-          "calendar_title": "Nazwa kalendarza",
-          "city": "Miasto",
-          "house_number": "Numer domu",
-          "street": "Ulica"
-        },
-        "data_description": {
-          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
-          "city": "Twoje miasto lub miejscowość.",
-          "house_number": "Twój numer domu.",
-          "street": "Nazwa Twojej ulicy."
-        }
-      },
-      "reconfigure_irenambiente_it": {
-        "title": "Ponownie skonfiguruj źródło",
-        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
-        "data": {
-          "calendar_title": "Nazwa kalendarza",
-          "city": "Miasto",
-          "house_number": "Numer domu",
-          "street": "Ulica"
-        },
-        "data_description": {
-          "city": "Twoje miasto lub miejscowość.",
-          "house_number": "Twój numer domu.",
-          "street": "Nazwa Twojej ulicy."
-        }
       },
       "args_isontinambiente_it": {
         "title": "Konfiguruj źródło",

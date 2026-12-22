@@ -19525,6 +19525,37 @@
           "municipality": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder."
         }
       },
+      "args_apricaspa_it": {
+        "title": "Bron configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "address": "Straat",
+          "city": "Plaats",
+          "house_number": "Huisnummer"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
+          "address": "Uw straatnaam.",
+          "city": "Uw stad of dorp.",
+          "house_number": "Uw huisnummer."
+        }
+      },
+      "reconfigure_apricaspa_it": {
+        "title": "Bron opnieuw configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "address": "Straat",
+          "city": "Plaats",
+          "house_number": "Huisnummer"
+        },
+        "data_description": {
+          "address": "Uw straatnaam.",
+          "city": "Uw stad of dorp.",
+          "house_number": "Uw huisnummer."
+        }
+      },
       "args_siunet_it": {
         "title": "Bron configureren",
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
@@ -19550,6 +19581,66 @@
           "comune": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder."
         }
       },
+      "args_irenambiente_it": {
+        "title": "Bron configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "city": "Plaats",
+          "house_number": "Huisnummer",
+          "street": "Straat"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
+          "city": "Uw stad of dorp.",
+          "house_number": "Uw huisnummer.",
+          "street": "Uw straatnaam."
+        }
+      },
+      "reconfigure_irenambiente_it": {
+        "title": "Bron opnieuw configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "city": "Plaats",
+          "house_number": "Huisnummer",
+          "street": "Straat"
+        },
+        "data_description": {
+          "city": "Uw stad of dorp.",
+          "house_number": "Uw huisnummer.",
+          "street": "Uw straatnaam."
+        }
+      },
+      "args_cogesa_it": {
+        "title": "Bron configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "area": "Wijk",
+          "municipality": "Gemeente",
+          "user_type": "User Type"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
+          "area": "Uw wijk of deel van de gemeente.",
+          "municipality": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder."
+        }
+      },
+      "reconfigure_cogesa_it": {
+        "title": "Bron opnieuw configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "area": "Wijk",
+          "municipality": "Gemeente",
+          "user_type": "User Type"
+        },
+        "data_description": {
+          "area": "Uw wijk of deel van de gemeente.",
+          "municipality": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder."
+        }
+      },
       "args_cbbo_it": {
         "title": "Bron configureren",
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
@@ -19571,6 +19662,37 @@
         },
         "data_description": {
           "comune": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder."
+        }
+      },
+      "args_ilrifiutologo_it": {
+        "title": "Bron configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "house_number": "Huisnummer",
+          "street": "Straat",
+          "town": "Plaats"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
+          "house_number": "Uw huisnummer.",
+          "street": "Uw straatnaam.",
+          "town": "Uw stad of dorp."
+        }
+      },
+      "reconfigure_ilrifiutologo_it": {
+        "title": "Bron opnieuw configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "house_number": "Huisnummer",
+          "street": "Straat",
+          "town": "Plaats"
+        },
+        "data_description": {
+          "house_number": "Uw huisnummer.",
+          "street": "Uw straatnaam.",
+          "town": "Uw stad of dorp."
         }
       },
       "args_mantovaambiente_it": {
@@ -19600,6 +19722,35 @@
           "zona": "Uw wijk of deel van de gemeente."
         }
       },
+      "args_idealservice_it": {
+        "title": "Bron configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "area": "Wijk",
+          "municipality": "Gemeente",
+          "user_type": "User Type"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
+          "area": "Uw wijk of deel van de gemeente.",
+          "municipality": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder."
+        }
+      },
+      "reconfigure_idealservice_it": {
+        "title": "Bron opnieuw configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "area": "Wijk",
+          "municipality": "Gemeente",
+          "user_type": "User Type"
+        },
+        "data_description": {
+          "area": "Uw wijk of deel van de gemeente.",
+          "municipality": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder."
+        }
+      },
       "args_econetsrl_eu": {
         "title": "Bron configureren",
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
@@ -19626,6 +19777,26 @@
           "comune": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder.",
           "zona": "Uw wijk of deel van de gemeente."
         }
+      },
+      "args_gespaspa_it": {
+        "title": "Bron configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "calendar": "Kalender"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft."
+        }
+      },
+      "reconfigure_gespaspa_it": {
+        "title": "Bron opnieuw configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "calendar": "Kalender"
+        },
+        "data_description": {}
       },
       "args_aliaserviziambientali_it": {
         "title": "Bron configureren",
@@ -19729,6 +19900,26 @@
           "municipality": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder."
         }
       },
+      "args_contarina_it": {
+        "title": "Bron configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "zone": "Zone"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft."
+        }
+      },
+      "reconfigure_contarina_it": {
+        "title": "Bron opnieuw configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "zone": "Zone"
+        },
+        "data_description": {}
+      },
       "args_amsa_it": {
         "title": "Bron configureren",
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
@@ -19759,6 +19950,28 @@
           "city": "Uw stad of dorp.",
           "house_number": "Uw huisnummer."
         }
+      },
+      "args_gruppoveritas_it": {
+        "title": "Bron configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "pdf_url": "Pdf Url",
+          "year": "Year"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft."
+        }
+      },
+      "reconfigure_gruppoveritas_it": {
+        "title": "Bron opnieuw configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "pdf_url": "Pdf Url",
+          "year": "Year"
+        },
+        "data_description": {}
       },
       "args_geovest_it": {
         "title": "Bron configureren",
@@ -19797,37 +20010,6 @@
           "address_name": "Uw straatnaam.",
           "numbers": "Uw huisnummer.",
           "town_id": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder."
-        }
-      },
-      "args_apricaspa_it": {
-        "title": "Bron configureren",
-        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalendertitel",
-          "address": "Straat",
-          "city": "Plaats",
-          "house_number": "Huisnummer"
-        },
-        "data_description": {
-          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
-          "address": "Uw straatnaam.",
-          "city": "Uw stad of dorp.",
-          "house_number": "Uw huisnummer."
-        }
-      },
-      "reconfigure_apricaspa_it": {
-        "title": "Bron opnieuw configureren",
-        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalendertitel",
-          "address": "Straat",
-          "city": "Plaats",
-          "house_number": "Huisnummer"
-        },
-        "data_description": {
-          "address": "Uw straatnaam.",
-          "city": "Uw stad of dorp.",
-          "house_number": "Uw huisnummer."
         }
       },
       "args_asm_pv_it": {
@@ -19886,6 +20068,37 @@
         "data_description": {
           "comune": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder.",
           "zona": "Uw wijk of deel van de gemeente."
+        }
+      },
+      "args_etraspa_it": {
+        "title": "Bron configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "house_number": "Huisnummer",
+          "municipality": "Gemeente",
+          "street": "Straat"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
+          "house_number": "Uw huisnummer.",
+          "municipality": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder.",
+          "street": "Uw straatnaam."
+        }
+      },
+      "reconfigure_etraspa_it": {
+        "title": "Bron opnieuw configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "house_number": "Huisnummer",
+          "municipality": "Gemeente",
+          "street": "Straat"
+        },
+        "data_description": {
+          "house_number": "Uw huisnummer.",
+          "municipality": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder.",
+          "street": "Uw straatnaam."
         }
       },
       "args_castelnovetto_pv_it": {
@@ -20088,37 +20301,6 @@
         },
         "data_description": {}
       },
-      "args_etraspa_it": {
-        "title": "Bron configureren",
-        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalendertitel",
-          "house_number": "Huisnummer",
-          "municipality": "Gemeente",
-          "street": "Straat"
-        },
-        "data_description": {
-          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
-          "house_number": "Uw huisnummer.",
-          "municipality": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder.",
-          "street": "Uw straatnaam."
-        }
-      },
-      "reconfigure_etraspa_it": {
-        "title": "Bron opnieuw configureren",
-        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalendertitel",
-          "house_number": "Huisnummer",
-          "municipality": "Gemeente",
-          "street": "Straat"
-        },
-        "data_description": {
-          "house_number": "Uw huisnummer.",
-          "municipality": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder.",
-          "street": "Uw straatnaam."
-        }
-      },
       "args_gelsiambiente_it": {
         "title": "Bron configureren",
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
@@ -20138,90 +20320,6 @@
           "zone": "Zone"
         },
         "data_description": {}
-      },
-      "args_gruppoveritas_it": {
-        "title": "Bron configureren",
-        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalendertitel",
-          "pdf_url": "Pdf Url",
-          "year": "Year"
-        },
-        "data_description": {
-          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft."
-        }
-      },
-      "reconfigure_gruppoveritas_it": {
-        "title": "Bron opnieuw configureren",
-        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalendertitel",
-          "pdf_url": "Pdf Url",
-          "year": "Year"
-        },
-        "data_description": {}
-      },
-      "args_ilrifiutologo_it": {
-        "title": "Bron configureren",
-        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalendertitel",
-          "house_number": "Huisnummer",
-          "street": "Straat",
-          "town": "Plaats"
-        },
-        "data_description": {
-          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
-          "house_number": "Uw huisnummer.",
-          "street": "Uw straatnaam.",
-          "town": "Uw stad of dorp."
-        }
-      },
-      "reconfigure_ilrifiutologo_it": {
-        "title": "Bron opnieuw configureren",
-        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalendertitel",
-          "house_number": "Huisnummer",
-          "street": "Straat",
-          "town": "Plaats"
-        },
-        "data_description": {
-          "house_number": "Uw huisnummer.",
-          "street": "Uw straatnaam.",
-          "town": "Uw stad of dorp."
-        }
-      },
-      "args_irenambiente_it": {
-        "title": "Bron configureren",
-        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalendertitel",
-          "city": "Plaats",
-          "house_number": "Huisnummer",
-          "street": "Straat"
-        },
-        "data_description": {
-          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
-          "city": "Uw stad of dorp.",
-          "house_number": "Uw huisnummer.",
-          "street": "Uw straatnaam."
-        }
-      },
-      "reconfigure_irenambiente_it": {
-        "title": "Bron opnieuw configureren",
-        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalendertitel",
-          "city": "Plaats",
-          "house_number": "Huisnummer",
-          "street": "Straat"
-        },
-        "data_description": {
-          "city": "Uw stad of dorp.",
-          "house_number": "Uw huisnummer.",
-          "street": "Uw straatnaam."
-        }
       },
       "args_isontinambiente_it": {
         "title": "Bron configureren",
