@@ -370,6 +370,9 @@ TEST_CASES = {
     "Azzate": {"municipality": "Azzate"},
     "Carnago": {"municipality": "Carnago"},
     "Mercogliano": {"municipality": "Mercogliano"},
+    "Gardone Riviera": {"municipality": "Gardone Riviera"},
+    "Alta Valle Intelvi": {"municipality": "Alta Valle Intelvi"},
+    "Trana": {"municipality": "Trana"},
 }
 
 
