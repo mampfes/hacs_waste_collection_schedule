@@ -1,7 +1,7 @@
 from typing import ClassVar, final
 from zoneinfo import ZoneInfo
 
-from waste_collection_schedule import date_parsers, parsers
+from waste_collection_schedule import date_parsers, parsers, regions
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import city, house_number, street
@@ -35,12 +35,28 @@ class Source(BaseSource):
             "house_number": "337",
             "city": "Bergamo",
         },
+        "chiavari_piazza_roma_1": {
+            "address": "Piazza Roma",
+            "house_number": "1",
+            "city": "Chiavari",
+        },
+        "saluzzo_corso_roma_1": {
+            "address": "Corso Roma",
+            "house_number": "1",
+            "city": "Saluzzo",
+        },
     }
     HOWTO: ClassVar[dict] = {
-        "en": "You need to provide the street name, house number, and city of your address. Aprica serves cities like Brescia, Bergamo, Como, Cremona, Crema, Lodi and their provinces.",
-        "it": "Devi fornire il nome della via, il numero civico e la città del tuo indirizzo. Aprica serve città come Brescia, Bergamo, Como, Cremona, Crema, Lodi e relative province.",
+        "en": "You need to provide the street name, house number, and city of your address. Aprica serves 285 municipalities: Brescia, Bergamo, Como, Cremona, Crema, Lodi and their provinces, Franciacorta, the Tigullio (Chiavari, Rapallo, Sestri Levante), 52 municipalities in the province of Cuneo and Valle d'Aosta (street containers there may return no dated calendar).",
+        "it": "Devi fornire il nome della via, il numero civico e la città del tuo indirizzo. Aprica serve 285 comuni: Brescia, Bergamo, Como, Cremona, Crema, Lodi e relative province, Franciacorta, il Tigullio (Chiavari, Rapallo, Sestri Levante), 52 comuni in provincia di Cuneo e la Valle d'Aosta (lì i contenitori stradali possono non restituire un calendario datato).",
     }
     PARAMS = (street("address"), house_number(), city())
+
+    # One discoverable listing per municipality in the official
+    # apricaspa.it city taxonomy, with `city` pre-filled; see
+    # doc/regions/apricaspa_it.yaml.
+    REGIONS = regions.from_yaml("apricaspa_it", city="city")
+
     RAISE_ON_EMPTY = True
     retrieve = calendar_retriever("https://www.apricaspa.it")
     parse = parsers.JsonParser("data")
@@ -66,5 +82,8 @@ class Source(BaseSource):
             "verde": wt.GARDEN_WASTE,
             "tessili sanitari": wt.GENERAL_WASTE,
             "pannolini": wt.GENERAL_WASTE,
+            # Street sweeping/washing rounds (e.g. Tigullio) are not a
+            # waste collection.
+            "pulizia strade": None,
         },
     )
