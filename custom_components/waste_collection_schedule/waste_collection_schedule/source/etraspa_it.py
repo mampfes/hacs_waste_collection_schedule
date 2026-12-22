@@ -19,7 +19,13 @@ import re
 from typing import Any, ClassVar, final
 
 from bs4 import BeautifulSoup, Tag
-from waste_collection_schedule import date_parsers, field_terms, lookups, parsers
+from waste_collection_schedule import (
+    date_parsers,
+    field_terms,
+    lookups,
+    parsers,
+    regions,
+)
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import cascading_select, house_number
@@ -173,6 +179,12 @@ class Source(BaseSource):
         ),
         house_number(),
     )
+
+    # One discoverable listing per municipality ETRA publishes a
+    # calendar for, with `municipality` pre-filled; see
+    # doc/regions/etraspa_it.yaml for the verified list and the
+    # municipalities deliberately left out.
+    REGIONS = regions.from_yaml("etraspa_it", municipality="municipality")
 
     HOWTO: ClassVar[dict] = {
         "en": (
