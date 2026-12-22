@@ -9,14 +9,14 @@
 #
 # Verified 2026-12-22 against the official municipality list on
 # https://servizi.irenambiente.it/comune/Info.html (232 municipalities:
-# Iren Ambiente Piacenza 46, Parma 39, Reggio Emilia 34, Acam Ambiente  # codespell:ignore parma
+# Iren Ambiente Piacenza 46, Parma 39, Reggio Emilia 34, Acam Ambiente # codespell:ignore parma
 # 32, ASM Vercelli 26, San Germano for CEC Cuneo 54, Amiat 1) and the
 # comuni autocomplete API behind the calendar page: every municipality
 # resolves there. Five resolve under a shorter API name than the list
 # shows, kept in `city` so the pre-filled value matches exactly:
 # Fornovo Taro, Reggio Emilia, Borghetto Vara, Ricco' Del Golfo and
 # Santo Stefano Magra. A street-level calendar was sampled live for
-# Piacenza, Parma, Reggio Emilia, La Spezia, Vercelli, Cuneo and Torino.  # codespell:ignore parma
+# Piacenza, Parma, Reggio Emilia, La Spezia, Vercelli, Cuneo and Torino. # codespell:ignore parma
 - title: Acceglio
   city: Acceglio
 - title: Agazzano
@@ -287,8 +287,8 @@
   city: Palanzano
 - title: Palazzolo Vercellese
   city: Palazzolo Vercellese
-- title: Parma  # codespell:ignore parma
-  city: Parma  # codespell:ignore parma
+- title: Parma # codespell:ignore parma
+  city: Parma # codespell:ignore parma
 - title: Pellegrino Parmense
   city: Pellegrino Parmense
 - title: Pertengo
@@ -413,8 +413,8 @@
   city: Tarantasca
 - title: Terenzo
   city: Terenzo
-- title: Tizzano Val Parma  # codespell:ignore parma
-  city: Tizzano Val Parma  # codespell:ignore parma
+- title: Tizzano Val Parma # codespell:ignore parma
+  city: Tizzano Val Parma # codespell:ignore parma
 - title: Toano
   city: Toano
 - title: Torino
