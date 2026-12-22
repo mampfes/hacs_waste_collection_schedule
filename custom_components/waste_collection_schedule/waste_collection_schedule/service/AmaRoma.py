@@ -54,7 +54,7 @@ def _description(row: dict[str, Any]) -> str | None:
         return f"Esporre {calendar_esp.lower()}"
     expose_by = str(row.get("ORARIO_FINE_ESP") or "").strip()
     if expose_by:
-        return f"Esporre entro le ore {expose_by}"
+        return f"Esporre entro le ore {expose_by}"  # codespell:ignore ore
     start, end = _hhmm(row.get("ORA_INIZIO")), _hhmm(row.get("ORA_FINE"))
     if start and end:
         return f"Svuotamento dalle {start} alle {end}"
