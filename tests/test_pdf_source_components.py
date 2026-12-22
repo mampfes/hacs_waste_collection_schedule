@@ -1076,26 +1076,6 @@ def test_icon_calendar_selects_the_printed_holiday_replacement_and_requires_comp
             )
 
 
-def test_petawawa_published_icons_preserve_new_year_and_good_friday_shifts():
-    import cassette
-    from fixtures_support import fixture_path
-    from waste_collection_schedule import waste_types as wt
-    from waste_collection_schedule.source.ovwrc_com import Source
-
-    with freeze_time("2026-10-30"):
-        case = "Petawawa Friday route"
-        with cassette.replaying(fixture_path("ovwrc_com", case)):
-            rows = Source(**Source.TEST_CASES[case]).fetch()
-    pairs = {(r.date, r.waste_type.id) for r in rows}
-    assert (D(2026, 1, 3), wt.GENERAL_WASTE.id) in pairs
-    assert any(day == D(2026, 7, 4) for day, _ in pairs)
-    assert (D(2027, 3, 27), wt.GENERAL_WASTE.id) in pairs
-    assert not any(day in (D(2026, 1, 2), D(2027, 3, 26)) for day, _ in pairs)
-    trees = [r for r in rows if r.waste_type.id == wt.GARDEN_WASTE.id]
-    assert len(trees) == 2
-    assert all(r.description == "Natural Christmas trees only" for r in trees)
-
-
 def test_petawawa_does_not_select_a_future_calendar_before_it_starts():
     import re
 

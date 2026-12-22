@@ -1514,8 +1514,8 @@
   "data_umweltprofis_at": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/data_umweltprofis_at.md",
     "howto": {
-      "de": "Geben Sie Ihre Adresse genau so an, wie sie unter https://www.umweltprofis.at/allgemein/module/wann_wird_mein_abfall_abgeholt.html angeboten wird: Bezirk, Gemeinde, Straße und Hausnummer. Wird eine Abfallart in mehreren Intervallen angeboten (z. B. Restabfall 2- oder 4-wöchentlich), wird das erste auf der Seite genannte verwendet.",
-      "en": "Enter your address exactly as it is offered at https://www.umweltprofis.at/allgemein/module/wann_wird_mein_abfall_abgeholt.html: district (Bezirk), municipality, street and house number. Where a type is offered at several intervals (for example Restabfall 2- or 4-weekly), the first one the page lists is used."
+      "de": "Geben Sie Ihre Adresse genau so an, wie sie unter https://www.ooe-umweltverbaende.at/allgemein/module/wann_wird_mein_abfall_abgeholt.html angeboten wird: Bezirk, Gemeinde, Straße und Hausnummer. Wird eine Abfallart in mehreren Intervallen angeboten (z. B. Restabfall 2- oder 4-wöchentlich), wird das erste auf der Seite genannte verwendet.",
+      "en": "Enter your address exactly as it is offered at https://www.ooe-umweltverbaende.at/allgemein/module/wann_wird_mein_abfall_abgeholt.html: district (Bezirk), municipality, street and house number. Where a type is offered at several intervals (for example Restabfall 2- or 4-weekly), the first one the page lists is used."
     },
     "urls": {}
   },
@@ -1888,6 +1888,13 @@
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/ics/detmarovice_glembovec_cz.md",
     "howto": {
       "en": "- Village Dětmarovice does not provide calendar data in ICS format.\n- The data was generated from the local paper calendar.\n"
+    },
+    "urls": {}
+  },
+  "svozodpadu_eu": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/svozodpadu_eu.md",
+    "howto": {
+      "en": "Select your collection area. For YAML configuration, find its ID in the public [KTS area list](https://svozodpadu.eu/api/cities). For example, enter 15 for Holasice."
     },
     "urls": {}
   },
@@ -2393,8 +2400,8 @@
   "toulouse_metropole_fr": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/toulouse_metropole_fr.md",
     "howto": {
-      "en": "Enter your street name exactly as it appears on the Toulouse Métropole open data portal. You can look it up at: https://data.toulouse-metropole.fr/explore/dataset/dechets-collecte-des-ordures-menageres/table/",
-      "fr": "Saisissez le nom de votre voie tel qu'il apparaît sur le portail open data de Toulouse Métropole. Vous pouvez le retrouver ici : https://data.toulouse-metropole.fr/explore/dataset/dechets-collecte-des-ordures-menageres/table/"
+      "en": "Choose one method: select a point on the map (recommended) or enter a street name. Place the pin where your bins are collected, within 100 m of a collection street. Use the map to distinguish streets with the same name or different collection sections. In YAML, use `location` with numeric `latitude` and `longitude`, or use `street_name` instead. Street-name lookup only provides household waste and recycling dates. With a map point, garden waste dates are included for the free plan by default. Select 'No collection' to skip this calendar or 'Paid collection' if subscribed. In YAML, use `garden_waste_plan: none`, `free`, or `paid`.",
+      "fr": "Choisissez une seule méthode : sélectionnez un point sur la carte (recommandé) ou saisissez un nom de rue. Placez le repère à l'endroit où vos bacs sont collectés, à moins de 100 m d'une voie collectée. Utilisez la carte pour distinguer les rues de même nom ou les différents tronçons de collecte. En YAML, utilisez `location` avec `latitude` et `longitude` en nombres, ou utilisez `street_name` à la place. La recherche par nom de rue ne fournit que les dates des ordures ménagères et de la collecte sélective. Avec un point sur la carte, le calendrier des déchets végétaux utilise le forfait gratuit par défaut. Sélectionnez « Pas de collecte » pour ne pas afficher ce calendrier, ou « Collecte payante » si vous y êtes abonné. En YAML, utilisez `garden_waste_plan: none`, `free` ou `paid`."
     },
     "urls": {}
   },
@@ -3212,10 +3219,11 @@
     },
     "urls": {}
   },
-  "ics_ekm_mittelsachsen_de": {
-    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/ics/ekm_mittelsachsen_de.md",
+  "ekm_mittelsachsen_de": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/ekm_mittelsachsen_de.md",
     "howto": {
-      "en": "- Go to <https://www.ekm-mittelsachsen.de/service-dienstleistungen/entsorgungstermine-abfallkalender>\n- Select a year and your location.\n- Right-click on `Digitalen Kalender exportieren` to copy the link.\n- Use this link as the `url` parameter.\n- Replace the year in the pasted link by {%Y}\n"
+      "de": "Wähle den vollständigen Ortsnamen und, falls erforderlich, die Straße. Kalenderjahr und Anbieter-IDs werden automatisch ermittelt.",
+      "en": "Select the full locality name and, if requested, the street. The calendar year and provider IDs are resolved automatically."
     },
     "urls": {}
   },
@@ -3893,8 +3901,8 @@
   "ics_buende_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/ics/buende_de.md",
     "howto": {
-      "de": "- Besuchen Sie <https://www.buende.de/Stadtleben/Umwelt-I-Klima/Abfall/Abfallkalender-online/> und wählen Sie Ihre Straße.\n- Klicken Sie mit der rechten Maustaste auf \"Export in Kalenderanwendung\" und kopieren Sie die Linkadresse, um die ICAL-URL zu erhalten.\n- Verwenden Sie diesen Link als `url`-Parameter.\n- Ersetzen Sie das Jahr (`vJ=2025`) durch `{%Y}` in der URL.\n- Sie können den `regex`-Parameter auf \"BÜ (.*): Bünde\" setzen, um bessere Titel zu erhalten.\n",
-      "en": "- Visit <https://www.buende.de/Stadtleben/Umwelt-I-Klima/Abfall/Abfallkalender-online/> and select your street.\n- Right-click \"Export in Kalenderanwendung\" and copy the link address to get an ICAL link.\n- Use this link as the `url` parameter.\n- Replace the year (`vJ=2025`) with `{%Y}` in the URL.\n- You may want to set the `regex` parameter to \"BÜ (.*): Bünde\" to get better titles.\n"
+      "de": "- Besuchen Sie <https://www.buende.de/abfallkalender> und wählen Sie Ihre Straße.\n- Suchen Sie in der Adresse der Ergebnisseite nach `pois=` und notieren Sie den Wert dahinter, das ist die ID Ihrer Straße (z. B. `3850.3` für die Adalbert-Stifter-Straße).\n- Verwenden Sie `https://www.buende.de/output/options.php?ModID=48&call=ical&pois=STRASSEN_ID` als `url`-Parameter und ersetzen Sie `STRASSEN_ID` durch Ihren Wert.\n- Fügen Sie keinen `monat`-Parameter hinzu, er blendet alle Abholungen vor diesem Monat aus.\n",
+      "en": "- Visit <https://www.buende.de/abfallkalender> and select your street.\n- Look for `pois=` in the address of the result page and note the value behind it, this is the ID of your street (e.g. `3850.3` for Adalbert-Stifter-Straße).\n- Use `https://www.buende.de/output/options.php?ModID=48&call=ical&pois=STREET_ID` as the `url` parameter and replace `STREET_ID` with your value.\n- Do not add a `monat` parameter, it hides all collections before that month.\n"
     },
     "urls": {}
   },
@@ -4479,6 +4487,14 @@
     "howto": {
       "en": "Enter your municipality as listed on https://www.consorziomedionovarese.it/it-it/rifiuti/rifiuti/calendario without the year, including the zone where there is one, e.g. 'Ameno' or 'Borgomanero (zona A)'.",
       "it": "Inserisci il comune come indicato su https://www.consorziomedionovarese.it/it-it/rifiuti/rifiuti/calendario senza l'anno, con la zona dove prevista, ad es. 'Ameno' o 'Borgomanero (zona A)'."
+    },
+    "urls": {}
+  },
+  "satservizi_it": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/satservizi_it.md",
+    "howto": {
+      "en": "Enter your municipality as named on satservizi.org. Only municipalities split into collection areas need the area, exactly as SAT names it (for example 'UD centro storico'); leave it empty otherwise. The dates are the days waste is put out. Borghetto Santo Spirito, Casanova Lerrone, Castelvecchio di Rocca Barbena, Massimino, Piana Crixia, Tovo San Giacomo and Villanova d'Albenga have no calendar published by SAT yet.",
+      "it": "Inserisci il comune come indicato su satservizi.org. La zona serve solo per i comuni divisi in aree di raccolta, con il nome esatto usato da SAT (per esempio 'UD centro storico'); altrimenti lasciala vuota. Le date sono i giorni di esposizione dei rifiuti. Borghetto Santo Spirito, Casanova Lerrone, Castelvecchio di Rocca Barbena, Massimino, Piana Crixia, Tovo San Giacomo e Villanova d'Albenga non hanno ancora un calendario pubblicato da SAT."
     },
     "urls": {}
   },
@@ -5724,6 +5740,14 @@
     "howto": {},
     "urls": {}
   },
+  "jkpg_si": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/jkpg_si.md",
+    "howto": {
+      "en": "Choose your municipality and settlement (naselje). The source reads the routes published on https://jkpg.si/urnik-odvozov/ and keeps, for each waste type, the routes that name your settlement, else those that list its local community (krajevna skupnost), else those for the whole municipality. Where that is not enough, enter words from a route's description: a route containing an 'include' phrase is preferred for its waste type (the one with the most phrases wins), and a route containing an 'exclude' phrase is dropped; separate several phrases with commas. Grosuplje town is split by streets: south of Adamičeva cesta (with Metelkovi, Kajuhovi and Valvazorjevi dvori and Preska) include 'južno od Adamičeve'; north of it and west of the Grosupeljščica stream (with Brvace) 'severno od Adamičeve, zahodno od potoka'; north of it and east of the stream (Perovo, Jerova vas) 'severno od Adamičeve, vzhodno od potoka'; Sončni dvori 'Sončni dvori'; other apartment buildings include 'večstanovanjske' and exclude 'severno od Adamičeve' south of Adamičeva cesta or 'južno od Adamičeve' north of it. Some settlements (for example Šmarje-Sap) are on no published bio waste route; the source shows no bio waste dates for them. Paper and glass go to the public containers at the recycling points (ekološki otoki), so their dates are most likely when those containers are emptied, not collections at your door. If your settlement is on no route, the error lists the routes. It also lists them when one waste type has several routes with different collection days that name your settlement or contain an 'include' phrase. Routes that only list your local community, or cover the whole municipality, are merged. JKP takes hazardous waste and electronics in collection campaigns with stops in several settlements. For these, several routes that name your settlement cause no error, and the source keeps all their dates.",
+      "sl": "Izberite občino in naselje. Vir prebere poti odvoza, objavljene na https://jkpg.si/urnik-odvozov/, in za vsako vrsto odpadkov obdrži poti, ki naštevajo vaše naselje, sicer poti z vašo krajevno skupnostjo, sicer poti za celo občino. Kadar to ne zadošča, vpišite besede iz opisa poti: pot, ki vsebuje besedilo iz polja 'include', ima pri svoji vrsti odpadkov prednost (zmaga tista z največ besedili), pot z besedilom iz polja 'exclude' pa se izpusti; več besedil ločite z vejicami. Grosuplje je razdeljeno po ulicah: južno od Adamičeve ceste (z Metelkovimi, Kajuhovimi in Valvazorjevimi dvori ter Presko) vpišite include 'južno od Adamičeve'; severno od nje in zahodno od potoka Grosupeljščica (z Brvacami) 'severno od Adamičeve, zahodno od potoka'; severno od nje in vzhodno od potoka (Perovo, Jerova vas) 'severno od Adamičeve, vzhodno od potoka'; Sončni dvori 'Sončni dvori'; druge večstanovanjske stavbe include 'večstanovanjske' in exclude 'severno od Adamičeve' južno od Adamičeve ceste oziroma 'južno od Adamičeve' severno od nje. Nekatera naselja (na primer Šmarje-Sap) niso na nobeni objavljeni poti bioloških odpadkov; zanje vir ne pokaže datumov bioloških odpadkov. Papir in steklo odlagamo v javne zabojnike na ekoloških otokih, zato so njuni datumi najverjetneje dnevi praznjenja zabojnikov, ne odvozi izpred hiše. Če vaše naselje ni na nobeni poti, sporočilo o napaki našteje poti. Našteje jih tudi, če ima ena vrsta odpadkov več poti z različnimi dnevi odvoza, ki navajajo vaše naselje ali vsebujejo besedilo iz polja 'include'. Poti, ki naštevajo le vašo krajevno skupnost ali veljajo za celo občino, vir združi. Nevarne odpadke ter odpadno električno in elektronsko opremo JKP prevzema v zbirnih akcijah s postajami v več naseljih. Zato pri njih več poti, ki navajajo vaše naselje, ne sproži napake, vir pa obdrži vse njihove datume."
+    },
+    "urls": {}
+  },
   "ics_publicus_si": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/ics/publicus_si.md",
     "howto": {
@@ -5770,6 +5794,14 @@
     "urls": {
       "url_www_findmyaddress_co_uk": "https://www.findmyaddress.co.uk/"
     }
+  },
+  "okp_si": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/okp_si.md",
+    "howto": {
+      "en": "Enter the municipality (Rogaška Slatina, Rogatec, Šmarje pri Jelšah, Podčetrtek, Kozje or Bistrica ob Sotli) and the settlement or street as listed on https://odvoz.okp.si/iskalnik/index. A house number is only needed where a settlement is collected on several days (marked 'del*' in the schedule).",
+      "sl": "Vpišite občino (Rogaška Slatina, Rogatec, Šmarje pri Jelšah, Podčetrtek, Kozje ali Bistrica ob Sotli) ter naselje ali ulico, kot je zapisana na https://odvoz.okp.si/iskalnik/index. Hišna številka je potrebna le, kadar je odvoz v naselju razdeljen na več dni (oznaka 'del*' v urniku)."
+    },
+    "urls": {}
   },
   "prodnik_si": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/prodnik_si.md",
@@ -5819,6 +5851,14 @@
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/affarsverken_se.md",
     "howto": {
       "en": "Enter the address as the Affärsverken website writes it, street and number followed by the locality, e.g. `Albatrossvägen 5, Ramdala`."
+    },
+    "urls": {}
+  },
+  "sopdag_se": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/sopdag_se.md",
+    "howto": {
+      "en": "Search for your address on https://sopdag.se. Enter the municipality (name or 4-digit SCB code) and the address as shown there, e.g. 'Slaggatan 14, Falun'. Alternatively, leave both empty and enter the source id and address reference from Sopdag's API. Sopdag is an independent third-party aggregator, not a waste operator. Your operator may also have a dedicated source here; prefer that one if it works for your address. Please report wrong or missing dates to Sopdag: kontakt@sopdag.se.",
+      "sv": "Sök adressen på https://sopdag.se. Ange kommun (namn eller fyrsiffrig kommunkod) och adressen som den visas där, t.ex. 'Slaggatan 14, Falun'. Alternativt kan du lämna båda tomma och ange käll-id och adressreferens från Sopdags API. Sopdag är en oberoende tjänst som samlar uppgifter från flera avfallsbolag. Ditt avfallsbolag kan också ha en egen källa här; välj i så fall den om den fungerar för din adress. Fel eller saknade datum anmäler du till Sopdag: kontakt@sopdag.se."
     },
     "urls": {}
   },
@@ -6207,6 +6247,15 @@
     },
     "urls": {}
   },
+  "openerz_metaodi_ch": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/openerz_metaodi_ch.md",
+    "howto": {
+      "de": "Wählen Sie Ihre Region. Geben Sie eine Postleitzahl ein, wenn die Region eine verwendet (zum Beispiel Zürich); bei Regionen ohne Postleitzahl wie Basel oder St. Gallen lassen Sie das Feld leer. Anschließend wählen Sie ein Sammelgebiet, falls die Region welche anbietet — das Feld entfällt, wenn die API keines listet.",
+      "en": "Select your region. Enter a postcode if the region uses one (for example Zürich); leave it empty for regions that do not, such as Basel or St. Gallen. Then pick a collection area if the region has any — the field is skipped when the API lists none.",
+      "fr": "Sélectionnez votre région. Saisissez un code postal si la région en utilise un (comme Zurich) ; laissez le champ vide pour les régions sans code postal, comme Bâle ou Saint-Gall. Choisissez ensuite une zone de collecte si la région en propose — le champ est masqué lorsque l'API n'en liste aucune."
+    },
+    "urls": {}
+  },
   "kvatg_ch": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/kvatg_ch.md",
     "howto": {
@@ -6386,15 +6435,6 @@
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/ics/muensingen_ch.md",
     "howto": {
       "en": "- Go to [Abfallkalender](https://www.muensingen.ch/de/verwaltung/dienstleistungen/detail/detail.php?i=90) to get the url of the ICal file.\n- Replace the URL in the Example section with the url of the ICal file.\n- Replace the year in the url with `{%Y}`.\n"
-    },
-    "urls": {}
-  },
-  "openerz_metaodi_ch": {
-    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/openerz_metaodi_ch.md",
-    "howto": {
-      "de": "Wählen Sie Ihre Region. Geben Sie eine Postleitzahl ein, wenn die Region eine verwendet (zum Beispiel Zürich oder Langnau); einige Regionen wie Basel tun das nicht. Anschließend wählen Sie ein Sammelgebiet, falls die Region welche anbietet — das Feld entfällt, wenn die API keines listet.",
-      "en": "Select your region. Enter a postcode if the region uses one (for example Zürich or Langnau); some regions such as Basel do not. Then pick a collection area if the region has any — the field is skipped when the API lists none.",
-      "fr": "Sélectionnez votre région. Saisissez un code postal si la région en utilise un (tels que Zurich ou Langnau) ; certaines régions comme Bâle n'en ont pas. Choisissez ensuite une zone de collecte si la région en propose — le champ est masqué lorsque l'API n'en liste aucune."
     },
     "urls": {}
   },
@@ -6775,7 +6815,7 @@
   "brighton_hove_gov_uk": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/brighton_hove_gov_uk.md",
     "howto": {
-      "en": "Enter your postcode and your property's UPRN (https://www.findmyaddress.co.uk/). The council only publishes the next couple of weeks. Garden waste is listed only when the property is subscribed."
+      "en": "Enter your postcode and your property's UPRN (https://www.findmyaddress.co.uk/). The council only publishes the next couple of weeks. Garden waste is listed only when the property is subscribed. Turn on show_unsubscribed_garden_waste to also get its dates as Garden Waste (not subscribed) when it is not, for example to notice a subscription that has lapsed."
     },
     "urls": {
       "url_www_findmyaddress_co_uk": "https://www.findmyaddress.co.uk/"
@@ -9013,6 +9053,13 @@
     },
     "urls": {}
   },
+  "anne_arundel_county_md_us": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/anne_arundel_county_md_us.md",
+    "howto": {
+      "en": "Enter the house number and street as shown in county records, followed by a comma and ZIP code. Include a street suffix if the address has one. City and state are optional. Abbreviate a directional prefix, such as N or NW. Dates for years without a published county holiday schedule are provisional."
+    },
+    "urls": {}
+  },
   "baltimore_county_md_us": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/baltimore_county_md_us.md",
     "howto": {
@@ -9181,6 +9228,13 @@
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/hoover_al_us.md",
     "howto": {
       "en": "Enter your street address within Hoover, AL (e.g. '2255 Tyler Rd, Hoover, AL')."
+    },
+    "urls": {}
+  },
+  "howard_county_md_us": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/howard_county_md_us.md",
+    "howto": {
+      "en": "Enter the house number and street name, including any leading direction. Include the street type only if the street has one. For example, enter 8156 Main St, 21043. Add a comma and ZIP code to distinguish multiple matches. Use the city shown by the county lookup if including one. Only curbside trash and recycling are supported. Future dates use the regular schedule where the county has yet to publish a holiday adjustment."
     },
     "urls": {}
   },

@@ -37,7 +37,7 @@ from waste_collection_schedule.transformers import ICSTransformer
 class Source(BaseSource):
     TITLE = "Umweltprofis"
     DESCRIPTION = "Source for Umweltprofis"
-    URL = "https://www.umweltprofis.at"
+    URL = "https://www.ooe-umweltverbaende.at"
     COUNTRY = "at"
     RAISE_ON_EMPTY = True
 
@@ -65,14 +65,14 @@ class Source(BaseSource):
     HOWTO: ClassVar[dict] = {
         "en": (
             "Enter your address exactly as it is offered at "
-            "https://www.umweltprofis.at/allgemein/module/wann_wird_mein_abfall_abgeholt.html: "
+            "https://www.ooe-umweltverbaende.at/allgemein/module/wann_wird_mein_abfall_abgeholt.html: "
             "district (Bezirk), municipality, street and house number. Where "
             "a type is offered at several intervals (for example Restabfall "
             "2- or 4-weekly), the first one the page lists is used."
         ),
         "de": (
             "Geben Sie Ihre Adresse genau so an, wie sie unter "
-            "https://www.umweltprofis.at/allgemein/module/wann_wird_mein_abfall_abgeholt.html "
+            "https://www.ooe-umweltverbaende.at/allgemein/module/wann_wird_mein_abfall_abgeholt.html "
             "angeboten wird: Bezirk, Gemeinde, Straße und Hausnummer. Wird "
             "eine Abfallart in mehreren Intervallen angeboten (z. B. Restabfall "
             "2- oder 4-wöchentlich), wird das erste auf der Seite genannte "

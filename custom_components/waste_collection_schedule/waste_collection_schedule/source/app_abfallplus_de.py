@@ -11,7 +11,10 @@ from waste_collection_schedule.service.AppAbfallplusDe import (
     AppAbfallplusRetriever,
     discover_choices,
 )
-from waste_collection_schedule.transformers import JsonTransformer
+from waste_collection_schedule.transformers import (
+    JsonTransformer,
+    german_bin_label_cleaner,
+)
 
 # Declarative source over the "Apps by Abfall+" platform. The whole live wizard
 # (token, Bundesland -> Landkreis -> Kommune -> Bezirk -> Straße -> Hausnummer
@@ -66,6 +69,24 @@ _BONN_TYPE_MAP = {
     for suffix in ("", " (verlegt)")
 }
 
+_TYPE_VALUE_MAP: dict = {
+    "Schad- und Problemstoffannahme": wt.HAZARDOUS,
+    "Gewerbetour 14-täglich -": wt.GENERAL_WASTE,
+    "Gewerbetour wöchentlich -": wt.GENERAL_WASTE,
+    # AVR Kommunal (Rhein-Neckar-Kreis); see abfall_io for the same bins.
+    "Glasbox": wt.GLASS,
+    "Grüne Tonne plus": wt.RECYCLABLES,
+    "Rest-/Biomüll": [wt.GENERAL_WASTE, wt.ORGANIC],
+    "Sperrmüll + Altholz": wt.BULKY_WASTE,
+    "Alttextilien + Schuhe": wt.TEXTILES,
+    # Altkreis Göttingen: a seasonal bin, on two season lengths.
+    "Saison-Komposttonne bis Okt.": wt.ORGANIC,
+    "Saisonkomposttonne bis Nov.": wt.ORGANIC,
+    # Opening days of the green-waste site, not a collection.
+    "Grünschnittplatz -": None,
+    **_BONN_TYPE_MAP,
+}
+
 
 @final
 class Source(BaseSource):
@@ -86,6 +107,8 @@ class Source(BaseSource):
         wt.GARDEN_WASTE,
         wt.HAZARDOUS,
         wt.BULKY_WASTE,
+        wt.GLASS,
+        wt.TEXTILES,
         _GELBE_GROSSBEHAELTER,
         _GRAUE_GROSSBEHAELTER,
     ]
@@ -176,13 +199,12 @@ class Source(BaseSource):
     transform = JsonTransformer(
         date_key="date",
         type_key="category",
-        type_value_map={
-            "Schad- und Problemstoffannahme": wt.HAZARDOUS,
-            "Gewerbetour 14-täglich -": wt.GENERAL_WASTE,
-            "Gewerbetour wöchentlich -": wt.GENERAL_WASTE,
-            **_BONN_TYPE_MAP,
-        },
+        type_value_map=_TYPE_VALUE_MAP,
+        clean=german_bin_label_cleaner(_TYPE_VALUE_MAP),
+        carry_raw_label=True,
     )
+    # An address lists every rhythm and size of a bin, often on the same day.
+    IGNORE_DUPLICATES_DEFAULT = True
 
     @staticmethod
     def REGIONS() -> list[Region]:

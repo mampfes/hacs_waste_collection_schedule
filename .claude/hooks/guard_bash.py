@@ -10,9 +10,14 @@ Claude Code passes the tool call as JSON on stdin. Two checks:
   discussion replies, any writing `gh api` call) require an explicit
   confirmation from the user, so a draft is never posted unseen. Reads are
   not gated: a reviewer fetches `pulls/<n>/reviews` on every PR.
+  A maintainer who already approves drafts in the chat can turn off this second
+  prompt with `"env": {"WCS_SKIP_POST_CONFIRM": "1"}` in
+  .claude/settings.local.json. The CLAUDE.md rule to show the exact text before
+  posting still applies.
 """
 
 import json
+import os
 import re
 import shlex
 import sys
@@ -131,6 +136,9 @@ def main() -> None:
             file=sys.stderr,
         )
         sys.exit(2)
+
+    if os.environ.get("WCS_SKIP_POST_CONFIRM") == "1":
+        return
 
     if any(p in command for p in POSTING) or _gh_api_writes(command):
         json.dump(

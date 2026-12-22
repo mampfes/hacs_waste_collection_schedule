@@ -20,6 +20,13 @@ _OVERVIEW_URL = "https://www.kvatg.ch/fuer-private/entsorgungsplaene/"
 # its own zone plan (a map PDF with a parseable zone/weekday legend) here.
 _CITY_URL = "https://www.kreuzlingen.ch/wir-fuer-sie/entsorgung"
 
+# Links the KVA's lists of replacement dates for public holidays.
+_NEWS_URL = "https://www.kvatg.ch/aktuell/"
+
+# Plans without (all) replacement dates, which the lists above complete. The
+# other plans print their own.
+_USES_HOLIDAY_LISTS = {"frauenfeld", "kesswil", "kreuzlingen"}
+
 COMMUNITIES = [
     "Affeltrangen",
     "Altnau",
@@ -94,10 +101,19 @@ COMMUNITIES = [
 ]
 
 
-def _targets(source: BaseSource, plan_url: str) -> list[str]:
-    """The plan PDF, plus Kreuzlingen's city page that links its Kehricht plan."""
-    targets = [plan_url]
-    if kva.normalize(source.params["community"]) == "kreuzlingen":
+def _uses_holiday_lists(*_keys: object, community: str, **_: object) -> bool:
+    return kva.normalize(community) in _USES_HOLIDAY_LISTS
+
+
+def _has_city_plan(community: str) -> bool:
+    return kva.normalize(community) == "kreuzlingen"
+
+
+def _targets(source: BaseSource, links: tuple[str, list[str] | None]) -> list[str]:
+    """The plan, then the holiday lists and Kreuzlingen's city page if needed."""
+    plan_url, holiday_lists = links
+    targets = [plan_url, *(holiday_lists or [])]
+    if _has_city_plan(source.params["community"]):
         targets.append(_CITY_URL)
     return targets
 
@@ -105,10 +121,14 @@ def _targets(source: BaseSource, plan_url: str) -> list[str]:
 def plan_rows(documents: list[list[dict]], source: BaseSource) -> Iterable[IcsEvent]:
     """Events of the community plan (and Kreuzlingen's city Kehricht plan)."""
     params = source.params
-    year, events = kva.plan_events(documents[0], params["community"])
-    city_events = (
-        kva.city_kehricht_events(documents[1], year) if len(documents) > 1 else set()
-    )
+    plan, *holiday_pages = documents
+    # _targets lists Kreuzlingen's city page last
+    city_plan = holiday_pages.pop() if _has_city_plan(params["community"]) else None
+    replacements = kva.holiday_replacements(holiday_pages, params["community"])
+    year, events = kva.plan_events(plan, params["community"], replacements)
+    city_events = kva.city_kehricht_events(city_plan, year) if city_plan else set()
+    events = kva.move_kehricht(events, replacements)
+    city_events = kva.move_kehricht(city_events, replacements)
     kehricht_zone = params.get("kehricht_zone")
     if kehricht_zone and not city_events:
         raise SourceArgumentNotFoundWithSuggestions("kehricht_zone", kehricht_zone, [])
@@ -192,15 +212,20 @@ class Source(BaseSource):
     }
 
     retrieve = retrievers.FanOutRetriever(
-        prepare=retrievers.Lookup(_OVERVIEW_URL, pick=kva.plan_link),
+        prepare=retrievers.Chain(
+            retrievers.Lookup(_OVERVIEW_URL, pick=kva.plan_link),
+            retrievers.Lookup(
+                _NEWS_URL, pick=kva.holiday_list_links, when=_uses_holiday_lists
+            ),
+        ),
         targets=_targets,
         fetch=retrievers.Request(
-            lambda target, plan_url, link=None, **_: link or target,
+            lambda target, links, city_plan=None, **_: city_plan or target,
             before=(
                 retrievers.Lookup(
-                    lambda target, plan_url, **_: target,
+                    lambda target, links, **_: target,
                     pick=kva.city_plan_link,
-                    when=lambda target, plan_url, **_: target == _CITY_URL,
+                    when=lambda target, links, **_: target == _CITY_URL,
                 ),
             ),
         ),

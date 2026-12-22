@@ -157,6 +157,41 @@ def _repair_event_block(block: list[str]) -> list[str]:
     return kept
 
 
+_SINGLE_TEXT_PROPERTIES = ("SUMMARY", "LOCATION", "DESCRIPTION")
+
+
+def _repair_repeated_text_block(block: "list[str]") -> "list[str]":
+    """Keep only a VEVENT's first SUMMARY, LOCATION and DESCRIPTION."""
+    seen: set[str] = set()
+    kept: list[str] = []
+    depth = 0
+    dropping = False
+    for line in block:
+        if line[:1] not in (" ", "\t"):
+            name = re.split(r"[;:]", line, maxsplit=1)[0].strip().upper()
+            if name == "BEGIN":
+                depth += 1
+            elif name == "END":
+                depth -= 1
+            # Depth 1 is the event itself; a nested VALARM has its own texts.
+            dropping = depth == 1 and name in _SINGLE_TEXT_PROPERTIES and name in seen
+            if depth == 1:
+                seen.add(name)
+        if not dropping:
+            kept.append(line)
+    return kept
+
+
+def _drop_repeated_text_properties(ics_data: str) -> str:
+    """Drop a text property a VEVENT repeats, which RFC 5545 forbids.
+
+    icalendar returns a repeated property as a list, so the event's title became
+    the list's repr: MZV Rotenburg-Bebra writes "SUMMARY:Papier" and again
+    "SUMMARY: Entsorgung Papier", which surfaced as "[vText(...), vText(...)]".
+    """
+    return _map_event_blocks(ics_data, _repair_repeated_text_block)
+
+
 def _map_event_blocks(ics_data: str, repair: "Callable[[list[str]], list[str]]") -> str:
     """Rebuild a feed with ``repair`` applied to each VEVENT's lines.
 
@@ -425,6 +460,10 @@ def _repair_ics_data(ics_data: str) -> str:
     # Fold non-ASCII UID values to ASCII; the schedule never reads a UID except
     # to match a recurrence exception to its parent.
     ics_data = _ascii_fold_uids(ics_data)
+
+    # Keep the first of a text property an event repeats; icalendar would hand
+    # back a list where the conversion reads a string.
+    ics_data = _drop_repeated_text_properties(ics_data)
 
     return ics_data
 

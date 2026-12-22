@@ -263,6 +263,7 @@ class SourceShell:
         self._calendar_title = calendar_title
         self._unique_id = unique_id
         self._refreshtime: datetime.datetime | None = None
+        self._last_error: Exception | None = None
         self._entries: list[Collection] = []
         self._sensor_entries: list[Collection] = []
         self._day_offset = day_offset
@@ -311,6 +312,11 @@ class SourceShell:
         return self._refreshtime
 
     @property
+    def last_error(self) -> Exception | None:
+        """Error of the last fetch, None if it succeeded."""
+        return self._last_error
+
+    @property
     def title(self):
         return self._title
 
@@ -339,11 +345,13 @@ class SourceShell:
         try:
             # fetch returns a list of Collection's
             entries: Iterable[Collection] = self._source.fetch()
-        except Exception:
+        except Exception as err:
+            self._last_error = err
             _LOGGER.error(
                 f"fetch failed for source {self._title}:\n{traceback.format_exc()}"
             )
             return False
+        self._last_error = None
         # Provider I/O stays outside the lock. Language binding, customization
         # and publication form one operation with respect to language changes.
         entries = list(entries)
@@ -380,6 +388,15 @@ class SourceShell:
         # config flow can offer them in the customize selection (#7444).
         self._raw_labels = raw_labels_of(entries)
 
+        # Checked on the provider's own dates: hidden types count as published,
+        # and a day offset must not move a date into another year.
+        today = self._refreshtime.date()
+        current_year_dropped = (
+            getattr(self._source, "KEEP_CURRENT_YEAR", False)
+            and bool(entries)
+            and min(e.date for e in entries).year > today.year
+        )
+
         # filter hidden entries
         visible = filter(lambda x: filter_function(x, self._customize), entries)
 
@@ -405,6 +422,21 @@ class SourceShell:
             for e in result:
                 if e.description_is_raw_label_fallback:
                     e.set_description(None)
+
+        if current_year_dropped:
+            # Already customized by the previous fetch. New data wins on overlap,
+            # e.g. a Jan 1 collection that a day offset moves to Dec 31.
+            kept = [
+                e
+                for e in self._sensor_entries
+                if e.date >= today and e.date.year == today.year and e not in result
+            ]
+            if kept:
+                _LOGGER.info(
+                    f"{self._title}: kept {len(kept)} collections of the current "
+                    "year from the previous fetch"
+                )
+            result = kept + result
 
         # Sensor filters need the distinct bins before the calendar's merge.
         # Copy because merging descriptions below mutates the retained event.

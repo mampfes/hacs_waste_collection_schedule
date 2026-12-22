@@ -45,6 +45,16 @@ Provide one of: `uprn` or `postcode`.
 
 ## Example
 
+### Using uprn
+
+```yaml
+waste_collection_schedule:
+  sources:
+    - name: eastdevon_gov_uk
+      args:
+        uprn: '010000246114'
+```
+
 ### Using postcode
 
 ```yaml

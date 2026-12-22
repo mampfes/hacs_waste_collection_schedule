@@ -3,6 +3,7 @@ import inspect
 import json
 import logging
 import types
+from collections import Counter
 from datetime import date, datetime
 from pathlib import Path
 from typing import Any, Literal, TypedDict, Union, cast, get_origin
@@ -18,6 +19,7 @@ from homeassistant.core import callback
 from homeassistant.helpers.selector import (
     BooleanSelector,
     IconSelector,
+    LocationSelector,
     NumberSelector,
     NumberSelectorConfig,
     NumberSelectorMode,
@@ -263,6 +265,9 @@ def _build_schema_from_params(
                 if param.widget == "select" and param.options
                 else None
             )
+            translation_key = (
+                param.translation_key if select_options is not None else None
+            )
             options = (
                 dependent_options.get(field_name)
                 or error_suggestions.get(field_name)
@@ -290,18 +295,19 @@ def _build_schema_from_params(
                 # An option is either a plain value (label == stored value) or a
                 # (label, value) pair, so a cascade can show a name but store an id.
                 # The selector only takes strings, but a source may suggest numbers.
-                selector = SelectSelector(
-                    SelectSelectorConfig(
-                        options=[
-                            SelectOptionDict(label=opt[0], value=opt[1])
-                            if isinstance(opt, tuple)
-                            else SelectOptionDict(label=str(opt), value=str(opt))
-                            for opt in options
-                        ],
-                        mode=SelectSelectorMode.DROPDOWN,
-                        custom_value=True,
-                    )
+                selector_config = SelectSelectorConfig(
+                    options=[
+                        SelectOptionDict(label=opt[0], value=opt[1])
+                        if isinstance(opt, tuple)
+                        else SelectOptionDict(label=str(opt), value=str(opt))
+                        for opt in options
+                    ],
+                    mode=SelectSelectorMode.DROPDOWN,
+                    custom_value=not translation_key,
                 )
+                if translation_key:
+                    selector_config["translation_key"] = translation_key
+                selector = SelectSelector(selector_config)
                 # An integer field with suggestions still has to submit an int.
                 vol_args[key] = (
                     vol.All(vol.Coerce(str), selector, vol.Coerce(int))
@@ -319,6 +325,8 @@ def _build_schema_from_params(
             elif param.widget == "boolean":
                 # config_params.boolean(): a true/false toggle.
                 vol_args[key] = BooleanSelector()
+            elif param.widget == "location":
+                vol_args[key] = LocationSelector()
             elif param.widget == "object":
                 # config_params.raw_object(): an arbitrary dict/YAML field
                 # (e.g. extra POST params or HTTP headers).
@@ -441,9 +449,42 @@ class SourceDict(TypedDict):
     id: str
 
 
-def _source_option_value(source: SourceDict) -> str:
-    """Return the dropdown value that identifies a source (or one of its regions)."""
-    return f"{source['module']}\t{source['title']}\t{source['id']}"
+def _source_difference(source: SourceDict, namesakes: list[SourceDict]) -> str:
+    """Describe what sets a source apart from entries sharing its title and module."""
+    if any(other["id"] != source["id"] for other in namesakes):
+        return source["id"]
+    return ", ".join(
+        str(value)
+        for key, value in source["default_params"].items()
+        if any(other["default_params"].get(key) != value for other in namesakes)
+    )
+
+
+def _source_options(sources: list[SourceDict]) -> dict[str, SourceDict]:
+    """Map the searchable picker's visible values to their catalog entries."""
+    titles = Counter(source["title"] for source in sources)
+    namesakes: dict[tuple[str, str], list[SourceDict]] = {}
+    for source in sources:
+        namesakes.setdefault((source["title"], source["module"]), []).append(source)
+    options: dict[str, SourceDict] = {}
+    for source in sources:
+        title = source["title"]
+        base = title
+        if titles[title] > 1:
+            module = source["module"]
+            difference = _source_difference(source, namesakes[title, module])
+            base = (
+                f"{title} ({module}: {difference})"
+                if difference
+                else f"{title} ({module})"
+            )
+        label = base
+        number = 2
+        while label in options or (label != title and label in titles):
+            label = f"{base} ({number})"
+            number += 1
+        options[label] = source
+    return options
 
 
 class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call-arg]
@@ -565,13 +606,22 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
         self, info: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         self._country = cast(str, self._country)
-        sources = self._sources[self._country]
+        options = _source_options(self._sources[self._country])
+        errors = {}
+        if info is not None:
+            source = options.get(info[CONF_SOURCE_NAME])
+            if source is not None:
+                self._source = source["module"]
+                self._title = source["title"]
+                self._id = source["id"]
+                self._extra_info_default_params = source["default_params"]
+                return await self.async_step_args()
+            errors[CONF_SOURCE_NAME] = "invalid_source"
+
+        # HA's searchable picker can render the submitted value after selection.
+        # Use the human-readable label for both, and accept catalog entries only.
         sources_options = [SelectOptionDict(value="", label="")] + [
-            SelectOptionDict(
-                value=_source_option_value(x),
-                label=f"{x['title']} ({x['module']})",
-            )
-            for x in sources
+            SelectOptionDict(value=label, label=label) for label in options
         ]
 
         SCHEMA = vol.Schema(
@@ -587,28 +637,6 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
                 )
             }
         )
-
-        errors = {}
-        if info is not None:
-            if not (
-                "\t" in info[CONF_SOURCE_NAME]
-                and info[CONF_SOURCE_NAME].split("\t")[0]
-                in [x["module"] for x in sources]
-            ):
-                errors[CONF_SOURCE_NAME] = "invalid_source"
-            else:
-                self._source = info[CONF_SOURCE_NAME].split("\t")[0]
-                self._title = info[CONF_SOURCE_NAME].split("\t")[1]
-                self._id = info[CONF_SOURCE_NAME].split("\t")[2]
-                self._extra_info_default_params = next(
-                    (
-                        x["default_params"]
-                        for x in self._sources[self._country]
-                        if info[CONF_SOURCE_NAME] == _source_option_value(x)
-                    ),
-                    {},
-                )
-                return await self.async_step_args()
 
         return self.async_show_form(step_id="source", data_schema=SCHEMA, errors=errors)
 

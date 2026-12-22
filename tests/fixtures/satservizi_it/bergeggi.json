@@ -1,0 +1,35 @@
+{
+  "recorded_at": "2026-12-17",
+  "interactions": [
+    {
+      "key": "GET https://www.satservizi.org/wp-json/infofactory/v1/connections e7cddc2e6e",
+      "method": "GET",
+      "url": "https://www.satservizi.org/wp-json/infofactory/v1/connections",
+      "final_url": "https://www.satservizi.org/wp-json/infofactory/v1/connections?location_id=Bergeggi",
+      "body": "{\"params\":[[\"location_id\",\"Bergeggi\"]]}",
+      "status": 200,
+      "encoding": "UTF-8",
+      "headers": {
+        "server": "nginx",
+        "date": "Thu, 17 Dec 2026 20:48:13 GMT",
+        "content-type": "application/json; charset=UTF-8",
+        "content-encoding": "gzip",
+        "x-frame-options": "SAMEORIGIN",
+        "vary": "Accept-Encoding, Origin",
+        "set-cookie": "__wpdm_client=bca9cd3f0d981b29fee8e40766d52223; path=/; domain=www.satservizi.org; secure; HttpOnly",
+        "x-robots-tag": "noindex",
+        "link": "<https://www.satservizi.org/wp-json/>; rel=\"https://api.w.org/\"",
+        "x-content-type-options": "nosniff, nosniff",
+        "access-control-expose-headers": "X-WP-Total, X-WP-TotalPages, Link",
+        "access-control-allow-headers": "Authorization, X-WP-Nonce, Content-Disposition, Content-MD5, Content-Type, X-HTTP-Method-Override",
+        "allow": "GET",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "interest-cohort=()",
+        "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+        "transfer-encoding": "chunked"
+      },
+      "content_b64": "W3siaWQiOiI2NDA4IiwibG9jYXRpb25faWQiOiJCZXJnZWdnaSIsImxvY2F0aW9uIjoiQmVyZ2VnZ2kiLCJ0eXBlX2lkIjoiVUQiLCJ0eXBlIjoiVUQiLCJnYXJiYWdlX2lkIjoiUmVzaWR1byBzZWNjbyIsImdhcmJhZ2UiOiJSZXNpZHVvIHNlY2NvIiwidGltZV9mcm9tIjoiMTk6MzA6MDAiLCJ0aW1lX3RvIjoiMjQ6MDA6MDAiLCJkYXlfdHlwZSI6IkRPVyIsImRheXMiOlsiNyJdLCJkYXlfZnJvbSI6IjIwMjYtMDEtMDEiLCJkYXlfdG8iOiIyMDI2LTEyLTMxIiwibm90ZXMiOiIifSx7ImlkIjoiNjQwOSIsImxvY2F0aW9uX2lkIjoiQmVyZ2VnZ2kiLCJsb2NhdGlvbiI6IkJlcmdlZ2dpIiwidHlwZV9pZCI6IlVEIiwidHlwZSI6IlVEIiwiZ2FyYmFnZV9pZCI6IlVtaWRvIiwiZ2FyYmFnZSI6IlVtaWRvIiwidGltZV9mcm9tIjoiMTk6MzA6MDAiLCJ0aW1lX3RvIjoiMjQ6MDA6MDAiLCJkYXlfdHlwZSI6IkRPVyIsImRheXMiOlsiMSIsIjUiXSwiZGF5X2Zyb20iOiIyMDI2LTAxLTAxIiwiZGF5X3RvIjoiMjAyNi0wNS0xNCIsIm5vdGVzIjoiIn0seyJpZCI6IjY0MTAiLCJsb2NhdGlvbl9pZCI6IkJlcmdlZ2dpIiwibG9jYXRpb24iOiJCZXJnZWdnaSIsInR5cGVfaWQiOiJVRCIsInR5cGUiOiJVRCIsImdhcmJhZ2VfaWQiOiJVbWlkbyIsImdhcmJhZ2UiOiJVbWlkbyIsInRpbWVfZnJvbSI6IjE5OjMwOjAwIiwidGltZV90byI6IjI0OjAwOjAwIiwiZGF5X3R5cGUiOiJET1ciLCJkYXlzIjpbIjEiLCIzIiwiNSJdLCJkYXlfZnJvbSI6IjIwMjYtMDUtMTUiLCJkYXlfdG8iOiIyMDI2LTA5LTE1Iiwibm90ZXMiOiIifSx7ImlkIjoiNjQxMSIsImxvY2F0aW9uX2lkIjoiQmVyZ2VnZ2kiLCJsb2NhdGlvbiI6IkJlcmdlZ2dpIiwidHlwZV9pZCI6IlVEIiwidHlwZSI6IlVEIiwiZ2FyYmFnZV9pZCI6IlVtaWRvIiwiZ2FyYmFnZSI6IlVtaWRvIiwidGltZV9mcm9tIjoiMTk6MzA6MDAiLCJ0aW1lX3RvIjoiMjQ6MDA6MDAiLCJkYXlfdHlwZSI6IkRPVyIsImRheXMiOlsiMSIsIjUiXSwiZGF5X2Zyb20iOiIyMDI2LTA5LTE2IiwiZGF5X3RvIjoiMjAyNi0xMi0zMSIsIm5vdGVzIjoiIn0seyJpZCI6IjY0MTIiLCJsb2NhdGlvbl9pZCI6IkJlcmdlZ2dpIiwibG9jYXRpb24iOiJCZXJnZWdnaSIsInR5cGVfaWQiOiJVRCIsInR5cGUiOiJVRCIsImdhcmJhZ2VfaWQiOiJDYXJ0YSIsImdhcmJhZ2UiOiJDYXJ0YSIsInRpbWVfZnJvbSI6IjAwOjAwOjAwIiwidGltZV90byI6IjI0OjAwOjAwIiwiZGF5X3R5cGUiOiJET1ciLCJkYXlzIjpbIjEiLCIyIiwiMyIsIjQiLCI1IiwiNiIsIjciXSwiZGF5X2Zyb20iOiIyMDI2LTAxLTAxIiwiZGF5X3RvIjoiMjAyNi0xMi0zMSIsIm5vdGVzIjoiIn0seyJpZCI6IjY0MTMiLCJsb2NhdGlvbl9pZCI6IkJlcmdlZ2dpIiwibG9jYXRpb24iOiJCZXJnZWdnaSIsInR5cGVfaWQiOiJVRCIsInR5cGUiOiJVRCIsImdhcmJhZ2VfaWQiOiJJbWJhbGxhZ2dpIHBsYXN0aWNhIGUgbWV0YWxsaSIsImdhcmJhZ2UiOiJJbWJhbGxhZ2dpIHBsYXN0aWNhIGUgbWV0YWxsaSIsInRpbWVfZnJvbSI6IjAwOjAwOjAwIiwidGltZV90byI6IjI0OjAwOjAwIiwiZGF5X3R5cGUiOiJET1ciLCJkYXlzIjpbIjEiLCIyIiwiMyIsIjQiLCI1IiwiNiIsIjciXSwiZGF5X2Zyb20iOiIyMDI2LTAxLTAxIiwiZGF5X3RvIjoiMjAyNi0xMi0zMSIsIm5vdGVzIjoiIn0seyJpZCI6IjY0MTQiLCJsb2NhdGlvbl9pZCI6IkJlcmdlZ2dpIiwibG9jYXRpb24iOiJCZXJnZWdnaSIsInR5cGVfaWQiOiJVRCIsInR5cGUiOiJVRCIsImdhcmJhZ2VfaWQiOiJWZXRybyIsImdhcmJhZ2UiOiJWZXRybyIsInRpbWVfZnJvbSI6IjAwOjAwOjAwIiwidGltZV90byI6IjI0OjAwOjAwIiwiZGF5X3R5cGUiOiJET1ciLCJkYXlzIjpbIjEiLCIyIiwiMyIsIjQiLCI1IiwiNiIsIjciXSwiZGF5X2Zyb20iOiIyMDI2LTAxLTAxIiwiZGF5X3RvIjoiMjAyNi0xMi0zMSIsIm5vdGVzIjoiIn0seyJpZCI6IjY0MTUiLCJsb2NhdGlvbl9pZCI6IkJlcmdlZ2dpIiwibG9jYXRpb24iOiJCZXJnZWdnaSIsInR5cGVfaWQiOiJVRCIsInR5cGUiOiJVRCIsImdhcmJhZ2VfaWQiOiJJbmdvbWJyYW50aSBlIFJBRUUiLCJnYXJiYWdlIjoiSW5nb21icmFudGkgZSBSQUVFIiwidGltZV9mcm9tIjoiMTk6MzA6MDAiLCJ0aW1lX3RvIjoiMjQ6MDA6MDAiLCJkYXlfdHlwZSI6IkRPVyIsImRheXMiOlsiMiJdLCJkYXlfZnJvbSI6IjIwMjYtMDEtMDEiLCJkYXlfdG8iOiIyMDI2LTEyLTMxIiwibm90ZXMiOiIifSx7ImlkIjoiNjQxNiIsImxvY2F0aW9uX2lkIjoiQmVyZ2VnZ2kiLCJsb2NhdGlvbiI6IkJlcmdlZ2dpIiwidHlwZV9pZCI6IlVEIiwidHlwZSI6IlVEIiwiZ2FyYmFnZV9pZCI6IkZyYXppb25lIHZlZ2V0YWxlIiwiZ2FyYmFnZSI6IkZyYXppb25lIHZlZ2V0YWxlIiwidGltZV9mcm9tIjoiMTk6MzA6MDAiLCJ0aW1lX3RvIjoiMjQ6MDA6MDAiLCJkYXlfdHlwZSI6IkRPVyIsImRheXMiOlsiMiJdLCJkYXlfZnJvbSI6IjIwMjYtMDEtMDEiLCJkYXlfdG8iOiIyMDI2LTEyLTMxIiwibm90ZXMiOiIifV0="
+    }
+  ]
+}

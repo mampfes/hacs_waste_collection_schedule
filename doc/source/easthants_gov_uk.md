@@ -45,6 +45,16 @@ Provide one of: `uprn` or `calendar_number`.
 
 ## Example
 
+### Using uprn
+
+```yaml
+waste_collection_schedule:
+  sources:
+    - name: easthants_gov_uk
+      args:
+        uprn: 1710041123
+```
+
 ### Using calendar_number
 
 ```yaml

@@ -28,10 +28,8 @@ from waste_collection_schedule.transformers import JsonTransformer
 # waste_types.resolve()'s alias languages, so every label is mapped
 # explicitly below; the trailing descriptor(s) are stripped first so the map
 # covers every collection frequency/footnote a provider might use. A label
-# this map (and the stripping) doesn't recognise - e.g. a container-washing
-# reminder or a payment-due-date entry, which are calendar entries but not a
-# waste type at all - is preserved verbatim by the transformer rather than
-# collapsed to OTHER.
+# this map (and the stripping) doesn't recognise is preserved verbatim by the
+# transformer.
 _TRAILING_MARKER_RE = re.compile(r"[\s*]+$")
 _TRAILING_PAREN_RE = re.compile(r"\s*\([^)]*\)\s*$")
 
@@ -50,7 +48,18 @@ def _strip_frequency_suffix(label: str) -> str:
 
 
 TYPE_VALUE_MAP = {
-    "płatność": None,  # Payment reminder, not a waste collection.
+    # Payment reminders, not waste collections.
+    "płatność": None,
+    "termin płatności": None,
+    "terminy płatności": None,
+    # Bin washing and the mobile collection point, which takes many kinds of
+    # waste: real dates without a canonical type (carry_raw_label names them).
+    "mycie i dezynfekcja pojemników - bio": wt.OTHER,
+    "mycie i dezynfekcja pojemników - odpady zmieszane": wt.OTHER,
+    "mycie pojemników bio": wt.OTHER,
+    "mycie pojemników zmieszane": wt.OTHER,
+    "mpszok/ratowice, teren zrekultywowanego składowiska": wt.OTHER,
+    "odzież i tekstylia": wt.TEXTILES,
     "zmieszane": wt.GENERAL_WASTE,
     "odpady zmieszane": wt.GENERAL_WASTE,
     "odpady komunalne zmieszane": wt.GENERAL_WASTE,
@@ -296,8 +305,10 @@ class Source(BaseSource):
         wt.GENERAL_WASTE,
         wt.GLASS,
         wt.ORGANIC,
+        wt.OTHER,
         wt.PAPER,
         wt.RECYCLABLES,
+        wt.TEXTILES,
     ]
 
     retrieve = EcoharmonogramRetriever()
@@ -308,4 +319,5 @@ class Source(BaseSource):
         color_key="color",
         type_value_map=TYPE_VALUE_MAP,
         clean=_strip_frequency_suffix,
+        carry_raw_label=True,
     )

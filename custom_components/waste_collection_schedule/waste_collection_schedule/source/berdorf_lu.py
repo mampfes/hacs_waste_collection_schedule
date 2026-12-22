@@ -62,6 +62,7 @@ class Source(BaseSource):
         # "Altkleidersammlung" was preserved verbatim until the vocabulary
         # gained a textile type (#7097); the shared resolver classifies it now.
         wt.TEXTILES,
+        wt.OTHER,
     ]
 
     TEST_CASES: ClassVar[dict] = {
@@ -94,5 +95,8 @@ class Source(BaseSource):
         type_value_map={
             "PMC": wt.RECYCLABLES,
             _SDK: wt.HAZARDOUS,
-        }
+            # Mixed garden waste and rubble; no canonical type covers both.
+            "Organische und inerte Abfälle": wt.OTHER,
+        },
+        carry_raw_label=True,
     )

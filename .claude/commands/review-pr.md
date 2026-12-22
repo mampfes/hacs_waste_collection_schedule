@@ -59,7 +59,7 @@ If the user requests the SendMessage path (e.g. the execution plan has complex e
 
 Present the execution report to the user.
 
-If execution failed mid-plan, offer the SendMessage fallback to the original planner agent. If a posting command was denied, report that: the hook in `.claude/hooks/guard_bash.py` asks for confirmation on every post, and a background agent's prompt can stay unanswered for a long time. Do not re-run the command from the main session. After a long wait, the head may have moved, so run the comparison in Step 3a again.
+If execution failed mid-plan, offer the SendMessage fallback to the original planner agent. If a posting command was denied, report that: the hook in `.claude/hooks/guard_bash.py` asks for confirmation on every post (unless `WCS_SKIP_POST_CONFIRM=1` is set), and a background agent's prompt can stay unanswered for a long time. Do not re-run the command from the main session. After a long wait, the head may have moved, so run the comparison in Step 3a again.
 
 If the plan posted something, confirm it on GitHub from the main session rather than relying on the executor's report.
 
