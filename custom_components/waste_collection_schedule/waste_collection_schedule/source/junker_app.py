@@ -339,6 +339,8 @@ SERVICE_PROVIDERS = {
     "Lu e Cuccaro Monferrato",
     "Palermo - RAP",
     "Coinger Srl",
+    "S.I.Eco Srl",
+    "Irpiniambiente S.p.A.",
 }
 
 # MUNICIPALITIES that are known to be supported but do not offer a calendar:
@@ -366,6 +368,8 @@ TEST_CASES = {
         "area": "ARCO BONDI' dal civico 1 al civico 2 - Utenze domestiche",
     },
     "Azzate": {"municipality": "Azzate"},
+    "Carnago": {"municipality": "Carnago"},
+    "Mercogliano": {"municipality": "Mercogliano"},
 }
 
 
