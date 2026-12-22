@@ -40,6 +40,7 @@ from waste_collection_schedule.exceptions import (
     SourceArgumentRequiredWithSuggestions,
 )
 from waste_collection_schedule.preprocessors import Preprocessor
+from waste_collection_schedule.service.ICS import IcsEvent
 
 if TYPE_CHECKING:
     from waste_collection_schedule.base_source import BaseSource
@@ -159,10 +160,30 @@ def _warn_expiring(rules: list[dict[str, Any]], today: datetime.date) -> None:
         )
 
 
-class ConnectionsPreprocessor(
-    Preprocessor[list[dict[str, Any]], "tuple[datetime.date, str]"]
-):
-    """Expand SAT connection rules into ``(date, waste label)`` rows.
+def _description(rule: dict[str, Any]) -> str | None:
+    """Put-out window and SAT notes for the calendar event description.
+
+    ``time_from``/``time_to`` are the put-out window (e.g. 20:00-24:00);
+    an all-day 00:00-24:00 window carries no information and is omitted.
+    ``notes`` is free text SAT publishes with the rule.
+    """
+    parts = []
+    start = str(rule.get("time_from") or "")[:5]
+    end = str(rule.get("time_to") or "")[:5]
+    if start and end and (start, end) != ("00:00", "24:00"):
+        parts.append(f"Esporre dalle {start} alle {end}")
+    notes = " ".join(str(rule.get("notes") or "").split())
+    if notes:
+        parts.append(_repair(notes))
+    return ". ".join(parts) or None
+
+
+class ConnectionsPreprocessor(Preprocessor[list[dict[str, Any]], IcsEvent]):
+    """Expand SAT connection rules into calendar events.
+
+    Each event carries the waste label as title and the put-out window
+    plus any SAT notes as description, which ``ICSTransformer`` carries
+    onto the collection.
 
     Args:
         municipality: config param naming the municipality, blamed when SAT
@@ -180,7 +201,7 @@ class ConnectionsPreprocessor(
         self,
         records: list[dict[str, Any]],
         source: "BaseSource | None" = None,
-    ) -> list[tuple[datetime.date, str]]:
+    ) -> list[IcsEvent]:
         params = source.params if source is not None else {}
         municipality = params.get(self._municipality)
         if not records:
@@ -218,7 +239,11 @@ class ConnectionsPreprocessor(
         ]
         _warn_expiring(selected_rules, datetime.date.today())
         rows = {
-            (day, " ".join(str(rule.get("garbage") or "").split()))
+            IcsEvent(
+                day,
+                " ".join(str(rule.get("garbage") or "").split()),
+                description=_description(rule),
+            )
             for rule in selected_rules
             for day in _rule_dates(rule)
         }

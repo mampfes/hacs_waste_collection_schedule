@@ -89,3 +89,32 @@ def test_expiry_warning_when_calendar_already_empty(caplog):
     assert rows == []
     (warning,) = _warnings(caplog)
     assert "Umido" in warning
+
+
+def test_description_carries_putout_window_and_notes():
+    rule = _rule(
+        "Umido",
+        TODAY + datetime.timedelta(days=200),
+        time_from="20:00:00",
+        time_to="24:00:00",
+        notes="  Sacchetto   compostabile ",
+    )
+    rows = ConnectionsPreprocessor()([rule])
+    assert rows
+    assert all(
+        r.description == "Esporre dalle 20:00 alle 24:00. Sacchetto compostabile"
+        for r in rows
+    )
+    assert all(r.title == "Umido" for r in rows)
+
+
+def test_description_omits_all_day_window():
+    rule = _rule(
+        "Umido",
+        TODAY + datetime.timedelta(days=200),
+        time_from="00:00:00",
+        time_to="24:00:00",
+        notes="",
+    )
+    rows = ConnectionsPreprocessor()([rule])
+    assert rows and all(r.description is None for r in rows)
