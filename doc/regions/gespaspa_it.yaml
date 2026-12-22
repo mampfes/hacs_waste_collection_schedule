@@ -1,0 +1,177 @@
+---
+# Municipality registry for the gespaspa_it source (GESPA S.p.A.,
+# ex SERIT, Verona Nord eco-calendars, gespaspa.it).
+#
+# Build-time only: each entry becomes its own README / sources.json
+# listing with the calendar pre-filled, via regions.from_yaml() in
+# source/gespaspa_it.py. The source does not read this file at
+# fetch time; the calendar -> PDF file mapping lives in
+# service/Gespa.py.
+#
+# Verified against the live index on 2026-12-22: 76 dated PDF
+# calendars, 82 municipality-zone listings (six booklets print
+# two zones side by side and are listed once per zone).
+- title: Affi (VR)
+  calendar: Affi
+- title: Arcole Zona Blu (VR)
+  calendar: Arcole Zona Blu
+- title: Arcole Zona Gialla (VR)
+  calendar: Arcole Zona Gialla
+- title: Badia Calavena (VR)
+  calendar: Badia Calavena
+- title: Bosco Chiesanuova Zona A (VR)
+  calendar: Bosco Chiesanuova Zona A
+- title: Bosco Chiesanuova Zona B (VR)
+  calendar: Bosco Chiesanuova Zona B
+- title: Brentino Belluno (VR)
+  calendar: Brentino Belluno
+- title: Brenzone sul Garda (Prada, Fasse) (VR)
+  calendar: Brenzone sul Garda (Prada, Fasse)
+- title: Brenzone sul Garda (Capoluogo, Zona Costiera) (VR)
+  calendar: Brenzone sul Garda (Capoluogo, Zona Costiera)
+- title: Bussolengo Zona A (VR)
+  calendar: Bussolengo Zona A
+- title: Bussolengo Zona B (VR)
+  calendar: Bussolengo Zona B
+- title: Bussolengo (grandi utenze) (VR)
+  calendar: Bussolengo (grandi utenze)
+- title: Buttapietra (VR)
+  calendar: Buttapietra
+- title: Caldiero (VR)
+  calendar: Caldiero
+- title: Caprino Veronese Zona Blu (VR)
+  calendar: Caprino Veronese Zona Blu
+- title: Caprino Veronese Zona Verde (VR)
+  calendar: Caprino Veronese Zona Verde
+- title: Castel D'Azzano (VR)
+  calendar: Castel D'Azzano
+- title: Castelnuovo del Garda (VR)
+  calendar: Castelnuovo del Garda
+- title: Cavaion Veronese Zona A (VR)
+  calendar: Cavaion Veronese Zona A
+- title: Cavaion Veronese Zona B (VR)
+  calendar: Cavaion Veronese Zona B
+- title: Cazzano di Tramigna (Contrade) (VR)
+  calendar: Cazzano di Tramigna (Contrade)
+- title: Cazzano di Tramigna (Capoluogo) (VR)
+  calendar: Cazzano di Tramigna (Capoluogo)
+- title: Cerro Veronese (VR)
+  calendar: Cerro Veronese
+- title: Colognola ai Colli (VR)
+  calendar: Colognola ai Colli
+- title: Costermano sul Garda (utenze commerciali) (VR)
+  calendar: Costermano sul Garda (utenze commerciali)
+- title: Costermano sul Garda (utenze domestiche) (VR)
+  calendar: Costermano sul Garda (utenze domestiche)
+- title: Dolcè (VR)
+  calendar: Dolcè
+- title: Fumane Zona A (VR)
+  calendar: Fumane Zona A
+- title: Fumane Zona B (VR)
+  calendar: Fumane Zona B
+- title: Garda (VR)
+  calendar: Garda
+- title: Grezzana Zona A (VR)
+  calendar: Grezzana Zona A
+- title: Grezzana Zona B (VR)
+  calendar: Grezzana Zona B
+- title: Illasi (VR)
+  calendar: Illasi
+- title: Lavagno (VR)
+  calendar: Lavagno
+- title: Lazise (utenze domestiche) (VR)
+  calendar: Lazise (utenze domestiche)
+- title: Lazise (utenze commerciali Colà) (VR)
+  calendar: Lazise (utenze commerciali Colà)
+- title: Lazise (utenze commerciali Lazise, Pacengo) (VR)
+  calendar: Lazise (utenze commerciali Lazise, Pacengo)
+- title: Marano di Valpolicella (VR)
+  calendar: Marano di Valpolicella
+- title: Mezzane di Sotto (VR)
+  calendar: Mezzane di Sotto
+- title: Montecchia di Crosara (VR)
+  calendar: Montecchia di Crosara
+- title: Monteforte d'Alpone (VR)
+  calendar: Monteforte d'Alpone
+- title: Mozzecane Zona A (VR)
+  calendar: Mozzecane Zona A
+- title: Mozzecane Zona B (VR)
+  calendar: Mozzecane Zona B
+- title: Negrar di Valpolicella Zona A (VR)
+  calendar: Negrar di Valpolicella Zona A
+- title: Negrar di Valpolicella Zona B (VR)
+  calendar: Negrar di Valpolicella Zona B
+- title: Pastrengo (VR)
+  calendar: Pastrengo
+- title: Pescantina Zona A1 (VR)
+  calendar: Pescantina Zona A1
+- title: Pescantina Zona A2 (VR)
+  calendar: Pescantina Zona A2
+- title: Pescantina Zona B1 (VR)
+  calendar: Pescantina Zona B1
+- title: Pescantina Zona B2 (VR)
+  calendar: Pescantina Zona B2
+- title: Peschiera del Garda (VR)
+  calendar: Peschiera del Garda
+- title: Povegliano Veronese Zona Blu (VR)
+  calendar: Povegliano Veronese Zona Blu
+- title: Povegliano Veronese Zona Gialla (VR)
+  calendar: Povegliano Veronese Zona Gialla
+- title: Rivoli Veronese (VR)
+  calendar: Rivoli Veronese
+- title: Roncà (VR)
+  calendar: Roncà
+- title: Roverè Veronese (San Vitale, San Rocco) (VR)
+  calendar: Roverè Veronese (San Vitale, San Rocco)
+- title: San Bonifacio Zona Blu (VR)
+  calendar: San Bonifacio Zona Blu
+- title: San Bonifacio Zona Rossa (VR)
+  calendar: San Bonifacio Zona Rossa
+- title: San Giovanni Ilarione (VR)
+  calendar: San Giovanni Ilarione
+- title: San Martino Buon Albergo (VR)
+  calendar: San Martino Buon Albergo
+- title: San Mauro di Saline (Velo, San Francesco) (VR)
+  calendar: San Mauro di Saline (Velo, San Francesco)
+- title: San Pietro in Cariano Zona A (VR)
+  calendar: San Pietro in Cariano Zona A
+- title: San Pietro in Cariano Zona B (VR)
+  calendar: San Pietro in Cariano Zona B
+- title: San Zeno di Montagna (utenze commerciali) (VR)
+  calendar: San Zeno di Montagna (utenze commerciali)
+- title: San Zeno di Montagna (utenze domestiche) (VR)
+  calendar: San Zeno di Montagna (utenze domestiche)
+- title: Sant'Ambrogio di Valpolicella Zona A (VR)
+  calendar: Sant'Ambrogio di Valpolicella Zona A
+- title: Sant'Ambrogio di Valpolicella Zona B (VR)
+  calendar: Sant'Ambrogio di Valpolicella Zona B
+- title: Selva di Progno (VR)
+  calendar: Selva di Progno
+- title: Soave (VR)
+  calendar: Soave
+- title: Sona Zona Gialla (VR)
+  calendar: Sona Zona Gialla
+- title: Sona Zona Rossa (VR)
+  calendar: Sona Zona Rossa
+- title: Sona Zona Verde (VR)
+  calendar: Sona Zona Verde
+- title: Tregnago (VR)
+  calendar: Tregnago
+- title: Valeggio sul Mincio Zona A (VR)
+  calendar: Valeggio sul Mincio Zona A
+- title: Valeggio sul Mincio Zona B (VR)
+  calendar: Valeggio sul Mincio Zona B
+- title: Vestenanova (VR)
+  calendar: Vestenanova
+- title: Villafranca di Verona Zona Arancio (VR)
+  calendar: Villafranca di Verona Zona Arancio
+- title: Villafranca di Verona Zona Gialla A (VR)
+  calendar: Villafranca di Verona Zona Gialla A
+- title: Villafranca di Verona Zona Gialla B (VR)
+  calendar: Villafranca di Verona Zona Gialla B
+- title: Villafranca di Verona Zona Viola A (VR)
+  calendar: Villafranca di Verona Zona Viola A
+- title: Villafranca di Verona Zona Viola B (VR)
+  calendar: Villafranca di Verona Zona Viola B
+- title: Villafranca di Verona Zona ZAI (VR)
+  calendar: Villafranca di Verona Zona ZAI
