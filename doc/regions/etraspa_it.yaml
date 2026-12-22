@@ -1,0 +1,132 @@
+# Municipalities served by ETRA S.p.A. (Veneto) whose street-level
+# calendar ETRA actually publishes, verified 2026-12-22 one by one
+# against www.etraspa.it: every entry below returned dated
+# collections for a sample street/house number (previous, current
+# and next month).
+#
+# Each entry becomes its own listing in README.md / sources.json,
+# with the `municipality` param pre-filled exactly as ETRA spells
+# it, via regions.from_yaml() in source/etraspa_it.py. Street and
+# house number are still entered by the user; the source does not
+# read this file at fetch time.
+#
+# ETRA lists 72 municipality entries (62 comuni; Lusiana Conco and
+# Valbrenta split by former comune) but publishes no calendar for
+# 17 of them, so they are deliberately not listed here: Asiago,
+# Battaglia Terme, Enego, Foza, Gallio, Lusiana Conco (both),
+# Noventa Padovana, Pove del Grappa, Resana, Roana, Rotzo,
+# Solagna and Valbrenta (all four). They still resolve in the
+# source's municipality dropdown and fail loudly (RAISE_ON_EMPTY)
+# until ETRA publishes their calendars.
+- title: Bassano del Grappa
+  municipality: BASSANO DEL GRAPPA
+- title: Borgoricco
+  municipality: BORGORICCO
+- title: Cadoneghe
+  municipality: CADONEGHE
+- title: Campo San Martino
+  municipality: CAMPO SAN MARTINO
+- title: Campodarsego
+  municipality: CAMPODARSEGO
+- title: Campodoro
+  municipality: CAMPODORO
+- title: Camposampiero
+  municipality: CAMPOSAMPIERO
+- title: Carmignano di Brenta
+  municipality: CARMIGNANO DI BRENTA
+- title: Cartigliano
+  municipality: CARTIGLIANO
+- title: Cassola
+  municipality: CASSOLA
+- title: Cervarese Santa Croce
+  municipality: CERVARESE SANTA CROCE
+- title: Cittadella
+  municipality: CITTADELLA
+- title: Colceresa
+  municipality: COLCERESA
+- title: Curtarolo
+  municipality: CURTAROLO
+- title: Fontaniva
+  municipality: FONTANIVA
+- title: Galliera Veneta
+  municipality: GALLIERA VENETA
+- title: Galzignano Terme
+  municipality: GALZIGNANO TERME
+- title: Gazzo
+  municipality: GAZZO
+- title: Grantorto
+  municipality: GRANTORTO
+- title: Limena
+  municipality: LIMENA
+- title: Loreggia
+  municipality: LOREGGIA
+- title: Marostica
+  municipality: MAROSTICA
+- title: Massanzago
+  municipality: MASSANZAGO
+- title: Mestrino
+  municipality: MESTRINO
+- title: Montegrotto Terme
+  municipality: MONTEGROTTO TERME
+- title: Mussolente
+  municipality: MUSSOLENTE
+- title: Nove
+  municipality: NOVE
+- title: Pianezze
+  municipality: PIANEZZE
+- title: Piazzola sul Brenta
+  municipality: PIAZZOLA SUL BRENTA
+- title: Piombino Dese
+  municipality: PIOMBINO DESE
+- title: Pozzoleone
+  municipality: POZZOLEONE
+- title: Romano d'Ezzelino
+  municipality: ROMANO D'EZZELINO
+- title: Rossano Veneto
+  municipality: ROSSANO VENETO
+- title: Rosà
+  municipality: ROSÀ
+- title: Rovolon
+  municipality: ROVOLON
+- title: Rubano
+  municipality: RUBANO
+- title: Saccolongo
+  municipality: SACCOLONGO
+- title: San Giorgio delle Pertiche
+  municipality: SAN GIORGIO DELLE PERTICHE
+- title: San Giorgio in Bosco
+  municipality: SAN GIORGIO IN BOSCO
+- title: San Martino di Lupari
+  municipality: SAN MARTINO DI LUPARI
+- title: San Pietro in Gu
+  municipality: SAN PIETRO IN GU
+- title: Santa Giustina in Colle
+  municipality: SANTA GIUSTINA IN COLLE
+- title: Saonara
+  municipality: SAONARA
+- title: Schiavon
+  municipality: SCHIAVON
+- title: Selvazzano Dentro
+  municipality: SELVAZZANO DENTRO
+- title: Teolo
+  municipality: TEOLO
+- title: Tezze sul Brenta
+  municipality: TEZZE SUL BRENTA
+- title: Tombolo
+  municipality: TOMBOLO
+- title: Torreglia
+  municipality: TORREGLIA
+- title: Trebaseleghe
+  municipality: TREBASELEGHE
+- title: Veggiano
+  municipality: VEGGIANO
+- title: Vigodarzere
+  municipality: VIGODARZERE
+- title: Vigonza
+  municipality: VIGONZA
+- title: Villa del Conte
+  municipality: VILLA DEL CONTE
+- title: Villafranca Padovana
+  municipality: VILLAFRANCA PADOVANA
+- title: Villanova di Camposampiero
+  municipality: VILLANOVA DI CAMPOSAMPIERO
