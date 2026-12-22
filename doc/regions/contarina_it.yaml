@@ -1,3 +1,4 @@
+---
 # Municipality/zone registry for the contarina_it source (Contarina, Priula
 # basin, province of Treviso). Build-time only: each entry becomes its own
 # listing with the zone pre-filled, via regions.from_yaml().
