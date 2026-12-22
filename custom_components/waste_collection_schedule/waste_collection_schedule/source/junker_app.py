@@ -338,6 +338,7 @@ SERVICE_PROVIDERS = {
     "San Giovanni Teatino",
     "Lu e Cuccaro Monferrato",
     "Palermo - RAP",
+    "Coinger Srl",
 }
 
 # MUNICIPALITIES that are known to be supported but do not offer a calendar:
@@ -364,6 +365,7 @@ TEST_CASES = {
         "municipality": "Palermo",
         "area": "ARCO BONDI' dal civico 1 al civico 2 - Utenze domestiche",
     },
+    "Azzate": {"municipality": "Azzate"},
 }
 
 
