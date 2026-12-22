@@ -337,6 +337,7 @@ SERVICE_PROVIDERS = {
     "Scalea",
     "San Giovanni Teatino",
     "Lu e Cuccaro Monferrato",
+    "Palermo - RAP",
 }
 
 # MUNICIPALITIES that are known to be supported but do not offer a calendar:
@@ -359,6 +360,10 @@ TEST_CASES = {
     },
     "Capannori, Via Fillungo": {"municipality": "Capannori", "area": "Via Fillungo"},
     "Appignano, Zona Centro": {"municipality": "Appignano", "area": "Zona Centro"},
+    "Palermo, Arco Bondì": {
+        "municipality": "Palermo",
+        "area": "ARCO BONDI' dal civico 1 al civico 2 - Utenze domestiche",
+    },
 }
 
 
