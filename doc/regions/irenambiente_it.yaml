@@ -1,0 +1,483 @@
+---
+# Municipalities served through servizi.irenambiente.it (Iren Ambiente,
+# Amiat, ASM Vercelli, Acam Ambiente and San Germano - Gruppo Iren).
+#
+# Each entry becomes its own listing in README.md / sources.json, with the
+# `city` param pre-filled, via regions.from_yaml() in
+# source/irenambiente_it.py. The source does not read this file at fetch
+# time; street and house number are still entered by the user.
+#
+# Verified 2026-12-22 against the official municipality list on
+# https://servizi.irenambiente.it/comune/Info.html (232 municipalities:
+# Iren Ambiente Piacenza 46, Parma 39, Reggio Emilia 34, Acam Ambiente
+# 32, ASM Vercelli 26, San Germano for CEC Cuneo 54, Amiat 1) and the
+# comuni autocomplete API behind the calendar page: every municipality
+# resolves there. Five resolve under a shorter API name than the list
+# shows, kept in `city` so the pre-filled value matches exactly:
+# Fornovo Taro, Reggio Emilia, Borghetto Vara, Ricco' Del Golfo and
+# Santo Stefano Magra. A street-level calendar was sampled live for
+# Piacenza, Parma, Reggio Emilia, La Spezia, Vercelli, Cuneo and Torino.
+- title: Acceglio
+  city: Acceglio
+- title: Agazzano
+  city: Agazzano
+- title: Aisone
+  city: Aisone
+- title: Albinea
+  city: Albinea
+- title: Alseno
+  city: Alseno
+- title: Alta Val Tidone
+  city: Alta Val Tidone
+- title: Ameglia
+  city: Ameglia
+- title: Arcola
+  city: Arcola
+- title: Argentera
+  city: Argentera
+- title: Asigliano Vercellese
+  city: Asigliano Vercellese
+- title: Bagnolo In Piano
+  city: Bagnolo In Piano
+- title: Baiso
+  city: Baiso
+- title: Beinette
+  city: Beinette
+- title: Berceto
+  city: Berceto
+- title: Bernezzo
+  city: Bernezzo
+- title: Besenzone
+  city: Besenzone
+- title: Bettola
+  city: Bettola
+- title: Beverino
+  city: Beverino
+- title: "Bianzè"
+  city: "Bianzè"
+- title: Bibbiano
+  city: Bibbiano
+- title: Bobbio
+  city: Bobbio
+- title: Bolano
+  city: Bolano
+- title: Bonassola
+  city: Bonassola
+- title: Borghetto Di Vara
+  city: Borghetto Vara
+- title: Borgo San Dalmazzo
+  city: Borgo San Dalmazzo
+- title: Borgo Val Di Taro
+  city: Borgo Val Di Taro
+- title: Borgo Vercelli
+  city: Borgo Vercelli
+- title: Borgonovo Val Tidone
+  city: Borgonovo Val Tidone
+- title: Boves
+  city: Boves
+- title: Brugnato
+  city: Brugnato
+- title: Busca
+  city: Busca
+- title: Busseto
+  city: Busseto
+- title: Cadelbosco Di Sopra
+  city: Cadelbosco Di Sopra
+- title: Cadeo
+  city: Cadeo
+- title: Calendasco
+  city: Calendasco
+- title: Calestano
+  city: Calestano
+- title: Calice Al Cornoviglio
+  city: Calice Al Cornoviglio
+- title: Campagnola Emilia
+  city: Campagnola Emilia
+- title: Campegine
+  city: Campegine
+- title: Canosio
+  city: Canosio
+- title: Canossa
+  city: Canossa
+- title: Caorso
+  city: Caorso
+- title: Caraglio
+  city: Caraglio
+- title: Caresana
+  city: Caresana
+- title: Caresanablot
+  city: Caresanablot
+- title: Carpaneto Piacentino
+  city: Carpaneto Piacentino
+- title: Carpineti
+  city: Carpineti
+- title: Carro
+  city: Carro
+- title: Carrodano
+  city: Carrodano
+- title: Cartignano
+  city: Cartignano
+- title: Casalgrande
+  city: Casalgrande
+- title: Casina
+  city: Casina
+- title: Castel San Giovanni
+  city: Castel San Giovanni
+- title: "Castell'Arquato"
+  city: "Castell'Arquato"
+- title: Castellarano
+  city: Castellarano
+- title: Castelletto Stura
+  city: Castelletto Stura
+- title: Castelmagno
+  city: Castelmagno
+- title: Castelnovo Di Sotto
+  city: Castelnovo Di Sotto
+- title: "Castelnovo Ne' Monti"
+  city: "Castelnovo Ne' Monti"
+- title: Castelnuovo Magra
+  city: Castelnuovo Magra
+- title: Castelvetro Piacentino
+  city: Castelvetro Piacentino
+- title: Cavriago
+  city: Cavriago
+- title: Celle Di Macra
+  city: Celle Di Macra
+- title: Centallo
+  city: Centallo
+- title: Cerignale
+  city: Cerignale
+- title: Cervasca
+  city: Cervasca
+- title: Chiusa Di Pesio
+  city: Chiusa Di Pesio
+- title: Cigliano
+  city: Cigliano
+- title: Coli
+  city: Coli
+- title: Collecchio
+  city: Collecchio
+- title: Colorno
+  city: Colorno
+- title: Compiano
+  city: Compiano
+- title: Corniglio
+  city: Corniglio
+- title: Correggio
+  city: Correggio
+- title: Corte Brugnatella
+  city: Corte Brugnatella
+- title: Cortemaggiore
+  city: Cortemaggiore
+- title: Costanzana
+  city: Costanzana
+- title: Crescentino
+  city: Crescentino
+- title: Cuneo
+  city: Cuneo
+- title: Deiva Marina
+  city: Deiva Marina
+- title: Demonte
+  city: Demonte
+- title: Desana
+  city: Desana
+- title: Dronero
+  city: Dronero
+- title: Elva
+  city: Elva
+- title: Entracque
+  city: Entracque
+- title: Fabbrico
+  city: Fabbrico
+- title: Farini
+  city: Farini
+- title: Felino
+  city: Felino
+- title: Ferriere
+  city: Ferriere
+- title: "Fiorenzuola D'Arda"
+  city: "Fiorenzuola D'Arda"
+- title: Follo
+  city: Follo
+- title: Fontanellato
+  city: Fontanellato
+- title: Fontanetto Po
+  city: Fontanetto Po
+- title: Fontevivo
+  city: Fontevivo
+- title: Fornovo Di Taro
+  city: Fornovo Taro
+- title: Framura
+  city: Framura
+- title: Gaiola
+  city: Gaiola
+- title: Gattatico
+  city: Gattatico
+- title: Gazzola
+  city: Gazzola
+- title: Gossolengo
+  city: Gossolengo
+- title: Gragnano Trebbiense
+  city: Gragnano Trebbiense
+- title: Gropparello
+  city: Gropparello
+- title: La Spezia
+  city: La Spezia
+- title: Lamporo
+  city: Lamporo
+- title: Langhirano
+  city: Langhirano
+- title: Lerici
+  city: Lerici
+- title: "Lesignano De' Bagni"
+  city: "Lesignano De' Bagni"
+- title: Levanto
+  city: Levanto
+- title: Lignana
+  city: Lignana
+- title: Limone Piemonte
+  city: Limone Piemonte
+- title: Livorno Ferraris
+  city: Livorno Ferraris
+- title: "Lugagnano Val D'Arda"
+  city: "Lugagnano Val D'Arda"
+- title: Luni
+  city: Luni
+- title: Macra
+  city: Macra
+- title: Maissana
+  city: Maissana
+- title: Margarita
+  city: Margarita
+- title: Marmora
+  city: Marmora
+- title: Medesano
+  city: Medesano
+- title: Moiola
+  city: Moiola
+- title: Monchio Delle Corti
+  city: Monchio Delle Corti
+- title: Montanera
+  city: Montanera
+- title: Montecchio Emilia
+  city: Montecchio Emilia
+- title: Montechiarugolo
+  city: Montechiarugolo
+- title: Montemale Di Cuneo
+  city: Montemale Di Cuneo
+- title: Monterosso Al Mare
+  city: Monterosso Al Mare
+- title: Monterosso Grana
+  city: Monterosso Grana
+- title: "Monticelli D'Ongina"
+  city: "Monticelli D'Ongina"
+- title: Morfasso
+  city: Morfasso
+- title: Morozzo
+  city: Morozzo
+- title: "Motta De' Conti"
+  city: "Motta De' Conti"
+- title: Neviano Degli Arduini
+  city: Neviano Degli Arduini
+- title: Noceto
+  city: Noceto
+- title: Ottone
+  city: Ottone
+- title: Palanzano
+  city: Palanzano
+- title: Palazzolo Vercellese
+  city: Palazzolo Vercellese
+- title: Parma
+  city: Parma
+- title: Pellegrino Parmense
+  city: Pellegrino Parmense
+- title: Pertengo
+  city: Pertengo
+- title: Peveragno
+  city: Peveragno
+- title: Pezzana
+  city: Pezzana
+- title: Piacenza
+  city: Piacenza
+- title: Pianello Val Tidone
+  city: Pianello Val Tidone
+- title: Pianfei
+  city: Pianfei
+- title: Pietraporzio
+  city: Pietraporzio
+- title: Pignone
+  city: Pignone
+- title: Piozzano
+  city: Piozzano
+- title: Podenzano
+  city: Podenzano
+- title: Polesine Zibello
+  city: Polesine Zibello
+- title: "Ponte Dell'Olio"
+  city: "Ponte Dell'Olio"
+- title: Pontenure
+  city: Pontenure
+- title: Portovenere
+  city: Portovenere
+- title: Pradleves
+  city: Pradleves
+- title: Prarolo
+  city: Prarolo
+- title: Prazzo
+  city: Prazzo
+- title: Quattro Castella
+  city: Quattro Castella
+- title: "Reggio Nell'Emilia"
+  city: Reggio Emilia
+- title: "Riccò Del Golfo Di Spezia"
+  city: "Ricco' Del Golfo"
+- title: Rio Saliceto
+  city: Rio Saliceto
+- title: Riomaggiore
+  city: Riomaggiore
+- title: Rittana
+  city: Rittana
+- title: Rive
+  city: Rive
+- title: Rivergaro
+  city: Rivergaro
+- title: Roaschia
+  city: Roaschia
+- title: Robilante
+  city: Robilante
+- title: Roccabianca
+  city: Roccabianca
+- title: Roccabruna
+  city: Roccabruna
+- title: Roccasparvera
+  city: Roccasparvera
+- title: Roccavione
+  city: Roccavione
+- title: Rocchetta Di Vara
+  city: Rocchetta Di Vara
+- title: Rolo
+  city: Rolo
+- title: Ronsecco
+  city: Ronsecco
+- title: Rottofreno
+  city: Rottofreno
+- title: Rubiera
+  city: Rubiera
+- title: Sala Baganza
+  city: Sala Baganza
+- title: Sali Vercellese
+  city: Sali Vercellese
+- title: Salsomaggiore Terme
+  city: Salsomaggiore Terme
+- title: Saluggia
+  city: Saluggia
+- title: Sambuco
+  city: Sambuco
+- title: San Damiano Macra
+  city: San Damiano Macra
+- title: San Giorgio Piacentino
+  city: San Giorgio Piacentino
+- title: San Martino In Rio
+  city: San Martino In Rio
+- title: San Pietro In Cerro
+  city: San Pietro In Cerro
+- title: "San Polo D'Enza"
+  city: "San Polo D'Enza"
+- title: San Secondo Parmense
+  city: San Secondo Parmense
+- title: "Sant'Ilario D'Enza"
+  city: "Sant'Ilario D'Enza"
+- title: Santo Stefano Di Magra
+  city: Santo Stefano Magra
+- title: Sarmato
+  city: Sarmato
+- title: Sarzana
+  city: Sarzana
+- title: Scandiano
+  city: Scandiano
+- title: Sesta Godano
+  city: Sesta Godano
+- title: Sissa Trecasali
+  city: Sissa Trecasali
+- title: Solignano
+  city: Solignano
+- title: Soragna
+  city: Soragna
+- title: Sorbolo Mezzani
+  city: Sorbolo Mezzani
+- title: Stroppiana
+  city: Stroppiana
+- title: Stroppo
+  city: Stroppo
+- title: Tarantasca
+  city: Tarantasca
+- title: Terenzo
+  city: Terenzo
+- title: Tizzano Val Parma
+  city: Tizzano Val Parma
+- title: Toano
+  city: Toano
+- title: Torino
+  city: Torino
+- title: Tornolo
+  city: Tornolo
+- title: Torrile
+  city: Torrile
+- title: Traversetolo
+  city: Traversetolo
+- title: Travo
+  city: Travo
+- title: Tricerro
+  city: Tricerro
+- title: Trino
+  city: Trino
+- title: Valdieri
+  city: Valdieri
+- title: Valgrana
+  city: Valgrana
+- title: Valloriate
+  city: Valloriate
+- title: Valmozzola
+  city: Valmozzola
+- title: "Varano De' Melegari"
+  city: "Varano De' Melegari"
+- title: Varese Ligure
+  city: Varese Ligure
+- title: Varsi
+  city: Varsi
+- title: Ventasso
+  city: Ventasso
+- title: Vercelli
+  city: Vercelli
+- title: Vernante
+  city: Vernante
+- title: Vernasca
+  city: Vernasca
+- title: Vernazza
+  city: Vernazza
+- title: Vetto
+  city: Vetto
+- title: Vezzano Ligure
+  city: Vezzano Ligure
+- title: Vezzano Sul Crostolo
+  city: Vezzano Sul Crostolo
+- title: Viano
+  city: Viano
+- title: Vignolo
+  city: Vignolo
+- title: Vigolzone
+  city: Vigolzone
+- title: Villa Minozzo
+  city: Villa Minozzo
+- title: "Villanova Sull'Arda"
+  city: "Villanova Sull'Arda"
+- title: Villar San Costanzo
+  city: Villar San Costanzo
+- title: Vinadio
+  city: Vinadio
+- title: Zerba
+  city: Zerba
+- title: Ziano Piacentino
+  city: Ziano Piacentino
+- title: Zignago
+  city: Zignago

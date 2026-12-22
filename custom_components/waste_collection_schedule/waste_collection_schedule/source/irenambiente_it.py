@@ -1,5 +1,6 @@
 from typing import ClassVar, final
 
+from waste_collection_schedule import regions
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import city, house_number, street
@@ -63,6 +64,11 @@ class Source(BaseSource):
         street(),
         house_number(),
     )
+
+    # One discoverable listing per municipality served through
+    # servizi.irenambiente.it, with `city` pre-filled; see
+    # doc/regions/irenambiente_it.yaml.
+    REGIONS = regions.from_yaml("irenambiente_it", city="city")
 
     retrieve = CalendarRetriever()
     parse = CalendarParser()
