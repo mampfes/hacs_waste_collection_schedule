@@ -3266,7 +3266,8 @@ def _brighton_hove_fetch(rows, **params):
     """Brighton & Hove collections for a jobs reply holding ``rows``.
 
     Each row is ``(Collection_type, BartecStatus, BartecJobID, IsPast, date)``,
-    shaped like the portal's ``Collections.CollectionsReturned`` objects.
+    shaped like the portal's ``Collections.CollectionsReturned`` objects; a
+    ``None`` date leaves ``collectionDateParse`` empty.
     """
     import datetime as dt
     from types import SimpleNamespace
@@ -3286,7 +3287,7 @@ def _brighton_hove_fetch(rows, **params):
                 "BartecStatus": {"value": status},
                 "BartecJobID": {"value": job},
                 "IsPast": {"value": past},
-                "collectionDateParse": {"value": stamp(day)},
+                "collectionDateParse": {"value": stamp(day) if day else None},
             },
         }
         for n, (kind, status, job, past, day) in enumerate(rows)
@@ -3412,3 +3413,20 @@ def test_memotri_reads_every_schedule_wording(schedule, weekdays, parity):
     )
     (round_,) = CalendarParser()(SimpleNamespace(text=page))
     assert (round_.weekdays, round_.parity) == (weekdays, parity)
+
+
+def test_brighton_hove_skips_an_unsubscribed_row_without_a_date():
+    """A placeholder with no date is left out; a dateless job still fails loudly."""
+    from waste_collection_schedule.response_shape import ResponseShapeError
+
+    dateless = ("Garden Waste", _BRIGHTON_NOT_SUBSCRIBED, None, False, None)
+    assert _brighton_hove_fetch(
+        [*_BRIGHTON_ROWS, dateless], show_unsubscribed_garden_waste=True
+    ) == [
+        (date(2027, 1, 5), "General Waste"),
+        (date(2027, 1, 8), "Garden Waste (not subscribed)"),
+    ]
+    with pytest.raises(ResponseShapeError):
+        _brighton_hove_fetch(
+            [*_BRIGHTON_ROWS, ("Refuse", "Not Started", "23448543", False, None)]
+        )
