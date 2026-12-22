@@ -155,15 +155,17 @@ class Source(BaseSource):
 
     parse = IcsParser()
 
-    # Every SUMMARY is the round's name with the same sentence glued on.
-    preprocess = RowRelabel(strip=r"wird abgeholt\.")
+    _TYPE_VALUE_MAP: ClassVar[dict] = {
+        "Restmülltonne": wt.GENERAL_WASTE,
+        "Glass": wt.GLASS,
+        "Bio-Tonne": wt.ORGANIC,
+        "Papiermülltonne": wt.PAPER,
+        "Gelbe Tonne/Gelben Sack": wt.RECYCLABLES,
+        "Schadstoffmobil": wt.HAZARDOUS,
+    }
 
-    transform = ICSTransformer(
-        type_value_map={
-            "Restmülltonne": wt.GENERAL_WASTE,
-            "Glass": wt.GLASS,
-            "Bio-Tonne": wt.ORGANIC,
-            "Papiermülltonne": wt.PAPER,
-            "Gelbe Tonne/Gelben Sack": wt.RECYCLABLES,
-        }
-    )
+    # Every SUMMARY is the round's name with the same sentence glued on, except
+    # Schadstoffmobil which appends "(<location>, <time>)" after the name.
+    preprocess = RowRelabel(strip=r"wird abgeholt\.", vocabulary=_TYPE_VALUE_MAP)
+
+    transform = ICSTransformer(type_value_map=_TYPE_VALUE_MAP)

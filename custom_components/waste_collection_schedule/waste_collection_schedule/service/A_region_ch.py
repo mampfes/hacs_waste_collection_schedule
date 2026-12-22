@@ -94,8 +94,9 @@ TYPE_VALUE_MAP = {
     "Grüntour": GARDEN_WASTE,
     "Eisen-und Metallware": RECYCLABLES,
     "Grobmetall": RECYCLABLES,
-    # A-Region (Andwil) and ZAB (Wängi) collection points.
+    # A-Region (Andwil, Speicher) and ZAB (Wängi) collection points.
     "Medikamente, Chemikalien, Gifte": HAZARDOUS,
+    "Sonderabfälle, Giftsammlung": HAZARDOUS,
     # "Texilien" is the feed's own spelling.
     "Texilien, Schuhe": TEXTILES,
     "Textilien, Schuhe": TEXTILES,

@@ -28,6 +28,9 @@ _TYPE_VALUE_MAP: dict = {
     # Dated drop-offs for hazardous waste (Neustadt, Minden).
     "Abgabe Problemabfall WSH": wt.HAZARDOUS,
     "Schadstoffanlieferung": wt.HAZARDOUS,
+    # Twice-weekly 770 l / 1,100 l residual-waste container rounds (ESN Neustadt).
+    "Containertour dienstags": wt.GENERAL_WASTE,
+    "Containertour freitags": wt.GENERAL_WASTE,
     # MyMüll's bin service round: a real date, but not a waste stream.
     "Mülltonnenservice": wt.OTHER,
 }
