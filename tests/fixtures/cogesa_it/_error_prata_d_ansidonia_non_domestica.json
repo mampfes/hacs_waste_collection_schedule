@@ -1,0 +1,8 @@
+{
+  "recorded_at": "2026-12-22",
+  "interactions": [],
+  "expected_error": {
+    "type": "SourceArgumentNotFound",
+    "message": "We could not find values for the argument 'user_type' with the value 'non-domestica', COGESA publishes no calendar for this user type in this municipality."
+  }
+}

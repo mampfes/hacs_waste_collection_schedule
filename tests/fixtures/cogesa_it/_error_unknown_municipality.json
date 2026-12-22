@@ -1,0 +1,8 @@
+{
+  "recorded_at": "2026-12-22",
+  "interactions": [],
+  "expected_error": {
+    "type": "SourceArgumentNotFoundWithSuggestions",
+    "message": "We could not find values for the argument 'municipality' with the value 'comune-inesistente', you may want to use one of the following: ['acciano', 'ateleta', 'barete', 'barisciano', 'barrea', 'bugnara', 'calascio', 'campo-di-giove', 'cansano', 'capestrano', 'caporciano', 'carapelle-calvisio', 'castel-del-monte', 'castel-di-ieri', 'castel-di-sangro', 'castelvecchio-calvisio', 'castelvecchio-subequo', 'castiglione-a-casauria', 'civitella-alfedena', 'collepietro', 'corfinio', 'fontecchio', 'fossa', 'gagliano-aterno', 'goriano-sicoli', 'introdacqua', 'molina-aterno', 'navelli', 'ocre', 'ofena', 'opi', 'pacentro', 'pettorano-sul-gizio', 'poggio-picenze', 'prata-dansidonia', 'prezza', 'raiano', 'roccacasale', 'san-benedetto-in-perillis', 'san-demetrio-ne-vestini', 'santeusanio-forconese', 'santo-stefano-di-sessanio', 'scanno', 'secinaro', 'sulmona', 'tione-degli-abruzzi', 'tornimparte', 'villa-santa-lucia-degli-abruzzi', 'villalago', 'villetta-barrea', 'vittorito']"
+  }
+}
