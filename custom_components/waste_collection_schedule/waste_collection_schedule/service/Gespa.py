@@ -308,7 +308,7 @@ class GespaBooklet(Preprocessor[PdfDocumentLayout, "tuple[datetime.date, str]"])
                 ):
                     heading_by_name[name] = (fragment.x, fragment.y)
             headings = sorted((x, name) for name, (x, _y) in heading_by_name.items())
-            boundary = None
+            boundary: tuple[float | None, float | None] | None = None
             if zone is not None and len(headings) >= 2:
                 xs = [x for x, _name in headings]
                 index = [name for _x, name in headings].index(zone)
