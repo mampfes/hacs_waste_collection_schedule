@@ -74,14 +74,25 @@ class Source(BaseSource):
             "street": "Bahnhofstraße",
             "housenumber": "1",
         },
+        "Curau (a district of Stockelsdorf)": {
+            "city": "Stockelsdorf",
+            "street": "Alter Kirchweg",
+            "housenumber": "1",
+        },
     }
     HOWTO: ClassVar[dict[str, str]] = {
         "en": "Find your city, street and house number at "
         "https://www.zvo.com/abfuhrkalender. The house number decides which "
-        "round your street is collected on.",
+        "round your street is collected on. Smaller villages are districts of "
+        "their municipality in this calendar, so search for the municipality "
+        "when your village is not found (Curau, for example, is under "
+        "Stockelsdorf).",
         "de": "Finden Sie Ihren Ort, Ihre Straße und Ihre Hausnummer unter "
         "https://www.zvo.com/abfuhrkalender. Die Hausnummer entscheidet, auf "
-        "welcher Tour Ihre Straße abgefahren wird.",
+        "welcher Tour Ihre Straße abgefahren wird. Kleinere Orte sind in "
+        "diesem Kalender Ortsteile ihrer Gemeinde; suchen Sie nach der "
+        "Gemeinde, wenn Ihr Ort nicht gefunden wird (Curau gehört zum "
+        "Beispiel zu Stockelsdorf).",
     }
     RAISE_ON_EMPTY = True
 
@@ -117,7 +128,18 @@ class Source(BaseSource):
 
     def retrieve(self, source: "Source") -> list[tuple[date, str]]:
         cutoff = date.today().replace(month=1, day=1)
-        rows = self._calendar_rows(cutoff)
+        try:
+            rows = self._calendar_rows(cutoff)
+        except SourceArgumentNotFound as calendar_error:
+            # A town the new calendar does not know (it is a district there
+            # now) can still be in the old one, so its dates are worth
+            # returning before the address is called unknown.
+            legacy = self._legacy_rows(cutoff)
+            if legacy:
+                return sorted(set(legacy))
+            raise calendar_error from None
+        # The old API is a supplement: a village it does not list must not
+        # take the whole calendar down with it.
         rows.extend(self._legacy_rows(cutoff))
         return sorted(set(rows))
 
@@ -189,6 +211,8 @@ class Source(BaseSource):
                 timeout=30,
             )
         )
+        if not districts:
+            raise SourceArgumentNotFound("city", self.params["city"])
         matches = []
         for district in districts:
             streets = _payload(
@@ -225,14 +249,26 @@ class Source(BaseSource):
     # --- the 2.x API, which still holds the dates of the year it covered ---
 
     def _legacy_rows(self, cutoff: date) -> list[tuple[date, str]]:
+        """The dates the old API still holds, and nothing when it cannot help.
+
+        The old API lists villages as their own towns with their own street
+        lists, and those lists do not always carry the street the new calendar
+        knows, so a miss here means "no old dates", never an error.
+        """
         cities = _payload(self.session.get(f"{API_URL}/cities", timeout=30))
-        city = _match(cities, self.params["city"], "city")
+        try:
+            city = _match(cities, self.params["city"], "city")
+        except SourceArgumentNotFound:
+            return []
         streets = _payload(
             self.session.post(
                 f"{API_URL}/streets", json={"city": city["id"]}, timeout=30
             )
         )
-        street = _match(streets, self.params["street"], "street")
+        try:
+            street = _match(streets, self.params["street"], "street")
+        except SourceArgumentNotFound:
+            return []
         collections = _payload(
             self.session.post(
                 f"{API_URL}/wastecollection",
