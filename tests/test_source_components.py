@@ -1327,6 +1327,7 @@ def test_uk_cloud9_retriever_requires_api_domains() -> None:
 def test_umweltverbaende_overlapping_fetches_keep_their_own_calendar() -> None:
     """Two entries share one retriever, and Home Assistant may run both at once."""
     from waste_collection_schedule.service.Umweltverbaende import (
+        Schedule,
         UmweltverbaendeRetriever,
     )
 
@@ -1353,7 +1354,7 @@ def test_umweltverbaende_overlapping_fetches_keep_their_own_calendar() -> None:
     def source(municipal: str, session: MagicMock) -> MagicMock:
         return MagicMock(params={"municipal": municipal}, session=session)
 
-    inner = []
+    inner: list[Schedule] = []
 
     def get_while_another_entry_fetches(url: str) -> MagicMock:
         if not inner:
