@@ -43,4 +43,4 @@ waste_collection_schedule:
 
 ## How to get the source arguments
 
-Select your region. Enter a postcode if the region uses one (for example Zürich or Langnau); some regions such as Basel do not. Then pick a collection area if the region has any — the field is skipped when the API lists none.
+Select your region. Enter a postcode if the region uses one (for example Zürich); leave it empty for regions that do not, such as Basel or St. Gallen. Then pick a collection area if the region has any — the field is skipped when the API lists none.

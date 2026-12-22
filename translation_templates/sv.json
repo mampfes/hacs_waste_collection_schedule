@@ -85,8 +85,10 @@
         "data": {
           "calendar_title": "Kalendernamn",
           "app_id": "App-ID",
+          "exclude": "Uteslut rutter med texten",
           "f_abfallarten": "Avfallstyper",
           "hpid": "Hemsido-ID",
+          "include": "Ta med rutter med texten",
           "key": "API-nyckel",
           "house_number": "Husnummer",
           "municipality": "Kommun",
@@ -98,7 +100,9 @@
         },
         "data_description": {
           "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
-          "f_abfallarten": "Valfritt filter: de avfallstyper som ska tas med."
+          "exclude": "Valfritt: text ur en rutts beskrivning, kommaseparerad. En rutt som innehåller någon av dem utesluts.",
+          "f_abfallarten": "Valfritt filter: de avfallstyper som ska tas med.",
+          "include": "Valfritt: text ur en rutts beskrivning, kommaseparerad. En rutt som innehåller någon av dem prioriteras för sin avfallstyp."
         }
       },
       "sensor": {
@@ -254,6 +258,13 @@
     "abort": {}
   },
   "selector": {
+    "collection_plan": {
+      "options": {
+        "none": "Ingen hämtning",
+        "free": "Kostnadsfri hämtning",
+        "paid": "Betald hämtning"
+      }
+    },
     "details_format": {
       "options": {
         "upcoming": "Kommande",
@@ -282,5 +293,10 @@
       }
     }
   },
-  "issues": {}
+  "issues": {
+    "fetch_failed": {
+      "title": "{title}: hämtningsdatum kan inte längre hämtas",
+      "description": "Inga nya hämtningsdatum kunde hämtas för **{title}**. Datum som fortfarande visas kan vara inaktuella.\n\nSenaste lyckade hämtning: {last_success}\n\nFel:\n\n> {error}\n\nKontrollera inställningarna för den här posten och använd *Konfigurera om* för att rätta dem. Meddelandet försvinner efter nästa lyckade hämtning."
+    }
+  }
 }

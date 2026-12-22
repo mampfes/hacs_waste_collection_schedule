@@ -86,5 +86,12 @@ class Source(BaseSource):
             "biotonne": wt.ORGANIC,
             "papiertonne": wt.PAPER,
             "gelber-sack": wt.RECYCLABLES,
-        }
+            "sonderabfall": wt.HAZARDOUS,
+        },
+        # "Sonderabfall Abgabestelle - ...: <town>, <street>, <hours>": the stop
+        # is part of the label; carry_raw_label keeps it visible.
+        clean=lambda label: (
+            "sonderabfall" if label.lower().startswith("sonderabfall ") else label
+        ),
+        carry_raw_label=True,
     )

@@ -85,8 +85,10 @@
         "data": {
           "calendar_title": "Kalenterin nimi",
           "app_id": "Sovelluksen tunnus",
+          "exclude": "Jätä pois reitit, joissa on teksti",
           "f_abfallarten": "Jätelajit",
           "hpid": "Kotisivun tunnus",
+          "include": "Sisällytä reitit, joissa on teksti",
           "key": "API-avain",
           "house_number": "Talon numero",
           "municipality": "Kunta",
@@ -98,7 +100,9 @@
         },
         "data_description": {
           "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
-          "f_abfallarten": "Valinnainen suodatin: sisällytettävät jätelajit."
+          "exclude": "Valinnainen: tekstejä reitin kuvauksesta pilkuilla erotettuina. Reitti, jossa on jokin niistä, jätetään pois.",
+          "f_abfallarten": "Valinnainen suodatin: sisällytettävät jätelajit.",
+          "include": "Valinnainen: tekstejä reitin kuvauksesta pilkuilla erotettuina. Reitti, jossa on jokin niistä, on etusijalla jätelajinsa osalta."
         }
       },
       "sensor": {
@@ -254,6 +258,13 @@
     "abort": {}
   },
   "selector": {
+    "collection_plan": {
+      "options": {
+        "none": "Ei keräystä",
+        "free": "Maksuton keräys",
+        "paid": "Maksullinen keräys"
+      }
+    },
     "details_format": {
       "options": {
         "upcoming": "Tulevat keräykset",
@@ -282,5 +293,10 @@
       }
     }
   },
-  "issues": {}
+  "issues": {
+    "fetch_failed": {
+      "title": "{title}: tyhjennyspäiviä ei voida enää hakea",
+      "description": "Uusia tyhjennyspäiviä ei voitu hakea kohteelle **{title}**. Vielä näkyvät päivät voivat olla vanhentuneita.\n\nViimeisin onnistunut haku: {last_success}\n\nVirhe:\n\n> {error}\n\nTarkista tämän merkinnän asetukset ja korjaa ne valitsemalla *Määritä uudelleen*. Tämä viesti poistuu seuraavan onnistuneen haun jälkeen."
+    }
+  }
 }

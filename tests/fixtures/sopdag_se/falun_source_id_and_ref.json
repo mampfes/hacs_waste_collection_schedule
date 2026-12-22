@@ -1,0 +1,34 @@
+{
+  "recorded_at": "2026-12-15",
+  "interactions": [
+    {
+      "key": "GET https://sopdag.se/api/v1/schedule ea14bcd468",
+      "method": "GET",
+      "url": "https://sopdag.se/api/v1/schedule",
+      "final_url": "https://sopdag.se/api/v1/schedule?source=fev&ref=Slaggatan+14%7CFALUN",
+      "body": "{\"params\":[[\"ref\",\"Slaggatan 14|FALUN\"],[\"source\",\"fev\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "date": "Tue, 15 Dec 2026 12:45:57 GMT",
+        "content-type": "application/json",
+        "cache-control": "private, max-age=600",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "cross-origin-opener-policy": "same-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), interest-cohort=()",
+        "referrer-policy": "same-origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=W3AsV4Yk1LeRRy1Kkm9%2F0SP%2Bzuqjjzya2br131HjQ697OJexGlfYijA93KPHAdH6sDobG1nj2OVGrZ19qCUslEmw94XiJYTKwudmlR9rXDQj0JGp7QrpZ5axGF0%3D\"}]}",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "content-encoding": "zstd",
+        "server": "cloudflare",
+        "cf-ray": "a6a58c613f5dc394-CPH",
+        "alt-svc": "h3=\":443\"; ma=86400"
+      },
+      "content_b64": "eyJzY2hlZHVsZSI6eyJzb3VyY2VJZCI6ImZldiIsInJlZiI6IlNsYWdnYXRhbiAxNHxGQUxVTiIsImFkZHJlc3MiOiJTbGFnZ2F0YW4gMTQsIEZhbHVuIiwiY29udGFpbmVycyI6W3siaWQiOiIzNTg3MDAwMDEiLCJsYWJlbCI6IkbDpHJnYXQgZ2xhcyIsImZyYWN0aW9ucyI6WyJnbGFzX2ZhcmdhdCJdLCJzaXplTGl0cmVzIjoyNDAsImZyZXF1ZW5jeVRleHQiOm51bGwsInBpY2t1cHNQZXJZZWFyIjpudWxsLCJwaWNrdXBzIjpbeyJkYXRlIjoiMjAyNy0wMS0xOSIsIm9yaWdpbiI6InNvdXJjZSJ9LHsiZGF0ZSI6IjIwMjctMDMtMTYiLCJvcmlnaW4iOiJzb3VyY2UifSx7ImRhdGUiOiIyMDI3LTA1LTExIiwib3JpZ2luIjoic291cmNlIn0seyJkYXRlIjoiMjAyNy0wNy0wNiIsIm9yaWdpbiI6InNvdXJjZSJ9LHsiZGF0ZSI6IjIwMjctMDgtMzEiLCJvcmlnaW4iOiJzb3VyY2UifSx7ImRhdGUiOiIyMDI3LTEwLTI2Iiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTEyLTIxIiwib3JpZ2luIjoiY29tcHV0ZWQifV19XSwiZmV0Y2hlZEF0IjoiMjAyNi0xMi0xNVQxMjozNDozNS4yODRaIn0sInNvdXJjZSI6eyJpZCI6ImZldiIsIm5hbWUiOiJGYWx1IEVuZXJnaSAmIFZhdHRlbiIsIndlYnNpdGUiOiJodHRwczovL2Zldi5zZS9hdGVydmlubmluZy9zb3BoYW10bmluZy5odG1sIiwiaG9saWRheVBvbGljeSI6Im1vdmVzIn0sImtvbW11biI6IjIwODAifQ=="
+    }
+  ]
+}

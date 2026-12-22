@@ -35,10 +35,10 @@ waste_collection_schedule:
 *(string) (alternative)*
 
 **lat**  
-*(string) (alternative)*
+*(float) (alternative)*
 
 **lon**  
-*(string) (alternative)*
+*(float) (alternative)*
 
 Provide one of: `address` or `lat` + `lon`.
 

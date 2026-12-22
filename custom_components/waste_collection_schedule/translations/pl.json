@@ -84,8 +84,10 @@
         "data": {
           "calendar_title": "Nazwa kalendarza",
           "app_id": "ID aplikacji",
+          "exclude": "Wyklucz trasy z tekstem",
           "f_abfallarten": "Rodzaje odpadów",
           "hpid": "ID strony głównej",
+          "include": "Uwzględnij trasy z tekstem",
           "key": "Klucz API",
           "house_number": "Numer domu",
           "municipality": "Gmina",
@@ -97,7 +99,9 @@
         },
         "data_description": {
           "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
-          "f_abfallarten": "Opcjonalny filtr: rodzaje odpadów, które mają zostać uwzględnione."
+          "exclude": "Opcjonalnie: fragmenty opisu trasy oddzielone przecinkami. Trasa zawierająca któryś z nich jest pomijana.",
+          "f_abfallarten": "Opcjonalny filtr: rodzaje odpadów, które mają zostać uwzględnione.",
+          "include": "Opcjonalnie: fragmenty opisu trasy oddzielone przecinkami. Trasa zawierająca któryś z nich ma pierwszeństwo dla swojego rodzaju odpadów."
         }
       },
       "reconfigure": {
@@ -7615,6 +7619,26 @@
         },
         "data_description": {}
       },
+      "args_svozodpadu_eu": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "city_id": "ID miasta"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło."
+        }
+      },
+      "reconfigure_svozodpadu_eu": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "city_id": "ID miasta"
+        },
+        "data_description": {}
+      },
       "args_ics_svoz_litovle_cz": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
@@ -9386,10 +9410,13 @@
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
         "data": {
           "calendar_title": "Nazwa kalendarza",
+          "garden_waste_plan": "Odbiór odpadów zielonych",
+          "location": "Miejsce odbioru",
           "street_name": "Ulica"
         },
         "data_description": {
           "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "location": "Wybierz swoją lokalizację na mapie.",
           "street_name": "Nazwa Twojej ulicy."
         }
       },
@@ -9398,9 +9425,12 @@
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
         "data": {
           "calendar_title": "Nazwa kalendarza",
+          "garden_waste_plan": "Odbiór odpadów zielonych",
+          "location": "Miejsce odbioru",
           "street_name": "Ulica"
         },
         "data_description": {
+          "location": "Wybierz swoją lokalizację na mapie.",
           "street_name": "Nazwa Twojej ulicy."
         }
       },
@@ -13648,49 +13678,32 @@
         },
         "data_description": {}
       },
-      "args_ics_ekm_mittelsachsen_de": {
+      "args_ekm_mittelsachsen_de": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
         "data": {
           "calendar_title": "Nazwa kalendarza",
-          "file": "File",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Method",
-          "offset": "Offset",
-          "params": "Params",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "URL",
-          "verify_ssl": "Verify Ssl",
-          "version": "Version",
-          "year_field": "Year Field"
+          "city": "Miasto",
+          "street": "Ulica"
         },
         "data_description": {
-          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło."
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "city": "Twoje miasto lub miejscowość.",
+          "street": "Nazwa Twojej ulicy."
         }
       },
-      "reconfigure_ics_ekm_mittelsachsen_de": {
+      "reconfigure_ekm_mittelsachsen_de": {
         "title": "Ponownie skonfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
         "data": {
           "calendar_title": "Nazwa kalendarza",
-          "file": "File",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Method",
-          "offset": "Offset",
-          "params": "Params",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "URL",
-          "verify_ssl": "Verify Ssl",
-          "version": "Version",
-          "year_field": "Year Field"
+          "city": "Miasto",
+          "street": "Ulica"
         },
-        "data_description": {}
+        "data_description": {
+          "city": "Twoje miasto lub miejscowość.",
+          "street": "Nazwa Twojej ulicy."
+        }
       },
       "args_ics_elw_de": {
         "title": "Konfiguruj źródło",
@@ -19689,6 +19702,33 @@
           "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy."
         }
       },
+      "args_satservizi_it": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "area": "Dzielnica",
+          "municipality": "Gmina"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "area": "Twoja dzielnica lub część gminy.",
+          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy."
+        }
+      },
+      "reconfigure_satservizi_it": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "area": "Dzielnica",
+          "municipality": "Gmina"
+        },
+        "data_description": {
+          "area": "Twoja dzielnica lub część gminy.",
+          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy."
+        }
+      },
       "args_amsa_it": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
@@ -24559,6 +24599,37 @@
           "street": "Nazwa Twojej ulicy."
         }
       },
+      "args_jkpg_si": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "exclude": "Exclude",
+          "include": "Include",
+          "municipality": "Gmina",
+          "settlement": "Dzielnica"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
+          "settlement": "Twoja dzielnica lub część gminy."
+        }
+      },
+      "reconfigure_jkpg_si": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "exclude": "Exclude",
+          "include": "Include",
+          "municipality": "Gmina",
+          "settlement": "Dzielnica"
+        },
+        "data_description": {
+          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
+          "settlement": "Twoja dzielnica lub część gminy."
+        }
+      },
       "args_ics_publicus_si": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
@@ -24712,6 +24783,37 @@
         },
         "data_description": {
           "uprn": "Twój Unique Property Reference Number (UPRN). Znajdziesz go na stronie {url_www_findmyaddress_co_uk}"
+        }
+      },
+      "args_okp_si": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "house_number": "Numer domu",
+          "municipality": "Gmina",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "house_number": "Twój numer domu.",
+          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
+          "street": "Nazwa Twojej ulicy."
+        }
+      },
+      "reconfigure_okp_si": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "house_number": "Numer domu",
+          "municipality": "Gmina",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "house_number": "Twój numer domu.",
+          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
+          "street": "Nazwa Twojej ulicy."
         }
       },
       "args_prodnik_si": {
@@ -24903,6 +25005,37 @@
         },
         "data_description": {
           "address": "Twój pełny adres."
+        }
+      },
+      "args_sopdag_se": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "address": "Adres",
+          "kommun": "Gmina",
+          "ref": "Ref",
+          "source_id": "Source Id"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "address": "Twój pełny adres.",
+          "kommun": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy."
+        }
+      },
+      "reconfigure_sopdag_se": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "address": "Adres",
+          "kommun": "Gmina",
+          "ref": "Ref",
+          "source_id": "Source Id"
+        },
+        "data_description": {
+          "address": "Twój pełny adres.",
+          "kommun": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy."
         }
       },
       "args_aen_minasidor_se": {
@@ -26284,6 +26417,33 @@
         },
         "data_description": {}
       },
+      "args_openerz_metaodi_ch": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "area": "Area",
+          "region": "Region",
+          "zip": "Kod pocztowy"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "zip": "Twój kod pocztowy."
+        }
+      },
+      "reconfigure_openerz_metaodi_ch": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "area": "Area",
+          "region": "Region",
+          "zip": "Kod pocztowy"
+        },
+        "data_description": {
+          "zip": "Twój kod pocztowy."
+        }
+      },
       "args_kvatg_ch": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
@@ -26920,33 +27080,6 @@
           "year_field": "Year Field"
         },
         "data_description": {}
-      },
-      "args_openerz_metaodi_ch": {
-        "title": "Konfiguruj źródło",
-        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
-        "data": {
-          "calendar_title": "Nazwa kalendarza",
-          "area": "Area",
-          "region": "Region",
-          "zip": "Kod pocztowy"
-        },
-        "data_description": {
-          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
-          "zip": "Twój kod pocztowy."
-        }
-      },
-      "reconfigure_openerz_metaodi_ch": {
-        "title": "Ponownie skonfiguruj źródło",
-        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
-        "data": {
-          "calendar_title": "Nazwa kalendarza",
-          "area": "Area",
-          "region": "Region",
-          "zip": "Kod pocztowy"
-        },
-        "data_description": {
-          "zip": "Twój kod pocztowy."
-        }
       },
       "args_rapperswil_be_ch": {
         "title": "Konfiguruj źródło",
@@ -28252,6 +28385,7 @@
         "data": {
           "calendar_title": "Nazwa kalendarza",
           "postcode": "Kod pocztowy",
+          "show_unsubscribed_garden_waste": "Show Unsubscribed Garden Waste",
           "uprn": "UPRN"
         },
         "data_description": {
@@ -28266,6 +28400,7 @@
         "data": {
           "calendar_title": "Nazwa kalendarza",
           "postcode": "Kod pocztowy",
+          "show_unsubscribed_garden_waste": "Show Unsubscribed Garden Waste",
           "uprn": "UPRN"
         },
         "data_description": {
@@ -35550,6 +35685,29 @@
           "address": "Twój pełny adres."
         }
       },
+      "args_anne_arundel_county_md_us": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "address": "Adres"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "address": "Twój pełny adres."
+        }
+      },
+      "reconfigure_anne_arundel_county_md_us": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "address": "Adres"
+        },
+        "data_description": {
+          "address": "Twój pełny adres."
+        }
+      },
       "args_baltimore_county_md_us": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
@@ -36146,6 +36304,29 @@
         }
       },
       "reconfigure_hoover_al_us": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "address": "Adres"
+        },
+        "data_description": {
+          "address": "Twój pełny adres."
+        }
+      },
+      "args_howard_county_md_us": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "address": "Adres"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "address": "Twój pełny adres."
+        }
+      },
+      "reconfigure_howard_county_md_us": {
         "title": "Ponownie skonfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
         "data": {
@@ -36938,6 +37119,13 @@
     }
   },
   "selector": {
+    "collection_plan": {
+      "options": {
+        "none": "Brak odbioru",
+        "free": "Bezpłatny odbiór",
+        "paid": "Płatny odbiór"
+      }
+    },
     "details_format": {
       "options": {
         "types_in_days": "Rodzaje i odliczanie",
@@ -36974,6 +37162,8 @@
         "sk": "Słowacki",
         "hr": "Chorwacki",
         "pl": "Polski",
+        "es": "Hiszpański",
+        "eu": "Baskijski",
         "add_custom": "Dodaj własny sensor",
         "save": "Zapisz",
         "reset": "Przywróć wartości domyślne",
@@ -37036,6 +37226,8 @@
         "sk": "Słowacki",
         "hr": "Chorwacki",
         "pl": "Polski",
+        "es": "Hiszpański",
+        "eu": "Baskijski",
         "add_custom": "Dodaj własny sensor",
         "save": "Zapisz",
         "reset": "Przywróć wartości domyślne",
@@ -37079,6 +37271,8 @@
         "sk": "Słowacki",
         "hr": "Chorwacki",
         "pl": "Polski",
+        "es": "Hiszpański",
+        "eu": "Baskijski",
         "add_custom": "Dodaj własny sensor",
         "save": "Zapisz",
         "reset": "Przywróć wartości domyślne",
@@ -37122,6 +37316,8 @@
         "sk": "Słowacki",
         "hr": "Chorwacki",
         "pl": "Polski",
+        "es": "Hiszpański",
+        "eu": "Baskijski",
         "add_custom": "Dodaj własny sensor",
         "save": "Zapisz",
         "reset": "Przywróć wartości domyślne",
@@ -37165,6 +37361,8 @@
         "sk": "Słowacki",
         "hr": "Chorwacki",
         "pl": "Polski",
+        "es": "Hiszpański",
+        "eu": "Baskijski",
         "add_custom": "Dodaj własny sensor",
         "save": "Zapisz",
         "reset": "Przywróć wartości domyślne",
@@ -37208,6 +37406,8 @@
         "sk": "Słowacki",
         "hr": "Chorwacki",
         "pl": "Polski",
+        "es": "Hiszpański",
+        "eu": "Baskijski",
         "add_custom": "Dodaj własny sensor",
         "save": "Zapisz",
         "reset": "Przywróć wartości domyślne",
@@ -37227,6 +37427,10 @@
           }
         }
       }
+    },
+    "fetch_failed": {
+      "title": "{title}: nie można już pobrać terminów odbioru",
+      "description": "Nie udało się pobrać nowych terminów odbioru dla **{title}**. Nadal wyświetlane terminy mogą być nieaktualne.\n\nOstatnie udane pobranie: {last_success}\n\nBłąd:\n\n> {error}\n\nSprawdź ustawienia tego wpisu i popraw je za pomocą opcji *Skonfiguruj ponownie*. Ten komunikat zniknie po następnym udanym pobraniu."
     }
   },
   "entity": {
@@ -37268,6 +37472,8 @@
           "sk": "Słowacki",
           "hr": "Chorwacki",
           "pl": "Polski",
+          "es": "Hiszpański",
+          "eu": "Baskijski",
           "add_custom": "Dodaj własny sensor",
           "save": "Zapisz",
           "reset": "Przywróć wartości domyślne",
@@ -37312,6 +37518,8 @@
           "sk": "Słowacki",
           "hr": "Chorwacki",
           "pl": "Polski",
+          "es": "Hiszpański",
+          "eu": "Baskijski",
           "add_custom": "Dodaj własny sensor",
           "save": "Zapisz",
           "reset": "Przywróć wartości domyślne",
@@ -37356,6 +37564,8 @@
           "sk": "Słowacki",
           "hr": "Chorwacki",
           "pl": "Polski",
+          "es": "Hiszpański",
+          "eu": "Baskijski",
           "add_custom": "Dodaj własny sensor",
           "save": "Zapisz",
           "reset": "Przywróć wartości domyślne",
@@ -37400,6 +37610,8 @@
           "sk": "Słowacki",
           "hr": "Chorwacki",
           "pl": "Polski",
+          "es": "Hiszpański",
+          "eu": "Baskijski",
           "add_custom": "Dodaj własny sensor",
           "save": "Zapisz",
           "reset": "Przywróć wartości domyślne",

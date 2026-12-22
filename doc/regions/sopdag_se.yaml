@@ -1,0 +1,263 @@
+---
+# Municipality registry for the sopdag_se source.
+#
+# The municipalities where Sopdag's API has an address search ("supported": true
+# in the reply of https://sopdag.se/api/v1/search). Each entry becomes its own
+# listing in README.md / sources.json, with the municipality pre-filled, via
+# regions.from_yaml() in source/sopdag_se.py. The suffix tells these listings
+# apart from the operators' own sources.
+
+- title: Ale (Sopdag)
+  kommun: Ale
+- title: Arboga (Sopdag)
+  kommun: Arboga
+- title: Berg (Sopdag)
+  kommun: Berg
+- title: Bjuv (Sopdag)
+  kommun: Bjuv
+- title: Boden (Sopdag)
+  kommun: Boden
+- title: Borlänge (Sopdag)
+  kommun: Borlänge
+- title: Borås (Sopdag)
+  kommun: Borås
+- title: Botkyrka (Sopdag)
+  kommun: Botkyrka
+- title: Bräcke (Sopdag)
+  kommun: Bräcke
+- title: Burlöv (Sopdag)
+  kommun: Burlöv
+- title: Båstad (Sopdag)
+  kommun: Båstad
+- title: Danderyd (Sopdag)
+  kommun: Danderyd
+- title: Ekerö (Sopdag)
+  kommun: Ekerö
+- title: Enköping (Sopdag)
+  kommun: Enköping
+- title: Fagersta (Sopdag)
+  kommun: Fagersta
+- title: Falkenberg (Sopdag)
+  kommun: Falkenberg
+- title: Falun (Sopdag)
+  kommun: Falun
+- title: Gislaved (Sopdag)
+  kommun: Gislaved
+- title: Gnosjö (Sopdag)
+  kommun: Gnosjö
+- title: Gotland (Sopdag)
+  kommun: Gotland
+- title: Habo (Sopdag)
+  kommun: Habo
+- title: Hallstahammar (Sopdag)
+  kommun: Hallstahammar
+- title: Haninge (Sopdag)
+  kommun: Haninge
+- title: Heby (Sopdag)
+  kommun: Heby
+- title: Hedemora (Sopdag)
+  kommun: Hedemora
+- title: Helsingborg (Sopdag)
+  kommun: Helsingborg
+- title: Herrljunga (Sopdag)
+  kommun: Herrljunga
+- title: Huddinge (Sopdag)
+  kommun: Huddinge
+- title: Hällefors (Sopdag)
+  kommun: Hällefors
+- title: Härjedalen (Sopdag)
+  kommun: Härjedalen
+- title: Hässleholm (Sopdag)
+  kommun: Hässleholm
+- title: Höganäs (Sopdag)
+  kommun: Höganäs
+- title: Jönköping (Sopdag)
+  kommun: Jönköping
+- title: Kalmar (Sopdag)
+  kommun: Kalmar
+- title: Karlshamn (Sopdag)
+  kommun: Karlshamn
+- title: Karlskrona (Sopdag)
+  kommun: Karlskrona
+- title: Kiruna (Sopdag)
+  kommun: Kiruna
+- title: Klippan (Sopdag)
+  kommun: Klippan
+- title: Kristianstad (Sopdag)
+  kommun: Kristianstad
+- title: Kungsbacka (Sopdag)
+  kommun: Kungsbacka
+- title: Kungsör (Sopdag)
+  kommun: Kungsör
+- title: Kungälv (Sopdag)
+  kommun: Kungälv
+- title: Kävlinge (Sopdag)
+  kommun: Kävlinge
+- title: Köping (Sopdag)
+  kommun: Köping
+- title: Landskrona (Sopdag)
+  kommun: Landskrona
+- title: Lessebo (Sopdag)
+  kommun: Lessebo
+- title: Lidingö (Sopdag)
+  kommun: Lidingö
+- title: Lidköping (Sopdag)
+  kommun: Lidköping
+- title: Lilla Edet (Sopdag)
+  kommun: Lilla Edet
+- title: Lindesberg (Sopdag)
+  kommun: Lindesberg
+- title: Ljungby (Sopdag)
+  kommun: Ljungby
+- title: Ljusnarsberg (Sopdag)
+  kommun: Ljusnarsberg
+- title: Lomma (Sopdag)
+  kommun: Lomma
+- title: Ludvika (Sopdag)
+  kommun: Ludvika
+- title: Luleå (Sopdag)
+  kommun: Luleå
+- title: Lund (Sopdag)
+  kommun: Lund
+- title: Lycksele (Sopdag)
+  kommun: Lycksele
+- title: Lysekil (Sopdag)
+  kommun: Lysekil
+- title: Malmö (Sopdag)
+  kommun: Malmö
+- title: Mark (Sopdag)
+  kommun: Mark
+- title: Markaryd (Sopdag)
+  kommun: Markaryd
+- title: Mullsjö (Sopdag)
+  kommun: Mullsjö
+- title: Munkedal (Sopdag)
+  kommun: Munkedal
+- title: Mölndal (Sopdag)
+  kommun: Mölndal
+- title: Mörbylånga (Sopdag)
+  kommun: Mörbylånga
+- title: Nora (Sopdag)
+  kommun: Nora
+- title: Norberg (Sopdag)
+  kommun: Norberg
+- title: Nordmaling (Sopdag)
+  kommun: Nordmaling
+- title: Norrtälje (Sopdag)
+  kommun: Norrtälje
+- title: Nybro (Sopdag)
+  kommun: Nybro
+- title: Nynäshamn (Sopdag)
+  kommun: Nynäshamn
+- title: Olofström (Sopdag)
+  kommun: Olofström
+- title: Orust (Sopdag)
+  kommun: Orust
+- title: Oskarshamn (Sopdag)
+  kommun: Oskarshamn
+- title: Partille (Sopdag)
+  kommun: Partille
+- title: Perstorp (Sopdag)
+  kommun: Perstorp
+- title: Piteå (Sopdag)
+  kommun: Piteå
+- title: Ronneby (Sopdag)
+  kommun: Ronneby
+- title: Sala (Sopdag)
+  kommun: Sala
+- title: Salem (Sopdag)
+  kommun: Salem
+- title: Simrishamn (Sopdag)
+  kommun: Simrishamn
+- title: Sjöbo (Sopdag)
+  kommun: Sjöbo
+- title: Skellefteå (Sopdag)
+  kommun: Skellefteå
+- title: Skinnskatteberg (Sopdag)
+  kommun: Skinnskatteberg
+- title: Smedjebacken (Sopdag)
+  kommun: Smedjebacken
+- title: Sotenäs (Sopdag)
+  kommun: Sotenäs
+- title: Stenungsund (Sopdag)
+  kommun: Stenungsund
+- title: Stockholm (Sopdag)
+  kommun: Stockholm
+- title: Sundsvall (Sopdag)
+  kommun: Sundsvall
+- title: Surahammar (Sopdag)
+  kommun: Surahammar
+- title: Svalöv (Sopdag)
+  kommun: Svalöv
+- title: Svedala (Sopdag)
+  kommun: Svedala
+- title: Svenljunga (Sopdag)
+  kommun: Svenljunga
+- title: Sävsjö (Sopdag)
+  kommun: Sävsjö
+- title: Söderhamn (Sopdag)
+  kommun: Söderhamn
+- title: Södertälje (Sopdag)
+  kommun: Södertälje
+- title: Sölvesborg (Sopdag)
+  kommun: Sölvesborg
+- title: Tanum (Sopdag)
+  kommun: Tanum
+- title: Timrå (Sopdag)
+  kommun: Timrå
+- title: Tingsryd (Sopdag)
+  kommun: Tingsryd
+- title: Tomelilla (Sopdag)
+  kommun: Tomelilla
+- title: Torsås (Sopdag)
+  kommun: Torsås
+- title: Täby (Sopdag)
+  kommun: Täby
+- title: Uddevalla (Sopdag)
+  kommun: Uddevalla
+- title: Umeå (Sopdag)
+  kommun: Umeå
+- title: Uppsala (Sopdag)
+  kommun: Uppsala
+- title: Uppvidinge (Sopdag)
+  kommun: Uppvidinge
+- title: Vaggeryd (Sopdag)
+  kommun: Vaggeryd
+- title: Varberg (Sopdag)
+  kommun: Varberg
+- title: Vaxholm (Sopdag)
+  kommun: Vaxholm
+- title: Vetlanda (Sopdag)
+  kommun: Vetlanda
+- title: Vindeln (Sopdag)
+  kommun: Vindeln
+- title: Vårgårda (Sopdag)
+  kommun: Vårgårda
+- title: Värmdö (Sopdag)
+  kommun: Värmdö
+- title: Värnamo (Sopdag)
+  kommun: Värnamo
+- title: Västervik (Sopdag)
+  kommun: Västervik
+- title: Västerås (Sopdag)
+  kommun: Västerås
+- title: Växjö (Sopdag)
+  kommun: Växjö
+- title: Åstorp (Sopdag)
+  kommun: Åstorp
+- title: Älmhult (Sopdag)
+  kommun: Älmhult
+- title: Älvsbyn (Sopdag)
+  kommun: Älvsbyn
+- title: Ängelholm (Sopdag)
+  kommun: Ängelholm
+- title: Örebro (Sopdag)
+  kommun: Örebro
+- title: Örkelljunga (Sopdag)
+  kommun: Örkelljunga
+- title: Örnsköldsvik (Sopdag)
+  kommun: Örnsköldsvik
+- title: Östersund (Sopdag)
+  kommun: Östersund
+- title: Österåker (Sopdag)
+  kommun: Österåker

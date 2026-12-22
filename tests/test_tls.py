@@ -26,6 +26,9 @@ sys.path.append(
 )
 
 from waste_collection_schedule import retrievers, tls  # isort:skip
+from waste_collection_schedule.service.AuraWasteEnquiry import (  # isort:skip
+    AuraWasteEnquiryRetriever,
+)
 
 AIA_URL = "http://ca.example.test/intermediate.crt"
 HOST = "bins.example.test"
@@ -327,3 +330,42 @@ def test_send_cached_branch_propagates_non_chain_errors(seams):
         tls.send(send, f"https://{HOST}/", tls.AIA)
     assert tls._aia_bundles[(HOST, 443)] == stale
     assert seams.downloads == [AIA_URL]
+
+
+def test_aura_waste_enquiry_uses_aia_when_enabled(seams):
+    calls = []
+
+    def send(url, **kwargs):
+        calls.append(kwargs.get("verify", True))
+        if "verify" not in kwargs:
+            raise _Chain(
+                "curl: (60) SSL certificate OpenSSL verify result: "
+                "unable to get local issuer certificate (20)"
+            )
+        return SimpleNamespace(
+            status_code=200,
+            url=url,
+            text='var auraConfig = {"context": {"fwuid": "fw", "loaded": {}}},\n',
+            raise_for_status=lambda: None,
+        )
+
+    source = SimpleNamespace(params={}, session=SimpleNamespace(get=send, post=send))
+    retriever = AuraWasteEnquiryRetriever(HOST, client_code="WOD", verify=tls.AIA)
+
+    aura = retriever._context(source)
+    bundle = calls[-1]
+    assert calls == [True, bundle] and bundle.endswith(".pem")
+    assert retriever._call(source, aura, 1, "m", {"id": "1"}).status_code == 200
+    assert calls == [True, bundle, bundle]
+    assert seams.downloads == [AIA_URL]
+
+
+def test_aura_waste_enquiry_default_verify_does_not_use_aia(seams):
+    send, calls = _session(fail_until_verify=True)
+    source = SimpleNamespace(params={}, session=SimpleNamespace(get=send, post=send))
+    retriever = AuraWasteEnquiryRetriever(HOST, client_code="WOD")
+
+    with pytest.raises(_Chain, match="unable to get local issuer certificate"):
+        retriever._context(source)
+    assert calls == [True]
+    assert seams.downloads == []

@@ -56,6 +56,16 @@ waste_collection_schedule:
         strasse: Marktstraße
 ```
 
+### Using pois
+
+```yaml
+waste_collection_schedule:
+  sources:
+    - name: kwb_goslar_de
+      args:
+        pois: '2523.602'
+```
+
 ## How to get the source arguments
 
 Enter your street (optionally with the place to disambiguate), or a direct POIS id if you already have one.

@@ -55,7 +55,12 @@ class Source(BaseSource):
     parse = parsers.HtmlParser("tr", skip=1, require=["tr td"])
 
     # Explicit WASTE_TYPES: OTHER covers any bin types not in the map below.
-    WASTE_TYPES: ClassVar[list] = [wt.RECYCLABLES, wt.GENERAL_WASTE, wt.OTHER]
+    WASTE_TYPES: ClassVar[list] = [
+        wt.RECYCLABLES,
+        wt.GENERAL_WASTE,
+        wt.PAPER,
+        wt.OTHER,
+    ]
 
     transform = HtmlTransformer(
         date_getter=lambda el: _cell_text(el, "td:nth-child(1)").split(" ")[0],
@@ -64,5 +69,8 @@ class Source(BaseSource):
         type_value_map={
             "Mixed recycling and food waste": wt.RECYCLABLES,
             "Refuse and food waste": wt.GENERAL_WASTE,
+            # Blue lid: paper and card. Orange lid: cans, cartons, plastics.
+            "Blue lid bin recycling and food waste": wt.PAPER,
+            "Orange lid bin recycling and food waste": wt.RECYCLABLES,
         },
     )

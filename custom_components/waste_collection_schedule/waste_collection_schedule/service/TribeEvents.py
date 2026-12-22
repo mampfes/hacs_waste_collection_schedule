@@ -13,6 +13,10 @@ and answer with ``total_pages``. :class:`TribeEventsRetriever` resolves the
 user's place name to a venue id, then pages through that venue's upcoming
 events and returns one response per page, for ``parsers.EachResponse`` around a
 ``parsers.JsonParser("events")``.
+
+A site whose venues are larger than the user's place (one per municipality, the
+collection area in the event's description) pages through every upcoming event
+instead (``venue=None``) and leaves picking the events to the source.
 """
 
 import html
@@ -47,10 +51,11 @@ class TribeEventsRetriever(RetrieverFunc):
 
     Args:
         base_url: the site's scheme and host, e.g. ``https://abfall-kyffhaeuser.de``.
-        venue: the source parameter holding the venue name.
+        venue: the source parameter holding the venue name, or ``None`` to fetch
+            the upcoming events of every venue.
     """
 
-    def __init__(self, *, base_url: str, venue: str = "city"):
+    def __init__(self, *, base_url: str, venue: str | None = "city"):
         self._api = f"{base_url.rstrip('/')}/wp-json/tribe/events/v1"
         self._venue = venue
 
@@ -71,8 +76,8 @@ class TribeEventsRetriever(RetrieverFunc):
                 return responses
             page += 1
 
-    def _venue_id(self, source: "BaseSource") -> int:
-        wanted = source.params[self._venue]
+    def _venue_id(self, source: "BaseSource", param: str) -> int:
+        wanted = source.params[param]
         venues = [
             venue
             for response in self._pages(source, "venues", {})
@@ -93,9 +98,11 @@ class TribeEventsRetriever(RetrieverFunc):
         ]
         if not matches:
             matches = [html.unescape(venue["venue"]) for venue in venues]
-        raise SourceArgumentNotFoundWithSuggestions(
-            self._venue, wanted, sorted(matches)
-        )
+        raise SourceArgumentNotFoundWithSuggestions(param, wanted, sorted(matches))
 
     def __call__(self, source: "BaseSource") -> list[Response]:
-        return self._pages(source, "events", {"venue": self._venue_id(source)})
+        if self._venue is None:
+            return self._pages(source, "events", {})
+        return self._pages(
+            source, "events", {"venue": self._venue_id(source, self._venue)}
+        )
