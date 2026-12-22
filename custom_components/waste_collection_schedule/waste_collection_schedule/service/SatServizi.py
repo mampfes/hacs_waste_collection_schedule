@@ -40,6 +40,7 @@ from waste_collection_schedule.exceptions import (
     SourceArgumentRequiredWithSuggestions,
 )
 from waste_collection_schedule.preprocessors import Preprocessor
+from waste_collection_schedule.service.ICS import IcsEvent
 
 if TYPE_CHECKING:
     from waste_collection_schedule.base_source import BaseSource
@@ -47,6 +48,12 @@ if TYPE_CHECKING:
 _LOGGER = logging.getLogger(__name__)
 
 API_URL = "https://www.satservizi.org/wp-json/infofactory/v1/connections"
+
+# SAT publishes one calendar year at a time and the next year's rules can
+# appear late. Warn this far ahead of a waste type's last published rule
+# so an expiring calendar is visible in the log (and, when it empties,
+# in the repair issue) instead of silently running out.
+EXPIRY_WARNING_DAYS = 30
 
 
 def _repair(text: str) -> str:
@@ -117,10 +124,66 @@ def _rule_dates(rule: dict[str, Any]) -> list[datetime.date]:
     return dates
 
 
-class ConnectionsPreprocessor(
-    Preprocessor[list[dict[str, Any]], "tuple[datetime.date, str]"]
-):
-    """Expand SAT connection rules into ``(date, waste label)`` rows.
+def _warn_expiring(rules: list[dict[str, Any]], today: datetime.date) -> None:
+    """Warn about waste types whose published rules run out soon.
+
+    A type is expiring when its latest ``day_to`` across all its rules
+    (seasonal sub-rules included) is within ``EXPIRY_WARNING_DAYS`` and
+    no successor rule extends it. That covers both the whole calendar
+    expiring at year end and a single type disappearing while the rest
+    were already renewed. Types that ended long ago are not reported:
+    they are history, not news.
+    """
+    latest: dict[str, datetime.date] = {}
+    for rule in rules:
+        try:
+            end = datetime.date.fromisoformat(str(rule["day_to"]))
+        except (KeyError, TypeError, ValueError):
+            continue
+        label = " ".join(str(rule.get("garbage") or "").split())
+        if label and end > latest.get(label, datetime.date.min):
+            latest[label] = end
+    horizon = today + datetime.timedelta(days=EXPIRY_WARNING_DAYS)
+    expiring = sorted(
+        (end, label)
+        for label, end in latest.items()
+        if today - datetime.timedelta(days=EXPIRY_WARNING_DAYS) <= end <= horizon
+    )
+    if expiring:
+        _LOGGER.warning(
+            "SAT rules expire soon with no successor published yet: %s. "
+            "SAT may not have published the next calendar yet; collections "
+            "for these types will stop appearing after those dates.",
+            ", ".join(
+                f"{label} (last rule {end.isoformat()})" for end, label in expiring
+            ),
+        )
+
+
+def _description(rule: dict[str, Any]) -> str | None:
+    """Put-out window and SAT notes for the calendar event description.
+
+    ``time_from``/``time_to`` are the put-out window (e.g. 20:00-24:00);
+    an all-day 00:00-24:00 window carries no information and is omitted.
+    ``notes`` is free text SAT publishes with the rule.
+    """
+    parts = []
+    start = str(rule.get("time_from") or "")[:5]
+    end = str(rule.get("time_to") or "")[:5]
+    if start and end and (start, end) != ("00:00", "24:00"):
+        parts.append(f"Esporre dalle {start} alle {end}")
+    notes = " ".join(str(rule.get("notes") or "").split())
+    if notes:
+        parts.append(_repair(notes))
+    return ". ".join(parts) or None
+
+
+class ConnectionsPreprocessor(Preprocessor[list[dict[str, Any]], IcsEvent]):
+    """Expand SAT connection rules into calendar events.
+
+    Each event carries the waste label as title and the put-out window
+    plus any SAT notes as description, which ``ICSTransformer`` carries
+    onto the collection.
 
     Args:
         municipality: config param naming the municipality, blamed when SAT
@@ -138,7 +201,7 @@ class ConnectionsPreprocessor(
         self,
         records: list[dict[str, Any]],
         source: "BaseSource | None" = None,
-    ) -> list[tuple[datetime.date, str]]:
+    ) -> list[IcsEvent]:
         params = source.params if source is not None else {}
         municipality = params.get(self._municipality)
         if not records:
@@ -169,10 +232,19 @@ class ConnectionsPreprocessor(
             if selected is None:
                 raise SourceArgumentNotFoundWithSuggestions(self._area, wanted, areas)
 
-        rows = {
-            (day, " ".join(str(rule.get("garbage") or "").split()))
+        selected_rules = [
+            rule
             for rule in records
             if _repair(str(rule.get("type_id") or "")) == selected
+        ]
+        _warn_expiring(selected_rules, datetime.date.today())
+        rows = {
+            IcsEvent(
+                day,
+                " ".join(str(rule.get("garbage") or "").split()),
+                description=_description(rule),
+            )
+            for rule in selected_rules
             for day in _rule_dates(rule)
         }
         return sorted(rows)

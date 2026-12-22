@@ -20,7 +20,7 @@ Neva, for example, waste is put out between 20:00 and 24:00 and collected
 the following day).
 """
 
-from typing import ClassVar, TypedDict, final
+from typing import ClassVar, NotRequired, TypedDict, final
 
 from waste_collection_schedule import parsers, regions
 from waste_collection_schedule import waste_types as wt
@@ -43,6 +43,9 @@ class _Connection(TypedDict):
     days: list[str]
     day_from: str
     day_to: str
+    time_from: NotRequired[str]
+    time_to: NotRequired[str]
+    notes: NotRequired[str]
 
 
 def _has_calendar(response, source) -> bool:
