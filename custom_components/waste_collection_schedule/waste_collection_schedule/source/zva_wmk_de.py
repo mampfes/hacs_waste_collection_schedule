@@ -28,6 +28,7 @@ _YEAR_PATHS = {
     2024: "",
     2025: "schnellsuche-2020",
     2026: "persönlicher-terminkalender-2026",
+    2027: "pak",
 }
 _DEFAULT_YEAR_PATH = "persönlicher-terminkalender-2026"
 
