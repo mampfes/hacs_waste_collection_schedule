@@ -25,8 +25,10 @@ _SCRIPT_LINK = r'src="([^"]*/abfuhrkalender-gelbetonne/abfuhrkalender\.js[^"]*)"
 
 # The bundle also holds a short "BEGIN:VCALENDAR" literal in its ICS export
 # code; requiring the line break that follows it selects the data literal.
+# The provider has shipped the literal with both "\r\n" and "\n" escapes, so
+# the escaped "\r" is optional as a whole.
 _STREETS = r'("Bezirk;Stra(?:\\.|[^"\\])*")'
-_CALENDAR = r'("BEGIN:VCALENDAR\\r?\\n(?:\\.|[^"\\])*")'
+_CALENDAR = r'("BEGIN:VCALENDAR(?:\\r)?\\n(?:\\.|[^"\\])*")'
 
 _COMPLETE = "Komplett"
 _LABEL = "Gelbe Tonne"
