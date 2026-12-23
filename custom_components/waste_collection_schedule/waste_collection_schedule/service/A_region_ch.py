@@ -1,3 +1,4 @@
+import datetime
 import logging
 import re
 from typing import TYPE_CHECKING, Any, NamedTuple
@@ -235,13 +236,17 @@ class ARegionRetriever(RetrieverFunc):
         calendars: list[TourCalendar] = []
         for tour, soup in tour_pages:
             calendars += [
-                TourCalendar(tour, text)
-                for text in self._calendar_texts(session, base_url, soup, requested)
+                TourCalendar(tour, text, cancelled)
+                for text, cancelled in self._calendar_texts(
+                    session, base_url, soup, requested
+                )
             ]
         for tour, link in calendar_pages:
             calendars += [
-                TourCalendar(tour, text)
-                for text in self._get_ics_texts(session, base_url, link, requested)
+                TourCalendar(tour, text, cancelled)
+                for text, cancelled in self._get_ics_texts(
+                    session, base_url, link, requested
+                )
             ]
         return calendars
 
@@ -359,7 +364,7 @@ class ARegionRetriever(RetrieverFunc):
         base_url: str,
         link: str,
         requested: "list[str] | None",
-    ) -> "list[str]":
+    ) -> "list[tuple[str, frozenset[datetime.date]]]":
         """The calendar of one tour or district page.
 
         A district page may list districts itself; one is followed directly,
@@ -374,14 +379,14 @@ class ARegionRetriever(RetrieverFunc):
         base_url: str,
         soup: Any,
         requested: "list[str] | None",
-    ) -> "list[str]":
+    ) -> "list[tuple[str, frozenset[datetime.date]]]":
         districts = _districts(soup)
         if len(districts) == 1:
             return self._get_ics_texts(
                 session, base_url, next(iter(districts.values())), requested
             )
         if districts:
-            texts: list[str] = []
+            texts: list[tuple[str, frozenset[datetime.date]]] = []
             for name in requested or ():
                 if name in districts:
                     texts += self._get_ics_texts(
@@ -396,7 +401,7 @@ class ARegionRetriever(RetrieverFunc):
                 ics_url = re.sub("^webcal", "https", href)
                 ics_response = session.get(ics_url)
                 ics_response.raise_for_status()
-                return [ics_response.text]
+                return [(ics_response.text, _cancelled_dates(soup))]
 
         return []
 
@@ -429,11 +434,121 @@ def _requested_districts(value: Any) -> "list[str] | None":
     return [name for name in names if name] or None
 
 
+_GERMAN_MONTHS = {
+    "jan": 1,
+    "januar": 1,
+    "feb": 2,
+    "februar": 2,
+    "mär": 3,
+    "maer": 3,
+    "mar": 3,
+    "märz": 3,
+    "apr": 4,
+    "april": 4,
+    "mai": 5,
+    "may": 5,
+    "jun": 6,
+    "juni": 6,
+    "jul": 7,
+    "juli": 7,
+    "aug": 8,
+    "august": 8,
+    "sep": 9,
+    "sept": 9,
+    "september": 9,
+    "okt": 10,
+    "oct": 10,
+    "oktober": 10,
+    "nov": 11,
+    "november": 11,
+    "dez": 12,
+    "dec": 12,
+    "dezember": 12,
+}
+
+_ROW_DATE_RE = re.compile(r"\b(\d{1,2})\.\s*([A-Za-zÄÖÜäöü]+)\.?\s+(\d{4})\b")
+# Also tolerates a duplicated month token from provider typos (e.g. "25.12.12.2026").
+_DMY_DATE_RE = re.compile(r"\b(\d{1,2})\.(\d{1,2})\.(?:(\d{1,2})\.)?(\d{4})\b")
+_FINDET_AM_RE = re.compile(r"\bfindet\s+am\b", re.IGNORECASE)
+_CANCELLED_NOTE_RE = re.compile(r"\b(?:entfällt|fällt\s+aus)\b", re.IGNORECASE)
+
+
+def _parse_row_date(text: str) -> "datetime.date | None":
+    m = _ROW_DATE_RE.search(text)
+    if m:
+        month = _GERMAN_MONTHS.get(m.group(2).casefold())
+        if month is not None:
+            try:
+                return datetime.date(int(m.group(3)), month, int(m.group(1)))
+            except ValueError:
+                return None
+    dates = _extract_dmy_dates(text)
+    return dates[0] if dates else None
+
+
+def _extract_dmy_dates(text: str) -> "list[datetime.date]":
+    dates: list[datetime.date] = []
+    for day_s, month_s, dup_month_s, year_s in _DMY_DATE_RE.findall(text):
+        if dup_month_s and dup_month_s != month_s:
+            continue
+        try:
+            dates.append(datetime.date(int(year_s), int(month_s), int(day_s)))
+        except ValueError:
+            continue
+    return dates
+
+
+def _is_cancelled_row(row_date: datetime.date, note: str) -> bool:
+    """True when a citymobile exception note marks ``row_date`` as cancelled.
+
+    Citymobile keeps cancelled holiday dates in its ``ical.php`` feed and only
+    flags them on the HTML tour page in ``.exceptionNoteText``:
+
+    * Replacement ("Ersatzsammlung für Ostermontag, 29.03.2027 findet am
+      Samstag, 27.03.2027 statt."): both the original and replacement rows carry
+      the note; only the original date before "findet am" is cancelled.
+    * Outright cancellation ("die Sammlung vom 01.11.2027 entfällt." /
+      "Die Grüngutsammlung für den Weihnachtstag entfällt."): cancelled when no
+      other date is named or ``row_date`` matches the named date.
+    """
+    split = _FINDET_AM_RE.search(note)
+    if split:
+        replacement_dates = _extract_dmy_dates(note[split.end() :])
+        if row_date in replacement_dates:
+            return False
+        original_dates = _extract_dmy_dates(note[: split.start()])
+        return row_date in original_dates
+    if _CANCELLED_NOTE_RE.search(note):
+        note_dates = _extract_dmy_dates(note)
+        return not note_dates or row_date in note_dates
+    return False
+
+
+def _cancelled_dates(soup: Any) -> "frozenset[datetime.date]":
+    """Dates that the tour page's exception notes mark as cancelled/replaced."""
+    cancelled: set[datetime.date] = set()
+    for row in soup.select(".elementEventDates .theRow"):
+        note_el = row.select_one(".exceptionNoteText")
+        if note_el is None:
+            continue
+        date_el = row.select_one(".theDate")
+        if date_el is None:
+            continue
+        row_date = _parse_row_date(date_el.get_text(" ", strip=True))
+        if row_date is None:
+            continue
+        note = note_el.get_text(" ", strip=True)
+        if _is_cancelled_row(row_date, note):
+            cancelled.add(row_date)
+    return frozenset(cancelled)
+
+
 class TourCalendar(NamedTuple):
     """The raw ICS text of one calendar and the title of the tour it belongs to."""
 
     tour: str
     ics: str
+    cancelled_dates: "frozenset[datetime.date]" = frozenset()
 
 
 def _tour_label(label: str, tour: str) -> str:
@@ -504,9 +619,11 @@ class ARegionIcsParser(Parser["list[tuple[Any, str]]"]):
         rows: list[tuple[Any, str]] = []
         for calendar in raw:
             if isinstance(calendar, TourCalendar):
+                cancelled = calendar.cancelled_dates
                 rows += [
                     (date, _known_label(_tour_label(label, calendar.tour)))
                     for date, label in ics.convert(calendar.ics)
+                    if date not in cancelled
                 ]
             else:
                 rows += [(d, _known_label(lbl)) for d, lbl in ics.convert(calendar)]

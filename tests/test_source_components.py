@@ -2652,6 +2652,128 @@ def test_aregion_maps_a_known_tour_name_followed_by_a_place() -> None:
     assert _known_label("Sammelstelle Schönenberg") == "Sammelstelle Schönenberg"
 
 
+def test_aregion_drops_cancelled_and_replaced_holiday_dates() -> None:
+    import datetime
+
+    from bs4 import BeautifulSoup
+    from waste_collection_schedule.service.A_region_ch import (
+        ARegionIcsParser,
+        TourCalendar,
+        _cancelled_dates,
+    )
+
+    html = """
+    <div class='elementEventDates'>
+      <div class='theRow'>
+        <span class='theDate'>27. Mär 2027, 07:00 </span>
+        <div class='exceptionNoteText'>Magden: Ersatzsammlung für Ostermontag, 29.03.2027 findet am Samstag, 27.03.2027 statt.</div>
+      </div>
+      <div class='theRow'>
+        <span class='theDate'>29. Mär 2027, 07:00 </span>
+        <div class='exceptionNoteText'>Magden: Ersatzsammlung für Ostermontag, 29.03.2027 findet am Samstag, 27.03.2027 statt.</div>
+      </div>
+      <div class='theRow'>
+        <span class='theDate'>01. Nov 2027, 07:00 </span>
+        <div class='exceptionNoteText'>Magden: die Sammlung vom 01.11.2027 entfällt.</div>
+      </div>
+      <div class='theRow'>
+        <span class='theDate'>02. Nov 2027, 07:00 </span>
+        <div class='exceptionNoteText'>Magden: Ersatzsammlung für Pfingstmontag, 17.05.2027 findet am Dienstag, 18.05.2027 statt.</div>
+      </div>
+      <div class='theRow'>
+        <span class='theDate'>25. Dez 2026, 07:00 </span>
+        <div class='exceptionNoteText'>Arisdorf: Die Grüngutsammlung für den Weihnachtstag entfällt.</div>
+      </div>
+      <div class='theRow'>
+        <span class='theDate'>25. Dez 2027, 07:00 </span>
+        <div class='exceptionNoteText'>Hellikon: Die Ersatzsammlung für Weihnachten, Freitag, 25.12.12.2027 findet am Donnerstag, 24.12.2027 statt.</div>
+      </div>
+      <div class='theRow'>
+        <span class='theDate'>24. Dez 2027, 07:00 </span>
+        <div class='exceptionNoteText'>Hellikon: Die Ersatzsammlung für Weihnachten, Freitag, 25.12.12.2027 findet am Donnerstag, 24.12.2027 statt.</div>
+      </div>
+    </div>
+    """
+    cancelled = _cancelled_dates(BeautifulSoup(html, "html.parser"))
+    assert cancelled == frozenset(
+        {
+            datetime.date(2027, 3, 29),
+            datetime.date(2027, 11, 1),
+            datetime.date(2026, 12, 25),
+            datetime.date(2027, 12, 25),
+        }
+    )
+
+    ics = "\n".join(
+        [
+            "BEGIN:VCALENDAR",
+            "VERSION:2.0",
+            "BEGIN:VEVENT",
+            "SUMMARY:Grüntour",
+            "DTSTART:20270327T070000",
+            "DTEND:20270327T073000",
+            "END:VEVENT",
+            "BEGIN:VEVENT",
+            "SUMMARY:Grüntour",
+            "DTSTART:20270329T070000",
+            "DTEND:20270329T073000",
+            "END:VEVENT",
+            "BEGIN:VEVENT",
+            "SUMMARY:Grüntour",
+            "DTSTART:20271101T070000",
+            "DTEND:20271101T073000",
+            "END:VEVENT",
+            "END:VCALENDAR",
+        ]
+    )
+    rows = ARegionIcsParser()([TourCalendar("Grüntour", ics, cancelled)])
+    assert rows == [(datetime.date(2027, 3, 27), "Grüntour")]
+
+
+def test_gaf_fricktal_merges_same_day_garden_waste_and_carries_raw_labels() -> None:
+    import datetime
+
+    from waste_collection_schedule.collection_aggregator import CollectionAggregator
+    from waste_collection_schedule.source.gaf_fricktal_ch import Source as GafSource
+    from waste_collection_schedule.source_shell import SourceShell
+
+    assert GafSource.IGNORE_DUPLICATES_DEFAULT is True
+
+    class _StubGaf(GafSource):
+        def fetch(self):
+            return [
+                self.transform((datetime.date(2099, 1, 4), "Grüntour")),
+                self.transform((datetime.date(2099, 1, 4), "Weihnachtsbäume")),
+                self.transform((datetime.date(2099, 1, 11), "Grüntour")),
+            ]
+
+    shell = SourceShell(
+        source=_StubGaf(municipality="Magden"),
+        title="GAF Fricktal",
+        description="",
+        url=None,
+        calendar_title=None,
+        unique_id="gaf-test",
+        day_offset=0,
+        customize={},
+        ignore_duplicates=GafSource.IGNORE_DUPLICATES_DEFAULT,
+    )
+    shell.fetch()
+    # Calendar merges same-day Grüntour + Weihnachtsbäume into one GARDEN_WASTE event
+    # with both provider labels preserved in the description.
+    aggregator = CollectionAggregator([shell])
+    jan4 = [e for e in aggregator.get_upcoming() if e.date == datetime.date(2099, 1, 4)]
+    assert len(jan4) == 1
+    assert jan4[0].waste_type.id == "garden_waste"
+    assert jan4[0].description == "Grüntour, Weihnachtsbäume"
+
+    # Sensors still see Weihnachtsbäume as a distinct bin via original_label.
+    trees = aggregator.get_upcoming(include_types=["Weihnachtsbäume"])
+    assert [(c.date, c.original_label) for c in trees] == [
+        (datetime.date(2099, 1, 4), "Weihnachtsbäume")
+    ]
+
+
 @pytest.mark.parametrize("lookup_status", [200, 500])
 @pytest.mark.parametrize(
     "address",

@@ -129,8 +129,17 @@ class Source(BaseSource):
         for d in sectors
     ) + tuple(region(m, municipality=m) for m in MUNICIPALITIES if m not in SECTORS)
 
+    # Christmas tree collections ("Weihnachtsbäume") and chipping rounds
+    # share GARDEN_WASTE with the regular "Grüntour" and often fall on the same
+    # day; merge same-day duplicates in the calendar while keeping the raw
+    # tour labels for descriptions and distinct sensor bins.
+    IGNORE_DUPLICATES_DEFAULT = True
+
     retrieve = ARegionRetriever(
         service="gaf", municipalities=MUNICIPALITIES, sectors=SECTORS
     )
     parse = ARegionIcsParser()
-    transform = ICSTransformer(type_value_map={**TYPE_VALUE_MAP, **_GAF_TYPES})
+    transform = ICSTransformer(
+        type_value_map={**TYPE_VALUE_MAP, **_GAF_TYPES},
+        carry_raw_label=True,
+    )
