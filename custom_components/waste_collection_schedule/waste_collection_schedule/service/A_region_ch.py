@@ -438,7 +438,7 @@ _GERMAN_MONTHS = {
     "jan": 1,
     "januar": 1,
     "feb": 2,
-    "februar": 2,
+    "februar": 2,  # codespell:ignore februar
     "mär": 3,
     "maer": 3,
     "mar": 3,
@@ -450,7 +450,7 @@ _GERMAN_MONTHS = {
     "jun": 6,
     "juni": 6,
     "jul": 7,
-    "juli": 7,
+    "juli": 7,  # codespell:ignore juli
     "aug": 8,
     "august": 8,
     "sep": 9,
