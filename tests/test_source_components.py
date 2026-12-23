@@ -366,6 +366,12 @@ def test_avfallsapp_tyreso_config_flow_and_waste_type_icons() -> None:
 @pytest.mark.parametrize(
     ("entered", "stored"),
     [
+        ("Example Square", "EXAMPLE SQ"),
+        ("Example Ridge", "EXAMPLE RDG"),
+        ("Example Ridge", "EXAMPLE RIDGE"),
+        ("Example Ridge SE", "EXAMPLE RIDGE SE"),
+        ("Example Alley", "EXAMPLE ALY"),
+        ("Example Square NW", "EXAMPLE SQ NW"),
         ("University Boulevard", "UNIVERSITY BLV"),
         ("University Blvd.", "UNIVERSITY BLV"),
         ("University Blv", "UNIVERSITY BLVD"),
@@ -438,6 +444,37 @@ def test_howard_county_address_lookup_requires_an_exact_unambiguous_match():
         _pick_address(response, {}, address=address)
 
 
+def test_howard_county_duplicate_labels_offer_distinct_validated_choices():
+    from waste_collection_schedule.exceptions import (
+        SourceArgAmbiguousWithSuggestions,
+        SourceArgumentNotFoundWithSuggestions,
+    )
+    from waste_collection_schedule.source.howard_county_md_us import (
+        _lookup_payload,
+        _pick_address,
+    )
+
+    response = MagicMock()
+    response.json.return_value = {
+        "d": [
+            "12 EXAMPLE RD-CITY-01234-100-0-0-0-0",
+            "12 EXAMPLE RD-CITY-01234-101-0-0-0-0",
+            "12 EXAMPLE RD-OTHER-05678-102-0-0-0-0",
+        ]
+    }
+    with pytest.raises(SourceArgAmbiguousWithSuggestions) as error:
+        _pick_address(response, {}, address="12 Example Rd, 01234")
+    choices = list(error.value.suggestions)
+    assert len(choices) == 2
+    response.json.return_value["d"].reverse()
+    for choice, key in zip(choices, ("100", "101"), strict=True):
+        assert _lookup_payload({}, address=choice) == {"prefix": "12 EXAMPLE RD"}
+        assert _pick_address(response, {}, address=choice).key == key
+
+    with pytest.raises(SourceArgumentNotFoundWithSuggestions):
+        _pick_address(response, {}, address=choices[0].replace("100", "102"))
+
+
 def test_howard_county_uses_separate_trash_and_recycling_days():
     import cassette
     from fixtures_support import fixture_path
@@ -481,6 +518,33 @@ def test_howard_county_applies_holiday_shifts_to_each_original_pickup():
         recycling
     )
     assert {date(2026, 11, 28), date(2026, 12, 26), date(2027, 1, 2)} <= recycling
+
+
+def test_howard_county_ignores_obsolete_rules_but_keeps_current_slides():
+    from bs4 import BeautifulSoup
+    from freezegun import freeze_time
+    from waste_collection_schedule.response_shape import ResponseShapeError
+    from waste_collection_schedule.source.howard_county_md_us import _holiday_shifts
+
+    tables = BeautifulSoup(
+        """
+        <table>
+            <tr><th>Holiday</th><th>Curbside Collections</th></tr>
+            <tr><td>May 25, 2026</td><td>No collections</td></tr>
+            <tr><td>September 7, 2026</td><td>Friday collections slide to Saturday</td></tr>
+        </table>
+        """,
+        "html.parser",
+    ).select("table")
+    with freeze_time("2026-09-12"):
+        assert _holiday_shifts(tables) == {date(2026, 9, 11): date(2026, 9, 12)}
+    with freeze_time("2026-09-14"):
+        assert _holiday_shifts(tables) == {}
+    with (
+        freeze_time("2026-05-25"),
+        pytest.raises(ResponseShapeError, match="holiday rule"),
+    ):
+        _holiday_shifts(tables)
 
 
 def test_howard_county_reports_addresses_without_curbside_service():
