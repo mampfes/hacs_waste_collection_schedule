@@ -43,4 +43,4 @@ waste_collection_schedule:
 
 ## How to get the source arguments
 
-You need to provide the street name, house number, and city of your address. Aprica serves cities like Brescia, Bergamo, Como, Cremona, Crema, Lodi and their provinces.
+You need to provide the street name, house number, and city of your address. Aprica serves 285 municipalities: Brescia, Bergamo, Como, Cremona, Crema, Lodi and their provinces, Franciacorta, the Tigullio (Chiavari, Rapallo, Sestri Levante), 52 municipalities in the province of Cuneo and Valle d'Aosta (street containers there may return no dated calendar).

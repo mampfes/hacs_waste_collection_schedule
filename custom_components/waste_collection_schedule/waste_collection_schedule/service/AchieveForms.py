@@ -595,12 +595,31 @@ class AchieveFormsRowsParser(Parser[Any]):
             ``{"label": ..., "value": ...}`` entries, the label combining the
             waste type and the date) — pair that with
             :class:`AchieveFormsLabelSplitPreprocessor`.
+
+    Also reads the response list of an ``AchieveFormsRetriever(collect_all=True)``
+    whose lookups all return the same row shape, the waste type sitting in the
+    rows themselves (e.g. one lookup per bin stream, each naming the bins it
+    collects). The rows of every response are merged into one list, in step
+    order; a step skipped by its ``when`` (an empty response) adds none. Use
+    :class:`AchieveFormsMultiLookupRowsParser` instead when the label is a
+    property of the step rather than of the row.
     """
 
     def __init__(self, key: str = "rows_data"):
         self.key = key
 
-    def __call__(self, raw: dict, source: "BaseSource | None" = None) -> Any:
+    def __call__(
+        self, raw: "dict | list[dict]", source: "BaseSource | None" = None
+    ) -> Any:
+        if isinstance(raw, list):
+            merged: list[dict] = []
+            for response in raw:
+                if response:
+                    merged.extend(_rows(self._unwrap(response, source)))
+            return merged
+        return self._unwrap(raw, source)
+
+    def _unwrap(self, raw: dict, source: "BaseSource | None") -> Any:
         rows = raw.get("integration", {}).get("transformed", {}).get(self.key)
         response_shape.expect(
             isinstance(rows, (dict, list)),

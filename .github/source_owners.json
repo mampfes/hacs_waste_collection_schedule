@@ -28,6 +28,9 @@
     "awista_kommunal_de": [
       "@Zaunei"
     ],
+    "awv_ot_de": [
+      "@awv-ot"
+    ],
     "bathurst_nsw_gov_au": [
       "@Wolfieeewolf"
     ],
@@ -64,6 +67,12 @@
     "chartres_metropole_fr": [
       "@kamaradclimber"
     ],
+    "chiemgau_recycling_lk_rosenheim": [
+      "@cebor"
+    ],
+    "chiemgau_recycling_rosenheim": [
+      "@cebor"
+    ],
     "city_osaka_lg_jp": [
       "@tayuki"
     ],
@@ -79,8 +88,14 @@
     "codc_govt_nz": [
       "@soasmileynz"
     ],
+    "cogesa_it": [
+      "@ElDany90"
+    ],
     "comunesmart_it": [
       "@otakon87"
+    ],
+    "contarina_it": [
+      "@ElDany90"
     ],
     "deponia_hu": [
       "@tothi"
@@ -100,6 +115,9 @@
     "ebbs_gv_at": [
       "@rr62wghzwp-blip"
     ],
+    "ekm_mittelsachsen_de": [
+      "@ksandig"
+    ],
     "ekolandpolska_com_pl": [
       "@bbr111"
     ],
@@ -110,7 +128,8 @@
       "@bbr111"
     ],
     "etraspa_it": [
-      "@jan-tdy"
+      "@jan-tdy",
+      "@marcotisi"
     ],
     "exeter_gov_uk": [
       "@AtomBrake"
@@ -130,8 +149,17 @@
     "geilenkirchen_de": [
       "@bbr111"
     ],
+    "gelbe_tonne_muenchen_ost_de": [
+      "@OnSerious"
+    ],
+    "gelbe_tonne_muenchen_west_de": [
+      "@mhelff"
+    ],
     "gemeinde24_at": [
       "@markvp"
+    ],
+    "gespaspa_it": [
+      "@ElDany90"
     ],
     "gigu_de": [
       "@bbr111"
@@ -142,8 +170,14 @@
     "gmina_trzebnica_pl": [
       "@Tymon3310"
     ],
+    "gomisuke_jp": [
+      "@newb23"
+    ],
     "greatershepparton_com_au": [
       "@RedPandaDoge"
+    ],
+    "gruppoveritas_it": [
+      "@ElDany90"
     ],
     "haringey_gov_uk": [
       "@marcjay"
@@ -160,6 +194,12 @@
     "hohokus_nj_us": [
       "@markvp"
     ],
+    "idealservice_it": [
+      "@ElDany90"
+    ],
+    "ilrifiutologo_it": [
+      "@ElDany90"
+    ],
     "imst_at": [
       "@bbr111"
     ],
@@ -175,6 +215,9 @@
     "jacksonville_fl_us": [
       "@biggiebytes"
     ],
+    "jkpg_si": [
+      "@army113"
+    ],
     "jochberg_gv_at": [
       "@bbr111"
     ],
@@ -186,6 +229,9 @@
     ],
     "kirchlengern_de": [
       "@bbr111"
+    ],
+    "kochersberg_fr": [
+      "@smuteau"
     ],
     "kolbaskowo_pl": [
       "@bbr111"
@@ -247,6 +293,9 @@
     "maslow_pl": [
       "@bbr111"
     ],
+    "mauerkirchen_ooe_gv_at": [
+      "@Switthle"
+    ],
     "metropole_rennes_fr": [
       "@Plarkass"
     ],
@@ -291,6 +340,9 @@
     ],
     "ocarcims_ocfl_net": [
       "@rbusquet"
+    ],
+    "okp_si": [
+      "@tiefflieger666"
     ],
     "openerz_metaodi_ch": [
       "@bbr111"
@@ -343,6 +395,9 @@
     "smolo_cz": [
       "@jan-tdy"
     ],
+    "sopdag_se": [
+      "@echopro-create"
+    ],
     "sperrmuell_erlensee_de": [
       "@SgtSeppel"
     ],
@@ -376,6 +431,12 @@
     "suibr_ch": [
       "@AlpenGlowNW"
     ],
+    "svozodpadu_eu": [
+      "@kordys"
+    ],
+    "szelektivkft_hu": [
+      "@adkulik"
+    ],
     "team_orange_de": [
       "@ChrisKoh83"
     ],
@@ -391,11 +452,17 @@
     "trashdaynow_com": [
       "@bineyamtsegaye1-cyber"
     ],
+    "vannas_se": [
+      "@synogen"
+    ],
     "vogeldisposal_com": [
       "@jcarr"
     ],
     "wagga_nsw_gov_au": [
       "@CozyRocket"
+    ],
+    "waldeck_stadt_de": [
+      "@moell1987"
     ],
     "wastenet_org_nz": [
       "@etamtlosz"

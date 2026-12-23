@@ -14,12 +14,16 @@ waste_collection_schedule:
     - name: mid_devon_gov_uk
       args:
         uprn: UPRN
+        garden_waste: GARDEN_WASTE
 ```
 
 ### Configuration Variables
 
 **uprn**  
 *(string) (required)*
+
+**garden_waste**  
+*(string) (optional)*
 
 ## Example
 

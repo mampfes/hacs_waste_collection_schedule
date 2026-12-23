@@ -14,7 +14,8 @@ waste_collection_schedule:
     - name: etraspa_it
       args:
         municipality: MUNICIPALITY
-        zone: ZONE
+        street: STREET
+        house_number: HOUSE_NUMBER
 ```
 
 ### Configuration Variables
@@ -22,7 +23,10 @@ waste_collection_schedule:
 **municipality**  
 *(string) (optional)*
 
-**zone**  
+**street**  
+*(string) (optional)*
+
+**house_number**  
 *(string) (required)*
 
 ## Example
@@ -32,9 +36,11 @@ waste_collection_schedule:
   sources:
     - name: etraspa_it
       args:
-        zone: A
+        municipality: SAN MARTINO DI LUPARI
+        street: VIA ROMA
+        house_number: '1'
 ```
 
 ## How to get the source arguments
 
-Choose your municipality and its collection zone as printed on the ETRA calendar: A or B in San Martino di Lupari, C or D in Bassano del Grappa, 1 to 4 in Vigonza (see the street list 'Il territorio' at the end of the calendar: zones 1 and 2 are zone A, 3 and 4 zone B, and the number also picks your glass round).
+Choose your municipality and street as listed on ETRA's 'Calendario per la raccolta differenziata' page, then enter your house number (with its suffix, e.g. 26/A, if it has one): ETRA assigns the collection zone by house number.

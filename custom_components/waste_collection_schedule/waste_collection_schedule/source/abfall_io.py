@@ -76,11 +76,6 @@ class Source(BaseSource):
             "f_id_strasse": "5916abteistrasse",
             "f_id_strasse_hnr": 33,
         },
-        "AVR Kommunal, Brühl, Adlerstr.": {
-            "key": "914fb9d000a9a05af4fd54cfba478860",
-            "f_id_kommune": 3826,
-            "f_id_strasse": 7431,
-        },
         "Landkreis Prignitz, Gemeinde Karstädt, Blüthen": {
             "key": "798f59a75627f5d7686dab0c7226c877",
             "f_id_kommune": 3229,
@@ -134,6 +129,15 @@ class Source(BaseSource):
             "Sperrmüll + Altholz": wt.BULKY_WASTE,
             "Glasbox": wt.GLASS,
             "Alttextilien + Schuhe (2-wöchentlich)": wt.TEXTILES,
+            "Biogut Typ B": wt.ORGANIC,
+            # Shrub cuttings picked up for chipping (Landshut).
+            "Hackgutabholdienst": wt.GARDEN_WASTE,
+            # A fee deadline and the recycling centres' opening days
+            # (Ludwigshafen) are not collections.
+            "Fälligkeit Abfallgebühr": None,
+            "Wertstoffhof Nord": None,
+            "Wertstoffhof Süd": None,
+            "Wertstoffhof West": None,
         },
     )
 

@@ -1,0 +1,57 @@
+{
+  "recorded_at": "2026-12-15",
+  "interactions": [
+    {
+      "key": "POST https://bins.shropshire.gov.uk/api/getPropertySearch 585bbb234c",
+      "method": "POST",
+      "url": "https://bins.shropshire.gov.uk/api/getPropertySearch",
+      "final_url": "https://bins.shropshire.gov.uk/api/getPropertySearch",
+      "body": "{\"body\":{\"councilId\":\"32\",\"searchQuery\":\"SY1 2BY\"}}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "content-type": "application/json",
+        "date": "Tue, 15 Dec 2026 20:12:31 GMT",
+        "x-content-type-options": "nosniff",
+        "vary": "RSC, Next-Router-State-Tree, Next-Router-Prefetch",
+        "x-frame-options": "DENY",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; connect-src 'self' https:; frame-src 'self' https:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none';",
+        "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-xss-protection": "1; mode=block",
+        "x-cache": "Miss from cloudfront",
+        "via": "1.1 34ee5ac10b224b51b59a53c069bddb30.cloudfront.net (CloudFront)",
+        "x-amz-cf-pop": "DUS51-P7",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "x-amz-cf-id": "8HCSufrUBHZDVYy63GMZACBg55ObEr4xcu0QZSDt5RHmd3e7xsdyQg=="
+      },
+      "content_b64": "eyJtZXNzYWdlIjoiT0siLCJkYXRhIjpbeyJuYW1lIjoiUEFSVFJJREdFIEhPVVNFLCBXSU5EU09SIFBMQUNFLCBTSFJFV1NCVVJZLCBTWTEgMkJZIiwicG9zdGNvZGUiOiJTWTEyQlkiLCJpZCI6IjIwMzY3NTY4IiwidXBybiI6IjEwMDk1NzExMjA3In1dLCJ0eXBlIjoiUE9TVENPREUiLCJzdGF0dXNDb2RlIjoyMDB9"
+    },
+    {
+      "key": "POST https://bins.shropshire.gov.uk/api/getCollectionDays db32a140b0",
+      "method": "POST",
+      "url": "https://bins.shropshire.gov.uk/api/getCollectionDays",
+      "final_url": "https://bins.shropshire.gov.uk/api/getCollectionDays",
+      "body": "{\"body\":{\"councilId\":\"32\",\"pointId\":\"20367568\",\"pointType\":\"PointAddress\"}}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "content-type": "application/json",
+        "date": "Tue, 15 Dec 2026 20:12:31 GMT",
+        "x-content-type-options": "nosniff",
+        "vary": "RSC, Next-Router-State-Tree, Next-Router-Prefetch",
+        "x-frame-options": "DENY",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; connect-src 'self' https:; frame-src 'self' https:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none';",
+        "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-xss-protection": "1; mode=block",
+        "x-cache": "Miss from cloudfront",
+        "via": "1.1 34ee5ac10b224b51b59a53c069bddb30.cloudfront.net (CloudFront)",
+        "x-amz-cf-pop": "DUS51-P7",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "x-amz-cf-id": "rqg2GCE_s_7sXe8s5sKrzCZrfXAPi5b5PfFE4DUEGUlgPGJmob0vGw=="
+      },
+      "content_b64": "eyJtZXNzYWdlIjoiT0siLCJwcm9wZXJ0eUluZm8iOnsibmFtZSI6IlBBUlRSSURHRSBIT1VTRSwgV0lORFNPUiBQTEFDRSwgU0hSRVdTQlVSWSwgU1kxIDJCWSIsInBvc3RDb2RlIjoiU1kxMkJZIiwicG9pbnRUeXBlIjoiUG9pbnRBZGRyZXNzIiwiaWQiOiIyMDM2NzU2OCIsInN0cmVldE5hbWUiOiJXSU5EU09SIFBMQUNFIiwicG9zdFRvd24iOiJTSFJFV1NCVVJZIn0sImFjdGl2ZVNlcnZpY2VzIjpbeyJzZXJ2aWNlSWQiOiI0NjciLCJzZXJ2aWNlTmFtZSI6IlJlY3ljbGluZyBDb2xsZWN0aW9uIiwic2VydmljZUFsdFRleHQiOiJEb21lc3RpYyBSZWN5Y2xpbmcgQ29sbGVjdGlvbiIsInNlcnZpY2VJbWFnZSI6IiIsInRhc2tUeXBlSWQiOiIyNzg4IiwidGFza1R5cGVOYW1lIjoiUmVjeWNsaW5nIENvbGxlY3Rpb24iLCJzY2hlZHVsZURlc2NyaXB0aW9uIjoiRXZlcnkgVGh1cnNkYXkgZm9ydG5pZ2h0bHkiLCJzZXJ2aWNlU2NoZWR1bGVzIjpbeyJvcmlnaW5hbFNjaGVkdWxlZERhdGUiOiIyMDI2LTEyLTAzVDAwOjAwOjAwKzAwOjAwIiwiY3VycmVudFNjaGVkdWxlZERhdGUiOiIyMDI2LTEyLTAzVDA3OjAwOjAwKzAwOjAwIiwiY29tcGxldGVkRGF0ZSI6IjIwMjYtMTItMDNUMDk6MTI6MTUrMDA6MDAiLCJzdGF0ZSI6Ikxhc3QgY29sbGVjdGlvbjogQ29tcGxldGVkIiwiY29yZVN0YXRlTmFtZSI6IkNsb3NlZCJ9LHsib3JpZ2luYWxTY2hlZHVsZWREYXRlIjoiMjAyNi0xMi0xN1QwMDowMDowMCswMDowMCIsImN1cnJlbnRTY2hlZHVsZWREYXRlIjoiMjAyNi0xMi0xN1QwMDowMDowMCswMDowMCJ9XSwiZ2F0ZUNoZWNrTWVzc2FnZSI6IlVuZm9ydHVuYXRlbHksIHlvdSBhcmUgbm90IGFibGUgdG8gcmVwb3J0IGEgbWlzc2VkIGNvbGxlY3Rpb24gZm9yIHRoaXMgc2VydmljZS4gWW91IG1heSBvbmx5IGxvZyBhIG1pc3NlZCBjb2xsZWN0aW9uIHdpdGhpbiAyIHdvcmtpbmcgZGF5cyBvZiB5b3VyIHNjaGVkdWxlZCBjb2xsZWN0aW9uLiJ9LHsic2VydmljZUlkIjoiNDY1Iiwic2VydmljZU5hbWUiOiJHZW5lcmFsIFdhc3RlIENvbGxlY3Rpb24iLCJzZXJ2aWNlQWx0VGV4dCI6IkRvbWVzdGljIFJlZnVzZSBDb2xsZWN0aW9uIiwic2VydmljZUltYWdlIjoiIiwidGFza1R5cGVJZCI6IjI3ODMiLCJ0YXNrVHlwZU5hbWUiOiJHZW5lcmFsIFdhc3RlIENvbGxlY3Rpb24iLCJzY2hlZHVsZURlc2NyaXB0aW9uIjoiRXZlcnkgVGh1cnNkYXkiLCJzZXJ2aWNlU2NoZWR1bGVzIjpbeyJvcmlnaW5hbFNjaGVkdWxlZERhdGUiOiIyMDI2LTEyLTEwVDAwOjAwOjAwKzAwOjAwIiwiY3VycmVudFNjaGVkdWxlZERhdGUiOiIyMDI2LTEyLTEwVDA3OjAwOjAwKzAwOjAwIiwiY29tcGxldGVkRGF0ZSI6IjIwMjYtMTItMTBUMTM6MDU6MzQuMTgrMDA6MDAiLCJzdGF0ZSI6Ikxhc3QgY29sbGVjdGlvbjogQ29tcGxldGVkIiwiY29yZVN0YXRlTmFtZSI6IkNvbXBsZXRlIn0seyJvcmlnaW5hbFNjaGVkdWxlZERhdGUiOiIyMDI2LTEyLTE3VDAwOjAwOjAwKzAwOjAwIiwiY3VycmVudFNjaGVkdWxlZERhdGUiOiIyMDI2LTEyLTE3VDAwOjAwOjAwKzAwOjAwIn1dLCJnYXRlQ2hlY2tNZXNzYWdlIjoiVW5mb3J0dW5hdGVseSwgeW91IGFyZSBub3QgYWJsZSB0byByZXBvcnQgYSBtaXNzZWQgY29sbGVjdGlvbiBmb3IgdGhpcyBzZXJ2aWNlLiBZb3UgbWF5IG9ubHkgbG9nIGEgbWlzc2VkIGNvbGxlY3Rpb24gd2l0aGluIDIgd29ya2luZyBkYXlzIG9mIHlvdXIgc2NoZWR1bGVkIGNvbGxlY3Rpb24uIn1dLCJyZWxhdGVkU2VydmljZXMiOlt7InJlcG9ydFR5cGUiOiJhc3Npc3RlZENvbGxlY3Rpb24iLCJzZXJ2aWNlTmFtZSI6IkRvbWVzdGljIFJlZnVzZSBDb2xsZWN0aW9uIiwic2VydmljZUlkIjoiNDY1IiwiZXZlbnRUeXBlTmFtZSI6IkFwcGx5IGZvciBBc3Npc3RlZCBDb2xsZWN0aW9uIiwiZXZlbnRUeXBlSWQiOiIxODE2In0seyJyZXBvcnRUeXBlIjoib3JkZXJCaW5zIiwic2VydmljZU5hbWUiOiJDb250YWluZXIgTWFpbnRlbmFuY2UiLCJzZXJ2aWNlSWQiOiI0NzMiLCJldmVudFR5cGVOYW1lIjoiT3JkZXIgQ29udGFpbmVycyIsImV2ZW50VHlwZUlkIjoiMTgyMSJ9XSwiYmxvY2tDb2xsZWN0aW9uRmVlZGJhY2siOmZhbHNlLCJzdGF0dXNDb2RlIjoyMDB9"
+    }
+  ]
+}

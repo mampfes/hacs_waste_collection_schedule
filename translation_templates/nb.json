@@ -2,7 +2,9 @@
   "title": "Waste Collection Schedule",
   "config": {
     "abort": {
-      "already_configured": "Denne kilden er allerede konfigurert."
+      "already_configured": "Denne kilden er allerede konfigurert.",
+      "reconfigure_successful": "Omkonfigurering vellykket",
+      "reconfigure_failed": "Kunne ikke finne eksisterende oppføring."
     },
     "step": {
       "user": {
@@ -83,9 +85,12 @@
         "data": {
           "calendar_title": "Kalendernavn",
           "app_id": "App-ID",
+          "exclude": "Utelat ruter med teksten",
           "f_abfallarten": "Avfallstyper",
           "hpid": "Hjemmeside-ID",
+          "include": "Ta med ruter med teksten",
           "key": "API-nøkkel",
+          "house_number": "Husnummer",
           "municipality": "Kommune",
           "ort": "Område",
           "realmid": "Realm-ID",
@@ -95,7 +100,9 @@
         },
         "data_description": {
           "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
-          "f_abfallarten": "Valgfritt filter: avfallstypene som skal tas med."
+          "exclude": "Valgfritt: tekst fra beskrivelsen av en rute, kommaseparert. En rute som inneholder en av dem, utelates.",
+          "f_abfallarten": "Valgfritt filter: avfallstypene som skal tas med.",
+          "include": "Valgfritt: tekst fra beskrivelsen av en rute, kommaseparert. En rute som inneholder en av dem, foretrekkes for sin avfallstype."
         }
       },
       "sensor": {
@@ -251,6 +258,13 @@
     "abort": {}
   },
   "selector": {
+    "collection_plan": {
+      "options": {
+        "none": "Ingen innsamling",
+        "free": "Gratis innsamling",
+        "paid": "Betalt innsamling"
+      }
+    },
     "details_format": {
       "options": {
         "upcoming": "Kommende",
@@ -279,5 +293,10 @@
       }
     }
   },
-  "issues": {}
+  "issues": {
+    "fetch_failed": {
+      "title": "{title}: hentedatoer kan ikke lenger hentes",
+      "description": "Ingen nye hentedatoer kunne hentes for **{title}**. Datoer som fortsatt vises, kan være utdaterte.\n\nSiste vellykkede henting: {last_success}\n\nFeil:\n\n> {error}\n\nKontroller innstillingene for denne oppføringen og bruk *Konfigurer på nytt* for å rette dem. Meldingen forsvinner etter neste vellykkede henting."
+    }
+  }
 }

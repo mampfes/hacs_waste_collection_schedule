@@ -45,6 +45,7 @@ def _clean(label: str) -> str:
     if (
         "biomüll" in text
         or "bioabfall" in text
+        or "biotonne" in text
         or "komposttonne" in text
         or "braune tonne" in text
     ):
@@ -53,6 +54,20 @@ def _clean(label: str) -> str:
         return "altpapier"
     if "schadstoff" in text:
         return "schadstoff"
+    # AVR Kommunal names its bins by product and size ("Glasbox", "Grüne Tonne
+    # plus 2-/4-Radbehälter 14-täglich"); "Grüne Tonne plus" takes packaging and
+    # paper together.
+    if text.startswith("glasbox"):
+        return "glas"
+    if text.startswith("grüne tonne plus"):
+        return "wertstoffe"
+    # ZAOE names its packaging bins by size ("Gelbe Tonne 1.100l Behälter").
+    if text.startswith("gelbe tonne"):
+        return "wertstoffe"
+    if text.startswith("sperrmüll"):
+        return "sperrmüll"
+    if text.startswith("alttextilien"):
+        return "alttextilien"
     return label
 
 
@@ -74,6 +89,7 @@ class Source(BaseSource):
         wt.ORGANIC,
         wt.PAPER,
         wt.RECYCLABLES,
+        wt.TEXTILES,
     ]
 
     TEST_CASES: ClassVar[dict] = {
@@ -160,6 +176,14 @@ class Source(BaseSource):
         "Landkreis Rottweil, Aichhalden, Ahornweg": {
             "key": "30f9958cb64ca47a83f40e0a738ddea0",
             "idHouseNumber": 18576,
+        },
+        "ZAOE, Pirna, Am Markt": {
+            "key": "9742dc0df3b9e10f87b2e68d17a6c91f",
+            "idHouseNumber": 1308,
+        },
+        "AVR Kommunal, Sinsheim, Dietmar-Hopp-Straße 8": {
+            "key": "d844c959fa3b5e77aaefe2fd14686546",
+            "idHouseNumber": 111056,
         },
     }
 

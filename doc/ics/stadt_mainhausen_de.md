@@ -6,36 +6,46 @@ Stadt Mainhausen is supported by the generic [ICS](/doc/source/ics.md) source. F
 
 ## How to get the configuration arguments
 
-- Go to <https://www.mainhausen.de/download-muellkalender> and select your street name.
-- Right-click on `Download Kalenderdatei nur Bezirke mit *selected street name*` and copy link address.
-- Use this link as the `url` parameter.
+- Find your street in the district table on the [municipal waste calendar](https://www.mainhausen.de/bauen-umwelt-abfall/abfallwirtschaft/abfallkalender).
+- Under "Individuellen Abfallkalender erstellen", select "Müllabfuhr Bezirk" with your district number.
+- Click "Importieren" and copy the link address of the ".ics" button.
+- Use the HTTPS link as the `url` parameter. Replace any old `/municipal/subscribe/trash/` URL in your configuration.
 
 ## Examples
 
-### Breslauer Straße
+### Bezirk 1
 
 ```yaml
 waste_collection_schedule:
   sources:
     - name: ics
       args:
-        url: https://www.mainhausen.de/municipal/subscribe/trash/15
+        url: https://api.cross-7.de/public/calendar/1004/events/ics?CategoryIds=312722
 ```
-### Aussiger Straße
+### Bezirk 2
 
 ```yaml
 waste_collection_schedule:
   sources:
     - name: ics
       args:
-        url: https://www.mainhausen.de/municipal/subscribe/trash/9
+        url: https://api.cross-7.de/public/calendar/1004/events/ics?CategoryIds=312723
 ```
-### Mainflinger Straße
+### Bezirk 3
 
 ```yaml
 waste_collection_schedule:
   sources:
     - name: ics
       args:
-        url: https://www.mainhausen.de/municipal/subscribe/trash/44
+        url: https://api.cross-7.de/public/calendar/1004/events/ics?CategoryIds=312724
+```
+### Bezirk 4
+
+```yaml
+waste_collection_schedule:
+  sources:
+    - name: ics
+      args:
+        url: https://api.cross-7.de/public/calendar/1004/events/ics?CategoryIds=312725
 ```

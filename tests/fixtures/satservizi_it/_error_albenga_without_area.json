@@ -1,0 +1,39 @@
+{
+  "recorded_at": "2026-12-17",
+  "interactions": [
+    {
+      "key": "GET https://www.satservizi.org/wp-json/infofactory/v1/connections 7863549123",
+      "method": "GET",
+      "url": "https://www.satservizi.org/wp-json/infofactory/v1/connections",
+      "final_url": "https://www.satservizi.org/wp-json/infofactory/v1/connections?location_id=Albenga",
+      "body": "{\"params\":[[\"location_id\",\"Albenga\"]]}",
+      "status": 200,
+      "encoding": "UTF-8",
+      "headers": {
+        "server": "nginx",
+        "date": "Thu, 17 Dec 2026 20:48:16 GMT",
+        "content-type": "application/json; charset=UTF-8",
+        "content-encoding": "gzip",
+        "x-frame-options": "SAMEORIGIN",
+        "vary": "Accept-Encoding, Origin",
+        "set-cookie": "__wpdm_client=b91a582cc27388ad997c11f547b46395; path=/; domain=www.satservizi.org; secure; HttpOnly",
+        "x-robots-tag": "noindex",
+        "link": "<https://www.satservizi.org/wp-json/>; rel=\"https://api.w.org/\"",
+        "x-content-type-options": "nosniff, nosniff",
+        "access-control-expose-headers": "X-WP-Total, X-WP-TotalPages, Link",
+        "access-control-allow-headers": "Authorization, X-WP-Nonce, Content-Disposition, Content-MD5, Content-Type, X-HTTP-Method-Override",
+        "allow": "GET",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "interest-cohort=()",
+        "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+        "transfer-encoding": "chunked"
+      },
+      "content_b64": "W3siaWQiOiI2MzQ2IiwibG9jYXRpb25faWQiOiJBbGJlbmdhIiwibG9jYXRpb24iOiJBbGJlbmdhIiwidHlwZV9pZCI6IlVEIGNlbnRybyBzdG9yaWNvIiwidHlwZSI6IlVEIGNlbnRybyBzdG9yaWNvIiwiZ2FyYmFnZV9pZCI6IlJlc2lkdW8gc2VjY28iLCJnYXJiYWdlIjoiUmVzaWR1byBzZWNjbyIsInRpbWVfZnJvbSI6IjAwOjAwOjAwIiwidGltZV90byI6IjI0OjAwOjAwIiwiZGF5X3R5cGUiOiJET1ciLCJkYXlzIjpbIjEiLCIyIiwiMyIsIjQiLCI1IiwiNiIsIjciXSwiZGF5X2Zyb20iOiIyMDI2LTAxLTAxIiwiZGF5X3RvIjoiMjAyNi0xMi0zMSIsIm5vdGVzIjoiIn0seyJpZCI6IjYzNDciLCJsb2NhdGlvbl9pZCI6IkFsYmVuZ2EiLCJsb2NhdGlvbiI6IkFsYmVuZ2EiLCJ0eXBlX2lkIjoiVUQgY2VudHJvIHN0b3JpY28iLCJ0eXBlIjoiVUQgY2VudHJvIHN0b3JpY28iLCJnYXJiYWdlX2lkIjoiVW1pZG8iLCJnYXJiYWdlIjoiVW1pZG8iLCJ0aW1lX2Zyb20iOiIwMDowMDowMCIsInRpbWVfdG8iOiIyNDowMDowMCIsImRheV90eXBlIjoiRE9XIiwiZGF5cyI6WyIxIiwiMiIsIjMiLCI0IiwiNSIsIjYiLCI3Il0sImRheV9mcm9tIjoiMjAyNi0wMS0wMSIsImRheV90byI6IjIwMjYtMTItMzEiLCJub3RlcyI6IiJ9LHsiaWQiOiI2MzQ4IiwibG9jYXRpb25faWQiOiJBbGJlbmdhIiwibG9jYXRpb24iOiJBbGJlbmdhIiwidHlwZV9pZCI6IlVEIGNlbnRybyBzdG9yaWNvIiwidHlwZSI6IlVEIGNlbnRybyBzdG9yaWNvIiwiZ2FyYmFnZV9pZCI6IkNhcnRhIiwiZ2FyYmFnZSI6IkNhcnRhIiwidGltZV9mcm9tIjoiMDA6MDA6MDAiLCJ0aW1lX3RvIjoiMjQ6MDA6MDAiLCJkYXlfdHlwZSI6IkRPVyIsImRheXMiOlsiMSIsIjIiLCIzIiwiNCIsIjUiLCI2IiwiNyJdLCJkYXlfZnJvbSI6IjIwMjYtMDEtMDEiLCJkYXlfdG8iOiIyMDI2LTEyLTMxIiwibm90ZXMiOiIifSx7ImlkIjoiNjM0OSIsImxvY2F0aW9uX2lkIjoiQWxiZW5nYSIsImxvY2F0aW9uIjoiQWxiZW5nYSIsInR5cGVfaWQiOiJVRCBjZW50cm8gc3RvcmljbyIsInR5cGUiOiJVRCBjZW50cm8gc3RvcmljbyIsImdhcmJhZ2VfaWQiOiJJbWJhbGxhZ2dpIHBsYXN0aWNhIGUgbWV0YWxsaSIsImdhcmJhZ2UiOiJJbWJhbGxhZ2dpIHBsYXN0aWNhIGUgbWV0YWxsaSIsInRpbWVfZnJvbSI6IjAwOjAwOjAwIiwidGltZV90byI6IjI0OjAwOjAwIiwiZGF5X3R5cGUiOiJET1ciLCJkYXlzIjpbIjEiLCIyIiwiMyIsIjQiLCI1IiwiNiIsIjciXSwiZGF5X2Zyb20iOiIyMDI2LTAxLTAxIiwiZGF5X3RvIjoiMjAyNi0xMi0zMSIsIm5vdGVzIjoiIn0seyJpZCI6IjYzNTAiLCJsb2NhdGlvbl9pZCI6IkFsYmVuZ2EiLCJsb2NhdGlvbiI6IkFsYmVuZ2EiLCJ0eXBlX2lkIjoiVUQgY2VudHJvIHN0b3JpY28iLCJ0eXBlIjoiVUQgY2VudHJvIHN0b3JpY28iLCJnYXJiYWdlX2lkIjoiVmV0cm8iLCJnYXJiYWdlIjoiVmV0cm8iLCJ0aW1lX2Zyb20iOiIwMDowMDowMCIsInRpbWVfdG8iOiIyNDowMDowMCIsImRheV90eXBlIjoiRE9XIiwiZGF5cyI6WyIxIiwiMiIsIjMiLCI0IiwiNSIsIjYiLCI3Il0sImRheV9mcm9tIjoiMjAyNi0wMS0wMSIsImRheV90byI6IjIwMjYtMTItMzEiLCJub3RlcyI6IiJ9LHsiaWQiOiI2MzUxIiwibG9jYXRpb25faWQiOiJBbGJlbmdhIiwibG9jYXRpb24iOiJBbGJlbmdhIiwidHlwZV9pZCI6IlVEIHBvcnRhIGEgcG9ydGEgZnJhemlvbmkiLCJ0eXBlIjoiVUQgcG9ydGEgYSBwb3J0YSBmcmF6aW9uaSIsImdhcmJhZ2VfaWQiOiJSZXNpZHVvIHNlY2NvIiwiZ2FyYmFnZSI6IlJlc2lkdW8gc2VjY28iLCJ0aW1lX2Zyb20iOiIyMDowMDowMCIsInRpbWVfdG8iOiIyNDowMDowMCIsImRheV90eXBlIjoiRE9XIiwiZGF5cyI6WyIxIl0sImRheV9mcm9tIjoiMjAyNi0wMS0wMSIsImRheV90byI6IjIwMjYtMTItMzEiLCJub3RlcyI6IiJ9LHsiaWQiOiI2MzUyIiwibG9jYXRpb25faWQiOiJBbGJlbmdhIiwibG9jYXRpb24iOiJBbGJlbmdhIiwidHlwZV9pZCI6IlVEIHBvcnRhIGEgcG9ydGEgZnJhemlvbmkiLCJ0eXBlIjoiVUQgcG9ydGEgYSBwb3J0YSBmcmF6aW9uaSIsImdhcmJhZ2VfaWQiOiJVbWlkbyIsImdhcmJhZ2UiOiJVbWlkbyIsInRpbWVfZnJvbSI6IjIwOjAwOjAwIiwidGltZV90byI6IjI0OjAwOjAwIiwiZGF5X3R5cGUiOiJET1ciLCJkYXlzIjpbIjQiLCI3Il0sImRheV9mcm9tIjoiMjAyNi0wMS0wMSIsImRheV90byI6IjIwMjYtMDUtMzEiLCJub3RlcyI6IiJ9LHsiaWQiOiI2MzUzIiwibG9jYXRpb25faWQiOiJBbGJlbmdhIiwibG9jYXRpb24iOiJBbGJlbmdhIiwidHlwZV9pZCI6IlVEIHBvcnRhIGEgcG9ydGEgZnJhemlvbmkiLCJ0eXBlIjoiVUQgcG9ydGEgYSBwb3J0YSBmcmF6aW9uaSIsImdhcmJhZ2VfaWQiOiJVbWlkbyIsImdhcmJhZ2UiOiJVbWlkbyIsInRpbWVfZnJvbSI6IjIwOjAwOjAwIiwidGltZV90byI6IjI0OjAwOjAwIiwiZGF5X3R5cGUiOiJET1ciLCJkYXlzIjpbIjQiLCI3Il0sImRheV9mcm9tIjoiMjAyNi0wNi0wMSIsImRheV90byI6IjIwMjYtMDktMzAiLCJub3RlcyI6IiJ9LHsiaWQiOiI2MzU0IiwibG9jYXRpb25faWQiOiJBbGJlbmdhIiwibG9jYXRpb24iOiJBbGJlbmdhIiwidHlwZV9pZCI6IlVEIHBvcnRhIGEgcG9ydGEgZnJhemlvbmkiLCJ0eXBlIjoiVUQgcG9ydGEgYSBwb3J0YSBmcmF6aW9uaSIsImdhcmJhZ2VfaWQiOiJVbWlkbyIsImdhcmJhZ2UiOiJVbWlkbyIsInRpbWVfZnJvbSI6IjIwOjAwOjAwIiwidGltZV90byI6IjI0OjAwOjAwIiwiZGF5X3R5cGUiOiJET1ciLCJkYXlzIjpbIjIiLCI0IiwiNyJdLCJkYXlfZnJvbSI6IjIwMjYtMTAtMDEiLCJkYXlfdG8iOiIyMDI2LTEyLTMxIiwibm90ZXMiOiIifSx7ImlkIjoiNjM1NSIsImxvY2F0aW9uX2lkIjoiQWxiZW5nYSIsImxvY2F0aW9uIjoiQWxiZW5nYSIsInR5cGVfaWQiOiJVRCBwb3J0YSBhIHBvcnRhIGZyYXppb25pIiwidHlwZSI6IlVEIHBvcnRhIGEgcG9ydGEgZnJhemlvbmkiLCJnYXJiYWdlX2lkIjoiQ2FydGEiLCJnYXJiYWdlIjoiQ2FydGEiLCJ0aW1lX2Zyb20iOiIyMDowMDowMCIsInRpbWVfdG8iOiIyNDowMDowMCIsImRheV90eXBlIjoiRE9XIiwiZGF5cyI6WyIzIl0sImRheV9mcm9tIjoiMjAyNi0wMS0wMSIsImRheV90byI6IjIwMjYtMTItMzEiLCJub3RlcyI6IiJ9LHsiaWQiOiI2MzU2IiwibG9jYXRpb25faWQiOiJBbGJlbmdhIiwibG9jYXRpb24iOiJBbGJlbmdhIiwidHlwZV9pZCI6IlVEIHBvcnRhIGEgcG9ydGEgZnJhemlvbmkiLCJ0eXBlIjoiVUQgcG9ydGEgYSBwb3J0YSBmcmF6aW9uaSIsImdhcmJhZ2VfaWQiOiJJbWJhbGxhZ2dpIHBsYXN0aWNhIGUgbWV0YWxsaSIsImdhcmJhZ2UiOiJJbWJhbGxhZ2dpIHBsYXN0aWNhIGUgbWV0YWxsaSIsInRpbWVfZnJvbSI6IjIwOjAwOjAwIiwidGltZV90byI6IjI0OjAwOjAwIiwiZGF5X3R5cGUiOiJET1ciLCJkYXlzIjpbIjIiXSwiZGF5X2Zyb20iOiIyMDI2LTAxLTAxIiwiZGF5X3RvIjoiMjAyNi0xMi0zMSIsIm5vdGVzIjoiIn0seyJpZCI6IjYzNTciLCJsb2NhdGlvbl9pZCI6IkFsYmVuZ2EiLCJsb2NhdGlvbiI6IkFsYmVuZ2EiLCJ0eXBlX2lkIjoiVUQgcG9ydGEgYSBwb3J0YSBmcmF6aW9uaSIsInR5cGUiOiJVRCBwb3J0YSBhIHBvcnRhIGZyYXppb25pIiwiZ2FyYmFnZV9pZCI6IlZldHJvIiwiZ2FyYmFnZSI6IlZldHJvIiwidGltZV9mcm9tIjoiMjA6MDA6MDAiLCJ0aW1lX3RvIjoiMjQ6MDA6MDAiLCJkYXlfdHlwZSI6IkRPVyIsImRheXMiOlsiNSJdLCJkYXlfZnJvbSI6IjIwMjYtMDEtMDEiLCJkYXlfdG8iOiIyMDI2LTEyLTMxIiwibm90ZXMiOiIifV0="
+    }
+  ],
+  "expected_error": {
+    "type": "SourceArgumentRequiredWithSuggestions",
+    "message": "Argument 'area' must be provided, this municipality has several collection areas, you may want to use one of the following: ['UD centro storico', 'UD porta a porta frazioni']"
+  }
+}

@@ -1,21 +1,23 @@
 {
-  "recorded_at": "2026-09-30",
+  "recorded_at": "2026-12-21",
   "interactions": [
     {
-      "key": "GET https://data.toulouse-metropole.fr/api/explore/v2.1/catalog/datasets/dechets-collecte-des-ordures-menageres/records cdc0233c9d",
+      "key": "GET https://data.toulouse-metropole.fr/api/explore/v2.1/catalog/datasets/dechets-collecte-des-ordures-menageres/records b1dce5eb9d",
       "method": "GET",
       "url": "https://data.toulouse-metropole.fr/api/explore/v2.1/catalog/datasets/dechets-collecte-des-ordures-menageres/records",
-      "final_url": "https://data.toulouse-metropole.fr/api/explore/v2.1/catalog/datasets/dechets-collecte-des-ordures-menageres/records?limit=20&refine=libelle_voie%3A%22Chemin+Vi%C3%A9%22&select=libelle_voie%2Cinfobulle_pdi%2Cflux",
-      "body": "{\"params\":[[\"limit\",\"20\"],[\"refine\",\"libelle_voie:\\\"Chemin Vi\u00e9\\\"\"],[\"select\",\"libelle_voie,infobulle_pdi,flux\"]]}",
+      "final_url": "https://data.toulouse-metropole.fr/api/explore/v2.1/catalog/datasets/dechets-collecte-des-ordures-menageres/records?where=within_distance%28geo_shape%2Cgeom%27POINT%281.36786+43.736225%29%27%2C100m%29&limit=100&select=libelle_voie%2Cgeo_shape%2Cinfobulle_pdi%2Cflux",
+      "body": "{\"params\":[[\"limit\",\"100\"],[\"select\",\"libelle_voie,geo_shape,infobulle_pdi,flux\"],[\"where\",\"within_distance(geo_shape,geom'POINT(1.36786 43.736225)',100m)\"]]}",
       "status": 200,
       "encoding": "utf-8",
       "headers": {
         "server": "openresty",
-        "date": "Wed, 30 Sep 2026 19:23:31 GMT",
+        "date": "Mon, 21 Dec 2026 12:47:59 GMT",
         "content-type": "application/json; charset=utf-8",
-        "x-ratelimit-remaining": "19947",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "x-ratelimit-remaining": "19880",
         "x-ratelimit-limit": "20000",
-        "x-ratelimit-reset": "2026-10-01 00:00:00+00:00",
+        "x-ratelimit-reset": "2026-12-22 00:00:00+00:00",
         "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
         "vary": "Accept-Language, Cookie, Host",
         "content-language": "fr-fr",
@@ -32,23 +34,25 @@
         "x-ua-compatible": "IE=edge",
         "permissions-policy": "midi=(),microphone=(),camera=(),magnetometer=(),gyroscope=(),fullscreen=(self),payment=()"
       },
-      "content_b64": "eyJ0b3RhbF9jb3VudCI6IDMsICJyZXN1bHRzIjogW3sibGliZWxsZV92b2llIjogIkNoZW1pbiBWaVx1MDBlOSIsICJpbmZvYnVsbGVfcGRpIjogIlZlbmRyZWRpIiwgImZsdXgiOiAiT3JkdXJlIG1cdTAwZTluYWdcdTAwZThyZSJ9LCB7ImxpYmVsbGVfdm9pZSI6ICJDaGVtaW4gVmlcdTAwZTkiLCAiaW5mb2J1bGxlX3BkaSI6ICJWZW5kcmVkaSIsICJmbHV4IjogIk9yZHVyZSBtXHUwMGU5bmFnXHUwMGU4cmUifSwgeyJsaWJlbGxlX3ZvaWUiOiAiQ2hlbWluIFZpXHUwMGU5IiwgImluZm9idWxsZV9wZGkiOiAiVmVuZHJlZGkiLCAiZmx1eCI6ICJPcmR1cmUgbVx1MDBlOW5hZ1x1MDBlOHJlIn1dfQ=="
+      "content_b64": "eyJ0b3RhbF9jb3VudCI6IDMsICJyZXN1bHRzIjogW3sibGliZWxsZV92b2llIjogIkNoZW1pbiBWaVx1MDBlOSIsICJnZW9fc2hhcGUiOiB7InR5cGUiOiAiRmVhdHVyZSIsICJnZW9tZXRyeSI6IHsiY29vcmRpbmF0ZXMiOiBbW1sxLjM2ODAwOTk5NTY3MTcyLCA0My43MzY0NzAwMDE2NDIyNF0sIFsxLjM2Nzc3MDAwMDc1Mzk3NSwgNDMuNzM2NjI5OTk4NzY2NzNdLCBbMS4zNjcwNzk5OTkzNjcxNjMsIDQzLjczNzE1MDAwMDg0Mzk1NF0sIFsxLjM2NjU4OTk5ODE5NjM0NCwgNDMuNzM3NDYwMDAxNDEyODNdLCBbMS4zNjY1NTk5OTk0NDg3MzMsIDQzLjczNzQzMDAwNjcxMjkxXV1dLCAidHlwZSI6ICJNdWx0aUxpbmVTdHJpbmcifSwgInByb3BlcnRpZXMiOiB7fX0sICJpbmZvYnVsbGVfcGRpIjogIlZlbmRyZWRpIiwgImZsdXgiOiAiT3JkdXJlIG1cdTAwZTluYWdcdTAwZThyZSJ9LCB7ImxpYmVsbGVfdm9pZSI6ICJDaGVtaW4gVmlcdTAwZTkiLCAiZ2VvX3NoYXBlIjogeyJ0eXBlIjogIkZlYXR1cmUiLCAiZ2VvbWV0cnkiOiB7ImNvb3JkaW5hdGVzIjogW1tbMS4zNjgwNjAwMDYxMzU5NDYsIDQzLjczNjM5OTk5NTAyNjc0NF0sIFsxLjM2NzY2MDAwMDMwMTM3NSwgNDMuNzM2MDUwMDA0MDA4NjQ2XV1dLCAidHlwZSI6ICJNdWx0aUxpbmVTdHJpbmcifSwgInByb3BlcnRpZXMiOiB7fX0sICJpbmZvYnVsbGVfcGRpIjogIlZlbmRyZWRpIiwgImZsdXgiOiAiT3JkdXJlIG1cdTAwZTluYWdcdTAwZThyZSJ9LCB7ImxpYmVsbGVfdm9pZSI6ICJDaGVtaW4gVmlcdTAwZTkiLCAiZ2VvX3NoYXBlIjogeyJ0eXBlIjogIkZlYXR1cmUiLCAiZ2VvbWV0cnkiOiB7ImNvb3JkaW5hdGVzIjogW1tbMS4zNzI2NTAwMDc2Nzg5ODMsIDQzLjczNDM0OTk5OTk4MDc4Nl0sIFsxLjM3MjQ3MDAwNzUyNjEzMSwgNDMuNzM0Mzk5OTk4MjIxMDZdLCBbMS4zNjk5OTAwMDMyMTg4MSwgNDMuNzM1Mzk5OTk2NTk4MjVdLCBbMS4zNjg5NDk5OTU2MDM1MTIsIDQzLjczNTg3MDAwMjEyODkwNV0sIFsxLjM2ODY0OTk5NDk2OTczOSwgNDMuNzM2MDQwMDAzNjcwNjRdLCBbMS4zNjgwODk5OTk3MTQ3ODksIDQzLjczNjQxOTk5Njk5NzcyXSwgWzEuMzY4MDYwMDA2MTM1OTQ2LCA0My43MzYzOTk5OTUwMjY3NDRdXV0sICJ0eXBlIjogIk11bHRpTGluZVN0cmluZyJ9LCAicHJvcGVydGllcyI6IHt9fSwgImluZm9idWxsZV9wZGkiOiAiVmVuZHJlZGkiLCAiZmx1eCI6ICJPcmR1cmUgbVx1MDBlOW5hZ1x1MDBlOHJlIn1dfQ=="
     },
     {
-      "key": "GET https://data.toulouse-metropole.fr/api/explore/v2.1/catalog/datasets/dechets-collecte-selective/records cdc0233c9d",
+      "key": "GET https://data.toulouse-metropole.fr/api/explore/v2.1/catalog/datasets/dechets-collecte-selective/records b1dce5eb9d",
       "method": "GET",
       "url": "https://data.toulouse-metropole.fr/api/explore/v2.1/catalog/datasets/dechets-collecte-selective/records",
-      "final_url": "https://data.toulouse-metropole.fr/api/explore/v2.1/catalog/datasets/dechets-collecte-selective/records?limit=20&refine=libelle_voie%3A%22Chemin+Vi%C3%A9%22&select=libelle_voie%2Cinfobulle_pdi%2Cflux",
-      "body": "{\"params\":[[\"limit\",\"20\"],[\"refine\",\"libelle_voie:\\\"Chemin Vi\u00e9\\\"\"],[\"select\",\"libelle_voie,infobulle_pdi,flux\"]]}",
+      "final_url": "https://data.toulouse-metropole.fr/api/explore/v2.1/catalog/datasets/dechets-collecte-selective/records?where=within_distance%28geo_shape%2Cgeom%27POINT%281.36786+43.736225%29%27%2C100m%29&limit=100&select=libelle_voie%2Cgeo_shape%2Cinfobulle_pdi%2Cflux",
+      "body": "{\"params\":[[\"limit\",\"100\"],[\"select\",\"libelle_voie,geo_shape,infobulle_pdi,flux\"],[\"where\",\"within_distance(geo_shape,geom'POINT(1.36786 43.736225)',100m)\"]]}",
       "status": 200,
       "encoding": "utf-8",
       "headers": {
         "server": "openresty",
-        "date": "Wed, 30 Sep 2026 19:23:31 GMT",
+        "date": "Mon, 21 Dec 2026 12:47:59 GMT",
         "content-type": "application/json; charset=utf-8",
-        "x-ratelimit-remaining": "19946",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "x-ratelimit-remaining": "19879",
         "x-ratelimit-limit": "20000",
-        "x-ratelimit-reset": "2026-10-01 00:00:00+00:00",
+        "x-ratelimit-reset": "2026-12-22 00:00:00+00:00",
         "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
         "vary": "Accept-Language, Cookie, Host",
         "content-language": "fr-fr",
@@ -65,7 +69,42 @@
         "x-ua-compatible": "IE=edge",
         "permissions-policy": "midi=(),microphone=(),camera=(),magnetometer=(),gyroscope=(),fullscreen=(self),payment=()"
       },
-      "content_b64": "eyJ0b3RhbF9jb3VudCI6IDMsICJyZXN1bHRzIjogW3sibGliZWxsZV92b2llIjogIkNoZW1pbiBWaVx1MDBlOSIsICJpbmZvYnVsbGVfcGRpIjogIk1lcmNyZWRpIHNlbWFpbmUgcGFpcmUiLCAiZmx1eCI6ICJDb2xsZWN0ZSBzXHUwMGU5bGVjdGl2ZSJ9LCB7ImxpYmVsbGVfdm9pZSI6ICJDaGVtaW4gVmlcdTAwZTkiLCAiaW5mb2J1bGxlX3BkaSI6ICJNZXJjcmVkaSBzZW1haW5lIHBhaXJlIiwgImZsdXgiOiAiQ29sbGVjdGUgc1x1MDBlOWxlY3RpdmUifSwgeyJsaWJlbGxlX3ZvaWUiOiAiQ2hlbWluIFZpXHUwMGU5IiwgImluZm9idWxsZV9wZGkiOiAiTWVyY3JlZGkgc2VtYWluZSBwYWlyZSIsICJmbHV4IjogIkNvbGxlY3RlIHNcdTAwZTlsZWN0aXZlIn1dfQ=="
+      "content_b64": "eyJ0b3RhbF9jb3VudCI6IDMsICJyZXN1bHRzIjogW3sibGliZWxsZV92b2llIjogIkNoZW1pbiBWaVx1MDBlOSIsICJnZW9fc2hhcGUiOiB7InR5cGUiOiAiRmVhdHVyZSIsICJnZW9tZXRyeSI6IHsiY29vcmRpbmF0ZXMiOiBbW1sxLjM2ODA2MDAwNjEzNTk0NiwgNDMuNzM2Mzk5OTk1MDI2NzQ0XSwgWzEuMzY3NjYwMDAwMzAxMzc1LCA0My43MzYwNTAwMDQwMDg2NDZdXV0sICJ0eXBlIjogIk11bHRpTGluZVN0cmluZyJ9LCAicHJvcGVydGllcyI6IHt9fSwgImluZm9idWxsZV9wZGkiOiAiTWVyY3JlZGkgc2VtYWluZSBwYWlyZSIsICJmbHV4IjogIkNvbGxlY3RlIHNcdTAwZTlsZWN0aXZlIn0sIHsibGliZWxsZV92b2llIjogIkNoZW1pbiBWaVx1MDBlOSIsICJnZW9fc2hhcGUiOiB7InR5cGUiOiAiRmVhdHVyZSIsICJnZW9tZXRyeSI6IHsiY29vcmRpbmF0ZXMiOiBbW1sxLjM2ODAwOTk5NTY3MTcyLCA0My43MzY0NzAwMDE2NDIyNF0sIFsxLjM2Nzc3MDAwMDc1Mzk3NSwgNDMuNzM2NjI5OTk4NzY2NzNdLCBbMS4zNjcwNzk5OTkzNjcxNjMsIDQzLjczNzE1MDAwMDg0Mzk1NF0sIFsxLjM2NjU4OTk5ODE5NjM0NCwgNDMuNzM3NDYwMDAxNDEyODNdLCBbMS4zNjY1NTk5OTk0NDg3MzMsIDQzLjczNzQzMDAwNjcxMjkxXV1dLCAidHlwZSI6ICJNdWx0aUxpbmVTdHJpbmcifSwgInByb3BlcnRpZXMiOiB7fX0sICJpbmZvYnVsbGVfcGRpIjogIk1lcmNyZWRpIHNlbWFpbmUgcGFpcmUiLCAiZmx1eCI6ICJDb2xsZWN0ZSBzXHUwMGU5bGVjdGl2ZSJ9LCB7ImxpYmVsbGVfdm9pZSI6ICJDaGVtaW4gVmlcdTAwZTkiLCAiZ2VvX3NoYXBlIjogeyJ0eXBlIjogIkZlYXR1cmUiLCAiZ2VvbWV0cnkiOiB7ImNvb3JkaW5hdGVzIjogW1tbMS4zNzI2NTAwMDc2Nzg5ODMsIDQzLjczNDM0OTk5OTk4MDc4Nl0sIFsxLjM3MjQ3MDAwNzUyNjEzMSwgNDMuNzM0Mzk5OTk4MjIxMDZdLCBbMS4zNjk5OTAwMDMyMTg4MSwgNDMuNzM1Mzk5OTk2NTk4MjVdLCBbMS4zNjg5NDk5OTU2MDM1MTIsIDQzLjczNTg3MDAwMjEyODkwNV0sIFsxLjM2ODY0OTk5NDk2OTczOSwgNDMuNzM2MDQwMDAzNjcwNjRdLCBbMS4zNjgwODk5OTk3MTQ3ODksIDQzLjczNjQxOTk5Njk5NzcyXSwgWzEuMzY4MDYwMDA2MTM1OTQ2LCA0My43MzYzOTk5OTUwMjY3NDRdXV0sICJ0eXBlIjogIk11bHRpTGluZVN0cmluZyJ9LCAicHJvcGVydGllcyI6IHt9fSwgImluZm9idWxsZV9wZGkiOiAiTWVyY3JlZGkgc2VtYWluZSBwYWlyZSIsICJmbHV4IjogIkNvbGxlY3RlIHNcdTAwZTlsZWN0aXZlIn1dfQ=="
+    },
+    {
+      "key": "GET https://data.toulouse-metropole.fr/api/explore/v2.1/catalog/datasets/dppd_collecte_dv/records 9649dd7ecd",
+      "method": "GET",
+      "url": "https://data.toulouse-metropole.fr/api/explore/v2.1/catalog/datasets/dppd_collecte_dv/records",
+      "final_url": "https://data.toulouse-metropole.fr/api/explore/v2.1/catalog/datasets/dppd_collecte_dv/records?where=intersects%28geo_shape%2Cgeom%27POINT%281.36786+43.736225%29%27%29&limit=100&select=forfait_payant_jours_collecte%2Cforfait_payant_sans_collecte%2Cforfait_gratuit_mars%2Cforfait_gratuit_avril%2Cforfait_gratuit_mai%2Cforfait_gratuit_juin%2Cforfait_gratuit_octobre%2Cforfait_gratuit_novembre",
+      "body": "{\"params\":[[\"limit\",\"100\"],[\"select\",\"forfait_payant_jours_collecte,forfait_payant_sans_collecte,forfait_gratuit_mars,forfait_gratuit_avril,forfait_gratuit_mai,forfait_gratuit_juin,forfait_gratuit_octobre,forfait_gratuit_novembre\"],[\"where\",\"intersects(geo_shape,geom'POINT(1.36786 43.736225)')\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "server": "openresty",
+        "date": "Mon, 21 Dec 2026 12:47:59 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "x-ratelimit-remaining": "19878",
+        "x-ratelimit-limit": "20000",
+        "x-ratelimit-reset": "2026-12-22 00:00:00+00:00",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "vary": "Accept-Language, Cookie, Host",
+        "content-language": "fr-fr",
+        "access-control-allow-origin": "*",
+        "access-control-allow-methods": "POST, GET, OPTIONS",
+        "access-control-max-age": "1000",
+        "access-control-allow-headers": "Authorization, X-Requested-With, Origin, ODS-API-Analytics-App, ODS-API-Analytics-Embed-Type, ODS-API-Analytics-Embed-Referrer, ODS-Widgets-Version, Accept",
+        "access-control-expose-headers": "ODS-Explore-API-Deprecation, Link, X-RateLimit-Remaining, X-RateLimit-Limit, X-RateLimit-Reset, X-RateLimit-dataset-Remaining, X-RateLimit-dataset-Limit, X-RateLimit-dataset-Reset",
+        "content-encoding": "gzip",
+        "strict-transport-security": "max-age=31536000;includeSubdomains",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "content-security-policy": "upgrade-insecure-requests;",
+        "x-ua-compatible": "IE=edge",
+        "permissions-policy": "midi=(),microphone=(),camera=(),magnetometer=(),gyroscope=(),fullscreen=(self),payment=()"
+      },
+      "content_b64": "eyJ0b3RhbF9jb3VudCI6IDEsICJyZXN1bHRzIjogW3siZm9yZmFpdF9wYXlhbnRfam91cnNfY29sbGVjdGUiOiAiVmVuZHJlZGkgc2VtYWluZSBwYWlyZSIsICJmb3JmYWl0X3BheWFudF9zYW5zX2NvbGxlY3RlIjogIlNlbWFpbmVzIDMyIC0gMzMgLSA1MSBldCA1MiIsICJmb3JmYWl0X2dyYXR1aXRfbWFycyI6ICIxNS8wMy8yMDI3IiwgImZvcmZhaXRfZ3JhdHVpdF9hdnJpbCI6ICIyNi8wNC8yMDI3IiwgImZvcmZhaXRfZ3JhdHVpdF9tYWkiOiAiMjQvMDUvMjAyNyIsICJmb3JmYWl0X2dyYXR1aXRfanVpbiI6ICIyMS8wNi8yMDI3IiwgImZvcmZhaXRfZ3JhdHVpdF9vY3RvYnJlIjogIjI1LzEwLzIwMjciLCAiZm9yZmFpdF9ncmF0dWl0X25vdmVtYnJlIjogIjIyLzExLzIwMjcifV19"
     }
   ]
 }

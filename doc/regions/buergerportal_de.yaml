@@ -2375,24 +2375,24 @@
   operator: biedenkopf
   district: Münchhausen
   subdistrict: Wollmar
-- title: Neustadt
+- title: Neustadt (Hessen)
   url: https://mzv-biedenkopf.de/
   operator: biedenkopf
-  district: Neustadt
-- title: Neustadt (Mengsberg)
+  district: Neustadt (Hessen)
+- title: Neustadt (Hessen) (Mengsberg)
   url: https://mzv-biedenkopf.de/
   operator: biedenkopf
-  district: Neustadt
+  district: Neustadt (Hessen)
   subdistrict: Mengsberg
-- title: Neustadt (Momberg)
+- title: Neustadt (Hessen) (Momberg)
   url: https://mzv-biedenkopf.de/
   operator: biedenkopf
-  district: Neustadt
+  district: Neustadt (Hessen)
   subdistrict: Momberg
-- title: Neustadt (Speckswinkel)
+- title: Neustadt (Hessen) (Speckswinkel)
   url: https://mzv-biedenkopf.de/
   operator: biedenkopf
-  district: Neustadt
+  district: Neustadt (Hessen)
   subdistrict: Speckswinkel
 - title: Steffenberg (Niedereisenhausen)
   url: https://mzv-biedenkopf.de/

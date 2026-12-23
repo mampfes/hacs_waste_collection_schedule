@@ -10,7 +10,41 @@ from waste_collection_schedule.service.AbfallnaviDe import (
     AbfallnaviParser,
     AbfallnaviRetriever,
 )
-from waste_collection_schedule.transformers import ICSTransformer
+from waste_collection_schedule.transformers import (
+    ICSTransformer,
+    german_bin_label_cleaner,
+)
+
+# Local labels the shared vocabulary does not alias. Rhythm and container size
+# ("Restabfall 2wö 1100") are dropped by german_bin_label_cleaner instead.
+_TYPE_VALUE_MAP = {
+    # Pinneberg tells its 4-weekly rounds apart by a colour.
+    "Restabfall 4wö Grün": wt.GENERAL_WASTE,
+    "Restabfall 4wö Lila": wt.GENERAL_WASTE,
+    "Restabfall 4wö Orange": wt.GENERAL_WASTE,
+    "Rest-MGB": wt.GENERAL_WASTE,
+    "Grünabfallsammlung mit Containern": wt.GARDEN_WASTE,
+    "Grünschnitt (angemeldet)": wt.GARDEN_WASTE,
+    "Strauchschnitt (angemeldet)": wt.GARDEN_WASTE,
+    "Strauchwerk (gebündelt)": wt.GARDEN_WASTE,
+    "Strauchwerkbündel/Säcke": wt.GARDEN_WASTE,
+    "Tannenbaum (Sammelstellen im Ort)": wt.GARDEN_WASTE,
+    "mobile Sammelstation für Grünabfall": wt.GARDEN_WASTE,
+    "Elektrogroßgeräte": wt.ELECTRONICS,
+    "Schadstoff EWF-Betriebsgelände": wt.HAZARDOUS,
+    "Schadstoff Kerweplatz Eppstein": wt.HAZARDOUS,
+    "Schadstoff Kerweplatz Flomersheim": wt.HAZARDOUS,
+    "Schadstoff Kerweplatz Mörsch": wt.HAZARDOUS,
+    "Schadstoff Kerweplatz Studernheim": wt.HAZARDOUS,
+    "Schadstoffmobil Außenbezirke": wt.HAZARDOUS,
+    "Schadstoffmobil Wochenmarkt": wt.HAZARDOUS,
+    "Schadstoffmobil in Ihrer Nähe": wt.HAZARDOUS,
+    "Schadstoffsammlung (bitte wählen)": wt.HAZARDOUS,
+    # Litter-picking days and opening hours, not collections.
+    "Aktion saubere Stadt": None,  # codespell:ignore aktion
+    "Stadtputz": None,
+    "Wertstoffhof geöffnet": None,
+}
 
 # Waste-type names come back as open-ended German fraktion strings that vary by
 # municipality, so this source declares NO per-source type map: the shared
@@ -29,6 +63,7 @@ class Source(BaseSource):
     URL = "https://www.regioit.de"
     COUNTRY = "de"
     WASTE_TYPES: ClassVar[list] = [
+        wt.ELECTRONICS,
         wt.GARDEN_WASTE,
         wt.GENERAL_WASTE,
         wt.HAZARDOUS,
@@ -100,6 +135,12 @@ class Source(BaseSource):
             "strasse": "Katternberger Straße",
             "hausnummer": "95",
         },
+        "Mannheim, A 1": {
+            "service": "mannheim",
+            "ort": "Mannheim",
+            "strasse": "A 1",
+            "hausnummer": "1",
+        },
     }
 
     PARAMS = (
@@ -129,7 +170,13 @@ class Source(BaseSource):
         house_number="hausnummer",
     )
     parse = AbfallnaviParser()
-    transform = ICSTransformer()  # types resolved via the shared vocabulary
+    transform = ICSTransformer(
+        type_value_map=_TYPE_VALUE_MAP,
+        clean=german_bin_label_cleaner(_TYPE_VALUE_MAP),
+        carry_raw_label=True,
+    )
+    # A street lists every rhythm and size of a bin, often on the same day.
+    IGNORE_DUPLICATES_DEFAULT = True
 
     def __init__(
         self,

@@ -2,23 +2,31 @@
 
 # Installation
 
-## Automated Installation Using HACS
+## Automated Installation via Home Assistant Marketplace (Recommended)
 
 ![hacs_badge](https://img.shields.io/badge/HACS-Default-orange)
 ![hacs installs](https://img.shields.io/endpoint.svg?url=https%3A%2F%2Flauwbier.nl%2Fhacs%2Fwaste_collection_schedule)
 
-The `Waste Collection Schedule` component can be installed via [HACS](https://hacs.xyz/). This allows you to be notified of any updates or new releases of the component.
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=mampfes&repository=hacs_waste_collection_schedule&category=integration)
 
-After installing HACS:
+Starting with Home Assistant **2026.11**, the **Marketplace** is built into Home Assistant (replacing HACS). You can install `Waste Collection Schedule` directly from the Marketplace and receive update notifications under **Settings** > **Updates**:
+
+1. Click the badge above, or open the **Marketplace** in Home Assistant and search for `Waste Collection Schedule`.
+2. Click **Install** to download the integration into `config/custom_components/waste_collection_schedule/`.
+3. Because this integration uses a config flow, it loads right away on first install without requiring a restart (a restart is only required after updating or removing an already-loaded integration).
+4. [Configure your waste collection source(s) and sensor(s)](#configuring-waste-collection-schedules).
+
+### Installing on Home Assistant < 2026.11 (HACS)
+
+On Home Assistant versions earlier than 2026.11, install via [HACS](https://hacs.xyz/):
 
 1. Visit the HACS `Integrations` panel in Home Assistant.
 2. Click `Explore & Download Repositories`.
 3. Search for `Waste Collection Schedule`.
 4. Click on the `Waste Collection Schedule` entry.
 5. Click on `Download` to copy the relevant files to your `config/custom_components/` directory.
-6. [Configure your waste collection source(s)](#configuring-waste-collection-schedules).
-7. [Configure your waste collection sensor(s)](#configuring-waste-collection-schedules).
-8. Restart Home Assistant.
+6. Restart Home Assistant.
+7. [Configure your waste collection source(s) and sensor(s)](#configuring-waste-collection-schedules).
 
 ## Manual Installation
 

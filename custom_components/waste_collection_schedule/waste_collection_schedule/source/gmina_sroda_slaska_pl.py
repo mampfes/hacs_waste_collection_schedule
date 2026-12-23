@@ -22,7 +22,7 @@ class Source(BaseSource):
 
     HOWTO: ClassVar[dict] = {
         "en": (
-            "Visit https://www.com-d.pl/komunalne/harm/sroda-slaska, select your "
+            "Visit https://www.com-d.pl/komunalne/harm/sroda-slaska-gmina, select your "
             "locality or Środa Śląska district, and enter the final part of its URL "
             "as `location`. `property_type` is `all` (default), `single_family` or "
             "`multi_family`; select the dwelling type when the provider publishes "
@@ -62,7 +62,7 @@ class Source(BaseSource):
     ]
 
     retrieve = FanOutRetriever(
-        prepare=ComdCategoryLookup("sroda-slaska"),
+        prepare=ComdCategoryLookup("sroda-slaska-gmina"),
         targets=lambda source, urls: urls,
     )
     parse = parsers.EachResponse(

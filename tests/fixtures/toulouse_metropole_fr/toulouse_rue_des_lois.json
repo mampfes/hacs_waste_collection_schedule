@@ -1,21 +1,23 @@
 {
-  "recorded_at": "2026-09-30",
+  "recorded_at": "2026-12-21",
   "interactions": [
     {
-      "key": "GET https://data.toulouse-metropole.fr/api/explore/v2.1/catalog/datasets/dechets-collecte-des-ordures-menageres/records 5b784dc48f",
+      "key": "GET https://data.toulouse-metropole.fr/api/explore/v2.1/catalog/datasets/dechets-collecte-des-ordures-menageres/records 0147adf571",
       "method": "GET",
       "url": "https://data.toulouse-metropole.fr/api/explore/v2.1/catalog/datasets/dechets-collecte-des-ordures-menageres/records",
-      "final_url": "https://data.toulouse-metropole.fr/api/explore/v2.1/catalog/datasets/dechets-collecte-des-ordures-menageres/records?limit=20&refine=libelle_voie%3A%22Rue+des+Lois%22&select=libelle_voie%2Cinfobulle_pdi%2Cflux",
-      "body": "{\"params\":[[\"limit\",\"20\"],[\"refine\",\"libelle_voie:\\\"Rue des Lois\\\"\"],[\"select\",\"libelle_voie,infobulle_pdi,flux\"]]}",
+      "final_url": "https://data.toulouse-metropole.fr/api/explore/v2.1/catalog/datasets/dechets-collecte-des-ordures-menageres/records?where=within_distance%28geo_shape%2Cgeom%27POINT%281.4408928+43.6062762%29%27%2C100m%29&limit=100&select=libelle_voie%2Cgeo_shape%2Cinfobulle_pdi%2Cflux",
+      "body": "{\"params\":[[\"limit\",\"100\"],[\"select\",\"libelle_voie,geo_shape,infobulle_pdi,flux\"],[\"where\",\"within_distance(geo_shape,geom'POINT(1.4408928 43.6062762)',100m)\"]]}",
       "status": 200,
       "encoding": "utf-8",
       "headers": {
         "server": "openresty",
-        "date": "Wed, 30 Sep 2026 19:23:32 GMT",
+        "date": "Mon, 21 Dec 2026 12:48:01 GMT",
         "content-type": "application/json; charset=utf-8",
-        "x-ratelimit-remaining": "19941",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "x-ratelimit-remaining": "19871",
         "x-ratelimit-limit": "20000",
-        "x-ratelimit-reset": "2026-10-01 00:00:00+00:00",
+        "x-ratelimit-reset": "2026-12-22 00:00:00+00:00",
         "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
         "vary": "Accept-Language, Cookie, Host",
         "content-language": "fr-fr",
@@ -32,23 +34,25 @@
         "x-ua-compatible": "IE=edge",
         "permissions-policy": "midi=(),microphone=(),camera=(),magnetometer=(),gyroscope=(),fullscreen=(self),payment=()"
       },
-      "content_b64": "eyJ0b3RhbF9jb3VudCI6IDQsICJyZXN1bHRzIjogW3sibGliZWxsZV92b2llIjogIlJ1ZSBkZXMgTG9pcyIsICJpbmZvYnVsbGVfcGRpIjogIjcgam91cnMgLyA3IiwgImZsdXgiOiAiT3JkdXJlIG1cdTAwZTluYWdcdTAwZThyZSJ9LCB7ImxpYmVsbGVfdm9pZSI6ICJSdWUgZGVzIExvaXMiLCAiaW5mb2J1bGxlX3BkaSI6ICI3IGpvdXJzIC8gNyIsICJmbHV4IjogIk9yZHVyZSBtXHUwMGU5bmFnXHUwMGU4cmUifSwgeyJsaWJlbGxlX3ZvaWUiOiAiUnVlIGRlcyBMb2lzIiwgImluZm9idWxsZV9wZGkiOiAiNyBqb3VycyAvIDciLCAiZmx1eCI6ICJPcmR1cmUgbVx1MDBlOW5hZ1x1MDBlOHJlIn0sIHsibGliZWxsZV92b2llIjogIlJ1ZSBkZXMgTG9pcyIsICJpbmZvYnVsbGVfcGRpIjogIjcgam91cnMgLyA3IiwgImZsdXgiOiAiT3JkdXJlIG1cdTAwZTluYWdcdTAwZThyZSJ9XX0="
+      "content_b64": "eyJ0b3RhbF9jb3VudCI6IDExLCAicmVzdWx0cyI6IFt7ImxpYmVsbGVfdm9pZSI6ICJSdWUgZGVzIExvaXMiLCAiZ2VvX3NoYXBlIjogeyJ0eXBlIjogIkZlYXR1cmUiLCAiZ2VvbWV0cnkiOiB7ImNvb3JkaW5hdGVzIjogW1tbMS40NDA2MDE5OTg2NTE0NjEsIDQzLjYwNjUxMDAwMjE2MDY0XSwgWzEuNDQwNjAwMDAyNTQ5OTMzLCA0My42MDY1MTIwMDA3NjE4OV0sIFsxLjQ0MDQ3Nzk5NzEyNjc4NiwgNDMuNjA2NjI0OTk5NzY2ODhdLCBbMS40NDAyNTIwMDMwMjE1ODEsIDQzLjYwNjgxMjk5ODUxOTAzXSwgWzEuNDM5NjQzMDAzNDM2NDQsIDQzLjYwNzMwMTk5NzUwODUxXSwgWzEuNDM5NjQwMDAyODkwNzgyLCA0My42MDczMDQ5OTk4MDA3Ml1dXSwgInR5cGUiOiAiTXVsdGlMaW5lU3RyaW5nIn0sICJwcm9wZXJ0aWVzIjoge319LCAiaW5mb2J1bGxlX3BkaSI6ICI3IGpvdXJzIC8gNyIsICJmbHV4IjogIk9yZHVyZSBtXHUwMGU5bmFnXHUwMGU4cmUifSwgeyJsaWJlbGxlX3ZvaWUiOiAiUnVlIGRlcyBQXHUwMGU5bml0ZW50cyBHcmlzIiwgImdlb19zaGFwZSI6IHsidHlwZSI6ICJGZWF0dXJlIiwgImdlb21ldHJ5IjogeyJjb29yZGluYXRlcyI6IFtbWzEuNDQyNjU2MDA4NDM1NzcsIDQzLjYwNTYyMjk5OTg0Mzc4XSwgWzEuNDQyNjUxMDAzMzE4NTE4LCA0My42MDU2MjMwMDQ0MzIxOTZdLCBbMS40NDI2MTIwMDQ3NjIyODcsIDQzLjYwNTYyMjAwMTkwMDY3XSwgWzEuNDQyNTA1MDA4NTY3NzQyLCA0My42MDU2MzMwMDE1NzMyM10sIFsxLjQ0MjMxODAwNzE2MTQzMiwgNDMuNjA1NjYwMDAwNTQzMjVdLCBbMS40NDIyNzE5OTc4MDk5NDksIDQzLjYwNTY3NDAwMDM2MjI2XSwgWzEuNDQyMTYwMDAyODc3ODcyLCA0My42MDU3NDI5OTc0OTg3NjZdLCBbMS40NDE5MjA5OTIyMTYwMDIsIDQzLjYwNTkwMzk5NzA0NTU3XSwgWzEuNDQxOTE4MDA0OTY1MDEzLCA0My42MDU5MDYwMDAzMTQ1OV1dXSwgInR5cGUiOiAiTXVsdGlMaW5lU3RyaW5nIn0sICJwcm9wZXJ0aWVzIjoge319LCAiaW5mb2J1bGxlX3BkaSI6ICI3IGpvdXJzIC8gNyIsICJmbHV4IjogIk9yZHVyZSBtXHUwMGU5bmFnXHUwMGU4cmUifSwgeyJsaWJlbGxlX3ZvaWUiOiAiUnVlIGRlcyBQXHUwMGU5bml0ZW50cyBHcmlzIiwgImdlb19zaGFwZSI6IHsidHlwZSI6ICJGZWF0dXJlIiwgImdlb21ldHJ5IjogeyJjb29yZGluYXRlcyI6IFtbWzEuNDQxOTE4MDA0OTY1MDEzLCA0My42MDU5MDYwMDAzMTQ1OV0sIFsxLjQ0MTkxNTAwNTMyOTQxNCwgNDMuNjA1OTA4MDAzNDE2NThdLCBbMS40NDE4NTAwMDQ4ODYyMjYsIDQzLjYwNTk1Mzk5MzUwMzk5XSwgWzEuNDQxODA3MDAxMzc1ODg0LCA0My42MDU5ODk5OTkzODQ5NV0sIFsxLjQ0MTY1Mzk5OTU1MzQ3OSwgNDMuNjA2MTcyOTk4MTQ4MzI0XSwgWzEuNDQxNjE1OTk4MDAwODExLCA0My42MDYyMTI5OTY0MTI2N10sIFsxLjQ0MTYxNDAwMTk0MjE5MywgNDMuNjA2MjE0OTk1MDMxNjM1XV1dLCAidHlwZSI6ICJNdWx0aUxpbmVTdHJpbmcifSwgInByb3BlcnRpZXMiOiB7fX0sICJpbmZvYnVsbGVfcGRpIjogIjcgam91cnMgLyA3IiwgImZsdXgiOiAiT3JkdXJlIG1cdTAwZTluYWdcdTAwZThyZSJ9LCB7ImxpYmVsbGVfdm9pZSI6ICJSdWUgZGVzIExvaXMiLCAiZ2VvX3NoYXBlIjogeyJ0eXBlIjogIkZlYXR1cmUiLCAiZ2VvbWV0cnkiOiB7ImNvb3JkaW5hdGVzIjogW1tbMS40NDExODM5OTU3NzQzMzIsIDQzLjYwNjA0Mjk5NTkwMTQyNl0sIFsxLjQ0MTE4MTAwODQ5MjM1OCwgNDMuNjA2MDQ0OTk5MTUxMjhdLCBbMS40NDA2MDQ5OTkxMTA3MzEsIDQzLjYwNjUwNjk5OTg0MjYzXSwgWzEuNDQwNjAxOTk4NjUxNDYxLCA0My42MDY1MTAwMDIxNjA2NF1dXSwgInR5cGUiOiAiTXVsdGlMaW5lU3RyaW5nIn0sICJwcm9wZXJ0aWVzIjoge319LCAiaW5mb2J1bGxlX3BkaSI6ICI3IGpvdXJzIC8gNyIsICJmbHV4IjogIk9yZHVyZSBtXHUwMGU5bmFnXHUwMGU4cmUifSwgeyJsaWJlbGxlX3ZvaWUiOiAiUnVlIGRlcyBMb2lzIiwgImdlb19zaGFwZSI6IHsidHlwZSI6ICJGZWF0dXJlIiwgImdlb21ldHJ5IjogeyJjb29yZGluYXRlcyI6IFtbWzEuNDQxNjA0MDA0Nzk4NDM1LCA0My42MDU3MjEwMDA0NTI3NF0sIFsxLjQ0MTYwMDk5Mjc3NzI1MiwgNDMuNjA1NzIzMDAzMzc5NzY1XSwgWzEuNDQxMTg2OTk1MjEwNzI1LCA0My42MDYwNDEwMDE4MTc3M10sIFsxLjQ0MTE4Mzk5NTc3NDMzMiwgNDMuNjA2MDQyOTk1OTAxNDI2XV1dLCAidHlwZSI6ICJNdWx0aUxpbmVTdHJpbmcifSwgInByb3BlcnRpZXMiOiB7fX0sICJpbmZvYnVsbGVfcGRpIjogIjcgam91cnMgLyA3IiwgImZsdXgiOiAiT3JkdXJlIG1cdTAwZTluYWdcdTAwZThyZSJ9LCB7ImxpYmVsbGVfdm9pZSI6ICJSdWUgZGUgbCdFc3F1aWxlIiwgImdlb19zaGFwZSI6IHsidHlwZSI6ICJGZWF0dXJlIiwgImdlb21ldHJ5IjogeyJjb29yZGluYXRlcyI6IFtbWzEuNDQxNjE0MDAxOTQyMTkzLCA0My42MDYyMTQ5OTUwMzE2MzVdLCBbMS40NDE2MTU5OTQwOTg3NzgsIDQzLjYwNjIxODAwMTY2NTA2XSwgWzEuNDQxODU5MDAwNjkwNDM5LCA0My42MDY0NjM5OTg2NzE0M10sIFsxLjQ0MjEzNDAwMjIwMTM1NCwgNDMuNjA2NjY5OTk2Nzc0NTddLCBbMS40NDIzNDY5OTg1NDQ5MjgsIDQzLjYwNjc0MzAwNDI5NTYxXSwgWzEuNDQyMzUwOTk5NjUwNjU5LCA0My42MDY3NDM5OTQ0NTI5NV1dXSwgInR5cGUiOiAiTXVsdGlMaW5lU3RyaW5nIn0sICJwcm9wZXJ0aWVzIjoge319LCAiaW5mb2J1bGxlX3BkaSI6ICI3IGpvdXJzIC8gNyIsICJmbHV4IjogIk9yZHVyZSBtXHUwMGU5bmFnXHUwMGU4cmUifSwgeyJsaWJlbGxlX3ZvaWUiOiAiUnVlIGR1IENvbGxcdTAwZThnZSBkZSBGb2l4IiwgImdlb19zaGFwZSI6IHsidHlwZSI6ICJGZWF0dXJlIiwgImdlb21ldHJ5IjogeyJjb29yZGluYXRlcyI6IFtbWzEuNDQxNjA0MDA0Nzk4NDM1LCA0My42MDU3MjEwMDA0NTI3NF0sIFsxLjQ0MTYwNzk5MjQ3NjQxOCwgNDMuNjA1NzIyOTk4NzE5MjY2XSwgWzEuNDQxOTE0MDA0ODgwNTE3LCA0My42MDU5MDQwMDE4OTE5NjVdLCBbMS40NDE5MTgwMDQ5NjUwMTMsIDQzLjYwNTkwNjAwMDMxNDU5XV1dLCAidHlwZSI6ICJNdWx0aUxpbmVTdHJpbmcifSwgInByb3BlcnRpZXMiOiB7fX0sICJpbmZvYnVsbGVfcGRpIjogIjcgam91cnMgLyA3IiwgImZsdXgiOiAiT3JkdXJlIG1cdTAwZTluYWdcdTAwZThyZSJ9LCB7ImxpYmVsbGVfdm9pZSI6ICJSdWUgVXJiYWluIFZpdHJ5IiwgImdlb19zaGFwZSI6IHsidHlwZSI6ICJGZWF0dXJlIiwgImdlb21ldHJ5IjogeyJjb29yZGluYXRlcyI6IFtbWzEuNDM5MTg2MDAzMjk0NzU4LCA0My42MDY4MTI5OTYwMzg1NF0sIFsxLjQzOTE4OTk5NDA2MTYxMSwgNDMuNjA2ODEwOTk3Mzg2MDhdLCBbMS40MzkyNTcwMDE4Nzk1ODgsIDQzLjYwNjc4NDAwMzgyMjkzXSwgWzEuNDM5ODcxMDAwMDU3NTA0LCA0My42MDYxODk5OTg4MzA3XSwgWzEuNDM5OTE0MDAxNTcxMzQ4LCA0My42MDYxNTc5OTk2NzQyNl0sIFsxLjQzOTk1MTAwMjA2MjExNiwgNDMuNjA2MTQ4MDAyMjgxMzE2XSwgWzEuNDM5OTk0MDAwOTQ4MjE4LCA0My42MDYxNTEwMDQxOTkzXSwgWzEuNDQwMDIyMDA0MjYwNjgxLCA0My42MDYxNjA5OTY2MTU5M10sIFsxLjQ0MDE2Mjk5Njk0MjYwNiwgNDMuNjA2MjQ1MDAwNjQ5MjI0XSwgWzEuNDQwMjMxMDA2NTI2NjAyLCA0My42MDYyOTg5OTYxODM1NV0sIFsxLjQ0MDU5OTAwMjE3NzMzMywgNDMuNjA2NTA3OTk5MjI2NzhdLCBbMS40NDA2MDE5OTg2NTE0NjEsIDQzLjYwNjUxMDAwMjE2MDY0XV1dLCAidHlwZSI6ICJNdWx0aUxpbmVTdHJpbmcifSwgInByb3BlcnRpZXMiOiB7fX0sICJpbmZvYnVsbGVfcGRpIjogIjcgam91cnMgLyA3IiwgImZsdXgiOiAiT3JkdXJlIG1cdTAwZTluYWdcdTAwZThyZSJ9LCB7ImxpYmVsbGVfdm9pZSI6ICJSdWUgZGUgbCdFc3F1aWxlIiwgImdlb19zaGFwZSI6IHsidHlwZSI6ICJGZWF0dXJlIiwgImdlb21ldHJ5IjogeyJjb29yZGluYXRlcyI6IFtbWzEuNDQxNjE0MDAxOTQyMTkzLCA0My42MDYyMTQ5OTUwMzE2MzVdLCBbMS40NDE2MTAwMDA4ODMwODYsIDQzLjYwNjIxNDAwNDg0ODYxXSwgWzEuNDQxMzUxMDAzNTUyMzg2LCA0My42MDYxMTM5OTg3OTcyOF0sIFsxLjQ0MTE4Nzk5NjM1NTY3MiwgNDMuNjA2MDQ0MDA0MDk3NzVdLCBbMS40NDExODM5OTU3NzQzMzIsIDQzLjYwNjA0Mjk5NTkwMTQyNl1dXSwgInR5cGUiOiAiTXVsdGlMaW5lU3RyaW5nIn0sICJwcm9wZXJ0aWVzIjoge319LCAiaW5mb2J1bGxlX3BkaSI6ICI3IGpvdXJzIC8gNyIsICJmbHV4IjogIk9yZHVyZSBtXHUwMGU5bmFnXHUwMGU4cmUifSwgeyJsaWJlbGxlX3ZvaWUiOiAiUnVlIGRlcyBMb2lzIiwgImdlb19zaGFwZSI6IHsidHlwZSI6ICJGZWF0dXJlIiwgImdlb21ldHJ5IjogeyJjb29yZGluYXRlcyI6IFtbWzEuNDQyNjM3MDAyODgzOTc1LCA0My42MDQ4MTc5OTY4NzIyN10sIFsxLjQ0MjYzNTk5NzE1MTgxOCwgNDMuNjA0ODIwOTk5MTA5NTRdLCBbMS40NDI2MTYwMDM5NDAyNSwgNDMuNjA0ODY5MDAwMzQ1MjZdLCBbMS40NDI1ODU5OTUxMjA1NSwgNDMuNjA0OTA3OTk5MzIyOF0sIFsxLjQ0MTYwNjk5MTgyMDkxOCwgNDMuNjA1NzE5MDA2MTkwOThdLCBbMS40NDE2MDQwMDQ3OTg0MzUsIDQzLjYwNTcyMTAwMDQ1Mjc0XV1dLCAidHlwZSI6ICJNdWx0aUxpbmVTdHJpbmcifSwgInByb3BlcnRpZXMiOiB7fX0sICJpbmZvYnVsbGVfcGRpIjogIjcgam91cnMgLyA3IiwgImZsdXgiOiAiT3JkdXJlIG1cdTAwZTluYWdcdTAwZThyZSJ9LCB7ImxpYmVsbGVfdm9pZSI6ICJSdWUgZHUgQ29sbFx1MDBlOGdlIGRlIEZvaXgiLCAiZ2VvX3NoYXBlIjogeyJ0eXBlIjogIkZlYXR1cmUiLCAiZ2VvbWV0cnkiOiB7ImNvb3JkaW5hdGVzIjogW1tbMS40NDA1NzY5OTE4NzY5MzQsIDQzLjYwNTAyMjk5ODYzMjQxNF0sIFsxLjQ0MDU3OTAwOTY5MzMzNCwgNDMuNjA1MDI0OTk3MzY4ODZdLCBbMS40NDA3MjgwMDAwMzgyODYsIDQzLjYwNTE2MTk5NzQ4MzcxXSwgWzEuNDQxMDczMDAyOTUzMzc3LCA0My42MDUzOTYwMDM2MzI1M10sIFsxLjQ0MTYwMDk5NTcxNjAyNywgNDMuNjA1NzE5MDA2Mzc2NTVdLCBbMS40NDE2MDQwMDQ3OTg0MzUsIDQzLjYwNTcyMTAwMDQ1Mjc0XV1dLCAidHlwZSI6ICJNdWx0aUxpbmVTdHJpbmcifSwgInByb3BlcnRpZXMiOiB7fX0sICJpbmZvYnVsbGVfcGRpIjogIjcgam91cnMgLyA3IiwgImZsdXgiOiAiT3JkdXJlIG1cdTAwZTluYWdcdTAwZThyZSJ9XX0="
     },
     {
-      "key": "GET https://data.toulouse-metropole.fr/api/explore/v2.1/catalog/datasets/dechets-collecte-selective/records 5b784dc48f",
+      "key": "GET https://data.toulouse-metropole.fr/api/explore/v2.1/catalog/datasets/dechets-collecte-selective/records 0147adf571",
       "method": "GET",
       "url": "https://data.toulouse-metropole.fr/api/explore/v2.1/catalog/datasets/dechets-collecte-selective/records",
-      "final_url": "https://data.toulouse-metropole.fr/api/explore/v2.1/catalog/datasets/dechets-collecte-selective/records?limit=20&refine=libelle_voie%3A%22Rue+des+Lois%22&select=libelle_voie%2Cinfobulle_pdi%2Cflux",
-      "body": "{\"params\":[[\"limit\",\"20\"],[\"refine\",\"libelle_voie:\\\"Rue des Lois\\\"\"],[\"select\",\"libelle_voie,infobulle_pdi,flux\"]]}",
+      "final_url": "https://data.toulouse-metropole.fr/api/explore/v2.1/catalog/datasets/dechets-collecte-selective/records?where=within_distance%28geo_shape%2Cgeom%27POINT%281.4408928+43.6062762%29%27%2C100m%29&limit=100&select=libelle_voie%2Cgeo_shape%2Cinfobulle_pdi%2Cflux",
+      "body": "{\"params\":[[\"limit\",\"100\"],[\"select\",\"libelle_voie,geo_shape,infobulle_pdi,flux\"],[\"where\",\"within_distance(geo_shape,geom'POINT(1.4408928 43.6062762)',100m)\"]]}",
       "status": 200,
       "encoding": "utf-8",
       "headers": {
         "server": "openresty",
-        "date": "Wed, 30 Sep 2026 19:23:32 GMT",
+        "date": "Mon, 21 Dec 2026 12:48:01 GMT",
         "content-type": "application/json; charset=utf-8",
-        "x-ratelimit-remaining": "19940",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "x-ratelimit-remaining": "19870",
         "x-ratelimit-limit": "20000",
-        "x-ratelimit-reset": "2026-10-01 00:00:00+00:00",
+        "x-ratelimit-reset": "2026-12-22 00:00:00+00:00",
         "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
         "vary": "Accept-Language, Cookie, Host",
         "content-language": "fr-fr",
@@ -66,6 +70,41 @@
         "permissions-policy": "midi=(),microphone=(),camera=(),magnetometer=(),gyroscope=(),fullscreen=(self),payment=()"
       },
       "content_b64": "eyJ0b3RhbF9jb3VudCI6IDAsICJyZXN1bHRzIjogW119"
+    },
+    {
+      "key": "GET https://data.toulouse-metropole.fr/api/explore/v2.1/catalog/datasets/dppd_collecte_dv/records cb0767a22c",
+      "method": "GET",
+      "url": "https://data.toulouse-metropole.fr/api/explore/v2.1/catalog/datasets/dppd_collecte_dv/records",
+      "final_url": "https://data.toulouse-metropole.fr/api/explore/v2.1/catalog/datasets/dppd_collecte_dv/records?where=intersects%28geo_shape%2Cgeom%27POINT%281.4408928+43.6062762%29%27%29&limit=100&select=forfait_payant_jours_collecte%2Cforfait_payant_sans_collecte%2Cforfait_gratuit_mars%2Cforfait_gratuit_avril%2Cforfait_gratuit_mai%2Cforfait_gratuit_juin%2Cforfait_gratuit_octobre%2Cforfait_gratuit_novembre",
+      "body": "{\"params\":[[\"limit\",\"100\"],[\"select\",\"forfait_payant_jours_collecte,forfait_payant_sans_collecte,forfait_gratuit_mars,forfait_gratuit_avril,forfait_gratuit_mai,forfait_gratuit_juin,forfait_gratuit_octobre,forfait_gratuit_novembre\"],[\"where\",\"intersects(geo_shape,geom'POINT(1.4408928 43.6062762)')\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "server": "openresty",
+        "date": "Mon, 21 Dec 2026 12:48:02 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "x-ratelimit-remaining": "19869",
+        "x-ratelimit-limit": "20000",
+        "x-ratelimit-reset": "2026-12-22 00:00:00+00:00",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "vary": "Accept-Language, Cookie, Host",
+        "content-language": "fr-fr",
+        "access-control-allow-origin": "*",
+        "access-control-allow-methods": "POST, GET, OPTIONS",
+        "access-control-max-age": "1000",
+        "access-control-allow-headers": "Authorization, X-Requested-With, Origin, ODS-API-Analytics-App, ODS-API-Analytics-Embed-Type, ODS-API-Analytics-Embed-Referrer, ODS-Widgets-Version, Accept",
+        "access-control-expose-headers": "ODS-Explore-API-Deprecation, Link, X-RateLimit-Remaining, X-RateLimit-Limit, X-RateLimit-Reset, X-RateLimit-dataset-Remaining, X-RateLimit-dataset-Limit, X-RateLimit-dataset-Reset",
+        "content-encoding": "gzip",
+        "strict-transport-security": "max-age=31536000;includeSubdomains",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "content-security-policy": "upgrade-insecure-requests;",
+        "x-ua-compatible": "IE=edge",
+        "permissions-policy": "midi=(),microphone=(),camera=(),magnetometer=(),gyroscope=(),fullscreen=(self),payment=()"
+      },
+      "content_b64": "eyJ0b3RhbF9jb3VudCI6IDEsICJyZXN1bHRzIjogW3siZm9yZmFpdF9wYXlhbnRfam91cnNfY29sbGVjdGUiOiAiTWFyZGkgc2VtYWluZSBwYWlyZSIsICJmb3JmYWl0X3BheWFudF9zYW5zX2NvbGxlY3RlIjogIlNlbWFpbmVzIDMyIC0gMzMgLSA1MSBldCA1MiIsICJmb3JmYWl0X2dyYXR1aXRfbWFycyI6ICIxNS8wMy8yMDI3IiwgImZvcmZhaXRfZ3JhdHVpdF9hdnJpbCI6ICIyNi8wNC8yMDI3IiwgImZvcmZhaXRfZ3JhdHVpdF9tYWkiOiAiMjQvMDUvMjAyNyIsICJmb3JmYWl0X2dyYXR1aXRfanVpbiI6ICIyMS8wNi8yMDI3IiwgImZvcmZhaXRfZ3JhdHVpdF9vY3RvYnJlIjogIjI1LzEwLzIwMjciLCAiZm9yZmFpdF9ncmF0dWl0X25vdmVtYnJlIjogIjIyLzExLzIwMjcifV19"
     }
   ]
 }

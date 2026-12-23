@@ -20,7 +20,12 @@ class Source(InsertItSource):
     DESCRIPTION = "Source für Abfallkalender Offenbach (deprecated)"
     URL = "https://www.offenbach.de"
     COUNTRY = "de"
-    WASTE_TYPES: ClassVar[list] = [wt.GENERAL_WASTE, wt.ORGANIC, wt.PAPER]
+    WASTE_TYPES: ClassVar[list] = [
+        wt.GENERAL_WASTE,
+        wt.ORGANIC,
+        wt.PAPER,
+        wt.RECYCLABLES,
+    ]
 
     TEST_CASES: ClassVar[dict] = {
         "offenbach": {"f_id_location": 7036},  # Kaiserstraße 1

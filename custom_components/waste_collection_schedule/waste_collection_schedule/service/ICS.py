@@ -33,6 +33,7 @@ if TYPE_CHECKING:
     )
 
     type UrlArgs = Callable[..., str] | str
+    type UrlListArgs = Callable[..., str | Sequence[str]] | str | Sequence[str]
     type QueryArgs = Callable[..., ParamsType] | ParamsType
     type IcsEntries = list[tuple[datetime.date, str]]
 
@@ -154,6 +155,41 @@ def _repair_event_block(block: list[str]) -> list[str]:
         if not dropping:
             kept.append(line)
     return kept
+
+
+_SINGLE_TEXT_PROPERTIES = ("SUMMARY", "LOCATION", "DESCRIPTION")
+
+
+def _repair_repeated_text_block(block: "list[str]") -> "list[str]":
+    """Keep only a VEVENT's first SUMMARY, LOCATION and DESCRIPTION."""
+    seen: set[str] = set()
+    kept: list[str] = []
+    depth = 0
+    dropping = False
+    for line in block:
+        if line[:1] not in (" ", "\t"):
+            name = re.split(r"[;:]", line, maxsplit=1)[0].strip().upper()
+            if name == "BEGIN":
+                depth += 1
+            elif name == "END":
+                depth -= 1
+            # Depth 1 is the event itself; a nested VALARM has its own texts.
+            dropping = depth == 1 and name in _SINGLE_TEXT_PROPERTIES and name in seen
+            if depth == 1:
+                seen.add(name)
+        if not dropping:
+            kept.append(line)
+    return kept
+
+
+def _drop_repeated_text_properties(ics_data: str) -> str:
+    """Drop a text property a VEVENT repeats, which RFC 5545 forbids.
+
+    icalendar returns a repeated property as a list, so the event's title became
+    the list's repr: MZV Rotenburg-Bebra writes "SUMMARY:Papier" and again
+    "SUMMARY: Entsorgung Papier", which surfaced as "[vText(...), vText(...)]".
+    """
+    return _map_event_blocks(ics_data, _repair_repeated_text_block)
 
 
 def _map_event_blocks(ics_data: str, repair: "Callable[[list[str]], list[str]]") -> str:
@@ -424,6 +460,10 @@ def _repair_ics_data(ics_data: str) -> str:
     # Fold non-ASCII UID values to ASCII; the schedule never reads a UID except
     # to match a recurrence exception to its parent.
     ics_data = _ascii_fold_uids(ics_data)
+
+    # Keep the first of a text property an event repeats; icalendar would hand
+    # back a list where the conversion reads a string.
+    ics_data = _drop_repeated_text_properties(ics_data)
 
     return ics_data
 
@@ -945,7 +985,10 @@ class IcsYearRetriever(RetrieverFunc):
             Default 12: in December, next year's calendar is pulled too.
             ``None`` for a rolling feed that is not published per year.
         fallback_url: optional alternative URL, same calling convention as
-            ``url``, retried for a year the first attempt did not satisfy.
+            ``url``, retried for a year the first attempt did not satisfy. It
+            may also resolve to a list of URLs, tried in order until one
+            satisfies, for a provider whose file name spelling changes from
+            year to year.
         fallback_params: optional alternative query arguments for that retry;
             ignored unless ``fallback_url`` is set.
         optional_urls: additional feeds merged into the same year's result, as
@@ -980,7 +1023,7 @@ class IcsYearRetriever(RetrieverFunc):
         headers: "HeadersArgs" = None,
         timeout: int = 30,
         lookahead_month: "int | None" = 12,
-        fallback_url: "UrlArgs | None" = None,
+        fallback_url: "UrlListArgs | None" = None,
         fallback_params: "QueryArgs" = None,
         optional_urls: "Callable[..., Sequence[str]] | Sequence[str] | None" = None,
         require_lookahead: bool = True,
@@ -1008,9 +1051,13 @@ class IcsYearRetriever(RetrieverFunc):
     def _fetch_year(self, source: "BaseSource", year: int) -> "list[Response]":
         response = self._attempt(source, year, self.url, self.params)
         if response is None and self.fallback_url is not None:
-            response = self._attempt(
-                source, year, self.fallback_url, self.fallback_params
-            )
+            fallbacks = self._resolve(self.fallback_url, source, year=year)
+            if isinstance(fallbacks, str):
+                fallbacks = [fallbacks]
+            for fallback in fallbacks:
+                response = self._attempt(source, year, fallback, self.fallback_params)
+                if response is not None:
+                    break
         if response is None:
             raise ValueError(f"No ICS entries found for {year}")
         return [response, *self._optional(source, year)]

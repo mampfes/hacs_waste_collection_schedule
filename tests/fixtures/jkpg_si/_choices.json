@@ -1,0 +1,14 @@
+{
+  "recorded_at": "2026-12-19",
+  "interactions": [],
+  "widget": "cascading_select",
+  "fields": [
+    "municipality",
+    "settlement"
+  ],
+  "context": {},
+  "expected": {
+    "municipality": "Grosuplje",
+    "settlement": "Spodnje Blato"
+  }
+}

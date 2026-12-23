@@ -16,7 +16,7 @@ from waste_collection_schedule.transformers import ICSTransformer
 # HttpGetRetriever with a callable url builds the path from the user's city/area;
 # no custom retrieve/parse method and no per-source date or icon handling. The
 # German bin names resolve through the shared multilingual vocabulary, so there
-# is no type_value_map.
+# is only one local label to map.
 
 _QUERY = "RESTMUELL=true&RESTMUELL_SINGLE=true&BIO=true&YELLOW_SACK=true&PAPER=true"
 
@@ -55,4 +55,8 @@ class Source(BaseSource):
     # city/area yields a non-ICS error page (no events), logged and raised as
     # ResponseShapeError rather than silently returning nothing.
     parse = parsers.IcsParser(min_events=1)
-    transform = ICSTransformer()
+    # "Singletonne" is the residual bin on its own 4-weekly round.
+    transform = ICSTransformer(
+        type_value_map={"Singletonne (Restmüll)": wt.GENERAL_WASTE},
+        carry_raw_label=True,
+    )

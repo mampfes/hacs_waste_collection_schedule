@@ -31,6 +31,7 @@ from typing import Any
 
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.exceptions import SourceArgumentNotFoundWithSuggestions
+from waste_collection_schedule.lookups import resolve
 from waste_collection_schedule.retrievers import RetrieverFunc
 
 #: Per-operator API base URL. The key is the source's ``operator`` PARAMS value.
@@ -114,13 +115,12 @@ def resolve_street(source: BaseSource, district_id: int, timeout: int = 30) -> i
     response.raise_for_status()
     entries = response.json()["d"]
 
-    street = source.params["street"]
-    for entry in entries:
-        if entry["Name"] == street:
-            return int(entry["StrassenId"])
-
-    raise SourceArgumentNotFoundWithSuggestions(
-        "street", street, [entry["Name"] for entry in entries]
+    return int(
+        resolve(
+            {entry["Name"]: entry["StrassenId"] for entry in entries},
+            source.params["street"],
+            argument="street",
+        )
     )
 
 

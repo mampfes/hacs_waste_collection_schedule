@@ -38,4 +38,4 @@ waste_collection_schedule:
 
 ## How to get the source arguments
 
-Open https://www.gruppoveritas.it, navigate to your municipality's waste collection page, locate the PDF calendar download link, and paste its URL into the pdf_url field.
+Pick your municipality or colour zone from the listings to get pdf_url pre-filled, or open https://www.gruppoveritas.it, navigate to your municipality's waste collection page, locate the PDF calendar download link, and paste its URL into the pdf_url field. Calendars are published per year: update pdf_url and year when the next year's calendar appears.

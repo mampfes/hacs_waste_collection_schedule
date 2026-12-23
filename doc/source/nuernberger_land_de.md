@@ -13,12 +13,20 @@ waste_collection_schedule:
   sources:
     - name: nuernberger_land_de
       args:
-        id: ID
+        city: CITY
+        street: STREET
+        house_number: HOUSE_NUMBER
 ```
 
 ### Configuration Variables
 
-**id**  
+**city**  
+*(string) (required)*
+
+**street**  
+*(string) (required)*
+
+**house_number**  
 *(string) (required)*
 
 ## Example
@@ -28,5 +36,11 @@ waste_collection_schedule:
   sources:
     - name: nuernberger_land_de
       args:
-        id: 40-16952001
+        city: Schwarzenbruck
+        street: Mühlbergstr.
+        house_number: 1
 ```
+
+## How to get the source arguments
+
+Enter city, street, and house number exactly as listed in the calendar at https://abfall.nuernberger-land.de/WasteManagementNuernbergerLand/WasteManagementServlet?SubmitAction=wasteDisposalServices&InFrameMode=TRUE. Street names may be abbreviated (e.g. 'Mühlbergstr.'); house number additions are entered directly in the house number with a space (e.g. '5 a'). Upgrading from 2.x: the former calendar id (`id`) no longer exists in the new portal and cannot be converted automatically. A configuration using `id` has to be set up again with city, street and house number.

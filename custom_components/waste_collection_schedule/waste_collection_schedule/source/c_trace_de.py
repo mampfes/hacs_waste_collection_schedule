@@ -30,7 +30,23 @@ from waste_collection_schedule.service.CTrace import (
     CTraceCalendarRetriever,
     resolve_service,
 )
-from waste_collection_schedule.transformers import ICSTransformer
+from waste_collection_schedule.transformers import (
+    ICSTransformer,
+    german_bin_label_cleaner,
+)
+
+_TYPE_VALUE_MAP: dict = {
+    "Papier / Gelber Sack": [wt.PAPER, wt.RECYCLABLES],  # Bremen
+    "Wertstofftonne / Gelber Container": wt.RECYCLABLES,
+    "Reststoff": wt.GENERAL_WASTE,  # Aurich
+    "Grünschnitt Straßensammlung": wt.GARDEN_WASTE,
+    "Sonderabfall, Stadtteile": wt.HAZARDOUS,
+    "Sonderabfall, Wertstoffhof": wt.HAZARDOUS,
+    # Public holidays, closing days and a flea market are not collections.
+    "Feiertag": None,
+    "Trödelmarkt": None,
+    "Wertstoffhof geschlossen": None,
+}
 
 # All waste-type ids: the provider returns every collection when none are
 # filtered out, matching the legacy default of "0|1|2|...|299".
@@ -45,7 +61,9 @@ class Source(BaseSource):
     COUNTRY = "de"
 
     WASTE_TYPES: ClassVar[list] = [
+        wt.GARDEN_WASTE,
         wt.GENERAL_WASTE,
+        wt.HAZARDOUS,
         wt.GLASS,
         wt.ORGANIC,
         wt.PAPER,
@@ -142,7 +160,13 @@ class Source(BaseSource):
 
     retrieve = CTraceCalendarRetriever()
     parse = parsers.IcsParser(regex=r"Abfuhr: (.*)")
-    transform = ICSTransformer()
+    transform = ICSTransformer(
+        type_value_map=_TYPE_VALUE_MAP,
+        clean=german_bin_label_cleaner(_TYPE_VALUE_MAP),
+        carry_raw_label=True,
+    )
+    # An address lists every rhythm and size of a bin, often on the same day.
+    IGNORE_DUPLICATES_DEFAULT = True
 
     def __init__(
         self,

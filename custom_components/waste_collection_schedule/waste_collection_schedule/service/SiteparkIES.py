@@ -3,6 +3,7 @@ from typing import TYPE_CHECKING
 
 from bs4 import BeautifulSoup
 from curl_cffi import requests
+from curl_cffi.requests.exceptions import HTTPError
 
 from waste_collection_schedule.exceptions import (
     SourceArgAmbiguousWithSuggestions,
@@ -28,6 +29,19 @@ def _mojibake(term: str) -> str:
     so it is only tried as a fallback, not applied unconditionally.
     """
     return term.encode("utf-8").decode("latin-1")
+
+
+def _shorten(term: str) -> str:
+    """Cut a search term at the first "(", "," or double space.
+
+    "Am alten Gymnasium (Neuruppin)" becomes "Am alten Gymnasium": the street
+    part of a "Street (Place)" label, which is what the autocomplete endpoint
+    matches on.
+    """
+    short = term
+    for sep in ("(", ",", "  "):
+        short = short.split(sep)[0]
+    return short.strip()
 
 
 def match_icon(waste_type: str, icon_map: dict):
@@ -180,8 +194,17 @@ class SiteparkIES:
             )
 
         if len(candidates) > 1:
-            # Prefer an exact match on the street part (the bit before " (Place)").
             wanted = (strasse or "").strip().lower()
+            # Prefer an exact match on the full label ("Street (Place)", as
+            # offered by the config-flow dropdown). A plain substring match
+            # also catches e.g. "Straße nach Gühlen (Lindow (Mark))" for
+            # "Gühlen (Lindow (Mark))".
+            exact_label = [
+                item for item in candidates if item[1].strip().lower() == wanted
+            ]
+            if len(exact_label) == 1:
+                return exact_label[0][0]
+            # Then an exact match on the street part (the bit before " (Place)").
             exact = [
                 item
                 for item in candidates
@@ -203,8 +226,20 @@ class SiteparkIES:
         ``_mojibake``), or a trailing space, parentheses or a comma on any
         installation. When that happens, retry with a more tolerant form of
         the term and let the caller filter the (broader) result set locally.
+
+        Some installations (e.g. ostprignitz-ruppin.de) answer a full
+        "Street (Place)" label with HTTP 403 instead of an empty result. That
+        is retried with the shortened term too, but only when shortening
+        changes the term, so a genuine error for a plain street name is still
+        raised.
         """
-        results = self.autocomplete(term, refid=refid)
+        try:
+            results = self.autocomplete(term, refid=refid)
+        except HTTPError:
+            short = _shorten(term or "")
+            if not short or short == term:
+                raise
+            return self._query(short, refid=refid)
         if results or not term:
             return results
 
@@ -213,10 +248,7 @@ class SiteparkIES:
             if results:
                 return results
 
-        short = term
-        for sep in ("(", ",", "  "):
-            short = short.split(sep)[0]
-        short = short.strip()
+        short = _shorten(term)
         if short and short != term:
             results = self.autocomplete(short, refid=refid)
         return results

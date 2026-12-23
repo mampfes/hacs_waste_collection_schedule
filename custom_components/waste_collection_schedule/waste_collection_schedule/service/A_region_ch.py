@@ -28,7 +28,7 @@ from waste_collection_schedule.waste_types import (
 #
 # a-region.ch / citymobile.ch is a Swiss municipal waste-widget platform that
 # powers several unrelated providers (A-Region, Köniz, ZAB Bazenheid,
-# Winterthur) from the same "apid"/"apparentid" HTML structure:
+# Winterthur, GAF Fricktal) from the same "apid"/"apparentid" HTML structure:
 #
 #   region page -> one link per waste-type/tour -> (optionally) one link per
 #   district within that tour -> a single "webcal://...ical.php" calendar.
@@ -51,6 +51,7 @@ SERVICES = {
     "a_region": "https://www.a-region.ch",
     "koeniz": "https://koeniz.citymobile.ch",
     "zab": "https://zab.citymobile.ch",
+    "gaf": "https://m.abfall-gaf.ch",
 }
 
 # The raw ICS SUMMARY labels the shared multilingual vocabulary
@@ -93,8 +94,9 @@ TYPE_VALUE_MAP = {
     "Grüntour": GARDEN_WASTE,
     "Eisen-und Metallware": RECYCLABLES,
     "Grobmetall": RECYCLABLES,
-    # A-Region (Andwil) and ZAB (Wängi) collection points.
+    # A-Region (Andwil, Speicher) and ZAB (Wängi) collection points.
     "Medikamente, Chemikalien, Gifte": HAZARDOUS,
+    "Sonderabfälle, Giftsammlung": HAZARDOUS,
     # "Texilien" is the feed's own spelling.
     "Texilien, Schuhe": TEXTILES,
     "Textilien, Schuhe": TEXTILES,
@@ -125,6 +127,14 @@ class ARegionRetriever(RetrieverFunc):
     ``district`` field in ``source.params`` (required only when more than one
     district is found and there is no single-district shortcut). Returns the
     raw ICS text of every calendar found (one per tour).
+
+    A municipality whose tours are split by collection sector rather than by
+    district pages (GAF Fricktal: "Kehrichtsammlung Sektor A" / "Sektor B" /
+    "Sektor C" are separate tours of Rheinfelden) is declared with
+    ``sectors``: municipality -> {sector name: regex matching the tour titles
+    of that sector}. The household picks its sector with the ``district``
+    field; a tour that names another sector, and not the chosen one, is left
+    out, while a tour naming no sector (or all of them) is kept.
     """
 
     def __init__(
@@ -135,6 +145,7 @@ class ARegionRetriever(RetrieverFunc):
         search_url: "str | None" = None,
         street: str = "street",
         district: str = "district",
+        sectors: "dict[str, dict[str, str]] | None" = None,
     ):
         self.service = service
         self.municipalities = municipalities
@@ -142,6 +153,7 @@ class ARegionRetriever(RetrieverFunc):
         self.search_url = search_url
         self.street_field = street
         self.district_field = district
+        self.sectors = sectors or {}
 
     def __call__(self, source: "BaseSource") -> "list[TourCalendar]":
         base_url = SERVICES[self.service]
@@ -163,6 +175,10 @@ class ARegionRetriever(RetrieverFunc):
 
         requested = _requested_districts(params.get(self.district_field))
         waste_type_links = self._get_waste_types(session, base_url, region_url)
+        if self.search_url is None:
+            waste_type_links, requested = self._select_sector(
+                waste_type_links, params[self.municipality_field], requested
+            )
 
         # Walk every tour first and only then download calendars, so a wrong or
         # missing district is reported with the districts of *all* tours (a
@@ -228,6 +244,45 @@ class ARegionRetriever(RetrieverFunc):
                 for text in self._get_ics_texts(session, base_url, link, requested)
             ]
         return calendars
+
+    def _select_sector(
+        self,
+        tours: "dict[str, str]",
+        municipality: str,
+        requested: "list[str] | None",
+    ) -> "tuple[dict[str, str], list[str] | None]":
+        """Drop the tours of the sectors the household did not choose.
+
+        Only a municipality declared in ``sectors`` is affected. The sector is
+        required there, since the tours of all sectors would otherwise be mixed.
+        The sector names are used up here: only the other requested names go on
+        to the per-tour district matching, so a sector tour that gains district
+        pages later does not treat "Sektor A" as an unknown district.
+        """
+        sectors = self.sectors.get(municipality)
+        if not sectors:
+            return tours, requested
+        if requested is None:
+            raise SourceArgumentRequiredWithSuggestions(
+                self.district_field,
+                "Multiple sectors found; specify which one to use.",
+                list(sectors),
+            )
+        picked = [name for name in requested if name in sectors]
+        if not picked:
+            raise SourceArgumentNotFoundWithSuggestions(
+                self.district_field, "; ".join(requested), list(sectors)
+            )
+        chosen = [re.compile(sectors[name]) for name in picked]
+        others = [re.compile(p) for name, p in sectors.items() if name not in picked]
+        kept = {
+            tour: link
+            for tour, link in tours.items()
+            if any(p.search(tour) for p in chosen)
+            or not any(p.search(tour) for p in others)
+        }
+        rest = [name for name in requested if name not in sectors]
+        return kept, rest or None
 
     def _region_url_by_street(self, session: Any, street: str) -> str:
         r = session.get(self.search_url, params={"q": street})

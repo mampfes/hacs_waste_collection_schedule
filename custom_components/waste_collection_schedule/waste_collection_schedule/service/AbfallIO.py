@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING, Any
 
 from bs4 import BeautifulSoup, Tag
 
+from ..exceptions import SourcePermanentError
 from ..parsers import Parser
 from ..retrievers import RetrieverFunc
 
@@ -152,7 +153,7 @@ class AbfallIoRetriever(RetrieverFunc):
 
         r = post("init")
         if r.status_code == 401:
-            raise ValueError(
+            raise SourcePermanentError(
                 f"API key '{key}' is no longer valid for the legacy abfall.io API. "
                 "This provider has likely migrated to the new abfall.io v3 API. "
                 "Please switch to the 'Abfall.IO / AbfallPlus (GraphQL)' source "

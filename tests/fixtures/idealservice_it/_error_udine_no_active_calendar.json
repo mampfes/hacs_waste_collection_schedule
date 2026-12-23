@@ -1,0 +1,185 @@
+{
+  "recorded_at": "2026-12-22",
+  "interactions": [
+    {
+      "key": "GET https://serviziambientali.idealservice.it/comuni/udine/calendario.data c7ebf93e51",
+      "method": "GET",
+      "url": "https://serviziambientali.idealservice.it/comuni/udine/calendario.data",
+      "final_url": "https://serviziambientali.idealservice.it/comuni/udine/calendario.data?settimana=2026-12-21&tipologiaUtenza=domestica",
+      "body": "{\"params\":[[\"settimana\",\"2026-12-21\"],[\"tipologiaUtenza\",\"domestica\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "content-security-policy": "frame-ancestors 'self'",
+        "content-type": "text/x-script",
+        "date": "Tue, 22 Dec 2026 01:10:10 GMT",
+        "permissions-policy": "microphone=()",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "x-powered-by": "LunaLabs - Houston, we have a response",
+        "x-remix-response": "yes",
+        "transfer-encoding": "chunked"
+      },
+      "content_b64": "W3siXzEiOjIsIl8zIjo0LCJfNSI6NiwiXzciOjh9LCJyb290Iix7Il85IjoxMDl9LCJwb3J0YWxlLXB1YmJsaWNvLWxheW91dCIseyJfOSI6Njh9LCJjb211bmUtbGF5b3V0Iix7Il85IjozMX0sInJvdXRlcy9wb3J0YWxlLXB1YmJsaWNvL2NhbGVuZGFyaW8iLHsiXzkiOjEwfSwiZGF0YSIseyJfMTEiOjEyLCJfMTMiOjE0LCJfMTUiOjE2LCJfMTciOjE4LCJfMTkiOjIwLCJfMjEiOjIyLCJfMjMiOjI0LCJfMjUiOjI2LCJfMjciOjI4fSwiY2FsZW5kYXJpIixbXSwiZGVzdGluYXRpb25Db2xvcnMiLHt9LCJkZXN0aW5hdGlvbkJhY2tncm91bmRzIix7fSwiZGVzdGluYXRpb25OYW1lcyIse30sIndlZWtTdGFydCIsIjIwMjYtMTItMjEiLCJ0aXBvbG9naWFVdGVuemEiLCJkb21lc3RpY2EiLCJhdmFpbGFibGVVdGVuemUiLHsiXzIyIjoyOSwiXzMwIjoyOX0sIm5vQWN0aXZlQ2FsZW5kYXJzIix0cnVlLCJwdW50aSIsW10sZmFsc2UsIm5vbi1kb21lc3RpY2EiLHsiXzMyIjozM30sImNvbXVuZSIseyJfMzQiOjM1LCJfMzYiOjM3LCJfMzgiOjM5LCJfNDAiOjQxLCJfNDIiOjQzLCJfNDQiOjI2LCJfNDUiOjQ2LCJfNDciOjQ4LCJfNDkiOjUwLCJfNTEiOi01LCJfNTIiOi01LCJfNTMiOi01LCJfNTQiOi01LCJfNTUiOi01LCJfNTYiOi01LCJfNTciOjU4LCJfNTkiOjYwLCJfNjEiOi01LCJfNjIiOi01LCJfNjMiOi01LCJfNjQiOi01LCJfNjUiOi01LCJfNjYiOi01LCJfNjciOi01fSwiaWQiLDExOSwic2x1ZyIsInVkaW5lIiwibmFtZSIsIlVkaW5lIiwiY29kaWNlSXN0YXQiLCIwMzAxMjkiLCJyZWdpb25lIiwiRnJpdWxpLVZlbmV6aWEgR2l1bGlhIiwiZ2VzdGlvbmVJZGVhbHNlcnZpY2UiLCJwb3J0YWxlRXN0ZXJub1VybCIsImh0dHBzOi8vbmV0YXppZW5kYXB1bGl0YS5pdC9jb211bmkvdWRpbmUvIiwibGF0IiwiNDYuMDYzNDYzMiIsImxvbmciLCIxMy4yMzU4Mzc3IiwiYXJlcmFRdWVzdGlvbmFyaW8iLCJhcmVyYUlzcHJhIiwiYXJlcmFUYXJpIiwiYXJlcmFDYXJ0YVF1YWxpdGEiLCJlbWFpbCIsImVtYWlsU2VnbmFsYXppb25pIiwicmVnb2xlUmFjY29sdGEiLFtdLCJzZXJ2aXppIixbXSwiYXJlcmFBemllbmRlIiwiaW5mb051bWVyb1ZlcmRlRW5hYmxlZCIsImluZm9OdW1lcm9WZXJkZVRpdG9sbyIsImluZm9OdW1lcm9WZXJkZURlc2NyaXppb25lIiwiYWx0cmVJbmZvRW5hYmxlZCIsImFsdHJlSW5mb1RpdG9sbyIsImFsdHJlSW5mb0Rlc2NyaXppb25lIix7Il82OSI6NzAsIl83MSI6MjksIl83MiI6NzN9LCJob21lcGFnZVNldHRpbmdzIix7Il83NSI6NzYsIl83NyI6NzgsIl83OSI6ODB9LCJjaXR0YWRpbm9FbmFibGVkIiwiZmVhdHVyZUZsYWdzIix7Il83NCI6MjZ9LCJmZWF0dXJlLm5ld3MuZW5hYmxlZCIsImhlcm8iLHsiXzkzIjoxMDYsIl8xMDciOjEwOH0sIm51bWVyaSIsWzg3LDg4LDg5LDkwXSwiZm9vdGVyIix7Il84MSI6ODIsIl81NSI6ODMsIl84NCI6MjYsIl84NSI6MjYsIl84NiI6MjZ9LCJ0ZWxlZm9ubyIsIiszOSAwNDMyIDY5MzUxMSIsImluZm9AaWRlYWxzZXJ2aWNlLml0IiwiaGFzUHJpdmFjeVBvbGljeSIsImhhc1JlcG9ydFByaXZhY3lQb2xpY3kiLCJoYXNDb29raWVQb2xpY3kiLHsiXzkxIjoxMDMsIl85MyI6MTA0LCJfOTUiOjEwNX0seyJfOTEiOjEwMCwiXzkzIjoxMDEsIl85NSI6MTAyfSx7Il85MSI6OTcsIl85MyI6OTgsIl85NSI6OTl9LHsiXzkxIjo5MiwiXzkzIjo5NCwiXzk1Ijo5Nn0sImluZGV4IiwzLCJ0aXRvbG8iLCIyNTAiLCJkZXNjcml6aW9uZSIsIkkgY29tdW5pIGNoZSBzZXJ2aWFtbyBpbiB0dXR0byBpbCB0ZXJyaXRvcmlvIG5hemlvbmFsZSIsMiwiMi41TSIsIlRvbm5lbGxhdGUgZGkgcmlmaXV0aSBhbGwnYW5ubyBkZXN0aW5hdGkgYWwgcmVjdXBlcm8iLDEsIjc1JSIsImxhIG1lZGlhIGRpIHJhY2NvbHRhIGRpZmZlcmVuemlhdGEiLDAsIisxTSIsIklsIG51bWVybyBkaSBjaXR0YWRpbmkgc2Vydml0aSIsIk9nbmkgZ2lvcm5vLCBJZGVhbHNlcnZpY2UgZMOgIGZvcm1hIGFsbCdlY29ub21pYSBjaXJjb2xhcmUiLCJzb3R0b3RpdG9sbyIsIlNjb3ByaSB0dXR0ZSBsZSBpbmZvcm1hemlvbmkgdXRpbGkgcmlndWFyZGFudGkgaWwgc2Vydml6aW8gZGkgcmFjY29sdGEgZGlmZmVyZW56aWF0YSBuZWwgdHVvIENvbXVuZTogY2FsZW5kYXJpLCByZWdvbGUgZSBvcmFyaSBkaSByYWNjb2x0YSwgZG9jdW1lbnRpIGUgbW9kdWxpc3RpY2EsIG51bWVyaSB2ZXJkaSwgbm90aXppZSBlIG1vbHRvIGFsdHJvIGFuY29yYS4iLHsiXzExMCI6MTExfSwibG5nIiwiaXQiXQo="
+    },
+    {
+      "key": "GET https://serviziambientali.idealservice.it/comuni/udine/calendario.data 54ad89490e",
+      "method": "GET",
+      "url": "https://serviziambientali.idealservice.it/comuni/udine/calendario.data",
+      "final_url": "https://serviziambientali.idealservice.it/comuni/udine/calendario.data?settimana=2026-12-28&tipologiaUtenza=domestica",
+      "body": "{\"params\":[[\"settimana\",\"2026-12-28\"],[\"tipologiaUtenza\",\"domestica\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "content-security-policy": "frame-ancestors 'self'",
+        "content-type": "text/x-script",
+        "date": "Tue, 22 Dec 2026 01:10:10 GMT",
+        "permissions-policy": "microphone=()",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "x-powered-by": "LunaLabs - Houston, we have a response",
+        "x-remix-response": "yes",
+        "transfer-encoding": "chunked"
+      },
+      "content_b64": "W3siXzEiOjIsIl8zIjo0LCJfNSI6NiwiXzciOjh9LCJyb290Iix7Il85IjoxMDl9LCJwb3J0YWxlLXB1YmJsaWNvLWxheW91dCIseyJfOSI6Njh9LCJjb211bmUtbGF5b3V0Iix7Il85IjozMX0sInJvdXRlcy9wb3J0YWxlLXB1YmJsaWNvL2NhbGVuZGFyaW8iLHsiXzkiOjEwfSwiZGF0YSIseyJfMTEiOjEyLCJfMTMiOjE0LCJfMTUiOjE2LCJfMTciOjE4LCJfMTkiOjIwLCJfMjEiOjIyLCJfMjMiOjI0LCJfMjUiOjI2LCJfMjciOjI4fSwiY2FsZW5kYXJpIixbXSwiZGVzdGluYXRpb25Db2xvcnMiLHt9LCJkZXN0aW5hdGlvbkJhY2tncm91bmRzIix7fSwiZGVzdGluYXRpb25OYW1lcyIse30sIndlZWtTdGFydCIsIjIwMjYtMTItMjgiLCJ0aXBvbG9naWFVdGVuemEiLCJkb21lc3RpY2EiLCJhdmFpbGFibGVVdGVuemUiLHsiXzIyIjoyOSwiXzMwIjoyOX0sIm5vQWN0aXZlQ2FsZW5kYXJzIix0cnVlLCJwdW50aSIsW10sZmFsc2UsIm5vbi1kb21lc3RpY2EiLHsiXzMyIjozM30sImNvbXVuZSIseyJfMzQiOjM1LCJfMzYiOjM3LCJfMzgiOjM5LCJfNDAiOjQxLCJfNDIiOjQzLCJfNDQiOjI2LCJfNDUiOjQ2LCJfNDciOjQ4LCJfNDkiOjUwLCJfNTEiOi01LCJfNTIiOi01LCJfNTMiOi01LCJfNTQiOi01LCJfNTUiOi01LCJfNTYiOi01LCJfNTciOjU4LCJfNTkiOjYwLCJfNjEiOi01LCJfNjIiOi01LCJfNjMiOi01LCJfNjQiOi01LCJfNjUiOi01LCJfNjYiOi01LCJfNjciOi01fSwiaWQiLDExOSwic2x1ZyIsInVkaW5lIiwibmFtZSIsIlVkaW5lIiwiY29kaWNlSXN0YXQiLCIwMzAxMjkiLCJyZWdpb25lIiwiRnJpdWxpLVZlbmV6aWEgR2l1bGlhIiwiZ2VzdGlvbmVJZGVhbHNlcnZpY2UiLCJwb3J0YWxlRXN0ZXJub1VybCIsImh0dHBzOi8vbmV0YXppZW5kYXB1bGl0YS5pdC9jb211bmkvdWRpbmUvIiwibGF0IiwiNDYuMDYzNDYzMiIsImxvbmciLCIxMy4yMzU4Mzc3IiwiYXJlcmFRdWVzdGlvbmFyaW8iLCJhcmVyYUlzcHJhIiwiYXJlcmFUYXJpIiwiYXJlcmFDYXJ0YVF1YWxpdGEiLCJlbWFpbCIsImVtYWlsU2VnbmFsYXppb25pIiwicmVnb2xlUmFjY29sdGEiLFtdLCJzZXJ2aXppIixbXSwiYXJlcmFBemllbmRlIiwiaW5mb051bWVyb1ZlcmRlRW5hYmxlZCIsImluZm9OdW1lcm9WZXJkZVRpdG9sbyIsImluZm9OdW1lcm9WZXJkZURlc2NyaXppb25lIiwiYWx0cmVJbmZvRW5hYmxlZCIsImFsdHJlSW5mb1RpdG9sbyIsImFsdHJlSW5mb0Rlc2NyaXppb25lIix7Il82OSI6NzAsIl83MSI6MjksIl83MiI6NzN9LCJob21lcGFnZVNldHRpbmdzIix7Il83NSI6NzYsIl83NyI6NzgsIl83OSI6ODB9LCJjaXR0YWRpbm9FbmFibGVkIiwiZmVhdHVyZUZsYWdzIix7Il83NCI6MjZ9LCJmZWF0dXJlLm5ld3MuZW5hYmxlZCIsImhlcm8iLHsiXzkzIjoxMDYsIl8xMDciOjEwOH0sIm51bWVyaSIsWzg3LDg4LDg5LDkwXSwiZm9vdGVyIix7Il84MSI6ODIsIl81NSI6ODMsIl84NCI6MjYsIl84NSI6MjYsIl84NiI6MjZ9LCJ0ZWxlZm9ubyIsIiszOSAwNDMyIDY5MzUxMSIsImluZm9AaWRlYWxzZXJ2aWNlLml0IiwiaGFzUHJpdmFjeVBvbGljeSIsImhhc1JlcG9ydFByaXZhY3lQb2xpY3kiLCJoYXNDb29raWVQb2xpY3kiLHsiXzkxIjoxMDMsIl85MyI6MTA0LCJfOTUiOjEwNX0seyJfOTEiOjEwMCwiXzkzIjoxMDEsIl85NSI6MTAyfSx7Il85MSI6OTcsIl85MyI6OTgsIl85NSI6OTl9LHsiXzkxIjo5MiwiXzkzIjo5NCwiXzk1Ijo5Nn0sImluZGV4IiwzLCJ0aXRvbG8iLCIyNTAiLCJkZXNjcml6aW9uZSIsIkkgY29tdW5pIGNoZSBzZXJ2aWFtbyBpbiB0dXR0byBpbCB0ZXJyaXRvcmlvIG5hemlvbmFsZSIsMiwiMi41TSIsIlRvbm5lbGxhdGUgZGkgcmlmaXV0aSBhbGwnYW5ubyBkZXN0aW5hdGkgYWwgcmVjdXBlcm8iLDEsIjc1JSIsImxhIG1lZGlhIGRpIHJhY2NvbHRhIGRpZmZlcmVuemlhdGEiLDAsIisxTSIsIklsIG51bWVybyBkaSBjaXR0YWRpbmkgc2Vydml0aSIsIk9nbmkgZ2lvcm5vLCBJZGVhbHNlcnZpY2UgZMOgIGZvcm1hIGFsbCdlY29ub21pYSBjaXJjb2xhcmUiLCJzb3R0b3RpdG9sbyIsIlNjb3ByaSB0dXR0ZSBsZSBpbmZvcm1hemlvbmkgdXRpbGkgcmlndWFyZGFudGkgaWwgc2Vydml6aW8gZGkgcmFjY29sdGEgZGlmZmVyZW56aWF0YSBuZWwgdHVvIENvbXVuZTogY2FsZW5kYXJpLCByZWdvbGUgZSBvcmFyaSBkaSByYWNjb2x0YSwgZG9jdW1lbnRpIGUgbW9kdWxpc3RpY2EsIG51bWVyaSB2ZXJkaSwgbm90aXppZSBlIG1vbHRvIGFsdHJvIGFuY29yYS4iLHsiXzExMCI6MTExfSwibG5nIiwiaXQiXQo="
+    },
+    {
+      "key": "GET https://serviziambientali.idealservice.it/comuni/udine/calendario.data 5d9044cb34",
+      "method": "GET",
+      "url": "https://serviziambientali.idealservice.it/comuni/udine/calendario.data",
+      "final_url": "https://serviziambientali.idealservice.it/comuni/udine/calendario.data?settimana=2027-01-04&tipologiaUtenza=domestica",
+      "body": "{\"params\":[[\"settimana\",\"2027-01-04\"],[\"tipologiaUtenza\",\"domestica\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "content-security-policy": "frame-ancestors 'self'",
+        "content-type": "text/x-script",
+        "date": "Tue, 22 Dec 2026 01:10:11 GMT",
+        "permissions-policy": "microphone=()",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "x-powered-by": "LunaLabs - Houston, we have a response",
+        "x-remix-response": "yes",
+        "transfer-encoding": "chunked"
+      },
+      "content_b64": "W3siXzEiOjIsIl8zIjo0LCJfNSI6NiwiXzciOjh9LCJyb290Iix7Il85IjoxMDl9LCJwb3J0YWxlLXB1YmJsaWNvLWxheW91dCIseyJfOSI6Njh9LCJjb211bmUtbGF5b3V0Iix7Il85IjozMX0sInJvdXRlcy9wb3J0YWxlLXB1YmJsaWNvL2NhbGVuZGFyaW8iLHsiXzkiOjEwfSwiZGF0YSIseyJfMTEiOjEyLCJfMTMiOjE0LCJfMTUiOjE2LCJfMTciOjE4LCJfMTkiOjIwLCJfMjEiOjIyLCJfMjMiOjI0LCJfMjUiOjI2LCJfMjciOjI4fSwiY2FsZW5kYXJpIixbXSwiZGVzdGluYXRpb25Db2xvcnMiLHt9LCJkZXN0aW5hdGlvbkJhY2tncm91bmRzIix7fSwiZGVzdGluYXRpb25OYW1lcyIse30sIndlZWtTdGFydCIsIjIwMjctMDEtMDQiLCJ0aXBvbG9naWFVdGVuemEiLCJkb21lc3RpY2EiLCJhdmFpbGFibGVVdGVuemUiLHsiXzIyIjoyOSwiXzMwIjoyOX0sIm5vQWN0aXZlQ2FsZW5kYXJzIix0cnVlLCJwdW50aSIsW10sZmFsc2UsIm5vbi1kb21lc3RpY2EiLHsiXzMyIjozM30sImNvbXVuZSIseyJfMzQiOjM1LCJfMzYiOjM3LCJfMzgiOjM5LCJfNDAiOjQxLCJfNDIiOjQzLCJfNDQiOjI2LCJfNDUiOjQ2LCJfNDciOjQ4LCJfNDkiOjUwLCJfNTEiOi01LCJfNTIiOi01LCJfNTMiOi01LCJfNTQiOi01LCJfNTUiOi01LCJfNTYiOi01LCJfNTciOjU4LCJfNTkiOjYwLCJfNjEiOi01LCJfNjIiOi01LCJfNjMiOi01LCJfNjQiOi01LCJfNjUiOi01LCJfNjYiOi01LCJfNjciOi01fSwiaWQiLDExOSwic2x1ZyIsInVkaW5lIiwibmFtZSIsIlVkaW5lIiwiY29kaWNlSXN0YXQiLCIwMzAxMjkiLCJyZWdpb25lIiwiRnJpdWxpLVZlbmV6aWEgR2l1bGlhIiwiZ2VzdGlvbmVJZGVhbHNlcnZpY2UiLCJwb3J0YWxlRXN0ZXJub1VybCIsImh0dHBzOi8vbmV0YXppZW5kYXB1bGl0YS5pdC9jb211bmkvdWRpbmUvIiwibGF0IiwiNDYuMDYzNDYzMiIsImxvbmciLCIxMy4yMzU4Mzc3IiwiYXJlcmFRdWVzdGlvbmFyaW8iLCJhcmVyYUlzcHJhIiwiYXJlcmFUYXJpIiwiYXJlcmFDYXJ0YVF1YWxpdGEiLCJlbWFpbCIsImVtYWlsU2VnbmFsYXppb25pIiwicmVnb2xlUmFjY29sdGEiLFtdLCJzZXJ2aXppIixbXSwiYXJlcmFBemllbmRlIiwiaW5mb051bWVyb1ZlcmRlRW5hYmxlZCIsImluZm9OdW1lcm9WZXJkZVRpdG9sbyIsImluZm9OdW1lcm9WZXJkZURlc2NyaXppb25lIiwiYWx0cmVJbmZvRW5hYmxlZCIsImFsdHJlSW5mb1RpdG9sbyIsImFsdHJlSW5mb0Rlc2NyaXppb25lIix7Il82OSI6NzAsIl83MSI6MjksIl83MiI6NzN9LCJob21lcGFnZVNldHRpbmdzIix7Il83NSI6NzYsIl83NyI6NzgsIl83OSI6ODB9LCJjaXR0YWRpbm9FbmFibGVkIiwiZmVhdHVyZUZsYWdzIix7Il83NCI6MjZ9LCJmZWF0dXJlLm5ld3MuZW5hYmxlZCIsImhlcm8iLHsiXzkzIjoxMDYsIl8xMDciOjEwOH0sIm51bWVyaSIsWzg3LDg4LDg5LDkwXSwiZm9vdGVyIix7Il84MSI6ODIsIl81NSI6ODMsIl84NCI6MjYsIl84NSI6MjYsIl84NiI6MjZ9LCJ0ZWxlZm9ubyIsIiszOSAwNDMyIDY5MzUxMSIsImluZm9AaWRlYWxzZXJ2aWNlLml0IiwiaGFzUHJpdmFjeVBvbGljeSIsImhhc1JlcG9ydFByaXZhY3lQb2xpY3kiLCJoYXNDb29raWVQb2xpY3kiLHsiXzkxIjoxMDMsIl85MyI6MTA0LCJfOTUiOjEwNX0seyJfOTEiOjEwMCwiXzkzIjoxMDEsIl85NSI6MTAyfSx7Il85MSI6OTcsIl85MyI6OTgsIl85NSI6OTl9LHsiXzkxIjo5MiwiXzkzIjo5NCwiXzk1Ijo5Nn0sImluZGV4IiwzLCJ0aXRvbG8iLCIyNTAiLCJkZXNjcml6aW9uZSIsIkkgY29tdW5pIGNoZSBzZXJ2aWFtbyBpbiB0dXR0byBpbCB0ZXJyaXRvcmlvIG5hemlvbmFsZSIsMiwiMi41TSIsIlRvbm5lbGxhdGUgZGkgcmlmaXV0aSBhbGwnYW5ubyBkZXN0aW5hdGkgYWwgcmVjdXBlcm8iLDEsIjc1JSIsImxhIG1lZGlhIGRpIHJhY2NvbHRhIGRpZmZlcmVuemlhdGEiLDAsIisxTSIsIklsIG51bWVybyBkaSBjaXR0YWRpbmkgc2Vydml0aSIsIk9nbmkgZ2lvcm5vLCBJZGVhbHNlcnZpY2UgZMOgIGZvcm1hIGFsbCdlY29ub21pYSBjaXJjb2xhcmUiLCJzb3R0b3RpdG9sbyIsIlNjb3ByaSB0dXR0ZSBsZSBpbmZvcm1hemlvbmkgdXRpbGkgcmlndWFyZGFudGkgaWwgc2Vydml6aW8gZGkgcmFjY29sdGEgZGlmZmVyZW56aWF0YSBuZWwgdHVvIENvbXVuZTogY2FsZW5kYXJpLCByZWdvbGUgZSBvcmFyaSBkaSByYWNjb2x0YSwgZG9jdW1lbnRpIGUgbW9kdWxpc3RpY2EsIG51bWVyaSB2ZXJkaSwgbm90aXppZSBlIG1vbHRvIGFsdHJvIGFuY29yYS4iLHsiXzExMCI6MTExfSwibG5nIiwiaXQiXQo="
+    },
+    {
+      "key": "GET https://serviziambientali.idealservice.it/comuni/udine/calendario.data 830148be02",
+      "method": "GET",
+      "url": "https://serviziambientali.idealservice.it/comuni/udine/calendario.data",
+      "final_url": "https://serviziambientali.idealservice.it/comuni/udine/calendario.data?settimana=2027-01-11&tipologiaUtenza=domestica",
+      "body": "{\"params\":[[\"settimana\",\"2027-01-11\"],[\"tipologiaUtenza\",\"domestica\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "content-security-policy": "frame-ancestors 'self'",
+        "content-type": "text/x-script",
+        "date": "Tue, 22 Dec 2026 01:10:11 GMT",
+        "permissions-policy": "microphone=()",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "x-powered-by": "LunaLabs - Houston, we have a response",
+        "x-remix-response": "yes",
+        "transfer-encoding": "chunked"
+      },
+      "content_b64": "W3siXzEiOjIsIl8zIjo0LCJfNSI6NiwiXzciOjh9LCJyb290Iix7Il85IjoxMDl9LCJwb3J0YWxlLXB1YmJsaWNvLWxheW91dCIseyJfOSI6Njh9LCJjb211bmUtbGF5b3V0Iix7Il85IjozMX0sInJvdXRlcy9wb3J0YWxlLXB1YmJsaWNvL2NhbGVuZGFyaW8iLHsiXzkiOjEwfSwiZGF0YSIseyJfMTEiOjEyLCJfMTMiOjE0LCJfMTUiOjE2LCJfMTciOjE4LCJfMTkiOjIwLCJfMjEiOjIyLCJfMjMiOjI0LCJfMjUiOjI2LCJfMjciOjI4fSwiY2FsZW5kYXJpIixbXSwiZGVzdGluYXRpb25Db2xvcnMiLHt9LCJkZXN0aW5hdGlvbkJhY2tncm91bmRzIix7fSwiZGVzdGluYXRpb25OYW1lcyIse30sIndlZWtTdGFydCIsIjIwMjctMDEtMTEiLCJ0aXBvbG9naWFVdGVuemEiLCJkb21lc3RpY2EiLCJhdmFpbGFibGVVdGVuemUiLHsiXzIyIjoyOSwiXzMwIjoyOX0sIm5vQWN0aXZlQ2FsZW5kYXJzIix0cnVlLCJwdW50aSIsW10sZmFsc2UsIm5vbi1kb21lc3RpY2EiLHsiXzMyIjozM30sImNvbXVuZSIseyJfMzQiOjM1LCJfMzYiOjM3LCJfMzgiOjM5LCJfNDAiOjQxLCJfNDIiOjQzLCJfNDQiOjI2LCJfNDUiOjQ2LCJfNDciOjQ4LCJfNDkiOjUwLCJfNTEiOi01LCJfNTIiOi01LCJfNTMiOi01LCJfNTQiOi01LCJfNTUiOi01LCJfNTYiOi01LCJfNTciOjU4LCJfNTkiOjYwLCJfNjEiOi01LCJfNjIiOi01LCJfNjMiOi01LCJfNjQiOi01LCJfNjUiOi01LCJfNjYiOi01LCJfNjciOi01fSwiaWQiLDExOSwic2x1ZyIsInVkaW5lIiwibmFtZSIsIlVkaW5lIiwiY29kaWNlSXN0YXQiLCIwMzAxMjkiLCJyZWdpb25lIiwiRnJpdWxpLVZlbmV6aWEgR2l1bGlhIiwiZ2VzdGlvbmVJZGVhbHNlcnZpY2UiLCJwb3J0YWxlRXN0ZXJub1VybCIsImh0dHBzOi8vbmV0YXppZW5kYXB1bGl0YS5pdC9jb211bmkvdWRpbmUvIiwibGF0IiwiNDYuMDYzNDYzMiIsImxvbmciLCIxMy4yMzU4Mzc3IiwiYXJlcmFRdWVzdGlvbmFyaW8iLCJhcmVyYUlzcHJhIiwiYXJlcmFUYXJpIiwiYXJlcmFDYXJ0YVF1YWxpdGEiLCJlbWFpbCIsImVtYWlsU2VnbmFsYXppb25pIiwicmVnb2xlUmFjY29sdGEiLFtdLCJzZXJ2aXppIixbXSwiYXJlcmFBemllbmRlIiwiaW5mb051bWVyb1ZlcmRlRW5hYmxlZCIsImluZm9OdW1lcm9WZXJkZVRpdG9sbyIsImluZm9OdW1lcm9WZXJkZURlc2NyaXppb25lIiwiYWx0cmVJbmZvRW5hYmxlZCIsImFsdHJlSW5mb1RpdG9sbyIsImFsdHJlSW5mb0Rlc2NyaXppb25lIix7Il82OSI6NzAsIl83MSI6MjksIl83MiI6NzN9LCJob21lcGFnZVNldHRpbmdzIix7Il83NSI6NzYsIl83NyI6NzgsIl83OSI6ODB9LCJjaXR0YWRpbm9FbmFibGVkIiwiZmVhdHVyZUZsYWdzIix7Il83NCI6MjZ9LCJmZWF0dXJlLm5ld3MuZW5hYmxlZCIsImhlcm8iLHsiXzkzIjoxMDYsIl8xMDciOjEwOH0sIm51bWVyaSIsWzg3LDg4LDg5LDkwXSwiZm9vdGVyIix7Il84MSI6ODIsIl81NSI6ODMsIl84NCI6MjYsIl84NSI6MjYsIl84NiI6MjZ9LCJ0ZWxlZm9ubyIsIiszOSAwNDMyIDY5MzUxMSIsImluZm9AaWRlYWxzZXJ2aWNlLml0IiwiaGFzUHJpdmFjeVBvbGljeSIsImhhc1JlcG9ydFByaXZhY3lQb2xpY3kiLCJoYXNDb29raWVQb2xpY3kiLHsiXzkxIjoxMDMsIl85MyI6MTA0LCJfOTUiOjEwNX0seyJfOTEiOjEwMCwiXzkzIjoxMDEsIl85NSI6MTAyfSx7Il85MSI6OTcsIl85MyI6OTgsIl85NSI6OTl9LHsiXzkxIjo5MiwiXzkzIjo5NCwiXzk1Ijo5Nn0sImluZGV4IiwzLCJ0aXRvbG8iLCIyNTAiLCJkZXNjcml6aW9uZSIsIkkgY29tdW5pIGNoZSBzZXJ2aWFtbyBpbiB0dXR0byBpbCB0ZXJyaXRvcmlvIG5hemlvbmFsZSIsMiwiMi41TSIsIlRvbm5lbGxhdGUgZGkgcmlmaXV0aSBhbGwnYW5ubyBkZXN0aW5hdGkgYWwgcmVjdXBlcm8iLDEsIjc1JSIsImxhIG1lZGlhIGRpIHJhY2NvbHRhIGRpZmZlcmVuemlhdGEiLDAsIisxTSIsIklsIG51bWVybyBkaSBjaXR0YWRpbmkgc2Vydml0aSIsIk9nbmkgZ2lvcm5vLCBJZGVhbHNlcnZpY2UgZMOgIGZvcm1hIGFsbCdlY29ub21pYSBjaXJjb2xhcmUiLCJzb3R0b3RpdG9sbyIsIlNjb3ByaSB0dXR0ZSBsZSBpbmZvcm1hemlvbmkgdXRpbGkgcmlndWFyZGFudGkgaWwgc2Vydml6aW8gZGkgcmFjY29sdGEgZGlmZmVyZW56aWF0YSBuZWwgdHVvIENvbXVuZTogY2FsZW5kYXJpLCByZWdvbGUgZSBvcmFyaSBkaSByYWNjb2x0YSwgZG9jdW1lbnRpIGUgbW9kdWxpc3RpY2EsIG51bWVyaSB2ZXJkaSwgbm90aXppZSBlIG1vbHRvIGFsdHJvIGFuY29yYS4iLHsiXzExMCI6MTExfSwibG5nIiwiaXQiXQo="
+    },
+    {
+      "key": "GET https://serviziambientali.idealservice.it/comuni/udine/calendario.data 1936c13365",
+      "method": "GET",
+      "url": "https://serviziambientali.idealservice.it/comuni/udine/calendario.data",
+      "final_url": "https://serviziambientali.idealservice.it/comuni/udine/calendario.data?settimana=2027-01-18&tipologiaUtenza=domestica",
+      "body": "{\"params\":[[\"settimana\",\"2027-01-18\"],[\"tipologiaUtenza\",\"domestica\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "content-security-policy": "frame-ancestors 'self'",
+        "content-type": "text/x-script",
+        "date": "Tue, 22 Dec 2026 01:10:11 GMT",
+        "permissions-policy": "microphone=()",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "x-powered-by": "LunaLabs - Houston, we have a response",
+        "x-remix-response": "yes",
+        "transfer-encoding": "chunked"
+      },
+      "content_b64": "W3siXzEiOjIsIl8zIjo0LCJfNSI6NiwiXzciOjh9LCJyb290Iix7Il85IjoxMDl9LCJwb3J0YWxlLXB1YmJsaWNvLWxheW91dCIseyJfOSI6Njh9LCJjb211bmUtbGF5b3V0Iix7Il85IjozMX0sInJvdXRlcy9wb3J0YWxlLXB1YmJsaWNvL2NhbGVuZGFyaW8iLHsiXzkiOjEwfSwiZGF0YSIseyJfMTEiOjEyLCJfMTMiOjE0LCJfMTUiOjE2LCJfMTciOjE4LCJfMTkiOjIwLCJfMjEiOjIyLCJfMjMiOjI0LCJfMjUiOjI2LCJfMjciOjI4fSwiY2FsZW5kYXJpIixbXSwiZGVzdGluYXRpb25Db2xvcnMiLHt9LCJkZXN0aW5hdGlvbkJhY2tncm91bmRzIix7fSwiZGVzdGluYXRpb25OYW1lcyIse30sIndlZWtTdGFydCIsIjIwMjctMDEtMTgiLCJ0aXBvbG9naWFVdGVuemEiLCJkb21lc3RpY2EiLCJhdmFpbGFibGVVdGVuemUiLHsiXzIyIjoyOSwiXzMwIjoyOX0sIm5vQWN0aXZlQ2FsZW5kYXJzIix0cnVlLCJwdW50aSIsW10sZmFsc2UsIm5vbi1kb21lc3RpY2EiLHsiXzMyIjozM30sImNvbXVuZSIseyJfMzQiOjM1LCJfMzYiOjM3LCJfMzgiOjM5LCJfNDAiOjQxLCJfNDIiOjQzLCJfNDQiOjI2LCJfNDUiOjQ2LCJfNDciOjQ4LCJfNDkiOjUwLCJfNTEiOi01LCJfNTIiOi01LCJfNTMiOi01LCJfNTQiOi01LCJfNTUiOi01LCJfNTYiOi01LCJfNTciOjU4LCJfNTkiOjYwLCJfNjEiOi01LCJfNjIiOi01LCJfNjMiOi01LCJfNjQiOi01LCJfNjUiOi01LCJfNjYiOi01LCJfNjciOi01fSwiaWQiLDExOSwic2x1ZyIsInVkaW5lIiwibmFtZSIsIlVkaW5lIiwiY29kaWNlSXN0YXQiLCIwMzAxMjkiLCJyZWdpb25lIiwiRnJpdWxpLVZlbmV6aWEgR2l1bGlhIiwiZ2VzdGlvbmVJZGVhbHNlcnZpY2UiLCJwb3J0YWxlRXN0ZXJub1VybCIsImh0dHBzOi8vbmV0YXppZW5kYXB1bGl0YS5pdC9jb211bmkvdWRpbmUvIiwibGF0IiwiNDYuMDYzNDYzMiIsImxvbmciLCIxMy4yMzU4Mzc3IiwiYXJlcmFRdWVzdGlvbmFyaW8iLCJhcmVyYUlzcHJhIiwiYXJlcmFUYXJpIiwiYXJlcmFDYXJ0YVF1YWxpdGEiLCJlbWFpbCIsImVtYWlsU2VnbmFsYXppb25pIiwicmVnb2xlUmFjY29sdGEiLFtdLCJzZXJ2aXppIixbXSwiYXJlcmFBemllbmRlIiwiaW5mb051bWVyb1ZlcmRlRW5hYmxlZCIsImluZm9OdW1lcm9WZXJkZVRpdG9sbyIsImluZm9OdW1lcm9WZXJkZURlc2NyaXppb25lIiwiYWx0cmVJbmZvRW5hYmxlZCIsImFsdHJlSW5mb1RpdG9sbyIsImFsdHJlSW5mb0Rlc2NyaXppb25lIix7Il82OSI6NzAsIl83MSI6MjksIl83MiI6NzN9LCJob21lcGFnZVNldHRpbmdzIix7Il83NSI6NzYsIl83NyI6NzgsIl83OSI6ODB9LCJjaXR0YWRpbm9FbmFibGVkIiwiZmVhdHVyZUZsYWdzIix7Il83NCI6MjZ9LCJmZWF0dXJlLm5ld3MuZW5hYmxlZCIsImhlcm8iLHsiXzkzIjoxMDYsIl8xMDciOjEwOH0sIm51bWVyaSIsWzg3LDg4LDg5LDkwXSwiZm9vdGVyIix7Il84MSI6ODIsIl81NSI6ODMsIl84NCI6MjYsIl84NSI6MjYsIl84NiI6MjZ9LCJ0ZWxlZm9ubyIsIiszOSAwNDMyIDY5MzUxMSIsImluZm9AaWRlYWxzZXJ2aWNlLml0IiwiaGFzUHJpdmFjeVBvbGljeSIsImhhc1JlcG9ydFByaXZhY3lQb2xpY3kiLCJoYXNDb29raWVQb2xpY3kiLHsiXzkxIjoxMDMsIl85MyI6MTA0LCJfOTUiOjEwNX0seyJfOTEiOjEwMCwiXzkzIjoxMDEsIl85NSI6MTAyfSx7Il85MSI6OTcsIl85MyI6OTgsIl85NSI6OTl9LHsiXzkxIjo5MiwiXzkzIjo5NCwiXzk1Ijo5Nn0sImluZGV4IiwzLCJ0aXRvbG8iLCIyNTAiLCJkZXNjcml6aW9uZSIsIkkgY29tdW5pIGNoZSBzZXJ2aWFtbyBpbiB0dXR0byBpbCB0ZXJyaXRvcmlvIG5hemlvbmFsZSIsMiwiMi41TSIsIlRvbm5lbGxhdGUgZGkgcmlmaXV0aSBhbGwnYW5ubyBkZXN0aW5hdGkgYWwgcmVjdXBlcm8iLDEsIjc1JSIsImxhIG1lZGlhIGRpIHJhY2NvbHRhIGRpZmZlcmVuemlhdGEiLDAsIisxTSIsIklsIG51bWVybyBkaSBjaXR0YWRpbmkgc2Vydml0aSIsIk9nbmkgZ2lvcm5vLCBJZGVhbHNlcnZpY2UgZMOgIGZvcm1hIGFsbCdlY29ub21pYSBjaXJjb2xhcmUiLCJzb3R0b3RpdG9sbyIsIlNjb3ByaSB0dXR0ZSBsZSBpbmZvcm1hemlvbmkgdXRpbGkgcmlndWFyZGFudGkgaWwgc2Vydml6aW8gZGkgcmFjY29sdGEgZGlmZmVyZW56aWF0YSBuZWwgdHVvIENvbXVuZTogY2FsZW5kYXJpLCByZWdvbGUgZSBvcmFyaSBkaSByYWNjb2x0YSwgZG9jdW1lbnRpIGUgbW9kdWxpc3RpY2EsIG51bWVyaSB2ZXJkaSwgbm90aXppZSBlIG1vbHRvIGFsdHJvIGFuY29yYS4iLHsiXzExMCI6MTExfSwibG5nIiwiaXQiXQo="
+    },
+    {
+      "key": "GET https://serviziambientali.idealservice.it/comuni/udine/calendario.data 80640315c1",
+      "method": "GET",
+      "url": "https://serviziambientali.idealservice.it/comuni/udine/calendario.data",
+      "final_url": "https://serviziambientali.idealservice.it/comuni/udine/calendario.data?settimana=2027-01-25&tipologiaUtenza=domestica",
+      "body": "{\"params\":[[\"settimana\",\"2027-01-25\"],[\"tipologiaUtenza\",\"domestica\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "content-security-policy": "frame-ancestors 'self'",
+        "content-type": "text/x-script",
+        "date": "Tue, 22 Dec 2026 01:10:11 GMT",
+        "permissions-policy": "microphone=()",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "x-powered-by": "LunaLabs - Houston, we have a response",
+        "x-remix-response": "yes",
+        "transfer-encoding": "chunked"
+      },
+      "content_b64": "W3siXzEiOjIsIl8zIjo0LCJfNSI6NiwiXzciOjh9LCJyb290Iix7Il85IjoxMDl9LCJwb3J0YWxlLXB1YmJsaWNvLWxheW91dCIseyJfOSI6Njh9LCJjb211bmUtbGF5b3V0Iix7Il85IjozMX0sInJvdXRlcy9wb3J0YWxlLXB1YmJsaWNvL2NhbGVuZGFyaW8iLHsiXzkiOjEwfSwiZGF0YSIseyJfMTEiOjEyLCJfMTMiOjE0LCJfMTUiOjE2LCJfMTciOjE4LCJfMTkiOjIwLCJfMjEiOjIyLCJfMjMiOjI0LCJfMjUiOjI2LCJfMjciOjI4fSwiY2FsZW5kYXJpIixbXSwiZGVzdGluYXRpb25Db2xvcnMiLHt9LCJkZXN0aW5hdGlvbkJhY2tncm91bmRzIix7fSwiZGVzdGluYXRpb25OYW1lcyIse30sIndlZWtTdGFydCIsIjIwMjctMDEtMjUiLCJ0aXBvbG9naWFVdGVuemEiLCJkb21lc3RpY2EiLCJhdmFpbGFibGVVdGVuemUiLHsiXzIyIjoyOSwiXzMwIjoyOX0sIm5vQWN0aXZlQ2FsZW5kYXJzIix0cnVlLCJwdW50aSIsW10sZmFsc2UsIm5vbi1kb21lc3RpY2EiLHsiXzMyIjozM30sImNvbXVuZSIseyJfMzQiOjM1LCJfMzYiOjM3LCJfMzgiOjM5LCJfNDAiOjQxLCJfNDIiOjQzLCJfNDQiOjI2LCJfNDUiOjQ2LCJfNDciOjQ4LCJfNDkiOjUwLCJfNTEiOi01LCJfNTIiOi01LCJfNTMiOi01LCJfNTQiOi01LCJfNTUiOi01LCJfNTYiOi01LCJfNTciOjU4LCJfNTkiOjYwLCJfNjEiOi01LCJfNjIiOi01LCJfNjMiOi01LCJfNjQiOi01LCJfNjUiOi01LCJfNjYiOi01LCJfNjciOi01fSwiaWQiLDExOSwic2x1ZyIsInVkaW5lIiwibmFtZSIsIlVkaW5lIiwiY29kaWNlSXN0YXQiLCIwMzAxMjkiLCJyZWdpb25lIiwiRnJpdWxpLVZlbmV6aWEgR2l1bGlhIiwiZ2VzdGlvbmVJZGVhbHNlcnZpY2UiLCJwb3J0YWxlRXN0ZXJub1VybCIsImh0dHBzOi8vbmV0YXppZW5kYXB1bGl0YS5pdC9jb211bmkvdWRpbmUvIiwibGF0IiwiNDYuMDYzNDYzMiIsImxvbmciLCIxMy4yMzU4Mzc3IiwiYXJlcmFRdWVzdGlvbmFyaW8iLCJhcmVyYUlzcHJhIiwiYXJlcmFUYXJpIiwiYXJlcmFDYXJ0YVF1YWxpdGEiLCJlbWFpbCIsImVtYWlsU2VnbmFsYXppb25pIiwicmVnb2xlUmFjY29sdGEiLFtdLCJzZXJ2aXppIixbXSwiYXJlcmFBemllbmRlIiwiaW5mb051bWVyb1ZlcmRlRW5hYmxlZCIsImluZm9OdW1lcm9WZXJkZVRpdG9sbyIsImluZm9OdW1lcm9WZXJkZURlc2NyaXppb25lIiwiYWx0cmVJbmZvRW5hYmxlZCIsImFsdHJlSW5mb1RpdG9sbyIsImFsdHJlSW5mb0Rlc2NyaXppb25lIix7Il82OSI6NzAsIl83MSI6MjksIl83MiI6NzN9LCJob21lcGFnZVNldHRpbmdzIix7Il83NSI6NzYsIl83NyI6NzgsIl83OSI6ODB9LCJjaXR0YWRpbm9FbmFibGVkIiwiZmVhdHVyZUZsYWdzIix7Il83NCI6MjZ9LCJmZWF0dXJlLm5ld3MuZW5hYmxlZCIsImhlcm8iLHsiXzkzIjoxMDYsIl8xMDciOjEwOH0sIm51bWVyaSIsWzg3LDg4LDg5LDkwXSwiZm9vdGVyIix7Il84MSI6ODIsIl81NSI6ODMsIl84NCI6MjYsIl84NSI6MjYsIl84NiI6MjZ9LCJ0ZWxlZm9ubyIsIiszOSAwNDMyIDY5MzUxMSIsImluZm9AaWRlYWxzZXJ2aWNlLml0IiwiaGFzUHJpdmFjeVBvbGljeSIsImhhc1JlcG9ydFByaXZhY3lQb2xpY3kiLCJoYXNDb29raWVQb2xpY3kiLHsiXzkxIjoxMDMsIl85MyI6MTA0LCJfOTUiOjEwNX0seyJfOTEiOjEwMCwiXzkzIjoxMDEsIl85NSI6MTAyfSx7Il85MSI6OTcsIl85MyI6OTgsIl85NSI6OTl9LHsiXzkxIjo5MiwiXzkzIjo5NCwiXzk1Ijo5Nn0sImluZGV4IiwzLCJ0aXRvbG8iLCIyNTAiLCJkZXNjcml6aW9uZSIsIkkgY29tdW5pIGNoZSBzZXJ2aWFtbyBpbiB0dXR0byBpbCB0ZXJyaXRvcmlvIG5hemlvbmFsZSIsMiwiMi41TSIsIlRvbm5lbGxhdGUgZGkgcmlmaXV0aSBhbGwnYW5ubyBkZXN0aW5hdGkgYWwgcmVjdXBlcm8iLDEsIjc1JSIsImxhIG1lZGlhIGRpIHJhY2NvbHRhIGRpZmZlcmVuemlhdGEiLDAsIisxTSIsIklsIG51bWVybyBkaSBjaXR0YWRpbmkgc2Vydml0aSIsIk9nbmkgZ2lvcm5vLCBJZGVhbHNlcnZpY2UgZMOgIGZvcm1hIGFsbCdlY29ub21pYSBjaXJjb2xhcmUiLCJzb3R0b3RpdG9sbyIsIlNjb3ByaSB0dXR0ZSBsZSBpbmZvcm1hemlvbmkgdXRpbGkgcmlndWFyZGFudGkgaWwgc2Vydml6aW8gZGkgcmFjY29sdGEgZGlmZmVyZW56aWF0YSBuZWwgdHVvIENvbXVuZTogY2FsZW5kYXJpLCByZWdvbGUgZSBvcmFyaSBkaSByYWNjb2x0YSwgZG9jdW1lbnRpIGUgbW9kdWxpc3RpY2EsIG51bWVyaSB2ZXJkaSwgbm90aXppZSBlIG1vbHRvIGFsdHJvIGFuY29yYS4iLHsiXzExMCI6MTExfSwibG5nIiwiaXQiXQo="
+    },
+    {
+      "key": "GET https://serviziambientali.idealservice.it/comuni/udine/calendario.data 3686bb4676",
+      "method": "GET",
+      "url": "https://serviziambientali.idealservice.it/comuni/udine/calendario.data",
+      "final_url": "https://serviziambientali.idealservice.it/comuni/udine/calendario.data?settimana=2027-02-01&tipologiaUtenza=domestica",
+      "body": "{\"params\":[[\"settimana\",\"2027-02-01\"],[\"tipologiaUtenza\",\"domestica\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "content-security-policy": "frame-ancestors 'self'",
+        "content-type": "text/x-script",
+        "date": "Tue, 22 Dec 2026 01:10:12 GMT",
+        "permissions-policy": "microphone=()",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "x-powered-by": "LunaLabs - Houston, we have a response",
+        "x-remix-response": "yes",
+        "transfer-encoding": "chunked"
+      },
+      "content_b64": "W3siXzEiOjIsIl8zIjo0LCJfNSI6NiwiXzciOjh9LCJyb290Iix7Il85IjoxMDl9LCJwb3J0YWxlLXB1YmJsaWNvLWxheW91dCIseyJfOSI6Njh9LCJjb211bmUtbGF5b3V0Iix7Il85IjozMX0sInJvdXRlcy9wb3J0YWxlLXB1YmJsaWNvL2NhbGVuZGFyaW8iLHsiXzkiOjEwfSwiZGF0YSIseyJfMTEiOjEyLCJfMTMiOjE0LCJfMTUiOjE2LCJfMTciOjE4LCJfMTkiOjIwLCJfMjEiOjIyLCJfMjMiOjI0LCJfMjUiOjI2LCJfMjciOjI4fSwiY2FsZW5kYXJpIixbXSwiZGVzdGluYXRpb25Db2xvcnMiLHt9LCJkZXN0aW5hdGlvbkJhY2tncm91bmRzIix7fSwiZGVzdGluYXRpb25OYW1lcyIse30sIndlZWtTdGFydCIsIjIwMjctMDItMDEiLCJ0aXBvbG9naWFVdGVuemEiLCJkb21lc3RpY2EiLCJhdmFpbGFibGVVdGVuemUiLHsiXzIyIjoyOSwiXzMwIjoyOX0sIm5vQWN0aXZlQ2FsZW5kYXJzIix0cnVlLCJwdW50aSIsW10sZmFsc2UsIm5vbi1kb21lc3RpY2EiLHsiXzMyIjozM30sImNvbXVuZSIseyJfMzQiOjM1LCJfMzYiOjM3LCJfMzgiOjM5LCJfNDAiOjQxLCJfNDIiOjQzLCJfNDQiOjI2LCJfNDUiOjQ2LCJfNDciOjQ4LCJfNDkiOjUwLCJfNTEiOi01LCJfNTIiOi01LCJfNTMiOi01LCJfNTQiOi01LCJfNTUiOi01LCJfNTYiOi01LCJfNTciOjU4LCJfNTkiOjYwLCJfNjEiOi01LCJfNjIiOi01LCJfNjMiOi01LCJfNjQiOi01LCJfNjUiOi01LCJfNjYiOi01LCJfNjciOi01fSwiaWQiLDExOSwic2x1ZyIsInVkaW5lIiwibmFtZSIsIlVkaW5lIiwiY29kaWNlSXN0YXQiLCIwMzAxMjkiLCJyZWdpb25lIiwiRnJpdWxpLVZlbmV6aWEgR2l1bGlhIiwiZ2VzdGlvbmVJZGVhbHNlcnZpY2UiLCJwb3J0YWxlRXN0ZXJub1VybCIsImh0dHBzOi8vbmV0YXppZW5kYXB1bGl0YS5pdC9jb211bmkvdWRpbmUvIiwibGF0IiwiNDYuMDYzNDYzMiIsImxvbmciLCIxMy4yMzU4Mzc3IiwiYXJlcmFRdWVzdGlvbmFyaW8iLCJhcmVyYUlzcHJhIiwiYXJlcmFUYXJpIiwiYXJlcmFDYXJ0YVF1YWxpdGEiLCJlbWFpbCIsImVtYWlsU2VnbmFsYXppb25pIiwicmVnb2xlUmFjY29sdGEiLFtdLCJzZXJ2aXppIixbXSwiYXJlcmFBemllbmRlIiwiaW5mb051bWVyb1ZlcmRlRW5hYmxlZCIsImluZm9OdW1lcm9WZXJkZVRpdG9sbyIsImluZm9OdW1lcm9WZXJkZURlc2NyaXppb25lIiwiYWx0cmVJbmZvRW5hYmxlZCIsImFsdHJlSW5mb1RpdG9sbyIsImFsdHJlSW5mb0Rlc2NyaXppb25lIix7Il82OSI6NzAsIl83MSI6MjksIl83MiI6NzN9LCJob21lcGFnZVNldHRpbmdzIix7Il83NSI6NzYsIl83NyI6NzgsIl83OSI6ODB9LCJjaXR0YWRpbm9FbmFibGVkIiwiZmVhdHVyZUZsYWdzIix7Il83NCI6MjZ9LCJmZWF0dXJlLm5ld3MuZW5hYmxlZCIsImhlcm8iLHsiXzkzIjoxMDYsIl8xMDciOjEwOH0sIm51bWVyaSIsWzg3LDg4LDg5LDkwXSwiZm9vdGVyIix7Il84MSI6ODIsIl81NSI6ODMsIl84NCI6MjYsIl84NSI6MjYsIl84NiI6MjZ9LCJ0ZWxlZm9ubyIsIiszOSAwNDMyIDY5MzUxMSIsImluZm9AaWRlYWxzZXJ2aWNlLml0IiwiaGFzUHJpdmFjeVBvbGljeSIsImhhc1JlcG9ydFByaXZhY3lQb2xpY3kiLCJoYXNDb29raWVQb2xpY3kiLHsiXzkxIjoxMDMsIl85MyI6MTA0LCJfOTUiOjEwNX0seyJfOTEiOjEwMCwiXzkzIjoxMDEsIl85NSI6MTAyfSx7Il85MSI6OTcsIl85MyI6OTgsIl85NSI6OTl9LHsiXzkxIjo5MiwiXzkzIjo5NCwiXzk1Ijo5Nn0sImluZGV4IiwzLCJ0aXRvbG8iLCIyNTAiLCJkZXNjcml6aW9uZSIsIkkgY29tdW5pIGNoZSBzZXJ2aWFtbyBpbiB0dXR0byBpbCB0ZXJyaXRvcmlvIG5hemlvbmFsZSIsMiwiMi41TSIsIlRvbm5lbGxhdGUgZGkgcmlmaXV0aSBhbGwnYW5ubyBkZXN0aW5hdGkgYWwgcmVjdXBlcm8iLDEsIjc1JSIsImxhIG1lZGlhIGRpIHJhY2NvbHRhIGRpZmZlcmVuemlhdGEiLDAsIisxTSIsIklsIG51bWVybyBkaSBjaXR0YWRpbmkgc2Vydml0aSIsIk9nbmkgZ2lvcm5vLCBJZGVhbHNlcnZpY2UgZMOgIGZvcm1hIGFsbCdlY29ub21pYSBjaXJjb2xhcmUiLCJzb3R0b3RpdG9sbyIsIlNjb3ByaSB0dXR0ZSBsZSBpbmZvcm1hemlvbmkgdXRpbGkgcmlndWFyZGFudGkgaWwgc2Vydml6aW8gZGkgcmFjY29sdGEgZGlmZmVyZW56aWF0YSBuZWwgdHVvIENvbXVuZTogY2FsZW5kYXJpLCByZWdvbGUgZSBvcmFyaSBkaSByYWNjb2x0YSwgZG9jdW1lbnRpIGUgbW9kdWxpc3RpY2EsIG51bWVyaSB2ZXJkaSwgbm90aXppZSBlIG1vbHRvIGFsdHJvIGFuY29yYS4iLHsiXzExMCI6MTExfSwibG5nIiwiaXQiXQo="
+    },
+    {
+      "key": "GET https://serviziambientali.idealservice.it/comuni/udine/calendario.data 3fa29ebbf3",
+      "method": "GET",
+      "url": "https://serviziambientali.idealservice.it/comuni/udine/calendario.data",
+      "final_url": "https://serviziambientali.idealservice.it/comuni/udine/calendario.data?settimana=2027-02-08&tipologiaUtenza=domestica",
+      "body": "{\"params\":[[\"settimana\",\"2027-02-08\"],[\"tipologiaUtenza\",\"domestica\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "content-security-policy": "frame-ancestors 'self'",
+        "content-type": "text/x-script",
+        "date": "Tue, 22 Dec 2026 01:10:12 GMT",
+        "permissions-policy": "microphone=()",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "x-powered-by": "LunaLabs - Houston, we have a response",
+        "x-remix-response": "yes",
+        "transfer-encoding": "chunked"
+      },
+      "content_b64": "W3siXzEiOjIsIl8zIjo0LCJfNSI6NiwiXzciOjh9LCJyb290Iix7Il85IjoxMDl9LCJwb3J0YWxlLXB1YmJsaWNvLWxheW91dCIseyJfOSI6Njh9LCJjb211bmUtbGF5b3V0Iix7Il85IjozMX0sInJvdXRlcy9wb3J0YWxlLXB1YmJsaWNvL2NhbGVuZGFyaW8iLHsiXzkiOjEwfSwiZGF0YSIseyJfMTEiOjEyLCJfMTMiOjE0LCJfMTUiOjE2LCJfMTciOjE4LCJfMTkiOjIwLCJfMjEiOjIyLCJfMjMiOjI0LCJfMjUiOjI2LCJfMjciOjI4fSwiY2FsZW5kYXJpIixbXSwiZGVzdGluYXRpb25Db2xvcnMiLHt9LCJkZXN0aW5hdGlvbkJhY2tncm91bmRzIix7fSwiZGVzdGluYXRpb25OYW1lcyIse30sIndlZWtTdGFydCIsIjIwMjctMDItMDgiLCJ0aXBvbG9naWFVdGVuemEiLCJkb21lc3RpY2EiLCJhdmFpbGFibGVVdGVuemUiLHsiXzIyIjoyOSwiXzMwIjoyOX0sIm5vQWN0aXZlQ2FsZW5kYXJzIix0cnVlLCJwdW50aSIsW10sZmFsc2UsIm5vbi1kb21lc3RpY2EiLHsiXzMyIjozM30sImNvbXVuZSIseyJfMzQiOjM1LCJfMzYiOjM3LCJfMzgiOjM5LCJfNDAiOjQxLCJfNDIiOjQzLCJfNDQiOjI2LCJfNDUiOjQ2LCJfNDciOjQ4LCJfNDkiOjUwLCJfNTEiOi01LCJfNTIiOi01LCJfNTMiOi01LCJfNTQiOi01LCJfNTUiOi01LCJfNTYiOi01LCJfNTciOjU4LCJfNTkiOjYwLCJfNjEiOi01LCJfNjIiOi01LCJfNjMiOi01LCJfNjQiOi01LCJfNjUiOi01LCJfNjYiOi01LCJfNjciOi01fSwiaWQiLDExOSwic2x1ZyIsInVkaW5lIiwibmFtZSIsIlVkaW5lIiwiY29kaWNlSXN0YXQiLCIwMzAxMjkiLCJyZWdpb25lIiwiRnJpdWxpLVZlbmV6aWEgR2l1bGlhIiwiZ2VzdGlvbmVJZGVhbHNlcnZpY2UiLCJwb3J0YWxlRXN0ZXJub1VybCIsImh0dHBzOi8vbmV0YXppZW5kYXB1bGl0YS5pdC9jb211bmkvdWRpbmUvIiwibGF0IiwiNDYuMDYzNDYzMiIsImxvbmciLCIxMy4yMzU4Mzc3IiwiYXJlcmFRdWVzdGlvbmFyaW8iLCJhcmVyYUlzcHJhIiwiYXJlcmFUYXJpIiwiYXJlcmFDYXJ0YVF1YWxpdGEiLCJlbWFpbCIsImVtYWlsU2VnbmFsYXppb25pIiwicmVnb2xlUmFjY29sdGEiLFtdLCJzZXJ2aXppIixbXSwiYXJlcmFBemllbmRlIiwiaW5mb051bWVyb1ZlcmRlRW5hYmxlZCIsImluZm9OdW1lcm9WZXJkZVRpdG9sbyIsImluZm9OdW1lcm9WZXJkZURlc2NyaXppb25lIiwiYWx0cmVJbmZvRW5hYmxlZCIsImFsdHJlSW5mb1RpdG9sbyIsImFsdHJlSW5mb0Rlc2NyaXppb25lIix7Il82OSI6NzAsIl83MSI6MjksIl83MiI6NzN9LCJob21lcGFnZVNldHRpbmdzIix7Il83NSI6NzYsIl83NyI6NzgsIl83OSI6ODB9LCJjaXR0YWRpbm9FbmFibGVkIiwiZmVhdHVyZUZsYWdzIix7Il83NCI6MjZ9LCJmZWF0dXJlLm5ld3MuZW5hYmxlZCIsImhlcm8iLHsiXzkzIjoxMDYsIl8xMDciOjEwOH0sIm51bWVyaSIsWzg3LDg4LDg5LDkwXSwiZm9vdGVyIix7Il84MSI6ODIsIl81NSI6ODMsIl84NCI6MjYsIl84NSI6MjYsIl84NiI6MjZ9LCJ0ZWxlZm9ubyIsIiszOSAwNDMyIDY5MzUxMSIsImluZm9AaWRlYWxzZXJ2aWNlLml0IiwiaGFzUHJpdmFjeVBvbGljeSIsImhhc1JlcG9ydFByaXZhY3lQb2xpY3kiLCJoYXNDb29raWVQb2xpY3kiLHsiXzkxIjoxMDMsIl85MyI6MTA0LCJfOTUiOjEwNX0seyJfOTEiOjEwMCwiXzkzIjoxMDEsIl85NSI6MTAyfSx7Il85MSI6OTcsIl85MyI6OTgsIl85NSI6OTl9LHsiXzkxIjo5MiwiXzkzIjo5NCwiXzk1Ijo5Nn0sImluZGV4IiwzLCJ0aXRvbG8iLCIyNTAiLCJkZXNjcml6aW9uZSIsIkkgY29tdW5pIGNoZSBzZXJ2aWFtbyBpbiB0dXR0byBpbCB0ZXJyaXRvcmlvIG5hemlvbmFsZSIsMiwiMi41TSIsIlRvbm5lbGxhdGUgZGkgcmlmaXV0aSBhbGwnYW5ubyBkZXN0aW5hdGkgYWwgcmVjdXBlcm8iLDEsIjc1JSIsImxhIG1lZGlhIGRpIHJhY2NvbHRhIGRpZmZlcmVuemlhdGEiLDAsIisxTSIsIklsIG51bWVybyBkaSBjaXR0YWRpbmkgc2Vydml0aSIsIk9nbmkgZ2lvcm5vLCBJZGVhbHNlcnZpY2UgZMOgIGZvcm1hIGFsbCdlY29ub21pYSBjaXJjb2xhcmUiLCJzb3R0b3RpdG9sbyIsIlNjb3ByaSB0dXR0ZSBsZSBpbmZvcm1hemlvbmkgdXRpbGkgcmlndWFyZGFudGkgaWwgc2Vydml6aW8gZGkgcmFjY29sdGEgZGlmZmVyZW56aWF0YSBuZWwgdHVvIENvbXVuZTogY2FsZW5kYXJpLCByZWdvbGUgZSBvcmFyaSBkaSByYWNjb2x0YSwgZG9jdW1lbnRpIGUgbW9kdWxpc3RpY2EsIG51bWVyaSB2ZXJkaSwgbm90aXppZSBlIG1vbHRvIGFsdHJvIGFuY29yYS4iLHsiXzExMCI6MTExfSwibG5nIiwiaXQiXQo="
+    }
+  ],
+  "expected_error": {
+    "type": "SourceArgumentNotFound",
+    "message": "We could not find values for the argument 'municipality' with the value 'udine', Idealservice has no active collection calendar for this municipality on serviziambientali.idealservice.it, or the name does not match the one on the portal."
+  }
+}

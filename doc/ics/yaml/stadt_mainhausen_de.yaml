@@ -3,13 +3,21 @@ title: Stadt Mainhausen
 url: https://www.mainhausen.de/
 howto:
   en: |
-    - Go to <https://www.mainhausen.de/download-muellkalender> and select your street name.
-    - Right-click on `Download Kalenderdatei nur Bezirke mit *selected street name*` and copy link address.
-    - Use this link as the `url` parameter.
+    - Find your street in the district table on the [municipal waste calendar](https://www.mainhausen.de/bauen-umwelt-abfall/abfallwirtschaft/abfallkalender).
+    - Under "Individuellen Abfallkalender erstellen", select "Müllabfuhr Bezirk" with your district number.
+    - Click "Importieren" and copy the link address of the ".ics" button.
+    - Use the HTTPS link as the `url` parameter. Replace any old `/municipal/subscribe/trash/` URL in your configuration.
+  de: |
+    - Suche deine Straße in der Bezirkstabelle im [Abfallkalender der Gemeinde](https://www.mainhausen.de/bauen-umwelt-abfall/abfallwirtschaft/abfallkalender).
+    - Wähle unter „Individuellen Abfallkalender erstellen“ die Kachel „Müllabfuhr Bezirk“ mit deiner Bezirksnummer.
+    - Klicke auf „Importieren“ und kopiere die Link-Adresse der Schaltfläche „.ics“.
+    - Verwende den HTTPS-Link als `url`. Ersetze in bestehenden Konfigurationen die alte Adresse mit `/municipal/subscribe/trash/`.
 test_cases:
-  Breslauer Straße:
-    url: https://www.mainhausen.de/municipal/subscribe/trash/15
-  Aussiger Straße:
-    url: https://www.mainhausen.de/municipal/subscribe/trash/9
-  Mainflinger Straße:
-    url: https://www.mainhausen.de/municipal/subscribe/trash/44
+  Bezirk 1:
+    url: https://api.cross-7.de/public/calendar/1004/events/ics?CategoryIds=312722
+  Bezirk 2:
+    url: https://api.cross-7.de/public/calendar/1004/events/ics?CategoryIds=312723
+  Bezirk 3:
+    url: https://api.cross-7.de/public/calendar/1004/events/ics?CategoryIds=312724
+  Bezirk 4:
+    url: https://api.cross-7.de/public/calendar/1004/events/ics?CategoryIds=312725

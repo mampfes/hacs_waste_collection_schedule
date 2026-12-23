@@ -99,7 +99,7 @@ def test_ecoharmonogram_keeps_display_color_for_known_and_unknown_labels():
             {
                 "scheduleDescription": [
                     {"id": "bio", "name": "Bio (2 x miesiąc)", "color": "#9e5e23"},
-                    {"id": "payment", "name": "Termin płatności", "color": "#ff0000"},
+                    {"id": "payment", "name": "Nieznany odbiór", "color": "#ff0000"},
                 ],
                 "schedules": [
                     {
@@ -117,7 +117,7 @@ def test_ecoharmonogram_keeps_display_color_for_known_and_unknown_labels():
     entries = [Source.transform(record) for record in records]
     assert entries[0].waste_type == ORGANIC
     assert entries[0].color == "#9E5E23"
-    assert entries[1].type == "Termin płatności"
+    assert entries[1].type == "Nieznany odbiór"
     assert entries[1].color == "#FF0000"
     assert entries[1].waste_type.id != ORGANIC.id
 

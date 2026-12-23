@@ -7,15 +7,16 @@ case. A scrubber registered here is run by ``record_fixtures.py`` on the live
 interactions before they are written, and cuts such a response down to what the
 test case actually reads, so re-recording reproduces the same trimmed cassette.
 
-A scrubber only *removes* records or unused document pages from a recorded
-response; it never invents collection data. Register one only for a feed that
-cannot be filtered server side.
+A scrubber only *removes* records, unused document pages or sensitive headers
+from a recorded response; it never invents collection data. Keep trimming
+limited to data the provider cannot filter server side.
 """
 
 from __future__ import annotations
 
 import base64
 import datetime
+import difflib
 import json
 import re
 from collections.abc import Callable
@@ -31,6 +32,39 @@ def _json(interaction: dict) -> Any:
 def _set_json(interaction: dict, value: Any) -> None:
     raw = json.dumps(value, ensure_ascii=False, separators=(",", ":"))
     interaction["content_b64"] = base64.b64encode(raw.encode("utf-8")).decode("ascii")
+
+
+def _app_abfallplus_de(
+    interactions: list[dict], args: dict[str, Any], today: str
+) -> None:
+    """Pin the wall-clock consent timestamp the wizard sends to ``finish/``.
+
+    ``f_datenschutz`` (sent with the wizard's final ``finish/`` request) is
+    ``datetime.now()`` at recording time, but replay freezes the clock to the recording date (midnight), so the recorded request would
+    never match. Rewrite it to midnight of the recording day and recompute the
+    key hash the way ``cassette._prepared_key`` does.
+    """
+    import hashlib
+
+    import requests
+
+    for interaction in interactions:
+        if not interaction["url"].endswith("/finish/"):
+            continue
+        payload = json.loads(interaction["body"])
+        pairs = [
+            (k, today.replace("-", "") + "000000" if k == "f_datenschutz" else v)
+            for k, v in payload["body"]
+        ]
+        payload["body"] = [list(pair) for pair in pairs]
+        interaction["body"] = json.dumps(
+            payload, ensure_ascii=False, separators=(",", ":")
+        )
+        prepared = requests.Request(
+            interaction["method"], interaction["url"], data=pairs
+        ).prepare()
+        digest = hashlib.sha1(repr(prepared.body).encode("utf-8")).hexdigest()[:10]
+        interaction["key"] = f"{interaction['method']} {interaction['url']} {digest}"
 
 
 def _dardanup_wa_gov_au(
@@ -55,6 +89,29 @@ def _dardanup_wa_gov_au(
             raise ValueError(
                 "Expected all five Dardanup calendar pages before trimming"
             )
+        writer.remove_images(ImageType.XOBJECT_IMAGES | ImageType.INLINE_IMAGES)
+        for page in writer.pages:
+            page.compress_content_streams()
+        writer.compress_identical_objects()
+        output = BytesIO()
+        writer.write(output)
+        interaction["content_b64"] = base64.b64encode(output.getvalue()).decode("ascii")
+
+
+def _gelbe_tonne_muenchen_west_de(
+    interactions: list[dict], args: dict[str, Any], today: str
+) -> None:
+    """Keep both text pages of each calendar PDF, without the photos and logos."""
+    from io import BytesIO
+
+    from pypdf import PdfReader, PdfWriter
+    from pypdf.constants import ImageType
+
+    for interaction in interactions:
+        if not interaction["url"].lower().endswith(".pdf"):
+            continue
+        raw = base64.b64decode(interaction["content_b64"])
+        writer = PdfWriter(clone_from=PdfReader(BytesIO(raw)))
         writer.remove_images(ImageType.XOBJECT_IMAGES | ImageType.INLINE_IMAGES)
         for page in writer.pages:
             page.compress_content_streams()
@@ -411,7 +468,8 @@ def _vattenmiljoresurs_se(
 ) -> None:
     """Keep the address rows used by the Sitevision widget's calendar."""
     from waste_collection_schedule.service.SitevisionGarbageCalendar import (
-        _address_matches,
+        _matches,
+        _same_house,
     )
 
     for interaction in interactions:
@@ -421,9 +479,26 @@ def _vattenmiljoresurs_se(
         payload["allAddresses"] = [
             entry
             for entry in payload.get("allAddresses", [])
-            if _address_matches(args["street_address"], entry.get("hamtstalle", ""))
+            if _matches(args["street_address"], entry)
+            or _same_house(args["street_address"], entry)
         ]
         _set_json(interaction, payload)
+
+
+def _bundaberg_qld_gov_au(
+    interactions: list[dict], args: dict[str, Any], today: str
+) -> None:
+    """Keep the header and the configured street's rows of the 3.6 MB CSV."""
+    street = " " + " ".join(str(args["street_name"]).upper().split()) + " "
+    for interaction in interactions:
+        if not interaction["url"].endswith("/bin-dates/data.csv"):
+            continue
+        text = base64.b64decode(interaction["content_b64"]).decode("utf-8-sig")
+        lines = text.splitlines()
+        kept = lines[:1] + [line for line in lines[1:] if street in line.upper()]
+        interaction["content_b64"] = base64.b64encode(
+            ("\r\n".join(kept) + "\r\n").encode()
+        ).decode()
 
 
 def _data_montpellier3m_fr(
@@ -803,6 +878,50 @@ def _tamax(interactions: list[dict], args: dict[str, Any], today: str) -> None:
         )
 
 
+def _vannas_se(interactions: list[dict], args: dict[str, Any], today: str) -> None:
+    """Cut the page to the address register the source reads (~212 KB of chrome)."""
+    from waste_collection_schedule.lookups import normalize_loose
+
+    wanted = normalize_loose(args["address"])
+    for interaction in interactions:
+        if "hemsortering/en--och-tvafamiljshus" not in interaction["url"]:
+            continue
+        html = base64.b64decode(interaction["content_b64"]).decode("utf-8")
+        decoder = json.JSONDecoder()
+        for match in re.finditer(r"registerInitialState\('12\.[0-9a-f]+',\s*", html):
+            try:
+                state, _ = decoder.raw_decode(html, match.end())
+            except ValueError:
+                continue
+            if not isinstance(state, dict) or not isinstance(
+                state.get("addressList"), dict
+            ):
+                continue
+            body = state["addressList"].get("body") or []
+            kept = [address for address in body if normalize_loose(address) == wanted]
+            if not kept:
+                # A case naming an address the register does not know (the
+                # not-found path): keep the addresses the recorded error's
+                # suggestions come from, so the replay raises the same ones.
+                kept = (
+                    difflib.get_close_matches(args["address"], body, n=5, cutoff=0.5)
+                    or body[:5]
+                )
+            state["addressList"]["body"] = (
+                kept + [address for address in body if address not in kept][:4]
+            )
+            raw = (
+                "<html><body><script>AppRegistry."
+                + match.group(0).strip()
+                + json.dumps(state, ensure_ascii=False)
+                + ");</script></body></html>"
+            )
+            interaction["content_b64"] = base64.b64encode(raw.encode("utf-8")).decode(
+                "ascii"
+            )
+            break
+
+
 def _citymobile(interactions: list[dict], args: dict[str, Any], today: str) -> None:
     """Keep only the links of a citymobile.ch / a-region.ch page.
 
@@ -824,11 +943,99 @@ def _citymobile(interactions: list[dict], args: dict[str, Any], today: str) -> N
         )
 
 
+def _drop_service_images(value: Any) -> Any:
+    """``value`` with every ``serviceImage`` emptied, wherever it nests."""
+    if isinstance(value, dict):
+        return {
+            key: "" if key == "serviceImage" else _drop_service_images(item)
+            for key, item in value.items()
+        }
+    if isinstance(value, list):
+        return [_drop_service_images(item) for item in value]
+    return value
+
+
+def _shropshire_gov_uk(
+    interactions: list[dict], args: dict[str, Any], today: str
+) -> None:
+    """Empty the base64 ``serviceImage`` icons of ``getCollectionDays`` (~200 KB).
+
+    Every active service embeds its picture as a data URI; the source reads
+    ``serviceName`` and ``serviceSchedules`` only.
+    """
+    for interaction in interactions:
+        if "serviceImage" in base64.b64decode(interaction["content_b64"]).decode(
+            "utf-8", "replace"
+        ):
+            _set_json(interaction, _drop_service_images(_json(interaction)))
+
+
+def _without_response_cookies(
+    interactions: list[dict], _args: dict[str, Any], _today: str
+) -> None:
+    """Drop response cookies that the source does not use during replay."""
+    for interaction in interactions:
+        interaction["headers"] = {
+            name: value
+            for name, value in interaction["headers"].items()
+            if name.casefold() != "set-cookie"
+        }
+
+
+def _howard_county_md_us(
+    interactions: list[dict], _args: dict[str, Any], _today: str
+) -> None:
+    """Keep the search controls, pickup labels and holiday tables for replay."""
+    import cassette
+    from bs4 import BeautifulSoup
+    from waste_collection_schedule.source.howard_county_md_us import _RESULT_SELECTOR
+
+    controls: list[str] = []
+    for interaction in interactions:
+        interaction["headers"] = {
+            key: value
+            for key, value in interaction["headers"].items()
+            if key.casefold() == "content-type"
+        }
+        url = interaction["url"]
+        if url.endswith("/FetchAddress"):
+            # Discard coordinates and unused parcel details, preserving field count.
+            payload = _json(interaction)
+            payload["d"] = [row.rsplit("-", 4)[0] + "----" for row in payload["d"]]
+            _set_json(interaction, payload)
+            continue
+        raw = base64.b64decode(interaction["content_b64"])
+        soup = BeautifulSoup(raw, "html.parser")
+        if "holidayinclement-weather" in url:
+            tags = soup.select("table")
+        elif interaction["method"] == "GET":
+            # Omit ASP.NET state from both the form and its matching POST.
+            form = soup.select_one("form#form1")
+            inputs = form.select('input[name]:not([name^="__"])')
+            controls = [str(field["name"]) for field in inputs]
+            form.clear()
+            form.extend(inputs)
+            tags = [form]
+        else:
+            posted = dict(json.loads(interaction["body"])["body"])
+            kwargs = {"data": {name: posted[name] for name in controls}}
+            interaction["body"] = cassette._body(kwargs)
+            interaction["key"] = cassette._key("POST", url, kwargs)
+            tags = soup.select(_RESULT_SELECTOR)
+        body = "\n".join(map(str, tags)).encode("utf-8")
+        interaction["content_b64"] = base64.b64encode(body).decode("ascii")
+        interaction["encoding"] = "utf-8"
+
+
 SCRUBBERS: dict[str, Scrubber] = {
+    "howard_county_md_us": _howard_county_md_us,
+    "shropshire_gov_uk": _shropshire_gov_uk,
     "a_region_ch": _citymobile,
+    "anne_arundel_county_md_us": _without_response_cookies,
     "koeniz_ch": _citymobile,
     "winterthur_ch": _citymobile,
     "zab_ch": _citymobile,
+    "gaf_fricktal_ch": _citymobile,
     "tamax_net_pl": _tamax,
     "tamax_imielno_pl": _tamax,
     "tamax_janow_pl": _tamax,
@@ -854,6 +1061,7 @@ SCRUBBERS: dict[str, Scrubber] = {
     "aksd_hu": _aksd_hu,
     "vattenmiljoresurs_se": _vattenmiljoresurs_se,
     "data_montpellier3m_fr": _data_montpellier3m_fr,
+    "bundaberg_qld_gov_au": _bundaberg_qld_gov_au,
     "potsdam_de": _potsdam_de,
     "valorlux_lu": _valorlux_lu,
     "smiecioplan_pl": _smiecioplan_pl,
@@ -867,10 +1075,14 @@ SCRUBBERS: dict[str, Scrubber] = {
     "chesterfield_gov_uk": _chesterfield_gov_uk,
     "airdrie_ca": _airdrie_ca,
     "tkeliai_lt": _tkeliai_lt,
+    "vannas_se": _vannas_se,
+    "gelbe_tonne_muenchen_west_de": _gelbe_tonne_muenchen_west_de,
+    "app_abfallplus_de": _app_abfallplus_de,
 }
 
 CHOICE_SCRUBBERS = {
     "luxembourg_lu": _luxembourg_lu_choices,
+    "gelbe_tonne_muenchen_west_de": _gelbe_tonne_muenchen_west_de,
 }
 
 

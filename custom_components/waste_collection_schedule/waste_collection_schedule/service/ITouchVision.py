@@ -7,9 +7,9 @@ constants shipped in the council apps.
   JSON ``{P_UPRN, P_CLIENT_ID, P_COUNCIL_ID, P_LANG_CODE}``. The reply decrypts
   to ``collectionDay`` entries (``binType``, ``collectionDay``, ``followingDay``).
 * "My Council Services" portal, for councils that have retired collectionDay
-  (Buckinghamshire and Aylesbury Vale, selected by ``PORTAL_CUID``): discover
-  the bin-day form, open a draft request, then read the HTML table from
-  ``getWSRResult``. Dates are rendered as ``Monday 7 September`` with no year.
+  (Buckinghamshire and Aylesbury Vale, selected by ``PORTAL_CUID``): fetch a
+  guest bearer token, discover the bin-day form, open a draft request, then
+  read the HTML table from ``getWSRResult``. Dates are rendered as ``Monday 7 September`` with no year.
 
 ``ITouchVisionRetriever`` returns those payloads. ``ITouchVisionParser`` reads
 them into ``(date, bin type)`` rows. There is no shared component for this
@@ -41,9 +41,9 @@ if TYPE_CHECKING:
 _LOGGER = logging.getLogger(__name__)
 
 _KEY = binascii.unhexlify(
-    "F57E76482EE3DC3336495DEDEEF3962671B054FE353E815145E29C5689F72FEC"
+    "4D40685668637B6E4D48472D44705223392F6F7C6D29407D4774577C435E5456"
 )
-_IV = binascii.unhexlify("2CBF4FC35C69B82362D393A4F0B9971A")
+_IV = binascii.unhexlify("2C4E287B6E2B7571223B4D385D797E44")
 
 PORTAL_API_URL = "https://itouchvision.app/portal/itouchvision/"
 
@@ -118,6 +118,8 @@ TYPE_MAP: dict[str, wt.WasteType] = {
     "Green Garden Waste": wt.GARDEN_WASTE,
     "Recycling and Food": wt.RECYCLABLES,
     "Refuse and Glass": wt.GENERAL_WASTE,
+    "Rubbish Collection": wt.GENERAL_WASTE,
+    "Food Recycling": wt.FOOD_WASTE,
 }
 
 
@@ -392,6 +394,12 @@ class ITouchVisionRetriever:
             "P_ACCESS_KEY": client["P_ACCESS_KEY"],
             "LANG_CODE": "EN",
         }
+        # The form endpoints answer 401 without a guest token. It expires after
+        # two hours, so ask for a new one on every discovery.
+        token = self._get(
+            source, PORTAL_API_URL + "gdsv5/util/getAccessToken", base_payload
+        )["token"]
+        source.session.headers["Authorization"] = f"Bearer {token}"
         form = self._get(
             source,
             PORTAL_API_URL + "gdsv5/plugin/getformdata",

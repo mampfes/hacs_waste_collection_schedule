@@ -60,6 +60,10 @@ _RETURNED_TYPE = "Collections.CollectionsReturned"
 _LIST_OF_ADDRESSES = "BHCCTheme.AddressTemp_ListOfAddresses"
 _SELECTED_ADDRESS = "BHCCTheme.AddressTemp_SelectedAddress"
 _NOT_SUBSCRIBED = "not currently subscribed"
+# Source option: keep the rows the council lists for a service the property
+# is not subscribed to, labelled "<type> (not subscribed)".
+SHOW_UNSUBSCRIBED = "show_unsubscribed_garden_waste"
+NOT_SUBSCRIBED_SUFFIX = " (not subscribed)"
 _SUGGESTION_LIMIT = 25
 
 _EPOCH = date_parsers.from_epoch("ms")
@@ -461,9 +465,11 @@ def _communal(payload: Mapping[str, Any]) -> bool:
 class BrightonHoveParser(Parser["list[tuple[datetime.date, str]]"]):
     """``(date, collection type)`` rows from ``Collections.CollectionsReturned``.
 
-    Past jobs and garden-waste placeholders for an unsubscribed property are
-    left out. The date is ``collectionDateParse`` (epoch milliseconds, UTC);
-    ``Formatted_collection`` is only a fallback.
+    Past jobs are left out. So are the garden-waste rows the council lists for
+    a property that is not subscribed (they carry no job), unless the source
+    sets ``show_unsubscribed_garden_waste``: they then come back as
+    ``Garden Waste (not subscribed)``, unless they have no date. The date is ``collectionDateParse``
+    (epoch milliseconds, UTC); ``Formatted_collection`` is only a fallback.
     """
 
     def __call__(
@@ -480,6 +486,8 @@ class BrightonHoveParser(Parser["list[tuple[datetime.date, str]]"]):
         )
         assert isinstance(objects, list)
         changes = payload.get("changes") or {}
+        params = getattr(source, "params", None) or {}
+        show_unsubscribed = params.get(SHOW_UNSUBSCRIBED) is True
         rows: list[tuple[datetime.date, str]] = []
         for obj in objects:
             if not isinstance(obj, dict) or obj.get("objectType") != _RETURNED_TYPE:
@@ -496,10 +504,13 @@ class BrightonHoveParser(Parser["list[tuple[datetime.date, str]]"]):
             status = _field(attrs, change, "BartecStatus")
             if not isinstance(status, str) or not status:
                 status = _field(attrs, change, "BartecStatusCopy")
-            if isinstance(status, str) and _NOT_SUBSCRIBED in status.casefold():
+            unsubscribed = (
+                isinstance(status, str) and _NOT_SUBSCRIBED in status.casefold()
+            )
+            if unsubscribed and not show_unsubscribed:
                 continue
             job = _field(attrs, change, "BartecJobID")
-            if job in (None, "", 0, False):
+            if job in (None, "", 0, False) and not unsubscribed:
                 continue
             kind = _field(attrs, change, "Collection_type")
             if not isinstance(kind, str) or not kind.strip():
@@ -508,6 +519,10 @@ class BrightonHoveParser(Parser["list[tuple[datetime.date, str]]"]):
                 _field(attrs, change, "collectionDateParse"),
                 _field(attrs, change, "Formatted_collection"),
             )
+            if when is None and unsubscribed:
+                # Only informational: a dateless placeholder is not a reason
+                # to fail the property's real collections.
+                continue
             response_shape.expect(
                 when is not None,
                 source_name=name,
@@ -515,7 +530,8 @@ class BrightonHoveParser(Parser["list[tuple[datetime.date, str]]"]):
                 raw=obj,
             )
             assert when is not None
-            rows.append((when, kind.strip()))
+            label = kind.strip() + (NOT_SUBSCRIBED_SUFFIX if unsubscribed else "")
+            rows.append((when, label))
         if not rows and _communal(payload):
             uprn = source.params.get("uprn") if source is not None else None
             raise SourceArgumentNotFound(

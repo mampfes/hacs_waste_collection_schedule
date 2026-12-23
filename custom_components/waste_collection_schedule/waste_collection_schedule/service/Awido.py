@@ -17,6 +17,7 @@ Some clients have no street level at all (the place is the whole address), and
 some streets have no house numbers; both resolve to the next-narrower key.
 """
 
+import html
 import logging
 from collections.abc import Iterable
 from typing import Any
@@ -28,6 +29,12 @@ from waste_collection_schedule.retrievers import Lookup
 _LOGGER = logging.getLogger(__name__)
 
 API = "https://awido.cubefour.de/WebServices/Awido.Service.svc/secure"
+
+# Fraction codes that some clients use in the calendar but leave out of
+# ``fracts``. The names are the ones AWIDO's own ICS export uses for them.
+EXTRA_FRACTIONS: dict[str, dict[str, str]] = {
+    "azv-hef-rof": {"GTS": "Gelbe Tonne/Sack", "PG": "Papier & Glas"},
+}
 
 
 def _norm(value: Any) -> str:
@@ -102,7 +109,8 @@ class AwidoParser(Parser["list[dict[str, Any]]"]):
 
     ``calendar`` lists days. A day with collections carries parallel lists: ``fr``
     the fraction codes and ``ad`` the address each applies to. Days without
-    ``ad`` are public holidays. A fraction code is named in ``fracts``.
+    ``ad`` are public holidays. A fraction code is named in ``fracts``, or for a
+    few clients in ``EXTRA_FRACTIONS``.
 
     Each record is ``{"date": "YYYYMMDD", "type": <fraction name>,
     "description": <address or None>}``.
@@ -110,11 +118,19 @@ class AwidoParser(Parser["list[dict[str, Any]]"]):
 
     def __call__(self, response, source=None) -> "list[dict[str, Any]]":
         data = response.json()
-        names = {fraction["snm"]: fraction["nm"] for fraction in data["fracts"]}
+        client = source.params.get("customer") if source is not None else None
+        names = dict(EXTRA_FRACTIONS.get(str(client or "").lower(), {}))
+        names.update(
+            {
+                # Long names carry soft hyphens ("Weihnachts&shy;bäume").
+                fraction["snm"]: html.unescape(fraction["nm"]).replace("\u00ad", "")
+                for fraction in data["fracts"]
+            }
+        )
         records: list[dict[str, Any]] = []
-        # Some clients (e.g. azv-hef-rof) put codes such as GTS/PG in the
-        # calendar that are not named in ``fracts``. A missing name used to
-        # KeyError and fail the whole fetch (#8180). Skip those entries.
+        # Some clients put codes in the calendar that are named neither in
+        # ``fracts`` nor in EXTRA_FRACTIONS. A missing name used to KeyError
+        # and fail the whole fetch (#8180). Skip those entries.
         unknown: set[str] = set()
         for day in data["calendar"]:
             if day["ad"] is None:

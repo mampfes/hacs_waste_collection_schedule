@@ -8,29 +8,55 @@ Source pour la collecte des déchets de Toulouse Métropole (37 communes).
 
 ## Configuration via configuration.yaml
 
+### Using location
+
 ```yaml
 waste_collection_schedule:
   sources:
     - name: toulouse_metropole_fr
       args:
+        garden_waste_plan: GARDEN_WASTE_PLAN
+        location: LOCATION
+```
+
+### Using street_name
+
+```yaml
+waste_collection_schedule:
+  sources:
+    - name: toulouse_metropole_fr
+      args:
+        garden_waste_plan: GARDEN_WASTE_PLAN
         street_name: STREET_NAME
 ```
 
 ### Configuration Variables
 
+**location**  
+*(mapping) (alternative)*
+
 **street_name**  
-*(string) (required)*
+*(string) (alternative)*
+
+**garden_waste_plan**  
+*(string) (optional)*
+
+Provide one of: `location` or `street_name`.
 
 ## Example
+
+### Using location
 
 ```yaml
 waste_collection_schedule:
   sources:
     - name: toulouse_metropole_fr
       args:
-        street_name: Avenue Henri Guillaumet
+        location:
+          latitude: 43.6412493
+          longitude: 1.3121885
 ```
 
 ## How to get the source arguments
 
-Enter your street name exactly as it appears on the Toulouse Métropole open data portal. You can look it up at: https://data.toulouse-metropole.fr/explore/dataset/dechets-collecte-des-ordures-menageres/table/
+Choose one method: select a point on the map (recommended) or enter a street name. Place the pin where your bins are collected, within 100 m of a collection street. Use the map to distinguish streets with the same name or different collection sections. In YAML, use `location` with numeric `latitude` and `longitude`, or use `street_name` instead. Street-name lookup only provides household waste and recycling dates. With a map point, garden waste dates are included for the free plan by default. Select 'No collection' to skip this calendar or 'Paid collection' if subscribed. In YAML, use `garden_waste_plan: none`, `free`, or `paid`.

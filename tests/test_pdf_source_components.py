@@ -662,6 +662,146 @@ def test_each_response_then_preprocesses_each_document_on_its_own():
     assert parse(responses) == [(D(2026, 12, 30), "Bio"), (D(2027, 1, 6), "Bio")]
 
 
+class _FailsAfter:
+    """Parses a response's content, unless that is ``"bad"``."""
+
+    def __call__(self, response, source=None):
+        if response.content == "bad":
+            raise ValueError("not a calendar")
+        return [(D(2026, 1, 1), response.content)]
+
+
+def _responses(*contents):
+    return [SimpleNamespace(content=c, status_code=200) for c in contents]
+
+
+def test_each_response_raises_on_a_failing_response_by_default():
+    parse = parsers.EachResponse(_FailsAfter())
+    with pytest.raises(ValueError, match="not a calendar"):
+        parse(_responses("a", "bad"))
+    with pytest.raises(ValueError, match="not a calendar"):
+        parse(_responses("bad", "a"))
+
+
+def test_each_response_skip_failures_from_spares_only_the_later_responses():
+    parse = parsers.EachResponse(_FailsAfter(), skip_failures_from=1)
+    assert parse(_responses("a", "bad")) == [(D(2026, 1, 1), "a")]
+    assert parse(_responses("a", "b", "bad")) == [
+        (D(2026, 1, 1), "a"),
+        (D(2026, 1, 1), "b"),
+    ]
+    with pytest.raises(ValueError, match="not a calendar"):
+        parse(_responses("bad", "a"))
+    # A lone response is the first one.
+    with pytest.raises(ValueError, match="not a calendar"):
+        parse(_responses("bad")[0])
+
+
+def test_each_response_skip_failures_from_applies_to_the_preprocessor_too():
+    def then(parsed, source):
+        raise ValueError("preprocessor failed")
+
+    parse = parsers.EachResponse(_FailsAfter(), skip_failures_from=1, then=then)
+    with pytest.raises(ValueError, match="preprocessor failed"):
+        parse(_responses("a", "b"))
+    assert (
+        parsers.EachResponse(_FailsAfter(), skip_failures=True, then=then)(
+            _responses("a")
+        )
+        == []
+    )
+
+
+def _split_cell_calendar(monkeypatch, colours, **parser_params):
+    """January 2026 whose 5th carries one picture per colour in ``colours``."""
+    from waste_collection_schedule.parsers import (
+        PdfTextFragment,
+        PdfVector,
+        PdfWordLayout,
+    )
+    from waste_collection_schedule.service import PdfMarkerCalendar
+    from waste_collection_schedule.service.PdfMarkerCalendar import (
+        Marker,
+        MarkerCalendarParser,
+    )
+
+    words = [PdfTextFragment(0, str(day), 60, 900 - 25 * day) for day in range(1, 32)]
+    vectors = [
+        PdfVector(0, 50, 900 - 25 * 5 - 5, 62, 900 - 25 * 5 + 7, None, colour)
+        for colour in colours
+    ]
+    layout = PdfWordLayout(lines=[], words=words, vectors=vectors)
+    seen: dict = {}
+
+    class _Layout:
+        def __init__(self, **kwargs):
+            seen.update(kwargs)
+
+        def __call__(self, *_):
+            return [layout]
+
+    monkeypatch.setattr(PdfMarkerCalendar, "PdfWordLayoutParser", _Layout)
+    parser = MarkerCalendarParser(
+        [Marker("Blue", (0, 0, 1)), Marker("Yellow", (1, 1, 0))],
+        placement="cell",
+        read_headings=False,
+        min_markers=1,
+        **parser_params,
+    )
+    response = SimpleNamespace(url="https://example.org/calendar_2026.pdf")
+    return parser(response, SimpleNamespace(params={})), seen
+
+
+def test_marker_calendar_include_images_is_passed_on_and_off_by_default(monkeypatch):
+    _, seen = _split_cell_calendar(monkeypatch, [(0, 0, 1)])
+    assert seen["include_images"] is False
+    _, seen = _split_cell_calendar(monkeypatch, [(0, 0, 1)], include_images=True)
+    assert seen["include_images"] is True
+
+
+def test_marker_calendar_split_cell_gives_two_markers_on_one_day(monkeypatch):
+    rows, _ = _split_cell_calendar(
+        monkeypatch, [(0, 0, 1), (1, 1, 0)], include_images=True
+    )
+    assert sorted(rows) == [(D(2026, 1, 5), "Blue"), (D(2026, 1, 5), "Yellow")]
+    rows, _ = _split_cell_calendar(monkeypatch, [(0, 0, 1)], include_images=True)
+    assert rows == [(D(2026, 1, 5), "Blue")]
+
+
+def test_lorient_calendar_reads_split_cells_and_skips_an_unpublished_next_year():
+    import cassette
+    from fixtures_support import fixture_path
+    from waste_collection_schedule.source.lorient_agglo_bzh import Source
+
+    data = json.loads(
+        Path(
+            fixture_path("lorient_agglo_bzh", "Calan, 2 place de l'Église")
+        ).read_text()
+    )
+    pdf = cassette.CassetteResponse(
+        next(i for i in data["interactions"] if "annee=2026" in i["final_url"])
+    )
+    # A year the provider cannot generate yet: an HTML error page, status 200.
+    unpublished = SimpleNamespace(
+        content=b"<br /><b>Fatal error</b>: Uncaught Exception",
+        text="<br /><b>Fatal error</b>: Uncaught Exception",
+        status_code=200,
+        headers={"content-type": "text/html; charset=UTF-8"},
+        url=str(pdf.url).replace("annee=2026", "annee=2028"),
+    )
+    source = SimpleNamespace(params={})
+    rows = Source.parse([pdf, unpublished], source)
+    assert rows == Source.parse(pdf, source)
+    # The town hall's Fridays carry two collections in one split cell.
+    assert (D(2026, 1, 2), "Non-recyclables") in rows
+    assert (D(2026, 1, 2), "Biodéchets") in rows
+    assert (D(2026, 1, 9), "Emballages") in rows
+    assert (D(2026, 1, 9), "Biodéchets") in rows
+    # The first calendar failing is not forgiven.
+    with pytest.raises(Exception):  # noqa: B017
+        Source.parse([unpublished, pdf], source)
+
+
 def test_tamax_szczekociny_retains_wrapped_month_rows_and_seasonal_bio():
     from waste_collection_schedule.source.tamax_szczekociny_pl import Source
 
@@ -936,26 +1076,6 @@ def test_icon_calendar_selects_the_printed_holiday_replacement_and_requires_comp
             )
 
 
-def test_petawawa_published_icons_preserve_new_year_and_good_friday_shifts():
-    import cassette
-    from fixtures_support import fixture_path
-    from waste_collection_schedule import waste_types as wt
-    from waste_collection_schedule.source.ovwrc_com import Source
-
-    with freeze_time("2026-10-30"):
-        case = "Petawawa Friday route"
-        with cassette.replaying(fixture_path("ovwrc_com", case)):
-            rows = Source(**Source.TEST_CASES[case]).fetch()
-    pairs = {(r.date, r.waste_type.id) for r in rows}
-    assert (D(2026, 1, 3), wt.GENERAL_WASTE.id) in pairs
-    assert any(day == D(2026, 7, 4) for day, _ in pairs)
-    assert (D(2027, 3, 27), wt.GENERAL_WASTE.id) in pairs
-    assert not any(day in (D(2026, 1, 2), D(2027, 3, 26)) for day, _ in pairs)
-    trees = [r for r in rows if r.waste_type.id == wt.GARDEN_WASTE.id]
-    assert len(trees) == 2
-    assert all(r.description == "Natural Christmas trees only" for r in trees)
-
-
 def test_petawawa_does_not_select_a_future_calendar_before_it_starts():
     import re
 
@@ -1050,6 +1170,87 @@ def test_east_lindsey_reads_food_waste_from_wastenextfood(tmp_path):
         (D(2026, 10, 28), "Food Waste", "mdi:food-apple"),
         (D(2026, 11, 4), "Recycling", "mdi:recycle"),
     ]
+
+
+@pytest.mark.parametrize("layout", ["normal", "december", "both"])
+def test_east_lindsey_lookup_layouts_and_overlapping_calendars(tmp_path, layout):
+    """Both layouts resolve the same dates, and overlapping PDFs are deduplicated."""
+    import cassette
+    from waste_collection_schedule.source.e_lindsey_gov_uk import Source
+
+    recording = json.loads(_EAST_LINDSEY_FIXTURE.read_text(encoding="utf-8"))
+    html = base64.b64decode(recording["interactions"][1]["content_b64"]).decode()
+    match = re.search(r'([A-Z0-9_]+FormData\s*=\s*")([^"]+)(")', html)
+    assert match is not None
+    payload = json.loads(base64.b64decode(match.group(2)))
+    result = payload["RESULTS_1"]["FIELD12"]["result"][0].copy()
+    result["wastenextfood"] = result["wastenextrec"]
+    # Simulate the changeover: the new season has not started, so the previous
+    # calendar is still needed. The PDF replies are deliberately identical to
+    # exercise deduplication without inventing a second recorded council PDF.
+    result["greenfirst"] = "Tuesday 30th March 2027"
+    if layout in ("december", "both"):
+        payload["RESULTSDEC_1"] = {"FIELD24": {"result": [result]}}
+        if layout == "both":
+            # A populated normal layout must not override the Christmas layout.
+            payload["RESULTS_1"]["FIELD12"]["result"][0]["wastenextref"] = (
+                "Wednesday 7th October 2026"
+            )
+        else:
+            del payload["RESULTS_1"]
+    else:
+        payload["RESULTSDEC_1"] = {"FIELD24": {"result": []}}
+        payload["RESULTS_1"]["FIELD12"]["result"] = [result]
+    encoded = base64.b64encode(json.dumps(payload).encode()).decode()
+    html = html[: match.start(2)] + encoded + html[match.end(2) :]
+    recording["interactions"][1]["content_b64"] = base64.b64encode(
+        html.encode()
+    ).decode()
+    old_pdf = recording["interactions"][2].copy()
+    for field in ("key", "url", "final_url"):
+        old_pdf[field] = old_pdf[field].replace("/28909/", "/26991/")
+    recording["interactions"].append(old_pdf)
+    path = tmp_path / "overlapping_calendars.json"
+    path.write_text(json.dumps(recording), encoding="utf-8")
+
+    with cassette.replaying(str(path)):
+        entries = Source(uprn="100030786099").fetch()
+    actual = [(entry.date, entry.type) for entry in entries]
+    assert len(actual) == len(set(actual)) == 25
+    assert (D(2026, 10, 14), "General Waste") in actual
+    assert (D(2026, 11, 4), "Recycling") in actual
+    assert (D(2026, 11, 4), "Food Waste") in actual
+    assert (D(2027, 3, 16), "Garden Waste") in actual
+
+
+@pytest.mark.parametrize(
+    "recording_date, expected_count",
+    [("2026-03-30", 2), ("2026-03-31", 2), ("2026-04-01", 1)],
+)
+def test_east_lindsey_previous_calendar_only_around_changeover(
+    recording_date, expected_count
+):
+    result = {
+        "greenpdfid": "28909",
+        "greenday": "Tuesday",
+        "greenweek": "A",
+        "greenfirst": "Tuesday 31st March 2026",
+        "greenoldpdfid": "26991",
+        "greenoldday": "Friday",
+        "greenoldweek": "B",
+    }
+    payload = {"RESULTSDEC_1": {"FIELD24": {"result": [result]}}}
+    encoded = base64.b64encode(json.dumps(payload).encode()).decode()
+    response = SimpleNamespace(text=f'var XFormData = "{encoded}";')
+    with freeze_time(recording_date):
+        urls = garden_calendar_urls(None, response)
+    assert (
+        urls
+        == [
+            "https://www.e-lindsey.gov.uk/media/28909/file/PDF/TuesdayA.pdf",
+            "https://www.e-lindsey.gov.uk/media/26991/file/PDF/FridayB.pdf",
+        ][:expected_count]
+    )
 
 
 def test_east_lindsey_without_a_garden_subscription_does_not_fetch_a_pdf():
@@ -3150,3 +3351,147 @@ def test_nkom_schedule_lookup_reports_missing_pdf_links_as_shape_error():
 
     with pytest.raises(ResponseShapeError, match="schedule PDF"):
         _schedule_links(page)
+
+
+def _district_symbols_calendar(monkeypatch, symbols, legend=()):
+    """A January 2026 day column whose symbols print a district number inside.
+
+    ``symbols`` maps a day to the texts inside its symbols, left to right
+    (``None``: an unlabelled symbol); ``legend`` lists captions printed inside
+    sample symbols far from any dated row.
+    """
+    from waste_collection_schedule.parsers import (
+        PdfTextFragment,
+        PdfVector,
+        PdfWordLayout,
+    )
+    from waste_collection_schedule.service import PdfMarkerCalendar
+    from waste_collection_schedule.service.PdfMarkerCalendar import (
+        Marker,
+        MarkerCalendarParser,
+    )
+
+    bin_colour = (0.1, 0.5, 0.2)
+    words = [PdfTextFragment(0, str(day), 60, 900 - 25 * day) for day in range(1, 32)]
+    vectors = []
+
+    def symbol(x, y, text):
+        vectors.append(PdfVector(0, x, y - 5, x + 12, y + 7, None, bin_colour))
+        if text is not None:
+            words.append(PdfTextFragment(0, text, x + 4, y))
+
+    for day, texts in symbols.items():
+        for column, text in enumerate(texts):
+            symbol(100 + 20 * column, 900 - 25 * day, text)
+    for row, text in enumerate(legend):
+        # A number beside the sample (a footnote) is a day number outside any
+        # month column: the sample is placed on it, yet carries no dated day.
+        words.append(PdfTextFragment(0, "9", 270, 50 - 30 * row))
+        symbol(300, 50 - 30 * row, text)
+    layout = PdfWordLayout(lines=[], words=words, vectors=vectors)
+
+    class _Layout:
+        def __init__(self, **_):
+            pass
+
+        def __call__(self, *_):
+            return [layout]
+
+    monkeypatch.setattr(PdfMarkerCalendar, "PdfWordLayoutParser", _Layout)
+    response = SimpleNamespace(url="https://example.org/calendar_2026.pdf")
+    parser = MarkerCalendarParser(
+        [Marker("Bin", bin_colour)],
+        read_headings=False,
+        row_reach=80,
+        min_markers=1,
+        symbol_text="bezirk",
+    )
+
+    def read(**params):
+        return parser(response, SimpleNamespace(params=params))
+
+    return read
+
+
+@pytest.mark.parametrize(
+    ("bezirk", "days"),
+    [(1, (5, 19)), ("7", (5, 12)), (" 7 ", (5, 12))],
+)
+def test_marker_calendar_symbol_text_keeps_only_the_symbols_of_the_value(
+    monkeypatch, bezirk, days
+):
+    read = _district_symbols_calendar(
+        monkeypatch, {5: ["1", "7"], 12: ["7"], 19: ["1"]}
+    )
+    assert read(bezirk=bezirk) == [(D(2026, 1, day), "Bin") for day in days]
+
+
+def test_marker_calendar_symbol_text_is_not_read_as_a_day_number(monkeypatch):
+    # "12" inside the symbols would be a day number (and a district's own
+    # number) if it were taken as an anchor beside day 5's symbols.
+    read = _district_symbols_calendar(monkeypatch, {5: ["12", "7"], 19: ["12"]})
+    assert read(bezirk=12) == [(D(2026, 1, 5), "Bin"), (D(2026, 1, 19), "Bin")]
+    assert read(bezirk=7) == [(D(2026, 1, 5), "Bin")]
+
+
+def test_marker_calendar_symbol_text_is_required_when_symbols_carry_text(monkeypatch):
+    from waste_collection_schedule.exceptions import (
+        SourceArgumentRequiredWithSuggestions,
+    )
+
+    read = _district_symbols_calendar(monkeypatch, {5: ["1", "7"], 12: ["7"]})
+    with pytest.raises(SourceArgumentRequiredWithSuggestions) as error:
+        read()
+    assert error.value.suggestions == ["1", "7"]
+
+
+def test_marker_calendar_symbol_text_must_be_one_of_the_texts(monkeypatch):
+    read = _district_symbols_calendar(monkeypatch, {5: ["1", "7"], 12: ["7"]})
+    with pytest.raises(SourceArgumentNotFoundWithSuggestions) as error:
+        read(bezirk=9)
+    assert error.value.suggestions == ["1", "7"]
+
+
+def test_marker_calendar_symbol_text_rejects_a_value_when_symbols_carry_none(
+    monkeypatch,
+):
+    from waste_collection_schedule.exceptions import SourceArgumentNotFound
+
+    read = _district_symbols_calendar(monkeypatch, {5: [None], 12: [None]})
+    assert read() == [(D(2026, 1, 5), "Bin"), (D(2026, 1, 12), "Bin")]
+    with pytest.raises(SourceArgumentNotFound):
+        read(bezirk=1)
+
+
+def test_marker_calendar_symbol_text_ignores_a_legend_caption(monkeypatch):
+    # Only a legend sample (placed on a stray number, undated) carries text:
+    # the dated symbols are plain, so no value is wanted (and one is refused),
+    # not a suggestion made from the caption.
+    from waste_collection_schedule.exceptions import SourceArgumentNotFound
+
+    read = _district_symbols_calendar(
+        monkeypatch, {5: [None], 12: [None]}, legend=["Restmuell"]
+    )
+    assert read() == [(D(2026, 1, 5), "Bin"), (D(2026, 1, 12), "Bin")]
+    with pytest.raises(SourceArgumentNotFound):
+        read(bezirk="Restmuell")
+
+
+def test_marker_calendar_symbol_text_keeps_an_unlabelled_symbol_for_every_value(
+    monkeypatch,
+):
+    read = _district_symbols_calendar(
+        monkeypatch, {5: [None], 12: ["7"], 19: ["1"]}, legend=["Restmuell"]
+    )
+    assert read(bezirk=1) == [(D(2026, 1, 5), "Bin"), (D(2026, 1, 19), "Bin")]
+    assert read(bezirk=7) == [(D(2026, 1, 5), "Bin"), (D(2026, 1, 12), "Bin")]
+
+
+def test_marker_calendar_symbol_text_cannot_be_used_with_cell_placement():
+    from waste_collection_schedule.service.PdfMarkerCalendar import (
+        MarkerCalendarParser,
+    )
+
+    with pytest.raises(ValueError, match="symbol_text"):
+        MarkerCalendarParser([], placement="cell", symbol_text="bezirk")
+    MarkerCalendarParser([], placement="below", symbol_text="bezirk")

@@ -566,3 +566,26 @@ def test_ritl_scrubber_removes_information_pages_and_preserves_calendar_marks():
     assert len(PdfReader(BytesIO(base64.b64decode(item["content_b64"]))).pages) == 1
     assert Source.parse([cassette.CassetteResponse(item)]) == expected
     assert (item.get("body"), item["url"]) == (body, url)
+
+
+def test_shropshire_scrubber_empties_service_images_and_keeps_schedules():
+    import cassette_scrubbers
+
+    body = {
+        "propertyInfo": {"id": "1"},
+        "activeServices": [
+            {
+                "serviceName": "General Waste Collection",
+                "serviceImage": "data:image/jpeg;base64,AAAA",
+                "serviceSchedules": [{"currentScheduledDate": "2026-12-19"}],
+            }
+        ],
+    }
+    item = {
+        "content_b64": base64.b64encode(json.dumps(body).encode()).decode(),
+        "url": "https://bins.shropshire.gov.uk/api/getCollectionDays",
+    }
+    cassette_scrubbers.SCRUBBERS["shropshire_gov_uk"]([item], {}, "2026-12-15")
+    scrubbed = json.loads(base64.b64decode(item["content_b64"]))
+    body["activeServices"][0]["serviceImage"] = ""
+    assert scrubbed == body

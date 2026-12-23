@@ -2,7 +2,9 @@
   "title": "Harmonogram wywozu odpadów",
   "config": {
     "abort": {
-      "already_configured": "To źródło jest już skonfigurowane."
+      "already_configured": "To źródło jest już skonfigurowane.",
+      "reconfigure_successful": "Ponowna konfiguracja się powiodła",
+      "reconfigure_failed": "Nie można znaleźć istniejącego wpisu."
     },
     "step": {
       "user": {
@@ -82,9 +84,12 @@
         "data": {
           "calendar_title": "Nazwa kalendarza",
           "app_id": "ID aplikacji",
+          "exclude": "Wyklucz trasy z tekstem",
           "f_abfallarten": "Rodzaje odpadów",
           "hpid": "ID strony głównej",
+          "include": "Uwzględnij trasy z tekstem",
           "key": "Klucz API",
+          "house_number": "Numer domu",
           "municipality": "Gmina",
           "ort": "Dzielnica",
           "realmid": "ID realm",
@@ -94,7 +99,9 @@
         },
         "data_description": {
           "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
-          "f_abfallarten": "Opcjonalny filtr: rodzaje odpadów, które mają zostać uwzględnione."
+          "exclude": "Opcjonalnie: fragmenty opisu trasy oddzielone przecinkami. Trasa zawierająca któryś z nich jest pomijana.",
+          "f_abfallarten": "Opcjonalny filtr: rodzaje odpadów, które mają zostać uwzględnione.",
+          "include": "Opcjonalnie: fragmenty opisu trasy oddzielone przecinkami. Trasa zawierająca któryś z nich ma pierwszeństwo dla swojego rodzaju odpadów."
         }
       },
       "reconfigure": {
@@ -241,6 +248,13 @@
     }
   },
   "selector": {
+    "collection_plan": {
+      "options": {
+        "none": "Brak odbioru",
+        "free": "Bezpłatny odbiór",
+        "paid": "Płatny odbiór"
+      }
+    },
     "details_format": {
       "options": {
         "types_in_days": "Rodzaje i odliczanie",
@@ -512,6 +526,10 @@
           }
         }
       }
+    },
+    "fetch_failed": {
+      "title": "{title}: nie można już pobrać terminów odbioru",
+      "description": "Nie udało się pobrać nowych terminów odbioru dla **{title}**. Nadal wyświetlane terminy mogą być nieaktualne.\n\nOstatnie udane pobranie: {last_success}\n\nBłąd:\n\n> {error}\n\nSprawdź ustawienia tego wpisu i popraw je za pomocą opcji *Skonfiguruj ponownie*. Ten komunikat zniknie po następnym udanym pobraniu."
     }
   },
   "entity": {

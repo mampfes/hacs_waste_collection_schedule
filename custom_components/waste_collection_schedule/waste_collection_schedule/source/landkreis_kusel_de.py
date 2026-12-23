@@ -1,16 +1,15 @@
 """Landkreis Kusel (landkreis-kusel.de).
 
-Demonstrates: a two-step "scrape a <select> for the location id, then GET the
-ICS feed with it" shape, where the id and the date window are *query*
-arguments rather than path segments, which is what ``IcsLookupRetriever``
-exists for. It also carries a year-boundary quirk the legacy source already
-had: if the primary host's earliest event isn't in the current year, the same
-two steps are repeated against a year-suffixed alternate host and the feeds
-are merged (``stale_year_base_url``).
+Demonstrates: the "submit the search form, then follow the download link of the
+result page" shape, expressed as two ``IcsSessionRetriever`` steps. The iCal
+endpoint takes an opaque location key that can not be derived reliably from the
+``<select>`` (neither the option value nor always its label), so it is read off
+the link the site itself offers.
 """
 
 from datetime import datetime, timedelta
 from typing import ClassVar, final
+from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup
 from bs4.element import NavigableString
@@ -19,7 +18,8 @@ from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import municipality
 from waste_collection_schedule.exceptions import SourceArgumentNotFoundWithSuggestions
-from waste_collection_schedule.service.ICS import IcsFeedsParser, IcsLookupRetriever
+from waste_collection_schedule.retrievers import form_inputs
+from waste_collection_schedule.service.ICS import IcsFeedsParser, IcsSessionRetriever
 from waste_collection_schedule.transformers import ICSTransformer
 
 _API_URL = "https://abfallwirtschaft.landkreis-kusel.de"
@@ -35,9 +35,10 @@ def _make_comparable(ortsgemeinde: str) -> str:
     )
 
 
-def _pick_location(lookup, source) -> str:
-    ortsgemeinde = source.params["ortsgemeinde"]
-    soup = BeautifulSoup(lookup.text, "html.parser")
+def _pick_location(response, context) -> dict:
+    """Read the option value of the municipality and the form's hidden state."""
+    ortsgemeinde = context["ortsgemeinde"]
+    soup = BeautifulSoup(response.text, "html.parser")
     select = soup.find("select", {"class": "form-select"})
     if not select or isinstance(select, NavigableString):
         raise ValueError("Invalid response from API")
@@ -47,7 +48,10 @@ def _pick_location(lookup, source) -> str:
         if _make_comparable(option.text) == wanted:
             value = option.get("value")
             if value:
-                return str(value)
+                return {
+                    "location": str(value),
+                    "hidden": form_inputs(soup, hidden_only=True),
+                }
 
     raise SourceArgumentNotFoundWithSuggestions(
         "ortsgemeinde",
@@ -56,14 +60,22 @@ def _pick_location(lookup, source) -> str:
     )
 
 
-def _feed_params(key: str, **_) -> dict:
-    """The location and the rolling one-year window the feed is asked for."""
+def _search_form(location: str, hidden: dict, **_) -> dict:
+    """The search form, asking for a rolling one-year window."""
     now = datetime.now()
     return {
-        "location": key,
-        "startDate": now.strftime("%Y-%m-%d"),
-        "endDate": (now + timedelta(days=365)).strftime("%Y-%m-%d"),
+        **hidden,
+        "waste_calendar[location]": location,
+        "waste_calendar[startDate]": now.strftime("%Y-%m-%d"),
+        "waste_calendar[endDate]": (now + timedelta(days=365)).strftime("%Y-%m-%d"),
     }
+
+
+def _pick_ical_link(response, context) -> dict:
+    link = BeautifulSoup(response.text, "html.parser").select_one('a[href*="/ical?"]')
+    if link is None:
+        raise ValueError("Invalid response from API: iCal link not found")
+    return {"ical_url": urljoin(_API_URL, str(link["href"]))}
 
 
 @final
@@ -84,17 +96,19 @@ class Source(BaseSource):
 
     RAISE_ON_EMPTY = True
 
-    retrieve = IcsLookupRetriever(
-        base_url=_API_URL,
-        extract=_pick_location,
-        feed_path="/ical",
-        params=_feed_params,
-        # The site publishes each year on its own host ("abfall26" for 2026)
-        # once the new calendar takes over; merged in when the primary feed has
-        # aged out of the current year.
-        stale_year_base_url=lambda year, **_: _API_URL.replace(
-            "abfallwirtschaft", f"abfall{str(year)[2:]}"
-        ),
+    retrieve = IcsSessionRetriever(
+        steps=[
+            {"url": _API_URL, "extract": _pick_location},
+            {
+                "method": "POST",
+                "url": _API_URL,
+                "data": _search_form,
+                "extract": _pick_ical_link,
+            },
+        ],
+        feed_url=lambda ical_url, **_: ical_url,
+        # The form takes a date window, so one request spans the year boundary.
+        lookahead_month=None,
     )
 
     parse = IcsFeedsParser(parsers.IcsParser())

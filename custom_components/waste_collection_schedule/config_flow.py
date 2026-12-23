@@ -3,6 +3,7 @@ import inspect
 import json
 import logging
 import types
+from collections import Counter
 from datetime import date, datetime
 from pathlib import Path
 from typing import Any, Literal, TypedDict, Union, cast, get_origin
@@ -18,6 +19,7 @@ from homeassistant.core import callback
 from homeassistant.helpers.selector import (
     BooleanSelector,
     IconSelector,
+    LocationSelector,
     NumberSelector,
     NumberSelectorConfig,
     NumberSelectorMode,
@@ -263,11 +265,18 @@ def _build_schema_from_params(
                 if param.widget == "select" and param.options
                 else None
             )
+            translation_key = (
+                param.translation_key if select_options is not None else None
+            )
             options = (
                 dependent_options.get(field_name)
                 or error_suggestions.get(field_name)
                 or select_options
             )
+            integer_select = param.widget == "integer" and options is not None
+            if integer_select and description is not None:
+                # Match the dropdown, whose options are strings.
+                description = {"suggested_value": str(description["suggested_value"])}
             default = param.defaults.get(field_name)
             optional = param_optional or default is not None
             if (
@@ -283,19 +292,27 @@ def _build_schema_from_params(
             else:
                 key = marker(field_name, description=description)
             if options is not None:
-                # An option is either a plain string (label == stored value) or a
+                # An option is either a plain value (label == stored value) or a
                 # (label, value) pair, so a cascade can show a name but store an id.
-                vol_args[key] = SelectSelector(
-                    SelectSelectorConfig(
-                        options=[
-                            SelectOptionDict(label=opt[0], value=opt[1])
-                            if isinstance(opt, tuple)
-                            else SelectOptionDict(label=opt, value=opt)
-                            for opt in options
-                        ],
-                        mode=SelectSelectorMode.DROPDOWN,
-                        custom_value=True,
-                    )
+                # The selector only takes strings, but a source may suggest numbers.
+                selector_config = SelectSelectorConfig(
+                    options=[
+                        SelectOptionDict(label=opt[0], value=opt[1])
+                        if isinstance(opt, tuple)
+                        else SelectOptionDict(label=str(opt), value=str(opt))
+                        for opt in options
+                    ],
+                    mode=SelectSelectorMode.DROPDOWN,
+                    custom_value=not translation_key,
+                )
+                if translation_key:
+                    selector_config["translation_key"] = translation_key
+                selector = SelectSelector(selector_config)
+                # An integer field with suggestions still has to submit an int.
+                vol_args[key] = (
+                    vol.All(vol.Coerce(str), selector, vol.Coerce(int))
+                    if integer_select
+                    else selector
                 )
             elif param.widget == "integer":
                 # config_params.integer(): a free-form whole-number field.
@@ -308,6 +325,8 @@ def _build_schema_from_params(
             elif param.widget == "boolean":
                 # config_params.boolean(): a true/false toggle.
                 vol_args[key] = BooleanSelector()
+            elif param.widget == "location":
+                vol_args[key] = LocationSelector()
             elif param.widget == "object":
                 # config_params.raw_object(): an arbitrary dict/YAML field
                 # (e.g. extra POST params or HTTP headers).
@@ -325,6 +344,29 @@ def _build_schema_from_params(
             _add_param_fields(param)
 
     return vol.Schema(vol_args)
+
+
+def _bind_errors_to_form(
+    errors: dict[str, str],
+    description_placeholders: dict[str, str],
+    schema: vol.Schema,
+) -> dict[str, str]:
+    """Turn errors for fields that are not on the form into a general error.
+
+    Home Assistant shows an error next to the field it names, so one that names
+    anything else is not shown at all. Such an error has no dropdown to offer its
+    suggestions in either, so its message has to contain them.
+    """
+    full_message = description_placeholders.pop("invalid_arg_full_message", None)
+    form_fields = {"base", *(str(key) for key in schema.schema)}
+    if form_fields.issuperset(errors):
+        return errors
+    if full_message is not None:
+        description_placeholders["invalid_arg_message"] = full_message
+    return {
+        field if field in form_fields else "base": error
+        for field, error in errors.items()
+    }
 
 
 def _get_waste_types_for_customize(source_cls, language: str | None) -> list[str]:
@@ -405,6 +447,44 @@ class SourceDict(TypedDict):
     module: str
     default_params: dict[str, Any]
     id: str
+
+
+def _source_difference(source: SourceDict, namesakes: list[SourceDict]) -> str:
+    """Describe what sets a source apart from entries sharing its title and module."""
+    if any(other["id"] != source["id"] for other in namesakes):
+        return source["id"]
+    return ", ".join(
+        str(value)
+        for key, value in source["default_params"].items()
+        if any(other["default_params"].get(key) != value for other in namesakes)
+    )
+
+
+def _source_options(sources: list[SourceDict]) -> dict[str, SourceDict]:
+    """Map the searchable picker's visible values to their catalog entries."""
+    titles = Counter(source["title"] for source in sources)
+    namesakes: dict[tuple[str, str], list[SourceDict]] = {}
+    for source in sources:
+        namesakes.setdefault((source["title"], source["module"]), []).append(source)
+    options: dict[str, SourceDict] = {}
+    for source in sources:
+        title = source["title"]
+        base = title
+        if titles[title] > 1:
+            module = source["module"]
+            difference = _source_difference(source, namesakes[title, module])
+            base = (
+                f"{title} ({module}: {difference})"
+                if difference
+                else f"{title} ({module})"
+            )
+        label = base
+        number = 2
+        while label in options or (label != title and label in titles):
+            label = f"{base} ({number})"
+            number += 1
+        options[label] = source
+    return options
 
 
 class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call-arg]
@@ -526,13 +606,22 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
         self, info: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         self._country = cast(str, self._country)
-        sources = self._sources[self._country]
+        options = _source_options(self._sources[self._country])
+        errors = {}
+        if info is not None:
+            source = options.get(info[CONF_SOURCE_NAME])
+            if source is not None:
+                self._source = source["module"]
+                self._title = source["title"]
+                self._id = source["id"]
+                self._extra_info_default_params = source["default_params"]
+                return await self.async_step_args()
+            errors[CONF_SOURCE_NAME] = "invalid_source"
+
+        # HA's searchable picker can render the submitted value after selection.
+        # Use the human-readable label for both, and accept catalog entries only.
         sources_options = [SelectOptionDict(value="", label="")] + [
-            SelectOptionDict(
-                value=f"{x['module']}\t{x['title']}\t{x['id']}",
-                label=f"{x['title']} ({x['module']})",
-            )
-            for x in sources
+            SelectOptionDict(value=label, label=label) for label in options
         ]
 
         SCHEMA = vol.Schema(
@@ -548,30 +637,6 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
                 )
             }
         )
-
-        errors = {}
-        if info is not None:
-            if not (
-                "\t" in info[CONF_SOURCE_NAME]
-                and info[CONF_SOURCE_NAME].split("\t")[0]
-                in [x["module"] for x in sources]
-            ):
-                errors[CONF_SOURCE_NAME] = "invalid_source"
-            else:
-                self._source = info[CONF_SOURCE_NAME].split("\t")[0]
-                self._title = info[CONF_SOURCE_NAME].split("\t")[1]
-                self._id = info[CONF_SOURCE_NAME].split("\t")[2]
-                self._extra_info_default_params = next(
-                    (
-                        x["default_params"]
-                        for x in self._sources[self._country]
-                        if info[CONF_SOURCE_NAME].startswith(
-                            f"{x['module']}\t{x['title']}"
-                        )
-                    ),
-                    {},
-                )
-                return await self.async_step_args()
 
         return self.async_show_form(step_id="source", data_schema=SCHEMA, errors=errors)
 
@@ -701,12 +766,17 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
         Args:
             source (str): source name
             pre_filled (dict[str, Any]): arguments that are pre-filled (description suggested_value)
-            args_input (dict[str, Any] | None): user input used to pre-fill the form with higher priority than pre_filled
+            args_input (dict[str, Any] | None): user input used to pre-fill the form instead of pre_filled
             include_title (bool, optional): weather to include the title name field (only used on initial configure not on reconfigure). Defaults to True.
 
         Returns:
             Tuple[vol.Schema, types.ModuleType]: schema, module
         """
+        if args_input is not None:
+            # A submitted form leaves out the fields the user cleared. Do not put
+            # their pre-filled values back when the form is shown again.
+            pre_filled = {}
+
         # Import source module
         module = await self.hass.async_add_executor_job(
             importlib.import_module, f"waste_collection_schedule.source.{source}"
@@ -837,7 +907,7 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
                 field_type = SelectSelector(
                     SelectSelectorConfig(
                         options=[
-                            SelectOptionDict(label=x, value=x)
+                            SelectOptionDict(label=str(x), value=str(x))
                             for x in suggestions[arg_name]
                         ],
                         mode=SelectSelectorMode.DROPDOWN,
@@ -904,7 +974,7 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
             # During reconfigure the existing entry already owns this unique_id;
             # skipping the check prevents HA from aborting and creating a duplicate.
             await self.async_set_unique_id(source + json.dumps(args_input))
-            self._abort_if_unique_id_configured()
+            self._abort_if_unique_id_configured(reload_on_update=False)
 
         # Collection labels are localised to the HA UI language; render them in
         # it here too so the types offered and auto-created during setup match
@@ -917,8 +987,11 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
                 self._get_source_instance, module, args_input
             )
 
+            config_flow_fetch = getattr(
+                instance, "fetch_for_config_flow", instance.fetch
+            )
             resp: list[Collection] = await self.hass.async_add_executor_job(
-                instance.fetch
+                config_flow_fetch
             )
 
             if len(resp) == 0:
@@ -967,6 +1040,7 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
             self._error_suggestions[e.argument] = list(e.suggestions)
             errors[e.argument] = "invalid_arg"
             description_placeholders["invalid_arg_message"] = e.simple_message
+            description_placeholders["invalid_arg_full_message"] = e.message
             if e.suggestion_type != str and e.suggestion_type != int:
                 description_placeholders["invalid_arg_message"] = e.message
         except SourceArgumentRequired as e:
@@ -1317,14 +1391,17 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
                     description_placeholders = self._get_description_placeholders(
                         self._id
                     )
+                # The validation took the calendar title out of args_input, so
+                # add it back for the form to keep what the user typed.
                 schema, module = await self.__get_arg_schema(
                     self._source,
                     self._extra_info_default_params,
-                    args_input,
+                    {**args_input, **options},
                     omit_fields=omit_fields,
                 )
                 # Update placeholders with validation errors
                 description_placeholders.update(validation_placeholders)
+                errors = _bind_errors_to_form(errors, description_placeholders, schema)
             else:
                 self._args_data = {
                     CONF_SOURCE_NAME: self._source,
@@ -1493,15 +1570,6 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
         schema, module = await self.__get_arg_schema(
             source, config_entry.data["args"], args_input, include_title=False
         )
-        # New-style (BaseSource) sources declare TITLE on the Source class rather
-        # than at module level, so resolve it safely instead of reading
-        # module.TITLE directly (which raises AttributeError for those sources).
-        source_cls = getattr(module, "Source", None)
-        title: str = (
-            getattr(source_cls, "TITLE", None)
-            or getattr(module, "TITLE", source)
-            or source
-        )
         errors: dict[str, str] = {}
         description_placeholders: dict[str, str] = self._get_description_placeholders(
             source
@@ -1518,19 +1586,29 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
             )
             # Update placeholders with validation errors
             description_placeholders.update(validation_placeholders)
-            if len(errors) == 0:
+            if len(errors) > 0:
+                # Rebuild the form, the validation may have found suggestions
+                schema, module = await self.__get_arg_schema(
+                    source, config_entry.data["args"], args_input, include_title=False
+                )
+                errors = _bind_errors_to_form(errors, description_placeholders, schema)
+            else:
                 data = {**config_entry.data}
                 data.update({CONF_SOURCE_NAME: source, CONF_SOURCE_ARGS: args_input})
                 # Preserve existing options (sensors, customizations, etc.)
                 # and only update the fields returned by validation
                 merged_options = {**config_entry.options, **options}
-                return self.async_update_reload_and_abort(
+                # Update without reloading: the entry's update listener applies
+                # the change (HA 2026.12 rejects reloading flow methods combined
+                # with an update listener). async_update_and_abort() is not
+                # available on the minimum supported HA (2024.4), so update and
+                # abort explicitly.
+                self.hass.config_entries.async_update_entry(
                     config_entry,
-                    title=title,
                     data=data,
                     options=merged_options,
-                    reason="reconfigure_successful",
                 )
+                return self.async_abort(reason="reconfigure_successful")
         return self.async_show_form(
             step_id=f"reconfigure_{source}",
             data_schema=schema,

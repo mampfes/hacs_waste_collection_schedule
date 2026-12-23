@@ -15,6 +15,7 @@ import calendar  # noqa: F401 — must import stdlib calendar FIRST
 import datetime
 import json
 import os
+import re
 import sys
 from dataclasses import FrozenInstanceError
 from types import SimpleNamespace
@@ -170,6 +171,25 @@ class TestWasteTypeResolution:
         from waste_collection_schedule import waste_types as wt
 
         assert wt.resolve("  RESTMÜLL  ") is wt.GENERAL_WASTE
+
+    def test_resolve_christmas_tree_pickup(self):
+        """``Abfuhr Weihnachtsbäume`` is garden waste, like ``Abfuhr Laubsäcke`` (#8356)."""
+        from waste_collection_schedule import waste_types as wt
+
+        assert wt.resolve("Abfuhr Weihnachtsbäume") is wt.GARDEN_WASTE
+
+    def test_resolve_papiertonne_1100_is_paper_8388(self):
+        from waste_collection_schedule import waste_types as wt
+
+        # abfallnavi_de (nuernberg) sends the 1,100 l paper container as its
+        # own label next to the plain "Papiertonne".
+        assert wt.resolve("Papiertonne 1100") is wt.PAPER
+
+    def test_resolve_christbaumsammlung_is_garden_waste(self):
+        from waste_collection_schedule import waste_types as wt
+
+        # kriftel_de's 2027 calendars label the Christmas-tree round this way.
+        assert wt.resolve("Christbaumsammlung") is wt.GARDEN_WASTE
 
     def test_resolve_unknown_returns_none(self):
         from waste_collection_schedule import waste_types as wt
@@ -1470,6 +1490,21 @@ class TestDeclaredRequests:
         assert request(source) is pages[2]
         assert source.session.get.call_count == 3
 
+    def test_request_names_a_cloudflare_challenge(self):
+        from curl_cffi.requests.exceptions import HTTPError
+        from waste_collection_schedule import retrievers
+
+        source = self._source()
+        source.session.get.return_value = MagicMock(
+            status_code=403, headers={"cf-mitigated": "challenge"}
+        )
+        with pytest.raises(retrievers.CloudflareChallengeError) as raised:
+            retrievers.Request("https://x/api")(source)
+        # Still an HTTPError, so callers handling an error status keep working.
+        assert isinstance(raised.value, HTTPError)
+        assert "Cloudflare challenge" in str(raised.value)
+        source.session.get.return_value.raise_for_status.assert_not_called()
+
     def test_lookup_picks_from_the_response_with_keys_and_params(self):
         from waste_collection_schedule import retrievers
 
@@ -1539,6 +1574,89 @@ class TestDeclaredRequests:
         )
         assert quiet(source) == []
         assert quiet(None) == []
+
+
+class TestNextActionRetriever:
+    """retrievers.NextActionRetriever's bundle scan (port of #8506)."""
+
+    PAGE = (
+        '<script src="/_next/static/chunks/a.js"></script>'
+        '<script src="/_next/static/chunks/b.js"></script>'
+    )
+
+    @staticmethod
+    def _chunk(*ids):
+        text = " ".join(f'"{i}" searchAddressAction' for i in ids)
+        return MagicMock(status_code=200, text=text)
+
+    @staticmethod
+    def _accepted():
+        return MagicMock(status_code=200, text='0:{}\n1:{"id": "k"}')
+
+    def _retriever(self):
+        from waste_collection_schedule import retrievers
+
+        return retrievers.NextActionRetriever(
+            page_url="https://x/page",
+            action_name="searchAddressAction",
+            arguments=["Main St 1"],
+            extract=lambda result, source: result["id"] if result else None,
+            schedule_url=lambda key, **_: f"https://x/{key}.ics",
+        )
+
+    def _source(self, gets, posts):
+        source = MagicMock()
+        source.params = {}
+        source.session.get.side_effect = gets
+        source.session.post.side_effect = posts
+        return source
+
+    def test_stops_downloading_chunks_once_an_id_is_accepted(self):
+        stale, live = "a" * 40, "b" * 40
+        source = self._source(
+            [MagicMock(text=self.PAGE), self._chunk(stale, live), MagicMock()],
+            [MagicMock(status_code=404, text=""), self._accepted()],
+        )
+        self._retriever()(source)
+        urls = [call.args[0] for call in source.session.get.call_args_list]
+        assert urls == [
+            "https://x/page",
+            "https://x/_next/static/chunks/a.js",
+            "https://x/k.ics",
+        ]
+
+    def test_a_rotated_id_triggers_a_fresh_scan(self):
+        old, new = "a" * 40, "b" * 40
+        retriever = self._retriever()
+        source = self._source(
+            [
+                MagicMock(text=self.PAGE),
+                self._chunk(old),
+                MagicMock(),  # schedule
+                MagicMock(text=self.PAGE),
+                self._chunk(new),
+                MagicMock(),  # schedule
+            ],
+            [self._accepted(), MagicMock(status_code=404, text=""), self._accepted()],
+        )
+        retriever(source)
+        retriever(source)
+        sent = [
+            call.kwargs["headers"]["next-action"]
+            for call in source.session.post.call_args_list
+        ]
+        assert sent == [old, old, new]
+
+    def test_rate_limiting_is_raised_not_read_as_a_stale_id(self):
+        limited = MagicMock(status_code=429, text="")
+        limited.raise_for_status.side_effect = RuntimeError("429")
+        source = self._source(
+            [MagicMock(text=self.PAGE), self._chunk("a" * 40, "b" * 40)],
+            [limited],
+        )
+        with pytest.raises(RuntimeError):
+            self._retriever()(source)
+        assert source.session.post.call_count == 1
 
 
 class TestAbfallkalenderRetriever:
@@ -1766,6 +1884,23 @@ class TestArcGisComponents:
         resp.raise_for_status.return_value = None
         resp.json.return_value = {"features": []}
         assert ArcGis.ArcGisFeatureParser()(resp) == []
+
+    @pytest.mark.parametrize(
+        "payload",
+        [
+            {"error": {"code": 400}},
+            {"features": [{"attributes": {"a": 1}}], "exceededTransferLimit": True},
+        ],
+    )
+    def test_feature_parser_can_require_complete_results(self, payload):
+        from waste_collection_schedule.response_shape import ResponseShapeError
+        from waste_collection_schedule.service import ArcGis
+
+        resp = MagicMock()
+        resp.json.return_value = payload
+        parser = ArcGis.ArcGisFeatureParser(argument="address", require_complete=True)
+        with pytest.raises(ResponseShapeError, match="feature results are incomplete"):
+            parser(resp)
 
     # --- two-step lookup across two layers (fredrikstad_no) ---------------- #
 
@@ -1997,6 +2132,97 @@ class TestArcGisComponents:
                 (datetime.date(2026, 6, 30), "ORDURES"),
                 (datetime.date(2026, 6, 30), "COMPOST"),
             ]
+
+
+class TestPublishedHolidayMoves:
+    """Moves announced on a council's notice page, on synthetic pages."""
+
+    CHRISTMAS = datetime.date(2026, 12, 25)
+
+    @staticmethod
+    def _source(*responses):
+        source = MagicMock()
+        source.session.get.side_effect = responses
+        return source
+
+    @staticmethod
+    def _page(*cells):
+        page = MagicMock()
+        page.text = "".join(f"<td>{cell}</td>" for cell in cells)
+        return page
+
+    @pytest.mark.parametrize(
+        "text,expected",
+        [
+            (
+                "Friday 25 December 2026 | Collections move to Monday 28 December 2026",
+                {CHRISTMAS: datetime.date(2026, 12, 28)},
+            ),
+            (
+                "Friday 1 January Collections move to Monday 4 January",
+                {datetime.date(2027, 1, 1): datetime.date(2027, 1, 4)},
+            ),
+            (
+                "Thursday 31 December moves to Saturday 2 January",
+                {datetime.date(2026, 12, 31): datetime.date(2027, 1, 2)},
+            ),
+            (
+                "Friday 25 December No change "
+                "Monday 28 December Collections move to Tuesday 29 December",
+                {datetime.date(2026, 12, 28): datetime.date(2026, 12, 29)},
+            ),
+            ("Friday 25 December 2026 move to Friday 22 January 2027", {}),
+        ],
+    )
+    def test_reads_moves_from_the_page_text(self, text, expected):
+        from waste_collection_schedule.service.HolidayNotice import published_moves
+
+        assert published_moves(text, datetime.date(2026, 12, 18)) == expected
+
+    def test_last_years_undated_page_does_not_move_this_years_rows(self):
+        from waste_collection_schedule.service.HolidayNotice import published_moves
+
+        moves = published_moves(
+            "Thursday 25 December Collections move to Saturday 27 December",
+            self.CHRISTMAS,
+        )
+        assert self.CHRISTMAS not in moves
+
+    def test_moves_matching_rows_from_the_fallback_page(self):
+        from waste_collection_schedule.service.HolidayNotice import (
+            PublishedHolidayMoves,
+        )
+
+        source = self._source(
+            OSError("HTTP Error 403"),
+            self._page("Friday 25 December 2026", "Move to Monday 28 December 2026"),
+        )
+        rows = [(datetime.date(2026, 12, 18), "a"), (self.CHRISTMAS, "b")]
+        assert list(
+            PublishedHolidayMoves("https://x/1", "https://x/2")(rows, source)
+        ) == [
+            (datetime.date(2026, 12, 18), "a"),
+            (datetime.date(2026, 12, 28), "b"),
+        ]
+
+    def test_unavailable_page_leaves_the_rows_unchanged(self):
+        from waste_collection_schedule.service.HolidayNotice import (
+            PublishedHolidayMoves,
+        )
+
+        rows = [(self.CHRISTMAS, "a")]
+        source = self._source(OSError("HTTP Error 403"))
+        assert list(PublishedHolidayMoves("https://x")(rows, source)) == rows
+
+    def test_page_is_not_requested_outside_its_months(self):
+        from waste_collection_schedule.service.HolidayNotice import (
+            PublishedHolidayMoves,
+        )
+
+        rows = [(datetime.date(2026, 11, 4), "a")]
+        source = self._source()
+        assert list(PublishedHolidayMoves("https://x")(rows, source)) == rows
+        source.session.get.assert_not_called()
 
 
 class TestPreprocessors:
@@ -4759,7 +4985,7 @@ class TestDisplayLanguage:
         assert c.display_language == "de"
         assert c.type == "Restmüll"
         # An unsupported language falls back to English, as does None.
-        c.set_display_language("es")
+        c.set_display_language("cs")
         assert c.type == "General Waste"
         c.set_display_language(None)
         assert c.type == "General Waste"
@@ -4774,7 +5000,7 @@ class TestDisplayLanguage:
         assert w.display_name(w.PAPER) == w.PAPER.names["en"]
         assert w.display_name(w.PAPER, "de") == w.PAPER.names["de"]
         assert w.display_name(w.PAPER, "fr-CA") == w.PAPER.names["fr"]
-        assert w.display_name(w.PAPER, "es") == w.PAPER.names["en"]
+        assert w.display_name(w.PAPER, "cs") == w.PAPER.names["en"]
         assert w.display_name(w.PAPER, None) == w.PAPER.names["en"]
         nameless = w.WasteType(id="x", icon="mdi:x", color="#000000", names={})
         assert w.display_name(nameless, "de") == "x"
@@ -4890,9 +5116,9 @@ class TestDisplayLanguage:
         assert shell.display_language == "en"
         assert shell.fetch()
         assert shell._entries[0].type == "General Waste"
-        shell_es = self._shell("es")
-        assert shell_es.fetch()
-        assert shell_es._entries[0].type == "General Waste"  # English fallback
+        shell_cs = self._shell("cs")
+        assert shell_cs.fetch()
+        assert shell_cs._entries[0].type == "General Waste"  # English fallback
         # A reload after the UI language changed re-renders without a fetch.
         shell.set_display_language("nl-BE")
         assert shell._entries[0].type == w.GENERAL_WASTE.names["nl"]
@@ -5105,6 +5331,231 @@ class TestMpdcGovtNzCalendarFiltering:
             wt.RECYCLABLES,
             wt.GLASS,
             wt.FOOD_WASTE,
+        ]
+
+
+class TestToulouseStreetSections:
+    @staticmethod
+    def _record(flux, schedule, lat, start=1.435, end=1.437):
+        return {
+            "flux": flux,
+            "infobulle_pdi": schedule,
+            "geo_shape": {
+                "geometry": {
+                    "type": "MultiLineString",
+                    "coordinates": [[[start, lat], [end, lat]]],
+                }
+            },
+        }
+
+    def _source(
+        self, *, latitude=43.6137, conflicting=False, garden_sectors=(), **args
+    ):
+        from waste_collection_schedule.source.toulouse_metropole_fr import Source
+
+        household = "Ordure ménagère"
+        recycling = "Collecte sélective"
+        source = Source(location={"longitude": 1.436, "latitude": latitude}, **args)
+        source._session = MagicMock()
+        source._session.get.side_effect = [
+            MagicMock(
+                **{
+                    "json.return_value": {
+                        "results": [
+                            self._record(household, "Jeudi", 43.5884),
+                            self._record(household, "Mardi", 43.6138, 1.436, 1.437),
+                            self._record(household, "Lundi", 43.6137),
+                            self._record(
+                                household,
+                                "Vendredi" if conflicting else "Le lundi",
+                                43.6137,
+                            ),
+                        ]
+                    }
+                }
+            ),
+            MagicMock(
+                **{
+                    "json.return_value": {
+                        "results": [
+                            self._record(recycling, "Vendredi", 43.5884),
+                            self._record(recycling, "Jeudi", 43.61372),
+                        ]
+                    }
+                }
+            ),
+            MagicMock(**{"json.return_value": {"results": list(garden_sectors)}}),
+        ]
+        return source
+
+    def test_selects_closest_line_for_each_collection_type(self):
+        source = self._source()
+        entries = source.fetch()
+        assert {(e.waste_type.id, e.date.weekday()) for e in entries} == {
+            ("general_waste", 0),
+            ("recyclables", 3),
+        }
+        assert len(entries) == 16
+        *street_requests, garden_request = source._session.get.call_args_list
+        assert len(street_requests) == 2
+        for request in street_requests:
+            assert request.args[0].endswith("/records")
+            assert request.kwargs["params"] == {
+                "where": ("within_distance(geo_shape,geom'POINT(1.436 43.6137)',100m)"),
+                "limit": 100,
+                "select": "libelle_voie,geo_shape,infobulle_pdi,flux",
+            }
+        assert garden_request.args[0].endswith("/dppd_collecte_dv/records")
+        assert garden_request.kwargs["params"]["where"] == (
+            "intersects(geo_shape,geom'POINT(1.436 43.6137)')"
+        )
+
+    @staticmethod
+    def _garden_sector():
+        return {
+            "forfait_payant_jours_collecte": "Lundi semaine paire",
+            "forfait_payant_sans_collecte": "Semaines 32 - 33 - 51 et 52",
+            "forfait_gratuit_mars": "11/03/2027",
+            "forfait_gratuit_avril": "08/04/2027",
+            "forfait_gratuit_mai": "06/05/2027",
+            "forfait_gratuit_juin": "03/06/2027",
+            "forfait_gratuit_octobre": "07/10/2027",
+            "forfait_gratuit_novembre": "04/11/2027",
+        }
+
+    @freeze_time("2027-01-01")
+    def test_free_garden_plan_uses_all_six_published_dates(self):
+        sector = self._garden_sector()
+        source = self._source(garden_sectors=[sector, sector])
+        assert [
+            entry.date.isoformat()
+            for entry in source.fetch()
+            if entry.waste_type.id == "garden_waste"
+        ] == [
+            "2027-03-11",
+            "2027-04-08",
+            "2027-05-06",
+            "2027-06-03",
+            "2027-10-07",
+            "2027-11-04",
+        ]
+
+    @freeze_time("2026-07-26")
+    def test_paid_garden_plan_respects_parity_and_skips_cancelled_weeks(self):
+        source = self._source(
+            garden_sectors=[self._garden_sector()], garden_waste_plan="paid"
+        )
+        assert [
+            entry.date.isoformat()
+            for entry in source.fetch()
+            if entry.waste_type.id == "garden_waste"
+        ] == ["2026-08-17", "2026-08-31", "2026-09-14"]
+
+    def test_disabled_garden_plan_does_not_fetch_garden_data(self):
+        source = self._source(garden_waste_plan="none")
+        assert {entry.waste_type.id for entry in source.fetch()} == {
+            "general_waste",
+            "recyclables",
+        }
+        assert source._session.get.call_count == 2
+
+    def test_rejects_overlapping_garden_sectors_with_different_dates(self):
+        from waste_collection_schedule.exceptions import SourceArgumentException
+
+        sector = self._garden_sector()
+        source = self._source(
+            garden_sectors=[sector, {**sector, "forfait_gratuit_mars": "15/03/2027"}]
+        )
+        with pytest.raises(SourceArgumentException, match="Garden waste sectors"):
+            source.fetch()
+
+    def test_legacy_street_name_still_fetches_only_the_original_calendars(self):
+        from waste_collection_schedule.source.toulouse_metropole_fr import Source
+
+        source = Source(street_name="Rue de la Paix")
+        source._session = MagicMock()
+        source._session.get.side_effect = [
+            MagicMock(
+                **{
+                    "json.return_value": {
+                        "results": [{"flux": flux, "infobulle_pdi": day}]
+                    }
+                }
+            )
+            for flux, day in [
+                ("Ordure ménagère", "Lundi"),
+                ("Collecte sélective", "Jeudi"),
+            ]
+        ]
+        assert {(e.waste_type.id, e.date.weekday()) for e in source.fetch()} == {
+            ("general_waste", 0),
+            ("recyclables", 3),
+        }
+        assert source._session.get.call_count == 2
+        assert all(
+            request.kwargs["params"]["refine"] == 'libelle_voie:"Rue de la Paix"'
+            for request in source._session.get.call_args_list
+        )
+
+    @pytest.mark.parametrize(
+        ("latitude", "conflicting", "message"),
+        [(43.62, False, "within 100 m"), (43.6137, True, "different schedules")],
+    )
+    def test_rejects_unresolvable_map_point(self, latitude, conflicting, message):
+        from waste_collection_schedule.exceptions import SourceArgumentException
+
+        with pytest.raises(SourceArgumentException, match=message) as error:
+            self._source(latitude=latitude, conflicting=conflicting).fetch()
+        assert error.value.argument == "location"
+
+
+class TestKriftelDeYearChange:
+    """Around New Year the Kriftel page lists two years of calendars at once."""
+
+    @staticmethod
+    def _calendar(*events):
+        rows = "".join(
+            f"BEGIN:VEVENT\nDTSTART;VALUE=DATE:{day}\nSUMMARY:{title}\nEND:VEVENT\n"
+            for day, title in events
+        )
+        return f"BEGIN:VCALENDAR\nVERSION:2.0\n{rows}END:VCALENDAR\n"
+
+    @freeze_time("2027-12-20")
+    def test_every_year_of_the_district_is_merged(self):
+        from waste_collection_schedule.source.kriftel_de import Source
+
+        page = "https://www.kriftel.de/rathaus-politik/verwaltung/abfall/"
+        files = {
+            "2027-1-3": self._calendar(("20271222", "Hausmüll")),
+            "2028-1-3": self._calendar(
+                ("20280104", "Hausmüll"), ("20280107", "Christbaumsammlung")
+            ),
+            "2027-2": self._calendar(("20271223", "Biomüll")),
+        }
+        links = [  # the 2028 file is listed twice, under a second access token
+            ("2027-1-3", "Abfallkalender 2027 (1+3).ics", "cid=a"),
+            ("2028-1-3", "Abfallkalender 2028 (1 + 3).ics", "cid=b"),
+            ("2028-1-3", "Abfallkalender 2028 (1 + 3).ics", "cid=c"),
+            ("2027-2", "Abfallkalender 2027 (2).ics", "cid=d"),
+        ]
+        html = "".join(
+            f'<a href="{name}.ics?{cid}" title="iCalendar-Datei „{title}“">x</a>'
+            for name, title, cid in links
+        )
+        responses = {page: html}
+        responses.update({f"{page}{n}.ics?{c}": files[n] for n, _, c in links})
+
+        def get(url, **_):
+            return MagicMock(text=responses[url], raise_for_status=MagicMock())
+
+        source = Source(district="3")
+        source._session = MagicMock(get=get)
+        entries = source.fetch()
+
+        assert [(e.date.isoformat(), e.waste_type.id) for e in entries] == [
+            ("2027-12-22", "general_waste"),
+            ("2028-01-04", "general_waste"),
+            ("2028-01-07", "garden_waste"),
         ]
 
 
@@ -7277,6 +7728,154 @@ class TestPdfWordLayoutParser:
         assert vector.stroke_color == pytest.approx((0.2, 0.4, 0.6))
         assert vector.fill_color is None
 
+    @staticmethod
+    def image_response(
+        data, *, width=4, height=4, space="/DeviceRGB", bits=8, filt=None
+    ):
+        """A page whose only content is one 40 x 40 pt image XObject."""
+        from io import BytesIO
+
+        from pypdf import PdfWriter
+        from pypdf.generic import (
+            ArrayObject,
+            DecodedStreamObject,
+            DictionaryObject,
+            NameObject,
+            NumberObject,
+        )
+
+        writer = PdfWriter()
+        page = writer.add_blank_page(width=200, height=100)
+        image = DecodedStreamObject()
+        image.set_data(data)
+        image.update(
+            {
+                NameObject("/Type"): NameObject("/XObject"),
+                NameObject("/Subtype"): NameObject("/Image"),
+                NameObject("/Width"): NumberObject(width),
+                NameObject("/Height"): NumberObject(height),
+                NameObject("/ColorSpace"): NameObject(space),
+                NameObject("/BitsPerComponent"): NumberObject(bits),
+            }
+        )
+        if filt:
+            image[NameObject("/Filter")] = ArrayObject([NameObject(filt)])
+        page[NameObject("/Resources")] = DictionaryObject(
+            {
+                NameObject("/XObject"): DictionaryObject(
+                    {NameObject("/Im1"): writer._add_object(image)}
+                )
+            }
+        )
+        content = DecodedStreamObject()
+        content.set_data(b"q 40 0 0 40 10 10 cm /Im1 Do Q")
+        page[NameObject("/Contents")] = writer._add_object(content)
+        output = BytesIO()
+        writer.write(output)
+        return SimpleNamespace(content=output.getvalue(), status_code=200)
+
+    BLUE = (10, 70, 112)
+    YELLOW = (250, 176, 64)
+
+    def test_images_are_ignored_unless_asked_for(self):
+        from waste_collection_schedule.parsers import PdfWordLayoutParser
+
+        response = self.image_response(bytes(self.BLUE) * 16)
+        assert PdfWordLayoutParser(min_words=0)(response)[0].vectors == []
+        assert (
+            PdfWordLayoutParser(min_words=0, include_images=False)(response)[0].vectors
+            == []
+        )
+
+    def test_include_images_reports_a_one_colour_image_once(self):
+        from waste_collection_schedule.parsers import PdfWordLayoutParser
+
+        response = self.image_response(bytes(self.BLUE) * 16)
+        (vector,) = PdfWordLayoutParser(min_words=0, include_images=True)(response)[
+            0
+        ].vectors
+        assert (vector.x0, vector.x1) == pytest.approx((10, 50))
+        assert (vector.y0, vector.y1) == pytest.approx((10, 50))
+        assert vector.fill_color == pytest.approx(
+            tuple(c / 255 for c in self.BLUE), abs=0.02
+        )
+        assert vector.stroke_color is None
+
+    def test_include_images_reports_each_colour_of_a_split_image(self):
+        from waste_collection_schedule.parsers import PdfWordLayoutParser
+
+        # 4 x 4 pixels, the left half blue and the right half yellow.
+        row = bytes(self.BLUE) * 2 + bytes(self.YELLOW) * 2
+        response = self.image_response(row * 4)
+        vectors = PdfWordLayoutParser(min_words=0, include_images=True)(response)[
+            0
+        ].vectors
+        assert len(vectors) == 2
+        assert {tuple(round(c * 255) for c in v.fill_color) for v in vectors} == {
+            self.BLUE,
+            self.YELLOW,
+        }
+        assert {(v.x0, v.y0, v.x1, v.y1) for v in vectors} == {(10, 10, 50, 50)}
+
+    def test_include_images_reads_grey_and_cmyk_rasters(self):
+        from waste_collection_schedule.parsers import PdfWordLayoutParser
+
+        parser = PdfWordLayoutParser(min_words=0, include_images=True)
+        (grey,) = parser(self.image_response(b"\x80" * 16, space="/DeviceGray"))[
+            0
+        ].vectors
+        assert grey.fill_color == pytest.approx((0.5, 0.5, 0.5), abs=0.02)
+        # Pure cyan, with no black.
+        (cyan,) = parser(
+            self.image_response(bytes((255, 0, 0, 0)) * 16, space="/DeviceCMYK")
+        )[0].vectors
+        assert cyan.fill_color[0] < 0.1 < 0.5 < cyan.fill_color[2]
+
+    def test_include_images_ignores_a_stray_edge_colour(self):
+        from waste_collection_schedule.parsers import PdfWordLayoutParser
+
+        # One stray pixel in 16 is below a fifth of the image.
+        data = bytes(self.BLUE) * 15 + bytes(self.YELLOW)
+        response = self.image_response(data)
+        vectors = PdfWordLayoutParser(min_words=0, include_images=True)(response)[
+            0
+        ].vectors
+        assert len(vectors) == 1
+
+    def test_include_images_skips_an_image_above_the_size_cap(self, monkeypatch):
+        from waste_collection_schedule import parsers
+        from waste_collection_schedule.parsers import PdfWordLayoutParser
+
+        parser = PdfWordLayoutParser(min_words=0, include_images=True)
+        response = self.image_response(bytes(self.BLUE) * 16)
+        # The declared 4 x 4 pixels decide, before any pixel is decoded.
+        monkeypatch.setattr(parsers, "_MAX_IMAGE_PIXELS", 16)
+        assert len(parser(response)[0].vectors) == 1
+        monkeypatch.setattr(parsers, "_MAX_IMAGE_PIXELS", 15)
+        assert parser(response)[0].vectors == []
+
+    @pytest.mark.parametrize(
+        "kwargs",
+        [
+            # Not a JPEG although it says so.
+            {"data": b"not a jpeg", "filt": "/DCTDecode"},
+            # Pixel data of the wrong length for the declared size.
+            {"data": b"\x00" * 5},
+            # 16 bits per component is not read.
+            {"data": b"\x00" * 96, "bits": 16},
+            # An encoding PIL cannot read as a raster.
+            {"data": b"garbage", "filt": "/CCITTFaxDecode"},
+        ],
+    )
+    def test_include_images_skips_an_unreadable_image(self, kwargs):
+        from waste_collection_schedule.parsers import PdfWordLayoutParser
+
+        response = self.image_response(**kwargs)
+        assert (
+            PdfWordLayoutParser(min_words=0, include_images=True)(response)[0].vectors
+            == []
+        )
+
     def test_minimum_counts_reject_incomplete_layout(self):
         from waste_collection_schedule.parsers import PdfWordLayoutParser
         from waste_collection_schedule.response_shape import ResponseShapeError
@@ -7305,6 +7904,50 @@ class TestPdfWordLayoutParser:
         assert _pdf_color(0.5) == (0.5,)
 
 
+class TestGermanBinLabelCleaner:
+    """Rhythm and size leave a label only when the rest is a known stream."""
+
+    @pytest.mark.parametrize(
+        "label,expected",
+        [
+            ("Restabfall -2 wö.-", "general_waste"),
+            ("Restmüll 2W", "general_waste"),
+            ("Restmülltonne 60 l - 1.100 l, 2 wö", "general_waste"),
+            ("Restabfall 2wö 1100", "general_waste"),
+            ("Restmüll Tonnen und Container 14-täglich", "general_waste"),
+            ("Restmüll 1.100l, wöchentliche Abfuhr -", "general_waste"),
+            ("Restmülltonne 4-wöchentliche Leerung", "general_waste"),
+            ("Großbehälter Papier 1x/Wo.", "paper"),
+            ("Gelbe Tonne (verlegt)", "recyclables"),
+            ("Grüne Tonne plus 4-Radbehälter wöchentlich", "recyclables"),
+        ],
+    )
+    def test_qualifier_is_dropped(self, label, expected):
+        from waste_collection_schedule import waste_types as wt
+        from waste_collection_schedule.transformers import (
+            ICSTransformer,
+            german_bin_label_cleaner,
+        )
+
+        known = {"Grüne Tonne plus": wt.RECYCLABLES}
+        transform = ICSTransformer(
+            type_value_map=known,
+            clean=german_bin_label_cleaner(known),
+            carry_raw_label=True,
+        )
+        collection = transform((datetime.date(2026, 1, 5), label))
+        assert collection.waste_type.id == expected
+        assert collection.original_label == label
+
+    @pytest.mark.parametrize(
+        "label", ["Gelbe Tonne (entfällt)", "Flohmarkt 2wö", "Gelbe Großbehälter", ""]
+    )
+    def test_anything_else_is_returned_whole(self, label):
+        from waste_collection_schedule.transformers import german_bin_label_cleaner
+
+        assert german_bin_label_cleaner()(label) == label
+
+
 class TestIcsRepairs:
     """Unconditional repairs applied to every feed before it is converted."""
 
@@ -7312,6 +7955,20 @@ class TestIcsRepairs:
         from waste_collection_schedule.service.ICS import _repair_ics_data
 
         return _repair_ics_data(ics_data)
+
+    def test_repeated_summary_keeps_the_first_and_spares_the_alarm(self):
+        """A repeated SUMMARY reached the title as the repr of a list."""
+        repaired = self._repair(
+            "BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nSUMMARY:Papier\r\n"
+            "DTSTART;VALUE=DATE:20260709\r\n"
+            "SUMMARY: Entsorgung\r\n  Papier\r\nDESCRIPTION:eins\r\n"
+            "BEGIN:VALARM\r\nSUMMARY:Alarm\r\nDESCRIPTION:Erinnerung\r\n"
+            "END:VALARM\r\nEND:VEVENT\r\n"
+            "BEGIN:VEVENT\r\nSUMMARY:Bio\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+        )
+        assert re.findall(r"SUMMARY:(.*)\r", repaired) == ["Papier", "Alarm", "Bio"]
+        assert "Entsorgung" not in repaired
+        assert "DESCRIPTION:eins" in repaired and "DESCRIPTION:Erinnerung" in repaired
 
     def test_empty_vtimezone_and_its_references_are_dropped(self):
         """A VTIMEZONE with no STANDARD/DAYLIGHT defines no offset at all."""
@@ -7418,6 +8075,25 @@ class TestIcsYearRetrieverOptionalUrls:
         )
         with self.frozen():
             assert retriever(source) == [main, extra]
+
+    def test_fallback_url_list_is_tried_in_order(self):
+        from waste_collection_schedule.service.ICS import IcsYearRetriever
+
+        source = self._source()
+        found = self._feed()
+        source.session.get.side_effect = [OSError("404"), OSError("404"), found]
+
+        retriever = IcsYearRetriever(
+            url="https://example.com/a.ics",
+            fallback_url=lambda year, **_: [
+                "https://example.com/b.ics",
+                "https://example.com/c.ics",
+            ],
+            lookahead_month=None,
+        )
+        with self.frozen():
+            assert retriever(source) == [found]
+        assert source.session.get.call_args.args[0] == "https://example.com/c.ics"
 
     def test_a_required_year_still_raises_when_nothing_comes_back(self):
         from waste_collection_schedule.service.ICS import IcsYearRetriever
@@ -9313,7 +9989,6 @@ CASES_AWAITING_CASSETTE = {
     "api_hubert_schmid_de::nesselwang_attlesee",
     "app_abfallplus_de::de_k4systems_abfallappnf_ahrenvi_l_alle_stra_en",
     "app_abfallplus_de::de_k4systems_abfallappwug_bergen_hauptstr_1",
-    "app_abfallplus_de::de_k4systems_bonnorange_auf_dem_h_gel",
     "app_abfallplus_de::de_k4systems_leipziglk_brandis_brandis",
     "c_trace_de::roth",
     "cheshire_west_and_chester_gov_uk::knutsford_no_results",
@@ -10930,19 +11605,511 @@ def test_wolverhampton_rejects_missing_calendar_and_unknown_service():
         ServiceCalendarParser()(response)
 
 
-def test_awb_mainz_saved_legacy_street_is_accepted_without_unused_form_field():
+@pytest.mark.parametrize("module", ["awb_mainz_bingen_de", "kaw_mainz_bingen_de"])
+def test_kaw_mainz_saved_legacy_args_are_accepted_without_unused_form_fields(module):
+    # KAW moved to Müllmax (#8400), which selects the calendar by town alone:
+    # configurations saved with the old bezirk and strasse (and a stray space
+    # around the town) must keep working.
+    from importlib import import_module
+
     import cassette
     from fixtures_support import fixture_path
-    from waste_collection_schedule.source.awb_mainz_bingen_de import Source
 
+    Source = import_module(f"waste_collection_schedule.source.{module}").Source
     case = "Stadt Bingen, Bingen-Stadt"
     args = Source.TEST_CASES[case]
-    path = fixture_path("awb_mainz_bingen_de", case)
+    path = fixture_path(module, case)
     with cassette.replaying(path):
         expected = Source(**args).fetch()
     with cassette.replaying(path):
-        actual = Source(**args, strasse="Hafenstraße").fetch()
+        actual = Source(
+            ort=f"  {args['ort']} ", bezirk="Stadt Bingen", strasse="Hafenstraße"
+        ).fetch()
+    assert expected
     assert [(e.date, e.waste_type, e.location, e.description) for e in actual] == [
         (e.date, e.waste_type, e.location, e.description) for e in expected
     ]
-    assert "strasse" not in {name for param in Source.PARAMS for name in param.fields}
+    fields = {name for param in Source.PARAMS for name in param.fields}
+    assert fields == {"ort"}
+    # Declared as what KAW's calendar yields, not muellmax_de's whole map.
+    assert {e.waste_type.id for e in expected} == {t.id for t in Source.WASTE_TYPES}
+
+
+def test_kaw_mainz_unknown_town_blames_ort_not_the_muellmax_form_fields():
+    import cassette
+    from fixtures_support import error_fixture_path
+    from waste_collection_schedule.exceptions import SourceArgumentExceptionMultiple
+    from waste_collection_schedule.source.awb_mainz_bingen_de import Source
+
+    case = "Unknown town"
+    with (
+        cassette.replaying(error_fixture_path("awb_mainz_bingen_de", case)),
+        pytest.raises(SourceArgumentExceptionMultiple) as error,
+    ):
+        Source(**Source.ERROR_TEST_CASES[case], bezirk="Stadt Bingen").fetch()
+    assert error.value.arguments == ["ort"]
+
+
+def _muellmax_walk(retriever, params, pages):
+    """Run a MuellmaxRetriever over canned pages; return the form posts or the error."""
+    posts: list[dict] = []
+    replies = iter(pages)
+    session = MagicMock()
+    session.get.side_effect = lambda url: SimpleNamespace(text=next(replies))
+
+    def post(url, data):
+        posts.append({"url": url, **data})
+        return SimpleNamespace(text=next(replies, ""))
+
+    session.post.side_effect = post
+    try:
+        retriever(SimpleNamespace(params=params, session=session))
+    except Exception as error:  # the caller asserts on what was raised
+        return posts, error
+    return posts, None
+
+
+def test_muellmax_retriever_reads_and_blames_the_params_a_source_names():
+    # A source that keeps its own argument names (#8400) gets them back in
+    # every error; muellmax_de's own field names stay the default.
+    from waste_collection_schedule.exceptions import (
+        SourceArgumentExceptionMultiple,
+        SourceArgumentNotFoundWithSuggestions,
+    )
+    from waste_collection_schedule.service.MuellmaxDe import MuellmaxRetriever
+
+    token = '<input name="mm_ses" value="t">'
+    numbers = token + (
+        '<select name="mm_frm_hnr_sel"><option value="1;A;5;">5</option>'
+        '<option value="1;B;7;">7</option></select>'
+    )
+    limit = "Abfragelimit wurde überschritten"
+    named = MuellmaxRetriever(
+        service="Abc", city="ort", street="strasse", house_number="nr"
+    )
+    own = {"ort": " Ort ", "strasse": " Weg ", "nr": 7}
+
+    # The fixed service id wins, and the form still gets Müllmax's field names.
+    posts, error = _muellmax_walk(named, own, [token, token, token, numbers])
+    assert {post["url"] for post in posts} == {
+        "https://www.muellmax.de/abfallkalender/abc/res/AbcStart.php"
+    }
+    assert posts[1]["mm_frm_ort_sel"] == "Ort"
+    assert posts[2]["mm_frm_str_name"] == "Weg"
+    assert posts[3]["mm_frm_hnr_sel"] == "1;B;7;"
+    assert isinstance(error, SourceArgumentExceptionMultiple)
+    assert error.arguments == ["ort", "strasse", "nr"]
+
+    # A house number the form wants but nobody gave is asked for by its name.
+    _, error = _muellmax_walk(named, {**own, "nr": None}, [token] * 3 + [numbers])
+    assert isinstance(error, SourceArgumentNotFoundWithSuggestions)
+    assert error.argument == "nr"
+
+    # The 24 h block names only the address params the source declares.
+    _, error = _muellmax_walk(named, {"ort": "Ort"}, [limit])
+    assert isinstance(error, SourceArgumentExceptionMultiple)
+    assert error.arguments == ["ort"]
+    assert "query limit" in str(error)
+
+    # Unchanged for muellmax_de itself.
+    defaults = {
+        "service": " awm ",
+        "mm_frm_ort_sel": None,
+        "mm_frm_str_sel": "Weg",
+        "mm_frm_hnr_sel": None,
+    }
+    posts, error = _muellmax_walk(MuellmaxRetriever(), defaults, [token, token, limit])
+    assert posts[0]["url"].endswith("/abfallkalender/awm/res/AwmStart.php")
+    assert "mm_frm_ort_sel" not in posts[1]
+    assert isinstance(error, SourceArgumentExceptionMultiple)
+    assert error.arguments == ["mm_frm_ort_sel", "mm_frm_str_sel", "mm_frm_hnr_sel"]
+
+
+def test_achieveforms_rows_parser_merges_collect_all_responses():
+    # A collect_all retriever returns one response per lookup; when the rows
+    # name their own bins (mid_devon_gov_uk), the parser merges every
+    # response's rows, a skipped step ({}) and an empty rows_data adding none.
+    from waste_collection_schedule.service.AchieveForms import AchieveFormsRowsParser
+
+    def response(rows):
+        return {"integration": {"transformed": {"rows_data": rows}}}
+
+    first = {"display": "21-Dec-26", "CollectionItems": "Blue Food Caddy"}
+    second = {"display": "06-Jan-27", "CollectionItems": "Residual (Black Sack) Waste"}
+    third = {"display": "30-Dec-26", "CollectionItems": "Recycling"}
+    parsed = AchieveFormsRowsParser()(
+        [response({"0": first}), {}, response([]), response([second, third])]
+    )
+    assert parsed == [first, second, third]
+
+    # A single response is still returned unchanged.
+    assert AchieveFormsRowsParser()(response({"0": first})) == {"0": first}
+
+
+def test_achieveforms_rows_parser_flags_a_collect_all_response_without_rows():
+    from waste_collection_schedule.response_shape import ResponseShapeError
+    from waste_collection_schedule.service.AchieveForms import AchieveFormsRowsParser
+
+    with pytest.raises(ResponseShapeError):
+        AchieveFormsRowsParser()([{"integration": {"transformed": {}}}])
+
+
+def _tribe_session(pages):
+    """A session serving canned Tribe REST pages; records each request."""
+    calls: list[tuple[str, dict]] = []
+
+    def get(url, params, timeout):
+        endpoint = url.rsplit("/", 1)[1]
+        calls.append((endpoint, dict(params)))
+        body = pages[endpoint][params["page"] - 1]
+        return SimpleNamespace(json=lambda: body, raise_for_status=lambda: None)
+
+    return SimpleNamespace(get=get), calls
+
+
+def test_tribe_events_retriever_pages_every_venue_without_a_venue_param():
+    # jkpg_si's venues are whole municipalities: it reads every event and picks
+    # the routes from their descriptions itself.
+    from waste_collection_schedule.service.TribeEvents import TribeEventsRetriever
+
+    pages = {
+        "events": [
+            {"events": [{"id": 1}], "total_pages": 2},
+            {"events": [{"id": 2}], "total_pages": 2},
+        ]
+    }
+    session, calls = _tribe_session(pages)
+    retriever = TribeEventsRetriever(base_url="https://example.si/", venue=None)
+    responses = retriever(SimpleNamespace(params={}, session=session))
+
+    assert [response.json()["events"] for response in responses] == [
+        [{"id": 1}],
+        [{"id": 2}],
+    ]
+    assert calls == [
+        ("events", {"per_page": 50, "page": 1}),
+        ("events", {"per_page": 50, "page": 2}),
+    ]
+
+
+def test_tribe_events_retriever_blames_the_venue_param_it_reads():
+    from waste_collection_schedule.exceptions import (
+        SourceArgumentNotFoundWithSuggestions,
+    )
+    from waste_collection_schedule.service.TribeEvents import TribeEventsRetriever
+
+    venues = {
+        "venues": [
+            {"id": 3, "venue": "Sondershausen &#8211; Tour 3"},
+            {"id": 7, "venue": "Ebeleben"},
+        ],
+        "total_pages": 1,
+    }
+    session, calls = _tribe_session({"venues": [venues]})
+    retriever = TribeEventsRetriever(base_url="https://example.de", venue="ort")
+    with pytest.raises(SourceArgumentNotFoundWithSuggestions) as raised:
+        retriever(SimpleNamespace(params={"ort": "Sondershausen"}, session=session))
+
+    assert raised.value.argument == "ort"
+    assert list(raised.value.suggestions) == ["Sondershausen – Tour 3"]
+    assert [endpoint for endpoint, _ in calls] == ["venues"]
+
+
+# Route descriptions as jkpg.si published them in December 2026, typos and all:
+# (municipality, waste type, day, description).
+_JKPG_ROUTES = (
+    (
+        "Dobrepolje",
+        "Preostanek odpadkov",
+        "2026-12-21",
+        "Vsa naselje v občini razen Hočevja",
+    ),
+    ("Dobrepolje", "Preostanek odpadkov", "2026-12-22", "Naselje Hočevje"),
+    (
+        "Ivančna Gorica",
+        "Mešana embalaža",
+        "2026-12-21",
+        "KS Ivančna Gorica, brez naselja Spodnja Draga",
+    ),
+    (
+        "Ivančna Gorica",
+        "Mešana embalaža",
+        "2026-12-22",
+        "KS Ambrus, KS Krka, KS Višnja Gora, KS Zagradec, KS Muljava- brez naselij; "
+        "Bojavni Vrh, Velike in Male Kompolje, Sušica in Trebež",
+    ),
+    (
+        "Ivančna Gorica",
+        "Mešana embalaža",
+        "2026-12-23",
+        "Naselje Spodnja Draga, KS Dob, KS Sobrače, KS Temenica, KS Muljava – "
+        "naselja; Bojani Vrh, Velike in Male Kompolje, Sušica in Trebež",
+    ),
+    (
+        "Ivančna Gorica",
+        "Biološki odpadki",
+        "2026-12-21",
+        "KS Dob, KS Šentvid, KS Stična, KS Metnaj, KS Muljava, KS Krka, KS Zagradec, "
+        "KS Ambrus, KS Sobtače, KSTemenica, KS Višnja Gora – okolica, brez naselja "
+        "Višnja Gora.",
+    ),
+    (
+        "Ivančna Gorica",
+        "Biološki odpadki",
+        "2026-12-23",
+        "KS Ivančna Gorica, KS Višnja Gora – naselja Višnja Gora",
+    ),
+    (
+        "Grosuplje",
+        "Mešana embalaža",
+        "2026-12-21",
+        "Grosuplje; območje severno od Adamičeve c. in zahodno od potoka "
+        "Grosupeljščica ter naselje Brvace.",
+    ),
+    (
+        "Grosuplje",
+        "Mešana embalaža",
+        "2026-12-22",
+        "Grosuplje; območje južno od Adamičeve ceste, KS Polica – Mala Stara vas in "  # codespell:ignore vas
+        "Velika Stara vas",  # codespell:ignore vas
+    ),
+    (
+        "Grosuplje",
+        "Mešana embalaža",
+        "2026-12-23",
+        "KS Grosuplje – okolica; Brezje, Hrastje, Gatina, Sp. Blato, Praproče , Sp. "
+        "Duplice, Jerova vas, Perovo in naselje Grosuplje severno od Adamičeve ceste "  # codespell:ignore vas
+        "in vzhodno od potoka Grosupeljščica",
+    ),
+    (
+        "Grosuplje",
+        "Mešana embalaža",
+        "2026-12-23",
+        "KS Spodnja Slivnica, KS Šmarje-Sap in KS Račna",
+    ),
+    (
+        "Grosuplje",
+        "Biološki odpadki",
+        "2026-12-24",
+        "Grosuplje; območje južno od Adamičeve c., Metelkovi, Kajuhovi, Valvazorjev "
+        "dvor ter Preska, KS Šmarje-Sap; Mali Vrh in Veliki vrh, Tlake Zgornja "
+        "Slivnica, KS Polica-naselje Dole, M. in V. Stara vas, KS Spodnja Slivnica, "  # codespell:ignore vas
+        "KS Grosuplje; naselje Gatina, Sp. Blato, Praproče, Brezje pri Grosupljem, "
+        "Sončni Dvori, KS Polica",
+    ),
+    (
+        "Grosuplje",
+        "Biološki odpadki",
+        "2026-12-25",
+        "KS Šmarje-Sap; Cikava, Paradišče, Sela pri Šmarju, KS Št.Jurij, KS Škocjan, "
+        "KS Mlačevo, KS Žalna, KS Račna",
+    ),
+)
+
+
+def _jkpg_events():
+    events = [
+        {
+            "start_date": f"{day} 00:00:00",
+            "title": f"{category} &#8211; Občina {municipality}",
+            "description": f"<p>{text}</p>",
+            "categories": [{"name": category}],
+            "venue": {"venue": f"Občina {municipality}"},
+        }
+        for municipality, category, day, text in _JKPG_ROUTES
+    ]
+    # An event without a venue names its municipality only in the title.
+    events[1]["venue"] = []
+    return events
+
+
+def _jkpg_days(municipality, settlement, **params):
+    """The (day, waste type) rows SettlementRoutes keeps for a settlement."""
+    from waste_collection_schedule.service.JkpgSi import SettlementRoutes
+
+    source = SimpleNamespace(
+        params={"municipality": municipality, "settlement": settlement, **params}
+    )
+    return {
+        (day.isoformat(), category)
+        for day, category in SettlementRoutes()(_jkpg_events(), source)
+    }
+
+
+def test_jkpg_si_keeps_the_most_specific_route_of_each_waste_type():
+    # A route naming the settlement beats one listing its local community,
+    # which beats one for the whole municipality; "brez"/"razen" leave
+    # settlements out.
+    assert _jkpg_days("Dobrepolje", "Hočevje") == {
+        ("2026-12-22", "Preostanek odpadkov")
+    }
+    assert _jkpg_days("Dobrepolje", "Podpeč") == {("2026-12-21", "Preostanek odpadkov")}
+    assert _jkpg_days("Ivančna Gorica", "Malo Hudo") == {
+        ("2026-12-21", "Mešana embalaža"),
+        ("2026-12-23", "Biološki odpadki"),
+    }
+    assert _jkpg_days("Ivančna Gorica", "Spodnja Draga") == {
+        ("2026-12-23", "Mešana embalaža"),
+        ("2026-12-23", "Biološki odpadki"),
+    }
+    assert _jkpg_days("Ivančna Gorica", "Mevce") == {
+        ("2026-12-22", "Mešana embalaža"),
+        ("2026-12-21", "Biološki odpadki"),
+    }
+    assert _jkpg_days("Ivančna Gorica", "Višnja Gora") == {
+        ("2026-12-22", "Mešana embalaža"),
+        ("2026-12-23", "Biološki odpadki"),
+    }
+
+
+def test_jkpg_si_reads_hand_typed_route_texts():
+    # "Bojani Vrh"/"Bojavni Vrh" for Bojanji Vrh, a shared noun ("Velike in Male
+    # Kompolje"), "KS Sobtače", "KSTemenica".
+    for settlement in ("Bojanji Vrh", "Male Kompolje", "Sušica", "Sobrače", "Temenica"):
+        assert _jkpg_days("Ivančna Gorica", settlement) == {
+            ("2026-12-23", "Mešana embalaža"),
+            ("2026-12-21", "Biološki odpadki"),
+        }, settlement
+    # Abbreviations ("Sp. Blato", "M. in V." for Mala and Velika); a first part
+    # alone ("Mali Vrh", "Hrastje") names the settlement when no other shares it.
+    assert _jkpg_days("Grosuplje", "Mala Stara vas") == {  # codespell:ignore vas
+        ("2026-12-22", "Mešana embalaža"),
+        ("2026-12-24", "Biološki odpadki"),
+    }
+    assert _jkpg_days("Grosuplje", "Spodnje Blato") == {
+        ("2026-12-23", "Mešana embalaža"),
+        ("2026-12-24", "Biološki odpadki"),
+    }
+    assert _jkpg_days("Grosuplje", "Mali Vrh pri Šmarju") == {
+        ("2026-12-23", "Mešana embalaža"),
+        ("2026-12-24", "Biološki odpadki"),
+    }
+    assert _jkpg_days("Grosuplje", "Hrastje pri Grosupljem") == {
+        ("2026-12-23", "Mešana embalaža")
+    }
+    assert _jkpg_days("Grosuplje", "Brvace") == {("2026-12-21", "Mešana embalaža")}
+    # The "c." of "Adamičeve c." is no abbreviation of Cikava.
+    assert _jkpg_days("Grosuplje", "Cikava") == {
+        ("2026-12-23", "Mešana embalaža"),
+        ("2026-12-25", "Biološki odpadki"),
+    }
+
+
+def test_jkpg_si_include_and_exclude_pick_routes():
+    from waste_collection_schedule.exceptions import (
+        SourceArgumentException,
+        SourceArgumentNotFound,
+    )
+
+    # Grosuplje town is split by streets: three packaging routes name it.
+    with pytest.raises(SourceArgumentException) as split:
+        _jkpg_days("Grosuplje", "Grosuplje")
+    assert type(split.value) is SourceArgumentException
+    assert split.value.argument == "include"
+    south = {("2026-12-22", "Mešana embalaža"), ("2026-12-24", "Biološki odpadki")}
+    assert _jkpg_days("Grosuplje", "Grosuplje", include="juzno od adamiceve") == south
+    assert (
+        _jkpg_days("Grosuplje", "Grosuplje", exclude=["severno od Adamičeve"]) == south
+    )
+    # No published bio waste route names Šmarje-Sap; include can still pick one.
+    assert _jkpg_days("Grosuplje", "Šmarje-Sap") == {("2026-12-23", "Mešana embalaža")}
+    assert _jkpg_days("Grosuplje", "Šmarje-Sap", include="Mali Vrh in Veliki vrh") == {
+        ("2026-12-23", "Mešana embalaža"),
+        ("2026-12-24", "Biološki odpadki"),
+    }
+
+    with pytest.raises(SourceArgumentNotFound) as unknown_phrase:
+        _jkpg_days("Grosuplje", "Grosuplje", include="Adamičeve stavbe")
+    assert unknown_phrase.value.argument == "include"
+    with pytest.raises(SourceArgumentNotFound) as no_route:
+        _jkpg_days("Grosuplje", "Velika Ilova Gora")
+    assert no_route.value.argument == "settlement"
+
+
+def test_jkpg_si_keeps_every_campaign_stop(caplog):
+    # Hazardous waste and electronics come in campaigns: one afternoon, stops in
+    # named settlements. Stops of one settlement on two days are no conflict, and
+    # the regular collections stay; for a regular waste type they are one.
+    import logging
+
+    from waste_collection_schedule.exceptions import SourceArgumentException
+    from waste_collection_schedule.service.JkpgSi import SettlementRoutes
+
+    def stops(category):
+        return [
+            {
+                "start_date": f"{day} 00:00:00",
+                "title": f"{category} &#8211; Občina Dobrepolje",
+                "description": f"<p>{text}</p>",
+                "categories": [{"name": category}],
+                "venue": {"venue": "Občina Dobrepolje"},
+            }
+            for day, text in (
+                ("2027-01-15", "Hočevje, parkirišče pri gasilnem domu"),
+                ("2027-01-16", "Hočevje, parkirišče pri šoli"),
+            )
+        ]
+
+    source = SimpleNamespace(
+        params={"municipality": "Dobrepolje", "settlement": "Hočevje"}
+    )
+    hazardous = "Nevarni odpadki iz gospodinjstev"
+    with caplog.at_level(
+        logging.WARNING, logger="waste_collection_schedule.service.JkpgSi"
+    ):
+        rows = SettlementRoutes()(_jkpg_events() + stops(hazardous), source)
+        days = {(day.isoformat(), category) for day, category in rows}
+    assert days == {
+        ("2026-12-22", "Preostanek odpadkov"),
+        ("2027-01-15", hazardous),
+        ("2027-01-16", hazardous),
+    }
+    assert hazardous in caplog.text
+
+    with pytest.raises(SourceArgumentException):
+        list(SettlementRoutes()(_jkpg_events() + stops("Steklena embalaža"), source))
+
+
+def test_jkpg_si_resolves_and_lists_settlements():
+    from waste_collection_schedule.exceptions import (
+        SourceArgumentNotFoundWithSuggestions,
+        SourceArgumentRequiredWithSuggestions,
+    )
+    from waste_collection_schedule.service.JkpgSi import (
+        SETTLEMENTS,
+        resolve,
+        settlement_choices,
+    )
+
+    assert resolve("Občina Grosuplje", "smarje sap") == (
+        "Grosuplje",
+        "Šmarje-Sap",
+        "Šmarje - Sap",
+    )
+    with pytest.raises(SourceArgumentRequiredWithSuggestions) as missing:
+        resolve(" ", "Sušica")
+    assert missing.value.argument == "municipality"
+    with pytest.raises(SourceArgumentNotFoundWithSuggestions) as elsewhere:
+        resolve("Dobrepolje", "Sušica")
+    assert elsewhere.value.argument == "settlement"
+    assert "Hočevje" in elsewhere.value.suggestions
+
+    assert settlement_choices("municipality", {}) == [
+        "Dobrepolje",
+        "Grosuplje",
+        "Ivančna Gorica",
+    ]
+    dobrepolje = settlement_choices("settlement", {"municipality": "Dobrepolje"})
+    assert len(dobrepolje) == 24
+    # Slovene alphabetical order: Č after C.
+    assert dobrepolje[:4] == [
+        "Bruhanja vas",  # codespell:ignore vas
+        "Cesta",
+        "Četež pri Strugah",
+        "Hočevje",
+    ]
+    assert settlement_choices("settlement", {"municipality": "Ljubljana"}) == []
+    # A settlement listed under two communities would silently lose one.
+    for municipality, communities in SETTLEMENTS.items():
+        names = [name for settlements in communities.values() for name in settlements]
+        assert len(names) == len(set(names)), municipality

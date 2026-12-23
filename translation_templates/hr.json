@@ -2,7 +2,9 @@
   "title": "Raspored odvoza otpada",
   "config": {
     "abort": {
-      "already_configured": "Ovaj je izvor već konfiguriran."
+      "already_configured": "Ovaj je izvor već konfiguriran.",
+      "reconfigure_successful": "Ponovna konfiguracija bila je uspješna",
+      "reconfigure_failed": "Nije moguće pronaći postojeći unos."
     },
     "step": {
       "user": {
@@ -82,9 +84,12 @@
         "data": {
           "calendar_title": "Naziv kalendara",
           "app_id": "ID aplikacije",
+          "exclude": "Isključi rute s tekstom",
           "f_abfallarten": "Vrste otpada",
           "hpid": "ID početne stranice",
+          "include": "Uključi rute s tekstom",
           "key": "API ključ",
+          "house_number": "Kućni broj",
           "municipality": "Općina",
           "ort": "Četvrt",
           "realmid": "ID realma",
@@ -94,7 +99,9 @@
         },
         "data_description": {
           "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
-          "f_abfallarten": "Neobavezni filtar: vrste otpada koje treba uključiti."
+          "exclude": "Neobavezno: tekstovi iz opisa rute, odvojeni zarezima. Ruta koja sadrži jedan od njih se izostavlja.",
+          "f_abfallarten": "Neobavezni filtar: vrste otpada koje treba uključiti.",
+          "include": "Neobavezno: tekstovi iz opisa rute, odvojeni zarezima. Ruta koja sadrži jedan od njih ima prednost za svoju vrstu otpada."
         }
       },
       "reconfigure": {
@@ -241,6 +248,13 @@
     }
   },
   "selector": {
+    "collection_plan": {
+      "options": {
+        "none": "Nema odvoza",
+        "free": "Besplatan odvoz",
+        "paid": "Plaćeni odvoz"
+      }
+    },
     "details_format": {
       "options": {
         "types_in_days": "Vrste i odbrojavanje",
@@ -512,6 +526,10 @@
           }
         }
       }
+    },
+    "fetch_failed": {
+      "title": "{title}: datumi odvoza više se ne mogu dohvatiti",
+      "description": "Za **{title}** nije bilo moguće dohvatiti nove datume odvoza. Datumi koji se još prikazuju mogu biti zastarjeli.\n\nZadnje uspješno dohvaćanje: {last_success}\n\nPogreška:\n\n> {error}\n\nProvjerite postavke ovog unosa i ispravite ih pomoću opcije *Ponovno konfiguriraj*. Ova poruka nestaje nakon sljedećeg uspješnog dohvaćanja."
     }
   },
   "entity": {

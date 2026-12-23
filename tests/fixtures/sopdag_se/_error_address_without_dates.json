@@ -1,0 +1,66 @@
+{
+  "recorded_at": "2026-12-15",
+  "interactions": [
+    {
+      "key": "GET https://sopdag.se/api/v1/search fa286df483",
+      "method": "GET",
+      "url": "https://sopdag.se/api/v1/search",
+      "final_url": "https://sopdag.se/api/v1/search?kommun=0180&q=Storgatan+1%2C+Stockholm",
+      "body": "{\"params\":[[\"kommun\",\"0180\"],[\"q\",\"Storgatan 1, Stockholm\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "date": "Tue, 15 Dec 2026 12:45:58 GMT",
+        "content-type": "application/json",
+        "cache-control": "public, max-age=300",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "cross-origin-opener-policy": "same-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), interest-cohort=()",
+        "referrer-policy": "same-origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=%2BM8k6dz1QeLewu2YEd5QAiLR5aWfeUQnjeoguQN6BpTH6DmweBnv8j1fxnYtPcC%2ByDBDARtW3V9iN41vKqoseEJAUWn%2FUJNdB%2BdsPfB7BR8MXs%2BICRzNOjPgcSs%3D\"}]}",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "content-encoding": "zstd",
+        "server": "cloudflare",
+        "cf-ray": "a6a58c643a7f5000-CPH",
+        "alt-svc": "h3=\":443\"; ma=86400"
+      },
+      "content_b64": "eyJoaXRzIjpbeyJzb3VyY2VJZCI6InN0b2NraG9sbSIsInJlZiI6IlN0b3JnYXRhbiAxLCBTdG9ja2hvbG0sIDExNCA0NCIsImxhYmVsIjoiU3RvcmdhdGFuIDEsIFN0b2NraG9sbSIsInN0cmVldCI6IlN0b3JnYXRhbiAxIiwibG9jYWxpdHkiOiJTdG9ja2hvbG0ifV0sInN1cHBvcnRlZCI6dHJ1ZSwicGFydGlhbCI6ZmFsc2V9"
+    },
+    {
+      "key": "GET https://sopdag.se/api/v1/schedule 78ffa4d109",
+      "method": "GET",
+      "url": "https://sopdag.se/api/v1/schedule",
+      "final_url": "https://sopdag.se/api/v1/schedule?source=stockholm&ref=Storgatan+1%2C+Stockholm%2C+114+44",
+      "body": "{\"params\":[[\"ref\",\"Storgatan 1, Stockholm, 114 44\"],[\"source\",\"stockholm\"]]}",
+      "status": 422,
+      "encoding": "utf-8",
+      "headers": {
+        "date": "Tue, 15 Dec 2026 12:45:58 GMT",
+        "content-type": "application/json",
+        "cache-control": "private, max-age=600",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "cross-origin-opener-policy": "same-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), interest-cohort=()",
+        "referrer-policy": "same-origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=jQosu8oKb5iIY%2B6gLE7JBfs5WKcl%2FxE9vHx0qH7272jjLaBxFYhlP%2Fik7RAGmMwH%2BbEerhThZmmTxHcaaTTUJ%2F1KmZrNC%2Brn1VigYQet6BpM%2Bxr%2FdU4X1capT08%3D\"}]}",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "server": "cloudflare",
+        "cf-ray": "a6a58c673ccb5000-CPH",
+        "alt-svc": "h3=\":443\"; ma=86400"
+      },
+      "content_b64": "eyJlcnJvciI6Im5vX3NjaGVkdWxlIiwicmVhc29uIjoibXVsdGlfZmFtaWx5Iiwic291cmNlIjp7ImlkIjoic3RvY2tob2xtIiwibmFtZSI6IlN0b2NraG9sbSBWYXR0ZW4gb2NoIEF2ZmFsbCIsIndlYnNpdGUiOiJodHRwczovL3d3dy5zdG9ja2hvbG12YXR0ZW5vY2hhdmZhbGwuc2UvdmlsbGEtb2NoLXJhZGh1cy9hdmZhbGxzdGphbnN0ZXIvbmFyLWtvbW1lci1zb3BiaWxlbi8ifSwia29tbXVuIjoiMDE4MCJ9"
+    }
+  ],
+  "expected_error": {
+    "type": "SourceArgumentNotFound",
+    "message": "We could not find values for the argument 'address' with the value 'Storgatan 1, Stockholm', the waste operator publishes no collection dates for this address (common for apartment buildings and businesses)."
+  }
+}

@@ -1,0 +1,114 @@
+---
+# Municipality/zone registry for the contarina_it source (Contarina, Priula
+# basin, province of Treviso). Build-time only: each entry becomes its own
+# listing with the zone pre-filled, via regions.from_yaml().
+# Zone ids verified against the Contarina ICS endpoint on 2026-12-22:
+# 54 zones (ids 1-56, 39 and 48 absent) for 49 municipalities.
+- title: Treviso - cintura urbana
+  zone: Treviso - cintura urbana
+- title: Treviso - fuori mura
+  zone: Treviso - fuori mura
+- title: Treviso - centro storico
+  zone: Treviso - centro storico
+- title: Arcade
+  zone: Arcade
+- title: Breda di Piave
+  zone: Breda di Piave
+- title: Carbonera
+  zone: Carbonera
+- title: Casale sul Sile
+  zone: Casale sul Sile
+- title: Casier
+  zone: Casier
+- title: Giavera del Montello
+  zone: Giavera del Montello
+- title: Maserada sul Piave
+  zone: Maserada sul Piave
+- title: Monastier di Treviso
+  zone: Monastier di Treviso
+- title: Morgano
+  zone: Morgano
+- title: Nervesa della Battaglia
+  zone: Nervesa della Battaglia
+- title: Paese
+  zone: Paese
+- title: Ponzano Veneto
+  zone: Ponzano Veneto
+- title: Povegliano
+  zone: Povegliano
+- title: Preganziol
+  zone: Preganziol
+- title: Quinto di Treviso
+  zone: Quinto di Treviso
+- title: Roncade
+  zone: Roncade
+- title: San Biagio di Callalta
+  zone: San Biagio di Callalta
+- title: Silea
+  zone: Silea
+- title: Spresiano
+  zone: Spresiano
+- title: Susegana
+  zone: Susegana
+- title: Villorba
+  zone: Villorba
+- title: Volpago del Montello
+  zone: Volpago del Montello
+- title: Zenson di Piave
+  zone: Zenson di Piave
+- title: Zero Branco
+  zone: Zero Branco
+- title: Altivole
+  zone: Altivole
+- title: Asolo - centro storico
+  zone: Asolo - centro storico
+- title: Asolo - fuori centro storico
+  zone: Asolo - fuori centro storico
+- title: Borso del Grappa
+  zone: Borso del Grappa
+- title: Caerano di San Marco
+  zone: Caerano di San Marco
+- title: Castelcucco
+  zone: Castelcucco
+- title: Castelfranco Veneto - centro storico
+  zone: Castelfranco Veneto - centro storico
+- title: Castelfranco Veneto - fuori centro storico
+  zone: Castelfranco Veneto - fuori centro storico
+- title: Castello di Godego
+  zone: Castello di Godego
+- title: Cavaso del Tomba
+  zone: Cavaso del Tomba
+- title: Cornuda
+  zone: Cornuda
+- title: Crocetta del Montello
+  zone: Crocetta del Montello
+- title: Fonte
+  zone: Fonte
+- title: Istrana
+  zone: Istrana
+- title: Loria
+  zone: Loria
+- title: Maser
+  zone: Maser
+- title: Monfumo
+  zone: Monfumo
+- title: Montebelluna - centro storico
+  zone: Montebelluna - centro storico
+- title: Montebelluna - fuori centro storico
+  zone: Montebelluna - fuori centro storico
+- title: Pederobba
+  zone: Pederobba
+- title: Possagno
+  zone: Possagno
+- title: Resana
+  zone: Resana
+- title: Riese Pio X
+  zone: Riese Pio X
+- title: San Zenone degli Ezzelini
+  zone: San Zenone degli Ezzelini
+- title: Trevignano
+  zone: Trevignano
+- title: Vedelago
+  zone: Vedelago
+- title: Pieve del Grappa
+  zone: Pieve del Grappa

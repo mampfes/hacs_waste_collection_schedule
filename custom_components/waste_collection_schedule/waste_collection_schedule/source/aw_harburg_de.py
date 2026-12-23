@@ -129,6 +129,8 @@ class Source(BaseSource):
     URL = "https://www.landkreis-harburg.de"
     COUNTRY = "de"
     RAISE_ON_EMPTY = True
+    # In December the site only offers next year; the rest of this year is PDF-only.
+    KEEP_CURRENT_YEAR = True
     WASTE_TYPES: ClassVar[list] = [
         wt.GARDEN_WASTE,
         wt.GENERAL_WASTE,

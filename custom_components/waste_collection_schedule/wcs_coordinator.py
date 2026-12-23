@@ -1,7 +1,5 @@
 import asyncio
 import datetime
-import hashlib
-import json
 import logging
 from copy import copy
 from dataclasses import dataclass, field
@@ -12,6 +10,7 @@ import homeassistant.util.dt as dt_util
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import CALLBACK_TYPE, HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.dispatcher import dispatcher_send
 from homeassistant.helpers.event import (
@@ -23,6 +22,7 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, Upda
 
 from . import const
 from .waste_collection_schedule import CollectionAggregator, SourceShell
+from .waste_collection_schedule.schedule_cache_key import ScheduleCacheKey
 from .waste_collection_schedule.service.DeviceKeyStore import get_device_key_store
 
 _LOGGER = logging.getLogger(__name__)
@@ -32,6 +32,10 @@ CACHE_STORAGE_VERSION = 1
 FETCH_STATES = f"{const.DOMAIN}_fetch_states"
 # minutes between fetch retries while running on cached data; the last repeats
 CACHE_RETRY_MINUTES = (5, 15, 60)
+# days without a successful fetch, on top of the fetch interval, before a repair
+FETCH_ISSUE_GRACE_DAYS = 2
+# characters of the error shown in a repair; the log has all of it
+FETCH_ISSUE_ERROR_LENGTH = 300
 # options that shape the fetched entries besides customize, see SourceShell.create
 CACHE_KEY_OPTIONS = (
     const.CONF_DAY_OFFSET,
@@ -55,6 +59,11 @@ def cache_store(hass: HomeAssistant, entry_id: str) -> Store:
     return Store(
         hass, CACHE_STORAGE_VERSION, f"{const.DOMAIN}.cache.{entry_id}", private=True
     )
+
+
+def fetch_issue_id(entry_id: str) -> str:
+    """Return the ID of the repair issue for an entry that keeps failing."""
+    return f"fetch_failed_{entry_id}"
 
 
 class WCSCoordinator(DataUpdateCoordinator[dict[str, Any]]):
@@ -114,14 +123,12 @@ class WCSCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._setup_timed_out = False
         # Fixed at creation: a fetch that outlives a reconfigure must not save
         # the old address's schedule under the new configuration's key.
-        shaping = [
+        self._schedule_cache_key = ScheduleCacheKey(
             source,
             {k: config_entry.options.get(k) for k in CACHE_KEY_OPTIONS},
-            # pairs, not a dict: glob rules match in definition order
-            list(config_entry.options.get(const.CONF_CUSTOMIZE, {}).items()),
-        ]
-        dump = json.dumps(shaping, sort_keys=True, default=str)
-        self._cache_key = hashlib.sha256(dump.encode()).hexdigest()
+            config_entry.options.get(const.CONF_CUSTOMIZE, {}),
+        )
+        self._cache_key = self._schedule_cache_key.digest
         self._fetch_tracker: CALLBACK_TYPE | None = None
         self._day_switch_tracker: CALLBACK_TYPE | None = None
         self._midnight_tracker: CALLBACK_TYPE | None = None
@@ -163,7 +170,9 @@ class WCSCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             async with self._fetch_state.cache_lock:
                 data = await self._store.async_load()
             # a reconfigured entry keeps its ID; never show the old address's dates
-            if not isinstance(data, dict) or data.get("key") != self._cache_key:
+            if not isinstance(data, dict) or not self._schedule_cache_key.matches(
+                data.get("key")
+            ):
                 return False
             entries, sensor_entries = (
                 [Collection.from_storage_dict(e) for e in data[key]]
@@ -291,7 +300,7 @@ class WCSCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         )
 
     @callback
-    async def _fetch_callback(self, *_):
+    def _fetch_callback(self, *_) -> None:
         # cancel a still pending delayed fetch before scheduling a new one so
         # that repeated triggers cannot stack up multiple fetch callbacks
         if self._fetch_later_unsub:
@@ -307,7 +316,7 @@ class WCSCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         )
 
     @callback
-    async def _update_sensors_callback(self, *_):
+    def _update_sensors_callback(self, *_) -> None:
         dispatcher_send(self._hass, const.UPDATE_SENSORS_SIGNAL)
 
     async def _fetch_now(self, *_) -> bool:
@@ -319,6 +328,46 @@ class WCSCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             self._hass.async_create_background_task(
                 self._async_fetch_locked(), "Waste collection provider fetch"
             )
+        )
+
+    @callback
+    def _report_failed_fetch(self) -> None:
+        """Raise a repair issue if the source is unlikely to recover on its own."""
+        # same package as the sources, whose exceptions are checked here
+        from waste_collection_schedule.exceptions import SourcePermanentError
+
+        error = self.shell.last_error
+        last_success = self.shell.refreshtime
+        max_age = datetime.timedelta(
+            days=self._fetch_interval_days + FETCH_ISSUE_GRACE_DAYS
+        )
+        # without a last success Home Assistant already shows the failed setup
+        overdue = (
+            last_success is not None
+            and datetime.datetime.now() - last_success > max_age
+        )
+        if not overdue and not isinstance(error, SourcePermanentError):
+            return
+        # a blank line would end the quote around the error in the issue text
+        message = " ".join(f"{type(error).__name__}: {error}".split())
+        if len(message) > FETCH_ISSUE_ERROR_LENGTH:
+            message = f"{message[: FETCH_ISSUE_ERROR_LENGTH - 1]}…"
+        ir.async_create_issue(
+            self._hass,
+            const.DOMAIN,
+            fetch_issue_id(self.config_entry.entry_id),
+            is_fixable=False,
+            severity=ir.IssueSeverity.WARNING,
+            translation_key="fetch_failed",
+            translation_placeholders={
+                "title": self.config_entry.title,
+                "error": message,
+                "last_success": (
+                    last_success.strftime("%Y-%m-%d %H:%M")
+                    if last_success
+                    else "unknown"
+                ),
+            },
         )
 
     async def _async_fetch_locked(self) -> bool:
@@ -347,7 +396,7 @@ class WCSCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 self._last_fetch_date is not None
                 and (today - self._last_fetch_date).days < self._fetch_interval_days
             ):
-                await self._update_sensors_callback()
+                self._update_sensors_callback()
                 return True
 
             if self.shell:
@@ -376,6 +425,11 @@ class WCSCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     self._fetch_state.last_success = self
                     async with self._fetch_state.cache_lock:
                         if not self._superseded:
+                            ir.async_delete_issue(
+                                self._hass,
+                                const.DOMAIN,
+                                fetch_issue_id(self.config_entry.entry_id),
+                            )
                             await self._store.async_save(
                                 {
                                     "key": self._cache_key,
@@ -390,6 +444,10 @@ class WCSCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                                     "raw_labels": self.shell.raw_labels,
                                 }
                             )
+                elif not self._superseded and (
+                    self._setup_timed_out or not self._shutdown_requested
+                ):
+                    self._report_failed_fetch()
                 if self._shutdown_requested:
                     return False
                 if fetch_succeeded:
@@ -400,7 +458,7 @@ class WCSCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     if device_store:
                         await device_store.async_save()
 
-            await self._update_sensors_callback()
+            self._update_sensors_callback()
             return fetch_succeeded if self.shell else True
         finally:
             self._fetch_lock.release()

@@ -1,0 +1,31 @@
+---
+title: Donnersbergkreis
+url: https://www.donnersberg.de
+howto:
+  de: |
+    Die Termine kommen aus der "Abfall-App Donnersbergkreis" (Softwareentwicklung Roth). Für den Donnersbergkreis gibt es keine Kalender-Webseite, der Link wird daher von Hand zusammengesetzt:
+
+    `https://abfallapp.softwareentwicklung-roth.de/2026/KIB/<Ort>/ics/de?abfallart_Restabfall=on&abfallart_Bioabfall=on&abfallart_Papier=on&abfallart_GelberSack=on&abfallart_GelbeTonne=on`
+
+    - Ersetzen Sie `<Ort>` durch Ihren Ort, so wie er in der Abfall-App steht.
+    - Orte, die in der App nach Straßen aufgeteilt sind (Eisenberg, Kirchheimbolanden, Rockenhausen, Winnweiler), brauchen zusätzlich die Straße: `.../KIB/<Ort>/<Straße>/ics/de?...`.
+    - Die genaue Schreibweise von Ort und Straße im Link (z. B. `Alte_B_40`, `Albrecht-Duerer-Strasse`) steht in der Ortsliste <https://abfallapp.softwareentwicklung-roth.de/2026/KIB/> bzw. in deren `strassen`-Links, jeweils unter `muellkalender`.
+    - Nicht benötigte Abfallarten können Sie aus dem Link entfernen.
+    - Die Jahreszahl im Link bitte nicht durch `{%Y}` ersetzen: Jeder Jahrespfad liefert alle kommenden Termine, und im Dezember würden sonst zwei Jahrespfade abgefragt und alle Termine doppelt angelegt. Ältere Jahrespfade bleiben laut Entwickler gültig.
+    - Der Entwickler der App bittet, höchstens einmal pro Woche abzufragen. Bitte setzen Sie `fetch_interval_days: 7`.
+  en: |
+    The dates come from the "Abfall-App Donnersbergkreis" (Softwareentwicklung Roth). Donnersbergkreis has no calendar web page, so the link is put together by hand:
+
+    `https://abfallapp.softwareentwicklung-roth.de/2026/KIB/<town>/ics/de?abfallart_Restabfall=on&abfallart_Bioabfall=on&abfallart_Papier=on&abfallart_GelberSack=on&abfallart_GelbeTonne=on`
+
+    - Replace `<town>` with your town as shown in the app.
+    - Towns that the app splits into streets (Eisenberg, Kirchheimbolanden, Rockenhausen, Winnweiler) also need the street: `.../KIB/<town>/<street>/ics/de?...`.
+    - The exact spelling of town and street in the link (e.g. `Alte_B_40`, `Albrecht-Duerer-Strasse`) is in the town list <https://abfallapp.softwareentwicklung-roth.de/2026/KIB/> and its `strassen` links, under `muellkalender`.
+    - Remove waste types you don't need from the link.
+    - Don't replace the year in the link with `{%Y}`: each year path returns all upcoming dates, so in December two year paths would be fetched and every date would appear twice. According to the developer, older year paths stay valid.
+    - The app's developer asks to be queried at most once a week. Please set `fetch_interval_days: 7`.
+test_cases:
+  Stetten:
+    url: https://abfallapp.softwareentwicklung-roth.de/2026/KIB/Stetten/ics/de?abfallart_Restabfall=on&abfallart_Bioabfall=on&abfallart_Papier=on&abfallart_GelberSack=on&abfallart_GelbeTonne=on
+  Kirchheimbolanden, Alte B 40:
+    url: https://abfallapp.softwareentwicklung-roth.de/2026/KIB/Kirchheimbolanden/Alte_B_40/ics/de?abfallart_Restabfall=on&abfallart_Bioabfall=on&abfallart_Papier=on&abfallart_GelberSack=on&abfallart_GelbeTonne=on

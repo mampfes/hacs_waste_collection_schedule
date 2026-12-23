@@ -55,8 +55,10 @@ class Source(BaseSource):
     RAISE_ON_EMPTY = True
 
     WASTE_TYPES: ClassVar[list] = [
+        wt.GENERAL_WASTE,
         wt.HAZARDOUS,
         wt.ORGANIC,
+        wt.OTHER,
         wt.PAPER,
         wt.RECYCLABLES,
     ]
@@ -95,5 +97,10 @@ class Source(BaseSource):
             "Bio": wt.ORGANIC,
             "Paper": wt.PAPER,
             "Recycle": wt.RECYCLABLES,
-        }
+            # The sticker colour is the household's rhythm.
+            "Restmüll blauer Aufkleber": wt.GENERAL_WASTE,
+            "Restmüll grüner Aufkleber": wt.GENERAL_WASTE,
+            "Altreifen": wt.OTHER,
+        },
+        carry_raw_label=True,
     )

@@ -4,6 +4,13 @@ from typing import Any, Generic, TypeVar
 T = TypeVar("T")
 
 
+class SourcePermanentError(Exception):
+    """The source cannot fetch again until the user changes its configuration.
+
+    This should be raised only if retrying is known to be pointless, e.g. because the provider retired an API key. Home Assistant then reports the problem right away, so do not raise it for errors that can be temporary, like a generic HTTP 403.
+    """
+
+
 class SourceArgumentExceptionMultiple(Exception):
     """Error base class for errors associated with multiple arguments."""
 
