@@ -9,7 +9,7 @@ from pdfminer.layout import LTChar, LTRect, LTTextLine
 from waste_collection_schedule import Collection, Icons  # type: ignore[attr-defined]
 
 TITLE = "Communauté d'Agglomération du Pays de Saint-Omer"
-URL = "https://www.ca-pso.fr/"
+URL = "https://www.ca-pso.fr/quotidien/dechets/calendrier-2027/"
 DESCRIPTION = "Source for ca-pso.fr ,  france."
 YEAR_URL = {2027: "/wp-content/uploads/2026/11/CAL_2027-"}
 TEST_CASES = {
@@ -142,12 +142,18 @@ def extraire(pdf):
 
 
 class Source:
-    def __init__(self, city, year):
+    def __init__(self, city):
         self._city = str(city)
         self._year = year
 
     def fetch(self):
-        r = requests.get(f"{URL}{YEAR_URL[self._year]}{self._city}.pdf")
+        r = requests.get(URL)
+        CITYHREF=  re.compile(f'<a href="([^"]*)" .*>{self._city}<\\/a>')
+        match = CITYHREF.search(r.text)
+        PDF_Url= match.group(1) if match else None
+        if PDF_Url  is None:
+            raise ValueError(f"PDF URL not found for city: {self._city}")
+        r = requests.get(PDF_Url)
         r.raise_for_status()
         pdf_memory_file = BytesIO()
         pdf_memory_file.write(r.content)
