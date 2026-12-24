@@ -56,7 +56,7 @@ class Source(BaseSource):
     # any normalisation come from field_terms.py in all five languages:
     # uprn(), postcode(), address(), street_address(), city(), street(),
     # house_number(), district(), municipality(), location_id(),
-    # customer_number(), coords(), dropdown(), dependent_select(), alternatives().
+    # customer_number(), location(), dropdown(), dependent_select(), alternatives().
     # text_field() is only for a field with no standard concept, and writing a
     # label a term already defines is a test failure, not a style preference.
     # Use optional=True / default=... rather than dataclasses.replace.
