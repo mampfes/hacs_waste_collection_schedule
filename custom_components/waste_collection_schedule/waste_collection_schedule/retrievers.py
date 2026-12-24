@@ -93,6 +93,10 @@ def _plain_headers(headers: HeadersType) -> dict[str, str] | None:
 # is never blocked for long.
 DEFAULT_MAX_RETRY_AFTER: float = 15.0
 
+# Upper bound for a parsed Retry-After. A longer (or absurd) value would skip the
+# host until Home Assistant restarts, or overflow the deadline's datetime.
+_RETRY_AFTER_CEILING: float = 24 * 60 * 60
+
 # Per-host rate-limit cooldowns: lowercase host -> (monotonic_deadline, wall_deadline).
 _HOST_COOLDOWNS: dict[str, tuple[float, float]] = {}
 _HOST_COOLDOWNS_LOCK = threading.Lock()
@@ -148,8 +152,8 @@ def _parse_retry_after(headers: Any, *, now: float | None = None) -> float | Non
     """Parse an HTTP Retry-After header into a non-negative delay in seconds.
 
     Supports both delta-seconds (e.g. ``"120"``) and HTTP-date values per
-    RFC 9110 §10.2.3. Past HTTP-dates clamp to ``0.0``; missing or invalid
-    headers return ``None``.
+    RFC 9110 §10.2.3. Past HTTP-dates clamp to ``0.0`` and delays above one day
+    to one day; missing or invalid headers return ``None``.
     """
     raw = _get_retry_after_header(headers)
     if raw is None:
@@ -165,7 +169,7 @@ def _parse_retry_after(headers: Any, *, now: float | None = None) -> float | Non
     if seconds is not None:
         if not math.isfinite(seconds) or seconds < 0:
             return None
-        return seconds
+        return min(seconds, _RETRY_AFTER_CEILING)
 
     try:
         retry_dt = parsedate_to_datetime(raw)
@@ -176,7 +180,7 @@ def _parse_retry_after(headers: Any, *, now: float | None = None) -> float | Non
     if retry_dt.tzinfo is None:
         retry_dt = retry_dt.replace(tzinfo=datetime.UTC)
     now_ts = time.time() if now is None else now
-    return max(0.0, retry_dt.timestamp() - now_ts)
+    return min(max(0.0, retry_dt.timestamp() - now_ts), _RETRY_AFTER_CEILING)
 
 
 def _cooldown_host(url: str) -> str | None:
@@ -278,6 +282,8 @@ def _send_with_retry_after(
     if status == 503 and delay is None:
         return response
 
+    # Waiting does not get past a challenge, and its own error is clearer.
+    _raise_on_cloudflare_challenge(response, url)
     if delay is not None and delay <= max_retry_after:
         _LOGGER.debug(
             "%s returned HTTP %s with Retry-After=%.1fs; waiting and retrying once",
@@ -294,6 +300,7 @@ def _send_with_retry_after(
         delay = _parse_retry_after(getattr(response, "headers", None))
         if status == 503 and delay is None:
             return response
+        _raise_on_cloudflare_challenge(response, url)
 
     retry_at = _record_host_cooldown(url, delay) if delay is not None else None
     raise _build_rate_limited_error(url, status, response, delay, retry_at)

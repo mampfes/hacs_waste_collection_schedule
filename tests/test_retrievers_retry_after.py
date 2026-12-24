@@ -68,6 +68,13 @@ class TestParseRetryAfter:
         assert retrievers._parse_retry_after({"Retry-After": "inf"}) is None
         assert retrievers._parse_retry_after({"Retry-After": "not-a-date"}) is None
 
+    @pytest.mark.parametrize(
+        "value",
+        ["31536000", "99999999999999", "1e300", "Fri, 31 Dec 9999 23:59:59 GMT"],
+    )
+    def test_clamps_excessive_values_to_one_day(self, value):
+        assert retrievers._parse_retry_after({"Retry-After": value}) == 86400.0
+
 
 class TestRequestRetryAfter:
     def test_short_429_retry_after_waits_and_retries_once(self):
@@ -204,6 +211,31 @@ class TestRequestRetryAfter:
         with pytest.raises(HTTPError) as raised:
             retrievers.Request("https://api.example.test/b")(source)
         assert not isinstance(raised.value, retrievers.RateLimitedError)
+
+    def test_excessive_retry_after_raises_rate_limited_error(self):
+        source = _source()
+        source.session.get.return_value = MagicMock(
+            status_code=429, headers={"Retry-After": "99999999999999"}
+        )
+
+        for _ in range(2):
+            with pytest.raises(retrievers.RateLimitedError):
+                retrievers.Request("https://api.example.test/a")(source)
+        assert source.session.get.call_count == 1
+
+    @pytest.mark.parametrize("extra", [{}, {"Retry-After": "2"}])
+    def test_cloudflare_challenge_keeps_its_own_error(self, extra):
+        source = _source()
+        source.session.get.return_value = MagicMock(
+            status_code=429, headers={"cf-mitigated": "challenge", **extra}
+        )
+
+        with (
+            patch.object(retrievers.time, "sleep") as sleep_mock,
+            pytest.raises(retrievers.CloudflareChallengeError),
+        ):
+            retrievers.Request("https://api.example.test/a")(source)
+        sleep_mock.assert_not_called()
 
     def test_opt_out_disables_retry_after_and_cooldown(self):
         source = _source()
