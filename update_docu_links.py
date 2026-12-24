@@ -489,7 +489,13 @@ def get_source_by_file(file: str) -> tuple[ModuleType, list[SourceInfo]]:
     # source declares PARAMS = (), and testing truthiness left it with the
     # literal ["kwargs"], which is how a "Kwargs" label reached the generated
     # translations for 20 sources (#7142). Its real param list is empty.
-    if params == ["kwargs"] and _is_base_source(source_cls):
+    # Pipeline sources may override __init__ with the YAML argument names
+    # (e.g. ``lat, lon`` for ``coords()``), so the signature is not reliable
+    # either: always take the config-flow form keys from PARAMS. Otherwise a
+    # coords() source with its own __init__ keeps ``lat``/``lon`` here while
+    # its labels are keyed ``location``, and translation generation fails
+    # with KeyError (#8642).
+    if _is_base_source(source_cls):
         params = _ui_param_names(source_cls.PARAMS)
     # New-style (BaseSource) sources carry per-field labels/descriptions on
     # their typed PARAMS instead of PARAM_TRANSLATIONS/PARAM_DESCRIPTIONS dicts.
