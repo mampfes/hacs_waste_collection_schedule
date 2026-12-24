@@ -1053,7 +1053,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Allerød Kommune](/doc/source/perfectwaste_dk.md) / perfectwaste.dk
 - [Assens Forsyning](/doc/source/affaldonline_dk.md) / assensforsyning.dk
 - [Ballerup Kommune](/doc/source/perfectwaste_dk.md) / perfectwaste.dk
-- [Faaborg Forsynings Virksomhed](/doc/source/affaldonline_dk.md) / ffv.dk
+- [Faaborg Forsynings Virksomhed (Faaborg-Midtfyn Kommune)](/doc/source/affaldonline_dk.md) / ffv.dk
 - [Fanø Kommune](/doc/source/affaldonline_dk.md) / fanoe.dk
 - [Favrskov Forsyning](/doc/source/affaldonline_dk.md) / favrskovforsyning.dk
 - [Faxe Kommune](/doc/source/perfectwaste_dk.md) / perfectwaste.dk
