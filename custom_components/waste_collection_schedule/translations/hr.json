@@ -139,13 +139,11 @@
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
         "data": {
           "calendar_title": "Naziv kalendara",
-          "lat": "Geografska širina",
-          "lon": "Geografska dužina"
+          "location": "Lokacija odvoza"
         },
         "data_description": {
           "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
-          "lat": "Odaberite svoju lokaciju na karti.",
-          "lon": "Odaberite svoju lokaciju na karti."
+          "location": "Odaberite svoju lokaciju na karti."
         }
       },
       "reconfigure_app_my_local_services_au": {
@@ -153,12 +151,10 @@
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
         "data": {
           "calendar_title": "Naziv kalendara",
-          "lat": "Geografska širina",
-          "lon": "Geografska dužina"
+          "location": "Lokacija odvoza"
         },
         "data_description": {
-          "lat": "Odaberite svoju lokaciju na karti.",
-          "lon": "Odaberite svoju lokaciju na karti."
+          "location": "Odaberite svoju lokaciju na karti."
         }
       },
       "args_frwa_com_au": {
@@ -979,13 +975,11 @@
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
         "data": {
           "calendar_title": "Naziv kalendara",
-          "latitude": "Geografska širina",
-          "longitude": "Geografska dužina"
+          "location": "Lokacija odvoza"
         },
         "data_description": {
           "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
-          "latitude": "Odaberite svoju lokaciju na karti.",
-          "longitude": "Odaberite svoju lokaciju na karti."
+          "location": "Odaberite svoju lokaciju na karti."
         }
       },
       "reconfigure_bendigo_vic_gov_au": {
@@ -993,12 +987,10 @@
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
         "data": {
           "calendar_title": "Naziv kalendara",
-          "latitude": "Geografska širina",
-          "longitude": "Geografska dužina"
+          "location": "Lokacija odvoza"
         },
         "data_description": {
-          "latitude": "Odaberite svoju lokaciju na karti.",
-          "longitude": "Odaberite svoju lokaciju na karti."
+          "location": "Odaberite svoju lokaciju na karti."
         }
       },
       "args_geelongaustralia_com_au": {
@@ -1255,13 +1247,11 @@
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
         "data": {
           "calendar_title": "Naziv kalendara",
-          "lat": "Geografska širina",
-          "lon": "Geografska dužina"
+          "location": "Lokacija odvoza"
         },
         "data_description": {
           "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
-          "lat": "Odaberite svoju lokaciju na karti.",
-          "lon": "Odaberite svoju lokaciju na karti."
+          "location": "Odaberite svoju lokaciju na karti."
         }
       },
       "reconfigure_melbourne_vic_gov_au": {
@@ -1269,12 +1259,10 @@
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
         "data": {
           "calendar_title": "Naziv kalendara",
-          "lat": "Geografska širina",
-          "lon": "Geografska dužina"
+          "location": "Lokacija odvoza"
         },
         "data_description": {
-          "lat": "Odaberite svoju lokaciju na karti.",
-          "lon": "Odaberite svoju lokaciju na karti."
+          "location": "Odaberite svoju lokaciju na karti."
         }
       },
       "args_melvillecity_com_au": {
@@ -2589,13 +2577,11 @@
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
         "data": {
           "calendar_title": "Naziv kalendara",
-          "lat": "Geografska širina",
-          "lon": "Geografska dužina"
+          "location": "Lokacija odvoza"
         },
         "data_description": {
           "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
-          "lat": "Odaberite svoju lokaciju na karti.",
-          "lon": "Odaberite svoju lokaciju na karti."
+          "location": "Odaberite svoju lokaciju na karti."
         }
       },
       "reconfigure_mitchellshire_vic_gov_au": {
@@ -2603,12 +2589,10 @@
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
         "data": {
           "calendar_title": "Naziv kalendara",
-          "lat": "Geografska širina",
-          "lon": "Geografska dužina"
+          "location": "Lokacija odvoza"
         },
         "data_description": {
-          "lat": "Odaberite svoju lokaciju na karti.",
-          "lon": "Odaberite svoju lokaciju na karti."
+          "location": "Odaberite svoju lokaciju na karti."
         }
       },
       "args_moorabool_vic_gov_au": {
@@ -3239,14 +3223,12 @@
         "data": {
           "calendar_title": "Naziv kalendara",
           "address": "Adresa",
-          "lat": "Geografska širina",
-          "lon": "Geografska dužina"
+          "location": "Lokacija odvoza"
         },
         "data_description": {
           "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
           "address": "Vaša potpuna adresa.",
-          "lat": "Odaberite svoju lokaciju na karti.",
-          "lon": "Odaberite svoju lokaciju na karti."
+          "location": "Odaberite svoju lokaciju na karti."
         }
       },
       "reconfigure_stirling_wa_gov_au": {
@@ -3255,13 +3237,11 @@
         "data": {
           "calendar_title": "Naziv kalendara",
           "address": "Adresa",
-          "lat": "Geografska širina",
-          "lon": "Geografska dužina"
+          "location": "Lokacija odvoza"
         },
         "data_description": {
           "address": "Vaša potpuna adresa.",
-          "lat": "Odaberite svoju lokaciju na karti.",
-          "lon": "Odaberite svoju lokaciju na karti."
+          "location": "Odaberite svoju lokaciju na karti."
         }
       },
       "args_stonnington_vic_gov_au": {
@@ -9218,13 +9198,11 @@
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
         "data": {
           "calendar_title": "Naziv kalendara",
-          "lat": "Geografska širina",
-          "lon": "Geografska dužina"
+          "location": "Lokacija odvoza"
         },
         "data_description": {
           "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
-          "lat": "Odaberite svoju lokaciju na karti.",
-          "lon": "Odaberite svoju lokaciju na karti."
+          "location": "Odaberite svoju lokaciju na karti."
         }
       },
       "reconfigure_rueil_malmaison_fr": {
@@ -9232,12 +9210,10 @@
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
         "data": {
           "calendar_title": "Naziv kalendara",
-          "lat": "Geografska širina",
-          "lon": "Geografska dužina"
+          "location": "Lokacija odvoza"
         },
         "data_description": {
-          "lat": "Odaberite svoju lokaciju na karti.",
-          "lon": "Odaberite svoju lokaciju na karti."
+          "location": "Odaberite svoju lokaciju na karti."
         }
       },
       "args_select_om_com": {
@@ -15529,7 +15505,6 @@
           "altpapier": "Altpapier",
           "bioabfall": "Bioabfall",
           "gelbe_tonne": "Gelbe Tonne",
-          "gelber_sack": "Gelber Sack",
           "municipal": "Municipal",
           "restabfall": "Restabfall"
         },
@@ -15545,7 +15520,6 @@
           "altpapier": "Altpapier",
           "bioabfall": "Bioabfall",
           "gelbe_tonne": "Gelbe Tonne",
-          "gelber_sack": "Gelber Sack",
           "municipal": "Municipal",
           "restabfall": "Restabfall"
         },
@@ -16960,6 +16934,50 @@
         "data_description": {
           "street": "Naziv vaše ulice."
         }
+      },
+      "args_ics_p_42_net_de": {
+        "title": "Konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "file": "File",
+          "headers": "Headers",
+          "impersonate": "Impersonate",
+          "method": "Method",
+          "offset": "Offset",
+          "params": "Params",
+          "regex": "Regex",
+          "split_at": "Split At",
+          "title_template": "Title Template",
+          "url": "URL",
+          "verify_ssl": "Verify Ssl",
+          "version": "Version",
+          "year_field": "Year Field"
+        },
+        "data_description": {
+          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor."
+        }
+      },
+      "reconfigure_ics_p_42_net_de": {
+        "title": "Ponovno konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "file": "File",
+          "headers": "Headers",
+          "impersonate": "Impersonate",
+          "method": "Method",
+          "offset": "Offset",
+          "params": "Params",
+          "regex": "Regex",
+          "split_at": "Split At",
+          "title_template": "Title Template",
+          "url": "URL",
+          "verify_ssl": "Verify Ssl",
+          "version": "Version",
+          "year_field": "Year Field"
+        },
+        "data_description": {}
       },
       "args_bad_wildungen_de": {
         "title": "Konfiguriraj izvor",
@@ -32875,11 +32893,11 @@
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
         "data": {
           "calendar_title": "Naziv kalendara",
-          "uprn": "UPRN"
+          "address": "Adresa"
         },
         "data_description": {
           "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
-          "uprn": "Vaš Unique Property Reference Number (UPRN). Pronađite ga na {url_www_findmyaddress_co_uk}"
+          "address": "Vaša potpuna adresa."
         }
       },
       "reconfigure_nottingham_city_gov_uk": {
@@ -32887,10 +32905,10 @@
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
         "data": {
           "calendar_title": "Naziv kalendara",
-          "uprn": "UPRN"
+          "address": "Adresa"
         },
         "data_description": {
-          "uprn": "Vaš Unique Property Reference Number (UPRN). Pronađite ga na {url_www_findmyaddress_co_uk}"
+          "address": "Vaša potpuna adresa."
         }
       },
       "args_nuneatonandbedworth_gov_uk": {

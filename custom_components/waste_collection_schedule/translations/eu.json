@@ -139,13 +139,11 @@
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
         "data": {
           "calendar_title": "Egutegiaren izenburua",
-          "lat": "Latitudea",
-          "lon": "Longitudea"
+          "location": "Bilketako kokapena"
         },
         "data_description": {
           "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
-          "lat": "Hautatu zure kokapena mapan.",
-          "lon": "Hautatu zure kokapena mapan."
+          "location": "Hautatu zure kokapena mapan."
         }
       },
       "reconfigure_app_my_local_services_au": {
@@ -153,12 +151,10 @@
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
         "data": {
           "calendar_title": "Egutegiaren izenburua",
-          "lat": "Latitudea",
-          "lon": "Longitudea"
+          "location": "Bilketako kokapena"
         },
         "data_description": {
-          "lat": "Hautatu zure kokapena mapan.",
-          "lon": "Hautatu zure kokapena mapan."
+          "location": "Hautatu zure kokapena mapan."
         }
       },
       "args_frwa_com_au": {
@@ -979,13 +975,11 @@
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
         "data": {
           "calendar_title": "Egutegiaren izenburua",
-          "latitude": "Latitudea",
-          "longitude": "Longitudea"
+          "location": "Bilketako kokapena"
         },
         "data_description": {
           "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
-          "latitude": "Hautatu zure kokapena mapan.",
-          "longitude": "Hautatu zure kokapena mapan."
+          "location": "Hautatu zure kokapena mapan."
         }
       },
       "reconfigure_bendigo_vic_gov_au": {
@@ -993,12 +987,10 @@
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
         "data": {
           "calendar_title": "Egutegiaren izenburua",
-          "latitude": "Latitudea",
-          "longitude": "Longitudea"
+          "location": "Bilketako kokapena"
         },
         "data_description": {
-          "latitude": "Hautatu zure kokapena mapan.",
-          "longitude": "Hautatu zure kokapena mapan."
+          "location": "Hautatu zure kokapena mapan."
         }
       },
       "args_geelongaustralia_com_au": {
@@ -1255,13 +1247,11 @@
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
         "data": {
           "calendar_title": "Egutegiaren izenburua",
-          "lat": "Latitudea",
-          "lon": "Longitudea"
+          "location": "Bilketako kokapena"
         },
         "data_description": {
           "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
-          "lat": "Hautatu zure kokapena mapan.",
-          "lon": "Hautatu zure kokapena mapan."
+          "location": "Hautatu zure kokapena mapan."
         }
       },
       "reconfigure_melbourne_vic_gov_au": {
@@ -1269,12 +1259,10 @@
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
         "data": {
           "calendar_title": "Egutegiaren izenburua",
-          "lat": "Latitudea",
-          "lon": "Longitudea"
+          "location": "Bilketako kokapena"
         },
         "data_description": {
-          "lat": "Hautatu zure kokapena mapan.",
-          "lon": "Hautatu zure kokapena mapan."
+          "location": "Hautatu zure kokapena mapan."
         }
       },
       "args_melvillecity_com_au": {
@@ -2589,13 +2577,11 @@
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
         "data": {
           "calendar_title": "Egutegiaren izenburua",
-          "lat": "Latitudea",
-          "lon": "Longitudea"
+          "location": "Bilketako kokapena"
         },
         "data_description": {
           "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
-          "lat": "Hautatu zure kokapena mapan.",
-          "lon": "Hautatu zure kokapena mapan."
+          "location": "Hautatu zure kokapena mapan."
         }
       },
       "reconfigure_mitchellshire_vic_gov_au": {
@@ -2603,12 +2589,10 @@
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
         "data": {
           "calendar_title": "Egutegiaren izenburua",
-          "lat": "Latitudea",
-          "lon": "Longitudea"
+          "location": "Bilketako kokapena"
         },
         "data_description": {
-          "lat": "Hautatu zure kokapena mapan.",
-          "lon": "Hautatu zure kokapena mapan."
+          "location": "Hautatu zure kokapena mapan."
         }
       },
       "args_moorabool_vic_gov_au": {
@@ -3239,14 +3223,12 @@
         "data": {
           "calendar_title": "Egutegiaren izenburua",
           "address": "Helbidea",
-          "lat": "Latitudea",
-          "lon": "Longitudea"
+          "location": "Bilketako kokapena"
         },
         "data_description": {
           "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
           "address": "Zure helbide osoa.",
-          "lat": "Hautatu zure kokapena mapan.",
-          "lon": "Hautatu zure kokapena mapan."
+          "location": "Hautatu zure kokapena mapan."
         }
       },
       "reconfigure_stirling_wa_gov_au": {
@@ -3255,13 +3237,11 @@
         "data": {
           "calendar_title": "Egutegiaren izenburua",
           "address": "Helbidea",
-          "lat": "Latitudea",
-          "lon": "Longitudea"
+          "location": "Bilketako kokapena"
         },
         "data_description": {
           "address": "Zure helbide osoa.",
-          "lat": "Hautatu zure kokapena mapan.",
-          "lon": "Hautatu zure kokapena mapan."
+          "location": "Hautatu zure kokapena mapan."
         }
       },
       "args_stonnington_vic_gov_au": {
@@ -9218,13 +9198,11 @@
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
         "data": {
           "calendar_title": "Egutegiaren izenburua",
-          "lat": "Latitudea",
-          "lon": "Longitudea"
+          "location": "Bilketako kokapena"
         },
         "data_description": {
           "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
-          "lat": "Hautatu zure kokapena mapan.",
-          "lon": "Hautatu zure kokapena mapan."
+          "location": "Hautatu zure kokapena mapan."
         }
       },
       "reconfigure_rueil_malmaison_fr": {
@@ -9232,12 +9210,10 @@
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
         "data": {
           "calendar_title": "Egutegiaren izenburua",
-          "lat": "Latitudea",
-          "lon": "Longitudea"
+          "location": "Bilketako kokapena"
         },
         "data_description": {
-          "lat": "Hautatu zure kokapena mapan.",
-          "lon": "Hautatu zure kokapena mapan."
+          "location": "Hautatu zure kokapena mapan."
         }
       },
       "args_select_om_com": {
@@ -15529,7 +15505,6 @@
           "altpapier": "Altpapier",
           "bioabfall": "Bioabfall",
           "gelbe_tonne": "Gelbe Tonne",
-          "gelber_sack": "Gelber Sack",
           "municipal": "Municipal",
           "restabfall": "Restabfall"
         },
@@ -15545,7 +15520,6 @@
           "altpapier": "Altpapier",
           "bioabfall": "Bioabfall",
           "gelbe_tonne": "Gelbe Tonne",
-          "gelber_sack": "Gelber Sack",
           "municipal": "Municipal",
           "restabfall": "Restabfall"
         },
@@ -16960,6 +16934,50 @@
         "data_description": {
           "street": "Zure kalearen izena."
         }
+      },
+      "args_ics_p_42_net_de": {
+        "title": "Konfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "file": "File",
+          "headers": "Headers",
+          "impersonate": "Impersonate",
+          "method": "Method",
+          "offset": "Offset",
+          "params": "Params",
+          "regex": "Regex",
+          "split_at": "Split At",
+          "title_template": "Title Template",
+          "url": "URLa",
+          "verify_ssl": "Verify Ssl",
+          "version": "Version",
+          "year_field": "Year Field"
+        },
+        "data_description": {
+          "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da."
+        }
+      },
+      "reconfigure_ics_p_42_net_de": {
+        "title": "Birkonfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "file": "File",
+          "headers": "Headers",
+          "impersonate": "Impersonate",
+          "method": "Method",
+          "offset": "Offset",
+          "params": "Params",
+          "regex": "Regex",
+          "split_at": "Split At",
+          "title_template": "Title Template",
+          "url": "URLa",
+          "verify_ssl": "Verify Ssl",
+          "version": "Version",
+          "year_field": "Year Field"
+        },
+        "data_description": {}
       },
       "args_bad_wildungen_de": {
         "title": "Konfiguratu iturria",
@@ -32875,11 +32893,11 @@
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
         "data": {
           "calendar_title": "Egutegiaren izenburua",
-          "uprn": "UPRN"
+          "address": "Helbidea"
         },
         "data_description": {
           "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
-          "uprn": "Zure higiezinaren erreferentzia-zenbaki bakarra (UPRN). {url_www_findmyaddress_co_uk} helbidean aurki dezakezu."
+          "address": "Zure helbide osoa."
         }
       },
       "reconfigure_nottingham_city_gov_uk": {
@@ -32887,10 +32905,10 @@
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
         "data": {
           "calendar_title": "Egutegiaren izenburua",
-          "uprn": "UPRN"
+          "address": "Helbidea"
         },
         "data_description": {
-          "uprn": "Zure higiezinaren erreferentzia-zenbaki bakarra (UPRN). {url_www_findmyaddress_co_uk} helbidean aurki dezakezu."
+          "address": "Zure helbide osoa."
         }
       },
       "args_nuneatonandbedworth_gov_uk": {

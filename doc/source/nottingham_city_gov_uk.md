@@ -13,12 +13,12 @@ waste_collection_schedule:
   sources:
     - name: nottingham_city_gov_uk
       args:
-        uprn: UPRN
+        address: ADDRESS
 ```
 
 ### Configuration Variables
 
-**uprn**  
+**address**  
 *(string) (required)*
 
 ## Example
@@ -28,5 +28,9 @@ waste_collection_schedule:
   sources:
     - name: nottingham_city_gov_uk
       args:
-        uprn: '100031540175'
+        address: The Lodge Basford Cemetery
 ```
+
+## How to get the source arguments
+
+Visit https://www.nottinghamcity.gov.uk/information-for-residents/bin-and-rubbish-collections/check-my-bin-collection-day/ and type your address into the search to see the exact wording, then use the same here. House number and street (e.g. '12 Example Street') work; for a flat, include the flat (e.g. 'Flat 1, 12 Example Street'). A UPRN or a postcode on its own does not work. Garden waste dates are listed for every address, but are only collected if you subscribe. If you don't, hide that waste type in the options.

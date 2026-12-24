@@ -139,13 +139,11 @@
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
         "data": {
           "calendar_title": "Título del calendario",
-          "lat": "Latitud",
-          "lon": "Longitud"
+          "location": "Lugar de recogida"
         },
         "data_description": {
           "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
-          "lat": "Selecciona tu ubicación en el mapa.",
-          "lon": "Selecciona tu ubicación en el mapa."
+          "location": "Selecciona tu ubicación en el mapa."
         }
       },
       "reconfigure_app_my_local_services_au": {
@@ -153,12 +151,10 @@
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
         "data": {
           "calendar_title": "Título del calendario",
-          "lat": "Latitud",
-          "lon": "Longitud"
+          "location": "Lugar de recogida"
         },
         "data_description": {
-          "lat": "Selecciona tu ubicación en el mapa.",
-          "lon": "Selecciona tu ubicación en el mapa."
+          "location": "Selecciona tu ubicación en el mapa."
         }
       },
       "args_frwa_com_au": {
@@ -979,13 +975,11 @@
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
         "data": {
           "calendar_title": "Título del calendario",
-          "latitude": "Latitud",
-          "longitude": "Longitud"
+          "location": "Lugar de recogida"
         },
         "data_description": {
           "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
-          "latitude": "Selecciona tu ubicación en el mapa.",
-          "longitude": "Selecciona tu ubicación en el mapa."
+          "location": "Selecciona tu ubicación en el mapa."
         }
       },
       "reconfigure_bendigo_vic_gov_au": {
@@ -993,12 +987,10 @@
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
         "data": {
           "calendar_title": "Título del calendario",
-          "latitude": "Latitud",
-          "longitude": "Longitud"
+          "location": "Lugar de recogida"
         },
         "data_description": {
-          "latitude": "Selecciona tu ubicación en el mapa.",
-          "longitude": "Selecciona tu ubicación en el mapa."
+          "location": "Selecciona tu ubicación en el mapa."
         }
       },
       "args_geelongaustralia_com_au": {
@@ -1255,13 +1247,11 @@
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
         "data": {
           "calendar_title": "Título del calendario",
-          "lat": "Latitud",
-          "lon": "Longitud"
+          "location": "Lugar de recogida"
         },
         "data_description": {
           "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
-          "lat": "Selecciona tu ubicación en el mapa.",
-          "lon": "Selecciona tu ubicación en el mapa."
+          "location": "Selecciona tu ubicación en el mapa."
         }
       },
       "reconfigure_melbourne_vic_gov_au": {
@@ -1269,12 +1259,10 @@
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
         "data": {
           "calendar_title": "Título del calendario",
-          "lat": "Latitud",
-          "lon": "Longitud"
+          "location": "Lugar de recogida"
         },
         "data_description": {
-          "lat": "Selecciona tu ubicación en el mapa.",
-          "lon": "Selecciona tu ubicación en el mapa."
+          "location": "Selecciona tu ubicación en el mapa."
         }
       },
       "args_melvillecity_com_au": {
@@ -2589,13 +2577,11 @@
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
         "data": {
           "calendar_title": "Título del calendario",
-          "lat": "Latitud",
-          "lon": "Longitud"
+          "location": "Lugar de recogida"
         },
         "data_description": {
           "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
-          "lat": "Selecciona tu ubicación en el mapa.",
-          "lon": "Selecciona tu ubicación en el mapa."
+          "location": "Selecciona tu ubicación en el mapa."
         }
       },
       "reconfigure_mitchellshire_vic_gov_au": {
@@ -2603,12 +2589,10 @@
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
         "data": {
           "calendar_title": "Título del calendario",
-          "lat": "Latitud",
-          "lon": "Longitud"
+          "location": "Lugar de recogida"
         },
         "data_description": {
-          "lat": "Selecciona tu ubicación en el mapa.",
-          "lon": "Selecciona tu ubicación en el mapa."
+          "location": "Selecciona tu ubicación en el mapa."
         }
       },
       "args_moorabool_vic_gov_au": {
@@ -3239,14 +3223,12 @@
         "data": {
           "calendar_title": "Título del calendario",
           "address": "Dirección",
-          "lat": "Latitud",
-          "lon": "Longitud"
+          "location": "Lugar de recogida"
         },
         "data_description": {
           "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
           "address": "Tu dirección completa.",
-          "lat": "Selecciona tu ubicación en el mapa.",
-          "lon": "Selecciona tu ubicación en el mapa."
+          "location": "Selecciona tu ubicación en el mapa."
         }
       },
       "reconfigure_stirling_wa_gov_au": {
@@ -3255,13 +3237,11 @@
         "data": {
           "calendar_title": "Título del calendario",
           "address": "Dirección",
-          "lat": "Latitud",
-          "lon": "Longitud"
+          "location": "Lugar de recogida"
         },
         "data_description": {
           "address": "Tu dirección completa.",
-          "lat": "Selecciona tu ubicación en el mapa.",
-          "lon": "Selecciona tu ubicación en el mapa."
+          "location": "Selecciona tu ubicación en el mapa."
         }
       },
       "args_stonnington_vic_gov_au": {
@@ -9218,13 +9198,11 @@
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
         "data": {
           "calendar_title": "Título del calendario",
-          "lat": "Latitud",
-          "lon": "Longitud"
+          "location": "Lugar de recogida"
         },
         "data_description": {
           "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
-          "lat": "Selecciona tu ubicación en el mapa.",
-          "lon": "Selecciona tu ubicación en el mapa."
+          "location": "Selecciona tu ubicación en el mapa."
         }
       },
       "reconfigure_rueil_malmaison_fr": {
@@ -9232,12 +9210,10 @@
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
         "data": {
           "calendar_title": "Título del calendario",
-          "lat": "Latitud",
-          "lon": "Longitud"
+          "location": "Lugar de recogida"
         },
         "data_description": {
-          "lat": "Selecciona tu ubicación en el mapa.",
-          "lon": "Selecciona tu ubicación en el mapa."
+          "location": "Selecciona tu ubicación en el mapa."
         }
       },
       "args_select_om_com": {
@@ -15529,7 +15505,6 @@
           "altpapier": "Altpapier",
           "bioabfall": "Bioabfall",
           "gelbe_tonne": "Gelbe Tonne",
-          "gelber_sack": "Gelber Sack",
           "municipal": "Municipal",
           "restabfall": "Restabfall"
         },
@@ -15545,7 +15520,6 @@
           "altpapier": "Altpapier",
           "bioabfall": "Bioabfall",
           "gelbe_tonne": "Gelbe Tonne",
-          "gelber_sack": "Gelber Sack",
           "municipal": "Municipal",
           "restabfall": "Restabfall"
         },
@@ -16960,6 +16934,50 @@
         "data_description": {
           "street": "El nombre de tu calle."
         }
+      },
+      "args_ics_p_42_net_de": {
+        "title": "Configurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "file": "File",
+          "headers": "Headers",
+          "impersonate": "Impersonate",
+          "method": "Method",
+          "offset": "Offset",
+          "params": "Params",
+          "regex": "Regex",
+          "split_at": "Split At",
+          "title_template": "Title Template",
+          "url": "URL",
+          "verify_ssl": "Verify Ssl",
+          "version": "Version",
+          "year_field": "Year Field"
+        },
+        "data_description": {
+          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente."
+        }
+      },
+      "reconfigure_ics_p_42_net_de": {
+        "title": "Reconfigurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "file": "File",
+          "headers": "Headers",
+          "impersonate": "Impersonate",
+          "method": "Method",
+          "offset": "Offset",
+          "params": "Params",
+          "regex": "Regex",
+          "split_at": "Split At",
+          "title_template": "Title Template",
+          "url": "URL",
+          "verify_ssl": "Verify Ssl",
+          "version": "Version",
+          "year_field": "Year Field"
+        },
+        "data_description": {}
       },
       "args_bad_wildungen_de": {
         "title": "Configurar fuente",
@@ -32875,11 +32893,11 @@
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
         "data": {
           "calendar_title": "Título del calendario",
-          "uprn": "UPRN"
+          "address": "Dirección"
         },
         "data_description": {
           "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
-          "uprn": "El número de referencia único de tu inmueble (UPRN). Puedes encontrarlo en {url_www_findmyaddress_co_uk}"
+          "address": "Tu dirección completa."
         }
       },
       "reconfigure_nottingham_city_gov_uk": {
@@ -32887,10 +32905,10 @@
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
         "data": {
           "calendar_title": "Título del calendario",
-          "uprn": "UPRN"
+          "address": "Dirección"
         },
         "data_description": {
-          "uprn": "El número de referencia único de tu inmueble (UPRN). Puedes encontrarlo en {url_www_findmyaddress_co_uk}"
+          "address": "Tu dirección completa."
         }
       },
       "args_nuneatonandbedworth_gov_uk": {

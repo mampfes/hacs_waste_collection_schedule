@@ -3063,6 +3063,7 @@ If you already have enough information for your municipality/region, you are ver
 - [St. Ingbert](/doc/ics/mein_abfallkalender_online.md) / st-ingbert.de
 - [Stadt Aachen](/doc/source/abfallnavi_de.md) / aachen.de
 - [Stadt Ansbach](/doc/source/stadt_ansbach_de.md) / ansbach.de
+- [Stadt Ansbach](/doc/ics/p_42_net_de.md) / p-42.net/cal/sansbcal
 - [Stadt Arnsberg](/doc/source/c_trace_de.md) / arnsberg.de
 - [Stadt Bad Wildungen](/doc/source/bad_wildungen_de.md) / bad-wildungen.de
 - [Stadt Bayreuth](/doc/source/c_trace_de.md) / bayreuth.de

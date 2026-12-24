@@ -139,13 +139,11 @@
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
         "data": {
           "calendar_title": "Kalendertitel",
-          "lat": "Breedtegraad",
-          "lon": "Lengtegraad"
+          "location": "Locatie van afvalinzameling"
         },
         "data_description": {
           "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
-          "lat": "Selecteer uw locatie op de kaart.",
-          "lon": "Selecteer uw locatie op de kaart."
+          "location": "Selecteer uw locatie op de kaart."
         }
       },
       "reconfigure_app_my_local_services_au": {
@@ -153,12 +151,10 @@
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
         "data": {
           "calendar_title": "Kalendertitel",
-          "lat": "Breedtegraad",
-          "lon": "Lengtegraad"
+          "location": "Locatie van afvalinzameling"
         },
         "data_description": {
-          "lat": "Selecteer uw locatie op de kaart.",
-          "lon": "Selecteer uw locatie op de kaart."
+          "location": "Selecteer uw locatie op de kaart."
         }
       },
       "args_frwa_com_au": {
@@ -979,13 +975,11 @@
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
         "data": {
           "calendar_title": "Kalendertitel",
-          "latitude": "Breedtegraad",
-          "longitude": "Lengtegraad"
+          "location": "Locatie van afvalinzameling"
         },
         "data_description": {
           "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
-          "latitude": "Selecteer uw locatie op de kaart.",
-          "longitude": "Selecteer uw locatie op de kaart."
+          "location": "Selecteer uw locatie op de kaart."
         }
       },
       "reconfigure_bendigo_vic_gov_au": {
@@ -993,12 +987,10 @@
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
         "data": {
           "calendar_title": "Kalendertitel",
-          "latitude": "Breedtegraad",
-          "longitude": "Lengtegraad"
+          "location": "Locatie van afvalinzameling"
         },
         "data_description": {
-          "latitude": "Selecteer uw locatie op de kaart.",
-          "longitude": "Selecteer uw locatie op de kaart."
+          "location": "Selecteer uw locatie op de kaart."
         }
       },
       "args_geelongaustralia_com_au": {
@@ -1255,13 +1247,11 @@
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
         "data": {
           "calendar_title": "Kalendertitel",
-          "lat": "Breedtegraad",
-          "lon": "Lengtegraad"
+          "location": "Locatie van afvalinzameling"
         },
         "data_description": {
           "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
-          "lat": "Selecteer uw locatie op de kaart.",
-          "lon": "Selecteer uw locatie op de kaart."
+          "location": "Selecteer uw locatie op de kaart."
         }
       },
       "reconfigure_melbourne_vic_gov_au": {
@@ -1269,12 +1259,10 @@
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
         "data": {
           "calendar_title": "Kalendertitel",
-          "lat": "Breedtegraad",
-          "lon": "Lengtegraad"
+          "location": "Locatie van afvalinzameling"
         },
         "data_description": {
-          "lat": "Selecteer uw locatie op de kaart.",
-          "lon": "Selecteer uw locatie op de kaart."
+          "location": "Selecteer uw locatie op de kaart."
         }
       },
       "args_melvillecity_com_au": {
@@ -2589,13 +2577,11 @@
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
         "data": {
           "calendar_title": "Kalendertitel",
-          "lat": "Breedtegraad",
-          "lon": "Lengtegraad"
+          "location": "Locatie van afvalinzameling"
         },
         "data_description": {
           "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
-          "lat": "Selecteer uw locatie op de kaart.",
-          "lon": "Selecteer uw locatie op de kaart."
+          "location": "Selecteer uw locatie op de kaart."
         }
       },
       "reconfigure_mitchellshire_vic_gov_au": {
@@ -2603,12 +2589,10 @@
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
         "data": {
           "calendar_title": "Kalendertitel",
-          "lat": "Breedtegraad",
-          "lon": "Lengtegraad"
+          "location": "Locatie van afvalinzameling"
         },
         "data_description": {
-          "lat": "Selecteer uw locatie op de kaart.",
-          "lon": "Selecteer uw locatie op de kaart."
+          "location": "Selecteer uw locatie op de kaart."
         }
       },
       "args_moorabool_vic_gov_au": {
@@ -3239,14 +3223,12 @@
         "data": {
           "calendar_title": "Kalendertitel",
           "address": "Adres",
-          "lat": "Breedtegraad",
-          "lon": "Lengtegraad"
+          "location": "Locatie van afvalinzameling"
         },
         "data_description": {
           "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
           "address": "Uw volledige adres.",
-          "lat": "Selecteer uw locatie op de kaart.",
-          "lon": "Selecteer uw locatie op de kaart."
+          "location": "Selecteer uw locatie op de kaart."
         }
       },
       "reconfigure_stirling_wa_gov_au": {
@@ -3255,13 +3237,11 @@
         "data": {
           "calendar_title": "Kalendertitel",
           "address": "Adres",
-          "lat": "Breedtegraad",
-          "lon": "Lengtegraad"
+          "location": "Locatie van afvalinzameling"
         },
         "data_description": {
           "address": "Uw volledige adres.",
-          "lat": "Selecteer uw locatie op de kaart.",
-          "lon": "Selecteer uw locatie op de kaart."
+          "location": "Selecteer uw locatie op de kaart."
         }
       },
       "args_stonnington_vic_gov_au": {
@@ -9218,13 +9198,11 @@
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
         "data": {
           "calendar_title": "Kalendertitel",
-          "lat": "Breedtegraad",
-          "lon": "Lengtegraad"
+          "location": "Locatie van afvalinzameling"
         },
         "data_description": {
           "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
-          "lat": "Selecteer uw locatie op de kaart.",
-          "lon": "Selecteer uw locatie op de kaart."
+          "location": "Selecteer uw locatie op de kaart."
         }
       },
       "reconfigure_rueil_malmaison_fr": {
@@ -9232,12 +9210,10 @@
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
         "data": {
           "calendar_title": "Kalendertitel",
-          "lat": "Breedtegraad",
-          "lon": "Lengtegraad"
+          "location": "Locatie van afvalinzameling"
         },
         "data_description": {
-          "lat": "Selecteer uw locatie op de kaart.",
-          "lon": "Selecteer uw locatie op de kaart."
+          "location": "Selecteer uw locatie op de kaart."
         }
       },
       "args_select_om_com": {
@@ -15529,7 +15505,6 @@
           "altpapier": "Altpapier",
           "bioabfall": "Bioabfall",
           "gelbe_tonne": "Gelbe Tonne",
-          "gelber_sack": "Gelber Sack",
           "municipal": "Gemeente",
           "restabfall": "Restabfall"
         },
@@ -15545,7 +15520,6 @@
           "altpapier": "Altpapier",
           "bioabfall": "Bioabfall",
           "gelbe_tonne": "Gelbe Tonne",
-          "gelber_sack": "Gelber Sack",
           "municipal": "Gemeente",
           "restabfall": "Restabfall"
         },
@@ -16960,6 +16934,50 @@
         "data_description": {
           "street": "Uw straatnaam."
         }
+      },
+      "args_ics_p_42_net_de": {
+        "title": "Bron configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "file": "Bestandsnaam",
+          "headers": "Headers",
+          "impersonate": "Impersonate",
+          "method": "Methode",
+          "offset": "Offset",
+          "params": "Parameters",
+          "regex": "Regex",
+          "split_at": "Split At",
+          "title_template": "Title Template",
+          "url": "URL",
+          "verify_ssl": "SSL verifiëren",
+          "version": "Versie",
+          "year_field": "Year Field"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft."
+        }
+      },
+      "reconfigure_ics_p_42_net_de": {
+        "title": "Bron opnieuw configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "file": "Bestandsnaam",
+          "headers": "Headers",
+          "impersonate": "Impersonate",
+          "method": "Methode",
+          "offset": "Offset",
+          "params": "Parameters",
+          "regex": "Regex",
+          "split_at": "Split At",
+          "title_template": "Title Template",
+          "url": "URL",
+          "verify_ssl": "SSL verifiëren",
+          "version": "Versie",
+          "year_field": "Year Field"
+        },
+        "data_description": {}
       },
       "args_bad_wildungen_de": {
         "title": "Bron configureren",
@@ -32881,11 +32899,11 @@
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
         "data": {
           "calendar_title": "Kalendertitel",
-          "uprn": "UPRN"
+          "address": "Adres"
         },
         "data_description": {
           "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
-          "uprn": "Uw Unique Property Reference Number (UPRN). Vind het op {url_www_findmyaddress_co_uk}"
+          "address": "Uw volledige adres."
         }
       },
       "reconfigure_nottingham_city_gov_uk": {
@@ -32893,10 +32911,10 @@
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
         "data": {
           "calendar_title": "Kalendertitel",
-          "uprn": "UPRN"
+          "address": "Adres"
         },
         "data_description": {
-          "uprn": "Uw Unique Property Reference Number (UPRN). Vind het op {url_www_findmyaddress_co_uk}"
+          "address": "Uw volledige adres."
         }
       },
       "args_nuneatonandbedworth_gov_uk": {

@@ -22794,6 +22794,14 @@
       "id": "stadt_ansbach_de"
     },
     {
+      "title": "Stadt Ansbach",
+      "module": "ics",
+      "default_params": {
+        "regex": "^(.+?) - .+$"
+      },
+      "id": "ics_p_42_net_de"
+    },
+    {
       "title": "Stadt Arnsberg",
       "module": "c_trace_de",
       "default_params": {

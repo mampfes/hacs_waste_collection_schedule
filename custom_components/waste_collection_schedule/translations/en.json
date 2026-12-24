@@ -139,13 +139,11 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "lat": "Latitude",
-          "lon": "Longitude"
+          "location": "Collection location"
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
-          "lat": "Select your location on the map.",
-          "lon": "Select your location on the map."
+          "location": "Select your location on the map."
         }
       },
       "reconfigure_app_my_local_services_au": {
@@ -153,12 +151,10 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "lat": "Latitude",
-          "lon": "Longitude"
+          "location": "Collection location"
         },
         "data_description": {
-          "lat": "Select your location on the map.",
-          "lon": "Select your location on the map."
+          "location": "Select your location on the map."
         }
       },
       "args_frwa_com_au": {
@@ -979,13 +975,11 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "latitude": "Latitude",
-          "longitude": "Longitude"
+          "location": "Collection location"
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
-          "latitude": "Select your location on the map.",
-          "longitude": "Select your location on the map."
+          "location": "Select your location on the map."
         }
       },
       "reconfigure_bendigo_vic_gov_au": {
@@ -993,12 +987,10 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "latitude": "Latitude",
-          "longitude": "Longitude"
+          "location": "Collection location"
         },
         "data_description": {
-          "latitude": "Select your location on the map.",
-          "longitude": "Select your location on the map."
+          "location": "Select your location on the map."
         }
       },
       "args_geelongaustralia_com_au": {
@@ -1258,13 +1250,11 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "lat": "Latitude",
-          "lon": "Longitude"
+          "location": "Collection location"
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
-          "lat": "Select your location on the map.",
-          "lon": "Select your location on the map."
+          "location": "Select your location on the map."
         }
       },
       "reconfigure_melbourne_vic_gov_au": {
@@ -1272,12 +1262,10 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "lat": "Latitude",
-          "lon": "Longitude"
+          "location": "Collection location"
         },
         "data_description": {
-          "lat": "Select your location on the map.",
-          "lon": "Select your location on the map."
+          "location": "Select your location on the map."
         }
       },
       "args_melvillecity_com_au": {
@@ -2595,13 +2583,11 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "lat": "Latitude",
-          "lon": "Longitude"
+          "location": "Collection location"
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
-          "lat": "Select your location on the map.",
-          "lon": "Select your location on the map."
+          "location": "Select your location on the map."
         }
       },
       "reconfigure_mitchellshire_vic_gov_au": {
@@ -2609,12 +2595,10 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "lat": "Latitude",
-          "lon": "Longitude"
+          "location": "Collection location"
         },
         "data_description": {
-          "lat": "Select your location on the map.",
-          "lon": "Select your location on the map."
+          "location": "Select your location on the map."
         }
       },
       "args_moorabool_vic_gov_au": {
@@ -3248,14 +3232,12 @@
         "data": {
           "calendar_title": "Calendar Title",
           "address": "Address",
-          "lat": "Latitude",
-          "lon": "Longitude"
+          "location": "Collection location"
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
           "address": "Your full address.",
-          "lat": "Select your location on the map.",
-          "lon": "Select your location on the map."
+          "location": "Select your location on the map."
         }
       },
       "reconfigure_stirling_wa_gov_au": {
@@ -3264,13 +3246,11 @@
         "data": {
           "calendar_title": "Calendar Title",
           "address": "Address",
-          "lat": "Latitude",
-          "lon": "Longitude"
+          "location": "Collection location"
         },
         "data_description": {
           "address": "Your full address.",
-          "lat": "Select your location on the map.",
-          "lon": "Select your location on the map."
+          "location": "Select your location on the map."
         }
       },
       "args_stonnington_vic_gov_au": {
@@ -9239,13 +9219,11 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "lat": "Latitude",
-          "lon": "Longitude"
+          "location": "Collection location"
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
-          "lat": "Select your location on the map.",
-          "lon": "Select your location on the map."
+          "location": "Select your location on the map."
         }
       },
       "reconfigure_rueil_malmaison_fr": {
@@ -9253,12 +9231,10 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "lat": "Latitude",
-          "lon": "Longitude"
+          "location": "Collection location"
         },
         "data_description": {
-          "lat": "Select your location on the map.",
-          "lon": "Select your location on the map."
+          "location": "Select your location on the map."
         }
       },
       "args_select_om_com": {
@@ -15550,7 +15526,6 @@
           "altpapier": "Paper (area number)",
           "bioabfall": "Organic (area number)",
           "gelbe_tonne": "Gelbe Tonne, PreZero (area number)",
-          "gelber_sack": "Gelber Sack, legacy (area number)",
           "municipal": "Municipal",
           "restabfall": "Domestic (area number)"
         },
@@ -15566,7 +15541,6 @@
           "altpapier": "Paper (area number)",
           "bioabfall": "Organic (area number)",
           "gelbe_tonne": "Gelbe Tonne, PreZero (area number)",
-          "gelber_sack": "Gelber Sack, legacy (area number)",
           "municipal": "Municipal",
           "restabfall": "Domestic (area number)"
         },
@@ -16981,6 +16955,50 @@
         "data_description": {
           "street": "Your street name."
         }
+      },
+      "args_ics_p_42_net_de": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "file": "File",
+          "headers": "Headers",
+          "impersonate": "Browser to impersonate (e.g. 'chrome') to pass TLS-fingerprinting WAFs",
+          "method": "Method",
+          "offset": "Offset",
+          "params": "Parameters",
+          "regex": "Regular expression",
+          "split_at": "Split at",
+          "title_template": "Title template",
+          "url": "URL",
+          "verify_ssl": "Verify SSL",
+          "version": "(Deprecated) Version, has no effect anymore",
+          "year_field": "Year field"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used."
+        }
+      },
+      "reconfigure_ics_p_42_net_de": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "file": "File",
+          "headers": "Headers",
+          "impersonate": "Browser to impersonate (e.g. 'chrome') to pass TLS-fingerprinting WAFs",
+          "method": "Method",
+          "offset": "Offset",
+          "params": "Parameters",
+          "regex": "Regular expression",
+          "split_at": "Split at",
+          "title_template": "Title template",
+          "url": "URL",
+          "verify_ssl": "Verify SSL",
+          "version": "(Deprecated) Version, has no effect anymore",
+          "year_field": "Year field"
+        },
+        "data_description": {}
       },
       "args_bad_wildungen_de": {
         "title": "Configure Source",
@@ -32955,11 +32973,11 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "uprn": "UPRN"
+          "address": "Address"
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
-          "uprn": "Your Unique Property Reference Number. Find it at {url_www_findmyaddress_co_uk}"
+          "address": "Your full address."
         }
       },
       "reconfigure_nottingham_city_gov_uk": {
@@ -32967,10 +32985,10 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "uprn": "UPRN"
+          "address": "Address"
         },
         "data_description": {
-          "uprn": "Your Unique Property Reference Number. Find it at {url_www_findmyaddress_co_uk}"
+          "address": "Your full address."
         }
       },
       "args_nuneatonandbedworth_gov_uk": {
