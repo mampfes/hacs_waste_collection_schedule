@@ -56,6 +56,7 @@ TYPE_VALUE_MAP = {
     "Plastic/Cans+Food": [wt.RECYCLABLES, wt.FOOD_WASTE],
     "Glass+Food": [wt.GLASS, wt.FOOD_WASTE],
     "Transition Week": wt.OTHER,
+    "Garden*": wt.GARDEN_WASTE,
 }
 
 
