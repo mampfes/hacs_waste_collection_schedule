@@ -1,0 +1,24 @@
+---
+title: Stadt Ansbach
+url: https://www.p-42.net/cal/sansbcal/
+country: de
+howto:
+  en: |
+    - Open <https://www.p-42.net/cal/sansbcal/> and select your street.
+    - Copy the link address of `Kalender abonnieren`.
+    - Replace `webcal://` with `https://` and use the link as the `url` parameter.
+    - Keep the `regex` parameter to remove the street name.
+  de: |
+    - Öffnen Sie <https://www.p-42.net/cal/sansbcal/> und wählen Sie Ihre Straße aus.
+    - Kopieren Sie die Linkadresse von `Kalender abonnieren`.
+    - Ersetzen Sie `webcal://` durch `https://` und verwenden Sie den Link als Parameter `url`.
+    - Lassen Sie den Parameter `regex` unverändert.
+default_params:
+  regex: ^(.+?) - .+$
+test_cases:
+  Würzburger Straße:
+    url: https://www.p-42.net/cal/sansbcal/download.php?type=subscribe&street=2820810bbb9639702206
+    regex: ^(.+?) - .+$
+  Oberhäuserstraße:
+    url: https://www.p-42.net/cal/sansbcal/download.php?type=subscribe&street=7d712002650f1419c6d2
+    regex: ^(.+?) - .+$
