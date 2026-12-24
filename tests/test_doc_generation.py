@@ -368,3 +368,23 @@ def test_coords_ui_translations_use_location_while_yaml_doc_keeps_lat_lon():
     doc = render_source_doc("bendigo_vic_gov_au", source_cls)
     assert "**latitude**" in doc
     assert "**longitude**" in doc
+
+
+@pytest.mark.parametrize(
+    "source_id", ["app_my_local_services_au", "bendigo_vic_gov_au"]
+)
+def test_coords_source_with_own_init_uses_location_form_key(source_id):
+    """A coords() source that overrides __init__(lat, lon) still gets the
+    LocationSelector form key, so its labels match and generation succeeds."""
+    import update_docu_links as generator
+
+    _, infos = generator.get_source_by_file(source_id)
+    assert infos
+    for info in infos:
+        assert info.params == ["location"]
+
+    countries = {"Australia": infos}
+    translations, descriptions, _, _ = generator.get_custom_translations(countries)
+    assert set(translations[source_id]) == {"location"}
+    assert translations[source_id]["location"]["en"] == "Collection location"
+    assert descriptions[source_id]["location"]["en"]
