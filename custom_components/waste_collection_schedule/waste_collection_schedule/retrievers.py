@@ -36,11 +36,14 @@ from __future__ import annotations
 import datetime
 import json
 import logging
+import math
 import re
+import threading
 import time
 from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
+from email.utils import parsedate_to_datetime
 from typing import TYPE_CHECKING, Any, NamedTuple, Protocol, TypeVar, cast
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlparse
 from weakref import WeakKeyDictionary
 
 import requests as _plain_requests
@@ -83,6 +86,217 @@ def _plain_headers(headers: HeadersType) -> dict[str, str] | None:
     if headers is None:
         return None
     return {key: value for key, value in headers.items() if value is not None}
+
+
+# Maximum Retry-After delay (in seconds) that a shared retriever will sleep for
+# before retrying once. Longer delays fail fast so Home Assistant's update loop
+# is never blocked for long.
+DEFAULT_MAX_RETRY_AFTER: float = 15.0
+
+# Per-host rate-limit cooldowns: lowercase host -> (monotonic_deadline, wall_deadline).
+_HOST_COOLDOWNS: dict[str, tuple[float, float]] = {}
+_HOST_COOLDOWNS_LOCK = threading.Lock()
+
+
+class RateLimitedError(_CurlHTTPError):
+    """The provider rate-limited the request (HTTP 429 or 503 with Retry-After).
+
+    Raised instead of a bare ``HTTPError`` when a provider replies with HTTP 429
+    (or HTTP 503 carrying a ``Retry-After`` header) and the retry delay exceeds
+    ``max_retry_after``, when a single retry after a short ``Retry-After`` is
+    still rate-limited, when a 429 carries no ``Retry-After`` header, or when a
+    request is skipped because the host is still within an active cooldown
+    window. Still an ``HTTPError``, so callers handling an error status keep
+    working.
+    """
+
+    def __init__(
+        self,
+        message: str,
+        *,
+        response: Response | None = None,
+        retry_after: float | None = None,
+        retry_at: datetime.datetime | None = None,
+    ) -> None:
+        super().__init__(message, response=response)
+        self.retry_after = retry_after
+        self.retry_at = retry_at
+
+
+def clear_rate_limit_cooldowns() -> None:
+    """Clear all remembered per-host Retry-After cooldowns."""
+    with _HOST_COOLDOWNS_LOCK:
+        _HOST_COOLDOWNS.clear()
+
+
+def _get_retry_after_header(headers: Any) -> str | None:
+    """Return the Retry-After header value (case-insensitive), or None."""
+    if not isinstance(headers, Mapping):
+        return None
+    value = headers.get("Retry-After")
+    if value is None:
+        value = headers.get("retry-after")
+    if value is None:
+        for key, candidate in headers.items():
+            if isinstance(key, str) and key.lower() == "retry-after":
+                value = candidate
+                break
+    return value if isinstance(value, str) else None
+
+
+def _parse_retry_after(headers: Any, *, now: float | None = None) -> float | None:
+    """Parse an HTTP Retry-After header into a non-negative delay in seconds.
+
+    Supports both delta-seconds (e.g. ``"120"``) and HTTP-date values per
+    RFC 9110 §10.2.3. Past HTTP-dates clamp to ``0.0``; missing or invalid
+    headers return ``None``.
+    """
+    raw = _get_retry_after_header(headers)
+    if raw is None:
+        return None
+    raw = raw.strip()
+    if not raw:
+        return None
+
+    try:
+        seconds = float(raw)
+    except ValueError:
+        seconds = None
+    if seconds is not None:
+        if not math.isfinite(seconds) or seconds < 0:
+            return None
+        return seconds
+
+    try:
+        retry_dt = parsedate_to_datetime(raw)
+    except (TypeError, ValueError, OverflowError):
+        return None
+    if retry_dt is None:
+        return None
+    if retry_dt.tzinfo is None:
+        retry_dt = retry_dt.replace(tzinfo=datetime.UTC)
+    now_ts = time.time() if now is None else now
+    return max(0.0, retry_dt.timestamp() - now_ts)
+
+
+def _cooldown_host(url: str) -> str | None:
+    host = urlparse(url).netloc.lower()
+    return host or None
+
+
+def _check_host_cooldown(url: str) -> None:
+    """Raise RateLimitedError immediately if ``url``'s host is in cooldown."""
+    host = _cooldown_host(url)
+    if not host:
+        return
+    with _HOST_COOLDOWNS_LOCK:
+        entry = _HOST_COOLDOWNS.get(host)
+        if entry is None:
+            return
+        mono_deadline, wall_deadline = entry
+        remaining = mono_deadline - time.monotonic()
+        if remaining <= 0:
+            _HOST_COOLDOWNS.pop(host, None)
+            return
+
+    retry_at = datetime.datetime.fromtimestamp(wall_deadline, tz=datetime.UTC)
+    raise RateLimitedError(
+        f"Skipping request to {url}: host {host} is rate-limited for another "
+        f"{math.ceil(remaining)} s (until {retry_at.strftime('%Y-%m-%dT%H:%M:%SZ')})",
+        retry_after=remaining,
+        retry_at=retry_at,
+    )
+
+
+def _record_host_cooldown(url: str, delay: float) -> datetime.datetime | None:
+    """Record a per-host cooldown for ``delay`` seconds and return its UTC deadline."""
+    if delay <= 0:
+        return None
+    mono_deadline = time.monotonic() + delay
+    wall_deadline = time.time() + delay
+    host = _cooldown_host(url)
+    if host:
+        with _HOST_COOLDOWNS_LOCK:
+            existing = _HOST_COOLDOWNS.get(host)
+            if existing is None or mono_deadline > existing[0]:
+                _HOST_COOLDOWNS[host] = (mono_deadline, wall_deadline)
+    return datetime.datetime.fromtimestamp(wall_deadline, tz=datetime.UTC)
+
+
+def _build_rate_limited_error(
+    url: str,
+    status: int,
+    response: Response,
+    delay: float | None,
+    retry_at: datetime.datetime | None,
+) -> RateLimitedError:
+    if delay is not None and retry_at is not None:
+        message = (
+            f"{url} rate-limited the request (HTTP {status}); "
+            f"retry after {math.ceil(delay)} s "
+            f"(around {retry_at.strftime('%Y-%m-%dT%H:%M:%SZ')})"
+        )
+    elif delay is not None:
+        message = (
+            f"{url} rate-limited the request (HTTP {status}); "
+            f"retry after {math.ceil(delay)} s"
+        )
+    else:
+        message = f"{url} rate-limited the request (HTTP {status})"
+    return RateLimitedError(
+        message,
+        response=response,
+        retry_after=delay,
+        retry_at=retry_at,
+    )
+
+
+def _send_with_retry_after(
+    send: Callable[[], Response],
+    url: str,
+    *,
+    honor_retry_after: bool = True,
+    max_retry_after: float = DEFAULT_MAX_RETRY_AFTER,
+) -> Response:
+    """Send a request while honoring HTTP 429 (and 503) Retry-After headers.
+
+    If the host has an active cooldown, fail fast without sending a request.
+    On HTTP 429 (or HTTP 503 with a valid ``Retry-After`` header), wait and
+    retry once when the requested delay is at most ``max_retry_after`` seconds;
+    otherwise record the host cooldown and raise :class:`RateLimitedError`.
+    """
+    if not honor_retry_after:
+        return send()
+
+    _check_host_cooldown(url)
+    response = send()
+    status = getattr(response, "status_code", None)
+    if status not in (429, 503):
+        return response
+
+    delay = _parse_retry_after(getattr(response, "headers", None))
+    if status == 503 and delay is None:
+        return response
+
+    if delay is not None and delay <= max_retry_after:
+        _LOGGER.debug(
+            "%s returned HTTP %s with Retry-After=%.1fs; waiting and retrying once",
+            url,
+            status,
+            delay,
+        )
+        if delay > 0:
+            time.sleep(delay)
+        response = send()
+        status = getattr(response, "status_code", None)
+        if status not in (429, 503):
+            return response
+        delay = _parse_retry_after(getattr(response, "headers", None))
+        if status == 503 and delay is None:
+            return response
+
+    retry_at = _record_host_cooldown(url, delay) if delay is not None else None
+    raise _build_rate_limited_error(url, status, response, delay, retry_at)
 
 
 class RetrieverFunc(Protocol):
@@ -132,18 +346,33 @@ class HttpGetRetriever(_BaseRetriever):
         params: ParamsArgs = None,
         headers: HeadersArgs = None,
         timeout: int = 30,
+        *,
+        honor_retry_after: bool = True,
+        max_retry_after: float = DEFAULT_MAX_RETRY_AFTER,
     ):
+        if max_retry_after < 0:
+            raise ValueError("max_retry_after must not be negative")
         self.url = url
         self.params = params
         self.headers = headers
         self.timeout = timeout
+        self.honor_retry_after = honor_retry_after
+        self.max_retry_after = max_retry_after
 
     def __call__(self, source: BaseSource) -> Response:
-        return source.session.get(
-            self._resolve(self.url, source),
-            params=self._resolve(self.params, source),
-            headers=self._resolve(self.headers, source),
-            timeout=self.timeout,
+        url = self._resolve(self.url, source)
+        params = self._resolve(self.params, source)
+        headers = self._resolve(self.headers, source)
+        return _send_with_retry_after(
+            lambda: source.session.get(
+                url,
+                params=params,
+                headers=headers,
+                timeout=self.timeout,
+            ),
+            url,
+            honor_retry_after=self.honor_retry_after,
+            max_retry_after=self.max_retry_after,
         )
 
 
@@ -163,22 +392,39 @@ class HttpPostRetriever(_BaseRetriever):
         json: JsonArgs = None,
         headers: HeadersArgs = None,
         timeout: int = 30,
+        *,
+        honor_retry_after: bool = True,
+        max_retry_after: float = DEFAULT_MAX_RETRY_AFTER,
     ):
+        if max_retry_after < 0:
+            raise ValueError("max_retry_after must not be negative")
         self.url = url
         self.params = params
         self.data = data
         self.json = json
         self.headers = headers
         self.timeout = timeout
+        self.honor_retry_after = honor_retry_after
+        self.max_retry_after = max_retry_after
 
     def __call__(self, source: BaseSource) -> Response:
-        return source.session.post(
-            self._resolve(self.url, source),
-            params=self._resolve(self.params, source),
-            data=self._resolve(self.data, source),
-            json=self._resolve(self.json, source),
-            headers=self._resolve(self.headers, source),
-            timeout=self.timeout,
+        url = self._resolve(self.url, source)
+        params = self._resolve(self.params, source)
+        data = self._resolve(self.data, source)
+        json_body = self._resolve(self.json, source)
+        headers = self._resolve(self.headers, source)
+        return _send_with_retry_after(
+            lambda: source.session.post(
+                url,
+                params=params,
+                data=data,
+                json=json_body,
+                headers=headers,
+                timeout=self.timeout,
+            ),
+            url,
+            honor_retry_after=self.honor_retry_after,
+            max_retry_after=self.max_retry_after,
         )
 
 
@@ -1944,6 +2190,12 @@ class Request(_BaseRetriever):
             chain from the leaf's AIA ``caIssuers`` URL and retries once (see
             :mod:`waste_collection_schedule.tls`). Never ``False`` in a new
             source.
+        honor_retry_after: honor HTTP 429 (and HTTP 503 with ``Retry-After``)
+            rate-limit responses (default ``True``). Short delays (at most
+            ``max_retry_after`` seconds) sleep and retry once; longer delays
+            record a per-host cooldown and raise :class:`RateLimitedError`.
+        max_retry_after: maximum ``Retry-After`` delay in seconds to wait and
+            retry (default :data:`DEFAULT_MAX_RETRY_AFTER`).
     """
 
     def __init__(
@@ -1968,11 +2220,15 @@ class Request(_BaseRetriever):
         raise_for_status: bool = True,
         timeout: int = 30,
         verify: tls.Verify = True,
+        honor_retry_after: bool = True,
+        max_retry_after: float = DEFAULT_MAX_RETRY_AFTER,
     ):
         if method.upper() not in ("GET", "POST"):
             raise ValueError(f"unknown Request method {method!r}: expected GET or POST")
         if retries < 0:
             raise ValueError("Request retries must not be negative")
+        if max_retry_after < 0:
+            raise ValueError("Request max_retry_after must not be negative")
         if (data is not None or json is not None) and method.upper() != "POST":
             raise ValueError("Request data/json requires method='POST'")
         self.url = url
@@ -1992,6 +2248,8 @@ class Request(_BaseRetriever):
         self.raise_for_status = raise_for_status
         self.timeout = timeout
         self.verify = verify
+        self.honor_retry_after = honor_retry_after
+        self.max_retry_after = max_retry_after
 
     def __call__(self, source: BaseSource, *args: Any) -> Any:
         """The response, or ``None`` when ``when`` ruled the request out."""
@@ -2022,16 +2280,29 @@ class Request(_BaseRetriever):
         }
         url = _with(self.url, args, params)
         if self.method == "POST":
-            response = tls.send(
-                source.session.post,
-                url,
-                self.verify,
-                data=_with(self.data, args, params),
-                json=_with(self.json, args, params),
-                **kwargs,
-            )
+            data = _with(self.data, args, params)
+            json_body = _with(self.json, args, params)
+
+            def _do_send() -> Response:
+                return tls.send(
+                    source.session.post,
+                    url,
+                    self.verify,
+                    data=data,
+                    json=json_body,
+                    **kwargs,
+                )
         else:
-            response = tls.send(source.session.get, url, self.verify, **kwargs)
+
+            def _do_send() -> Response:
+                return tls.send(source.session.get, url, self.verify, **kwargs)
+
+        response = _send_with_retry_after(
+            _do_send,
+            url,
+            honor_retry_after=self.honor_retry_after,
+            max_retry_after=self.max_retry_after,
+        )
         if self.raise_for_status:
             _raise_on_cloudflare_challenge(response, url)
             response.raise_for_status()
@@ -2109,7 +2380,8 @@ class Lookup:
         **request: the remaining :class:`Request` arguments (``method``,
             ``params``, ``data``, ``json``, ``headers``, ``cookies``,
             ``allow_redirects``, ``retry_if``, ``retries``, ``retry_delay``,
-            ``encoding``, ``raise_for_status``, ``timeout``, ``verify``).
+            ``encoding``, ``raise_for_status``, ``timeout``, ``verify``,
+            ``honor_retry_after``, ``max_retry_after``).
     """
 
     def __init__(
@@ -2358,11 +2630,22 @@ class LegacyHttpGetRetriever(HttpGetRetriever):
     """
 
     def __call__(self, source: BaseSource) -> _plain_requests.Response:
-        return _plain_requests.get(
-            self._resolve(self.url, source),
-            params=self._resolve(self.params, source),
-            headers=_plain_headers(self._resolve(self.headers, source)),
-            timeout=self.timeout,
+        url = self._resolve(self.url, source)
+        params = self._resolve(self.params, source)
+        headers = _plain_headers(self._resolve(self.headers, source))
+        return cast(
+            "_plain_requests.Response",
+            _send_with_retry_after(
+                lambda: _plain_requests.get(
+                    url,
+                    params=params,
+                    headers=headers,
+                    timeout=self.timeout,
+                ),
+                url,
+                honor_retry_after=self.honor_retry_after,
+                max_retry_after=self.max_retry_after,
+            ),
         )
 
 
@@ -2376,11 +2659,23 @@ class LegacySslHttpGetRetriever(LegacyHttpGetRetriever):
     def __call__(self, source: BaseSource) -> _plain_requests.Response:
         from waste_collection_schedule.service.SSLError import get_legacy_session
 
-        return get_legacy_session().get(
-            self._resolve(self.url, source),
-            params=self._resolve(self.params, source),
-            headers=_plain_headers(self._resolve(self.headers, source)),
-            timeout=self.timeout,
+        url = self._resolve(self.url, source)
+        params = self._resolve(self.params, source)
+        headers = _plain_headers(self._resolve(self.headers, source))
+        session = get_legacy_session()
+        return cast(
+            "_plain_requests.Response",
+            _send_with_retry_after(
+                lambda: session.get(
+                    url,
+                    params=params,
+                    headers=headers,
+                    timeout=self.timeout,
+                ),
+                url,
+                honor_retry_after=self.honor_retry_after,
+                max_retry_after=self.max_retry_after,
+            ),
         )
 
 
@@ -2392,13 +2687,26 @@ class LegacyHttpPostRetriever(HttpPostRetriever):
     """
 
     def __call__(self, source: BaseSource) -> _plain_requests.Response:
-        return _plain_requests.post(
-            self._resolve(self.url, source),
-            params=self._resolve(self.params, source),
-            data=self._resolve(self.data, source),
-            json=self._resolve(self.json, source),
-            headers=_plain_headers(self._resolve(self.headers, source)),
-            timeout=self.timeout,
+        url = self._resolve(self.url, source)
+        params = self._resolve(self.params, source)
+        data = self._resolve(self.data, source)
+        json_body = self._resolve(self.json, source)
+        headers = _plain_headers(self._resolve(self.headers, source))
+        return cast(
+            "_plain_requests.Response",
+            _send_with_retry_after(
+                lambda: _plain_requests.post(
+                    url,
+                    params=params,
+                    data=data,
+                    json=json_body,
+                    headers=headers,
+                    timeout=self.timeout,
+                ),
+                url,
+                honor_retry_after=self.honor_retry_after,
+                max_retry_after=self.max_retry_after,
+            ),
         )
 
 
@@ -2411,11 +2719,18 @@ class _DefaultHttpGetRetriever(RetrieverFunc):
     """
 
     def __call__(self, source: BaseSource) -> Response:
-        return source.session.get(
-            source.API_URL,
-            params=getattr(source, "_params", None),
-            headers=getattr(source, "_headers", None),
-            timeout=getattr(source, "TIMEOUT", 30),
+        url = source.API_URL
+        params = getattr(source, "_params", None)
+        headers = getattr(source, "_headers", None)
+        timeout = getattr(source, "TIMEOUT", 30)
+        return _send_with_retry_after(
+            lambda: source.session.get(
+                url,
+                params=params,
+                headers=headers,
+                timeout=timeout,
+            ),
+            url,
         )
 
 
@@ -2427,13 +2742,22 @@ class _DefaultHttpPostRetriever(RetrieverFunc):
     """
 
     def __call__(self, source: BaseSource) -> Response:
-        return source.session.post(
-            source.API_URL,
-            params=getattr(source, "_params", None),
-            data=getattr(source, "_data", None),
-            json=getattr(source, "_json", None),
-            headers=getattr(source, "_headers", None),
-            timeout=getattr(source, "TIMEOUT", 30),
+        url = source.API_URL
+        params = getattr(source, "_params", None)
+        data = getattr(source, "_data", None)
+        json_body = getattr(source, "_json", None)
+        headers = getattr(source, "_headers", None)
+        timeout = getattr(source, "TIMEOUT", 30)
+        return _send_with_retry_after(
+            lambda: source.session.post(
+                url,
+                params=params,
+                data=data,
+                json=json_body,
+                headers=headers,
+                timeout=timeout,
+            ),
+            url,
         )
 
 
