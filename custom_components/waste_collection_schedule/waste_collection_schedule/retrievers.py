@@ -1661,9 +1661,11 @@ class YearlyRetriever(_BaseRetriever):
     ``/abfuhrtermine/2026/...`` page, or an ICS generator that takes a year as a
     form field. The current year is always fetched; from ``rollover_month`` the
     following year is fetched too, so a schedule polled on 28 December does not
-    run dry on 1 January. That second fetch is best-effort, because the provider
-    typically publishes next year's calendar some time during the rollover
-    month and a 404 before then must not fail the whole retrieve.
+    run dry on 1 January. Either fetch may fail during the rollover window —
+    next year's calendar may not be published yet, or a provider that only lists
+    upcoming collections may stop serving the current year once its last
+    collection has passed — so the current year's error is only raised if both
+    years fail.
 
     Returns a *list* of responses, so pair it with
     :class:`~waste_collection_schedule.parsers.EachResponse` around whatever
@@ -1728,14 +1730,22 @@ class YearlyRetriever(_BaseRetriever):
 
     def _all_years(self, source: BaseSource, context: Any) -> list[Response]:
         now = datetime.datetime.now()
-        responses = [self.fetch(source, now.year, context)]
-        if self.rollover_month is not None and now.month >= self.rollover_month:
-            try:
-                responses.append(self.fetch(source, now.year + 1, context))
-            # Next year's calendar is routinely not up yet during the rollover
-            # month; this year's is still a complete answer on its own.
-            except Exception:
-                pass
+        if self.rollover_month is None or now.month < self.rollover_month:
+            return [self.fetch(source, now.year, context)]
+
+        responses: list[Response] = []
+        first_error: Exception | None = None
+        try:
+            responses.append(self.fetch(source, now.year, context))
+        except Exception as err:
+            first_error = err
+
+        try:
+            responses.append(self.fetch(source, now.year + 1, context))
+        except Exception:
+            if first_error is not None:
+                raise first_error from None
+
         return responses
 
     def __call__(self, source: BaseSource) -> Any:
