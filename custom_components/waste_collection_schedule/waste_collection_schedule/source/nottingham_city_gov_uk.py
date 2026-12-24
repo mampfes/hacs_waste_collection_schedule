@@ -1,19 +1,15 @@
-import datetime
 from typing import ClassVar, final
 
-from waste_collection_schedule import date_parsers, parsers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import uprn
-from waste_collection_schedule.preprocessors import RowFilter
-from waste_collection_schedule.retrievers import HttpGetRetriever
-from waste_collection_schedule.transformers import JsonTransformer
-
-
-def _within_a_year(record, _source) -> bool:
-    # The API sometimes lists collections far in the future; keep the next year.
-    day = datetime.date.fromisoformat(record["collectionDate"][:10])
-    return day <= datetime.date.today() + datetime.timedelta(days=365)
+from waste_collection_schedule.config_params import street_address
+from waste_collection_schedule.service.ReCollect import (
+    API_HOSTS,
+    TYPE_VALUE_MAP,
+    ReCollectEventsParser,
+    address_suggest_retriever,
+)
+from waste_collection_schedule.transformers import ICSTransformer
 
 
 @final
@@ -29,32 +25,32 @@ class Source(BaseSource):
         wt.GENERAL_WASTE,
         wt.RECYCLABLES,
         wt.GARDEN_WASTE,
-        wt.FOOD_WASTE,
     ]
 
     TEST_CASES: ClassVar[dict] = {
-        "Douglas Rd, Nottingham NG7 1NW": {"uprn": "100031540175"},
-        "Harlaxton Drive, Nottingham, NG7 1JE": {"uprn": "100031553830"},
+        "Basford Cemetery Lodge": {"address": "The Lodge Basford Cemetery"},
+        "Picked suggestion": {
+            "address": "The Lodge Basford Cemetery, Nottingham Road, Nottingham, NG7 7FF"
+        },
     }
 
-    PARAMS = (uprn(),)
+    PARAMS = (street_address(),)
 
-    retrieve = HttpGetRetriever(
-        url=lambda uprn, **_: (
-            f"https://geoserver.nottinghamcity.gov.uk/bincollections2/api/collection/{uprn}"
+    HOWTO: ClassVar[dict] = {
+        "en": (
+            "Visit https://www.nottinghamcity.gov.uk/information-for-residents/"
+            "bin-and-rubbish-collections/check-my-bin-collection-day/ and type your "
+            "address into the search to see the exact wording, then use the same "
+            "here. House number and street (e.g. '12 Example Street') work; for a "
+            "flat, include the flat (e.g. 'Flat 1, 12 Example Street'). A "
+            "UPRN or a postcode on its own does not work. Garden waste dates are "
+            "listed for every address, but are only collected if you subscribe. If "
+            "you don't, hide that waste type in the options."
         ),
+    }
+
+    retrieve = address_suggest_retriever(
+        area="NottinghamCityCoun", host=API_HOSTS[1], locale="en-GB"
     )
-    parse = parsers.JsonParser("nextCollections")
-    preprocess = RowFilter(_within_a_year)
-    transform = JsonTransformer(
-        date_key=lambda record: record["collectionDate"][:10],
-        type_key="collectionType",
-        parse_date=date_parsers.for_format("%Y-%m-%d"),
-        type_value_map={
-            "Waste": wt.GENERAL_WASTE,
-            "Recycling": wt.RECYCLABLES,
-            "Garden": wt.GARDEN_WASTE,
-            "Food23L": wt.FOOD_WASTE,
-            "Food23L_bags": wt.FOOD_WASTE,
-        },
-    )
+    parse = ReCollectEventsParser(place_id="address")
+    transform = ICSTransformer(type_value_map=TYPE_VALUE_MAP)
