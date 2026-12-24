@@ -2,7 +2,7 @@ import os
 import sqlite3
 import sys
 from collections.abc import Iterable
-from datetime import date
+from datetime import date, timedelta
 from functools import cache
 from importlib import import_module
 from inspect import Parameter, signature
@@ -1374,6 +1374,49 @@ def test_uk_cloud9_retriever_requires_api_domains() -> None:
         raise AssertionError("Expected ValueError when no API domains are configured")
     except ValueError as err:
         assert "At least one API domain" in str(err)
+
+
+def test_umweltverbaende_overlapping_fetches_keep_their_own_calendar() -> None:
+    """Two entries share one retriever, and Home Assistant may run both at once."""
+    from waste_collection_schedule.service.Umweltverbaende import (
+        Schedule,
+        UmweltverbaendeRetriever,
+    )
+
+    day = date.today() + timedelta(days=7)
+    page = "".join(
+        f'<div class="el-item"><a class="el-title">{name}</a>'
+        f'<a href="/{name}.ics">{name}</a></div>'
+        for name in ("Alland", "Berndorf")
+    )
+
+    def get(url: str) -> MagicMock:
+        name = url.rsplit("/", 1)[1].removesuffix(".ics")
+        text = (
+            "BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:test\nBEGIN:VEVENT\n"
+            f"UID:{name}\nDTSTART;VALUE=DATE:{day:%Y%m%d}\nSUMMARY:{name}\n"
+            "END:VEVENT\nEND:VCALENDAR\n"
+            if url.endswith(".ics")
+            else page
+        )
+        return MagicMock(status_code=200, url=url, text=text)
+
+    retrieve = UmweltverbaendeRetriever(fixed_district="baden")
+
+    def source(municipal: str, session: MagicMock) -> MagicMock:
+        return MagicMock(params={"municipal": municipal}, session=session)
+
+    inner: list[Schedule] = []
+
+    def get_while_another_entry_fetches(url: str) -> MagicMock:
+        if not inner:
+            inner.append(retrieve(source("Berndorf", MagicMock(get=get))))
+        return get(url)
+
+    outer = retrieve(source("Alland", MagicMock(get=get_while_another_entry_fetches)))
+
+    assert inner[0].rows == [(day, "Berndorf")]
+    assert outer.rows == [(day, "Alland")]
 
 
 def test_mzv_rotenburg_route_filter_without_location() -> None:

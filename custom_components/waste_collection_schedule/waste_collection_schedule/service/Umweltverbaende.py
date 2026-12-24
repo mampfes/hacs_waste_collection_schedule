@@ -312,22 +312,54 @@ class UmweltverbaendeRetriever(RetrieverFunc):
             raise SourceArgumentNotFoundWithSuggestions(
                 self.district, district, list(DISTRICTS)
             )
-        self._session = source.session
-        self._district = district
-        self._home = f"https://{district}.umweltverbaende.at/"
-        self._municipal = params.get(self.municipal)
-        self._args = {k: params.get(v) for k, v in self.fields.items()}
         cal = params.get(self.calendar)
-        self._calendars = (
+        calendars = (
             [c.lower() for c in cal]
             if isinstance(cal, list)
             else [cal.lower()]
             if cal
             else None
         )
-        self._sep = params.get(self.title_separator) or ":"
-        self._split = params.get(self.splitter)
+        return _Fetch(
+            session=source.session,
+            district=district,
+            municipal=params.get(self.municipal),
+            args={k: params.get(v) for k, v in self.fields.items()},
+            calendars=calendars,
+            separator=params.get(self.title_separator) or ":",
+            splitter=params.get(self.splitter),
+        ).schedule()
 
+
+class _Fetch:
+    """One fetch of one source.
+
+    The retriever is a class attribute shared by every instance of the source,
+    and two of them can fetch at the same time, so nothing about a fetch may be
+    kept on the retriever.
+    """
+
+    def __init__(
+        self,
+        *,
+        session: Any,
+        district: str,
+        municipal: str | None,
+        args: dict[str, str | None],
+        calendars: list[str] | None,
+        separator: str,
+        splitter: str | None,
+    ):
+        self._session = session
+        self._district = district
+        self._home = f"https://{district}.umweltverbaende.at/"
+        self._municipal = municipal
+        self._args = args
+        self._calendars = calendars
+        self._sep = separator
+        self._split = splitter
+
+    def schedule(self) -> Schedule:
         page = self._find_collection_page()
         now = datetime.now()
         years = [now.year] + ([now.year + 1] if now.month == 12 else [])
