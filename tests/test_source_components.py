@@ -3604,3 +3604,61 @@ def test_brighton_hove_skips_an_unsubscribed_row_without_a_date():
         _brighton_hove_fetch(
             [*_BRIGHTON_ROWS, ("Refuse", "Not Started", "23448543", False, None)]
         )
+
+
+_BADEN_LINKS = {
+    "Abfuhrbereich I ICS 2026": "1_26.ics",
+    "Abfuhrbereich II ICS 2026": "2_26.ics",
+    "Abfuhrbereich III ICS 2026": "3_26.ics",
+    "Abfuhrbereich I ICS 2027": "1_27.ics",
+    "Abfuhrbereich II ICS 2027": "2_27.ics",
+    "Abfuhrbereich III ICS 2027": "3_27.ics",
+}
+
+
+def _umweltverbaende_links(links, calendars, *, section=True):
+    """The files ``choose_ics_links`` picks for Berndorf from a page with ``links``."""
+    from bs4 import BeautifulSoup
+    from waste_collection_schedule.service.Umweltverbaende import choose_ics_links
+
+    anchors = "".join(f'<a href="/{url}">{name}</a>' for name, url in links.items())
+    if section:
+        anchors = (
+            f'<div class="el-item"><a class="el-title">Berndorf</a>{anchors}</div>'
+        )
+    soup = BeautifulSoup(anchors, "html.parser")
+    chosen = choose_ics_links(soup, "https://example.org/", "Berndorf", calendars)
+    return [url.rsplit("/", 1)[1] for url in chosen]
+
+
+@pytest.mark.parametrize(
+    "calendars",
+    [
+        ["abfuhrbereich ii"],
+        ["ics abfuhrbereich ii"],
+        ["abfuhrbereich ii ics 2026"],
+        ["abfuhrbereich ii ics 2026", "abfuhrbereich ii ics 2027"],
+    ],
+)
+def test_umweltverbaende_reads_every_year_of_a_calendar_once(calendars):
+    assert _umweltverbaende_links(_BADEN_LINKS, calendars) == ["2_26.ics", "2_27.ics"]
+
+
+@pytest.mark.parametrize("section", [True, False])
+def test_umweltverbaende_single_calendar_needs_no_calendar_argument(section):
+    links = {"Berndorf ICS 2026": "26.ics", "Berndorf ICS 2027": "27.ics"}
+    assert _umweltverbaende_links(links, None, section=section) == ["26.ics", "27.ics"]
+
+
+def test_umweltverbaende_suggests_each_calendar_without_its_years():
+    from waste_collection_schedule.exceptions import (
+        SourceArgumentRequiredWithSuggestions,
+    )
+
+    with pytest.raises(SourceArgumentRequiredWithSuggestions) as error:
+        _umweltverbaende_links(_BADEN_LINKS, None)
+    assert list(error.value.suggestions) == [
+        "Abfuhrbereich I",
+        "Abfuhrbereich II",
+        "Abfuhrbereich III",
+    ]
