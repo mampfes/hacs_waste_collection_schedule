@@ -170,6 +170,10 @@ def test_anne_arundel_normalizes_direction_suffix_and_zip():
         ("Wilson Blv", "WILSON", "BLVD", ""),
         ("Scorton Harbour", "SCORTON HARBOUR", None, ""),
         ("Sudlersville South", "SUDLERSVILLE SOUTH", " ", ""),
+        ("S Sudlersville", "SUDLERSVILLE", None, "S"),
+        ("Sudlersville South", "SUDLERSVILLE", "", "S"),
+        ("SE Greenway", "GREENWAY", " ", "SE"),
+        ("Greenway NW", "GREENWAY", None, "NW"),
         ("Coachway", "COACHWAY", "", ""),
         ("W B & A Road", "W B & A", "RD", ""),
         ("Ritchie Highway", "RITCHIE", "HWY", ""),
@@ -230,6 +234,54 @@ def test_anne_arundel_rejects_malformed_zip(zipcode):
 
     with pytest.raises(SourceArgumentException, match="ZIP code"):
         _parcel_filter(f"12 Example Road, {zipcode}")
+
+
+def test_anne_arundel_prefers_serviced_parcels(caplog):
+    import logging
+
+    from waste_collection_schedule.source import anne_arundel_county_md_us as county
+
+    record = {
+        "parcels": [
+            {"COLLECTION_DAY": " not serviced ", "SERVICE_AREA": None},
+            {"COLLECTION_DAY": "Monday", "SERVICE_AREA": "2"},
+        ],
+        "holidays": [],
+    }
+    with (
+        patch.object(county, "_holiday_adjustments", return_value=({}, set())),
+        caplog.at_level(logging.INFO, logger=county.__name__),
+    ):
+        records = county._collection_records(record, None)
+    assert {row["location"] for row in records} == {"Service Area 2"}
+    assert all(row["date"].weekday() == 0 for row in records)
+    assert any(
+        log.levelno == logging.INFO and "provisional" in log.getMessage()
+        for log in caplog.records
+    )
+
+
+@pytest.mark.parametrize(
+    ("day", "area", "message"),
+    [
+        ("NOT SERVICED", "", "does not collect"),
+        ("Tuesday", "2", "different collection details"),
+        ("Monday", "3", "different collection details"),
+        (None, "2", "different collection details"),
+    ],
+)
+def test_anne_arundel_rejects_unserved_or_conflicting_parcels(day, area, message):
+    from waste_collection_schedule.exceptions import SourceArgumentException
+    from waste_collection_schedule.source.anne_arundel_county_md_us import (
+        _collection_records,
+    )
+
+    parcels = [{"COLLECTION_DAY": "NOT SERVICED", "SERVICE_AREA": ""}]
+    if day != "NOT SERVICED":
+        parcels.append({"COLLECTION_DAY": "Monday", "SERVICE_AREA": "2"})
+    parcels.append({"COLLECTION_DAY": day, "SERVICE_AREA": area})
+    with pytest.raises(SourceArgumentException, match=message):
+        _collection_records({"parcels": parcels}, None)
 
 
 def test_anne_arundel_rolls_published_holiday_move_into_new_year():
