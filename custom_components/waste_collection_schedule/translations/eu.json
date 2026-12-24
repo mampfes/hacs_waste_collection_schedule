@@ -188,6 +188,29 @@
           "street": "Zure kalearen izena."
         }
       },
+      "args_alpineshire_vic_gov_au": {
+        "title": "Konfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "address": "Helbidea"
+        },
+        "data_description": {
+          "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
+          "address": "Zure helbide osoa."
+        }
+      },
+      "reconfigure_alpineshire_vic_gov_au": {
+        "title": "Birkonfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "address": "Helbidea"
+        },
+        "data_description": {
+          "address": "Zure helbide osoa."
+        }
+      },
       "args_armadale_wa_gov_au": {
         "title": "Konfiguratu iturria",
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",

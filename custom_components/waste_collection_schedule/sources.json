@@ -45,6 +45,12 @@
       "id": "frwa_com_au"
     },
     {
+      "title": "Alpine Shire Council",
+      "module": "alpineshire_vic_gov_au",
+      "default_params": {},
+      "id": "alpineshire_vic_gov_au"
+    },
+    {
       "title": "App Backend of My Local Services",
       "module": "app_my_local_services_au",
       "default_params": {},

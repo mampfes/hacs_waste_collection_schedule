@@ -188,6 +188,29 @@
           "street": "Názov vašej ulice."
         }
       },
+      "args_alpineshire_vic_gov_au": {
+        "title": "Konfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "address": "Adresa"
+        },
+        "data_description": {
+          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
+          "address": "Vaša úplná adresa."
+        }
+      },
+      "reconfigure_alpineshire_vic_gov_au": {
+        "title": "Znovu nakonfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "address": "Adresa"
+        },
+        "data_description": {
+          "address": "Vaša úplná adresa."
+        }
+      },
       "args_armadale_wa_gov_au": {
         "title": "Konfigurovať zdroj",
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",

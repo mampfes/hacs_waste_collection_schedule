@@ -26,6 +26,13 @@
     },
     "urls": {}
   },
+  "alpineshire_vic_gov_au": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/alpineshire_vic_gov_au.md",
+    "howto": {
+      "en": "Enter your address as listed in the [Alpine Shire Council address lookup](https://www.alpineshire.vic.gov.au/address-lookup), e.g. '12 CHURCHILL AVENUE BRIGHT 3741'."
+    },
+    "urls": {}
+  },
   "armadale_wa_gov_au": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/armadale_wa_gov_au.md",
     "howto": {},
