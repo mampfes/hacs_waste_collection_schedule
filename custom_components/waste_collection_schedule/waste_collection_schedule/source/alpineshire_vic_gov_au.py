@@ -69,13 +69,17 @@ def _pick_address(response: Any, *_keys: Any, address: str, **_: Any) -> str:
     ]
     if not values:
         raise SourceArgumentNotFound("address", address)
-    if len(values) == 1:
-        return values[0]
-
+    # The autocomplete matches substrings ("8 HICKS LANE" also finds "48 HICKS
+    # LANE"), so even a single hit may be a neighbour's address.
     wanted = " ".join(address.split()).casefold()
-    for value in values:
-        if " ".join(value.split()).casefold() == wanted:
+    normalised = {value: " ".join(value.split()).casefold() for value in values}
+    for value, candidate in normalised.items():
+        if candidate == wanted:
             return value
+    # Accept an address typed without its town or postcode if it is unique.
+    prefixed = [v for v, c in normalised.items() if c.startswith(f"{wanted} ")]
+    if len(prefixed) == 1:
+        return prefixed[0]
     raise SourceArgumentNotFoundWithSuggestions("address", address, values)
 
 
