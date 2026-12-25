@@ -18961,11 +18961,13 @@
         "data": {
           "calendar_title": "Calendar Title",
           "city": "Občina",
+          "housenumber": "Hišna številka",
           "street": "Ulica"
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
           "city": "Ime vaše občine, kot je prikazano na spletni strani ponudnika.",
+          "housenumber": "Vaša hišna številka.",
           "street": "Ime vaše ulice."
         }
       },
@@ -18975,10 +18977,12 @@
         "data": {
           "calendar_title": "Calendar Title",
           "city": "Občina",
+          "housenumber": "Hišna številka",
           "street": "Ulica"
         },
         "data_description": {
           "city": "Ime vaše občine, kot je prikazano na spletni strani ponudnika.",
+          "housenumber": "Vaša hišna številka.",
           "street": "Ime vaše ulice."
         }
       },
@@ -37204,7 +37208,8 @@
           "use_dedicated_calendar": "Use dedicated calendar",
           "day_offset": "Zamik dni (samo ta vrsta)",
           "dedicated_calendar_title": "Dedicated calendar title",
-          "color": "Barva (#RRGGBB; prazno = privzeto)"
+          "color": "Barva (#RRGGBB; prazno = privzeto)",
+          "reset_fields": "Ponastavi posamezne nastavitve (izbirno)"
         },
         "data_description": {
           "delete": "Delete this customization.",
@@ -37214,7 +37219,8 @@
           "picture": "The path to a picture for the collection type.",
           "use_dedicated_calendar": "Check if this collection type should have its own calendar entity.",
           "day_offset": "Premakne datume te vrste odpadkov za toliko dni (lahko je negativno, npr. -1 = en dan prej). Za to vrsto nadomesti zamik dni vira. Pustite prazno, da se uporabi zamik dni vira.",
-          "dedicated_calendar_title": "The title of the dedicated calendar entity."
+          "dedicated_calendar_title": "The title of the dedicated calendar entity.",
+          "reset_fields": "Izbrane nastavitve se ponastavijo na privzete vrednosti, tudi če je zgoraj vnesena vrednost. Druge spremembe se uporabijo običajno."
         }
       },
       "source_settings": {
@@ -37600,6 +37606,16 @@
         "reset": "Ponastavi na privzeto",
         "duplicate": "Podvoji kot senzor po meri",
         "delete": "Izbriši senzor po meri"
+      }
+    },
+    "customize_reset_fields": {
+      "options": {
+        "alias": "Vzdevek",
+        "icon": "Ikona",
+        "picture": "Slika",
+        "color": "Barva",
+        "dedicated_calendar_title": "Naslov namenskega koledarja",
+        "day_offset": "Zamik dni"
       }
     }
   },

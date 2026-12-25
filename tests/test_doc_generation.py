@@ -175,6 +175,31 @@ def test_waste_type_overview_translation_fallback():
     }
 
 
+def test_customize_reset_labels_survive_generation():
+    from sensor_translations import CUSTOMIZE_RESET_LABELS
+
+    for language in CUSTOMIZE_RESET_LABELS:
+        translated = {"config": {"step": {}}, "options": {"step": {}}}
+        apply_sensor_translations(translated, language)
+        step = translated["options"]["step"]["customize"]
+        assert step["data"]["reset_fields"]
+        assert step["data_description"]["reset_fields"]
+        selector = translated["selector"]["customize_reset_fields"]
+        assert set(selector["options"]) == {
+            "alias",
+            "icon",
+            "picture",
+            "color",
+            "dedicated_calendar_title",
+            "day_offset",
+        }
+        apply_sensor_translations(translated, language)
+        assert translated["selector"]["customize_reset_fields"] == selector
+        assert "reset_fields" not in translated["config"]["step"].get(
+            "customize", {}
+        ).get("data", {})
+
+
 # (source_id, expects_howto)
 _CONVERTED_SOURCES = [
     ("launceston_tas_gov_au", True),

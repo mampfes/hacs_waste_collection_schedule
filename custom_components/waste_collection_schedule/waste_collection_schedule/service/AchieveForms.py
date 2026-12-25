@@ -14,6 +14,11 @@ handshake before data can be retrieved:
 2. **Lookup run** – POST to ``apibroker/runLookup`` with the ``sid`` and a
    ``formValues`` payload to retrieve the collection data.
 
+Newer servers reject a lookup with 403 ``missing_context_token`` until it
+carries a ``lookupContextToken``. The service page embeds a
+``lookupLoadTicket``, which ``apibroker/issueContextToken`` exchanges for that
+token. :class:`AchieveFormsRetriever` does this only when a server asks for it.
+
 Usage::
 
     import requests
@@ -152,6 +157,97 @@ def init_session(
     return sid
 
 
+_FORM_DEFINITION = re.compile(r"FS\.FormDefinition\s*=\s*")
+
+
+def _form_data(page: str) -> "dict[str, Any]":
+    """Return the form data a service page embeds in ``FS.FormDefinition``."""
+    match = _FORM_DEFINITION.search(page)
+    if match is None:
+        return {}
+    try:
+        definition = json.JSONDecoder().raw_decode(page, match.end())[0]
+    except ValueError:
+        return {}
+    if not isinstance(definition, dict):
+        return {}
+    for form in definition.values():
+        data = form.get("data") if isinstance(form, dict) else None
+        if isinstance(data, dict) and data.get("lookupLoadTicket"):
+            return data
+    return {}
+
+
+class ContextToken:
+    """The ``lookupContextToken`` of one fetch, issued when first demanded.
+
+    ``value`` stays empty, and no request is made, for a server that accepts
+    lookups without a token.
+
+    Args:
+        session: the session :func:`init_session` set up.
+        sid: the session key it returned.
+        page_url: the service page that embeds the ``lookupLoadTicket``.
+        api_url: the ``apibroker/runLookup`` URL; the token endpoints sit
+            beside it.
+        timeout: per-request timeout in seconds.
+    """
+
+    def __init__(
+        self,
+        session: requests.Session,
+        sid: str,
+        page_url: str,
+        api_url: str,
+        *,
+        timeout: int = 30,
+    ):
+        self.value = ""
+        self._session = session
+        self._sid = sid
+        self._page_url = page_url
+        self._broker_url = api_url.rsplit("/", 1)[0]
+        self._timeout = timeout
+
+    def _get(self, url: str, params: "dict[str, str] | None" = None) -> Any:
+        r = self._session.get(url, params=params, timeout=self._timeout)
+        r.raise_for_status()
+        return r
+
+    def _ticket(self) -> "tuple[str, str]":
+        """Return the ``(form_uri, lookupLoadTicket)`` for the service page."""
+        page = self._get(self._page_url).text
+        data = _form_data(page)
+        # A page offering to sign in first only renders the form once the
+        # visitor has chosen to continue without an account.
+        if not data and "anonymousLoginScreen" in page:
+            separator = "&" if "?" in self._page_url else "?"
+            data = _form_data(self._get(f"{self._page_url}{separator}accept=yes").text)
+        if data:
+            return data.get("form_uri", ""), data["lookupLoadTicket"]
+        return "", ""
+
+    def issue(self) -> str:
+        """Exchange the page's load ticket for a new token and remember it.
+
+        Returns an empty string when the page offers no ticket.
+        """
+        form_uri, ticket = self._ticket()
+        if not ticket:
+            return ""
+        response = self._get(
+            f"{self._broker_url}/issueContextToken",
+            {
+                "ctxType": "form",
+                "uri": form_uri,
+                "lookupLoadTicket": ticket,
+                "sid": self._sid,
+            },
+        ).json()
+        self.value = response.get("lookupContextToken", "")
+        return self.value
+
+
 def run_lookup(
     session: requests.Session,
     api_url: str,
@@ -164,6 +260,7 @@ def run_lookup(
     app_name: str = "AF-Renderer::Self",
     method: str = "POST",
     headers: "dict[str, str] | None" = None,
+    context_token: "ContextToken | None" = None,
 ) -> dict:
     """
     Call ``apibroker/runLookup`` and return the parsed JSON response.
@@ -198,6 +295,9 @@ def run_lookup(
     headers:
         Optional extra request headers for this call (e.g. a CSRF token a
         prior step obtained), merged over the session's defaults.
+    context_token:
+        Optional :class:`ContextToken`. When the server answers 403
+        ``..._context_token``, a token is issued and the call repeated once.
 
     Returns
     -------
@@ -219,16 +319,28 @@ def run_lookup(
         "_": _cache_buster(),
         "sid": sid,
     }
-    if method == "GET":
-        r = session.get(api_url, params=params, headers=headers, timeout=timeout)
-    else:
-        r = session.post(
+
+    def send() -> Any:
+        if context_token is not None and context_token.value:
+            params["lookupContextToken"] = context_token.value
+        if method == "GET":
+            return session.get(api_url, params=params, headers=headers, timeout=timeout)
+        return session.post(
             api_url,
             params=params,
             json={"formValues": form_values},
             headers=headers,
             timeout=timeout,
         )
+
+    r = send()
+    if (
+        context_token is not None
+        and r.status_code == 403
+        and "context_token" in r.text
+        and context_token.issue()
+    ):
+        r = send()
     r.raise_for_status()
     return r.json()
 
@@ -533,6 +645,9 @@ class AchieveFormsRetriever(RetrieverFunc):
             timeout=self.timeout,
             skip_landing_page=self.skip_landing_page,
         )
+        context_token = ContextToken(
+            session, sid, self.initial_url, self.api_url, timeout=self.timeout
+        )
         context: dict[str, Any] = {}
         # Publish the chain's context on the source so the pipeline steps that
         # run after retrieve can read what an earlier LookupStep discovered.
@@ -571,6 +686,7 @@ class AchieveFormsRetriever(RetrieverFunc):
                     no_retry=step.no_retry,
                     method=step.method,
                     headers=headers,
+                    context_token=context_token,
                 )
                 if step.extract is not None:
                     step.extract(result, context)

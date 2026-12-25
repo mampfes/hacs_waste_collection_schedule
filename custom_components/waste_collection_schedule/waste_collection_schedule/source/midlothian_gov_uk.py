@@ -58,7 +58,7 @@ class Source(BaseSource):
     # A year of collections from today.
     retrieve = AchieveFormsRetriever(
         hostname=_HOSTNAME,
-        initial_url=f"https://{_HOSTNAME}/",
+        initial_url=f"https://{_HOSTNAME}/service/Bin_Collection_Dates",
         skip_landing_page=True,
         auth_test_url=f"https://{_HOSTNAME}/apibroker/domain/{_HOSTNAME}",
         steps=[LookupStep("69948bdca6012", form_values=_form)],

@@ -18963,11 +18963,13 @@
         "data": {
           "calendar_title": "Kalender Titel",
           "city": "Gemeinde",
+          "housenumber": "Hausnummer",
           "street": "Straße"
         },
         "data_description": {
           "calendar_title": "Ein lesbarerer oder benutzerfreundlicherer Name für den Müllkalender. Wenn nichts angegeben wird, wird der Name der Quelle verwendet.",
           "city": "Der Name Ihrer Gemeinde, wie auf der Website des Anbieters angezeigt.",
+          "housenumber": "Ihre Hausnummer.",
           "street": "Ihr Straßenname."
         }
       },
@@ -18977,10 +18979,12 @@
         "data": {
           "calendar_title": "Kalender Titel",
           "city": "Gemeinde",
+          "housenumber": "Hausnummer",
           "street": "Straße"
         },
         "data_description": {
           "city": "Der Name Ihrer Gemeinde, wie auf der Website des Anbieters angezeigt.",
+          "housenumber": "Ihre Hausnummer.",
           "street": "Ihr Straßenname."
         }
       },
@@ -37206,7 +37210,8 @@
           "use_dedicated_calendar": "Eigenen Kalender verwenden",
           "day_offset": "Tagesoffset (nur dieser Typ)",
           "dedicated_calendar_title": "Titel des eigenen Kalenders",
-          "color": "Farbe (#RRGGBB; leer = Standard)"
+          "color": "Farbe (#RRGGBB; leer = Standard)",
+          "reset_fields": "Einzelne Einstellungen zurücksetzen (optional)"
         },
         "data_description": {
           "delete": "Diese Anpassung löschen.",
@@ -37216,7 +37221,8 @@
           "picture": "Der Pfad zu einem Bild für den Mülltyp.",
           "use_dedicated_calendar": "Anhaken wenn dieser Mülltyp einen eigenen Kalender haben soll.",
           "day_offset": "Verschiebt die Termine dieses Abfalltyps um so viele Tage (kann negativ sein, z.B. -1 = einen Tag früher). Ersetzt für diesen Typ den Tagesoffset der Quelle. Leer lassen, um den Tagesoffset der Quelle zu verwenden.",
-          "dedicated_calendar_title": "Der Titel der eigenen Kalender Entität."
+          "dedicated_calendar_title": "Der Titel der eigenen Kalender Entität.",
+          "reset_fields": "Ausgewählte Einstellungen werden auf Standard zurückgesetzt, auch wenn oben ein Wert eingetragen ist. Andere Änderungen werden wie gewohnt übernommen."
         }
       },
       "source_settings": {
@@ -37607,6 +37613,16 @@
         "reset": "Auf Standard zurücksetzen",
         "duplicate": "Als eigenen Sensor duplizieren",
         "delete": "Eigenen Sensor löschen"
+      }
+    },
+    "customize_reset_fields": {
+      "options": {
+        "alias": "Alias",
+        "icon": "Icon",
+        "picture": "Bild",
+        "color": "Farbe",
+        "dedicated_calendar_title": "Titel des eigenen Kalenders",
+        "day_offset": "Tagesoffset"
       }
     }
   },

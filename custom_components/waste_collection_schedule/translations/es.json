@@ -18963,11 +18963,13 @@
         "data": {
           "calendar_title": "Título del calendario",
           "city": "Municipio",
+          "housenumber": "Número",
           "street": "Calle"
         },
         "data_description": {
           "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
           "city": "El nombre de tu municipio, tal como aparece en el sitio web del proveedor.",
+          "housenumber": "El número de tu domicilio.",
           "street": "El nombre de tu calle."
         }
       },
@@ -18977,10 +18979,12 @@
         "data": {
           "calendar_title": "Título del calendario",
           "city": "Municipio",
+          "housenumber": "Número",
           "street": "Calle"
         },
         "data_description": {
           "city": "El nombre de tu municipio, tal como aparece en el sitio web del proveedor.",
+          "housenumber": "El número de tu domicilio.",
           "street": "El nombre de tu calle."
         }
       },
@@ -37207,6 +37211,7 @@
           "use_dedicated_calendar": "Usar calendario propio",
           "day_offset": "Desplazamiento de días (solo este tipo)",
           "dedicated_calendar_title": "Título del calendario propio",
+          "reset_fields": "Restablecer ajustes individuales (opcional)",
           "color": "Color (#RRGGBB; vacío = predeterminado)"
         },
         "data_description": {
@@ -37217,7 +37222,8 @@
           "picture": "Ruta de una imagen para el tipo de recogida.",
           "use_dedicated_calendar": "Marca esta opción si este tipo de recogida debe tener su propia entidad de calendario.",
           "day_offset": "Desplaza las fechas de este tipo de recogida el número de días indicado (puede ser negativo, p. ej., -1 = un día antes). Sustituye el desplazamiento de días de la fuente para este tipo. Déjalo vacío para usar el desplazamiento de días de la fuente.",
-          "dedicated_calendar_title": "Título de la entidad del calendario propio."
+          "dedicated_calendar_title": "Título de la entidad del calendario propio.",
+          "reset_fields": "Los ajustes seleccionados recuperan sus valores predeterminados aunque se haya introducido un valor arriba. Los demás cambios se aplican normalmente."
         }
       },
       "source_settings": {
@@ -37332,6 +37338,16 @@
     "sensor_select": {
       "options": {
         "sensor_select_add_new": "Añadir nuevo sensor"
+      }
+    },
+    "customize_reset_fields": {
+      "options": {
+        "alias": "Alias",
+        "icon": "Icono",
+        "picture": "Imagen",
+        "color": "Color",
+        "dedicated_calendar_title": "Título del calendario dedicado",
+        "day_offset": "Desplazamiento de días"
       }
     },
     "state_format": {

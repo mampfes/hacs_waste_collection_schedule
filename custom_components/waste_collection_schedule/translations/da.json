@@ -18963,11 +18963,13 @@
         "data": {
           "calendar_title": "Kalender Titel",
           "city": "Kommune",
+          "housenumber": "Husnummer",
           "street": "Gade"
         },
         "data_description": {
           "calendar_title": "Et mere læsevenligt eller brugervenligt navn til affaldskalenderen. Hvis der ikke angives noget, bruges det navn, som kilden returnerer.",
           "city": "Navnet på din kommune, som vist på din leverandørs hjemmeside.",
+          "housenumber": "Dit husnummer",
           "street": "Dit gadenavn"
         }
       },
@@ -18977,10 +18979,12 @@
         "data": {
           "calendar_title": "Kalender Titel",
           "city": "Kommune",
+          "housenumber": "Husnummer",
           "street": "Gade"
         },
         "data_description": {
           "city": "Navnet på din kommune, som vist på din leverandørs hjemmeside.",
+          "housenumber": "Dit husnummer",
           "street": "Dit gadenavn"
         }
       },
@@ -37206,7 +37210,8 @@
           "use_dedicated_calendar": "Brug dedikeret kalender",
           "day_offset": "Dagsforskydning (kun denne type)",
           "dedicated_calendar_title": "Dedikeret kalender titel",
-          "color": "Farve (#RRGGBB; tom = standard)"
+          "color": "Farve (#RRGGBB; tom = standard)",
+          "reset_fields": "Nulstil enkelte indstillinger (valgfrit)"
         },
         "data_description": {
           "delete": "Fjern denne tilpasning.",
@@ -37216,7 +37221,8 @@
           "picture": "Stien til et billede for afhentnings typen.",
           "use_dedicated_calendar": "Marker hvis denne afhentnings type skal have sin egen kalender entitet.",
           "day_offset": "Forskyder datoerne for denne affaldstype med dette antal dage (kan være negativ, f.eks. -1 = en dag tidligere). Erstatter kildens dagsforskydning for denne type. Lad feltet være tomt for at bruge kildens dagsforskydning.",
-          "dedicated_calendar_title": "Titlen til den dedikerede kalender entitet."
+          "dedicated_calendar_title": "Titlen til den dedikerede kalender entitet.",
+          "reset_fields": "Valgte indstillinger nulstilles til standardværdier, også hvis der er angivet en værdi ovenfor. Andre ændringer anvendes som normalt."
         }
       },
       "source_settings": {
@@ -37608,6 +37614,16 @@
         "reset": "Gendan standarder",
         "duplicate": "Dupliker som brugerdefineret sensor",
         "delete": "Slet brugerdefineret sensor"
+      }
+    },
+    "customize_reset_fields": {
+      "options": {
+        "alias": "Alias",
+        "icon": "Ikon",
+        "picture": "Billede",
+        "color": "Farve",
+        "dedicated_calendar_title": "Dedikeret kalendertitel",
+        "day_offset": "Dagsforskydning"
       }
     }
   },

@@ -151,7 +151,8 @@
           "use_dedicated_calendar": "Upotrijebiti zaseban kalendar",
           "day_offset": "Pomak u danima (samo ova vrsta)",
           "dedicated_calendar_title": "Naziv zasebnog kalendara",
-          "color": "Boja (#RRGGBB; zadana ako je prazno)"
+          "color": "Boja (#RRGGBB; zadana ako je prazno)",
+          "reset_fields": "Vrati pojedinačne postavke (neobavezno)"
         },
         "data_description": {
           "delete": "Ukloni ovu prilagodbu.",
@@ -161,7 +162,8 @@
           "picture": "Putanja do slike za tu vrstu odvoza.",
           "use_dedicated_calendar": "Označite ako ova vrsta odvoza treba imati vlastiti entitet kalendara.",
           "day_offset": "Pomakne datume ove vrste odvoza za navedeni broj dana (može biti negativan, npr. -1 = jedan dan ranije). Za ovu vrstu zamjenjuje pomak u danima izvora. Ostavite prazno kako biste koristili pomak u danima izvora.",
-          "dedicated_calendar_title": "Naziv entiteta zasebnog kalendara."
+          "dedicated_calendar_title": "Naziv entiteta zasebnog kalendara.",
+          "reset_fields": "Odabrane postavke vraćaju se na zadane vrijednosti čak i ako je iznad unesena vrijednost. Ostale promjene primjenjuju se uobičajeno."
         }
       },
       "source_settings": {
@@ -523,6 +525,16 @@
         "reset": "Vrati na zadane vrijednosti",
         "duplicate": "Dupliciraj kao prilagođeni senzor",
         "delete": "Ukloni prilagođeni senzor"
+      }
+    },
+    "customize_reset_fields": {
+      "options": {
+        "alias": "Pseudonim",
+        "icon": "Ikona",
+        "picture": "Slika",
+        "color": "Boja",
+        "dedicated_calendar_title": "Naslov zasebnog kalendara",
+        "day_offset": "Pomak dana"
       }
     }
   },

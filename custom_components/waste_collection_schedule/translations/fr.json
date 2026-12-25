@@ -18963,11 +18963,13 @@
         "data": {
           "calendar_title": "Titre du Calendrier",
           "city": "Commune",
+          "housenumber": "Numéro",
           "street": "Rue"
         },
         "data_description": {
           "calendar_title": "Un nom plus lisible ou convivial pour le calendrier des déchets. Si aucun n'est fourni, le nom renvoyé par la source sera utilisé.",
           "city": "Le nom de votre commune, tel qu'il apparaît sur le site du fournisseur.",
+          "housenumber": "Votre numéro de rue.",
           "street": "Le nom de votre rue."
         }
       },
@@ -18977,10 +18979,12 @@
         "data": {
           "calendar_title": "Titre du Calendrier",
           "city": "Commune",
+          "housenumber": "Numéro",
           "street": "Rue"
         },
         "data_description": {
           "city": "Le nom de votre commune, tel qu'il apparaît sur le site du fournisseur.",
+          "housenumber": "Votre numéro de rue.",
           "street": "Le nom de votre rue."
         }
       },
@@ -37462,6 +37466,16 @@
         "duplicate": "Dupliquer comme capteur personnalisé",
         "delete": "Supprimer le capteur personnalisé"
       }
+    },
+    "customize_reset_fields": {
+      "options": {
+        "alias": "Alias",
+        "icon": "Icône",
+        "picture": "Image",
+        "color": "Couleur",
+        "dedicated_calendar_title": "Titre du calendrier dédié",
+        "day_offset": "Décalage en jours"
+      }
     }
   },
   "options": {
@@ -37525,6 +37539,15 @@
         "description": "Les valeurs par défaut suppriment la règle individuelle et son calendrier dédié, le cas échéant. La désactivation conserve ses paramètres. Utilisez la sélection avancée facultative pour modifier les règles existantes ou avec caractères génériques séparément des modifications de la vue d’ensemble.",
         "data": {
           "types": "Sélection avancée de règles (facultative)"
+        }
+      },
+      "customize": {
+        "data": {
+          "reset_fields": "Réinitialiser des réglages (facultatif)",
+          "color": "Couleur (#RRGGBB ; vide = valeur par défaut)"
+        },
+        "data_description": {
+          "reset_fields": "Les réglages sélectionnés reprennent leur valeur par défaut, même si une valeur est saisie ci-dessus. Les autres modifications sont appliquées normalement."
         }
       }
     },
