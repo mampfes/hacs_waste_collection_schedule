@@ -6,8 +6,10 @@ The calendar page lists every settlement with a link per year:
 MOHU-template PDFs, read by
 :class:`~waste_collection_schedule.service.HuCalendarGrid.GridCalendarParser`.
 
-Kazincbarcika and Ózd print every day the trucks run anywhere in town, with
-the street plan on a later page; those are rejected rather than returned.
+Where a row lists the days of several streets' rounds, it is dropped rather
+than returned: Putnok, Sajószentpéter and Felsőzsolca get green waste only,
+Gesztely selective waste only. Edelény, Kazincbarcika, Onga and Ózd have
+nothing left to return and are not supported.
 """
 
 from __future__ import annotations
@@ -68,8 +70,8 @@ class Source(BaseSource):
     HOWTO: ClassVar[dict] = {
         "en": (
             "Enter your settlement as listed on https://zoldvolgy.hu/hulladeknaptar/ "
-            "(accents optional, e.g. 'Abaújlak'). Kazincbarcika and Ózd publish "
-            "only a street plan and are not supported."
+            "(accents optional, e.g. 'Abaújlak'). Edelény, Kazincbarcika, Onga and "
+            "Ózd have street-dependent days and are not supported."
         ),
     }
 

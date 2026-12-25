@@ -11,10 +11,12 @@ read as soon as it is linked).
 
 The calendars are MOHU-template PDFs, read by
 :class:`~waste_collection_schedule.service.HuCalendarGrid.GridCalendarParser`.
-Towns split into districts or collection programmes (Bátonyterenye,
-Jászberény, Vizslás) use the optional ``district`` parameter. Eger and Hatvan
-print every day the trucks run anywhere in town, with the street plan on a
-later page; those are rejected rather than returned.
+Towns split into districts or collection programmes (Bátonyterenye, Domony,
+Heves, Jászberény, Mátraverebély, Salgótarján, Vizslás) need the ``district``
+parameter with the full printed name. Not supported, and rejected rather than
+returned: Eger, Hatvan and Tura (every day the trucks run anywhere in town,
+with the street plan on a later page) and Pásztó (the district lists of the
+waste types only partly agree).
 """
 
 from __future__ import annotations
@@ -94,10 +96,13 @@ class Source(BaseSource):
         "en": (
             "Enter your settlement as listed on https://szelektivkft.hu/telepulesek "
             "(accents optional, e.g. 'Szirák'). Leave 'District' empty unless your "
-            "town's calendar has several districts or programmes (e.g. "
-            "Bátonyterenye: 'Kisterenye'; Jászberény: 'B. program; 3. program', "
-            "the selective and the green-waste programme separated by ';'). "
-            "Towns that publish only a street plan (Eger, Hatvan) are not supported."
+            "town's calendar has several districts or programmes; then enter the "
+            "full printed name (e.g. Bátonyterenye: 'Kisterenye' or 'Nagybátony, "
+            "Maconka'; Vizslás: 'Vizslás' or 'Vizslás-Újlak'; Domony: "
+            "'Domonyvölgy', which covers the whole village). Where each waste type "
+            "has its own names, give one per type separated by ';' (Jászberény: "
+            "'B. program; 3. program'; Heves: 'SZ1; Z1'). Eger, Hatvan, Pásztó "
+            "and Tura are not supported."
         ),
     }
 

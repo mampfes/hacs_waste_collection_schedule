@@ -1,0 +1,146 @@
+"""Dél-Kom Nonprofit Kft. (Pécs, Hungary).
+
+Dél-Kom serves about 320 settlements in Baranya, Somogy and Tolna county. The
+schedule page ("Hulladékszállítási menetrendek" > "Vidék") is a WordPress
+category with one post per settlement, and each post links the settlement's
+annual calendar by name: "Abaliget" -> ``/letoltes/hulladeknaptar/Abaliget.pdf``.
+A few posts link further calendars for outlying parts, each under its own name
+("Pellérd-Szőlőhegy", "Barcs-Drávaszentes", "Görcsönydoboka"). The posts are
+searched through the site's WordPress REST API and the calendar is picked by
+its link text. A post may also link a change notice for the same calendar
+("Kisdobsza – november 1-jétől", ``/letoltes/hulladeknaptar-nov1/``): it is
+fetched with the annual calendar, and the parser applies it from its date on.
+
+The file name carries no year: the provider replaces the file in place for the
+new year, and the year is read from the PDF heading. ``KEEP_CURRENT_YEAR``
+keeps the last days of the old year once the new file has replaced it.
+
+The calendars are MOHU-template PDFs, read by
+:class:`~waste_collection_schedule.service.HuCalendarGrid.GridCalendarParser`.
+Not supported: Pécs (not in the list); Bonyhád, Dombóvár, Komló, Sásd, Siklós
+and Szigetvár (street tables); Barcs, Bóly, Szentlőrinc and Villány (rows per
+district that cannot be read reliably). Harkány and Mohács return only what
+their calendar prints for the whole town.
+"""
+
+from __future__ import annotations
+
+import html
+import re
+from typing import Any, ClassVar, final
+from urllib.parse import urljoin
+
+from waste_collection_schedule import lookups, retrievers
+from waste_collection_schedule import waste_types as wt
+from waste_collection_schedule.base_source import BaseSource
+from waste_collection_schedule.config_params import municipality
+from waste_collection_schedule.exceptions import SourceArgumentNotFound
+from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.transformers import ICSTransformer
+
+_POSTS_URL = "https://delkom.hu/wp-json/wp/v2/posts"
+# The "Vidék Település" category (https://delkom.hu/category/videk_telepules/).
+_SETTLEMENTS_CATEGORY = 6
+# <a href='https://delkom.hu/letoltes/hulladeknaptar/Abaliget.pdf'>Abaliget</a>
+_CALENDAR_LINK = re.compile(
+    r"<a\b[^>]*?href=[\"']([^\"']*/letoltes/hulladeknaptar[^/\"']*/[^/\"']+\.pdf)"
+    r"[\"'][^>]*>(.*?)</a>",
+    re.IGNORECASE | re.DOTALL,
+)
+# "Kisdobsza – november 1-jétől": a change notice for the calendar "Kisdobsza".
+_NOTICE = re.compile(r"^(.+?)\s+[–—-]\s+\S")
+
+
+def _calendars(response: Any, *_keys: Any, **params: Any) -> list[str]:
+    """The annual calendar named like the settlement, then its change notices."""
+    calendars: dict[str, list[str]] = {}
+    notices: dict[str, list[str]] = {}
+    for post in response.json():
+        for href, label in _CALENDAR_LINK.findall(post["content"]["rendered"]):
+            name = html.unescape(re.sub(r"<[^>]+>", "", label))
+            name = re.sub(r"\s+", " ", name).strip()
+            url = urljoin(str(response.url), href)
+            notice = _NOTICE.match(name)
+            if notice:
+                urls = notices.setdefault(lookups.normalize_loose(notice[1]), [])
+                if url not in urls:
+                    urls.append(url)
+            elif name:
+                calendars.setdefault(name, [url])
+    if not calendars:
+        raise SourceArgumentNotFound("municipality", params.get("municipality"))
+    for name, urls in calendars.items():
+        urls.extend(notices.get(lookups.normalize_loose(name), []))
+    return lookups.resolve(
+        calendars,
+        params.get("municipality"),
+        argument="municipality",
+        normalize=lookups.normalize_loose,
+    )
+
+
+@final
+class Source(BaseSource):
+    TITLE = "Dél-Kom Nonprofit Kft."
+    DESCRIPTION = (
+        "Source for Dél-Kom Nonprofit Kft. (Pécs) waste calendars: settlements "
+        "in Baranya, Somogy and Tolna county, Hungary."
+    )
+    URL = "https://delkom.hu"
+    COUNTRY = "hu"
+    SOURCE_CODEOWNERS: ClassVar[list] = ["@adkulik"]
+    RAISE_ON_EMPTY = True
+    KEEP_CURRENT_YEAR = True
+
+    WASTE_TYPES: ClassVar[list] = [wt.GENERAL_WASTE, wt.RECYCLABLES, wt.GARDEN_WASTE]
+
+    TEST_CASES: ClassVar[dict] = {
+        "Abaliget": {"municipality": "Abaliget"},
+        "Erdősmecske": {"municipality": "erdosmecske"},
+        "Pellérd-Szőlőhegy": {"municipality": "Pellérd-Szőlőhegy"},
+        "Kisdobsza (change notice)": {"municipality": "Kisdobsza"},
+    }
+
+    ERROR_TEST_CASES: ClassVar[dict] = {
+        "Pécs (street table, not listed)": {"municipality": "Pécs"},
+        "Sásd (street table)": {"municipality": "Sásd"},
+        "Villány (district rows)": {"municipality": "Villány"},
+        "Unknown settlement": {"municipality": "Hatvan"},
+    }
+
+    PARAMS = (municipality(),)
+
+    HOWTO: ClassVar[dict] = {
+        "en": (
+            "Enter your settlement as named on its calendar link under "
+            "https://delkom.hu/category/videk_telepules/ (accents optional, e.g. "
+            "'Abaliget'; outlying parts have their own name, e.g. "
+            "'Pellérd-Szőlőhegy'). Not supported: Pécs, Barcs, Bóly, Bonyhád, "
+            "Dombóvár, Komló, Sásd, Siklós, Szentlőrinc, Szigetvár and Villány "
+            "(their days differ by street or district)."
+        ),
+    }
+
+    retrieve = retrievers.FanOutRetriever(
+        prepare=retrievers.Lookup(
+            _POSTS_URL,
+            params=lambda municipality, **_: {
+                "categories": _SETTLEMENTS_CATEGORY,
+                "search": municipality,
+                "per_page": 100,
+                "_fields": "title,content",
+            },
+            pick=_calendars,
+        ),
+        targets=lambda source, urls: urls,
+        fetch=retrievers.Request(lambda url, urls, **_: url),
+    )
+    # The outlying parts with only the weekly mixed-waste round print ~45 words.
+    parse = grid.GridCalendarParser(district=None, min_words=30)
+    transform = ICSTransformer(
+        type_value_map={
+            grid.MIXED: wt.GENERAL_WASTE,
+            grid.SELECTIVE: wt.RECYCLABLES,
+            grid.GREEN: wt.GARDEN_WASTE,
+        }
+    )

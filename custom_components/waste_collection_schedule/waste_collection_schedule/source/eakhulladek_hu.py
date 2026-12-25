@@ -1,0 +1,126 @@
+"""ÉAK Észak-Alföldi Környezetgazdálkodási Nonprofit Kft. (Nyíregyháza, Hungary).
+
+ÉAK serves about 250 settlements in Szabolcs-Szatmár-Bereg and
+Borsod-Abaúj-Zemplén county. The settlement page
+(``/ugyfelszolgalat/telepulesek``) has a drop-down of the settlements and asks
+``naptar-kereso.php?c=<settlement>`` for the settlement's entries; each entry
+lists its calendar files by name ("4524 - Ajak - Hulladéknaptár 2027"), which
+carries the year. The calendars are MOHU-template PDFs, read by
+:class:`~waste_collection_schedule.service.HuCalendarGrid.GridCalendarParser`.
+
+Rows that only state a rule in words and refer to a street plan on a later page
+("Gyűjtési napok körzetenként a 2. oldalon") give no dates, so these towns are
+not supported: Baktalórántháza, Csenger, Fehérgyarmat, Ibrány, Kállósemjén,
+Kisvárda, Mátészalka, Nagyecsed, Nagykálló, Nyírbátor, Nyíregyháza,
+Nyírpazony, Rakamaz, Tiszalök, Tiszavasvári, Újfehértó and Vásárosnamény. For
+Ajak and Demecser only the selective days are printed. The further entries of
+the larger towns are bulky-waste districts without a calendar.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from typing import Any, ClassVar, final
+
+from waste_collection_schedule import lookups, parsers, retrievers
+from waste_collection_schedule import waste_types as wt
+from waste_collection_schedule.base_source import BaseSource
+from waste_collection_schedule.config_params import municipality
+from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.transformers import ICSTransformer
+
+_SETTLEMENTS_URL = "https://www.eakhulladek.hu/ugyfelszolgalat/telepulesek"
+_CALENDARS_URL = "https://www.eakhulladek.hu/naptar-kereso.php"
+_YEAR = re.compile(r"(?<!\d)(20\d\d)(?!\d)")
+
+
+def _settlement(response: Any, *_keys: Any, **params: Any) -> str:
+    """The settlement as the drop-down spells it: '<option value="Ajak">'."""
+    names = {
+        str(option["value"]): str(option["value"])
+        for option in parsers.HtmlParser("#naptarkereso_city option[value]")(response)
+        if not str(option["value"]).startswith("0_")
+    }
+    if not names:
+        raise ValueError(f"no settlement listed on {response.url}")
+    return lookups.resolve(
+        names,
+        params.get("municipality"),
+        argument="municipality",
+        normalize=lookups.normalize_loose,
+    )
+
+
+def _calendars(response: Any, settlement: str, **_params: Any) -> list[str]:
+    """The settlement's calendar files from this year on."""
+    # The reply starts with a byte order mark.
+    reply = json.loads(response.content.decode("utf-8-sig"))
+    by_year: dict[int, str] = {}
+    for entry in reply.get("data") or []:
+        for calendar in entry.get("evesnaptarak") or []:
+            year = _YEAR.search(str(calendar.get("name")))
+            if calendar.get("id") == "FILE" and calendar.get("file") and year:
+                by_year.setdefault(int(year[1]), str(calendar["file"]))
+    if not by_year:
+        raise ValueError(f"no waste calendar listed for {settlement}")
+    return grid.current_calendars({settlement: by_year}, settlement)
+
+
+@final
+class Source(BaseSource):
+    TITLE = "ÉAK Nonprofit Kft."
+    DESCRIPTION = (
+        "Source for ÉAK Észak-Alföldi Környezetgazdálkodási Nonprofit Kft. "
+        "(Nyíregyháza) waste calendars: settlements in Szabolcs-Szatmár-Bereg "
+        "and Borsod-Abaúj-Zemplén county, Hungary."
+    )
+    URL = "https://www.eakhulladek.hu"
+    COUNTRY = "hu"
+    SOURCE_CODEOWNERS: ClassVar[list] = ["@adkulik"]
+    RAISE_ON_EMPTY = True
+
+    WASTE_TYPES: ClassVar[list] = [wt.GENERAL_WASTE, wt.RECYCLABLES, wt.GARDEN_WASTE]
+
+    TEST_CASES: ClassVar[dict] = {
+        "Anarcs": {"municipality": "Anarcs"},
+        "Tiszakanyár": {"municipality": "tiszakanyar"},
+        "Bököny": {"municipality": "Bököny"},
+    }
+
+    ERROR_TEST_CASES: ClassVar[dict] = {
+        "Unknown settlement": {"municipality": "Budapest"},
+    }
+
+    PARAMS = (municipality(),)
+
+    HOWTO: ClassVar[dict] = {
+        "en": (
+            "Enter your settlement as listed on "
+            "https://www.eakhulladek.hu/ugyfelszolgalat/telepulesek (accents "
+            "optional, e.g. 'Anarcs'). Towns whose calendar only refers to a "
+            "street plan (e.g. Nyíregyháza, Kisvárda, Mátészalka) are not "
+            "supported."
+        ),
+    }
+
+    retrieve = retrievers.FanOutRetriever(
+        prepare=retrievers.Chain(
+            retrievers.Lookup(_SETTLEMENTS_URL, pick=_settlement),
+            retrievers.Lookup(
+                _CALENDARS_URL,
+                params=lambda settlement, **_: {"c": settlement, "s": ""},
+                pick=_calendars,
+            ),
+        ),
+        targets=lambda source, context: context[1],
+        fetch=retrievers.Request(lambda url, context, **_: url),
+    )
+    parse = grid.GridCalendarParser(district=None)
+    transform = ICSTransformer(
+        type_value_map={
+            grid.MIXED: wt.GENERAL_WASTE,
+            grid.SELECTIVE: wt.RECYCLABLES,
+            grid.GREEN: wt.GARDEN_WASTE,
+        }
+    )

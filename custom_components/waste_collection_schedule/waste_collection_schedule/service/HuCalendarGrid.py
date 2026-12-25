@@ -51,6 +51,9 @@ Rules:
   collections of the year, a weekday changed from a date on. A notice that
   cannot be read removes the days it concerns, and a table by season gives no
   days at all.
+* A moved collection announced anywhere in the PDF ("január 1. helyett január
+  3.") moves the rows of the types it names, or of every type collected that
+  day; where the scope or the new day is unclear the day is dropped.
 * A row holding the days of two street groups of the PDF's street plan ("PÁROS
   KEDD:" / "PÁRATLAN SZERDA:") is rejected.
 * A change notice ("2026. november 1. napjától ... módosul") passed together
@@ -65,7 +68,7 @@ from __future__ import annotations
 
 import datetime
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from difflib import SequenceMatcher
 from itertools import combinations, pairwise
 from typing import TYPE_CHECKING, Any
@@ -231,13 +234,20 @@ _AREA_CHANGE = re.compile(
     rf"(?P<old>{_WEEKDAY})\s*→\s*{_WEEKDAY}",
     re.IGNORECASE,
 )
-# A move of "the waste collection", naming no waste type: "A 01.01.-jei
-# hulladékgyűjtés áthelyezésre kerül 01.03-ra".
-_UNTYPED_MOVE = re.compile(
-    rf"\bA\s+(?P<old>{_DATE})\s*-?\s?j[ae]i\s+hulladék(?:gyűjtés|szállítás)"
-    r"\s+áthelyez",
-    re.IGNORECASE,
+# Words that announce a moved collection, wherever the page prints them.
+_MOVE_WORD = re.compile(
+    r"helyett|áttéve|áttev\w*|áthelyez\w*|elmarad\w*|pótl[aá]s\w*|→", re.IGNORECASE
 )
+# Where one notice ends and unrelated text starts.
+_NOTICE_END = re.compile(r";|•|Kérjük|Szolgáltató|Lomtalan|Fenyő", re.IGNORECASE)
+# The waste types a notice can name ("KOMM." is the mixed round; kitchen waste
+# and paper are not read).
+_NAMED_TYPE = re.compile(
+    r"\b(kommunális|komm\b|vegyes|szelektív|zöld|üveg|konyhai|papír)", re.IGNORECASE
+)
+# "A 01.01.-jei hulladékgyűjtés": the collection, whatever is collected.
+_ANY_TYPE = re.compile(r"\bhulladék(?:gyűjtés|szállítás)\b", re.IGNORECASE)
+_FOR_FLATS = re.compile(r"lakótelep|társasház|intézmény", re.IGNORECASE)
 # A district code: "K1", "K-2", "Sz3", "V1".
 _CODE = re.compile(r"[A-ZÁÉÍÓÖŐÚÜŰ][A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű]{0,2}-?\d{1,2}")
 # A district code list before a colon inside a cell: "S1:", "K1, K2:".
@@ -1857,16 +1867,197 @@ def _is_clean_name(name: str) -> bool:
     )
 
 
-def _drop_uncertain_moves(text: str, document: Document) -> None:
-    """Drop a table day that a move of unstated scope may concern.
+@dataclass(frozen=True)
+class _Move:
+    """A collection day a notice moves."""
 
-    The day it moves to is not added: the notice may be about another type.
+    old: datetime.date
+    # ``None`` where the new day cannot be told: the old one is only dropped.
+    new: datetime.date | None
+    # The waste types it concerns; ``None`` for whatever is collected that day.
+    kinds: frozenset[str] | None = None
+    # District codes it names ("K1").
+    codes: frozenset[str] = frozenset()
+    # Printed with the mixed day and naming no type: it may or may not concern
+    # the table rows.
+    boxed: bool = False
+
+
+def _kinds_in(text: str) -> frozenset[str] | None:
+    """The waste types named in a text (``None`` when it names none)."""
+    stems = {"kom": MIXED, "veg": MIXED, "sze": SELECTIVE, "zöl": GREEN, "üve": GLASS}
+    words = [word.lower()[:3] for word in _NAMED_TYPE.findall(text)]
+    return frozenset(stems[w] for w in words if w in stems) if words else None
+
+
+def _codes_in(text: str) -> frozenset[str]:
+    return frozenset(code.lower() for code in re.findall(r"\bK\d{1,2}\b", text))
+
+
+def _plausible(old: datetime.date, new: datetime.date) -> datetime.date | None:
+    """The new day near ``old`` ("01.01. helyett 12.31." is the year before)."""
+    near = min(
+        (new.replace(year=new.year + shift) for shift in (-1, 0, 1)),
+        key=lambda when: abs((when - old).days),
+    )
+    return near if 0 < abs((near - old).days) <= 10 else None
+
+
+def _scope(
+    text: str, start: int, new_start: int, end: int
+) -> tuple[frozenset[str] | None, frozenset[str], bool, bool]:
+    """(types, district codes, boxed, for flats) of the move in start..end.
+
+    A type named between or right after the dates counts first ("...
+    szombatra (kommunális hulladék)"), then the words leading up to them.
     """
-    moved = {
-        _spelled_date(match["old"], document.year)
-        for match in _UNTYPED_MOVE.finditer(re.sub(r"\s+", " ", text))
-    }
-    document.rows = [row for row in document.rows if row[0] not in moved]
+    stop = _NOTICE_END.search(text, end, end + 45)
+    after = text[end : stop.start() if stop else end + 45]
+    after = re.split(rf"{_DATE}|{_MOVE_WORD.pattern}", after, maxsplit=1)[0]
+    own = text[start:new_start] + " " + after
+    lead = _NOTICE_END.split(text[max(0, start - 90) : start])[-1]
+    kinds = _kinds_in(own)
+    if kinds is None and not _ANY_TYPE.search(own):
+        kinds = _kinds_in(re.split(_DATE, lead)[-1])
+    boxed = False
+    if kinds is None and not _ANY_TYPE.search(own):
+        above = re.split("Kérjük", text[max(0, start - 300) : start])[-1]
+        boxed = bool(_MIXED_DAY.search(above))
+        headed = list(_MOVE_SECTION.finditer(above))
+        if headed:
+            kinds = _kinds_in(headed[-1][0])
+    flats = bool(_FOR_FLATS.search(own))
+    return kinds, _codes_in(own), boxed and kinds is None, flats
+
+
+def _move_notices(text: str, year: int) -> list[_Move]:
+    """Every move announced anywhere in the PDF, unread ones without a new day."""
+    dates = [
+        (match.start(), match.end(), day)
+        for match in re.finditer(_DATE, text, re.IGNORECASE)
+        if (day := _spelled_date(match[0], year)) is not None
+    ]
+    moves: list[_Move] = []
+    used: list[tuple[int, int]] = []
+
+    def inside(position: int) -> bool:
+        return any(start <= position < end for start, end in used)
+
+    def add(olds: Sequence[int], new: int, kinds: frozenset[str] | None = None) -> None:
+        start, end = dates[olds[0]][0], dates[new][1]
+        named, codes, boxed, flats = _scope(text, start, dates[new][0], end)
+        used.append((start, end))
+        for index in olds:
+            old = dates[index][2]
+            target = None if flats else _plausible(old, dates[new][2])
+            moves.append(_Move(old, target, kinds or named, codes, boxed))
+
+    def heading(word: re.Match[str]) -> bool:
+        return bool(re.match(r"[^\d•]{0,30}:", text[word.end() :]))
+
+    def gap(left: int, right: int, reach: int) -> bool:
+        between = text[left:right]
+        return 0 <= right - left <= reach and not _NOTICE_END.search(between)
+
+    words = list(_MOVE_WORD.finditer(text))
+    paired: set[int] = set()
+    for word in words:
+        if heading(word):
+            continue
+        before = [i for i, d in enumerate(dates) if d[1] <= word.start()]
+        later = [i for i, d in enumerate(dates) if d[0] >= word.end()]
+        reach = 35 if word[0].lower() == "helyett" else 60
+        if (
+            not before
+            or not later
+            or not gap(dates[before[-1]][1], word.start(), reach)
+        ):
+            continue
+        olds = [before[-1]]
+        # "12.24-e és 12.25-e helyett".
+        while olds[0] and re.fullmatch(
+            r"-?\w{0,3}\s*és\s*", text[dates[olds[0] - 1][1] : dates[olds[0]][0]]
+        ):
+            olds.insert(0, olds[0] - 1)
+        first = later[0]
+        if word[0].lower().startswith(("elmarad", "pótl")) or not gap(
+            word.end(), dates[first][0], 40
+        ):
+            continue
+        # "... helyett 12.31-én SZELEKTÍV és 01.05-én KOMM.": a day per type.
+        if first + 1 < len(dates) and gap(dates[first][1], dates[first + 1][0], 30):
+            one = _kinds_in(text[dates[first][1] : dates[first + 1][0]])
+            stop = _NOTICE_END.search(text, dates[first + 1][1])
+            two = _kinds_in(
+                text[dates[first + 1][1] : stop.start() if stop else None][:25]
+            )
+            if one and two:
+                add(olds, first, one)
+                add(olds, first + 1, two)
+                paired.add(word.start())
+                continue
+        add(olds, first)
+        paired.add(word.start())
+    # "03.29. hétfőről 03.27. szombatra": the "-ra" weekday marks the new day.
+    for match in _MOVE.finditer(text):
+        if inside(match.start("old")) or inside(match.start("new")):
+            continue
+        ends = {d[0]: i for i, d in enumerate(dates)}
+        old, new = ends.get(match.start("old")), ends.get(match.start("new"))
+        if old is not None and new is not None:
+            add([old], new)
+            day = moves[-1].new
+            if day and day.weekday() != _weekday_of(match["day"]):
+                moves[-1] = replace(moves[-1], new=None)
+    # A notice that could not be read: its days are dropped.
+    announced = [m.start("old") for m in _MOVE_START.finditer(text)]
+    unread = {i for i, d in enumerate(dates) if d[0] in announced}
+    for word in words:
+        if word.start() in paired:
+            continue
+        # (What stands before a heading belongs to something else.)
+        unread.update(
+            i
+            for i, (start, end, _day) in enumerate(dates)
+            if (not heading(word) and gap(end, word.start(), 40))
+            or gap(word.end(), start, 40)
+        )
+    for index in sorted(unread):
+        start, _end, day = dates[index]
+        if not inside(start):
+            moves.append(_Move(day, None))
+    return moves
+
+
+def _apply_notices(document: Document, moves: Sequence[_Move]) -> None:
+    """Move or drop the emitted collections the notices concern.
+
+    A move is applied where its type and district fit the row. Where that is
+    not certain (a type-less notice printed with the mixed day, or a district
+    code beside a row without one) the old day is dropped and nothing added.
+    """
+    if not moves:
+        return
+    targets = {move.new for move in moves}
+    rows: list[tuple[datetime.date, str, str]] = []
+    for when, kind, group in document.rows:
+        found: list[datetime.date | None] = []
+        for move in moves:
+            # (A mixed day that is some move's target was moved there already.)
+            if move.old != when or (kind == MIXED and when in targets):
+                continue
+            if move.kinds is not None and kind not in move.kinds:
+                continue
+            codes = _codes_in(group)
+            if move.codes and codes and not codes & move.codes:
+                continue
+            sure = not (move.boxed and kind != MIXED) and (not move.codes or codes)
+            found.append(move.new if sure else None)
+        if not found:
+            rows.append((when, kind, group))
+        elif len(set(found)) == 1 and found[0] is not None:
+            rows.append((found[0], kind, group))
+    document.rows = list(dict.fromkeys(rows))
 
 
 def _inconsistency(document: Document) -> str | None:
@@ -1939,8 +2130,8 @@ def read_document(layout: PdfWordLayout, settlement_param: str) -> Document:
             if v.page == page and 3 < v.y1 - v.y0 < 200 and v.x1 - v.x0 > 3
         ]
         _read_table(words, vectors, document, settlement, vocabulary, plans)
-    _drop_uncertain_moves(text, document)
     _read_mixed(text, document, settlement)
+    _apply_notices(document, _move_notices(re.sub(r"\s+", " ", text), number))
     if since:
         document.rows = [row for row in document.rows if row[0] >= since]
     document.unsupported = _inconsistency(document)

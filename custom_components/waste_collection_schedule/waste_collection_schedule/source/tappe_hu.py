@@ -1,0 +1,180 @@
+"""TAPPE Hulladékgazdálkodási, Köztisztasági Kft. (Békéscsaba, Hungary).
+
+TAPPE serves about 150 settlements in Békés and Hajdú-Bihar county. Its pages
+carry one calendar search per period ("26T1", "27T1": the two-digit year and a
+running number), each announced in the page source as
+``var naptar27T1ajax = {"ajaxurl": ..., "nonce": ...}``. Posting
+``action=naptar27T1_details&varos=<settlement>`` with that nonce to the ajax
+URL answers with one block per district of the settlement: its postal code, a
+"Naptár link" to the calendar PDF and the district's name ("Körzet"). The
+periods are read from the page, so next year's search is used as soon as it is
+there; every period of the current year and later is asked. A search also
+lists settlements of the wider region without a calendar link (served by
+another provider, or not published yet); those yield no calendar.
+
+The calendars are MOHU-template PDFs, read by
+:class:`~waste_collection_schedule.service.HuCalendarGrid.GridCalendarParser`.
+A settlement with one calendar per postal code (Gyula: 5700, 5711;
+Medgyesbodzás: 5663, 5664) needs the ``postcode`` parameter. A calendar that
+prints a row per district needs ``district``: the full printed name, several
+separated by ";" where the waste types have their own districts.
+
+Not supported, because the calendar cannot be read reliably: Berettyóújfalu,
+Békés, Békésszentandrás, Gyula, Orosháza, Sarkad, Szarvas, and Gyomaendrőd as
+long as its 2026 calendar is read. The link of Kardoskút's 2027 calendar is
+dead.
+"""
+
+from __future__ import annotations
+
+import datetime
+import re
+from typing import Any, ClassVar, final
+from urllib.parse import urljoin
+
+from waste_collection_schedule import parsers, retrievers
+from waste_collection_schedule import waste_types as wt
+from waste_collection_schedule.base_source import BaseSource
+from waste_collection_schedule.config_params import (
+    district,
+    municipality,
+    text_field,
+)
+from waste_collection_schedule.exceptions import (
+    SourceArgumentNotFound,
+    SourceArgumentNotFoundWithSuggestions,
+    SourceArgumentRequiredWithSuggestions,
+)
+from waste_collection_schedule.field_terms import POSTCODE
+from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.transformers import ICSTransformer
+
+_HOME_URL = "https://tappe.hu/"
+
+# var naptar27T1ajax = {"ajaxurl":"https:\/\/tappe.hu\/wp-admin\/admin-ajax.php","nonce":"2681972dbd"};
+_PERIOD = re.compile(
+    r"var\s+naptar((\d\d)\w*?)ajax\s*=\s*\{\s*\"ajaxurl\"\s*:\s*\"([^\"]+)\"\s*,"
+    r"\s*\"nonce\"\s*:\s*\"([^\"]+)\"",
+)
+_POSTAL_CODE = re.compile(r"irányítószám:\s*(\d{4})")
+
+
+def _periods(response: Any, *_keys: Any, **_params: Any) -> list[tuple[str, str, str]]:
+    """The searches from this year on: [(period, ajax url, nonce)], oldest first."""
+    by_year: dict[int, dict[str, tuple[str, str, str]]] = {}
+    for period, year, ajax_url, nonce in _PERIOD.findall(response.text):
+        url = urljoin(str(response.url), ajax_url.replace("\\/", "/"))
+        by_year.setdefault(2000 + int(year), {})[period] = (period, url, nonce)
+    if not by_year:
+        raise ValueError(f"no calendar search found on {response.url}")
+    this_year = datetime.date.today().year
+    years = [year for year in sorted(by_year) if year >= this_year] or [max(by_year)]
+    return [by_year[year][period] for year in years for period in sorted(by_year[year])]
+
+
+def _calendar(
+    response: Any,
+    period: tuple[str, str, str],
+    periods: list[tuple[str, str, str]],
+    **params: Any,
+) -> str | None:
+    """The settlement's calendar PDF in one period (None: not listed in it)."""
+    by_code: dict[str, str] = {}
+    blocks = parsers.HtmlParser('div[class$="-detail"]')(response)
+    if not blocks and period == periods[-1]:
+        raise SourceArgumentNotFound("municipality", params.get("municipality"))
+    for block in blocks:
+        link = block.select_one("a[href]")
+        code = _POSTAL_CODE.search(block.get_text(" ", strip=True))
+        if link is not None:
+            url = urljoin(str(response.url), str(link["href"]))
+            by_code.setdefault(code[1] if code else "", url)
+    if not by_code:
+        # Listed without a calendar: not published yet, or another provider's.
+        return None
+    if len(set(by_code.values())) == 1:
+        return next(iter(by_code.values()))
+    # One calendar per postal code.
+    wanted = str(params.get("postcode") or "").strip()
+    if wanted in by_code:
+        return by_code[wanted]
+    if wanted:
+        raise SourceArgumentNotFoundWithSuggestions("postcode", wanted, sorted(by_code))
+    raise SourceArgumentRequiredWithSuggestions(
+        "postcode", "this settlement has a calendar per postal code", sorted(by_code)
+    )
+
+
+@final
+class Source(BaseSource):
+    TITLE = "TAPPE Kft."
+    DESCRIPTION = (
+        "Source for TAPPE Hulladékgazdálkodási, Köztisztasági Kft. "
+        "(Békéscsaba) waste calendars: settlements in Békés and Hajdú-Bihar "
+        "county, Hungary."
+    )
+    URL = "https://tappe.hu"
+    COUNTRY = "hu"
+    SOURCE_CODEOWNERS: ClassVar[list] = ["@adkulik"]
+    RAISE_ON_EMPTY = True
+
+    WASTE_TYPES: ClassVar[list] = [wt.GENERAL_WASTE, wt.RECYCLABLES, wt.GARDEN_WASTE]
+
+    TEST_CASES: ClassVar[dict] = {
+        "Elek Sz1, Z1": {"municipality": "Elek", "district": "Sz1; Z1"},
+    }
+
+    ERROR_TEST_CASES: ClassVar[dict] = {
+        "Unknown settlement": {"municipality": "Budapest"},
+        "Gyula without postal code": {"municipality": "Gyula"},
+    }
+
+    PARAMS = (
+        municipality(),
+        district(optional=True),
+        text_field("postcode", term=POSTCODE, optional=True),
+    )
+
+    HOWTO: ClassVar[dict] = {
+        "en": (
+            "Enter your settlement as the calendar search on "
+            "https://tappe.hu/hulladek-gyujtese-es-szallitasa-2026/ offers it "
+            "(accents optional, e.g. 'Dombiratos'). Leave 'Postcode' and "
+            "'District' empty unless the error message asks for them. "
+            "'Postcode' is needed where a settlement has one calendar per "
+            "postal code (e.g. Medgyesbodzás: '5664'). 'District' is needed "
+            "where the calendar prints a row per district: enter the full name "
+            "as printed, and where the waste types have their own districts "
+            "one per type separated by ';' (e.g. Elek: 'Sz1; Z1', Békéscsaba: "
+            "'K1')."
+        ),
+    }
+
+    retrieve = retrievers.FanOutRetriever(
+        prepare=retrievers.Lookup(_HOME_URL, pick=_periods),
+        targets=lambda source, periods: periods,
+        fetch=retrievers.Request(
+            lambda period, periods, url, **_: url,
+            before=[
+                retrievers.Lookup(
+                    lambda period, periods, **_: period[1],
+                    method="POST",
+                    data=lambda period, periods, **params: {
+                        "action": f"naptar{period[0]}_details",
+                        "varos": str(params.get("municipality") or "").strip(),
+                        "nonce": period[2],
+                    },
+                    pick=_calendar,
+                )
+            ],
+            when=lambda period, periods, url, **_: url is not None,
+        ),
+    )
+    parse = grid.GridCalendarParser()
+    transform = ICSTransformer(
+        type_value_map={
+            grid.MIXED: wt.GENERAL_WASTE,
+            grid.SELECTIVE: wt.RECYCLABLES,
+            grid.GREEN: wt.GARDEN_WASTE,
+        }
+    )
