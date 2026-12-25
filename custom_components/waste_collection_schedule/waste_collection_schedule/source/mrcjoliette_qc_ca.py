@@ -53,14 +53,16 @@ class _Event(TypedDict):
 
 
 def _calendar_params(city_id, **_):
-    # The API wants the calendar year as a millisecond epoch window; compute it
-    # fresh each fetch so a long-running instance rolls over the new year. The
-    # dropdown stores the human-readable sector name; resolve it to the numeric
-    # id the API expects.
+    # The API wants a millisecond epoch window; compute it fresh each fetch so a
+    # long-running instance rolls over the new year. In December it also covers
+    # next year, so January pickups show before the year ends. The dropdown
+    # stores the human-readable sector name; resolve it to the numeric id the
+    # API expects.
     now = datetime.now(timezone.utc)
     start = int(datetime(now.year, 1, 1, tzinfo=timezone.utc).timestamp() * 1000)
+    end_year = now.year + 1 if now.month == 12 else now.year
     end = int(
-        datetime(now.year, 12, 31, 23, 59, 59, tzinfo=timezone.utc).timestamp() * 1000
+        datetime(end_year, 12, 31, 23, 59, 59, tzinfo=timezone.utc).timestamp() * 1000
     )
     return {
         "id": _NAME_TO_ID[city_id],

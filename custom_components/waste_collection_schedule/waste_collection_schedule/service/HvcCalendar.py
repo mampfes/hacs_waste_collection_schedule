@@ -9,8 +9,8 @@ from waste_collection_schedule.exceptions import (
     SourceArgumentException,
     SourceArgumentNotFound,
 )
-from waste_collection_schedule.parsers import Parser
-from waste_collection_schedule.retrievers import RetrieverFunc
+from waste_collection_schedule.parsers import EachResponse, JsonParser, Parser
+from waste_collection_schedule.retrievers import RetrieverFunc, YearlyRetriever
 
 
 def EXTRA_INFO():
@@ -166,7 +166,7 @@ class _CalendarClient:
             raise SourceArgumentException("service", RETIRED_SERVICES[service])
         self._url, self._icons = get_service_name_map()[service]
 
-    def retrieve(self):
+    def lookup(self):
         r = self._session.get(
             f"{self._url}/adressen/{self.postal_code}:{self.house_number}"
         )
@@ -187,17 +187,19 @@ class _CalendarClient:
         r = self._session.get(f"{self._url}/rest/adressen/{bag_id}/afvalstromen")
         r.raise_for_status()
         waste_flows = r.json()
-        r = self._session.get(
-            f"{self._url}/rest/adressen/{bag_id}/kalender/{datetime.today().year}"
-        )
-        r.raise_for_status()
-        return r, waste_flows
+        return bag_id, waste_flows
 
-    def parse(self, raw):
-        r, waste_flows = raw
-        data = r.json()
+    def calendar(self, bag_id, year):
+        r = self._session.get(f"{self._url}/rest/adressen/{bag_id}/kalender/{year}")
+        r.raise_for_status()
+        return r
+
+    def parse(self, raw, source):
+        responses, waste_flows = raw
+        # Next year's calendar is optional, this year's is not.
+        parse_years = EachResponse(JsonParser(), skip_failures_from=1)
         entries = []
-        for item in data:
+        for item in parse_years(responses, source):
             waste_details = [
                 x for x in waste_flows if x["id"] == item["afvalstroom_id"]
             ]
@@ -214,7 +216,11 @@ class CalendarRetriever(RetrieverFunc):
     def __call__(self, source: BaseSource) -> Any:
         client = _CalendarClient(**source.params)
         client._session = source.session
-        return client.retrieve()
+        bag_id, waste_flows = client.lookup()
+        years = YearlyRetriever(
+            fetch=lambda source, year, context: client.calendar(bag_id, year)
+        )
+        return years(source), waste_flows
 
 
 class CalendarParser(Parser[list[dict[str, Any]]]):
@@ -225,4 +231,4 @@ class CalendarParser(Parser[list[dict[str, Any]]]):
             raise ValueError("Calendar parser requires a source")
         client = _CalendarClient(**source.params)
         client._session = source.session
-        return client.parse(response)
+        return client.parse(response, source)

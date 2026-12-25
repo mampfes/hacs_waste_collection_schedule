@@ -6,8 +6,8 @@ from waste_collection_schedule import recurrence
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import text_field
-from waste_collection_schedule.parsers import HtmlParser
-from waste_collection_schedule.retrievers import Request
+from waste_collection_schedule.parsers import EachResponse, HtmlParser
+from waste_collection_schedule.retrievers import Request, YearlyRetriever
 from waste_collection_schedule.transformers import ICSTransformer
 
 # One letter per bin in a day cell's class (e.g. "GPOC"): Green, Brown, Purple,
@@ -85,14 +85,17 @@ class Source(BaseSource):
         ),
     }
 
-    retrieve = Request(
-        lambda **_: (
-            "https://bindayfinder.moray.gov.uk/"
-            f"cal_{datetime.date.today().year}_view.php"
-        ),
-        params=lambda id, **_: {"id": id},
+    retrieve = YearlyRetriever(
+        fetch=Request(
+            lambda year, context, **_: (
+                f"https://bindayfinder.moray.gov.uk/cal_{year}_view.php"
+            ),
+            params=lambda year, context, id, **_: {"id": id},
+        )
     )
 
-    parse = HtmlParser(".title_txt, div.month-container")
+    parse = EachResponse(
+        HtmlParser(".title_txt, div.month-container"), skip_failures_from=1
+    )
     preprocess = staticmethod(_days)
     transform = ICSTransformer(type_value_map=_BIN_TYPES)

@@ -1,5 +1,5 @@
 {
-  "recorded_at": "2026-10-14",
+  "recorded_at": "2026-12-25",
   "interactions": [
     {
       "key": "GET https://inzamelkalender.hvcgroep.nl/adressen/1911LB:14 ",
@@ -10,13 +10,13 @@
       "status": 200,
       "encoding": "utf-8",
       "headers": {
-        "date": "Wed, 14 Oct 2026 16:47:57 GMT",
-        "server": "envoy",
+        "date": "Fri, 25 Dec 2026 00:36:17 GMT",
+        "server": "Apache/2.4.58 (Ubuntu)",
         "cache-control": "no-cache, private",
         "access-control-allow-origin": "*",
-        "set-cookie": "XSRF-TOKEN=eyJpdiI6IkxoWGVOaElreGF1Qnk5V1VGc3pvUFE9PSIsInZhbHVlIjoiWFRzamlDNkRQSnFDYStKQkVaclJyY1VTaU1zMUc0UWFnS0RxelJNRkp6WkVUMFZyZTZPVE40bWlqbUMwdm5nZnF4Um5FbTdMZnZxNlhUeXZlb3FvS0xWa2lvYkc1bkZERjlMWEgwMlpwdU5FNU1jam41NjZ2aGl0eVBZV0pqMjgiLCJtYWMiOiI5NDBlOTg5Zjk0OGMwNjE2OWQ0OTUwNDgwNjJmOTI3ZmYzMjkxNzI0NmU1NjNlMzE5ZTYxMWI0Mzg5MWE4YzlhIiwidGFnIjoiIn0%3D; expires=Wed, 14 Oct 2026 18:47:57 GMT; Max-Age=7200; path=/; secure, zwaste_session=eyJpdiI6IkgxUW5ZSUp2T1N3eWpGc2dZbXErU2c9PSIsInZhbHVlIjoiSFJqN25DWW5laVN3ZGlkWURPcDNSRVJJamZiaXVGKy9POEFRYUEya1lpMkNDNjR6bTJMREx6bFI3R2VQa2pOZUNac3FyNmpHMkQ2NVllWk9JUmYza08vdmt3OWpOc1ZtVzF1NHlNOTNhcC9DVzh3WU5nOWh5MTJzdGh3Q0VPWlUiLCJtYWMiOiIzZDNhMjFlNmNhYmIyNDg5M2I3Njc2ODRjNTc5YzNlYWI2NzhmY2M4MjIyNDZmZTQwZGRmMjgyZjYzM2U2YzM1IiwidGFnIjoiIn0%3D; expires=Wed, 14 Oct 2026 18:47:57 GMT; Max-Age=7200; path=/; httponly",
-        "content-type": "application/json",
-        "x-envoy-upstream-service-time": "285"
+        "set-cookie": "XSRF-TOKEN=eyJpdiI6IklUQVpUT2VwZk03NUFnaXJwYjhOUGc9PSIsInZhbHVlIjoiZ1dpTW03bjFRb09mTFhiZGtoNUZVdmh1dmVsOWRSR2VDMVhIK1NNelpqWlRlWnJyM3Nrc2Q0OWNkOHE1VjlHQmRLNU1LNS85ZWxTYWMyWTk4UHExOHZCZkx3bEJ4Z3pTUlJqYnBvZzFkZUZuVmU1ZzZId05kMUVybTlDWGd0UGciLCJtYWMiOiI5MjM4MmU0MjljNWNiZTE3NDE0MmJiMjNmZTVkYjdlNDVmZTJmNTg2YmUzMjhlYjhhNDhlZTAzNjI3YTI0Nzk3IiwidGFnIjoiIn0%3D; expires=Fri, 25 Dec 2026 02:36:17 GMT; Max-Age=7200; path=/; secure, zwaste_session=eyJpdiI6InhWMU44RENLbCthYnlyYXNoWW9NeUE9PSIsInZhbHVlIjoieTg2RlJTYWo0QkpLeGtmTVZpT0djSHNSREZua2FrS2Y1d2hQT3R6Zzl2ejVkV09Vblh0TElFQ3BDdVQ3bTNLRXVJZEc2S1oxRTBXcmVxSGxJVUtUWE1PbjBiN1pSL3RxaDlWZXN3WXd6eHc0aWNWRVFwWW1mQkcrRmdQdnlnc3oiLCJtYWMiOiJhZmZhYTY0MzhjNWE3N2U2NzllMGY3MzM1MjQ0YWQ3Nzg2OTRjZWQzNTNkMTFmYzEzN2I4MjQzMDQ4OTU2MTlmIiwidGFnIjoiIn0%3D; expires=Fri, 25 Dec 2026 02:36:17 GMT; Max-Age=7200; path=/; httponly",
+        "transfer-encoding": "chunked",
+        "content-type": "application/json"
       },
       "content_b64": "W10="
     }

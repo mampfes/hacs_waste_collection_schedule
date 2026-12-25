@@ -1,5 +1,6 @@
 from typing import ClassVar, final
 
+from waste_collection_schedule import preprocessors
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import house_number, postcode, text_field
@@ -188,6 +189,8 @@ class Source(BaseSource):
 
     retrieve = CalendarRetriever()
     parse = CalendarParser()
+    # Each year's calendar also lists a few days of the years next to it.
+    preprocess = preprocessors.Deduplicate(key=lambda row: (row["date"], row["type"]))
     transform = JsonTransformer(
         date_key="date",
         type_key="type",

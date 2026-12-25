@@ -46,17 +46,16 @@ class _Event(TypedDict):
     start: int
 
 
-def _calendar_params(city_id, **_):
-    # The API wants the calendar year as a millisecond epoch window, computed
-    # fresh each fetch so a long-running instance rolls over the new year.
+def _calendar_params(year, _context, city_id, **_):
+    # The API wants one calendar year as a millisecond epoch window; a window
+    # spanning two years comes back empty.
     if city_id not in CITIES:
         raise SourceArgumentNotFoundWithSuggestions(
             "city_id", city_id, list(CITIES.keys())
         )
-    now = datetime.now(timezone.utc)
-    start = int(datetime(now.year, 1, 1, tzinfo=timezone.utc).timestamp() * 1000)
+    start = int(datetime(year, 1, 1, tzinfo=timezone.utc).timestamp() * 1000)
     end = int(
-        datetime(now.year, 12, 31, 23, 59, 59, tzinfo=timezone.utc).timestamp() * 1000
+        datetime(year, 12, 31, 23, 59, 59, tzinfo=timezone.utc).timestamp() * 1000
     )
     return {"id": CITIES[city_id], "from": start, "to": end}
 
@@ -91,8 +90,13 @@ class Source(BaseSource):
         "fr": "Trouvez votre secteur sur la carte des collectes de la MRC Matawinie (https://gmrmatawinie.org/calendriers-collectes/) et sélectionnez-le dans la liste.",
     }
 
-    retrieve = retrievers.HttpGetRetriever(url=API_URL, params=_calendar_params)
-    parse = parsers.JsonParser("result", shape=list[_Event])
+    # December also asks for next year, so January pickups show in time.
+    retrieve = retrievers.YearlyRetriever(
+        fetch=retrievers.Request(API_URL, params=_calendar_params),
+    )
+    parse = parsers.EachResponse(
+        parsers.JsonParser("result", shape=list[_Event]), skip_failures_from=1
+    )
 
     transform = JsonTransformer(
         date_key="start",
