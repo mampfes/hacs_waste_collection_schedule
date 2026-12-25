@@ -13,10 +13,14 @@ waste_collection_schedule:
   sources:
     - name: portsmouth_gov_uk
       args:
+        postcode: POSTCODE
         uprn: UPRN
 ```
 
 ### Configuration Variables
+
+**postcode**  
+*(string) (required)*
 
 **uprn**  
 *(string) (required)*
@@ -28,5 +32,6 @@ waste_collection_schedule:
   sources:
     - name: portsmouth_gov_uk
       args:
+        postcode: PO4 0LE
         uprn: 1775027540
 ```

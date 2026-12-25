@@ -33164,10 +33164,12 @@
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
         "data": {
           "calendar_title": "Título del calendario",
+          "postcode": "Código postal",
           "uprn": "UPRN"
         },
         "data_description": {
           "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
+          "postcode": "Tu código postal.",
           "uprn": "El número de referencia único de tu inmueble (UPRN). Puedes encontrarlo en {url_www_findmyaddress_co_uk}"
         }
       },
@@ -33176,9 +33178,11 @@
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
         "data": {
           "calendar_title": "Título del calendario",
+          "postcode": "Código postal",
           "uprn": "UPRN"
         },
         "data_description": {
+          "postcode": "Tu código postal.",
           "uprn": "El número de referencia único de tu inmueble (UPRN). Puedes encontrarlo en {url_www_findmyaddress_co_uk}"
         }
       },

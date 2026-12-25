@@ -33164,10 +33164,12 @@
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
         "data": {
           "calendar_title": "Egutegiaren izenburua",
+          "postcode": "Posta-kodea",
           "uprn": "UPRN"
         },
         "data_description": {
           "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
+          "postcode": "Zure posta-kodea.",
           "uprn": "Zure higiezinaren erreferentzia-zenbaki bakarra (UPRN). {url_www_findmyaddress_co_uk} helbidean aurki dezakezu."
         }
       },
@@ -33176,9 +33178,11 @@
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
         "data": {
           "calendar_title": "Egutegiaren izenburua",
+          "postcode": "Posta-kodea",
           "uprn": "UPRN"
         },
         "data_description": {
+          "postcode": "Zure posta-kodea.",
           "uprn": "Zure higiezinaren erreferentzia-zenbaki bakarra (UPRN). {url_www_findmyaddress_co_uk} helbidean aurki dezakezu."
         }
       },

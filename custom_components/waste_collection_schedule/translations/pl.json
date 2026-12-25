@@ -33164,10 +33164,12 @@
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
         "data": {
           "calendar_title": "Nazwa kalendarza",
+          "postcode": "Kod pocztowy",
           "uprn": "UPRN"
         },
         "data_description": {
           "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "postcode": "Twój kod pocztowy.",
           "uprn": "Twój Unique Property Reference Number (UPRN). Znajdziesz go na stronie {url_www_findmyaddress_co_uk}"
         }
       },
@@ -33176,9 +33178,11 @@
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
         "data": {
           "calendar_title": "Nazwa kalendarza",
+          "postcode": "Kod pocztowy",
           "uprn": "UPRN"
         },
         "data_description": {
+          "postcode": "Twój kod pocztowy.",
           "uprn": "Twój Unique Property Reference Number (UPRN). Znajdziesz go na stronie {url_www_findmyaddress_co_uk}"
         }
       },
