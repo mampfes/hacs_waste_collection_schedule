@@ -1,0 +1,88 @@
+"""ZV Zöld Völgy Nonprofit Kft. (Borsod-Abaúj-Zemplén county, Hungary).
+
+The calendar page lists every settlement with a link per year:
+"Abaújlak 2026 · 2027". The file name carries the year
+(``..._Hulladeknaptar-2026.pdf``, ``Abaujlak-2027.pdf``). The calendars are
+MOHU-template PDFs, read by
+:class:`~waste_collection_schedule.service.HuCalendarGrid.GridCalendarParser`.
+
+Kazincbarcika and Ózd print every day the trucks run anywhere in town, with
+the street plan on a later page; those are rejected rather than returned.
+"""
+
+from __future__ import annotations
+
+import re
+from typing import Any, ClassVar, final
+from urllib.parse import urljoin
+
+from waste_collection_schedule import parsers, retrievers
+from waste_collection_schedule import waste_types as wt
+from waste_collection_schedule.base_source import BaseSource
+from waste_collection_schedule.config_params import municipality
+from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.transformers import ICSTransformer
+
+_CALENDARS_URL = "https://zoldvolgy.hu/hulladeknaptar/"
+_YEAR = re.compile(r"(20\d\d)\.pdf$", re.IGNORECASE)
+
+
+def _calendars(response: Any, *_keys: Any, **params: Any) -> list[str]:
+    """The settlement's calendars: "<p>Abaújlak <a>2026</a> · <a>2027</a></p>"."""
+    found: dict[str, dict[int, str]] = {}
+    for anchor in parsers.HtmlParser("p > a[href]")(response):
+        year = _YEAR.search(str(anchor["href"]))
+        paragraph = anchor.find_parent("p")
+        name = paragraph.find(string=True, recursive=False) if paragraph else None
+        if year and name and name.strip():
+            url = urljoin(str(response.url), str(anchor["href"]))
+            found.setdefault(name.strip(), {}).setdefault(int(year[1]), url)
+    if not found:
+        raise ValueError(f"no waste calendar linked on {response.url}")
+    return grid.current_calendars(found, params.get("municipality"))
+
+
+@final
+class Source(BaseSource):
+    TITLE = "ZV Zöld Völgy Nonprofit Kft."
+    DESCRIPTION = (
+        "Source for ZV Zöld Völgy Nonprofit Kft. waste calendars: settlements "
+        "around Kazincbarcika, Ózd, Edelény and Szikszó in "
+        "Borsod-Abaúj-Zemplén county, Hungary."
+    )
+    URL = "https://zoldvolgy.hu"
+    COUNTRY = "hu"
+    SOURCE_CODEOWNERS: ClassVar[list] = ["@adkulik"]
+    RAISE_ON_EMPTY = True
+
+    WASTE_TYPES: ClassVar[list] = [wt.GENERAL_WASTE, wt.RECYCLABLES, wt.GARDEN_WASTE]
+
+    TEST_CASES: ClassVar[dict] = {
+        "Abaújlak": {"municipality": "Abaújlak"},
+        "Zubogy": {"municipality": "zubogy"},
+        "Szikszó": {"municipality": "Szikszó"},
+    }
+
+    PARAMS = (municipality(),)
+
+    HOWTO: ClassVar[dict] = {
+        "en": (
+            "Enter your settlement as listed on https://zoldvolgy.hu/hulladeknaptar/ "
+            "(accents optional, e.g. 'Abaújlak'). Kazincbarcika and Ózd publish "
+            "only a street plan and are not supported."
+        ),
+    }
+
+    retrieve = retrievers.FanOutRetriever(
+        prepare=retrievers.Lookup(_CALENDARS_URL, pick=_calendars),
+        targets=lambda source, urls: urls,
+        fetch=retrievers.Request(lambda url, urls, **_: url),
+    )
+    parse = grid.GridCalendarParser(district=None)
+    transform = ICSTransformer(
+        type_value_map={
+            grid.MIXED: wt.GENERAL_WASTE,
+            grid.SELECTIVE: wt.RECYCLABLES,
+            grid.GREEN: wt.GARDEN_WASTE,
+        }
+    )
