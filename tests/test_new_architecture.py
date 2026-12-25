@@ -8135,6 +8135,35 @@ class TestPdfWordLayoutParser:
         assert vector.stroke_color == pytest.approx((0.2, 0.4, 0.6))
         assert vector.fill_color is None
 
+    def test_visible_only_drops_clipped_and_painted_over_text(self):
+        from io import BytesIO
+
+        from pypdf import PdfReader, PdfWriter
+        from pypdf.generic import DecodedStreamObject, NameObject
+        from waste_collection_schedule.parsers import PdfWordLayoutParser
+
+        writer = PdfWriter(clone_from=PdfReader(BytesIO(self.response().content)))
+        stream = DecodedStreamObject()
+        stream.set_data(
+            # "11" is covered by a later fill, "22" is outside the clip that
+            # ends with Q, "33" is inside it and "44" follows it.
+            b"BT /F1 12 Tf 20 20 Td (11) Tj ET 0.5 g 10 10 40 30 re f 0 g "
+            b"q 60 0 40 100 re W n BT /F1 12 Tf 120 20 Td (22) Tj ET "
+            b"BT /F1 12 Tf 70 20 Td (33) Tj ET Q "
+            b"BT /F1 12 Tf 160 20 Td (44) Tj ET"
+        )
+        writer.pages[0][NameObject("/Contents")] = writer._add_object(stream)
+        output = BytesIO()
+        writer.write(output)
+        response = SimpleNamespace(content=output.getvalue(), status_code=200)
+
+        def words(**options):
+            layout = PdfWordLayoutParser(min_words=0, **options)(response)[0]
+            return sorted(word.text for word in layout.words)
+
+        assert words() == ["11", "22", "33", "44"]
+        assert words(visible_only=True) == ["33", "44"]
+
     @staticmethod
     def image_response(
         data, *, width=4, height=4, space="/DeviceRGB", bits=8, filt=None
