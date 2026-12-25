@@ -10,6 +10,7 @@ transform in CI without touching a provider. Refresh with
 
 import calendar  # noqa: F401 - import stdlib calendar before the package path
 import datetime
+import hashlib
 import json
 import os
 import sys
@@ -41,10 +42,28 @@ from test_declared_waste_types import assert_returned_waste_types_declared
 from waste_collection_schedule import exceptions as exceptions_module
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.collection import Collection
+from waste_collection_schedule.service import PdfPages
 
 _FIXTURES = discover_fixtures()
 _CHOICE_FIXTURES = discover_choice_fixtures()
 _ERROR_FIXTURES = discover_error_fixtures()
+
+
+def _by_source(fixtures):
+    """Keep a source's cases on one worker under ``--dist loadgroup``.
+
+    They often read the same PDF, which ``shared_pdf_layouts`` lays out once
+    per worker.
+    """
+    return [
+        pytest.param(
+            *fixture,
+            id="::".join(fixture[:-1]),
+            marks=pytest.mark.xdist_group(fixture[0]),
+        )
+        for fixture in fixtures
+    ]
+
 
 # --------------------------------------------------------------------------
 # The #7102 debt: how much of what a source sends is actually pinned.
@@ -128,6 +147,61 @@ def offline_throttle(module_name):
         yield
 
 
+class _Pages:
+    """The pages of one PDF, laid out on demand and kept for the next reader."""
+
+    def __init__(self, pages):
+        self._pages = pages
+        self._done = []
+
+    def __iter__(self):
+        index = 0
+        while True:
+            if index == len(self._done):
+                try:
+                    self._done.append(next(self._pages))
+                except StopIteration:
+                    return
+            yield self._done[index]
+            index += 1
+
+
+# The layouts of the module being replayed: (module name, {request: pages}).
+_LAYOUTS: "tuple[str, dict[tuple, _Pages]]" = ("", {})
+
+
+@pytest.fixture(autouse=True)
+def shared_pdf_layouts(request):
+    """Lay out a PDF once for all the cases of a source that read it.
+
+    Many sources pick each address out of the same document, and laying it out
+    is nearly all of the replay time. Every case still runs its own retrieve,
+    parse and transform. Only the module at hand is kept, to bound the memory.
+    """
+    global _LAYOUTS
+    callspec = getattr(request.node, "callspec", None)
+    module_name = callspec.params.get("module_name", "") if callspec else ""
+    if module_name != _LAYOUTS[0]:
+        _LAYOUTS = (module_name, {})
+    layouts = _LAYOUTS[1]
+    extract_pages = PdfPages.extract_pages
+
+    def shared(pdf_file, *, page_numbers=None, laparams=None):
+        key = (
+            hashlib.sha256(pdf_file.getvalue()).digest(),
+            repr(page_numbers),
+            repr(sorted(vars(laparams).items())) if laparams else None,
+        )
+        if key not in layouts:
+            layouts[key] = _Pages(
+                extract_pages(pdf_file, page_numbers=page_numbers, laparams=laparams)
+            )
+        return iter(layouts[key])
+
+    with patch.object(PdfPages, "extract_pages", shared):
+        yield
+
+
 def _check_petawawa_friday(rows) -> None:
     """The published icons keep the New Year and Good Friday shifts."""
     pairs = {(r.date, r.waste_type.id) for r in rows}
@@ -151,8 +225,7 @@ _CASE_CHECKS = {
 
 @pytest.mark.parametrize(
     "module_name,case_slug,path",
-    _FIXTURES,
-    ids=[f"{m}::{c}" for m, c, _ in _FIXTURES],
+    _by_source(_FIXTURES),
 )
 def test_offline_replay(module_name, case_slug, path, offline_throttle):
     cls, args = _resolve_case(module_name, case_slug)
@@ -177,8 +250,7 @@ def test_offline_replay(module_name, case_slug, path, offline_throttle):
 
 @pytest.mark.parametrize(
     "module_name,case_slug,path",
-    _ERROR_FIXTURES,
-    ids=[f"{m}::{c}" for m, c, _ in _ERROR_FIXTURES],
+    _by_source(_ERROR_FIXTURES),
 )
 def test_offline_replay_expected_error(module_name, case_slug, path, offline_throttle):
     """Replay an ERROR_TEST_CASES cassette and check the same exception recurs.
@@ -209,8 +281,7 @@ def test_offline_replay_expected_error(module_name, case_slug, path, offline_thr
 
 @pytest.mark.parametrize(
     "module_name,path",
-    _CHOICE_FIXTURES,
-    ids=[m for m, _ in _CHOICE_FIXTURES],
+    _by_source(_CHOICE_FIXTURES),
 )
 def test_offline_choices(module_name, path, offline_throttle):
     """Replay a dependent_select source's get_parent_choices/get_choices.

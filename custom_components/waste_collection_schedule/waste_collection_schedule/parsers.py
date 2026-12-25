@@ -2416,9 +2416,10 @@ class PdfLayoutParser(Parser[PdfDocumentLayout]):
     ) -> PdfDocumentLayout:
         from io import BytesIO
 
-        from pdfminer.high_level import extract_pages
         from pdfminer.layout import LTContainer, LTCurve, LTItem
         from pypdf import PdfReader
+
+        from waste_collection_schedule.service.PdfPages import extract_pages
 
         content = response.content
         fragments: list[PdfTextFragment] = []
@@ -2570,7 +2571,6 @@ def _pdf_word_layout(
     """
     from io import BytesIO
 
-    from pdfminer.high_level import extract_pages
     from pdfminer.layout import (
         LAParams,
         LTChar,
@@ -2579,6 +2579,8 @@ def _pdf_word_layout(
         LTImage,
         LTTextLineHorizontal,
     )
+
+    from waste_collection_schedule.service.PdfPages import extract_pages
 
     lines, words, vectors = [], [], []
     image_colors: dict[Any, list[tuple[float, float, float]]] = {}
@@ -2833,13 +2835,14 @@ class PdfTableParser(Parser["list[PdfRow]"]):
     ) -> "list[PdfRow]":
         from io import BytesIO
 
-        from pdfminer.high_level import extract_pages
         from pdfminer.layout import (
             LAParams,
             LTFigure,
             LTTextContainer,
             LTTextLineHorizontal,
         )
+
+        from waste_collection_schedule.service.PdfPages import extract_pages
 
         laparams: dict[str, Any] = {"boxes_flow": None}
         if self.char_margin is not None:

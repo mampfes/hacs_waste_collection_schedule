@@ -137,7 +137,7 @@ class ColourCellCalendarParser:
     def __call__(
         self, response: Response, source: BaseSource | None = None
     ) -> list[CalendarDay]:
-        from pdfminer.high_level import extract_pages
+        from waste_collection_schedule.service.PdfPages import extract_pages
 
         source_name = response_shape.source_name(source)
         url = str(getattr(response, "url", "") or "")

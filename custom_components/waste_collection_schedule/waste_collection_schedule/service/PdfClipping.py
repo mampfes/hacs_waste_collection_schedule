@@ -16,9 +16,11 @@ from typing import Any
 
 from pdfminer.converter import PDFPageAggregator
 from pdfminer.layout import LAParams, LTChar, LTContainer, LTPage
-from pdfminer.pdfinterp import PDFPageInterpreter, PDFResourceManager
+from pdfminer.pdfinterp import PDFResourceManager
 from pdfminer.pdfpage import PDFPage
 from pdfminer.utils import apply_matrix_pt
+
+from waste_collection_schedule.service.PdfPages import FastPageInterpreter
 
 _UNCLIPPED = (float("-inf"), float("-inf"), float("inf"), float("inf"))
 # Narrower or lower fills are marks and glyph-sized art, not covers.
@@ -75,7 +77,7 @@ class _VisibleAggregator(PDFPageAggregator):
                 _paint_over(self._stack[0] if self._stack else self.cur_item, shape)
 
 
-class _ClippingInterpreter(PDFPageInterpreter):
+class _ClippingInterpreter(FastPageInterpreter):
     """Keep the device's clip box in step with W, q, Q and Do."""
 
     device: _VisibleAggregator

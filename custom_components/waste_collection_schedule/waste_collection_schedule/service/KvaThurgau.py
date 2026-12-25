@@ -173,7 +173,7 @@ class PlanWordsParser(Parser["list[list[dict]]"]):
     """
 
     def __call__(self, response: Any, source: Any = None) -> list[list[dict]]:
-        from pdfminer.high_level import extract_pages
+        from waste_collection_schedule.service.PdfPages import extract_pages
 
         layouts = extract_pages(BytesIO(response.content))
         words = _page_words(next(layouts, ()))
