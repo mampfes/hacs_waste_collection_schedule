@@ -1,13 +1,16 @@
 """mags Mönchengladbacher Abfall-, Grün- und Straßenbetriebe AöR (mags.de).
 
-Demonstrates: a static ICS GET whose raw body needs cleaning before it's
+Demonstrates: a year-scoped ICS GET whose raw body needs cleaning before it's
 parseable at all — the feed emits non-ASCII characters inside the ``UID``
 field (breaks strict ICS UID grammar) and a stray ``// GEM`` comment on data
-lines. ``HttpGetRetriever`` fetches the raw body unmodified (a retriever must
-not inspect/parse it); ``_CleanedIcsParser`` does the line-by-line cleanup the
-legacy ``fetch()`` did, then delegates to the same ``service.ICS.ICS``
-converter every other ICS source uses (``split_at="/"`` for the combined
-rounds). ``ICSTransformer`` does the rest.
+lines. ``YearlyRetriever`` fetches this year and, from December, next year too;
+``_CleanedIcsParser`` does the line-by-line cleanup, then delegates to the same
+``service.ICS.ICS`` converter every other ICS source uses (``split_at="/"`` for
+the combined rounds). ``ICSTransformer`` does the rest.
+
+The endpoint takes a single ``year`` argument. A year that is not published yet
+is answered with the current calendar instead of an error, so the two responses
+can repeat each other and are deduplicated.
 """
 
 import datetime
@@ -16,7 +19,9 @@ from typing import TYPE_CHECKING, ClassVar, final
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import house_number, street, text_field
-from waste_collection_schedule.retrievers import HttpGetRetriever
+from waste_collection_schedule.parsers import EachResponse
+from waste_collection_schedule.preprocessors import Deduplicate
+from waste_collection_schedule.retrievers import Request, YearlyRetriever
 from waste_collection_schedule.service.ICS import ICS
 from waste_collection_schedule.transformers import ICSTransformer
 
@@ -70,20 +75,20 @@ class Source(BaseSource):
         text_field("turnus", label="Turnus", default="2"),
     )
 
-    retrieve = HttpGetRetriever(
-        url=_API_URL,
-        params=lambda street, number, turnus, **_: {
-            "building_number": number,
-            "building_number_addition": "",
-            "street_name": street,
-            "start_month": 1,
-            "end_month": 12,
-            "start_year": datetime.datetime.now().year,
-            "end_year": datetime.datetime.now().year,
-            "turnus": turnus,
-        },
+    retrieve = YearlyRetriever(
+        fetch=Request(
+            _API_URL,
+            params=lambda year, context, street, number, turnus, **_: {
+                "building_number": number,
+                "building_number_addition": "",
+                "street_name": street,
+                "turnus": turnus,
+                "year": year,
+            },
+        ),
     )
-    parse = _CleanedIcsParser(split_at="/")
+    parse = EachResponse(_CleanedIcsParser(split_at="/"))
+    preprocess = Deduplicate()
     transform = ICSTransformer(
         type_value_map={
             "Restmüll (Grau)": wt.GENERAL_WASTE,
@@ -93,6 +98,7 @@ class Source(BaseSource):
             "Papiermobil": wt.PAPER,
             "Grünschnitt": wt.GARDEN_WASTE,
             "Elektrokleingeräte-Sammlung": wt.ELECTRONICS,
+            "Abholung Weihnachtsbäume": wt.GARDEN_WASTE,
         }
     )
 

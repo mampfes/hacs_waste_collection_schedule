@@ -1,101 +1,68 @@
-import re
 from datetime import datetime
 from typing import ClassVar, final
 from zoneinfo import ZoneInfo
 
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import house_number, street
+from waste_collection_schedule.config_params import dropdown, house_number, street
 from waste_collection_schedule.exceptions import (
-    SourceArgumentNotFound,
     SourceArgumentNotFoundWithSuggestions,
     SourceArgumentRequiredWithSuggestions,
 )
-from waste_collection_schedule.parsers import IcsParser
-from waste_collection_schedule.retrievers import Lookup, LookupChainRetriever
-from waste_collection_schedule.transformers import ICSTransformer
+from waste_collection_schedule.parsers import EachResponse, JsonParser
+from waste_collection_schedule.preprocessors import RowFilter
+from waste_collection_schedule.retrievers import FanOutRetriever, Lookup, Request
+from waste_collection_schedule.transformers import JsonTransformer
 
 AJAX_URL = "https://ismaning.de/wp-admin/admin-ajax.php"
-_HEADERS = {
-    "x-requested-with": "XMLHttpRequest",
-    "referer": "https://ismaning.de/umwelt-energie/abfall/abfallkalender/",
-}
+_HEADERS = {"referer": "https://ismaning.de/umwelt-energie/abfall/abfallkalender/"}
 
 
-def _year() -> int:
-    # Evaluated on every fetch: Home Assistant reuses the same Source instance,
-    # so a year cached at construction would go stale after New Year.
-    return datetime.now(ZoneInfo("Europe/Berlin")).year
+def _form(operation: str, **fields) -> dict:
+    return {"action": "iak_public", "operation": operation, "preview": "", **fields}
 
 
-def _ajax(**fields) -> dict:
-    """An admin-ajax POST form; the year is always sent."""
-    return {**fields, "year": _year()}
+def _pick_years(response, **_) -> list[int]:
+    """The published calendar years which are not over yet."""
+    # Evaluated on every fetch: Home Assistant reuses the same Source instance.
+    current = datetime.now(ZoneInfo("Europe/Berlin")).year
+    return [y for y in response.json()["data"]["years"] if int(y) >= current]
 
 
-def _pick_street(response, *keys, street, **_) -> tuple[str, str]:
-    """``(gebietsnummer, street name)`` of the configured street."""
-    streets = re.findall(
-        r'<option data-gebietsnummer="(\d+)">([^<]+)</option>', response.text
-    )
+def _pick_street(response, year, years, *, street, **_) -> int | None:
+    """Street id, or None if the year has no street list yet."""
+    streets = {s["name"].strip(): s["id"] for s in response.json()["data"]["streets"]}
     if not streets:
-        raise SourceArgumentNotFound(
-            "street", street, "Es wurden keine Straßen gefunden."
-        )
-    wanted = str(street).strip()
-    if not wanted:
-        raise SourceArgumentRequiredWithSuggestions(
-            "street", "Bitte wählen Sie Ihre Straße.", [name for _, name in streets]
-        )
-    for gebiet, name in streets:
-        if name.strip().casefold() == wanted.casefold():
-            return gebiet, name.strip()
-    raise SourceArgumentNotFoundWithSuggestions(
-        "street", wanted, [name.strip() for _, name in streets]
-    )
+        return None
+    wanted = str(street).strip().casefold()
+    for name, street_id in streets.items():
+        if name.casefold() == wanted:
+            return street_id
+    raise SourceArgumentNotFoundWithSuggestions("street", street, list(streets))
 
 
-def _pick_street_type(response, *keys, **_) -> str:
-    """ "1": the street is one area, "2": it is split into house-number ranges."""
-    return response.text.strip()
-
-
-def _needs_number(street_key, street_type, **_) -> bool:
-    return street_type == "2"
-
-
-def _pick_number(response, street_key, street_type, *, street_nr="", **_) -> str:
-    options = re.findall(r"<option[^>]*>([^<]+)</option>", response.text)
-    numbers = [o.strip() for o in options if o.strip() and o.strip() != "Bitte wählen"]
+def _pick_house(response, year, years, street_id, *, street_nr=None, **_) -> str:
+    """The ``house`` form value: empty for streets which are not split."""
+    data = response.json()["data"]
+    if not data["house_required"]:
+        return ""
+    numbers = [str(n) for n in data["houses"]]
     wanted = str(street_nr or "").strip()
     if not wanted:
         raise SourceArgumentRequiredWithSuggestions(
-            "street_nr", "Diese Straße benötigt eine Hausnummer.", numbers
+            "street_nr", "this street requires a house number.", numbers
         )
-    if wanted not in numbers:
-        raise SourceArgumentNotFoundWithSuggestions("street_nr", wanted, numbers)
-    return wanted
+    for number in numbers:
+        if number.casefold() == wanted.casefold():
+            return number
+    if data["other_houses"]:
+        return "*"
+    raise SourceArgumentNotFoundWithSuggestions("street_nr", wanted, numbers)
 
 
-def _calendar_data(street_key, street_type, number, **_) -> dict:
-    data = _ajax(
-        action="ics_non_notification_generation",
-        street=street_key[1],
-    )
-    if number is not None:
-        data["hnr"] = number
-    return data
-
-
-def _pick_ics_url(response, street_key, street_type, number, **_) -> str:
-    url = response.text.strip()
-    if not url.startswith("http"):
-        raise SourceArgumentNotFound(
-            "street",
-            street_key[1],
-            "Der Server konnte für diese Auswahl keinen Abfallkalender erstellen.",
-        )
-    return url
+def _is_collection(record, source) -> bool:
+    # The calendar also lists public holidays.
+    return record["kind"] != "holiday"
 
 
 @final
@@ -115,6 +82,7 @@ class Source(BaseSource):
         wt.PAPER,
         wt.RECYCLABLES,
         wt.HAZARDOUS,
+        wt.GARDEN_WASTE,
     ]
 
     TEST_CASES: ClassVar[dict] = {
@@ -123,75 +91,93 @@ class Source(BaseSource):
             "street": "Bahnhofstraße",
             "street_nr": "5",
         },
+        "Adalperostraße (4-rädrig)": {
+            "street": "Adalperostraße (13 - 47) und (2 - 94)",
+            "street_nr": "13",
+            "bin_type": "4",
+        },
     }
 
     PARAMS = (
         street("street"),
         house_number("street_nr", optional=True),
+        dropdown(
+            "bin_type", ["2", "4"], label="Bin type (number of wheels)", default="2"
+        ),
     )
 
     HOWTO: ClassVar[dict] = {
         "en": (
-            "Enter your street. If the street requires a house number, enter it "
-            "as well (only needed for streets that are split into house-number "
-            "ranges; leave empty otherwise)."
+            "Select the bin type: 2 for two-wheeled bins (default), 4 for "
+            "four-wheeled containers. Enter your street as it is listed for that "
+            "bin type on the calendar page. A house number is only needed if the "
+            "page asks for one."
         ),
         "de": (
-            "Geben Sie Ihre Straße ein. Wenn die Straße eine Hausnummer benötigt, "
-            "geben Sie diese ebenfalls an (nur für Straßen erforderlich, die in "
-            "Hausnummernbereiche unterteilt sind; ansonsten leer lassen)."
+            "Wählen Sie die Tonnenart: 2 für 2-rädrige Tonnen (Standard), 4 für "
+            "4-rädrige Container. Geben Sie Ihre Straße so ein, wie sie auf der "
+            "Kalenderseite für diese Tonnenart aufgeführt ist. Eine Hausnummer ist "
+            "nur nötig, wenn die Seite danach fragt."
         ),
     }
 
-    retrieve = LookupChainRetriever(
-        steps=(
-            Lookup(
-                AJAX_URL,
-                method="POST",
-                data=lambda **_: _ajax(action="get_streets"),
-                headers=_HEADERS,
-                pick=_pick_street,
-            ),
-            Lookup(
-                AJAX_URL,
-                method="POST",
-                data=lambda street_key, **_: _ajax(
-                    action="iap_get_first_at_frontend", street=street_key[1]
-                ),
-                headers=_HEADERS,
-                pick=_pick_street_type,
-            ),
-            Lookup(
-                AJAX_URL,
-                method="POST",
-                data=lambda street_key, street_type, **_: _ajax(
-                    action="iap_get_erg_by_second",
-                    street=street_key[1],
-                    gebietsnummer=street_key[0],
-                ),
-                headers=_HEADERS,
-                when=_needs_number,
-                pick=_pick_number,
-            ),
-            Lookup(
-                AJAX_URL,
-                method="POST",
-                data=_calendar_data,
-                headers=_HEADERS,
-                pick=_pick_ics_url,
-            ),
+    # One calendar per published year; street ids are looked up for each.
+    retrieve = FanOutRetriever(
+        prepare=Lookup(
+            AJAX_URL,
+            method="POST",
+            data=_form("years"),
+            headers=_HEADERS,
+            pick=_pick_years,
         ),
-        url=lambda street_key, street_type, number, ics_url, **_: ics_url,
-        headers=_HEADERS,
-        encoding="utf-8",
-        raise_for_status=True,
+        targets=lambda source, years: years,
+        fetch=Request(
+            AJAX_URL,
+            method="POST",
+            before=(
+                Lookup(
+                    AJAX_URL,
+                    method="POST",
+                    data=lambda year, years, *, bin_type, **_: _form(
+                        "streets", year=year, bin_type=str(bin_type)
+                    ),
+                    headers=_HEADERS,
+                    pick=_pick_street,
+                ),
+                Lookup(
+                    AJAX_URL,
+                    method="POST",
+                    data=lambda year, years, street_id, *, bin_type, **_: _form(
+                        "houses",
+                        year=year,
+                        bin_type=str(bin_type),
+                        street_id=street_id,
+                    ),
+                    headers=_HEADERS,
+                    when=lambda year, years, street_id, **_: street_id is not None,
+                    pick=_pick_house,
+                ),
+            ),
+            when=lambda year, years, street_id, house, **_: street_id is not None,
+            data=lambda year, years, street_id, house, *, bin_type, **_: _form(
+                "calendar",
+                year=year,
+                bin_type=str(bin_type),
+                street_id=street_id,
+                house=house,
+            ),
+            headers=_HEADERS,
+        ),
     )
-    parse = IcsParser()
-    transform = ICSTransformer(
+    parse = EachResponse(JsonParser("data", "events"))
+    preprocess = RowFilter(_is_collection)
+    transform = JsonTransformer(
+        date_key="date",
+        type_key="title",
         type_value_map={
             "Restmüll": wt.GENERAL_WASTE,
-            "Biotonne": wt.ORGANIC,
-            "Papiertonne": wt.PAPER,
+            "Biomüll": wt.ORGANIC,
+            "Papier": wt.PAPER,
             "Gelber Sack": wt.RECYCLABLES,
             "Giftmobil": wt.HAZARDOUS,
             "Giftmobil-Samstag": wt.HAZARDOUS,

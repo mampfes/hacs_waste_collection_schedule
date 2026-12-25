@@ -14500,6 +14500,7 @@
         "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
         "data": {
           "calendar_title": "Kalender Titel",
+          "bin_type": "Bin Type",
           "street": "Gade",
           "street_nr": "Husnummer"
         },
@@ -14514,6 +14515,7 @@
         "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
         "data": {
           "calendar_title": "Kalender Titel",
+          "bin_type": "Bin Type",
           "street": "Gade",
           "street_nr": "Husnummer"
         },
@@ -37111,6 +37113,7 @@
           "calendar_title": "Kalender Titel",
           "city": "By",
           "country": "Country",
+          "customer_id": "Kundenummer",
           "state": "State",
           "street": "Gade",
           "zip_code": "Postnummer"
@@ -37129,6 +37132,7 @@
           "calendar_title": "Kalender Titel",
           "city": "By",
           "country": "Country",
+          "customer_id": "Kundenummer",
           "state": "State",
           "street": "Gade",
           "zip_code": "Postnummer"
@@ -37280,12 +37284,15 @@
       },
       "waste_types": {
         "title": "Affaldstyper",
+        "description": "Standardindstillinger fjerner den individuelle regel og dens separate kalender, hvis den findes. Deaktivering bevarer indstillingerne. Brug det valgfrie avancerede udvalg til at redigere eksisterende regler eller regler med jokertegn separat fra ændringer i oversigten.",
         "data": {
-          "types": "Affaldstyper"
+          "types": "Avanceret regelvalg (valgfrit)"
         }
       }
     },
     "error": {
+      "invalid_waste_type_mode": "Vælg en gyldig tilstand for affaldstypen.",
+      "waste_type_selection_conflict": "Rediger oversigten eller brug det avancerede udvalg, ikke begge dele samtidig.",
       "time_format": "Tid skal angives i HH:MM format.",
       "invalid_template": "Skabelonen er ugyldig. Tjek venligst din syntax og prøv igen.",
       "name_exists": "Sensor navnet findes allerede. Vælg venligst et andet navn.",
@@ -37299,6 +37306,14 @@
     }
   },
   "selector": {
+    "waste_type_mode": {
+      "options": {
+        "disabled": "Deaktiveret",
+        "standard": "Aktiveret (standard)",
+        "individual": "Aktiveret (tilpasset)",
+        "keep": "Eksisterende regler (rediger separat)"
+      }
+    },
     "collection_plan": {
       "options": {
         "none": "Ingen afhentning",

@@ -129,6 +129,13 @@
   },
   "options": {
     "step": {
+      "waste_types": {
+        "title": "Tipos de residuo",
+        "description": "Los valores predeterminados eliminan la regla individual y su calendario dedicado, si existe. La desactivación conserva la configuración. Utiliza la selección avanzada opcional para editar reglas existentes o con comodines por separado de los cambios en la vista general.",
+        "data": {
+          "types": "Selección avanzada de reglas (opcional)"
+        }
+      },
       "init": {
         "title": "Calendario de recogida de residuos"
       },
@@ -182,6 +189,8 @@
       }
     },
     "error": {
+      "invalid_waste_type_mode": "Selecciona un modo de tipo de residuo válido.",
+      "waste_type_selection_conflict": "Modifica la vista general o utiliza la selección avanzada, pero no ambas a la vez.",
       "time_format": "Las horas deben indicarse en formato HH:MM.",
       "invalid_template": "La plantilla no es válida. Revisa la sintaxis y vuelve a intentarlo.",
       "name_exists": "Ya existe un sensor con ese nombre. Elige otro nombre.",
@@ -191,6 +200,14 @@
     }
   },
   "selector": {
+    "waste_type_mode": {
+      "options": {
+        "disabled": "Desactivado",
+        "standard": "Activado (predeterminado)",
+        "individual": "Activado (personalizado)",
+        "keep": "Reglas existentes (editar por separado)"
+      }
+    },
     "collection_plan": {
       "options": {
         "none": "Sin recogida",

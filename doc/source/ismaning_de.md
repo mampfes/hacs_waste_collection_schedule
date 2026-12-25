@@ -15,6 +15,7 @@ waste_collection_schedule:
       args:
         street: STREET
         street_nr: STREET_NR
+        bin_type: BIN_TYPE
 ```
 
 ### Configuration Variables
@@ -23,6 +24,9 @@ waste_collection_schedule:
 *(string) (required)*
 
 **street_nr**  
+*(string) (optional)*
+
+**bin_type**  
 *(string) (optional)*
 
 ## Example
@@ -37,4 +41,4 @@ waste_collection_schedule:
 
 ## How to get the source arguments
 
-Enter your street. If the street requires a house number, enter it as well (only needed for streets that are split into house-number ranges; leave empty otherwise).
+Select the bin type: 2 for two-wheeled bins (default), 4 for four-wheeled containers. Enter your street as it is listed for that bin type on the calendar page. A house number is only needed if the page asks for one.

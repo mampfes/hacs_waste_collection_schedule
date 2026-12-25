@@ -14505,6 +14505,7 @@
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi",
+          "bin_type": "Bin Type",
           "street": "Katu",
           "street_nr": "Talon numero"
         },
@@ -14519,6 +14520,7 @@
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi",
+          "bin_type": "Bin Type",
           "street": "Katu",
           "street_nr": "Talon numero"
         },
@@ -37110,6 +37112,7 @@
           "calendar_title": "Kalenterin nimi",
           "city": "Kaupunki",
           "country": "Country",
+          "customer_id": "Asiakasnumero",
           "state": "State",
           "street": "Katu",
           "zip_code": "Postinumero"
@@ -37128,6 +37131,7 @@
           "calendar_title": "Kalenterin nimi",
           "city": "Kaupunki",
           "country": "Country",
+          "customer_id": "Asiakasnumero",
           "state": "State",
           "street": "Katu",
           "zip_code": "Postinumero"
@@ -37181,6 +37185,13 @@
   },
   "options": {
     "step": {
+      "waste_types": {
+        "title": "Jätelajit",
+        "description": "Oletusasetukset poistavat yksilöllisen säännön ja sen erillisen kalenterin, jos sellainen on. Käytöstä poistaminen säilyttää asetukset. Valinnaisella lisävalinnalla voit muokata nykyisiä sääntöjä tai yleismerkkisääntöjä erillään yleisnäkymän muutoksista.",
+        "data": {
+          "types": "Sääntöjen lisävalinta (valinnainen)"
+        }
+      },
       "init": {
         "title": "Waste Collection Schedule",
         "menu_options": {
@@ -37276,15 +37287,11 @@
           "date_template": "Mukautettu päivämäärämalli",
           "color": "Väri (#RRGGBB; tyhjä = oletus)"
         }
-      },
-      "waste_types": {
-        "title": "Jätelajit",
-        "data": {
-          "types": "Jätelajit"
-        }
       }
     },
     "error": {
+      "invalid_waste_type_mode": "Valitse kelvollinen jätelajin tila.",
+      "waste_type_selection_conflict": "Muuta yleisnäkymää tai käytä lisävalintaa, älä molempia yhtä aikaa.",
       "time_format": "Ajat on annettava muodossa HH:MM.",
       "invalid_template": "Malli on virheellinen. Tarkista syntaksi ja yritä uudelleen.",
       "name_exists": "Anturin nimi on jo käytössä. Valitse toinen nimi.",
@@ -37298,6 +37305,14 @@
     }
   },
   "selector": {
+    "waste_type_mode": {
+      "options": {
+        "disabled": "Pois käytöstä",
+        "standard": "Käytössä (oletusasetukset)",
+        "individual": "Käytössä (mukautettu)",
+        "keep": "Nykyiset säännöt (muokkaa erikseen)"
+      }
+    },
     "collection_plan": {
       "options": {
         "none": "Ei keräystä",

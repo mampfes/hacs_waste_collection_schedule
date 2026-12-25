@@ -2,7 +2,7 @@
 
 # Shawinigan
 
-Support for schedules provided by [Shawinigan](https://geoweb.shawinigan.ca/CollecteMatieresResiduelles/).
+Support for schedules provided by [Shawinigan](https://cartes.shawinigan.ca/portal/apps/experiencebuilder/experience/?id=6db74a72365d4251b4cfa98eb8163cce).
 
 Source for Shawinigan, Canada waste collection schedule.
 

@@ -1001,7 +1001,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Sainte-Agathe-des-Monts Secteur Sud / Fatima](/doc/source/ritl_ca.md) / ritl.ca/calendrier-ville-de-sainte-agathe-des-monts-secteur-sud-fatima
 - [Sainte-Lucie-des-Laurentides](/doc/source/ritl_ca.md) / ritl.ca/calendrier-sainte-lucie-des-laurentides
 - [Saskatoon, SK](/doc/ics/recollect.md) / saskatoon.ca
-- [Shawinigan](/doc/source/shawinigan_ca.md) / geoweb.shawinigan.ca/CollecteMatieresResiduelles
+- [Shawinigan](/doc/source/shawinigan_ca.md) / cartes.shawinigan.ca/portal/apps/experiencebuilder/experience/?id=6db74a72365d4251b4cfa98eb8163cce
 - [Sherbrooke (QC)](/doc/ics/sherbrooke_ca.md) / sherbrooke.ca
 - [Spruce Grove, AB](/doc/ics/recollect.md) / sprucegrove.org
 - [St Clair Township, ON](/doc/ics/recollect.md) / stclairtownship.ca

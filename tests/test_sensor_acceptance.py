@@ -22,6 +22,279 @@ from custom_components.waste_collection_schedule.default_sensors import (
 )
 from custom_components.waste_collection_schedule.sensor_migration import migrate_records
 from custom_components.waste_collection_schedule.sensor_options import SensorOptionsFlow
+from custom_components.waste_collection_schedule.waste_type_overview import (
+    KEEP,
+    apply_modes,
+    overview_rows,
+)
+
+
+def test_overview_preserves_exact_and_variant_keys():
+    rules = {
+        "Paper": {"alias": "Blue", "use_dedicated_calendar": True},
+        "Small": {"show": False},
+        "Large": {"color": "#123456"},
+        "Glass*": {"show": False},
+    }
+    labels = {"paper": "Paper", "recyclables": "Recyclables", "glass": "Glass"}
+    candidates = {
+        "paper": {("paper", "Paper", "p")},
+        "recyclables": {
+            ("recyclables", "Recyclables", "Small"),
+            ("recyclables", "Recyclables", "Large"),
+        },
+        "glass": {("glass", "Glass", "Glass bin")},
+    }
+    rows = overview_rows(labels, candidates, rules)
+    assert rows["paper"] == ("Paper", "Paper", "individual")
+    assert rows["recyclables"] == ("Recyclables", None, KEEP)
+    assert rows["glass"] == ("Glass", None, KEEP)
+    assert "p" not in rows
+    assert "Small" in rows and "Large" in rows and "Glass*" in rows
+    draft, changed, edits = apply_modes(rows, rules, {"paper": "disabled"})
+    assert changed == ["Paper"]
+    assert draft["Paper"] == {**rules["Paper"], "show": False}
+    assert draft["Small"] == rules["Small"]
+    assert draft["Glass*"] == rules["Glass*"]
+    assert "paper" not in draft
+    assert "Paper" not in edits
+    assert "show" not in rules["Paper"]
+
+
+def test_overview_shared_rule_is_not_rewritten_or_duplicated():
+    rules = {"Mixed": {"alias": "My bin"}}
+    labels = {"paper": "Paper", "glass": "Glass"}
+    candidates = {
+        "paper": {("paper", "Paper", "Mixed")},
+        "glass": {("glass", "Glass", "Mixed")},
+    }
+    rows = overview_rows(labels, candidates, rules)
+    assert rows["paper"][2] == rows["glass"][2] == KEEP
+    draft, changed, edits = apply_modes(rows, rules, {})
+    assert draft == rules
+    assert changed == []
+    assert edits == []
+
+
+def test_overview_only_edits_changed_individual_modes():
+    rules = {
+        "paper": {"alias": "Blue"},
+        "glass": {"show": False, "alias": "Glass bin"},
+    }
+    labels = {"paper": "Paper", "glass": "Glass", "recyclables": "Recyclables"}
+    rows = overview_rows(labels, {}, rules)
+    draft, changed, edits = apply_modes(rows, rules, {})
+    assert (draft, changed, edits) == (rules, [], [])
+    draft, changed, edits = apply_modes(
+        rows, rules, {"glass": "individual", "recyclables": "individual"}
+    )
+    assert changed == ["glass", "recyclables"]
+    assert edits == changed
+    assert draft["paper"] == rules["paper"]
+    assert draft["glass"] == {"show": True, "alias": "Glass bin"}
+
+
+def test_overview_legacy_keys_remain_literal():
+    labels = {"Papier": "Papier"}
+    rows = overview_rows(labels, {"Papier": {("Papier",)}}, {})
+    draft, changed, edits = apply_modes(rows, {}, {"Papier": "disabled"})
+    assert draft == {"Papier": {"show": False}}
+    assert changed == ["Papier"]
+    assert edits == []
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "running_entry",
+    [
+        {
+            "options": {
+                "customize": {
+                    "paper": {"alias": "Blue", "use_dedicated_calendar": True}
+                }
+            }
+        }
+    ],
+    indirect=True,
+)
+async def test_overview_disable_and_reset(running_entry, ha):
+    entry, _ = running_entry
+    flow = SensorOptionsFlow(entry)
+    flow.hass = ha
+    form = await flow.async_step_waste_types()
+    field = next(
+        field for field, row in flow._overview_rows.items() if row[1] == "paper"
+    )
+    assert form["data_schema"]({})[field] == "individual"
+    saved = await flow.async_step_waste_types(form["data_schema"]({field: "disabled"}))
+    assert saved["data"]["customize"]["paper"] == {
+        "alias": "Blue",
+        "use_dedicated_calendar": True,
+        "show": False,
+    }
+    flow = SensorOptionsFlow(entry)
+    flow.hass = ha
+    form = await flow.async_step_waste_types()
+    saved = await flow.async_step_waste_types(form["data_schema"]({field: "standard"}))
+    assert "paper" not in saved["data"]["customize"]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "running_entry",
+    [{"options": {"customize": {"paper": {"alias": "Blue", "show": False}}}}],
+    indirect=True,
+)
+async def test_overview_reactivate_prefills_existing_rule(running_entry, ha):
+    entry, _ = running_entry
+    flow = SensorOptionsFlow(entry)
+    flow.hass = ha
+    form = await flow.async_step_waste_types()
+    field = next(
+        field for field, row in flow._overview_rows.items() if row[1] == "paper"
+    )
+    assert form["data_schema"]({})[field] == "disabled"
+    edit = await flow.async_step_waste_types(form["data_schema"]({field: "individual"}))
+    assert edit["step_id"] == "customize"
+    marker = next(key for key in edit["data_schema"].schema if str(key) == "alias")
+    assert marker.description["suggested_value"] == "Blue"
+    assert edit["data_schema"]({})["show"] is True
+    saved = await flow.async_step_customize({"alias": "Blue", "show": True})
+    assert saved["data"]["customize"]["paper"]["alias"] == "Blue"
+    assert saved["data"]["customize"]["paper"]["show"] is True
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "running_entry",
+    [{"options": {"customize": {"paper": {"alias": "Blue"}}}}],
+    indirect=True,
+)
+async def test_overview_unchanged_rules_skip_editors(running_entry, ha):
+    entry, _ = running_entry
+    flow = SensorOptionsFlow(entry)
+    flow.hass = ha
+    form = await flow.async_step_waste_types()
+    saved = await flow.async_step_waste_types(form["data_schema"]({}))
+    assert saved["data"]["customize"] == entry.options["customize"]
+
+    flow = SensorOptionsFlow(entry)
+    flow.hass = ha
+    form = await flow.async_step_waste_types()
+    edit = await flow.async_step_waste_types(form["data_schema"]({"types": ["paper"]}))
+    assert edit["step_id"] == "customize"
+    assert flow._customize_select == ["paper"]
+
+
+@pytest.mark.asyncio
+async def test_overview_rejects_mixed_selection_and_preserves_input(running_entry, ha):
+    entry, _ = running_entry
+    flow = SensorOptionsFlow(entry)
+    flow.hass = ha
+    form = await flow.async_step_waste_types()
+    field = next(
+        field for field, row in flow._overview_rows.items() if row[1] == "paper"
+    )
+    submitted = form["data_schema"]({field: "disabled", "types": ["paper*"]})
+    error = await flow.async_step_waste_types(submitted)
+    assert error["step_id"] == "waste_types"
+    assert error["errors"] == {"base": "waste_type_selection_conflict"}
+    assert error["data_schema"]({})[field] == "disabled"
+    assert error["data_schema"]({})["types"] == ["paper*"]
+    assert "paper" not in entry.options.get("customize", {})
+    saved = await flow.async_step_waste_types(error["data_schema"]({"types": []}))
+    assert saved["data"]["customize"]["paper"] == {"show": False}
+
+
+@pytest.mark.asyncio
+async def test_overview_invalid_mode_returns_form_error(running_entry, ha):
+    entry, _ = running_entry
+    flow = SensorOptionsFlow(entry)
+    flow.hass = ha
+    await flow.async_step_waste_types()
+    field = next(
+        field for field, row in flow._overview_rows.items() if row[1] == "paper"
+    )
+    error = await flow.async_step_waste_types({field: "invalid"})
+    assert error["step_id"] == "waste_types"
+    assert error["errors"] == {"base": "invalid_waste_type_mode"}
+    assert error["data_schema"]({})[field] == "standard"
+
+
+@pytest.mark.asyncio
+async def test_overview_uses_source_display_language_and_native_selector(
+    running_entry, ha
+):
+    entry, _ = running_entry
+    coordinator = ha.data[DOMAIN][entry.entry_id]
+    coordinator.shell.set_display_language("de")
+    flow = SensorOptionsFlow(entry)
+    flow.hass = ha
+    form = await flow.async_step_waste_types()
+    field = next(
+        field for field, row in flow._overview_rows.items() if row[1] == "paper"
+    )
+    assert field == PAPER.names["de"]
+    selector = next(
+        value
+        for marker, value in form["data_schema"].schema.items()
+        if str(marker) == field
+    )
+    assert selector.config["translation_key"] == "waste_type_mode"
+    assert selector.config["options"] == ["disabled", "standard", "individual"]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "running_entry",
+    [{"options": {"customize": {"paper": {"alias": "Blue"}}}}],
+    indirect=True,
+)
+async def test_overview_advanced_selection_offers_provider_labels(running_entry, ha):
+    """Per-variant rules stay discoverable without extra overview rows (#7444)."""
+    entry, _ = running_entry
+    ha.data[DOMAIN][entry.entry_id].shell._raw_labels = ["Small bin", "paper"]
+    flow = SensorOptionsFlow(entry)
+    flow.hass = ha
+    form = await flow.async_step_waste_types()
+    assert "Small bin" not in flow._overview_rows
+    selector = next(
+        value
+        for marker, value in form["data_schema"].schema.items()
+        if str(marker) == "types"
+    )
+    assert [option["value"] for option in selector.config["options"]] == [
+        "paper",
+        "Small bin",
+    ]
+
+
+@pytest.mark.asyncio
+async def test_overview_strips_legacy_labels(running_entry, ha):
+    """A padded legacy label must not add a second row that matches nothing."""
+    entry, _ = running_entry
+    shell = ha.data[DOMAIN][entry.entry_id].shell
+    legacy = Collection(date=date(2099, 1, 1), t=" Papier ")
+    shell._process_entries([legacy])
+    flow = SensorOptionsFlow(entry)
+    flow.hass = ha
+    await flow.async_step_waste_types()
+    assert "Papier" in flow._overview_rows
+    assert " Papier " not in flow._overview_rows
+
+
+@pytest.mark.asyncio
+async def test_overview_new_rules_use_canonical_key(running_entry, ha):
+    entry, _ = running_entry
+    flow = SensorOptionsFlow(entry)
+    flow.hass = ha
+    form = await flow.async_step_waste_types()
+    field = next(
+        field for field, row in flow._overview_rows.items() if row[1] == "paper"
+    )
+    assert form["data_schema"]({})[field] == "standard"
+    saved = await flow.async_step_waste_types(form["data_schema"]({field: "disabled"}))
+    assert saved["data"]["customize"]["paper"] == {"show": False}
 
 
 @pytest.mark.asyncio

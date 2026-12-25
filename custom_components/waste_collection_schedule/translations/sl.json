@@ -14498,6 +14498,7 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
+          "bin_type": "Bin Type",
           "street": "Ulica",
           "street_nr": "Hišna številka"
         },
@@ -14512,6 +14513,7 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
+          "bin_type": "Bin Type",
           "street": "Ulica",
           "street_nr": "Hišna številka"
         },
@@ -37109,6 +37111,7 @@
           "calendar_title": "Calendar Title",
           "city": "Mesto",
           "country": "Country",
+          "customer_id": "Šifra stranke",
           "state": "State",
           "street": "Ulica",
           "zip_code": "Poštna številka"
@@ -37127,6 +37130,7 @@
           "calendar_title": "Calendar Title",
           "city": "Mesto",
           "country": "Country",
+          "customer_id": "Šifra stranke",
           "state": "State",
           "street": "Ulica",
           "zip_code": "Poštna številka"
@@ -37278,12 +37282,15 @@
       },
       "waste_types": {
         "title": "Vrste odpadkov",
+        "description": "Privzete nastavitve odstranijo posamezno pravilo in njegov ločeni koledar, če obstaja. Onemogočanje ohrani nastavitve. Z izbirnim naprednim izborom urejajte obstoječa pravila ali pravila z nadomestnimi znaki ločeno od sprememb pregleda.",
         "data": {
-          "types": "Vrste odpadkov"
+          "types": "Napredni izbor pravil (izbirno)"
         }
       }
     },
     "error": {
+      "invalid_waste_type_mode": "Izberite veljaven način za vrsto odpadkov.",
+      "waste_type_selection_conflict": "Spremenite pregled ali uporabite napredni izbor, ne obojega hkrati.",
       "time_format": "Times must be given in HH:MM format.",
       "invalid_template": "The template is invalid. Please check the syntax and try again.",
       "name_exists": "The sensor name already exists. Please choose a different name.",
@@ -37297,6 +37304,14 @@
     }
   },
   "selector": {
+    "waste_type_mode": {
+      "options": {
+        "disabled": "Onemogočeno",
+        "standard": "Omogočeno (privzeto)",
+        "individual": "Omogočeno (prilagojeno)",
+        "keep": "Obstoječa pravila (uredi ločeno)"
+      }
+    },
     "collection_plan": {
       "options": {
         "none": "Brez odvoza",

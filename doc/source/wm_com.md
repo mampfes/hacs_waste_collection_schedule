@@ -18,6 +18,7 @@ waste_collection_schedule:
         state: STATE
         zip_code: ZIP_CODE
         country: COUNTRY
+        customer_id: CUSTOMER_ID
 ```
 
 ### Configuration Variables
@@ -37,6 +38,9 @@ waste_collection_schedule:
 **country**  
 *(string) (optional)*
 
+**customer_id**  
+*(string) (optional)*
+
 ## Example
 
 ```yaml
@@ -49,3 +53,7 @@ waste_collection_schedule:
         state: MI
         zip_code: '48198'
 ```
+
+## How to get the source arguments
+
+Enter your WM service address. No account login is needed. If WM finds more than one account at your address, also enter the Customer ID shown on your WM bill.

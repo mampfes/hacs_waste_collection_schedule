@@ -14521,6 +14521,7 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
+          "bin_type": "Bin type (number of wheels)",
           "street": "Street",
           "street_nr": "House Number"
         },
@@ -14535,6 +14536,7 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
+          "bin_type": "Bin type (number of wheels)",
           "street": "Street",
           "street_nr": "House Number"
         },
@@ -37188,6 +37190,7 @@
           "calendar_title": "Calendar Title",
           "city": "City",
           "country": "Service country",
+          "customer_id": "Customer Number",
           "state": "State",
           "street": "Street",
           "zip_code": "Postcode"
@@ -37206,6 +37209,7 @@
           "calendar_title": "Calendar Title",
           "city": "City",
           "country": "Service country",
+          "customer_id": "Customer Number",
           "state": "State",
           "street": "Street",
           "zip_code": "Postcode"
@@ -37357,12 +37361,15 @@
       },
       "waste_types": {
         "title": "Waste types",
+        "description": "Defaults remove the individual rule and its dedicated calendar, if any. Disabling retains its settings. Use the optional advanced selection to edit existing or wildcard rules separately from overview changes.",
         "data": {
-          "types": "Waste types"
+          "types": "Advanced rule selection (optional)"
         }
       }
     },
     "error": {
+      "invalid_waste_type_mode": "Choose a valid waste type mode.",
+      "waste_type_selection_conflict": "Change the overview or use the advanced selection, not both at once.",
       "time_format": "Times must be given in HH:MM format.",
       "invalid_template": "The template is invalid. Please check the syntax and try again.",
       "name_exists": "The sensor name already exists. Please choose a different name.",
@@ -37376,6 +37383,14 @@
     }
   },
   "selector": {
+    "waste_type_mode": {
+      "options": {
+        "disabled": "Disabled",
+        "standard": "Enabled (defaults)",
+        "individual": "Enabled (customized)",
+        "keep": "Existing rules (edit separately)"
+      }
+    },
     "collection_plan": {
       "options": {
         "none": "No collection",

@@ -14500,6 +14500,7 @@
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernamn",
+          "bin_type": "Bin Type",
           "street": "Gata",
           "street_nr": "Husnummer"
         },
@@ -14514,6 +14515,7 @@
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernamn",
+          "bin_type": "Bin Type",
           "street": "Gata",
           "street_nr": "Husnummer"
         },
@@ -37111,6 +37113,7 @@
           "calendar_title": "Kalendernamn",
           "city": "Ort",
           "country": "Country",
+          "customer_id": "Kundnummer",
           "state": "State",
           "street": "Gata",
           "zip_code": "Postnummer"
@@ -37129,6 +37132,7 @@
           "calendar_title": "Kalendernamn",
           "city": "Ort",
           "country": "Country",
+          "customer_id": "Kundnummer",
           "state": "State",
           "street": "Gata",
           "zip_code": "Postnummer"
@@ -37182,6 +37186,13 @@
   },
   "options": {
     "step": {
+      "waste_types": {
+        "title": "Avfallstyper",
+        "description": "Standard tar bort den individuella regeln och dess separata kalender, om en sådan finns. Inaktivering behåller inställningarna. Använd det valfria avancerade urvalet för att redigera befintliga regler eller jokerteckenregler separat från ändringar i översikten.",
+        "data": {
+          "types": "Avancerat regelurval (valfritt)"
+        }
+      },
       "init": {
         "title": "Waste Collection Schedule",
         "menu_options": {
@@ -37277,15 +37288,11 @@
           "date_template": "Egen datummall",
           "color": "Färg (#RRGGBB; tomt = standard)"
         }
-      },
-      "waste_types": {
-        "title": "Avfallstyper",
-        "data": {
-          "types": "Avfallstyper"
-        }
       }
     },
     "error": {
+      "invalid_waste_type_mode": "Välj ett giltigt läge för avfallstypen.",
+      "waste_type_selection_conflict": "Ändra översikten eller använd det avancerade urvalet, inte båda samtidigt.",
       "time_format": "Tider måste anges i formatet HH:MM.",
       "invalid_template": "Mallen är ogiltig. Kontrollera syntaxen och försök igen.",
       "name_exists": "Sensornamnet finns redan. Välj ett annat namn.",
@@ -37299,6 +37306,14 @@
     }
   },
   "selector": {
+    "waste_type_mode": {
+      "options": {
+        "disabled": "Inaktiverad",
+        "standard": "Aktiverad (standard)",
+        "individual": "Aktiverad (anpassad)",
+        "keep": "Befintliga regler (redigera separat)"
+      }
+    },
     "collection_plan": {
       "options": {
         "none": "Ingen hämtning",

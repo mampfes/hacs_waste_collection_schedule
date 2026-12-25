@@ -9,7 +9,10 @@ from typing import Any
 from curl_cffi import requests
 
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.exceptions import SourceArgumentNotFound
+from waste_collection_schedule.exceptions import (
+    SourceArgumentNotFound,
+    SourceArgumentRequired,
+)
 from waste_collection_schedule.parsers import Parser
 from waste_collection_schedule.retrievers import RetrieverFunc
 
@@ -20,6 +23,9 @@ _BACKOFF_FACTOR = 2
 _RETRY_STATUS_CODES = (502, 503, 504)
 _API_KEY_GUEST = "498C9CEE262DA37A80AA"
 _API_KEY_HOLIDAYS = "C2068E03CB6B73D4FEBA"
+# Account states wm.com treats as usable (a closed one is not in this list).
+_ACTIVE_STATUSES = ("ACTIVE", "BNKPCYACTV", "BNKPCYCAN", "CUTOFF")
+_MULTIPLE_ACCOUNTS_REASON = "WM found multiple accounts matching this address. Enter the Customer ID shown on your WM bill."
 _HOLIDAY_DATE_RE = re.compile(
     "\\d{1,2}/\\d{1,2}(?:/(?:\\d{4}|\\d{2}))?|\\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2}(?:st|nd|rd|th)?(?:,\\s*\\d{4})?",
     re.IGNORECASE,
@@ -71,6 +77,36 @@ def _guest_headers(api_key: str) -> dict[str, str]:
         "origin": "https://www.wm.com",
         "referer": "https://www.wm.com/",
     }
+
+
+def _to_ezpay_id(customer_id: str) -> str | None:
+    """
+    Convert a Customer ID as printed on a WM bill into the ezpayId to search.
+
+    Same normalisation as wm.com: drop the dashes and pad with zeros to 15
+    digits. Returns None if the value cannot be a Customer ID.
+    """
+    digits = re.sub(r"[\s-]", "", customer_id)
+    if not re.fullmatch(r"\d{1,15}", digits):
+        return None
+    return digits.zfill(15)
+
+
+def _select_account(accounts: list[dict]) -> str | None:
+    """
+    Pick the account to use from the matches, or None if it is ambiguous.
+
+    Closed accounts are ignored while a usable one exists, and residential
+    accounts are preferred over other lines of business.
+    """
+    candidates = [
+        a for a in accounts if (a.get("status") or "").upper() in _ACTIVE_STATUSES
+    ] or accounts
+    candidates = [
+        a for a in candidates if a.get("lineOfBusiness") == "RESIDENTIAL"
+    ] or candidates
+    ids = {a["ezpayId"] for a in candidates}
+    return ids.pop() if len(ids) == 1 else None
 
 
 def _holiday_shifts(
@@ -186,8 +222,15 @@ class _CalendarClient:
     _session: Any
 
     def __init__(
-        self, street: str, city: str, state: str, zip_code: str, country: str = "US"
+        self,
+        street: str,
+        city: str,
+        state: str,
+        zip_code: str,
+        country: str = "US",
+        customer_id: str | None = None,
     ) -> None:
+        self._customer_id = str(customer_id or "").strip()
         self._street = street
         self._city = city
         self._state = state
@@ -198,7 +241,12 @@ class _CalendarClient:
         """
         Step 1: Resolve the service address to a hashed ezpayId token.
         Returns the ezpayId string used in all subsequent API calls.
+
+        With a Customer ID the account is looked up directly, which is the only
+        way in when WM reports several accounts for one address.
         """
+        if self._customer_id:
+            return self._search_customer_id(session)
         resp = session.get(
             _REST_BASE + "account/search",
             params={
@@ -214,19 +262,47 @@ class _CalendarClient:
             timeout=_TIMEOUT,
         )
         resp.raise_for_status()
-        if resp.status_code == 204 or not resp.content:
-            raise SourceArgumentNotFound(
-                "street",
-                self._street,
-                "No WM account found for this address. Check that the street, city, state, and ZIP are correct.",
-            )
-        accounts = resp.json().get("accounts") or []
+        body = {} if resp.status_code == 204 or not resp.content else resp.json()
+        # Several matches come back as HTTP 206 with no account list at all.
+        if (body.get("accountsError") or {}).get("Error") == "Narrow Search":
+            raise SourceArgumentRequired("customer_id", _MULTIPLE_ACCOUNTS_REASON)
+        accounts = body.get("accounts") or []
         if not accounts:
             raise SourceArgumentNotFound(
                 "street",
                 self._street,
                 "No WM account found for this address. Check that the street, city, state, and ZIP are correct.",
             )
+        ezpay_id = _select_account(accounts)
+        if ezpay_id is None:
+            raise SourceArgumentRequired("customer_id", _MULTIPLE_ACCOUNTS_REASON)
+        return ezpay_id
+
+    def _search_customer_id(self, session: requests.Session) -> str:
+        not_found = SourceArgumentNotFound(
+            "customer_id",
+            self._customer_id,
+            "WM found no account for this Customer ID. Check the number on your WM bill.",
+        )
+        ezpay_id = _to_ezpay_id(self._customer_id)
+        if ezpay_id is None:
+            raise not_found
+        resp = session.get(
+            _REST_BASE + "account/search",
+            params={"ezpayId": ezpay_id, "lang": "en_US"},
+            headers=_guest_headers(_API_KEY_GUEST),
+            timeout=_TIMEOUT,
+        )
+        # WM answers an ID it does not accept with 400, or with a 403 from its API
+        # gateway. Other 403s (the CDN blocking the client) are left as errors.
+        if resp.status_code in (204, 400) or (
+            resp.status_code == 403 and "explicit deny" in resp.text
+        ):
+            raise not_found
+        resp.raise_for_status()
+        accounts = (resp.json() if resp.content else {}).get("accounts") or []
+        if not accounts:
+            raise not_found
         return accounts[0]["ezpayId"]
 
     def _get_services(self, session: requests.Session, ezpay_id: str) -> list[dict]:
