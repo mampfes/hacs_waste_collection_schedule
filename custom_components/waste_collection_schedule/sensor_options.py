@@ -632,16 +632,13 @@ class SensorOptionsFlow(OptionsFlow):
         errors = {}
         if user_input is not None:
             reset_fields = user_input.get("reset_fields", [])
-            # Keep the existing empty-field behaviour for ordinary edits. An
-            # explicit reset, however, must not implicitly clear omitted fields.
-            values = dict(current) if reset_fields else {}
-            values.update(
-                {
-                    k: v
-                    for k, v in user_input.items()
-                    if k not in ("delete", "reset_fields")
-                }
-            )
+            # The form submits every filled-in field, so an omitted one was
+            # cleared by the user, whether or not a reset is selected as well.
+            values = {
+                k: v
+                for k, v in user_input.items()
+                if k not in ("delete", "reset_fields")
+            }
             try:
                 if not set(reset_fields).issubset(RESETTABLE_CUSTOMIZE_FIELDS):
                     raise ValueError("Invalid customization reset field")
@@ -661,10 +658,7 @@ class SensorOptionsFlow(OptionsFlow):
                     customizations[key] = values
                 self._customize_select_idx += 1
                 return await self.async_step_customize()
-        suggested = current if user_input is None else user_input
-        if user_input and user_input.get("reset_fields"):
-            suggested = {**current, **user_input}
-        schema = get_customize_schema(suggested)
+        schema = get_customize_schema(current if user_input is None else user_input)
         selected_resets = [
             field
             for field in (user_input or {}).get("reset_fields", [])
