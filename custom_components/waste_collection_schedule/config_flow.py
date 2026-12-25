@@ -1735,7 +1735,7 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
 
         kinds = getattr(self, "_default_sensor_kinds", list(DEFAULT_SENSOR_KINDS))
         labels = getattr(self, "_sensor_type_labels", {})
-        raw = getattr(self, "_provider_labels", set())
+        raw: set[str] = getattr(self, "_provider_labels", set())
         mapping = getattr(self, "_customize_key_ids", {})
         known = getattr(self, "_setup_labels", {})
         rules = {
