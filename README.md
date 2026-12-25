@@ -922,7 +922,6 @@ If you already have enough information for your municipality/region, you are ver
 - [City of Kingston, ON](/doc/ics/recollect.md) / cityofkingston.ca
 - [City of Lethbridge](/doc/ics/recollect.md) / lethbridge.ca
 - [City of Nanaimo](/doc/ics/recollect.md) / nanaimo.ca
-- [City of Peterborough, ON](/doc/ics/recollect.md) / peterborough.ca
 - [City of Regina](/doc/ics/recollect.md) / regina.ca
 - [City of Vancouver](/doc/ics/recollect.md) / vancouver.ca
 - [City of Windsor](/doc/ics/citywindsor_ca.md) / citywindsor.ca
@@ -981,6 +980,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Ottawa, Canada](/doc/ics/recollect.md) / ottawa.ca
 - [Oxford County, ON](/doc/ics/recollect.md) / oxfordcounty.ca/services-for-you/garbage-and-recycling/curbside-collection
 - [Peel Region, ON](/doc/ics/recollect.md) / peelregion.ca
+- [Peterborough (ON)](/doc/source/recyclecoach_com.md) / peterborough.ca
 - [Pointe-Claire (QC)](/doc/source/pointe_claire_qc_ca.md) / pointe-claire.ca
 - [Prince George (BC)](/doc/source/recyclecoach_com.md) / princegeorge.ca
 - [Publidata (Canada) generic source](/doc/source/publidata_ca.md) / publidata.ca
@@ -3374,6 +3374,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Siókom Nonprofit Kft.](/doc/source/siokom_hu.md) / siokom.hu
 - [STKH Sopron és Térsége](/doc/source/stkh_hu.md) / stkh.hu
 - [Szelektív Nonprofit Kft.](/doc/source/szelektivkft_hu.md) / szelektivkft.hu
+- [VERTIKAL Group](/doc/source/ugyfelszolgalat_vertikalgroup_hu.md) / ugyfelszolgalat-vertikalgroup.hu
 - [ÉTH (Érd, Diósd, Ráckeresztúr, Sóskút, Tárnok)](/doc/source/eth_erd_hu.md) / eth-erd.hu
 </details>
 

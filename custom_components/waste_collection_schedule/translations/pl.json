@@ -19425,6 +19425,37 @@
           "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy."
         }
       },
+      "args_ugyfelszolgalat_vertikalgroup_hu": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "district": "Dzielnica",
+          "municipality": "Gmina",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "district": "Twoja dzielnica lub część gminy.",
+          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
+          "street": "Nazwa Twojej ulicy."
+        }
+      },
+      "reconfigure_ugyfelszolgalat_vertikalgroup_hu": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "district": "Dzielnica",
+          "municipality": "Gmina",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "district": "Twoja dzielnica lub część gminy.",
+          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
+          "street": "Nazwa Twojej ulicy."
+        }
+      },
       "args_eth_erd_hu": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
@@ -33164,10 +33195,12 @@
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
         "data": {
           "calendar_title": "Nazwa kalendarza",
+          "postcode": "Kod pocztowy",
           "uprn": "UPRN"
         },
         "data_description": {
           "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "postcode": "Twój kod pocztowy.",
           "uprn": "Twój Unique Property Reference Number (UPRN). Znajdziesz go na stronie {url_www_findmyaddress_co_uk}"
         }
       },
@@ -33176,9 +33209,11 @@
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
         "data": {
           "calendar_title": "Nazwa kalendarza",
+          "postcode": "Kod pocztowy",
           "uprn": "UPRN"
         },
         "data_description": {
+          "postcode": "Twój kod pocztowy.",
           "uprn": "Twój Unique Property Reference Number (UPRN). Znajdziesz go na stronie {url_www_findmyaddress_co_uk}"
         }
       },

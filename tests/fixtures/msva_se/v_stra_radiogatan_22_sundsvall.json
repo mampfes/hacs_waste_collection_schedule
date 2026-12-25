@@ -1,33 +1,18 @@
 {
-  "recorded_at": "2026-11-15",
+  "recorded_at": "2026-12-25",
   "interactions": [
     {
-      "key": "GET https://api.sundsvall.se/Garbage/2281/schedules 5fb63b6d98",
+      "key": "GET https://msva.se/appresource/4.558e1c7219d9a61701a2b7/12.558e1c7219d9a61701a2c4/allAddresses ",
       "method": "GET",
-      "url": "https://api.sundsvall.se/Garbage/2281/schedules",
-      "final_url": "https://api.sundsvall.se/Garbage/2281/schedules?street=V%C3%A4stra+Radiogatan&houseNumber=22&postalCode=85461",
-      "body": "{\"params\":[[\"houseNumber\",\"22\"],[\"postalCode\",\"85461\"],[\"street\",\"V\u00e4stra Radiogatan\"]]}",
+      "url": "https://msva.se/appresource/4.558e1c7219d9a61701a2b7/12.558e1c7219d9a61701a2c4/allAddresses",
+      "final_url": "https://msva.se/appresource/4.558e1c7219d9a61701a2b7/12.558e1c7219d9a61701a2c4/allAddresses",
+      "body": "",
       "status": 200,
-      "encoding": "utf-8",
+      "encoding": "UTF-8",
       "headers": {
-        "x-request-id": "f969a6f8-80b4-43fb-ad4a-9269a1f3660f",
-        "expires": "0",
-        "access-control-allow-origin": "*",
-        "access-control-allow-methods": "GET",
-        "x-frame-options": "DENY",
-        "access-control-allow-headers": "authorization,Access-Control-Allow-Origin,Content-Type,SOAPAction,apikey,Internal-Key,testKey,ApiKey",
-        "pragma": "no-cache",
-        "strict-transport-security": "max-age=31536000 ; includeSubDomains",
-        "activityid": "8a0b4abe-5fe5-4052-a191-d43154ab682e",
-        "set-cookie": "6129c47c7d8931214d50dd76da6de6c6=cc6243580d9bc01f2d8284fb70afa991; path=/; HttpOnly; Secure; SameSite=None",
-        "access-control-expose-headers": "",
-        "x-content-type-options": "nosniff",
-        "x-xss-protection": "0",
-        "content-type": "application/json",
-        "cache-control": "no-store",
-        "date": "Sun, 15 Nov 2026 17:21:27 GMT"
+        "content-type": "application/json;charset=UTF-8"
       },
-      "content_b64": "WyB7CiAgImFkZGl0aW9uYWxJbmZvcm1hdGlvbiIgOiAiIiwKICAiYWRkcmVzcyIgOiB7CiAgICAiY2l0eSIgOiAiU3VuZHN2YWxsIiwKICAgICJob3VzZU51bWJlciIgOiAiMjIiLAogICAgInBvc3RhbENvZGUiIDogIjg1NDYxIiwKICAgICJzdHJlZXQiIDogIlbDpHN0cmEgUmFkaW9nYXRhbiIKICB9LAogICJmYWNpbGl0eUNhdGVnb3J5IiA6ICJWSUxMQSIsCiAgImdhcmJhZ2VTY2hlZHVsZWREYXkiIDogIldFRE5FU0RBWSIsCiAgImdhcmJhZ2VTY2hlZHVsZWRXZWVrIiA6ICJPREQiLAogICJzY2hlZHVsZXMiIDogWyB7CiAgICAibmV4dFBpY2t1cERhdGUiIDogIjIwMjYtMTEtMTgiLAogICAgIndhc3RlVHlwZSIgOiAiV0FTVEUiCiAgfSwgewogICAgIm5leHRQaWNrdXBEYXRlIiA6ICIyMDI2LTExLTE4IiwKICAgICJ3YXN0ZVR5cGUiIDogIkZPT0QiCiAgfSwgewogICAgIm5leHRQaWNrdXBEYXRlIiA6ICIyMDI2LTEyLTAyIiwKICAgICJ3YXN0ZVR5cGUiIDogIlBBUEVSIgogIH0sIHsKICAgICJuZXh0UGlja3VwRGF0ZSIgOiAiMjAyNi0xMi0xNiIsCiAgICAid2FzdGVUeXBlIiA6ICJQTEFTVElDIgogIH0gXQp9IF0="
+      "content_b64": "eyJhbGxBZGRyZXNzZXMiOlt7ImFkZGl0aW9uYWxJbmZvcm1hdGlvbiI6IiIsImZhY2lsaXR5Q2F0ZWdvcnkiOiJWSUxMQSIsImFkZHJlc3MiOnsiaG91c2VOdW1iZXIiOiIxOCIsImNpdHkiOiJTdW5kc3ZhbGwiLCJzdHJlZXQiOiJWw6RzdHJhIFJhZGlvZ2F0YW4iLCJwb3N0YWxDb2RlIjoiODU0NjEifSwic2NoZWR1bGVzIjpbeyJuZXh0UGlja3VwRGF0ZSI6IjIwMjYtMTItMzAiLCJ3YXN0ZVR5cGUiOiJXQVNURSJ9LHsibmV4dFBpY2t1cERhdGUiOiIyMDI2LTEyLTMwIiwid2FzdGVUeXBlIjoiRk9PRCJ9XSwiZ2FyYmFnZVNjaGVkdWxlZERheSI6IldFRE5FU0RBWSIsImdhcmJhZ2VTY2hlZHVsZWRXZWVrIjoiT0REIn0seyJhZGRpdGlvbmFsSW5mb3JtYXRpb24iOiIiLCJmYWNpbGl0eUNhdGVnb3J5IjoiVklMTEEiLCJhZGRyZXNzIjp7ImhvdXNlTnVtYmVyIjoiMjAiLCJjaXR5IjoiU3VuZHN2YWxsIiwic3RyZWV0IjoiVsOkc3RyYSBSYWRpb2dhdGFuIiwicG9zdGFsQ29kZSI6Ijg1NDYxIn0sInNjaGVkdWxlcyI6W3sibmV4dFBpY2t1cERhdGUiOiIyMDI2LTEyLTMwIiwid2FzdGVUeXBlIjoiV0FTVEUifSx7Im5leHRQaWNrdXBEYXRlIjoiMjAyNi0xMi0zMCIsIndhc3RlVHlwZSI6IkZPT0QifV0sImdhcmJhZ2VTY2hlZHVsZWREYXkiOiJXRURORVNEQVkiLCJnYXJiYWdlU2NoZWR1bGVkV2VlayI6Ik9ERCJ9LHsiYWRkaXRpb25hbEluZm9ybWF0aW9uIjoiIiwiZmFjaWxpdHlDYXRlZ29yeSI6IlZJTExBIiwiYWRkcmVzcyI6eyJob3VzZU51bWJlciI6IjIyIiwiY2l0eSI6IlN1bmRzdmFsbCIsInN0cmVldCI6IlbDpHN0cmEgUmFkaW9nYXRhbiIsInBvc3RhbENvZGUiOiI4NTQ2MSJ9LCJzY2hlZHVsZXMiOlt7Im5leHRQaWNrdXBEYXRlIjoiMjAyNi0xMi0zMCIsIndhc3RlVHlwZSI6IldBU1RFIn0seyJuZXh0UGlja3VwRGF0ZSI6IjIwMjYtMTItMzAiLCJ3YXN0ZVR5cGUiOiJGT09EIn1dLCJnYXJiYWdlU2NoZWR1bGVkRGF5IjoiV0VETkVTREFZIiwiZ2FyYmFnZVNjaGVkdWxlZFdlZWsiOiJPREQifV19"
     }
   ]
 }

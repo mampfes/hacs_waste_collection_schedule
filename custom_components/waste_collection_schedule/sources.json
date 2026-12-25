@@ -5464,14 +5464,6 @@
       "id": "ics_recollect"
     },
     {
-      "title": "City of Peterborough, ON",
-      "module": "ics",
-      "default_params": {
-        "split_at": "\\, (?:and )?|(?: and )"
-      },
-      "id": "ics_recollect"
-    },
-    {
       "title": "City of Regina",
       "module": "ics",
       "default_params": {
@@ -5931,6 +5923,15 @@
         "split_at": "\\, (?:and )?|(?: and )"
       },
       "id": "ics_recollect"
+    },
+    {
+      "title": "Peterborough (ON)",
+      "module": "recyclecoach_com",
+      "default_params": {
+        "city": "Peterborough",
+        "state": "Ontario"
+      },
+      "id": "recyclecoach_com"
     },
     {
       "title": "Pointe-Claire (QC)",
@@ -25263,6 +25264,12 @@
       "module": "szelektivkft_hu",
       "default_params": {},
       "id": "szelektivkft_hu"
+    },
+    {
+      "title": "VERTIKAL Group",
+      "module": "ugyfelszolgalat_vertikalgroup_hu",
+      "default_params": {},
+      "id": "ugyfelszolgalat_vertikalgroup_hu"
     },
     {
       "title": "\u00c9TH (\u00c9rd, Di\u00f3sd, R\u00e1ckereszt\u00far, S\u00f3sk\u00fat, T\u00e1rnok)",
