@@ -537,7 +537,7 @@ class SensorOptionsFlow(OptionsFlow):
             # catalogue before the first successful fetch.
             for key, label in self.type_labels.items():
                 if key.startswith("legacy_"):
-                    raw = key.removeprefix("legacy_")
+                    raw = key.removeprefix("legacy_").strip()
                     labels.setdefault(raw, raw)
                 else:
                     labels.setdefault(key, known.get(key, label))
@@ -585,7 +585,10 @@ class SensorOptionsFlow(OptionsFlow):
             )
         schema[vol.Optional("types", default=(user_input or {}).get("types", []))] = (
             choices(
-                [{"value": key, "label": key} for key in self._customize_base],
+                [
+                    {"value": key, "label": key}
+                    for key in dict.fromkeys([*self._customize_base, *self.raw_labels])
+                ],
                 multiple=True,
                 custom_value=True,
             )

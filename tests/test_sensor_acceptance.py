@@ -245,6 +245,45 @@ async def test_overview_uses_source_display_language_and_native_selector(
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "running_entry",
+    [{"options": {"customize": {"paper": {"alias": "Blue"}}}}],
+    indirect=True,
+)
+async def test_overview_advanced_selection_offers_provider_labels(running_entry, ha):
+    """Per-variant rules stay discoverable without extra overview rows (#7444)."""
+    entry, _ = running_entry
+    ha.data[DOMAIN][entry.entry_id].shell._raw_labels = ["Small bin", "paper"]
+    flow = SensorOptionsFlow(entry)
+    flow.hass = ha
+    form = await flow.async_step_waste_types()
+    assert "Small bin" not in flow._overview_rows
+    selector = next(
+        value
+        for marker, value in form["data_schema"].schema.items()
+        if str(marker) == "types"
+    )
+    assert [option["value"] for option in selector.config["options"]] == [
+        "paper",
+        "Small bin",
+    ]
+
+
+@pytest.mark.asyncio
+async def test_overview_strips_legacy_labels(running_entry, ha):
+    """A padded legacy label must not add a second row that matches nothing."""
+    entry, _ = running_entry
+    shell = ha.data[DOMAIN][entry.entry_id].shell
+    legacy = Collection(date=date(2099, 1, 1), t=" Papier ")
+    shell._process_entries([legacy])
+    flow = SensorOptionsFlow(entry)
+    flow.hass = ha
+    await flow.async_step_waste_types()
+    assert "Papier" in flow._overview_rows
+    assert " Papier " not in flow._overview_rows
+
+
+@pytest.mark.asyncio
 async def test_overview_new_rules_use_canonical_key(running_entry, ha):
     entry, _ = running_entry
     flow = SensorOptionsFlow(entry)
