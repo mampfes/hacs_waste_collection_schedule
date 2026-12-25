@@ -364,6 +364,9 @@ class MarkerCalendarParser(Parser["list[tuple[datetime.date, str]]"]):
             include_form_text=self.include_form_text,
             include_strokes=self.include_strokes,
             include_images=self.include_images,
+            # Words are read by position. Only a year_pattern searches the
+            # joined text, where the first match depends on the order.
+            reading_order=self.year_re is not None,
         )(response, source)[0]
         name = response_shape.source_name(source)
         url = str(getattr(response, "url", "") or "")

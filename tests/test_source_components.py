@@ -3809,3 +3809,14 @@ def test_phila_gov_keeps_listing_collections_across_the_new_year(today, last):
         entries = Source(**Source.TEST_CASES[case]).fetch()
 
     assert max(entry.date for entry in entries) == last
+
+
+@pytest.mark.parametrize("text", ["", "<html><body>Error 500</body></html>"])
+def test_okp_reports_a_page_that_is_not_the_overview(text):
+    from types import SimpleNamespace
+
+    from waste_collection_schedule.response_shape import ResponseShapeError
+    from waste_collection_schedule.service.OkpSi import OverviewParser
+
+    with pytest.raises(ResponseShapeError, match="Koledar za leto"):
+        OverviewParser()(SimpleNamespace(text=text))

@@ -197,9 +197,9 @@ class CalendarParser(Parser[list[tuple[datetime.date, str]]]):
         result = set()
         covered = False
         for response in responses[1:]:
-            layout = PdfWordLayoutParser(min_words=300, min_vectors=20)(
-                response, source
-            )[0]
+            layout = PdfWordLayoutParser(
+                min_words=300, min_vectors=20, reading_order=False
+            )(response, source)[0]
             pages = {
                 line.page
                 for line in layout.lines

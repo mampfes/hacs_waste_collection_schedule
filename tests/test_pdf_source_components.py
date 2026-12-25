@@ -3604,3 +3604,183 @@ def test_marker_calendar_symbol_text_cannot_be_used_with_cell_placement():
     with pytest.raises(ValueError, match="symbol_text"):
         MarkerCalendarParser([], placement="cell", symbol_text="bezirk")
     MarkerCalendarParser([], placement="below", symbol_text="bezirk")
+
+
+def _layout_items(pages):
+    """Every item of a pdfminer layout with what the parsers read from it."""
+
+    def walk(item):
+        yield (
+            type(item).__name__,
+            getattr(item, "bbox", None),
+            item.get_text() if hasattr(item, "get_text") else None,
+            getattr(item, "pts", None),
+            getattr(item, "fill", None),
+            getattr(item, "stroke", None),
+            getattr(item, "linewidth", None),
+            str(getattr(item, "stroking_color", None)),
+            str(getattr(item, "non_stroking_color", None)),
+        )
+        if hasattr(item, "__iter__"):
+            for child in item:
+                yield from walk(child)
+
+    return [entry for page in pages for entry in walk(page)]
+
+
+@pytest.mark.parametrize(
+    "streams,curves",
+    [
+        ([b"1 0 0 rg 10 20 30 40 re f\n0 0 m 5. .5 l -1 +2 l S\n"], 2),
+        # A token, an operand list and an operator split between two streams.
+        ([b"0 0 m 10 1", b"0 l S 10 20 30", b" 40 re f 1 1 m 9 9 l ", b"S"], 3),
+        # Comments, names, arrays and text between path operators.
+        (
+            [
+                b"q % 1 2 m\n[3 2] 0 d /F1 12 Tf BT 50 50 Td (a \\) 1 2 m) Tj "
+                b"[(b) -20 <63>] TJ ET 0 0 m 7 7 l S Q 1 2 3 4 re f*\n"
+            ],
+            2,
+        ),
+        # An inline image whose data looks like operators.
+        (
+            [
+                b"q 9 0 0 9 0 0 cm BI /W 8 /H 1 /BPC 8 /CS /G ID 1 2 m 3 4 EI Q "
+                b"0 0 m 3 3 l S\n"
+            ],
+            1,
+        ),
+        # Malformed numbers, a missing operand, extra operands, an unknown name.
+        ([b"1.2.3 4 m 1 l 9 0 0 m 5 5 l S foo 1 2 bar 2 2 4 4 re f "], None),
+        # Longer than one read of the content stream.
+        ([b"0 0 m 12.5 7.25 l S 1 1 2 2 re f\n" * 6000], 12000),
+    ],
+    ids=["plain", "split", "mixed", "inline-image", "malformed", "long"],
+)
+def test_fast_page_layout_equals_pdfminers(streams, curves):
+    from io import BytesIO
+
+    from pdfminer.high_level import extract_pages as pdfminer_pages
+    from pdfminer.layout import LTCurve
+    from pypdf import PdfWriter
+    from pypdf.generic import (
+        ArrayObject,
+        DecodedStreamObject,
+        DictionaryObject,
+        NameObject,
+    )
+    from waste_collection_schedule.service.PdfPages import extract_pages
+
+    writer = PdfWriter()
+    page = writer.add_blank_page(200, 200)
+    contents = ArrayObject()
+    for data in streams:
+        stream = DecodedStreamObject()
+        stream.set_data(data)
+        contents.append(writer._add_object(stream))
+    page[NameObject("/Contents")] = contents
+    font = DictionaryObject(
+        {
+            NameObject("/Type"): NameObject("/Font"),
+            NameObject("/Subtype"): NameObject("/Type1"),
+            NameObject("/BaseFont"): NameObject("/Helvetica"),
+        }
+    )
+    page[NameObject("/Resources")] = DictionaryObject(
+        {NameObject("/Font"): DictionaryObject({NameObject("/F1"): font})}
+    )
+    output = BytesIO()
+    writer.write(output)
+
+    pages = list(extract_pages(BytesIO(output.getvalue())))
+
+    assert _layout_items(pages) == _layout_items(
+        pdfminer_pages(BytesIO(output.getvalue()))
+    )
+    if curves is not None:
+        found = [item for page in pages for item in page if isinstance(item, LTCurve)]
+        assert len(found) == curves
+
+
+@pytest.mark.parametrize(
+    "content,stripped",
+    [
+        (b"0 0 m 5 5 l S BT (a) Tj ET\n1 2 3 4 re f* q\n", b"BT (a) Tj ET\nq\n"),
+        # Operators inside strings are text; other operators keep their operands.
+        (
+            b"q (1 2 m 3 4 l S ) Tj <66 6 f > Tj 1 0 0 1 5 5 cm 9 9 l W n Q ",
+            b"q (1 2 m 3 4 l S ) Tj <66 6 f > Tj 1 0 0 1 5 5 cm Q ",
+        ),
+        (rb"q (a \) 1 2 m \\) Tj 1 2 m Q ", rb"q (a \) 1 2 m \\) Tj Q "),
+        # Not read, so returned unchanged.
+        (b"q ((nested) 1 2 m ) Tj 1 2 m Q ", None),
+        (b"q % it's 1 2 m\n1 2 m Q ", None),
+        (b"q BI /W 1 ID x 1 2 m EI 1 2 m Q ", None),
+    ],
+)
+def test_artwork_is_removed_around_the_text_only(content, stripped):
+    from waste_collection_schedule.service.PdfPages import _without_artwork
+
+    assert _without_artwork(content) == (content if stripped is None else stripped)
+
+
+def test_text_pages_read_like_pypdfs():
+    from io import BytesIO
+
+    from pypdf import PdfReader, PdfWriter
+    from pypdf.generic import (
+        ArrayObject,
+        DecodedStreamObject,
+        DictionaryObject,
+        NameObject,
+        NullObject,
+    )
+    from waste_collection_schedule.service.PdfPages import text_pages
+
+    font = DictionaryObject(
+        {
+            NameObject("/Type"): NameObject("/Font"),
+            NameObject("/Subtype"): NameObject("/Type1"),
+            NameObject("/BaseFont"): NameObject("/Helvetica"),
+        }
+    )
+    fonts = DictionaryObject({NameObject("/F1"): font})
+    form = DecodedStreamObject()
+    form[NameObject("/Type")] = NameObject("/XObject")
+    form[NameObject("/Subtype")] = NameObject("/Form")
+    form[NameObject("/Resources")] = DictionaryObject({NameObject("/Font"): fonts})
+    form.set_data(b"0 0 m 9 9 l S BT /F1 9 Tf 20 20 Td (in a form) Tj ET ")
+
+    writer = PdfWriter()
+    page = writer.add_blank_page(200, 200)
+    contents = ArrayObject()
+    for data in (b"1 1 m 2 2 l S BT /F1 12 Tf 50 90", b" Td (3 4 m) Tj ET /X1 Do "):
+        stream = DecodedStreamObject()
+        stream.set_data(data)
+        contents.append(writer._add_object(stream))
+    page[NameObject("/Contents")] = contents
+    page[NameObject("/Resources")] = DictionaryObject(
+        {
+            NameObject("/Font"): fonts,
+            NameObject("/XObject"): DictionaryObject(
+                {NameObject("/X1"): writer._add_object(form)}
+            ),
+        }
+    )
+    writer.add_blank_page(200, 200)[NameObject("/Contents")] = NullObject()
+    output = BytesIO()
+    writer.write(output)
+
+    def read(pages):
+        found = []
+        for page in pages:
+            text = page.extract_text(
+                visitor_text=lambda text, _cm, tm, *_: found.append((text, list(tm)))
+            )
+            found.append(text)
+        return found
+
+    expected = read(PdfReader(BytesIO(output.getvalue())).pages)
+    assert any("3 4 m" in str(entry) for entry in expected)
+    assert any("in a form" in str(entry) for entry in expected)
+    assert read(text_pages(output.getvalue())) == expected

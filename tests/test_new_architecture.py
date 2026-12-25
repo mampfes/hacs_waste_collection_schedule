@@ -7854,7 +7854,10 @@ class TestPdfTableParser:
         from waste_collection_schedule.parsers import PdfTableParser
 
         with (
-            patch("pdfminer.high_level.extract_pages", return_value=pages),
+            patch(
+                "waste_collection_schedule.service.PdfPages.extract_pages",
+                return_value=pages,
+            ),
             patch("pdfminer.layout.LTTextContainer", self._FakeContainer),
             patch("pdfminer.layout.LTTextLineHorizontal", self._FakeLine),
         ):
@@ -7905,7 +7908,10 @@ class TestPdfTableParser:
         from waste_collection_schedule.parsers import PdfTableParser
 
         with (
-            patch("pdfminer.high_level.extract_pages", return_value=[]) as extract,
+            patch(
+                "waste_collection_schedule.service.PdfPages.extract_pages",
+                return_value=[],
+            ) as extract,
             patch("pdfminer.layout.LTTextContainer", self._FakeContainer),
             patch("pdfminer.layout.LTTextLineHorizontal", self._FakeLine),
         ):
@@ -7939,7 +7945,10 @@ class TestPdfTableParser:
 
         def run(**kwargs):
             with (
-                patch("pdfminer.high_level.extract_pages", return_value=[page]),
+                patch(
+                    "waste_collection_schedule.service.PdfPages.extract_pages",
+                    return_value=[page],
+                ),
                 patch("pdfminer.layout.LTTextContainer", self._FakeContainer),
                 patch("pdfminer.layout.LTTextLineHorizontal", self._FakeLine),
                 patch("pdfminer.layout.LTFigure", FakeFigure),
@@ -8014,6 +8023,9 @@ class TestPdfLayoutParser:
     """PdfLayoutParser exposes positioned pypdf text and pdfminer vectors."""
 
     class _FakePdfPage:
+        def get(self, _key):
+            return None
+
         def extract_text(self, visitor_text=None):
             if visitor_text is not None:
                 visitor_text(" January 2026 ", None, [1, 0, 0, 1, 12, 34], None, 10)
@@ -8037,7 +8049,10 @@ class TestPdfLayoutParser:
         layout = self._FakeContainer([self._FakeCurve()])
         with (
             patch("pypdf.PdfReader", self._FakeReader),
-            patch("pdfminer.high_level.extract_pages", return_value=[layout]),
+            patch(
+                "waste_collection_schedule.service.PdfPages.extract_pages",
+                return_value=[layout],
+            ),
             patch("pdfminer.layout.LTContainer", self._FakeContainer),
             patch("pdfminer.layout.LTCurve", self._FakeCurve),
         ):

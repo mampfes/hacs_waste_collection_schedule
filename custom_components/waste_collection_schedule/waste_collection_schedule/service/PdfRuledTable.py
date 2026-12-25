@@ -266,8 +266,9 @@ class RuledTableParser(Parser[RuledTables]):
     def __call__(
         self, response: Response, source: BaseSource | None = None
     ) -> RuledTables:
-        from pdfminer.high_level import extract_pages
         from pdfminer.layout import LTTextContainer
+
+        from waste_collection_schedule.service.PdfPages import extract_pages
 
         grids: list[Grid] = []
         texts: list[str] = []

@@ -120,8 +120,9 @@ jobs:
           pytest -m "not live" --ignore=tests/test_offline_fixtures.py -n logical --durations=20
       - name: Replay offline cassettes on all runner CPUs
         # The fallback ceiling is merged across workers (tests/offline_replay.py),
-        # so it still gates the full pass.
-        run: pytest tests/test_offline_fixtures.py -n logical --dist load --durations=20
+        # so it still gates the full pass. loadgroup keeps the cases of one
+        # source together, so a PDF they share is laid out only once.
+        run: pytest tests/test_offline_fixtures.py -n logical --dist loadgroup --durations=20
       - name: Report BaseSource pipeline coverage
         run: |
           # Informational migration metric (RFC #6561); never fails the build.

@@ -2308,12 +2308,11 @@ class PdfTextParser(Parser[str]):
         self.min_chars = min_chars
 
     def __call__(self, response: Response, source: "BaseSource | None" = None) -> str:
-        from io import BytesIO
+        from waste_collection_schedule.service.PdfPages import text_pages
 
-        from pypdf import PdfReader
-
-        reader = PdfReader(BytesIO(response.content))
-        text = "\n".join((page.extract_text() or "") for page in reader.pages)
+        text = "\n".join(
+            (page.extract_text() or "") for page in text_pages(response.content)
+        )
         if self.min_chars is not None:
             response_shape.expect(
                 len(text.strip()) >= self.min_chars,
@@ -2416,15 +2415,15 @@ class PdfLayoutParser(Parser[PdfDocumentLayout]):
     ) -> PdfDocumentLayout:
         from io import BytesIO
 
-        from pdfminer.high_level import extract_pages
         from pdfminer.layout import LTContainer, LTCurve, LTItem
-        from pypdf import PdfReader
+
+        from waste_collection_schedule.service.PdfPages import extract_pages, text_pages
 
         content = response.content
         fragments: list[PdfTextFragment] = []
         page_text: list[str] = []
 
-        for page_no, page in enumerate(PdfReader(BytesIO(content)).pages):
+        for page_no, page in enumerate(text_pages(content)):
 
             def collect_text(text, _cm, tm, _font, _font_size, page_number=page_no):
                 cleaned = " ".join(text.split())
@@ -2447,7 +2446,9 @@ class PdfLayoutParser(Parser[PdfDocumentLayout]):
                     yield from walk(child)
 
         vectors: list[PdfVector] = []
-        for page_no, layout in enumerate(extract_pages(BytesIO(content))):
+        for page_no, layout in enumerate(
+            extract_pages(BytesIO(content), group_text=False)
+        ):
             for item in walk(layout):
                 if not isinstance(item, LTCurve):
                     continue
@@ -2570,7 +2571,6 @@ def _pdf_word_layout(
     """
     from io import BytesIO
 
-    from pdfminer.high_level import extract_pages
     from pdfminer.layout import (
         LAParams,
         LTChar,
@@ -2579,6 +2579,8 @@ def _pdf_word_layout(
         LTImage,
         LTTextLineHorizontal,
     )
+
+    from waste_collection_schedule.service.PdfPages import extract_pages
 
     lines, words, vectors = [], [], []
     image_colors: dict[Any, list[tuple[float, float, float]]] = {}
@@ -2833,13 +2835,14 @@ class PdfTableParser(Parser["list[PdfRow]"]):
     ) -> "list[PdfRow]":
         from io import BytesIO
 
-        from pdfminer.high_level import extract_pages
         from pdfminer.layout import (
             LAParams,
             LTFigure,
             LTTextContainer,
             LTTextLineHorizontal,
         )
+
+        from waste_collection_schedule.service.PdfPages import extract_pages
 
         laparams: dict[str, Any] = {"boxes_flow": None}
         if self.char_margin is not None:
