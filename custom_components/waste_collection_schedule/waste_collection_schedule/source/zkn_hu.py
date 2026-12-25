@@ -13,10 +13,14 @@ parameter with the full printed names, separated by ";" where the waste types
 name them differently: Bocfölde ("Normál utcákban" or "Szűk utcákban", the
 narrow streets listed in the calendar), Csatár (the same two names, for the
 mixed waste day), Sárhida ("Sárhida; Normál utcákban" or
-"szűk utcák; Szűk utcákban"), Vasvár ("KELET" or "NYUGAT"; its mixed waste
-days depend on the street and are not returned) and Lenti (also covered by
+"szűk utcák; Szűk utcákban"), Vasvár ("KELET" or "NYUGAT") and Lenti (also covered by
 ``lentihuke_hu``; no mixed waste dates, and "Városrészek" gets garden waste
 only).
+
+Vasvár's mixed-waste day depends on the street: with ``street`` (as printed in
+the list on the back page; ``house_number`` where the two sides of the street
+belong to different districts) those dates are added, and the list's side of
+the street serves as ``district``. The days are those of family houses.
 
 Zalaegerszeg's calendar has no month table: the days depend on the street,
 listed in an appendix. With the ``street`` parameter (as printed there) the
@@ -35,7 +39,12 @@ from urllib.parse import urljoin
 from waste_collection_schedule import lookups, parsers, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import district, municipality, street
+from waste_collection_schedule.config_params import (
+    district,
+    house_number,
+    municipality,
+    street,
+)
 from waste_collection_schedule.exceptions import SourceArgumentException
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.transformers import ICSTransformer
@@ -93,6 +102,10 @@ class Source(BaseSource):
         },
         "Sárhida": {"municipality": "Sárhida", "district": "Sárhida; Normál utcákban"},
         "Vasvár KELET": {"municipality": "Vasvár", "district": "KELET"},
+        "Vasvár Alkotmány utca": {
+            "municipality": "Vasvár",
+            "street": "Alkotmány utca",
+        },
     }
 
     ERROR_TEST_CASES: ClassVar[dict] = {
@@ -104,7 +117,12 @@ class Source(BaseSource):
         },
     }
 
-    PARAMS = (municipality(), district(optional=True), street(optional=True))
+    PARAMS = (
+        municipality(),
+        district(optional=True),
+        street(optional=True),
+        house_number(optional=True),
+    )
 
     HOWTO: ClassVar[dict] = {
         "en": (
@@ -115,7 +133,10 @@ class Source(BaseSource):
             "narrow streets are listed in the calendar), Sárhida "
             "('Sárhida; Normál utcákban' or 'szűk utcák; Szűk utcákban') and "
             "Vasvár ('KELET' or 'NYUGAT', the side of your street in the "
-            "calendar's street list; no mixed waste dates). "
+            "calendar's street list). In Vasvár you can instead enter 'Street' "
+            "as printed in that list (e.g. 'Alkotmány utca'): this also adds "
+            "the mixed waste dates of family houses; add 'House number' where "
+            "the two sides of the street differ. "
             "For Zalaegerszeg enter the street as printed "
             "in the calendar's street list (e.g. 'Ady Endre utca'); this gives the "
             "mixed waste dates and, for most streets, the recyclables and garden "
@@ -130,7 +151,7 @@ class Source(BaseSource):
         targets=lambda source, urls: urls,
         fetch=retrievers.Request(lambda url, urls, **_: url),
     )
-    parse = grid.GridCalendarParser(street="street")
+    parse = grid.GridCalendarParser(street="street", house_number="house_number")
     transform = ICSTransformer(
         type_value_map={
             grid.MIXED: wt.GENERAL_WASTE,

@@ -14,7 +14,10 @@ Mátrafüred and Mátraháza have their own calendars ("Gyöngyös-Mátrafüred"
 The calendar of the town of Gyöngyös ("Gyöngyös – Családi") needs
 ``district``: "1. körzet" to "5. körzet" for family houses, "Társashát I."
 (spelled so in the calendar) or "Társasház II." for blocks of flats. It gives
-recyclables and garden waste; no mixed waste dates are returned for Gyöngyös.
+recyclables and garden waste. With ``street`` as well, the mixed-waste dates
+come from the page of weekday paragraphs ("kommunális szállítási napok"). Its
+names carry no type and are spelt unevenly, so only a street that reads one
+weekday everywhere gets dates; streets listed for blocks of flats get none.
 Its dates are taken as printed, including a few that fall on a Sunday.
 In Abasár and Bélapátfalva the mixed-waste day depends on the street. Without
 ``street`` it is not returned there. In Abasár, entering the street (as printed
@@ -123,6 +126,11 @@ class Source(BaseSource):
         "Balaton (2026 link dead)": {"municipality": "Balaton"},
         "Abasár Aba tér": {"municipality": "Abasár", "street": "Aba tér"},
         "Gyöngyös 3. körzet": {"municipality": "Gyöngyös", "district": "3. körzet"},
+        "Gyöngyös Adácsi utca": {
+            "municipality": "Gyöngyös",
+            "district": "5. körzet",
+            "street": "Adácsi utca",
+        },
     }
 
     ERROR_TEST_CASES: ClassVar[dict] = {
@@ -140,8 +148,10 @@ class Source(BaseSource):
             "calendars: 'Gyöngyös-Mátrafüred', 'Gyöngyös-Mátraháza'. For the "
             "town of Gyöngyös enter 'District' as the calendar prints it: "
             "'1. körzet' to '5. körzet' (family houses, see the street list on "
-            "page 1), 'Társashát I.' or 'Társasház II.' (blocks of flats); mixed "
-            "waste is not included there. Leave 'District' empty elsewhere. "
+            "page 1), 'Társashát I.' or 'Társasház II.' (blocks of flats). Add "
+            "'Street' as printed in the list of weekdays (e.g. 'Adácsi utca') "
+            "for the mixed waste dates; streets listed there on several days, "
+            "or with blocks of flats, get none. Leave 'District' empty elsewhere. "
             "In Abasár the mixed waste day "
             "depends on the street: enter the street as printed in the calendar's "
             "street list (e.g. 'Aba tér') to add the mixed waste dates."

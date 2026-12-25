@@ -36,7 +36,8 @@ In Barcs, streets that are split by house numbers or spelled differently in the
 calendar's lists ("Gábor A. u." and "Gábor Áron u.") get only some types or
 none.
 
-Harkány and Mohács return only what their calendar prints for the whole town.
+Harkány prints its mixed-waste dates by season, all for the whole town. Mohács
+returns only what its calendar prints for the whole town.
 """
 
 from __future__ import annotations
@@ -137,6 +138,7 @@ class Source(BaseSource):
         },
         "Bóly district": {"municipality": "Bóly", "district": "Páros péntek"},
         "Villány street": {"municipality": "Villány", "street": "Ady Endre fasor"},
+        "Harkány": {"municipality": "Harkány"},
     }
 
     ERROR_TEST_CASES: ClassVar[dict] = {

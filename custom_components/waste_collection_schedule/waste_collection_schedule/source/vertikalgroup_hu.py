@@ -40,6 +40,9 @@ waste only. Szekszárd: "Szekszárd" gives selective and green waste,
 itself needs both "Tamási" (green) and one of "Tamási DK-i, ÉK-i terület" or
 "Tamási DNY-i-,ÉNY-i terület" (mixed), and has no selective dates.
 
+Fadd's mixed-waste day is not Dombori's: ``district`` "Fadd" (optional) adds
+it; with "Dombori", whose three weekdays are not told apart, there is none.
+
 Szada's 2026 calendar moves the mixed waste day to Thursday from 5 July and
 does not name the earlier day, so no mixed waste dates are given before that.
 
@@ -155,6 +158,7 @@ class Source(BaseSource):
         "Pilisszentiván": {"municipality": "pilisszentivan"},
         "Csomád": {"municipality": "Csomád"},
         "Domonyvölgy": {"municipality": "Domony", "district": "Domonyvölgy"},
+        "Fadd": {"municipality": "Fadd", "district": "Fadd"},
         "Paks-Gyapa": {"municipality": "Paks", "district": "Gyapa"},
         "Tamási DK-i terület": {
             "municipality": "Tamási",
@@ -195,7 +199,8 @@ class Source(BaseSource):
             "FARKAS KÖRZET'; Paks: 'Gyapa' or 'Paks' (town: green waste only); "
             "Szekszárd: 'Szekszárd' or 'Társasházak' (no mixed waste dates); "
             "Tamási: 'Fornád', or for the town two names separated by ';', e.g. "
-            "'Tamási; Tamási DK-i, ÉK-i terület' (no selective dates). Leave it "
+            "'Tamási; Tamási DK-i, ÉK-i terület' (no selective dates); Fadd: "
+            "'Fadd' adds the mixed waste dates (not for Dombori). Leave it "
             "empty to get the list of names. Where the mixed-waste day "
             "depends on the street (Gödöllő, Vác, Őrbottyán, Törökbálint), also "
             "enter the street as printed in the calendar's street list (e.g. "

@@ -122,6 +122,10 @@ class Source(BaseSource):
                 "Ripária, Csalamádé, Kenderes, Diósvölgy"
             ),
         },
+        "Vértesszőlős Baromállás dűlő": {
+            "municipality": "Vértesszőlős",
+            "district": "Baromállás dűlő",
+        },
         "Komárom Szőny, Balaton u.": {
             "municipality": "Komárom",
             "district": "Szőny",
@@ -150,7 +154,9 @@ class Source(BaseSource):
             "punctuation ignored, partial names do not work), e.g. Tata: "
             "'1. Körzet'; Tát: 'Tát-Kertváros' or 'Tát-Falu'; Tatabánya: "
             "'Felsőgalla, Hatostelep, Mésztelep'; Komárom: 'Szőny' or "
-            "'Koppánymonostor'. Leave it empty to get the list of names. The "
+            "'Koppánymonostor'. Leave it empty to get the list of names. In "
+            "Vértesszőlős 'District' is optional: 'Vértesszőlős' or 'Baromállás "
+            "dűlő' adds the mixed waste dates. The "
             "mixed waste day in Komárom, Esztergom, Tata and Tatabánya is returned "
             "when you enter 'Street' as printed in the town's list on the 'Vegyes "
             "hulladékszállítási napok' page (e.g. Komárom 'Balaton u.'). The "

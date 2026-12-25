@@ -56,8 +56,11 @@ Békésszentandrás mixed waste from 2 November 2026, or Gyomaendrőd and
 Berettyóújfalu) has no dates from that day. The new street lists printed in
 such notices are not used.
 
-Known gaps: only the first calendar link of a settlement is read. No rows are
-read from Püspökladány's 2026 calendar. Szarvas is
+Püspökladány's 2026 calendar has a row per collection weekday: ``district`` is
+"Hétfő", "Kedd", "Csütörtök" or "Péntek". It gives no mixed-waste dates there
+(the calendar names Thursday and Friday only, which contradicts its rows).
+
+Known gaps: only the first calendar link of a settlement is read. Szarvas is
 not supported. Gyomaendrőd's 2026 calendar cannot be read. The link of
 Kardoskút's 2027 calendar is dead.
 """
@@ -265,6 +268,7 @@ class Source(BaseSource):
         },
         # Listed by the 2026 search only.
         "Tetétlen": {"municipality": "Tetétlen"},
+        "Püspökladány Hétfő": {"municipality": "Püspökladány", "district": "Hétfő"},
     }
 
     ERROR_TEST_CASES: ClassVar[dict] = {
@@ -293,7 +297,9 @@ class Source(BaseSource):
             "one per type separated by ';' (e.g. Elek: 'Sz1; Z1', Békéscsaba: "
             "'K1', Sarkad: 'Sz1; Z1; K1', Gyula: 'Sz1; Z1; K-1' with the "
             "hyphen, Békés and Orosháza: 'K1' to 'K5', Berettyóújfalu: "
-            "'SZ1; K1', Békésszentandrás: 'K1', 'K2' or 'K3'). In Békéscsaba, "
+            "'SZ1; K1', Békésszentandrás: 'K1', 'K2' or 'K3', Püspökladány: your "
+            "collection day, 'Hétfő', 'Kedd', 'Csütörtök' or 'Péntek'; mixed "
+            "waste is not returned there). In Békéscsaba, "
             "Elek, Füzesgyarmat, Gyula (with 'Postcode' 5700), Kétegyháza, "
             "Orosháza, Sarkad, Szabadkígyós, Szeghalom, Újkígyós and Vésztő "
             "you can instead leave 'District' empty and enter 'Street' as the "
