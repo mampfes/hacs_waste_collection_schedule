@@ -17,7 +17,12 @@ keeps the last days of the old year once the new file has replaced it.
 
 The calendars are MOHU-template PDFs, read by
 :class:`~waste_collection_schedule.service.HuCalendarGrid.GridCalendarParser`.
-Not supported: Pécs (not in the list); Bonyhád, Dombóvár, Komló, Sásd, Siklós
+Pécs is not in that category: its calendar is linked from its own page and is
+a street table. Where the mixed waste day depends on the street, entering the
+``street`` (as printed in the calendar's street list) adds the mixed waste
+dates; this covers Pécs, for mixed waste only.
+
+Not supported: Bonyhád, Dombóvár, Komló, Sásd, Siklós
 and Szigetvár (street tables); Barcs, Bóly, Szentlőrinc and Villány (rows per
 district that cannot be read reliably). Harkány and Mohács return only what
 their calendar prints for the whole town.
@@ -33,7 +38,7 @@ from urllib.parse import urljoin
 from waste_collection_schedule import lookups, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import municipality
+from waste_collection_schedule.config_params import municipality, street
 from waste_collection_schedule.exceptions import SourceArgumentNotFound
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.transformers import ICSTransformer
@@ -41,6 +46,8 @@ from waste_collection_schedule.transformers import ICSTransformer
 _POSTS_URL = "https://delkom.hu/wp-json/wp/v2/posts"
 # The "Vidék Település" category (https://delkom.hu/category/videk_telepules/).
 _SETTLEMENTS_CATEGORY = 6
+# Pécs has no post among them: its calendar (a street table) has its own page.
+_PECS_PAGE = "https://delkom.hu/pecs-hulladeknaptar/"
 # <a href='https://delkom.hu/letoltes/hulladeknaptar/Abaliget.pdf'>Abaliget</a>
 _CALENDAR_LINK = re.compile(
     r"<a\b[^>]*?href=[\"']([^\"']*/letoltes/hulladeknaptar[^/\"']*/[^/\"']+\.pdf)"
@@ -51,8 +58,21 @@ _CALENDAR_LINK = re.compile(
 _NOTICE = re.compile(r"^(.+?)\s+[–—-]\s+\S")
 
 
+def _is_pecs(municipality: str) -> bool:
+    return lookups.normalize_loose(municipality) == lookups.normalize_loose("Pécs")
+
+
 def _calendars(response: Any, *_keys: Any, **params: Any) -> list[str]:
     """The annual calendar named like the settlement, then its change notices."""
+    if _is_pecs(params["municipality"]):
+        # <a href=".../Pecs.pdf">2026. évi hulladéknaptár letöltése</a>
+        urls = [
+            urljoin(str(response.url), href)
+            for href, _label in _CALENDAR_LINK.findall(response.text)
+        ]
+        if not urls:
+            raise ValueError(f"no waste calendar linked on {response.url}")
+        return list(dict.fromkeys(urls))
     calendars: dict[str, list[str]] = {}
     notices: dict[str, list[str]] = {}
     for post in response.json():
@@ -95,27 +115,30 @@ class Source(BaseSource):
     WASTE_TYPES: ClassVar[list] = [wt.GENERAL_WASTE, wt.RECYCLABLES, wt.GARDEN_WASTE]
 
     TEST_CASES: ClassVar[dict] = {
-        "Abaliget": {"municipality": "Abaliget"},
         "Erdősmecske": {"municipality": "erdosmecske"},
         "Pellérd-Szőlőhegy": {"municipality": "Pellérd-Szőlőhegy"},
         "Kisdobsza (change notice)": {"municipality": "Kisdobsza"},
+        "Abaliget": {"municipality": "Abaliget"},
+        "Pécs street": {"municipality": "Pécs", "street": "Kiskerti dűlő"},
     }
 
     ERROR_TEST_CASES: ClassVar[dict] = {
-        "Pécs (street table, not listed)": {"municipality": "Pécs"},
         "Sásd (street table)": {"municipality": "Sásd"},
+        "Pécs unknown street": {"municipality": "Pécs", "street": "Nincsilyen utca"},
         "Villány (district rows)": {"municipality": "Villány"},
         "Unknown settlement": {"municipality": "Hatvan"},
     }
 
-    PARAMS = (municipality(),)
+    PARAMS = (municipality(), street(optional=True))
 
     HOWTO: ClassVar[dict] = {
         "en": (
             "Enter your settlement as named on its calendar link under "
             "https://delkom.hu/category/videk_telepules/ (accents optional, e.g. "
             "'Abaliget'; outlying parts have their own name, e.g. "
-            "'Pellérd-Szőlőhegy'). Not supported: Pécs, Barcs, Bóly, Bonyhád, "
+            "'Pellérd-Szőlőhegy'). For Pécs enter 'Pécs' and, in 'Street', the name "
+            "as printed in the calendar's street list; this gives the mixed waste "
+            "dates only. Not supported: Barcs, Bóly, Bonyhád, "
             "Dombóvár, Komló, Sásd, Siklós, Szentlőrinc, Szigetvár and Villány "
             "(their days differ by street or district)."
         ),
@@ -123,20 +146,26 @@ class Source(BaseSource):
 
     retrieve = retrievers.FanOutRetriever(
         prepare=retrievers.Lookup(
-            _POSTS_URL,
-            params=lambda municipality, **_: {
-                "categories": _SETTLEMENTS_CATEGORY,
-                "search": municipality,
-                "per_page": 100,
-                "_fields": "title,content",
-            },
+            lambda municipality, **_: (
+                _PECS_PAGE if _is_pecs(municipality) else _POSTS_URL
+            ),
+            params=lambda municipality, **_: (
+                {}
+                if _is_pecs(municipality)
+                else {
+                    "categories": _SETTLEMENTS_CATEGORY,
+                    "search": municipality,
+                    "per_page": 100,
+                    "_fields": "title,content",
+                }
+            ),
             pick=_calendars,
         ),
         targets=lambda source, urls: urls,
         fetch=retrievers.Request(lambda url, urls, **_: url),
     )
     # The outlying parts with only the weekly mixed-waste round print ~45 words.
-    parse = grid.GridCalendarParser(district=None, min_words=30)
+    parse = grid.GridCalendarParser(district=None, street="street", min_words=30)
     transform = ICSTransformer(
         type_value_map={
             grid.MIXED: wt.GENERAL_WASTE,

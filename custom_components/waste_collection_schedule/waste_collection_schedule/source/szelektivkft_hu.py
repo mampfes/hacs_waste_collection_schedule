@@ -13,7 +13,9 @@ The calendars are MOHU-template PDFs, read by
 :class:`~waste_collection_schedule.service.HuCalendarGrid.GridCalendarParser`.
 Towns split into districts or collection programmes (Bátonyterenye, Domony,
 Heves, Jászberény, Mátraverebély, Salgótarján, Vizslás) need the ``district``
-parameter with the full printed name. Not supported, and rejected rather than
+parameter with the full printed name. Where the mixed waste day depends on the
+street (Heves), entering the ``street`` (as printed in the calendar's street
+list) adds the mixed waste dates. Not supported, and rejected rather than
 returned: Eger, Hatvan and Tura (every day the trucks run anywhere in town,
 with the street plan on a later page) and Pásztó (the district lists of the
 waste types only partly agree).
@@ -29,7 +31,7 @@ from urllib.parse import urljoin
 from waste_collection_schedule import lookups, parsers, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import district, municipality
+from waste_collection_schedule.config_params import district, municipality, street
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.transformers import ICSTransformer
 
@@ -77,20 +79,30 @@ class Source(BaseSource):
     WASTE_TYPES: ClassVar[list] = [wt.GENERAL_WASTE, wt.RECYCLABLES, wt.GARDEN_WASTE]
 
     TEST_CASES: ClassVar[dict] = {
-        "Szirák": {"municipality": "Szirák"},
         "Aldebrő": {"municipality": "Aldebro"},
+        "Vizslás-Újlak": {"municipality": "Vizslás", "district": "Vizslás-Újlak"},
+        "Szirák": {"municipality": "Szirák"},
         "Bátonyterenye Kisterenye": {
             "municipality": "Bátonyterenye",
             "district": "Kisterenye",
         },
-        "Vizslás-Újlak": {"municipality": "Vizslás", "district": "Vizslás-Újlak"},
+        "Heves street": {
+            "municipality": "Heves",
+            "district": "SZ2; Z1",
+            "street": "Holló u.",
+        },
     }
 
     ERROR_TEST_CASES: ClassVar[dict] = {
         "Bátonyterenye without district": {"municipality": "Bátonyterenye"},
+        "Heves unknown street": {
+            "municipality": "Heves",
+            "district": "SZ2; Z1",
+            "street": "Nincsilyen utca",
+        },
     }
 
-    PARAMS = (municipality(), district(optional=True))
+    PARAMS = (municipality(), district(optional=True), street(optional=True))
 
     HOWTO: ClassVar[dict] = {
         "en": (
@@ -101,8 +113,10 @@ class Source(BaseSource):
             "Maconka'; Vizslás: 'Vizslás' or 'Vizslás-Újlak'; Domony: "
             "'Domonyvölgy', which covers the whole village). Where each waste type "
             "has its own names, give one per type separated by ';' (Jászberény: "
-            "'B. program; 3. program'; Heves: 'SZ1; Z1'). Eger, Hatvan, Pásztó "
-            "and Tura are not supported."
+            "'B. program; 3. program'; Heves: 'SZ1; Z1'). Where the mixed waste "
+            "day depends on the street (Heves), also enter 'Street' as printed in "
+            "the calendar's street list to add the mixed waste dates. Eger, "
+            "Hatvan, Pásztó and Tura are not supported."
         ),
     }
 
@@ -117,7 +131,7 @@ class Source(BaseSource):
         targets=lambda source, context: context[1],
         fetch=retrievers.Request(lambda url, context, **_: url),
     )
-    parse = grid.GridCalendarParser()
+    parse = grid.GridCalendarParser(street="street")
     transform = ICSTransformer(
         type_value_map={
             grid.MIXED: wt.GENERAL_WASTE,

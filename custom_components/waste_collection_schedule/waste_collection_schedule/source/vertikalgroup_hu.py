@@ -18,7 +18,8 @@ few with a numeric suffix (``godollo-2``), which is ignored when matching.
 it reads the JSON behind the interactive calendar (``/hulladeknaptar``), which
 holds only the about 20 towns of the Gödöllő and Vác area, resolved by street
 and district. Prefer it for those towns; this source reads their PDF as well,
-but without the street-level split.
+but without the street-level split, except for the Törökbálint mixed-waste day
+(below).
 
 The calendars are MOHU-template PDFs, read by
 :class:`~waste_collection_schedule.service.HuCalendarGrid.GridCalendarParser`.
@@ -26,6 +27,10 @@ Towns that print a row per district use the ``district`` parameter, the
 district's full printed name. The newest calendar has to be readable; an older
 year that is not (or prints other district names, as Törökbálint does) is left
 out, so it cannot block next year's.
+
+Törökbálint's mixed-waste day depends on the street: the optional ``street``
+parameter, the name as printed in the calendar's street list, adds its dates
+(from the 2027 calendar on). ``district`` is still needed for the other types.
 
 Not supported: Paks and Szekszárd (a row lists the days of the whole town, the
 street split is elsewhere) and Tamási (the waste types' districts only partly
@@ -40,7 +45,7 @@ from typing import Any, ClassVar, final
 from waste_collection_schedule import lookups, parsers, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import district, municipality
+from waste_collection_schedule.config_params import district, municipality, street
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.transformers import ICSTransformer
 
@@ -95,17 +100,27 @@ class Source(BaseSource):
         "Pilisszentiván": {"municipality": "pilisszentivan"},
         "Csomád": {"municipality": "Csomád"},
         "Domonyvölgy": {"municipality": "Domony", "district": "Domonyvölgy"},
-        "Törökbálint Kempelen": {
+        "Törökbálint Bajor Gizi utca": {
             "municipality": "Törökbálint",
             "district": "KEMPELEN FARKAS KÖRZET",
+            "street": "Bajor Gizi utca",
         },
     }
 
     ERROR_TEST_CASES: ClassVar[dict] = {
         "Domony without district": {"municipality": "Domony"},
+        "Unknown street": {
+            "municipality": "Törökbálint",
+            "district": "KEMPELEN FARKAS KÖRZET",
+            "street": "Nincsilyen utca",
+        },
     }
 
-    PARAMS = (municipality(), district(optional=True))
+    PARAMS = (
+        municipality(),
+        district(optional=True),
+        street(optional=True),
+    )
 
     HOWTO: ClassVar[dict] = {
         "en": (
@@ -116,7 +131,10 @@ class Source(BaseSource):
             "printed (case, accents and punctuation ignored, partial names do "
             "not work), e.g. Domony: 'Domonyvölgy'; Törökbálint: 'KEMPELEN "
             "FARKAS KÖRZET'. Leave it empty to get the list of names. Paks, "
-            "Szekszárd and Tamási are not supported. For Gödöllő, Vác, "
+            "Szekszárd and Tamási are not supported. Where the mixed-waste day "
+            "depends on the street (Törökbálint), enter the street as printed "
+            "in the calendar's street list (e.g. 'Bajor Gizi utca') to add the "
+            "mixed-waste dates. For Gödöllő, Vác, "
             "Veresegyház, Törökbálint, Őrbottyán and the villages around them "
             "the 'VERTIKAL Group' source knows the street-level "  # codespell:ignore vertikal
             "schedule."
@@ -135,7 +153,9 @@ class Source(BaseSource):
         fetch=retrievers.Request(lambda url, context, **_: url),
     )
     # Newest first: it must read, an older year that does not is left out.
-    parse = parsers.EachResponse(grid.GridCalendarParser(), skip_failures_from=1)
+    parse = parsers.EachResponse(
+        grid.GridCalendarParser(street="street"), skip_failures_from=1
+    )
     transform = ICSTransformer(
         type_value_map={
             grid.MIXED: wt.GENERAL_WASTE,

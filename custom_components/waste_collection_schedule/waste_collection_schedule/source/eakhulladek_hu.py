@@ -9,12 +9,14 @@ carries the year. The calendars are MOHU-template PDFs, read by
 :class:`~waste_collection_schedule.service.HuCalendarGrid.GridCalendarParser`.
 
 Rows that only state a rule in words and refer to a street plan on a later page
-("Gyűjtési napok körzetenként a 2. oldalon") give no dates, so these towns are
-not supported: Baktalórántháza, Csenger, Fehérgyarmat, Ibrány, Kállósemjén,
-Kisvárda, Mátészalka, Nagyecsed, Nagykálló, Nyírbátor, Nyíregyháza,
-Nyírpazony, Rakamaz, Tiszalök, Tiszavasvári, Újfehértó and Vásárosnamény. For
-Ajak and Demecser only the selective days are printed. The further entries of
-the larger towns are bulky-waste districts without a calendar.
+("Gyűjtési napok körzetenként a 2. oldalon") give no dates. Where the mixed
+waste day depends on the street, entering the ``street`` (as printed in the
+calendar's street list) adds the mixed waste dates: Ajak, Baktalórántháza,
+Csenger, Demecser, Ibrány, Kállósemjén, Kisvárda, Nagyecsed, Nagykálló,
+Nyíregyháza, Nyírpazony, Rakamaz, Tiszavasvári, Tuzsér, Újfehértó and
+Vásárosnamény. Without a street list that can be read, and so not supported:
+Fehérgyarmat, Mátészalka, Nyírbátor and Tiszalök. The further entries of the
+larger towns are bulky-waste districts without a calendar.
 """
 
 from __future__ import annotations
@@ -26,7 +28,7 @@ from typing import Any, ClassVar, final
 from waste_collection_schedule import lookups, parsers, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import municipality
+from waste_collection_schedule.config_params import municipality, street
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.transformers import ICSTransformer
 
@@ -86,21 +88,24 @@ class Source(BaseSource):
         "Anarcs": {"municipality": "Anarcs"},
         "Tiszakanyár": {"municipality": "tiszakanyar"},
         "Bököny": {"municipality": "Bököny"},
+        "Tuzsér street": {"municipality": "Tuzsér", "street": "Petőfi tér"},
     }
 
     ERROR_TEST_CASES: ClassVar[dict] = {
         "Unknown settlement": {"municipality": "Budapest"},
+        "Unknown street": {"municipality": "Tuzsér", "street": "Nincsilyen utca"},
     }
 
-    PARAMS = (municipality(),)
+    PARAMS = (municipality(), street(optional=True))
 
     HOWTO: ClassVar[dict] = {
         "en": (
             "Enter your settlement as listed on "
             "https://www.eakhulladek.hu/ugyfelszolgalat/telepulesek (accents "
-            "optional, e.g. 'Anarcs'). Towns whose calendar only refers to a "
-            "street plan (e.g. Nyíregyháza, Kisvárda, Mátészalka) are not "
-            "supported."
+            "optional, e.g. 'Anarcs'). Where the mixed waste day depends on the "
+            "street (e.g. Nyíregyháza, Kisvárda, Tuzsér), also enter 'Street' as "
+            "printed in the calendar's street list to add the mixed waste dates. "
+            "Fehérgyarmat, Mátészalka, Nyírbátor and Tiszalök are not supported."
         ),
     }
 
@@ -116,7 +121,7 @@ class Source(BaseSource):
         targets=lambda source, context: context[1],
         fetch=retrievers.Request(lambda url, context, **_: url),
     )
-    parse = grid.GridCalendarParser(district=None)
+    parse = grid.GridCalendarParser(district=None, street="street")
     transform = ICSTransformer(
         type_value_map={
             grid.MIXED: wt.GENERAL_WASTE,

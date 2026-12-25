@@ -21,6 +21,10 @@ read reliably, so these three are answered with an error.
 Most villages have no green-waste round, and Tiszabő no door-to-door selective
 collection either.
 
+Where the calendar gives several mixed-waste weekdays and lists the streets of
+each (for example Kengyel or Farmos), the optional ``street`` parameter, the
+name as printed in that list, adds that street's mixed-waste dates.
+
 The provider's former name was NHSZ Zounok; nhszzounok.hu is an outdated copy
 of this site.
 """
@@ -35,7 +39,7 @@ from urllib.parse import urljoin
 from waste_collection_schedule import lookups, parsers, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import district, municipality
+from waste_collection_schedule.config_params import district, municipality, street
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.transformers import ICSTransformer
 
@@ -100,19 +104,25 @@ class Source(BaseSource):
     WASTE_TYPES: ClassVar[list] = [wt.GENERAL_WASTE, wt.RECYCLABLES, wt.GARDEN_WASTE]
 
     TEST_CASES: ClassVar[dict] = {
-        "Zagyvarékas": {"municipality": "zagyvarekas"},
-        "Csataszög": {"municipality": "Csataszög"},
         "Szolnok Széchenyi városrész": {
             "municipality": "Szolnok",
             "district": "Széchenyi városrész",
         },
+        "Zagyvarékas": {"municipality": "zagyvarekas"},
+        "Csataszög": {"municipality": "Csataszög"},
+        "Kengyel Béke út": {"municipality": "kengyel", "street": "Béke út"},
     }
 
     ERROR_TEST_CASES: ClassVar[dict] = {
         "Unknown settlement": {"municipality": "Jászberény"},
+        "Unknown street": {"municipality": "Kengyel", "street": "Nincsilyen utca"},
     }
 
-    PARAMS = (municipality(), district(optional=True))
+    PARAMS = (
+        municipality(),
+        district(optional=True),
+        street(optional=True),
+    )
 
     HOWTO: ClassVar[dict] = {
         "en": (
@@ -129,7 +139,9 @@ class Source(BaseSource):
             "'II. Gyűjtőjárat (utcajegyzék, a hátoldalon); "
             "I. Zöldjárat (utcajegyzék, a hátoldalon)'. If the name is missing "
             "or wrong, the error lists the valid ones. Abony, Rákóczifalva and "
-            "Tószeg are not supported."
+            "Tószeg are not supported. Where the mixed-waste day depends on the "
+            "street, enter the street as printed in the calendar's street list "
+            "(e.g. 'Béke út' in Kengyel) to add the mixed-waste dates."
         ),
     }
 
@@ -146,7 +158,7 @@ class Source(BaseSource):
         targets=lambda source, context: context[1],
         fetch=retrievers.Request(lambda url, context, **_: url),
     )
-    parse = grid.GridCalendarParser()
+    parse = grid.GridCalendarParser(street="street")
     transform = ICSTransformer(
         type_value_map={
             grid.MIXED: wt.GENERAL_WASTE,

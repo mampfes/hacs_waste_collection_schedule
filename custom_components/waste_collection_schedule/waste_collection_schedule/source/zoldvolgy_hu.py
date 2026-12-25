@@ -7,9 +7,10 @@ MOHU-template PDFs, read by
 :class:`~waste_collection_schedule.service.HuCalendarGrid.GridCalendarParser`.
 
 Where a row lists the days of several streets' rounds, it is dropped rather
-than returned: Putnok, Sajószentpéter and Felsőzsolca get green waste only,
-Gesztely selective waste only. Edelény, Kazincbarcika, Onga and Ózd have
-nothing left to return and are not supported.
+than returned. Where the mixed waste day depends on the street, entering the
+``street`` (as printed in the calendar's street list) adds the mixed waste
+dates, e.g. in Edelény, Kazincbarcika, Onga and Ózd, which have no other dates
+without it.
 
 Nine settlements (Berente, Mucsony, Rudabánya ...) print the mixed-waste day
 per housing zone ("társasházas övezet", "családi házas övezet"); they need
@@ -25,7 +26,7 @@ from urllib.parse import urljoin
 from waste_collection_schedule import parsers, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import district, municipality
+from waste_collection_schedule.config_params import district, municipality, street
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.transformers import ICSTransformer
 
@@ -71,15 +72,21 @@ class Source(BaseSource):
             "municipality": "Berente",
             "district": "családi házas övezet",
         },
+        "Hernádkak street": {
+            "municipality": "Hernádkak",
+            "street": "Jókai Mór utca",
+        },
     }
 
-    PARAMS = (municipality(), district(optional=True))
+    PARAMS = (municipality(), district(optional=True), street(optional=True))
 
     HOWTO: ClassVar[dict] = {
         "en": (
             "Enter your settlement as listed on https://zoldvolgy.hu/hulladeknaptar/ "
-            "(accents optional, e.g. 'Abaújlak'). Edelény, Kazincbarcika, Onga and "
-            "Ózd have street-dependent days and are not supported. Where the "
+            "(accents optional, e.g. 'Abaújlak'). Where the mixed waste day depends "
+            "on the street (e.g. Onga, Putnok, Szikszó), also enter 'Street' as "
+            "printed in the calendar's street list to add the mixed waste dates. "
+            "Where the "
             "calendar prints the mixed-waste day per housing zone (e.g. Berente, "
             "Mucsony, Rudabánya), also enter the zone as printed; leave it empty "
             "to be shown the zones on offer."
@@ -91,7 +98,7 @@ class Source(BaseSource):
         targets=lambda source, urls: urls,
         fetch=retrievers.Request(lambda url, urls, **_: url),
     )
-    parse = grid.GridCalendarParser()
+    parse = grid.GridCalendarParser(street="street")
     transform = ICSTransformer(
         type_value_map={
             grid.MIXED: wt.GENERAL_WASTE,

@@ -11,8 +11,10 @@ as its page is in the menu.
 
 The calendars are MOHU-template PDFs, read by
 :class:`~waste_collection_schedule.service.HuCalendarGrid.GridCalendarParser`.
-In Tiszaföldvár the mixed-waste day depends on the street and is not
-returned.
+In Tiszaföldvár and Kunszentmárton the mixed-waste day depends on the street.
+The optional ``street`` parameter, the name as printed in the calendar's street
+list, adds that street's mixed-waste dates. A calendar without a readable list
+(the 2026 ones) gives no mixed-waste dates for these two towns.
 """
 
 from __future__ import annotations
@@ -25,7 +27,7 @@ from urllib.parse import unquote, urljoin
 from waste_collection_schedule import lookups, parsers, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import municipality
+from waste_collection_schedule.config_params import municipality, street
 from waste_collection_schedule.exceptions import SourceArgumentNotFoundWithSuggestions
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.transformers import ICSTransformer
@@ -100,19 +102,30 @@ class Source(BaseSource):
         "Cibakháza": {"municipality": "Cibakháza"},
         "Öcsöd": {"municipality": "ocsod"},
         "Tiszaug": {"municipality": "Tiszaug"},
+        "Tiszaföldvár Lehel út": {
+            "municipality": "Tiszaföldvár",
+            "street": "Lehel út",
+        },
     }
 
     ERROR_TEST_CASES: ClassVar[dict] = {
         "Unknown settlement": {"municipality": "Szolnok"},
+        "Unknown street": {
+            "municipality": "Tiszaföldvár",
+            "street": "Nincsilyen utca",
+        },
     }
 
-    PARAMS = (municipality(),)
+    PARAMS = (municipality(), street(optional=True))
 
     HOWTO: ClassVar[dict] = {
         "en": (
             "Enter your settlement as listed on the 'Hulladéknaptár' page of "
             "the current year on https://www.inno-szolnok.hu (accents optional, "
-            "e.g. 'Cibakháza')."
+            "e.g. 'Cibakháza'). Where the mixed-waste day depends on the street "
+            "(Tiszaföldvár, Kunszentmárton), enter the street as printed in the "
+            "calendar's street list (e.g. 'Lehel út') to add the mixed-waste "
+            "dates."
         ),
     }
 
@@ -125,7 +138,7 @@ class Source(BaseSource):
             when=lambda page, pages, pdf, **_: pdf is not None,
         ),
     )
-    parse = grid.GridCalendarParser(district=None)
+    parse = grid.GridCalendarParser(district=None, street="street")
     transform = ICSTransformer(
         type_value_map={
             grid.MIXED: wt.GENERAL_WASTE,
