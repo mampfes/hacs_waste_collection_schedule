@@ -77,6 +77,7 @@ class Source(BaseSource):
         wt.ORGANIC,
         wt.GENERAL_WASTE,
         wt.PAPER,
+        wt.GARDEN_WASTE,
     ]
     retrieve = ZvoCalendarRetriever()
     parse = staticmethod(lambda rows, source: rows)
@@ -86,6 +87,7 @@ class Source(BaseSource):
             "Biotonne": wt.ORGANIC,
             "Restmülltonne": wt.GENERAL_WASTE,
             "Papiertonne": wt.PAPER,
+            "Tannenbaumabfuhr": wt.GARDEN_WASTE,
         },
         carry_raw_label=True,
     )
