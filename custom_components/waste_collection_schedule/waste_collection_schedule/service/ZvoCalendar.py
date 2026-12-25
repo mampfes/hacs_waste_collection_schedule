@@ -206,8 +206,8 @@ class ZvoCalendarRetriever:
         The old API lists villages as their own towns with their own street
         lists, and those lists do not always carry the street the new calendar
         knows (or only partially match a name, such as "Bad Malente-Gremsmühlen"
-        for "Malente"). A miss, near miss, or HTTP error here means "no old
-        dates", never an error.
+        for "Malente"). A miss, near miss, HTTP error or non-JSON reply here
+        means "no old dates", never an error.
         """
         try:
             cities = _payload(source.session.get(f"{API_URL}/cities", timeout=30))
@@ -241,7 +241,8 @@ class ZvoCalendarRetriever:
                     timeout=30,
                 )
             )
-        except (_plain_requests.RequestException, _CurlRequestsError):
+        except (_plain_requests.RequestException, _CurlRequestsError, ValueError):
+            # ValueError: a retired endpoint can answer 200 with a page, not JSON.
             return []
         rows: list[tuple[date, str]] = []
         for item in dates:
