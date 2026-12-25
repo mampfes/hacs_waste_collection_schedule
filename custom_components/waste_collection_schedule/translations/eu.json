@@ -56,7 +56,8 @@
           "use_dedicated_calendar": "Erabili egutegi bereizia",
           "day_offset": "Egun-desplazamendua (mota honetarako soilik)",
           "dedicated_calendar_title": "Egutegi bereiziaren izenburua",
-          "color": "Kolorea (#RRGGBB; hutsik = lehenetsia)"
+          "reset_fields": "Berrezarri banakako ezarpenak (aukerakoa)",
+          "color": "Kolorea"
         },
         "data_description": {
           "alias": "Bilketa motaren izen berria (aldatu nahi baduzu soilik).",
@@ -65,7 +66,8 @@
           "picture": "Bilketa motarako irudi baten bide-izena.",
           "use_dedicated_calendar": "Markatu aukera hau bilketa mota honek bere egutegi-entitatea izan behar badu.",
           "day_offset": "Desplazatu bilketa mota honen datak adierazitako egun kopuruan (negatiboa izan daiteke, adibidez, -1 = egun bat lehenago). Mota honetarako, iturriaren egun-desplazamendua ordezten du. Utzi hutsik iturriaren egun-desplazamendua erabiltzeko.",
-          "dedicated_calendar_title": "Egutegi-entitate bereiziaren izenburua."
+          "dedicated_calendar_title": "Egutegi-entitate bereiziaren izenburua.",
+          "reset_fields": "Hautatutako ezarpenak balio lehenetsietara itzultzen dira, goian balio bat sartu bada ere. Gainerako aldaketak ohiko moduan aplikatzen dira."
         }
       },
       "args": {
@@ -109,6 +111,13 @@
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
         "data": {
           "calendar_title": "Egutegiaren izenburua"
+        }
+      },
+      "waste_types": {
+        "title": "Hondakin motak",
+        "description": "Lehenetsitako ezarpenek banakako araua eta haren egutegi bereizia kentzen dituzte, halakorik badago. Desgaitzeak ezarpenak mantentzen ditu. Erabili aukerako hautaketa aurreratua dauden arauak edo komodinak dituzten arauak ikuspegi orokorreko aldaketetatik bereizita editatzeko.",
+        "data": {
+          "types": "Arauen hautaketa aurreratua (aukerakoa)"
         }
       },
       "args_1coast_com_au": {
@@ -37229,6 +37238,8 @@
       "preset_selected": "Ezin duzu aldi berean aurrezarpen bat hautatu eta balio pertsonalizatuak eman.",
       "sensor_name_empty": "Sentsorearen izena ezin da hutsik egon. Adierazi izen bat.",
       "dedicated_calendar_title_without_use_dedicated_calendar": "Ezin duzu egutegi bereiziaren izenbururik eman egutegi bereizia gaitu gabe.",
+      "invalid_waste_type_mode": "Hautatu baliozko hondakin mota modua.",
+      "waste_type_selection_conflict": "Aldatu ikuspegi orokorra edo erabili hautaketa aurreratua, ez biak batera.",
       "invalid_sensor": "Egiaztatu sentsorearen ezarpenak, txantiloiak eta #RRGGBB kolorea."
     }
   },

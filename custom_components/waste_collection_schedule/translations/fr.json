@@ -113,6 +113,13 @@
           "calendar_title": "Titre du Calendrier"
         }
       },
+      "waste_types": {
+        "title": "Types de déchets",
+        "description": "Les valeurs par défaut suppriment la règle individuelle et son calendrier dédié, le cas échéant. La désactivation conserve ses paramètres. Utilisez la sélection avancée facultative pour modifier les règles existantes ou avec caractères génériques séparément des modifications de la vue d’ensemble.",
+        "data": {
+          "types": "Sélection avancée de règles (facultative)"
+        }
+      },
       "args_1coast_com_au": {
         "title": "Configurer la Source",
         "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
@@ -37220,13 +37227,6 @@
         },
         "data_description": {
           "address": "Votre adresse complète."
-        }
-      },
-      "waste_types": {
-        "title": "Types de déchets",
-        "description": "Les valeurs par défaut suppriment la règle individuelle et son calendrier dédié, le cas échéant. La désactivation conserve ses paramètres. Utilisez la sélection avancée facultative pour modifier les règles existantes ou avec caractères génériques séparément des modifications de la vue d’ensemble.",
-        "data": {
-          "types": "Sélection avancée de règles (facultative)"
         }
       }
     },

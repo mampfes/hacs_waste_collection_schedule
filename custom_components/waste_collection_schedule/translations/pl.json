@@ -56,7 +56,8 @@
           "use_dedicated_calendar": "Użyj osobnego kalendarza",
           "day_offset": "Przesunięcie dnia (tylko ten rodzaj)",
           "dedicated_calendar_title": "Nazwa osobnego kalendarza",
-          "color": "Kolor (#RRGGBB; pusty = domyślny)"
+          "color": "Kolor",
+          "reset_fields": "Przywróć ustawienia domyślne (opcjonalnie)"
         },
         "data_description": {
           "alias": "Nowa nazwa rodzaju wywozu (tylko jeśli chcesz ją zmienić).",
@@ -65,7 +66,8 @@
           "picture": "Ścieżka do obrazu dla danego rodzaju wywozu.",
           "use_dedicated_calendar": "Zaznacz, jeśli ten rodzaj wywozu ma mieć własną encję kalendarza.",
           "day_offset": "Przesuwa daty tego rodzaju wywozu o podaną liczbę dni (może być ujemne, np. -1 = o jeden dzień wcześniej). Zastępuje przesunięcie dnia źródła dla tego rodzaju. Pozostaw puste, aby użyć przesunięcia dnia źródła.",
-          "dedicated_calendar_title": "Nazwa encji osobnego kalendarza."
+          "dedicated_calendar_title": "Nazwa encji osobnego kalendarza.",
+          "reset_fields": "Wybrane ustawienia wrócą do wartości domyślnych, nawet jeśli powyżej wpisano wartość. Pozostałe zmiany są stosowane normalnie."
         }
       },
       "args": {
@@ -109,6 +111,13 @@
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
         "data": {
           "calendar_title": "Nazwa kalendarza"
+        }
+      },
+      "waste_types": {
+        "title": "Rodzaje odpadów",
+        "description": "Ustawienia domyślne usuwają indywidualną regułę oraz jej osobny kalendarz, jeśli istnieje. Wyłączenie zachowuje ustawienia. Użyj opcjonalnego zaawansowanego wyboru, aby edytować istniejące reguły lub reguły ze znakami wieloznacznymi niezależnie od zmian w przeglądzie.",
+        "data": {
+          "types": "Zaawansowany wybór reguł (opcjonalnie)"
         }
       },
       "args_1coast_com_au": {
@@ -37229,7 +37238,9 @@
       "preset_selected": "Nie można jednocześnie wybrać ustawienia wstępnego i podać wartości niestandardowych.",
       "sensor_name_empty": "Nazwa sensora nie może być pusta. Podaj nazwę.",
       "dedicated_calendar_title_without_use_dedicated_calendar": "Nazwę osobnego kalendarza można podać tylko wtedy, gdy osobny kalendarz jest włączony.",
-      "invalid_sensor": "Sprawdź ustawienia sensora, szablony oraz kolor w formacie #RRGGBB."
+      "invalid_sensor": "Sprawdź ustawienia sensora, szablony oraz kolor w formacie #RRGGBB.",
+      "invalid_waste_type_mode": "Wybierz prawidłowy tryb rodzaju odpadów.",
+      "waste_type_selection_conflict": "Zmień przegląd lub użyj zaawansowanego wyboru, nie obu jednocześnie."
     }
   },
   "options": {

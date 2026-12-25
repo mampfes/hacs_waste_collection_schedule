@@ -113,6 +113,13 @@
           "calendar_title": "Kalendertitel"
         }
       },
+      "waste_types": {
+        "title": "Afvaltypen",
+        "description": "Standaardinstellingen verwijderen de individuele regel en de bijbehorende aparte kalender, indien aanwezig. Uitschakelen behoudt de instellingen. Gebruik de optionele geavanceerde selectie om bestaande regels of regels met jokertekens los van wijzigingen in het overzicht te bewerken.",
+        "data": {
+          "types": "Geavanceerde regelselectie (optioneel)"
+        }
+      },
       "args_1coast_com_au": {
         "title": "Bron configureren",
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
@@ -37220,13 +37227,6 @@
         },
         "data_description": {
           "address": "Uw volledige adres."
-        }
-      },
-      "waste_types": {
-        "title": "Afvaltypen",
-        "description": "Standaardinstellingen verwijderen de individuele regel en de bijbehorende aparte kalender, indien aanwezig. Uitschakelen behoudt de instellingen. Gebruik de optionele geavanceerde selectie om bestaande regels of regels met jokertekens los van wijzigingen in het overzicht te bewerken.",
-        "data": {
-          "types": "Geavanceerde regelselectie (optioneel)"
         }
       }
     },

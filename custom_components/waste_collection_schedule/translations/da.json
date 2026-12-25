@@ -113,6 +113,13 @@
           "calendar_title": "Kalender Titel"
         }
       },
+      "waste_types": {
+        "title": "Affaldstyper",
+        "description": "Standardindstillinger fjerner den individuelle regel og dens separate kalender, hvis den findes. Deaktivering bevarer indstillingerne. Brug det valgfrie avancerede udvalg til at redigere eksisterende regler eller regler med jokertegn separat fra ændringer i oversigten.",
+        "data": {
+          "types": "Avanceret regelvalg (valgfrit)"
+        }
+      },
       "args_1coast_com_au": {
         "title": "Konfigurer Kilde",
         "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
@@ -37220,13 +37227,6 @@
         },
         "data_description": {
           "address": "Din fulde adresse"
-        }
-      },
-      "waste_types": {
-        "title": "Affaldstyper",
-        "description": "Standardindstillinger fjerner den individuelle regel og dens separate kalender, hvis den findes. Deaktivering bevarer indstillingerne. Brug det valgfrie avancerede udvalg til at redigere eksisterende regler eller regler med jokertegn separat fra ændringer i oversigten.",
-        "data": {
-          "types": "Avanceret regelvalg (valgfrit)"
         }
       }
     },

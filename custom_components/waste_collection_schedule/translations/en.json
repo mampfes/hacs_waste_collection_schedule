@@ -113,6 +113,13 @@
           "calendar_title": "Calendar Title"
         }
       },
+      "waste_types": {
+        "title": "Waste types",
+        "description": "Defaults remove the individual rule and its dedicated calendar, if any. Disabling retains its settings. Use the optional advanced selection to edit existing or wildcard rules separately from overview changes.",
+        "data": {
+          "types": "Advanced rule selection (optional)"
+        }
+      },
       "args_1coast_com_au": {
         "title": "Configure Source",
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
@@ -37297,13 +37304,6 @@
         },
         "data_description": {
           "address": "Your full address."
-        }
-      },
-      "waste_types": {
-        "title": "Waste types",
-        "description": "Defaults remove the individual rule and its dedicated calendar, if any. Disabling retains its settings. Use the optional advanced selection to edit existing or wildcard rules separately from overview changes.",
-        "data": {
-          "types": "Advanced rule selection (optional)"
         }
       }
     },

@@ -111,6 +111,13 @@
           "calendar_title": "Calendar Title"
         }
       },
+      "waste_types": {
+        "title": "Vrste odpadkov",
+        "description": "Privzete nastavitve odstranijo posamezno pravilo in njegov ločeni koledar, če obstaja. Onemogočanje ohrani nastavitve. Z izbirnim naprednim izborom urejajte obstoječa pravila ali pravila z nadomestnimi znaki ločeno od sprememb pregleda.",
+        "data": {
+          "types": "Napredni izbor pravil (izbirno)"
+        }
+      },
       "args_1coast_com_au": {
         "title": "Configure Source",
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
@@ -37218,13 +37225,6 @@
         },
         "data_description": {
           "address": "Vaš celoten naslov."
-        }
-      },
-      "waste_types": {
-        "title": "Vrste odpadkov",
-        "description": "Privzete nastavitve odstranijo posamezno pravilo in njegov ločeni koledar, če obstaja. Onemogočanje ohrani nastavitve. Z izbirnim naprednim izborom urejajte obstoječa pravila ali pravila z nadomestnimi znaki ločeno od sprememb pregleda.",
-        "data": {
-          "types": "Napredni izbor pravil (izbirno)"
         }
       }
     },

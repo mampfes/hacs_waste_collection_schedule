@@ -56,7 +56,8 @@
           "use_dedicated_calendar": "Bruk egen kalender",
           "day_offset": "Dagsforskyvning (kun denne typen)",
           "dedicated_calendar_title": "Navn på egen kalender",
-          "color": "Farge (#RRGGBB; tomt = standard)"
+          "reset_fields": "Tilbakestill enkelte innstillinger (valgfritt)",
+          "color": "Farge"
         },
         "data_description": {
           "alias": "Nytt navn på tømmetypen (bare hvis du vil endre det).",
@@ -65,7 +66,8 @@
           "picture": "Sti til et bilde for tømmetypen.",
           "use_dedicated_calendar": "Merk av hvis tømmetypen skal ha sin egen kalenderentitet.",
           "day_offset": "Flytter datoene for denne avfallstypen med så mange dager (kan være negativt, f.eks. -1 = én dag tidligere). Erstatter kildens dagsforskyvning for denne typen. La feltet stå tomt for å bruke kildens dagsforskyvning.",
-          "dedicated_calendar_title": "Navnet på den egne kalenderentiteten."
+          "dedicated_calendar_title": "Navnet på den egne kalenderentiteten.",
+          "reset_fields": "Valgte innstillinger tilbakestilles til standardverdier, selv om en verdi er angitt ovenfor. Andre endringer brukes som normalt."
         }
       },
       "args": {
@@ -109,6 +111,13 @@
         "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernavn"
+        }
+      },
+      "waste_types": {
+        "title": "Avfallstyper",
+        "description": "Standard fjerner den individuelle regelen og dens separate kalender, hvis den finnes. Deaktivering beholder innstillingene. Bruk det valgfrie avanserte utvalget for å redigere eksisterende regler eller jokertegnregler separat fra endringer i oversikten.",
+        "data": {
+          "types": "Avansert regelutvalg (valgfritt)"
         }
       },
       "args_1coast_com_au": {
@@ -37235,6 +37244,8 @@
       "preset_selected": "Du kan ikke velge en forhåndsinnstilling og samtidig oppgi egne verdier.",
       "sensor_name_empty": "Sensornavnet kan ikke være tomt. Oppgi et navn.",
       "dedicated_calendar_title_without_use_dedicated_calendar": "Du kan ikke oppgi navn på en egen kalender uten å slå på egen kalender.",
+      "invalid_waste_type_mode": "Velg en gyldig modus for avfallstypen.",
+      "waste_type_selection_conflict": "Endre oversikten eller bruk det avanserte utvalget, ikke begge deler samtidig.",
       "invalid_sensor": "Kontroller sensorinnstillinger, maler og fargen #RRGGBB."
     }
   },

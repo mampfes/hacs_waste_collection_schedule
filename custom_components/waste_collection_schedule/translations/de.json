@@ -113,6 +113,13 @@
           "calendar_title": "Kalender Titel"
         }
       },
+      "waste_types": {
+        "title": "Abfallarten",
+        "description": "Standard entfernt die individuelle Regel und ihren gegebenenfalls separaten Kalender. Deaktivieren erhält ihre Einstellungen. Über die optionale erweiterte Auswahl lassen sich bestehende Regeln oder Platzhalterregeln getrennt von Änderungen der Übersicht bearbeiten.",
+        "data": {
+          "types": "Erweiterte Regelauswahl (optional)"
+        }
+      },
       "args_1coast_com_au": {
         "title": "Quelle konfigurieren",
         "description": "Konfiguriere deinen Service Provider. {howto}Mehr details: {docs_url}",
@@ -37220,13 +37227,6 @@
         },
         "data_description": {
           "address": "Ihre vollständige Adresse."
-        }
-      },
-      "waste_types": {
-        "title": "Abfallarten",
-        "description": "Standard entfernt die individuelle Regel und ihren gegebenenfalls separaten Kalender. Deaktivieren erhält ihre Einstellungen. Über die optionale erweiterte Auswahl lassen sich bestehende Regeln oder Platzhalterregeln getrennt von Änderungen der Übersicht bearbeiten.",
-        "data": {
-          "types": "Erweiterte Regelauswahl (optional)"
         }
       }
     },

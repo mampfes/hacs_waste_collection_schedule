@@ -113,6 +113,13 @@
           "calendar_title": "Nome Calendario"
         }
       },
+      "waste_types": {
+        "title": "Tipi di rifiuti",
+        "description": "Le impostazioni predefinite rimuovono la regola individuale e il relativo calendario dedicato, se presente. La disattivazione conserva le impostazioni. Usa la selezione avanzata facoltativa per modificare le regole esistenti o con caratteri jolly separatamente dalle modifiche alla panoramica.",
+        "data": {
+          "types": "Selezione avanzata delle regole (facoltativa)"
+        }
+      },
       "args_1coast_com_au": {
         "title": "Configurazione Sorgente",
         "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
@@ -37220,13 +37227,6 @@
         },
         "data_description": {
           "address": "Il vostro indirizzo completo."
-        }
-      },
-      "waste_types": {
-        "title": "Tipi di rifiuti",
-        "description": "Le impostazioni predefinite rimuovono la regola individuale e il relativo calendario dedicato, se presente. La disattivazione conserva le impostazioni. Usa la selezione avanzata facoltativa per modificare le regole esistenti o con caratteri jolly separatamente dalle modifiche alla panoramica.",
-        "data": {
-          "types": "Selezione avanzata delle regole (facoltativa)"
         }
       }
     },
