@@ -25,7 +25,7 @@ Where the calendar gives several mixed-waste weekdays and lists the streets of
 each (for example Kengyel, Farmos, Újszász, Rákóczifalva or Tószeg), the
 optional ``street`` parameter, the name as printed in that list, adds that
 street's mixed-waste dates. Where the town has district rows, ``district`` is
-needed as well. In Abony each mixed-waste date is currently listed twice.
+needed as well.
 
 The provider's former name was NHSZ Zounok; nhszzounok.hu is an outdated copy
 of this site.

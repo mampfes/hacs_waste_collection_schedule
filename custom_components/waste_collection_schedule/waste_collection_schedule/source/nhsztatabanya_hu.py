@@ -15,13 +15,15 @@ prints a mixed-waste day per district; in Tata and Tatabánya it depends on the
 street (a separate street plan on the site) and is not returned, and in Komárom
 it is not returned either.
 
+Esztergom prints separate district tables for selective and for garden waste
+under different names, so ``district`` takes one name of each, separated by
+";". Its mixed waste days are only in a route plan on the website.
+
 The newest calendar has to be readable; an older year that is not is left out,
 so it cannot block next year's. The 2026 calendars of Perbál and Tatabánya are
 image scans without text, so only their 2027 dates are returned. A district
 name printed differently in the two years (Tát: "Falu" in 2026, "Tát-Falu" in
 2027) gets the newest year only.
-
-Not supported: Esztergom (its district names cannot be read completely).
 """
 
 from __future__ import annotations
@@ -88,6 +90,16 @@ class Source(BaseSource):
             "municipality": "Tatabánya",
             "district": "Felsőgalla, Hatostelep, Mésztelep",
         },
+        "Esztergom Víziváros, Hévíz": {
+            "municipality": "Esztergom",
+            "district": (
+                "Víziváros, Szenttamás, Hévíz, Örmény, Aranyhegy, Szentanna, "
+                "Királyi város, Csutimonostor;"
+                "Hévíz, Örmény, Aranyhegy, Szentanna, Királyi város, Prímás sziget, "
+                "Csutimonostor, Pilisszentlélek, Szentpál, Szentlázár, Kovácsi, "
+                "Ripária, Csalamádé, Kenderes, Diósvölgy"
+            ),
+        },
     }
 
     ERROR_TEST_CASES: ClassVar[dict] = {
@@ -100,14 +112,22 @@ class Source(BaseSource):
         "en": (
             "Enter your settlement as listed on the yearly 'hulladéknaptárak' "
             "page of https://nhsztatabanya.hu (accents optional, e.g. 'Tarján'). "
-            "'District' is needed only in Tata, Tatabánya, Tát and Komárom: give the "
+            "'District' is needed only in Tata, Tatabánya, Tát, Komárom and "
+            "Esztergom: give the "
             "full district name as the calendar prints it (case, accents and "
             "punctuation ignored, partial names do not work), e.g. Tata: "
             "'1. Körzet'; Tát: 'Tát-Kertváros' or 'Tát-Falu'; Tatabánya: "
             "'Felsőgalla, Hatostelep, Mésztelep'; Komárom: 'Szőny' or "
             "'Koppánymonostor'. Leave it empty to get the list of names. The "
-            "mixed waste day in Tata, Tatabánya and Komárom is not returned. "
-            "Esztergom is not supported."
+            "mixed waste day in Tata, Tatabánya, Komárom and Esztergom is not "
+            "returned. Esztergom needs two names separated by ';', the one of your "
+            "area in the selective table and the one in the garden waste table of "
+            "the newest calendar, e.g. 'Szentpál, Szentlázár, Kovácsi, Ripária, "
+            "Csalamádé, Kenderes, Diósvölgy;Hévíz, Örmény, Aranyhegy, Szentanna, "
+            "Királyi város, Prímás sziget, Csutimonostor, Pilisszentlélek, "
+            "Szentpál, Szentlázár, Kovácsi, Ripária, Csalamádé, Kenderes, "
+            "Diósvölgy'. Where the previous year's calendar prints a name "
+            "differently, only the newest year is returned."
         ),
     }
 

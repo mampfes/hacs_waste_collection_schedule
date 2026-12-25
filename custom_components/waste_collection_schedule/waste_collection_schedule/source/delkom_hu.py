@@ -25,7 +25,8 @@ printed in the calendar's street list) reads them. Without it, Bonyhád,
 Dombóvár, Komló, Pécs and Siklós return nothing, Sásd returns recyclables and
 garden waste, Szigetvár recyclables and (from November, per its change notice)
 garden waste, Szentlőrinc its town-wide rows with mixed waste from November
-only, and Villány mixed and garden waste without recyclables. With a street,
+only, Barcs only the town-wide mixed and garden waste days that its change
+notice gives from November, and Villány mixed and garden waste without recyclables. With a street,
 most streets of those towns (Pécs: mixed and, for many, recyclables; no garden
 waste) get the missing types; where a street's printed days are not clear, some
 or all types stay missing. Known gap: some Komló dates in late October are
@@ -33,10 +34,11 @@ missing (the PDF cuts that cell off).
 
 Bóly has one recyclables row per district and needs the ``district``
 parameter, with the full printed name ("Páros péntek").
+In Barcs, streets that are split by house numbers or spelled differently in the
+calendar's two lists ("Gábor A. u." and "Gábor Áron u.") get only some types or
+only the dates from November.
 
-Not supported: Barcs (its change notice of November does not say which
-districts its garden waste row is for). Harkány and Mohács return only what
-their calendar prints for the whole town.
+Harkány and Mohács return only what their calendar prints for the whole town.
 """
 
 from __future__ import annotations
@@ -152,13 +154,13 @@ class Source(BaseSource):
             "Enter your settlement as named on its calendar link under "
             "https://delkom.hu/category/videk_telepules/ (accents optional, e.g. "
             "'Abaliget'; outlying parts have their own name, e.g. "
-            "'Pellérd-Szőlőhegy'). For Bonyhád, Dombóvár, Komló, Pécs, Sásd, Siklós, "
+            "'Pellérd-Szőlőhegy'). For Barcs, Bonyhád, Dombóvár, Komló, Pécs, Sásd, Siklós, "
             "Szentlőrinc, Szigetvár and Villány also enter 'Street' as printed in the "
             "calendar's street list; most streets then get the dates that are "
             "otherwise missing (in Pécs garden waste is not returned). For Bóly "
             "enter 'District' with the full name, e.g. 'Páros péntek'; leave it "
-            "empty elsewhere. Barcs is not supported (its November change notice "
-            "does not say which districts a row is for)."
+            "empty elsewhere. Some Barcs streets (split by house numbers or "
+            "spelled two ways in the calendar) get only part of the dates."
         ),
     }
 

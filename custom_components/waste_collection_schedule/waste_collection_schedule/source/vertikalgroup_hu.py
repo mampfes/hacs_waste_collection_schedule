@@ -40,6 +40,9 @@ waste only. Szekszárd: "Szekszárd" gives selective and green waste,
 itself needs both "Tamási" (green) and one of "Tamási DK-i, ÉK-i terület" or
 "Tamási DNY-i-,ÉNY-i terület" (mixed), and has no selective dates.
 
+Szada's 2026 calendar moves the mixed waste day to Thursday from 5 July and
+does not name the earlier day, so no mixed waste dates are given before that.
+
 Not supported: Kisszékely and Újireg link a calendar that no longer exists.
 """
 

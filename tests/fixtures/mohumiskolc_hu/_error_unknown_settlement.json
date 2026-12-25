@@ -14,7 +14,7 @@
         "transfer-encoding": "chunked",
         "content-encoding": "gzip",
         "content-type": "text/html; charset=UTF-8",
-        "date": "Fri, 25 Dec 2026 14:34:40 GMT",
+        "date": "Fri, 25 Dec 2026 18:52:03 GMT",
         "link": "<https://mohumiskolc.hu/wp-json/>; rel=\"https://api.w.org/\", <https://mohumiskolc.hu/wp-json/wp/v2/pages/1084>; rel=\"alternate\"; title=\"JSON\"; type=\"application/json\", <https://mohumiskolc.hu/>; rel=shortlink",
         "server": "Apache",
         "vary": "Accept-Encoding"
@@ -34,7 +34,7 @@
         "transfer-encoding": "chunked",
         "content-encoding": "gzip",
         "content-type": "text/html; charset=UTF-8",
-        "date": "Fri, 25 Dec 2026 14:34:40 GMT",
+        "date": "Fri, 25 Dec 2026 18:52:04 GMT",
         "link": "<https://mohumiskolc.hu/wp-json/>; rel=\"https://api.w.org/\", <https://mohumiskolc.hu/wp-json/wp/v2/pages/3322>; rel=\"alternate\"; title=\"JSON\"; type=\"application/json\", <https://mohumiskolc.hu/?p=3322>; rel=shortlink",
         "server": "Apache",
         "vary": "Accept-Encoding"

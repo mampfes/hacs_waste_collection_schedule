@@ -28,11 +28,21 @@ The newest calendar has to be readable. An older one that is not is left out by
 the parser, with a warning, so it cannot block the newest: the 2026 calendar of
 Berettyóújfalu cannot be read, so it has dates from 2027 only.
 
-Known gaps in Békésszentandrás: the 2027 mixed-waste dates are not returned,
-and for K3 (holiday area) the 2026 mixed-waste dates are only right from 15
-April to 31 October. Not supported: Szarvas. Gyomaendrőd's 2026 calendar gives
-mixed waste only for some districts. The link of Kardoskút's 2027 calendar is
-dead.
+The calendar of Békésszentandrás lists the streets of its mixed-waste
+districts, so ``street`` (with ``house_number`` where a street is split, e.g.
+"Arany János utca") can be given instead of ``district``. This works once only
+calendars with that list are read (2027 on): the 2026 one has none and needs
+``district``. A given ``district`` wins over ``street``.
+
+Known gaps: only the first calendar link of a settlement is read. The provider
+links change notices beside several 2026 calendars (from October, November or
+December), which are not read, so dates late in 2026 can be wrong there. In
+Békésszentandrás the notice moves mixed-waste days and renumbers the districts
+from 2 November 2026: enter the district as the 2027 calendar numbers it, and
+do not rely on the 2026 mixed-waste dates.
+
+Not supported: Szarvas. Gyomaendrőd's 2026 calendar gives mixed waste only for
+some districts. The link of Kardoskút's 2027 calendar is dead.
 """
 
 from __future__ import annotations
@@ -47,7 +57,9 @@ from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import (
     district,
+    house_number,
     municipality,
+    street,
     text_field,
 )
 from waste_collection_schedule.exceptions import (
@@ -144,6 +156,8 @@ class Source(BaseSource):
     PARAMS = (
         municipality(),
         district(optional=True),
+        street(optional=True),
+        house_number(optional=True),
         text_field("postcode", term=POSTCODE, optional=True),
     )
 
@@ -161,9 +175,13 @@ class Source(BaseSource):
             "'K1', Sarkad: 'Sz1; Z1; K1', Gyula: 'Sz1; Z1; K-1' with the "
             "hyphen, Békés and Orosháza: 'K1' to 'K5', Berettyóújfalu: "
             "'SZ1; K1', Békésszentandrás: 'K1', 'K2' or 'K3'). Berettyóújfalu "
-            "has dates from 2027 only. In Békésszentandrás "
-            "mixed waste is returned for 2026 only, and for 'K3' it is right "
-            "only from 15 April to 31 October."
+            "has dates from 2027 only. Change notices the provider links beside "
+            "a 2026 calendar are not read, so dates late in 2026 can be wrong. "
+            "Békésszentandrás renumbered its districts on 2 November 2026: use "
+            "the 2027 number, and do not rely on its 2026 mixed waste dates. "
+            "From 2027 you can instead leave 'District' empty there and enter "
+            "'Street' as printed in the calendar's list, with 'House number' "
+            "where the street is split (e.g. 'Arany János utca' 13)."
         ),
     }
 
@@ -189,7 +207,7 @@ class Source(BaseSource):
             when=lambda period, periods, url, **_: url is not None,
         ),
     )
-    parse = grid.GridCalendarParser()
+    parse = grid.GridCalendarParser(street="street", house_number="house_number")
     transform = ICSTransformer(
         type_value_map={
             grid.MIXED: wt.GENERAL_WASTE,

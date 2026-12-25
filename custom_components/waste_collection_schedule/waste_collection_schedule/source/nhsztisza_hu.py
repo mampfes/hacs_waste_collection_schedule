@@ -20,7 +20,10 @@ parameter: the full row name as the calendar prints it, e.g.
 "II. GYŰJTŐJÁRAT (utcajegyzék, a hátoldalon)".
 
 In Karcag, Kisújszállás and Túrkeve the mixed-waste day is the weekday in the
-district name. In the route towns it is not returned where the calendar prints
+district name. Karcag and Kisújszállás also list the streets of each district,
+so ``street`` (as printed) can be entered instead of ``district``; where the
+list splits a street by house number (Karcag "Nyár utca"), ``house_number`` is
+needed too. Túrkeve needs ``district``. In the route towns it is not returned where the calendar prints
 several weekdays.
 """
 
@@ -34,7 +37,12 @@ from urllib.parse import urljoin
 from waste_collection_schedule import lookups, parsers, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import district, municipality
+from waste_collection_schedule.config_params import (
+    district,
+    house_number,
+    municipality,
+    street,
+)
 from waste_collection_schedule.exceptions import SourceArgumentNotFoundWithSuggestions
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.transformers import ICSTransformer
@@ -143,13 +151,23 @@ class Source(BaseSource):
             "municipality": "Karcag",
             "district": "Szerdai körzet",
         },
+        "Karcag street and house number": {
+            "municipality": "Karcag",
+            "street": "Nyár utca",
+            "house_number": "34",
+        },
     }
 
     ERROR_TEST_CASES: ClassVar[dict] = {
         "Tiszafüred without district": {"municipality": "Tiszafüred"},
     }
 
-    PARAMS = (municipality(), district(optional=True))
+    PARAMS = (
+        municipality(),
+        district(optional=True),
+        street(optional=True),
+        house_number(optional=True),
+    )
 
     HOWTO: ClassVar[dict] = {
         "en": (
@@ -165,7 +183,10 @@ class Source(BaseSource):
             "'II. GYŰJTŐJÁRAT (utcajegyzék, a hátoldalon)' (the street list is "
             "on the back of the calendar). Karcag, Kisújszállás and Túrkeve: "
             "your weekday district, e.g. 'Hétfői körzet'; the mixed waste day "
-            "is taken from that weekday."
+            "is taken from that weekday. In Karcag and Kisújszállás you can "
+            "instead enter 'Street' as printed in the calendar's street list "
+            "(e.g. Kisújszállás 'Apafi utca'), with 'House number' where the "
+            "list splits the street (e.g. Karcag 'Nyár utca' 34)."
         ),
     }
 
@@ -177,7 +198,7 @@ class Source(BaseSource):
         targets=lambda source, context: context[1],
         fetch=retrievers.Request(lambda url, context, **_: url),
     )
-    parse = grid.GridCalendarParser()
+    parse = grid.GridCalendarParser(street="street", house_number="house_number")
     transform = ICSTransformer(
         type_value_map={
             grid.MIXED: wt.GENERAL_WASTE,

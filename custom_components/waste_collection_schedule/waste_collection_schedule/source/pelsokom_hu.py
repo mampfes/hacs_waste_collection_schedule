@@ -10,12 +10,13 @@ until the settlement is found, for every year from the current one on.
 The calendars are MOHU-template PDFs, read by
 :class:`~waste_collection_schedule.service.HuCalendarGrid.GridCalendarParser`.
 The resort towns on the lake shore print their mixed waste days as a table
-of seasons rather than one weekday: those give no mixed waste dates. Two of
-these calendars also have an outlying zone with one weekday per season
-(Balatonlelle: "Irmapuszta, Rádpuszta"; Balatonfenyves: "Imremajor"), chosen
-with the ``district`` parameter. Without it such a calendar is read without the
+of date ranges with one or more weekdays each; every weekday listed for a range
+is read as a collection day (the PDFs print no further explanation). Three of
+these calendars have two such tables, chosen with the ``district`` parameter:
+"Balatonboglár" or "Szőlőskislak", "Balatonlelle" or "Irmapuszta, Rádpuszta",
+"Balatonfenyves" or "Imremajor". Without it such a calendar is read without the
 mixed waste round, so the parser and the retrieve branch depend on whether a
-district was entered.
+district was entered. Tab's "KEDD, PÉNTEK" (no date ranges) is not read.
 """
 
 from __future__ import annotations
@@ -191,11 +192,13 @@ class Source(BaseSource):
         "en": (
             "Enter your settlement as named in the settlement lists under "
             "'Hulladékgyűjtési naptárak' on https://pelsokom.hu (accents "
-            "optional, e.g. 'Andocs'). Where the calendar prints the mixed waste "
-            "days by season (lake shore towns) or names two weekdays (Tab), they "
-            "are not included. Leave 'District' empty, except for the outlying "
-            "parts of Balatonlelle ('Irmapuszta, Rádpuszta') and Balatonfenyves "
-            "('Imremajor'), which then get mixed waste dates."
+            "optional, e.g. 'Andocs'). Lake shore calendars list mixed waste days "
+            "by season; every weekday listed is included. For Balatonboglár, "
+            "Balatonlelle and Balatonfenyves, enter as 'District' the heading of "
+            "your area's table ('Balatonboglár' or 'Szőlőskislak', 'Balatonlelle' "
+            "or 'Irmapuszta, Rádpuszta', 'Balatonfenyves' or 'Imremajor'), "
+            "otherwise no mixed waste dates are given. Tab's mixed waste days are "
+            "not included."
         ),
     }
 

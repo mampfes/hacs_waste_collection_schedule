@@ -11,8 +11,11 @@ Some links of an older year are dead; an older year that cannot be read is
 left out as long as the newest calendar can.
 
 Mátrafüred and Mátraháza have their own calendars ("Gyöngyös-Mátrafüred").
-The calendar of the town of Gyöngyös ("Gyöngyös – Családi") has a row per
-district that cannot be read reliably, so "Gyöngyös" is answered with an error.
+The calendar of the town of Gyöngyös ("Gyöngyös – Családi") needs
+``district``: "1. körzet" to "5. körzet" for family houses, "Társashát I."
+(spelled so in the calendar) or "Társasház II." for blocks of flats. It gives
+recyclables and garden waste; no mixed waste dates are returned for Gyöngyös.
+Its dates are taken as printed, including a few that fall on a Sunday.
 In Abasár and Bélapátfalva the mixed-waste day depends on the street. Without
 ``street`` it is not returned there. In Abasár, entering the street (as printed
 in the calendar's street list) adds the mixed-waste dates; in Bélapátfalva they
@@ -35,7 +38,7 @@ from urllib.parse import urljoin
 from waste_collection_schedule import lookups, parsers, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import municipality, street
+from waste_collection_schedule.config_params import district, municipality, street
 from waste_collection_schedule.exceptions import SourceArgumentNotFoundWithSuggestions
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.transformers import ICSTransformer
@@ -119,6 +122,7 @@ class Source(BaseSource):
         "Gyöngyöspata": {"municipality": "gyongyospata"},
         "Balaton (2026 link dead)": {"municipality": "Balaton"},
         "Abasár Aba tér": {"municipality": "Abasár", "street": "Aba tér"},
+        "Gyöngyös 3. körzet": {"municipality": "Gyöngyös", "district": "3. körzet"},
     }
 
     ERROR_TEST_CASES: ClassVar[dict] = {
@@ -126,15 +130,19 @@ class Source(BaseSource):
         "Unknown street": {"municipality": "Abasár", "street": "Nincsilyen utca"},
     }
 
-    PARAMS = (municipality(), street(optional=True))
+    PARAMS = (municipality(), district(optional=True), street(optional=True))
 
     HOWTO: ClassVar[dict] = {
         "en": (
             "Enter your settlement as listed on the current year's "
             "'hulladéknaptárak' page of https://mohumiskolc.hu (accents "
             "optional, e.g. 'Visonta'). Mátrafüred and Mátraháza have their own "
-            "calendars: 'Gyöngyös-Mátrafüred', 'Gyöngyös-Mátraháza'. The town "
-            "of Gyöngyös itself is not supported. In Abasár the mixed waste day "
+            "calendars: 'Gyöngyös-Mátrafüred', 'Gyöngyös-Mátraháza'. For the "
+            "town of Gyöngyös enter 'District' as the calendar prints it: "
+            "'1. körzet' to '5. körzet' (family houses, see the street list on "
+            "page 1), 'Társashát I.' or 'Társasház II.' (blocks of flats); mixed "
+            "waste is not included there. Leave 'District' empty elsewhere. "
+            "In Abasár the mixed waste day "
             "depends on the street: enter the street as printed in the calendar's "
             "street list (e.g. 'Aba tér') to add the mixed waste dates."
         ),
@@ -152,7 +160,7 @@ class Source(BaseSource):
     )
     # The newest calendar (first) must read; an older year's dead link is skipped.
     parse = parsers.EachResponse(
-        grid.GridCalendarParser(district=None, street="street"), skip_failures_from=1
+        grid.GridCalendarParser(street="street"), skip_failures_from=1
     )
     transform = ICSTransformer(
         type_value_map={

@@ -11,8 +11,11 @@ The calendars are MOHU-template PDFs, read by
 The settlement pages linked from the first cell repeat the table as HTML, but
 the PDF is the document the shared reader already understands. Zalaszentgrót
 prints two districts (I. / II.), chosen with the optional ``district``
-parameter. Where the mixed waste day changes with the season (Hévíz,
-Balatongyörök, Vonyarcvashegy) it is left out.
+parameter. Hévíz, Balatongyörök and Vonyarcvashegy print the mixed waste days
+by date range, some ranges with several weekdays; every weekday listed is read
+as a collection day (the PDFs print no further explanation). The last two also
+print a service period for holiday home owners (1 April to 30 September),
+which is not applied.
 
 Keszthely's calendar describes the rounds in words ("páratlan hét csütörtök")
 with a street list instead of a month table. It is rejected with an argument
@@ -115,8 +118,10 @@ class Source(BaseSource):
             "https://www.zalaispa.hu/informaciok/telepulesi-hulladekok-szallitasi-rendje "
             "(accents optional, e.g. 'Alsóújlak'). Leave 'District' empty unless "
             "your town's calendar has several districts (Zalaszentgrót: 'I.' or "
-            "'II.', by the street list on the calendar). Where the mixed waste day "
-            "changes with the season (e.g. Hévíz) it is not listed. Keszthely "
+            "'II.', by the street list on the calendar). Hévíz, Balatongyörök and "
+            "Vonyarcvashegy list mixed waste days by season; every weekday listed "
+            "is included, also outside the service period that the last two "
+            "print for holiday home owners (April to September). Keszthely "
             "publishes its schedule as rules with a street list and is not "
             "supported."
         ),

@@ -11,11 +11,12 @@ The calendars are MOHU-template PDFs, read by
 Some calendars have rows for parts of the settlement and need the ``district``
 parameter with the full printed names, separated by ";" where the waste types
 name them differently: Bocfölde ("Normál utcákban" or "Szűk utcákban", the
-narrow streets listed in the calendar), Sárhida ("Sárhida; Normál utcákban" or
+narrow streets listed in the calendar), Csatár (the same two names, for the
+mixed waste day), Sárhida ("Sárhida; Normál utcákban" or
 "szűk utcák; Szűk utcákban"), Vasvár ("KELET" or "NYUGAT"; its mixed waste
 days depend on the street and are not returned) and Lenti (also covered by
 ``lentihuke_hu``; no mixed waste dates, and "Városrészek" gets garden waste
-only). In Csatár the mixed waste day differs by street and is left out.
+only).
 
 Zalaegerszeg's calendar has no month table: the days depend on the street,
 listed in an appendix. With the ``street`` parameter (as printed there) the
@@ -110,7 +111,8 @@ class Source(BaseSource):
             "Enter your settlement as listed on "
             "https://www.zkn.hu/index.php/tevekenysegek/hulladeknaptarak "
             "(accents optional, e.g. 'Alibánfa'). Leave 'District' empty except "
-            "for Bocfölde ('Normál utcákban' or 'Szűk utcákban'), Sárhida "
+            "for Bocfölde and Csatár ('Normál utcákban' or 'Szűk utcákban', the "
+            "narrow streets are listed in the calendar), Sárhida "
             "('Sárhida; Normál utcákban' or 'szűk utcák; Szűk utcákban') and "
             "Vasvár ('KELET' or 'NYUGAT', the side of your street in the "
             "calendar's street list; no mixed waste dates). "
