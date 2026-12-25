@@ -37168,6 +37168,14 @@
     }
   },
   "selector": {
+    "waste_type_mode": {
+      "options": {
+        "disabled": "Désactivé",
+        "standard": "Activé (par défaut)",
+        "individual": "Activé (personnalisé)",
+        "keep": "Règles existantes (modifier séparément)"
+      }
+    },
     "collection_plan": {
       "options": {
         "none": "Pas de collecte",
@@ -37510,12 +37518,15 @@
       },
       "waste_types": {
         "title": "Types de déchets",
+        "description": "Les valeurs par défaut suppriment la règle individuelle et son calendrier dédié, le cas échéant. La désactivation conserve ses paramètres. Utilisez la sélection avancée facultative pour modifier les règles existantes ou avec caractères génériques séparément des modifications de la vue d’ensemble.",
         "data": {
-          "types": "Types de déchets"
+          "types": "Sélection avancée de règles (facultative)"
         }
       }
     },
     "error": {
+      "invalid_waste_type_mode": "Choisissez un mode de type de déchet valide.",
+      "waste_type_selection_conflict": "Modifiez la vue d’ensemble ou utilisez la sélection avancée, mais pas les deux à la fois.",
       "invalid_sensor": "Vérifiez les paramètres du capteur, les modèles et la couleur #RRGGBB."
     }
   },

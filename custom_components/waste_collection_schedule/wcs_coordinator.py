@@ -196,6 +196,20 @@ class WCSCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         # sensors read the bins before the calendar merges them
         self._shell._sensor_entries = sensor_entries
         self._shell._raw_labels = raw_labels
+        # Optional overview metadata. Old caches remain valid without it.
+        candidates = data.get("type_candidates", {})
+        if isinstance(candidates, dict):
+            self._shell._type_candidates = {
+                key: {
+                    tuple(group)
+                    for group in groups
+                    if isinstance(group, list)
+                    and group
+                    and all(isinstance(value, str) for value in group)
+                }
+                for key, groups in candidates.items()
+                if isinstance(groups, list)
+            }
         self._shell._refreshtime = refreshtime
         # restored collections render in the shell's current display language
         self._shell.set_display_language(self._shell.display_language)
@@ -389,6 +403,7 @@ class WCSCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 ]
                 self._shell.set_display_language(self._shell.display_language)
                 self._shell._raw_labels = previous.shell._raw_labels
+                self._shell._type_candidates = previous.shell.type_candidates
                 self._shell._refreshtime = previous.shell._refreshtime
                 self._last_fetch_date = previous.shell.refreshtime.date()
                 self._fetch_state.last_success = None
@@ -442,6 +457,10 @@ class WCSCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                                         for e in self.shell._sensor_entries
                                     ],
                                     "raw_labels": self.shell.raw_labels,
+                                    "type_candidates": {
+                                        key: sorted(groups)
+                                        for key, groups in self.shell.type_candidates.items()
+                                    },
                                 }
                             )
                 elif not self._superseded and (

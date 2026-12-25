@@ -495,7 +495,41 @@ def apply_sensor_translations(translations, language):
         for key in ("event_index", "value_template", "date_template", "color")
     }
     options["sensor_advanced"] = {"title": labels["advanced"], "data": advanced_labels}
-    options["waste_types"] = {"title": waste, "data": {"types": labels["types"]}}
+    selectors = translations.setdefault("selector", {})
+    # The templates (or existing UI files) own localized overview strings.
+    # Older translations without the selector receive the complete English UI.
+    if "waste_type_mode" in selectors:
+        overview = options.get("waste_types", {})
+    else:
+        overview = {}
+        selectors["waste_type_mode"] = {
+            "options": {
+                "disabled": "Disabled",
+                "standard": "Enabled (defaults)",
+                "individual": "Enabled (customized)",
+                "keep": "Existing rules (edit separately)",
+            }
+        }
+    options["waste_types"] = {
+        "title": waste,
+        "description": overview.get(
+            "description",
+            "Defaults remove the individual rule and its dedicated calendar, if any. "
+            "Disabling retains its settings. Use the optional advanced selection to edit "
+            "existing or wildcard rules separately from overview changes.",
+        ),
+        "data": {
+            "types": overview.get("data", {}).get(
+                "types", "Advanced rule selection (optional)"
+            )
+        },
+    }
+    errors = translations["options"].setdefault("error", {})
+    errors.setdefault("invalid_waste_type_mode", "Choose a valid waste type mode.")
+    errors.setdefault(
+        "waste_type_selection_conflict",
+        "Change the overview or use the advanced selection, not both at once.",
+    )
     options.pop("sensor", None)
     for context in ("config", "options"):
         translations.setdefault(context, {}).setdefault("error", {})[
@@ -521,7 +555,6 @@ def apply_sensor_translations(translations, language):
             }
         },
     }
-    selectors = translations.setdefault("selector", {})
     for key in (
         "state_format",
         "date_format",

@@ -270,6 +270,7 @@ class SourceShell:
         self._ignore_duplicates = ignore_duplicates
         self._show_original_label = show_original_label
         self._raw_labels: list[str] = []
+        self._type_candidates: dict[str, set[tuple[str, ...]]] = {}
         # Language of the canonical waste-type names this shell renders. Held
         # per shell and bound to every collection it fetches, instead of a
         # process-wide setting that a fetch on an executor thread would read
@@ -306,6 +307,11 @@ class SourceShell:
     def raw_labels(self) -> list[str]:
         """Original provider labels seen in the last fetch (#7444)."""
         return self._raw_labels
+
+    @property
+    def type_candidates(self) -> dict[str, set[tuple[str, ...]]]:
+        """Customize lookup candidates before aliases and visibility are applied."""
+        return self._type_candidates
 
     @property
     def refreshtime(self):
@@ -387,6 +393,11 @@ class SourceShell:
         # Remember the raw labels before any of them are hidden below, so the
         # config flow can offer them in the customize selection (#7444).
         self._raw_labels = raw_labels_of(entries)
+        candidates: dict[str, set[tuple[str, ...]]] = {}
+        for entry in entries:
+            keys = tuple(_customize_keys(entry))
+            candidates.setdefault(keys[0], set()).add(keys)
+        self._type_candidates = candidates
 
         # Checked on the provider's own dates: hidden types count as published,
         # and a day offset must not move a date into another year.

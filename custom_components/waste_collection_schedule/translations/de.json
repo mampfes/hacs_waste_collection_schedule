@@ -37279,12 +37279,15 @@
       },
       "waste_types": {
         "title": "Abfallarten",
+        "description": "Standard entfernt die individuelle Regel und ihren gegebenenfalls separaten Kalender. Deaktivieren erhält ihre Einstellungen. Über die optionale erweiterte Auswahl lassen sich bestehende Regeln oder Platzhalterregeln getrennt von Änderungen der Übersicht bearbeiten.",
         "data": {
-          "types": "Abfallarten"
+          "types": "Erweiterte Regelauswahl (optional)"
         }
       }
     },
     "error": {
+      "invalid_waste_type_mode": "Wähle einen gültigen Modus für die Abfallart.",
+      "waste_type_selection_conflict": "Ändere die Übersicht oder nutze die erweiterte Auswahl, nicht beides gleichzeitig.",
       "time_format": "Zeiten müssen im HH:MM Format angegeben werden.",
       "invalid_template": "Das Template ist ungültig. Bitte überprüfe die Syntax und versuche es erneut.",
       "name_exists": "Der Sensorenname existiert bereits. Bitte wähle einen anderen Namen.",
@@ -37298,6 +37301,14 @@
     }
   },
   "selector": {
+    "waste_type_mode": {
+      "options": {
+        "disabled": "Deaktiviert",
+        "standard": "Aktiv – Standard",
+        "individual": "Aktiv – individuell",
+        "keep": "Bestehende Regeln (separat bearbeiten)"
+      }
+    },
     "collection_plan": {
       "options": {
         "none": "Keine Abholung",
