@@ -60,8 +60,9 @@ class ZvoCalendarRetriever:
 
     def __call__(self, source: "BaseSource") -> list[tuple[date, str]]:
         cutoff = date.today().replace(month=1, day=1)
+        year, cities = self._calendar_year(source)
         try:
-            rows = self._calendar_rows(source, cutoff)
+            rows = self._calendar_rows(source, year, cutoff, cities)
         except SourceArgumentNotFound as calendar_error:
             # A town the new calendar does not know (it is a district there
             # now) can still be in the old one, so its dates are worth
@@ -78,21 +79,16 @@ class ZvoCalendarRetriever:
     # --- the year-scoped calendar API the website uses ---
 
     def _calendar_rows(
-        self, source: "BaseSource", cutoff: date
+        self, source: "BaseSource", year: int, cutoff: date, cities: list[dict]
     ) -> list[tuple[date, str]]:
-        response = source.session.get(
-            f"{CALENDAR_URL}/cities",
-            params={"year": self._calendar_year(source)},
-            timeout=30,
-        )
-        city = _match(_payload(response), source.params["city"], "city")
+        city = _match(cities, source.params["city"], "city")
 
-        district_id, street_id = self._street(source, city["id"])
+        district_id, street_id = self._street(source, year, city["id"])
         numbers = _payload(
             source.session.get(
                 f"{CALENDAR_URL}/housenumbers",
                 params={
-                    "year": self._calendar_year(source),
+                    "year": year,
                     "district": district_id,
                     "street": street_id,
                 },
@@ -116,8 +112,8 @@ class ZvoCalendarRetriever:
             )
         return rows
 
-    def _calendar_year(self, source: "BaseSource") -> int:
-        """The year the calendar API publishes, which is not always this one.
+    def _calendar_year(self, source: "BaseSource") -> tuple[int, list[dict]]:
+        """The year the calendar API publishes and its city list.
 
         The provider publishes next year's calendar in the autumn and only then
         fills it, so the year is read from the API rather than assumed.
@@ -126,18 +122,18 @@ class ZvoCalendarRetriever:
             response = source.session.get(
                 f"{CALENDAR_URL}/cities", params={"year": year}, timeout=30
             )
-            if _payload(response):
-                return year
-        return date.today().year + 1
+            cities = _payload(response)
+            if cities:
+                return year, cities
+        return date.today().year + 1, []
 
-    def _street(self, source: "BaseSource", city_id: int) -> tuple[int, int]:
+    def _street(self, source: "BaseSource", year: int, city_id: int) -> tuple[int, int]:
         """The district and street ids for the requested street.
 
         A city holds several districts and the street list is per district, so
         the street is what picks the district. A name that matches in more than
         one district prefers the district named like the city.
         """
-        year = self._calendar_year(source)
         districts = _payload(
             source.session.get(
                 f"{CALENDAR_URL}/districts",
