@@ -151,9 +151,13 @@ def test_waste_type_overview_translation_survives_generation(lang):
     for _ in range(2):
         apply_sensor_translations(translated, lang)
         assert translated["options"]["step"]["waste_types"] == expected_step
+        assert translated["config"]["step"]["waste_types"] == expected_step
         assert translated["selector"]["waste_type_mode"] == expected_selector
         assert {
             key: translated["options"]["error"][key] for key in error_keys
+        } == expected_errors
+        assert {
+            key: translated["config"]["error"][key] for key in error_keys
         } == expected_errors
 
 
@@ -196,9 +200,8 @@ def test_customize_reset_labels_survive_generation():
         }
         apply_sensor_translations(translated, language)
         assert translated["selector"]["customize_reset_fields"] == selector
-        assert "reset_fields" not in translated["config"]["step"].get(
-            "customize", {}
-        ).get("data", {})
+        assert translated["config"]["step"]["customize"] == step
+        assert translated["options"]["step"]["sensor_advanced"]["data"]["color"]
 
 
 # (source_id, expects_howto)

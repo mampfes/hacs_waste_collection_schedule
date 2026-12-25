@@ -54,7 +54,8 @@
           "use_dedicated_calendar": "Use dedicated calendar",
           "day_offset": "Zamik dni (samo ta vrsta)",
           "dedicated_calendar_title": "Dedicated calendar title",
-          "color": "Barva (#RRGGBB; prazno = privzeto)"
+          "color": "Barva",
+          "reset_fields": "Ponastavi posamezne nastavitve (izbirno)"
         },
         "data_description": {
           "alias": "The new name of the collection type. (only if you want to change it)",
@@ -63,7 +64,8 @@
           "picture": "The path to a picture for the collection type.",
           "use_dedicated_calendar": "Check if this collection type should have its own calendar entity.",
           "day_offset": "Premakne datume te vrste odpadkov za toliko dni (lahko je negativno, npr. -1 = en dan prej). Za to vrsto nadomesti zamik dni vira. Pustite prazno, da se uporabi zamik dni vira.",
-          "dedicated_calendar_title": "The title of the dedicated calendar entity."
+          "dedicated_calendar_title": "The title of the dedicated calendar entity.",
+          "reset_fields": "Izbrane nastavitve se ponastavijo na privzete vrednosti, tudi če je zgoraj vnesena vrednost. Druge spremembe se uporabijo običajno."
         }
       },
       "args": {
@@ -37217,6 +37219,13 @@
         "data_description": {
           "address": "Vaš celoten naslov."
         }
+      },
+      "waste_types": {
+        "title": "Vrste odpadkov",
+        "description": "Privzete nastavitve odstranijo posamezno pravilo in njegov ločeni koledar, če obstaja. Onemogočanje ohrani nastavitve. Z izbirnim naprednim izborom urejajte obstoječa pravila ali pravila z nadomestnimi znaki ločeno od sprememb pregleda.",
+        "data": {
+          "types": "Napredni izbor pravil (izbirno)"
+        }
       }
     },
     "error": {
@@ -37233,7 +37242,9 @@
       "preset_selected": "You cannot select a preset and provide custom values at the same time.",
       "sensor_name_empty": "The sensor name cannot be empty. Please provide a name.",
       "dedicated_calendar_title_without_use_dedicated_calendar": "You cannot provide a dedicated calendar title without enabling the dedicated calendar.",
-      "invalid_sensor": "Preverite nastavitve senzorja, predloge in barvo #RRGGBB."
+      "invalid_sensor": "Preverite nastavitve senzorja, predloge in barvo #RRGGBB.",
+      "invalid_waste_type_mode": "Izberite veljaven način za vrsto odpadkov.",
+      "waste_type_selection_conflict": "Spremenite pregled ali uporabite napredni izbor, ne obojega hkrati."
     }
   },
   "options": {

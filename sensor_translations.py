@@ -159,17 +159,19 @@ CUSTOMIZE_RESET_LABELS = {
 
 
 def apply_customize_reset_translations(translations, language):
-    """Keep reset controls in the common options UI, including generated files."""
+    """Keep reset and color controls shared across setup and options UI."""
     label, description, *fields = CUSTOMIZE_RESET_LABELS.get(
         language, CUSTOMIZE_RESET_LABELS["en"]
     )
-    step = (
-        translations.setdefault("options", {})
-        .setdefault("step", {})
-        .setdefault("customize", {})
-    )
-    step.setdefault("data", {})["reset_fields"] = label
-    step.setdefault("data_description", {})["reset_fields"] = description
+    for context in ("config", "options"):
+        step = (
+            translations.setdefault(context, {})
+            .setdefault("step", {})
+            .setdefault("customize", {})
+        )
+        step.setdefault("data", {})["reset_fields"] = label
+        step["data"]["color"] = fields[3]
+        step.setdefault("data_description", {})["reset_fields"] = description
     translations.setdefault("selector", {})["customize_reset_fields"] = {
         "options": dict(
             zip(
@@ -714,19 +716,16 @@ def apply_sensor_translations(translations, language):
         "waste_type_selection_conflict",
         "Change the overview or use the advanced selection, not both at once.",
     )
+    config = translations.setdefault("config", {})
+    config.setdefault("step", {})["waste_types"] = deepcopy(options["waste_types"])
+    for key in ("invalid_waste_type_mode", "waste_type_selection_conflict"):
+        config.setdefault("error", {})[key] = errors[key]
     options.pop("sensor", None)
     apply_customize_reset_translations(translations, language)
     for context in ("config", "options"):
         translations.setdefault(context, {}).setdefault("error", {})[
             "invalid_sensor"
         ] = ui["invalid_sensor"]
-        customize = translations[context].setdefault("step", {}).get("customize")
-        if customize:
-            customize.setdefault("data", {})["color"] = (
-                CUSTOMIZE_RESET_LABELS.get(language, CUSTOMIZE_RESET_LABELS["en"])[5]
-                if context == "options"
-                else advanced_labels["color"]
-            )
     setup = translations["config"]["step"].get("flow_type", {})
     for group in ("data", "data_description"):
         setup.get(group, {}).pop("show_sensor_config", None)

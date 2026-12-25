@@ -56,7 +56,8 @@
           "use_dedicated_calendar": "Utiliser un calendrier dédié",
           "day_offset": "Décalage en jours (ce type uniquement)",
           "dedicated_calendar_title": "Titre du calendrier dédié",
-          "color": "Couleur (#RRGGBB ; vide = valeur par défaut)"
+          "color": "Couleur",
+          "reset_fields": "Réinitialiser des réglages (facultatif)"
         },
         "data_description": {
           "alias": "Le nouveau nom du type de collecte. (seulement si vous souhaitez le modifier)",
@@ -65,7 +66,8 @@
           "picture": "Le chemin d'une image pour le type de collecte.",
           "use_dedicated_calendar": "Cochez si ce type de collecte doit avoir une entité de calendrier dédiée.",
           "day_offset": "Décale les dates de ce type de collecte de ce nombre de jours (peut être négatif, p. ex. -1 = un jour plus tôt). Remplace le décalage en jours de la source pour ce type. Laisser vide pour utiliser le décalage de la source.",
-          "dedicated_calendar_title": "Le titre de l'entité de calendrier dédiée."
+          "dedicated_calendar_title": "Le titre de l'entité de calendrier dédiée.",
+          "reset_fields": "Les réglages sélectionnés reprennent leur valeur par défaut, même si une valeur est saisie ci-dessus. Les autres modifications sont appliquées normalement."
         }
       },
       "args": {
@@ -37219,10 +37221,19 @@
         "data_description": {
           "address": "Votre adresse complète."
         }
+      },
+      "waste_types": {
+        "title": "Types de déchets",
+        "description": "Les valeurs par défaut suppriment la règle individuelle et son calendrier dédié, le cas échéant. La désactivation conserve ses paramètres. Utilisez la sélection avancée facultative pour modifier les règles existantes ou avec caractères génériques séparément des modifications de la vue d’ensemble.",
+        "data": {
+          "types": "Sélection avancée de règles (facultative)"
+        }
       }
     },
     "error": {
-      "invalid_sensor": "Vérifiez les paramètres du capteur, les modèles et la couleur #RRGGBB."
+      "invalid_sensor": "Vérifiez les paramètres du capteur, les modèles et la couleur #RRGGBB.",
+      "invalid_waste_type_mode": "Choisissez un mode de type de déchet valide.",
+      "waste_type_selection_conflict": "Modifiez la vue d’ensemble ou utilisez la sélection avancée, mais pas les deux à la fois."
     }
   },
   "selector": {

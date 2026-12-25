@@ -7,7 +7,6 @@ import homeassistant.helpers.config_validation as cv
 import voluptuous as vol
 from homeassistant.config_entries import OptionsFlow
 from homeassistant.helpers.selector import (
-    ColorRGBSelector,
     SelectSelector,
     SelectSelectorConfig,
     SelectSelectorMode,
@@ -15,7 +14,12 @@ from homeassistant.helpers.selector import (
 )
 
 from . import const
-from .config_flow import get_customize_schema
+from .config_flow import (
+    RESETTABLE_CUSTOMIZE_FIELDS,
+    _customize_color_to_hex,
+    get_customize_schema,
+    waste_type_overview_schema,
+)
 from .const import DOMAIN
 from .default_sensors import catalogue
 from .sensor_model import (
@@ -32,36 +36,7 @@ from .waste_collection_schedule.source_shell import (
     default_ignore_duplicates,
     source_supports_show_original_label,
 )
-from .waste_type_overview import KEEP, MODES, apply_modes, overview_rows
-
-RESETTABLE_CUSTOMIZE_FIELDS = (
-    "alias",
-    "icon",
-    "picture",
-    "color",
-    "dedicated_calendar_title",
-    "day_offset",
-)
-
-
-def _customize_color_to_hex(value):
-    """Convert a picker RGB value to the unchanged stored HEX format."""
-    if isinstance(value, (list, tuple)):
-        if len(value) != 3 or any(
-            type(channel) is not int or not 0 <= channel <= 255 for channel in value
-        ):
-            raise ValueError("Invalid RGB color")
-        return "#" + "".join(f"{channel:02X}" for channel in value)
-    return validate_color(value)
-
-
-def _customize_color_to_rgb(value):
-    """Prefill valid stored or submitted colors, but never invent an override."""
-    try:
-        color = _customize_color_to_hex(value)
-    except ValueError:
-        return None
-    return [int(color[index : index + 2], 16) for index in (1, 3, 5)]
+from .waste_type_overview import apply_modes, form_rows, overview_rows
 
 
 def choices(values, *, multiple=False, custom_value=False):
@@ -570,15 +545,9 @@ class SensorOptionsFlow(OptionsFlow):
                     labels.setdefault(raw, raw)
                 else:
                     labels.setdefault(key, known.get(key, label))
-            rows = overview_rows(labels, candidates, self._customize_base)
-            self._overview_rows = {}
-            for key, (label, target, default) in rows.items():
-                field = label
-                if field == "types" or field in self._overview_rows:
-                    field = f"{label} ({key})"
-                while field in self._overview_rows:
-                    field += " "
-                self._overview_rows[field] = (label, target, default)
+            self._overview_rows = form_rows(
+                overview_rows(labels, candidates, self._customize_base)
+            )
 
         errors = {}
         if user_input is not None:
@@ -599,32 +568,16 @@ class SensorOptionsFlow(OptionsFlow):
                     self._customize_select_idx = 0
                     return await self.async_step_customize()
 
-        schema = {}
-        for field, (_, target, default) in self._overview_rows.items():
-            modes = (KEEP,) if target is None else MODES
-            selected = (user_input or {}).get(field, default)
-            schema[
-                vol.Optional(field, default=selected if selected in modes else default)
-            ] = SelectSelector(
-                SelectSelectorConfig(
-                    options=list(modes),
-                    mode=SelectSelectorMode.DROPDOWN,
-                    translation_key="waste_type_mode",
-                )
-            )
-        schema[vol.Optional("types", default=(user_input or {}).get("types", []))] = (
-            choices(
+        return self.async_show_form(
+            step_id="waste_types",
+            data_schema=waste_type_overview_schema(
+                self._overview_rows,
+                user_input,
                 [
                     {"value": key, "label": key}
                     for key in dict.fromkeys([*self._customize_base, *self.raw_labels])
                 ],
-                multiple=True,
-                custom_value=True,
-            )
-        )
-        return self.async_show_form(
-            step_id="waste_types",
-            data_schema=vol.Schema(schema),
+            ),
             errors=errors,
         )
 
@@ -679,30 +632,8 @@ class SensorOptionsFlow(OptionsFlow):
                 self._customize_select_idx += 1
                 return await self.async_step_customize()
         suggested = current if user_input is None else user_input
-        rgb = _customize_color_to_rgb(suggested.get("color"))
-        # Restrict the picker to the existing options flow. Initial setup and
-        # sensor-level color editing keep their existing text input for now.
-        schema = {}
-        for marker, selector in get_customize_schema(suggested).items():
-            if str(marker) == "color":
-                marker = vol.Optional(
-                    "color",
-                    description={"suggested_value": rgb} if rgb is not None else None,
-                )
-                selector = ColorRGBSelector()
-            schema[marker] = selector
-        selected_resets = [
-            field
-            for field in (user_input or {}).get("reset_fields", [])
-            if field in RESETTABLE_CUSTOMIZE_FIELDS
-        ]
-        schema[vol.Optional("reset_fields", default=selected_resets)] = SelectSelector(
-            SelectSelectorConfig(
-                options=list(RESETTABLE_CUSTOMIZE_FIELDS),
-                multiple=True,
-                mode=SelectSelectorMode.LIST,
-                translation_key="customize_reset_fields",
-            )
+        schema = get_customize_schema(
+            suggested, (user_input or {}).get("reset_fields", [])
         )
         schema[vol.Optional("delete", default=False)] = bool
         return self.async_show_form(

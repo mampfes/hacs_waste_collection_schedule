@@ -56,7 +56,8 @@
           "use_dedicated_calendar": "Eigen kalender gebruiken",
           "day_offset": "Dagverschuiving (alleen dit type)",
           "dedicated_calendar_title": "Titel van eigen kalender",
-          "color": "Kleur (#RRGGBB; leeg = standaard)"
+          "color": "Kleur",
+          "reset_fields": "Afzonderlijke instellingen herstellen (optioneel)"
         },
         "data_description": {
           "alias": "De nieuwe naam van het ophaaltype. (alleen invullen als je deze wilt wijzigen)",
@@ -65,7 +66,8 @@
           "picture": "Het pad naar een afbeelding voor het ophaaltype.",
           "use_dedicated_calendar": "Vink aan als dit ophaaltype een eigen kalenderentity moet hebben.",
           "day_offset": "Verschuift de datums van dit afvaltype met dit aantal dagen (kan negatief zijn, bijv. -1 = een dag eerder). Vervangt voor dit type de dagverschuiving van de bron. Laat leeg om de dagverschuiving van de bron te gebruiken.",
-          "dedicated_calendar_title": "De titel van de eigen kalenderentity."
+          "dedicated_calendar_title": "De titel van de eigen kalenderentity.",
+          "reset_fields": "Geselecteerde instellingen krijgen hun standaardwaarde terug, ook als hierboven een waarde is ingevuld. Andere wijzigingen worden normaal toegepast."
         }
       },
       "args": {
@@ -37219,6 +37221,13 @@
         "data_description": {
           "address": "Uw volledige adres."
         }
+      },
+      "waste_types": {
+        "title": "Afvaltypen",
+        "description": "Standaardinstellingen verwijderen de individuele regel en de bijbehorende aparte kalender, indien aanwezig. Uitschakelen behoudt de instellingen. Gebruik de optionele geavanceerde selectie om bestaande regels of regels met jokertekens los van wijzigingen in het overzicht te bewerken.",
+        "data": {
+          "types": "Geavanceerde regelselectie (optioneel)"
+        }
       }
     },
     "error": {
@@ -37235,7 +37244,9 @@
       "preset_selected": "Je kunt geen preset selecteren en tegelijk eigen waarden opgeven.",
       "sensor_name_empty": "De sensornaam mag niet leeg zijn. Geef een naam op.",
       "dedicated_calendar_title_without_use_dedicated_calendar": "Je kunt geen titel voor een eigen kalender opgeven zonder de eigen kalender te activeren.",
-      "invalid_sensor": "Controleer sensorinstellingen, sjablonen en de kleur #RRGGBB."
+      "invalid_sensor": "Controleer sensorinstellingen, sjablonen en de kleur #RRGGBB.",
+      "invalid_waste_type_mode": "Kies een geldige modus voor het afvaltype.",
+      "waste_type_selection_conflict": "Wijzig het overzicht of gebruik de geavanceerde selectie, niet beide tegelijk."
     }
   },
   "options": {
