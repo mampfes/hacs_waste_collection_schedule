@@ -67,7 +67,7 @@ CUSTOMIZE_RESET_LABELS = {
     ),
     "da": (
         "Nulstil enkelte indstillinger (valgfrit)",
-        "Valgte indstillinger nulstilles til standardværdier, også hvis der er angivet en værdi ovenfor. Andre ændringer anvendes som normalt.",
+        "Valgte indstillinger nulstilles til standardværdier, også hvis der er angivet en værdi ovenfor. Andre ændringer anvendes som normalt.",  # codespell:ignore som
         "Alias",
         "Ikon",
         "Billede",
@@ -107,7 +107,7 @@ CUSTOMIZE_RESET_LABELS = {
     ),
     "nb": (
         "Tilbakestill enkelte innstillinger (valgfritt)",
-        "Valgte innstillinger tilbakestilles til standardverdier, selv om en verdi er angitt ovenfor. Andre endringer brukes som normalt.",
+        "Valgte innstillinger tilbakestilles til standardverdier, selv om en verdi er angitt ovenfor. Andre endringer brukes som normalt.",  # codespell:ignore selv,som
         "Alias",
         "Ikon",
         "Bilde",
@@ -137,12 +137,12 @@ CUSTOMIZE_RESET_LABELS = {
     ),
     "sv": (
         "Återställ enskilda inställningar (valfritt)",
-        "Valda inställningar återställs till standardvärden även om ett värde har angetts ovan. Övriga ändringar tillämpas som vanligt.",
+        "Valda inställningar återställs till standardvärden även om ett värde har angetts ovan. Övriga ändringar tillämpas som vanligt.",  # codespell:ignore som
         "Alias",
         "Ikon",
         "Bild",
         "Färg",
-        "Titel på separat kalender",
+        "Titel på separat kalender",  # codespell:ignore separat
         "Dagförskjutning",
     ),
     "eu": (
