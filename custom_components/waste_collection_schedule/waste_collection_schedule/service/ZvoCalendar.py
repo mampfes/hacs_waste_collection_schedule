@@ -13,6 +13,7 @@ from datetime import date
 from typing import TYPE_CHECKING, Any
 
 from waste_collection_schedule.exceptions import (
+    SourceArgumentException,
     SourceArgumentNotFound,
     SourceArgumentNotFoundWithSuggestions,
 )
@@ -83,19 +84,30 @@ class ZvoCalendarRetriever:
     ) -> list[tuple[date, str]]:
         city = _match(cities, source.params["city"], "city")
 
-        district_id, street_id = self._street(source, year, city["id"])
-        numbers = _payload(
-            source.session.get(
-                f"{CALENDAR_URL}/housenumbers",
-                params={
-                    "year": year,
-                    "district": district_id,
-                    "street": street_id,
-                },
-                timeout=30,
+        candidates = self._street(source, year, city["id"])
+        number: dict | None = None
+        first_error: SourceArgumentException | None = None
+        for district_id, street_id in candidates:
+            numbers = _payload(
+                source.session.get(
+                    f"{CALENDAR_URL}/housenumbers",
+                    params={
+                        "year": year,
+                        "district": district_id,
+                        "street": street_id,
+                    },
+                    timeout=30,
+                )
             )
-        )
-        number = _match(numbers, source.params["housenumber"], "housenumber")
+            try:
+                number = _match(numbers, source.params["housenumber"], "housenumber")
+                break
+            except SourceArgumentException as error:
+                if first_error is None:
+                    first_error = error
+        if number is None:
+            assert first_error is not None
+            raise first_error
         calendar = _payload(
             source.session.get(f"{CALENDAR_URL}/dates/{number['id']}", timeout=30)
         )
@@ -127,12 +139,15 @@ class ZvoCalendarRetriever:
                 return year, cities
         return date.today().year + 1, []
 
-    def _street(self, source: "BaseSource", year: int, city_id: int) -> tuple[int, int]:
-        """The district and street ids for the requested street.
+    def _street(
+        self, source: "BaseSource", year: int, city_id: int
+    ) -> list[tuple[int, int]]:
+        """All (district_id, street_id) candidates for the requested street.
 
-        A city holds several districts and the street list is per district, so
-        the street is what picks the district. A name that matches in more than
-        one district prefers the district named like the city.
+        A city holds several districts and the street list is per district. The
+        same street name can appear in more than one district with different
+        house numbers, so every matching pair is returned, ordered with the
+        district named like the city first and the rest in API order.
         """
         districts = _payload(
             source.session.get(
@@ -173,8 +188,8 @@ class ZvoCalendarRetriever:
             for match in matches
             if match[0]["name"].casefold() == source.params["city"].casefold()
         ]
-        district, street = (named or matches)[0]
-        return district["id"], street["id"]
+        ordered = [*named, *(match for match in matches if match not in named)]
+        return [(district["id"], street["id"]) for district, street in ordered]
 
     # --- the 2.x API, which still holds the dates of the year it covered ---
 

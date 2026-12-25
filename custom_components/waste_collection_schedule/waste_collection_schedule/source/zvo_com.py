@@ -32,6 +32,11 @@ class Source(BaseSource):
             "street": "Alter Kirchweg",
             "housenumber": "1",
         },
+        "Ahrensbök, Plöner Straße 75": {
+            "city": "Ahrensbök",
+            "street": "Plöner Straße",
+            "housenumber": "75",
+        },
     }
     HOWTO: ClassVar[dict[str, str]] = {
         "en": "Find your city, street and house number at "
