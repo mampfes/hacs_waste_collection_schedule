@@ -14500,6 +14500,7 @@
         "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernavn",
+          "bin_type": "Bin Type",
           "street": "Gate",
           "street_nr": "Husnummer"
         },
@@ -14514,6 +14515,7 @@
         "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernavn",
+          "bin_type": "Bin Type",
           "street": "Gate",
           "street_nr": "Husnummer"
         },

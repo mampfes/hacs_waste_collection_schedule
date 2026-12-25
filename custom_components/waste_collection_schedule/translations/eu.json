@@ -14500,6 +14500,7 @@
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
         "data": {
           "calendar_title": "Egutegiaren izenburua",
+          "bin_type": "Bin Type",
           "street": "Kalea",
           "street_nr": "Etxe-zenbakia"
         },
@@ -14514,6 +14515,7 @@
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
         "data": {
           "calendar_title": "Egutegiaren izenburua",
+          "bin_type": "Bin Type",
           "street": "Kalea",
           "street_nr": "Etxe-zenbakia"
         },

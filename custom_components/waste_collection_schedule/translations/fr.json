@@ -14500,6 +14500,7 @@
         "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
         "data": {
           "calendar_title": "Titre du Calendrier",
+          "bin_type": "Bin Type",
           "street": "Rue",
           "street_nr": "Numéro"
         },
@@ -14514,6 +14515,7 @@
         "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
         "data": {
           "calendar_title": "Titre du Calendrier",
+          "bin_type": "Bin Type",
           "street": "Rue",
           "street_nr": "Numéro"
         },

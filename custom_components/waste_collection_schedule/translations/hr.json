@@ -14500,6 +14500,7 @@
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
         "data": {
           "calendar_title": "Naziv kalendara",
+          "bin_type": "Bin Type",
           "street": "Ulica",
           "street_nr": "Kućni broj"
         },
@@ -14514,6 +14515,7 @@
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
         "data": {
           "calendar_title": "Naziv kalendara",
+          "bin_type": "Bin Type",
           "street": "Ulica",
           "street_nr": "Kućni broj"
         },

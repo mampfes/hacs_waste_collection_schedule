@@ -14500,6 +14500,7 @@
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
         "data": {
           "calendar_title": "Názov kalendára",
+          "bin_type": "Bin Type",
           "street": "Ulica",
           "street_nr": "Číslo domu"
         },
@@ -14514,6 +14515,7 @@
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
         "data": {
           "calendar_title": "Názov kalendára",
+          "bin_type": "Bin Type",
           "street": "Ulica",
           "street_nr": "Číslo domu"
         },

@@ -3384,8 +3384,8 @@
   "ismaning_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/ismaning_de.md",
     "howto": {
-      "de": "Geben Sie Ihre Straße ein. Wenn die Straße eine Hausnummer benötigt, geben Sie diese ebenfalls an (nur für Straßen erforderlich, die in Hausnummernbereiche unterteilt sind; ansonsten leer lassen).",
-      "en": "Enter your street. If the street requires a house number, enter it as well (only needed for streets that are split into house-number ranges; leave empty otherwise)."
+      "de": "Wählen Sie die Tonnenart: 2 für 2-rädrige Tonnen (Standard), 4 für 4-rädrige Container. Geben Sie Ihre Straße so ein, wie sie auf der Kalenderseite für diese Tonnenart aufgeführt ist. Eine Hausnummer ist nur nötig, wenn die Seite danach fragt.",
+      "en": "Select the bin type: 2 for two-wheeled bins (default), 4 for four-wheeled containers. Enter your street as it is listed for that bin type on the calendar page. A house number is only needed if the page asks for one."
     },
     "urls": {}
   },

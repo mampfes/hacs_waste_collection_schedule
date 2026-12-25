@@ -14498,6 +14498,7 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
+          "bin_type": "Bin Type",
           "street": "Ulica",
           "street_nr": "Hišna številka"
         },
@@ -14512,6 +14513,7 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
+          "bin_type": "Bin Type",
           "street": "Ulica",
           "street_nr": "Hišna številka"
         },

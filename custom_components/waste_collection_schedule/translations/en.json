@@ -14521,6 +14521,7 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
+          "bin_type": "Bin type (number of wheels)",
           "street": "Street",
           "street_nr": "House Number"
         },
@@ -14535,6 +14536,7 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
+          "bin_type": "Bin type (number of wheels)",
           "street": "Street",
           "street_nr": "House Number"
         },

@@ -14500,6 +14500,7 @@
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernamn",
+          "bin_type": "Bin Type",
           "street": "Gata",
           "street_nr": "Husnummer"
         },
@@ -14514,6 +14515,7 @@
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernamn",
+          "bin_type": "Bin Type",
           "street": "Gata",
           "street_nr": "Husnummer"
         },

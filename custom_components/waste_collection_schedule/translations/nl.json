@@ -14500,6 +14500,7 @@
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
         "data": {
           "calendar_title": "Kalendertitel",
+          "bin_type": "Bin Type",
           "street": "Straat",
           "street_nr": "Huisnummer"
         },
@@ -14514,6 +14515,7 @@
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
         "data": {
           "calendar_title": "Kalendertitel",
+          "bin_type": "Bin Type",
           "street": "Straat",
           "street_nr": "Huisnummer"
         },

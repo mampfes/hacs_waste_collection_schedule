@@ -14500,6 +14500,7 @@
         "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
         "data": {
           "calendar_title": "Kalender Titel",
+          "bin_type": "Bin Type",
           "street": "Gade",
           "street_nr": "Husnummer"
         },
@@ -14514,6 +14515,7 @@
         "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
         "data": {
           "calendar_title": "Kalender Titel",
+          "bin_type": "Bin Type",
           "street": "Gade",
           "street_nr": "Husnummer"
         },

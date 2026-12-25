@@ -14505,6 +14505,7 @@
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi",
+          "bin_type": "Bin Type",
           "street": "Katu",
           "street_nr": "Talon numero"
         },
@@ -14519,6 +14520,7 @@
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi",
+          "bin_type": "Bin Type",
           "street": "Katu",
           "street_nr": "Talon numero"
         },
