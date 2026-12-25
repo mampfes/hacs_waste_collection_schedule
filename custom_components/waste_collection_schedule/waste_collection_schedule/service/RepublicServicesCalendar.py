@@ -1,7 +1,6 @@
 """RepublicServicesCalendar: provider retrieval and parsing using the shared verified HTTP session."""
 
-from calendar import monthrange
-from dataclasses import dataclass
+from calendar import SUNDAY, Calendar
 from datetime import UTC, date, datetime, timedelta
 from math import ceil, isfinite
 from typing import Any
@@ -19,9 +18,7 @@ WEEKDAYS = "monday tuesday wednesday thursday friday saturday sunday".split()
 
 def _native(value, zone):
     """JS Date parses ISO dates at UTC midnight and unzoned times locally."""
-    if isinstance(value, datetime):
-        dt = value
-    elif isinstance(value, date):
+    if isinstance(value, date):
         dt = datetime.combine(value, datetime.min.time(), UTC)
     else:
         dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
@@ -65,124 +62,6 @@ def _boundary(value, zone, fallback):
         return fallback
 
 
-@dataclass
-class _Holiday:
-    day: date
-    rows: dict
-    instant: datetime  # Initially UTC midnight, later the local grid cell time.
-
-
-class _Calendar:
-    def __init__(self, rows, now):
-        if now.utcoffset() is None:
-            raise ValueError("now must include the browser time zone")
-        self.zone = now.tzinfo
-        cutoff = (now - 5 * DAY).timestamp()
-        groups = {}
-        for row in rows:
-            lob = row.get("LOB")
-            if lob and _native(row["date"], self.zone).timestamp() > cutoff:
-                groups.setdefault(row["date"], {}).setdefault(lob, row)
-        self.holidays = []
-        for key in sorted(groups):
-            day = _native(key, self.zone).astimezone(UTC).date()
-            # First row per spelling, then last spelling per lowercase key.
-            by_category = {lob.lower(): row for lob, row in groups[key].items()}
-            self.holidays.append(_Holiday(day, by_category, _native(day, self.zone)))
-
-    def _adjust(self, day, relevant):
-        local_day = _native(day, self.zone).date()
-        # Cancellations apply once to the original date. Delays accumulate
-        # chronologically, then moves apply to the resulting date.
-        for holiday, row in relevant:
-            if (
-                row.get("description") == "Not Running"
-                and holiday.instant.date() == local_day
-            ):
-                return None
-
-        for holiday, row in relevant:
-            if (row.get("description") or "").lower() != "one day delay":
-                continue
-            if day < holiday.day:
-                continue
-            if _delay_week(_native(day, self.zone)) == _delay_week(holiday.instant):
-                day += DAY
-
-        for holiday, row in relevant:
-            if (
-                day == holiday.day
-                and day.isoweekday() != 7
-                and row.get("serviceImpacted")
-                and row.get("altPickUpDate")
-                and (row.get("description") or "").lower() == "service moved"
-            ):
-                day = _native(row["altPickUpDate"], self.zone).astimezone(UTC).date()
-        return day
-
-    def _dates(self, cart, first, last, clock):
-        pickups = cart.get("pickups")
-        if pickups is None:
-            pickups = cart
-        offsets = [
-            i % 7
-            for i, name in enumerate(WEEKDAYS, 1)
-            if _number(pickups.get(name + "Pickups")) > 0
-        ]
-        if not offsets or not cart.get("nextServiceDays"):
-            return
-        anchor = _week(_native(min(cart["nextServiceDays"]), self.zone).date())
-        period = _number(cart.get("numberOfPickupsPeriodLength"))
-        # A zero or invalid period leaves all weeks eligible on the website.
-        if not period or not isfinite(period):
-            period = 1
-        start = cart.get("serviceStartDate")
-        close = cart.get("serviceCloseDate")
-        lower = _boundary(start, self.zone, float("-inf"))
-        upper = _boundary(close, self.zone, float("inf"))
-        sunday = first
-        while sunday <= last:
-            # The first enabled weekday gates the entire week, Sunday last.
-            check = datetime.combine(sunday + offsets[0] * DAY, clock).timestamp()
-            if lower <= check <= upper and abs(_week(sunday) - anchor) % period == 0:
-                for offset in offsets:
-                    yield sunday + offset * DAY
-            sunday += WEEK
-
-    def month(self, carts, selected, category):
-        """Build complete weeks and retain the first visible event per product."""
-        selected = _native(selected, self.zone)
-        clock = selected.timetz()
-        first = _sunday(selected.date().replace(day=1))
-        end = selected.date().replace(day=monthrange(selected.year, selected.month)[1])
-        last = _sunday(end) + 6 * DAY
-        events = []
-        seen = set()
-        for cart in carts:
-            if cart.get("onCallInd") or cart.get("linkedEligibilityFlag") in ("N", "X"):
-                continue
-            lob = (cart.get("containerCategory") or "residential").lower()
-            if lob not in ("commercial", "industrial", "residential"):
-                continue
-            relevant = [(h, h.rows[lob]) for h in self.holidays if lob in h.rows]
-            product = cart.get("productDescription")
-            for original in self._dates(cart, first, last, clock):
-                day = self._adjust(original, relevant)
-                if day is None:
-                    continue
-                if not first <= day <= last or (day, product) in seen:
-                    continue
-                seen.add((day, product))
-                events.append((day, cart))
-
-        # The website replaces visible holiday strings with local grid dates.
-        # This changes the week comparison when navigating into the next month.
-        for holiday in self.holidays:
-            if first <= holiday.day <= last and category in holiday.rows:
-                holiday.instant = datetime.combine(holiday.day, clock)
-        return events
-
-
 # Browser time matters for JS native date parsing, the holiday cutoff and DST.
 _ZONES = {
     "Pacific Standard Time": "America/Los_Angeles",
@@ -208,33 +87,122 @@ def _now(address):
     return datetime.now().astimezone()
 
 
-def _next(selected):
-    first = selected.replace(day=1) + monthrange(selected.year, selected.month)[1] * DAY
-    return first.replace(day=min(selected.day, monthrange(first.year, first.month)[1]))
+def _holidays(rows, now):
+    # Keep the first record per date and line of business before normalizing case.
+    groups = {}
+    for row in rows:
+        if row and row.get("LOB") and _native(row["date"], now.tzinfo) > now - 5 * DAY:
+            groups.setdefault(row["date"], {}).setdefault(row["LOB"], row)
+    return [
+        (
+            _native(key, now.tzinfo).astimezone(UTC).date(),
+            {lob.lower(): row for lob, row in groups[key].items()},
+        )
+        for key in sorted(groups)
+    ]
+
+
+def _adjust(day, holidays, zone):
+    # Cancel only the original pickup. Each delay checks the updated date.
+    if any(
+        row.get("description") == "Not Running"
+        and instant.date() == _native(day, zone).date()
+        for _, instant, row in holidays
+    ):
+        return None
+    for holiday, instant, row in holidays:
+        if (
+            (row.get("description") or "").lower() == "one day delay"
+            and day >= holiday
+            and _delay_week(_native(day, zone)) == _delay_week(instant)
+        ):
+            day += DAY
+    # Explicit moves run after all delays and never restart the delay pass.
+    for holiday, _, row in holidays:
+        if (
+            day == holiday
+            and day.weekday() != SUNDAY
+            and row.get("serviceImpacted")
+            and row.get("altPickUpDate")
+            and (row.get("description") or "").lower() == "service moved"
+        ):
+            day = _native(row["altPickUpDate"], zone).astimezone(UTC).date()
+    return day
+
+
+def _dates(cart, weeks, now):
+    pickups = cart.get("pickups")
+    if pickups is None:
+        pickups = cart
+    offsets = [
+        i % 7
+        for i, name in enumerate(WEEKDAYS, 1)
+        if _number(pickups.get(name + "Pickups")) > 0
+    ]
+    if not offsets or not cart.get("nextServiceDays"):
+        return
+    # nextServiceDays determines week parity, not the earliest possible pickup.
+    anchor = _week(_native(min(cart["nextServiceDays"]), now.tzinfo).date())
+    period = _number(cart.get("numberOfPickupsPeriodLength"))
+    start = _boundary(cart.get("serviceStartDate"), now.tzinfo, float("-inf"))
+    close = _boundary(cart.get("serviceCloseDate"), now.tzinfo, float("inf"))
+    for week in weeks:
+        # The first active weekday gates the whole week, Monday through Sunday.
+        check = datetime.combine(week[offsets[0]], now.timetz()).timestamp()
+        if start <= check <= close and (
+            not period
+            or not isfinite(period)
+            or abs(_week(week[0]) - anchor) % period == 0
+        ):
+            for offset in offsets:
+                yield week[offset]
 
 
 def _schedule(assets, rows, now):
     end = now.date() + 182 * DAY
-    # HACS aggregates all services. Start a fresh website calendar per tab.
+    holidays = _holidays(rows, now)
+    calendar = Calendar(firstweekday=SUNDAY)
     for bucket in _BUCKETS:
         carts = assets.get(bucket)
         if not carts:
             continue
-        cal = _Calendar(rows, now)
-        # Chrome initializes the empty grid before the address is supplied.
-        # Only one populated render occurs before forward navigation.
-        covered_through = now.date() - DAY
-        selected = now
-        while selected.date().replace(day=1) <= end:
-            for day, cart in cal.month(carts, selected, bucket):
-                # Keep the first visible grid for each day, including padded weeks.
-                if covered_through < day <= end:
-                    yield day, cart
-            last = selected.date().replace(
-                day=monthrange(selected.year, selected.month)[1]
-            )
-            covered_through = _sunday(last) + 6 * DAY
-            selected = _next(selected)
+        # Month grids overlap. Keep the first visible version of each week.
+        visible_from = now.date()
+        rendered = {}
+        while visible_from <= end:
+            weeks = calendar.monthdatescalendar(visible_from.year, visible_from.month)
+            last = weeks[-1][-1]
+            seen = set()
+            for cart in carts:
+                if cart.get("onCallInd") or cart.get("linkedEligibilityFlag") in (
+                    "N",
+                    "X",
+                ):
+                    continue
+                lob = (cart.get("containerCategory") or "residential").lower()
+                if lob not in ("commercial", "industrial", "residential"):
+                    continue
+                relevant = [
+                    (day, rendered.get(day) or _native(day, now.tzinfo), by_lob[lob])
+                    for day, by_lob in holidays
+                    if lob in by_lob
+                ]
+                for original in _dates(cart, weeks, now):
+                    day = _adjust(original, relevant, now.tzinfo)
+                    key = day, cart.get("productDescription")
+                    if (
+                        day
+                        and visible_from <= day <= min(last, end)
+                        and key not in seen
+                    ):
+                        seen.add(key)
+                        yield day, cart
+            # Republic writes local grid times back into visible holidays.
+            # Later months compare these against date strings parsed at UTC midnight.
+            for day, by_lob in holidays:
+                if weeks[0][0] <= day <= last and bucket in by_lob:
+                    rendered[day] = datetime.combine(day, now.timetz())
+            visible_from = last + DAY
 
 
 class _CalendarClient:
@@ -295,27 +263,37 @@ class _CalendarClient:
         return r1, r2, r0_json
 
     def parse(self, raw):
-        pickup, holidays, address = raw
-        assets = pickup.json()["data"]
-        rows = [row for row in holidays.json().get("data") or [] if row]
+        r1, r2, address = raw
+        r1_data = r1.json()["data"]
+        r2_data = r2.json().get("data") or []
+        schedule = [
+            {
+                "date": day,
+                "waste_type": item["wasteTypeDescription"],
+                "waste_description": item["productDescription"],
+            }
+            for day, item in _schedule(r1_data, r2_data, _now(address))
+        ]
+        schedule.sort(key=lambda item: item["date"])
         entries = []
-        for day, cart in _schedule(assets, rows, _now(address)):
-            if self._method == 1:
-                waste_type = cart["wasteTypeDescription"]
-            elif self._method == 2:
-                product = cart["productDescription"]
-                if "YARD" in product or "ORGANICS" in product:
+        if self._method == 1:
+            for item in schedule:
+                entries.append({"date": item["date"], "type": item["waste_type"]})
+        elif self._method == 2:
+            for item in schedule:
+                if (
+                    "YARD" in item["waste_description"]
+                    or "ORGANICS" in item["waste_description"]
+                ):
                     waste_type = "Yard Waste"
-                elif "BULK SERVICE" in product:
+                elif "BULK SERVICE" in item["waste_description"]:
                     waste_type = "Bulk Waste"
-                elif "RECYCLE" in product:
+                elif "RECYCLE" in item["waste_description"]:
                     waste_type = "Recycle"
                 else:
                     waste_type = "Solid Waste"
-            else:
-                continue
-            entries.append({"date": day, "type": waste_type})
-        return sorted(entries, key=lambda entry: entry["date"])
+                entries.append({"date": item["date"], "type": waste_type})
+        return entries
 
 
 class CalendarRetriever(RetrieverFunc):
