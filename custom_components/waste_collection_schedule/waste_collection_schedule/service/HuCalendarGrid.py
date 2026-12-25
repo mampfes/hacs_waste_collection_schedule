@@ -407,6 +407,10 @@ class Document:
     # Set where a street was asked for and the PDF lists streets: the listed
     # names, and whether the asked one is among them.
     streets: list[str] = field(default_factory=list)
+    # Districts whose mixed days are printed dates, not expanded from a weekday,
+    # and the months the calendar's table covers.
+    dated_mixed: set[str] = field(default_factory=set)
+    covers: set[int] = field(default_factory=set)
     listed: bool = False
 
 
@@ -975,8 +979,9 @@ def _bare_weekday(word: str) -> int | None:
 def _drop_weekday_hints(rows: Sequence[_Row]) -> None:
     """Forget a "district" that is only the weekday printed beside the label.
 
-    "szelektív (csütörtök)" or "PÉNTEK" under "Szelektív" tells the round's
-    day. Weekdays name districts only where a waste type has several rows.
+    "szelektív (csütörtök)", "PÉNTEK" under "Szelektív" or "páratlan hét
+    kedd" tells the round's day. Weekdays name districts only where a waste
+    type has several rows.
     """
     for row in rows:
         others = [r for r in rows if r.waste_type == row.waste_type and not r.extra]
@@ -984,7 +989,12 @@ def _drop_weekday_hints(rows: Sequence[_Row]) -> None:
         if (
             len(others) == 1
             and words
-            and all(_bare_weekday(w) is not None for w in words)
+            and any(_bare_weekday(w) is not None for w in words)
+            and all(
+                _bare_weekday(w) is not None
+                or _letters(w) in ("paros", "paratlan", "het")
+                for w in words
+            )
         ):
             row.group = ""
 
@@ -1815,6 +1825,11 @@ def _named_days(
     return found
 
 
+_NOTICE_TWO_DAYS = re.compile(
+    rf"\s*({_WEEKDAY})\s*(?:,|és)\s*({_WEEKDAY})\s*", re.IGNORECASE
+)
+
+
 def _mixed_series(text: str, document: Document, settlement: set[str]) -> dict:
     """{district: collection days} of the weekly mixed round."""
     series = {
@@ -1824,6 +1839,13 @@ def _mixed_series(text: str, document: Document, settlement: set[str]) -> dict:
     match = _MIXED_DAY.search(text)
     if not match:
         return series
+    # A change notice's "Vegyes hulladékgyűjtési nap: Kedd, péntek", alone on
+    # its line and with no street list: the whole settlement, on both days.
+    both = _NOTICE_TWO_DAYS.fullmatch(match[1].strip().split("\n")[0])
+    if document.since and both and not series:
+        days = _weekly(_weekday_of(both[1]), document.since, document.last)
+        days |= _weekly(_weekday_of(both[2]), document.since, document.last)
+        return {"": days}
     note = re.sub(r"\s+", " ", _MIXED_DAY_END.split(match[1], maxsplit=1)[0])
     if _SEASONAL.search(note):
         return series  # one weekday would be wrong for part of the year
@@ -2862,9 +2884,13 @@ def _directory_streets(layout: PdfWordLayout) -> list[_Entry] | None:
 
 
 def _dated_rows(
-    here: Sequence[PdfTextFragment], year: int
+    here: Sequence[PdfTextFragment], year: int, first_month: int = 1
 ) -> list[tuple[float, float, str, frozenset[datetime.date]]] | None:
-    """A page's weekly rows: (top, bottom, label, the printed days)."""
+    """A page's weekly rows: (top, bottom, label, the printed days).
+
+    Every row must have days in each month from ``first_month`` (a change
+    notice's) to December, and in no other.
+    """
     names = recurrence.month_names("hu")
     heads: dict[int, float] = {}
     top = 0.0
@@ -2904,7 +2930,7 @@ def _dated_rows(
         # (Fortnightly rows are other waste.)
         if max(map(len, days.values())) < 4:
             continue
-        if len(days) != 12 or not all(
+        if set(days) != set(range(first_month, 13)) or not all(
             len(v) >= 3 and _ascending(v) for v in days.values()
         ):
             return None
@@ -2935,10 +2961,14 @@ def _dated_streets(layout: PdfWordLayout) -> list[_Entry] | None:
     The streets stand under each row, or (Komló) in lists of their own headed
     by the row's zone and days.
     """
-    printed = _PDF_YEAR.search("\n".join(line.text for line in layout.lines))
-    if not printed:
+    text = "\n".join(line.text for line in layout.lines)
+    # A change notice is headed by the day it takes effect.
+    since = _since(text)
+    printed = _PDF_YEAR.search(text)
+    if not printed and not since:
         return None
-    year = int(printed[1])
+    year = since.year if since else int(printed[1]) if printed else 0
+    first_month = since.month if since else 1
     heading = re.compile(rf"(.+?),\s*({_DAY_NAME}\w*-\s*{_DAY_NAME}\w*) szállítási nap")
     months = "|".join(recurrence.month_names("hu"))
     found: list[_Entry] = []
@@ -2954,7 +2984,7 @@ def _dated_streets(layout: PdfWordLayout) -> list[_Entry] | None:
         here = [w for w in here if w.y < title[0].y - 4]
         others = [w.y for w in here if re.match(r"(?:SZELEKTÍV|ZÖLD)", w.text.strip())]
         here = [w for w in here if w.y > max(others, default=0)]
-        rows = _dated_rows(here, year)
+        rows = _dated_rows(here, year, first_month)
         if not rows:
             return None
         for _top, _bottom, label, dates in rows:
@@ -3512,6 +3542,13 @@ def read_document(
             if v.page == page and 3 < v.y1 - v.y0 < 200 and v.x1 - v.x0 > 3
         ]
         _read_table(words, vectors, document, settlement, vocabulary, plans)
+    document.dated_mixed = {
+        group for _when, kind, group in document.rows if kind == MIXED
+    }
+    document.covers = {when.month for when, _kind, _group in document.rows}
+    if since:
+        # A notice replaces the schedule to the year's end, read or not.
+        document.covers = set(range(since.month, 13))
     _read_mixed(text, document, settlement)
     by_street = street and not any(
         kind == MIXED for _when, kind, _group in document.rows
@@ -3561,6 +3598,10 @@ def _tied_days(
     return result
 
 
+def _since_month(document: Document) -> int:
+    return document.since.month if document.since else 1
+
+
 def _read_street(
     layout: PdfWordLayout,
     text: str,
@@ -3590,6 +3631,8 @@ def _read_street(
     )
     # Days the list prints itself need no weekly rule.
     if entry.dates is not None:
+        document.dated_mixed.add("")
+        document.covers |= set(range(_since_month(document), 13))
         kept = _tied_days(set(entry.dates), (), moves)
         return [(when, MIXED, "") for when in sorted(kept)]
     match = _MIXED_DAY.search(text)
@@ -3656,6 +3699,41 @@ def current_rows(
         and (document.since is None or document.since < other.since)
     ]
     return [row for row in document.rows if not cuts or row[0] < min(cuts)]
+
+
+def drop_partial_mixed(
+    documents: Sequence[Document],
+) -> list[list[tuple[datetime.date, str, str]]]:
+    """Each calendar's current rows, without partly read printed mixed days.
+
+    Where a district's mixed days are printed dates and one year's calendars
+    (the annual one and its change notices) together leave a month their
+    tables cover without any, the list is incomplete: it would stop or have a
+    hole without saying so. All that district's mixed days of the year are
+    then left out. Days expanded from a weekday are not judged.
+    """
+    rows = [current_rows(document, documents) for document in documents]
+    partial: set[tuple[int, str]] = set()
+    for year in {document.year for document in documents}:
+        same = [i for i, d in enumerate(documents) if d.year == year]
+        covered = set().union(*(documents[i].covers for i in same))
+        for group in set().union(*(documents[i].dated_mixed for i in same)):
+            months = {
+                when.month
+                for i in same
+                for when, kind, name in rows[i]
+                if kind == MIXED and name in (group, "")
+            }
+            if covered - months:
+                partial.add((year, group))
+    return [
+        [
+            row
+            for row in own
+            if row[1] != MIXED or (document.year, row[2]) not in partial
+        ]
+        for document, own in zip(documents, rows, strict=True)
+    ]
 
 
 def choose_districts(
@@ -3795,8 +3873,9 @@ class GridCalendarParser(Parser["list[IcsEvent]"]):
                 self.street, street, sorted(listed)
             )
         events: list[IcsEvent] = []
-        for document in documents:
-            rows = current_rows(document, documents)
+        for document, rows in zip(
+            documents, drop_partial_mixed(documents), strict=True
+        ):
             # A source without a district parameter cannot ask for the
             # housing zone: its mixed round stays out, the rest is kept.
             if document.zoned and not self.district:

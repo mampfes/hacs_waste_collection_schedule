@@ -20,12 +20,11 @@ The calendars are MOHU-template PDFs, read by
 Pécs is not in that category: its calendar is linked from its own page and is
 a street table. Where the mixed waste day depends on the street, entering the
 ``street`` (as printed in the calendar's street list) adds the mixed waste
-dates. In Bonyhád, Dombóvár, Komló, Pécs, Sásd, Siklós and Szigetvár only the
-mixed waste dates are returned, and nothing without a street. Known gaps:
-Szigetvár's November and December dates are not read, and some Komló dates in
-late October are missing.
+dates. In Bonyhád, Dombóvár, Komló, Pécs, Sásd, Siklós, Szentlőrinc and
+Szigetvár only the mixed waste dates are returned. Known gap: some Komló
+dates in late October are missing (the PDF cuts that cell off).
 
-Not supported: Barcs, Bóly, Szentlőrinc and Villány (rows per district that
+Not supported: Barcs, Bóly and Villány (rows per district that
 cannot be read reliably). Harkány and Mohács return only what their calendar
 prints for the whole town.
 """
@@ -138,10 +137,10 @@ class Source(BaseSource):
             "Enter your settlement as named on its calendar link under "
             "https://delkom.hu/category/videk_telepules/ (accents optional, e.g. "
             "'Abaliget'; outlying parts have their own name, e.g. "
-            "'Pellérd-Szőlőhegy'). For Bonyhád, Dombóvár, Komló, Pécs, Sásd, Siklós "
-            "and Szigetvár also enter 'Street' as printed in the calendar's street "
+            "'Pellérd-Szőlőhegy'). For Bonyhád, Dombóvár, Komló, Pécs, Sásd, Siklós, "
+            "Szentlőrinc and Szigetvár also enter 'Street' as printed in the calendar's street "
             "list; this gives the mixed waste dates only. Not supported: Barcs, "
-            "Bóly, Szentlőrinc and Villány (their days differ by district)."
+            "Bóly and Villány (their days differ by district)."
         ),
     }
 
