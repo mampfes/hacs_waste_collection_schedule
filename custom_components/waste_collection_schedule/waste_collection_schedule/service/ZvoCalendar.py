@@ -117,7 +117,7 @@ class ZvoCalendarRetriever:
             source.session.get(f"{CALENDAR_URL}/dates/{number['id']}", timeout=30)
         )
 
-        rows = []
+        rows: list[tuple[date, str]] = []
         for waste_type in calendar.get("wasteTypes", []):
             label = LABEL_BY_KEY.get(waste_type["key"])
             if label is None:
@@ -243,7 +243,7 @@ class ZvoCalendarRetriever:
             )
         except (_plain_requests.RequestException, _CurlRequestsError):
             return []
-        rows = []
+        rows: list[tuple[date, str]] = []
         for item in dates:
             day = date.fromisoformat(item["collect_date"]["date"][:10])
             if day < cutoff:
