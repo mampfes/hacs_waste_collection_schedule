@@ -37539,7 +37539,8 @@
       },
       "customize": {
         "data": {
-          "reset_fields": "Réinitialiser des réglages (facultatif)"
+          "reset_fields": "Réinitialiser des réglages (facultatif)",
+          "color": "Couleur (#RRGGBB ; vide = valeur par défaut)"
         },
         "data_description": {
           "reset_fields": "Les réglages sélectionnés reprennent leur valeur par défaut, même si une valeur est saisie ci-dessus. Les autres modifications sont appliquées normalement."

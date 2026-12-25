@@ -37212,6 +37212,7 @@
           "use_dedicated_calendar": "Käytä omaa kalenteria",
           "day_offset": "Päivämäärän siirto (vain tämä tyyppi)",
           "dedicated_calendar_title": "Oman kalenterin nimi",
+          "reset_fields": "Palauta yksittäiset asetukset (valinnainen)",
           "color": "Väri (#RRGGBB; tyhjä = oletus)"
         },
         "data_description": {
@@ -37222,7 +37223,8 @@
           "picture": "Jätelajin kuvan polku.",
           "use_dedicated_calendar": "Valitse, jos tällä jätelajilla tulee olla oma kalenterientiteetti.",
           "day_offset": "Siirtää tämän jätetyypin päivämääriä näin monella päivällä (voi olla negatiivinen, esim. -1 = yhtä päivää aiemmin). Korvaa tälle tyypille lähteen päivämäärän siirron. Jätä tyhjäksi käyttääksesi lähteen päivämäärän siirtoa.",
-          "dedicated_calendar_title": "Oman kalenterientiteetin nimi."
+          "dedicated_calendar_title": "Oman kalenterientiteetin nimi.",
+          "reset_fields": "Valitut asetukset palautetaan oletusarvoihin, vaikka yllä olisi annettu arvo. Muut muutokset otetaan käyttöön normaalisti."
         }
       },
       "source_settings": {
@@ -37382,6 +37384,16 @@
     "sensor_select": {
       "options": {
         "sensor_select_add_new": "Lisää uusi anturi"
+      }
+    },
+    "customize_reset_fields": {
+      "options": {
+        "alias": "Alias",
+        "icon": "Kuvake",
+        "picture": "Kuva",
+        "color": "Väri",
+        "dedicated_calendar_title": "Erillisen kalenterin nimi",
+        "day_offset": "Päiväsiirtymä"
       }
     },
     "state_format": {
