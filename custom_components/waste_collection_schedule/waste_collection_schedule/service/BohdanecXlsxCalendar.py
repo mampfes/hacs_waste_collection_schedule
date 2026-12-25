@@ -7,12 +7,15 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qs, urljoin, urlsplit
+from zipfile import BadZipFile
 
 from bs4 import BeautifulSoup
 from curl_cffi import requests
+from lxml.etree import XMLSyntaxError
 
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.parsers import Parser, XlsxParser
+from waste_collection_schedule.response_shape import ResponseShapeError
 from waste_collection_schedule.retrievers import RetrieverFunc
 
 OFFICIAL_PAGE_URL = "https://lazne.bohdanec.cz/svozovy%2Dkalendar/ms-2523"
@@ -41,6 +44,7 @@ class _CalendarDocument:
 class _CalendarState:
     links: list[_CalendarLink] = field(default_factory=list)
     last_dates: dict[int, dt.date] = field(default_factory=dict)
+    records: list[dict[str, Any]] = field(default_factory=list)
     fallback_active: bool = False
     warned_end: dt.date | None = None
 
@@ -240,12 +244,29 @@ class _CalendarClient:
                     ) from exc
             else:
                 state.fallback_active = False
-            return [
-                _CalendarDocument(
-                    _download_xlsx(link.url, session, official=True), link
+                today = dt.date.today()
+                years = {link.year for link in links}
+                urls = {link.url for link in links}
+                links.extend(
+                    link
+                    for link in state.links
+                    if link.year is not None
+                    and link.year not in years
+                    and link.url not in urls
+                    and state.last_dates[link.year] >= today
                 )
-                for link in links
-            ]
+            documents = []
+            for link in links:
+                try:
+                    content = _download_xlsx(link.url, session, official=True)
+                    documents.append(_CalendarDocument(content, link))
+                except (requests.RequestsError, ValueError) as exc:
+                    _LOGGER.warning(
+                        "Skipping unavailable calendar %s: %s", link.url, exc
+                    )
+            if not documents:
+                raise ValueError("No waste collection calendar could be downloaded")
+            return documents
         except requests.RequestsError as exc:
             raise ValueError(
                 "Failed to download XLSX. Please check if the city webpage or XLSX link is still available."
@@ -324,27 +345,52 @@ class CalendarParser(Parser[list[dict[str, Any]]]):
         links = []
         last_dates: dict[int, dt.date] = {}
         for document in response:
-            records = client.parse(document.content, source)
-            if not records:
-                raise ValueError("XLSX contains no waste collection dates")
-            year = records[0]["date"].year
-            if document.link is not None:
-                if document.link.year is not None and document.link.year != year:
+            link = document.link
+            try:
+                records = client.parse(document.content, source)
+                if not records:
+                    raise ValueError("XLSX contains no waste collection dates")
+                year = records[0]["date"].year
+                if link is not None and link.year not in (None, year):
                     raise ValueError("Calendar year does not match the advertised year")
-                links.append(_CalendarLink(document.link.url, year))
+            except (
+                ResponseShapeError,
+                ValueError,
+                BadZipFile,
+                XMLSyntaxError,
+                KeyError,
+                IndexError,
+                AttributeError,
+            ) as exc:
+                if link is None:
+                    raise
+                _LOGGER.warning("Skipping invalid calendar %s: %s", link.url, exc)
+                continue
+            if link is not None:
+                links.append(_CalendarLink(link.url, year))
             last_dates[year] = max(
                 last_dates.get(year, dt.date.min), max(row["date"] for row in records)
             )
             entries.extend(records)
+        if not entries:
+            raise ValueError("No valid waste collection calendar found")
         today = dt.date.today()
         end = max(last_dates.values(), default=dt.date.min)
-        if links and any(
-            last >= today and year not in last_dates
-            for year, last in state.last_dates.items()
-        ):
-            raise ValueError("Previously available calendar year is missing")
         if end < today and links:
             raise ValueError(f"Published waste collection calendar expired on {end}")
+        if links:
+            for year, last in state.last_dates.items():
+                if last >= today and year not in last_dates:
+                    _LOGGER.warning(
+                        "Keeping previously verified collections for unavailable year %s",
+                        year,
+                    )
+                    entries.extend(
+                        row for row in state.records if row["date"].year == year
+                    )
+                    last_dates[year] = last
+                    links.extend(link for link in state.links if link.year == year)
+            end = max(last_dates.values())
         if (
             end <= today + dt.timedelta(days=_EXPIRY_WARNING_DAYS)
             and state.warned_end != end
@@ -356,4 +402,5 @@ class CalendarParser(Parser[list[dict[str, Any]]]):
         if links:
             state.links = links
             state.last_dates = last_dates
+            state.records = entries
         return entries
