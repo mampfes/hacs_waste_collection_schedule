@@ -1,8 +1,9 @@
+import re
 from typing import Any, ClassVar, final
 from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup
-from waste_collection_schedule import config_params, lookups, retrievers
+from waste_collection_schedule import config_params, lookups, parsers, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.exceptions import SourceArgumentNotFoundWithSuggestions
@@ -12,68 +13,56 @@ from waste_collection_schedule.service.PdfMarkerCalendar import (
 )
 from waste_collection_schedule.transformers import ICSTransformer
 
-_TITLE = "Communauté d'Agglomération du Pays de Saint-Omer"
 _URL = "https://www.ca-pso.fr"
-_CALENDAR_URLS = (
-    f"{_URL}/quotidien/dechets/calendrier-2027/",
-    f"{_URL}/quotidien/dechets/calendrier/",
-)
+_INDEX_URL = f"{_URL}/quotidien/dechets/calendrier/"
+
+# The index links the coming year's calendars on a page of their own.
+_YEAR_PAGE = re.compile(r"/calendrier-(20\d\d)/?$")
+# "/CAL_2027-ARQUES.pdf"; "/VE-CAL_..." are the garden-waste-only variants, and
+# the calendars up to 2026 are drawn differently.
+_CALENDAR_PDF = re.compile(r"/CAL_20\d\d-[^/]*\.pdf$", re.IGNORECASE)
 
 RECYCLING = "Recyclage"
 GENERAL_WASTE = "Ordures ménagères"
 GARDEN_WASTE = "Déchets verts"
 
 
-def _calendar_link(response: Any, *_keys: Any, city: str = "", **_params: Any):
-    """Find one commune's /CAL_ PDF, never the VE-CAL variant."""
-    soup = BeautifulSoup(response.text, "html.parser")
-    links: dict[str, str] = {}
+def _links(response: Any) -> list[tuple[str, str]]:
+    """Every link of a page as (text, absolute URL)."""
+    return [
+        (tag.get_text(" ", strip=True), urljoin(str(response.url), str(tag["href"])))
+        for tag in BeautifulSoup(response.text, "html.parser").select("a[href]")
+    ]
 
-    for tag in soup.select("a[href]"):
-        href = tag.get("href")
-        if not isinstance(href, str):
-            continue
 
-        path = href.lower().split("?", 1)[0].split("#", 1)[0]
-        filename = path.rsplit("/", 1)[-1]
-        if "/cal_" not in path or "ve-cal_" in filename:
-            continue
-        if not filename.endswith(".pdf"):
-            continue
+def _calendars(links: list[tuple[str, str]]) -> dict[str, str]:
+    return {name: url for name, url in links if name and _CALENDAR_PDF.search(url)}
 
-        name = tag.get_text(" ", strip=True)
-        if name:
-            links[name] = urljoin(str(response.url), href)
 
+def _index(response: Any, **_: Any) -> tuple[str | None, dict[str, str]]:
+    """The newest year's page, if linked, and the calendars on the index itself."""
+    links = _links(response)
+    years = {m[1]: url for _, url in links if (m := _YEAR_PAGE.search(url))}
+    return (years[max(years)] if years else None), _calendars(links)
+
+
+def _pdf_urls(source: BaseSource, context: Any) -> list[str]:
+    """The commune's calendar of each year on offer."""
+    (_, current), newest = context
+    city = source.params["city"]
     wanted = lookups.normalize_loose(city)
-    names = tuple(links)
-    for name, href in links.items():
-        if lookups.normalize_loose(name) == wanted:
-            return href, names
-    return None, names
-
-
-def _pdf_url(
-    pdf_2027: tuple[str | None, tuple[str, ...]] | None,
-    pdf_2026: tuple[str | None, tuple[str, ...]] | None,
-    city: str,
-) -> str:
-    for result in (pdf_2027, pdf_2026):
-        if result and result[0]:
-            return result[0]
-
-    names: list[str] = []
-    for result in (pdf_2027, pdf_2026):
-        if result:
-            names.extend(result[1])
-    raise SourceArgumentNotFoundWithSuggestions(
-        "city", city, tuple(dict.fromkeys(names))
-    )
+    offered = [*current.items(), *(newest or {}).items()]
+    urls = [url for name, url in offered if lookups.normalize_loose(name) == wanted]
+    if not urls:
+        raise SourceArgumentNotFoundWithSuggestions(
+            "city", city, sorted({name for name, _ in offered})
+        )
+    return list(dict.fromkeys(urls))
 
 
 @final
 class Source(BaseSource):
-    TITLE = _TITLE
+    TITLE = "Communauté d'Agglomération du Pays de Saint-Omer"
     DESCRIPTION = "Source for CAPSO waste collection calendars, France."
     URL = _URL
     COUNTRY = "fr"
@@ -90,56 +79,59 @@ class Source(BaseSource):
         "Houlle": {"city": "Houlle"},
         "Campagne-lez-Wardrecques": {"city": "Campagne-lez-Wardrecques"},
         "Mentque-Nortbécourt": {"city": "Mentque-Nortbécourt"},
+        "Ecques": {"city": "Ecques"},
+        "Moulle": {"city": "Moulle"},
+        "Nort-Leulinghem": {"city": "Nort-Leulinghem"},
     }
 
     PARAMS = (config_params.municipality("city"),)
 
     HOWTO: ClassVar[dict[str, str]] = {
         "en": (
-            "Enter the commune name exactly as it appears in the calendars at "
-            "https://www.ca-pso.fr/quotidien/dechets/calendrier/ or "
-            "https://www.ca-pso.fr/quotidien/dechets/calendrier-2027/."
+            "Enter the name of your commune as it appears in the list of "
+            "calendars on https://www.ca-pso.fr/quotidien/dechets/calendrier/."
         ),
         "fr": (
-            "Indiquez le nom de votre commune tel qu'il apparaît dans les "
-            "calendriers sur https://www.ca-pso.fr/quotidien/dechets/calendrier/ "
-            "ou https://www.ca-pso.fr/quotidien/dechets/calendrier-2027/."
+            "Indiquez le nom de votre commune tel qu'il apparaît dans la liste des "
+            "calendriers sur https://www.ca-pso.fr/quotidien/dechets/calendrier/."
         ),
     }
 
-    retrieve = retrievers.LookupChainRetriever(
-        steps=(
-            retrievers.Lookup(_CALENDAR_URLS[0], pick=_calendar_link, timeout=60),
-            retrievers.Lookup(_CALENDAR_URLS[1], pick=_calendar_link, timeout=60),
+    retrieve = retrievers.FanOutRetriever(
+        prepare=retrievers.Chain(
+            retrievers.Lookup(
+                _INDEX_URL, pick=_index, raise_for_status=True, timeout=60
+            ),
+            retrievers.Lookup(
+                lambda index, **_: index[0],
+                pick=lambda response, *_, **__: _calendars(_links(response)),
+                when=lambda index, **_: index[0] is not None,
+                raise_for_status=True,
+                timeout=60,
+            ),
         ),
-        url=lambda pdf_2027, pdf_2026, city, **_: _pdf_url(pdf_2027, pdf_2026, city),
-        timeout=60,
+        targets=_pdf_urls,
+        fetch=retrievers.Request(
+            lambda url, *_, **__: url, raise_for_status=True, timeout=60
+        ),
     )
 
-    parse = MarkerCalendarParser(
-        [
-            Marker(
-                RECYCLING,
-                (1.0, 0.918, 0.122),
-                width=(1.0, 300.0),
-                height=(1.0, 300.0),
-            ),
-            Marker(
-                GENERAL_WASTE,
-                (0.58, 0.0, 0.87, 0.0),
-                width=(1.0, 300.0),
-                height=(1.0, 300.0),
-            ),
-            Marker(
-                GARDEN_WASTE,
-                (0.14, 0.48, 0.89, 0.19),
-                width=(1.0, 300.0),
-                height=(1.0, 300.0),
-            ),
-        ],
-        placement="cell",
-        year_pattern=r"CALENDRIER\s+DE\s+COLLECTE\s+(20\d{2})",
-        weekdays="LMMJVSD",
+    parse = parsers.EachResponse(
+        MarkerCalendarParser(
+            [
+                Marker(label, color, width=(1.0, 300.0), height=(1.0, 300.0))
+                for label, color in (
+                    (RECYCLING, (1.0, 0.918, 0.122)),
+                    # Another yellow in a few calendars (Moulle, Saint-Martin).
+                    (RECYCLING, (0.0, 0.0, 1.0, 0.0)),
+                    (GENERAL_WASTE, (0.58, 0.0, 0.87, 0.0)),
+                    (GARDEN_WASTE, (0.14, 0.48, 0.89, 0.19)),
+                )
+            ],
+            placement="cell",
+            year_pattern=r"CALENDRIER\s+DE\s+COLLECTE\s+(20\d{2})",
+            weekdays="LMMJVSD",
+        )
     )
 
     transform = ICSTransformer(
