@@ -37210,7 +37210,7 @@
           "use_dedicated_calendar": "Eigen kalender gebruiken",
           "day_offset": "Dagverschuiving (alleen dit type)",
           "dedicated_calendar_title": "Titel van eigen kalender",
-          "color": "Kleur (#RRGGBB; leeg = standaard)",
+          "color": "Kleur",
           "reset_fields": "Afzonderlijke instellingen herstellen (optioneel)"
         },
         "data_description": {

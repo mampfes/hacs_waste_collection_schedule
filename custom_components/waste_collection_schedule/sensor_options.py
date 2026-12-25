@@ -7,6 +7,7 @@ import homeassistant.helpers.config_validation as cv
 import voluptuous as vol
 from homeassistant.config_entries import OptionsFlow
 from homeassistant.helpers.selector import (
+    ColorRGBSelector,
     SelectSelector,
     SelectSelectorConfig,
     SelectSelectorMode,
@@ -25,6 +26,7 @@ from .sensor_model import (
     STATE_FORMATS,
     SensorConfig,
 )
+from .waste_collection_schedule.colors import validate_color
 from .waste_collection_schedule.source_shell import (
     _load_source_class,
     default_ignore_duplicates,
@@ -40,6 +42,26 @@ RESETTABLE_CUSTOMIZE_FIELDS = (
     "dedicated_calendar_title",
     "day_offset",
 )
+
+
+def _customize_color_to_hex(value):
+    """Convert a picker RGB value to the unchanged stored HEX format."""
+    if isinstance(value, (list, tuple)):
+        if len(value) != 3 or any(
+            type(channel) is not int or not 0 <= channel <= 255 for channel in value
+        ):
+            raise ValueError("Invalid RGB color")
+        return "#" + "".join(f"{channel:02X}" for channel in value)
+    return validate_color(value)
+
+
+def _customize_color_to_rgb(value):
+    """Prefill valid stored or submitted colors, but never invent an override."""
+    try:
+        color = _customize_color_to_hex(value)
+    except ValueError:
+        return None
+    return [int(color[index : index + 2], 16) for index in (1, 3, 5)]
 
 
 def choices(values, *, multiple=False, custom_value=False):
@@ -461,8 +483,6 @@ class SensorOptionsFlow(OptionsFlow):
         )
 
     async def async_step_sensor_advanced(self, user_input=None):
-        from .waste_collection_schedule.colors import validate_color
-
         record = self._editing
         errors = {}
         if user_input is not None:
@@ -609,8 +629,6 @@ class SensorOptionsFlow(OptionsFlow):
         )
 
     async def async_step_customize(self, user_input=None):
-        from .waste_collection_schedule.colors import validate_color
-
         if self._customize_select_idx >= len(self._customize_select):
             current = deepcopy(dict(self._entry.options.get("customize", {})))
             for key in dict.fromkeys(
@@ -644,8 +662,10 @@ class SensorOptionsFlow(OptionsFlow):
                     raise ValueError("Invalid customization reset field")
                 for field in reset_fields:
                     values.pop(field, None)
-                if values.get("color") and not user_input.get("delete"):
-                    values["color"] = validate_color(values["color"])
+                if values.get("color") not in (None, "") and not user_input.get(
+                    "delete"
+                ):
+                    values["color"] = _customize_color_to_hex(values["color"])
                 else:
                     values.pop("color", None)
             except ValueError:
@@ -658,7 +678,19 @@ class SensorOptionsFlow(OptionsFlow):
                     customizations[key] = values
                 self._customize_select_idx += 1
                 return await self.async_step_customize()
-        schema = get_customize_schema(current if user_input is None else user_input)
+        suggested = current if user_input is None else user_input
+        rgb = _customize_color_to_rgb(suggested.get("color"))
+        # Restrict the picker to the existing options flow. Initial setup and
+        # sensor-level color editing keep their existing text input for now.
+        schema = {}
+        for marker, selector in get_customize_schema(suggested).items():
+            if str(marker) == "color":
+                marker = vol.Optional(
+                    "color",
+                    description={"suggested_value": rgb} if rgb is not None else None,
+                )
+                selector = ColorRGBSelector()
+            schema[marker] = selector
         selected_resets = [
             field
             for field in (user_input or {}).get("reset_fields", [])

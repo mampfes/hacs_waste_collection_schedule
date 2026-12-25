@@ -184,6 +184,7 @@ def test_customize_reset_labels_survive_generation():
         step = translated["options"]["step"]["customize"]
         assert step["data"]["reset_fields"]
         assert step["data_description"]["reset_fields"]
+        assert step["data"]["color"] == CUSTOMIZE_RESET_LABELS[language][5]
         selector = translated["selector"]["customize_reset_fields"]
         assert set(selector["options"]) == {
             "alias",

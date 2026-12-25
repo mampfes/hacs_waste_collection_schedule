@@ -37208,7 +37208,7 @@
           "use_dedicated_calendar": "Use dedicated calendar",
           "day_offset": "Zamik dni (samo ta vrsta)",
           "dedicated_calendar_title": "Dedicated calendar title",
-          "color": "Barva (#RRGGBB; prazno = privzeto)",
+          "color": "Barva",
           "reset_fields": "Ponastavi posamezne nastavitve (izbirno)"
         },
         "data_description": {

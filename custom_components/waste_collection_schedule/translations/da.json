@@ -37210,7 +37210,7 @@
           "use_dedicated_calendar": "Brug dedikeret kalender",
           "day_offset": "Dagsforskydning (kun denne type)",
           "dedicated_calendar_title": "Dedikeret kalender titel",
-          "color": "Farve (#RRGGBB; tom = standard)",
+          "color": "Farve",
           "reset_fields": "Nulstil enkelte indstillinger (valgfrit)"
         },
         "data_description": {

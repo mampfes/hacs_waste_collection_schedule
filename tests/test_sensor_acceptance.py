@@ -21,7 +21,11 @@ from custom_components.waste_collection_schedule.default_sensors import (
     LEGACY_VALUE_TEMPLATE,
 )
 from custom_components.waste_collection_schedule.sensor_migration import migrate_records
-from custom_components.waste_collection_schedule.sensor_options import SensorOptionsFlow
+from custom_components.waste_collection_schedule.sensor_options import (
+    SensorOptionsFlow,
+    _customize_color_to_hex,
+    _customize_color_to_rgb,
+)
 from custom_components.waste_collection_schedule.waste_type_overview import (
     KEEP,
     apply_modes,
@@ -823,11 +827,15 @@ async def test_customization_form_serializes_and_validates_color(
         flow._title = "Acceptance"
     form = await flow.async_step_customize()
     serialized = FlowManagerIndexView(None)._prepare_result_json(form)
-    assert any(x["name"] == "color" for x in serialized["data_schema"])
+    field = next(x for x in serialized["data_schema"] if x["name"] == "color")
+    assert field["optional"]
+    if surface == "options":
+        assert "color_rgb" in field["selector"]
     invalid = await flow.async_step_customize({"color": "not-a-color"})
     assert invalid["type"] == "form"
     assert invalid["errors"]["base"] == "invalid_sensor"
-    saved = await flow.async_step_customize({"color": "#abcdef"})
+    color = [171, 205, 239] if surface == "options" else "#abcdef"
+    saved = await flow.async_step_customize({"color": color})
     options = saved["data"] if surface == "options" else saved["options"]
     assert options["customize"]["paper"]["color"] == "#ABCDEF"
 
@@ -838,16 +846,14 @@ async def test_customization_form_serializes_and_validates_color(
     [{"options": {"customize": {"paper": {"alias": "Old", "icon": "mdi:newspaper"}}}}],
     indirect=True,
 )
+@pytest.mark.parametrize("reset_fields", [[], ["picture"]])
 async def test_options_keep_cleared_customization_empty_after_an_error(
-    running_entry, ha
+    running_entry, ha, reset_fields
 ):
     entry, _ = running_entry
-    options = ha.config_entries.options
-    form = await options.async_init(entry.entry_id)
-    form = await options.async_configure(
-        form["flow_id"], {"next_step_id": "waste_types"}
-    )
-    form = await options.async_configure(form["flow_id"], {"types": ["paper"]})
+    flow = SensorOptionsFlow(entry)
+    flow.hass = ha
+    form = await flow.async_step_waste_types({"types": ["paper"]})
 
     def suggested(form):
         return {
@@ -859,14 +865,107 @@ async def test_options_keep_cleared_customization_empty_after_an_error(
     assert suggested(form)["icon"] == "mdi:newspaper"
 
     # The frontend leaves the cleared alias and icon out of the submission.
-    form = await options.async_configure(
-        form["flow_id"], {"show": True, "color": "not-a-color"}
+    # The selector normally rejects malformed RGB before invoking the handler.
+    # Exercise the handler's defensive error path directly.
+    form = await flow.async_step_customize(
+        {"show": True, "color": [256, 0, 0], "reset_fields": reset_fields}
     )
 
     assert form["errors"] == {"base": "invalid_sensor"}
-    assert suggested(form)["color"] == "not-a-color"
+    assert form["data_schema"]({})["reset_fields"] == reset_fields
+    assert suggested(form)["color"] is None
     assert suggested(form)["alias"] is None
     assert suggested(form)["icon"] is None
+
+
+@pytest.mark.parametrize(
+    "rgb,hex_color",
+    [
+        ([0, 0, 0], "#000000"),
+        ([255, 255, 255], "#FFFFFF"),
+        ([255, 0, 128], "#FF0080"),
+        ("#abcdef", "#ABCDEF"),
+    ],
+)
+def test_customize_color_roundtrip(rgb, hex_color):
+    assert _customize_color_to_hex(rgb) == hex_color
+    assert _customize_color_to_rgb(hex_color) == [
+        int(hex_color[i : i + 2], 16) for i in (1, 3, 5)
+    ]
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        None,
+        "invalid",
+        [],
+        [1, 2],
+        [1, 2, 3, 4],
+        [-1, 0, 0],
+        [256, 0, 0],
+        [True, 0, 0],
+        [1.5, 0, 0],
+    ],
+)
+def test_customize_color_rejects_malformed_values(value):
+    with pytest.raises(ValueError):
+        _customize_color_to_hex(value)
+    assert _customize_color_to_rgb(value) is None
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "running_entry",
+    [
+        {
+            "options": {
+                "customize": {
+                    "paper": {"color": "#ABCDEF", "alias": "Blue", "day_offset": 0}
+                }
+            }
+        }
+    ],
+    indirect=True,
+)
+async def test_customize_color_picker_prefills_and_resets_existing_hex(
+    running_entry, ha
+):
+    entry, _ = running_entry
+    flow = SensorOptionsFlow(entry)
+    flow.hass = ha
+    form = await flow.async_step_waste_types({"types": ["paper"]})
+    marker = next(key for key in form["data_schema"].schema if str(key) == "color")
+    assert marker.description["suggested_value"] == [171, 205, 239]
+    submitted = form["data_schema"](
+        {
+            "color": [171, 205, 239],
+            "reset_fields": ["color"],
+            "alias": "Blue",
+            "day_offset": 0,
+        }
+    )
+    saved = await flow.async_step_customize(submitted)
+    rule = saved["data"]["customize"]["paper"]
+    assert "color" not in rule
+    assert rule["alias"] == "Blue"
+    assert rule["day_offset"] == 0
+
+
+@pytest.mark.asyncio
+async def test_customize_color_picker_without_override_does_not_store_color(
+    running_entry, ha
+):
+    entry, _ = running_entry
+    flow = SensorOptionsFlow(entry)
+    flow.hass = ha
+    form = await flow.async_step_waste_types({"types": ["paper"]})
+    marker = next(key for key in form["data_schema"].schema if str(key) == "color")
+    assert not (marker.description or {}).get("suggested_value")
+    submitted = form["data_schema"]({"alias": "Blue"})
+    assert "color" not in submitted
+    saved = await flow.async_step_customize(submitted)
+    assert "color" not in saved["data"]["customize"]["paper"]
 
 
 @pytest.mark.asyncio

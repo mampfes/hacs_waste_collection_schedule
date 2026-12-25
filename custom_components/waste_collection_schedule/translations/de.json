@@ -37210,7 +37210,7 @@
           "use_dedicated_calendar": "Eigenen Kalender verwenden",
           "day_offset": "Tagesoffset (nur dieser Typ)",
           "dedicated_calendar_title": "Titel des eigenen Kalenders",
-          "color": "Farbe (#RRGGBB; leer = Standard)",
+          "color": "Farbe",
           "reset_fields": "Einzelne Einstellungen zurücksetzen (optional)"
         },
         "data_description": {
