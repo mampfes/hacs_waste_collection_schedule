@@ -20,9 +20,11 @@ The calendars are MOHU-template PDFs, read by
 Pécs is not in that category: its calendar is linked from its own page and is
 a street table. Where the mixed waste day depends on the street, entering the
 ``street`` (as printed in the calendar's street list) adds the mixed waste
-dates. In Bonyhád, Dombóvár, Komló, Pécs, Sásd, Siklós, Szentlőrinc and
-Szigetvár only the mixed waste dates are returned. Known gap: some Komló
-dates in late October are missing (the PDF cuts that cell off).
+dates; in Pécs it also adds the recyclables dates for many streets (garden
+waste is not read there). In Bonyhád, Dombóvár, Komló, Sásd, Siklós and
+Szigetvár only the mixed waste dates are returned, and in Szentlőrinc little
+else (what its November change notice prints). Known gap: some Komló dates in
+late October are missing (the PDF cuts that cell off).
 
 Not supported: Barcs, Bóly and Villány (rows per district that
 cannot be read reliably). Harkány and Mohács return only what their calendar
@@ -121,6 +123,10 @@ class Source(BaseSource):
         "Kisdobsza (change notice)": {"municipality": "Kisdobsza"},
         "Abaliget": {"municipality": "Abaliget"},
         "Pécs street": {"municipality": "Pécs", "street": "Kiskerti dűlő"},
+        "Pécs street with recyclables": {
+            "municipality": "Pécs",
+            "street": "Abaligeti út",
+        },
     }
 
     ERROR_TEST_CASES: ClassVar[dict] = {
@@ -139,7 +145,8 @@ class Source(BaseSource):
             "'Abaliget'; outlying parts have their own name, e.g. "
             "'Pellérd-Szőlőhegy'). For Bonyhád, Dombóvár, Komló, Pécs, Sásd, Siklós, "
             "Szentlőrinc and Szigetvár also enter 'Street' as printed in the calendar's street "
-            "list; this gives the mixed waste dates only. Not supported: Barcs, "
+            "list; this gives the mixed waste dates and, for many Pécs streets, "
+            "the recyclables dates. Not supported: Barcs, "
             "Bóly and Villány (their days differ by district)."
         ),
     }

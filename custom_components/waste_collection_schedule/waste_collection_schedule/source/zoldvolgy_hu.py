@@ -7,10 +7,18 @@ MOHU-template PDFs, read by
 :class:`~waste_collection_schedule.service.HuCalendarGrid.GridCalendarParser`.
 
 Where a row lists the days of several streets' rounds, it is dropped rather
-than returned. Where the mixed waste day depends on the street, entering the
-``street`` (as printed in the calendar's street list) adds the mixed waste
-dates, e.g. in Edelény, Kazincbarcika, Onga and Ózd, which have no other dates
-without it.
+than returned. Where the days depend on the street, entering the ``street`` (as
+printed in the calendar's street list) adds them:
+
+* Onga and Ózd have no dates without it; with it they have all three types;
+* Sajószentpéter, Putnok and Felsőzsolca have only garden waste without it, and
+  gain mixed waste and recyclables;
+* Gesztely has only recyclables without it, and gains mixed waste and, on some
+  streets, garden waste;
+* elsewhere (e.g. Hernádkak, Szendrő, Szikszó) it adds the mixed waste dates.
+
+Edelény and Kazincbarcika need the street too, and work only once their 2026
+calendar, which names no year in its text, is no longer read (from 2027).
 
 Nine settlements (Berente, Mucsony, Rudabánya ...) print the mixed-waste day
 per housing zone ("társasházas övezet", "családi házas övezet"); they need
@@ -76,6 +84,7 @@ class Source(BaseSource):
             "municipality": "Hernádkak",
             "street": "Jókai Mór utca",
         },
+        "Onga street": {"municipality": "Onga", "street": "Hernád utca"},
     }
 
     PARAMS = (municipality(), district(optional=True), street(optional=True))
@@ -83,10 +92,11 @@ class Source(BaseSource):
     HOWTO: ClassVar[dict] = {
         "en": (
             "Enter your settlement as listed on https://zoldvolgy.hu/hulladeknaptar/ "
-            "(accents optional, e.g. 'Abaújlak'). Where the mixed waste day depends "
-            "on the street (e.g. Onga, Putnok, Szikszó), also enter 'Street' as "
-            "printed in the calendar's street list to add the mixed waste dates. "
-            "Where the "
+            "(accents optional, e.g. 'Abaújlak'). Where the collection days depend "
+            "on the street (e.g. Onga, Ózd, Putnok, Szikszó), also enter 'Street' "
+            "as printed in the calendar's street list: it adds the mixed waste "
+            "dates and in some towns the recyclables and garden waste dates. "
+            "Edelény and Kazincbarcika work from 2027. Where the "
             "calendar prints the mixed-waste day per housing zone (e.g. Berente, "
             "Mucsony, Rudabánya), also enter the zone as printed; leave it empty "
             "to be shown the zones on offer."

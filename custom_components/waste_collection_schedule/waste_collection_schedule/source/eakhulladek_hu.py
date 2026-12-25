@@ -8,15 +8,21 @@ lists its calendar files by name ("4524 - Ajak - Hulladéknaptár 2027"), which
 carries the year. The calendars are MOHU-template PDFs, read by
 :class:`~waste_collection_schedule.service.HuCalendarGrid.GridCalendarParser`.
 
-Rows that only state a rule in words and refer to a street plan on a later page
-("Gyűjtési napok körzetenként a 2. oldalon") give no dates. Where the mixed
-waste day depends on the street, entering the ``street`` (as printed in the
-calendar's street list) adds the mixed waste dates: Ajak, Baktalórántháza,
-Csenger, Demecser, Ibrány, Kállósemjén, Kisvárda, Nagyecsed, Nagykálló,
-Nyíregyháza, Nyírpazony, Rakamaz, Tiszalök, Tiszavasvári, Tuzsér, Újfehértó
-and Vásárosnamény. Without a street list that can be read, and so not
-supported: Fehérgyarmat, Mátészalka and Nyírbátor. The further entries of the
-larger towns are bulky-waste districts without a calendar.
+Where the days depend on the street, entering the ``street`` (as printed in
+the calendar's street list) adds them:
+
+* mixed waste in Ajak, Demecser and Tuzsér (their other dates need no street);
+* mixed waste and recyclables in Baktalórántháza, Csenger, Nyírpazony and
+  Rakamaz;
+* mixed waste, recyclables and garden waste in Ibrány, Kállósemjén, Kisvárda,
+  Nagyecsed, Nagykálló, Nyíregyháza, Tiszalök, Tiszavasvári, Újfehértó and
+  Vásárosnamény (not for every street).
+
+In most of the towns of the last two groups nothing is returned without a
+street. The 2026 calendars have no street list that can be read (except
+Rakamaz), so these dates come from the 2027 ones. Not supported, without a
+readable street list: Fehérgyarmat, Mátészalka and Nyírbátor. The further
+entries of the larger towns are bulky-waste districts without a calendar.
 """
 
 from __future__ import annotations
@@ -89,6 +95,10 @@ class Source(BaseSource):
         "Tiszakanyár": {"municipality": "tiszakanyar"},
         "Bököny": {"municipality": "Bököny"},
         "Tuzsér street": {"municipality": "Tuzsér", "street": "Petőfi tér"},
+        "Vásárosnamény street": {
+            "municipality": "Vásárosnamény",
+            "street": "Jókai Mór út",
+        },
     }
 
     ERROR_TEST_CASES: ClassVar[dict] = {
@@ -102,9 +112,10 @@ class Source(BaseSource):
         "en": (
             "Enter your settlement as listed on "
             "https://www.eakhulladek.hu/ugyfelszolgalat/telepulesek (accents "
-            "optional, e.g. 'Anarcs'). Where the mixed waste day depends on the "
+            "optional, e.g. 'Anarcs'). Where the collection days depend on the "
             "street (e.g. Nyíregyháza, Kisvárda, Tuzsér), also enter 'Street' as "
-            "printed in the calendar's street list to add the mixed waste dates. "
+            "printed in the calendar's street list: it adds the mixed waste dates "
+            "and in many towns the recyclables and garden waste dates. "
             "Fehérgyarmat, Mátészalka and Nyírbátor are not supported."
         ),
     }

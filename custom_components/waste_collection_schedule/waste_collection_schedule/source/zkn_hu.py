@@ -18,9 +18,10 @@ by street and is left out.
 
 Zalaegerszeg's calendar has no month table: the days depend on the street,
 listed in an appendix. With the ``street`` parameter (as printed there) the
-mixed-waste dates are returned, and no other waste type; without it the town is
-rejected with an argument error. The list gives the days of family houses,
-blocks of flats are collected more often and are not covered.
+mixed-waste dates are returned, the recyclables dates for most streets and the
+garden waste dates for many; without it the town is rejected with an argument
+error. The list gives the days of family houses, blocks of flats are collected
+more often and are not covered.
 """
 
 from __future__ import annotations
@@ -108,7 +109,8 @@ class Source(BaseSource):
             "(accents optional, e.g. 'Alibánfa'). Leave 'District' empty: no calendar "
             "published now needs it. For Zalaegerszeg enter the street as printed "
             "in the calendar's street list (e.g. 'Ady Endre utca'); this gives the "
-            "mixed waste dates only. The list gives the days of family houses; "
+            "mixed waste dates and, for most streets, the recyclables and garden "
+            "waste dates. The list gives the days of family houses; "
             "blocks of flats are collected more often and are not covered. Vasvár "
             "and Sárhida are not supported (their days depend on the part of town "
             "or the street); for Lenti use the Lenti Hulladékkezelő Kft. source."
