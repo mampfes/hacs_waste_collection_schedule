@@ -37205,7 +37205,7 @@
           "use_dedicated_calendar": "Usa calendario dedicato",
           "day_offset": "Offset giorni (solo questo tipo)",
           "dedicated_calendar_title": "Titolo del calendario dedicato",
-          "color": "Colore (#RRGGBB; vuoto = predefinito)",
+          "color": "Colore",
           "reset_fields": "Ripristina singole impostazioni (facoltativo)"
         },
         "data_description": {

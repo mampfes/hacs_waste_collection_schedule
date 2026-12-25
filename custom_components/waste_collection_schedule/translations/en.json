@@ -37283,7 +37283,7 @@
           "use_dedicated_calendar": "Use dedicated calendar",
           "day_offset": "Day offset (this type only)",
           "dedicated_calendar_title": "Dedicated calendar title",
-          "color": "Color (#RRGGBB; empty = default)",
+          "color": "Color",
           "reset_fields": "Reset individual settings (optional)"
         },
         "data_description": {

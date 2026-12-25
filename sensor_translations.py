@@ -722,7 +722,11 @@ def apply_sensor_translations(translations, language):
         ] = ui["invalid_sensor"]
         customize = translations[context].setdefault("step", {}).get("customize")
         if customize:
-            customize.setdefault("data", {})["color"] = advanced_labels["color"]
+            customize.setdefault("data", {})["color"] = (
+                CUSTOMIZE_RESET_LABELS.get(language, CUSTOMIZE_RESET_LABELS["en"])[5]
+                if context == "options"
+                else advanced_labels["color"]
+            )
     setup = translations["config"]["step"].get("flow_type", {})
     for group in ("data", "data_description"):
         setup.get(group, {}).pop("show_sensor_config", None)
