@@ -4411,6 +4411,13 @@
     },
     "urls": {}
   },
+  "ugyfelszolgalat_vertikalgroup_hu": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/ugyfelszolgalat_vertikalgroup_hu.md",
+    "howto": {
+      "en": "Choose your town as listed on https://ugyfelszolgalat-vertikalgroup.hu/hulladeknaptar. The street is only needed where the schedule depends on it (Gödöllő, Őrbottyán, Törökbálint, Vác and Veresegyház), and the district (körzet) only for a street that is split between two, for example between houses (családi házas rész) and apartment buildings (társasházak)."
+    },
+    "urls": {}
+  },
   "eth_erd_hu": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/eth_erd_hu.md",
     "howto": {},

@@ -3374,6 +3374,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Siókom Nonprofit Kft.](/doc/source/siokom_hu.md) / siokom.hu
 - [STKH Sopron és Térsége](/doc/source/stkh_hu.md) / stkh.hu
 - [Szelektív Nonprofit Kft.](/doc/source/szelektivkft_hu.md) / szelektivkft.hu
+- [VERTIKAL Group](/doc/source/ugyfelszolgalat_vertikalgroup_hu.md) / ugyfelszolgalat-vertikalgroup.hu
 - [ÉTH (Érd, Diósd, Ráckeresztúr, Sóskút, Tárnok)](/doc/source/eth_erd_hu.md) / eth-erd.hu
 </details>
 
