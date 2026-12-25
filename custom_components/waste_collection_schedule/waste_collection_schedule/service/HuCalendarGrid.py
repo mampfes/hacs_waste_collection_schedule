@@ -18,21 +18,47 @@ sits in (by the midpoint between labels where the row has no cell rectangle).
 
 Rules:
 
-* A two-day window ("09-10") is the first day, when the bin must be out.
+* A two-day window ("09-10") is the first day, when the bin must be out. Any
+  other range ("5-9", a week in which the day depends on the street) is not a
+  collection day: the row yields nothing.
+* Cells list days ("8, 22", "6., 20.", "2.9.16.23.30") or month.day pairs
+  ("01.06.", "1. 13."). Remarks ("CSAK FENYŐ", "(szombat)") and footnote
+  marks ("27.!", "30*") are skipped; Christmas-tree days stay with the green
+  row. A row whose cells give a rule in words ("minden páratlan héten",
+  "6. hét") or days out of order yields nothing.
 * The mixed waste day is expanded weekly over the period the calendar covers.
-  Where it depends on the street (several weekdays, "Szerződés szerint") it is
-  left out.
+  Where it depends on the street or the season (several weekdays, "HÉTFŐ –
+  PÉNTEK", "Szerződés szerint") it is left out. A holiday move printed with it
+  ("március 29. helyett március 27.") is applied, a start date ("(2026.07.01-
+  től)") respected.
 * Towns split into districts or collection programmes print one row per
   district ("Kisterenye" / "Nagybátony, Maconka"; "Szelektív A. program";
-  "Vizslás-Újlak- CSÜTÖRTÖK"). The ``district`` parameter picks the user's
-  rows; several names are separated by ";". A row printed under the
-  settlement's own name is the default for a waste type no given name matches.
-  The district is carried on each event as its description.
-* A row with more collections in a month than one household can have (a
-  town-wide list whose street plan is on another page) is rejected.
+  "Vizslás-Újlak- CSÜTÖRTÖK"), one name beside a pair of rows, several rows
+  under one type label, or a district code inside the cells ("S1: 12,26",
+  "07 (Sz1)", "K1 – HÉTFŐ"). The ``district`` parameter picks the user's
+  rows and is required: each name must be a district's full printed name,
+  and several are separated by ";". The district is carried on each event as
+  its description.
+* A row with more collections in a month than one household can have, or
+  with pairs of neighbouring days (a town-wide list whose street plan is on
+  another page), is rejected.
+* In a calendar with districts, a rejected or unreadable row, a waste type
+  with and without districts, district lists that only partly agree or an
+  incomplete name make the whole document unsupported: no district is ever
+  given another one's days.
+* Notices printed with the mixed day change its weekly series: days listed one
+  by one ("2027. 12. 30., csütörtök ÁTTÉVE 2027. 12. 29., szerdára"), the first
+  collections of the year, a weekday changed from a date on. A notice that
+  cannot be read removes the days it concerns, and a table by season gives no
+  days at all.
+* A row holding the days of two street groups of the PDF's street plan ("PÁROS
+  KEDD:" / "PÁRATLAN SZERDA:") is rejected.
+* A change notice ("2026. november 1. napjától ... módosul") passed together
+  with the annual calendar replaces that calendar's days from its date on.
 
 :class:`GridCalendarParser` returns ``IcsEvent`` records labelled
-:data:`MIXED`, :data:`SELECTIVE` and :data:`GREEN` for an ``ICSTransformer``.
+:data:`MIXED`, :data:`SELECTIVE`, :data:`GREEN` and :data:`GLASS` for an
+``ICSTransformer``.
 """
 
 from __future__ import annotations
@@ -40,7 +66,8 @@ from __future__ import annotations
 import datetime
 import re
 from dataclasses import dataclass, field
-from itertools import pairwise
+from difflib import SequenceMatcher
+from itertools import combinations, pairwise
 from typing import TYPE_CHECKING, Any
 
 from waste_collection_schedule import lookups, parsers, recurrence
@@ -55,6 +82,7 @@ from waste_collection_schedule.service.ICS import IcsEvent
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
+    from collections.abc import Set as AbstractSet
 
     from waste_collection_schedule.base_source import BaseSource
     from waste_collection_schedule.parsers import (
@@ -66,24 +94,179 @@ if TYPE_CHECKING:
 MIXED = "Vegyes"
 SELECTIVE = "Szelektív"
 GREEN = "Zöldhulladék"
+GLASS = "Üveg"
 
-# The year in the PDF heading: "2026. évi hulladéknaptár", "2025. 1. féléves".
+# The year in the PDF heading: "2026. évi hulladéknaptár", "2025. 1. féléves",
+# "2026 évi hulladéknaptár", "2026. hulladéknaptár".
 _PDF_YEAR = re.compile(
-    r"(20\d\d)\.\s*(?:(?:[12]|I{1,2})\.\s*)?(?:fél)?év", re.IGNORECASE
+    r"(20\d\d)\.?\s*(?:(?:(?:[12]|I{1,2})\.\s*)?(?:fél)?év|hulladéknaptár)",
+    re.IGNORECASE,
+)
+# A notice changing the schedule during the year: "Tájékoztatjuk, hogy
+# Kisdobsza településen 2026. november 1. napjától a hulladékszállítási
+# menetrend az alábbiak szerint módosul".
+_PDF_SINCE = re.compile(
+    r"(20\d\d)\.\s*([^\W\d_]+)\s+(\d{1,2})\.\s*napjától.{0,120}?módosul",
+    re.IGNORECASE | re.DOTALL,
 )
 # The settlement as the PDF heading prints it: "hulladéknaptár – Szirák".
 _PDF_TITLE = re.compile(r"hulladéknaptár\s*[-–]\s*(\S[^\n]*)", re.IGNORECASE)
-# The weekly mixed-waste day under the table (older calendars: "KOMMUNÁLIS").
+# The weekly mixed-waste day under the table (older calendars: "KOMMUNÁLIS";
+# also "Vegyes hulladék gyűjtési nap", "... gyűjtési napok").
 _MIXED_DAY = re.compile(
-    r"(?:Vegyes\s+hulladékgyűjtési|Kommunális\s+hulladék\s+gyűjtési)\s+nap\s*:?"
-    r"(.{0,160})",
+    r"(?:Vegyes\s+hulladék\s*gyűjtési|Kommunális\s+hulladék\s+gyűjtési)"
+    r"\s+nap(?:ok)?\s*:?(.{0,320})",
     re.IGNORECASE | re.DOTALL,
 )
+# ("Utca" heads a street table; "Bokor utca 1-5" inside the note names an area.)
 _MIXED_DAY_END = re.compile(
-    r"Kérjük|Szolgáltató|Utca|Lomtalanítás|Hulladékudvar", re.IGNORECASE
+    r"Kérjük|Szolgáltató|(?-i:Utca)|Lomtalanítás|Hulladékudvar", re.IGNORECASE
 )
-_FULL_DATE = re.compile(r"(\d{1,2})\.(\d{1,2})\.")
+# How much of the note names the weekday; a holiday note may run on further.
+_MIXED_HEAD = 160
+# Where the note stops naming the day and starts on exceptions.
+_MIXED_HEAD_END = re.compile(r"Áthelyezett|kivéve|Figyelem|áthelyezés", re.IGNORECASE)
+# A remark on blocks of flats, whose containers are emptied more often:
+# "(társasházak esetében hétfő-péntek)". The day outside it is the houses'.
+_MIXED_FLATS = re.compile(r"\([^()]*társasház[^()]*\)", re.IGNORECASE)
+# "(2026.03.01-től)": the day applies from that date on.
+_MIXED_FROM = re.compile(r"(20\d\d)\.\s?(\d{1,2})\.\s?(\d{1,2})\.?\s*-?\s*t[őö]l")
+# Words that do not name a district in the mixed-waste note.
+_MIXED_FILLER = re.compile(
+    r"\b(?:és|vagy|valamint|illetve|településrészen|településrész)\b", re.IGNORECASE
+)
+# A district whose day depends on the season is not a weekly rule.
+_MIXED_SEASON = re.compile(
+    r"időszak|szezon|télen|nyáron|\d\s*[-–]\s*\D*\d", re.IGNORECASE
+)
+# A mixed-waste table by season ("Üdülőidőszak: április 1 - szeptember 30.",
+# "május 1 - június 30 KEDD, SZOMBAT", "2026.05.01-2026.10.31 HÉTFŐ és PÉNTEK").
+_MONTH_NAMES = "|".join(recurrence.month_names("hu"))
+_SEASONAL = re.compile(
+    rf"üdülő\s*időszak|szezon|(?:{_MONTH_NAMES})\s+\d{{1,2}}\.?\s*[-–]"
+    r"|\d{1,2}\.\d{1,2}\.?\s*[-–]\s*(?:20\d\d\.)?\s?\d{1,2}\.\d{1,2}",
+    re.IGNORECASE,
+)
+# A weekday with any case ending: "kedd", "keddről", "HÉTFŐRE", "szerdáról",
+# "csütörtöki".
+_WEEKDAY = r"(?:hétfő|kedd|szerd[aá]|csütörtök|péntek|szombat|vasárnap)"
+# "2026. január 2.", "2025.12.29", "12. 24.".
+_DATE = rf"(?:20\d\d\.\s?)?(?:(?:{_MONTH_NAMES})\s+|\d{{1,2}}\.\s?)\d{{1,2}}(?!\d)\.?"
+_DATE_PARTS = re.compile(
+    rf"(?:(20\d\d)\.\s?)?(?:({_MONTH_NAMES})\s+|(\d{{1,2}})\.\s?)(\d{{1,2}})(?!\d)",
+    re.IGNORECASE,
+)
+# A move: "2027. 12. 30., csütörtök ÁTTÉVE 2027. 12. 29., szerdára",
+# "03.29. hétfőről 03.27. szombatra", "2027.01.01., péntek - 2026.12.31.,
+# csütörtökre". The new day is told apart by its "-ra/-re" weekday.
+_MOVE = re.compile(
+    rf"(?P<old>{_DATE})(?P<mid>(?:(?!\d{{1,2}}\.\s?\d{{1,2}})[^•]){{0,70}}?)"
+    rf"(?P<new>{_DATE})\s*,?\s*(?P<day>{_WEEKDAY})(?:ra|re)\b",
+    re.IGNORECASE,
+)
+# A day announced as moved whose new day the pattern above did not find.
+_MOVE_START = re.compile(
+    rf"(?P<old>{_DATE})\s*,?\s*(?:[^\d•]{{0,30}}?)"
+    rf"(?:áttéve|áthelyezve|{_WEEKDAY}(?:ról|ről))",
+    re.IGNORECASE,
+)
+# "07.05.-től", "2026.02.01. napjától".
+_SINCE_DAY = re.compile(
+    r"(?<![\d.])(?:(20\d\d)\.\s?)?(\d{1,2})\.\s?(\d{1,2})\.?\s*"
+    r"(?:-\s?t[őóo]l\b|napjától)",
+    re.IGNORECASE,
+)
+# "(2026. március 30. után)".
+_AFTER_DAY = re.compile(
+    rf"(20\d\d)\.?\s*({_MONTH_NAMES})\s+(\d{{1,2}})\.?\s*(?:után|-?\s?t[őo]l)",
+    re.IGNORECASE,
+)
+# "a kommunális gyűjtési nap keddről HÉTFŐRE", "kommunális hulladékgyűjtés napja
+# csütörtöki napról hétfői napra", "a kommunális, szelektív, zöld gyűjtési napja
+# CSÜTÖRTÖKRE" (the old day not given).
+_DAY_CHANGE = re.compile(
+    r"(?:kommunális|vegyes)(?P<mid>[^!]{0,90}?)"
+    rf"(?:\b(?P<old>{_WEEKDAY})(?:i\s+napról|ról|ről)\s+)?"
+    rf"\b(?P<new>{_WEEKDAY})(?:i\s+napra|ra|re)\b",
+    re.IGNORECASE,
+)
+_CHANGE_UNREAD = re.compile(
+    r"(?:kommunális|vegyes)(?![^!]{0,90}?(?:szelektív|zöld))[^!]{0,120}?"
+    r"(?:változik|módosul)",
+    re.IGNORECASE,
+)
+# The collections around the turn of the year, listed one by one: "Az újév első
+# gyűjtési napja 2026.01.09", "Az első keddi szállítási nap: 2026. január 6.",
+# "... a szállítási menetrend az alábbiak szerint alakul: 2025. december 29.
+# hétfő 2026. január 8. csütörtök".
+_NAMED_DAY = re.compile(
+    r"(?:első|második|utolsó)\s+(?:gyűjtési\s+napja|\S{0,25}?\s*szállítási\s+nap)"
+    rf"\s*:?\s*({_DATE})",
+    re.IGNORECASE,
+)
+_DAY_LIST = re.compile(
+    r"alábbiak\s+szerint\s+alakul(?:nak)?[^:]{0,80}:\s*"
+    rf"((?:{_DATE}\s*(?:(?!\d)[^\s]+\s+)?)+)",
+    re.IGNORECASE,
+)
+_TRANSITION = re.compile(
+    r"(?:első|utolsó)\s+(?:gyűjtési\s+napja|\S{0,25}?\s*szállítási\s+nap)"
+    r"|alábbiak\s+szerint\s+alakul",
+    re.IGNORECASE,
+)
+# "2026-ban CSÜTÖRTÖKI NAPRA VÁLTOZIK".
+_NEW_DAY = re.compile(
+    rf"({_WEEKDAY})i\s+napra\s+változik\s+a\s+kommunális", re.IGNORECASE
+)
+# The heading of one waste type's list of moves: "Kommunális (vegyes)
+# hulladék:", "Szelektív hulladék:".
+_MOVE_SECTION = re.compile(
+    r"\b(kommunális|vegyes|szelektív|zöld)[^:•\d]{0,30}?hulladék\s*:",
+    re.IGNORECASE,
+)
+# A change of an area's collection day printed above the table: "Ürítési nap
+# áthelyezés Sándorfalva külterület: hétfő → kedd".
+_AREA_CHANGE = re.compile(
+    rf"Ürítési\s+nap\s+áthelyezés(?:ek)?(?P<area>[^→]{{0,60}}?):?\s*"
+    rf"(?P<old>{_WEEKDAY})\s*→\s*{_WEEKDAY}",
+    re.IGNORECASE,
+)
+# A move of "the waste collection", naming no waste type: "A 01.01.-jei
+# hulladékgyűjtés áthelyezésre kerül 01.03-ra".
+_UNTYPED_MOVE = re.compile(
+    rf"\bA\s+(?P<old>{_DATE})\s*-?\s?j[ae]i\s+hulladék(?:gyűjtés|szállítás)"
+    r"\s+áthelyez",
+    re.IGNORECASE,
+)
+# A district code: "K1", "K-2", "Sz3", "V1".
+_CODE = re.compile(r"[A-ZÁÉÍÓÖŐÚÜŰ][A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű]{0,2}-?\d{1,2}")
+# A district code list before a colon inside a cell: "S1:", "K1, K2:".
+_CELL_PREFIX = re.compile(rf"((?:{_CODE.pattern}\s*,\s*)*{_CODE.pattern})\s*:")
+# A month.day pair: "01.06.", "01.14", "1. 13.", chained "10.05.10.19.".
+_FULL_DATE = re.compile(r"(\d{1,2})\.\s?(\d{1,2})\.?")
 _DAY = re.compile(r"\d{1,2}")
+# A district code after a day inside a cell: "07 (Sz1)".
+_CELL_SUFFIX = re.compile(rf"(\d{{1,2}})\.?\s*\(({_CODE.pattern})\)")
+# A row labelled by its district code instead of the waste type: "SZ1 körzet"
+# (szelektív), "Z2 körzet" (zöld).
+_CODE_LABEL = re.compile(r"(SZ|Z)\d{1,2}")
+# A Christmas-tree remark: its days stand before the month's regular ones.
+_TREES = re.compile(r"fenyő|karácsonyfa", re.IGNORECASE)
+# Remarks inside a cell that are not collection days: "(CSAK FENYŐ)",
+# "Fenyő:", "kizárólag fenyőfa", "Karácsonyfa", "(szombat)".
+_CELL_NOTE = re.compile(
+    r"\([^()]*\)|\b(?:csak|kizárólag|fenyő(?:fa|járat)?|karácsonyfa|gyűjtés|és)\b:?",
+    re.IGNORECASE,
+)
+# Words of a schedule given as a rule in words instead of days ("2027. január
+# 04-től minden páratlan héten", "6. hét", "Gyűjtési napok körzetenként a
+# további oldalakon"). Such a row yields no dates.
+_CELL_RULE = re.compile(
+    r"\bh[eé]t\w*|\bminden\b|\bhavonta\b|\w*hetente\b|\bpáros\b|\bpáratlan\b"
+    r"|-\s?t[őö]l\b|-\s?ig\b|\balkalom\w*|\bszerint\b|\ba\s+\d\.\s*oldal"
+    r"|\d{3,}|\d[^\W\d_]|[^\W\d_]{2,}\d",
+    re.IGNORECASE,
+)
 # Header words of the table's label columns (not districts).
 _LABEL_WORDS = {
     "telepules",
@@ -95,8 +278,36 @@ _LABEL_WORDS = {
     "tipusa",
     "s",
 }
-# More collections of one type than this in a month is a town-wide list.
+# Where a district's name cell starts listing its collection days.
+_CELL_DAYS_START = re.compile(r"(?:Vegyes|Szelektív|Zöld\w*|Kommunális)[,:]")
+# Rows of waste types this reader does not emit; they still end the row above.
+_OTHER_TYPES = (
+    "konyhai",
+    "biohulladek",
+    "lomhulladek",
+    "lomtalanitas",
+    "kommunalis",
+    "papir",
+)
+# A row that is everybody's: "Az egész településre vonatkozóan".
+_EVERYONE = re.compile(r"egész\s+(?:település|város|község)", re.IGNORECASE)
+# Text that does not belong in a district's name: cell text or table headings.
+# (A weekday can: "Hétfői körzet". A bare one is handled as a hint.)
+_NAME_NOISE = re.compile(
+    r"\b(?:vegyes|kommunális|szelektív|zöld\b|hulladék|gyűjtés|körzetek\b)"
+    r"|[■•]",
+    re.IGNORECASE,
+)
+# A district name cut at either end.
+_NAME_CUT = re.compile(r"^(?:[,;)\-–]|és\b)|(?:[,;(\-–]|\bés)$")
+# Between the places of "Balatonfenyves és Imremajor", "Püski, Dunaremete".
+_LIST_JOINT = r"\s*(?:,|\bés\b)\s*"
+# More collections of one type than this in a month, on more than two
+# weekdays, is a town-wide list.
 _MAX_PER_MONTH = 6
+# Lines of one wrapped cell are closer than this (points) when the label
+# column does not show the line spacing.
+_LINE_GAP = 15.0
 
 
 def _loose(text: str) -> str:
@@ -109,11 +320,24 @@ def _letters(text: str) -> str:
 
 @dataclass
 class _Row:
-    waste_type: str
+    waste_type: str | None
     label: PdfTextFragment
     y0: float
     y1: float
     group: str = ""
+    # Whether the table prints a name beside the row (a district, or the
+    # settlement itself).
+    labelled: bool = False
+    # The name beside the row says it is the whole settlement's.
+    everyone: bool = False
+    # The name as printed, the settlement's own name kept.
+    printed: str = ""
+    # A further line of the row above ("fenyőgyűjtés" under "zöldhulladék").
+    extra: bool = False
+    # The district's mixed-waste weekday, where its name cell states it.
+    mixed_day: int | None = None
+    # The label-column words inside the row's band (district names).
+    names: list[PdfTextFragment] = field(default_factory=list)
 
 
 @dataclass
@@ -123,14 +347,34 @@ class Document:
     last: datetime.date
     rows: list[tuple[datetime.date, str, str]] = field(default_factory=list)
     town_wide: bool = False
+    # A district's name cell states its own mixed-waste day ("■ Vegyes: minden
+    # HÉTFŐ ÉS PÉNTEK"): the day under the table is not everyone's.
+    mixed_by_district: bool = False
+    # Mixed-waste weekdays stated in the districts' own name cells.
+    mixed_days: dict[str, int] = field(default_factory=dict)
+    # Set for a change notice: the day its schedule replaces the annual one.
+    since: datetime.date | None = None
+    # A waste type's table row was not read (street-split, town-wide, a rule
+    # in words, unreadable).
+    dropped: bool = False
+    # Waste types with an unnamed row, and those the row says are everybody's.
+    everyone: set[str] = field(default_factory=set)
+    # Districts whose mixed round the PDF contradicts itself about.
+    silent: set[str] = field(default_factory=set)
+    # Why the district layout is not supported; such a document has no rows.
+    unsupported: str | None = None
 
 
 def _type_of(text: str) -> str | None:
     word = _loose(text)
     if word.startswith("szelektiv"):
         return SELECTIVE
-    if word.startswith("zoldhulladek"):
+    # "fenyőgyűjtés": the Christmas-tree round, a second line of the green row.
+    # ("zöldhullad" / "k" is a misprinted wrapped label in Királyszentistván.)
+    if word.startswith(("zoldhulladek", "zoldhulladk", "fenyogyujtes")):
         return GREEN
+    if word.startswith("uveghullad"):
+        return GLASS
     return None
 
 
@@ -138,32 +382,111 @@ def _month_of(text: str) -> int | None:
     word = text.strip(".:,")
     if not 3 <= len(word) <= 10:
         return None
-    return recurrence.month(word, "hu", abbreviated=True)
+    month = recurrence.month(word, "hu", abbreviated=True)
+    if month is None and len(word) >= 6:
+        # A header too wide for its column loses its last letters to the next
+        # line: "Szeptembe" / "r", "Decembe" / "r".
+        wide = [
+            index
+            for index, name in enumerate(recurrence.month_names("hu"), start=1)
+            if name.startswith(word.lower())
+        ]
+        month = wide[0] if len(wide) == 1 else None
+    return month
 
 
 def _cell(item: PdfTextFragment, vectors: Sequence[PdfVector]) -> PdfVector | None:
-    """The smallest table cell rectangle containing a word."""
-    around = [
-        v
-        for v in vectors
-        if v.x0 - 1 <= item.x <= v.x1 + 1 and v.y0 - 1 <= item.y <= v.y1 + 1
-    ]
-    return min(around, key=lambda v: (v.x1 - v.x0) * (v.y1 - v.y0), default=None)
+    """The smallest table cell rectangle containing a word.
+
+    A word on a cell's edge (the first line of a tall label) is looked for one
+    point further out, in the cells it is not strictly inside.
+    """
+    for margin in (0.0, 1.0):
+        around = [
+            v
+            for v in vectors
+            if v.x0 - margin <= item.x <= v.x1 + margin
+            and v.y0 - margin <= item.y <= v.y1 + margin
+        ]
+        if around:
+            return min(around, key=lambda v: (v.x1 - v.x0) * (v.y1 - v.y0))
+    return None
+
+
+def _complete(columns: list[tuple[float, int]]) -> list[tuple[float, int]]:
+    """Fill in one month header the PDF lost between two others.
+
+    A header overflowing its cell ("Szeptember" in a narrow column) can be
+    missing from the text; its column is the double-width gap in the row.
+    """
+    order = [month for _x, month in columns]
+    if len(columns) != 11 or order[0] != 1 or order[-1] != 12:
+        return columns
+    spacing = (columns[-1][0] - columns[0][0]) / 11
+    for index, ((x0, m0), (x1, m1)) in enumerate(pairwise(columns)):
+        if m1 == m0 + 2 and abs((x1 - x0) - 2 * spacing) < spacing / 2:
+            middle = ((x0 + x1) / 2, m0 + 1)
+            return [*columns[: index + 1], middle, *columns[index + 1 :]]
+    return columns
 
 
 def _month_columns(words: Sequence[PdfTextFragment]) -> list[tuple[float, int]]:
     """The month header: [(x, month)] for twelve (or six) consecutive months."""
     months = [(w, m) for w in words if (m := _month_of(w.text))]
+    # "M árcius", "M ájus": a capital set apart from the rest of its word.
+    for word in words:
+        if len(word.text) == 1 and word.text.isupper():
+            months += [
+                (rest, m)
+                for rest in words
+                if abs(rest.y - word.y) < 2
+                and 0 < rest.x - word.x < 30
+                and (m := _month_of(word.text + rest.text))
+            ]
     for word, _month in months:
         found: dict[int, float] = {}
         for other, month in months:
             if abs(other.y - word.y) < 12:
                 found.setdefault(month, other.x)
-        columns = sorted((x, month) for month, x in found.items())
+        columns = _complete(sorted((x, month) for month, x in found.items()))
         order = [month for _x, month in columns]
         if order in (list(range(1, 13)), list(range(1, 7)), list(range(7, 13))):
             return columns
     return []
+
+
+def _wrapped_labels(
+    label_area: Sequence[PdfTextFragment],
+) -> dict[int, tuple[PdfTextFragment, str]]:
+    """Type labels broken in two by a narrow column.
+
+    "zöld-" above "hulladék", "Zöld hulladék", "zöldhulladé" / "k",
+    "szelektí" / "v". Returns (first half, waste type) by the index of the
+    second half. "Konyhai zöld és élelmiszer-hulladék" (kitchen waste) is not
+    one: there other words stand around the two.
+    """
+    wrapped: dict[int, tuple[PdfTextFragment, str]] = {}
+    for word in label_area:
+        start = _letters(word.text)
+        if len(start) < 4 or _type_of(word.text):
+            continue
+        if any(
+            abs(other.y - word.y) < 1.5 and 0 < word.x - other.x < 60
+            for other in label_area
+        ):
+            continue  # "Konyhai zöld": the word continues a longer label
+        for index, other in enumerate(label_area):
+            kind = _type_of(start + _letters(other.text))
+            if kind is None or _type_of(other.text):
+                continue
+            below = 3 <= word.y - other.y < 16 and abs(other.x - word.x) < 30
+            beside = abs(other.y - word.y) < 3 and 0 < other.x - word.x < 60
+            if (below or beside) and (start + _letters(other.text)).startswith(
+                ("szelektiv", "zoldhulladek", "zoldhulladk")
+            ):
+                wrapped[index] = (word, kind)
+                break
+    return wrapped
 
 
 def _rows(
@@ -172,8 +495,17 @@ def _rows(
     header_y: float,
     data_left: float,
     settlement: set[str],
+    overhang: float = 0.0,
+    vocabulary: AbstractSet[str] = frozenset(),
 ) -> list[_Row]:
-    label_area = [w for w in words if w.x < data_left and w.y < header_y - 2]
+    # (A day number hanging over the first month's left edge is not a label.)
+    label_area = [
+        w
+        for w in words
+        if w.x < data_left
+        and w.y < header_y - 2
+        and not _overhangs(w, data_left, overhang)
+    ]
     # The table's left edge is its first header cell; text further left is a
     # sidebar ("Vegyes hulladékgyűjtési nap: Szerződés szerint" in Jászberény).
     header_cells = [
@@ -181,85 +513,794 @@ def _rows(
         for w in words
         if w.x < data_left
         and abs(w.y - header_y) < 15
-        and _letters(w.text) in _LABEL_WORDS
+        and (_letters(w.text) in _LABEL_WORDS or _letters(w.text) in settlement)
     ]
     left = min(header_cells) - 30 if header_cells else float("-inf")
-    # The table ends where the mixed-waste note below it starts; that line also
-    # carries "reggel 6 óráig" further right, which is not a day.
+    # The table ends where the mixed-waste note below it starts. The request
+    # beside it ("Kérjük, ... reggel 6 óráig ...") can stand a line higher, and
+    # its "6" is not a day.
     footer = [
         w.y
         for w in label_area
-        if w.x >= left and _loose(w.text).startswith(("vegyes", "kommunalis"))
+        if w.x >= left
+        and _loose(w.text).startswith(("vegyes", "kommunalis"))
+        and _starts_line(w, label_area)
+        # ("Kommunális hulladék" alone is part of a district's name cell.)
+        and any(abs(o.y - w.y) < 2 and "gyujtesi" in _letters(o.text) for o in words)
+    ]
+    footer += [w.y for w in words if w.y < header_y - 2 and _loose(w.text) == "kerjuk"]
+    # A second "Hulladék típusa:" heading further down starts another table
+    # (Harkány's bulky-waste streets).
+    typed_heights = [w.y for w in label_area if _type_of(w.text)]
+    footer += [
+        w.y
+        for w in words
+        if w.text == "típusa:"
+        and w.y < header_y - 30
+        and any(w.y < y for y in typed_heights)
+        and not any(y < w.y for y in typed_heights)
     ]
     bottom = max(footer) + 6 if footer else float("-inf")
 
-    labels = sorted(
-        (w for w in label_area if bottom < w.y and _type_of(w.text)),
-        key=lambda w: -w.y,
-    )
+    wrapped = _wrapped_labels(label_area)
+    halves = {id(word): kind for word, kind in wrapped.values()}
+    typed: list[tuple[PdfTextFragment, str | None]] = []
+    used: set[int] = set(halves)
+    codes: dict[int, str] = {}
+    # Type labels stand under the "Hulladék típusa" heading; "■ Szelektív:
+    # SZERDA" in a district's name cell (Gödöllő) is not one.
+    heading = [
+        w.x
+        for w in words
+        if w.x < data_left
+        and abs(w.y - header_y) < 15
+        and _letters(w.text) in ("hulladek", "tipusa")
+    ]
+    for index, word in enumerate(label_area):
+        if word.y <= bottom:
+            continue
+        if heading and not min(heading) - 45 <= word.x <= max(heading) + 45:
+            continue
+        # "A szelektív hulladékot januárban 5-én ... gyűjtjük": a footnote.
+        # (Nor is "a zöldhulladékot januárban 8-án ... gyűjtjük".)
+        if (
+            _beside_word(word, words, "hulladekot")
+            or _letters(word.text).endswith("hulladekot")
+            # "... csak a szelektív és a zöldhulladékra vonatkoznak."
+            or any(
+                o.text == "és" and abs(o.y - word.y) < 3 and 0 < o.x - word.x < 60
+                for o in words
+            )
+        ):
+            continue
+        kind = halves.get(id(word)) or _type_of(word.text)
+        # "Zöld" alone under the type heading ("Zöld K1"); kitchen waste is
+        # "Konyhai zöld".
+        # (Not in Nagykanizsa's zone tables, with their "Papír" and "Műanyag".)
+        if (
+            kind is None
+            and heading
+            and word.text == "Zöld"
+            and any(_type_of(o.text) == SELECTIVE for o in label_area)
+            and not any(_letters(o.text) == "papir" for o in label_area)
+            and not any(
+                abs(o.y - word.y) < 3
+                and 0 < word.x - o.x < 60
+                and _letters(o.text) == "konyhai"
+                for o in label_area
+            )
+        ):
+            kind = GREEN
+        code = _CODE_LABEL.fullmatch(word.text)
+        if kind is None and code and _beside_word(word, label_area, "korzet"):
+            kind = SELECTIVE if code[1] == "SZ" else GREEN
+            codes[id(word)] = word.text
+            used.update(
+                id(other)
+                for other in label_area
+                if abs(other.y - word.y) < 3 and _letters(other.text) == "korzet"
+            )
+        other = _loose(word.text).startswith(_OTHER_TYPES) and _starts_line(
+            word, label_area
+        )
+        if kind is None and not other:
+            if index in wrapped:
+                used.add(id(word))
+            continue
+        typed.append((word, kind))
+        used.add(id(word))
+    typed.sort(key=lambda item: -item[0].y)
+
     rows: list[_Row] = []
-    for index, label in enumerate(labels):
+    for index, (label, kind) in enumerate(typed):
         cell = _cell(label, vectors)
         if cell is not None and cell.y1 - cell.y0 < 150:
             y0, y1 = cell.y0, cell.y1
         else:
-            above = labels[index - 1].y if index else header_y
-            below = labels[index + 1].y if index + 1 < len(labels) else label.y - 60
+            above = typed[index - 1][0].y if index else header_y
+            # The last row is as tall below its label as the row above it is
+            # (without one, at most 30 points); notes follow under the table.
+            reach = 1.5 * (above - label.y) if index else 60.0
+            below = typed[index + 1][0].y if index + 1 < len(typed) else label.y - reach
             y0, y1 = (label.y + below) / 2, (label.y + above) / 2
-        rows.append(_Row(_type_of(label.text) or "", label, max(y0, bottom), y1))
+        rows.append(_Row(kind, label, max(y0, bottom), y1))
     for upper, lower in pairwise(rows):
         if upper.y0 < lower.y1:
             upper.y0 = lower.y1 = (upper.label.y + lower.label.y) / 2
+    if not rows:
+        return rows
 
     # A row's district: the other label-column words whose cell covers the row
-    # label (a cell covering every row is the settlement name), or, without a
-    # cell, that lie in the row's band.
+    # label (a cell covering every row is the settlement name). Words without
+    # a cell belong to the row whose band they lie in, or, where the names
+    # stand in separate blocks of lines, to the row(s) their block is beside.
+    district = []
+    top = max(row.y1 for row in rows)
+    label_cells = [_cell(row.label, vectors) for row in rows]
+    edges = {cell.x0 for cell in label_cells if cell is not None}
+    # A first column's heading is centred in it: with the label cells' left
+    # edge known, the column reaches as far left of the heading as right.
+    first = [x for x in header_cells if edges and x < min(edges)]
+    if first:
+        left = min(left, 2 * min(first) - min(edges) - 3)
+    for word in label_area:
+        if id(word) in used or word.y <= bottom:
+            continue
+        # (Further down "hulladék" is part of a name: "Inota városrész: vegyes
+        # hulladék: SZERDA".)
+        heading_word = _letters(word.text)
+        if heading_word in _LABEL_WORDS and (
+            heading_word != "hulladek" or word.y > header_y - 30
+        ):
+            continue
+        cell = _cell(word, vectors)
+        # Left of the header's first cell only a table cell bordering the
+        # label cells counts (a first column without a heading), not a sidebar.
+        if word.x < left and (
+            cell is None
+            or cell.y1 > top + 1
+            or not any(abs(cell.x1 - x0) < 3 for x0 in edges)
+        ):
+            continue
+        if cell is not None and (
+            len(rows) > 1 and all(cell.y0 - 1 <= r.label.y <= cell.y1 + 1 for r in rows)
+        ):
+            continue
+        district.append((word, cell))
+    # Names in a column of their own, left of the type labels, can be told
+    # apart as blocks; a name in the label's own cell ("Szelektív: Kecskés
+    # telep") lies in its row's band.
+    own = min((row.label.x for row in rows), default=0.0) - 25
+    loose = [word for word, cell in district if cell is None]
+    blocks = _name_blocks([word for word in loose if word.x < own])
+    named: list[tuple[_Row, list[PdfTextFragment]]] = []
     for row in rows:
-        parts = []
-        for word in label_area:
-            if word is row.label or word.x < left or word.y <= bottom:
-                continue
-            if _letters(word.text) in _LABEL_WORDS:
-                continue
-            cell = _cell(word, vectors)
-            if cell is None:
-                if not row.y0 - 1 <= word.y <= row.y1 + 1:
-                    continue
-            elif not cell.y0 - 1 <= row.label.y <= cell.y1 + 1 or (
-                len(rows) > 1
-                and all(cell.y0 - 1 <= r.label.y <= cell.y1 + 1 for r in rows)
-            ):
-                continue
-            parts.append(word)
-        parts.sort(key=lambda w: (-round(w.y), w.x))
-        group = " ".join(w.text for w in parts).strip(" ,;:-")
-        # The settlement name wrapped onto two lines ("Pusztam-" "onostor").
-        if not _letters(group) or any(_letters(group) in name for name in settlement):
-            group = ""
-        else:
-            group = " ".join(
-                part for part in group.split() if _letters(part) not in settlement
-            ).strip(" ,;:-")
-        row.group = group
+        row.names = [w for w, _c in district if row.y0 - 1 <= w.y <= row.y1 + 1]
+        parts = [
+            word
+            for word, cell in district
+            if cell is not None and cell.y0 - 1 <= row.label.y <= cell.y1 + 1
+        ]
+        parts += [
+            word
+            for word in loose
+            if (blocks is None or word.x >= own) and row.y0 - 1 <= word.y <= row.y1 + 1
+        ]
+        if blocks is not None:
+            parts += _beside(row.label.y, blocks)
+        row.labelled = bool(parts)
+        named.append((row, parts))
+    # A weekday in the name cells is the districts' mixed-waste day only
+    # where every row's cell states one; otherwise it stays in the names.
+    stated = [_own_mixed_day(parts) for _row, parts in named]
+    for (row, parts), (day, rest) in zip(named, stated, strict=True):
+        if all(d is not None for d, _rest in stated):
+            row.mixed_day, parts = day, rest
+        row.group = _group_name(parts, settlement, vocabulary)
+        row.printed = _group_name(parts, set(), vocabulary)
+        row.everyone = bool(_EVERYONE.search(" ".join(w.text for w in parts)))
+        if id(row.label) in codes:
+            row.labelled, row.group = True, codes[id(row.label)]
+    _inherit_names(rows)
+    _name_whole_settlement(rows, [parts for _row, parts in named], settlement)
+    for upper, lower in pairwise(rows):
+        if _loose(lower.label.text).startswith("fenyo") and upper.waste_type == GREEN:
+            lower.labelled, lower.group, lower.extra = upper.labelled, upper.group, True
     return rows
 
 
-def _cell_dates(text: str, year: int, month: int) -> list[datetime.date]:
-    if _FULL_DATE.search(text):  # "01.06., 01.20."
-        pairs = [(int(m), int(d)) for m, d in _FULL_DATE.findall(text)]
-    else:
-        # "09-10": a two-day window, the bin goes out on the first day;
-        # "30-" / "-01": a window running into the next month.
-        text = re.sub(r"(\d{1,2})\s*-\s*\d{1,2}", r"\1", text)
-        text = re.sub(r"(?<![\d.])-\s*\d{1,2}", " ", text)
-        pairs = [(month, int(day)) for day in _DAY.findall(text)]
-    dates = []
-    for m, d in pairs:
-        try:
-            dates.append(datetime.date(year, m, d))
-        except ValueError:
-            continue  # a stray number, not a day
-    return dates
+def _name_whole_settlement(
+    rows: Sequence[_Row],
+    parts: Sequence[Sequence[PdfTextFragment]],
+    settlement: set[str],
+) -> None:
+    """Mark a label that names the settlement and its parts beside every row.
+
+    "Balatonfenyves és Imremajor" is one cell beside the "szelektív" and
+    "zöldhulladék" rows, which then are everybody's. Only so where no waste
+    type has a second row.
+    """
+    kinds = [row.waste_type for row in rows]
+    words = {id(word): word for row_parts in parts for word in row_parts}
+    name = _group_name(list(words.values()), set())
+    if len(set(kinds)) == len(kinds) and _is_whole_and_parts(name, settlement):
+        for row in rows:
+            row.group = row.printed = ""
+            row.everyone = True
+
+
+def _inherit_names(rows: Sequence[_Row]) -> None:
+    """Give the rows under a named row its name, where the table pairs them.
+
+    Szatymaz prints "I. kerület" beside its "Szelektív" row and leaves the
+    first cell of the "Zöldhulladék" row below it empty. That is only read so
+    when every name heads the same sequence of waste types ("Szelektív",
+    "Zöldhulladék"); otherwise an unnamed row stays unnamed.
+    """
+    sets: list[list[_Row]] = []
+    for row in rows:
+        if row.labelled or not sets:
+            sets.append([])
+        sets[-1].append(row)
+    kinds = [[row.waste_type for row in group] for group in sets]
+    if (
+        len(kinds[0]) < 2
+        or any(kind != kinds[0] for kind in kinds)
+        or len(set(kinds[0])) != len(kinds[0])
+        or not all(group[0].labelled for group in sets)
+    ):
+        return
+    for group in sets:
+        for row in group[1:]:
+            row.labelled, row.group = True, group[0].group
+
+
+def _own_mixed_day(
+    parts: list[PdfTextFragment],
+) -> tuple[int | None, list[PdfTextFragment]]:
+    """The mixed-waste weekday a district's name cell states, and the name.
+
+    Zalaszentgrót prints "KEDD / Kommunális hulladék / Zalaszentgrót I."
+    beside district I's rows, Várpalota "Inota városrész: vegyes hulladék:
+    SZERDA". The weekday is the district's mixed-waste day, not part of its
+    name. Returns ``(None, parts)`` unless the cell names exactly one weekday.
+    """
+    ordered = sorted(parts, key=lambda w: (-round(w.y), w.x))
+    kinds = [
+        i
+        for i, (word, after) in enumerate(pairwise(ordered))
+        if _letters(word.text) in ("kommunalis", "vegyes")
+        and _letters(after.text) == "hulladek"
+    ]
+    days = [
+        w for w in ordered if recurrence.weekday(w.text.strip(":,. "), "hu") is not None
+    ]
+    if len(kinds) != 1 or len(days) != 1:
+        return None, parts
+    drop = {id(ordered[kinds[0]]), id(ordered[kinds[0] + 1]), id(days[0])}
+    weekday = recurrence.weekday(days[0].text.strip(":,. "), "hu")
+    return weekday, [word for word in parts if id(word) not in drop]
+
+
+def _overhangs(word: PdfTextFragment, data_left: float, reach: float) -> bool:
+    """Whether a day number hangs over the first month column's left edge."""
+    return data_left - reach < word.x <= data_left and bool(
+        re.fullmatch(r"\d{1,2}[.,]*", word.text)
+    )
+
+
+def _starts_line(word: PdfTextFragment, others: Sequence[PdfTextFragment]) -> bool:
+    """Whether no other label-column word stands left of it on its line.
+
+    "Kommunális hétfő" labels a row; "a hétfő kommunális hulladékgyűjtés
+    területe" is a district's name.
+    """
+    return not any(abs(o.y - word.y) < 2 and o.x < word.x for o in others)
+
+
+def _beside_word(
+    word: PdfTextFragment, others: Sequence[PdfTextFragment], start: str
+) -> bool:
+    """Whether the next word on the line begins with ``start``."""
+    return any(
+        abs(other.y - word.y) < 3
+        and 0 < other.x - word.x < 60
+        and _letters(other.text).startswith(start)
+        for other in others
+    )
+
+
+def _name_blocks(
+    words: Sequence[PdfTextFragment],
+) -> list[list[PdfTextFragment]] | None:
+    """District names as blocks of lines, where the label column shows them.
+
+    Tatabánya and Nagyatád print each district's name, wrapped over several
+    lines, once beside its "szelektív" and "zöldhulladék" rows. The lines of
+    one name are evenly spaced and the names are further apart. ``None`` when
+    the spacing does not tell names apart (evenly spaced lines can be one
+    wrapped name or one name per row).
+    """
+    heights = sorted({round(w.y) for w in words}, reverse=True)
+    gaps = [a - b for a, b in pairwise(heights) if a - b > 3]
+    if not gaps or (min(gaps) <= _LINE_GAP + 5 and max(gaps) < 1.8 * min(gaps)):
+        return None
+    limit = min(1.25 * min(gaps), _LINE_GAP)
+    blocks: list[list[PdfTextFragment]] = []
+    for word in sorted(words, key=lambda w: -w.y):
+        if blocks and blocks[-1][-1].y - word.y <= limit:
+            blocks[-1].append(word)
+        else:
+            blocks.append([word])
+    return blocks
+
+
+def _beside(
+    height: float, blocks: Sequence[Sequence[PdfTextFragment]]
+) -> list[PdfTextFragment]:
+    """The name block a row label stands beside, if one is clearly nearest."""
+    distances = sorted(
+        (max(block[-1].y - height, height - block[0].y, 0.0), index)
+        for index, block in enumerate(blocks)
+    )
+    nearest, index = distances[0]
+    if nearest > 30 or (len(distances) > 1 and 2 * nearest > distances[1][0]):
+        return []
+    return list(blocks[index])
+
+
+def _join_wrapped(texts: Sequence[str], vocabulary: AbstractSet[str]) -> str:
+    """Join label words, mending those a narrow cell broke in two.
+
+    "Domonyv" / "ölgy", "Társasház" / "ak", "Őrbottyá" / "n": a short lowercase
+    piece, or one that completes a word printed elsewhere in the PDF.
+    """
+    words: list[str] = []
+    for text in texts:
+        if (
+            words
+            and text[:1].islower()
+            and words[-1][-1:].isalpha()
+            and text.isalpha()  # not an abbreviation ("u.")
+            and text not in ("és", "a", "az", "u", "út")
+            and (len(text) <= 2 or _letters(words[-1] + text) in vocabulary)
+        ):
+            words[-1] += text
+        else:
+            words.append(text)
+    return " ".join(words)
+
+
+def _group_name(
+    parts: Sequence[PdfTextFragment],
+    settlement: set[str],
+    vocabulary: AbstractSet[str] = frozenset(),
+) -> str:
+    """The district a row's label words name ("" for the settlement itself)."""
+    if all(_letters(w.text) in _LABEL_WORDS for w in parts):
+        return ""  # a piece of the table heading on its own
+    ordered = sorted(parts, key=lambda w: (-round(w.y), w.x))
+    # "9224" above "Rajka", "9231Máriakálnok": the postcode is not a name.
+    texts = [re.sub(r"^\d{4}(?!\d)", "", w.text) for w in ordered]
+    # (The "Hulladék" of the column heading can hang beside the first row.)
+    texts = [t for t in texts if t not in ("", "Hulladék", "Hulladéktípus")]
+    # "2-ES KÖRZET Vegyes: HÉTFŐ Szelektív, zöld: KEDD", "... KÖRZET ■ Vegyes:
+    # minden SZERDA": the name ends where the cell starts listing the days.
+    for index, text in enumerate(texts):
+        if index and (text == "■" or _CELL_DAYS_START.fullmatch(text)):
+            # There a weekday printed beside the type label runs into the name.
+            texts = [t for t in texts[:index] if _bare_weekday(t) is None]
+            break
+    group = _join_wrapped(texts, vocabulary).strip(" ,;:-")
+    # "Az egész településre vonatkozóan": the row is everybody's.
+    if _EVERYONE.search(group):
+        return ""
+    letters = _letters(group)
+    # The settlement name wrapped onto two lines ("Pusztam-" "onostor"), or
+    # misprinted in the label column ("Királszenti" "stván").
+    if not letters or any(
+        letters in name
+        or (
+            len(name) > 8
+            and name not in letters  # "Zalaszentgrót I." is a district
+            and SequenceMatcher(None, letters, name).ratio() > 0.9
+        )
+        for name in settlement
+    ):
+        return ""
+    if _is_whole_and_parts(group, settlement):
+        return group
+    name = " ".join(
+        part for part in group.split() if _letters(part) not in settlement
+    ).strip(" ,;:-")
+    # "Balatonboglár és ...": what is left of the settlement's own phrase.
+    return re.sub(r"^(?:és\b\s*)+|(?:\s*\bés)+$", "", name).strip(" ,;:-")
+
+
+def _is_whole_and_parts(name: str, settlement: set[str]) -> bool:
+    """Whether a name lists the settlement itself beside further places."""
+    places = re.split(_LIST_JOINT, name)
+    return len(places) > 1 and any(_letters(place) in settlement for place in places)
+
+
+def _bare_weekday(word: str) -> int | None:
+    return recurrence.weekday(word.strip("():,.; "), "hu")
+
+
+def _drop_weekday_hints(rows: Sequence[_Row]) -> None:
+    """Forget a "district" that is only the weekday printed beside the label.
+
+    "szelektív (csütörtök)" or "PÉNTEK" under "Szelektív" tells the round's
+    day. Weekdays name districts only where a waste type has several rows.
+    """
+    for row in rows:
+        others = [r for r in rows if r.waste_type == row.waste_type and not r.extra]
+        words = row.group.split()
+        if (
+            len(others) == 1
+            and words
+            and all(_bare_weekday(w) is not None for w in words)
+        ):
+            row.group = ""
+
+
+def _clusters(values: Sequence[float], gap: float) -> list[tuple[float, float]]:
+    """Group heights into (low, high) runs separated by more than ``gap``."""
+    runs: list[tuple[float, float]] = []
+    for value in sorted(values, reverse=True):
+        if runs and runs[-1][0] - value <= gap:
+            runs[-1] = (value, runs[-1][1])
+        else:
+            runs.append((value, value))
+    return runs
+
+
+def _split_row(
+    row: _Row, data: Sequence[PdfTextFragment], settlement: set[str]
+) -> list[_Row]:
+    """Split a row whose one type label covers several district rows.
+
+    Százhalombatta prints "szelektív" once, in a tall cell, beside two
+    "Településrész" rows of wrapped names and days. The days form one block of
+    lines per district; each block takes the name lines nearest to it. The row
+    is left whole unless every block gets a district name.
+    """
+    name_lines = sorted({round(w.y, 1) for w in row.names}, reverse=True)
+    spacing = [a - b for a, b in pairwise(name_lines) if a - b > 3]
+    gap = min(1.5 * min(spacing), _LINE_GAP * 2) if spacing else _LINE_GAP
+    heights = [
+        w.y for w in data if row.y0 - 1 <= w.y <= row.y1 + 1 and _DAY.search(w.text)
+    ]
+    blocks = _clusters(heights, max(gap, 12.0))
+    if len(blocks) < 2:
+        return [row]
+
+    def nearest(word: PdfTextFragment) -> int:
+        return min(
+            range(len(blocks)),
+            key=lambda i: max(blocks[i][0] - word.y, word.y - blocks[i][1], 0.0),
+        )
+
+    members: list[list[PdfTextFragment]] = [[] for _ in blocks]
+    for word in row.names:
+        members[nearest(word)].append(word)
+    groups = [_group_name(parts, settlement) for parts in members]
+    if not all(groups) or len(set(groups)) != len(groups):
+        return [row]
+    edges = [
+        row.y1,
+        *((upper[0] + lower[1]) / 2 for upper, lower in pairwise(blocks)),
+        row.y0,
+    ]
+    return [
+        _Row(row.waste_type, row.label, y0, y1, group, labelled=True)
+        for (y1, y0), group in zip(pairwise(edges), groups, strict=True)
+    ]
+
+
+def _lines(words: Sequence[PdfTextFragment]) -> list[str]:
+    """The text lines of one cell, top to bottom."""
+    lines: list[tuple[float, list[PdfTextFragment]]] = []
+    for word in sorted(words, key=lambda w: -w.y):
+        if lines and lines[-1][0] - word.y < 2.5:
+            lines[-1][1].append(word)
+        else:
+            lines.append((word.y, [word]))
+    return [
+        " ".join(w.text for w in sorted(line, key=lambda w: w.x)) for _y, line in lines
+    ]
+
+
+def _clean(text: str) -> str:
+    """Cell text without remarks and footnote marks ("27.!", "30*")."""
+    return re.sub(r"(?<=[\d.])\s*[!*]+", " ", _CELL_NOTE.sub(" ", text))
+
+
+def _day_numbers(text: str) -> list[int] | None:
+    """The day numbers in a cell's text; ``None`` for a range of days.
+
+    "09-10" is a two-day window: the bin goes out on the first day. "30-" /
+    "-01" is such a window running into the next month. "5-9" (a week in
+    which the day depends on the street) is not a collection day.
+    """
+    for first, last in re.findall(r"(\d{1,2})\s*[-–]\s*(\d{1,2})", text):
+        if int(last) != int(first) + 1:
+            return None
+    text = re.sub(r"(\d{1,2})\s*[-–]\s*\d{1,2}", r"\1", text)
+    text = re.sub(r"(?<![\d.])[-–]\s*\d{1,2}", " ", text)
+    return [int(day) for day in _DAY.findall(text)]
+
+
+def _ascending(days: Sequence[int] | None) -> bool:
+    if days is None:
+        return False
+    return all(a < b for a, b in pairwise(days)) and all(1 <= d <= 31 for d in days)
+
+
+def _cell_days(lines: Sequence[str], trees: bool = False) -> list[int] | None:
+    """The days a cell lists, or ``None`` when they are out of order.
+
+    With ``trees`` the cell may hold two lists: the Christmas-tree days and
+    the regular ones ("CSAK FENYŐ 13., 19., 04., 11., 18., 25.").
+
+    A cell too narrow for its list breaks it anywhere, also inside a number:
+    "2.5.9.12.16.1" / "9.23.26" is 2, 5, 9, 12, 16, 19, 23, 26. The lines are
+    joined without a space when only that gives ascending days.
+    """
+    days = _day_numbers(" ".join(lines))
+    if _ascending(days):
+        return days
+    glued = lines[0] if lines else ""
+    for line in lines[1:]:
+        joint = glued[-1:].isdigit() and (line[:1].isdigit() or line[:1] == ".")
+        glued += line if joint else " " + line
+    days = _day_numbers(glued)
+    if _ascending(days):
+        return days
+    days = _day_numbers(" ".join(lines))
+    if trees and days and all(1 <= day <= 31 for day in days):
+        runs = sum(a >= b for a, b in pairwise(days))
+        return sorted(set(days)) if runs == 1 else None
+    return None
+
+
+def _segments(lines: Sequence[str]) -> list[tuple[tuple[str, ...], list[str]]]:
+    """Split a cell at its district prefixes: "K1, K2: 15., 29. K3: 29.".
+
+    Returns [(district codes, text lines)]; text before the first prefix (or a
+    cell without prefixes) has no codes.
+    """
+    segments: list[tuple[tuple[str, ...], list[str]]] = [((), [])]
+    for line in lines:
+        position = 0
+        for match in _CELL_PREFIX.finditer(line):
+            segments[-1][1].append(line[position : match.start()])
+            codes = tuple(
+                code.replace(" ", "").replace("-", "")
+                for code in re.split(r"\s*,\s*", match[1])
+            )
+            segments.append((codes, []))
+            position = match.end()
+        segments[-1][1].append(line[position:])
+    return [
+        (codes, [text.strip() for text in texts if text.strip()])
+        for codes, texts in segments
+        if codes or any(text.strip() for text in texts)
+    ]
+
+
+def _row_dates(
+    cells: Mapping[int, Sequence[PdfTextFragment]], year: int
+) -> dict[str, list[datetime.date]] | None:
+    """The dates of one table row by in-cell district ("" without prefix).
+
+    ``None`` for a row that does not list days: a rule in words, or days out
+    of order (several districts' lines read as one row).
+    """
+    raw = {month: _lines(words) for month, words in cells.items()}
+    # "2027.01.02" at the end of the December cell is next year's first
+    # collection, which next year's calendar lists.
+    dated = re.compile(r"(20\d\d)\.(\d{1,2})\.(\d{1,2})\.?")
+    if any(
+        int(y) == year
+        for cell in raw.values()
+        for y, _m, _d in dated.findall(" ".join(cell))
+    ):
+        return None  # dates spelled out with the year: not this table's style
+    raw = {
+        month: [dated.sub(" ", line) for line in cell] for month, cell in raw.items()
+    }
+    lines = {
+        month: [_clean(_CELL_SUFFIX.sub(r"\2: \1 ", line)) for line in cell]
+        for month, cell in raw.items()
+    }
+    text = " ".join(" ".join(cell) for cell in lines.values())
+    month_names = "|".join(recurrence.month_names("hu"))
+    if _CELL_RULE.search(_CELL_PREFIX.sub(" ", text)) or re.search(
+        rf"\b(?:{month_names})", text, re.IGNORECASE
+    ):
+        return None
+
+    # Full dates ("01.06., 01.20.", "1. 13.") name the column's own month; a
+    # dotted day list ("9. 23.") does not.
+    pairs = [
+        (month, int(m))
+        for month, cell in lines.items()
+        for m, _d in _FULL_DATE.findall(" ".join(cell))
+    ]
+    pure = all(
+        not re.search(r"\d", _FULL_DATE.sub(" ", " ".join(cell)))
+        for cell in lines.values()
+    )
+    full = (
+        pure and bool(pairs) and 2 * sum(month == m for month, m in pairs) >= len(pairs)
+    )
+
+    found: dict[str, list[datetime.date]] = {}
+    for month, cell in lines.items():
+        for codes, texts in _segments(cell):
+            if full:
+                numbers = [
+                    (int(m), int(d)) for m, d in _FULL_DATE.findall(" ".join(texts))
+                ]
+            else:
+                trees = bool(_TREES.search(" ".join(raw[month])))
+                days = _cell_days(texts, trees)
+                if days is None:
+                    return None
+                numbers = [(month, day) for day in days]
+            for code in codes or ("",):
+                dates = found.setdefault(code, [])
+                for m, d in numbers:
+                    try:
+                        dates.append(datetime.date(year, m, d))
+                    except ValueError:
+                        return None  # "31" in a 30-day month: not a day list
+    # A cell without prefix in a row of prefixed cells holds for every
+    # district: "6 (szombat)" beside "Ü1: 14" / "Ü2: 15".
+    if len(found) > 1 and "" in found:
+        shared = found.pop("")
+        for dates in found.values():
+            dates.extend(shared)
+    return found
+
+
+def _is_town_wide(dates: Sequence[datetime.date]) -> bool:
+    """Whether a row lists more than one household's round.
+
+    That is more days in a month than a round can have, unless they are two
+    fixed weekdays (twice a week is nine days a month, one of them possibly
+    moved for a holiday); or pairs of neighbouring days ("12, 13, 26, 27":
+    two street groups printed in one row).
+    """
+    days = sorted(set(dates))
+    paired = sum(
+        (when - datetime.timedelta(days=1)) in days
+        or (when + datetime.timedelta(days=1)) in days
+        for when in days
+    )
+    if len(days) >= 6 and 2 * paired > len(days):
+        return True
+    by_month: dict[int, list[datetime.date]] = {}
+    for when in days:
+        by_month.setdefault(when.month, []).append(when)
+    for month_days in by_month.values():
+        if len(month_days) <= _MAX_PER_MONTH:
+            continue
+        counts: dict[int, int] = {}
+        for when in month_days:
+            counts[when.weekday()] = counts.get(when.weekday(), 0) + 1
+        regular = sum(sorted(counts.values(), reverse=True)[:2])
+        if len(month_days) - regular > 1:
+            return True
+    return False
+
+
+# "A SZELEKTÍV HULLADÉK GYŰJTÉSÉNEK UTCASZINTŰ BEOSZTÁSA:", "(PÁROS HÉT)".
+_PLAN_HEADING = re.compile(
+    r"^.*?\bA[Z]?\s+(?P<types>.*HULLADÉK)\s+GYŰJTÉSÉNEK\s+UTCASZINTŰ\s+BEOSZTÁSA"
+    r"(?P<note>[^\n:]*):",
+    re.MULTILINE,
+)
+# "PÁROS KEDD: <streets>", "SZERDA: <streets>".
+_PLAN_GROUP = re.compile(
+    rf"^\s*((?:(?:PÁROS|PÁRATLAN)(?:\s+HETI)?\s+)?{_WEEKDAY})\s*:",
+    re.MULTILINE | re.IGNORECASE,
+)
+
+
+def _street_plans(text: str) -> dict[str, set[tuple[int | None, int]]]:
+    """The street groups of each waste type: {type: {(week parity, weekday)}}."""
+    plans: dict[str, set[tuple[int | None, int]]] = {}
+    headings = list(_PLAN_HEADING.finditer(text))
+    for index, heading in enumerate(headings):
+        end = headings[index + 1].start() if index + 1 < len(headings) else len(text)
+        for label in _PLAN_GROUP.findall(text[heading.end() : end]):
+            words = f"{label} {heading['note']}".upper()
+            parity = 1 if "PÁRATLAN" in words else 0 if "PÁROS" in words else None
+            group = (parity, _weekday_of(label.split()[-1]))
+            for kind, word in ((SELECTIVE, "SZELEKTÍV"), (GREEN, "ZÖLD")):
+                if word in heading["types"].upper():
+                    plans.setdefault(kind, set()).add(group)
+    return plans
+
+
+def _merges_streets(
+    dates: Sequence[datetime.date], groups: set[tuple[int | None, int]]
+) -> bool:
+    """Whether a row holds the days of two or more of the plan's street groups."""
+    used = [
+        (parity, weekday)
+        for parity, weekday in groups
+        if 4
+        * sum(
+            d.weekday() == weekday and parity in (None, d.isocalendar()[1] % 2)
+            for d in dates
+        )
+        >= len(dates)
+    ]
+    return len(used) > 1
+
+
+def _widen_line_cells(
+    rows: Sequence[_Row], data: Sequence[PdfTextFragment], header_y: float
+) -> None:
+    """Give a row its stacked lines where its label cell is only one line tall.
+
+    Szombathely stacks two or three dates ("07.01." / "07.15." / "07.29.") per
+    month, while the rectangle found for "szelektív" covers the middle line
+    only. Such a row reaches to its neighbours, so all of its dates are read.
+    """
+    stray = [
+        w.y
+        for w in data
+        if _FULL_DATE.fullmatch(w.text)
+        and not any(r.y0 - 1 <= w.y <= r.y1 + 1 for r in rows)
+    ]
+    for index, row in enumerate(rows):
+        if row.y1 - row.y0 >= _LINE_GAP + 1:
+            continue
+        high = rows[index - 1].y0 - 1 if index else header_y - 4
+        low = rows[index + 1].y1 + 1 if index + 1 < len(rows) else row.y0
+        if any(low < y < high for y in stray):
+            row.y0, row.y1 = min(low, row.y0), max(high, row.y1)
+
+
+def _merged_cells(
+    rows: Sequence[_Row],
+    data: Sequence[PdfTextFragment],
+    vectors: Sequence[PdfVector],
+    spacing: float,
+) -> dict[int, list[int]]:
+    """The rows of each word in a day cell merged over several of them.
+
+    Battonya prints the January Christmas-tree days once, in a cell as tall as
+    the "Zöld K1" and "Zöld K2" rows: {id(word): [row indices]}. Such a cell is
+    one month wide, spans rows of one waste type, and the other days of those
+    rows lie in cells of their own (so it is not a column's background).
+    """
+    spans: dict[int, list[int]] = {}
+    own: dict[int, int] = {}
+    for word in data:
+        cell = _cell(word, vectors)
+        if cell is None:
+            continue
+        inside = [i for i, r in enumerate(rows) if cell.y0 < r.label.y < cell.y1]
+        if len(inside) == 1:
+            own[inside[0]] = own.get(inside[0], 0) + 1
+        elif (
+            len(inside) > 1
+            and cell.x1 - cell.x0 <= 1.2 * spacing
+            and len({rows[i].waste_type for i in inside}) == 1
+            and cell.y1 <= max(rows[i].y1 for i in inside) + 3
+            and cell.y0 >= min(rows[i].y0 for i in inside) - 3
+        ):
+            spans[id(word)] = inside
+    return {
+        word: inside
+        for word, inside in spans.items()
+        if all(own.get(i, 0) for i in inside)
+    }
 
 
 def _read_table(
@@ -267,11 +1308,15 @@ def _read_table(
     vectors: Sequence[PdfVector],
     document: Document,
     settlement: set[str],
+    vocabulary: set[str],
+    plans: Mapping[str, set[tuple[int | None, int]]],
 ) -> None:
     columns = _month_columns(words)
     if not columns:
         return
-    header_y = max(w.y for w in words if _month_of(w.text) == columns[0][1])
+    # The header row's own height: a month can also be named in the text
+    # above the table.
+    header_y = max(w.y for w in words if w.x == columns[0][0] and len(w.text) > 2)
     spacing = (columns[-1][0] - columns[0][0]) / (len(columns) - 1)
     data_left = columns[0][0] - spacing / 2
     data_right = columns[-1][0] + spacing / 2
@@ -282,78 +1327,596 @@ def _read_table(
         else datetime.date(document.year, columns[-1][1] + 1, 1)
     ) - datetime.timedelta(days=1)
 
-    rows = _rows(words, vectors, header_y, data_left, settlement)
-    cells: dict[tuple[int, int], list[PdfTextFragment]] = {}
-    for word in words:
-        if not data_left < word.x < data_right or word.y >= header_y - 2:
-            continue
-        if not re.search(r"\d", word.text):
-            continue
+    # A cell's first number can hang over the column's left edge when a
+    # remark follows it ("26 karácsonyfa").
+    data = [
+        w
+        for w in words
+        if w.y < header_y - 2
+        and (data_left < w.x < data_right or _overhangs(w, data_left, spacing / 4))
+    ]
+    rows = [
+        part
+        for row in _rows(
+            words, vectors, header_y, data_left, settlement, spacing / 4, vocabulary
+        )
+        if row.waste_type is not None
+        for part in _split_row(row, data, settlement)
+    ]
+    _widen_line_cells(rows, data, header_y)
+    _drop_weekday_hints(rows)
+    if any(
+        _loose(w.text).startswith(("vegyes", "kommunalis"))
+        for row in rows
+        for w in row.names
+    ):
+        document.mixed_by_district = True
+    # Used only where every district row states one weekday, the same in all
+    # rows of a district.
+    stated = {(row.group, row.mixed_day) for row in rows if not row.extra}
+    if len({group for group, _day in stated}) == len(stated):
+        document.mixed_days.update(
+            {group: day for group, day in stated if day is not None}
+            if all(day is not None for _group, day in stated)
+            else {}
+        )
+    cells: dict[int, dict[int, list[PdfTextFragment]]] = {}
+    merged = _merged_cells(rows, data, vectors, spacing)
+    for word in data:
         index = next(
             (i for i, r in enumerate(rows) if r.y0 - 1 <= word.y <= r.y1 + 1), None
         )
-        if index is not None:
+        shared = merged.get(id(word), [] if index is None else [index])
+        for index in shared:
             month = min(columns, key=lambda column: abs(column[0] - word.x))[1]
-            cells.setdefault((index, month), []).append(word)
+            cells.setdefault(index, {}).setdefault(month, []).append(word)
 
-    found: list[tuple[datetime.date, str, str]] = []
-    for (index, month), cell_words in cells.items():
-        cell_words.sort(key=lambda w: (-round(w.y), w.x))
-        text = " ".join(w.text for w in cell_words)
-        for when in _cell_dates(text, document.year, month):
-            found.append((when, rows[index].waste_type, rows[index].group))
+    # Several rows of one waste type are districts. If one of them has no
+    # name, or two have the same, the names were not read reliably: such a
+    # type is left out rather than given to the wrong district.
+    unclear: set[str] = set()
+    districts: dict[str, list[_Row]] = {}
+    for row in rows:
+        if row.waste_type and not row.extra:
+            districts.setdefault(row.waste_type, []).append(row)
+    for waste_type, same in districts.items():
+        groups = {row.group for row in same}
+        if len(same) > 1 and (
+            len(groups) < len(same) or not all(row.labelled for row in same)
+        ):
+            unclear.add(waste_type)
 
-    per_month: dict[tuple[str, str, int], int] = {}
-    for when, kind, group in set(found):
-        key = (kind, group, when.month)
-        per_month[key] = per_month.get(key, 0) + 1
-    town_wide = {(k, g) for (k, g, _m), n in per_month.items() if n > _MAX_PER_MONTH}
-    document.town_wide = document.town_wide or bool(town_wide)
-    document.rows.extend(r for r in found if (r[1], r[2]) not in town_wide)
+    # A type's only row, named for the settlement and its parts, is everybody's.
+    single = all(len(same) == 1 for same in districts.values())
+    for waste_type, same in districts.items():
+        if single and _is_whole_and_parts(same[0].group, settlement):
+            same[0].group, same[0].everyone = "", True
+        document.everyone.update(waste_type for row in same if row.everyone)
+        # "Domony" beside one row and "Domonyvölgy" beside the next: where a
+        # type has several rows, the settlement's name is a district's too.
+        if len(same) > 1:
+            for row in same:
+                if not row.everyone:
+                    row.group = row.group or row.printed
+    for row in rows:
+        if row.extra and _is_whole_and_parts(row.group, settlement):
+            row.group = ""
+
+    columns_by_month = [(month, x) for x, month in columns]
+    found: dict[tuple[str, str], list[datetime.date]] = {}
+    for index, row_cells in cells.items():
+        # A row whose cells do not stand under the month headers belongs to
+        # another table on the page (Sásd): its months cannot be told.
+        centres = dict(columns_by_month)
+        aligned = all(
+            abs((min(w.x for w in cell) + max(w.x for w in cell)) / 2 - centres[month])
+            < 0.4 * spacing
+            for month, cell in row_cells.items()
+            if any(_DAY.search(w.text) for w in cell)
+        )
+        by_district = _row_dates(row_cells, document.year) if aligned else None
+        kind = rows[index].waste_type
+        if kind is None:
+            continue
+        # (A row of dashes says there is no such collection.)
+        if not (by_district and any(by_district.values())) and any(
+            re.search(r"\w", w.text) for cell in row_cells.values() for w in cell
+        ):
+            document.dropped = True
+        if by_district is None:
+            # One district's row unreadable: the others must not stand in
+            # for it.
+            if len(districts.get(kind, [])) > 1:
+                unclear.add(kind)
+            continue
+        for code, dates in by_district.items():
+            found.setdefault((kind, code or rows[index].group), []).extend(dates)
+
+    # A row without any cell of days.
+    if any(index not in cells and not row.extra for index, row in enumerate(rows)):
+        document.dropped = True
+
+    for (kind, group), dates in found.items():
+        if (
+            kind in unclear
+            or _is_town_wide(dates)
+            or _merges_streets(dates, plans.get(kind, set()))
+        ):
+            document.town_wide = document.dropped = True
+        else:
+            document.rows.extend((when, kind, group) for when in dates)
+
+
+def _mixed_name(text: str) -> str:
+    """A district name from the text before its weekday ("" when it is none)."""
+    # "K(örzet)1" spells out what the K stands for.
+    name = re.sub(r"(?<=\w)\(\w+\)(?=\d)", "", text)
+    name = _MIXED_FILLER.sub(" ", name)
+    name = re.sub(r"\s+", " ", name).strip(" ,;:.–-→„”\"'")
+    if (
+        not re.search(r"[^\W\d_]", name)
+        or len(name) > 60
+        or len(name.split()) > 6
+        or name.count("(") != name.count(")")
+        or _MIXED_SEASON.search(name)
+        or re.search("|".join(recurrence.month_names("hu")), name, re.IGNORECASE)
+    ):
+        return ""
+    return name
+
+
+def _mixed_rules(head: str) -> list[tuple[str, int]]:
+    """The weekly mixed-waste day(s) the note names: [(district, weekday)].
+
+    One weekday (however often repeated) is the settlement's day. Several are
+    days per district only where each weekday follows a district name
+    ("Vizslás- PÉNTEK, Vizslás-Újlak- CSÜTÖRTÖK", "K(örzet)1 – HÉTFŐ, K2 –
+    KEDD", "Belterület SZERDA Külterület HÉTFŐ") or is followed by a district
+    code ("HÉTFŐ (K-1), KEDD (K-2)"). Anything else ("HÉTFŐ, CSÜTÖRTÖK",
+    "HÉTFŐ (télen KEDD)", "HÉTFŐ – PÉNTEK") depends on the street or the
+    season and gives no rule.
+    """
+    day_pattern = "|".join(recurrence.weekday_names("hu"))
+    pieces = re.split(rf"\b({day_pattern})\b", head, flags=re.IGNORECASE)
+    texts = pieces[0::2]
+    days = [recurrence.weekday(day, "hu") for day in pieces[1::2]]
+    weekdays = [day for day in days if day is not None]
+    if len(weekdays) != len(days) or not weekdays:
+        return []
+    if len(set(weekdays)) == 1:
+        return [("", weekdays[0])]
+    before = [_mixed_name(text) for text in texts[:-1]]
+    after = [_mixed_name(text.strip(" ()–-")) for text in texts[1:]]
+    if all(before) and len({_letters(name) for name in before}) == len(before):
+        return list(zip(before, weekdays, strict=True))
+    if not texts[0].strip() and all(_CODE.fullmatch(name) for name in after):
+        if len(set(after)) == len(after):
+            return list(zip(after, weekdays, strict=True))
+    return []
+
+
+def _note_dates(note: str, year: int) -> list[tuple[int, int, datetime.date]]:
+    """The dates a note spells out, as (start, end, date) in reading order."""
+    month_names = recurrence.month_names("hu")
+    pattern = re.compile(
+        r"(?P<y>20\d\d)\.\s?(?P<m>\d{1,2})\.\s?(?P<d>\d{1,2})(?!\d)"
+        rf"|(?P<name>{'|'.join(month_names)})\s+(?P<nd>\d{{1,2}})\."
+        r"|(?<![\d.])(?P<sm>\d{1,2})\.(?P<sd>\d{1,2})(?!\d)",
+        re.IGNORECASE,
+    )
+    dates = []
+    for match in pattern.finditer(note):
+        if match["y"]:
+            parts = (int(match["y"]), int(match["m"]), int(match["d"]))
+        elif match["name"]:
+            month = month_names.index(match["name"].lower()) + 1
+            parts = (year, month, int(match["nd"]))
+        else:
+            parts = (year, int(match["sm"]), int(match["sd"]))
+        try:
+            dates.append((match.start(), match.end(), datetime.date(*parts)))
+        except ValueError:
+            continue
+    return dates
+
+
+def _mixed_moves(note: str, year: int) -> list[tuple[datetime.date, datetime.date]]:
+    """Collections the note moves for a holiday: [(printed day, new day)].
+
+    "Áthelyezett gyűjtési nap: március 29. helyett március 27.", "kivéve
+    01.01. helyett 01.03. SZOMBAT", "2026.01.01., újév csütörtök, 01.03.
+    szombatra", "A 2026.12.24. ... áthelyezésre kerül 2026.12.23.".
+    """
+    moves = []
+    dates = _note_dates(note, year)
+    for (start, end, moved), (after, _end, target) in pairwise(dates):
+        between = note[end:after]
+        lead = note[max(0, start - 45) : start]
+        marked = re.search(r"helyett|áthelyezésre", between, re.IGNORECASE) or (
+            re.search(r"Áthelyezett", lead, re.IGNORECASE)
+        )
+        other = re.search(r"szelektív|zöld", lead + between, re.IGNORECASE)
+        if not marked or other or re.search(r"\d", between) or len(between) > 45:
+            continue
+        # "01.01. helyett 12.31.": the new day may lie in the year before.
+        target = min(
+            (target.replace(year=target.year + shift) for shift in (-1, 0, 1)),
+            key=lambda when: abs((when - moved).days),
+        )
+        if 0 < abs((target - moved).days) <= 7:
+            moves.append((moved, target))
+    return moves
+
+
+def _weekday_of(word: str) -> int:
+    """The weekday of an inflected name ("keddről", "szerdai")."""
+    stems = ("hét", "ked", "sze", "csü", "pén", "szo", "vas")  # codespell:ignore vas
+    return stems.index(word[:3].lower())
+
+
+def _weekly(weekday: int, first: datetime.date, last: datetime.date) -> set:
+    if first > last:
+        return set()
+    return set(
+        recurrence.recurring_within(
+            recurrence.next_weekday(weekday, on_or_after=first),
+            datetime.timedelta(weeks=1),
+            not_before=first,
+            until=last,
+        )
+    )
+
+
+def _spelled_dates(text: str, year: int) -> list[datetime.date]:
+    """The :data:`_DATE` days in a text; one without a year is ``year``'s."""
+    months = recurrence.month_names("hu")
+    dates = []
+    for y, name, number, day in _DATE_PARTS.findall(text):
+        month = months.index(name.lower()) + 1 if name else int(number)
+        try:
+            dates.append(datetime.date(int(y or year), month, int(day)))
+        except ValueError:
+            continue
+    return dates
+
+
+def _spelled_date(text: str, year: int) -> datetime.date | None:
+    return next(iter(_spelled_dates(text, year)), None)
+
+
+def _listed_moves(
+    text: str, year: int
+) -> dict[datetime.date, list[tuple[datetime.date | None, set[str]]]]:
+    """Mixed-waste collections moved by a list of single days.
+
+    Returns {printed day: [(new day, district codes)]}; the new day is ``None``
+    where the sentence announces a move that cannot be read or that is for
+    blocks of flats. Entries for other waste types only are left out.
+    """
+    moves: dict[datetime.date, list[tuple[datetime.date | None, set[str]]]] = {}
+
+    def add(printed: str, target: datetime.date | None, context: str) -> None:
+        # A move for flats only says nothing of the houses, and one printed
+        # beside the houses' move cannot be told apart from it: such a day is
+        # dropped with nothing added.
+        if re.search(r"lakótelep|társasház|intézmény", context, re.IGNORECASE):
+            target = None
+        if not re.search(r"kommunális|vegyes", context, re.IGNORECASE) and (
+            re.search(r"szelektív|zöld|konyhai|üveg|papír", context, re.IGNORECASE)
+        ):
+            return
+        old = _spelled_date(printed, year)
+        if old is None:
+            return
+        if target is not None:
+            # "2027.12.30. ... 2026.12.29." is a typo for the same year's day.
+            target = min(
+                (target.replace(year=target.year + shift) for shift in (-1, 0, 1)),
+                key=lambda when: abs((when - old).days),
+            )
+            if not 0 < abs((target - old).days) <= 10:
+                target = None
+        codes = {code.lower() for code in re.findall(r"\bK\d{1,2}\b", context)}
+        moves.setdefault(old, []).append((target, codes))
+
+    found = list(_MOVE.finditer(text))
+    sections = list(_MOVE_SECTION.finditer(text))
+    for match in found:
+        # A move listed under another waste type's heading is not ours.
+        above = [
+            s[1].lower()
+            for s in sections
+            if match.start() - 400 < s.start() < match.start()
+        ]
+        if above and above[-1] in ("szelektív", "zöld"):
+            continue
+        tail = re.split(
+            rf"•|Lomtalan|{_DATE}", text[match.end() : match.end() + 90], maxsplit=1
+        )[0]
+        # (The next list's heading is not part of this move.)
+        tail = _MOVE_SECTION.split(tail, maxsplit=1)[0]
+        target = _spelled_date(match["new"], year)
+        old = _spelled_date(match["old"], year)
+        if target and old:
+            shifted = min(
+                (target.replace(year=target.year + shift) for shift in (-1, 0, 1)),
+                key=lambda when: abs((when - old).days),
+            )
+            if shifted.weekday() != _weekday_of(match["day"]):
+                target = None  # the date and the weekday disagree
+        add(match["old"], target, match["mid"] + " " + tail)
+    for match in _MOVE_START.finditer(text):
+        if not any(m.start() <= match.start() < m.end() for m in found):
+            add(match["old"], None, text[match.start() : match.end() + 60])
+    return moves
+
+
+def _apply_moves(
+    dates: set[datetime.date],
+    moves: Mapping[datetime.date, Sequence[tuple[datetime.date | None, set[str]]]],
+    group: str,
+) -> None:
+    """Move a district's collections; drop a day whose new day is unclear."""
+    code = _letters(group)
+    for old, entries in moves.items():
+        if old not in dates:
+            continue
+        relevant = [
+            target
+            for target, codes in entries
+            if not codes or not group or code in codes or not _CODE.fullmatch(group)
+        ]
+        if not relevant:
+            continue
+        dates.discard(old)
+        target = relevant[0]
+        if target is not None and len(set(relevant)) == 1:
+            dates.add(target)
+
+
+def _day_change(
+    text: str, year: int
+) -> tuple[datetime.date, int | None, int | None] | None:
+    """A change of the mixed-waste weekday during the year.
+
+    Returns (day it applies from, old weekday, new weekday); the weekdays are
+    ``None`` where the notice does not give them.
+    """
+    for since in _SINCE_DAY.finditer(text):
+        try:
+            when = datetime.date(int(since[1] or year), int(since[2]), int(since[3]))
+        except ValueError:
+            continue
+        window = text[max(0, since.start() - 110) : since.end() + 150]
+        for match in _DAY_CHANGE.finditer(window):
+            mid = match["mid"]
+            if re.search(r"szelektív|zöld", mid, re.IGNORECASE) and not (
+                mid.lstrip().startswith(",")
+            ):
+                continue
+            old = _weekday_of(match["old"]) if match["old"] else None
+            return when, old, _weekday_of(match["new"])
+        if _CHANGE_UNREAD.search(window):
+            return when, None, None
+    return None
+
+
+def _apply_transition(
+    dates: set[datetime.date], text: str, first: datetime.date, year: int
+) -> set[datetime.date]:
+    """Replace the start of the weekly series by the days a notice lists."""
+    listed = [_spelled_date(m[1], year) for m in _NAMED_DAY.finditer(text)]
+    for match in _DAY_LIST.finditer(text):
+        listed += _spelled_dates(match[1], year)
+    days = [day for day in listed if day is not None]
+    if days:
+        end = max(days)
+        return {d for d in dates if d > end} | {d for d in days if d >= first}
+    if _TRANSITION.search(text):
+        return {d for d in dates if d.month != first.month}
+    return dates
+
+
+def _named_days(
+    head: str, rows: Sequence[tuple[datetime.date, str, str]]
+) -> list[tuple[str, int]]:
+    """A district's own day after the town's list: "Gyapa: CSÜTÖRTÖK".
+
+    Only names the table rows use are taken, and only with a single weekday.
+    """
+    found = []
+    for group in sorted({g for _when, _kind, g in rows if g}):
+        match = re.search(
+            rf"(?<!\w){re.escape(group)}\s*:\s*({_WEEKDAY})(?![\w]|\s*[,–-])",
+            head,
+            re.IGNORECASE,
+        )
+        if match:
+            found.append((group, _weekday_of(match[1])))
+    return found
+
+
+def _mixed_series(text: str, document: Document, settlement: set[str]) -> dict:
+    """{district: collection days} of the weekly mixed round."""
+    series = {
+        group: _weekly(weekday, document.first, document.last)
+        for group, weekday in document.mixed_days.items()
+    }
+    match = _MIXED_DAY.search(text)
+    if not match or document.mixed_by_district:
+        return series
+    note = re.sub(r"\s+", " ", _MIXED_DAY_END.split(match[1], maxsplit=1)[0])
+    if _SEASONAL.search(note):
+        return series  # one weekday would be wrong for part of the year
+    head = _MIXED_HEAD_END.split(note[:_MIXED_HEAD], maxsplit=1)[0]
+    if not head.strip():
+        # "Áthelyezett gyűjtési nap: 2026.01.01., újév csütörtök, 01.03.
+        # szombatra CSÜTÖRTÖK": the day follows the holiday note.
+        ends = [end for _start, end, _date in _note_dates(note, document.year)]
+        head = note[max(ends) : max(ends) + _MIXED_HEAD] if ends else ""
+    head = _MIXED_FLATS.sub(" ", head)
+    first = document.first
+    since = _MIXED_FROM.search(head)
+    after = _AFTER_DAY.search(head)
+    try:
+        if since:
+            first = max(first, datetime.date(*(int(part) for part in since.groups())))
+        elif after:
+            month = recurrence.month(after[2], "hu") or 0
+            start = datetime.date(int(after[1]), month, int(after[3]))
+            first = max(first, start + datetime.timedelta(days="után" in after[0]))
+    except ValueError:
+        return series
+    rules = _mixed_rules(head)
+    changes = list(_AREA_CHANGE.finditer(re.sub(r"\s+", " ", text)))
+    for name, weekday in rules or _named_days(head, document.rows):
+        # "Vizslás- PÉNTEK, Vizslás-Újlak- CSÜTÖRTÖK": beside another area the
+        # settlement's own name is an area too.
+        group = "" if len(rules) == 1 and _letters(name) in settlement else name
+        # The box keeps the day a notice says the area has left: neither is
+        # certain.
+        if group and any(
+            _letters(group) in _letters(change["area"])
+            and _weekday_of(change["old"]) == weekday
+            for change in changes
+        ):
+            document.silent.add(group)
+            continue
+        series[group] = _weekly(weekday, first, document.last)
+    return series
 
 
 def _read_mixed(text: str, document: Document, settlement: set[str]) -> None:
-    match = _MIXED_DAY.search(text)
-    if not match:
+    """Expand the weekly mixed round, as altered by the PDF's notices."""
+    flat = re.sub(r"\s+", " ", text)
+    year = document.year
+    series = _mixed_series(text, document, settlement)
+    if not series:
         return
-    note = re.sub(r"\s+", " ", _MIXED_DAY_END.split(match[1], maxsplit=1)[0])
-    day_pattern = "|".join(recurrence.weekday_names("hu"))
-    # "Vizslás- PÉNTEK, Vizslás-Újlak- CSÜTÖRTÖK": a weekday per district.
-    rules: list[tuple[str, int | None]] = [
-        (name.strip(), recurrence.weekday(day, "hu"))
-        for name, day in re.findall(
-            rf"([^,]+?)\s*-\s*({day_pattern})\b", note, re.IGNORECASE
-        )
-    ]
-    if not rules:
-        found = {
-            recurrence.weekday(day, "hu")
-            for day in re.findall(rf"\b({day_pattern})\b", note, re.IGNORECASE)
-        }
-        if len(found) != 1:
-            return  # the day depends on the street
-        rules = [("", found.pop())]
-    for name, weekday in rules:
-        if weekday is None:
-            continue
-        group = "" if _letters(name) in settlement else name
-        start = recurrence.next_weekday(weekday, on_or_after=document.first)
-        for when in recurrence.recurring_within(
-            start,
-            datetime.timedelta(weeks=1),
-            not_before=document.first,
-            until=document.last,
-        ):
-            document.rows.append((when, MIXED, group))
+    announced = _NEW_DAY.search(flat)
+    change = _day_change(flat, year)
+    match = _MIXED_DAY.search(text)
+    note = re.sub(r"\s+", " ", match[1]) if match else ""
+    note = _MIXED_DAY_END.split(note, maxsplit=1)[0]
+    listed = _listed_moves(flat, year)
+    # "01.01. helyett 01.03.": moves written beside the weekday.
+    helyett = _mixed_moves(note, year)
+    for group, dates in series.items():
+        weekdays = {date.weekday() for date in dates}
+        if announced and weekdays != {_weekday_of(announced[1])}:
+            continue  # the cover notice and the calendar page disagree
+        if change:
+            since, old, new = change
+            before = {d for d in dates if d < since}
+            if (
+                old is not None
+                and new is not None
+                and len(series) == 1
+                and weekdays <= {old, new}
+            ):
+                dates = _weekly(old, document.first, since - datetime.timedelta(1))
+                dates |= _weekly(new, since, document.last)
+            elif new is None or weekdays <= {new}:
+                dates = dates - before
+            else:
+                continue
+        dates = _apply_transition(dates, flat, document.first, year)
+        moved = dict(listed)
+        for printed, target in helyett:
+            moved.setdefault(printed, [(target, set())])
+        kept = {d for d in dates if document.first <= d <= document.last}
+        _apply_moves(kept, moved, group)
+        name = _as_row_district(group, document.rows, settlement)
+        document.rows.extend((when, MIXED, name) for when in sorted(kept))
+
+
+def _as_row_district(
+    group: str, rows: Sequence[tuple[datetime.date, str, str]], settlement: set[str]
+) -> str:
+    """The district as the table rows spell it.
+
+    "Tamási-Fornád" or "Belterület" under the table is the rows' "Fornád",
+    "belterület".
+    """
+
+    def key(name: str) -> str:
+        words = [w for w in re.split(r"[\s,-]+", name) if _letters(w) not in settlement]
+        return _letters(" ".join(words))
+
+    names = sorted({g for _when, _kind, g in rows if g and key(g) == key(group)})
+    return names[0] if group and key(group) and len(names) == 1 else group
+
+
+def _is_clean_name(name: str) -> bool:
+    """Whether a district name reads like one complete name."""
+    return not (
+        _NAME_NOISE.search(name)
+        or _NAME_CUT.search(name)
+        or name.count("(") != name.count(")")
+        or (name[0].islower() and _loose(name) not in ("belterulet", "kulterulet"))
+    )
+
+
+def _drop_uncertain_moves(text: str, document: Document) -> None:
+    """Drop a table day that a move of unstated scope may concern.
+
+    The day it moves to is not added: the notice may be about another type.
+    """
+    moved = {
+        _spelled_date(match["old"], document.year)
+        for match in _UNTYPED_MOVE.finditer(re.sub(r"\s+", " ", text))
+    }
+    document.rows = [row for row in document.rows if row[0] not in moved]
+
+
+def _inconsistency(document: Document) -> str | None:
+    """Why no district of this document can be given its own days.
+
+    A calendar without districts keeps whatever rows were read. Where it names
+    districts, every table row must have been read; every grouped waste type
+    (the mixed round included) must name them on all its rows, by complete
+    names; and two types either name the same districts or, each having its
+    own series ("S1", "Z1"), none in common. A type without districts must be
+    one row that says it is everybody's, unless the table itself has no
+    districts (only the mixed day differs by area).
+    """
+    groups: dict[str, set[str]] = {}
+    for _when, kind, group in document.rows:
+        groups.setdefault(kind, set()).add(group)
+    named = {kind: names for kind, names in groups.items() if names != {""}}
+    if document.dropped and (named or document.mixed_by_district):
+        return "a waste type's row is split by street or could not be read"
+    if not named:
+        return None
+    if any("" in names for names in named.values()):
+        return "a waste type has rows with and without a district"
+    if any(a != b and a & b for a, b in combinations(named.values(), 2)):
+        return "the waste types' districts only partly agree"
+    if not all(_is_clean_name(name) for names in named.values() for name in names):
+        return "a district's name could not be read completely"
+    table_districts = any(kind != MIXED for kind in named)
+    for kind in groups.keys() - named.keys():
+        if kind != MIXED and table_districts and kind not in document.everyone:
+            return f"the {kind} row does not say which districts it is for"
+    return None
 
 
 def read_document(layout: PdfWordLayout, settlement_param: str) -> Document:
     text = "\n".join(line.text for line in layout.lines)
+    since = _since(text)
     year = _PDF_YEAR.search(text)
-    if not year:
+    if not year and since is None:
         raise ValueError("the calendar PDF names no year")
+    number = since.year if since else int(year[1]) if year else 0
     title = _PDF_TITLE.search(text)
-    names = [settlement_param, title[1] if title else ""]
+    # "Szeged (Felsőváros – Fodorkert)": the part in brackets names districts.
+    heading = title[1].split("(")[0] if title else ""
+    # "Tamási-Fornád" under the settlement "Tamási" is the calendar of one
+    # district: such a heading is not another name of the settlement.
+    param = _letters(settlement_param)
+    if param and param in _letters(heading) and param != _letters(heading):
+        heading = ""
+    names = [settlement_param, heading]
     settlement = {
         _letters(part)
         for name in names
@@ -361,10 +1924,13 @@ def read_document(layout: PdfWordLayout, settlement_param: str) -> Document:
         if _letters(part)
     }
     document = Document(
-        int(year[1]),
-        datetime.date(int(year[1]), 1, 1),
-        datetime.date(int(year[1]), 12, 31),
+        number,
+        datetime.date(number, 1, 1),
+        datetime.date(number, 12, 31),
+        since=since,
     )
+    vocabulary = {_letters(word) for word in text.split()}
+    plans = _street_plans(text)
     for page in sorted({word.page for word in layout.words}):
         words = [w for w in layout.words if w.page == page]
         vectors = [
@@ -372,46 +1938,105 @@ def read_document(layout: PdfWordLayout, settlement_param: str) -> Document:
             for v in layout.vectors
             if v.page == page and 3 < v.y1 - v.y0 < 200 and v.x1 - v.x0 > 3
         ]
-        _read_table(words, vectors, document, settlement)
+        _read_table(words, vectors, document, settlement, vocabulary, plans)
+    _drop_uncertain_moves(text, document)
     _read_mixed(text, document, settlement)
+    if since:
+        document.rows = [row for row in document.rows if row[0] >= since]
+    document.unsupported = _inconsistency(document)
+    if document.unsupported:
+        document.rows = []
     return document
+
+
+def _since(text: str) -> datetime.date | None:
+    """The day a change notice takes effect (``None`` for an annual calendar)."""
+    match = _PDF_SINCE.search(text)
+    month = recurrence.month(match[2], "hu") if match else None
+    if not match or month is None:
+        return None
+    try:
+        return datetime.date(int(match[1]), month, int(match[3]))
+    except ValueError:
+        return None
+
+
+def current_rows(
+    document: Document, documents: Sequence[Document]
+) -> list[tuple[datetime.date, str, str]]:
+    """A calendar's rows that no change notice among ``documents`` replaces.
+
+    From the day a notice takes effect, the rows of the other calendars of
+    its year are dropped: the notice prints the schedule from then on.
+    """
+    cuts = [
+        other.since
+        for other in documents
+        if other is not document
+        and other.since is not None
+        and other.year == document.year
+        and (document.since is None or document.since < other.since)
+    ]
+    return [row for row in document.rows if not cuts or row[0] < min(cuts)]
 
 
 def choose_districts(
     rows: list[tuple[datetime.date, str, str]],
     wanted: str | None,
     argument: str = "district",
+    silent: AbstractSet[str] = frozenset(),
 ) -> list[tuple[datetime.date, str, str]]:
-    """Keep each waste type's rows for the configured district(s)."""
-    names = [_loose(name) for name in (wanted or "").split(";") if _loose(name)]
-    keep: set[tuple[str, str]] = set()
-    for kind in sorted({kind for _when, kind, _group in rows}):
-        groups = sorted({group for _when, k, group in rows if k == kind})
-        if len(groups) == 1:
-            keep.add((kind, groups[0]))
-            continue
-        named = [g for g in groups if g]
-        if not names:
-            if "" in groups:
-                keep.add((kind, ""))
-                continue
+    """Keep the configured district(s)' rows and the town-wide ones.
+
+    Where the calendar names districts there is no default. A name (";"
+    separates several) selects a district only if it is that district's full
+    printed name, ignoring case, accents, punctuation and spaces. Every name
+    must be a district, and every waste type with districts must be matched by
+    exactly one of them. ``silent`` names districts whose mixed round is left
+    out: they can be chosen and get no mixed days.
+    """
+    districts: dict[str, set[str]] = {}
+    for _when, kind, group in rows:
+        if group:
+            districts.setdefault(kind, set()).add(group)
+    if silent:
+        districts.setdefault(MIXED, set()).update(silent)
+    if not districts:
+        return list(rows)
+    every = sorted(set().union(*districts.values()))
+    names = {_key(name): name for name in (wanted or "").split(";") if _key(name)}
+    if not names:
+        listed = "; ".join(
+            f"{kind}: {' / '.join(sorted(groups))}"
+            for kind, groups in sorted(districts.items())
+        )
+        raise SourceArgumentRequiredWithSuggestions(
+            argument,
+            "the collection days differ by district; give the full name for each "
+            f'waste type, separated by ";" ({listed})',
+            every,
+        )
+    if not names.keys() <= {_key(group) for group in every}:
+        raise SourceArgumentNotFoundWithSuggestions(argument, wanted, every)
+    chosen: set[tuple[str, str]] = set()
+    for kind, groups in sorted(districts.items()):
+        matched = sorted(group for group in groups if _key(group) in names)
+        if not matched:
             raise SourceArgumentRequiredWithSuggestions(
-                argument, f"the {kind} collection differs by district", named
+                argument,
+                f"give your {kind} district's full name too (several names are "
+                'separated by ";")',
+                sorted(groups),
             )
-        matched = [
-            g
-            for g in named
-            if any(re.search(rf"\b{re.escape(n)}\b", _loose(g)) for n in names)
-        ]
         if len(matched) > 1:
             raise SourceArgAmbiguousWithSuggestions(argument, wanted, matched)
-        if matched:
-            keep.add((kind, matched[0]))
-        elif "" in groups:
-            keep.add((kind, ""))
-        else:
-            raise SourceArgumentNotFoundWithSuggestions(argument, wanted, named)
-    return [row for row in rows if (row[1], row[2]) in keep]
+        chosen.add((kind, matched[0]))
+    return [row for row in rows if not row[2] or (row[1], row[2]) in chosen]
+
+
+def _key(name: str) -> str:
+    """A district name as compared: no case, accents, punctuation or spaces."""
+    return _letters(name)
 
 
 def current_calendars(
@@ -471,19 +2096,29 @@ class GridCalendarParser(Parser["list[IcsEvent]"]):
         params = source.params if source is not None else {}
         wanted = params.get(self.district) if self.district else None
         responses = response if isinstance(response, (list, tuple)) else [response]
+        documents = [
+            read_document(layout, params.get(self.municipality) or "")
+            for item in responses
+            for layout in self.layout(item, source)
+        ]
         events: list[IcsEvent] = []
-        for item in responses:
-            for layout in self.layout(item, source):
-                document = read_document(layout, params.get(self.municipality) or "")
-                if not document.rows and document.town_wide:
-                    raise SourceArgumentException(
-                        self.municipality,
-                        "This town's calendar lists the collection days of the "
-                        "whole town, with a street plan on a separate page; "
-                        "street-level schedules are not supported.",
-                    )
-                for when, kind, group in choose_districts(
-                    document.rows, wanted, self.district or "district"
-                ):
-                    events.append(IcsEvent(when, kind, None, group or None))
+        for document in documents:
+            rows = current_rows(document, documents)
+            reason = document.unsupported
+            if not reason and not self.district and any(g for _d, _k, g in rows):
+                reason = "the collection days differ by district"
+            if not reason and not document.rows and document.town_wide:
+                reason = (
+                    "it lists the collection days of the whole town, with a "
+                    "street plan on a separate page"
+                )
+            if reason:
+                raise SourceArgumentException(
+                    self.municipality,
+                    "This town's district layout is not supported: " + reason + ".",
+                )
+            for when, kind, group in choose_districts(
+                rows, wanted, self.district or "district", document.silent
+            ):
+                events.append(IcsEvent(when, kind, None, group or None))
         return events
