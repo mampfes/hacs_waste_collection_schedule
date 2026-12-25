@@ -6,7 +6,9 @@ from datetime import datetime, timedelta
 
 from homeassistant.components.calendar import CalendarEntity, CalendarEvent
 from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import MAJOR_VERSION, MINOR_VERSION
 from homeassistant.core import HomeAssistant, callback
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 
@@ -21,6 +23,9 @@ from custom_components.waste_collection_schedule.waste_collection_schedule.colle
 from custom_components.waste_collection_schedule.waste_collection_schedule.source_shell import (
     SourceShell,
 )
+from custom_components.waste_collection_schedule.waste_collection_schedule.waste_types import (
+    ALL_TYPES,
+)
 
 from .const import DOMAIN
 from .init_ui import WCSCoordinator
@@ -29,6 +34,42 @@ from .init_yaml import WasteCollectionApi
 # fmt: on
 
 _LOGGER = logging.getLogger(__name__)
+
+# HA's native calendar has supported entity registry colors since 2026.2.
+_NATIVE_CALENDAR_COLORS = (MAJOR_VERSION, MINOR_VERSION) >= (2026, 2)
+
+
+def _calendar_color_should_update(current, previous, desired):
+    """Preserve manual HA choices unless the WCS color override changes."""
+    if previous is None:
+        return current is None
+    if previous == desired:
+        return False
+    return previous.get("override") != desired["override"] or (
+        current == previous.get("color") and previous.get("color") != desired["color"]
+    )
+
+
+def _dedicated_calendar_color(shell, key, records):
+    """Use the effective color only if all matching collections agree."""
+    override = shell._customize[key].color
+    keys = _calendar_filter_types({key}, records)
+    colors = {
+        event.color
+        for event in records
+        if any(CollectionAggregator.matches_type(event, value) for value in keys)
+    }
+    if not colors and override is not None:
+        colors.add(override)
+    elif not colors:
+        # A declared/canonical type can have no scheduled events yet.
+        colors = {waste_type.color for waste_type in ALL_TYPES if waste_type.id == key}
+    if len(colors) != 1:
+        return None
+    color = colors.pop()
+    if color is None:
+        return None
+    return {"color": color, "override": override}
 
 
 def _calendar_filter_types(keys: set[str] | None, records: list[Collection]):
@@ -57,6 +98,7 @@ class WasteCollectionCalendar(CalendarEntity):
         api: WasteCollectionApi | None = None,
         include_types: set[str] | None = None,
         exclude_types: set[str] | None = None,
+        calendar_color: dict[str, str | None] | None = None,
     ):
         self._api = api
         self._coordinator = coordinator
@@ -66,6 +108,7 @@ class WasteCollectionCalendar(CalendarEntity):
         self._exclude_types = exclude_types
         self._unique_id = unique_id
         self._attr_unique_id = unique_id
+        self._calendar_color = calendar_color
 
         if coordinator:
             self._attr_device_info = coordinator.device_info
@@ -74,12 +117,41 @@ class WasteCollectionCalendar(CalendarEntity):
         """When entity is added to hass."""
         await super().async_added_to_hass()
 
+        self._sync_calendar_color()
+
         if self._coordinator:
             self.async_on_remove(
                 self._coordinator.async_add_listener(
                     self._handle_coordinator_update, None
                 )
             )
+
+    @callback
+    def _sync_calendar_color(self) -> None:
+        """Synchronize only dedicated UI calendars using HA's registry API."""
+        if not _NATIVE_CALENDAR_COLORS or self._calendar_color is None:
+            return
+        registry = er.async_get(self.hass)
+        entry = registry.async_get(self.entity_id)
+        if entry is None:
+            return
+        calendar_options = dict(entry.options.get("calendar", {}))
+        own_options = dict(entry.options.get(DOMAIN, {}))
+        previous = own_options.get("calendar_color")
+        desired = self._calendar_color
+        if _calendar_color_should_update(
+            calendar_options.get("color"), previous, desired
+        ):
+            if calendar_options.get("color") != desired["color"]:
+                calendar_options["color"] = desired["color"]
+                registry.async_update_entity_options(
+                    self.entity_id, "calendar", calendar_options
+                )
+        if previous != desired:
+            # Remember the last WCS intention, not the user's current HA color.
+            # Unrelated reloads then cannot overwrite a manual calendar color.
+            own_options["calendar_color"] = desired
+            registry.async_update_entity_options(self.entity_id, DOMAIN, own_options)
 
     @callback
     def _handle_coordinator_update(self) -> None:
@@ -189,6 +261,11 @@ def create_calendar_entries(
                     name=shell.get_calendar_title_for_type(type),
                     include_types={type},
                     unique_id=calc_unique_calendar_id(shell, type, base_id=base_id),
+                    calendar_color=(
+                        _dedicated_calendar_color(shell, type, records)
+                        if coordinator
+                        else None
+                    ),
                 )
             )
 

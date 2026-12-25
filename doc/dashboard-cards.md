@@ -37,6 +37,19 @@ managed resource (or the extra JavaScript URL in YAML mode). The storage-mode
 resource is integration-managed: deleting it manually does not opt out, and it
 will be re-created the next time Home Assistant starts.
 
+## Native Home Assistant calendar colors
+
+On Home Assistant 2026.2 or newer, a separate calendar created for a waste type
+through the integration configuration uses its effective waste-type color when
+no color has already been selected in Home Assistant. The existing color
+precedence (customization, source, canonical type) is unchanged. An existing or
+manually changed Home Assistant calendar color is kept on ordinary reloads;
+changing or resetting the explicit waste-type color in WCS synchronizes it again.
+A calendar with conflicting collection colors is left unchanged. This does not
+assign separate colors to events within the combined calendar or change YAML
+calendar behavior. Older Home Assistant versions continue to use their existing
+calendar presentation.
+
 ## Customisation
 
 Every card has a visual editor for title, calendars, days ahead (1–366), item limit
