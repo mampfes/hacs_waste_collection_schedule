@@ -32,6 +32,15 @@ from .waste_collection_schedule.source_shell import (
 )
 from .waste_type_overview import KEEP, MODES, apply_modes, overview_rows
 
+RESETTABLE_CUSTOMIZE_FIELDS = (
+    "alias",
+    "icon",
+    "picture",
+    "color",
+    "dedicated_calendar_title",
+    "day_offset",
+)
+
 
 def choices(values, *, multiple=False, custom_value=False):
     sets = {
@@ -622,8 +631,22 @@ class SensorOptionsFlow(OptionsFlow):
         current = self._options.get("customize", {}).get(key, {})
         errors = {}
         if user_input is not None:
-            values = {k: v for k, v in user_input.items() if k != "delete"}
+            reset_fields = user_input.get("reset_fields", [])
+            # Keep the existing empty-field behaviour for ordinary edits. An
+            # explicit reset, however, must not implicitly clear omitted fields.
+            values = dict(current) if reset_fields else {}
+            values.update(
+                {
+                    k: v
+                    for k, v in user_input.items()
+                    if k not in ("delete", "reset_fields")
+                }
+            )
             try:
+                if not set(reset_fields).issubset(RESETTABLE_CUSTOMIZE_FIELDS):
+                    raise ValueError("Invalid customization reset field")
+                for field in reset_fields:
+                    values.pop(field, None)
                 if values.get("color") and not user_input.get("delete"):
                     values["color"] = validate_color(values["color"])
                 else:
@@ -638,7 +661,23 @@ class SensorOptionsFlow(OptionsFlow):
                     customizations[key] = values
                 self._customize_select_idx += 1
                 return await self.async_step_customize()
-        schema = get_customize_schema(current if user_input is None else user_input)
+        suggested = current if user_input is None else user_input
+        if user_input and user_input.get("reset_fields"):
+            suggested = {**current, **user_input}
+        schema = get_customize_schema(suggested)
+        selected_resets = [
+            field
+            for field in (user_input or {}).get("reset_fields", [])
+            if field in RESETTABLE_CUSTOMIZE_FIELDS
+        ]
+        schema[vol.Optional("reset_fields", default=selected_resets)] = SelectSelector(
+            SelectSelectorConfig(
+                options=list(RESETTABLE_CUSTOMIZE_FIELDS),
+                multiple=True,
+                mode=SelectSelectorMode.LIST,
+                translation_key="customize_reset_fields",
+            )
+        )
         schema[vol.Optional("delete", default=False)] = bool
         return self.async_show_form(
             step_id="customize",

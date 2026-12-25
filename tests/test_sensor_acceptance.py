@@ -299,6 +299,81 @@ async def test_overview_new_rules_use_canonical_key(running_entry, ha):
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize(
+    ("running_entry", "key"),
+    [
+        (
+            {
+                "options": {
+                    "customize": {
+                        key: {
+                            "alias": "Blue",
+                            "icon": "mdi:trash-can",
+                            "picture": "/local/bin.png",
+                            "color": "#ABCDEF",
+                            "day_offset": 0,
+                            "show": False,
+                            "use_dedicated_calendar": True,
+                            "dedicated_calendar_title": "Blue calendar",
+                        },
+                        "glass": {"alias": "Glass"},
+                    }
+                }
+            },
+            key,
+        )
+        for key in ("Paper", "paper*")
+    ],
+    indirect=["running_entry"],
+)
+@pytest.mark.parametrize(
+    "fields",
+    [
+        ["color"],
+        ["alias", "icon", "picture"],
+        ["day_offset"],
+        ["dedicated_calendar_title"],
+    ],
+)
+async def test_customize_explicit_field_reset_preserves_rule(
+    running_entry, ha, key, fields
+):
+    entry, _ = running_entry
+    rule = dict(entry.options["customize"][key])
+    other = dict(entry.options["customize"]["glass"])
+    flow = SensorOptionsFlow(entry)
+    flow.hass = ha
+    form = await flow.async_step_waste_types()
+    editor = await flow.async_step_waste_types(form["data_schema"]({"types": [key]}))
+    assert editor["step_id"] == "customize"
+    # Reset wins even when the previous suggested value was submitted again.
+    saved = await flow.async_step_customize(
+        {**{f: rule[f] for f in fields}, "reset_fields": fields}
+    )
+    assert saved["data"]["customize"] == {
+        key: {k: v for k, v in rule.items() if k not in fields},
+        "glass": other,
+    }
+
+
+@pytest.mark.asyncio
+async def test_customize_reset_preserves_selection_on_validation_error(
+    running_entry, ha
+):
+    entry, _ = running_entry
+    flow = SensorOptionsFlow(entry)
+    flow.hass = ha
+    await flow.async_step_waste_types({"types": ["paper"]})
+    error = await flow.async_step_customize({"reset_fields": ["alias"], "color": "bad"})
+    assert error["errors"] == {"base": "invalid_sensor"}
+    assert error["data_schema"]({})["reset_fields"] == ["alias"]
+    saved = await flow.async_step_customize(
+        {"reset_fields": ["alias", "color"], "color": "bad", "day_offset": 0}
+    )
+    assert saved["data"]["customize"]["paper"] == {"day_offset": 0}
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
     "running_entry",
     [
         {
