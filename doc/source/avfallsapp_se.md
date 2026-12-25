@@ -5,6 +5,7 @@ This is a waste collection schedule integration for the Avfallsapp API. Avfallsa
 ## Current supported service providers (Cities)
 <!--Begin of service section-->
 - `soderkoping`: Söderköping
+- `kinda`: Kinda
 - `motala`: Motala
 - `vanersborg`: Vänersborg
 - `upplands-bro`: Upplands-Bro
@@ -23,7 +24,6 @@ Should be possible to add by some minor additions
 `gullspang`: Gullspång
 `habo`: Habo
 `kil`: Kil
-`kinda`: Kinda
 `knivsta`: Knivsta
 `kungsbacka`: Hungsbacka
 `molndal`: Mölndal
