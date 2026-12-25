@@ -15,6 +15,8 @@ class Source(BaseSource):
     URL = "https://www.sandnes.kommune.no/"
     COUNTRY = "no"
     RAISE_ON_EMPTY = True
+    # "Hageavfall" and "Juletre" are both garden waste and can share a day in January.
+    IGNORE_DUPLICATES_DEFAULT = True
     WASTE_TYPES: ClassVar[list] = [
         wt.RECYCLABLES,
         wt.GENERAL_WASTE,
@@ -69,4 +71,5 @@ class Source(BaseSource):
             "Papp og papir": wt.PAPER,
             "Glass og metallemballasje": wt.GLASS,
         },
+        carry_raw_label=True,
     )

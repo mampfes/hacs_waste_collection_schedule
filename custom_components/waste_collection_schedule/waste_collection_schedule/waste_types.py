@@ -505,7 +505,7 @@ GARDEN_WASTE = WasteType(
         ],
         "sl": ["zeleni odrez", "vrtni odpadki", "vejevje", "listje"],
         "da": ["blade", "have affald"],
-        "nb": ["hageavfall"],
+        "nb": ["hageavfall", "juletre"],
         "hr": [
             "zeleni otpad",
             "zelena biomasa",

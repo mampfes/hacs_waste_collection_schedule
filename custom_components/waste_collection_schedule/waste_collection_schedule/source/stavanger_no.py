@@ -7,6 +7,16 @@ from waste_collection_schedule.retrievers import HttpGetRetriever
 from waste_collection_schedule.service.Tommekalender import TommekalenderParser
 from waste_collection_schedule.transformers import RowTransformer
 
+# The calendar only answers to the municipality number. Any other value, including
+# the name it used to accept, is redirected to the address search page.
+_MUNICIPALITY_NUMBERS = {"stavanger": "1103"}
+
+
+def _municipality_number(value: str) -> str:
+    """Translate the municipality name; pass a number through unchanged."""
+    name = str(value).strip()
+    return _MUNICIPALITY_NUMBERS.get(name.casefold(), name)
+
 
 @final
 class Source(BaseSource):
@@ -15,6 +25,8 @@ class Source(BaseSource):
     URL = "https://www.stavanger.kommune.no/"
     COUNTRY = "no"
     RAISE_ON_EMPTY = True
+    # "Hage" and "Juletre" are both garden waste and can share a day in January.
+    IGNORE_DUPLICATES_DEFAULT = True
     WASTE_TYPES: ClassVar[list] = [
         wt.GENERAL_WASTE,
         wt.GARDEN_WASTE,
@@ -28,6 +40,13 @@ class Source(BaseSource):
         "TestcaseI": {
             "id": "57bf9d36-722e-400b-ae93-d80f8e354724",
             "municipality": "Stavanger",
+            "gnumber": "57",
+            "bnumber": "922",
+            "snumber": "0",
+        },
+        "Municipality number": {
+            "id": "57bf9d36-722e-400b-ae93-d80f8e354724",
+            "municipality": "1103",
             "gnumber": "57",
             "bnumber": "922",
             "snumber": "0",
@@ -50,7 +69,7 @@ class Source(BaseSource):
         params=lambda id, municipality, gnumber, bnumber, snumber, **_: {
             "ids": id,
             "id": id,
-            "municipality": municipality,
+            "municipality": _municipality_number(municipality),
             "gnumber": gnumber,
             "bnumber": bnumber,
             "snumber": snumber,
@@ -68,4 +87,5 @@ class Source(BaseSource):
             "Plastemballasje": wt.RECYCLABLES,
             "Glass og metallemballasje": wt.GLASS,
         },
+        carry_raw_label=True,
     )
