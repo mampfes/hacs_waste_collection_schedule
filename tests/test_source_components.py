@@ -25,6 +25,23 @@ SOURCES_TO_EXCLUDE = ["__init__.py", "example.py"]
 SOURCES_EXCLUDE_TEST_CASE_CHECK = ["multiple"]
 
 
+def test_bohdanec_replays_current_and_next_year_calendars():
+    import cassette
+    from fixtures_support import fixture_path
+    from freezegun import freeze_time
+    from waste_collection_schedule.source.laznebohdanec_cz import Source
+
+    case = "Lázně Bohdaneč"
+    with (
+        cassette.replaying(fixture_path("laznebohdanec_cz", case)),
+        freeze_time("2026-12-25"),
+    ):
+        entries = Source(**Source.TEST_CASES[case]).fetch()
+
+    assert len(entries) == 131
+    assert {entry.date.year for entry in entries} == {2026, 2027}
+
+
 def test_avfallsapp_temab_config_flow_searches_addresses_after_device_registration() -> (
     None
 ):

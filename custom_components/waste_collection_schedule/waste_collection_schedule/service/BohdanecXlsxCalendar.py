@@ -1,11 +1,14 @@
 """BohdanecXlsxCalendar retrieval and parsing, using the pipeline HTTP session."""
 
 import datetime as dt
+import logging
 import re
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
-from urllib.parse import urljoin
+from urllib.parse import parse_qs, urljoin, urlsplit
 
+from bs4 import BeautifulSoup
 from curl_cffi import requests
 
 from waste_collection_schedule.base_source import BaseSource
@@ -16,6 +19,42 @@ OFFICIAL_PAGE_URL = "https://lazne.bohdanec.cz/svozovy%2Dkalendar/ms-2523"
 
 HEADERS = {"user-agent": "Mozilla/5.0"}
 MAX_FILE_BYTES = 1 * 1024 * 1024
+_LOGGER = logging.getLogger(__name__)
+_INTERSTITIAL_TEXT = "Pro zobrazení požadované stránky"
+_HOST = "lazne.bohdanec.cz"
+_EXPIRY_WARNING_DAYS = 30
+
+
+@dataclass(frozen=True)
+class _CalendarLink:
+    url: str
+    year: int | None = None
+
+
+@dataclass(frozen=True)
+class _CalendarDocument:
+    content: bytes
+    link: _CalendarLink | None = None
+
+
+@dataclass
+class _CalendarState:
+    links: list[_CalendarLink] = field(default_factory=list)
+    last_dates: dict[int, dt.date] = field(default_factory=dict)
+    fallback_active: bool = False
+    warned_end: dt.date | None = None
+
+
+def _state(source: BaseSource) -> _CalendarState:
+    # Pipeline components are shared by all instances; remember data on the
+    # individual source so configurations cannot share fallback URLs.
+    state = getattr(source, "_bohdanec_state", None)
+    if state is None:
+        state = _CalendarState()
+        setattr(source, "_bohdanec_state", state)  # noqa: B010
+    return state
+
+
 MONTHS = {
     "Leden": 1,
     "Únor": 2,
@@ -63,56 +102,98 @@ def _extract_year(rows: dict[int, dict[int, str]]) -> int:
     raise ValueError("Year not found in XLSX.")
 
 
-def _download_xlsx(url: str, session: requests.Session) -> bytes:
-    r = session.get(url, timeout=30, headers=HEADERS)
+def _official_url(url: str) -> bool:
+    parsed = urlsplit(url)
+    return parsed.scheme == "https" and parsed.netloc.lower() == _HOST
+
+
+def _get_official(url: str, session: requests.Session, headers: dict[str, str]):
+    # Validate the target before each hop, including HTTP redirects.
+    for _ in range(4):
+        if not _official_url(url):
+            raise ValueError("Calendar link is outside the official city website")
+        response = session.get(url, timeout=30, headers=headers, allow_redirects=False)
+        if response.status_code not in (301, 302, 303, 307, 308):
+            response.raise_for_status()
+            return response
+        location = response.headers.get("Location")
+        if not location:
+            raise ValueError("City website returned a redirect without a location")
+        url = urljoin(url, location)
+    raise ValueError("Too many redirects on the city website")
+
+
+def _download_xlsx(
+    url: str, session: requests.Session, *, official: bool = False
+) -> bytes:
+    r = (
+        _get_official(url, session, HEADERS)
+        if official
+        else session.get(url, timeout=30, headers=HEADERS)
+    )
     r.raise_for_status()
     content_length = r.headers.get("Content-Length")
     if content_length and int(content_length) > MAX_FILE_BYTES:
         raise ValueError(f"XLSX file is too large (> {MAX_FILE_BYTES} bytes): {url}")
     if len(r.content) > MAX_FILE_BYTES:
         raise ValueError(f"XLSX file is too large (> {MAX_FILE_BYTES} bytes): {url}")
+    if not r.content.startswith(b"PK\x03\x04"):
+        raise ValueError(f"URL does not point to an XLSX file: {url}")
     return r.content
 
 
-def _discover_xlsx_url(page_url: str, session: requests.Session) -> str:
-    r = session.get(page_url, timeout=30, headers=HEADERS)
-    r.raise_for_status()
-    html = r.text
-    anchors = re.findall(
-        "<a[^>]+href=[\"\\']([^\"\\']+)[\"\\'][^>]*>(.*?)</a>",
-        html,
-        flags=re.IGNORECASE | re.DOTALL,
-    )
+def _discover_xlsx_urls(
+    page_url: str, session: requests.Session
+) -> list[_CalendarLink]:
+    page = _get_official(page_url, session, HEADERS)
+    soup = BeautifulSoup(page.text, "html.parser")
+    if _INTERSTITIAL_TEXT in soup.get_text(" "):
+        targets = []
+        for anchor in soup.find_all("a", href=True):
+            target = urljoin(str(page.url), str(anchor["href"]))
+            parsed = urlsplit(target)
+            if (
+                _official_url(target)
+                and parsed.path.lower() == "/vismo/osnova.asp"
+                and parse_qs(parsed.query).get("id_osnovy") == ["2523"]
+                and parse_qs(parsed.query).get("xpr") == ["1"]
+            ):
+                targets.append(target)
+        if len(set(targets)) != 1:
+            raise ValueError("City website returned an invalid confirmation link")
+        page = _get_official(targets[0], session, {**HEADERS, "Referer": str(page.url)})
+        soup = BeautifulSoup(page.text, "html.parser")
+        if _INTERSTITIAL_TEXT in soup.get_text(" "):
+            raise ValueError("City website still requires confirmation")
 
-    def score_link(href: str, text: str) -> int:
-        h = href.lower()
-        t = re.sub("\\s+", " ", text).strip().lower()
-        score = 0
-        if ".xlsx" in h:
-            score += 10
-        if "file.ashx" in h:
-            score += 3
-        if "xlsx" in t:
-            score += 5
-        if "svoz" in t:
-            score += 3
-        if "kalend" in t:
-            score += 3
-        return score
-
-    ranked: list[tuple[int, str]] = []
-    for href, text in anchors:
-        h = href.lower()
-        if ".xlsx" in h or "file.ashx" in h:
-            ranked.append((score_link(href, text), href))
-    if ranked:
-        ranked.sort(reverse=True, key=lambda x: x[0])
-        return urljoin(page_url, ranked[0][1])
-    hrefs = re.findall("href=[\"\\']([^\"\\']+)[\"\\']", html, flags=re.IGNORECASE)
-    candidates = [h for h in hrefs if ".xlsx" in h.lower() or "file.ashx" in h.lower()]
-    if not candidates:
-        raise ValueError("No XLSX link found on the page")
-    return urljoin(page_url, candidates[0])
+    links: dict[str, _CalendarLink] = {}
+    for anchor in soup.find_all("a", href=True):
+        label = " ".join(anchor.get_text(" ", strip=True).split())
+        target = urljoin(str(page.url), str(anchor["href"]))
+        path = urlsplit(target).path.lower()
+        if not _official_url(target) or not re.search(
+            r"svozový\s+kalendář", label, re.I
+        ):
+            continue
+        if not (
+            path.endswith(".xlsx")
+            or (path.endswith("/file.ashx") and "xlsx" in label.lower())
+        ):
+            continue
+        match = re.search(r"\b(20\d{2})\b", label)
+        links[target] = _CalendarLink(target, int(match.group(1)) if match else None)
+    if not links:
+        raise ValueError("No XLSX waste collection calendar found on the city page")
+    # The city may retain archived annual documents. Do not fetch a growing
+    # archive on each refresh; keep undated links for validation by the parser.
+    relevant = [
+        link
+        for link in links.values()
+        if link.year is None or link.year >= dt.date.today().year
+    ]
+    if not relevant:
+        raise ValueError("Published waste collection calendars have expired")
+    return relevant
 
 
 class _CalendarClient:
@@ -123,11 +204,11 @@ class _CalendarClient:
         self._file = file
         self._official_url = OFFICIAL_PAGE_URL
 
-    def retrieve(self) -> bytes:
+    def retrieve(self, state: _CalendarState) -> list[_CalendarDocument]:
         session = self._session
         try:
             if self._url:
-                return _download_xlsx(self._url, session)
+                return [_CalendarDocument(_download_xlsx(self._url, session))]
             if self._file:
                 path = Path(self._file)
                 if not path.exists():
@@ -136,9 +217,35 @@ class _CalendarClient:
                     raise ValueError(
                         f"XLSX file is too large (> {MAX_FILE_BYTES} bytes): {path.resolve()}"
                     )
-                return path.read_bytes()
-            url = _discover_xlsx_url(self._official_url, session)
-            return _download_xlsx(url, session)
+                return [_CalendarDocument(path.read_bytes())]
+            try:
+                links = _discover_xlsx_urls(self._official_url, session)
+            except (requests.RequestsError, ValueError) as exc:
+                if not state.links:
+                    raise
+                if not state.fallback_active:
+                    _LOGGER.warning(
+                        "Calendar discovery failed; using last verified URLs: %s", exc
+                    )
+                state.fallback_active = True
+                links = [
+                    link
+                    for link in state.links
+                    if link.year is None
+                    or state.last_dates.get(link.year, dt.date.min) >= dt.date.today()
+                ]
+                if not links:
+                    raise ValueError(
+                        "Last verified waste collection calendars have expired"
+                    ) from exc
+            else:
+                state.fallback_active = False
+            return [
+                _CalendarDocument(
+                    _download_xlsx(link.url, session, official=True), link
+                )
+                for link in links
+            ]
         except requests.RequestsError as exc:
             raise ValueError(
                 "Failed to download XLSX. Please check if the city webpage or XLSX link is still available."
@@ -201,7 +308,7 @@ class CalendarRetriever(RetrieverFunc):
     def __call__(self, source: BaseSource) -> Any:
         client = _CalendarClient(**source.params)
         client._session = source.session
-        return client.retrieve()
+        return client.retrieve(_state(source))
 
 
 class CalendarParser(Parser[list[dict[str, Any]]]):
@@ -212,4 +319,41 @@ class CalendarParser(Parser[list[dict[str, Any]]]):
             raise ValueError("Calendar parser requires a source")
         client = _CalendarClient(**source.params)
         client._session = source.session
-        return client.parse(response, source)
+        state = _state(source)
+        entries = []
+        links = []
+        last_dates: dict[int, dt.date] = {}
+        for document in response:
+            records = client.parse(document.content, source)
+            if not records:
+                raise ValueError("XLSX contains no waste collection dates")
+            year = records[0]["date"].year
+            if document.link is not None:
+                if document.link.year is not None and document.link.year != year:
+                    raise ValueError("Calendar year does not match the advertised year")
+                links.append(_CalendarLink(document.link.url, year))
+            last_dates[year] = max(
+                last_dates.get(year, dt.date.min), max(row["date"] for row in records)
+            )
+            entries.extend(records)
+        today = dt.date.today()
+        end = max(last_dates.values(), default=dt.date.min)
+        if links and any(
+            last >= today and year not in last_dates
+            for year, last in state.last_dates.items()
+        ):
+            raise ValueError("Previously available calendar year is missing")
+        if end < today and links:
+            raise ValueError(f"Published waste collection calendar expired on {end}")
+        if (
+            end <= today + dt.timedelta(days=_EXPIRY_WARNING_DAYS)
+            and state.warned_end != end
+        ):
+            _LOGGER.warning(
+                "Waste collection calendar ends on %s; check for a new calendar", end
+            )
+            state.warned_end = end
+        if links:
+            state.links = links
+            state.last_dates = last_dates
+        return entries
