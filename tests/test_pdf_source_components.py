@@ -2666,6 +2666,115 @@ def test_marker_calendar_below_binds_symbols_to_the_day_number_heading_the_cell(
     assert parser._anchors_of(legend, days) == []
 
 
+def _month_grid_with_week_numbers(x, y, first_column, days, first_week):
+    """A month's day numbers, seven to a row, week numbers left of each row."""
+    from waste_collection_schedule.service.PdfMarkerCalendar import _Anchor
+
+    cells = [
+        _Anchor(
+            0,
+            day,
+            x + 26 * ((day - 1 + first_column) % 7 + 1),
+            y - 17 * ((day - 1 + first_column) // 7),
+        )
+        for day in range(1, days + 1)
+    ]
+    weeks = [
+        _Anchor(0, first_week + row, x, y - 17 * row)
+        for row in range(5)
+        if first_week + row <= 31
+    ]
+    return cells, weeks
+
+
+def test_marker_calendar_binds_grids_with_uneven_headings_and_week_numbers():
+    from waste_collection_schedule.parsers import PdfTextFragment
+    from waste_collection_schedule.service.PdfMarkerCalendar import (
+        MarkerCalendarParser,
+        _Anchor,
+    )
+
+    # Week numbers up to 31 read as days and narrow the gap between the grids.
+    july, july_weeks = _month_grid_with_week_numbers(20, 720, 3, 31, 26)
+    august, august_weeks = _month_grid_with_week_numbers(240, 720, 6, 31, 30)
+    margin = [_Anchor(0, 3, 466, 700), _Anchor(0, 21, 490, 700)]
+    words = [
+        PdfTextFragment(0, "JUILLET", 77, 757),
+        PdfTextFragment(0, "AOÛT", 283, 762),  # set 5 points higher
+    ]
+    months, first = MarkerCalendarParser([], placement="cell")._months_from_headings(
+        words, [*july, *july_weeks, *august, *august_weeks, *margin]
+    )
+    assert first == 7
+    assert {months[a] for a in july} == {7}
+    assert {months[a] for a in august} == {8}
+
+
+def test_marker_calendar_reads_split_and_overpainted_cells(monkeypatch):
+    from waste_collection_schedule.parsers import (
+        PdfTextFragment,
+        PdfVector,
+        PdfWordLayout,
+    )
+    from waste_collection_schedule.service import PdfMarkerCalendar
+
+    red, green, blue = (0.9, 0.1, 0.1), (0.1, 0.9, 0.1), (0.1, 0.1, 0.9)
+    words = [
+        PdfTextFragment(0, "2027", 20, 800),
+        PdfTextFragment(0, "MARS", 60, 757),
+        PdfTextFragment(0, "AVRIL", 280, 757),
+    ]
+    for x, first_column, days in ((20, 0, 31), (240, 3, 30)):
+        cells, _ = _month_grid_with_week_numbers(x, 720, first_column, days, 40)
+        words.extend(PdfTextFragment(0, str(a.day), a.x, a.y) for a in cells)
+
+    def fill(x0, y0, x1, y1, color):
+        return PdfVector(0, x0, y0, x1, y1, None, color)
+
+    vectors = [
+        # Mondays 1 to 22 March: two strips, the red one painted over on the 8th.
+        fill(33, 661, 46, 728, red),
+        fill(46, 661, 59, 728, green),
+        fill(33, 695, 59, 711, green),
+        # Thursday 4 March: three strips, one collection each.
+        fill(111, 712, 119.7, 729, red),
+        fill(119.7, 712, 128.4, 729, green),
+        fill(128.4, 712, 137, 729, blue),
+        # Neighbouring full cells stay two days: 9 and 10 March.
+        fill(59, 695, 85, 711, blue),
+        fill(85, 695, 111, 711, red),
+    ]
+
+    class _Layout:
+        def __init__(self, **_kwargs):
+            pass
+
+        def __call__(self, _response, _source):
+            return [PdfWordLayout(words, words, vectors)]
+
+    monkeypatch.setattr(PdfMarkerCalendar, "PdfWordLayoutParser", _Layout)
+    size = {"width": (1.0, 300.0), "height": (1.0, 300.0)}
+    rows = PdfMarkerCalendar.MarkerCalendarParser(
+        [
+            PdfMarkerCalendar.Marker("red", red, **size),
+            PdfMarkerCalendar.Marker("green", green, **size),
+            PdfMarkerCalendar.Marker("blue", blue, **size),
+        ],
+        placement="cell",
+        year_pattern=r"(20\d\d)",
+        min_markers=1,
+    )(type("Response", (), {"url": "x"})())
+    found: dict[str, list[int]] = {}
+    for day, label in rows:
+        assert (day.year, day.month) == (2027, 3)
+        found.setdefault(label, []).append(day.day)
+    assert found == {
+        "red": [1, 4, 10, 15, 22],
+        "green": [1, 4, 8, 15, 22],
+        "blue": [4, 9],
+    }
+
+
 def test_marker_calendar_page_headings_accept_a_lone_heading_over_a_month():
     from waste_collection_schedule.parsers import PdfTextFragment
     from waste_collection_schedule.service.PdfMarkerCalendar import (
