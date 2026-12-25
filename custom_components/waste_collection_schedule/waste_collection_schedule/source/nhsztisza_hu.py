@@ -33,8 +33,10 @@ the calendars when ``street`` is given, and serves only the settlement it is
 headed with, not its outlying parts. A street gets the dates only where its
 listed weekday is one the calendar prints, or where the calendar's mixed line
 says that weekday's collection is now on another (Fegyvernek 2027: "a hétfői
-gyűjtést, pénteken végezzük", so the Monday streets get Fridays). A list that
-prints no street type at all also answers "Ady Endre utca" with "Ady Endre".
+gyűjtést, pénteken végezzük", so the Monday streets get Fridays). A street typed
+with its type also finds a listed name without one ("Ady Endre utca" the entry
+"Ady Endre"), and a name typed without it the only entry of that name; where two
+listed streets share the name, type it as printed.
 The lists are undated documents of the provider.
 """
 

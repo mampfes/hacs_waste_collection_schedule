@@ -34,15 +34,26 @@ districts, so ``street`` (with ``house_number`` where a street is split, e.g.
 calendars with that list are read (2027 on): the 2026 one has none and needs
 ``district``. A given ``district`` wins over ``street``.
 
-Known gaps: only the first calendar link of a settlement is read. The provider
-links change notices beside several 2026 calendars (from October, November or
-December), which are not read, so dates late in 2026 can be wrong there. In
-Békésszentandrás the notice moves mixed-waste days and renumbers the districts
-from 2 November 2026: enter the district as the 2027 calendar numbers it, and
-do not rely on the 2026 mixed-waste dates.
+For Elek, Füzesgyarmat, Kétegyháza, Sarkad, Szabadkígyós, Újkígyós and Vésztő
+the search also links a district list ("Körzet link", dated 2025 or undated),
+read by :func:`~waste_collection_schedule.service.HuStreetTable.read_zone_list`
+when ``street`` is given: the street's zones pick the calendar's districts (in
+Szabadkígyós and Újkígyós, whose calendars print "Monday, Wednesday" only, its
+weekday gives the mixed-waste days). Other towns' lists are not used: they
+cannot be read completely, or are older than a regrouping (Békésszentandrás,
+Gyomaendrőd) or than one town-wide mixed day (Körösladány).
 
-Not supported: Szarvas. Gyomaendrőd's 2026 calendar gives mixed waste only for
-some districts. The link of Kardoskút's 2027 calendar is dead.
+Mid-year change notices (linked as "Naptár link (Novembertől)" etc.) are read
+by :mod:`~waste_collection_schedule.service.HuChangeNotice`. A notice replaces
+the annual dates of the types it names from the day it takes effect; a type
+whose new days it does not tell clearly (districts regrouped, e.g.
+Békésszentandrás mixed waste from 2 November 2026, or Gyomaendrőd and
+Berettyóújfalu) has no dates from that day. The new street lists printed in
+such notices are not used.
+
+Known gaps: only the first calendar link of a settlement is read. Szarvas is
+not supported. Gyomaendrőd's 2026 calendar cannot be read. The link of
+Kardoskút's 2027 calendar is dead.
 """
 
 from __future__ import annotations
@@ -52,7 +63,7 @@ import re
 from typing import Any, ClassVar, final
 from urllib.parse import urljoin
 
-from waste_collection_schedule import parsers, retrievers
+from waste_collection_schedule import lookups, parsers, recurrence, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import (
@@ -69,16 +80,41 @@ from waste_collection_schedule.exceptions import (
 )
 from waste_collection_schedule.field_terms import POSTCODE
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.service.HuChangeNotice import (
+    ChangeNotices,
+    LinkListRetriever,
+    marked_params,
+)
 from waste_collection_schedule.transformers import ICSTransformer
 
 _HOME_URL = "https://tappe.hu/"
 
 # var naptar27T1ajax = {"ajaxurl":"https:\/\/tappe.hu\/wp-admin\/admin-ajax.php","nonce":"2681972dbd"};
+# The district list beside a calendar ("Körzet link").
+_ZONE_LIST = re.compile(r"korzet[^/]*\.pdf", re.IGNORECASE)
+# Towns whose list reads completely and matches the calendars' districts. The
+# others are unreadable, or older than a regrouping (Békésszentandrás,
+# Gyomaendrőd) or than a town-wide day (Körösladány).
+_LIST_TOWNS = frozenset(
+    lookups.normalize_loose(town)
+    for town in (
+        "Elek",
+        "Füzesgyarmat",
+        "Kétegyháza",
+        "Sarkad",
+        "Szabadkígyós",
+        "Újkígyós",
+        "Vésztő",
+    )
+)
+
 _PERIOD = re.compile(
     r"var\s+naptar((\d\d)\w*?)ajax\s*=\s*\{\s*\"ajaxurl\"\s*:\s*\"([^\"]+)\"\s*,"
     r"\s*\"nonce\"\s*:\s*\"([^\"]+)\"",
 )
 _POSTAL_CODE = re.compile(r"irányítószám:\s*(\d{4})")
+# "Naptár link (Novembertől):" beside a change notice.
+_NOTICE_LABEL = re.compile(r"\((\w+?)-?t[őóo]l\)")
 
 
 def _periods(response: Any, *_keys: Any, **_params: Any) -> list[tuple[str, str, str]]:
@@ -94,37 +130,85 @@ def _periods(response: Any, *_keys: Any, **_params: Any) -> list[tuple[str, str,
     return [by_year[year][period] for year in years for period in sorted(by_year[year])]
 
 
-def _calendar(
+def _documents(
     response: Any,
     period: tuple[str, str, str],
     periods: list[tuple[str, str, str]],
     **params: Any,
-) -> str | None:
-    """The settlement's calendar PDF in one period (None: not listed in it)."""
-    by_code: dict[str, str] = {}
+) -> list[tuple[str, dict[str, str]]]:
+    """The settlement's PDFs in one period: [(url, query)].
+
+    The calendar first, then the change notices linked beside it, marked with
+    the month they apply from. Empty where the period lists no calendar.
+    """
+    by_code: dict[str, tuple[str, set[tuple[str, int]]]] = {}
+    lists: list[str] = []
     blocks = parsers.HtmlParser('div[class$="-detail"]')(response)
     if not blocks and period == periods[-1]:
         raise SourceArgumentNotFound("municipality", params.get("municipality"))
     for block in blocks:
-        link = block.select_one("a[href]")
         code = _POSTAL_CODE.search(block.get_text(" ", strip=True))
-        if link is not None:
+        calendar = None
+        notices = set()
+        for link, label in _labelled_links(block):
             url = urljoin(str(response.url), str(link["href"]))
-            by_code.setdefault(code[1] if code else "", url)
+            since = _NOTICE_LABEL.search(label)
+            if since:
+                # (A month not told leaves the whole year to the notice.)
+                month = recurrence.month(since[1], "hu") or 1
+                notices.add((url, month))
+            elif calendar is None:
+                calendar = url
+        for link in block.select("a[href]"):
+            url = urljoin(str(response.url), str(link["href"]))
+            if _ZONE_LIST.search(url) and url not in lists:
+                lists.append(url)
+        if calendar is not None:
+            found = by_code.setdefault(code[1] if code else "", (calendar, set()))
+            found[1].update(notices)
     if not by_code:
         # Listed without a calendar: not published yet, or another provider's.
-        return None
-    if len(set(by_code.values())) == 1:
-        return next(iter(by_code.values()))
-    # One calendar per postal code.
-    wanted = str(params.get("postcode") or "").strip()
-    if wanted in by_code:
-        return by_code[wanted]
-    if wanted:
-        raise SourceArgumentNotFoundWithSuggestions("postcode", wanted, sorted(by_code))
-    raise SourceArgumentRequiredWithSuggestions(
-        "postcode", "this settlement has a calendar per postal code", sorted(by_code)
+        return []
+    if len({url for url, _ in by_code.values()}) == 1:
+        calendar = next(iter(by_code.values()))[0]
+        notices = set().union(*(found for _, found in by_code.values()))
+    else:
+        # One calendar per postal code.
+        wanted = str(params.get("postcode") or "").strip()
+        if wanted and wanted not in by_code:
+            raise SourceArgumentNotFoundWithSuggestions(
+                "postcode", wanted, sorted(by_code)
+            )
+        if not wanted:
+            raise SourceArgumentRequiredWithSuggestions(
+                "postcode",
+                "this settlement has a calendar per postal code",
+                sorted(by_code),
+            )
+        calendar, notices = by_code[wanted]
+    year = 2000 + int(period[0][:2])
+    town = lookups.normalize_loose(params.get("municipality") or "")
+    return (
+        [(calendar, {})]
+        + [(url, marked_params(year, month)) for url, month in sorted(notices)]
+        # One list serves every year, so it is fetched once, with the newest.
+        + (
+            [(url, {}) for url in lists[:1]]
+            if params.get("street") and town in _LIST_TOWNS and period == periods[-1]
+            else []
+        )
     )
+
+
+def _labelled_links(block: Any) -> list[tuple[Any, str]]:
+    """The block's calendar links with the text printed before each."""
+    links = []
+    for link in block.select("a[href]"):
+        holder = link.parent if link.parent.name == "u" else link
+        label = str(holder.previous_sibling or "")
+        if "Naptár link" in label:
+            links.append((link, label))
+    return links
 
 
 @final
@@ -146,6 +230,7 @@ class Source(BaseSource):
         "Elek Sz1, Z1": {"municipality": "Elek", "district": "Sz1; Z1"},
         "Sarkad Sz1, Z1, K1": {"municipality": "Sarkad", "district": "Sz1; Z1; K1"},
         "Békésszentandrás K2": {"municipality": "Békésszentandrás", "district": "K2"},
+        "Elek street": {"municipality": "Elek", "street": "Árpád u."},
     }
 
     ERROR_TEST_CASES: ClassVar[dict] = {
@@ -174,40 +259,41 @@ class Source(BaseSource):
             "one per type separated by ';' (e.g. Elek: 'Sz1; Z1', Békéscsaba: "
             "'K1', Sarkad: 'Sz1; Z1; K1', Gyula: 'Sz1; Z1; K-1' with the "
             "hyphen, Békés and Orosháza: 'K1' to 'K5', Berettyóújfalu: "
-            "'SZ1; K1', Békésszentandrás: 'K1', 'K2' or 'K3'). Berettyóújfalu "
-            "has dates from 2027 only. Change notices the provider links beside "
-            "a 2026 calendar are not read, so dates late in 2026 can be wrong. "
-            "Békésszentandrás renumbered its districts on 2 November 2026: use "
-            "the 2027 number, and do not rely on its 2026 mixed waste dates. "
-            "From 2027 you can instead leave 'District' empty there and enter "
-            "'Street' as printed in the calendar's list, with 'House number' "
-            "where the street is split (e.g. 'Arany János utca' 13)."
+            "'SZ1; K1', Békésszentandrás: 'K1', 'K2' or 'K3'). In Elek, "
+            "Füzesgyarmat, Kétegyháza, Sarkad, Szabadkígyós, Újkígyós and "
+            "Vésztő you can instead leave 'District' empty and enter 'Street' "
+            "as the 'Körzet link' list prints it (e.g. Sarkad 'Ady Endre u.'); "
+            "Szabadkígyós and Újkígyós need it for the mixed waste dates. In "
+            "Békésszentandrás 'Street' works the same way from 2027, with "
+            "'House number' where the street is split (e.g. 'Arany János utca' "
+            "13). Change notices issued during a year are applied; where one "
+            "regroups the districts, the affected waste types have no dates "
+            "for the rest of that year."
         ),
     }
 
-    retrieve = retrievers.FanOutRetriever(
+    retrieve = LinkListRetriever(
         prepare=retrievers.Lookup(_HOME_URL, pick=_periods),
         # Newest first: an argument error of next year's search is raised before
         # an older calendar is downloaded.
         targets=lambda source, periods: periods[::-1],
-        fetch=retrievers.Request(
-            lambda period, periods, url, **_: url,
-            before=[
-                retrievers.Lookup(
-                    lambda period, periods, **_: period[1],
-                    method="POST",
-                    data=lambda period, periods, **params: {
-                        "action": f"naptar{period[0]}_details",
-                        "varos": str(params.get("municipality") or "").strip(),
-                        "nonce": period[2],
-                    },
-                    pick=_calendar,
-                )
-            ],
-            when=lambda period, periods, url, **_: url is not None,
+        links=retrievers.Lookup(
+            lambda period, periods, **_: period[1],
+            method="POST",
+            data=lambda period, periods, **params: {
+                "action": f"naptar{period[0]}_details",
+                "varos": str(params.get("municipality") or "").strip(),
+                "nonce": period[2],
+            },
+            pick=_documents,
         ),
     )
-    parse = grid.GridCalendarParser(street="street", house_number="house_number")
+    parse = grid.GridCalendarParser(
+        street="street",
+        house_number="house_number",
+        street_lists=_ZONE_LIST.pattern,
+        change_notices=ChangeNotices(),
+    )
     transform = ICSTransformer(
         type_value_map={
             grid.MIXED: wt.GENERAL_WASTE,

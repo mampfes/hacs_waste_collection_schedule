@@ -630,3 +630,197 @@ def read_day_table(layout: PdfWordLayout) -> tuple[str, list[Listing]] | None:
     if any(t and _TITLE_WORD.sub(" ", t).strip() != title for t, _ in pages[1:]):
         return None
     return title, [listing for _title, found in pages for listing in found]
+
+
+# TAPPE's district lists ("Körzetek"): streets under zone codes or numbered
+# districts, one layout per town.
+class ZoneStreet(NamedTuple):
+    """A street of one district list: its zone code and/or weekday.
+
+    ``kind`` is "K" (mixed), "SZ" (selective) or "Z" (green).
+    """
+
+    kind: str
+    name: str
+    code: str | None
+    weekday: int | None
+    partial: bool = False
+
+
+_ZONE_CODE = re.compile(r"(K|Sz|SZ|Z)-?(\d)")
+_SECTION_HEAD = re.compile(
+    r"(?P<number>[IVX]+)\.\s*körzet\s*\((?P<day>\w+)\)", re.IGNORECASE
+)
+
+
+def _rows_by_baseline(words: Sequence[PdfTextFragment]) -> list[list[PdfTextFragment]]:
+    """The words of each line, top first, left to right."""
+    rows: list[list[PdfTextFragment]] = []
+    for word in sorted(words, key=lambda w: (w.page, -w.y, w.x)):
+        last = rows[-1][0] if rows else None
+        if last and last.page == word.page and last.y - word.y <= 3:
+            rows[-1].append(word)
+        else:
+            rows.append([word])
+    return [sorted(row, key=lambda w: w.x) for row in rows]
+
+
+def _zone(name: str, kind: str, code: str | None, day: int | None) -> ZoneStreet | None:
+    """One listed name; a bracketed stretch or a house range makes it a part."""
+    name = " ".join(name.split()).strip(" ,;.") if name else ""
+    if name.endswith((" u", " U")):
+        name += "."
+    base = name.split("(")[0].strip()
+    if not base or not base[0].isupper() or len(base) > 60:
+        return None
+    part = bool(_PART.search(name)) or bool(re.search(r"\d+\s*-\s*\d", name))
+    if part:
+        base = re.split(r"\s+\d|-tól|-ig", base)[0].strip()
+    return ZoneStreet(kind, base, code, day, part)
+
+
+def _cell_lists(layout: PdfWordLayout) -> list[ZoneStreet] | None:
+    """A ruled table of street names under zone code headings.
+
+    A heading cell may span several columns; its own borders tell which.
+    """
+    upright = [v for v in layout.vectors if v.x1 - v.x0 < 2 and v.y1 - v.y0 > 5]
+
+    def cell(page: int, x: float, y: float) -> tuple[float, float] | None:
+        rules = [
+            v.x0 for v in upright if v.page == page and v.y0 - 1 <= y + 3 <= v.y1 + 1
+        ]
+        left = [r for r in rules if r <= x + 2]
+        right = [r for r in rules if r > x + 2]
+        return (max(left), min(right)) if left and right else None
+
+    found: list[ZoneStreet] = []
+    for page in sorted({w.page for w in layout.words}):
+        words = [w for w in layout.words if w.page == page]
+        heads = [w for w in words if _ZONE_CODE.fullmatch(w.text)]
+        if not heads or max(h.y for h in heads) - min(h.y for h in heads) > 3:
+            return None
+        spans = []
+        for head in heads:
+            span = cell(page, head.x, head.y)
+            match = _ZONE_CODE.fullmatch(head.text)
+            if span is None or match is None:
+                return None
+            weekday = next(
+                (
+                    _DAYS.index(w.text.casefold())
+                    for w in words
+                    if w.text.casefold() in _DAYS
+                    and 0 < w.y - head.y < 20
+                    and abs(w.x - head.x) < 20
+                ),
+                None,
+            )
+            spans.append((span, match[1].upper(), match[2], weekday, head.x))
+        cells: dict[tuple[float, float, float], list[PdfTextFragment]] = {}
+        for word in words:
+            if word.y >= heads[0].y - 3:
+                continue
+            span = cell(page, word.x, word.y)
+            if span is None:
+                return None
+            cells.setdefault((round(word.y), *span), []).append(word)
+        for (_y, left, right), said in cells.items():
+            middle = (left + right) / 2
+            over = [s for s in spans if s[0][0] <= middle <= s[0][1]]
+            if not over:
+                return None
+            # Headings under one undivided cell (Elek "Sz-1", "Sz-2"): the
+            # nearer one (a heading starts some 25 points left of its middle).
+            _span, kind, number, weekday, _x = min(
+                over, key=lambda s: abs(middle - s[4] - 25)
+            )
+            entry = _zone(_text(said), kind, number, weekday)
+            if entry is None:
+                return None
+            found.append(entry)
+    return found or None
+
+
+def _code_rows(layout: PdfWordLayout) -> list[ZoneStreet] | None:
+    """Vésztő: "street | old name | K-1 | SZ-1 | Z-1 | L-1" rows."""
+    upright = [v for v in layout.vectors if v.x1 - v.x0 < 2 and v.y1 - v.y0 > 5]
+    borders = [sum(g) / len(g) for g in _clusters([v.x0 for v in upright])]
+    if len(borders) < 6:
+        return None
+    found: list[ZoneStreet] = []
+    for row in _rows_by_baseline(layout.words):
+        codes = [m for w in row if (m := _ZONE_CODE.fullmatch(w.text))]
+        if not codes:
+            # Titles and headings stand above the first street of a page.
+            if found and any(w.x < borders[1] for w in row):
+                if not any("KÖRZETEK" in w.text for w in row):
+                    return None
+            continue
+        kinds = [m[1].upper() for m in codes]
+        name = _text([w for w in row if w.x < borders[1] - 2])
+        if sorted(kinds) != ["K", "SZ", "Z"]:
+            return None
+        for match in codes:
+            entry = _zone(name, match[1].upper(), match[2], None)
+            if entry is None:
+                return None
+            found.append(entry)
+    return found or None
+
+
+def _section_lists(layout: PdfWordLayout) -> list[ZoneStreet] | None:
+    """ "I. körzet (hétfő)" headings over comma lists or two columns of names."""
+    sections: list[tuple[int, list[list[PdfTextFragment]]]] = []
+    for row in _rows_by_baseline(layout.words):
+        head = _SECTION_HEAD.fullmatch(" ".join(w.text for w in row))
+        if head:
+            if head["day"].casefold() not in _DAYS:
+                return None
+            sections.append((_DAYS.index(head["day"].casefold()), []))
+        elif sections:
+            sections[-1][1].append(row)
+    if len(sections) < 2:
+        return None
+    paragraphs = any(
+        w.text.endswith(",") for _day, rows in sections for r in rows for w in r
+    )
+    found = []
+    for day, rows in sections:
+        if paragraphs:
+            names = " ".join(w.text for row in rows for w in row).split(",")
+        else:
+            # Two columns, the second right of the middle of an A4 page.
+            names = [
+                " ".join(w.text for w in side)
+                for row in rows
+                for side in (
+                    [w for w in row if w.x < 290],
+                    [w for w in row if w.x >= 290],
+                )
+                if side
+            ]
+        if not names:
+            return None
+        for name in names:
+            entry = _zone(name, "K", None, day)
+            if entry is None:
+                return None
+            found.append(entry)
+    return found
+
+
+def read_zone_list(layout: PdfWordLayout) -> tuple[str, list[ZoneStreet]] | None:
+    """(settlement, streets) of a TAPPE district list, all or nothing."""
+    top = _rows_by_baseline(layout.words)
+    text = " ".join(line.text for line in layout.lines).casefold()
+    if not top or "körzet" not in text:
+        return None
+    title = top[0][0].text
+    if any(_SECTION_HEAD.fullmatch(" ".join(w.text for w in r)) for r in top):
+        found = _section_lists(layout)
+    elif "régi név" in text:
+        found = _code_rows(layout)
+    else:
+        found = _cell_lists(layout)
+    return (title, found) if found else None
