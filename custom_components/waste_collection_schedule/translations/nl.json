@@ -37206,7 +37206,8 @@
           "use_dedicated_calendar": "Eigen kalender gebruiken",
           "day_offset": "Dagverschuiving (alleen dit type)",
           "dedicated_calendar_title": "Titel van eigen kalender",
-          "color": "Kleur (#RRGGBB; leeg = standaard)"
+          "color": "Kleur (#RRGGBB; leeg = standaard)",
+          "reset_fields": "Afzonderlijke instellingen herstellen (optioneel)"
         },
         "data_description": {
           "delete": "Verwijder deze aanpassing.",
@@ -37216,7 +37217,8 @@
           "picture": "Het pad naar een afbeelding voor het ophaaltype.",
           "use_dedicated_calendar": "Vink aan als dit ophaaltype een eigen kalenderentity moet hebben.",
           "day_offset": "Verschuift de datums van dit afvaltype met dit aantal dagen (kan negatief zijn, bijv. -1 = een dag eerder). Vervangt voor dit type de dagverschuiving van de bron. Laat leeg om de dagverschuiving van de bron te gebruiken.",
-          "dedicated_calendar_title": "De titel van de eigen kalenderentity."
+          "dedicated_calendar_title": "De titel van de eigen kalenderentity.",
+          "reset_fields": "Geselecteerde instellingen krijgen hun standaardwaarde terug, ook als hierboven een waarde is ingevuld. Andere wijzigingen worden normaal toegepast."
         }
       },
       "source_settings": {
@@ -37608,6 +37610,16 @@
         "reset": "Standaardwaarden herstellen",
         "duplicate": "Dupliceren als eigen sensor",
         "delete": "Eigen sensor verwijderen"
+      }
+    },
+    "customize_reset_fields": {
+      "options": {
+        "alias": "Alias",
+        "icon": "Icoon",
+        "picture": "Afbeelding",
+        "color": "Kleur",
+        "dedicated_calendar_title": "Titel van eigen kalender",
+        "day_offset": "Dagverschuiving"
       }
     }
   },
