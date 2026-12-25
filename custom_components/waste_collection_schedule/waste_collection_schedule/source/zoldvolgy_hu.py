@@ -10,6 +10,10 @@ Where a row lists the days of several streets' rounds, it is dropped rather
 than returned: Putnok, Sajószentpéter and Felsőzsolca get green waste only,
 Gesztely selective waste only. Edelény, Kazincbarcika, Onga and Ózd have
 nothing left to return and are not supported.
+
+Nine settlements (Berente, Mucsony, Rudabánya ...) print the mixed-waste day
+per housing zone ("társasházas övezet", "családi házas övezet"); they need
+``district``, the zone as printed.
 """
 
 from __future__ import annotations
@@ -21,7 +25,7 @@ from urllib.parse import urljoin
 from waste_collection_schedule import parsers, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import municipality
+from waste_collection_schedule.config_params import district, municipality
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.transformers import ICSTransformer
 
@@ -63,15 +67,22 @@ class Source(BaseSource):
         "Abaújlak": {"municipality": "Abaújlak"},
         "Zubogy": {"municipality": "zubogy"},
         "Szikszó": {"municipality": "Szikszó"},
+        "Berente családi házas": {
+            "municipality": "Berente",
+            "district": "családi házas övezet",
+        },
     }
 
-    PARAMS = (municipality(),)
+    PARAMS = (municipality(), district(optional=True))
 
     HOWTO: ClassVar[dict] = {
         "en": (
             "Enter your settlement as listed on https://zoldvolgy.hu/hulladeknaptar/ "
             "(accents optional, e.g. 'Abaújlak'). Edelény, Kazincbarcika, Onga and "
-            "Ózd have street-dependent days and are not supported."
+            "Ózd have street-dependent days and are not supported. Where the "
+            "calendar prints the mixed-waste day per housing zone (e.g. Berente, "
+            "Mucsony, Rudabánya), also enter the zone as printed; leave it empty "
+            "to be shown the zones on offer."
         ),
     }
 
@@ -80,7 +91,7 @@ class Source(BaseSource):
         targets=lambda source, urls: urls,
         fetch=retrievers.Request(lambda url, urls, **_: url),
     )
-    parse = grid.GridCalendarParser(district=None)
+    parse = grid.GridCalendarParser()
     transform = ICSTransformer(
         type_value_map={
             grid.MIXED: wt.GENERAL_WASTE,

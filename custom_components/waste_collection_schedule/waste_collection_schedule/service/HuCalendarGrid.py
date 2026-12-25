@@ -31,6 +31,10 @@ Rules:
   PÉNTEK", "Szerződés szerint") it is left out. A holiday move printed with it
   ("március 29. helyett március 27.") is applied, a start date ("(2026.07.01-
   től)") respected.
+* A line naming the flats' day beside the houses' ("Társasházak: HÉTFŐ") is
+  left aside. Housing zones named after their days ("KEDD (társasházak)") are
+  districts of the mixed round (left out where the source has no ``district``
+  parameter).
 * Towns split into districts or collection programmes print one row per
   district ("Kisterenye" / "Nagybátony, Maconka"; "Szelektív A. program";
   "Vizslás-Újlak- CSÜTÖRTÖK"), one name beside a pair of rows, several rows
@@ -132,6 +136,24 @@ _MIXED_HEAD_END = re.compile(r"Áthelyezett|kivéve|Figyelem|áthelyezés", re.I
 # A remark on blocks of flats, whose containers are emptied more often:
 # "(társasházak esetében hétfő-péntek)". The day outside it is the houses'.
 _MIXED_FLATS = re.compile(r"\([^()]*társasház[^()]*\)", re.IGNORECASE)
+# The same as a line of its own: "CSÜTÖRTÖK Társasházak: HÉTFŐ".
+_MIXED_FLATS_LINE = re.compile(
+    r"\bTársasházak\s*:\s*(?:hétfő|kedd|szerda|csütörtök|péntek|szombat)\b"
+    r"(?!\s*(?:[,;/–-]|és\b))",
+    re.IGNORECASE,
+)
+# Zones by type of housing named after their days: "HÉTFŐ (társasházas övezet),
+# CSÜTÖRTÖK (családi házas övezet és társasházas övezet)".
+_ZONE_NAME = r"(?:családi házas övezet|társasházas övezet|társasházak)"
+_ZONE_DAY = re.compile(
+    r"(hétfő|kedd|szerda|csütörtök|péntek|szombat)\s*"
+    rf"\(\s*({_ZONE_NAME}(?:\s+és\s+{_ZONE_NAME})*)\s*\)\s*[,;]?\s*",
+    re.IGNORECASE,
+)
+# A district cell's own statement: "■ Vegyes: minden HÉTFŐ".
+_CELL_MIXED = re.compile(r"■\s*Vegyes\s*:([^■\n]*)", re.IGNORECASE)
+# Streets the mixed round visits on a day of their own.
+_MIXED_STREETS = re.compile(r"alábbi\s+utcákban[^.:]{0,20}vegyes", re.IGNORECASE)
 # "(2026.03.01-től)": the day applies from that date on.
 _MIXED_FROM = re.compile(r"(20\d\d)\.\s?(\d{1,2})\.\s?(\d{1,2})\.?\s*-?\s*t[őö]l")
 # Words that do not name a district in the mixed-waste note.
@@ -371,6 +393,8 @@ class Document:
     everyone: set[str] = field(default_factory=set)
     # Districts whose mixed round the PDF contradicts itself about.
     silent: set[str] = field(default_factory=set)
+    # The mixed round is listed by housing zone ("társasházak").
+    zoned: bool = False
     # Why the district layout is not supported; such a document has no rows.
     unsupported: str | None = None
 
@@ -1468,7 +1492,8 @@ def _mixed_name(text: str) -> str:
         or len(name) > 60
         or len(name.split()) > 6
         or name.count("(") != name.count(")")
-        or _MIXED_SEASON.search(name)
+        # ("1-es körzet (K1)" is a name, not a span of time.)
+        or _MIXED_SEASON.search(re.sub(r"\d+-(?:es|as|ös|ik)\b", "", name))
         or re.search("|".join(recurrence.month_names("hu")), name, re.IGNORECASE)
     ):
         return ""
@@ -1496,13 +1521,45 @@ def _mixed_rules(head: str) -> list[tuple[str, int]]:
     if len(set(weekdays)) == 1:
         return [("", weekdays[0])]
     before = [_mixed_name(text) for text in texts[:-1]]
-    after = [_mixed_name(text.strip(" ()–-")) for text in texts[1:]]
+    after = [_mixed_name(text.strip(" ()–-,;")) for text in texts[1:]]
     if all(before) and len({_letters(name) for name in before}) == len(before):
         return list(zip(before, weekdays, strict=True))
     if not texts[0].strip() and all(_CODE.fullmatch(name) for name in after):
         if len(set(after)) == len(after):
             return list(zip(after, weekdays, strict=True))
     return []
+
+
+def _zone_rules(head: str) -> list[tuple[str, int]]:
+    """Days per housing zone named after them: [(zone, weekday)].
+
+    A zone listed with two days is collected on both. Every day of the line
+    must name its zones, and nothing else may stand on it.
+    """
+    head = head.strip()
+    found = list(_ZONE_DAY.finditer(head))
+    if not found or "".join(m[0] for m in found) != head:
+        return []
+    rules = [
+        (zone, _weekday_of(m[1])) for m in found for zone in re.split(r"\s+és\s+", m[2])
+    ]
+    return rules if len({zone for zone, _day in rules}) > 1 else []
+
+
+def _same_day_in_cells(text: str, head: str) -> bool:
+    """Whether every district's own cell repeats the one day under the table."""
+    cells = [cell.strip() for cell in _CELL_MIXED.findall(text)]
+    rules = _mixed_rules(head)
+    if len(cells) < 2 or len(rules) != 1 or rules[0][0]:
+        return False
+    if _MIXED_STREETS.search(re.sub(r"\s+", " ", text)):
+        return False
+    # (The street list's headings go on with the other types on the same line.)
+    return all(
+        re.fullmatch(rf"minden\s+{_WEEKDAY}", cell, re.IGNORECASE)
+        and _weekday_of(cell.split()[1]) == rules[0][1]
+        for cell in cells
+    )
 
 
 def _note_dates(note: str, year: int) -> list[tuple[int, int, datetime.date]]:
@@ -1667,14 +1724,15 @@ def _apply_moves(
     group: str,
 ) -> None:
     """Move a district's collections; drop a day whose new day is unclear."""
-    code = _letters(group)
+    # "K2", "K-2", "2-es körzet (K2)".
+    mine = _codes_in(group) or (
+        {_letters(group)} if _CODE.fullmatch(group) else frozenset()
+    )
     for old, entries in moves.items():
         if old not in dates:
             continue
         relevant = [
-            target
-            for target, codes in entries
-            if not codes or not group or code in codes or not _CODE.fullmatch(group)
+            target for target, codes in entries if not codes or not mine or codes & mine
         ]
         if not relevant:
             continue
@@ -1753,7 +1811,7 @@ def _mixed_series(text: str, document: Document, settlement: set[str]) -> dict:
         for group, weekday in document.mixed_days.items()
     }
     match = _MIXED_DAY.search(text)
-    if not match or document.mixed_by_district:
+    if not match:
         return series
     note = re.sub(r"\s+", " ", _MIXED_DAY_END.split(match[1], maxsplit=1)[0])
     if _SEASONAL.search(note):
@@ -1764,7 +1822,10 @@ def _mixed_series(text: str, document: Document, settlement: set[str]) -> dict:
         # szombatra CSÜTÖRTÖK": the day follows the holiday note.
         ends = [end for _start, end, _date in _note_dates(note, document.year)]
         head = note[max(ends) : max(ends) + _MIXED_HEAD] if ends else ""
-    head = _MIXED_FLATS.sub(" ", head)
+    if document.mixed_by_district and not _same_day_in_cells(text, head):
+        return series
+    zones = _zone_rules(head)
+    head = _MIXED_FLATS_LINE.sub(" ", _MIXED_FLATS.sub(" ", head))
     first = document.first
     since = _MIXED_FROM.search(head)
     after = _AFTER_DAY.search(head)
@@ -1777,7 +1838,9 @@ def _mixed_series(text: str, document: Document, settlement: set[str]) -> dict:
             first = max(first, start + datetime.timedelta(days="után" in after[0]))
     except ValueError:
         return series
-    rules = _mixed_rules(head)
+    document.zoned = bool(zones)
+    rules = zones or _mixed_rules(head)
+    stated: dict[str, set[datetime.date]] = {}
     changes = list(_AREA_CHANGE.finditer(re.sub(r"\s+", " ", text)))
     for name, weekday in rules or _named_days(head, document.rows):
         # "Vizslás- PÉNTEK, Vizslás-Újlak- CSÜTÖRTÖK": beside another area the
@@ -1792,8 +1855,8 @@ def _mixed_series(text: str, document: Document, settlement: set[str]) -> dict:
         ):
             document.silent.add(group)
             continue
-        series[group] = _weekly(weekday, first, document.last)
-    return series
+        stated.setdefault(group, set()).update(_weekly(weekday, first, document.last))
+    return series | stated
 
 
 def _read_mixed(text: str, document: Document, settlement: set[str]) -> None:
@@ -1863,7 +1926,11 @@ def _is_clean_name(name: str) -> bool:
         _NAME_NOISE.search(name)
         or _NAME_CUT.search(name)
         or name.count("(") != name.count(")")
-        or (name[0].islower() and _loose(name) not in ("belterulet", "kulterulet"))
+        or (
+            name[0].islower()
+            and _loose(name) not in ("belterulet", "kulterulet")
+            and not re.fullmatch(_ZONE_NAME, name)
+        )
     )
 
 
@@ -1891,7 +1958,7 @@ def _kinds_in(text: str) -> frozenset[str] | None:
 
 
 def _codes_in(text: str) -> frozenset[str]:
-    return frozenset(code.lower() for code in re.findall(r"\bK\d{1,2}\b", text))
+    return frozenset(f"k{number}" for number in re.findall(r"\bK-?(\d{1,2})\b", text))
 
 
 def _plausible(old: datetime.date, new: datetime.date) -> datetime.date | None:
@@ -2295,6 +2362,10 @@ class GridCalendarParser(Parser["list[IcsEvent]"]):
         events: list[IcsEvent] = []
         for document in documents:
             rows = current_rows(document, documents)
+            # A source without a district parameter cannot ask for the
+            # housing zone: its mixed round stays out, the rest is kept.
+            if document.zoned and not self.district:
+                rows = [row for row in rows if row[1] != MIXED or not row[2]]
             reason = document.unsupported
             if not reason and not self.district and any(g for _d, _k, g in rows):
                 reason = "the collection days differ by district"
