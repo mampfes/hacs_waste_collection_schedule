@@ -21,13 +21,11 @@ Pécs is not in that category: its calendar is linked from its own page and is
 a street table.
 
 Some calendars print their days street by street; entering the ``street`` (as
-printed in the calendar's street list) reads them. Without it, Bonyhád,
-Dombóvár, Komló, Pécs and Siklós return nothing, Sásd returns recyclables and
-garden waste, Szigetvár recyclables and (from November, per its change notice)
-garden waste, Szentlőrinc its town-wide rows with mixed waste from November
-only, Barcs only the town-wide mixed and garden waste days that its change
-notice gives from November, and Villány mixed and garden waste without recyclables. With a street,
-most streets of those towns (Pécs: mixed and, for many, recyclables; no garden
+printed in the calendar's street list) reads them. Without it, Barcs, Bonyhád,
+Dombóvár, Komló, Pécs and Siklós give an error asking for the street, Sásd and
+Szentlőrinc return recyclables and garden waste, Szigetvár recyclables only,
+and Villány mixed and garden waste without recyclables. With a street, most
+streets of those towns (Pécs: mixed and, for many, recyclables; no garden
 waste) get the missing types; where a street's printed days are not clear, some
 or all types stay missing. Known gap: some Komló dates in late October are
 missing (the PDF cuts that cell off).
@@ -35,8 +33,8 @@ missing (the PDF cuts that cell off).
 Bóly has one recyclables row per district and needs the ``district``
 parameter, with the full printed name ("Páros péntek").
 In Barcs, streets that are split by house numbers or spelled differently in the
-calendar's two lists ("Gábor A. u." and "Gábor Áron u.") get only some types or
-only the dates from November.
+calendar's lists ("Gábor A. u." and "Gábor Áron u.") get only some types or
+none.
 
 Harkány and Mohács return only what their calendar prints for the whole town.
 """
@@ -160,7 +158,7 @@ class Source(BaseSource):
             "otherwise missing (in Pécs garden waste is not returned). For Bóly "
             "enter 'District' with the full name, e.g. 'Páros péntek'; leave it "
             "empty elsewhere. Some Barcs streets (split by house numbers or "
-            "spelled two ways in the calendar) get only part of the dates."
+            "spelled two ways in the calendar) get only some waste types or none."
         ),
     }
 

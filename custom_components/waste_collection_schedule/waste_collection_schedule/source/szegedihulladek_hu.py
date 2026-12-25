@@ -14,18 +14,16 @@ The calendars are MOHU-template PDFs, read by
 Calendars with a row per district (Dóc: "belterület" / "külterület"; Szeged
 quarters) need the ``district`` parameter with the full printed name. Where the
 waste types, or the mixed waste lines, name the same area differently, give
-every name, separated by ";" ("Móraváros Moszkvai krt; Móraváros"). The error
-message lists the names.
+every name, separated by ";". The error message lists the names. In 6725 write
+the mixed waste area as "Vegyes: <name>" where its name is also a garden waste
+area ("Móraváros Moszkvai krt; Vegyes: Móraváros").
 
 Known gaps. Only the recyclables are returned in 6720, 6721, 6722, for the
 panel and housing estate rows of 6723 and 6724 ("Panel, Felsőváros, Tarján,
 Gedó", "Lakótelep", "Lakópark"), "Odessza" in 6726 and "külterület" in 6765.
 Mixed waste on two or more weekdays is left out (also 6760, and "Külterület" in
 6758 and 6762). The 6710 calendar prints the same garden days for August and
-September (7, 21), which looks like a misprint; they are read as printed. In
-6725 the households of "Boldogasszony sgt" and "Bécsi krt, Moszkvai krt" must
-give the name on their mixed waste line besides the names of the other rows,
-or the mixed waste day of "Alsóváros" or "Móraváros" is returned for them.
+September (7, 21), which looks like a misprint; they are read as printed.
 """
 
 from __future__ import annotations
@@ -79,7 +77,7 @@ class Source(BaseSource):
         "Dóc belterület": {"postcode": "6766", "district": "belterület"},
         "Szeged Móraváros": {
             "postcode": "6725",
-            "district": "Móraváros Moszkvai krt; Móraváros",
+            "district": "Móraváros Moszkvai krt; Vegyes: Móraváros",
         },
         "Röszke belterület": {"postcode": "6758", "district": "Belterület"},
         "Tápé": {"postcode": "6753", "district": "Tápé, Tápéi kiskertek"},
@@ -102,14 +100,11 @@ class Source(BaseSource):
             "your postal code has a row per district; the error message then "
             "lists the names. Enter the full name as listed, and where the same "
             "area has different names for different waste types enter all of "
-            "them separated by ';', e.g. 6758: 'Belterület'; 6725: 'Móraváros; "
-            "Móraváros Moszkvai krt'. In 6725, households on Boldogasszony sgt, "
-            "Bécsi krt or Moszkvai krt must also enter the name on their mixed "
-            "waste line (e.g. 'Alsóváros; Alsóváros Bécsi krt; Bécsi krt, "
-            "Moszkvai krt'), otherwise another area's mixed waste day is shown; "
-            "their own two days are not listed. Some areas get no mixed or "
-            "garden waste dates because the calendar's days cannot be read for "
-            "them."
+            "them separated by ';', e.g. 6758: 'Belterület'. In 6725 write the "
+            "mixed waste area as 'Vegyes: <name>' where a garden waste area has "
+            "the same name, e.g. 'Móraváros Moszkvai krt; Vegyes: Móraváros'. "
+            "Some areas get no mixed or garden waste dates because the calendar's "
+            "days cannot be read for them."
         ),
     }
 
