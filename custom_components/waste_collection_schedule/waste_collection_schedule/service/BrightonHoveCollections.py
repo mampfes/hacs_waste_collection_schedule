@@ -468,7 +468,7 @@ class BrightonHoveParser(Parser["list[tuple[datetime.date, str]]"]):
     Past jobs are left out. So are the garden-waste rows the council lists for
     a property that is not subscribed (they carry no job), unless the source
     sets ``show_unsubscribed_garden_waste``: they then come back as
-    ``Garden Waste (not subscribed)``. The date is ``collectionDateParse``
+    ``Garden Waste (not subscribed)``, unless they have no date. The date is ``collectionDateParse``
     (epoch milliseconds, UTC); ``Formatted_collection`` is only a fallback.
     """
 
@@ -519,6 +519,10 @@ class BrightonHoveParser(Parser["list[tuple[datetime.date, str]]"]):
                 _field(attrs, change, "collectionDateParse"),
                 _field(attrs, change, "Formatted_collection"),
             )
+            if when is None and unsubscribed:
+                # Only informational: a dateless placeholder is not a reason
+                # to fail the property's real collections.
+                continue
             response_shape.expect(
                 when is not None,
                 source_name=name,

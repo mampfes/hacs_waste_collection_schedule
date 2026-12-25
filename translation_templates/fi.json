@@ -275,6 +275,13 @@
         "keep": "Nykyiset säännöt (muokkaa erikseen)"
       }
     },
+    "collection_plan": {
+      "options": {
+        "none": "Ei keräystä",
+        "free": "Maksuton keräys",
+        "paid": "Maksullinen keräys"
+      }
+    },
     "details_format": {
       "options": {
         "upcoming": "Tulevat keräykset",

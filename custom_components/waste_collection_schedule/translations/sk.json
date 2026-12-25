@@ -139,13 +139,11 @@
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
         "data": {
           "calendar_title": "Názov kalendára",
-          "lat": "Zemepisná šírka",
-          "lon": "Zemepisná dĺžka"
+          "location": "Miesto zberu"
         },
         "data_description": {
           "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
-          "lat": "Vyberte svoju polohu na mape.",
-          "lon": "Vyberte svoju polohu na mape."
+          "location": "Vyberte svoju polohu na mape."
         }
       },
       "reconfigure_app_my_local_services_au": {
@@ -153,12 +151,10 @@
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
         "data": {
           "calendar_title": "Názov kalendára",
-          "lat": "Zemepisná šírka",
-          "lon": "Zemepisná dĺžka"
+          "location": "Miesto zberu"
         },
         "data_description": {
-          "lat": "Vyberte svoju polohu na mape.",
-          "lon": "Vyberte svoju polohu na mape."
+          "location": "Vyberte svoju polohu na mape."
         }
       },
       "args_frwa_com_au": {
@@ -190,6 +186,29 @@
           "district": "Váš okres alebo časť obce.",
           "name_or_number": "Vaše číslo domu.",
           "street": "Názov vašej ulice."
+        }
+      },
+      "args_alpineshire_vic_gov_au": {
+        "title": "Konfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "address": "Adresa"
+        },
+        "data_description": {
+          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
+          "address": "Vaša úplná adresa."
+        }
+      },
+      "reconfigure_alpineshire_vic_gov_au": {
+        "title": "Znovu nakonfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "address": "Adresa"
+        },
+        "data_description": {
+          "address": "Vaša úplná adresa."
         }
       },
       "args_armadale_wa_gov_au": {
@@ -979,13 +998,11 @@
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
         "data": {
           "calendar_title": "Názov kalendára",
-          "latitude": "Zemepisná šírka",
-          "longitude": "Zemepisná dĺžka"
+          "location": "Miesto zberu"
         },
         "data_description": {
           "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
-          "latitude": "Vyberte svoju polohu na mape.",
-          "longitude": "Vyberte svoju polohu na mape."
+          "location": "Vyberte svoju polohu na mape."
         }
       },
       "reconfigure_bendigo_vic_gov_au": {
@@ -993,12 +1010,10 @@
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
         "data": {
           "calendar_title": "Názov kalendára",
-          "latitude": "Zemepisná šírka",
-          "longitude": "Zemepisná dĺžka"
+          "location": "Miesto zberu"
         },
         "data_description": {
-          "latitude": "Vyberte svoju polohu na mape.",
-          "longitude": "Vyberte svoju polohu na mape."
+          "location": "Vyberte svoju polohu na mape."
         }
       },
       "args_geelongaustralia_com_au": {
@@ -1255,13 +1270,11 @@
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
         "data": {
           "calendar_title": "Názov kalendára",
-          "lat": "Zemepisná šírka",
-          "lon": "Zemepisná dĺžka"
+          "location": "Miesto zberu"
         },
         "data_description": {
           "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
-          "lat": "Vyberte svoju polohu na mape.",
-          "lon": "Vyberte svoju polohu na mape."
+          "location": "Vyberte svoju polohu na mape."
         }
       },
       "reconfigure_melbourne_vic_gov_au": {
@@ -1269,12 +1282,10 @@
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
         "data": {
           "calendar_title": "Názov kalendára",
-          "lat": "Zemepisná šírka",
-          "lon": "Zemepisná dĺžka"
+          "location": "Miesto zberu"
         },
         "data_description": {
-          "lat": "Vyberte svoju polohu na mape.",
-          "lon": "Vyberte svoju polohu na mape."
+          "location": "Vyberte svoju polohu na mape."
         }
       },
       "args_melvillecity_com_au": {
@@ -2589,13 +2600,11 @@
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
         "data": {
           "calendar_title": "Názov kalendára",
-          "lat": "Zemepisná šírka",
-          "lon": "Zemepisná dĺžka"
+          "location": "Miesto zberu"
         },
         "data_description": {
           "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
-          "lat": "Vyberte svoju polohu na mape.",
-          "lon": "Vyberte svoju polohu na mape."
+          "location": "Vyberte svoju polohu na mape."
         }
       },
       "reconfigure_mitchellshire_vic_gov_au": {
@@ -2603,12 +2612,10 @@
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
         "data": {
           "calendar_title": "Názov kalendára",
-          "lat": "Zemepisná šírka",
-          "lon": "Zemepisná dĺžka"
+          "location": "Miesto zberu"
         },
         "data_description": {
-          "lat": "Vyberte svoju polohu na mape.",
-          "lon": "Vyberte svoju polohu na mape."
+          "location": "Vyberte svoju polohu na mape."
         }
       },
       "args_moorabool_vic_gov_au": {
@@ -3239,14 +3246,12 @@
         "data": {
           "calendar_title": "Názov kalendára",
           "address": "Adresa",
-          "lat": "Zemepisná šírka",
-          "lon": "Zemepisná dĺžka"
+          "location": "Miesto zberu"
         },
         "data_description": {
           "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
           "address": "Vaša úplná adresa.",
-          "lat": "Vyberte svoju polohu na mape.",
-          "lon": "Vyberte svoju polohu na mape."
+          "location": "Vyberte svoju polohu na mape."
         }
       },
       "reconfigure_stirling_wa_gov_au": {
@@ -3255,13 +3260,11 @@
         "data": {
           "calendar_title": "Názov kalendára",
           "address": "Adresa",
-          "lat": "Zemepisná šírka",
-          "lon": "Zemepisná dĺžka"
+          "location": "Miesto zberu"
         },
         "data_description": {
           "address": "Vaša úplná adresa.",
-          "lat": "Vyberte svoju polohu na mape.",
-          "lon": "Vyberte svoju polohu na mape."
+          "location": "Vyberte svoju polohu na mape."
         }
       },
       "args_stonnington_vic_gov_au": {
@@ -7619,6 +7622,26 @@
         },
         "data_description": {}
       },
+      "args_svozodpadu_eu": {
+        "title": "Konfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "city_id": "ID mesta"
+        },
+        "data_description": {
+          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom."
+        }
+      },
+      "reconfigure_svozodpadu_eu": {
+        "title": "Znovu nakonfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "city_id": "ID mesta"
+        },
+        "data_description": {}
+      },
       "args_ics_svoz_litovle_cz": {
         "title": "Konfigurovať zdroj",
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
@@ -9198,13 +9221,11 @@
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
         "data": {
           "calendar_title": "Názov kalendára",
-          "lat": "Zemepisná šírka",
-          "lon": "Zemepisná dĺžka"
+          "location": "Miesto zberu"
         },
         "data_description": {
           "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
-          "lat": "Vyberte svoju polohu na mape.",
-          "lon": "Vyberte svoju polohu na mape."
+          "location": "Vyberte svoju polohu na mape."
         }
       },
       "reconfigure_rueil_malmaison_fr": {
@@ -9212,12 +9233,10 @@
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
         "data": {
           "calendar_title": "Názov kalendára",
-          "lat": "Zemepisná šírka",
-          "lon": "Zemepisná dĺžka"
+          "location": "Miesto zberu"
         },
         "data_description": {
-          "lat": "Vyberte svoju polohu na mape.",
-          "lon": "Vyberte svoju polohu na mape."
+          "location": "Vyberte svoju polohu na mape."
         }
       },
       "args_select_om_com": {
@@ -9390,10 +9409,13 @@
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
         "data": {
           "calendar_title": "Názov kalendára",
+          "garden_waste_plan": "Zber záhradného odpadu",
+          "location": "Miesto zberu",
           "street_name": "Ulica"
         },
         "data_description": {
           "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
+          "location": "Vyberte svoju polohu na mape.",
           "street_name": "Názov vašej ulice."
         }
       },
@@ -9402,9 +9424,12 @@
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
         "data": {
           "calendar_title": "Názov kalendára",
+          "garden_waste_plan": "Zber záhradného odpadu",
+          "location": "Miesto zberu",
           "street_name": "Ulica"
         },
         "data_description": {
+          "location": "Vyberte svoju polohu na mape.",
           "street_name": "Názov vašej ulice."
         }
       },
@@ -15503,7 +15528,6 @@
           "altpapier": "Altpapier",
           "bioabfall": "Bioabfall",
           "gelbe_tonne": "Gelbe Tonne",
-          "gelber_sack": "Gelber Sack",
           "municipal": "Municipal",
           "restabfall": "Restabfall"
         },
@@ -15519,7 +15543,6 @@
           "altpapier": "Altpapier",
           "bioabfall": "Bioabfall",
           "gelbe_tonne": "Gelbe Tonne",
-          "gelber_sack": "Gelber Sack",
           "municipal": "Municipal",
           "restabfall": "Restabfall"
         },
@@ -16934,6 +16957,50 @@
         "data_description": {
           "street": "Názov vašej ulice."
         }
+      },
+      "args_ics_p_42_net_de": {
+        "title": "Konfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "file": "File",
+          "headers": "Headers",
+          "impersonate": "Impersonate",
+          "method": "Method",
+          "offset": "Offset",
+          "params": "Params",
+          "regex": "Regex",
+          "split_at": "Split At",
+          "title_template": "Title Template",
+          "url": "URL",
+          "verify_ssl": "Verify Ssl",
+          "version": "Version",
+          "year_field": "Year Field"
+        },
+        "data_description": {
+          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom."
+        }
+      },
+      "reconfigure_ics_p_42_net_de": {
+        "title": "Znovu nakonfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "file": "File",
+          "headers": "Headers",
+          "impersonate": "Impersonate",
+          "method": "Method",
+          "offset": "Offset",
+          "params": "Params",
+          "regex": "Regex",
+          "split_at": "Split At",
+          "title_template": "Title Template",
+          "url": "URL",
+          "verify_ssl": "Verify Ssl",
+          "version": "Version",
+          "year_field": "Year Field"
+        },
+        "data_description": {}
       },
       "args_bad_wildungen_de": {
         "title": "Konfigurovať zdroj",
@@ -19499,6 +19566,37 @@
           "municipality": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa."
         }
       },
+      "args_apricaspa_it": {
+        "title": "Konfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "address": "Ulica",
+          "city": "Mesto",
+          "house_number": "Číslo domu"
+        },
+        "data_description": {
+          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
+          "address": "Názov vašej ulice.",
+          "city": "Vaše mesto alebo obec.",
+          "house_number": "Vaše číslo domu."
+        }
+      },
+      "reconfigure_apricaspa_it": {
+        "title": "Znovu nakonfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "address": "Ulica",
+          "city": "Mesto",
+          "house_number": "Číslo domu"
+        },
+        "data_description": {
+          "address": "Názov vašej ulice.",
+          "city": "Vaše mesto alebo obec.",
+          "house_number": "Vaše číslo domu."
+        }
+      },
       "args_siunet_it": {
         "title": "Konfigurovať zdroj",
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
@@ -19524,6 +19622,66 @@
           "comune": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa."
         }
       },
+      "args_irenambiente_it": {
+        "title": "Konfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "city": "Mesto",
+          "house_number": "Číslo domu",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
+          "city": "Vaše mesto alebo obec.",
+          "house_number": "Vaše číslo domu.",
+          "street": "Názov vašej ulice."
+        }
+      },
+      "reconfigure_irenambiente_it": {
+        "title": "Znovu nakonfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "city": "Mesto",
+          "house_number": "Číslo domu",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "city": "Vaše mesto alebo obec.",
+          "house_number": "Vaše číslo domu.",
+          "street": "Názov vašej ulice."
+        }
+      },
+      "args_cogesa_it": {
+        "title": "Konfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "area": "Okres",
+          "municipality": "Obec",
+          "user_type": "User Type"
+        },
+        "data_description": {
+          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
+          "area": "Váš okres alebo časť obce.",
+          "municipality": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa."
+        }
+      },
+      "reconfigure_cogesa_it": {
+        "title": "Znovu nakonfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "area": "Okres",
+          "municipality": "Obec",
+          "user_type": "User Type"
+        },
+        "data_description": {
+          "area": "Váš okres alebo časť obce.",
+          "municipality": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa."
+        }
+      },
       "args_cbbo_it": {
         "title": "Konfigurovať zdroj",
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
@@ -19545,6 +19703,37 @@
         },
         "data_description": {
           "comune": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa."
+        }
+      },
+      "args_ilrifiutologo_it": {
+        "title": "Konfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "house_number": "Číslo domu",
+          "street": "Ulica",
+          "town": "Mesto"
+        },
+        "data_description": {
+          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
+          "house_number": "Vaše číslo domu.",
+          "street": "Názov vašej ulice.",
+          "town": "Vaše mesto alebo obec."
+        }
+      },
+      "reconfigure_ilrifiutologo_it": {
+        "title": "Znovu nakonfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "house_number": "Číslo domu",
+          "street": "Ulica",
+          "town": "Mesto"
+        },
+        "data_description": {
+          "house_number": "Vaše číslo domu.",
+          "street": "Názov vašej ulice.",
+          "town": "Vaše mesto alebo obec."
         }
       },
       "args_mantovaambiente_it": {
@@ -19574,6 +19763,35 @@
           "zona": "Váš okres alebo časť obce."
         }
       },
+      "args_idealservice_it": {
+        "title": "Konfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "area": "Okres",
+          "municipality": "Obec",
+          "user_type": "User Type"
+        },
+        "data_description": {
+          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
+          "area": "Váš okres alebo časť obce.",
+          "municipality": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa."
+        }
+      },
+      "reconfigure_idealservice_it": {
+        "title": "Znovu nakonfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "area": "Okres",
+          "municipality": "Obec",
+          "user_type": "User Type"
+        },
+        "data_description": {
+          "area": "Váš okres alebo časť obce.",
+          "municipality": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa."
+        }
+      },
       "args_econetsrl_eu": {
         "title": "Konfigurovať zdroj",
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
@@ -19600,6 +19818,26 @@
           "comune": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa.",
           "zona": "Váš okres alebo časť obce."
         }
+      },
+      "args_gespaspa_it": {
+        "title": "Konfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "calendar": "Calendar"
+        },
+        "data_description": {
+          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom."
+        }
+      },
+      "reconfigure_gespaspa_it": {
+        "title": "Znovu nakonfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "calendar": "Calendar"
+        },
+        "data_description": {}
       },
       "args_aliaserviziambientali_it": {
         "title": "Konfigurovať zdroj",
@@ -19703,6 +19941,26 @@
           "municipality": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa."
         }
       },
+      "args_contarina_it": {
+        "title": "Konfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "zone": "Zóna"
+        },
+        "data_description": {
+          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom."
+        }
+      },
+      "reconfigure_contarina_it": {
+        "title": "Znovu nakonfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "zone": "Zóna"
+        },
+        "data_description": {}
+      },
       "args_amsa_it": {
         "title": "Konfigurovať zdroj",
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
@@ -19733,6 +19991,28 @@
           "city": "Vaše mesto alebo obec.",
           "house_number": "Vaše číslo domu."
         }
+      },
+      "args_gruppoveritas_it": {
+        "title": "Konfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "pdf_url": "Pdf Url",
+          "year": "Year"
+        },
+        "data_description": {
+          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom."
+        }
+      },
+      "reconfigure_gruppoveritas_it": {
+        "title": "Znovu nakonfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "pdf_url": "Pdf Url",
+          "year": "Year"
+        },
+        "data_description": {}
       },
       "args_geovest_it": {
         "title": "Konfigurovať zdroj",
@@ -19771,37 +20051,6 @@
           "address_name": "Názov vašej ulice.",
           "numbers": "Vaše číslo domu.",
           "town_id": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa."
-        }
-      },
-      "args_apricaspa_it": {
-        "title": "Konfigurovať zdroj",
-        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
-        "data": {
-          "calendar_title": "Názov kalendára",
-          "address": "Ulica",
-          "city": "Mesto",
-          "house_number": "Číslo domu"
-        },
-        "data_description": {
-          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
-          "address": "Názov vašej ulice.",
-          "city": "Vaše mesto alebo obec.",
-          "house_number": "Vaše číslo domu."
-        }
-      },
-      "reconfigure_apricaspa_it": {
-        "title": "Znovu nakonfigurovať zdroj",
-        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
-        "data": {
-          "calendar_title": "Názov kalendára",
-          "address": "Ulica",
-          "city": "Mesto",
-          "house_number": "Číslo domu"
-        },
-        "data_description": {
-          "address": "Názov vašej ulice.",
-          "city": "Vaše mesto alebo obec.",
-          "house_number": "Vaše číslo domu."
         }
       },
       "args_asm_pv_it": {
@@ -19860,6 +20109,37 @@
         "data_description": {
           "comune": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa.",
           "zona": "Váš okres alebo časť obce."
+        }
+      },
+      "args_etraspa_it": {
+        "title": "Konfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "house_number": "Číslo domu",
+          "municipality": "Obec",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
+          "house_number": "Vaše číslo domu.",
+          "municipality": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa.",
+          "street": "Názov vašej ulice."
+        }
+      },
+      "reconfigure_etraspa_it": {
+        "title": "Znovu nakonfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "house_number": "Číslo domu",
+          "municipality": "Obec",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "house_number": "Vaše číslo domu.",
+          "municipality": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa.",
+          "street": "Názov vašej ulice."
         }
       },
       "args_castelnovetto_pv_it": {
@@ -20062,37 +20342,6 @@
         },
         "data_description": {}
       },
-      "args_etraspa_it": {
-        "title": "Konfigurovať zdroj",
-        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
-        "data": {
-          "calendar_title": "Názov kalendára",
-          "house_number": "Číslo domu",
-          "municipality": "Obec",
-          "street": "Ulica"
-        },
-        "data_description": {
-          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
-          "house_number": "Vaše číslo domu.",
-          "municipality": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa.",
-          "street": "Názov vašej ulice."
-        }
-      },
-      "reconfigure_etraspa_it": {
-        "title": "Znovu nakonfigurovať zdroj",
-        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
-        "data": {
-          "calendar_title": "Názov kalendára",
-          "house_number": "Číslo domu",
-          "municipality": "Obec",
-          "street": "Ulica"
-        },
-        "data_description": {
-          "house_number": "Vaše číslo domu.",
-          "municipality": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa.",
-          "street": "Názov vašej ulice."
-        }
-      },
       "args_gelsiambiente_it": {
         "title": "Konfigurovať zdroj",
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
@@ -20112,90 +20361,6 @@
           "zone": "Zóna"
         },
         "data_description": {}
-      },
-      "args_gruppoveritas_it": {
-        "title": "Konfigurovať zdroj",
-        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
-        "data": {
-          "calendar_title": "Názov kalendára",
-          "pdf_url": "Pdf Url",
-          "year": "Year"
-        },
-        "data_description": {
-          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom."
-        }
-      },
-      "reconfigure_gruppoveritas_it": {
-        "title": "Znovu nakonfigurovať zdroj",
-        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
-        "data": {
-          "calendar_title": "Názov kalendára",
-          "pdf_url": "Pdf Url",
-          "year": "Year"
-        },
-        "data_description": {}
-      },
-      "args_ilrifiutologo_it": {
-        "title": "Konfigurovať zdroj",
-        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
-        "data": {
-          "calendar_title": "Názov kalendára",
-          "house_number": "Číslo domu",
-          "street": "Ulica",
-          "town": "Mesto"
-        },
-        "data_description": {
-          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
-          "house_number": "Vaše číslo domu.",
-          "street": "Názov vašej ulice.",
-          "town": "Vaše mesto alebo obec."
-        }
-      },
-      "reconfigure_ilrifiutologo_it": {
-        "title": "Znovu nakonfigurovať zdroj",
-        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
-        "data": {
-          "calendar_title": "Názov kalendára",
-          "house_number": "Číslo domu",
-          "street": "Ulica",
-          "town": "Mesto"
-        },
-        "data_description": {
-          "house_number": "Vaše číslo domu.",
-          "street": "Názov vašej ulice.",
-          "town": "Vaše mesto alebo obec."
-        }
-      },
-      "args_irenambiente_it": {
-        "title": "Konfigurovať zdroj",
-        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
-        "data": {
-          "calendar_title": "Názov kalendára",
-          "city": "Mesto",
-          "house_number": "Číslo domu",
-          "street": "Ulica"
-        },
-        "data_description": {
-          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
-          "city": "Vaše mesto alebo obec.",
-          "house_number": "Vaše číslo domu.",
-          "street": "Názov vašej ulice."
-        }
-      },
-      "reconfigure_irenambiente_it": {
-        "title": "Znovu nakonfigurovať zdroj",
-        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
-        "data": {
-          "calendar_title": "Názov kalendára",
-          "city": "Mesto",
-          "house_number": "Číslo domu",
-          "street": "Ulica"
-        },
-        "data_description": {
-          "city": "Vaše mesto alebo obec.",
-          "house_number": "Vaše číslo domu.",
-          "street": "Názov vašej ulice."
-        }
       },
       "args_isontinambiente_it": {
         "title": "Konfigurovať zdroj",
@@ -32751,11 +32916,11 @@
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
         "data": {
           "calendar_title": "Názov kalendára",
-          "uprn": "UPRN"
+          "address": "Adresa"
         },
         "data_description": {
           "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
-          "uprn": "Vaše Unikátne referenčné číslo nehnuteľnosti (UPRN). Nájdete ho na {url_www_findmyaddress_co_uk}"
+          "address": "Vaša úplná adresa."
         }
       },
       "reconfigure_nottingham_city_gov_uk": {
@@ -32763,10 +32928,10 @@
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
         "data": {
           "calendar_title": "Názov kalendára",
-          "uprn": "UPRN"
+          "address": "Adresa"
         },
         "data_description": {
-          "uprn": "Vaše Unikátne referenčné číslo nehnuteľnosti (UPRN). Nájdete ho na {url_www_findmyaddress_co_uk}"
+          "address": "Vaša úplná adresa."
         }
       },
       "args_nuneatonandbedworth_gov_uk": {
@@ -37093,6 +37258,13 @@
     }
   },
   "selector": {
+    "collection_plan": {
+      "options": {
+        "none": "Žiadny zber",
+        "free": "Bezplatný zber",
+        "paid": "Platený zber"
+      }
+    },
     "details_format": {
       "options": {
         "types_in_days": "Typy a odpočítavanie",

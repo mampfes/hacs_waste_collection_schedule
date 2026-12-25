@@ -275,6 +275,13 @@
         "keep": "Eksisterende regler (rediger separat)"
       }
     },
+    "collection_plan": {
+      "options": {
+        "none": "Ingen innsamling",
+        "free": "Gratis innsamling",
+        "paid": "Betalt innsamling"
+      }
+    },
     "details_format": {
       "options": {
         "upcoming": "Kommende",

@@ -139,13 +139,11 @@
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernamn",
-          "lat": "Latitud",
-          "lon": "Longitud"
+          "location": "Hämtningsplats"
         },
         "data_description": {
           "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
-          "lat": "Välj din plats på kartan.",
-          "lon": "Välj din plats på kartan."
+          "location": "Välj din plats på kartan."
         }
       },
       "reconfigure_app_my_local_services_au": {
@@ -153,12 +151,10 @@
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernamn",
-          "lat": "Latitud",
-          "lon": "Longitud"
+          "location": "Hämtningsplats"
         },
         "data_description": {
-          "lat": "Välj din plats på kartan.",
-          "lon": "Välj din plats på kartan."
+          "location": "Välj din plats på kartan."
         }
       },
       "args_frwa_com_au": {
@@ -190,6 +186,29 @@
           "district": "Ditt distrikt eller del av kommunen.",
           "name_or_number": "Ditt husnummer.",
           "street": "Ditt gatunamn."
+        }
+      },
+      "args_alpineshire_vic_gov_au": {
+        "title": "Konfigurera källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "address": "Adress"
+        },
+        "data_description": {
+          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
+          "address": "Din fullständiga adress."
+        }
+      },
+      "reconfigure_alpineshire_vic_gov_au": {
+        "title": "Konfigurera om källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "address": "Adress"
+        },
+        "data_description": {
+          "address": "Din fullständiga adress."
         }
       },
       "args_armadale_wa_gov_au": {
@@ -979,13 +998,11 @@
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernamn",
-          "latitude": "Latitud",
-          "longitude": "Longitud"
+          "location": "Hämtningsplats"
         },
         "data_description": {
           "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
-          "latitude": "Välj din plats på kartan.",
-          "longitude": "Välj din plats på kartan."
+          "location": "Välj din plats på kartan."
         }
       },
       "reconfigure_bendigo_vic_gov_au": {
@@ -993,12 +1010,10 @@
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernamn",
-          "latitude": "Latitud",
-          "longitude": "Longitud"
+          "location": "Hämtningsplats"
         },
         "data_description": {
-          "latitude": "Välj din plats på kartan.",
-          "longitude": "Välj din plats på kartan."
+          "location": "Välj din plats på kartan."
         }
       },
       "args_geelongaustralia_com_au": {
@@ -1255,13 +1270,11 @@
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernamn",
-          "lat": "Latitud",
-          "lon": "Longitud"
+          "location": "Hämtningsplats"
         },
         "data_description": {
           "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
-          "lat": "Välj din plats på kartan.",
-          "lon": "Välj din plats på kartan."
+          "location": "Välj din plats på kartan."
         }
       },
       "reconfigure_melbourne_vic_gov_au": {
@@ -1269,12 +1282,10 @@
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernamn",
-          "lat": "Latitud",
-          "lon": "Longitud"
+          "location": "Hämtningsplats"
         },
         "data_description": {
-          "lat": "Välj din plats på kartan.",
-          "lon": "Välj din plats på kartan."
+          "location": "Välj din plats på kartan."
         }
       },
       "args_melvillecity_com_au": {
@@ -2589,13 +2600,11 @@
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernamn",
-          "lat": "Latitud",
-          "lon": "Longitud"
+          "location": "Hämtningsplats"
         },
         "data_description": {
           "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
-          "lat": "Välj din plats på kartan.",
-          "lon": "Välj din plats på kartan."
+          "location": "Välj din plats på kartan."
         }
       },
       "reconfigure_mitchellshire_vic_gov_au": {
@@ -2603,12 +2612,10 @@
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernamn",
-          "lat": "Latitud",
-          "lon": "Longitud"
+          "location": "Hämtningsplats"
         },
         "data_description": {
-          "lat": "Välj din plats på kartan.",
-          "lon": "Välj din plats på kartan."
+          "location": "Välj din plats på kartan."
         }
       },
       "args_moorabool_vic_gov_au": {
@@ -3239,14 +3246,12 @@
         "data": {
           "calendar_title": "Kalendernamn",
           "address": "Adress",
-          "lat": "Latitud",
-          "lon": "Longitud"
+          "location": "Hämtningsplats"
         },
         "data_description": {
           "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
           "address": "Din fullständiga adress.",
-          "lat": "Välj din plats på kartan.",
-          "lon": "Välj din plats på kartan."
+          "location": "Välj din plats på kartan."
         }
       },
       "reconfigure_stirling_wa_gov_au": {
@@ -3255,13 +3260,11 @@
         "data": {
           "calendar_title": "Kalendernamn",
           "address": "Adress",
-          "lat": "Latitud",
-          "lon": "Longitud"
+          "location": "Hämtningsplats"
         },
         "data_description": {
           "address": "Din fullständiga adress.",
-          "lat": "Välj din plats på kartan.",
-          "lon": "Välj din plats på kartan."
+          "location": "Välj din plats på kartan."
         }
       },
       "args_stonnington_vic_gov_au": {
@@ -7619,6 +7622,26 @@
         },
         "data_description": {}
       },
+      "args_svozodpadu_eu": {
+        "title": "Konfigurera källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "city_id": "Ort-ID"
+        },
+        "data_description": {
+          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger."
+        }
+      },
+      "reconfigure_svozodpadu_eu": {
+        "title": "Konfigurera om källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "city_id": "Ort-ID"
+        },
+        "data_description": {}
+      },
       "args_ics_svoz_litovle_cz": {
         "title": "Konfigurera källa",
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
@@ -9198,13 +9221,11 @@
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernamn",
-          "lat": "Latitud",
-          "lon": "Longitud"
+          "location": "Hämtningsplats"
         },
         "data_description": {
           "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
-          "lat": "Välj din plats på kartan.",
-          "lon": "Välj din plats på kartan."
+          "location": "Välj din plats på kartan."
         }
       },
       "reconfigure_rueil_malmaison_fr": {
@@ -9212,12 +9233,10 @@
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernamn",
-          "lat": "Latitud",
-          "lon": "Longitud"
+          "location": "Hämtningsplats"
         },
         "data_description": {
-          "lat": "Välj din plats på kartan.",
-          "lon": "Välj din plats på kartan."
+          "location": "Välj din plats på kartan."
         }
       },
       "args_select_om_com": {
@@ -9390,10 +9409,13 @@
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernamn",
+          "garden_waste_plan": "Trädgårdsavfallsinsamling",
+          "location": "Hämtningsplats",
           "street_name": "Gata"
         },
         "data_description": {
           "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
+          "location": "Välj din plats på kartan.",
           "street_name": "Ditt gatunamn."
         }
       },
@@ -9402,9 +9424,12 @@
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernamn",
+          "garden_waste_plan": "Trädgårdsavfallsinsamling",
+          "location": "Hämtningsplats",
           "street_name": "Gata"
         },
         "data_description": {
+          "location": "Välj din plats på kartan.",
           "street_name": "Ditt gatunamn."
         }
       },
@@ -15503,7 +15528,6 @@
           "altpapier": "Altpapier",
           "bioabfall": "Bioabfall",
           "gelbe_tonne": "Gelbe Tonne",
-          "gelber_sack": "Gelber Sack",
           "municipal": "Municipal",
           "restabfall": "Restabfall"
         },
@@ -15519,7 +15543,6 @@
           "altpapier": "Altpapier",
           "bioabfall": "Bioabfall",
           "gelbe_tonne": "Gelbe Tonne",
-          "gelber_sack": "Gelber Sack",
           "municipal": "Municipal",
           "restabfall": "Restabfall"
         },
@@ -16934,6 +16957,50 @@
         "data_description": {
           "street": "Ditt gatunamn."
         }
+      },
+      "args_ics_p_42_net_de": {
+        "title": "Konfigurera källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "file": "File",
+          "headers": "Headers",
+          "impersonate": "Impersonate",
+          "method": "Method",
+          "offset": "Offset",
+          "params": "Params",
+          "regex": "Regex",
+          "split_at": "Split At",
+          "title_template": "Title Template",
+          "url": "URL",
+          "verify_ssl": "Verify Ssl",
+          "version": "Version",
+          "year_field": "Year Field"
+        },
+        "data_description": {
+          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger."
+        }
+      },
+      "reconfigure_ics_p_42_net_de": {
+        "title": "Konfigurera om källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "file": "File",
+          "headers": "Headers",
+          "impersonate": "Impersonate",
+          "method": "Method",
+          "offset": "Offset",
+          "params": "Params",
+          "regex": "Regex",
+          "split_at": "Split At",
+          "title_template": "Title Template",
+          "url": "URL",
+          "verify_ssl": "Verify Ssl",
+          "version": "Version",
+          "year_field": "Year Field"
+        },
+        "data_description": {}
       },
       "args_bad_wildungen_de": {
         "title": "Konfigurera källa",
@@ -19499,6 +19566,37 @@
           "municipality": "Namnet på din kommun, som det visas på leverantörens webbplats."
         }
       },
+      "args_apricaspa_it": {
+        "title": "Konfigurera källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "address": "Gata",
+          "city": "Ort",
+          "house_number": "Husnummer"
+        },
+        "data_description": {
+          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
+          "address": "Ditt gatunamn.",
+          "city": "Din stad eller ort.",
+          "house_number": "Ditt husnummer."
+        }
+      },
+      "reconfigure_apricaspa_it": {
+        "title": "Konfigurera om källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "address": "Gata",
+          "city": "Ort",
+          "house_number": "Husnummer"
+        },
+        "data_description": {
+          "address": "Ditt gatunamn.",
+          "city": "Din stad eller ort.",
+          "house_number": "Ditt husnummer."
+        }
+      },
       "args_siunet_it": {
         "title": "Konfigurera källa",
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
@@ -19524,6 +19622,66 @@
           "comune": "Namnet på din kommun, som det visas på leverantörens webbplats."
         }
       },
+      "args_irenambiente_it": {
+        "title": "Konfigurera källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "city": "Ort",
+          "house_number": "Husnummer",
+          "street": "Gata"
+        },
+        "data_description": {
+          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
+          "city": "Din stad eller ort.",
+          "house_number": "Ditt husnummer.",
+          "street": "Ditt gatunamn."
+        }
+      },
+      "reconfigure_irenambiente_it": {
+        "title": "Konfigurera om källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "city": "Ort",
+          "house_number": "Husnummer",
+          "street": "Gata"
+        },
+        "data_description": {
+          "city": "Din stad eller ort.",
+          "house_number": "Ditt husnummer.",
+          "street": "Ditt gatunamn."
+        }
+      },
+      "args_cogesa_it": {
+        "title": "Konfigurera källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "area": "Distrikt",
+          "municipality": "Kommun",
+          "user_type": "User Type"
+        },
+        "data_description": {
+          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
+          "area": "Ditt distrikt eller del av kommunen.",
+          "municipality": "Namnet på din kommun, som det visas på leverantörens webbplats."
+        }
+      },
+      "reconfigure_cogesa_it": {
+        "title": "Konfigurera om källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "area": "Distrikt",
+          "municipality": "Kommun",
+          "user_type": "User Type"
+        },
+        "data_description": {
+          "area": "Ditt distrikt eller del av kommunen.",
+          "municipality": "Namnet på din kommun, som det visas på leverantörens webbplats."
+        }
+      },
       "args_cbbo_it": {
         "title": "Konfigurera källa",
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
@@ -19545,6 +19703,37 @@
         },
         "data_description": {
           "comune": "Namnet på din kommun, som det visas på leverantörens webbplats."
+        }
+      },
+      "args_ilrifiutologo_it": {
+        "title": "Konfigurera källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "house_number": "Husnummer",
+          "street": "Gata",
+          "town": "Ort"
+        },
+        "data_description": {
+          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
+          "house_number": "Ditt husnummer.",
+          "street": "Ditt gatunamn.",
+          "town": "Din stad eller ort."
+        }
+      },
+      "reconfigure_ilrifiutologo_it": {
+        "title": "Konfigurera om källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "house_number": "Husnummer",
+          "street": "Gata",
+          "town": "Ort"
+        },
+        "data_description": {
+          "house_number": "Ditt husnummer.",
+          "street": "Ditt gatunamn.",
+          "town": "Din stad eller ort."
         }
       },
       "args_mantovaambiente_it": {
@@ -19574,6 +19763,35 @@
           "zona": "Ditt distrikt eller del av kommunen."
         }
       },
+      "args_idealservice_it": {
+        "title": "Konfigurera källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "area": "Distrikt",
+          "municipality": "Kommun",
+          "user_type": "User Type"
+        },
+        "data_description": {
+          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
+          "area": "Ditt distrikt eller del av kommunen.",
+          "municipality": "Namnet på din kommun, som det visas på leverantörens webbplats."
+        }
+      },
+      "reconfigure_idealservice_it": {
+        "title": "Konfigurera om källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "area": "Distrikt",
+          "municipality": "Kommun",
+          "user_type": "User Type"
+        },
+        "data_description": {
+          "area": "Ditt distrikt eller del av kommunen.",
+          "municipality": "Namnet på din kommun, som det visas på leverantörens webbplats."
+        }
+      },
       "args_econetsrl_eu": {
         "title": "Konfigurera källa",
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
@@ -19600,6 +19818,26 @@
           "comune": "Namnet på din kommun, som det visas på leverantörens webbplats.",
           "zona": "Ditt distrikt eller del av kommunen."
         }
+      },
+      "args_gespaspa_it": {
+        "title": "Konfigurera källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "calendar": "Calendar"
+        },
+        "data_description": {
+          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger."
+        }
+      },
+      "reconfigure_gespaspa_it": {
+        "title": "Konfigurera om källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "calendar": "Calendar"
+        },
+        "data_description": {}
       },
       "args_aliaserviziambientali_it": {
         "title": "Konfigurera källa",
@@ -19703,6 +19941,26 @@
           "municipality": "Namnet på din kommun, som det visas på leverantörens webbplats."
         }
       },
+      "args_contarina_it": {
+        "title": "Konfigurera källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "zone": "Zon"
+        },
+        "data_description": {
+          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger."
+        }
+      },
+      "reconfigure_contarina_it": {
+        "title": "Konfigurera om källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "zone": "Zon"
+        },
+        "data_description": {}
+      },
       "args_amsa_it": {
         "title": "Konfigurera källa",
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
@@ -19733,6 +19991,28 @@
           "city": "Din stad eller ort.",
           "house_number": "Ditt husnummer."
         }
+      },
+      "args_gruppoveritas_it": {
+        "title": "Konfigurera källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "pdf_url": "Pdf Url",
+          "year": "Year"
+        },
+        "data_description": {
+          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger."
+        }
+      },
+      "reconfigure_gruppoveritas_it": {
+        "title": "Konfigurera om källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "pdf_url": "Pdf Url",
+          "year": "Year"
+        },
+        "data_description": {}
       },
       "args_geovest_it": {
         "title": "Konfigurera källa",
@@ -19771,37 +20051,6 @@
           "address_name": "Ditt gatunamn.",
           "numbers": "Ditt husnummer.",
           "town_id": "Namnet på din kommun, som det visas på leverantörens webbplats."
-        }
-      },
-      "args_apricaspa_it": {
-        "title": "Konfigurera källa",
-        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalendernamn",
-          "address": "Gata",
-          "city": "Ort",
-          "house_number": "Husnummer"
-        },
-        "data_description": {
-          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
-          "address": "Ditt gatunamn.",
-          "city": "Din stad eller ort.",
-          "house_number": "Ditt husnummer."
-        }
-      },
-      "reconfigure_apricaspa_it": {
-        "title": "Konfigurera om källa",
-        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalendernamn",
-          "address": "Gata",
-          "city": "Ort",
-          "house_number": "Husnummer"
-        },
-        "data_description": {
-          "address": "Ditt gatunamn.",
-          "city": "Din stad eller ort.",
-          "house_number": "Ditt husnummer."
         }
       },
       "args_asm_pv_it": {
@@ -19860,6 +20109,37 @@
         "data_description": {
           "comune": "Namnet på din kommun, som det visas på leverantörens webbplats.",
           "zona": "Ditt distrikt eller del av kommunen."
+        }
+      },
+      "args_etraspa_it": {
+        "title": "Konfigurera källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "house_number": "Husnummer",
+          "municipality": "Kommun",
+          "street": "Gata"
+        },
+        "data_description": {
+          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
+          "house_number": "Ditt husnummer.",
+          "municipality": "Namnet på din kommun, som det visas på leverantörens webbplats.",
+          "street": "Ditt gatunamn."
+        }
+      },
+      "reconfigure_etraspa_it": {
+        "title": "Konfigurera om källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "house_number": "Husnummer",
+          "municipality": "Kommun",
+          "street": "Gata"
+        },
+        "data_description": {
+          "house_number": "Ditt husnummer.",
+          "municipality": "Namnet på din kommun, som det visas på leverantörens webbplats.",
+          "street": "Ditt gatunamn."
         }
       },
       "args_castelnovetto_pv_it": {
@@ -20062,37 +20342,6 @@
         },
         "data_description": {}
       },
-      "args_etraspa_it": {
-        "title": "Konfigurera källa",
-        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalendernamn",
-          "house_number": "Husnummer",
-          "municipality": "Kommun",
-          "street": "Gata"
-        },
-        "data_description": {
-          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
-          "house_number": "Ditt husnummer.",
-          "municipality": "Namnet på din kommun, som det visas på leverantörens webbplats.",
-          "street": "Ditt gatunamn."
-        }
-      },
-      "reconfigure_etraspa_it": {
-        "title": "Konfigurera om källa",
-        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalendernamn",
-          "house_number": "Husnummer",
-          "municipality": "Kommun",
-          "street": "Gata"
-        },
-        "data_description": {
-          "house_number": "Ditt husnummer.",
-          "municipality": "Namnet på din kommun, som det visas på leverantörens webbplats.",
-          "street": "Ditt gatunamn."
-        }
-      },
       "args_gelsiambiente_it": {
         "title": "Konfigurera källa",
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
@@ -20112,90 +20361,6 @@
           "zone": "Zon"
         },
         "data_description": {}
-      },
-      "args_gruppoveritas_it": {
-        "title": "Konfigurera källa",
-        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalendernamn",
-          "pdf_url": "Pdf Url",
-          "year": "Year"
-        },
-        "data_description": {
-          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger."
-        }
-      },
-      "reconfigure_gruppoveritas_it": {
-        "title": "Konfigurera om källa",
-        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalendernamn",
-          "pdf_url": "Pdf Url",
-          "year": "Year"
-        },
-        "data_description": {}
-      },
-      "args_ilrifiutologo_it": {
-        "title": "Konfigurera källa",
-        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalendernamn",
-          "house_number": "Husnummer",
-          "street": "Gata",
-          "town": "Ort"
-        },
-        "data_description": {
-          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
-          "house_number": "Ditt husnummer.",
-          "street": "Ditt gatunamn.",
-          "town": "Din stad eller ort."
-        }
-      },
-      "reconfigure_ilrifiutologo_it": {
-        "title": "Konfigurera om källa",
-        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalendernamn",
-          "house_number": "Husnummer",
-          "street": "Gata",
-          "town": "Ort"
-        },
-        "data_description": {
-          "house_number": "Ditt husnummer.",
-          "street": "Ditt gatunamn.",
-          "town": "Din stad eller ort."
-        }
-      },
-      "args_irenambiente_it": {
-        "title": "Konfigurera källa",
-        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalendernamn",
-          "city": "Ort",
-          "house_number": "Husnummer",
-          "street": "Gata"
-        },
-        "data_description": {
-          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
-          "city": "Din stad eller ort.",
-          "house_number": "Ditt husnummer.",
-          "street": "Ditt gatunamn."
-        }
-      },
-      "reconfigure_irenambiente_it": {
-        "title": "Konfigurera om källa",
-        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalendernamn",
-          "city": "Ort",
-          "house_number": "Husnummer",
-          "street": "Gata"
-        },
-        "data_description": {
-          "city": "Din stad eller ort.",
-          "house_number": "Ditt husnummer.",
-          "street": "Ditt gatunamn."
-        }
       },
       "args_isontinambiente_it": {
         "title": "Konfigurera källa",
@@ -32757,11 +32922,11 @@
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernamn",
-          "uprn": "UPRN"
+          "address": "Adress"
         },
         "data_description": {
           "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
-          "uprn": "Ditt Unique Property Reference Number. Hitta det på {url_www_findmyaddress_co_uk}"
+          "address": "Din fullständiga adress."
         }
       },
       "reconfigure_nottingham_city_gov_uk": {
@@ -32769,10 +32934,10 @@
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernamn",
-          "uprn": "UPRN"
+          "address": "Adress"
         },
         "data_description": {
-          "uprn": "Ditt Unique Property Reference Number. Hitta det på {url_www_findmyaddress_co_uk}"
+          "address": "Din fullständiga adress."
         }
       },
       "args_nuneatonandbedworth_gov_uk": {
@@ -37099,6 +37264,13 @@
     }
   },
   "selector": {
+    "collection_plan": {
+      "options": {
+        "none": "Ingen hämtning",
+        "free": "Kostnadsfri hämtning",
+        "paid": "Betald hämtning"
+      }
+    },
     "details_format": {
       "options": {
         "types_in_days": "Typer och nedräkning",

@@ -139,13 +139,11 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "lat": "Latitude",
-          "lon": "Longitude"
+          "location": "Collection location"
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
-          "lat": "Select your location on the map.",
-          "lon": "Select your location on the map."
+          "location": "Select your location on the map."
         }
       },
       "reconfigure_app_my_local_services_au": {
@@ -153,12 +151,10 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "lat": "Latitude",
-          "lon": "Longitude"
+          "location": "Collection location"
         },
         "data_description": {
-          "lat": "Select your location on the map.",
-          "lon": "Select your location on the map."
+          "location": "Select your location on the map."
         }
       },
       "args_frwa_com_au": {
@@ -190,6 +186,29 @@
           "district": "Your district or part of the municipality.",
           "name_or_number": "Your house number.",
           "street": "Your street name."
+        }
+      },
+      "args_alpineshire_vic_gov_au": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "address": "Address"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
+          "address": "Your full address."
+        }
+      },
+      "reconfigure_alpineshire_vic_gov_au": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "address": "Address"
+        },
+        "data_description": {
+          "address": "Your full address."
         }
       },
       "args_armadale_wa_gov_au": {
@@ -979,13 +998,11 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "latitude": "Latitude",
-          "longitude": "Longitude"
+          "location": "Collection location"
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
-          "latitude": "Select your location on the map.",
-          "longitude": "Select your location on the map."
+          "location": "Select your location on the map."
         }
       },
       "reconfigure_bendigo_vic_gov_au": {
@@ -993,12 +1010,10 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "latitude": "Latitude",
-          "longitude": "Longitude"
+          "location": "Collection location"
         },
         "data_description": {
-          "latitude": "Select your location on the map.",
-          "longitude": "Select your location on the map."
+          "location": "Select your location on the map."
         }
       },
       "args_geelongaustralia_com_au": {
@@ -1258,13 +1273,11 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "lat": "Latitude",
-          "lon": "Longitude"
+          "location": "Collection location"
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
-          "lat": "Select your location on the map.",
-          "lon": "Select your location on the map."
+          "location": "Select your location on the map."
         }
       },
       "reconfigure_melbourne_vic_gov_au": {
@@ -1272,12 +1285,10 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "lat": "Latitude",
-          "lon": "Longitude"
+          "location": "Collection location"
         },
         "data_description": {
-          "lat": "Select your location on the map.",
-          "lon": "Select your location on the map."
+          "location": "Select your location on the map."
         }
       },
       "args_melvillecity_com_au": {
@@ -2595,13 +2606,11 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "lat": "Latitude",
-          "lon": "Longitude"
+          "location": "Collection location"
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
-          "lat": "Select your location on the map.",
-          "lon": "Select your location on the map."
+          "location": "Select your location on the map."
         }
       },
       "reconfigure_mitchellshire_vic_gov_au": {
@@ -2609,12 +2618,10 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "lat": "Latitude",
-          "lon": "Longitude"
+          "location": "Collection location"
         },
         "data_description": {
-          "lat": "Select your location on the map.",
-          "lon": "Select your location on the map."
+          "location": "Select your location on the map."
         }
       },
       "args_moorabool_vic_gov_au": {
@@ -3248,14 +3255,12 @@
         "data": {
           "calendar_title": "Calendar Title",
           "address": "Address",
-          "lat": "Latitude",
-          "lon": "Longitude"
+          "location": "Collection location"
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
           "address": "Your full address.",
-          "lat": "Select your location on the map.",
-          "lon": "Select your location on the map."
+          "location": "Select your location on the map."
         }
       },
       "reconfigure_stirling_wa_gov_au": {
@@ -3264,13 +3269,11 @@
         "data": {
           "calendar_title": "Calendar Title",
           "address": "Address",
-          "lat": "Latitude",
-          "lon": "Longitude"
+          "location": "Collection location"
         },
         "data_description": {
           "address": "Your full address.",
-          "lat": "Select your location on the map.",
-          "lon": "Select your location on the map."
+          "location": "Select your location on the map."
         }
       },
       "args_stonnington_vic_gov_au": {
@@ -7628,6 +7631,26 @@
         },
         "data_description": {}
       },
+      "args_svozodpadu_eu": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "city_id": "City ID"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used."
+        }
+      },
+      "reconfigure_svozodpadu_eu": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "city_id": "City ID"
+        },
+        "data_description": {}
+      },
       "args_ics_svoz_litovle_cz": {
         "title": "Configure Source",
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
@@ -9219,13 +9242,11 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "lat": "Latitude",
-          "lon": "Longitude"
+          "location": "Collection location"
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
-          "lat": "Select your location on the map.",
-          "lon": "Select your location on the map."
+          "location": "Select your location on the map."
         }
       },
       "reconfigure_rueil_malmaison_fr": {
@@ -9233,12 +9254,10 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "lat": "Latitude",
-          "lon": "Longitude"
+          "location": "Collection location"
         },
         "data_description": {
-          "lat": "Select your location on the map.",
-          "lon": "Select your location on the map."
+          "location": "Select your location on the map."
         }
       },
       "args_select_om_com": {
@@ -9411,10 +9430,13 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
+          "garden_waste_plan": "Garden waste collection",
+          "location": "Collection location",
           "street_name": "Street"
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
+          "location": "Select your location on the map.",
           "street_name": "Your street name."
         }
       },
@@ -9423,9 +9445,12 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
+          "garden_waste_plan": "Garden waste collection",
+          "location": "Collection location",
           "street_name": "Street"
         },
         "data_description": {
+          "location": "Select your location on the map.",
           "street_name": "Your street name."
         }
       },
@@ -15524,7 +15549,6 @@
           "altpapier": "Paper (area number)",
           "bioabfall": "Organic (area number)",
           "gelbe_tonne": "Gelbe Tonne, PreZero (area number)",
-          "gelber_sack": "Gelber Sack, legacy (area number)",
           "municipal": "Municipal",
           "restabfall": "Domestic (area number)"
         },
@@ -15540,7 +15564,6 @@
           "altpapier": "Paper (area number)",
           "bioabfall": "Organic (area number)",
           "gelbe_tonne": "Gelbe Tonne, PreZero (area number)",
-          "gelber_sack": "Gelber Sack, legacy (area number)",
           "municipal": "Municipal",
           "restabfall": "Domestic (area number)"
         },
@@ -16955,6 +16978,50 @@
         "data_description": {
           "street": "Your street name."
         }
+      },
+      "args_ics_p_42_net_de": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "file": "File",
+          "headers": "Headers",
+          "impersonate": "Browser to impersonate (e.g. 'chrome') to pass TLS-fingerprinting WAFs",
+          "method": "Method",
+          "offset": "Offset",
+          "params": "Parameters",
+          "regex": "Regular expression",
+          "split_at": "Split at",
+          "title_template": "Title template",
+          "url": "URL",
+          "verify_ssl": "Verify SSL",
+          "version": "(Deprecated) Version, has no effect anymore",
+          "year_field": "Year field"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used."
+        }
+      },
+      "reconfigure_ics_p_42_net_de": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "file": "File",
+          "headers": "Headers",
+          "impersonate": "Browser to impersonate (e.g. 'chrome') to pass TLS-fingerprinting WAFs",
+          "method": "Method",
+          "offset": "Offset",
+          "params": "Parameters",
+          "regex": "Regular expression",
+          "split_at": "Split at",
+          "title_template": "Title template",
+          "url": "URL",
+          "verify_ssl": "Verify SSL",
+          "version": "(Deprecated) Version, has no effect anymore",
+          "year_field": "Year field"
+        },
+        "data_description": {}
       },
       "args_bad_wildungen_de": {
         "title": "Configure Source",
@@ -19530,6 +19597,37 @@
           "municipality": "The name of your municipality, as shown on the provider's website."
         }
       },
+      "args_apricaspa_it": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "address": "Street",
+          "city": "City",
+          "house_number": "House Number"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
+          "address": "Your street name.",
+          "city": "Your city or town.",
+          "house_number": "Your house number."
+        }
+      },
+      "reconfigure_apricaspa_it": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "address": "Street",
+          "city": "City",
+          "house_number": "House Number"
+        },
+        "data_description": {
+          "address": "Your street name.",
+          "city": "Your city or town.",
+          "house_number": "Your house number."
+        }
+      },
       "args_siunet_it": {
         "title": "Configure Source",
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
@@ -19555,6 +19653,66 @@
           "comune": "The name of your municipality, as shown on the provider's website."
         }
       },
+      "args_irenambiente_it": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "city": "City",
+          "house_number": "House Number",
+          "street": "Street"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
+          "city": "Your city or town.",
+          "house_number": "Your house number.",
+          "street": "Your street name."
+        }
+      },
+      "reconfigure_irenambiente_it": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "city": "City",
+          "house_number": "House Number",
+          "street": "Street"
+        },
+        "data_description": {
+          "city": "Your city or town.",
+          "house_number": "Your house number.",
+          "street": "Your street name."
+        }
+      },
+      "args_cogesa_it": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "area": "District",
+          "municipality": "Municipality",
+          "user_type": "User type"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
+          "area": "Your district or part of the municipality.",
+          "municipality": "The name of your municipality, as shown on the provider's website."
+        }
+      },
+      "reconfigure_cogesa_it": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "area": "District",
+          "municipality": "Municipality",
+          "user_type": "User type"
+        },
+        "data_description": {
+          "area": "Your district or part of the municipality.",
+          "municipality": "The name of your municipality, as shown on the provider's website."
+        }
+      },
       "args_cbbo_it": {
         "title": "Configure Source",
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
@@ -19576,6 +19734,37 @@
         },
         "data_description": {
           "comune": "The name of your municipality, as shown on the provider's website."
+        }
+      },
+      "args_ilrifiutologo_it": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "house_number": "House Number",
+          "street": "Street",
+          "town": "City"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
+          "house_number": "Your house number.",
+          "street": "Your street name.",
+          "town": "Your city or town."
+        }
+      },
+      "reconfigure_ilrifiutologo_it": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "house_number": "House Number",
+          "street": "Street",
+          "town": "City"
+        },
+        "data_description": {
+          "house_number": "Your house number.",
+          "street": "Your street name.",
+          "town": "Your city or town."
         }
       },
       "args_mantovaambiente_it": {
@@ -19605,6 +19794,35 @@
           "zona": "Your district or part of the municipality."
         }
       },
+      "args_idealservice_it": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "area": "District",
+          "municipality": "Municipality",
+          "user_type": "User type"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
+          "area": "Your district or part of the municipality.",
+          "municipality": "The name of your municipality, as shown on the provider's website."
+        }
+      },
+      "reconfigure_idealservice_it": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "area": "District",
+          "municipality": "Municipality",
+          "user_type": "User type"
+        },
+        "data_description": {
+          "area": "Your district or part of the municipality.",
+          "municipality": "The name of your municipality, as shown on the provider's website."
+        }
+      },
       "args_econetsrl_eu": {
         "title": "Configure Source",
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
@@ -19631,6 +19849,26 @@
           "comune": "The name of your municipality, as shown on the provider's website.",
           "zona": "Your district or part of the municipality."
         }
+      },
+      "args_gespaspa_it": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "calendar": "Calendar"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used."
+        }
+      },
+      "reconfigure_gespaspa_it": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "calendar": "Calendar"
+        },
+        "data_description": {}
       },
       "args_aliaserviziambientali_it": {
         "title": "Configure Source",
@@ -19734,6 +19972,26 @@
           "municipality": "The name of your municipality, as shown on the provider's website."
         }
       },
+      "args_contarina_it": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "zone": "Zone"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used."
+        }
+      },
+      "reconfigure_contarina_it": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "zone": "Zone"
+        },
+        "data_description": {}
+      },
       "args_amsa_it": {
         "title": "Configure Source",
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
@@ -19764,6 +20022,28 @@
           "city": "Your city or town.",
           "house_number": "Your house number."
         }
+      },
+      "args_gruppoveritas_it": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "pdf_url": "PDF Calendar URL",
+          "year": "Year"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used."
+        }
+      },
+      "reconfigure_gruppoveritas_it": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "pdf_url": "PDF Calendar URL",
+          "year": "Year"
+        },
+        "data_description": {}
       },
       "args_geovest_it": {
         "title": "Configure Source",
@@ -19802,37 +20082,6 @@
           "address_name": "Your street name.",
           "numbers": "Your house number.",
           "town_id": "The name of your municipality, as shown on the provider's website."
-        }
-      },
-      "args_apricaspa_it": {
-        "title": "Configure Source",
-        "description": "Configure your service provider. {howto}More details: {docs_url}.",
-        "data": {
-          "calendar_title": "Calendar Title",
-          "address": "Street",
-          "city": "City",
-          "house_number": "House Number"
-        },
-        "data_description": {
-          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
-          "address": "Your street name.",
-          "city": "Your city or town.",
-          "house_number": "Your house number."
-        }
-      },
-      "reconfigure_apricaspa_it": {
-        "title": "Reconfigure Source",
-        "description": "Configure your service provider. {howto}More details: {docs_url}.",
-        "data": {
-          "calendar_title": "Calendar Title",
-          "address": "Street",
-          "city": "City",
-          "house_number": "House Number"
-        },
-        "data_description": {
-          "address": "Your street name.",
-          "city": "Your city or town.",
-          "house_number": "Your house number."
         }
       },
       "args_asm_pv_it": {
@@ -19891,6 +20140,37 @@
         "data_description": {
           "comune": "The name of your municipality, as shown on the provider's website.",
           "zona": "Your district or part of the municipality."
+        }
+      },
+      "args_etraspa_it": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "house_number": "House Number",
+          "municipality": "Municipality",
+          "street": "Street"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
+          "house_number": "Your house number.",
+          "municipality": "The name of your municipality, as shown on the provider's website.",
+          "street": "Your street name."
+        }
+      },
+      "reconfigure_etraspa_it": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "house_number": "House Number",
+          "municipality": "Municipality",
+          "street": "Street"
+        },
+        "data_description": {
+          "house_number": "Your house number.",
+          "municipality": "The name of your municipality, as shown on the provider's website.",
+          "street": "Your street name."
         }
       },
       "args_castelnovetto_pv_it": {
@@ -20093,37 +20373,6 @@
         },
         "data_description": {}
       },
-      "args_etraspa_it": {
-        "title": "Configure Source",
-        "description": "Configure your service provider. {howto}More details: {docs_url}.",
-        "data": {
-          "calendar_title": "Calendar Title",
-          "house_number": "House Number",
-          "municipality": "Municipality",
-          "street": "Street"
-        },
-        "data_description": {
-          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
-          "house_number": "Your house number.",
-          "municipality": "The name of your municipality, as shown on the provider's website.",
-          "street": "Your street name."
-        }
-      },
-      "reconfigure_etraspa_it": {
-        "title": "Reconfigure Source",
-        "description": "Configure your service provider. {howto}More details: {docs_url}.",
-        "data": {
-          "calendar_title": "Calendar Title",
-          "house_number": "House Number",
-          "municipality": "Municipality",
-          "street": "Street"
-        },
-        "data_description": {
-          "house_number": "Your house number.",
-          "municipality": "The name of your municipality, as shown on the provider's website.",
-          "street": "Your street name."
-        }
-      },
       "args_gelsiambiente_it": {
         "title": "Configure Source",
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
@@ -20143,90 +20392,6 @@
           "zone": "Zone"
         },
         "data_description": {}
-      },
-      "args_gruppoveritas_it": {
-        "title": "Configure Source",
-        "description": "Configure your service provider. {howto}More details: {docs_url}.",
-        "data": {
-          "calendar_title": "Calendar Title",
-          "pdf_url": "PDF Calendar URL",
-          "year": "Year"
-        },
-        "data_description": {
-          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used."
-        }
-      },
-      "reconfigure_gruppoveritas_it": {
-        "title": "Reconfigure Source",
-        "description": "Configure your service provider. {howto}More details: {docs_url}.",
-        "data": {
-          "calendar_title": "Calendar Title",
-          "pdf_url": "PDF Calendar URL",
-          "year": "Year"
-        },
-        "data_description": {}
-      },
-      "args_ilrifiutologo_it": {
-        "title": "Configure Source",
-        "description": "Configure your service provider. {howto}More details: {docs_url}.",
-        "data": {
-          "calendar_title": "Calendar Title",
-          "house_number": "House Number",
-          "street": "Street",
-          "town": "City"
-        },
-        "data_description": {
-          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
-          "house_number": "Your house number.",
-          "street": "Your street name.",
-          "town": "Your city or town."
-        }
-      },
-      "reconfigure_ilrifiutologo_it": {
-        "title": "Reconfigure Source",
-        "description": "Configure your service provider. {howto}More details: {docs_url}.",
-        "data": {
-          "calendar_title": "Calendar Title",
-          "house_number": "House Number",
-          "street": "Street",
-          "town": "City"
-        },
-        "data_description": {
-          "house_number": "Your house number.",
-          "street": "Your street name.",
-          "town": "Your city or town."
-        }
-      },
-      "args_irenambiente_it": {
-        "title": "Configure Source",
-        "description": "Configure your service provider. {howto}More details: {docs_url}.",
-        "data": {
-          "calendar_title": "Calendar Title",
-          "city": "City",
-          "house_number": "House Number",
-          "street": "Street"
-        },
-        "data_description": {
-          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
-          "city": "Your city or town.",
-          "house_number": "Your house number.",
-          "street": "Your street name."
-        }
-      },
-      "reconfigure_irenambiente_it": {
-        "title": "Reconfigure Source",
-        "description": "Configure your service provider. {howto}More details: {docs_url}.",
-        "data": {
-          "calendar_title": "Calendar Title",
-          "city": "City",
-          "house_number": "House Number",
-          "street": "Street"
-        },
-        "data_description": {
-          "city": "Your city or town.",
-          "house_number": "Your house number.",
-          "street": "Your street name."
-        }
       },
       "args_isontinambiente_it": {
         "title": "Configure Source",
@@ -32831,11 +32996,11 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "uprn": "UPRN"
+          "address": "Address"
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
-          "uprn": "Your Unique Property Reference Number. Find it at {url_www_findmyaddress_co_uk}"
+          "address": "Your full address."
         }
       },
       "reconfigure_nottingham_city_gov_uk": {
@@ -32843,10 +33008,10 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "uprn": "UPRN"
+          "address": "Address"
         },
         "data_description": {
-          "uprn": "Your Unique Property Reference Number. Find it at {url_www_findmyaddress_co_uk}"
+          "address": "Your full address."
         }
       },
       "args_nuneatonandbedworth_gov_uk": {
@@ -37185,6 +37350,13 @@
         "standard": "Enabled (defaults)",
         "individual": "Enabled (customized)",
         "keep": "Existing rules (edit separately)"
+      }
+    },
+    "collection_plan": {
+      "options": {
+        "none": "No collection",
+        "free": "Free collection",
+        "paid": "Paid collection"
       }
     },
     "details_format": {

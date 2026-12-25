@@ -923,12 +923,14 @@ def _vannas_se(interactions: list[dict], args: dict[str, Any], today: str) -> No
 
 
 def _citymobile(interactions: list[dict], args: dict[str, Any], today: str) -> None:
-    """Keep only the links of a citymobile.ch / a-region.ch page.
+    """Keep the links and holiday exception rows of a citymobile.ch / a-region.ch page.
 
-    ``ARegionRetriever`` reads nothing but ``<a href>`` elements (tour tiles
-    with their title, icon and ``apparentid`` links, district tiles, the
-    ``webcal`` link); each page is ~60-100 KB of widget chrome around them.
-    The ICS calendars are kept as recorded.
+    ``ARegionRetriever`` reads ``<a href>`` elements (tour tiles with their
+    title, icon and ``apparentid`` links, district tiles, the ``webcal`` link)
+    plus ``.elementEventDates .theRow`` entries that carry an
+    ``exceptionNoteText`` (holiday cancellations/replacements); each page is
+    ~60-100 KB of widget chrome around them. The ICS calendars are kept as
+    recorded.
     """
     from bs4 import BeautifulSoup
 
@@ -936,8 +938,20 @@ def _citymobile(interactions: list[dict], args: dict[str, Any], today: str) -> N
         if "ical.php" in interaction["url"]:
             continue
         html = base64.b64decode(interaction["content_b64"]).decode("utf-8", "replace")
-        links = BeautifulSoup(html, "html.parser").find_all("a", href=True)
-        raw = "<html><body>" + "\n".join(str(link) for link in links) + "</body></html>"
+        soup = BeautifulSoup(html, "html.parser")
+        parts = [str(link) for link in soup.find_all("a", href=True)]
+        exceptions = [
+            row
+            for row in soup.select(".elementEventDates .theRow")
+            if row.select_one(".exceptionNoteText")
+        ]
+        if exceptions:
+            parts.append(
+                "<div class='elementEventDates'>"
+                + "\n".join(str(row) for row in exceptions)
+                + "</div>"
+            )
+        raw = "<html><body>" + "\n".join(parts) + "</body></html>"
         interaction["content_b64"] = base64.b64encode(raw.encode("utf-8")).decode(
             "ascii"
         )

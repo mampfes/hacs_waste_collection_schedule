@@ -393,6 +393,7 @@ This source has been successfully tested with the following service providers:
 - [Siegen](/doc/ics/siegen_stadt_de.md) / siegen-stadt.de
 - [St Ingbert](/doc/ics/mein_abfallkalender_online.md) / st-ingbert.de
 - [St. Ingbert](/doc/ics/mein_abfallkalender_online.md) / st-ingbert.de
+- [Stadt Ansbach](/doc/ics/p_42_net_de.md) / p-42.net/cal/sansbcal
 - [Stadt Bünde](/doc/ics/buende_de.md) / buende.de
 - [Stadt Delmenhorst](/doc/ics/stadt_delmenhorst_de.md) / delmenhorst.de
 - [Stadt Detmold](/doc/ics/detmold_de.md) / detmold.de

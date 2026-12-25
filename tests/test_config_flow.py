@@ -20,7 +20,7 @@ sys.path.insert(
 sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
 
 from typing import Any, cast
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock, Mock
 
 from collections.abc import Mapping  # isort:skip
 
@@ -31,14 +31,18 @@ import pytest  # isort:skip
 import voluptuous as vol  # isort:skip
 from homeassistant.helpers.selector import (  # isort:skip
     BooleanSelector,
+    LocationSelector,
     SelectSelector,
 )
 
 from waste_collection_schedule.config_params import (  # isort:skip
     alternatives,
     boolean,
+    coords,
     dropdown,
     integer,
+    location,
+    text_field,
     uprn,
 )
 from waste_collection_schedule.exceptions import (  # isort:skip
@@ -87,6 +91,62 @@ def test_legnica_provider_prefills_an_app_accepted_by_the_gui():
     _, selector = _marker_and_validator(schema, "app")
     assert selector("legnica") == "legnica"
     assert provider.params["app"] == "legnica"
+
+
+def test_location_param_is_localized_for_every_supported_language():
+    from waste_collection_schedule.waste_types import SUPPORTED_LANGUAGES
+
+    param = location(field="collection_point")
+
+    assert set(param.labels) == set(SUPPORTED_LANGUAGES)
+    assert set(param.descriptions) == set(SUPPORTED_LANGUAGES)
+    assert all(
+        param.labels[language]["collection_point"]
+        and param.descriptions[language]["collection_point"]
+        for language in SUPPORTED_LANGUAGES
+    )
+
+
+def test_toulouse_initial_form_uses_a_map_point_and_garden_plan_dropdown():
+    from pathlib import Path
+
+    from waste_collection_schedule.source.toulouse_metropole_fr import Source
+
+    schema = _build_schema_from_params(
+        Source.PARAMS, pre_filled={}, args_input=None, include_title=False
+    )
+    _, selector = _marker_and_validator(schema, "location")
+    assert isinstance(selector, LocationSelector)
+    _, plan_selector = _marker_and_validator(schema, "garden_waste_plan")
+    assert isinstance(plan_selector, SelectSelector)
+    assert not plan_selector.config["custom_value"]
+    assert Source.PARAMS[1].labels["fr"]["garden_waste_plan"] == (
+        "Collecte des déchets végétaux"
+    )
+    values = [option["value"] for option in plan_selector.config["options"]]
+    key = plan_selector.config["translation_key"]
+    assert key == "collection_plan"
+    translations = (
+        Path(__file__).resolve().parent.parent
+        / "custom_components/waste_collection_schedule/translations"
+    )
+    for language, labels in {
+        "en": ["No collection", "Free collection", "Paid collection"],
+        "fr": ["Pas de collecte", "Collecte gratuite", "Collecte payante"],
+    }.items():
+        strings = json.loads((translations / f"{language}.json").read_text("utf-8"))
+        translated_options = strings["selector"][key]["options"]
+        assert [translated_options[value] for value in values] == labels
+
+    point = {"latitude": 43.6137, "longitude": 1.436}
+    assert schema({"location": point}) == {
+        "location": point,
+        "garden_waste_plan": "free",
+    }
+    assert schema({"street_name": "Rue de la Paix"}) == {
+        "street_name": "Rue de la Paix",
+        "garden_waste_plan": "free",
+    }
 
 
 def test_integer_selector_coerces_submitted_value() -> None:
@@ -276,6 +336,35 @@ def _dropdown_values(form: Mapping, field_name: str) -> list[str]:
         if isinstance(part, SelectSelector):
             return [option["value"] for option in part.config["options"]]
     raise AssertionError(f"{field_name} is not a dropdown")
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "args",
+    [
+        {},
+        {
+            "location": {"latitude": 43.6137, "longitude": 1.436},
+            "street_name": "Rue de la Paix",
+        },
+    ],
+    ids=["neither", "both"],
+)
+async def test_toulouse_setup_requires_exactly_one_location_input(
+    ha, monkeypatch, args
+) -> None:
+    from waste_collection_schedule.source.toulouse_metropole_fr import Source
+
+    fetch = Mock(return_value=[])
+    monkeypatch.setattr(Source, "fetch", fetch)
+    form = await _open_setup_form(ha, "France", Source.TITLE)
+    form = await ha.config_entries.flow.async_configure(form["flow_id"], args)
+
+    assert form["errors"] == {
+        "location": "invalid_arg",
+        "street_name": "invalid_arg",
+    }
+    fetch.assert_not_called()
 
 
 @pytest.mark.asyncio
@@ -1350,3 +1439,192 @@ def test_every_abort_reason_has_a_text_in_every_language() -> None:
         assert not missing, (
             f"{path.relative_to(root)}: config.abort has no text for {missing}"
         )
+
+
+# --- coords() ("map") rendered as LocationSelector ---------------------------
+
+
+def test_coords_renders_as_single_location_selector_and_prefills() -> None:
+    schema = _build_schema_from_params(
+        [coords(lat="latitude", lon="longitude")],
+        pre_filled={"latitude": "-36.7585", "longitude": 144.2818},
+        args_input=None,
+        include_title=False,
+    )
+
+    assert [str(k) for k in schema.schema] == ["location"]
+    marker, selector = _marker_and_validator(schema, "location")
+    assert isinstance(selector, LocationSelector)
+    assert marker.description == {
+        "suggested_value": {"latitude": -36.7585, "longitude": 144.2818}
+    }
+
+
+def test_coords_avoids_location_key_collision() -> None:
+    schema = _build_schema_from_params(
+        [text_field("location", "Area"), coords(lat="lat", lon="lon")],
+        pre_filled={"location": "North", "lat": 48.8768, "lon": 2.1875},
+        args_input=None,
+        include_title=False,
+    )
+
+    assert [str(k) for k in schema.schema] == ["location", "lat_lon"]
+    marker, selector = _marker_and_validator(schema, "lat_lon")
+    assert isinstance(selector, LocationSelector)
+    assert marker.description == {
+        "suggested_value": {"latitude": 48.8768, "longitude": 2.1875}
+    }
+
+
+@pytest.mark.asyncio
+async def test_coords_setup_splits_location_selector_into_custom_fields(
+    ha, monkeypatch
+) -> None:
+    from datetime import date
+
+    from waste_collection_schedule import waste_types as wt
+    from waste_collection_schedule.collection import Collection
+    from waste_collection_schedule.source.bendigo_vic_gov_au import Source
+
+    seen: dict[str, Any] = {}
+
+    def fake_fetch(self):
+        seen.update(self.params)
+        return [Collection(date(2099, 1, 1), wt.GENERAL_WASTE)]
+
+    monkeypatch.setattr(Source, "fetch", fake_fetch)
+
+    form = await _open_setup_form(ha, "Australia", Source.TITLE)
+    assert [str(k) for k in form["data_schema"].schema] == [
+        CONF_SOURCE_CALENDAR_TITLE,
+        "location",
+    ]
+    _, selector = _marker_and_validator(form["data_schema"], "location")
+    assert isinstance(selector, LocationSelector)
+
+    step = await ha.config_entries.flow.async_configure(
+        form["flow_id"],
+        {"location": {"latitude": -36.7585, "longitude": 144.2818}},
+    )
+    assert step["type"] == "form"
+    assert step["step_id"] == "flow_type"
+    assert seen == {"latitude": -36.7585, "longitude": 144.2818}
+
+    flow = ha.config_entries.flow._progress[form["flow_id"]]
+    assert flow._args_data["args"] == {
+        "latitude": -36.7585,
+        "longitude": 144.2818,
+    }
+
+
+@pytest.mark.asyncio
+async def test_coords_reconfigure_prefills_and_splits_point(ha, monkeypatch) -> None:
+    from datetime import date
+
+    from sensor_fixtures import entry_for
+    from waste_collection_schedule import waste_types as wt
+    from waste_collection_schedule.collection import Collection
+    from waste_collection_schedule.source.rueil_malmaison_fr import Source
+
+    monkeypatch.setattr(
+        Source,
+        "fetch",
+        lambda self: [Collection(date(2099, 1, 1), wt.GENERAL_WASTE)],
+    )
+
+    entry = entry_for(ha, {})
+    ha.config_entries.async_update_entry(
+        entry,
+        title="Rueil",
+        data={
+            "name": "rueil_malmaison_fr",
+            "args": {"lat": "48.8768", "lon": "2.1875"},
+        },
+    )
+
+    form = await ha.config_entries.flow.async_init(
+        DOMAIN, context={"source": "reconfigure", "entry_id": entry.entry_id}
+    )
+    marker, selector = _marker_and_validator(form["data_schema"], "location")
+    assert isinstance(selector, LocationSelector)
+    assert marker.description == {
+        "suggested_value": {"latitude": 48.8768, "longitude": 2.1875}
+    }
+
+    result = await ha.config_entries.flow.async_configure(
+        form["flow_id"],
+        {"location": {"latitude": 48.886, "longitude": 2.173}},
+    )
+    assert (result["type"], result["reason"]) == ("abort", "reconfigure_successful")
+    assert entry.data["args"] == {"lat": 48.886, "lon": 2.173}
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "args",
+    [
+        {},
+        {
+            "address": "100 Cedric Street, Stirling, WA, Australia",
+            "location": {"latitude": -31.9034, "longitude": 115.832},
+        },
+    ],
+    ids=["neither", "both"],
+)
+async def test_coords_in_alternatives_maps_validation_errors_to_location(
+    ha, monkeypatch, args
+) -> None:
+    from waste_collection_schedule.source.stirling_wa_gov_au import Source
+
+    fetch = Mock(return_value=[])
+    monkeypatch.setattr(Source, "fetch", fetch)
+
+    form = await _open_setup_form(ha, "Australia", Source.TITLE)
+    _, selector = _marker_and_validator(form["data_schema"], "location")
+    assert isinstance(selector, LocationSelector)
+
+    form = await ha.config_entries.flow.async_configure(form["flow_id"], args)
+    assert form["errors"] == {
+        "address": "invalid_arg",
+        "location": "invalid_arg",
+    }
+    fetch.assert_not_called()
+
+
+@pytest.mark.asyncio
+async def test_coords_in_alternatives_accepts_location_or_address(
+    ha, monkeypatch
+) -> None:
+    from datetime import date
+
+    from waste_collection_schedule import waste_types as wt
+    from waste_collection_schedule.collection import Collection
+    from waste_collection_schedule.source.stirling_wa_gov_au import Source
+
+    monkeypatch.setattr(
+        Source,
+        "fetch",
+        lambda self: [Collection(date(2099, 1, 1), wt.GENERAL_WASTE)],
+    )
+
+    form = await _open_setup_form(ha, "Australia", Source.TITLE)
+    step = await ha.config_entries.flow.async_configure(
+        form["flow_id"],
+        {"location": {"latitude": -31.9034, "longitude": 115.832}},
+    )
+    assert step["type"] == "form"
+    assert step["step_id"] == "flow_type"
+    flow = ha.config_entries.flow._progress[form["flow_id"]]
+    assert flow._args_data["args"] == {"lat": -31.9034, "lon": 115.832}
+
+    form2 = await _open_setup_form(ha, "Australia", Source.TITLE)
+    step2 = await ha.config_entries.flow.async_configure(
+        form2["flow_id"],
+        {"address": "100 Cedric Street, Stirling, WA, Australia"},
+    )
+    assert step2["type"] == "form"
+    assert step2["step_id"] == "flow_type"
+    flow2 = ha.config_entries.flow._progress[form2["flow_id"]]
+    assert flow2._args_data["args"] == {
+        "address": "100 Cedric Street, Stirling, WA, Australia"
+    }

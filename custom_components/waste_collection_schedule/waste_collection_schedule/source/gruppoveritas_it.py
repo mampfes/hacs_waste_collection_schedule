@@ -18,6 +18,7 @@ import re
 from collections.abc import Iterable
 from typing import ClassVar, final
 
+from waste_collection_schedule import regions
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import integer, text_field
@@ -58,7 +59,10 @@ _MONTHS = {
 # Waste-type badge codes printed in each day cell (see the calendar legend):
 #   C = Carta/Cartone, VPL = Vetro/Plastica/Lattine, S = Secco,
 #   UO = Umido/Organico, VR = Verde/Ramaglie.
-_CODES_RE = re.compile(r"\b(VPL|UO|VR|S|C)\b")
+# The Riviera del Brenta colour-zone calendars split VPL into VL
+# (Vetro/Lattine) and P (Plastica) for January-February 2026 and merge
+# them into VPL from 1 March 2026, so VL and P are separate rounds there.
+_CODES_RE = re.compile(r"\b(VPL|VL|UO|VR|S|C|P)\b")
 # "RACCOLTA SOSPESA" (collection suspended): drop the day entirely.
 _SUSPEND_RE = re.compile(r"\bSOSPESA\b", re.IGNORECASE)
 # "POSTICIPATA AL 5" / "POSTICIPATA AL 4/01" (postponed): re-emit the day's
@@ -156,6 +160,7 @@ class Source(BaseSource):
     )
     URL = "https://www.gruppoveritas.it/"
     COUNTRY = "it"
+    SOURCE_CODEOWNERS: ClassVar[list[str]] = ["@ElDany90"]
     RAISE_ON_EMPTY = True
 
     TEST_CASES: ClassVar[dict] = {
@@ -163,7 +168,27 @@ class Source(BaseSource):
             "pdf_url": DEFAULT_PDF_URL,
             "year": 2026,
         },
+        "Marcon_2026": {
+            "pdf_url": (
+                "https://www.gruppoveritas.it/sites/default/files/documenti/"
+                "calendari/marcon_calendario_raccolta_differenziata_2026.pdf"
+            ),
+            "year": 2026,
+        },
+        # Colour-zone calendar shared by the eleven Riviera del Brenta
+        # municipalities; exercises the VL/P badges of January-February.
+        "Riviera_del_Brenta_Zona_Gialla_2026": {
+            "pdf_url": (
+                "https://www.gruppoveritas.it/sites/default/files/documenti/"
+                "calendari/zona_gialla_calendario_raccolta_differenziata_2026.pdf"
+            ),
+            "year": 2026,
+        },
     }
+
+    # Curated listings with pdf_url pre-filled; see doc/regions/gruppoveritas_it.yaml
+    # for which municipalities/zones are included and why others are not.
+    REGIONS = regions.from_yaml("gruppoveritas_it", pdf_url="pdf_url")
 
     PARAMS = (
         text_field("pdf_url", "PDF Calendar URL", default=DEFAULT_PDF_URL),
@@ -172,13 +197,19 @@ class Source(BaseSource):
 
     HOWTO: ClassVar[dict] = {
         "en": (
-            "Open https://www.gruppoveritas.it, navigate to your municipality's "
-            "waste collection page, locate the PDF calendar download link, and "
-            "paste its URL into the pdf_url field."
+            "Pick your municipality or colour zone from the listings to get "
+            "pdf_url pre-filled, or open https://www.gruppoveritas.it, navigate "
+            "to your municipality's waste collection page, locate the PDF "
+            "calendar download link, and paste its URL into the pdf_url field. "
+            "Calendars are published per year: update pdf_url and year when "
+            "the next year's calendar appears."
         ),
         "it": (
-            "Apri https://www.gruppoveritas.it, vai alla pagina del tuo Comune, "  # codespell:ignore vai
-            "trova il link al calendario PDF e incolla l'URL nel campo pdf_url."
+            "Scegli il tuo Comune o la tua zona colore dall'elenco per avere "  # codespell:ignore
+            "pdf_url precompilato, oppure apri https://www.gruppoveritas.it, "  # codespell:ignore
+            "vai alla pagina del tuo Comune, trova il link al calendario PDF "  # codespell:ignore vai
+            "e incolla l'URL nel campo pdf_url. I calendari sono annuali: "  # codespell:ignore
+            "aggiorna pdf_url e year quando esce il calendario del nuovo anno."
         ),
     }
 
@@ -206,6 +237,9 @@ class Source(BaseSource):
             "VR": wt.GARDEN_WASTE,
             "C": wt.PAPER,
             "VPL": wt.GLASS,
+            # Separate January-February rounds on the colour-zone calendars.
+            "VL": wt.GLASS,
+            "P": wt.PLASTIC,
         }
     )
 

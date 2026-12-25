@@ -37,4 +37,4 @@ waste_collection_schedule:
 
 ## How to get the source arguments
 
-Visit https://www.com-d.pl/komunalne/harm/sroda-slaska, select your locality or Środa Śląska district, and enter the final part of its URL as `location`. `property_type` is `all` (default), `single_family` or `multi_family`; select the dwelling type when the provider publishes separate schedules.
+Visit https://www.com-d.pl/komunalne/harm/sroda-slaska-gmina, select your locality or Środa Śląska district, and enter the final part of its URL as `location`. `property_type` is `all` (default), `single_family` or `multi_family`; select the dwelling type when the provider publishes separate schedules.

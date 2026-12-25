@@ -4,6 +4,7 @@ import json
 import logging
 import types
 from collections import Counter
+from collections.abc import Mapping, Sequence
 from datetime import date, datetime
 from pathlib import Path
 from typing import Any, Literal, TypedDict, Union, cast, get_origin
@@ -19,6 +20,7 @@ from homeassistant.core import callback
 from homeassistant.helpers.selector import (
     BooleanSelector,
     IconSelector,
+    LocationSelector,
     NumberSelector,
     NumberSelectorConfig,
     NumberSelectorMode,
@@ -191,8 +193,90 @@ def _cascade_fields(source_cls) -> list[str]:
     return []
 
 
+def _map_field_bindings(
+    params: Sequence[ConfigParam],
+) -> list[tuple[str, str, str]]:
+    """Return ``(form_key, lat_field, lon_field)`` for every ``map`` param.
+
+    Each ``coords()`` param stores two separate fields (``lat``/``lon``, or
+    whatever names the source passes) in YAML and config-entry data, while the
+    UI renders them as one ``LocationSelector``. The selector is keyed by
+    ``"location"`` unless another param already claims that name.
+    """
+    taken: set[str] = set()
+    map_params: list[ConfigParam] = []
+
+    def _collect(items: Sequence[ConfigParam]) -> None:
+        for param in items:
+            if param.widget == "alternatives" and param.members:
+                _collect(param.members)
+            elif param.widget == "map" and len(param.fields) == 2:
+                map_params.append(param)
+            else:
+                taken.update(param.fields)
+
+    _collect(params)
+
+    bindings: list[tuple[str, str, str]] = []
+    for param in map_params:
+        lat_field, lon_field = param.fields
+        form_key = "location" if "location" not in taken else f"{lat_field}_{lon_field}"
+        taken.add(form_key)
+        bindings.append((form_key, lat_field, lon_field))
+    return bindings
+
+
+def _coords_to_location(
+    values: Mapping[str, Any], lat_field: str, lon_field: str
+) -> dict[str, float] | None:
+    """Build a LocationSelector value from separate lat/lon fields, if valid."""
+    lat: Any = values.get(lat_field)
+    lon: Any = values.get(lon_field)
+    if lat in (None, "") or lon in (None, ""):
+        return None
+    try:
+        return {"latitude": float(lat), "longitude": float(lon)}
+    except (TypeError, ValueError):
+        return None
+
+
+def _expand_map_inputs(
+    params: Sequence[ConfigParam], args_input: dict[str, Any]
+) -> dict[str, Any]:
+    """Split LocationSelector values for ``map`` params back into lat/lon fields."""
+    bindings = _map_field_bindings(params)
+    if not bindings:
+        return args_input
+    expanded = dict(args_input)
+    for form_key, lat_field, lon_field in bindings:
+        if form_key not in expanded:
+            continue
+        point = expanded.pop(form_key)
+        if isinstance(point, Mapping) and "latitude" in point and "longitude" in point:
+            expanded[lat_field] = point["latitude"]
+            expanded[lon_field] = point["longitude"]
+    return expanded
+
+
+def _remap_map_errors(
+    params: Sequence[ConfigParam], errors: dict[str, str]
+) -> dict[str, str]:
+    """Map validation errors on a ``map`` param's lat/lon fields to its form key."""
+    bindings = _map_field_bindings(params)
+    if not bindings or not errors:
+        return errors
+    field_to_form: dict[str, str] = {}
+    for form_key, lat_field, lon_field in bindings:
+        field_to_form[lat_field] = form_key
+        field_to_form[lon_field] = form_key
+    remapped: dict[str, str] = {}
+    for field, err in errors.items():
+        remapped[field_to_form.get(field, field)] = err
+    return remapped
+
+
 def _build_schema_from_params(
-    params: list[ConfigParam],
+    params: Sequence[ConfigParam],
     pre_filled: dict[str, Any],
     args_input: dict[str, Any] | None,
     include_title: bool = True,
@@ -225,6 +309,10 @@ def _build_schema_from_params(
     """
     dependent_options = dependent_options or {}
     error_suggestions = error_suggestions or {}
+    map_bindings = {
+        (lat_field, lon_field): form_key
+        for form_key, lat_field, lon_field in _map_field_bindings(params)
+    }
     vol_args: dict = {}
 
     if include_title:
@@ -247,6 +335,28 @@ def _build_schema_from_params(
         # the parent first. Members of an alternatives() group are forced
         # optional (validate() enforces exactly one group is provided).
         param_optional = force_optional or (not param.required) or bool(param.groups)
+        if param.widget == "map" and len(param.fields) == 2:
+            lat_field, lon_field = param.fields
+            if lat_field in omit_fields or lon_field in omit_fields:
+                return
+            form_key = map_bindings[(lat_field, lon_field)]
+            suggested: dict[str, Any] | None = None
+            if args_input is not None:
+                if form_key in args_input and isinstance(args_input[form_key], Mapping):
+                    suggested = dict(args_input[form_key])
+                else:
+                    suggested = _coords_to_location(args_input, lat_field, lon_field)
+            elif form_key in pre_filled and isinstance(pre_filled[form_key], Mapping):
+                suggested = dict(pre_filled[form_key])
+            else:
+                suggested = _coords_to_location(pre_filled, lat_field, lon_field)
+            map_description = (
+                {"suggested_value": suggested} if suggested is not None else None
+            )
+            marker = vol.Optional if param_optional else vol.Required
+            vol_args[marker(form_key, description=map_description)] = LocationSelector()
+            return
+
         for field_name in param.fields:
             if field_name in omit_fields:
                 continue
@@ -263,6 +373,9 @@ def _build_schema_from_params(
                 list(param.options)
                 if param.widget == "select" and param.options
                 else None
+            )
+            translation_key = (
+                param.translation_key if select_options is not None else None
             )
             options = (
                 dependent_options.get(field_name)
@@ -291,18 +404,19 @@ def _build_schema_from_params(
                 # An option is either a plain value (label == stored value) or a
                 # (label, value) pair, so a cascade can show a name but store an id.
                 # The selector only takes strings, but a source may suggest numbers.
-                selector = SelectSelector(
-                    SelectSelectorConfig(
-                        options=[
-                            SelectOptionDict(label=opt[0], value=opt[1])
-                            if isinstance(opt, tuple)
-                            else SelectOptionDict(label=str(opt), value=str(opt))
-                            for opt in options
-                        ],
-                        mode=SelectSelectorMode.DROPDOWN,
-                        custom_value=True,
-                    )
+                selector_config = SelectSelectorConfig(
+                    options=[
+                        SelectOptionDict(label=opt[0], value=opt[1])
+                        if isinstance(opt, tuple)
+                        else SelectOptionDict(label=str(opt), value=str(opt))
+                        for opt in options
+                    ],
+                    mode=SelectSelectorMode.DROPDOWN,
+                    custom_value=not translation_key,
                 )
+                if translation_key:
+                    selector_config["translation_key"] = translation_key
+                selector = SelectSelector(selector_config)
                 # An integer field with suggestions still has to submit an int.
                 vol_args[key] = (
                     vol.All(vol.Coerce(str), selector, vol.Coerce(int))
@@ -320,6 +434,8 @@ def _build_schema_from_params(
             elif param.widget == "boolean":
                 # config_params.boolean(): a true/false toggle.
                 vol_args[key] = BooleanSelector()
+            elif param.widget == "location":
+                vol_args[key] = LocationSelector()
             elif param.widget == "object":
                 # config_params.raw_object(): an arbitrary dict/YAML field
                 # (e.g. extra POST params or HTTP headers).
@@ -1355,6 +1471,8 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
             description_placeholders = self._get_description_placeholders(self._id)
         # If all args are filled in
         if args_input is not None:
+            if _is_new_style_source(module.Source):
+                args_input = _expand_map_inputs(module.Source.PARAMS, args_input)
             # if contains method:
             (
                 errors,
@@ -1394,6 +1512,8 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
                 )
                 # Update placeholders with validation errors
                 description_placeholders.update(validation_placeholders)
+                if _is_new_style_source(module.Source):
+                    errors = _remap_map_errors(module.Source.PARAMS, errors)
                 errors = _bind_errors_to_form(errors, description_placeholders, schema)
             else:
                 self._args_data = {
@@ -1569,6 +1689,8 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
         )
         # If all args are filled in
         if args_input is not None:
+            if _is_new_style_source(module.Source):
+                args_input = _expand_map_inputs(module.Source.PARAMS, args_input)
             # if contains method:
             (
                 errors,
@@ -1584,6 +1706,8 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
                 schema, module = await self.__get_arg_schema(
                     source, config_entry.data["args"], args_input, include_title=False
                 )
+                if _is_new_style_source(module.Source):
+                    errors = _remap_map_errors(module.Source.PARAMS, errors)
                 errors = _bind_errors_to_form(errors, description_placeholders, schema)
             else:
                 data = {**config_entry.data}

@@ -7,6 +7,7 @@ from typing import Any, cast
 from unittest.mock import AsyncMock, Mock, patch
 
 import pytest
+from freezegun import freeze_time
 
 sys.path.append(
     os.path.join(
@@ -16,7 +17,10 @@ sys.path.append(
 
 from waste_collection_schedule import Collection  # isort:skip
 from waste_collection_schedule.exceptions import SourcePermanentError  # isort:skip
-from waste_collection_schedule.source_shell import SourceShell  # isort:skip
+from waste_collection_schedule.source_shell import (  # isort:skip
+    Customize,
+    SourceShell,
+)
 from waste_collection_schedule.waste_types import PAPER  # isort:skip
 
 
@@ -1101,3 +1105,149 @@ async def test_restart_after_config_storage_reorders_exact_rules(
     finally:
         release.set()
         await ha.async_block_till_done()
+
+
+class _YearSource:
+    """Serve the given dates, like a provider that drops the current year early."""
+
+    def __init__(self, *dates: date, keep: bool = True) -> None:
+        self.KEEP_CURRENT_YEAR = keep
+        self.dates = dates
+
+    def fetch(self):
+        return [Collection(date=d, waste_type=PAPER) for d in self.dates]
+
+
+def _year_shell(source, customize=None, day_offset=0) -> SourceShell:
+    return SourceShell(
+        source, customize or {}, "Test", "Test", None, None, "year", day_offset
+    )
+
+
+def _dates(shell: SourceShell) -> list[date]:
+    assert shell._entries == shell._sensor_entries
+    return sorted(e.date for e in shell._entries)
+
+
+PAST, TODAY, DEC_31 = date(2026, 12, 2), date(2026, 12, 9), date(2026, 12, 31)
+NEXT_YEAR = date(2027, 1, 7)
+
+
+@pytest.mark.parametrize(
+    ("keep", "fetched", "expected"),
+    [
+        pytest.param(False, [NEXT_YEAR], [NEXT_YEAR], id="flag off"),
+        pytest.param(True, [NEXT_YEAR], [TODAY, DEC_31, NEXT_YEAR], id="next year"),
+        pytest.param(
+            True,
+            [date(2026, 12, 30), NEXT_YEAR],
+            [date(2026, 12, 30), NEXT_YEAR],
+            id="current year still published",
+        ),
+        pytest.param(
+            True, [PAST, NEXT_YEAR], [PAST, NEXT_YEAR], id="only past dates this year"
+        ),
+        pytest.param(True, [], [], id="empty fetch"),
+    ],
+)
+def test_rest_of_the_current_year_is_kept_only_if_the_provider_dropped_it(
+    caplog, keep, fetched, expected
+) -> None:
+    caplog.set_level("INFO", logger="waste_collection_schedule.source_shell")
+    source = _YearSource(PAST, TODAY, DEC_31, keep=keep)
+    shell = _year_shell(source)
+    with freeze_time(TODAY):
+        assert shell.fetch()
+        source.dates = fetched
+        for _ in range(2):  # the next daily fetch neither loses nor repeats them
+            assert shell.fetch()
+            assert _dates(shell) == expected
+    message = "kept 2 collections of the current year from the previous fetch"
+    assert (message in caplog.text) is (TODAY in expected)
+
+
+def test_kept_collections_expire_with_the_year() -> None:
+    source = _YearSource(TODAY, DEC_31)
+    shell = _year_shell(source)
+    with freeze_time(TODAY):
+        shell.fetch()
+    source.dates = (NEXT_YEAR,)
+    with freeze_time(DEC_31):
+        shell.fetch()
+        assert _dates(shell) == [DEC_31, NEXT_YEAR]
+    with freeze_time("2027-01-01"):
+        shell.fetch()
+        assert _dates(shell) == [NEXT_YEAR]
+
+
+def test_nothing_is_kept_without_a_previous_fetch() -> None:
+    shell = _year_shell(_YearSource(NEXT_YEAR))
+    with freeze_time(TODAY):
+        shell.fetch()
+    assert _dates(shell) == [NEXT_YEAR]
+
+
+def test_customization_does_not_affect_whether_the_current_year_is_kept() -> None:
+    # An offset moves Jan 1 into the current year: still a next-year-only fetch.
+    source = _YearSource(date(2026, 12, 20))
+    shell = _year_shell(source, day_offset=-1)
+    with freeze_time(TODAY):
+        shell.fetch()
+        source.dates = (date(2027, 1, 1),)
+        for _ in range(2):
+            shell.fetch()
+            assert _dates(shell) == [date(2026, 12, 19), DEC_31]
+
+    # A hidden type still shows that the provider publishes the current year.
+    source = _YearSource(TODAY)
+    shell = _year_shell(source, {"Glass": Customize("Glass", show=False)})
+    with freeze_time(TODAY):
+        shell.fetch()
+        published = [
+            Collection(date=DEC_31, t="Glass"),
+            Collection(date=NEXT_YEAR, waste_type=PAPER),
+        ]
+        with patch.object(source, "fetch", return_value=published):
+            shell.fetch()
+    assert _dates(shell) == [NEXT_YEAR]
+
+
+@pytest.mark.asyncio
+async def test_kept_current_year_survives_a_restart_and_the_next_fetch(ha):
+    from sensor_fixtures import entry_for
+
+    from custom_components.waste_collection_schedule import wcs_coordinator
+
+    today = date.today()
+    rest = [today, date(today.year, 12, 31)]
+    next_year = date(today.year + 1, 1, 7)
+    source = _YearSource(*rest)
+    entry = entry_for(ha, {})
+
+    def coordinator():
+        return wcs_coordinator.WCSCoordinator(
+            ha, entry, _year_shell(source), ", ", "01:00", 1, 0, "10:00"
+        )
+
+    first, restarted = coordinator(), coordinator()
+    try:
+        assert await first._fetch_now()
+        source.dates = (next_year,)
+        first._last_fetch_date = None
+        assert await first._fetch_now()
+
+        assert await restarted.async_restore_cache()
+        assert _dates(restarted.shell) == [*rest, next_year]
+        assert await restarted._fetch_now()
+        assert _dates(restarted.shell) == [*rest, next_year]
+    finally:
+        await first.async_shutdown()
+        await restarted.async_shutdown()
+
+
+def test_aw_harburg_de_keeps_the_current_year() -> None:
+    from waste_collection_schedule.base_source import BaseSource
+    from waste_collection_schedule.source.aw_harburg_de import Source
+
+    assert BaseSource.KEEP_CURRENT_YEAR is False
+    assert Source.KEEP_CURRENT_YEAR is True

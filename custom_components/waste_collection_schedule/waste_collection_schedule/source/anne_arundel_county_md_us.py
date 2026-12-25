@@ -119,9 +119,12 @@ def _parcel_filter(address: str, **_: Any) -> str:
 
     # Some parcels store the entire street name without a separate street type.
     street_matches = [_street_match(" ".join(parts))]
-    trailing = _DIRECTIONS.get(parts[-1], "") if len(parts) > 2 else ""
+    if len(parts) > 1 and parts[0] in _DIRECTION_ABBREVIATIONS:
+        street_matches.append(_street_match(" ".join(parts[1:]), direction=parts[0]))
+    trailing = _DIRECTIONS.get(parts[-1], "") if len(parts) > 1 else ""
     if trailing:
         parts.pop()
+        street_matches.append(_street_match(" ".join(parts), direction=trailing))
     if len(parts) > 1:
         suffix = parts.pop()
         street_type = _STREET_TYPES.get(suffix, suffix)
@@ -253,20 +256,22 @@ def _collection_records(
     record: Mapping[str, Any], _source: BaseSource | None
 ) -> list[_Collection]:
     parcels = record["parcels"]
-    weekdays = {
-        str(parcel.get("COLLECTION_DAY") or "").strip().upper() for parcel in parcels
-    }
-    if weekdays == {"NOT SERVICED"}:
+    # A serviced address can also match parcels without curbside collection.
+    details = set()
+    for parcel in parcels:
+        day = str(parcel.get("COLLECTION_DAY") or "").strip().upper()
+        if day != "NOT SERVICED":
+            details.add((day, str(parcel.get("SERVICE_AREA") or "").strip()))
+    if parcels and not details:
         raise SourceArgumentException(
             "address", "The county does not collect curbside waste at this address."
         )
-    areas = {str(parcel.get("SERVICE_AREA") or "").strip() for parcel in parcels}
-    if len(weekdays) != 1 or len(areas) != 1:
+    if len(details) != 1:
         raise SourceArgumentException(
             "address", "The address matches parcels with different collection details."
         )
-    weekday = recurrence.weekday(next(iter(weekdays)), "en")
-    area = next(iter(areas))
+    day, area = next(iter(details))
+    weekday = recurrence.weekday(day, "en")
     if weekday is None or not re.fullmatch(r"[1-9][0-9]*", area):
         raise ResponseShapeError(
             _TITLE, "Invalid curbside weekday or service area in county GIS"
@@ -275,7 +280,7 @@ def _collection_records(
     dates = _collection_dates(weekday, date.today(), shifts)
     unpublished = {day.year for day in dates} - years
     if unpublished:
-        _LOGGER.warning(
+        _LOGGER.info(
             "Anne Arundel County holiday schedules for %s are unpublished. "
             "Projected dates for those years are provisional.",
             ", ".join(map(str, sorted(unpublished))),
@@ -291,12 +296,14 @@ class Source(BaseSource):
     )
     URL = _CURBSIDE_URL
     COUNTRY = "us"
+    SOURCE_CODEOWNERS: ClassVar[list[str]] = ["@sclutzo"]
     PARAMS = (street_address(),)
     WASTE_TYPES: ClassVar[list[wt.WasteType]] = _CURBSIDE_TYPES
     HOWTO: ClassVar[dict[str, str]] = {
         "en": (
             "Enter the house number and street as shown in county records, followed "
             "by a comma and ZIP code. Include a street suffix if the address has one. "
+            "For example, enter 580 Broadneck Road, 21409. "
             "City and state are optional. "
             "Abbreviate a directional prefix, such as N or NW. "
             "Dates for years without a published county holiday schedule are provisional."

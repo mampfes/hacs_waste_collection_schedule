@@ -1400,6 +1400,152 @@ class TestIndexAndYearlyFetch:
         source.session.get.return_value.raise_for_status.assert_called_once()
 
 
+class TestYearlyRetriever:
+    """retrievers.YearlyRetriever year rollover and fallback behavior."""
+
+    @freeze_time("2026-12-22")
+    def test_falls_back_to_next_year_when_current_year_fails_in_rollover_month(self):
+        from waste_collection_schedule import retrievers
+
+        next_year_response = MagicMock(name="resp_2027")
+        requested_years: list[int] = []
+
+        def fetch(source, year, context):
+            requested_years.append(year)
+            if year == 2026:
+                raise LookupError("no remaining collections in 2026")
+            return next_year_response
+
+        retriever = retrievers.YearlyRetriever(fetch=fetch, rollover_month=12)
+        assert retriever(MagicMock()) == [next_year_response]
+        assert requested_years == [2026, 2027]
+
+    @freeze_time("2026-12-22")
+    def test_reraises_current_year_error_when_both_years_fail(self):
+        from waste_collection_schedule import retrievers
+        from waste_collection_schedule.exceptions import (
+            SourceArgumentNotFoundWithSuggestions,
+        )
+
+        requested_years: list[int] = []
+
+        def fetch(source, year, context):
+            requested_years.append(year)
+            if year == 2026:
+                raise SourceArgumentNotFoundWithSuggestions("house_number", 999, [])
+            raise ValueError("next year not published yet")
+
+        retriever = retrievers.YearlyRetriever(fetch=fetch, rollover_month=1)
+        with pytest.raises(SourceArgumentNotFoundWithSuggestions) as raised:
+            retriever(MagicMock())
+        assert raised.value.argument == "house_number"
+        assert requested_years == [2026, 2027]
+
+    @freeze_time("2026-06-15")
+    def test_does_not_try_next_year_before_rollover_month(self):
+        from waste_collection_schedule import retrievers
+
+        requested_years: list[int] = []
+
+        def fetch(source, year, context):
+            requested_years.append(year)
+            raise LookupError("missing")
+
+        retriever = retrievers.YearlyRetriever(fetch=fetch, rollover_month=12)
+        with pytest.raises(LookupError):
+            retriever(MagicMock())
+        assert requested_years == [2026]
+
+    @freeze_time("2026-12-22")
+    def test_keeps_current_year_when_next_year_fails(self):
+        from waste_collection_schedule import retrievers
+
+        current_response = MagicMock(name="resp_2026")
+
+        def fetch(source, year, context):
+            if year == 2026:
+                return current_response
+            raise ValueError("not published yet")
+
+        retriever = retrievers.YearlyRetriever(fetch=fetch, rollover_month=12)
+        assert retriever(MagicMock()) == [current_response]
+
+    @freeze_time("2026-12-22")
+    def test_awb_oldenburg_returns_next_year_when_current_year_has_no_export_link(
+        self,
+    ):
+        from waste_collection_schedule.exceptions import (
+            SourceArgumentNotFoundWithSuggestions,
+        )
+        from waste_collection_schedule.source.awb_oldenburg_de import Source
+
+        form_html = (
+            "<form></form>"
+            '<form action="/abfuhrkalender.html">'
+            '<input type="hidden" name="__csrf" value="tok"/>'
+            '<select name="tx_collectioncalendar_collectioncalendar[street]">'
+            '<option value="42">Friedhofsweg</option>'
+            "</select>"
+            '<select name="tx_collectioncalendar_collectioncalendar[year]">'
+            '<option value="2026">2026</option>'
+            '<option value="2027">2027</option>'
+            "</select>"
+            "</form>"
+        )
+        empty_result_html = "<html><body><p>No upcoming dates</p></body></html>"
+        export_result_html = (
+            '<html><body><a href="/exportIcs?year=2027">Export</a></body></html>'
+        )
+        ics_2027 = (
+            "BEGIN:VCALENDAR\r\n"
+            "VERSION:2.0\r\n"
+            "BEGIN:VEVENT\r\n"
+            "DTSTART;VALUE=DATE:20270104\r\n"
+            "SUMMARY:Restabfall\r\n"
+            "END:VEVENT\r\n"
+            "END:VCALENDAR\r\n"
+        )
+
+        def fake_get(url, **_):
+            resp = MagicMock()
+            resp.raise_for_status = MagicMock()
+            if "exportIcs" in url:
+                resp.text = ics_2027
+                resp.content = ics_2027.encode()
+            else:
+                resp.text = form_html
+            return resp
+
+        def fake_post(url, data=None, **_):
+            resp = MagicMock()
+            resp.raise_for_status = MagicMock()
+            year = (data or {}).get("tx_collectioncalendar_collectioncalendar[year]")
+            resp.text = export_result_html if year == "2027" else empty_result_html
+            return resp
+
+        src = Source(street="Friedhofsweg", house_number=30)
+        session = MagicMock()
+        session.get.side_effect = fake_get
+        session.post.side_effect = fake_post
+        src._session = session
+
+        collections = src.fetch()
+        assert len(collections) == 1
+        assert collections[0].date == datetime.date(2027, 1, 4)
+
+        # Invalid house number: neither year has an export link -> still raises.
+        def fake_post_both_empty(url, data=None, **_):
+            resp = MagicMock()
+            resp.raise_for_status = MagicMock()
+            resp.text = empty_result_html
+            return resp
+
+        session.post.side_effect = fake_post_both_empty
+        with pytest.raises(SourceArgumentNotFoundWithSuggestions) as raised:
+            src.fetch()
+        assert raised.value.argument == "house_number"
+
+
 class TestDeclaredRequests:
     """retrievers.Request, Lookup, Chain and Suggestions (#7139)."""
 
@@ -5332,6 +5478,181 @@ class TestMpdcGovtNzCalendarFiltering:
             wt.GLASS,
             wt.FOOD_WASTE,
         ]
+
+
+class TestToulouseStreetSections:
+    @staticmethod
+    def _record(flux, schedule, lat, start=1.435, end=1.437):
+        return {
+            "flux": flux,
+            "infobulle_pdi": schedule,
+            "geo_shape": {
+                "geometry": {
+                    "type": "MultiLineString",
+                    "coordinates": [[[start, lat], [end, lat]]],
+                }
+            },
+        }
+
+    def _source(
+        self, *, latitude=43.6137, conflicting=False, garden_sectors=(), **args
+    ):
+        from waste_collection_schedule.source.toulouse_metropole_fr import Source
+
+        household = "Ordure ménagère"
+        recycling = "Collecte sélective"
+        source = Source(location={"longitude": 1.436, "latitude": latitude}, **args)
+        source._session = MagicMock()
+        source._session.get.side_effect = [
+            MagicMock(
+                **{
+                    "json.return_value": {
+                        "results": [
+                            self._record(household, "Jeudi", 43.5884),
+                            self._record(household, "Mardi", 43.6138, 1.436, 1.437),
+                            self._record(household, "Lundi", 43.6137),
+                            self._record(
+                                household,
+                                "Vendredi" if conflicting else "Le lundi",
+                                43.6137,
+                            ),
+                        ]
+                    }
+                }
+            ),
+            MagicMock(
+                **{
+                    "json.return_value": {
+                        "results": [
+                            self._record(recycling, "Vendredi", 43.5884),
+                            self._record(recycling, "Jeudi", 43.61372),
+                        ]
+                    }
+                }
+            ),
+            MagicMock(**{"json.return_value": {"results": list(garden_sectors)}}),
+        ]
+        return source
+
+    def test_selects_closest_line_for_each_collection_type(self):
+        source = self._source()
+        entries = source.fetch()
+        assert {(e.waste_type.id, e.date.weekday()) for e in entries} == {
+            ("general_waste", 0),
+            ("recyclables", 3),
+        }
+        assert len(entries) == 16
+        *street_requests, garden_request = source._session.get.call_args_list
+        assert len(street_requests) == 2
+        for request in street_requests:
+            assert request.args[0].endswith("/records")
+            assert request.kwargs["params"] == {
+                "where": ("within_distance(geo_shape,geom'POINT(1.436 43.6137)',100m)"),
+                "limit": 100,
+                "select": "libelle_voie,geo_shape,infobulle_pdi,flux",
+            }
+        assert garden_request.args[0].endswith("/dppd_collecte_dv/records")
+        assert garden_request.kwargs["params"]["where"] == (
+            "intersects(geo_shape,geom'POINT(1.436 43.6137)')"
+        )
+
+    @staticmethod
+    def _garden_sector():
+        return {
+            "forfait_payant_jours_collecte": "Lundi semaine paire",
+            "forfait_payant_sans_collecte": "Semaines 32 - 33 - 51 et 52",
+            "forfait_gratuit_mars": "11/03/2027",
+            "forfait_gratuit_avril": "08/04/2027",
+            "forfait_gratuit_mai": "06/05/2027",
+            "forfait_gratuit_juin": "03/06/2027",
+            "forfait_gratuit_octobre": "07/10/2027",
+            "forfait_gratuit_novembre": "04/11/2027",
+        }
+
+    @freeze_time("2027-01-01")
+    def test_free_garden_plan_uses_all_six_published_dates(self):
+        sector = self._garden_sector()
+        source = self._source(garden_sectors=[sector, sector])
+        assert [
+            entry.date.isoformat()
+            for entry in source.fetch()
+            if entry.waste_type.id == "garden_waste"
+        ] == [
+            "2027-03-11",
+            "2027-04-08",
+            "2027-05-06",
+            "2027-06-03",
+            "2027-10-07",
+            "2027-11-04",
+        ]
+
+    @freeze_time("2026-07-26")
+    def test_paid_garden_plan_respects_parity_and_skips_cancelled_weeks(self):
+        source = self._source(
+            garden_sectors=[self._garden_sector()], garden_waste_plan="paid"
+        )
+        assert [
+            entry.date.isoformat()
+            for entry in source.fetch()
+            if entry.waste_type.id == "garden_waste"
+        ] == ["2026-08-17", "2026-08-31", "2026-09-14"]
+
+    def test_disabled_garden_plan_does_not_fetch_garden_data(self):
+        source = self._source(garden_waste_plan="none")
+        assert {entry.waste_type.id for entry in source.fetch()} == {
+            "general_waste",
+            "recyclables",
+        }
+        assert source._session.get.call_count == 2
+
+    def test_rejects_overlapping_garden_sectors_with_different_dates(self):
+        from waste_collection_schedule.exceptions import SourceArgumentException
+
+        sector = self._garden_sector()
+        source = self._source(
+            garden_sectors=[sector, {**sector, "forfait_gratuit_mars": "15/03/2027"}]
+        )
+        with pytest.raises(SourceArgumentException, match="Garden waste sectors"):
+            source.fetch()
+
+    def test_legacy_street_name_still_fetches_only_the_original_calendars(self):
+        from waste_collection_schedule.source.toulouse_metropole_fr import Source
+
+        source = Source(street_name="Rue de la Paix")
+        source._session = MagicMock()
+        source._session.get.side_effect = [
+            MagicMock(
+                **{
+                    "json.return_value": {
+                        "results": [{"flux": flux, "infobulle_pdi": day}]
+                    }
+                }
+            )
+            for flux, day in [
+                ("Ordure ménagère", "Lundi"),
+                ("Collecte sélective", "Jeudi"),
+            ]
+        ]
+        assert {(e.waste_type.id, e.date.weekday()) for e in source.fetch()} == {
+            ("general_waste", 0),
+            ("recyclables", 3),
+        }
+        assert source._session.get.call_count == 2
+        assert all(
+            request.kwargs["params"]["refine"] == 'libelle_voie:"Rue de la Paix"'
+            for request in source._session.get.call_args_list
+        )
+
+    @pytest.mark.parametrize(
+        ("latitude", "conflicting", "message"),
+        [(43.62, False, "within 100 m"), (43.6137, True, "different schedules")],
+    )
+    def test_rejects_unresolvable_map_point(self, latitude, conflicting, message):
+        from waste_collection_schedule.exceptions import SourceArgumentException
+
+        with pytest.raises(SourceArgumentException, match=message) as error:
+            self._source(latitude=latitude, conflicting=conflicting).fetch()
+        assert error.value.argument == "location"
 
 
 class TestKriftelDeYearChange:

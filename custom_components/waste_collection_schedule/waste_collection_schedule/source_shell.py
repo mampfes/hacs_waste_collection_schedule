@@ -399,6 +399,15 @@ class SourceShell:
             candidates.setdefault(keys[0], set()).add(keys)
         self._type_candidates = candidates
 
+        # Checked on the provider's own dates: hidden types count as published,
+        # and a day offset must not move a date into another year.
+        today = self._refreshtime.date()
+        current_year_dropped = (
+            getattr(self._source, "KEEP_CURRENT_YEAR", False)
+            and bool(entries)
+            and min(e.date for e in entries).year > today.year
+        )
+
         # filter hidden entries
         visible = filter(lambda x: filter_function(x, self._customize), entries)
 
@@ -424,6 +433,21 @@ class SourceShell:
             for e in result:
                 if e.description_is_raw_label_fallback:
                     e.set_description(None)
+
+        if current_year_dropped:
+            # Already customized by the previous fetch. New data wins on overlap,
+            # e.g. a Jan 1 collection that a day offset moves to Dec 31.
+            kept = [
+                e
+                for e in self._sensor_entries
+                if e.date >= today and e.date.year == today.year and e not in result
+            ]
+            if kept:
+                _LOGGER.info(
+                    f"{self._title}: kept {len(kept)} collections of the current "
+                    "year from the previous fetch"
+                )
+            result = kept + result
 
         # Sensor filters need the distinct bins before the calendar's merge.
         # Copy because merging descriptions below mutates the retained event.

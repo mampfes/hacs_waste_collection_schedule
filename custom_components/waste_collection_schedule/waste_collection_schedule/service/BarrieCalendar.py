@@ -15,7 +15,9 @@ from waste_collection_schedule.parsers import Parser
 from waste_collection_schedule.retrievers import RetrieverFunc, form_inputs
 
 FORM_URL = "https://sites.barrie.ca/barrieforms/Collection.aspx"
-EVENTS_URL = "https://sites.barrie.ca/barrieforms/Scripts/collection_events.json"
+EVENTS_URL = (
+    "https://sites.barrie.ca/barrieforms/Scripts/json/collection_events.json?v=5"
+)
 DAY_ABBREVIATIONS = {
     "Mon": "Monday",
     "Tue": "Tuesday",

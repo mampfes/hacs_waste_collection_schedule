@@ -6,11 +6,10 @@ Stadt Bünde is supported by the generic [ICS](/doc/source/ics.md) source. For a
 
 ## How to get the configuration arguments
 
-- Visit <https://www.buende.de/Stadtleben/Umwelt-I-Klima/Abfall/Abfallkalender-online/> and select your street.
-- Right-click "Export in Kalenderanwendung" and copy the link address to get an ICAL link.
-- Use this link as the `url` parameter.
-- Replace the year (`vJ=2025`) with `{%Y}` in the URL.
-- You may want to set the `regex` parameter to "BÜ (.*): Bünde" to get better titles.
+- Visit <https://www.buende.de/abfallkalender> and select your street.
+- Look for `pois=` in the address of the result page and note the value behind it, this is the ID of your street (e.g. `3850.3` for Adalbert-Stifter-Straße).
+- Use `https://www.buende.de/output/options.php?ModID=48&call=ical&pois=STREET_ID` as the `url` parameter and replace `STREET_ID` with your value.
+- Do not add a `monat` parameter, it hides all collections before that month.
 
 ## Examples
 
@@ -21,6 +20,5 @@ waste_collection_schedule:
   sources:
     - name: ics
       args:
-        regex: 'BÜ (.*): Bünde'
-        url: https://www.buende.de/output/abfall_export.php?csv_export=1&mode=vcal&ort=393.3&strasse=2619.2.1&vtyp=2&vMo=1&vJ={%Y}&bMo=12
+        url: https://www.buende.de/output/options.php?ModID=48&call=ical&pois=3850.3
 ```

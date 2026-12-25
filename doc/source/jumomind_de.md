@@ -72,6 +72,18 @@ waste_collection_schedule:
         city: Minden
 ```
 
+### Using city_id and area_id
+
+```yaml
+waste_collection_schedule:
+  sources:
+    - name: jumomind_de
+      args:
+        service_id: zaw
+        city_id: 106
+        area_id: 94
+```
+
 ## How to get the source arguments
 
 Pick the 'service_id' for your region from the source's list of municipalities, then enter your town ('city') and where required the street ('street') and house number ('house_number'). Alternatively provide a known 'city_id' and 'area_id' directly.

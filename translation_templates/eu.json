@@ -208,6 +208,13 @@
         "keep": "Dauden arauak (editatu bereizita)"
       }
     },
+    "collection_plan": {
+      "options": {
+        "none": "Bilketarik ez",
+        "free": "Doako bilketa",
+        "paid": "Ordaindutako bilketa"
+      }
+    },
     "default_sensors": {
       "options": {
         "legacy": "Sentsore bat hondakin mota bakoitzeko",
