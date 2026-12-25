@@ -1,5 +1,5 @@
 {
-  "recorded_at": "2026-12-22",
+  "recorded_at": "2026-12-25",
   "interactions": [
     {
       "key": "GET https://www.zvo.com/api/wastecollectionNEW/calendar/cities 1974c66ec6",
@@ -10,7 +10,7 @@
       "status": 200,
       "encoding": "utf-8",
       "headers": {
-        "date": "Tue, 22 Dec 2026 12:15:08 GMT",
+        "date": "Fri, 25 Dec 2026 08:07:02 GMT",
         "content-type": "application/json",
         "cache-control": "no-cache, private",
         "x-content-type-options": "nosniff",
@@ -32,73 +32,7 @@
       "status": 200,
       "encoding": "utf-8",
       "headers": {
-        "date": "Tue, 22 Dec 2026 12:15:09 GMT",
-        "content-type": "application/json",
-        "cache-control": "no-cache, private",
-        "x-content-type-options": "nosniff",
-        "referrer-policy": "no-referrer-when-downgrade, strict-origin-when-cross-origin",
-        "x-frame-options": "SAMEORIGIN",
-        "x-xss-protection": "1; mode=block",
-        "contao-cache": "miss",
-        "vary": "X-Forwarded-Proto",
-        "server": "HTTP Server"
-      },
-      "content_b64": "W3siaWQiOjEzLCJuYW1lIjoiQWhyZW5zYlx1MDBmNmsifSx7ImlkIjo3MywibmFtZSI6IkFsdGVua3JlbXBlIn0seyJpZCI6MSwibmFtZSI6IkJhZCBTY2h3YXJ0YXUifSx7ImlkIjoxNzMsIm5hbWUiOiJCZXNjaGVuZG9yZiJ9LHsiaWQiOjY0LCJuYW1lIjoiQm9zYXUifSx7ImlkIjoxMDcsIm5hbWUiOiJEYWhtZSJ9LHsiaWQiOjg3LCJuYW1lIjoiRGFtbG9zIn0seyJpZCI6NDYsIm5hbWUiOiJFdXRpbiJ9LHsiaWQiOjIyOCwibmFtZSI6IkdcdTAwZjZobCJ9LHsiaWQiOjExMywibmFtZSI6IkdyZW1lcnNkb3JmIn0seyJpZCI6OTQsIm5hbWUiOiJHclx1MDBmNm1pdHoifSx7ImlkIjoxNDgsIm5hbWUiOiJHcm9cdTAwZGZlbmJyb2RlIn0seyJpZCI6MTA4LCJuYW1lIjoiR3J1YmUifSx7ImlkIjo4OCwibmFtZSI6Ikhhcm1zZG9yZiJ9LHsiaWQiOjE0NywibmFtZSI6IkhlaWxpZ2VuaGFmZW4ifSx7ImlkIjoxNTEsIm5hbWUiOiJIZXJpbmdzZG9yZiJ9LHsiaWQiOjI3MywibmFtZSI6IkthYmVsaG9yc3QifSx7ImlkIjo3MSwibmFtZSI6Ikthc3NlZWRvcmYifSx7ImlkIjoxMDYsIm5hbWUiOiJLZWxsZW5odXNlbiJ9LHsiaWQiOjg5LCJuYW1lIjoiTGVuc2FobiJ9LHsiaWQiOjU0LCJuYW1lIjoiTWFsZW50ZSJ9LHsiaWQiOjkwLCJuYW1lIjoiTWFuaGFnZW4ifSx7ImlkIjo1MzQsIm5hbWUiOiJOZXVraXJjaGVuIn0seyJpZCI6MzY0LCJuYW1lIjoiTmV1c3RhZHQifSx7ImlkIjoxMTksIm5hbWUiOiJPbGRlbmJ1cmcifSx7ImlkIjoyNywibmFtZSI6IlJhdGVrYXUifSx7ImlkIjo5MSwibmFtZSI6IlJpZXBzZG9yZiJ9LHsiaWQiOjM3LCJuYW1lIjoiU2NoYXJiZXV0eiJ9LHsiaWQiOjg0LCJuYW1lIjoiU2NoYXNoYWdlbiJ9LHsiaWQiOjEwNSwibmFtZSI6IlNjaFx1MDBmNm53YWxkZSJ9LHsiaWQiOjg1LCJuYW1lIjoiU2llcmtzZG9yZiJ9LHsiaWQiOjUwNywibmFtZSI6IlN0YWR0IEZlaG1hcm4ifSx7ImlkIjoxMiwibmFtZSI6IlN0b2NrZWxzZG9yZiJ9LHsiaWQiOjUxLCJuYW1lIjoiU1x1MDBmY3NlbCJ9LHsiaWQiOjM0LCJuYW1lIjoiVGltbWVuZG9yZmVyIFN0cmFuZCJ9LHsiaWQiOjEyMCwibmFtZSI6IldhbmdlbHMifV0="
-    },
-    {
-      "key": "GET https://www.zvo.com/api/wastecollectionNEW/calendar/cities 1305392c33",
-      "method": "GET",
-      "url": "https://www.zvo.com/api/wastecollectionNEW/calendar/cities",
-      "final_url": "https://www.zvo.com/api/wastecollectionNEW/calendar/cities?year=2027",
-      "body": "{\"params\":[[\"year\",\"2027\"]]}",
-      "status": 200,
-      "encoding": "utf-8",
-      "headers": {
-        "date": "Tue, 22 Dec 2026 12:15:09 GMT",
-        "content-type": "application/json",
-        "cache-control": "no-cache, private",
-        "x-content-type-options": "nosniff",
-        "referrer-policy": "no-referrer-when-downgrade, strict-origin-when-cross-origin",
-        "x-frame-options": "SAMEORIGIN",
-        "x-xss-protection": "1; mode=block",
-        "contao-cache": "miss",
-        "vary": "X-Forwarded-Proto",
-        "server": "HTTP Server"
-      },
-      "content_b64": "W3siaWQiOjEzLCJuYW1lIjoiQWhyZW5zYlx1MDBmNmsifSx7ImlkIjo3MywibmFtZSI6IkFsdGVua3JlbXBlIn0seyJpZCI6MSwibmFtZSI6IkJhZCBTY2h3YXJ0YXUifSx7ImlkIjoxNzMsIm5hbWUiOiJCZXNjaGVuZG9yZiJ9LHsiaWQiOjY0LCJuYW1lIjoiQm9zYXUifSx7ImlkIjoxMDcsIm5hbWUiOiJEYWhtZSJ9LHsiaWQiOjg3LCJuYW1lIjoiRGFtbG9zIn0seyJpZCI6NDYsIm5hbWUiOiJFdXRpbiJ9LHsiaWQiOjIyOCwibmFtZSI6IkdcdTAwZjZobCJ9LHsiaWQiOjExMywibmFtZSI6IkdyZW1lcnNkb3JmIn0seyJpZCI6OTQsIm5hbWUiOiJHclx1MDBmNm1pdHoifSx7ImlkIjoxNDgsIm5hbWUiOiJHcm9cdTAwZGZlbmJyb2RlIn0seyJpZCI6MTA4LCJuYW1lIjoiR3J1YmUifSx7ImlkIjo4OCwibmFtZSI6Ikhhcm1zZG9yZiJ9LHsiaWQiOjE0NywibmFtZSI6IkhlaWxpZ2VuaGFmZW4ifSx7ImlkIjoxNTEsIm5hbWUiOiJIZXJpbmdzZG9yZiJ9LHsiaWQiOjI3MywibmFtZSI6IkthYmVsaG9yc3QifSx7ImlkIjo3MSwibmFtZSI6Ikthc3NlZWRvcmYifSx7ImlkIjoxMDYsIm5hbWUiOiJLZWxsZW5odXNlbiJ9LHsiaWQiOjg5LCJuYW1lIjoiTGVuc2FobiJ9LHsiaWQiOjU0LCJuYW1lIjoiTWFsZW50ZSJ9LHsiaWQiOjkwLCJuYW1lIjoiTWFuaGFnZW4ifSx7ImlkIjo1MzQsIm5hbWUiOiJOZXVraXJjaGVuIn0seyJpZCI6MzY0LCJuYW1lIjoiTmV1c3RhZHQifSx7ImlkIjoxMTksIm5hbWUiOiJPbGRlbmJ1cmcifSx7ImlkIjoyNywibmFtZSI6IlJhdGVrYXUifSx7ImlkIjo5MSwibmFtZSI6IlJpZXBzZG9yZiJ9LHsiaWQiOjM3LCJuYW1lIjoiU2NoYXJiZXV0eiJ9LHsiaWQiOjg0LCJuYW1lIjoiU2NoYXNoYWdlbiJ9LHsiaWQiOjEwNSwibmFtZSI6IlNjaFx1MDBmNm53YWxkZSJ9LHsiaWQiOjg1LCJuYW1lIjoiU2llcmtzZG9yZiJ9LHsiaWQiOjUwNywibmFtZSI6IlN0YWR0IEZlaG1hcm4ifSx7ImlkIjoxMiwibmFtZSI6IlN0b2NrZWxzZG9yZiJ9LHsiaWQiOjUxLCJuYW1lIjoiU1x1MDBmY3NlbCJ9LHsiaWQiOjM0LCJuYW1lIjoiVGltbWVuZG9yZmVyIFN0cmFuZCJ9LHsiaWQiOjEyMCwibmFtZSI6IldhbmdlbHMifV0="
-    },
-    {
-      "key": "GET https://www.zvo.com/api/wastecollectionNEW/calendar/cities 1974c66ec6",
-      "method": "GET",
-      "url": "https://www.zvo.com/api/wastecollectionNEW/calendar/cities",
-      "final_url": "https://www.zvo.com/api/wastecollectionNEW/calendar/cities?year=2026",
-      "body": "{\"params\":[[\"year\",\"2026\"]]}",
-      "status": 200,
-      "encoding": "utf-8",
-      "headers": {
-        "date": "Tue, 22 Dec 2026 12:15:09 GMT",
-        "content-type": "application/json",
-        "cache-control": "no-cache, private",
-        "x-content-type-options": "nosniff",
-        "referrer-policy": "no-referrer-when-downgrade, strict-origin-when-cross-origin",
-        "x-frame-options": "SAMEORIGIN",
-        "x-xss-protection": "1; mode=block",
-        "contao-cache": "miss",
-        "vary": "X-Forwarded-Proto",
-        "server": "HTTP Server"
-      },
-      "content_b64": "W10="
-    },
-    {
-      "key": "GET https://www.zvo.com/api/wastecollectionNEW/calendar/cities 1305392c33",
-      "method": "GET",
-      "url": "https://www.zvo.com/api/wastecollectionNEW/calendar/cities",
-      "final_url": "https://www.zvo.com/api/wastecollectionNEW/calendar/cities?year=2027",
-      "body": "{\"params\":[[\"year\",\"2027\"]]}",
-      "status": 200,
-      "encoding": "utf-8",
-      "headers": {
-        "date": "Tue, 22 Dec 2026 12:15:09 GMT",
+        "date": "Fri, 25 Dec 2026 08:07:02 GMT",
         "content-type": "application/json",
         "cache-control": "no-cache, private",
         "x-content-type-options": "nosniff",
@@ -120,7 +54,7 @@
       "status": 200,
       "encoding": "utf-8",
       "headers": {
-        "date": "Tue, 22 Dec 2026 12:15:09 GMT",
+        "date": "Fri, 25 Dec 2026 08:07:02 GMT",
         "content-type": "application/json",
         "cache-control": "no-cache, private",
         "x-content-type-options": "nosniff",
@@ -142,7 +76,7 @@
       "status": 200,
       "encoding": "utf-8",
       "headers": {
-        "date": "Tue, 22 Dec 2026 12:15:09 GMT",
+        "date": "Fri, 25 Dec 2026 08:07:02 GMT",
         "content-type": "application/json",
         "cache-control": "no-cache, private",
         "x-content-type-options": "nosniff",
@@ -164,7 +98,7 @@
       "status": 200,
       "encoding": "utf-8",
       "headers": {
-        "date": "Tue, 22 Dec 2026 12:15:10 GMT",
+        "date": "Fri, 25 Dec 2026 08:07:02 GMT",
         "content-type": "application/json",
         "cache-control": "no-cache, private",
         "x-content-type-options": "nosniff",
@@ -186,7 +120,7 @@
       "status": 200,
       "encoding": "utf-8",
       "headers": {
-        "date": "Tue, 22 Dec 2026 12:15:10 GMT",
+        "date": "Fri, 25 Dec 2026 08:07:03 GMT",
         "content-type": "application/json",
         "cache-control": "no-cache, private",
         "x-content-type-options": "nosniff",
@@ -200,50 +134,6 @@
       "content_b64": "W3siaWQiOjQyNTYsIm5hbWUiOiJBbSBIYW5nIn0seyJpZCI6MTcsIm5hbWUiOiJBbSBIb3BwZW5ob2YifSx7ImlkIjo0MjU3LCJuYW1lIjoiQXVibGljayJ9LHsiaWQiOjUyLCJuYW1lIjoiRWljaGVud2VnIn0seyJpZCI6NDI1OSwibmFtZSI6Ikdyb1x1MDBkZiBQYXJpbiJ9LHsiaWQiOjQyNjAsIm5hbWUiOiJIYXNlbHJlZGRlciJ9LHsiaWQiOjQyNjEsIm5hbWUiOiJIZWlzY2hicm9vayJ9LHsiaWQiOjQyNjIsIm5hbWUiOiJIdXVza29wcGVsIn0seyJpZCI6NDI2MywibmFtZSI6IkluIGRlIFJcdTAwZjZ0aCJ9LHsiaWQiOjQyNjQsIm5hbWUiOiJLdWhsa2FtcCJ9LHsiaWQiOjEwMiwibmFtZSI6IkxvcnR6aW5nc3RyYVx1MDBkZmUifSx7ImlkIjo0MjY1LCJuYW1lIjoiT3NzZW5icm9vayJ9LHsiaWQiOjQyNjYsIm5hbWUiOiJPc3RlcmthbXBzcmVkZGVyIn0seyJpZCI6NDI2NywibmFtZSI6IlBhcmluZXIgQmVyZyJ9XQ=="
     },
     {
-      "key": "GET https://www.zvo.com/api/wastecollectionNEW/calendar/cities 1974c66ec6",
-      "method": "GET",
-      "url": "https://www.zvo.com/api/wastecollectionNEW/calendar/cities",
-      "final_url": "https://www.zvo.com/api/wastecollectionNEW/calendar/cities?year=2026",
-      "body": "{\"params\":[[\"year\",\"2026\"]]}",
-      "status": 200,
-      "encoding": "utf-8",
-      "headers": {
-        "date": "Tue, 22 Dec 2026 12:15:10 GMT",
-        "content-type": "application/json",
-        "cache-control": "no-cache, private",
-        "x-content-type-options": "nosniff",
-        "referrer-policy": "no-referrer-when-downgrade, strict-origin-when-cross-origin",
-        "x-frame-options": "SAMEORIGIN",
-        "x-xss-protection": "1; mode=block",
-        "contao-cache": "miss",
-        "vary": "X-Forwarded-Proto",
-        "server": "HTTP Server"
-      },
-      "content_b64": "W10="
-    },
-    {
-      "key": "GET https://www.zvo.com/api/wastecollectionNEW/calendar/cities 1305392c33",
-      "method": "GET",
-      "url": "https://www.zvo.com/api/wastecollectionNEW/calendar/cities",
-      "final_url": "https://www.zvo.com/api/wastecollectionNEW/calendar/cities?year=2027",
-      "body": "{\"params\":[[\"year\",\"2027\"]]}",
-      "status": 200,
-      "encoding": "utf-8",
-      "headers": {
-        "date": "Tue, 22 Dec 2026 12:15:10 GMT",
-        "content-type": "application/json",
-        "cache-control": "no-cache, private",
-        "x-content-type-options": "nosniff",
-        "referrer-policy": "no-referrer-when-downgrade, strict-origin-when-cross-origin",
-        "x-frame-options": "SAMEORIGIN",
-        "x-xss-protection": "1; mode=block",
-        "contao-cache": "miss",
-        "vary": "X-Forwarded-Proto",
-        "server": "HTTP Server"
-      },
-      "content_b64": "W3siaWQiOjEzLCJuYW1lIjoiQWhyZW5zYlx1MDBmNmsifSx7ImlkIjo3MywibmFtZSI6IkFsdGVua3JlbXBlIn0seyJpZCI6MSwibmFtZSI6IkJhZCBTY2h3YXJ0YXUifSx7ImlkIjoxNzMsIm5hbWUiOiJCZXNjaGVuZG9yZiJ9LHsiaWQiOjY0LCJuYW1lIjoiQm9zYXUifSx7ImlkIjoxMDcsIm5hbWUiOiJEYWhtZSJ9LHsiaWQiOjg3LCJuYW1lIjoiRGFtbG9zIn0seyJpZCI6NDYsIm5hbWUiOiJFdXRpbiJ9LHsiaWQiOjIyOCwibmFtZSI6IkdcdTAwZjZobCJ9LHsiaWQiOjExMywibmFtZSI6IkdyZW1lcnNkb3JmIn0seyJpZCI6OTQsIm5hbWUiOiJHclx1MDBmNm1pdHoifSx7ImlkIjoxNDgsIm5hbWUiOiJHcm9cdTAwZGZlbmJyb2RlIn0seyJpZCI6MTA4LCJuYW1lIjoiR3J1YmUifSx7ImlkIjo4OCwibmFtZSI6Ikhhcm1zZG9yZiJ9LHsiaWQiOjE0NywibmFtZSI6IkhlaWxpZ2VuaGFmZW4ifSx7ImlkIjoxNTEsIm5hbWUiOiJIZXJpbmdzZG9yZiJ9LHsiaWQiOjI3MywibmFtZSI6IkthYmVsaG9yc3QifSx7ImlkIjo3MSwibmFtZSI6Ikthc3NlZWRvcmYifSx7ImlkIjoxMDYsIm5hbWUiOiJLZWxsZW5odXNlbiJ9LHsiaWQiOjg5LCJuYW1lIjoiTGVuc2FobiJ9LHsiaWQiOjU0LCJuYW1lIjoiTWFsZW50ZSJ9LHsiaWQiOjkwLCJuYW1lIjoiTWFuaGFnZW4ifSx7ImlkIjo1MzQsIm5hbWUiOiJOZXVraXJjaGVuIn0seyJpZCI6MzY0LCJuYW1lIjoiTmV1c3RhZHQifSx7ImlkIjoxMTksIm5hbWUiOiJPbGRlbmJ1cmcifSx7ImlkIjoyNywibmFtZSI6IlJhdGVrYXUifSx7ImlkIjo5MSwibmFtZSI6IlJpZXBzZG9yZiJ9LHsiaWQiOjM3LCJuYW1lIjoiU2NoYXJiZXV0eiJ9LHsiaWQiOjg0LCJuYW1lIjoiU2NoYXNoYWdlbiJ9LHsiaWQiOjEwNSwibmFtZSI6IlNjaFx1MDBmNm53YWxkZSJ9LHsiaWQiOjg1LCJuYW1lIjoiU2llcmtzZG9yZiJ9LHsiaWQiOjUwNywibmFtZSI6IlN0YWR0IEZlaG1hcm4ifSx7ImlkIjoxMiwibmFtZSI6IlN0b2NrZWxzZG9yZiJ9LHsiaWQiOjUxLCJuYW1lIjoiU1x1MDBmY3NlbCJ9LHsiaWQiOjM0LCJuYW1lIjoiVGltbWVuZG9yZmVyIFN0cmFuZCJ9LHsiaWQiOjEyMCwibmFtZSI6IldhbmdlbHMifV0="
-    },
-    {
       "key": "GET https://www.zvo.com/api/wastecollectionNEW/calendar/housenumbers c670a6d860",
       "method": "GET",
       "url": "https://www.zvo.com/api/wastecollectionNEW/calendar/housenumbers",
@@ -252,7 +142,7 @@
       "status": 200,
       "encoding": "utf-8",
       "headers": {
-        "date": "Tue, 22 Dec 2026 12:15:10 GMT",
+        "date": "Fri, 25 Dec 2026 08:07:03 GMT",
         "content-type": "application/json",
         "cache-control": "no-cache, private",
         "x-content-type-options": "nosniff",
@@ -274,7 +164,7 @@
       "status": 200,
       "encoding": "utf-8",
       "headers": {
-        "date": "Tue, 22 Dec 2026 12:15:11 GMT",
+        "date": "Fri, 25 Dec 2026 08:07:03 GMT",
         "content-type": "application/json",
         "cache-control": "no-cache, private",
         "x-content-type-options": "nosniff",
@@ -296,7 +186,7 @@
       "status": 200,
       "encoding": "utf-8",
       "headers": {
-        "date": "Tue, 22 Dec 2026 12:15:11 GMT",
+        "date": "Fri, 25 Dec 2026 08:07:03 GMT",
         "content-type": "application/json",
         "cache-control": "no-cache, private",
         "x-content-type-options": "nosniff",
@@ -318,7 +208,7 @@
       "status": 200,
       "encoding": "utf-8",
       "headers": {
-        "date": "Tue, 22 Dec 2026 12:15:11 GMT",
+        "date": "Fri, 25 Dec 2026 08:07:04 GMT",
         "content-type": "application/json",
         "cache-control": "no-cache, private",
         "x-content-type-options": "nosniff",
@@ -340,7 +230,7 @@
       "status": 200,
       "encoding": "utf-8",
       "headers": {
-        "date": "Tue, 22 Dec 2026 12:15:12 GMT",
+        "date": "Fri, 25 Dec 2026 08:07:04 GMT",
         "content-type": "application/json",
         "cache-control": "no-cache, private",
         "x-content-type-options": "nosniff",
@@ -362,7 +252,7 @@
       "status": 200,
       "encoding": "utf-8",
       "headers": {
-        "date": "Tue, 22 Dec 2026 12:15:12 GMT",
+        "date": "Fri, 25 Dec 2026 08:07:04 GMT",
         "content-type": "application/json",
         "cache-control": "no-cache, private",
         "x-content-type-options": "nosniff",
