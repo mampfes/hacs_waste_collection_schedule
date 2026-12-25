@@ -3,12 +3,12 @@
 A four-request HTML-dropdown cascade (city -> street -> object) ending in a
 scraped "ICal herunterladen" download link, whose href sometimes points at the
 provider's internal ``kwu.lokal`` hostname and must be rewritten to the public
-one before it can be fetched. Each dropdown is one lookup step below, the link
-scrape is the last of them, and the shared ``LookupChainRetriever`` downloads
-the URL that step resolved.
+one before it can be fetched. The dropdowns are resolved once, then the
+shared ``YearlyRetriever`` submits the form for the current year and, in
+December, for the next one, scrapes each year's link and downloads its ICS.
+A year KWU has not published yet comes back as an empty calendar.
 """
 
-from datetime import date
 from typing import ClassVar, final
 
 from bs4 import BeautifulSoup
@@ -16,8 +16,8 @@ from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import city, house_number, street
 from waste_collection_schedule.exceptions import SourceArgumentNotFoundWithSuggestions
-from waste_collection_schedule.parsers import IcsParser
-from waste_collection_schedule.retrievers import Lookup, LookupChainRetriever
+from waste_collection_schedule.parsers import EachResponse, IcsParser
+from waste_collection_schedule.retrievers import Chain, Lookup, Request, YearlyRetriever
 from waste_collection_schedule.transformers import ICSTransformer
 
 _HEADERS = {"user-agent": "Mozilla/5.0 (xxxx Windows NT 10.0; Win64; x64)"}
@@ -70,6 +70,7 @@ class Source(BaseSource):
     DESCRIPTION = "Source for KWU Entsorgung, Germany"
     URL = "https://www.kwu-entsorgung.de/"
     COUNTRY = "de"
+    SOURCE_CODEOWNERS: ClassVar[list[str]] = ["@ifi1234"]
     RAISE_ON_EMPTY = True
     WASTE_TYPES: ClassVar[list] = [
         wt.GENERAL_WASTE,
@@ -94,8 +95,8 @@ class Source(BaseSource):
         house_number(field="number"),
     )
 
-    retrieve = LookupChainRetriever(
-        steps=(
+    retrieve = YearlyRetriever(
+        prepare=Chain(
             _level("city", url=_BASE_URL),
             _level(
                 "street",
@@ -107,23 +108,25 @@ class Source(BaseSource):
                 url=f"{_BASE_URL}/kal_str2ort.php",
                 params=lambda ort, strasse, **_: {"ort": ort, "strasse": strasse},
             ),
-            Lookup(
-                f"{_BASE_URL}/kal_uebersicht-2023.php",
-                method="POST",
-                data=lambda ort, strasse, objekt, **_: {  # codespell:ignore objekt
-                    "ort": ort,
-                    "strasse": strasse,
-                    "objekt": objekt,  # codespell:ignore objekt
-                    "jahr": date.today().year,
-                },
-                headers=_HEADERS,
-                pick=_ics_url,
-            ),
         ),
-        # codespell:ignore-next-line objekt
-        url=lambda ort, strasse, objekt, ics_url, **_: ics_url,
-        headers=_HEADERS,
-        raise_for_status=True,
+        fetch=Request(
+            lambda year, ids, ics_url, **_: ics_url,
+            before=(
+                Lookup(
+                    f"{_BASE_URL}/kal_uebersicht-2023.php",
+                    method="POST",
+                    data=lambda year, ids, **_: {
+                        "ort": ids[0],
+                        "strasse": ids[1],
+                        "objekt": ids[2],  # codespell:ignore objekt
+                        "jahr": year,
+                    },
+                    headers=_HEADERS,
+                    pick=_ics_url,
+                ),
+            ),
+            headers=_HEADERS,
+        ),
     )
-    parse = IcsParser()
+    parse = EachResponse(IcsParser(), skip_failures_from=1)
     transform = ICSTransformer()
