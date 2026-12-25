@@ -18963,11 +18963,13 @@
         "data": {
           "calendar_title": "Egutegiaren izenburua",
           "city": "Udalerria",
+          "housenumber": "Etxe-zenbakia",
           "street": "Kalea"
         },
         "data_description": {
           "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
           "city": "Zure udalerriaren izena, hornitzailearen webgunean agertzen den bezala.",
+          "housenumber": "Zure etxearen zenbakia.",
           "street": "Zure kalearen izena."
         }
       },
@@ -18977,10 +18979,12 @@
         "data": {
           "calendar_title": "Egutegiaren izenburua",
           "city": "Udalerria",
+          "housenumber": "Etxe-zenbakia",
           "street": "Kalea"
         },
         "data_description": {
           "city": "Zure udalerriaren izena, hornitzailearen webgunean agertzen den bezala.",
+          "housenumber": "Zure etxearen zenbakia.",
           "street": "Zure kalearen izena."
         }
       },

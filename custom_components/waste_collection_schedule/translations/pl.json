@@ -18963,11 +18963,13 @@
         "data": {
           "calendar_title": "Nazwa kalendarza",
           "city": "Gmina",
+          "housenumber": "Numer domu",
           "street": "Ulica"
         },
         "data_description": {
           "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
           "city": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
+          "housenumber": "Twój numer domu.",
           "street": "Nazwa Twojej ulicy."
         }
       },
@@ -18977,10 +18979,12 @@
         "data": {
           "calendar_title": "Nazwa kalendarza",
           "city": "Gmina",
+          "housenumber": "Numer domu",
           "street": "Ulica"
         },
         "data_description": {
           "city": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
+          "housenumber": "Twój numer domu.",
           "street": "Nazwa Twojej ulicy."
         }
       },

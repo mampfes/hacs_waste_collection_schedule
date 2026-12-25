@@ -18963,11 +18963,13 @@
         "data": {
           "calendar_title": "Naziv kalendara",
           "city": "Općina",
+          "housenumber": "Kućni broj",
           "street": "Ulica"
         },
         "data_description": {
           "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
           "city": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge.",
+          "housenumber": "Vaš kućni broj.",
           "street": "Naziv vaše ulice."
         }
       },
@@ -18977,10 +18979,12 @@
         "data": {
           "calendar_title": "Naziv kalendara",
           "city": "Općina",
+          "housenumber": "Kućni broj",
           "street": "Ulica"
         },
         "data_description": {
           "city": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge.",
+          "housenumber": "Vaš kućni broj.",
           "street": "Naziv vaše ulice."
         }
       },

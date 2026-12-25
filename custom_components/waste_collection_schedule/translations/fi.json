@@ -18968,11 +18968,13 @@
         "data": {
           "calendar_title": "Kalenterin nimi",
           "city": "Kunta",
+          "housenumber": "Talon numero",
           "street": "Katu"
         },
         "data_description": {
           "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
           "city": "Kuntasi nimi palveluntarjoajan verkkosivuston mukaisesti.",
+          "housenumber": "Talon numero.",
           "street": "Kadun nimi."
         }
       },
@@ -18982,10 +18984,12 @@
         "data": {
           "calendar_title": "Kalenterin nimi",
           "city": "Kunta",
+          "housenumber": "Talon numero",
           "street": "Katu"
         },
         "data_description": {
           "city": "Kuntasi nimi palveluntarjoajan verkkosivuston mukaisesti.",
+          "housenumber": "Talon numero.",
           "street": "Kadun nimi."
         }
       },

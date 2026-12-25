@@ -18963,11 +18963,13 @@
         "data": {
           "calendar_title": "Kalendernamn",
           "city": "Kommun",
+          "housenumber": "Husnummer",
           "street": "Gata"
         },
         "data_description": {
           "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
           "city": "Namnet på din kommun, som det visas på leverantörens webbplats.",
+          "housenumber": "Ditt husnummer.",
           "street": "Ditt gatunamn."
         }
       },
@@ -18977,10 +18979,12 @@
         "data": {
           "calendar_title": "Kalendernamn",
           "city": "Kommun",
+          "housenumber": "Husnummer",
           "street": "Gata"
         },
         "data_description": {
           "city": "Namnet på din kommun, som det visas på leverantörens webbplats.",
+          "housenumber": "Ditt husnummer.",
           "street": "Ditt gatunamn."
         }
       },

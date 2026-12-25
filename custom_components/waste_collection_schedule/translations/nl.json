@@ -18963,11 +18963,13 @@
         "data": {
           "calendar_title": "Kalendertitel",
           "city": "Gemeente",
+          "housenumber": "Huisnummer",
           "street": "Straat"
         },
         "data_description": {
           "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
           "city": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder.",
+          "housenumber": "Uw huisnummer.",
           "street": "Uw straatnaam."
         }
       },
@@ -18977,10 +18979,12 @@
         "data": {
           "calendar_title": "Kalendertitel",
           "city": "Gemeente",
+          "housenumber": "Huisnummer",
           "street": "Straat"
         },
         "data_description": {
           "city": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder.",
+          "housenumber": "Uw huisnummer.",
           "street": "Uw straatnaam."
         }
       },

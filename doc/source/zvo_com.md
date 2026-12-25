@@ -15,6 +15,7 @@ waste_collection_schedule:
       args:
         city: CITY
         street: STREET
+        housenumber: HOUSENUMBER
 ```
 
 ### Configuration Variables
@@ -23,7 +24,10 @@ waste_collection_schedule:
 *(string) (required)*
 
 **street**  
-*(string) (optional)*
+*(string) (required)*
+
+**housenumber**  
+*(string) (required)*
 
 ## Example
 
@@ -34,8 +38,9 @@ waste_collection_schedule:
       args:
         city: Bad Schwartau
         street: Lindenstraße
+        housenumber: '1'
 ```
 
 ## How to get the source arguments
 
-Find your city and street at https://www.zvo.com/abfuhrkalender2026. Some smaller towns do not require a street.
+Find your city, street and house number at https://www.zvo.com/abfuhrkalender. The house number decides which round your street is collected on. Smaller villages are districts of their municipality in this calendar, so search for the municipality when your village is not found (Curau, for example, is under Stockelsdorf).

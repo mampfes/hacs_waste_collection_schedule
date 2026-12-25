@@ -18963,11 +18963,13 @@
         "data": {
           "calendar_title": "Nome Calendario",
           "city": "Comune",
+          "housenumber": "Numero civico",
           "street": "Via"
         },
         "data_description": {
           "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
           "city": "Il nome del vostro comune, come indicato sul sito del fornitore.",
+          "housenumber": "Il vostro numero civico.",
           "street": "Il nome della vostra via."
         }
       },
@@ -18977,10 +18979,12 @@
         "data": {
           "calendar_title": "Nome Calendario",
           "city": "Comune",
+          "housenumber": "Numero civico",
           "street": "Via"
         },
         "data_description": {
           "city": "Il nome del vostro comune, come indicato sul sito del fornitore.",
+          "housenumber": "Il vostro numero civico.",
           "street": "Il nome della vostra via."
         }
       },

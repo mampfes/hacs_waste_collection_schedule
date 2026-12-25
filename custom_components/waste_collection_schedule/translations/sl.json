@@ -18961,11 +18961,13 @@
         "data": {
           "calendar_title": "Calendar Title",
           "city": "Občina",
+          "housenumber": "Hišna številka",
           "street": "Ulica"
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
           "city": "Ime vaše občine, kot je prikazano na spletni strani ponudnika.",
+          "housenumber": "Vaša hišna številka.",
           "street": "Ime vaše ulice."
         }
       },
@@ -18975,10 +18977,12 @@
         "data": {
           "calendar_title": "Calendar Title",
           "city": "Občina",
+          "housenumber": "Hišna številka",
           "street": "Ulica"
         },
         "data_description": {
           "city": "Ime vaše občine, kot je prikazano na spletni strani ponudnika.",
+          "housenumber": "Vaša hišna številka.",
           "street": "Ime vaše ulice."
         }
       },

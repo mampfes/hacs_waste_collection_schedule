@@ -18963,11 +18963,13 @@
         "data": {
           "calendar_title": "Título del calendario",
           "city": "Municipio",
+          "housenumber": "Número",
           "street": "Calle"
         },
         "data_description": {
           "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
           "city": "El nombre de tu municipio, tal como aparece en el sitio web del proveedor.",
+          "housenumber": "El número de tu domicilio.",
           "street": "El nombre de tu calle."
         }
       },
@@ -18977,10 +18979,12 @@
         "data": {
           "calendar_title": "Título del calendario",
           "city": "Municipio",
+          "housenumber": "Número",
           "street": "Calle"
         },
         "data_description": {
           "city": "El nombre de tu municipio, tal como aparece en el sitio web del proveedor.",
+          "housenumber": "El número de tu domicilio.",
           "street": "El nombre de tu calle."
         }
       },

@@ -18984,11 +18984,13 @@
         "data": {
           "calendar_title": "Calendar Title",
           "city": "Municipality",
+          "housenumber": "House Number",
           "street": "Street"
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
           "city": "The name of your municipality, as shown on the provider's website.",
+          "housenumber": "Your house number.",
           "street": "Your street name."
         }
       },
@@ -18998,10 +19000,12 @@
         "data": {
           "calendar_title": "Calendar Title",
           "city": "Municipality",
+          "housenumber": "House Number",
           "street": "Street"
         },
         "data_description": {
           "city": "The name of your municipality, as shown on the provider's website.",
+          "housenumber": "Your house number.",
           "street": "Your street name."
         }
       },

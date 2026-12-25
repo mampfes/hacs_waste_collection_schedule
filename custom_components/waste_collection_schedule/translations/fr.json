@@ -18963,11 +18963,13 @@
         "data": {
           "calendar_title": "Titre du Calendrier",
           "city": "Commune",
+          "housenumber": "Numéro",
           "street": "Rue"
         },
         "data_description": {
           "calendar_title": "Un nom plus lisible ou convivial pour le calendrier des déchets. Si aucun n'est fourni, le nom renvoyé par la source sera utilisé.",
           "city": "Le nom de votre commune, tel qu'il apparaît sur le site du fournisseur.",
+          "housenumber": "Votre numéro de rue.",
           "street": "Le nom de votre rue."
         }
       },
@@ -18977,10 +18979,12 @@
         "data": {
           "calendar_title": "Titre du Calendrier",
           "city": "Commune",
+          "housenumber": "Numéro",
           "street": "Rue"
         },
         "data_description": {
           "city": "Le nom de votre commune, tel qu'il apparaît sur le site du fournisseur.",
+          "housenumber": "Votre numéro de rue.",
           "street": "Le nom de votre rue."
         }
       },

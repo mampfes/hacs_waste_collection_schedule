@@ -18963,11 +18963,13 @@
         "data": {
           "calendar_title": "Názov kalendára",
           "city": "Obec",
+          "housenumber": "Číslo domu",
           "street": "Ulica"
         },
         "data_description": {
           "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
           "city": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa.",
+          "housenumber": "Vaše číslo domu.",
           "street": "Názov vašej ulice."
         }
       },
@@ -18977,10 +18979,12 @@
         "data": {
           "calendar_title": "Názov kalendára",
           "city": "Obec",
+          "housenumber": "Číslo domu",
           "street": "Ulica"
         },
         "data_description": {
           "city": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa.",
+          "housenumber": "Vaše číslo domu.",
           "street": "Názov vašej ulice."
         }
       },

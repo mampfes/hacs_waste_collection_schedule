@@ -18963,11 +18963,13 @@
         "data": {
           "calendar_title": "Kalender Titel",
           "city": "Gemeinde",
+          "housenumber": "Hausnummer",
           "street": "Straße"
         },
         "data_description": {
           "calendar_title": "Ein lesbarerer oder benutzerfreundlicherer Name für den Müllkalender. Wenn nichts angegeben wird, wird der Name der Quelle verwendet.",
           "city": "Der Name Ihrer Gemeinde, wie auf der Website des Anbieters angezeigt.",
+          "housenumber": "Ihre Hausnummer.",
           "street": "Ihr Straßenname."
         }
       },
@@ -18977,10 +18979,12 @@
         "data": {
           "calendar_title": "Kalender Titel",
           "city": "Gemeinde",
+          "housenumber": "Hausnummer",
           "street": "Straße"
         },
         "data_description": {
           "city": "Der Name Ihrer Gemeinde, wie auf der Website des Anbieters angezeigt.",
+          "housenumber": "Ihre Hausnummer.",
           "street": "Ihr Straßenname."
         }
       },
