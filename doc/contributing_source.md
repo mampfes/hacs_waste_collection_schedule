@@ -876,6 +876,14 @@ python -m pytest tests/test_offline_fixtures.py -k <module> -p tests.mutate_requ
 
 A replay that still passes there checked nothing about what it sent.
 
+**What CI replays.** A PR replays only the cassettes its changes can affect.
+`tools/affected_sources.py` follows the imports: a source or its cassettes select
+that source, a `service/` module selects the sources built on it, and a change to
+`parsers`, `retrievers` or anything else shared replays everything. The full
+replay runs after the merge, and on a PR with the `full-replay` label (it takes
+effect with the next push). To replay a selection locally, pass
+`--replay-sources <module>,<module>` to `tests/test_offline_fixtures.py`.
+
 For JSON sources, also declare the response shape and pass it to the parser
 (`parse = parsers.JsonParser(shape=MyResponse)`). A `TypedDict`/`list[...]`
 shape is type-checked by pyright, validates the fixtures, and at runtime logs

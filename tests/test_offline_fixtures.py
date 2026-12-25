@@ -39,6 +39,7 @@ from fixtures_support import (
 )
 from offline_replay import assert_fallback_budget
 from test_declared_waste_types import assert_returned_waste_types_declared
+from unpinned_interactions import UNPINNED_INTERACTIONS
 from waste_collection_schedule import exceptions as exceptions_module
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.collection import Collection
@@ -82,12 +83,8 @@ def _by_source(fixtures):
 # Two gates hold the remainder, because one number cannot do both jobs.
 # --------------------------------------------------------------------------
 
-# 1. The ratchet. Every recorded interaction with no stored body is a request
-#    that cannot be pinned, whatever happens at replay time. It is a static
-#    property of the committed fixtures, so it is exactly reproducible, and
-#    re-recording a source is the only thing that moves it. Lower it every time
-#    you re-record: that is how the debt gets paid off.
-UNPINNED_INTERACTIONS = 980
+# 1. The ratchet, UNPINNED_INTERACTIONS in unpinned_interactions.py: how many
+#    recorded interactions store no body.
 
 # 2. The ceiling. How many requests a full replay may serve off the loose
 #    method+url fallback rather than the exact key. This catches what the

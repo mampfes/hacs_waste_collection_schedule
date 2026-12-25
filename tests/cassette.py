@@ -23,8 +23,8 @@ A recorded interaction also stores the request body, canonically rendered (see
 ``_body``), and replay rejects a request whose body differs from the recorded
 one. Cassettes recorded before that field existed have no ``body`` key and are
 matched exactly as they were, so nothing has to be re-recorded; the two gates in
-``tests/test_offline_fixtures.py`` (``UNPINNED_INTERACTIONS`` and
-``FALLBACK_BUDGET``) are what stop that unpinned remainder growing while
+``tests/test_offline_fixtures.py`` (``UNPINNED_INTERACTIONS``, kept in
+``tests/unpinned_interactions.py``, and ``FALLBACK_BUDGET``) are what stop that unpinned remainder growing while
 fixtures are refreshed.
 
 One consequence is worth knowing before re-recording anything. A source that
