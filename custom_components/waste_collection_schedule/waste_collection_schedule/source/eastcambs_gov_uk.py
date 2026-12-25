@@ -29,7 +29,7 @@ INITIAL_URL = (
     f"&process_uri=sandbox-processes://AF-Process-{PROCESS_ID}"
     f"&process_id=AF-Process-{PROCESS_ID}"
 )
-AUTH_LOOKUP_ID = "69d8f92eea3cf"
+AUTH_LOOKUP_ID = "64f7354c7f8a9"
 COLLECTIONS_LOOKUP_ID = "6784e74793b68"
 
 # The council's new provider only serves dates from this go-live date onward;
