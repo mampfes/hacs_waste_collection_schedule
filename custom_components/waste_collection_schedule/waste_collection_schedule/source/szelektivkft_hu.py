@@ -12,16 +12,16 @@ read as soon as it is linked).
 The calendars are MOHU-template PDFs, read by
 :class:`~waste_collection_schedule.service.HuCalendarGrid.GridCalendarParser`.
 Towns split into districts or collection programmes (Bátonyterenye, Domony,
-Heves, Jászberény, Mátraverebély, Salgótarján, Vizslás) need the ``district``
+Heves, Jászberény, Mátraverebély, Pásztó, Salgótarján, Vizslás) need the ``district``
 parameter with the full printed name. Where the mixed waste day depends on the
 street, entering the ``street`` (as printed in the calendar's street list) adds
 the mixed waste dates: Bátonyterenye, Heves and Salgótarján (``district`` is
-needed as well), Lőrinci (no district), Tura (district and street are both
-needed) and Hatvan (street only; only the mixed waste dates are returned).
+needed as well), Lőrinci (no district), Tura (district and street are both needed),
+Pásztó (``district``, plus ``street`` for mixed waste) and Hatvan (street only;
+without it an error is returned, with it all three waste types).
 Salgótarján's list has bare names without "utca" or "út". Not supported, and
 rejected rather than returned: Eger (every day the trucks run anywhere in town,
-with the street plan on a later page) and Pásztó (the district lists of the
-waste types only partly agree).
+with the street plan on a later page).
 """
 
 from __future__ import annotations
@@ -89,6 +89,11 @@ class Source(BaseSource):
             "municipality": "Bátonyterenye",
             "district": "Kisterenye",
         },
+        "Pásztó-Kelet, Ady Endre utca": {
+            "municipality": "Pásztó",
+            "district": "Pásztó; Pásztó-Kelet",
+            "street": "Ady Endre utca",
+        },
         "Heves street": {
             "municipality": "Heves",
             "district": "SZ2; Z1",
@@ -119,10 +124,12 @@ class Source(BaseSource):
             "'B. program; 3. program'; Heves: 'SZ1; Z1'). Where the mixed waste "
             "day depends on the street, also enter 'Street' as printed in the "
             "calendar's street list to add the mixed waste dates: Bátonyterenye, "
-            "Heves and Salgótarján (with 'District'), Lőrinci, Tura (with "
-            "'District'; nothing is returned without the street) and Hatvan (mixed "
-            "waste only). In Salgótarján enter the bare name (e.g. 'Petőfi'). "
-            "Eger and Pásztó are not supported."
+            "Heves, Pásztó and Salgótarján (with 'District'), Lőrinci, Tura (with "
+            "'District'; nothing is returned without the street) and Hatvan "
+            "(the street is required there). Pásztó needs one name per waste "
+            "type, e.g. 'Pásztó; Pásztó-Kelet' or 'Pásztó; Pásztó-Nyugat', or "
+            "'Mátrakeresztes, Hasznos'. In Salgótarján enter the bare name "
+            "(e.g. 'Petőfi'). Eger is not supported."
         ),
     }
 

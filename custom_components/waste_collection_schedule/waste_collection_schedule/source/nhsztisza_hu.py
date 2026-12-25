@@ -18,6 +18,10 @@ Tiszafüred: "I. GYŰJTŐJÁRAT" / "II. GYŰJTŐJÁRAT") or a row per weekday di
 (Karcag, Kisújszállás, Túrkeve: "Hétfői körzet") need the ``district``
 parameter: the full row name as the calendar prints it, e.g.
 "II. GYŰJTŐJÁRAT (utcajegyzék, a hátoldalon)".
+
+In Karcag, Kisújszállás and Túrkeve the mixed-waste day is the weekday in the
+district name. In the route towns it is not returned where the calendar prints
+several weekdays.
 """
 
 from __future__ import annotations
@@ -160,7 +164,8 @@ class Source(BaseSource):
             "'I. GYŰJTŐJÁRAT (utcajegyzék, a hátoldalon)' or "
             "'II. GYŰJTŐJÁRAT (utcajegyzék, a hátoldalon)' (the street list is "
             "on the back of the calendar). Karcag, Kisújszállás and Túrkeve: "
-            "your weekday district, e.g. 'Hétfői körzet'."
+            "your weekday district, e.g. 'Hétfői körzet'; the mixed waste day "
+            "is taken from that weekday."
         ),
     }
 

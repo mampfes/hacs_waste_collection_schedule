@@ -17,8 +17,10 @@ several years, the link naming the latest year is taken.
 The PDFs are read by
 :class:`~waste_collection_schedule.service.HuCalendarGrid.GridCalendarParser`.
 Nagyatád prints a row per district and needs the ``district`` parameter with
-the full district name; its mixed-waste days (printed per part of town) are not
-returned.
+the full printed names. Selective and garden waste are given for "Déli és
+Északi városrész" or "Hókamalom puszta"; the southern and northern parts have
+their own mixed waste day, so they give both names, separated by ";"
+("Déli és Északi városrész; Északi városrész").
 Nagykanizsa prints a street-dependent weekday table instead of the settlement
 table and is not supported (no collection is found for it).
 """
@@ -62,6 +64,10 @@ class Source(BaseSource):
             "municipality": "Nagyatád",
             "district": "Hókamalom puszta",
         },
+        "Nagyatád Északi városrész": {
+            "municipality": "Nagyatád",
+            "district": "Déli és Északi városrész; Északi városrész",
+        },
     }
 
     ERROR_TEST_CASES: ClassVar[dict] = {
@@ -78,8 +84,9 @@ class Source(BaseSource):
             "on https://www.nfv-pannonia.hu/aktualis/hulladekszallitasi-naptarak/ "
             "(accents optional, e.g. 'Pötréte'). Leave 'District' empty unless "
             "your town's calendar has a row per district, then enter the full "
-            "district name (Nagyatád: 'Déli és Északi városrész' or "
-            "'Hókamalom puszta'). "
+            "district name (Nagyatád: 'Hókamalom puszta', or 'Déli és Északi "
+            "városrész; Déli városrész' or 'Déli és Északi városrész; Északi "
+            "városrész', the second name giving your mixed waste day). "
             "Nagykanizsa has a street-dependent schedule and is not supported."
         ),
     }

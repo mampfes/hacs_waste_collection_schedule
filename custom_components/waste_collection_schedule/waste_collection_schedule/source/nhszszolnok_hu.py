@@ -14,17 +14,18 @@ The calendars are MOHU-template PDFs, read by
 :class:`~waste_collection_schedule.service.HuCalendarGrid.GridCalendarParser`.
 Some towns print one row per part of town or collection route and need the
 ``district`` parameter, the full row name as printed: Szolnok
-("Településrész"), Szajol, Martfű, Mezőtúr and Újszász. In Mezőtúr the
-selective and the green-waste routes differ and both names are given,
-separated by ";". The calendars of Abony, Rákóczifalva and Tószeg cannot be
-read reliably, so these three are answered with an error.
+("Településrész"), Szajol, Martfű, Mezőtúr, Újszász, Rákóczifalva, Tószeg and
+Abony (the weekday row). In Mezőtúr the selective and the green-waste routes
+differ and both names are given, separated by ";".
 Most villages have no green-waste round, and Tiszabő no door-to-door selective
-collection either.
+collection either. Tószeg's green-waste dates are not returned (both rows are
+labelled as the first route).
 
 Where the calendar gives several mixed-waste weekdays and lists the streets of
-each (for example Kengyel, Farmos or Újszász), the optional ``street``
-parameter, the name as printed in that list, adds that street's mixed-waste
-dates. Újszász needs ``district`` as well.
+each (for example Kengyel, Farmos, Újszász, Rákóczifalva or Tószeg), the
+optional ``street`` parameter, the name as printed in that list, adds that
+street's mixed-waste dates. Where the town has district rows, ``district`` is
+needed as well. In Abony each mixed-waste date is currently listed twice.
 
 The provider's former name was NHSZ Zounok; nhszzounok.hu is an outdated copy
 of this site.
@@ -112,6 +113,11 @@ class Source(BaseSource):
         "Zagyvarékas": {"municipality": "zagyvarekas"},
         "Csataszög": {"municipality": "Csataszög"},
         "Kengyel Béke út": {"municipality": "kengyel", "street": "Béke út"},
+        "Rákóczifalva I. járat, Alma út": {
+            "municipality": "Rákóczifalva",
+            "district": "I. Gyűjtőjárat (utcajegyzék, a hátoldalon)",
+            "street": "Alma út",
+        },
     }
 
     ERROR_TEST_CASES: ClassVar[dict] = {
@@ -138,12 +144,16 @@ class Source(BaseSource):
             "'I. Gyűjtőjárat - Hétfő (utcajegyzék a hátoldalon)'. Mezőtúr: the "
             "selective and the green-waste route separated by ';', e.g. "
             "'II. Gyűjtőjárat (utcajegyzék, a hátoldalon); "
-            "I. Zöldjárat (utcajegyzék, a hátoldalon)'. If the name is missing "
-            "or wrong, the error lists the valid ones. Abony, Rákóczifalva and "
-            "Tószeg are not supported. Where the mixed-waste day depends on the "
-            "street, enter the street as printed in the calendar's street list "
-            "(e.g. 'Béke út' in Kengyel) to add the mixed-waste dates. In Újszász "
-            "give both 'District' and 'Street'."
+            "I. Zöldjárat (utcajegyzék, a hátoldalon)'. Rákóczifalva: e.g. "
+            "'I. Gyűjtőjárat (utcajegyzék, a hátoldalon)'. Tószeg: e.g. "
+            "'I. Gyűjtőjárat (utcajegyzék a hátoldalon)'. Abony: the weekday "
+            "of your street, e.g. 'HÉTFŐ'. If the name is missing or wrong, "
+            "the error lists the valid ones. Where the mixed waste day depends "
+            "on the street, enter the street as printed in the calendar's "
+            "street list (e.g. 'Béke út' in Kengyel, 'Alma út' in "
+            "Rákóczifalva) to add the mixed waste dates; where the town has "
+            "district rows, give 'District' too. Tószeg's green waste dates "
+            "are not returned."
         ),
     }
 

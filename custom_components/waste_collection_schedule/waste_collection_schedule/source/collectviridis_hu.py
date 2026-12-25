@@ -21,10 +21,10 @@ lists.
 
 Bicske, Budakeszi and Solymár print several mixed-waste weekdays (the day
 depends on the street). In Budakeszi, entering the ``street`` (as printed in
-the calendar's street list) adds the mixed-waste dates; the list gives the days
-of family houses, blocks of flats are collected more often and are not covered.
-Bicske and Solymár return no mixed-waste dates. Budakeszi's selective row lists
-the days of both of its street groups in one row and is not returned.
+the calendar's street list) adds the mixed-waste and selective dates; without
+it only green waste is returned. The list gives the days of family houses,
+blocks of flats are collected more often and are not covered. Bicske and
+Solymár return no mixed-waste dates.
 """
 
 from __future__ import annotations
@@ -76,10 +76,10 @@ class Source(BaseSource):
             "Enter your settlement as listed in the 'Hulladéknaptárak' menu of "
             "https://www.collectviridis.hu (accents optional, e.g. 'Bodmér'). "
             "In Budakeszi enter the street as printed in the calendar's street "
-            "list (e.g. 'Ady Endre utca') to add the mixed waste dates. The list "
-            "gives the days of family houses; blocks of flats are collected more "
-            "often and are not covered. Budakeszi's selective dates are not "
-            "returned. Bicske and Solymár return no mixed waste dates."
+            "list (e.g. 'Ady Endre utca') to add the mixed waste and selective "
+            "dates; without it only green waste is returned. The list gives the "
+            "days of family houses; blocks of flats are collected more often and "
+            "are not covered. Bicske and Solymár return no mixed waste dates."
         ),
     }
 

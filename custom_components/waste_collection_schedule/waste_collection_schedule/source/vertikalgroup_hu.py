@@ -33,9 +33,14 @@ street: the optional ``street`` parameter, the name as printed in the
 calendar's street list, adds its dates (from the 2027 calendar on).
 ``district`` is needed there as well.
 
-Not supported: Paks and Szekszárd (a row lists the days of the whole town, the
-street split is elsewhere) and Tamási (the waste types' districts only partly
-agree); Kisszékely and Újireg link a calendar that no longer exists.
+In Paks, Szekszárd and Tamási some rounds are split by street and are not
+returned. Paks: district "Gyapa" gives all three waste types, "Paks" green
+waste only. Szekszárd: "Szekszárd" gives selective and green waste,
+"Társasházak" green waste only. Tamási: "Fornád" gives all three; the town
+itself needs both "Tamási" (green) and one of "Tamási DK-i, ÉK-i terület" or
+"Tamási DNY-i-,ÉNY-i terület" (mixed), and has no selective dates.
+
+Not supported: Kisszékely and Újireg link a calendar that no longer exists.
 """
 
 from __future__ import annotations
@@ -101,6 +106,11 @@ class Source(BaseSource):
         "Pilisszentiván": {"municipality": "pilisszentivan"},
         "Csomád": {"municipality": "Csomád"},
         "Domonyvölgy": {"municipality": "Domony", "district": "Domonyvölgy"},
+        "Paks-Gyapa": {"municipality": "Paks", "district": "Gyapa"},
+        "Tamási DK-i terület": {
+            "municipality": "Tamási",
+            "district": "Tamási; Tamási DK-i, ÉK-i terület",
+        },
         "Törökbálint Bajor Gizi utca": {
             "municipality": "Törökbálint",
             "district": "KEMPELEN FARKAS KÖRZET",
@@ -131,8 +141,11 @@ class Source(BaseSource):
             "calendar has a row per district: give the full district name as "
             "printed (case, accents and punctuation ignored, partial names do "
             "not work), e.g. Domony: 'Domonyvölgy'; Törökbálint: 'KEMPELEN "
-            "FARKAS KÖRZET'. Leave it empty to get the list of names. Paks, "
-            "Szekszárd and Tamási are not supported. Where the mixed-waste day "
+            "FARKAS KÖRZET'; Paks: 'Gyapa' or 'Paks' (town: green waste only); "
+            "Szekszárd: 'Szekszárd' or 'Társasházak' (no mixed waste dates); "
+            "Tamási: 'Fornád', or for the town two names separated by ';', e.g. "
+            "'Tamási; Tamási DK-i, ÉK-i terület' (no selective dates). Leave it "
+            "empty to get the list of names. Where the mixed-waste day "
             "depends on the street (Gödöllő, Vác, Őrbottyán, Törökbálint), also "
             "enter the street as printed in the calendar's street list (e.g. "
             "'Bajor Gizi utca') to add the mixed-waste dates; 'District' is "

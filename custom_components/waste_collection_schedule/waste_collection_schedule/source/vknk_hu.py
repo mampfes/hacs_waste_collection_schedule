@@ -7,10 +7,11 @@ opaque ``/download-attachment/<token>`` addresses redirecting to the PDF.
 The calendars are MOHU-template PDFs, read by
 :class:`~waste_collection_schedule.service.HuCalendarGrid.GridCalendarParser`.
 
-Várpalota's calendar is not supported: the names of its town district rows
-also carry the mixed waste day, so the parser rejects it with an argument
-error rather than guess. Where the mixed waste round runs on
-several weekdays (Pétfürdő) it is left out.
+Várpalota's calendar has a row per part of town and needs the ``district``
+parameter with the full printed name ("Inota városrész"). The row names state
+the mixed waste day, which is returned except where it is two days
+("Alsóváros városrész"). Where the mixed waste round runs on several weekdays
+(Pétfürdő) it is left out.
 """
 
 from __future__ import annotations
@@ -22,7 +23,7 @@ from urllib.parse import urljoin
 from waste_collection_schedule import parsers, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import municipality
+from waste_collection_schedule.config_params import district, municipality
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.transformers import ICSTransformer
 
@@ -68,22 +69,27 @@ class Source(BaseSource):
         "Olaszfalu": {"municipality": "Olaszfalu"},
         "Ősi": {"municipality": "osi"},
         "Berhida": {"municipality": "Berhida"},
+        "Várpalota Inota": {
+            "municipality": "Várpalota",
+            "district": "Inota városrész",
+        },
     }
 
     ERROR_TEST_CASES: ClassVar[dict] = {
-        "Várpalota is not supported": {"municipality": "Várpalota"},
+        "Várpalota without district": {"municipality": "Várpalota"},
     }
 
-    PARAMS = (municipality(),)
+    PARAMS = (municipality(), district(optional=True))
 
     HOWTO: ClassVar[dict] = {
         "en": (
             "Enter your settlement as named in the calendar list on "
             "https://vknk.hu/hulladeknaptar-szelektiv/ (accents optional, e.g. "
-            "'Olaszfalu'). The town of Várpalota itself is not supported (its "
-            "district calendar cannot be read reliably). In Pétfürdő, whose "
-            "mixed waste is collected on two weekdays, only the selective "
-            "collections are returned."
+            "'Olaszfalu'). For Várpalota also enter 'District' with the full name "
+            "of your part of town ('Alsóváros városrész', 'Inota városrész', "
+            "'Kálvária városrész', 'Kismező városrész' or 'Loncsos városrész'); "
+            "leave it empty elsewhere. No mixed waste dates are returned for "
+            "Alsóváros and Pétfürdő, which have two mixed waste days."
         ),
     }
 
@@ -92,7 +98,7 @@ class Source(BaseSource):
         targets=lambda source, urls: urls,
         fetch=retrievers.Request(lambda url, urls, **_: url),
     )
-    parse = grid.GridCalendarParser(district=None)
+    parse = grid.GridCalendarParser()
     transform = ICSTransformer(
         type_value_map={
             grid.MIXED: wt.GENERAL_WASTE,

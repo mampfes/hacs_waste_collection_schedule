@@ -11,15 +11,21 @@ calendar linked for the code is read; the year comes from the PDF heading
 
 The calendars are MOHU-template PDFs, read by
 :class:`~waste_collection_schedule.service.HuCalendarGrid.GridCalendarParser`.
-Calendars with a row per district (Dóc: "belterület" / "külterület"; several
-Szeged quarters) need the ``district`` parameter with the full printed name,
-several separated by ";" where the waste types have their own districts.
+Calendars with a row per district (Dóc: "belterület" / "külterület"; Szeged
+quarters) need the ``district`` parameter with the full printed name. Where the
+waste types, or the mixed waste lines, name the same area differently, give
+every name, separated by ";" ("Móraváros Moszkvai krt; Móraváros"). The error
+message lists the names.
 
-Not supported, because the district rows cannot be read reliably: 6723, 6724,
-6726, 6728, 6753, 6757, 6763 and 6765. In 6720, 6721 and 6722 only the
-selective days are printed. 6762 (Sándorfalva) has no mixed-waste days for
-"Külterület". The 6710 calendar prints the same garden days for August and
-September (7, 21), which looks like a misprint; they are read as printed.
+Known gaps. Only the recyclables are returned in 6720, 6721, 6722, 6765 and for
+the panel and housing estate rows of 6723 and 6724 ("Panel, Felsőváros,
+Tarján, Gedó", "Lakótelep", "Lakópark") and "Odessza" in 6726. Mixed waste on
+two or more weekdays is left out (also 6760, and "Külterület" in 6758 and
+6762), as are the mixed days printed in 6765. The 6710 calendar prints the same
+garden days for August and September (7, 21), which looks like a misprint; they
+are read as printed. In 6725 the names of the "Boldogasszony sgt" and "Bécsi
+krt, Moszkvai krt" mixed waste lines cannot be combined with the garden waste
+rows "Alsóváros" or "Móraváros" (the reader reports the value as ambiguous).
 """
 
 from __future__ import annotations
@@ -75,6 +81,8 @@ class Source(BaseSource):
             "postcode": "6725",
             "district": "Móraváros Moszkvai krt; Móraváros",
         },
+        "Röszke belterület": {"postcode": "6758", "district": "Belterület"},
+        "Tápé": {"postcode": "6753", "district": "Tápé, Tápéi kiskertek"},
     }
 
     ERROR_TEST_CASES: ClassVar[dict] = {
@@ -90,10 +98,11 @@ class Source(BaseSource):
             "'Hulladéknaptár' search on https://www.szegedihulladek.hu (e.g. "
             "'6422' for Tompa). Leave 'District' empty unless the calendar of "
             "your postal code has a row per district; the error message then "
-            "lists the names. Enter the full name as listed, and where the "
-            "waste types have their own districts one per type separated by "
-            "';', e.g. 6766: 'belterület'; 6727: 'Petőfitelep'; 6720: "
-            "'Belváros'; 6725: 'Móraváros Moszkvai krt; Móraváros'."
+            "lists the names. Enter the full name as listed, and where the same "
+            "area has different names for different waste types enter all of "
+            "them separated by ';', e.g. 6758: 'Belterület'; 6725: 'Móraváros "
+            "Moszkvai krt; Móraváros'. Some areas get no mixed or garden waste "
+            "dates because the calendar's days cannot be read for them."
         ),
     }
 

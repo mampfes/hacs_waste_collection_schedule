@@ -8,13 +8,14 @@ so next year's calendars are picked up as soon as they are linked.
 
 The calendars are MOHU-template PDFs, read by
 :class:`~waste_collection_schedule.service.HuCalendarGrid.GridCalendarParser`.
-Vasvár, Sárhida and Lenti print rows for parts of the settlement that cannot be
-told apart reliably (a row that does not say which part it is for, or a part's
-name split off its row), so the shared reader rejects them with an argument
-error. No calendar published now has selectable districts; the optional
-``district`` parameter is passed to the reader for calendars that do. Lenti is
-covered by ``lentihuke_hu``. In Bocfölde and Csatár the mixed waste day differs
-by street and is left out.
+Some calendars have rows for parts of the settlement and need the ``district``
+parameter with the full printed names, separated by ";" where the waste types
+name them differently: Bocfölde ("Normál utcákban" or "Szűk utcákban", the
+narrow streets listed in the calendar), Sárhida ("Sárhida; Normál utcákban" or
+"szűk utcák; Szűk utcákban"), Vasvár ("KELET" or "NYUGAT"; its mixed waste
+days depend on the street and are not returned) and Lenti (also covered by
+``lentihuke_hu``; no mixed waste dates, and "Városrészek" gets garden waste
+only). In Csatár the mixed waste day differs by street and is left out.
 
 Zalaegerszeg's calendar has no month table: the days depend on the street,
 listed in an appendix. With the ``street`` parameter (as printed there) the
@@ -89,10 +90,12 @@ class Source(BaseSource):
             "municipality": "Zalaegerszeg",
             "street": "Ady Endre utca",
         },
+        "Sárhida": {"municipality": "Sárhida", "district": "Sárhida; Normál utcákban"},
+        "Vasvár KELET": {"municipality": "Vasvár", "district": "KELET"},
     }
 
     ERROR_TEST_CASES: ClassVar[dict] = {
-        "Vasvár (rows by part of town)": {"municipality": "Vasvár"},
+        "Vasvár without district": {"municipality": "Vasvár"},
         "Zalaegerszeg (street plan)": {"municipality": "Zalaegerszeg"},
         "Zalaegerszeg unknown street": {
             "municipality": "Zalaegerszeg",
@@ -106,14 +109,17 @@ class Source(BaseSource):
         "en": (
             "Enter your settlement as listed on "
             "https://www.zkn.hu/index.php/tevekenysegek/hulladeknaptarak "
-            "(accents optional, e.g. 'Alibánfa'). Leave 'District' empty: no calendar "
-            "published now needs it. For Zalaegerszeg enter the street as printed "
+            "(accents optional, e.g. 'Alibánfa'). Leave 'District' empty except "
+            "for Bocfölde ('Normál utcákban' or 'Szűk utcákban'), Sárhida "
+            "('Sárhida; Normál utcákban' or 'szűk utcák; Szűk utcákban') and "
+            "Vasvár ('KELET' or 'NYUGAT', the side of your street in the "
+            "calendar's street list; no mixed waste dates). "
+            "For Zalaegerszeg enter the street as printed "
             "in the calendar's street list (e.g. 'Ady Endre utca'); this gives the "
             "mixed waste dates and, for most streets, the recyclables and garden "
             "waste dates. The list gives the days of family houses; "
-            "blocks of flats are collected more often and are not covered. Vasvár "
-            "and Sárhida are not supported (their days depend on the part of town "
-            "or the street); for Lenti use the Lenti Hulladékkezelő Kft. source."
+            "blocks of flats are collected more often and are not covered. For Lenti "
+            "use the Lenti Hulladékkezelő Kft. source."
         ),
     }
 

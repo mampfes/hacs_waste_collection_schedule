@@ -9,10 +9,11 @@ every year from the current one on is read (the newest when none is current).
 
 The calendars are MOHU-template PDFs, read by
 :class:`~waste_collection_schedule.service.HuCalendarGrid.GridCalendarParser`.
-Tata, Tatabánya and Tát print one row per district ("Településrész"), picked
+Tata, Tatabánya, Tát and Komárom print one row per district, picked
 with the ``district`` parameter by the district's full printed name. Tát also
 prints a mixed-waste day per district; in Tata and Tatabánya it depends on the
-street (a separate street plan on the site) and is not returned.
+street (a separate street plan on the site) and is not returned, and in Komárom
+it is not returned either.
 
 The newest calendar has to be readable; an older year that is not is left out,
 so it cannot block next year's. The 2026 calendars of Perbál and Tatabánya are
@@ -20,8 +21,7 @@ image scans without text, so only their 2027 dates are returned. A district
 name printed differently in the two years (Tát: "Falu" in 2026, "Tát-Falu" in
 2027) gets the newest year only.
 
-Not supported: Esztergom (its table has a row that cannot be read) and Komárom
-(its district names cannot be read completely).
+Not supported: Esztergom (its district names cannot be read completely).
 """
 
 from __future__ import annotations
@@ -80,6 +80,10 @@ class Source(BaseSource):
         "Dunaszentmiklós": {"municipality": "Dunaszentmiklós"},
         "Tát Kertváros": {"municipality": "Tát", "district": "Tát-Kertváros"},
         "Tata 1. Körzet": {"municipality": "Tata", "district": "1. Körzet"},
+        "Komárom Koppánymonostor": {
+            "municipality": "Komárom",
+            "district": "Koppánymonostor",
+        },
         "Tatabánya Felsőgalla": {
             "municipality": "Tatabánya",
             "district": "Felsőgalla, Hatostelep, Mésztelep",
@@ -96,14 +100,14 @@ class Source(BaseSource):
         "en": (
             "Enter your settlement as listed on the yearly 'hulladéknaptárak' "
             "page of https://nhsztatabanya.hu (accents optional, e.g. 'Tarján'). "
-            "'District' is needed only in Tata, Tatabánya and Tát: give the "
+            "'District' is needed only in Tata, Tatabánya, Tát and Komárom: give the "
             "full district name as the calendar prints it (case, accents and "
             "punctuation ignored, partial names do not work), e.g. Tata: "
             "'1. Körzet'; Tát: 'Tát-Kertváros' or 'Tát-Falu'; Tatabánya: "
-            "'Felsőgalla, Hatostelep, Mésztelep'. Leave it empty to get the "
-            "list of names. The mixed-waste day in Tata and Tatabánya depends "
-            "on the street and is not returned. Esztergom and Komárom are not "
-            "supported."
+            "'Felsőgalla, Hatostelep, Mésztelep'; Komárom: 'Szőny' or "
+            "'Koppánymonostor'. Leave it empty to get the list of names. The "
+            "mixed waste day in Tata, Tatabánya and Komárom is not returned. "
+            "Esztergom is not supported."
         ),
     }
 

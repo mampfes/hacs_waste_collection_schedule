@@ -18,17 +18,24 @@ keeps the last days of the old year once the new file has replaced it.
 The calendars are MOHU-template PDFs, read by
 :class:`~waste_collection_schedule.service.HuCalendarGrid.GridCalendarParser`.
 Pécs is not in that category: its calendar is linked from its own page and is
-a street table. Where the mixed waste day depends on the street, entering the
-``street`` (as printed in the calendar's street list) adds the mixed waste
-dates; in Pécs it also adds the recyclables dates for many streets (garden
-waste is not read there). In Bonyhád, Dombóvár, Komló, Sásd, Siklós and
-Szigetvár only the mixed waste dates are returned, and in Szentlőrinc little
-else (what its November change notice prints). Known gap: some Komló dates in
-late October are missing (the PDF cuts that cell off).
+a street table.
 
-Not supported: Barcs, Bóly and Villány (rows per district that
-cannot be read reliably). Harkány and Mohács return only what their calendar
-prints for the whole town.
+Some calendars print their days street by street; entering the ``street`` (as
+printed in the calendar's street list) reads them. Without it, Bonyhád,
+Dombóvár, Komló, Pécs and Siklós return nothing, Sásd returns recyclables and
+garden waste, Szigetvár recyclables only, Szentlőrinc its town-wide rows with
+mixed waste from November only, and Villány mixed and garden waste without
+recyclables. With a street, most streets of those towns (Pécs: mixed and, for
+many, recyclables; no garden waste) get the missing types; where a street's
+printed days are not clear, some or all types stay missing. Known gap: some
+Komló dates in late October are missing (the PDF cuts that cell off).
+
+Bóly has one recyclables row per district and needs the ``district``
+parameter, with the full printed name ("Páros péntek").
+
+Not supported: Barcs (its change notice of November does not say which
+districts its garden waste row is for). Harkány and Mohács return only what
+their calendar prints for the whole town.
 """
 
 from __future__ import annotations
@@ -41,7 +48,7 @@ from urllib.parse import urljoin
 from waste_collection_schedule import lookups, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import municipality, street
+from waste_collection_schedule.config_params import district, municipality, street
 from waste_collection_schedule.exceptions import SourceArgumentNotFound
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.transformers import ICSTransformer
@@ -127,16 +134,17 @@ class Source(BaseSource):
             "municipality": "Pécs",
             "street": "Abaligeti út",
         },
+        "Bóly district": {"municipality": "Bóly", "district": "Páros péntek"},
+        "Villány street": {"municipality": "Villány", "street": "Ady Endre fasor"},
     }
 
     ERROR_TEST_CASES: ClassVar[dict] = {
-        "Sásd (street table)": {"municipality": "Sásd"},
+        "Bóly without district": {"municipality": "Bóly"},
         "Pécs unknown street": {"municipality": "Pécs", "street": "Nincsilyen utca"},
-        "Villány (district rows)": {"municipality": "Villány"},
         "Unknown settlement": {"municipality": "Hatvan"},
     }
 
-    PARAMS = (municipality(), street(optional=True))
+    PARAMS = (municipality(), district(optional=True), street(optional=True))
 
     HOWTO: ClassVar[dict] = {
         "en": (
@@ -144,10 +152,12 @@ class Source(BaseSource):
             "https://delkom.hu/category/videk_telepules/ (accents optional, e.g. "
             "'Abaliget'; outlying parts have their own name, e.g. "
             "'Pellérd-Szőlőhegy'). For Bonyhád, Dombóvár, Komló, Pécs, Sásd, Siklós, "
-            "Szentlőrinc and Szigetvár also enter 'Street' as printed in the calendar's street "
-            "list; this gives the mixed waste dates and, for many Pécs streets, "
-            "the recyclables dates. Not supported: Barcs, "
-            "Bóly and Villány (their days differ by district)."
+            "Szentlőrinc, Szigetvár and Villány also enter 'Street' as printed in the "
+            "calendar's street list; most streets then get the dates that are "
+            "otherwise missing (in Pécs garden waste is not returned). For Bóly "
+            "enter 'District' with the full name, e.g. 'Páros péntek'; leave it "
+            "empty elsewhere. Barcs is not supported (its November change notice "
+            "does not say which districts a row is for)."
         ),
     }
 
@@ -172,7 +182,7 @@ class Source(BaseSource):
         fetch=retrievers.Request(lambda url, urls, **_: url),
     )
     # The outlying parts with only the weekly mixed-waste round print ~45 words.
-    parse = grid.GridCalendarParser(district=None, street="street", min_words=30)
+    parse = grid.GridCalendarParser(street="street", min_words=30)
     transform = ICSTransformer(
         type_value_map={
             grid.MIXED: wt.GENERAL_WASTE,

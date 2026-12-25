@@ -9,11 +9,12 @@ the page. The calendars are MOHU-template PDFs, read by
 :class:`~waste_collection_schedule.service.HuCalendarGrid.GridCalendarParser`.
 
 Balatonalmádi prints one block per district ("I. körzet" .. "IV. körzet"),
-chosen with the optional ``district`` parameter by its full printed name
+chosen with the ``district`` parameter by its full printed name
 ("I. körzet HÉTFŐ", "II. körzet KEDD", "III. körzet SZERDA",
-"IV. körzet PÉNTEK"). Where the mixed waste day
-depends on the district, the street or the season (every settlement but
-Királyszentistván) it is left out.
+"IV. körzet PÉNTEK"). Balatonfűzfő needs it too, its mixed waste day differing
+between "Fűzfőfürdő, Tobruk" and "Fűzfőgyártelep" (two days a week there, so
+no mixed waste dates). Alsóörs, Lovas and Balatonakarattya, whose mixed waste
+day depends on the area or the season, get no mixed waste dates.
 """
 
 from __future__ import annotations
@@ -76,6 +77,10 @@ class Source(BaseSource):
             "municipality": "Balatonalmádi",
             "district": "II. körzet KEDD",
         },
+        "Balatonfűzfő Fűzfőfürdő": {
+            "municipality": "Balatonfűzfő",
+            "district": "Fűzfőfürdő, Tobruk",
+        },
     }
 
     ERROR_TEST_CASES: ClassVar[dict] = {
@@ -89,11 +94,11 @@ class Source(BaseSource):
             "Enter your settlement as named in the 'Hulladéknaptár' menu on "
             "https://balkom.hu (accents optional, e.g. 'Balatonfűzfő'; for "
             "Alsóörs and Lovas the name without 'falu' / 'hegy'). 'District' is "
-            "only for Balatonalmádi, whose calendar has four districts "
-            "('I. körzet HÉTFŐ', 'II. körzet KEDD', 'III. körzet SZERDA', "
-            "'IV. körzet PÉNTEK'; enter the full name); the streets of each "
-            "district are listed on the calendar's second page. The mixed waste "
-            "day is only returned where the whole settlement has one."
+            "only for Balatonalmádi ('I. körzet HÉTFŐ', 'II. körzet KEDD', 'III. "
+            "körzet SZERDA' or 'IV. körzet PÉNTEK'; its streets are listed on the "
+            "calendar's second page) and Balatonfűzfő ('Fűzfőfürdő, Tobruk' or "
+            "'Fűzfőgyártelep'); enter the full name. No mixed waste dates are "
+            "returned for Fűzfőgyártelep, Alsóörs, Lovas and Balatonakarattya."
         ),
     }
 

@@ -21,12 +21,18 @@ separated by ";" where the waste types have their own districts.
 
 Békés, Gyula, Orosháza and Sarkad print most days as rules in words and need
 ``district`` (Békés and Orosháza: K1..K5; Gyula: Sz1..Sz5, Z1..Z5, K-1..K-5;
-Sarkad: Sz1, Sz2, Z1, Z2, K1..K3). Békés and Orosháza work only once their 2026
-calendar is no longer read (from 2027): it cannot be read and fails the town.
+Sarkad: Sz1, Sz2, Z1, Z2, K1..K3). Berettyóújfalu needs a selective and a
+mixed-waste district ("SZ1; K1"), Békésszentandrás a mixed-waste one (K1..K3).
 
-Not supported, because the calendar cannot be read reliably: Berettyóújfalu,
-Békésszentandrás, Szarvas, and Gyomaendrőd as long as its 2026 calendar is
-read. The link of Kardoskút's 2027 calendar is dead.
+The newest calendar has to be readable; an older one that is not is left out,
+so it cannot block the newest. The 2026 calendars of Békés, Orosháza and
+Berettyóújfalu cannot be read, so these towns get dates from 2027 only.
+
+Known gaps in Békésszentandrás: the 2027 mixed-waste dates are not returned,
+and for K3 (holiday area) the 2026 mixed-waste dates are only right from 15
+April to 31 October. Not supported: Szarvas. Gyomaendrőd's 2026 calendar gives
+mixed waste only for some districts. The link of Kardoskút's 2027 calendar is
+dead.
 """
 
 from __future__ import annotations
@@ -127,6 +133,7 @@ class Source(BaseSource):
     TEST_CASES: ClassVar[dict] = {
         "Elek Sz1, Z1": {"municipality": "Elek", "district": "Sz1; Z1"},
         "Sarkad Sz1, Z1, K1": {"municipality": "Sarkad", "district": "Sz1; Z1; K1"},
+        "Békésszentandrás K2": {"municipality": "Békésszentandrás", "district": "K2"},
     }
 
     ERROR_TEST_CASES: ClassVar[dict] = {
@@ -152,14 +159,17 @@ class Source(BaseSource):
             "as printed, and where the waste types have their own districts "
             "one per type separated by ';' (e.g. Elek: 'Sz1; Z1', Békéscsaba: "
             "'K1', Sarkad: 'Sz1; Z1; K1', Gyula: 'Sz1; Z1; K-1' with the "
-            "hyphen). Békés and Orosháza (districts 'K1' to 'K5') work from "
-            "2027, when their 2026 calendar is no longer read."
+            "hyphen, Békés and Orosháza: 'K1' to 'K5', Berettyóújfalu: "
+            "'SZ1; K1', Békésszentandrás: 'K1', 'K2' or 'K3'). Békés, Orosháza "
+            "and Berettyóújfalu have dates from 2027 only. In Békésszentandrás "
+            "mixed waste is returned for 2026 only, and for 'K3' it is right "
+            "only from 15 April to 31 October."
         ),
     }
 
     retrieve = retrievers.FanOutRetriever(
         prepare=retrievers.Lookup(_HOME_URL, pick=_periods),
-        targets=lambda source, periods: periods,
+        targets=lambda source, periods: periods[::-1],
         fetch=retrievers.Request(
             lambda period, periods, url, **_: url,
             before=[
@@ -177,7 +187,8 @@ class Source(BaseSource):
             when=lambda period, periods, url, **_: url is not None,
         ),
     )
-    parse = grid.GridCalendarParser()
+    # Newest first: it must read, an older one that does not is left out.
+    parse = parsers.EachResponse(grid.GridCalendarParser(), skip_failures_from=1)
     transform = ICSTransformer(
         type_value_map={
             grid.MIXED: wt.GENERAL_WASTE,
