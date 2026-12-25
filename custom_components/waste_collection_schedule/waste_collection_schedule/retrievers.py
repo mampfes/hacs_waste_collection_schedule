@@ -1907,6 +1907,30 @@ class AthosNoticeFilter:
         return (r for r in records if self.marker not in r[1])
 
 
+def _is_transient_year_error(err: Exception) -> bool:
+    """Return True when a year fetch failed due to a transient transport/server error.
+
+    Network timeouts, connection errors, rate limits, Cloudflare challenges and
+    5xx/408/429 HTTP responses indicate a temporary upstream problem rather than
+    an expired year with no remaining collections, so :class:`YearlyRetriever`
+    must not silently drop the current year's data by falling back to next year.
+    """
+    if isinstance(err, (RateLimitedError, CloudflareChallengeError)):
+        return True
+    if isinstance(err, (_plain_requests.HTTPError, _CurlHTTPError)):
+        status = getattr(getattr(err, "response", None), "status_code", None)
+        return status is None or status >= 500 or status in (408, 429)
+    return isinstance(
+        err,
+        (
+            _plain_requests.RequestException,
+            _CurlRequestsError,
+            TimeoutError,
+            ConnectionError,
+        ),
+    )
+
+
 class YearlyRetriever(_BaseRetriever):
     """Fetch one calendar per year, rolling into next year late in the year.
 
@@ -1917,8 +1941,11 @@ class YearlyRetriever(_BaseRetriever):
     run dry on 1 January. Either fetch may fail during the rollover window —
     next year's calendar may not be published yet, or a provider that only lists
     upcoming collections may stop serving the current year once its last
-    collection has passed — so the current year's error is only raised if both
-    years fail.
+    collection has passed — so a non-transient error on the current year is only
+    raised if both years fail, and falling back to next year logs a warning.
+    Transient transport or server errors (timeouts, connection errors, HTTP 5xx
+    or 408/429) on the current year are always raised immediately so a temporary
+    outage cannot overwrite remaining dates from the current year.
 
     Returns a *list* of responses, so pair it with
     :class:`~waste_collection_schedule.parsers.EachResponse` around whatever
@@ -1991,6 +2018,8 @@ class YearlyRetriever(_BaseRetriever):
         try:
             responses.append(self.fetch(source, now.year, context))
         except Exception as err:
+            if _is_transient_year_error(err):
+                raise
             first_error = err
 
         try:
@@ -1998,6 +2027,15 @@ class YearlyRetriever(_BaseRetriever):
         except Exception:
             if first_error is not None:
                 raise first_error from None
+
+        if first_error is not None:
+            _LOGGER.warning(
+                "%s: current year (%d) fetch failed (%s); falling back to %d",
+                getattr(source, "TITLE", type(source).__name__),
+                now.year,
+                first_error,
+                now.year + 1,
+            )
 
         return responses
 

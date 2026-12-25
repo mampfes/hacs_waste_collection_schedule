@@ -1545,6 +1545,93 @@ class TestYearlyRetriever:
             src.fetch()
         assert raised.value.argument == "house_number"
 
+    @freeze_time("2026-10-15")
+    @pytest.mark.parametrize(
+        "make_error",
+        [
+            lambda: _make_requests_error("Timeout", "read timed out"),
+            lambda: _make_requests_error("ConnectionError", "connection reset"),
+            lambda: _make_requests_http_error(503),
+            lambda: _make_curl_timeout_error(),
+            lambda: _make_curl_http_error(502),
+            lambda: _make_requests_http_error(429),
+        ],
+    )
+    def test_reraises_transient_current_year_error_without_falling_back(
+        self, make_error
+    ):
+        from waste_collection_schedule import retrievers
+
+        requested_years: list[int] = []
+        err = make_error()
+
+        def fetch(source, year, context):
+            requested_years.append(year)
+            if year == 2026:
+                raise err
+            return MagicMock(name="resp_2027")
+
+        retriever = retrievers.YearlyRetriever(fetch=fetch, rollover_month=1)
+        with pytest.raises(type(err)):
+            retriever(MagicMock())
+        assert requested_years == [2026]
+
+    @freeze_time("2026-12-22")
+    def test_falls_back_on_http_404_and_logs_warning(self, caplog):
+        import logging
+
+        from waste_collection_schedule import retrievers
+
+        next_year_response = MagicMock(name="resp_2027")
+        requested_years: list[int] = []
+
+        def fetch(source, year, context):
+            requested_years.append(year)
+            if year == 2026:
+                raise _make_requests_http_error(404)
+            return next_year_response
+
+        source = MagicMock()
+        source.TITLE = "Test Source"
+        retriever = retrievers.YearlyRetriever(fetch=fetch, rollover_month=12)
+        with caplog.at_level(
+            logging.WARNING, logger="waste_collection_schedule.retrievers"
+        ):
+            assert retriever(source) == [next_year_response]
+
+        assert requested_years == [2026, 2027]
+        assert any(
+            "2026" in rec.message and "2027" in rec.message for rec in caplog.records
+        )
+
+
+def _make_requests_error(cls_name: str, message: str) -> Exception:
+    import requests
+
+    return getattr(requests, cls_name)(message)
+
+
+def _make_requests_http_error(status_code: int) -> Exception:
+    import requests
+
+    resp = requests.Response()
+    resp.status_code = status_code
+    return requests.HTTPError(f"HTTP {status_code}", response=resp)
+
+
+def _make_curl_timeout_error() -> Exception:
+    from curl_cffi.requests.exceptions import Timeout as CurlTimeout
+
+    return CurlTimeout("timed out")
+
+
+def _make_curl_http_error(status_code: int) -> Exception:
+    from curl_cffi.requests.exceptions import HTTPError as CurlHTTPError
+
+    resp = MagicMock()
+    resp.status_code = status_code
+    return CurlHTTPError(f"HTTP {status_code}", 0, resp)
+
 
 class TestDeclaredRequests:
     """retrievers.Request, Lookup, Chain and Suggestions (#7139)."""
