@@ -16,6 +16,8 @@ and dual variants). Each row is one weekly round: waste fraction
 AMA publishes only the weekly rhythm, read live per address: if AMA moves
 a street's days, the next fetch sees it. Public holidays and strikes are
 not included, because AMA does not publish them in this calendar.
+``PRIMA_DATA_SERV`` does not help either: it is the fraction's next weekday
+counted from the day of the request, and it names 25 December as well.
 """
 
 import logging
@@ -90,7 +92,9 @@ class DifferenziataPreprocessor(Preprocessor[dict[str, Any], IcsEvent]):
             messages = {
                 str(entry.get("MESSAGE")).strip()
                 for entry in (result.get("RESPONSE") or [])
-                if isinstance(entry, dict) and entry.get("MESSAGE")
+                if isinstance(entry, dict)
+                and entry.get("MESSAGE")
+                and entry.get("ESITO") != "OK"
             }
             hint = "; ".join(sorted(messages)) or (
                 "AMA has no collection calendar for this address. Check "
