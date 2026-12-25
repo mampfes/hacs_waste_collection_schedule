@@ -16,9 +16,11 @@ The calendars are MOHU-template PDFs, read by
 The recyclable and most garden waste days are printed as rules in words
 ("MINDEN HÓNAP ELSŐ PÉNTEK"), with the holiday moves listed under the table.
 
-Limits: Tapolca and Sümeg print the mixed-waste day per street on the back
-page, which is not read; Tapolca's recyclables row describes two collection
-systems and is not read either.
+Tapolca and Sümeg print the mixed-waste day per street on the back page:
+entering the ``street`` (as printed there) adds those dates (in Tapolca those
+of the small bins; the container list of the blocks of flats is not read).
+Three streets in each town (e.g. Tapolca's "Ady E. u.", two days) get none. Tapolca's
+recyclables row describes two collection systems and is not read.
 """
 
 from __future__ import annotations
@@ -30,7 +32,7 @@ from urllib.parse import urljoin
 from waste_collection_schedule import parsers, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import municipality
+from waste_collection_schedule.config_params import municipality, street
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.transformers import ICSTransformer
 
@@ -78,13 +80,15 @@ class Source(BaseSource):
         "Bazsi": {"municipality": "Bazsi"},
         "Salföld": {"municipality": "salfold"},
         "Badacsonytomaj 8261": {"municipality": "8261 Badacsonytomaj"},
+        "Tapolca Kossuth u.": {"municipality": "Tapolca", "street": "Kossuth u."},
     }
 
     ERROR_TEST_CASES: ClassVar[dict] = {
         "Unknown settlement": {"municipality": "Nincsilyen"},
+        "Unknown street": {"municipality": "Tapolca", "street": "Nincsilyen u."},
     }
 
-    PARAMS = (municipality(),)
+    PARAMS = (municipality(), street(optional=True))
 
     HOWTO: ClassVar[dict] = {
         "en": (
@@ -92,8 +96,10 @@ class Source(BaseSource):
             "https://geo-tapolca.hu/hulladeknaptarak (accents optional, e.g. "
             "'Salföld'). For Badacsonytomaj and Tapolca you can put the postal "
             "code in front, as listed (e.g. '8261 Badacsonytomaj'). The "
-            "mixed waste day of Tapolca and Sümeg depends on the street and is "
-            "not supported, nor are Tapolca's recyclables."
+            "mixed waste day of Tapolca and Sümeg depends on the street: enter "
+            "'Street' as printed on the back page of the calendar to get those "
+            "dates (in Tapolca those of the small bins, not of the containers of "
+            "blocks of flats). Tapolca's recyclables are not supported."
         ),
     }
 
@@ -102,7 +108,7 @@ class Source(BaseSource):
         targets=lambda source, urls: urls,
         fetch=retrievers.Request(lambda url, urls, **_: url),
     )
-    parse = grid.GridCalendarParser(district=None)
+    parse = grid.GridCalendarParser(district=None, street="street")
     transform = ICSTransformer(
         type_value_map={
             grid.MIXED: wt.GENERAL_WASTE,

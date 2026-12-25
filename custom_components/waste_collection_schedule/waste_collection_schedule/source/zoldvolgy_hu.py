@@ -10,15 +10,18 @@ Where a row lists the days of several streets' rounds, it is dropped rather
 than returned. Where the days depend on the street, entering the ``street`` (as
 printed in the calendar's street list) adds them:
 
-* Onga and Ózd have no dates without it; with it they have all three types;
+* Onga and Ózd have no dates without it; with it most streets have all three
+  types (Ózd's mixed waste from 2027 only);
 * Sajószentpéter, Putnok and Felsőzsolca have only garden waste without it, and
   gain mixed waste and recyclables;
 * Gesztely has only recyclables without it, and gains mixed waste and, on some
   streets, garden waste;
 * elsewhere (e.g. Hernádkak, Szendrő, Szikszó) it adds the mixed waste dates.
 
-Edelény and Kazincbarcika need the street too, and work only once their 2026
-calendar, which names no year in its text, is no longer read (from 2027).
+Edelény and Kazincbarcika need the street too and have dates from 2027 only:
+their 2026 calendar names no year in its text and cannot be read. Most Edelény
+streets get all three types; in Kazincbarcika about half do, and about a third
+get nothing (the source then reports that the calendar cannot be read).
 
 Nine settlements (Berente, Mucsony, Rudabánya ...) print the mixed-waste day
 per housing zone ("társasházas övezet", "családi házas övezet"); they need
@@ -85,6 +88,7 @@ class Source(BaseSource):
             "street": "Jókai Mór utca",
         },
         "Onga street": {"municipality": "Onga", "street": "Hernád utca"},
+        "Edelény street": {"municipality": "Edelény", "street": "Ady Endre út"},
     }
 
     PARAMS = (municipality(), district(optional=True), street(optional=True))
@@ -96,8 +100,9 @@ class Source(BaseSource):
             "on the street (e.g. Onga, Ózd, Putnok, Szikszó), also enter 'Street' "
             "as printed in the calendar's street list: it adds the mixed waste "
             "dates and in some towns the recyclables and garden waste dates. "
-            "Edelény and Kazincbarcika work from 2027. Where the "
-            "calendar prints the mixed-waste day per housing zone (e.g. Berente, "
+            "Edelény and Kazincbarcika need 'Street' and have dates from 2027 "
+            "only; some streets, mostly in Kazincbarcika, get nothing or only "
+            "some types. Where the calendar prints the mixed-waste day per housing zone (e.g. Berente, "
             "Mucsony, Rudabánya), also enter the zone as printed; leave it empty "
             "to be shown the zones on offer."
         ),

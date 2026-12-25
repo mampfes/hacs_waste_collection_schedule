@@ -23,12 +23,13 @@ a street table.
 Some calendars print their days street by street; entering the ``street`` (as
 printed in the calendar's street list) reads them. Without it, Bonyhád,
 Dombóvár, Komló, Pécs and Siklós return nothing, Sásd returns recyclables and
-garden waste, Szigetvár recyclables only, Szentlőrinc its town-wide rows with
-mixed waste from November only, and Villány mixed and garden waste without
-recyclables. With a street, most streets of those towns (Pécs: mixed and, for
-many, recyclables; no garden waste) get the missing types; where a street's
-printed days are not clear, some or all types stay missing. Known gap: some
-Komló dates in late October are missing (the PDF cuts that cell off).
+garden waste, Szigetvár recyclables and (from November, per its change notice)
+garden waste, Szentlőrinc its town-wide rows with mixed waste from November
+only, and Villány mixed and garden waste without recyclables. With a street,
+most streets of those towns (Pécs: mixed and, for many, recyclables; no garden
+waste) get the missing types; where a street's printed days are not clear, some
+or all types stay missing. Known gap: some Komló dates in late October are
+missing (the PDF cuts that cell off).
 
 Bóly has one recyclables row per district and needs the ``district``
 parameter, with the full printed name ("Páros péntek").

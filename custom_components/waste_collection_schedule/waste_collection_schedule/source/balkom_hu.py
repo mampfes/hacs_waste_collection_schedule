@@ -8,13 +8,17 @@ carries the year and an unpredictable revision suffix
 the page. The calendars are MOHU-template PDFs, read by
 :class:`~waste_collection_schedule.service.HuCalendarGrid.GridCalendarParser`.
 
-Balatonalmádi prints one block per district ("I. körzet" .. "IV. körzet"),
-chosen with the ``district`` parameter by its full printed name
-("I. körzet HÉTFŐ", "II. körzet KEDD", "III. körzet SZERDA",
-"IV. körzet PÉNTEK"). Balatonfűzfő needs it too, its mixed waste day differing
-between "Fűzfőfürdő, Tobruk" and "Fűzfőgyártelep" (two days a week there, so
-no mixed waste dates). Alsóörs, Lovas and Balatonakarattya, whose mixed waste
-day depends on the area or the season, get no mixed waste dates.
+The ``district`` parameter takes the full printed name:
+
+* Balatonalmádi: "I. körzet HÉTFŐ", "II. körzet KEDD", "III. körzet SZERDA" or
+  "IV. körzet PÉNTEK" (one block per district);
+* Balatonfűzfő: "Fűzfőfürdő, Tobruk" or "Fűzfőgyártelep" (two mixed waste days
+  a week there, so no mixed waste dates);
+* Alsóörs: "Falu, Vadtelep" or "Hegy"; Lovas: "Falu" or "Hegy". "Hegy" has
+  another mixed waste day in the holiday season.
+
+Balatonakarattya, whose mixed waste days depend on the season, gets no mixed
+waste dates.
 """
 
 from __future__ import annotations
@@ -72,7 +76,7 @@ class Source(BaseSource):
     TEST_CASES: ClassVar[dict] = {
         "Királyszentistván": {"municipality": "kiralyszentistvan"},
         "Balatonakarattya": {"municipality": "Balatonakarattya"},
-        "Alsóörs": {"municipality": "Alsóörs"},
+        "Alsóörs Hegy": {"municipality": "Alsóörs", "district": "Hegy"},
         "Balatonalmádi II. körzet KEDD": {
             "municipality": "Balatonalmádi",
             "district": "II. körzet KEDD",
@@ -94,11 +98,12 @@ class Source(BaseSource):
             "Enter your settlement as named in the 'Hulladéknaptár' menu on "
             "https://balkom.hu (accents optional, e.g. 'Balatonfűzfő'; for "
             "Alsóörs and Lovas the name without 'falu' / 'hegy'). 'District' is "
-            "only for Balatonalmádi ('I. körzet HÉTFŐ', 'II. körzet KEDD', 'III. "
-            "körzet SZERDA' or 'IV. körzet PÉNTEK'; its streets are listed on the "
-            "calendar's second page) and Balatonfűzfő ('Fűzfőfürdő, Tobruk' or "
-            "'Fűzfőgyártelep'); enter the full name. No mixed waste dates are "
-            "returned for Fűzfőgyártelep, Alsóörs, Lovas and Balatonakarattya."
+            "needed for Balatonalmádi ('I. körzet HÉTFŐ', 'II. körzet KEDD', "
+            "'III. körzet SZERDA' or 'IV. körzet PÉNTEK'; its streets are listed "
+            "on the calendar's second page), Balatonfűzfő ('Fűzfőfürdő, Tobruk' "
+            "or 'Fűzfőgyártelep'), Alsóörs ('Falu, Vadtelep' or 'Hegy') and "
+            "Lovas ('Falu' or 'Hegy'); enter the full name. No mixed waste dates "
+            "are returned for Fűzfőgyártelep and Balatonakarattya."
         ),
     }
 

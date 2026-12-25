@@ -24,9 +24,9 @@ Békés, Gyula, Orosháza and Sarkad print most days as rules in words and need
 Sarkad: Sz1, Sz2, Z1, Z2, K1..K3). Berettyóújfalu needs a selective and a
 mixed-waste district ("SZ1; K1"), Békésszentandrás a mixed-waste one (K1..K3).
 
-The newest calendar has to be readable; an older one that is not is left out,
-so it cannot block the newest. The 2026 calendars of Békés, Orosháza and
-Berettyóújfalu cannot be read, so these towns get dates from 2027 only.
+The newest calendar has to be readable. An older one that is not is left out by
+the parser, with a warning, so it cannot block the newest: the 2026 calendar of
+Berettyóújfalu cannot be read, so it has dates from 2027 only.
 
 Known gaps in Békésszentandrás: the 2027 mixed-waste dates are not returned,
 and for K3 (holiday area) the 2026 mixed-waste dates are only right from 15
@@ -160,8 +160,8 @@ class Source(BaseSource):
             "one per type separated by ';' (e.g. Elek: 'Sz1; Z1', Békéscsaba: "
             "'K1', Sarkad: 'Sz1; Z1; K1', Gyula: 'Sz1; Z1; K-1' with the "
             "hyphen, Békés and Orosháza: 'K1' to 'K5', Berettyóújfalu: "
-            "'SZ1; K1', Békésszentandrás: 'K1', 'K2' or 'K3'). Békés, Orosháza "
-            "and Berettyóújfalu have dates from 2027 only. In Békésszentandrás "
+            "'SZ1; K1', Békésszentandrás: 'K1', 'K2' or 'K3'). Berettyóújfalu "
+            "has dates from 2027 only. In Békésszentandrás "
             "mixed waste is returned for 2026 only, and for 'K3' it is right "
             "only from 15 April to 31 October."
         ),
@@ -169,6 +169,8 @@ class Source(BaseSource):
 
     retrieve = retrievers.FanOutRetriever(
         prepare=retrievers.Lookup(_HOME_URL, pick=_periods),
+        # Newest first: an argument error of next year's search is raised before
+        # an older calendar is downloaded.
         targets=lambda source, periods: periods[::-1],
         fetch=retrievers.Request(
             lambda period, periods, url, **_: url,
@@ -187,8 +189,7 @@ class Source(BaseSource):
             when=lambda period, periods, url, **_: url is not None,
         ),
     )
-    # Newest first: it must read, an older one that does not is left out.
-    parse = parsers.EachResponse(grid.GridCalendarParser(), skip_failures_from=1)
+    parse = grid.GridCalendarParser()
     transform = ICSTransformer(
         type_value_map={
             grid.MIXED: wt.GENERAL_WASTE,

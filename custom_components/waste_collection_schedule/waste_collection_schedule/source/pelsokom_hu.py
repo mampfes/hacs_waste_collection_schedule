@@ -10,7 +10,12 @@ until the settlement is found, for every year from the current one on.
 The calendars are MOHU-template PDFs, read by
 :class:`~waste_collection_schedule.service.HuCalendarGrid.GridCalendarParser`.
 The resort towns on the lake shore print their mixed waste days as a table
-of seasons rather than one weekday: those give no mixed waste dates.
+of seasons rather than one weekday: those give no mixed waste dates. Two of
+these calendars also have an outlying zone with one weekday per season
+(Balatonlelle: "Irmapuszta, Rádpuszta"; Balatonfenyves: "Imremajor"), chosen
+with the ``district`` parameter. Without it such a calendar is read without the
+mixed waste round, so the parser and the retrieve branch depend on whether a
+district was entered.
 """
 
 from __future__ import annotations
@@ -23,7 +28,7 @@ from urllib.parse import urljoin
 from waste_collection_schedule import lookups, parsers, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import municipality
+from waste_collection_schedule.config_params import district, municipality
 from waste_collection_schedule.exceptions import (
     SourceArgumentNotFound,
     SourceArgumentNotFoundWithSuggestions,
@@ -124,6 +129,37 @@ def _download(_listing: Any, _lists: Any, *pages: Any, **params: Any) -> str:
     )
 
 
+def _has_district(**params: Any) -> bool:
+    return bool(str(params.get("district") or "").strip())
+
+
+def _no_district(**params: Any) -> bool:
+    return not _has_district(**params)
+
+
+_CALENDARS = retrievers.FanOutRetriever(
+    prepare=retrievers.Chain(
+        retrievers.Lookup(_HOME_URL, pick=_index_page),
+        retrievers.Lookup(lambda index, **_: index, pick=_listings),
+    ),
+    targets=lambda source, context: context[1],
+    fetch=retrievers.Request(
+        _download,
+        before=(
+            retrievers.Lookup(lambda listing, *_, **__: listing, pick=_settlement),
+            *(
+                retrievers.Lookup(
+                    _next_page,
+                    when=lambda *found, **_: _next_page(*found) is not None,
+                    pick=_settlement,
+                ),
+            )
+            * _FURTHER_PAGES,
+        ),
+    ),
+)
+
+
 @final
 class Source(BaseSource):
     TITLE = "PELSO-KOM Nonprofit Kft."
@@ -143,9 +179,13 @@ class Source(BaseSource):
         "Andocs": {"municipality": "Andocs"},
         "Somogyacsa": {"municipality": "Somogyacsa"},
         "Törökkoppány": {"municipality": "torokkoppany"},
+        "Balatonfenyves Imremajor": {
+            "municipality": "Balatonfenyves",
+            "district": "Imremajor",
+        },
     }
 
-    PARAMS = (municipality(),)
+    PARAMS = (municipality(), district(optional=True))
 
     HOWTO: ClassVar[dict] = {
         "en": (
@@ -153,32 +193,24 @@ class Source(BaseSource):
             "'Hulladékgyűjtési naptárak' on https://pelsokom.hu (accents "
             "optional, e.g. 'Andocs'). Where the calendar prints the mixed waste "
             "days by season (lake shore towns) or names two weekdays (Tab), they "
-            "are not included."
+            "are not included. Leave 'District' empty, except for the outlying "
+            "parts of Balatonlelle ('Irmapuszta, Rádpuszta') and Balatonfenyves "
+            "('Imremajor'), which then get mixed waste dates."
         ),
     }
 
-    retrieve = retrievers.FanOutRetriever(
-        prepare=retrievers.Chain(
-            retrievers.Lookup(_HOME_URL, pick=_index_page),
-            retrievers.Lookup(lambda index, **_: index, pick=_listings),
-        ),
-        targets=lambda source, context: context[1],
-        fetch=retrievers.Request(
-            _download,
-            before=(
-                retrievers.Lookup(lambda listing, *_, **__: listing, pick=_settlement),
-                *(
-                    retrievers.Lookup(
-                        _next_page,
-                        when=lambda *found, **_: _next_page(*found) is not None,
-                        pick=_settlement,
-                    ),
-                )
-                * _FURTHER_PAGES,
-            ),
-        ),
+    # One download, read with or without a zone: without one the parser must
+    # not ask for it, the main town being read today without any.
+    retrieve = retrievers.FallbackRetriever(
+        retrievers.Branch("zone", _CALENDARS, when=_has_district),
+        retrievers.Branch("town", _CALENDARS, when=_no_district),
     )
-    parse = grid.GridCalendarParser(district=None)
+    parse = parsers.FirstNonEmptyBranch(
+        {
+            "zone": grid.GridCalendarParser(),
+            "town": grid.GridCalendarParser(district=None),
+        }
+    )
     transform = ICSTransformer(
         type_value_map={
             grid.MIXED: wt.GENERAL_WASTE,
