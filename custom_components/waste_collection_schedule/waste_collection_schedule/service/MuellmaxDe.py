@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 
+import logging
+import re
 from typing import TYPE_CHECKING
 
 from bs4 import BeautifulSoup, Tag
@@ -7,11 +9,14 @@ from bs4 import BeautifulSoup, Tag
 from ..exceptions import (
     SourceArgumentExceptionMultiple,
     SourceArgumentNotFoundWithSuggestions,
+    SourceArgumentRequiredWithSuggestions,
 )
 from ..retrievers import RetrieverFunc
 
 if TYPE_CHECKING:
     from ..base_source import BaseSource
+
+_LOGGER = logging.getLogger(__name__)
 
 
 # --------------------------------------------------------------------------- #
@@ -37,7 +42,9 @@ if TYPE_CHECKING:
 # Müllmax blocks the session for 24h and serves this HTML page (instead of the
 # expected form/iCal response) once its own query limit has been exceeded, see
 # https://github.com/mampfes/hacs_waste_collection_schedule/issues/7287
-_RATE_LIMIT_MARKER = "Abfragelimit wurde überschritten"
+# Matched against the page's visible text, so markup, entities or line breaks
+# inside the sentence do not hide the block.
+_RATE_LIMIT_PATTERN = re.compile(r"abfragelimit (?:wurde |ist )?überschritten", re.I)
 _RATE_LIMIT_MESSAGE = (
     "Müllmax has temporarily blocked this connection because its query limit "
     "was exceeded (this is not a configuration problem). Access is deactivated "
@@ -58,8 +65,27 @@ def _session_token(text: str) -> "str | None":
     return value if isinstance(value, str) else None
 
 
-def _hnr_options(text: str) -> list[str]:
-    select = _soup(text).find("select", attrs={"name": "mm_frm_hnr_sel"})
+def _is_rate_limited(text: str) -> bool:
+    # The cheap test first: a street list page is over 100 kB.
+    if "abfragelimit" not in text.lower():
+        return False
+    visible = " ".join(_soup(text).get_text(" ").split())
+    return _RATE_LIMIT_PATTERN.search(visible) is not None
+
+
+def _page_name(text: str) -> str:
+    """What a page calls itself, e.g. "Ortsauswahl", for logs and errors."""
+    if text.startswith("BEGIN:VCALENDAR"):
+        return "iCalendar"
+    # Every form page opens with the same two headings ("Navigation", "Letzter
+    # Hinweis"); the last one names the step.
+    headings = _soup(text).find_all(["title", "h1", "h2"])
+    name = " ".join(headings[-1].get_text(" ").split()) if headings else ""
+    return name[:80] or "untitled page"
+
+
+def _select_options(text: str, name: str) -> list[str]:
+    select = _soup(text).find("select", attrs={"name": name})
     if not isinstance(select, Tag):
         return []
     options: list[str] = []
@@ -95,7 +121,7 @@ def _resolve_house_number(
     longer among ``options`` at all, so fall back to matching its number part
     the same way a plain number would (#7319).
     """
-    options = _hnr_options(text)
+    options = _select_options(text, "mm_frm_hnr_sel")
     if given is None:
         raise SourceArgumentNotFoundWithSuggestions(field, "", options)
     given = str(given)
@@ -154,46 +180,78 @@ class MuellmaxRetriever(RetrieverFunc):
         )
         session = source.session
 
-        def _check_rate_limit(response) -> None:
-            if _RATE_LIMIT_MARKER in response.text:
+        token: str | None = None
+
+        def check(response, name: str) -> None:
+            _LOGGER.debug(
+                "Müllmax %s, step %s: HTTP %s, page %r",
+                service,
+                name,
+                response.status_code,
+                _page_name(response.text),
+            )
+            if _is_rate_limited(response.text):
                 raise SourceArgumentExceptionMultiple(
                     address_fields,
                     _RATE_LIMIT_MESSAGE,
                 )
+            response.raise_for_status()
+
+        def read_form(response, name: str) -> None:
+            nonlocal token
+            check(response, name)
+            # Every page of the form carries the session token, so a page
+            # without one did not come from the form at all.
+            token = _session_token(response.text)
+            if token is None:
+                raise ValueError(
+                    f"Müllmax answered with an unexpected page "
+                    f"({_page_name(response.text)!r}) at step {name!r} instead of "
+                    "its form. This is not a configuration problem; the site may "
+                    "be unavailable or blocking this connection."
+                )
 
         response = session.get(url)
-        _check_rate_limit(response)
-        token = _session_token(response.text)
+        read_form(response, "start")
 
-        def step(data: dict) -> None:
-            nonlocal response, token
+        def step(name: str, data: dict) -> None:
+            nonlocal response
             response = session.post(url, data={"mm_ses": token, **data})
-            _check_rate_limit(response)
-            token = _session_token(response.text) or token
+            read_form(response, name)
 
         # Select "Abfuhrtermine"; returns either a city selector or a street search.
-        step({"mm_aus_ort.x": 0, "mm_aus_ort.y": 0})
+        step("Abfuhrtermine", {"mm_aus_ort.x": 0, "mm_aus_ort.y": 0})
+        towns = _select_options(response.text, "mm_frm_ort_sel")
 
         # A stray space makes the form reset just like a wrong name would.
         ort = str(source.params.get(self.city) or "").strip()
         if ort:
-            step({"xxx": 1, "mm_frm_ort_sel": ort, "mm_aus_ort_submit": "weiter"})
+            step(
+                "town",
+                {"xxx": 1, "mm_frm_ort_sel": ort, "mm_aus_ort_submit": "weiter"},
+            )
 
         street = str(source.params.get(self.street) or "").strip()
         if street:
             step(
-                {"xxx": 1, "mm_frm_str_name": street, "mm_aus_str_txt_submit": "suchen"}
+                "street search",
+                {
+                    "xxx": 1,
+                    "mm_frm_str_name": street,
+                    "mm_aus_str_txt_submit": "suchen",
+                },
             )
             # A unique street match skips straight past the selection page;
             # posting the selection anyway resets the session to the start
             # page instead of advancing it (#7287).
             if 'name="mm_frm_str_sel"' in response.text:
                 step(
+                    "street",
                     {
                         "xxx": 1,
                         "mm_frm_str_sel": street,
                         "mm_aus_str_sel_submit": "weiter",
-                    }
+                    },
                 )
 
         # The form decides whether a house number is needed for this address.
@@ -201,10 +259,18 @@ class MuellmaxRetriever(RetrieverFunc):
             hnr = _resolve_house_number(
                 source.params.get(self.house_number), response.text, self.house_number
             )
-            step({"xxx": 1, "mm_frm_hnr_sel": hnr, "mm_aus_hnr_sel_submit": "weiter"})
+            step(
+                "house number",
+                {"xxx": 1, "mm_frm_hnr_sel": hnr, "mm_aus_hnr_sel_submit": "weiter"},
+            )
+
+        # An accepted address leads to the page offering the output formats.
+        # Anything else means the form stopped or silently reset itself.
+        if "mm_ica_auswahl" not in response.text:
+            self._raise_not_accepted(ort, street, towns, address_fields, response.text)
 
         # Switch the output to an iCalendar file, tick every fraction, download.
-        step({"xxx": 1, "mm_ica_auswahl": "iCalendar-Datei"})
+        step("iCalendar", {"xxx": 1, "mm_ica_auswahl": "iCalendar-Datei"})
         fractions = _fraction_checkboxes(response.text)
         if not fractions:
             raise SourceArgumentExceptionMultiple(
@@ -212,12 +278,43 @@ class MuellmaxRetriever(RetrieverFunc):
                 "Müllmax offers no waste types for this address, "
                 "please recheck your arguments",
             )
-        step(
-            {
+        response = session.post(
+            url,
+            data={
+                "mm_ses": token,
                 "xxx": 1,
                 "mm_frm_type": "termine",
                 **fractions,
                 "mm_ica_gen": "iCalendar-Datei laden",
-            }
+            },
         )
+        check(response, "download")
         return response
+
+    def _raise_not_accepted(
+        self,
+        ort: str,
+        street: str,
+        towns: list[str],
+        address_fields: list[str],
+        page: str,
+    ) -> None:
+        """Say why the form did not get past the address."""
+        if towns and not ort:
+            raise SourceArgumentRequiredWithSuggestions(
+                self.city, "this Müllmax service asks for a town", towns
+            )
+        # The form ignores case, so compare the same way.
+        if towns and ort.casefold() not in {town.casefold() for town in towns}:
+            raise SourceArgumentNotFoundWithSuggestions(self.city, ort, towns)
+        if towns and not street and "mm_frm_str_name" not in page:
+            raise ValueError(
+                f"Müllmax lists the town {ort!r} but did not accept it (last page: "
+                f"{_page_name(page)!r}). This is not a configuration problem; the "
+                "site may have dropped the session or be blocking this connection."
+            )
+        raise SourceArgumentExceptionMultiple(
+            address_fields,
+            f"Müllmax did not accept this address (last page: {_page_name(page)!r}), "
+            "please recheck your arguments",
+        )
