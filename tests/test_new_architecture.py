@@ -12045,16 +12045,20 @@ def test_kaw_mainz_saved_legacy_args_are_accepted_without_unused_form_fields(mod
 def test_kaw_mainz_unknown_town_blames_ort_not_the_muellmax_form_fields():
     import cassette
     from fixtures_support import error_fixture_path
-    from waste_collection_schedule.exceptions import SourceArgumentExceptionMultiple
+    from waste_collection_schedule.exceptions import (
+        SourceArgumentNotFoundWithSuggestions,
+    )
     from waste_collection_schedule.source.awb_mainz_bingen_de import Source
 
     case = "Unknown town"
     with (
         cassette.replaying(error_fixture_path("awb_mainz_bingen_de", case)),
-        pytest.raises(SourceArgumentExceptionMultiple) as error,
+        pytest.raises(SourceArgumentNotFoundWithSuggestions) as error,
     ):
         Source(**Source.ERROR_TEST_CASES[case], bezirk="Stadt Bingen").fetch()
-    assert error.value.arguments == ["ort"]
+    assert error.value.argument == "ort"
+    # The towns Müllmax lists become the dropdown in the config flow.
+    assert "Jugenheim" in error.value.suggestions
 
 
 def _muellmax_walk(retriever, params, pages):
@@ -12062,11 +12066,17 @@ def _muellmax_walk(retriever, params, pages):
     posts: list[dict] = []
     replies = iter(pages)
     session = MagicMock()
-    session.get.side_effect = lambda url: SimpleNamespace(text=next(replies))
+
+    def reply(text):
+        return SimpleNamespace(
+            text=text, status_code=200, raise_for_status=lambda: None
+        )
+
+    session.get.side_effect = lambda url: reply(next(replies))
 
     def post(url, data):
         posts.append({"url": url, **data})
-        return SimpleNamespace(text=next(replies, ""))
+        return reply(next(replies, ""))
 
     session.post.side_effect = post
     try:
@@ -12097,7 +12107,7 @@ def test_muellmax_retriever_reads_and_blames_the_params_a_source_names():
     own = {"ort": " Ort ", "strasse": " Weg ", "nr": 7}
 
     # The fixed service id wins, and the form still gets Müllmax's field names.
-    posts, error = _muellmax_walk(named, own, [token, token, token, numbers])
+    posts, error = _muellmax_walk(named, own, [token, token, token, numbers, token])
     assert {post["url"] for post in posts} == {
         "https://www.muellmax.de/abfallkalender/abc/res/AbcStart.php"
     }
@@ -12130,6 +12140,76 @@ def test_muellmax_retriever_reads_and_blames_the_params_a_source_names():
     assert "mm_frm_ort_sel" not in posts[1]
     assert isinstance(error, SourceArgumentExceptionMultiple)
     assert error.arguments == ["mm_frm_ort_sel", "mm_frm_str_sel", "mm_frm_hnr_sel"]
+
+
+_MZB = {"service": "Mzb", "mm_frm_ort_sel": "Jugenheim"}
+_MZB_START = '<h2>Termine und Standorte</h2><input name="mm_ses" value="t">'
+_MZB_TOWNS = (
+    '<h2>Ortsauswahl</h2><input name="mm_ses" value="t"><select name="mm_frm_ort_sel">'
+    '<option value="Jugenheim">J</option><option value="Bingen-Stadt">B</option></select>'
+)
+
+
+@pytest.mark.parametrize(
+    "page",
+    [
+        "<p>Das Abfragelimit wurde überschritten!</p>",
+        "<p>Das Abfragelimit wurde\n<b>&uuml;berschritten</b>!</p>",
+    ],
+)
+def test_muellmax_recognises_the_query_limit_page_despite_markup(page):
+    from waste_collection_schedule.service.MuellmaxDe import MuellmaxRetriever
+
+    _, error = _muellmax_walk(MuellmaxRetriever(), _MZB, [_MZB_START, page])
+    assert "query limit" in str(error)
+
+
+def test_muellmax_does_not_blame_the_address_for_a_foreign_page():
+    # Before #8731 any unexpected answer read "offers no waste types".
+    from waste_collection_schedule.service.MuellmaxDe import MuellmaxRetriever
+
+    blocked = "<title>Access denied</title>"
+    _, error = _muellmax_walk(MuellmaxRetriever(), _MZB, [_MZB_START, blocked])
+    assert isinstance(error, ValueError)
+    assert "Access denied" in str(error)
+    assert "not a configuration problem" in str(error)
+
+
+def test_muellmax_tells_a_wrong_town_from_a_dropped_session():
+    from waste_collection_schedule.exceptions import (
+        SourceArgumentNotFoundWithSuggestions,
+        SourceArgumentRequiredWithSuggestions,
+    )
+    from waste_collection_schedule.service.MuellmaxDe import MuellmaxRetriever
+
+    # The form falls back to its start page in every one of these cases.
+    pages = [_MZB_START, _MZB_TOWNS, _MZB_START]
+
+    wrong = {**_MZB, "mm_frm_ort_sel": "55270 Jugenheim"}
+    _, error = _muellmax_walk(MuellmaxRetriever(), wrong, pages)
+    assert isinstance(error, SourceArgumentNotFoundWithSuggestions)
+    assert error.argument == "mm_frm_ort_sel"
+    assert error.suggestions == ["Jugenheim", "Bingen-Stadt"]
+
+    missing = {**_MZB, "mm_frm_ort_sel": None}
+    _, error = _muellmax_walk(MuellmaxRetriever(), missing, pages)
+    assert isinstance(error, SourceArgumentRequiredWithSuggestions)
+
+    # Müllmax lists this town, so the user's input cannot be the problem.
+    _, error = _muellmax_walk(
+        MuellmaxRetriever(), {**_MZB, "mm_frm_ort_sel": "jugenheim"}, pages
+    )
+    assert isinstance(error, ValueError)
+    assert "Termine und Standorte" in str(error)
+
+
+def test_muellmax_logs_each_step_without_the_address(caplog):
+    from waste_collection_schedule.service.MuellmaxDe import MuellmaxRetriever
+
+    with caplog.at_level("DEBUG"):
+        _muellmax_walk(MuellmaxRetriever(), _MZB, [_MZB_START, _MZB_TOWNS, _MZB_START])
+    assert "HTTP 200, page 'Ortsauswahl'" in caplog.text
+    assert "Jugenheim" not in caplog.text
 
 
 def test_achieveforms_rows_parser_merges_collect_all_responses():
