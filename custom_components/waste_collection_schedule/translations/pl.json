@@ -19998,6 +19998,33 @@
         },
         "data_description": {}
       },
+      "args_amaroma_it": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "house_number": "Numer domu",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "house_number": "Twój numer domu.",
+          "street": "Nazwa Twojej ulicy."
+        }
+      },
+      "reconfigure_amaroma_it": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "house_number": "Numer domu",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "house_number": "Twój numer domu.",
+          "street": "Nazwa Twojej ulicy."
+        }
+      },
       "args_amsa_it": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
@@ -37204,7 +37231,7 @@
           "use_dedicated_calendar": "Użyj osobnego kalendarza",
           "day_offset": "Przesunięcie dnia (tylko ten rodzaj)",
           "dedicated_calendar_title": "Nazwa osobnego kalendarza",
-          "color": "Kolor (#RRGGBB; pusty = domyślny)",
+          "color": "Kolor",
           "reset_fields": "Przywróć ustawienia domyślne (opcjonalnie)"
         },
         "data_description": {

@@ -25752,6 +25752,12 @@
       "id": "apricaspa_it"
     },
     {
+      "title": "AMA Roma",
+      "module": "amaroma_it",
+      "default_params": {},
+      "id": "amaroma_it"
+    },
+    {
       "title": "Amag Ambiente",
       "module": "junker_app",
       "default_params": {},

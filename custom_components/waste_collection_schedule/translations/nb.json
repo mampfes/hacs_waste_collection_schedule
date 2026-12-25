@@ -19998,6 +19998,33 @@
         },
         "data_description": {}
       },
+      "args_amaroma_it": {
+        "title": "Konfigurer kilde",
+        "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "house_number": "Husnummer",
+          "street": "Gate"
+        },
+        "data_description": {
+          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
+          "house_number": "Husnummeret ditt.",
+          "street": "Gatenavnet ditt."
+        }
+      },
+      "reconfigure_amaroma_it": {
+        "title": "Konfigurer kilde på nytt",
+        "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "house_number": "Husnummer",
+          "street": "Gate"
+        },
+        "data_description": {
+          "house_number": "Husnummeret ditt.",
+          "street": "Gatenavnet ditt."
+        }
+      },
       "args_amsa_it": {
         "title": "Konfigurer kilde",
         "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
@@ -37218,7 +37245,7 @@
           "day_offset": "Dagsforskyvning (kun denne typen)",
           "dedicated_calendar_title": "Navn på egen kalender",
           "reset_fields": "Tilbakestill enkelte innstillinger (valgfritt)",
-          "color": "Farge (#RRGGBB; tomt = standard)"
+          "color": "Farge"
         },
         "data_description": {
           "delete": "Slett denne tilpasningen.",

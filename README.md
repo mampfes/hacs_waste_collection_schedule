@@ -3451,6 +3451,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Altavilla Vicentina](/doc/source/siunet_it.md) / siunet.it
 - [Altivole](/doc/source/contarina_it.md) / contarina.it
 - [Alzano Lombardo](/doc/source/apricaspa_it.md) / apricaspa.it
+- [AMA Roma](/doc/source/amaroma_it.md) / amaroma.it/it/servizi/calendario-svuotamento-contenitori
 - [Amag Ambiente](/doc/source/junker_app.md) / junker.app
 - [Amaie Energia e Servizi Srl](/doc/source/junker_app.md) / junker.app
 - [Amalfi](/doc/source/junker_app.md) / junker.app

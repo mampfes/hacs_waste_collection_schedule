@@ -19998,6 +19998,33 @@
         },
         "data_description": {}
       },
+      "args_amaroma_it": {
+        "title": "Configurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "house_number": "Número",
+          "street": "Calle"
+        },
+        "data_description": {
+          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
+          "house_number": "El número de tu domicilio.",
+          "street": "El nombre de tu calle."
+        }
+      },
+      "reconfigure_amaroma_it": {
+        "title": "Reconfigurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "house_number": "Número",
+          "street": "Calle"
+        },
+        "data_description": {
+          "house_number": "El número de tu domicilio.",
+          "street": "El nombre de tu calle."
+        }
+      },
       "args_amsa_it": {
         "title": "Configurar fuente",
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
@@ -37212,7 +37239,7 @@
           "day_offset": "Desplazamiento de días (solo este tipo)",
           "dedicated_calendar_title": "Título del calendario propio",
           "reset_fields": "Restablecer ajustes individuales (opcional)",
-          "color": "Color (#RRGGBB; vacío = predeterminado)"
+          "color": "Color"
         },
         "data_description": {
           "delete": "Elimina esta personalización.",

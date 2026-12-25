@@ -19998,6 +19998,33 @@
         },
         "data_description": {}
       },
+      "args_amaroma_it": {
+        "title": "Konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "house_number": "Kućni broj",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
+          "house_number": "Vaš kućni broj.",
+          "street": "Naziv vaše ulice."
+        }
+      },
+      "reconfigure_amaroma_it": {
+        "title": "Ponovno konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "house_number": "Kućni broj",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "house_number": "Vaš kućni broj.",
+          "street": "Naziv vaše ulice."
+        }
+      },
       "args_amsa_it": {
         "title": "Konfiguriraj izvor",
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
@@ -37204,7 +37231,7 @@
           "use_dedicated_calendar": "Upotrijebiti zaseban kalendar",
           "day_offset": "Pomak u danima (samo ova vrsta)",
           "dedicated_calendar_title": "Naziv zasebnog kalendara",
-          "color": "Boja (#RRGGBB; zadana ako je prazno)",
+          "color": "Boja",
           "reset_fields": "Vrati pojedinačne postavke (neobavezno)"
         },
         "data_description": {

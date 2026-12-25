@@ -4573,6 +4573,14 @@
     },
     "urls": {}
   },
+  "amaroma_it": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/amaroma_it.md",
+    "howto": {
+      "en": "Enter your street and house number in Rome as written on amaroma.it (for example 'VIA NOMENTANA' and '44'). AMA publishes only the weekly rhythm, so public holidays and strikes are not included.",
+      "it": "Inserisci via e numero civico a Roma come indicati su amaroma.it (per esempio 'VIA NOMENTANA' e '44'). AMA pubblica solo il ritmo settimanale: festività e scioperi non sono inclusi."
+    },
+    "urls": {}
+  },
   "amsa_it": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/amsa_it.md",
     "howto": {
