@@ -3700,3 +3700,87 @@ def test_fast_page_layout_equals_pdfminers(streams, curves):
     if curves is not None:
         found = [item for page in pages for item in page if isinstance(item, LTCurve)]
         assert len(found) == curves
+
+
+@pytest.mark.parametrize(
+    "content,stripped",
+    [
+        (b"0 0 m 5 5 l S BT (a) Tj ET\n1 2 3 4 re f* q\n", b"BT (a) Tj ET\nq\n"),
+        # Operators inside strings are text; other operators keep their operands.
+        (
+            b"q (1 2 m 3 4 l S ) Tj <66 6 f > Tj 1 0 0 1 5 5 cm 9 9 l W n Q ",
+            b"q (1 2 m 3 4 l S ) Tj <66 6 f > Tj 1 0 0 1 5 5 cm Q ",
+        ),
+        (rb"q (a \) 1 2 m \\) Tj 1 2 m Q ", rb"q (a \) 1 2 m \\) Tj Q "),
+        # Not read, so returned unchanged.
+        (b"q ((nested) 1 2 m ) Tj 1 2 m Q ", None),
+        (b"q % it's 1 2 m\n1 2 m Q ", None),
+        (b"q BI /W 1 ID x 1 2 m EI 1 2 m Q ", None),
+    ],
+)
+def test_artwork_is_removed_around_the_text_only(content, stripped):
+    from waste_collection_schedule.service.PdfPages import _without_artwork
+
+    assert _without_artwork(content) == (content if stripped is None else stripped)
+
+
+def test_text_pages_read_like_pypdfs():
+    from io import BytesIO
+
+    from pypdf import PdfReader, PdfWriter
+    from pypdf.generic import (
+        ArrayObject,
+        DecodedStreamObject,
+        DictionaryObject,
+        NameObject,
+        NullObject,
+    )
+    from waste_collection_schedule.service.PdfPages import text_pages
+
+    font = DictionaryObject(
+        {
+            NameObject("/Type"): NameObject("/Font"),
+            NameObject("/Subtype"): NameObject("/Type1"),
+            NameObject("/BaseFont"): NameObject("/Helvetica"),
+        }
+    )
+    fonts = DictionaryObject({NameObject("/F1"): font})
+    form = DecodedStreamObject()
+    form[NameObject("/Type")] = NameObject("/XObject")
+    form[NameObject("/Subtype")] = NameObject("/Form")
+    form[NameObject("/Resources")] = DictionaryObject({NameObject("/Font"): fonts})
+    form.set_data(b"0 0 m 9 9 l S BT /F1 9 Tf 20 20 Td (in a form) Tj ET ")
+
+    writer = PdfWriter()
+    page = writer.add_blank_page(200, 200)
+    contents = ArrayObject()
+    for data in (b"1 1 m 2 2 l S BT /F1 12 Tf 50 90", b" Td (3 4 m) Tj ET /X1 Do "):
+        stream = DecodedStreamObject()
+        stream.set_data(data)
+        contents.append(writer._add_object(stream))
+    page[NameObject("/Contents")] = contents
+    page[NameObject("/Resources")] = DictionaryObject(
+        {
+            NameObject("/Font"): fonts,
+            NameObject("/XObject"): DictionaryObject(
+                {NameObject("/X1"): writer._add_object(form)}
+            ),
+        }
+    )
+    writer.add_blank_page(200, 200)[NameObject("/Contents")] = NullObject()
+    output = BytesIO()
+    writer.write(output)
+
+    def read(pages):
+        found = []
+        for page in pages:
+            text = page.extract_text(
+                visitor_text=lambda text, _cm, tm, *_: found.append((text, list(tm)))
+            )
+            found.append(text)
+        return found
+
+    expected = read(PdfReader(BytesIO(output.getvalue())).pages)
+    assert any("3 4 m" in str(entry) for entry in expected)
+    assert any("in a form" in str(entry) for entry in expected)
+    assert read(text_pages(output.getvalue())) == expected

@@ -8023,6 +8023,9 @@ class TestPdfLayoutParser:
     """PdfLayoutParser exposes positioned pypdf text and pdfminer vectors."""
 
     class _FakePdfPage:
+        def get(self, _key):
+            return None
+
         def extract_text(self, visitor_text=None):
             if visitor_text is not None:
                 visitor_text(" January 2026 ", None, [1, 0, 0, 1, 12, 34], None, 10)

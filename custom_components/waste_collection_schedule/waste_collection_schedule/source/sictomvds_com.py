@@ -58,7 +58,9 @@ def map_commune(response: Any, *_keys: Any, commune: str, **_: Any) -> str:
     """The leaflet link of the map area titled ``commune``."""
     match = re.search(r"imageMapPro\((\{.*?\})\);", response.text[100_000:], re.DOTALL)
     if not match:
-        raise ResponseShapeError("could not locate the imageMapPro config in the JS")
+        raise ResponseShapeError(
+            "sictomvds_com", "could not locate the imageMapPro config in the JS"
+        )
     links: dict[str, str] = {}
     titles: list[str] = []
     for spot in json.loads(match.group(1)).get("spots", []):

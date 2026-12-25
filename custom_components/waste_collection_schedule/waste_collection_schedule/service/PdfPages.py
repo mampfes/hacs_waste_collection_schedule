@@ -1,4 +1,4 @@
-"""Lay out PDF pages as ``pdfminer.high_level.extract_pages`` does, but faster.
+"""Read PDF pages as pdfminer and pypdf do, but faster.
 
 A printed calendar is mostly vector artwork: hundreds of thousands of path
 operators, each a few numbers and a keyword. pdfminer passes every one of those
@@ -8,13 +8,16 @@ operands are all plain numbers with one regular expression, and leaves
 everything else (strings, names, arrays, inline images, tokens split between two
 content streams) to pdfminer's own parser. The resulting layout is the same.
 
-Use :func:`extract_pages` instead of the ``pdfminer.high_level`` one.
+Use :func:`extract_pages` instead of the ``pdfminer.high_level`` one, and
+:func:`text_pages` instead of ``PdfReader(...).pages`` when only
+``extract_text`` is called on the pages: pypdf parses the same artwork just to
+ignore it, so it is taken out of the content streams first.
 """
 
 import re
 from collections.abc import Container, Iterator, Sequence
 from io import BytesIO
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from pdfminer.converter import PDFPageAggregator
 from pdfminer.layout import LAParams, LTPage
@@ -27,7 +30,11 @@ from pdfminer.pdfpage import PDFPage
 from pdfminer.pdftypes import stream_value
 from pdfminer.psparser import PSEOF, PSKeyword, keyword_name
 
+if TYPE_CHECKING:
+    from pypdf import PageObject
+
 _SPACE = rb"[\t\n\x0c\r ]"
+_NOT_SPACE = rb"[^\t\n\x0c\r ]"
 _NUMBER = rb"[-+]?(?:\d++(?:\.\d*+)?|\.\d++)"
 # Numbers, then an operator name. The lookahead keeps an operator that may
 # continue in the next chunk away from here; true/false are values and BI/ID
@@ -42,6 +49,29 @@ _OPERATION = re.compile(
     + rb")([A-Za-z]++\*?)(?="
     + _SPACE
     + rb")"
+)
+
+
+# What the artwork remover has to tell apart in a content stream: a string,
+# which is kept whole whatever it contains; something it does not read (a nested
+# parenthesis, a comment, an inline image); and a run of path operators.
+_ARTWORK = re.compile(
+    rb"(?P<string>\((?:[^()\\]++|\\.)*+\)|<[^<>]*+>)"
+    rb"|(?P<unread>[(%]|(?<!"
+    + _NOT_SPACE
+    + rb")BI(?="
+    + _SPACE
+    + rb"))|(?<!"
+    + _NOT_SPACE
+    + rb")(?:(?:"
+    + _NUMBER
+    + _SPACE
+    + rb"++)*+(?:re|[mlcvyhSsFn]|[fBbW]\*?)(?="
+    + _SPACE
+    + rb")"
+    + _SPACE
+    + rb"*+)++",
+    re.DOTALL,
 )
 
 
@@ -130,11 +160,94 @@ def extract_pages(
     *,
     page_numbers: "Container[int] | None" = None,
     laparams: "LAParams | None" = None,
+    group_text: bool = True,
 ) -> Iterator[LTPage]:
-    """``pdfminer.high_level.extract_pages`` with :class:`FastPageInterpreter`."""
+    """``pdfminer.high_level.extract_pages`` with :class:`FastPageInterpreter`.
+
+    ``group_text=False`` leaves the characters as they are drawn instead of
+    grouping them into lines and boxes, for a reader of the shapes only.
+    """
     resources = PDFResourceManager()
-    device = PDFPageAggregator(resources, laparams=laparams or LAParams())
+    device = PDFPageAggregator(
+        resources, laparams=(laparams or LAParams()) if group_text else None
+    )
     interpreter = FastPageInterpreter(resources, device)
     for page in PDFPage.get_pages(pdf_file, page_numbers):
         interpreter.process_page(page)
         yield device.get_result()
+
+
+class _UnreadContent(Exception):
+    pass
+
+
+def _without_artwork(content: bytes) -> bytes:
+    """``content`` without its path operators, or unchanged if in doubt."""
+
+    def keep(match: "re.Match[bytes]") -> bytes:
+        if match["unread"]:
+            raise _UnreadContent
+        return match["string"] or b""
+
+    try:
+        return _ARTWORK.sub(keep, content)
+    except _UnreadContent:
+        return content
+
+
+def _strip_forms(resources: Any, seen: "set[int]") -> None:
+    """Replace the form XObjects of ``resources`` by ones without artwork."""
+    from pypdf.generic import (
+        DecodedStreamObject,
+        DictionaryObject,
+        NameObject,
+        StreamObject,
+    )
+
+    resources = resources.get_object() if resources is not None else None
+    if not isinstance(resources, DictionaryObject) or id(resources) in seen:
+        return
+    seen.add(id(resources))
+    forms = resources.get("/XObject")
+    forms = forms.get_object() if forms is not None else None
+    if not isinstance(forms, DictionaryObject) or id(forms) in seen:
+        return
+    seen.add(id(forms))
+    for name in list(forms):
+        form = forms[name]
+        if not isinstance(form, StreamObject) or form.get("/Subtype") != "/Form":
+            continue
+        stripped = DecodedStreamObject()
+        for key, value in form.items():
+            if key not in ("/Filter", "/DecodeParms", "/Length"):
+                stripped[key] = value
+        stripped.set_data(_without_artwork(form.get_data()))
+        forms[NameObject(name)] = stripped
+        _strip_forms(form.get("/Resources"), seen)
+
+
+def text_pages(content: bytes) -> "Iterator[PageObject]":
+    """The pypdf pages of a PDF, fit for ``extract_text`` and nothing else."""
+    from pypdf import PdfReader
+    from pypdf.generic import (
+        ArrayObject,
+        DecodedStreamObject,
+        NameObject,
+        StreamObject,
+    )
+
+    seen: set[int] = set()
+    for page in PdfReader(BytesIO(content)).pages:
+        contents = page.get("/Contents")
+        contents = contents.get_object() if contents is not None else None
+        parts = contents if isinstance(contents, ArrayObject) else [contents]
+        streams = [part.get_object() for part in parts if part is not None]
+        # Anything unusual is left for pypdf to deal with.
+        if streams and all(isinstance(part, StreamObject) for part in streams):
+            stripped = DecodedStreamObject()
+            stripped.set_data(
+                _without_artwork(b"".join(part.get_data() + b"\n" for part in streams))
+            )
+            page[NameObject("/Contents")] = stripped
+        _strip_forms(page.get("/Resources"), seen)
+        yield page

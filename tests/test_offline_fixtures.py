@@ -186,15 +186,21 @@ def shared_pdf_layouts(request):
     layouts = _LAYOUTS[1]
     extract_pages = PdfPages.extract_pages
 
-    def shared(pdf_file, *, page_numbers=None, laparams=None):
+    def shared(pdf_file, *, page_numbers=None, laparams=None, group_text=True):
         key = (
             hashlib.sha256(pdf_file.getvalue()).digest(),
             repr(page_numbers),
             repr(sorted(vars(laparams).items())) if laparams else None,
+            group_text,
         )
         if key not in layouts:
             layouts[key] = _Pages(
-                extract_pages(pdf_file, page_numbers=page_numbers, laparams=laparams)
+                extract_pages(
+                    pdf_file,
+                    page_numbers=page_numbers,
+                    laparams=laparams,
+                    group_text=group_text,
+                )
             )
         return iter(layouts[key])
 

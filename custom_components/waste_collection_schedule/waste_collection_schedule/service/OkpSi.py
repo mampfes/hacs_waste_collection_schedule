@@ -24,7 +24,7 @@ from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
-from bs4 import BeautifulSoup
+from lxml import html
 
 from waste_collection_schedule import recurrence
 from waste_collection_schedule.exceptions import (
@@ -32,7 +32,7 @@ from waste_collection_schedule.exceptions import (
     SourceArgumentRequired,
     SourceArgumentRequiredWithSuggestions,
 )
-from waste_collection_schedule.response_shape import ResponseShapeError
+from waste_collection_schedule.response_shape import ResponseShapeError, source_name
 
 if TYPE_CHECKING:
     from curl_cffi.requests import Response
@@ -75,8 +75,28 @@ def _norm(text: str) -> str:
     )
 
 
-def _text(tag: Any) -> str:
-    return " ".join(tag.get_text(" ").split()) if tag is not None else ""
+def _text(element: Any) -> str:
+    return " ".join(" ".join(element.itertext()).split()) if element is not None else ""
+
+
+def _all(element: Any, *steps: str) -> list[Any]:
+    """The descendants matching ``steps``, each a ``tag.class.class`` selector.
+
+    The pages are megabytes of day cells, on which lxml's own search is several
+    times faster than CSS selectors in BeautifulSoup.
+    """
+    path = "."
+    for step in steps:
+        tag, *classes = step.split(".")
+        path += f"//{tag or '*'}" + "".join(
+            f"[contains(concat(' ', normalize-space(@class), ' '), ' {name} ')]"
+            for name in classes
+        )
+    return element.xpath(path)
+
+
+def _first(element: Any, *steps: str) -> Any:
+    return next(iter(_all(element, *steps)), None)
 
 
 class OverviewParser:
@@ -91,30 +111,37 @@ class OverviewParser:
     def __call__(
         self, response: Response, source: BaseSource | None = None
     ) -> list[OverviewPage]:
-        soup = BeautifulSoup(response.text, "html.parser")
-        heading = _YEAR.search(soup.get_text(" "))
-        columns = soup.select("div[class*=idOdvozCol]")
+        # A blank or non-HTML answer must reach the check below, not fail here.
+        root = html.document_fromstring(
+            response.text.strip() or "<html/>",
+            parser=html.HTMLParser(remove_comments=True),
+        )
+        heading = _YEAR.search(_text(root))
+        columns = root.xpath("//div[contains(@class, 'idOdvozCol')]")
         if heading is None or not columns:
             raise ResponseShapeError(
-                "OKP overview: no 'Koledar za leto' heading or weekday columns"
+                source_name(source),
+                "OKP overview: no 'Koledar za leto' heading or weekday columns",
             )
         year = int(heading.group(1))
-        title = _text(soup.select_one(".card-title"))
+        title = _text(_first(root, ".card-title"))
 
         legend: dict[str, str] = {}
-        for item in soup.select("div.col-md-3.col-sm-4"):
-            swatch = item.find("div", style=True)
-            colour = _COLOUR.search(swatch["style"]) if swatch else None
-            label = _text(item.find("span"))
+        for item in _all(root, "div.col-md-3.col-sm-4"):
+            swatch = item.find(".//div[@style]")
+            colour = _COLOUR.search(swatch.get("style")) if swatch is not None else None
+            label = _text(_first(item, "span"))
             if colour and label:
                 legend[colour.group(0).lower()] = label
 
         page = OverviewPage(title=title, year=year)
-        months = soup.select("div.border.p-2")
+        months = _all(root, "div.border.p-2")
         if len(months) != 12:
-            raise ResponseShapeError(f"OKP overview: {len(months)} month grids, not 12")
+            raise ResponseShapeError(
+                source_name(source), f"OKP overview: {len(months)} month grids, not 12"
+            )
         for month, grid in enumerate(months, start=1):
-            for cell in grid.select("div.tedenVrstica div.calendar-day"):
+            for cell in _all(grid, "div.tedenVrstica", "div.calendar-day"):
                 day = _text(cell)
                 if not day.isdigit():
                     continue
@@ -128,23 +155,29 @@ class OverviewParser:
                     page.painted[datetime.date(year, month, int(day))] = labels
 
         for column in columns:
-            weekday = recurrence.weekday(_text(column.select_one(".card-title")), "sl")
+            weekday = recurrence.weekday(_text(_first(column, ".card-title")), "sl")
             if weekday is None:
                 continue
-            for card in column.select(".card-boy > .card, .card-body > .card"):
-                municipality = _text(card.select_one(".card-header strong"))
-                for item in card.select(".mb-2"):
-                    name = _text(item.select_one("strong.toggle-hisne"))
+            for card in _all(column, ".card"):
+                parent = (card.getparent().get("class") or "").split()
+                # "card-boy" is how the site spells it on some pages.
+                if not {"card-boy", "card-body"}.intersection(parent):
+                    continue
+                municipality = _text(_first(card, ".card-header", "strong"))
+                for item in _all(card, ".mb-2"):
+                    name = _text(_first(item, "strong.toggle-hisne"))
                     if not name:
                         continue
-                    note = _RANGES.search(_text(item.select_one("small")))
+                    note = _RANGES.search(_text(_first(item, "small")))
                     page.entries.append(
                         Entry(
                             weekday, municipality, name, note.group(1) if note else None
                         )
                     )
         if not page.entries:
-            raise ResponseShapeError("OKP overview: no settlements listed")
+            raise ResponseShapeError(
+                source_name(source), "OKP overview: no settlements listed"
+            )
         return [page]
 
 
