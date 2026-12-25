@@ -16,6 +16,11 @@ from waste_collection_schedule.waste_types import (
     RECYCLABLES,
 )
 
+from custom_components.waste_collection_schedule.calendar import (
+    _NATIVE_CALENDAR_COLORS,
+    _calendar_color_should_update,
+    _dedicated_calendar_color,
+)
 from custom_components.waste_collection_schedule.const import DOMAIN
 from custom_components.waste_collection_schedule.default_sensors import (
     LEGACY_VALUE_TEMPLATE,
@@ -912,6 +917,109 @@ def test_customize_color_rejects_malformed_values(value):
     with pytest.raises(ValueError):
         _customize_color_to_hex(value)
     assert _customize_color_to_rgb(value) is None
+
+
+def test_native_calendar_color_preserves_manual_registry_choice():
+    default = {"color": PAPER.color, "override": None}
+    custom = {"color": "#FF0000", "override": "#FF0000"}
+    assert _calendar_color_should_update(None, None, default)
+    assert not _calendar_color_should_update("#ABCDEF", None, default)
+    assert not _calendar_color_should_update("#ABCDEF", default, default)
+    assert not _calendar_color_should_update(None, default, default)
+    assert _calendar_color_should_update("#ABCDEF", default, custom)
+    assert _calendar_color_should_update("#ABCDEF", custom, default)
+    new_default = {"color": "#123456", "override": None}
+    assert _calendar_color_should_update(PAPER.color, default, new_default)
+    assert not _calendar_color_should_update("#ABCDEF", default, new_default)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "running_entry",
+    [
+        {
+            "types": [PAPER, GLASS],
+            "options": {"customize": {"paper": {"use_dedicated_calendar": True}}},
+        }
+    ],
+    indirect=True,
+)
+async def test_native_calendar_color_registry_lifecycle(running_entry, ha):
+    entry, _ = running_entry
+    registry = er.async_get(ha)
+    uid = f"{entry.entry_id}_paper_calendar"
+    entity_id = registry.async_get_entity_id("calendar", DOMAIN, uid)
+    main_id = registry.async_get_entity_id(
+        "calendar", DOMAIN, f"{entry.entry_id}_calendar"
+    )
+    assert entity_id and main_id
+
+    def options():
+        return registry.async_get(entity_id).options
+
+    assert "calendar_color" not in registry.async_get(main_id).options.get(DOMAIN, {})
+    if not _NATIVE_CALENDAR_COLORS:
+        assert "calendar_color" not in options().get(DOMAIN, {})
+        assert "color" not in options().get("calendar", {})
+        return
+
+    assert options()["calendar"]["color"] == PAPER.color
+    registry.async_update_entity_options(
+        entity_id, "calendar", {"color": "#ABCDEF", "other": True}
+    )
+    registry.async_update_entity_options(entity_id, DOMAIN, None)
+    # An existing manually colored calendar is preserved on first K4 observation.
+    assert await ha.config_entries.async_reload(entry.entry_id)
+    await ha.async_block_till_done()
+    assert options()["calendar"]["color"] == "#ABCDEF"
+    assert await ha.config_entries.async_reload(entry.entry_id)
+    await ha.async_block_till_done()
+    assert options()["calendar"]["color"] == "#ABCDEF"
+
+    async def edit(color):
+        # The offline fixture returns the same shell on every reload, so update
+        # its rule as a real SourceShell.create would do from entry.options.
+        shell = ha.data[DOMAIN][entry.entry_id].shell
+        rule = {"use_dedicated_calendar": True}
+        if color is not None:
+            rule["color"] = color
+        shell._customize["paper"] = Customize(waste_type="paper", **rule)
+        assert shell.fetch()
+        ha.config_entries.async_update_entry(
+            entry, options={**entry.options, "customize": {"paper": rule}}
+        )
+        await ha.async_block_till_done()
+        assert registry.async_get_entity_id("calendar", DOMAIN, uid) == entity_id
+        assert options()["calendar"]["other"] is True
+
+    await edit("#FF0000")
+    assert options()["calendar"]["color"] == "#FF0000"
+    await edit(None)
+    assert options()["calendar"]["color"] == PAPER.color
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "running_entry",
+    [{"options": {"customize": {"paper": {"use_dedicated_calendar": True}}}}],
+    indirect=True,
+)
+async def test_dedicated_calendar_uses_only_unambiguous_effective_color(
+    running_entry, ha
+):
+    entry, _ = running_entry
+    shell = ha.data[DOMAIN][entry.entry_id].shell
+    assert _dedicated_calendar_color(shell, "paper", []) == {
+        "color": PAPER.color,
+        "override": None,
+    }
+    a = Collection(date=date(2099, 1, 1), waste_type=PAPER)
+    b = Collection(date=date(2099, 1, 2), waste_type=PAPER)
+    a.set_source_color("#123456")
+    b.set_source_color("#123456")
+    assert _dedicated_calendar_color(shell, "paper", [a, b])["color"] == "#123456"
+    b.set_source_color("#654321")
+    assert _dedicated_calendar_color(shell, "paper", [a, b]) is None
 
 
 @pytest.mark.asyncio
