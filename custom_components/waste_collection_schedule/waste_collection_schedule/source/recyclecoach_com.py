@@ -30,6 +30,7 @@ _TYPE_MAP: dict[str, Any] = {
             "Grey Household Waste Cart",
             "Garbage (Residual Waste)",
             "Waste",
+            "Bi-Weekly Garbage",
         ),
         wt.GENERAL_WASTE,
     ),
@@ -220,6 +221,13 @@ class Source(BaseSource):
             url="https://www.richmondhill.ca/",
             country="ca",
             city="Richmond Hill",
+            state="Ontario",
+        ),
+        region(
+            "Peterborough (ON)",
+            url="https://www.peterborough.ca/",
+            country="ca",
+            city="Peterborough",
             state="Ontario",
         ),
         region(
@@ -581,6 +589,11 @@ class Source(BaseSource):
             "state": "British Columbia",
             "district_id": "WestKelowna",
             "project_id": "502",
+        },
+        "Peterborough, ON, Canada": {
+            "street": "1172 Huntington Cir",
+            "city": "Peterborough",
+            "state": "Ontario",
         },
         "Peoria, IL, USA": {
             "street": "10303 N Churchill Dr",
