@@ -57,6 +57,13 @@ if TYPE_CHECKING:
     from waste_collection_schedule.base_source import BaseSource
 
 _DAY_RE = re.compile(r"^(?:[1-9]|[12]\d|3[01])$")
+
+# How far apart the headings of one row may sit vertically, in points: an
+# accented capital ("FÉVRIER") is often set a few points off its neighbours.
+_HEADING_ROW_TOLERANCE = 6
+# The fewest different day numbers that make a column without a heading a month
+# rather than a few numbers in the margin or the last weekdays of its neighbour.
+_MONTH_DAYS = 20
 _YEAR_RE = re.compile(r"(?<!\d)(20\d{2})(?!\d)")
 
 
@@ -159,6 +166,74 @@ def _framed(
         if len(sides) == 4:
             framed.append(a)
     return framed
+
+
+def _day_spacing(anchors: Sequence[_Anchor]) -> float:
+    """The usual distance between two columns of day numbers, or 0."""
+    xs = sorted({round(a.x) for a in anchors})
+    steps = sorted(b - a for a, b in itertools.pairwise(xs) if b - a > 3)
+    return steps[len(steps) // 2] if steps else 0.0
+
+
+def _split_cell(
+    vector: PdfVector, fills: Sequence[PdfVector], anchors: Sequence[_Anchor]
+) -> PdfVector | None:
+    """The whole day cell a narrow strip is part of, or None.
+
+    A day with three collections is split into three strips side by side, of
+    which only the middle one lies behind the day number. Strips that touch and
+    are level make up one cell, as long as that is no wider than a day column
+    (full cells of neighbouring days touch as well).
+    """
+    limit = 1.3 * _day_spacing([a for a in anchors if a.page == vector.page])
+    level = [
+        v
+        for v in fills
+        if v.page == vector.page
+        and abs(v.y0 - vector.y0) < 2
+        and abs(v.y1 - vector.y1) < 2
+    ]
+    x0, x1 = vector.x0, vector.x1
+    grown = True
+    while grown:
+        grown = False
+        for v in level:
+            if v.x0 < x0 - 0.1 and abs(v.x1 - x0) < 1.5:
+                x0, grown = v.x0, True
+            elif v.x1 > x1 + 0.1 and abs(v.x0 - x1) < 1.5:
+                x1, grown = v.x1, True
+    if (x0, x1) == (vector.x0, vector.x1) or x1 - x0 > limit:
+        return None
+    return vector._replace(x0=x0, x1=x1)
+
+
+def _visible(
+    placed: list[tuple[PdfVector, Marker, _Anchor]], fills: Sequence[PdfVector]
+) -> list[tuple[PdfVector, Marker, _Anchor]]:
+    """Drop the days on which another symbol is painted over the marking one.
+
+    A strip drawn through several weeks is hidden, in a week without that
+    collection, under the cell fill drawn after it. Symbols of one size are
+    left alone: the two halves of a diagonally split cell share their bounds.
+    """
+    order = {id(vector): index for index, vector in enumerate(fills)}
+    by_day: dict[_Anchor, list[tuple[PdfVector, Marker]]] = {}
+    for vector, marker, anchor in placed:
+        by_day.setdefault(anchor, []).append((vector, marker))
+    return [
+        (vector, marker, anchor)
+        for vector, marker, anchor in placed
+        if not any(
+            other.label != marker.label
+            and order[id(top)] > order[id(vector)]
+            and top.fill_color is not None
+            and top.x0 - 1 <= vector.x0
+            and vector.x1 <= top.x1 + 1
+            and top.y0 <= anchor.y <= top.y1
+            and vector.y1 - vector.y0 > 1.5 * (top.y1 - top.y0)
+            for top, other in by_day[anchor]
+        )
+    ]
 
 
 def _fold(text: str) -> str:
@@ -340,6 +415,17 @@ class MarkerCalendarParser(Parser["list[tuple[datetime.date, str]]"]):
             for vector, marker in symbols
             for anchor in self._anchors_of(vector, anchors)
         ]
+        if self.placement == "cell":
+            found_days = {id(vector) for vector, _, _ in placed}
+            fills = [vector for vector, _ in symbols]
+            placed.extend(
+                (vector, marker, anchor)
+                for vector, marker in symbols
+                if id(vector) not in found_days
+                and (cell := _split_cell(vector, fills, anchors)) is not None
+                for anchor in self._anchors_of(cell, anchors)
+            )
+            placed = _visible(placed, fills)
         if self.symbol_text:
             texts = {
                 vector: " ".join(word.text for word in found)
@@ -629,7 +715,11 @@ class MarkerCalendarParser(Parser["list[tuple[datetime.date, str]]"]):
         # ("Mai") on its own is not a heading.
         bands: list[tuple[int, float, list[tuple[float, int]]]] = []
         for page, x, y, month in sorted(headings, key=lambda h: (h[0], -h[2])):
-            if bands and bands[-1][0] == page and abs(bands[-1][1] - y) < 4:
+            if (
+                bands
+                and bands[-1][0] == page
+                and abs(bands[-1][1] - y) < _HEADING_ROW_TOLERANCE
+            ):
                 # Some PDFs draw their text twice (a shadow or an overlay).
                 if not any(m == month and abs(x0 - x) < 3 for x0, m in bands[-1][2]):
                     bands[-1][2].append((x, month))
@@ -642,7 +732,12 @@ class MarkerCalendarParser(Parser["list[tuple[datetime.date, str]]"]):
         completed = []
         for page, y, columns in bands:
             below = [a for a in anchors if a.page == page and a.y < y]
-            if len(columns) > 1 and (filled := _fill_columns(sorted(columns), below)):
+            next_row = max(
+                (y1 for p1, y1, c1 in bands if p1 == page and y1 < y and len(c1) > 1),
+                default=-float("inf"),
+            )
+            row = [a for a in below if a.y > next_row]
+            if len(columns) > 1 and (filled := _fill_columns(sorted(columns), row)):
                 completed.append((page, y, filled))
             elif self.page_headings and len(columns) == 1:
                 # A lone heading heads a whole month's grid, not a sentence
@@ -775,7 +870,7 @@ def _fill_columns(
     ``columns`` are the ``(x, month)`` headings found, left to right. They must
     advance by whole months at one spacing (at least 30 points, a column's
     width rather than a word's); the months between two headings, and those
-    beyond the outermost ones that still have day numbers below them, are
+    beyond the outermost ones that still have a month's day numbers below them, are
     placed at that spacing.
     """
     unwrapped: list[tuple[float, int]] = []
@@ -792,7 +887,8 @@ def _fill_columns(
     last_x, last_month = unwrapped[-1]
 
     def occupied(x: float) -> bool:
-        return any(abs(a.x - x) < spacing / 2 for a in anchors)
+        days = {a.day for a in anchors if abs(a.x - x) < spacing / 2}
+        return len(days) >= _MONTH_DAYS
 
     while last_month - first_month < 11 and occupied(last_x + spacing):
         last_x, last_month = last_x + spacing, last_month + 1
@@ -813,7 +909,9 @@ def _columns_of(
     that are clearly wider than the spacing inside a block. A block belongs to
     the heading nearest its left edge or its centre, which holds whether a
     heading is centred over its block or set flush left (and when a block has
-    no day numbers in the text layer at all). Without such gaps (one column per
+    no day numbers in the text layer at all). Week numbers printed beside a block
+    look like days and narrow the gap before it, so two headings left without a
+    gap between them are split at the widest one there. Without such gaps (one column per
     month) a day number belongs to the nearest heading, splitting halfway
     between them.
     """
@@ -828,13 +926,35 @@ def _columns_of(
         bounds = [
             (a + b) / 2 for a, b in itertools.pairwise(merged) if b - a > 1.6 * typical
         ]
-        if bounds and len(bounds) + 1 >= len(heading_xs) - 1:
-            edges = [-float("inf"), *bounds, float("inf")]
+        for left, right in itertools.pairwise(sorted(heading_xs)):
+            if any(left < bound < right for bound in bounds):
+                continue
+            gap, lower = max(
+                (
+                    (b - a, a)
+                    for a, b in itertools.pairwise(merged)
+                    if left < (a + b) / 2 < right
+                ),
+                default=(0.0, 0.0),
+            )
+            if gap > 1.3 * typical:
+                bounds.append(lower + gap / 2)
+        bounds.sort()
+        edges = [-float("inf"), *bounds, float("inf")]
+        groups = [
+            group
+            for lo_edge, hi_edge in itertools.pairwise(edges)
+            if (group := [a for a in anchors if lo_edge <= a.x < hi_edge])
+        ]
+        # Numbers printed between two blocks can close the gap: a group under
+        # two headings is two months, split halfway between the headings below.
+        merged_blocks = any(
+            sum(min(a.x for a in g) <= x <= max(a.x for a in g) for x in heading_xs) > 1
+            for g in groups
+        )
+        if bounds and not merged_blocks and len(bounds) + 1 >= len(heading_xs) - 1:
             result: list[tuple[_Anchor, int]] = []
-            for lo_edge, hi_edge in itertools.pairwise(edges):
-                group = [a for a in anchors if lo_edge <= a.x < hi_edge]
-                if not group:
-                    continue
+            for group in groups:
                 lo = min(a.x for a in group)
                 centre = (lo + max(a.x for a in group)) / 2
                 column = min(
