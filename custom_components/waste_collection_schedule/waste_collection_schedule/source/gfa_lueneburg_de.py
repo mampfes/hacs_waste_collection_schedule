@@ -5,6 +5,10 @@ Demonstrates: the Athos "WasteManagementServlet" wizard's plain German
 ``bmv_at`` docstring). The year is a ``Zeitraum`` radio on the first page;
 ``iterate_field`` runs the wizard once per offered year. ``Zeitraum`` is dropped
 before the final download.
+
+The servlet does not reject an unknown village, street or house number but
+answers with the calendar of the first one in its list, so each value is checked
+against the ``<select>`` options of the page which lists them.
 """
 
 from typing import ClassVar, final
@@ -14,6 +18,7 @@ from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import city, house_number, street
 from waste_collection_schedule.retrievers import AthosWasteManagementRetriever
+from waste_collection_schedule.service.AthosWasteManagement import AthosOptionRequired
 from waste_collection_schedule.transformers import ICSTransformer
 
 _SERVLET = "https://portal.gfa-lueneburg.de:8443/WasteManagementLueneburg/WasteManagementServlet"
@@ -25,6 +30,7 @@ class Source(BaseSource):
     DESCRIPTION = "Source for GFA Lüneburg."
     URL = "https://www.gfa-lueneburg.de/"
     COUNTRY = "de"
+    RAISE_ON_EMPTY = True
 
     HOWTO: ClassVar[dict] = {
         "en": (
@@ -45,10 +51,15 @@ class Source(BaseSource):
             "street": "Hauptstr.",
             "house_number": 7,
         },
-        "Wendish Evern Kückenbrook 5 A": {
-            "city": "Wendish Evern",
-            "street": "Kückenbrook",
+        "Wendisch Evern Kükenbrook 5 A": {
+            "city": "Wendisch Evern",
+            "street": "Kükenbrook",
             "house_number": "5 A",
+        },
+        "Lüneburg Am Ochsenmarkt 1": {
+            "city": "Lüneburg",
+            "street": "Am Ochsenmarkt",
+            "house_number": 1,
         },
     }
 
@@ -61,6 +72,7 @@ class Source(BaseSource):
     retrieve = AthosWasteManagementRetriever(
         url=_SERVLET,
         iterate_field="Zeitraum",
+        initial_validate=AthosOptionRequired("Ort", "city"),
         initial_params={
             "SubmitAction": "wasteDisposalServices",
             "InFrameMode": "FALSE",
@@ -75,6 +87,7 @@ class Source(BaseSource):
                     "Method": "POST",
                     "Focus": "Ort",
                 },
+                "validate": AthosOptionRequired("Strasse", "street"),
             },
             {
                 "submit_action": "STREETCHANGED",
@@ -85,6 +98,7 @@ class Source(BaseSource):
                     "Method": "POST",
                     "Focus": "Strasse",
                 },
+                "validate": AthosOptionRequired("Hausnummer", "house_number"),
             },
             {"submit_action": "forward"},
             {
@@ -104,7 +118,9 @@ class Source(BaseSource):
         type_value_map={
             "Restabfallbehaelter": wt.GENERAL_WASTE,
             "Restmuell": wt.GENERAL_WASTE,
+            "Restmuell Grossbeh.": wt.GENERAL_WASTE,
             "Papiertonne": wt.PAPER,
+            "Papier Grossbeh.": wt.PAPER,
             "Gelber Sack": wt.RECYCLABLES,
             "Gruenabfall": wt.GARDEN_WASTE,
             "Biotonne": wt.ORGANIC,
