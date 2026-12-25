@@ -2,7 +2,7 @@ import os
 import sqlite3
 import sys
 from collections.abc import Iterable
-from datetime import date
+from datetime import date, timedelta
 from functools import cache
 from importlib import import_module
 from inspect import Parameter, signature
@@ -170,6 +170,10 @@ def test_anne_arundel_normalizes_direction_suffix_and_zip():
         ("Wilson Blv", "WILSON", "BLVD", ""),
         ("Scorton Harbour", "SCORTON HARBOUR", None, ""),
         ("Sudlersville South", "SUDLERSVILLE SOUTH", " ", ""),
+        ("S Sudlersville", "SUDLERSVILLE", None, "S"),
+        ("Sudlersville South", "SUDLERSVILLE", "", "S"),
+        ("SE Greenway", "GREENWAY", " ", "SE"),
+        ("Greenway NW", "GREENWAY", None, "NW"),
         ("Coachway", "COACHWAY", "", ""),
         ("W B & A Road", "W B & A", "RD", ""),
         ("Ritchie Highway", "RITCHIE", "HWY", ""),
@@ -230,6 +234,54 @@ def test_anne_arundel_rejects_malformed_zip(zipcode):
 
     with pytest.raises(SourceArgumentException, match="ZIP code"):
         _parcel_filter(f"12 Example Road, {zipcode}")
+
+
+def test_anne_arundel_prefers_serviced_parcels(caplog):
+    import logging
+
+    from waste_collection_schedule.source import anne_arundel_county_md_us as county
+
+    record = {
+        "parcels": [
+            {"COLLECTION_DAY": " not serviced ", "SERVICE_AREA": None},
+            {"COLLECTION_DAY": "Monday", "SERVICE_AREA": "2"},
+        ],
+        "holidays": [],
+    }
+    with (
+        patch.object(county, "_holiday_adjustments", return_value=({}, set())),
+        caplog.at_level(logging.INFO, logger=county.__name__),
+    ):
+        records = county._collection_records(record, None)
+    assert {row["location"] for row in records} == {"Service Area 2"}
+    assert all(row["date"].weekday() == 0 for row in records)
+    assert any(
+        log.levelno == logging.INFO and "provisional" in log.getMessage()
+        for log in caplog.records
+    )
+
+
+@pytest.mark.parametrize(
+    ("day", "area", "message"),
+    [
+        ("NOT SERVICED", "", "does not collect"),
+        ("Tuesday", "2", "different collection details"),
+        ("Monday", "3", "different collection details"),
+        (None, "2", "different collection details"),
+    ],
+)
+def test_anne_arundel_rejects_unserved_or_conflicting_parcels(day, area, message):
+    from waste_collection_schedule.exceptions import SourceArgumentException
+    from waste_collection_schedule.source.anne_arundel_county_md_us import (
+        _collection_records,
+    )
+
+    parcels = [{"COLLECTION_DAY": "NOT SERVICED", "SERVICE_AREA": ""}]
+    if day != "NOT SERVICED":
+        parcels.append({"COLLECTION_DAY": "Monday", "SERVICE_AREA": "2"})
+    parcels.append({"COLLECTION_DAY": day, "SERVICE_AREA": area})
+    with pytest.raises(SourceArgumentException, match=message):
+        _collection_records({"parcels": parcels}, None)
 
 
 def test_anne_arundel_rolls_published_holiday_move_into_new_year():
@@ -366,6 +418,12 @@ def test_avfallsapp_tyreso_config_flow_and_waste_type_icons() -> None:
 @pytest.mark.parametrize(
     ("entered", "stored"),
     [
+        ("Example Square", "EXAMPLE SQ"),
+        ("Example Ridge", "EXAMPLE RDG"),
+        ("Example Ridge", "EXAMPLE RIDGE"),
+        ("Example Ridge SE", "EXAMPLE RIDGE SE"),
+        ("Example Alley", "EXAMPLE ALY"),
+        ("Example Square NW", "EXAMPLE SQ NW"),
         ("University Boulevard", "UNIVERSITY BLV"),
         ("University Blvd.", "UNIVERSITY BLV"),
         ("University Blv", "UNIVERSITY BLVD"),
@@ -438,6 +496,37 @@ def test_howard_county_address_lookup_requires_an_exact_unambiguous_match():
         _pick_address(response, {}, address=address)
 
 
+def test_howard_county_duplicate_labels_offer_distinct_validated_choices():
+    from waste_collection_schedule.exceptions import (
+        SourceArgAmbiguousWithSuggestions,
+        SourceArgumentNotFoundWithSuggestions,
+    )
+    from waste_collection_schedule.source.howard_county_md_us import (
+        _lookup_payload,
+        _pick_address,
+    )
+
+    response = MagicMock()
+    response.json.return_value = {
+        "d": [
+            "12 EXAMPLE RD-CITY-01234-100-0-0-0-0",
+            "12 EXAMPLE RD-CITY-01234-101-0-0-0-0",
+            "12 EXAMPLE RD-OTHER-05678-102-0-0-0-0",
+        ]
+    }
+    with pytest.raises(SourceArgAmbiguousWithSuggestions) as error:
+        _pick_address(response, {}, address="12 Example Rd, 01234")
+    choices = list(error.value.suggestions)
+    assert len(choices) == 2
+    response.json.return_value["d"].reverse()
+    for choice, key in zip(choices, ("100", "101"), strict=True):
+        assert _lookup_payload({}, address=choice) == {"prefix": "12 EXAMPLE RD"}
+        assert _pick_address(response, {}, address=choice).key == key
+
+    with pytest.raises(SourceArgumentNotFoundWithSuggestions):
+        _pick_address(response, {}, address=choices[0].replace("100", "102"))
+
+
 def test_howard_county_uses_separate_trash_and_recycling_days():
     import cassette
     from fixtures_support import fixture_path
@@ -481,6 +570,33 @@ def test_howard_county_applies_holiday_shifts_to_each_original_pickup():
         recycling
     )
     assert {date(2026, 11, 28), date(2026, 12, 26), date(2027, 1, 2)} <= recycling
+
+
+def test_howard_county_ignores_obsolete_rules_but_keeps_current_slides():
+    from bs4 import BeautifulSoup
+    from freezegun import freeze_time
+    from waste_collection_schedule.response_shape import ResponseShapeError
+    from waste_collection_schedule.source.howard_county_md_us import _holiday_shifts
+
+    tables = BeautifulSoup(
+        """
+        <table>
+            <tr><th>Holiday</th><th>Curbside Collections</th></tr>
+            <tr><td>May 25, 2026</td><td>No collections</td></tr>
+            <tr><td>September 7, 2026</td><td>Friday collections slide to Saturday</td></tr>
+        </table>
+        """,
+        "html.parser",
+    ).select("table")
+    with freeze_time("2026-09-12"):
+        assert _holiday_shifts(tables) == {date(2026, 9, 11): date(2026, 9, 12)}
+    with freeze_time("2026-09-14"):
+        assert _holiday_shifts(tables) == {}
+    with (
+        freeze_time("2026-05-25"),
+        pytest.raises(ResponseShapeError, match="holiday rule"),
+    ):
+        _holiday_shifts(tables)
 
 
 def test_howard_county_reports_addresses_without_curbside_service():
@@ -1322,6 +1438,49 @@ def test_uk_cloud9_retriever_requires_api_domains() -> None:
         raise AssertionError("Expected ValueError when no API domains are configured")
     except ValueError as err:
         assert "At least one API domain" in str(err)
+
+
+def test_umweltverbaende_overlapping_fetches_keep_their_own_calendar() -> None:
+    """Two entries share one retriever, and Home Assistant may run both at once."""
+    from waste_collection_schedule.service.Umweltverbaende import (
+        Schedule,
+        UmweltverbaendeRetriever,
+    )
+
+    day = date.today() + timedelta(days=7)
+    page = "".join(
+        f'<div class="el-item"><a class="el-title">{name}</a>'
+        f'<a href="/{name}.ics">{name}</a></div>'
+        for name in ("Alland", "Berndorf")
+    )
+
+    def get(url: str) -> MagicMock:
+        name = url.rsplit("/", 1)[1].removesuffix(".ics")
+        text = (
+            "BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:test\nBEGIN:VEVENT\n"
+            f"UID:{name}\nDTSTART;VALUE=DATE:{day:%Y%m%d}\nSUMMARY:{name}\n"
+            "END:VEVENT\nEND:VCALENDAR\n"
+            if url.endswith(".ics")
+            else page
+        )
+        return MagicMock(status_code=200, url=url, text=text)
+
+    retrieve = UmweltverbaendeRetriever(fixed_district="baden")
+
+    def source(municipal: str, session: MagicMock) -> MagicMock:
+        return MagicMock(params={"municipal": municipal}, session=session)
+
+    inner: list[Schedule] = []
+
+    def get_while_another_entry_fetches(url: str) -> MagicMock:
+        if not inner:
+            inner.append(retrieve(source("Berndorf", MagicMock(get=get))))
+        return get(url)
+
+    outer = retrieve(source("Alland", MagicMock(get=get_while_another_entry_fetches)))
+
+    assert inner[0].rows == [(day, "Berndorf")]
+    assert outer.rows == [(day, "Alland")]
 
 
 def test_mzv_rotenburg_route_filter_without_location() -> None:
@@ -2652,6 +2811,128 @@ def test_aregion_maps_a_known_tour_name_followed_by_a_place() -> None:
     assert _known_label("Sammelstelle Schönenberg") == "Sammelstelle Schönenberg"
 
 
+def test_aregion_drops_cancelled_and_replaced_holiday_dates() -> None:
+    import datetime
+
+    from bs4 import BeautifulSoup
+    from waste_collection_schedule.service.A_region_ch import (
+        ARegionIcsParser,
+        TourCalendar,
+        _cancelled_dates,
+    )
+
+    html = """
+    <div class='elementEventDates'>
+      <div class='theRow'>
+        <span class='theDate'>27. Mär 2027, 07:00 </span>
+        <div class='exceptionNoteText'>Magden: Ersatzsammlung für Ostermontag, 29.03.2027 findet am Samstag, 27.03.2027 statt.</div>
+      </div>
+      <div class='theRow'>
+        <span class='theDate'>29. Mär 2027, 07:00 </span>
+        <div class='exceptionNoteText'>Magden: Ersatzsammlung für Ostermontag, 29.03.2027 findet am Samstag, 27.03.2027 statt.</div>
+      </div>
+      <div class='theRow'>
+        <span class='theDate'>01. Nov 2027, 07:00 </span>
+        <div class='exceptionNoteText'>Magden: die Sammlung vom 01.11.2027 entfällt.</div>
+      </div>
+      <div class='theRow'>
+        <span class='theDate'>02. Nov 2027, 07:00 </span>
+        <div class='exceptionNoteText'>Magden: Ersatzsammlung für Pfingstmontag, 17.05.2027 findet am Dienstag, 18.05.2027 statt.</div>
+      </div>
+      <div class='theRow'>
+        <span class='theDate'>25. Dez 2026, 07:00 </span>
+        <div class='exceptionNoteText'>Arisdorf: Die Grüngutsammlung für den Weihnachtstag entfällt.</div>
+      </div>
+      <div class='theRow'>
+        <span class='theDate'>25. Dez 2027, 07:00 </span>
+        <div class='exceptionNoteText'>Hellikon: Die Ersatzsammlung für Weihnachten, Freitag, 25.12.12.2027 findet am Donnerstag, 24.12.2027 statt.</div>
+      </div>
+      <div class='theRow'>
+        <span class='theDate'>24. Dez 2027, 07:00 </span>
+        <div class='exceptionNoteText'>Hellikon: Die Ersatzsammlung für Weihnachten, Freitag, 25.12.12.2027 findet am Donnerstag, 24.12.2027 statt.</div>
+      </div>
+    </div>
+    """
+    cancelled = _cancelled_dates(BeautifulSoup(html, "html.parser"))
+    assert cancelled == frozenset(
+        {
+            datetime.date(2027, 3, 29),
+            datetime.date(2027, 11, 1),
+            datetime.date(2026, 12, 25),
+            datetime.date(2027, 12, 25),
+        }
+    )
+
+    ics = "\n".join(
+        [
+            "BEGIN:VCALENDAR",
+            "VERSION:2.0",
+            "BEGIN:VEVENT",
+            "SUMMARY:Grüntour",
+            "DTSTART:20270327T070000",
+            "DTEND:20270327T073000",
+            "END:VEVENT",
+            "BEGIN:VEVENT",
+            "SUMMARY:Grüntour",
+            "DTSTART:20270329T070000",
+            "DTEND:20270329T073000",
+            "END:VEVENT",
+            "BEGIN:VEVENT",
+            "SUMMARY:Grüntour",
+            "DTSTART:20271101T070000",
+            "DTEND:20271101T073000",
+            "END:VEVENT",
+            "END:VCALENDAR",
+        ]
+    )
+    rows = ARegionIcsParser()([TourCalendar("Grüntour", ics, cancelled)])
+    assert rows == [(datetime.date(2027, 3, 27), "Grüntour")]
+
+
+def test_gaf_fricktal_merges_same_day_garden_waste_and_carries_raw_labels() -> None:
+    import datetime
+
+    from waste_collection_schedule.collection_aggregator import CollectionAggregator
+    from waste_collection_schedule.source.gaf_fricktal_ch import Source as GafSource
+    from waste_collection_schedule.source_shell import SourceShell
+
+    assert GafSource.IGNORE_DUPLICATES_DEFAULT is True
+
+    class _StubGaf(GafSource):
+        def fetch(self):
+            return [
+                self.transform((datetime.date(2099, 1, 4), "Grüntour")),
+                self.transform((datetime.date(2099, 1, 4), "Weihnachtsbäume")),
+                self.transform((datetime.date(2099, 1, 11), "Grüntour")),
+            ]
+
+    shell = SourceShell(
+        source=_StubGaf(municipality="Magden"),
+        title="GAF Fricktal",
+        description="",
+        url=None,
+        calendar_title=None,
+        unique_id="gaf-test",
+        day_offset=0,
+        customize={},
+        ignore_duplicates=GafSource.IGNORE_DUPLICATES_DEFAULT,
+    )
+    shell.fetch()
+    # Calendar merges same-day Grüntour + Weihnachtsbäume into one GARDEN_WASTE event
+    # with both provider labels preserved in the description.
+    aggregator = CollectionAggregator([shell])
+    jan4 = [e for e in aggregator.get_upcoming() if e.date == datetime.date(2099, 1, 4)]
+    assert len(jan4) == 1
+    assert jan4[0].waste_type.id == "garden_waste"
+    assert jan4[0].description == "Grüntour, Weihnachtsbäume"
+
+    # Sensors still see Weihnachtsbäume as a distinct bin via original_label.
+    trees = aggregator.get_upcoming(include_types=["Weihnachtsbäume"])
+    assert [(c.date, c.original_label) for c in trees] == [
+        (datetime.date(2099, 1, 4), "Weihnachtsbäume")
+    ]
+
+
 @pytest.mark.parametrize("lookup_status", [200, 500])
 @pytest.mark.parametrize(
     "address",
@@ -3430,3 +3711,61 @@ def test_brighton_hove_skips_an_unsubscribed_row_without_a_date():
         _brighton_hove_fetch(
             [*_BRIGHTON_ROWS, ("Refuse", "Not Started", "23448543", False, None)]
         )
+
+
+_BADEN_LINKS = {
+    "Abfuhrbereich I ICS 2026": "1_26.ics",
+    "Abfuhrbereich II ICS 2026": "2_26.ics",
+    "Abfuhrbereich III ICS 2026": "3_26.ics",
+    "Abfuhrbereich I ICS 2027": "1_27.ics",
+    "Abfuhrbereich II ICS 2027": "2_27.ics",
+    "Abfuhrbereich III ICS 2027": "3_27.ics",
+}
+
+
+def _umweltverbaende_links(links, calendars, *, section=True):
+    """The files ``choose_ics_links`` picks for Berndorf from a page with ``links``."""
+    from bs4 import BeautifulSoup
+    from waste_collection_schedule.service.Umweltverbaende import choose_ics_links
+
+    anchors = "".join(f'<a href="/{url}">{name}</a>' for name, url in links.items())
+    if section:
+        anchors = (
+            f'<div class="el-item"><a class="el-title">Berndorf</a>{anchors}</div>'
+        )
+    soup = BeautifulSoup(anchors, "html.parser")
+    chosen = choose_ics_links(soup, "https://example.org/", "Berndorf", calendars)
+    return [url.rsplit("/", 1)[1] for url in chosen]
+
+
+@pytest.mark.parametrize(
+    "calendars",
+    [
+        ["abfuhrbereich ii"],
+        ["ics abfuhrbereich ii"],
+        ["abfuhrbereich ii ics 2026"],
+        ["abfuhrbereich ii ics 2026", "abfuhrbereich ii ics 2027"],
+    ],
+)
+def test_umweltverbaende_reads_every_year_of_a_calendar_once(calendars):
+    assert _umweltverbaende_links(_BADEN_LINKS, calendars) == ["2_26.ics", "2_27.ics"]
+
+
+@pytest.mark.parametrize("section", [True, False])
+def test_umweltverbaende_single_calendar_needs_no_calendar_argument(section):
+    links = {"Berndorf ICS 2026": "26.ics", "Berndorf ICS 2027": "27.ics"}
+    assert _umweltverbaende_links(links, None, section=section) == ["26.ics", "27.ics"]
+
+
+def test_umweltverbaende_suggests_each_calendar_without_its_years():
+    from waste_collection_schedule.exceptions import (
+        SourceArgumentRequiredWithSuggestions,
+    )
+
+    with pytest.raises(SourceArgumentRequiredWithSuggestions) as error:
+        _umweltverbaende_links(_BADEN_LINKS, None)
+    assert list(error.value.suggestions) == [
+        "Abfuhrbereich I",
+        "Abfuhrbereich II",
+        "Abfuhrbereich III",
+    ]

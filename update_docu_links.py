@@ -489,8 +489,14 @@ def get_source_by_file(file: str) -> tuple[ModuleType, list[SourceInfo]]:
     # source declares PARAMS = (), and testing truthiness left it with the
     # literal ["kwargs"], which is how a "Kwargs" label reached the generated
     # translations for 20 sources (#7142). Its real param list is empty.
-    if params == ["kwargs"] and _is_base_source(source_cls):
-        params = [field for p in source_cls.PARAMS for field in p.fields]
+    # Pipeline sources may override __init__ with the YAML argument names
+    # (e.g. ``lat, lon`` for ``coords()``), so the signature is not reliable
+    # either: always take the config-flow form keys from PARAMS. Otherwise a
+    # coords() source with its own __init__ keeps ``lat``/``lon`` here while
+    # its labels are keyed ``location``, and translation generation fails
+    # with KeyError (#8642).
+    if _is_base_source(source_cls):
+        params = _ui_param_names(source_cls.PARAMS)
     # New-style (BaseSource) sources carry per-field labels/descriptions on
     # their typed PARAMS instead of PARAM_TRANSLATIONS/PARAM_DESCRIPTIONS dicts.
     # Both have the same {lang: {field: text}} shape, so derive the legacy form
@@ -583,6 +589,51 @@ def get_source_by_file(file: str) -> tuple[ModuleType, list[SourceInfo]]:
     return module, sources
 
 
+def _iter_leaf_params(params: Any) -> list[Any]:
+    """Flatten ``alternatives`` containers so every widget param is visited."""
+    leaves: list[Any] = []
+    for param in params:
+        if getattr(param, "widget", None) == "alternatives" and getattr(
+            param, "members", ()
+        ):
+            leaves.extend(_iter_leaf_params(param.members))
+        else:
+            leaves.append(param)
+    return leaves
+
+
+def _map_form_keys(params: Any) -> dict[tuple[str, str], str]:
+    """Match ``config_flow._map_field_bindings`` for ``map`` param form keys."""
+    leaves = _iter_leaf_params(params)
+    taken: set[str] = set()
+    map_params: list[Any] = []
+    for param in leaves:
+        if getattr(param, "widget", None) == "map" and len(param.fields) == 2:
+            map_params.append(param)
+        else:
+            taken.update(param.fields)
+    keys: dict[tuple[str, str], str] = {}
+    for param in map_params:
+        lat_field, lon_field = param.fields
+        form_key = "location" if "location" not in taken else f"{lat_field}_{lon_field}"
+        taken.add(form_key)
+        keys[(lat_field, lon_field)] = form_key
+    return keys
+
+
+def _ui_param_names(params: Any) -> list[str]:
+    """Return config-flow form field names for a pipeline source's PARAMS."""
+    map_keys = _map_form_keys(params)
+    names: list[str] = []
+    for param in _iter_leaf_params(params):
+        if getattr(param, "widget", None) == "map" and len(param.fields) == 2:
+            lat_field, lon_field = param.fields
+            names.append(map_keys[(lat_field, lon_field)])
+        else:
+            names.extend(param.fields)
+    return names
+
+
 def _params_labels(source_cls: Any, attr: str) -> dict[str, dict[str, str]]:
     """Merge per-field ``labels`` or ``descriptions`` across a source's PARAMS.
 
@@ -590,13 +641,23 @@ def _params_labels(source_cls: Any, attr: str) -> dict[str, dict[str, str]]:
     expects (the same shape legacy PARAM_TRANSLATIONS/PARAM_DESCRIPTIONS use),
     so a new-style source's typed PARAMS drive the localised config-flow labels.
     """
+    from waste_collection_schedule.field_terms import LOCATION
+
     params = getattr(source_cls, "PARAMS", None)
     if not params:
         return {}
+    map_keys = _map_form_keys(params)
+    term_map = LOCATION.labels if attr == "labels" else LOCATION.descriptions
     merged: dict[str, dict[str, str]] = {}
-    for param in params:
-        for lang, mapping in getattr(param, attr, {}).items():
-            merged.setdefault(lang, {}).update(mapping)
+    for param in _iter_leaf_params(params):
+        if getattr(param, "widget", None) == "map" and len(param.fields) == 2:
+            lat_field, lon_field = param.fields
+            form_key = map_keys[(lat_field, lon_field)]
+            for lang, text in term_map.items():
+                merged.setdefault(lang, {})[form_key] = text
+        else:
+            for lang, mapping in getattr(param, attr, {}).items():
+                merged.setdefault(lang, {}).update(mapping)
     return merged
 
 

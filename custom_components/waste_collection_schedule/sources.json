@@ -45,6 +45,12 @@
       "id": "frwa_com_au"
     },
     {
+      "title": "Alpine Shire Council",
+      "module": "alpineshire_vic_gov_au",
+      "default_params": {},
+      "id": "alpineshire_vic_gov_au"
+    },
+    {
       "title": "App Backend of My Local Services",
       "module": "app_my_local_services_au",
       "default_params": {},
@@ -6338,7 +6344,7 @@
       "id": "perfectwaste_dk"
     },
     {
-      "title": "Faaborg Forsynings Virksomhed",
+      "title": "Faaborg Forsynings Virksomhed (Faaborg-Midtfyn Kommune)",
       "module": "affaldonline_dk",
       "default_params": {
         "municipality": "ffv"
@@ -22792,6 +22798,14 @@
       "module": "stadt_ansbach_de",
       "default_params": {},
       "id": "stadt_ansbach_de"
+    },
+    {
+      "title": "Stadt Ansbach",
+      "module": "ics",
+      "default_params": {
+        "regex": "^(.+?) - .+$"
+      },
+      "id": "ics_p_42_net_de"
     },
     {
       "title": "Stadt Arnsberg",

@@ -39,6 +39,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Adelaide Plains Council](/doc/source/app_my_local_services_au.md) / apc.sa.gov.au
 - [Alexandrina Council](/doc/source/app_my_local_services_au.md) / alexandrina.sa.gov.au
 - [Alexandrina Council](/doc/source/frwa_com_au.md) / alexandrina.sa.gov.au
+- [Alpine Shire Council](/doc/source/alpineshire_vic_gov_au.md) / alpineshire.vic.gov.au
 - [App Backend of My Local Services](/doc/source/app_my_local_services_au.md) / localcouncils.sa.gov.au
 - [Armadale (Western Australia)](/doc/source/armadale_wa_gov_au.md) / my.armadale.wa.gov.au
 - [Australian Capital Territory (ACT)](/doc/source/act_gov_au.md) / cityservices.act.gov.au/recycling-and-waste
@@ -1052,7 +1053,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Allerød Kommune](/doc/source/perfectwaste_dk.md) / perfectwaste.dk
 - [Assens Forsyning](/doc/source/affaldonline_dk.md) / assensforsyning.dk
 - [Ballerup Kommune](/doc/source/perfectwaste_dk.md) / perfectwaste.dk
-- [Faaborg Forsynings Virksomhed](/doc/source/affaldonline_dk.md) / ffv.dk
+- [Faaborg Forsynings Virksomhed (Faaborg-Midtfyn Kommune)](/doc/source/affaldonline_dk.md) / ffv.dk
 - [Fanø Kommune](/doc/source/affaldonline_dk.md) / fanoe.dk
 - [Favrskov Forsyning](/doc/source/affaldonline_dk.md) / favrskovforsyning.dk
 - [Faxe Kommune](/doc/source/perfectwaste_dk.md) / perfectwaste.dk
@@ -3063,6 +3064,7 @@ If you already have enough information for your municipality/region, you are ver
 - [St. Ingbert](/doc/ics/mein_abfallkalender_online.md) / st-ingbert.de
 - [Stadt Aachen](/doc/source/abfallnavi_de.md) / aachen.de
 - [Stadt Ansbach](/doc/source/stadt_ansbach_de.md) / ansbach.de
+- [Stadt Ansbach](/doc/ics/p_42_net_de.md) / p-42.net/cal/sansbcal
 - [Stadt Arnsberg](/doc/source/c_trace_de.md) / arnsberg.de
 - [Stadt Bad Wildungen](/doc/source/bad_wildungen_de.md) / bad-wildungen.de
 - [Stadt Bayreuth](/doc/source/c_trace_de.md) / bayreuth.de

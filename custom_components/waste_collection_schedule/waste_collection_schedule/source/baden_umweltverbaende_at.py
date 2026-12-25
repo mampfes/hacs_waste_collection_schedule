@@ -39,17 +39,18 @@ class Source(BaseSource):
             "Enter your municipality (`region`) as it is listed at "
             "https://baden.umweltverbaende.at/. A municipality with several "
             "collection areas also needs `calendar`, the calendar's name as "
-            "listed there (for example `ICS Abfuhrbereich 1`). The error message "
-            "lists the valid values. The `umweltverbaende_at` source serves this "
-            "district too."
+            'listed there, without "ICS" and the year (for example '
+            "`Abfuhrbereich 1`). The error message lists the valid values. The "
+            "`umweltverbaende_at` source serves this district too."
         ),
         "de": (
             "Geben Sie Ihre Gemeinde (`region`) so an, wie sie auf "
             "https://baden.umweltverbaende.at/ aufgeführt ist. Hat die Gemeinde "
             "mehrere Abfuhrbereiche, ist zusätzlich `calendar` nötig, der Name "
-            "des Kalenders wie dort aufgeführt (zum Beispiel `ICS Abfuhrbereich "
-            "1`). Die Fehlermeldung nennt die gültigen Werte. Die Quelle "
-            "`umweltverbaende_at` bedient diesen Verband ebenfalls."
+            "des Kalenders wie dort aufgeführt, ohne „ICS“ und Jahreszahl (zum "
+            "Beispiel `Abfuhrbereich 1`). Die Fehlermeldung nennt die gültigen "
+            "Werte. Die Quelle `umweltverbaende_at` bedient diesen Verband "
+            "ebenfalls."
         ),
     }
 

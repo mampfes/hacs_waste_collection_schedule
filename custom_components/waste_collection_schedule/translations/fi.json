@@ -139,13 +139,11 @@
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi",
-          "lat": "Leveysaste",
-          "lon": "Pituusaste"
+          "location": "Keräyspaikka"
         },
         "data_description": {
           "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
-          "lat": "Valitse sijaintisi kartalta.",
-          "lon": "Valitse sijaintisi kartalta."
+          "location": "Valitse sijaintisi kartalta."
         }
       },
       "reconfigure_app_my_local_services_au": {
@@ -153,12 +151,10 @@
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi",
-          "lat": "Leveysaste",
-          "lon": "Pituusaste"
+          "location": "Keräyspaikka"
         },
         "data_description": {
-          "lat": "Valitse sijaintisi kartalta.",
-          "lon": "Valitse sijaintisi kartalta."
+          "location": "Valitse sijaintisi kartalta."
         }
       },
       "args_frwa_com_au": {
@@ -190,6 +186,29 @@
           "district": "Kaupunginosasi tai kunnan osa.",
           "name_or_number": "Talon numero.",
           "street": "Kadun nimi."
+        }
+      },
+      "args_alpineshire_vic_gov_au": {
+        "title": "Määritä lähde",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "address": "Osoite"
+        },
+        "data_description": {
+          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
+          "address": "Koko osoitteesi."
+        }
+      },
+      "reconfigure_alpineshire_vic_gov_au": {
+        "title": "Määritä lähde uudelleen",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "address": "Osoite"
+        },
+        "data_description": {
+          "address": "Koko osoitteesi."
         }
       },
       "args_armadale_wa_gov_au": {
@@ -979,13 +998,11 @@
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi",
-          "latitude": "Leveysaste",
-          "longitude": "Pituusaste"
+          "location": "Keräyspaikka"
         },
         "data_description": {
           "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
-          "latitude": "Valitse sijaintisi kartalta.",
-          "longitude": "Valitse sijaintisi kartalta."
+          "location": "Valitse sijaintisi kartalta."
         }
       },
       "reconfigure_bendigo_vic_gov_au": {
@@ -993,12 +1010,10 @@
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi",
-          "latitude": "Leveysaste",
-          "longitude": "Pituusaste"
+          "location": "Keräyspaikka"
         },
         "data_description": {
-          "latitude": "Valitse sijaintisi kartalta.",
-          "longitude": "Valitse sijaintisi kartalta."
+          "location": "Valitse sijaintisi kartalta."
         }
       },
       "args_geelongaustralia_com_au": {
@@ -1255,13 +1270,11 @@
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi",
-          "lat": "Leveysaste",
-          "lon": "Pituusaste"
+          "location": "Keräyspaikka"
         },
         "data_description": {
           "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
-          "lat": "Valitse sijaintisi kartalta.",
-          "lon": "Valitse sijaintisi kartalta."
+          "location": "Valitse sijaintisi kartalta."
         }
       },
       "reconfigure_melbourne_vic_gov_au": {
@@ -1269,12 +1282,10 @@
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi",
-          "lat": "Leveysaste",
-          "lon": "Pituusaste"
+          "location": "Keräyspaikka"
         },
         "data_description": {
-          "lat": "Valitse sijaintisi kartalta.",
-          "lon": "Valitse sijaintisi kartalta."
+          "location": "Valitse sijaintisi kartalta."
         }
       },
       "args_melvillecity_com_au": {
@@ -2589,13 +2600,11 @@
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi",
-          "lat": "Leveysaste",
-          "lon": "Pituusaste"
+          "location": "Keräyspaikka"
         },
         "data_description": {
           "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
-          "lat": "Valitse sijaintisi kartalta.",
-          "lon": "Valitse sijaintisi kartalta."
+          "location": "Valitse sijaintisi kartalta."
         }
       },
       "reconfigure_mitchellshire_vic_gov_au": {
@@ -2603,12 +2612,10 @@
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi",
-          "lat": "Leveysaste",
-          "lon": "Pituusaste"
+          "location": "Keräyspaikka"
         },
         "data_description": {
-          "lat": "Valitse sijaintisi kartalta.",
-          "lon": "Valitse sijaintisi kartalta."
+          "location": "Valitse sijaintisi kartalta."
         }
       },
       "args_moorabool_vic_gov_au": {
@@ -3239,14 +3246,12 @@
         "data": {
           "calendar_title": "Kalenterin nimi",
           "address": "Osoite",
-          "lat": "Leveysaste",
-          "lon": "Pituusaste"
+          "location": "Keräyspaikka"
         },
         "data_description": {
           "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
           "address": "Koko osoitteesi.",
-          "lat": "Valitse sijaintisi kartalta.",
-          "lon": "Valitse sijaintisi kartalta."
+          "location": "Valitse sijaintisi kartalta."
         }
       },
       "reconfigure_stirling_wa_gov_au": {
@@ -3255,13 +3260,11 @@
         "data": {
           "calendar_title": "Kalenterin nimi",
           "address": "Osoite",
-          "lat": "Leveysaste",
-          "lon": "Pituusaste"
+          "location": "Keräyspaikka"
         },
         "data_description": {
           "address": "Koko osoitteesi.",
-          "lat": "Valitse sijaintisi kartalta.",
-          "lon": "Valitse sijaintisi kartalta."
+          "location": "Valitse sijaintisi kartalta."
         }
       },
       "args_stonnington_vic_gov_au": {
@@ -9223,13 +9226,11 @@
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi",
-          "lat": "Leveysaste",
-          "lon": "Pituusaste"
+          "location": "Keräyspaikka"
         },
         "data_description": {
           "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
-          "lat": "Valitse sijaintisi kartalta.",
-          "lon": "Valitse sijaintisi kartalta."
+          "location": "Valitse sijaintisi kartalta."
         }
       },
       "reconfigure_rueil_malmaison_fr": {
@@ -9237,12 +9238,10 @@
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi",
-          "lat": "Leveysaste",
-          "lon": "Pituusaste"
+          "location": "Keräyspaikka"
         },
         "data_description": {
-          "lat": "Valitse sijaintisi kartalta.",
-          "lon": "Valitse sijaintisi kartalta."
+          "location": "Valitse sijaintisi kartalta."
         }
       },
       "args_select_om_com": {
@@ -15534,7 +15533,6 @@
           "altpapier": "Altpapier",
           "bioabfall": "Bioabfall",
           "gelbe_tonne": "Gelbe Tonne",
-          "gelber_sack": "Gelber Sack",
           "municipal": "Municipal",
           "restabfall": "Restabfall"
         },
@@ -15550,7 +15548,6 @@
           "altpapier": "Altpapier",
           "bioabfall": "Bioabfall",
           "gelbe_tonne": "Gelbe Tonne",
-          "gelber_sack": "Gelber Sack",
           "municipal": "Municipal",
           "restabfall": "Restabfall"
         },
@@ -16965,6 +16962,50 @@
         "data_description": {
           "street": "Kadun nimi."
         }
+      },
+      "args_ics_p_42_net_de": {
+        "title": "Määritä lähde",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "file": "File",
+          "headers": "Headers",
+          "impersonate": "Impersonate",
+          "method": "Method",
+          "offset": "Offset",
+          "params": "Params",
+          "regex": "Regex",
+          "split_at": "Split At",
+          "title_template": "Title Template",
+          "url": "URL",
+          "verify_ssl": "Verify Ssl",
+          "version": "Version",
+          "year_field": "Year Field"
+        },
+        "data_description": {
+          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä."
+        }
+      },
+      "reconfigure_ics_p_42_net_de": {
+        "title": "Määritä lähde uudelleen",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "file": "File",
+          "headers": "Headers",
+          "impersonate": "Impersonate",
+          "method": "Method",
+          "offset": "Offset",
+          "params": "Params",
+          "regex": "Regex",
+          "split_at": "Split At",
+          "title_template": "Title Template",
+          "url": "URL",
+          "verify_ssl": "Verify Ssl",
+          "version": "Version",
+          "year_field": "Year Field"
+        },
+        "data_description": {}
       },
       "args_bad_wildungen_de": {
         "title": "Määritä lähde",
@@ -32880,11 +32921,11 @@
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi",
-          "uprn": "UPRN"
+          "address": "Osoite"
         },
         "data_description": {
           "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
-          "uprn": "Kiinteistösi yksilöllinen UPRN-tunnus. Löydät sen osoitteesta {url_www_findmyaddress_co_uk}"
+          "address": "Koko osoitteesi."
         }
       },
       "reconfigure_nottingham_city_gov_uk": {
@@ -32892,10 +32933,10 @@
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi",
-          "uprn": "UPRN"
+          "address": "Osoite"
         },
         "data_description": {
-          "uprn": "Kiinteistösi yksilöllinen UPRN-tunnus. Löydät sen osoitteesta {url_www_findmyaddress_co_uk}"
+          "address": "Koko osoitteesi."
         }
       },
       "args_nuneatonandbedworth_gov_uk": {

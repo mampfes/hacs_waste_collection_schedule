@@ -37,4 +37,4 @@ waste_collection_schedule:
 
 ## How to get the source arguments
 
-Enter your municipality (`region`) as it is listed at https://baden.umweltverbaende.at/. A municipality with several collection areas also needs `calendar`, the calendar's name as listed there (for example `ICS Abfuhrbereich 1`). The error message lists the valid values. The `umweltverbaende_at` source serves this district too.
+Enter your municipality (`region`) as it is listed at https://baden.umweltverbaende.at/. A municipality with several collection areas also needs `calendar`, the calendar's name as listed there, without "ICS" and the year (for example `Abfuhrbereich 1`). The error message lists the valid values. The `umweltverbaende_at` source serves this district too.

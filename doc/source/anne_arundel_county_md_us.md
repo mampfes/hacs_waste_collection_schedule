@@ -33,4 +33,4 @@ waste_collection_schedule:
 
 ## How to get the source arguments
 
-Enter the house number and street as shown in county records, followed by a comma and ZIP code. Include a street suffix if the address has one. City and state are optional. Abbreviate a directional prefix, such as N or NW. Dates for years without a published county holiday schedule are provisional.
+Enter the house number and street as shown in county records, followed by a comma and ZIP code. Include a street suffix if the address has one. For example, enter 580 Broadneck Road, 21409. City and state are optional. Abbreviate a directional prefix, such as N or NW. Dates for years without a published county holiday schedule are provisional.

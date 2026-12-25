@@ -139,13 +139,11 @@
         "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
         "data": {
           "calendar_title": "Titre du Calendrier",
-          "lat": "Latitude",
-          "lon": "Longitude"
+          "location": "Point de collecte"
         },
         "data_description": {
           "calendar_title": "Un nom plus lisible ou convivial pour le calendrier des déchets. Si aucun n'est fourni, le nom renvoyé par la source sera utilisé.",
-          "lat": "Sélectionnez votre emplacement sur la carte.",
-          "lon": "Sélectionnez votre emplacement sur la carte."
+          "location": "Sélectionnez votre emplacement sur la carte."
         }
       },
       "reconfigure_app_my_local_services_au": {
@@ -153,12 +151,10 @@
         "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
         "data": {
           "calendar_title": "Titre du Calendrier",
-          "lat": "Latitude",
-          "lon": "Longitude"
+          "location": "Point de collecte"
         },
         "data_description": {
-          "lat": "Sélectionnez votre emplacement sur la carte.",
-          "lon": "Sélectionnez votre emplacement sur la carte."
+          "location": "Sélectionnez votre emplacement sur la carte."
         }
       },
       "args_frwa_com_au": {
@@ -190,6 +186,29 @@
           "district": "Votre quartier ou partie de la commune.",
           "name_or_number": "Votre numéro de rue.",
           "street": "Le nom de votre rue."
+        }
+      },
+      "args_alpineshire_vic_gov_au": {
+        "title": "Configurer la Source",
+        "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
+        "data": {
+          "calendar_title": "Titre du Calendrier",
+          "address": "Adresse"
+        },
+        "data_description": {
+          "calendar_title": "Un nom plus lisible ou convivial pour le calendrier des déchets. Si aucun n'est fourni, le nom renvoyé par la source sera utilisé.",
+          "address": "Votre adresse complète."
+        }
+      },
+      "reconfigure_alpineshire_vic_gov_au": {
+        "title": "Reconfigurer la Source",
+        "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
+        "data": {
+          "calendar_title": "Titre du Calendrier",
+          "address": "Adresse"
+        },
+        "data_description": {
+          "address": "Votre adresse complète."
         }
       },
       "args_armadale_wa_gov_au": {
@@ -979,13 +998,11 @@
         "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
         "data": {
           "calendar_title": "Titre du Calendrier",
-          "latitude": "Latitude",
-          "longitude": "Longitude"
+          "location": "Point de collecte"
         },
         "data_description": {
           "calendar_title": "Un nom plus lisible ou convivial pour le calendrier des déchets. Si aucun n'est fourni, le nom renvoyé par la source sera utilisé.",
-          "latitude": "Sélectionnez votre emplacement sur la carte.",
-          "longitude": "Sélectionnez votre emplacement sur la carte."
+          "location": "Sélectionnez votre emplacement sur la carte."
         }
       },
       "reconfigure_bendigo_vic_gov_au": {
@@ -993,12 +1010,10 @@
         "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
         "data": {
           "calendar_title": "Titre du Calendrier",
-          "latitude": "Latitude",
-          "longitude": "Longitude"
+          "location": "Point de collecte"
         },
         "data_description": {
-          "latitude": "Sélectionnez votre emplacement sur la carte.",
-          "longitude": "Sélectionnez votre emplacement sur la carte."
+          "location": "Sélectionnez votre emplacement sur la carte."
         }
       },
       "args_geelongaustralia_com_au": {
@@ -1255,13 +1270,11 @@
         "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
         "data": {
           "calendar_title": "Titre du Calendrier",
-          "lat": "Latitude",
-          "lon": "Longitude"
+          "location": "Point de collecte"
         },
         "data_description": {
           "calendar_title": "Un nom plus lisible ou convivial pour le calendrier des déchets. Si aucun n'est fourni, le nom renvoyé par la source sera utilisé.",
-          "lat": "Sélectionnez votre emplacement sur la carte.",
-          "lon": "Sélectionnez votre emplacement sur la carte."
+          "location": "Sélectionnez votre emplacement sur la carte."
         }
       },
       "reconfigure_melbourne_vic_gov_au": {
@@ -1269,12 +1282,10 @@
         "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
         "data": {
           "calendar_title": "Titre du Calendrier",
-          "lat": "Latitude",
-          "lon": "Longitude"
+          "location": "Point de collecte"
         },
         "data_description": {
-          "lat": "Sélectionnez votre emplacement sur la carte.",
-          "lon": "Sélectionnez votre emplacement sur la carte."
+          "location": "Sélectionnez votre emplacement sur la carte."
         }
       },
       "args_melvillecity_com_au": {
@@ -2589,13 +2600,11 @@
         "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
         "data": {
           "calendar_title": "Titre du Calendrier",
-          "lat": "Latitude",
-          "lon": "Longitude"
+          "location": "Point de collecte"
         },
         "data_description": {
           "calendar_title": "Un nom plus lisible ou convivial pour le calendrier des déchets. Si aucun n'est fourni, le nom renvoyé par la source sera utilisé.",
-          "lat": "Sélectionnez votre emplacement sur la carte.",
-          "lon": "Sélectionnez votre emplacement sur la carte."
+          "location": "Sélectionnez votre emplacement sur la carte."
         }
       },
       "reconfigure_mitchellshire_vic_gov_au": {
@@ -2603,12 +2612,10 @@
         "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
         "data": {
           "calendar_title": "Titre du Calendrier",
-          "lat": "Latitude",
-          "lon": "Longitude"
+          "location": "Point de collecte"
         },
         "data_description": {
-          "lat": "Sélectionnez votre emplacement sur la carte.",
-          "lon": "Sélectionnez votre emplacement sur la carte."
+          "location": "Sélectionnez votre emplacement sur la carte."
         }
       },
       "args_moorabool_vic_gov_au": {
@@ -3239,14 +3246,12 @@
         "data": {
           "calendar_title": "Titre du Calendrier",
           "address": "Adresse",
-          "lat": "Latitude",
-          "lon": "Longitude"
+          "location": "Point de collecte"
         },
         "data_description": {
           "calendar_title": "Un nom plus lisible ou convivial pour le calendrier des déchets. Si aucun n'est fourni, le nom renvoyé par la source sera utilisé.",
           "address": "Votre adresse complète.",
-          "lat": "Sélectionnez votre emplacement sur la carte.",
-          "lon": "Sélectionnez votre emplacement sur la carte."
+          "location": "Sélectionnez votre emplacement sur la carte."
         }
       },
       "reconfigure_stirling_wa_gov_au": {
@@ -3255,13 +3260,11 @@
         "data": {
           "calendar_title": "Titre du Calendrier",
           "address": "Adresse",
-          "lat": "Latitude",
-          "lon": "Longitude"
+          "location": "Point de collecte"
         },
         "data_description": {
           "address": "Votre adresse complète.",
-          "lat": "Sélectionnez votre emplacement sur la carte.",
-          "lon": "Sélectionnez votre emplacement sur la carte."
+          "location": "Sélectionnez votre emplacement sur la carte."
         }
       },
       "args_stonnington_vic_gov_au": {
@@ -9218,13 +9221,11 @@
         "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
         "data": {
           "calendar_title": "Titre du Calendrier",
-          "lat": "Latitude",
-          "lon": "Longitude"
+          "location": "Point de collecte"
         },
         "data_description": {
           "calendar_title": "Un nom plus lisible ou convivial pour le calendrier des déchets. Si aucun n'est fourni, le nom renvoyé par la source sera utilisé.",
-          "lat": "Sélectionnez votre emplacement sur la carte.",
-          "lon": "Sélectionnez votre emplacement sur la carte."
+          "location": "Sélectionnez votre emplacement sur la carte."
         }
       },
       "reconfigure_rueil_malmaison_fr": {
@@ -9232,12 +9233,10 @@
         "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
         "data": {
           "calendar_title": "Titre du Calendrier",
-          "lat": "Latitude",
-          "lon": "Longitude"
+          "location": "Point de collecte"
         },
         "data_description": {
-          "lat": "Sélectionnez votre emplacement sur la carte.",
-          "lon": "Sélectionnez votre emplacement sur la carte."
+          "location": "Sélectionnez votre emplacement sur la carte."
         }
       },
       "args_select_om_com": {
@@ -15529,7 +15528,6 @@
           "altpapier": "Altpapier",
           "bioabfall": "Bioabfall",
           "gelbe_tonne": "Gelbe Tonne",
-          "gelber_sack": "Gelber Sack",
           "municipal": "Municipalité",
           "restabfall": "Restabfall"
         },
@@ -15545,7 +15543,6 @@
           "altpapier": "Altpapier",
           "bioabfall": "Bioabfall",
           "gelbe_tonne": "Gelbe Tonne",
-          "gelber_sack": "Gelber Sack",
           "municipal": "Municipalité",
           "restabfall": "Restabfall"
         },
@@ -16960,6 +16957,50 @@
         "data_description": {
           "street": "Le nom de votre rue."
         }
+      },
+      "args_ics_p_42_net_de": {
+        "title": "Configurer la Source",
+        "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
+        "data": {
+          "calendar_title": "Titre du Calendrier",
+          "file": "File",
+          "headers": "Headers",
+          "impersonate": "Impersonate",
+          "method": "Méthode",
+          "offset": "Offset",
+          "params": "Paramètres",
+          "regex": "Regex",
+          "split_at": "Split At",
+          "title_template": "Title Template",
+          "url": "URL",
+          "verify_ssl": "Verify Ssl",
+          "version": "Version",
+          "year_field": "Year Field"
+        },
+        "data_description": {
+          "calendar_title": "Un nom plus lisible ou convivial pour le calendrier des déchets. Si aucun n'est fourni, le nom renvoyé par la source sera utilisé."
+        }
+      },
+      "reconfigure_ics_p_42_net_de": {
+        "title": "Reconfigurer la Source",
+        "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
+        "data": {
+          "calendar_title": "Titre du Calendrier",
+          "file": "File",
+          "headers": "Headers",
+          "impersonate": "Impersonate",
+          "method": "Méthode",
+          "offset": "Offset",
+          "params": "Paramètres",
+          "regex": "Regex",
+          "split_at": "Split At",
+          "title_template": "Title Template",
+          "url": "URL",
+          "verify_ssl": "Verify Ssl",
+          "version": "Version",
+          "year_field": "Year Field"
+        },
+        "data_description": {}
       },
       "args_bad_wildungen_de": {
         "title": "Configurer la Source",
@@ -32881,11 +32922,11 @@
         "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
         "data": {
           "calendar_title": "Titre du Calendrier",
-          "uprn": "UPRN"
+          "address": "Adresse"
         },
         "data_description": {
           "calendar_title": "Un nom plus lisible ou convivial pour le calendrier des déchets. Si aucun n'est fourni, le nom renvoyé par la source sera utilisé.",
-          "uprn": "Votre Unique Property Reference Number (UPRN). Trouvez-le sur {url_www_findmyaddress_co_uk}"
+          "address": "Votre adresse complète."
         }
       },
       "reconfigure_nottingham_city_gov_uk": {
@@ -32893,10 +32934,10 @@
         "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
         "data": {
           "calendar_title": "Titre du Calendrier",
-          "uprn": "UPRN"
+          "address": "Adresse"
         },
         "data_description": {
-          "uprn": "Votre Unique Property Reference Number (UPRN). Trouvez-le sur {url_www_findmyaddress_co_uk}"
+          "address": "Votre adresse complète."
         }
       },
       "args_nuneatonandbedworth_gov_uk": {

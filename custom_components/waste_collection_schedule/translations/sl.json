@@ -137,13 +137,11 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "lat": "Zemljepisna širina",
-          "lon": "Zemljepisna dolžina"
+          "location": "Lokacija zbiranja"
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
-          "lat": "Izberite svojo lokacijo na zemljevidu.",
-          "lon": "Izberite svojo lokacijo na zemljevidu."
+          "location": "Izberite svojo lokacijo na zemljevidu."
         }
       },
       "reconfigure_app_my_local_services_au": {
@@ -151,12 +149,10 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "lat": "Zemljepisna širina",
-          "lon": "Zemljepisna dolžina"
+          "location": "Lokacija zbiranja"
         },
         "data_description": {
-          "lat": "Izberite svojo lokacijo na zemljevidu.",
-          "lon": "Izberite svojo lokacijo na zemljevidu."
+          "location": "Izberite svojo lokacijo na zemljevidu."
         }
       },
       "args_frwa_com_au": {
@@ -188,6 +184,29 @@
           "district": "Vaše naselje ali del občine.",
           "name_or_number": "Vaša hišna številka.",
           "street": "Ime vaše ulice."
+        }
+      },
+      "args_alpineshire_vic_gov_au": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "address": "Naslov"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
+          "address": "Vaš celoten naslov."
+        }
+      },
+      "reconfigure_alpineshire_vic_gov_au": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "address": "Naslov"
+        },
+        "data_description": {
+          "address": "Vaš celoten naslov."
         }
       },
       "args_armadale_wa_gov_au": {
@@ -977,13 +996,11 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "latitude": "Zemljepisna širina",
-          "longitude": "Zemljepisna dolžina"
+          "location": "Lokacija zbiranja"
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
-          "latitude": "Izberite svojo lokacijo na zemljevidu.",
-          "longitude": "Izberite svojo lokacijo na zemljevidu."
+          "location": "Izberite svojo lokacijo na zemljevidu."
         }
       },
       "reconfigure_bendigo_vic_gov_au": {
@@ -991,12 +1008,10 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "latitude": "Zemljepisna širina",
-          "longitude": "Zemljepisna dolžina"
+          "location": "Lokacija zbiranja"
         },
         "data_description": {
-          "latitude": "Izberite svojo lokacijo na zemljevidu.",
-          "longitude": "Izberite svojo lokacijo na zemljevidu."
+          "location": "Izberite svojo lokacijo na zemljevidu."
         }
       },
       "args_geelongaustralia_com_au": {
@@ -1253,13 +1268,11 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "lat": "Zemljepisna širina",
-          "lon": "Zemljepisna dolžina"
+          "location": "Lokacija zbiranja"
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
-          "lat": "Izberite svojo lokacijo na zemljevidu.",
-          "lon": "Izberite svojo lokacijo na zemljevidu."
+          "location": "Izberite svojo lokacijo na zemljevidu."
         }
       },
       "reconfigure_melbourne_vic_gov_au": {
@@ -1267,12 +1280,10 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "lat": "Zemljepisna širina",
-          "lon": "Zemljepisna dolžina"
+          "location": "Lokacija zbiranja"
         },
         "data_description": {
-          "lat": "Izberite svojo lokacijo na zemljevidu.",
-          "lon": "Izberite svojo lokacijo na zemljevidu."
+          "location": "Izberite svojo lokacijo na zemljevidu."
         }
       },
       "args_melvillecity_com_au": {
@@ -2587,13 +2598,11 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "lat": "Zemljepisna širina",
-          "lon": "Zemljepisna dolžina"
+          "location": "Lokacija zbiranja"
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
-          "lat": "Izberite svojo lokacijo na zemljevidu.",
-          "lon": "Izberite svojo lokacijo na zemljevidu."
+          "location": "Izberite svojo lokacijo na zemljevidu."
         }
       },
       "reconfigure_mitchellshire_vic_gov_au": {
@@ -2601,12 +2610,10 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "lat": "Zemljepisna širina",
-          "lon": "Zemljepisna dolžina"
+          "location": "Lokacija zbiranja"
         },
         "data_description": {
-          "lat": "Izberite svojo lokacijo na zemljevidu.",
-          "lon": "Izberite svojo lokacijo na zemljevidu."
+          "location": "Izberite svojo lokacijo na zemljevidu."
         }
       },
       "args_moorabool_vic_gov_au": {
@@ -3237,14 +3244,12 @@
         "data": {
           "calendar_title": "Calendar Title",
           "address": "Naslov",
-          "lat": "Zemljepisna širina",
-          "lon": "Zemljepisna dolžina"
+          "location": "Lokacija zbiranja"
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
           "address": "Vaš celoten naslov.",
-          "lat": "Izberite svojo lokacijo na zemljevidu.",
-          "lon": "Izberite svojo lokacijo na zemljevidu."
+          "location": "Izberite svojo lokacijo na zemljevidu."
         }
       },
       "reconfigure_stirling_wa_gov_au": {
@@ -3253,13 +3258,11 @@
         "data": {
           "calendar_title": "Calendar Title",
           "address": "Naslov",
-          "lat": "Zemljepisna širina",
-          "lon": "Zemljepisna dolžina"
+          "location": "Lokacija zbiranja"
         },
         "data_description": {
           "address": "Vaš celoten naslov.",
-          "lat": "Izberite svojo lokacijo na zemljevidu.",
-          "lon": "Izberite svojo lokacijo na zemljevidu."
+          "location": "Izberite svojo lokacijo na zemljevidu."
         }
       },
       "args_stonnington_vic_gov_au": {
@@ -9216,13 +9219,11 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "lat": "Zemljepisna širina",
-          "lon": "Zemljepisna dolžina"
+          "location": "Lokacija zbiranja"
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
-          "lat": "Izberite svojo lokacijo na zemljevidu.",
-          "lon": "Izberite svojo lokacijo na zemljevidu."
+          "location": "Izberite svojo lokacijo na zemljevidu."
         }
       },
       "reconfigure_rueil_malmaison_fr": {
@@ -9230,12 +9231,10 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "lat": "Zemljepisna širina",
-          "lon": "Zemljepisna dolžina"
+          "location": "Lokacija zbiranja"
         },
         "data_description": {
-          "lat": "Izberite svojo lokacijo na zemljevidu.",
-          "lon": "Izberite svojo lokacijo na zemljevidu."
+          "location": "Izberite svojo lokacijo na zemljevidu."
         }
       },
       "args_select_om_com": {
@@ -15527,7 +15526,6 @@
           "altpapier": "Altpapier",
           "bioabfall": "Bioabfall",
           "gelbe_tonne": "Gelbe Tonne",
-          "gelber_sack": "Gelber Sack",
           "municipal": "Občina",
           "restabfall": "Restabfall"
         },
@@ -15543,7 +15541,6 @@
           "altpapier": "Altpapier",
           "bioabfall": "Bioabfall",
           "gelbe_tonne": "Gelbe Tonne",
-          "gelber_sack": "Gelber Sack",
           "municipal": "Občina",
           "restabfall": "Restabfall"
         },
@@ -16958,6 +16955,50 @@
         "data_description": {
           "street": "Ime vaše ulice."
         }
+      },
+      "args_ics_p_42_net_de": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "file": "Ime datoteke",
+          "headers": "Headers",
+          "impersonate": "Impersonate",
+          "method": "Metoda",
+          "offset": "Offset",
+          "params": "Parametri",
+          "regex": "Regex",
+          "split_at": "Split At",
+          "title_template": "Title Template",
+          "url": "URL",
+          "verify_ssl": "Preveri SSL",
+          "version": "Verzija",
+          "year_field": "Year Field"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used."
+        }
+      },
+      "reconfigure_ics_p_42_net_de": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "file": "Ime datoteke",
+          "headers": "Headers",
+          "impersonate": "Impersonate",
+          "method": "Metoda",
+          "offset": "Offset",
+          "params": "Parametri",
+          "regex": "Regex",
+          "split_at": "Split At",
+          "title_template": "Title Template",
+          "url": "URL",
+          "verify_ssl": "Preveri SSL",
+          "version": "Verzija",
+          "year_field": "Year Field"
+        },
+        "data_description": {}
       },
       "args_bad_wildungen_de": {
         "title": "Configure Source",
@@ -32879,11 +32920,11 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "uprn": "UPRN"
+          "address": "Naslov"
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
-          "uprn": "Vaša edinstvena referenčna številka nepremičnine (UPRN). Najdete jo na {url_www_findmyaddress_co_uk}"
+          "address": "Vaš celoten naslov."
         }
       },
       "reconfigure_nottingham_city_gov_uk": {
@@ -32891,10 +32932,10 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "uprn": "UPRN"
+          "address": "Naslov"
         },
         "data_description": {
-          "uprn": "Vaša edinstvena referenčna številka nepremičnine (UPRN). Najdete jo na {url_www_findmyaddress_co_uk}"
+          "address": "Vaš celoten naslov."
         }
       },
       "args_nuneatonandbedworth_gov_uk": {

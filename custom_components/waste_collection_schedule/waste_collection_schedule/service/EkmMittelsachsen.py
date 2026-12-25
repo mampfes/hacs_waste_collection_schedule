@@ -13,6 +13,14 @@ from datetime import date, datetime
 from typing import Any, TypeVar
 from urllib.parse import parse_qs, urlsplit
 
+from waste_collection_schedule import parsers, retrievers
+from waste_collection_schedule.exceptions import (
+    SourceArgAmbiguousWithSuggestions,
+    SourceArgumentException,
+    SourceArgumentNotFoundWithSuggestions,
+    SourceArgumentRequiredWithSuggestions,
+)
+
 URL = (
     "https://www.ekm-mittelsachsen.de/service-dienstleistungen/"
     "entsorgungstermine-abfallkalender"
@@ -222,13 +230,6 @@ def parse_response(response: Any, _source: Any = None) -> list[tuple[date, str]]
 
 def _wcs_address_error(exc: EkmAddressError) -> Exception:
     # Keep the protocol independently testable and map errors at the WCS boundary.
-    from waste_collection_schedule.exceptions import (
-        SourceArgAmbiguousWithSuggestions,
-        SourceArgumentException,
-        SourceArgumentNotFoundWithSuggestions,
-        SourceArgumentRequiredWithSuggestions,
-    )
-
     if exc.reason == "ambiguous":
         return SourceArgAmbiguousWithSuggestions(exc.field, exc.value, exc.choices)
     if exc.reason == "required":
@@ -277,8 +278,6 @@ def build_retriever():
     YearlyRetriever passes (year, context) to Request; before-lookups append
     the freshly resolved City and Street objects for that exact year.
     """
-    from waste_collection_schedule import retrievers
-
     return retrievers.YearlyRetriever(
         fetch=retrievers.Request(
             URL,
@@ -296,6 +295,4 @@ def build_retriever():
 
 def build_parser():
     """Require a valid current year; a not-yet-published next year is optional."""
-    from waste_collection_schedule import parsers
-
     return parsers.EachResponse(parse_response, skip_failures_from=1)

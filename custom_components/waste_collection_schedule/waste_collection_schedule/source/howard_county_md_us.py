@@ -1,6 +1,7 @@
 """Curbside trash and recycling for Howard County, Maryland."""
 
 import re
+from collections import Counter
 from collections.abc import Mapping, Sequence
 from datetime import date, timedelta
 from typing import Any, ClassVar, NamedTuple, TypedDict, final
@@ -44,6 +45,7 @@ _RESULT_SELECTOR = ", ".join(
     f"#{field}" for field in (_ADDRESS_ID, _SERVICE_ID, *_FIELDS)
 )
 _STREET_TYPES = {
+    "ALLEY": "ALY",
     "AVENUE": "AVE",
     # Both BLV and BLVD must match the prefix sent to FetchAddress.
     "BOULEVARD": "BLV",
@@ -55,12 +57,15 @@ _STREET_TYPES = {
     "LANE": "LN",
     "PARKWAY": "PKWY",
     "PLACE": "PL",
+    "RIDGE": "RDG",
     "ROAD": "RD",
+    "SQUARE": "SQ",
     "STREET": "ST",
     "TERRACE": "TER",
     "TRAIL": "TRL",
 }
 _DIRECTIONS = frozenset({"N", "NE", "E", "SE", "S", "SW", "W", "NW"})
+_RECORD = re.compile(r"\s+\[record ([0-9]+)\]$", re.I)
 _ZIP = re.compile(r"\b([0-9]{5})(?:-[0-9]{4})?$")
 _DATE = re.compile(r"\b([A-Za-z]+)\s+([0-9]{1,2}),\s*(20[0-9]{2})\b")
 _SLIDE = re.compile(r"\b([a-z]+)\s+collections?\s+slide\s+to\s+([a-z]+)\b", re.I)
@@ -82,8 +87,12 @@ def _street_key(street: str) -> str:
     return " ".join(parts)
 
 
-def _address_parts(address: str) -> tuple[str, str, str]:
-    street, _, locality = address.strip().partition(",")
+def _address_parts(address: str) -> tuple[str, str, str, str]:
+    address = address.strip()
+    record = _RECORD.search(address)
+    if record:
+        address = address[: record.start()]
+    street, _, locality = address.partition(",")
     prefix = _street_key(street)
     if not re.fullmatch(r"[0-9]+[A-Z]?\s+\S.*", prefix):
         raise SourceArgumentException(
@@ -95,22 +104,31 @@ def _address_parts(address: str) -> tuple[str, str, str]:
     if re.search(r"[0-9]", city):
         raise SourceArgumentException("address", "Enter a valid five-digit ZIP code.")
     city = re.sub(r"(?:^|[\s,])(?:MD|MARYLAND)$", "", city.strip(), flags=re.I)
-    return prefix, city.strip(" ,").upper(), zip_match[1] if zip_match else ""
+    return (
+        prefix,
+        city.strip(" ,").upper(),
+        zip_match[1] if zip_match else "",
+        record[1] if record else "",
+    )
 
 
 def _lookup_payload(_form: dict[str, str], *, address: str) -> dict[str, str]:
-    street, _, _ = _address_parts(address)
-    # A direction after BLV would exclude BLVD from the county's suggestions.
+    street = _address_parts(address)[0]
+    # Search a shared prefix before exact matching, even with a trailing direction.
     name, _, last = street.rpartition(" ")
-    if last in _DIRECTIONS and name.endswith(" BLV"):
-        return {"prefix": name}
+    base = name if last in _DIRECTIONS else street
+    if base.endswith(" RDG"):
+        # Some suffixless street names literally end in RIDGE.
+        return {"prefix": base.removesuffix("DG")}
+    if base.endswith(" BLV"):
+        return {"prefix": base}
     return {"prefix": street}
 
 
 def _pick_address(
     response: Response, _form: dict[str, str], *, address: str
 ) -> _Address:
-    prefix, city, zip_code = _address_parts(address)
+    prefix, city, zip_code, key = _address_parts(address)
     payload = response.json()
     rows = payload.get("d") if isinstance(payload, Mapping) else None
     if not isinstance(rows, list):
@@ -130,18 +148,21 @@ def _pick_address(
         candidate
         for candidate in candidates.values()
         if _street_key(candidate.street) == prefix
+        and (not key or candidate.key == key)
         and (not zip_code or candidate.zip_code == zip_code)
         and (not city or candidate.city.upper() == city)
     ]
     if len(matches) == 1:
         return matches[0]
 
-    suggestions = list(
-        dict.fromkeys(
-            f"{candidate.street}, {candidate.city}, {candidate.zip_code}"
-            for candidate in (matches or list(candidates.values())[:8])
-        )
-    )
+    # Identical labels need a stable choice even if the lookup order changes.
+    choices = matches or list(candidates.values())[:8]
+    labels = [f"{item.street}, {item.city}, {item.zip_code}" for item in choices]
+    counts = Counter(labels)
+    suggestions = [
+        f"{label} [record {item.key}]" if counts[label] > 1 else label
+        for label, item in zip(labels, choices, strict=True)
+    ]
     if matches:
         raise SourceArgAmbiguousWithSuggestions("address", address, suggestions)
     if suggestions:
@@ -223,6 +244,9 @@ def _holiday_date(label: str) -> date:
 
 def _holiday_shifts(tables: Sequence[Tag]) -> dict[date, date]:
     shifts: dict[date, date] = {}
+    # Monday holidays can still move Friday pickups to Saturday.
+    today = date.today()
+    week_start = today - timedelta(days=today.weekday())
     found_row = False
     for table in tables:
         headings = [
@@ -241,10 +265,12 @@ def _holiday_shifts(tables: Sequence[Tag]) -> dict[date, date]:
             holiday = _holiday_date(
                 cells[headings.index("holiday")].get_text(" ", strip=True)
             )
+            found_row = True
+            if holiday < week_start:
+                continue
             rule = cells[headings.index("curbside collections")].get_text(
                 " ", strip=True
             )
-            found_row = True
             if rule.casefold().rstrip(".") == "no change to collections":
                 continue
             pairs = _SLIDE.findall(rule)
@@ -316,6 +342,7 @@ class Source(BaseSource):
     DESCRIPTION = "Howard County, Maryland curbside trash and recycling schedules."
     URL = f"{_SITE}/trash-recycling"
     COUNTRY = "us"
+    SOURCE_CODEOWNERS: ClassVar[list[str]] = ["@sclutzo"]
     PARAMS = (street_address(),)
     WASTE_TYPES: ClassVar[list[wt.WasteType]] = list(_FIELDS.values())
     HOWTO: ClassVar[dict[str, str]] = {

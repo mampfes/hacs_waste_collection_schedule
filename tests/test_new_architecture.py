@@ -1400,6 +1400,152 @@ class TestIndexAndYearlyFetch:
         source.session.get.return_value.raise_for_status.assert_called_once()
 
 
+class TestYearlyRetriever:
+    """retrievers.YearlyRetriever year rollover and fallback behavior."""
+
+    @freeze_time("2026-12-22")
+    def test_falls_back_to_next_year_when_current_year_fails_in_rollover_month(self):
+        from waste_collection_schedule import retrievers
+
+        next_year_response = MagicMock(name="resp_2027")
+        requested_years: list[int] = []
+
+        def fetch(source, year, context):
+            requested_years.append(year)
+            if year == 2026:
+                raise LookupError("no remaining collections in 2026")
+            return next_year_response
+
+        retriever = retrievers.YearlyRetriever(fetch=fetch, rollover_month=12)
+        assert retriever(MagicMock()) == [next_year_response]
+        assert requested_years == [2026, 2027]
+
+    @freeze_time("2026-12-22")
+    def test_reraises_current_year_error_when_both_years_fail(self):
+        from waste_collection_schedule import retrievers
+        from waste_collection_schedule.exceptions import (
+            SourceArgumentNotFoundWithSuggestions,
+        )
+
+        requested_years: list[int] = []
+
+        def fetch(source, year, context):
+            requested_years.append(year)
+            if year == 2026:
+                raise SourceArgumentNotFoundWithSuggestions("house_number", 999, [])
+            raise ValueError("next year not published yet")
+
+        retriever = retrievers.YearlyRetriever(fetch=fetch, rollover_month=1)
+        with pytest.raises(SourceArgumentNotFoundWithSuggestions) as raised:
+            retriever(MagicMock())
+        assert raised.value.argument == "house_number"
+        assert requested_years == [2026, 2027]
+
+    @freeze_time("2026-06-15")
+    def test_does_not_try_next_year_before_rollover_month(self):
+        from waste_collection_schedule import retrievers
+
+        requested_years: list[int] = []
+
+        def fetch(source, year, context):
+            requested_years.append(year)
+            raise LookupError("missing")
+
+        retriever = retrievers.YearlyRetriever(fetch=fetch, rollover_month=12)
+        with pytest.raises(LookupError):
+            retriever(MagicMock())
+        assert requested_years == [2026]
+
+    @freeze_time("2026-12-22")
+    def test_keeps_current_year_when_next_year_fails(self):
+        from waste_collection_schedule import retrievers
+
+        current_response = MagicMock(name="resp_2026")
+
+        def fetch(source, year, context):
+            if year == 2026:
+                return current_response
+            raise ValueError("not published yet")
+
+        retriever = retrievers.YearlyRetriever(fetch=fetch, rollover_month=12)
+        assert retriever(MagicMock()) == [current_response]
+
+    @freeze_time("2026-12-22")
+    def test_awb_oldenburg_returns_next_year_when_current_year_has_no_export_link(
+        self,
+    ):
+        from waste_collection_schedule.exceptions import (
+            SourceArgumentNotFoundWithSuggestions,
+        )
+        from waste_collection_schedule.source.awb_oldenburg_de import Source
+
+        form_html = (
+            "<form></form>"
+            '<form action="/abfuhrkalender.html">'
+            '<input type="hidden" name="__csrf" value="tok"/>'
+            '<select name="tx_collectioncalendar_collectioncalendar[street]">'
+            '<option value="42">Friedhofsweg</option>'
+            "</select>"
+            '<select name="tx_collectioncalendar_collectioncalendar[year]">'
+            '<option value="2026">2026</option>'
+            '<option value="2027">2027</option>'
+            "</select>"
+            "</form>"
+        )
+        empty_result_html = "<html><body><p>No upcoming dates</p></body></html>"
+        export_result_html = (
+            '<html><body><a href="/exportIcs?year=2027">Export</a></body></html>'
+        )
+        ics_2027 = (
+            "BEGIN:VCALENDAR\r\n"
+            "VERSION:2.0\r\n"
+            "BEGIN:VEVENT\r\n"
+            "DTSTART;VALUE=DATE:20270104\r\n"
+            "SUMMARY:Restabfall\r\n"
+            "END:VEVENT\r\n"
+            "END:VCALENDAR\r\n"
+        )
+
+        def fake_get(url, **_):
+            resp = MagicMock()
+            resp.raise_for_status = MagicMock()
+            if "exportIcs" in url:
+                resp.text = ics_2027
+                resp.content = ics_2027.encode()
+            else:
+                resp.text = form_html
+            return resp
+
+        def fake_post(url, data=None, **_):
+            resp = MagicMock()
+            resp.raise_for_status = MagicMock()
+            year = (data or {}).get("tx_collectioncalendar_collectioncalendar[year]")
+            resp.text = export_result_html if year == "2027" else empty_result_html
+            return resp
+
+        src = Source(street="Friedhofsweg", house_number=30)
+        session = MagicMock()
+        session.get.side_effect = fake_get
+        session.post.side_effect = fake_post
+        src._session = session
+
+        collections = src.fetch()
+        assert len(collections) == 1
+        assert collections[0].date == datetime.date(2027, 1, 4)
+
+        # Invalid house number: neither year has an export link -> still raises.
+        def fake_post_both_empty(url, data=None, **_):
+            resp = MagicMock()
+            resp.raise_for_status = MagicMock()
+            resp.text = empty_result_html
+            return resp
+
+        session.post.side_effect = fake_post_both_empty
+        with pytest.raises(SourceArgumentNotFoundWithSuggestions) as raised:
+            src.fetch()
+        assert raised.value.argument == "house_number"
+
+
 class TestDeclaredRequests:
     """retrievers.Request, Lookup, Chain and Suggestions (#7139)."""
 

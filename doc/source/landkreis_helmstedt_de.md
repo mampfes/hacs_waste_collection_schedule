@@ -18,7 +18,6 @@ waste_collection_schedule:
         altpapier: ALTPAPIER
         bioabfall: BIOABFALL
         gelbe_tonne: GELBE_TONNE
-        gelber_sack: GELBER_SACK
 ```
 
 ### Configuration Variables
@@ -38,9 +37,6 @@ waste_collection_schedule:
 **gelbe_tonne**  
 *(string) (optional)*
 
-**gelber_sack**  
-*(string) (optional)*
-
 ## Example
 
 ```yaml
@@ -57,4 +53,4 @@ waste_collection_schedule:
 
 ## How to get the source arguments
 
-Visit https://www.landkreis-helmstedt.de/portal/seiten/abfuhrkalender-900000002-34150.html and get the name of the ICS calendar for your municipality (without year and file extension), then open the related PDF calendar and find the collection areas. For the Gelbe Tonne, open your municipality's calendar on https://prezero.com/de/landkreis-helmstedt and look up your area (Gebiet) in the street list on its last page. Gelber Sack is only used while the county calendar still lists it.
+Visit https://www.landkreis-helmstedt.de/portal/seiten/abfuhrkalender-900000002-34150.html and get the name of the ICS calendar for your municipality (without year and file extension), then open the related PDF calendar and find the collection areas. For the Gelbe Tonne, open your municipality's calendar on https://prezero.com/de/landkreis-helmstedt and look up your area (Gebiet) in the street list on its last page. Its area numbers differ from the former Gelber Sack areas.

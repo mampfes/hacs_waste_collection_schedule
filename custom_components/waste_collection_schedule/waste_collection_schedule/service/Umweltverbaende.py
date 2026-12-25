@@ -100,6 +100,8 @@ _LOCATION_KEYS = (
 
 _NONCE = re.compile(r'"nonce":"([a-zA-Z0-9]+)"')
 
+_FORMAT_OR_YEAR = re.compile(r"\b(?:ics|20\d\d)\b", re.IGNORECASE)
+
 
 class Schedule(NamedTuple):
     """What the retriever found: ``(date, label)`` rows."""
@@ -162,6 +164,15 @@ def _old_date(text: str) -> date:
     return datetime.strptime(text.strip().strip(",:"), "%d.%m.%Y").date()
 
 
+def calendar_name(text: str) -> str:
+    """A calendar's name without its file format and year.
+
+    "ICS Abfuhrbereich 1", "Abfuhrbereich 1 ICS 2026" and "Abfuhrbereich 1 ICS
+    2027" are the same calendar: a site that lists two years has one link each.
+    """
+    return " ".join(_FORMAT_OR_YEAR.sub(" ", text).split()) or text.strip()
+
+
 def ics_links(scope: Any, base: str) -> dict[str, str]:
     """The ``.ics`` links (by link text) inside a soup scope."""
     links: dict[str, str] = {}
@@ -182,7 +193,7 @@ def ics_links(scope: Any, base: str) -> dict[str, str]:
 def choose_ics_links(
     soup: Any, base: str, municipal: str | None, calendars: list[str] | None
 ) -> list[str]:
-    """The ICS links of the configured municipal and calendar(s).
+    """The ICS links of the configured municipal and calendar(s), of every year.
 
     Raises ``LookupError`` when the page carries no ICS link at all, so the caller
     can read the page as the form variant instead.
@@ -217,23 +228,37 @@ def choose_ics_links(
     if not links:
         raise LookupError("no ics links")
 
+    # One calendar can have a link per year.
+    by_name: dict[str, list[str]] = {}
+    for name, url in links.items():
+        by_name.setdefault(calendar_name(name), []).append(url)
+
     chosen: list[str] = []
     if calendars:
-        for cal in calendars:
-            chosen += [u for n, u in links.items() if same(cal, n)]
+        wanted = [calendar_name(cal) for cal in calendars]
+        for cal in wanted:
+            chosen += [u for n, urls in by_name.items() if same(cal, n) for u in urls]
         if not chosen:
-            for cal in calendars:
-                chosen += [u for n, u in links.items() if bounded_substring(cal, n)]
-        if not chosen and len(links) == 1:
+            for cal in wanted:
+                chosen += [
+                    u
+                    for n, urls in by_name.items()
+                    if bounded_substring(cal, n)
+                    for u in urls
+                ]
+        if not chosen and len(by_name) == 1:
             chosen = list(links.values())
-    elif len(links) == 1:
+    elif len(by_name) == 1:
         chosen = list(links.values())
     else:
-        raise SourceArgumentRequiredWithSuggestions("calendar", None, list(links))
+        raise SourceArgumentRequiredWithSuggestions("calendar", None, list(by_name))
 
     if not chosen:
-        raise SourceArgumentNotFoundWithSuggestions("calendar", calendars, list(links))
-    return chosen
+        raise SourceArgumentNotFoundWithSuggestions(
+            "calendar", calendars, list(by_name)
+        )
+    # Two configured names can mean the same calendar ("... 2026", "... 2027").
+    return list(dict.fromkeys(chosen))
 
 
 class UmweltverbaendeRetriever(RetrieverFunc):
@@ -287,22 +312,54 @@ class UmweltverbaendeRetriever(RetrieverFunc):
             raise SourceArgumentNotFoundWithSuggestions(
                 self.district, district, list(DISTRICTS)
             )
-        self._session = source.session
-        self._district = district
-        self._home = f"https://{district}.umweltverbaende.at/"
-        self._municipal = params.get(self.municipal)
-        self._args = {k: params.get(v) for k, v in self.fields.items()}
         cal = params.get(self.calendar)
-        self._calendars = (
+        calendars = (
             [c.lower() for c in cal]
             if isinstance(cal, list)
             else [cal.lower()]
             if cal
             else None
         )
-        self._sep = params.get(self.title_separator) or ":"
-        self._split = params.get(self.splitter)
+        return _Fetch(
+            session=source.session,
+            district=district,
+            municipal=params.get(self.municipal),
+            args={k: params.get(v) for k, v in self.fields.items()},
+            calendars=calendars,
+            separator=params.get(self.title_separator) or ":",
+            splitter=params.get(self.splitter),
+        ).schedule()
 
+
+class _Fetch:
+    """One fetch of one source.
+
+    The retriever is a class attribute shared by every instance of the source,
+    and two of them can fetch at the same time, so nothing about a fetch may be
+    kept on the retriever.
+    """
+
+    def __init__(
+        self,
+        *,
+        session: Any,
+        district: str,
+        municipal: str | None,
+        args: dict[str, str | None],
+        calendars: list[str] | None,
+        separator: str,
+        splitter: str | None,
+    ):
+        self._session = session
+        self._district = district
+        self._home = f"https://{district}.umweltverbaende.at/"
+        self._municipal = municipal
+        self._args = args
+        self._calendars = calendars
+        self._sep = separator
+        self._split = splitter
+
+    def schedule(self) -> Schedule:
         page = self._find_collection_page()
         now = datetime.now()
         years = [now.year] + ([now.year + 1] if now.month == 12 else [])

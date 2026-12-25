@@ -26,6 +26,13 @@
     },
     "urls": {}
   },
+  "alpineshire_vic_gov_au": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/alpineshire_vic_gov_au.md",
+    "howto": {
+      "en": "Enter your address as listed in the [Alpine Shire Council address lookup](https://www.alpineshire.vic.gov.au/address-lookup), e.g. '12 CHURCHILL AVENUE BRIGHT 3741'."
+    },
+    "urls": {}
+  },
   "armadale_wa_gov_au": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/armadale_wa_gov_au.md",
     "howto": {},
@@ -1215,8 +1222,8 @@
   "baden_umweltverbaende_at": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/baden_umweltverbaende_at.md",
     "howto": {
-      "de": "Geben Sie Ihre Gemeinde (`region`) so an, wie sie auf https://baden.umweltverbaende.at/ aufgeführt ist. Hat die Gemeinde mehrere Abfuhrbereiche, ist zusätzlich `calendar` nötig, der Name des Kalenders wie dort aufgeführt (zum Beispiel `ICS Abfuhrbereich 1`). Die Fehlermeldung nennt die gültigen Werte. Die Quelle `umweltverbaende_at` bedient diesen Verband ebenfalls.",
-      "en": "Enter your municipality (`region`) as it is listed at https://baden.umweltverbaende.at/. A municipality with several collection areas also needs `calendar`, the calendar's name as listed there (for example `ICS Abfuhrbereich 1`). The error message lists the valid values. The `umweltverbaende_at` source serves this district too."
+      "de": "Geben Sie Ihre Gemeinde (`region`) so an, wie sie auf https://baden.umweltverbaende.at/ aufgeführt ist. Hat die Gemeinde mehrere Abfuhrbereiche, ist zusätzlich `calendar` nötig, der Name des Kalenders wie dort aufgeführt, ohne „ICS“ und Jahreszahl (zum Beispiel `Abfuhrbereich 1`). Die Fehlermeldung nennt die gültigen Werte. Die Quelle `umweltverbaende_at` bedient diesen Verband ebenfalls.",
+      "en": "Enter your municipality (`region`) as it is listed at https://baden.umweltverbaende.at/. A municipality with several collection areas also needs `calendar`, the calendar's name as listed there, without \"ICS\" and the year (for example `Abfuhrbereich 1`). The error message lists the valid values. The `umweltverbaende_at` source serves this district too."
     },
     "urls": {}
   },
@@ -3597,8 +3604,8 @@
   "landkreis_helmstedt_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/landkreis_helmstedt_de.md",
     "howto": {
-      "de": "Öffne https://www.landkreis-helmstedt.de/portal/seiten/abfuhrkalender-900000002-34150.html und finde den Namen des ICS-Kalenders deiner Gemeinde heraus (ohne Jahr und Dateiendung). Öffne danach den PDF-Kalender und suche die passenden Abfuhrgebiete. Für die Gelbe Tonne öffne den Kalender deiner Gemeinde auf https://prezero.com/de/landkreis-helmstedt und suche dein Gebiet in der Straßenliste auf der letzten Seite. Gelber Sack wird nur genutzt, solange der Kalender des Landkreises ihn enthält.",
-      "en": "Visit https://www.landkreis-helmstedt.de/portal/seiten/abfuhrkalender-900000002-34150.html and get the name of the ICS calendar for your municipality (without year and file extension), then open the related PDF calendar and find the collection areas. For the Gelbe Tonne, open your municipality's calendar on https://prezero.com/de/landkreis-helmstedt and look up your area (Gebiet) in the street list on its last page. Gelber Sack is only used while the county calendar still lists it."
+      "de": "Öffne https://www.landkreis-helmstedt.de/portal/seiten/abfuhrkalender-900000002-34150.html und finde den Namen des ICS-Kalenders deiner Gemeinde heraus (ohne Jahr und Dateiendung). Öffne danach den PDF-Kalender und suche die passenden Abfuhrgebiete. Für die Gelbe Tonne öffne den Kalender deiner Gemeinde auf https://prezero.com/de/landkreis-helmstedt und suche dein Gebiet in der Straßenliste auf der letzten Seite. Die Gebietsnummern weichen von den früheren Gelber-Sack-Gebieten ab.",
+      "en": "Visit https://www.landkreis-helmstedt.de/portal/seiten/abfuhrkalender-900000002-34150.html and get the name of the ICS calendar for your municipality (without year and file extension), then open the related PDF calendar and find the collection areas. For the Gelbe Tonne, open your municipality's calendar on https://prezero.com/de/landkreis-helmstedt and look up your area (Gebiet) in the street list on its last page. Its area numbers differ from the former Gelber Sack areas."
     },
     "urls": {}
   },
@@ -3887,6 +3894,14 @@
     "howto": {
       "de": "Straße genau wie in der Auswahl auf https://www.ansbach.de/B%C3%BCrger/Umwelt-Natur/Abfall-Recycling/Abfuhrpl%C3%A4ne angeben (z. B. 'Feuchtwanger Straße'). Für die Stadtteile Bernhardswinden, Brodswinden, Claffheim, Elpersdorf, Höfstetten, Kaltengreuth, Meinhardswinden, Neuses, Obereichenbach und Schalkhausen den Stadtteilnamen angeben.",
       "en": "Enter the street exactly as listed on https://www.ansbach.de/B%C3%BCrger/Umwelt-Natur/Abfall-Recycling/Abfuhrpl%C3%A4ne (e.g. 'Feuchtwanger Straße'). For the districts Bernhardswinden, Brodswinden, Claffheim, Elpersdorf, Höfstetten, Kaltengreuth, Meinhardswinden, Neuses, Obereichenbach and Schalkhausen enter the district name instead."
+    },
+    "urls": {}
+  },
+  "ics_p_42_net_de": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/ics/p_42_net_de.md",
+    "howto": {
+      "de": "- Öffnen Sie <https://www.p-42.net/cal/sansbcal/> und wählen Sie Ihre Straße aus.\n- Kopieren Sie die Linkadresse von `Kalender abonnieren`.\n- Ersetzen Sie `webcal://` durch `https://` und verwenden Sie den Link als Parameter `url`.\n- Lassen Sie den Parameter `regex` unverändert.\n",
+      "en": "- Open <https://www.p-42.net/cal/sansbcal/> and select your street.\n- Copy the link address of `Kalender abonnieren`.\n- Replace `webcal://` with `https://` and use the link as the `url` parameter.\n- Keep the `regex` parameter to remove the street name.\n"
     },
     "urls": {}
   },
@@ -8205,10 +8220,10 @@
   },
   "nottingham_city_gov_uk": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/nottingham_city_gov_uk.md",
-    "howto": {},
-    "urls": {
-      "url_www_findmyaddress_co_uk": "https://www.findmyaddress.co.uk/"
-    }
+    "howto": {
+      "en": "Visit https://www.nottinghamcity.gov.uk/information-for-residents/bin-and-rubbish-collections/check-my-bin-collection-day/ and type your address into the search to see the exact wording, then use the same here. House number and street (e.g. '12 Example Street') work; for a flat, include the flat (e.g. 'Flat 1, 12 Example Street'). A UPRN or a postcode on its own does not work. Garden waste dates are listed for every address, but are only collected if you subscribe. If you don't, hide that waste type in the options."
+    },
+    "urls": {}
   },
   "nuneatonandbedworth_gov_uk": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/nuneatonandbedworth_gov_uk.md",
@@ -9088,7 +9103,7 @@
   "anne_arundel_county_md_us": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/anne_arundel_county_md_us.md",
     "howto": {
-      "en": "Enter the house number and street as shown in county records, followed by a comma and ZIP code. Include a street suffix if the address has one. City and state are optional. Abbreviate a directional prefix, such as N or NW. Dates for years without a published county holiday schedule are provisional."
+      "en": "Enter the house number and street as shown in county records, followed by a comma and ZIP code. Include a street suffix if the address has one. For example, enter 580 Broadneck Road, 21409. City and state are optional. Abbreviate a directional prefix, such as N or NW. Dates for years without a published county holiday schedule are provisional."
     },
     "urls": {}
   },
