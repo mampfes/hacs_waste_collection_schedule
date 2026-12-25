@@ -110,6 +110,7 @@ from waste_collection_schedule.exceptions import (
     SourceArgumentRequiredWithSuggestions,
 )
 from waste_collection_schedule.parsers import Parser
+from waste_collection_schedule.service.HuStreetTable import Listing, read_day_table
 from waste_collection_schedule.service.ICS import IcsEvent
 
 if TYPE_CHECKING:
@@ -5615,6 +5616,58 @@ def _lookup_street(
     return True, name, found, False
 
 
+class _TableList(NamedTuple):
+    """A street list published apart from the calendar, for one settlement."""
+
+    entries: list[_Entry]
+    # The years the list names, empty where it names none.
+    years: frozenset[int]
+
+
+def _table_entry(listing: Listing) -> _Entry:
+    if listing.weekday is None:
+        return _Entry(listing.name, frozenset(), True)
+    days = frozenset({listing.weekday})
+    if listing.numbers is None:
+        return _Entry(listing.name, days, listing.partial)
+    runs = None if listing.partial else _house_runs(listing.numbers)
+    if runs is None:
+        return _Entry(listing.name, days, True)
+    return _Entry(listing.name, days, True, houses=runs, plain=listing.name)
+
+
+def _table_list(layout: PdfWordLayout, settlement: str) -> _TableList | None:
+    """The list in ``layout``, ``None`` unless it reads whole and is this town's."""
+    read = read_day_table(layout)
+    if read is None:
+        return None
+    title, listings = read
+    # ("Tiszafüred" also serves as the page of its outlying parts, whose
+    # streets it does not say it lists.)
+    if _letters(title) != _letters(settlement):
+        return None
+    text = "\n".join(line.text for line in layout.lines)
+    years = frozenset(int(y) for y in re.findall(r"\b20\d\d\b", text))
+    return _TableList([_table_entry(listing) for listing in listings], years)
+
+
+# The mixed line naming its weekdays and nothing else but a remark in brackets
+# ("KEDD, PÉNTEK (VÁLTOZÁS! A HÉTFŐI GYŰJTÉST, PÉNTEKEN VÉGEZZÜK)").
+_PRINTED_DAYS = re.compile(
+    rf"\s*(?P<days>{_DAY_NAME}(?:\s*(?:[;,]|és)\s*{_DAY_NAME})+)"
+    r"\s*[;,]?\s*(?:\([^()]*\)\s*)?",
+    re.IGNORECASE,
+)
+
+
+def _printed_days(text: str) -> frozenset[int]:
+    """The weekdays of a mixed line that names several, else none."""
+    match = _MIXED_DAY.search(text)
+    note = _MIXED_DAY_END.split(match[1], maxsplit=1)[0] if match else ""
+    printed = _PRINTED_DAYS.fullmatch(re.sub(r"\s+", " ", note))
+    return _weekdays_in(printed["days"]) if printed else frozenset()
+
+
 # Békésszentandrás: "K2 – Kedd: Ady Endre utca, …" on the back page.
 _CODE_SECTION = re.compile(
     rf"^(?P<code>K\d)\s*[–-]\s*{_DAY_NAME}(?:\s*\([^)]*\))?\s*:", re.IGNORECASE
@@ -5981,6 +6034,7 @@ def read_document(
     argument: str = "municipality",
     back: PdfWordLayout | None = None,
     house: int | None = None,
+    table: _TableList | None = None,
 ) -> Document:
     # Ruled borders (stroke-only paths) only tell the cells of a rule in
     # words; everything else reads the filled cells.
@@ -6072,8 +6126,14 @@ def read_document(
     moves = _move_notices(re.sub(r"\s+", " ", text), number)
     _apply_notices(document, moves)
     if by_street and street:
+        # A list of its own only serves a calendar that has none, and only for
+        # its year.
+        listed = None
+        if table and not document.street_list:
+            if not table.years or table.years == {document.year}:
+                listed = table.entries
         document.rows += _read_street(
-            layout, text, document, settlement, street, moves, back, house
+            layout, text, document, settlement, street, moves, back, house, listed
         )
     if street:
         document.rows += _read_street_rounds(
@@ -6154,15 +6214,35 @@ def _read_street(
     moves: Sequence[_Move],
     back: PdfWordLayout | None = None,
     number: int | None = None,
+    table: Sequence[_Entry] | None = None,
 ) -> list[tuple[datetime.date, str, str]]:
-    """The mixed round of one street, from the PDF's street list."""
-    entries = _back_streets(back) if back else _street_entries(layout)
+    """The mixed round of one street, from the PDF's street list.
+
+    ``table`` is a list published apart from the PDF: it only gives a street's
+    weekday where the PDF's mixed line prints that weekday too.
+    """
+    entries: list[_Entry] | None
+    if table is not None:
+        printed = _printed_days(text)
+        if not printed:
+            return []
+        entries = list(table)
+    else:
+        entries = _back_streets(back) if back else _street_entries(layout)
     if entries is None:
         return []
     document.streets = sorted(_streets_of(entries))
     document.listed, _name, entry, needs = _lookup_street(entries, street, number)
     document.needs_number |= needs
     if entry is None:
+        return []
+    if table is not None and not entry.days <= printed:
+        _LOGGER.warning(
+            "%s: the street list's day is not one the %s calendar prints, so "
+            "no mixed waste dates are given for that year",
+            street,
+            document.year,
+        )
         return []
     flat = re.sub(r"\s+", " ", text)
     # ("A 2026-os gyűjtési napok a 2. héten lépnek érvénybe": last year's
@@ -6518,6 +6598,10 @@ class GridCalendarParser(Parser["list[IcsEvent]"]):
             number, for streets the PDF splits by it, or ``None``. Only the
             leading digits count ("12/A" is 12).
         min_words: minimum number of words a calendar PDF must contain.
+        street_lists: pattern a response's URL matches when it is a street
+            list published apart from the calendar (see
+            :mod:`~waste_collection_schedule.service.HuStreetTable`), or
+            ``None``. A list that cannot be read whole is ignored.
     """
 
     def __init__(
@@ -6528,6 +6612,7 @@ class GridCalendarParser(Parser["list[IcsEvent]"]):
         street: str | None = None,
         house_number: str | None = None,
         min_words: int = 50,
+        street_lists: str | None = None,
     ) -> None:
         self.municipality = municipality
         self.district = district
@@ -6538,6 +6623,22 @@ class GridCalendarParser(Parser["list[IcsEvent]"]):
         )
         # For a back page drawn as a form, read only where a street needs it.
         self.form = parsers.PdfWordLayoutParser(include_form_text=True)
+        self.street_lists = (
+            re.compile(street_lists, re.IGNORECASE) if street_lists else None
+        )
+
+    def _table(
+        self, lists: Sequence[Any], settlement: str, source: BaseSource | None
+    ) -> _TableList | None:
+        for item in lists:
+            try:
+                for layout in self.layout(item, source):
+                    table = _table_list(layout, settlement)
+                    if table:
+                        return table
+            except Exception as error:
+                _LOGGER.warning("The street list could not be read: %s", error)
+        return None
 
     def _back(
         self, item: Any, layout: PdfWordLayout, source: BaseSource | None
@@ -6566,6 +6667,18 @@ class GridCalendarParser(Parser["list[IcsEvent]"]):
         responses = response if isinstance(response, (list, tuple)) else [response]
         documents: list[Document] = []
         unread: list[tuple[int | None, Exception]] = []
+        lists = [
+            item
+            for item in responses
+            if self.street_lists
+            and self.street_lists.search(str(getattr(item, "url", "")))
+        ]
+        responses = [item for item in responses if item not in lists]
+        table = (
+            self._table(lists, params.get(self.municipality) or "", source)
+            if street
+            else None
+        )
         for item in responses:
             try:
                 documents += [
@@ -6576,6 +6689,7 @@ class GridCalendarParser(Parser["list[IcsEvent]"]):
                         self.municipality,
                         self._back(item, layout, source) if street else None,
                         number,
+                        table,
                     )
                     for layout in self.layout(item, source)
                 ]

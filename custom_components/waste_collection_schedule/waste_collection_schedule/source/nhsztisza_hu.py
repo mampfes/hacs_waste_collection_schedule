@@ -23,8 +23,16 @@ In Karcag, Kisújszállás and Túrkeve the mixed-waste day is the weekday in th
 district name. Karcag and Kisújszállás also list the streets of each district,
 so ``street`` (as printed) can be entered instead of ``district``; where the
 list splits a street by house number (Karcag "Nyár utca"), ``house_number`` is
-needed too. Túrkeve needs ``district``. In the route towns it is not returned where the calendar prints
-several weekdays.
+needed too. Túrkeve needs ``district``.
+
+In the route towns and others whose calendar prints several weekdays, the day
+is read from the street list the settlement page links ("Utcajegyzék a
+kommunális hulladék begyűjtéséhez", read by
+:mod:`~waste_collection_schedule.service.HuStreetTable`): it is fetched with
+the calendars when ``street`` is given, and serves only the settlement it is
+headed with, not its outlying parts. A street gets the dates only where its
+listed weekday is one the calendar prints (Fegyvernek 2027 no longer prints
+Monday).
 """
 
 from __future__ import annotations
@@ -45,6 +53,7 @@ from waste_collection_schedule.config_params import (
 )
 from waste_collection_schedule.exceptions import SourceArgumentNotFoundWithSuggestions
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.service import HuStreetTable as tables
 from waste_collection_schedule.transformers import ICSTransformer
 
 _SELECTOR_URL = (
@@ -83,8 +92,21 @@ def _settlement_page(response: Any, *_keys: Any, **params: Any) -> str:
     return pages[max(parents, key=len)]
 
 
+def _street_lists(response: Any) -> list[str]:
+    """The street lists the settlement page links."""
+    urls = [
+        urljoin(str(response.url), str(anchor["href"]))
+        for anchor in parsers.HtmlParser("a[href]")(response)
+        if anchor.get_text(" ", strip=True).startswith("Utcajegyzék")
+    ]
+    return list(dict.fromkeys(u for u in urls if re.search(tables.LIST_URL, u, re.I)))
+
+
 def _calendars(response: Any, *_keys: Any, **params: Any) -> list[str]:
-    """The settlement's calendars from this year on (else the newest year)."""
+    """The settlement's calendars from this year on (else the newest year).
+
+    With a street, the settlement page's street list follows them.
+    """
     by_year: dict[int, dict[str, str]] = {}
     printed: dict[str, str] = {}
     for anchor in parsers.HtmlParser("a[href]")(response):
@@ -119,6 +141,8 @@ def _calendars(response: Any, *_keys: Any, **params: Any) -> list[str]:
                 params.get("municipality"),
                 sorted(label for label in printed.values() if label),
             )
+    if params.get("street"):
+        urls.extend(_street_lists(response))
     return urls
 
 
@@ -151,6 +175,7 @@ class Source(BaseSource):
             "municipality": "Karcag",
             "district": "Szerdai körzet",
         },
+        "Abádszalók street": {"municipality": "Abádszalók", "street": "Aba út"},
         "Karcag street and house number": {
             "municipality": "Karcag",
             "street": "Nyár utca",
@@ -160,6 +185,10 @@ class Source(BaseSource):
 
     ERROR_TEST_CASES: ClassVar[dict] = {
         "Tiszafüred without district": {"municipality": "Tiszafüred"},
+        "Abádszalók unknown street": {
+            "municipality": "Abádszalók",
+            "street": "Nincsilyen utca",
+        },
     }
 
     PARAMS = (
@@ -186,7 +215,11 @@ class Source(BaseSource):
             "is taken from that weekday. In Karcag and Kisújszállás you can "
             "instead enter 'Street' as printed in the calendar's street list "
             "(e.g. Kisújszállás 'Apafi utca'), with 'House number' where the "
-            "list splits the street (e.g. Karcag 'Nyár utca' 34)."
+            "list splits the street (e.g. Karcag 'Nyár utca' 34). Where the "
+            "calendar prints several mixed waste weekdays (e.g. Abádszalók, "
+            "Tiszacsege, Füzesabony), enter 'Street' exactly as printed in the "
+            "'Utcajegyzék' linked on your settlement page (e.g. Abádszalók "
+            "'Ady Endre') to get the mixed waste dates."
         ),
     }
 
@@ -198,7 +231,9 @@ class Source(BaseSource):
         targets=lambda source, context: context[1],
         fetch=retrievers.Request(lambda url, context, **_: url),
     )
-    parse = grid.GridCalendarParser(street="street", house_number="house_number")
+    parse = grid.GridCalendarParser(
+        street="street", house_number="house_number", street_lists=tables.LIST_URL
+    )
     transform = ICSTransformer(
         type_value_map={
             grid.MIXED: wt.GENERAL_WASTE,
