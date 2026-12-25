@@ -19968,6 +19968,30 @@
           "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy."
         }
       },
+      "args_aimag_it": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "business": "Business",
+          "district": "Dzielnica",
+          "municipality": "Gmina"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło."
+        }
+      },
+      "reconfigure_aimag_it": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "business": "Business",
+          "district": "Dzielnica",
+          "municipality": "Gmina"
+        },
+        "data_description": {}
+      },
       "args_satservizi_it": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",

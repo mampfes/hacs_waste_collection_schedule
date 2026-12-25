@@ -25883,6 +25883,12 @@
       "id": "siunet_it"
     },
     {
+      "title": "AIMAG",
+      "module": "aimag_it",
+      "default_params": {},
+      "id": "aimag_it"
+    },
+    {
       "title": "Airuno",
       "module": "siunet_it",
       "default_params": {
@@ -28309,6 +28315,14 @@
       "id": "etraspa_it"
     },
     {
+      "title": "Campogalliano",
+      "module": "aimag_it",
+      "default_params": {
+        "municipality": "Campogalliano"
+      },
+      "id": "aimag_it"
+    },
+    {
       "title": "Campolieto - Smaltimenti Sud",
       "module": "junker_app",
       "default_params": {},
@@ -28321,6 +28335,14 @@
         "municipality": "CAMPOSAMPIERO"
       },
       "id": "etraspa_it"
+    },
+    {
+      "title": "Camposanto",
+      "module": "aimag_it",
+      "default_params": {
+        "municipality": "Camposanto"
+      },
+      "id": "aimag_it"
     },
     {
       "title": "Cancello ed Arnone - WM Magenta Srl",
@@ -28720,6 +28742,14 @@
         "comune": "Carpeneto"
       },
       "id": "econetsrl_eu"
+    },
+    {
+      "title": "Carpi",
+      "module": "aimag_it",
+      "default_params": {
+        "municipality": "Carpi"
+      },
+      "id": "aimag_it"
     },
     {
       "title": "Carpiano",
@@ -29688,6 +29718,14 @@
       "id": "siunet_it"
     },
     {
+      "title": "Cavezzo",
+      "module": "aimag_it",
+      "default_params": {
+        "municipality": "Cavezzo"
+      },
+      "id": "aimag_it"
+    },
+    {
       "title": "Cavriago",
       "module": "irenambiente_it",
       "default_params": {
@@ -30485,6 +30523,14 @@
         "city": "Concesio"
       },
       "id": "apricaspa_it"
+    },
+    {
+      "title": "Concordia sulla Secchia",
+      "module": "aimag_it",
+      "default_params": {
+        "municipality": "Concordia sulla Secchia"
+      },
+      "id": "aimag_it"
     },
     {
       "title": "Concorezzo",
@@ -34080,6 +34126,14 @@
       "id": "mantovaambiente_it"
     },
     {
+      "title": "Medolla",
+      "module": "aimag_it",
+      "default_params": {
+        "municipality": "Medolla"
+      },
+      "id": "aimag_it"
+    },
+    {
       "title": "Meina",
       "module": "consorziomedionovarese_it",
       "default_params": {
@@ -34300,6 +34354,14 @@
       "module": "junker_app",
       "default_params": {},
       "id": "junker_app"
+    },
+    {
+      "title": "Mirandola",
+      "module": "aimag_it",
+      "default_params": {
+        "municipality": "Mirandola"
+      },
+      "id": "aimag_it"
     },
     {
       "title": "Misinto",
@@ -35266,6 +35328,14 @@
       "module": "junker_app",
       "default_params": {},
       "id": "junker_app"
+    },
+    {
+      "title": "Novi di Modena",
+      "module": "aimag_it",
+      "default_params": {
+        "municipality": "Novi di Modena"
+      },
+      "id": "aimag_it"
     },
     {
       "title": "Noviglio",
@@ -38103,6 +38173,14 @@
       "id": "cogesa_it"
     },
     {
+      "title": "San Felice sul Panaro",
+      "module": "aimag_it",
+      "default_params": {
+        "municipality": "San Felice sul Panaro"
+      },
+      "id": "aimag_it"
+    },
+    {
       "title": "San Ferdinando Di Puglia",
       "module": "siunet_it",
       "default_params": {
@@ -38323,6 +38401,22 @@
         "city": "San Polo D'Enza"
       },
       "id": "irenambiente_it"
+    },
+    {
+      "title": "San Possidonio",
+      "module": "aimag_it",
+      "default_params": {
+        "municipality": "San Possidonio"
+      },
+      "id": "aimag_it"
+    },
+    {
+      "title": "San Prospero",
+      "module": "aimag_it",
+      "default_params": {
+        "municipality": "San Prospero"
+      },
+      "id": "aimag_it"
     },
     {
       "title": "San Rocco al Porto",
@@ -39073,6 +39167,14 @@
         "comune": "Solferino"
       },
       "id": "mantovaambiente_it"
+    },
+    {
+      "title": "Soliera",
+      "module": "aimag_it",
+      "default_params": {
+        "municipality": "Soliera"
+      },
+      "id": "aimag_it"
     },
     {
       "title": "Solignano",

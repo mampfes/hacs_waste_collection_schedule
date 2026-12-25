@@ -4566,6 +4566,15 @@
     },
     "urls": {}
   },
+  "aimag_it": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/aimag_it.md",
+    "howto": {
+      "de": "Wähle die Gemeinde und die Zone so, wie sie auf der Kalenderseite von AIMAG heißen (https://www.aimag.it/rifiuti/calendari-pap/). Nur die Abfuhren, für die der Kalender Termine nennt, sind enthalten: meist Restmüll, Altpapier und Altglas, in manchen Zonen auch Leichtverpackungen und Hygieneabfälle. Wöchentliche Abfuhren wie Bio- und Gartenabfall haben keine Termine; ergänze sie bei Bedarf mit der Quelle 'static'.",
+      "en": "Choose your municipality and the zone as named on the AIMAG calendar page (https://www.aimag.it/rifiuti/calendari-pap/). Only the rounds the calendar prints dates for are provided: usually non-recyclable waste, paper and glass, in some zones also light packaging and sanitary waste. Weekly rounds such as organic and garden waste have no dates in the calendar; add them with the 'static' source if you need them.",
+      "it": "Scegli il comune e la zona come indicati nella pagina dei calendari AIMAG (https://www.aimag.it/rifiuti/calendari-pap/). Ci sono solo le raccolte con date nel calendario: di norma rifiuti non recuperabili, carta e vetro, in alcune zone anche imballaggi leggeri e rifiuti sanitari. Le raccolte settimanali come organico e sfalci non hanno date; se servono, aggiungile con la sorgente 'static'."
+    },
+    "urls": {}
+  },
   "satservizi_it": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/satservizi_it.md",
     "howto": {

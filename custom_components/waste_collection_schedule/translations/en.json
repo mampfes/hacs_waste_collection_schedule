@@ -19999,6 +19999,35 @@
           "municipality": "The name of your municipality, as shown on the provider's website."
         }
       },
+      "args_aimag_it": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "business": "Business customer",
+          "district": "Zone",
+          "municipality": "Municipality"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
+          "district": "Select your zone (depends on Municipality).",
+          "municipality": "Select your municipality."
+        }
+      },
+      "reconfigure_aimag_it": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "business": "Business customer",
+          "district": "Zone",
+          "municipality": "Municipality"
+        },
+        "data_description": {
+          "district": "Select your zone (depends on Municipality).",
+          "municipality": "Select your municipality."
+        }
+      },
       "args_satservizi_it": {
         "title": "Configure Source",
         "description": "Configure your service provider. {howto}More details: {docs_url}.",

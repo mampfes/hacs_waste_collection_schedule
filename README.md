@@ -3468,6 +3468,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Agrate Conturbia](/doc/source/consorziomedionovarese_it.md) / consorziomedionovarese.it
 - [Aicurzio](/doc/source/cem_ambiente_it.md) / cemambiente.it
 - [Aicurzio](/doc/source/siunet_it.md) / siunet.it
+- [AIMAG](/doc/source/aimag_it.md) / aimag.it
 - [Airuno](/doc/source/siunet_it.md) / siunet.it
 - [Aisone](/doc/source/irenambiente_it.md) / servizi.irenambiente.it
 - [Alassio (UD Sopra Ferrovia Condomini)](/doc/source/satservizi_it.md) / satservizi.org
@@ -3782,8 +3783,10 @@ If you already have enough information for your municipality/region, you are ver
 - [Campobasso - S.E.A. Servizi e Ambiente SPA](/doc/source/junker_app.md) / junker.app
 - [Campodarsego](/doc/source/etraspa_it.md) / etraspa.it
 - [Campodoro](/doc/source/etraspa_it.md) / etraspa.it
+- [Campogalliano](/doc/source/aimag_it.md) / aimag.it
 - [Campolieto - Smaltimenti Sud](/doc/source/junker_app.md) / junker.app
 - [Camposampiero](/doc/source/etraspa_it.md) / etraspa.it
+- [Camposanto](/doc/source/aimag_it.md) / aimag.it
 - [Cancello ed Arnone - WM Magenta Srl](/doc/source/junker_app.md) / junker.app
 - [Candia Lomellina](/doc/source/castelnovetto_pv_it.md) / comune.castelnovetto.pv.it
 - [Canegrate](/doc/source/siunet_it.md) / siunet.it
@@ -3835,6 +3838,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Carpegna](/doc/source/ilrifiutologo_it.md) / ilrifiutologo.it
 - [Carpenedolo](/doc/source/cbbo_it.md) / cbbo.it
 - [Carpeneto](/doc/source/econetsrl_eu.md) / econetsrl.eu
+- [Carpi](/doc/source/aimag_it.md) / aimag.it
 - [Carpiano](/doc/source/cem_ambiente_it.md) / cemambiente.it
 - [Carpiano](/doc/source/siunet_it.md) / siunet.it
 - [Carpignano Salentino](/doc/source/junker_app.md) / junker.app
@@ -3959,6 +3963,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Cavenago d'Adda](/doc/source/apricaspa_it.md) / apricaspa.it
 - [Cavenago Di Brianza](/doc/source/cem_ambiente_it.md) / cemambiente.it
 - [Cavenago Di Brianza](/doc/source/siunet_it.md) / siunet.it
+- [Cavezzo](/doc/source/aimag_it.md) / aimag.it
 - [Cavriago](/doc/source/irenambiente_it.md) / servizi.irenambiente.it
 - [Cavriana](/doc/source/apricaspa_it.md) / apricaspa.it
 - [Cazzago San Martino](/doc/source/apricaspa_it.md) / apricaspa.it
@@ -4065,6 +4070,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Conca Casale e Venafro - Smaltimenti Sud](/doc/source/junker_app.md) / junker.app
 - [Concamarise](/doc/source/siunet_it.md) / siunet.it
 - [Concesio](/doc/source/apricaspa_it.md) / apricaspa.it
+- [Concordia sulla Secchia](/doc/source/aimag_it.md) / aimag.it
 - [Concorezzo](/doc/source/cem_ambiente_it.md) / cemambiente.it
 - [Concorezzo](/doc/source/siunet_it.md) / siunet.it
 - [Consac](/doc/source/junker_app.md) / junker.app
@@ -4539,6 +4545,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Mediglia](/doc/source/cem_ambiente_it.md) / cemambiente.it
 - [Mediglia](/doc/source/siunet_it.md) / siunet.it
 - [Medole](/doc/source/mantovaambiente_it.md) / mantovaambiente.it/comuni/medole
+- [Medolla](/doc/source/aimag_it.md) / aimag.it
 - [Meina](/doc/source/consorziomedionovarese_it.md) / consorziomedionovarese.it
 - [Melegnano](/doc/source/cem_ambiente_it.md) / cemambiente.it
 - [Melegnano](/doc/source/siunet_it.md) / siunet.it
@@ -4568,6 +4575,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Minturno](/doc/source/junker_app.md) / junker.app
 - [Mioglia](/doc/source/satservizi_it.md) / satservizi.org
 - [Miramare Service Srl](/doc/source/junker_app.md) / junker.app
+- [Mirandola](/doc/source/aimag_it.md) / aimag.it
 - [Misinto](/doc/source/siunet_it.md) / siunet.it
 - [Missaglia](/doc/source/siunet_it.md) / siunet.it
 - [Moggio](/doc/source/siunet_it.md) / siunet.it
@@ -4695,6 +4703,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Nove](/doc/source/etraspa_it.md) / etraspa.it
 - [Noventa di Piave](/doc/source/gruppoveritas_it.md) / gruppoveritas.it
 - [Noventa di Piave](/doc/source/junker_app.md) / junker.app
+- [Novi di Modena](/doc/source/aimag_it.md) / aimag.it
 - [Noviglio](/doc/source/siunet_it.md) / siunet.it
 - [Nuoro - È-Comune srl](/doc/source/junker_app.md) / junker.app
 - [Nus](/doc/source/apricaspa_it.md) / apricaspa.it
@@ -5060,6 +5069,7 @@ If you already have enough information for your municipality/region, you are ver
 - [San Damiano Macra](/doc/source/irenambiente_it.md) / servizi.irenambiente.it
 - [San Daniele Po](/doc/source/apricaspa_it.md) / apricaspa.it
 - [San Demetrio ne' Vestini (AQ)](/doc/source/cogesa_it.md) / cogesambiente.it
+- [San Felice sul Panaro](/doc/source/aimag_it.md) / aimag.it
 - [San Ferdinando Di Puglia](/doc/source/siunet_it.md) / siunet.it
 - [San Fiorano](/doc/source/apricaspa_it.md) / apricaspa.it
 - [San Giacomo delle Segnate](/doc/source/mantovaambiente_it.md) / mantovaambiente.it/comuni/san-giacomo-delle-segnate
@@ -5088,6 +5098,8 @@ If you already have enough information for your municipality/region, you are ver
 - [San Pietro In Cerro](/doc/source/irenambiente_it.md) / servizi.irenambiente.it
 - [San Pietro in Gu](/doc/source/etraspa_it.md) / etraspa.it
 - [San Polo D'Enza](/doc/source/irenambiente_it.md) / servizi.irenambiente.it
+- [San Possidonio](/doc/source/aimag_it.md) / aimag.it
+- [San Prospero](/doc/source/aimag_it.md) / aimag.it
 - [San Rocco al Porto](/doc/source/apricaspa_it.md) / apricaspa.it
 - [San Secondo Parmense](/doc/source/irenambiente_it.md) / servizi.irenambiente.it
 - [San Stino di Livenza](/doc/source/gruppoveritas_it.md) / gruppoveritas.it
@@ -5188,6 +5200,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Solbiate Olona](/doc/source/siunet_it.md) / siunet.it
 - [Soleto](/doc/source/junker_app.md) / junker.app
 - [Solferino](/doc/source/mantovaambiente_it.md) / mantovaambiente.it/comuni/solferino
+- [Soliera](/doc/source/aimag_it.md) / aimag.it
 - [Solignano](/doc/source/irenambiente_it.md) / servizi.irenambiente.it
 - [Solza](/doc/source/junker_app.md) / junker.app
 - [Somaglia](/doc/source/apricaspa_it.md) / apricaspa.it

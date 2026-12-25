@@ -19968,6 +19968,30 @@
           "municipality": "El nombre de tu municipio, tal como aparece en el sitio web del proveedor."
         }
       },
+      "args_aimag_it": {
+        "title": "Configurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "business": "Business",
+          "district": "Distrito",
+          "municipality": "Municipio"
+        },
+        "data_description": {
+          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente."
+        }
+      },
+      "reconfigure_aimag_it": {
+        "title": "Reconfigurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "business": "Business",
+          "district": "Distrito",
+          "municipality": "Municipio"
+        },
+        "data_description": {}
+      },
       "args_satservizi_it": {
         "title": "Configurar fuente",
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
