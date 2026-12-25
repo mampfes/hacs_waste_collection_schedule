@@ -325,3 +325,43 @@ def test_sector_without_phase_stays_weekly():
     """No A/B suffix: keep every week rather than guess which ones to drop."""
     rows = _weekly(date(2026, 11, 5), date(2026, 11, 26))
     assert apply_seasonal_biweekly(rows, WINTER, "XYZ-1") == rows
+
+
+@pytest.mark.parametrize(
+    ("today", "last"),
+    [
+        ("2026-07-23", date(2026, 12, 31)),
+        ("2026-12-24", date(2027, 1, 21)),
+    ],
+)
+def test_undated_weekly_message_runs_at_least_four_weeks_ahead(today, last):
+    """The feed states no end date, so January must not be empty on 24 December."""
+    with freeze_time(today):
+        assert max(parse(MHM_43E_A_WASTE)) == last
+
+
+@freeze_time("2026-12-24")
+def test_winter_biweekly_carries_on_over_new_year():
+    """The added weeks of 2027 stay on the season's every-other-week rhythm."""
+    dates = _waste("MHM_43E_A", MHM_43E_A_WASTE, MHM_WINTER_NOTE)
+    assert [d for d in dates if d >= date(2026, 12, 1)] == [
+        date(2026, 12, 3),
+        date(2026, 12, 17),
+        date(2026, 12, 31),
+        date(2027, 1, 14),
+    ]
+
+
+@freeze_time("2026-12-24")
+@pytest.mark.parametrize(
+    "message",
+    [
+        ANJ1_GREEN,
+        LSL4_GREEN,
+        MTN1_GREEN,
+        "Collection day(s) in 2026 :  Wednesday from April 22 to November 25",
+    ],
+)
+def test_message_for_a_named_year_is_not_carried_over(message):
+    """MTN-1 and the last message take the weekly branch but are headed 2026."""
+    assert {d.year for d in parse(message)} == {2026}

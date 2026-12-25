@@ -3,14 +3,14 @@
 Composes: :mod:`~waste_collection_schedule.service.PhilaGov` (the city's AIS
 address index and its published observed-holiday calendar) with
 :class:`~waste_collection_schedule.preprocessors.RecurrenceExpander`. AIS gives
-the weekdays a property's rounds are collected on and nothing else, so the year
-is projected weekly from them; the city's own holiday feed then slides whatever
+the weekdays a property's rounds are collected on and nothing else, so dates
+are projected weekly from them; the city's own holiday feed then slides whatever
 lands after a holiday (a secondary trash-only round is cancelled in a holiday
 week instead), and two collections pushed onto one day collapse in the
 :class:`~waste_collection_schedule.preprocessors.Deduplicate`.
 """
 
-from datetime import date
+from datetime import date, timedelta
 from typing import ClassVar, final
 
 from waste_collection_schedule import recurrence, retrievers
@@ -41,11 +41,16 @@ _ROUNDS = (
 )
 _SAME_STREAM = {"secondary": "general"}
 
+# How far into next year to project. Kept short: a holiday the city has not yet
+# published cannot shift anything.
+_MIN_LOOKAHEAD = timedelta(weeks=4)
+
 
 def _describe(properties, source) -> "list[Schedule]":
-    """One weekly schedule per round, running to the end of the calendar year."""
-    year = date.today().year
-    start, end = date(year, 1, 1), date(year, 12, 31)
+    """One weekly schedule per round, from 1 January to at least four weeks ahead."""
+    today = date.today()
+    start = date(today.year, 1, 1)
+    end = max(date(today.year, 12, 31), today + _MIN_LOOKAHEAD)
 
     schedules = []
     for field, keys in _ROUNDS:

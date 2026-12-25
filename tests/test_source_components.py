@@ -3769,3 +3769,26 @@ def test_umweltverbaende_suggests_each_calendar_without_its_years():
         "Abfuhrbereich II",
         "Abfuhrbereich III",
     ]
+
+
+@pytest.mark.parametrize(
+    ("today", "last"),
+    [
+        ("2026-07-23", date(2026, 12, 29)),
+        ("2026-12-24", date(2027, 1, 19)),
+    ],
+)
+def test_phila_gov_keeps_listing_collections_across_the_new_year(today, last):
+    import cassette
+    from fixtures_support import fixture_path
+    from freezegun import freeze_time
+    from waste_collection_schedule.source.phila_gov import Source
+
+    case = "Test_001"
+    with (
+        cassette.replaying(fixture_path("phila_gov", case)),
+        freeze_time(today),
+    ):
+        entries = Source(**Source.TEST_CASES[case]).fetch()
+
+    assert max(entry.date for entry in entries) == last
