@@ -12,6 +12,9 @@ just been published are both in the calendar.
 from datetime import date
 from typing import TYPE_CHECKING, Any
 
+import requests as _plain_requests
+from curl_cffi.requests import RequestsError as _CurlRequestsError
+
 from waste_collection_schedule.exceptions import (
     SourceArgumentException,
     SourceArgumentNotFound,
@@ -200,39 +203,44 @@ class ZvoCalendarRetriever:
 
         The old API lists villages as their own towns with their own street
         lists, and those lists do not always carry the street the new calendar
-        knows, so a miss here means "no old dates", never an error.
+        knows (or only partially match a name, such as "Bad Malente-Gremsmühlen"
+        for "Malente"). A miss, near miss, or HTTP error here means "no old
+        dates", never an error.
         """
-        cities = _payload(source.session.get(f"{API_URL}/cities", timeout=30))
         try:
-            city = _match(cities, source.params["city"], "city")
-        except SourceArgumentNotFound:
-            return []
-        streets = _payload(
-            source.session.post(
-                f"{API_URL}/streets", json={"city": city["id"]}, timeout=30
+            cities = _payload(source.session.get(f"{API_URL}/cities", timeout=30))
+            try:
+                city = _match(cities, source.params["city"], "city")
+            except SourceArgumentException:
+                return []
+            streets = _payload(
+                source.session.post(
+                    f"{API_URL}/streets", json={"city": city["id"]}, timeout=30
+                )
             )
-        )
-        try:
-            street = _match(streets, source.params["street"], "street")
-        except SourceArgumentNotFound:
-            return []
-        collections = _payload(
-            source.session.post(
-                f"{API_URL}/wastecollection",
-                json={"city": city["id"], "street": street["id"]},
-                timeout=30,
+            try:
+                street = _match(streets, source.params["street"], "street")
+            except SourceArgumentException:
+                return []
+            collections = _payload(
+                source.session.post(
+                    f"{API_URL}/wastecollection",
+                    json={"city": city["id"], "street": street["id"]},
+                    timeout=30,
+                )
             )
-        )
-        if not collections:
-            return []
-        latest = max(collections, key=lambda item: item["tstamp"])
-        dates = _payload(
-            source.session.post(
-                f"{API_URL}/wastecollectiondates",
-                json={"collection": latest["id"]},
-                timeout=30,
+            if not collections:
+                return []
+            latest = max(collections, key=lambda item: item["tstamp"])
+            dates = _payload(
+                source.session.post(
+                    f"{API_URL}/wastecollectiondates",
+                    json={"collection": latest["id"]},
+                    timeout=30,
+                )
             )
-        )
+        except (_plain_requests.RequestException, _CurlRequestsError):
+            return []
         rows = []
         for item in dates:
             day = date.fromisoformat(item["collect_date"]["date"][:10])
