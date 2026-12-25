@@ -2559,6 +2559,7 @@ def _pdf_word_layout(
     include_points: bool = False,
     include_images: bool = False,
     reading_order: bool = True,
+    visible_only: bool = False,
 ) -> PdfWordLayout:
     """Retain individual word centres even when lines span several grid cells.
 
@@ -2663,9 +2664,13 @@ def _pdf_word_layout(
     laparams: dict[str, Any] = {"all_texts": include_form_text}
     if not reading_order:
         laparams["boxes_flow"] = None
-    for page, layout in enumerate(
-        extract_pages(BytesIO(response.content), laparams=LAParams(**laparams))
-    ):
+    if visible_only:
+        from waste_collection_schedule.service.PdfClipping import visible_pages
+
+        pages = visible_pages(response.content, LAParams(**laparams))
+    else:
+        pages = extract_pages(BytesIO(response.content), laparams=LAParams(**laparams))
+    for page, layout in enumerate(pages):
         visit(layout, page)
     return PdfWordLayout(lines, words, vectors)
 
@@ -2692,6 +2697,8 @@ class PdfWordLayoutParser(Parser[list[PdfWordLayout]]):
     Set ``reading_order=False`` when the source reads words by their
     coordinates only: it skips pdfminer's reading-order grouping of text boxes,
     which dominates the parse time of a text-dense page.
+    Set ``visible_only`` to leave out what a clipping path or a later fill
+    hides, e.g. the grid of an earlier year left in the artwork.
     """
 
     def __init__(
@@ -2704,6 +2711,7 @@ class PdfWordLayoutParser(Parser[list[PdfWordLayout]]):
         include_points: bool = False,
         include_images: bool = False,
         reading_order: bool = True,
+        visible_only: bool = False,
     ):
         self.min_words = min_words
         self.min_vectors = min_vectors
@@ -2712,6 +2720,7 @@ class PdfWordLayoutParser(Parser[list[PdfWordLayout]]):
         self.include_points = include_points
         self.include_images = include_images
         self.reading_order = reading_order
+        self.visible_only = visible_only
 
     def __call__(
         self, response: Response, source: "BaseSource | None" = None
@@ -2723,6 +2732,7 @@ class PdfWordLayoutParser(Parser[list[PdfWordLayout]]):
             include_points=self.include_points,
             include_images=self.include_images,
             reading_order=self.reading_order,
+            visible_only=self.visible_only,
         )
         response_shape.expect(
             len(layout.words) >= self.min_words
