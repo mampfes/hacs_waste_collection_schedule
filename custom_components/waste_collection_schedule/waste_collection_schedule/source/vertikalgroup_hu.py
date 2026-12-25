@@ -44,18 +44,26 @@ Szada's 2026 calendar moves the mixed waste day to Thursday from 5 July and
 does not name the earlier day, so no mixed waste dates are given before that.
 
 Not supported: Kisszékely and Újireg link a calendar that no longer exists.
+
+Dorog's calendar prints three mixed waste days and refers to the settlement
+list on the website ("dorog-utcalista.pdf", a table of day marks, read by
+:func:`~waste_collection_schedule.service.HuStreetTable.read_mark_table`): it
+is fetched when ``street`` is given. The list is an undated document of the
+provider; streets it lists in parts with other days give no mixed dates.
 """
 
 from __future__ import annotations
 
 import re
 from typing import Any, ClassVar, final
+from urllib.parse import urljoin
 
 from waste_collection_schedule import lookups, parsers, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import district, municipality, street
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.service import HuStreetTable as tables
 from waste_collection_schedule.transformers import ICSTransformer
 
 _SITEMAP_URL = "https://ugyfelszolgalat-vertikalgroup.hu/sitemap.xml"
@@ -67,6 +75,10 @@ _SETTLEMENT_PAGE = re.compile(
 _SLUG_COUNTER = re.compile(r"(?:-\d+)+$")
 # "7100_szekszard_hulladeknaptar2026_jav.pdf", "2510_dorog_hulladeknaptar_2026_jav.pdf"
 _CALENDAR_FILE = r"hulladeknaptar[_-]?(20\d\d)[^/]*\.pdf"
+# Settlements whose calendar leaves the mixed day to a list linked beside it
+# that can be read ("dorog-utcalista.pdf").
+_LIST_TOWNS = frozenset({"dorog"})
+_yearly = retrievers.yearly_links(_CALENDAR_FILE)
 
 
 def _settlement_page(response: Any, *_keys: Any, **params: Any) -> str:
@@ -87,6 +99,19 @@ def _settlement_page(response: Any, *_keys: Any, **params: Any) -> str:
         argument="municipality",
         normalize=lookups.normalize_loose,
     )
+
+
+def _documents(response: Any, *keys: Any, **params: Any) -> list[str]:
+    """The page's calendars, newest last; with a street also its street list."""
+    urls = _yearly(response, *keys, **params)[::-1]
+    town = lookups.normalize_loose(params.get("municipality") or "")
+    if params.get("street") and town in _LIST_TOWNS:
+        urls += [
+            urljoin(str(response.url), str(anchor["href"]))
+            for anchor in parsers.HtmlParser("a[href]")(response)
+            if re.search(tables.LIST_URL, str(anchor["href"]), re.IGNORECASE)
+        ][:1]
+    return urls
 
 
 @final
@@ -114,6 +139,7 @@ class Source(BaseSource):
             "municipality": "Tamási",
             "district": "Tamási; Tamási DK-i, ÉK-i terület",
         },
+        "Dorog Attila utca": {"municipality": "Dorog", "street": "Attila utca"},
         "Törökbálint Bajor Gizi utca": {
             "municipality": "Törökbálint",
             "district": "KEMPELEN FARKAS KÖRZET",
@@ -152,7 +178,9 @@ class Source(BaseSource):
             "depends on the street (Gödöllő, Vác, Őrbottyán, Törökbálint), also "
             "enter the street as printed in the calendar's street list (e.g. "
             "'Bajor Gizi utca') to add the mixed-waste dates; 'District' is "
-            "needed there too. For Gödöllő, Vác, "
+            "needed there too. In Dorog enter 'Street' as printed in the "
+            "'Dorog utcalista' linked on the settlement page (an undated list, "
+            "e.g. 'Attila utca'). For Gödöllő, Vác, "
             "Veresegyház, Törökbálint, Őrbottyán and the villages around them "
             "the 'VERTIKAL Group' source knows the street-level "  # codespell:ignore vertikal
             "schedule."
@@ -164,15 +192,16 @@ class Source(BaseSource):
             retrievers.Lookup(_SITEMAP_URL, pick=_settlement_page),
             retrievers.Lookup(
                 lambda page, **_: page,
-                pick=retrievers.yearly_links(_CALENDAR_FILE),
+                pick=_documents,
             ),
         ),
-        targets=lambda source, context: context[1][::-1],
+        targets=lambda source, context: context[1],
         fetch=retrievers.Request(lambda url, context, **_: url),
     )
     # Newest first: it must read, an older year that does not is left out.
-    parse = parsers.EachResponse(
-        grid.GridCalendarParser(street="street"), skip_failures_from=1
+    parse = grid.EachCalendar(
+        grid.GridCalendarParser(street="street", street_lists=tables.LIST_URL),
+        skip_failures_from=1,
     )
     transform = ICSTransformer(
         type_value_map={

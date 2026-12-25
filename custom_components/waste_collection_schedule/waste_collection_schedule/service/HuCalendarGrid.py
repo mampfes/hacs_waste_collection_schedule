@@ -110,7 +110,15 @@ from waste_collection_schedule.exceptions import (
     SourceArgumentRequiredWithSuggestions,
 )
 from waste_collection_schedule.parsers import Parser
-from waste_collection_schedule.service.HuStreetTable import Listing, read_day_table
+from waste_collection_schedule.service.HuStreetTable import (
+    Listing,
+    read_column_table,
+    read_day_table,
+    read_html_table,
+    read_mark_table,
+    read_row_table,
+    read_search_table,
+)
 from waste_collection_schedule.service.ICS import IcsEvent
 
 if TYPE_CHECKING:
@@ -5622,12 +5630,18 @@ class _TableList(NamedTuple):
     entries: list[_Entry]
     # The years the list names, empty where it names none.
     years: frozenset[int]
+    # The provider's stated source of the days, for a calendar that prints none
+    # but points to a route plan on the website.
+    stated: bool = False
+    # Every name is a listing of its own ("X utca (egyéni)" and
+    # "X utca (társasházak)"): a street is found by its whole printed name only.
+    exact: bool = False
 
 
 def _table_entry(listing: Listing) -> _Entry:
     if listing.weekday is None:
         return _Entry(listing.name, frozenset(), True)
-    days = frozenset({listing.weekday})
+    days = listing.days or frozenset({listing.weekday})
     if listing.numbers is None:
         return _Entry(listing.name, days, listing.partial)
     runs = None if listing.partial else _house_runs(listing.numbers)
@@ -5636,9 +5650,17 @@ def _table_entry(listing: Listing) -> _Entry:
     return _Entry(listing.name, days, True, houses=runs, plain=listing.name)
 
 
-def _table_list(layout: PdfWordLayout, settlement: str) -> _TableList | None:
-    """The list in ``layout``, ``None`` unless it reads whole and is this town's."""
-    read = read_day_table(layout)
+def _table_list(
+    read: tuple[str, list[Listing]] | None,
+    settlement: str,
+    text: str,
+    stated: bool = False,
+    exact: bool = False,
+) -> _TableList | None:
+    """The list as read, ``None`` unless it read whole and is this town's.
+
+    ``text`` is searched for the years the list names.
+    """
     if read is None:
         return None
     title, listings = read
@@ -5646,17 +5668,44 @@ def _table_list(layout: PdfWordLayout, settlement: str) -> _TableList | None:
     # streets it does not say it lists.)
     if _letters(title) != _letters(settlement):
         return None
-    text = "\n".join(line.text for line in layout.lines)
     years = frozenset(int(y) for y in re.findall(r"\b20\d\d\b", text))
-    return _TableList([_table_entry(listing) for listing in listings], years)
+    return _TableList(
+        [_table_entry(listing) for listing in listings], years, stated, exact
+    )
 
 
 # The mixed line naming its weekdays and nothing else but a remark in brackets
 # ("KEDD, PÉNTEK (VÁLTOZÁS! A HÉTFŐI GYŰJTÉST, PÉNTEKEN VÉGEZZÜK)").
+# Csorna 2027: "A 2026-os gyűjtési rend szerint: HÉTFŐ és KEDD".
+# (Szolnok names every day, Sunday too.)
+_ANY_DAY = rf"(?:{_DAY_NAME}|vasárnap)"
 _PRINTED_DAYS = re.compile(
-    rf"\s*(?P<days>{_DAY_NAME}(?:\s*(?:[;,]|és)\s*{_DAY_NAME})+)"
-    r"\s*[;,]?\s*(?:\([^()]*\)\s*)?",
+    r"\s*(?:A 20\d\d-[aáeéoö]s gyűjtési rend szerint\s*:)?"
+    rf"\s*(?P<days>{_ANY_DAY}(?:\s*(?:[;,]|és)\s*{_ANY_DAY})+)"
+    r"\s*[;,]?\s*(?:\([^()]*\)\s*)?"
+    # Dorog: "... honlapon található településfelosztási lista szerint".
+    r"(?:honlapon található (?:településfelosztási )?lista szerint\s*)?"
+    # (A holiday move printed after the days; the notices are read apart.)
+    r"(?:A \d\d\.\d\d\..*áthelyezésre kerül \d\d\.\d\d-r[ae]!\s*)?",
     re.IGNORECASE,
+)
+
+
+def _refers_to_plan(text: str) -> bool:
+    """A mixed line that names no weekday, only a route plan published apart.
+
+    "2026. évben megszokott napok szerint, részletes járatterv elérhető a
+    www.nhsztatabanya.hu weboldalon", "utcaszintű hulladéknaptárunk
+    megtalálható honlapunkon".
+    """
+    match = _MIXED_DAY.search(text)
+    note = _MIXED_DAY_END.split(match[1], maxsplit=1)[0] if match else ""
+    return bool(re.search("járatterv|utcaszintű", note)) and not _weekdays_in(note)
+
+
+# "HÉTFŐ-KEDD": two days that follow each other are both, range or not.
+_DAY_PAIR = re.compile(
+    rf"\s*(?P<first>{_DAY_NAME})\s*[–-]\s*(?P<second>{_DAY_NAME})\s*", re.IGNORECASE
 )
 
 
@@ -5664,8 +5713,16 @@ def _printed_days(text: str) -> frozenset[int]:
     """The weekdays of a mixed line that names several, else none."""
     match = _MIXED_DAY.search(text)
     note = _MIXED_DAY_END.split(match[1], maxsplit=1)[0] if match else ""
-    printed = _PRINTED_DAYS.fullmatch(re.sub(r"\s+", " ", note))
-    return _weekdays_in(printed["days"]) if printed else frozenset()
+    flat = re.sub(r"\s+", " ", note)
+    pair = _DAY_PAIR.fullmatch(flat)
+    if pair:
+        days = _weekdays_in(pair["first"]) | _weekdays_in(pair["second"])
+        return days if len(days) == 2 and max(days) - min(days) == 1 else frozenset()
+    printed = _PRINTED_DAYS.fullmatch(flat)
+    if not printed:
+        return frozenset()
+    sunday = {6} if "vasárnap" in printed["days"].casefold() else set()
+    return _weekdays_in(printed["days"]) | sunday
 
 
 # Békésszentandrás: "K2 – Kedd: Ady Endre utca, …" on the back page.
@@ -6131,7 +6188,7 @@ def read_document(
         listed = None
         if table and not document.street_list:
             if not table.years or table.years == {document.year}:
-                listed = table.entries
+                listed = table
         document.rows += _read_street(
             layout, text, document, settlement, street, moves, back, house, listed
         )
@@ -6214,29 +6271,38 @@ def _read_street(
     moves: Sequence[_Move],
     back: PdfWordLayout | None = None,
     number: int | None = None,
-    table: Sequence[_Entry] | None = None,
+    table: _TableList | None = None,
 ) -> list[tuple[datetime.date, str, str]]:
     """The mixed round of one street, from the PDF's street list.
 
     ``table`` is a list published apart from the PDF: it only gives a street's
-    weekday where the PDF's mixed line prints that weekday too.
+    weekday where the PDF's mixed line prints that weekday too, or, for the
+    provider's stated source, where it prints none and points to a route plan.
     """
     entries: list[_Entry] | None
     if table is not None:
         printed = _printed_days(text)
-        if not printed:
+        if not printed and not (table.stated and _refers_to_plan(text)):
             return []
-        entries = list(table)
+        entries = list(table.entries)
     else:
         entries = _back_streets(back) if back else _street_entries(layout)
     if entries is None:
         return []
-    document.streets = sorted(_streets_of(entries))
-    document.listed, _name, entry, needs = _lookup_street(entries, street, number)
+    if table is not None and table.exact:
+        document.streets = sorted({e.name for e in entries})
+        document.listed, entry = _exact_street(entries, street)
+        needs = False
+    else:
+        document.streets = sorted(_streets_of(entries))
+        wanted = _bare_name(entries, street) if table is not None else street
+        document.listed, _name, entry, needs = _lookup_street(entries, wanted, number)
     document.needs_number |= needs
     if entry is None:
         return []
-    if table is not None and not entry.days <= printed:
+    if table is not None:
+        entry = _moved_day(entry, text, printed)
+    if table is not None and printed and not entry.days <= printed:
         _LOGGER.warning(
             "%s: the street list's day is not one the %s calendar prints, so "
             "no mixed waste dates are given for that year",
@@ -6292,6 +6358,58 @@ def _read_street(
     _read_mixed(text, own, settlement, {"": dates})
     _apply_notices(own, moves)
     return [row for row in own.rows if row[0] >= starts]
+
+
+def _exact_street(entries: Sequence[_Entry], value: str) -> tuple[bool, _Entry | None]:
+    """(listed, entry) of the listing printed as ``value``; ``None`` if two differ."""
+    wanted = _words_of(value)
+    found = [e for e in entries if _words_of(e.name) == wanted]
+    if not found or any(e.days != found[0].days for e in found):
+        return bool(found), None
+    return True, found[0]
+
+
+def _bare_name(entries: Sequence[_Entry], value: str) -> str:
+    """``value`` without its type word, for a list that prints none at all.
+
+    "Ady Endre utca" finds the entry "Ady Endre" where no listed name has a
+    street type and exactly one entry is called that.
+    """
+    words = _words_of(value)
+    names = [_words_of(e.plain or e.name) for e in entries]
+    if (
+        len(words) < 2
+        or words[-1] not in _STREET_TYPES
+        or any(_STREET_TYPES & set(name[1:]) for name in names)
+        or words[:-1] not in names
+    ):
+        return value
+    # (Listings of one and the same name are one entry; if their days differ,
+    # the lookup gives none.)
+    entry = entries[names.index(words[:-1])]
+    return entry.plain or entry.name
+
+
+# "(VÁLTOZÁS! A HÉTFŐI GYŰJTÉST, PÉNTEKEN VÉGEZZÜK)": one weekday's round is
+# now collected on another.
+_DAY_MOVED = re.compile(
+    rf"\bA\s+(?P<old>{_DAY_NAME})i\s+gyűjtést,?\s+(?P<new>{_DAY_NAME})"
+    r"(?:en|ön|n)\s+végezzük",
+    re.IGNORECASE,
+)
+
+
+def _moved_day(entry: _Entry, text: str, printed: frozenset[int]) -> _Entry:
+    """A listed day the calendar's mixed line says is now another one."""
+    match = _MIXED_DAY.search(text)
+    note = _MIXED_DAY_END.split(match[1], maxsplit=1)[0] if match else ""
+    moved = _DAY_MOVED.search(re.sub(r"\s+", " ", note))
+    if not moved:
+        return entry
+    old, new = _weekdays_in(moved["old"]), _weekdays_in(moved["new"])
+    if not old <= entry.days or old & printed or not new <= printed:
+        return entry
+    return entry._replace(days=(entry.days - old) | new)
 
 
 def _since(text: str) -> datetime.date | None:
@@ -6577,6 +6695,29 @@ def _superseded(year: int | None, read: AbstractSet[int]) -> bool:
     return year is not None and year not in read and any(y > year for y in read)
 
 
+class EachCalendar(Parser["list[IcsEvent]"]):
+    """``parsers.EachResponse`` for calendars that share a street list.
+
+    Every calendar is read on its own, together with the responses that are
+    street lists; see ``EachResponse`` for ``skip_failures_from``.
+    """
+
+    def __init__(self, parser: GridCalendarParser, *, skip_failures_from: int) -> None:
+        self.parser = parser
+        self.skip_failures_from = skip_failures_from
+
+    def __call__(
+        self, response: Any, source: BaseSource | None = None
+    ) -> list[IcsEvent]:
+        responses = response if isinstance(response, (list, tuple)) else [response]
+        lists = [item for item in responses if self.parser.is_list(item, source)]
+        each = parsers.EachResponse(
+            lambda item, source: self.parser([item, *lists], source),
+            skip_failures_from=self.skip_failures_from,
+        )
+        return each([item for item in responses if item not in lists], source)
+
+
 class GridCalendarParser(Parser["list[IcsEvent]"]):
     """Decode MOHU-template calendar PDF(s) into ``IcsEvent`` records.
 
@@ -6627,13 +6768,42 @@ class GridCalendarParser(Parser["list[IcsEvent]"]):
             re.compile(street_lists, re.IGNORECASE) if street_lists else None
         )
 
+    def is_list(self, response: Any, source: BaseSource | None) -> bool:
+        """Whether a response is a street list rather than a calendar.
+
+        Lists are only fetched with a street, so without one none is looked for.
+        """
+        return bool(
+            self.street_lists
+            and self.street
+            and source is not None
+            and source.params.get(self.street)
+            and self.street_lists.search(str(getattr(response, "url", "")))
+        )
+
     def _table(
         self, lists: Sequence[Any], settlement: str, source: BaseSource | None
     ) -> _TableList | None:
         for item in lists:
             try:
-                for layout in self.layout(item, source):
-                    table = _table_list(layout, settlement)
+                if item.content.startswith(b"%PDF"):
+                    reads = []
+                    for layout in self.layout(item, source):
+                        lines = [x.text for x in layout.lines]
+                        columns = read_column_table(layout)
+                        rows = None
+                        if not columns:
+                            rows = read_row_table(layout) or read_mark_table(layout)
+                        read = columns or rows or read_day_table(layout)
+                        stated = bool(columns or rows)
+                        reads.append((read, lines, stated, bool(columns)))
+                else:
+                    page = read_html_table(item) or read_search_table(item)
+                    reads = [(page, [], False, False)]
+                for read, lines, stated, exact in reads:
+                    table = _table_list(
+                        read, settlement, "\n".join(lines), stated, exact
+                    )
                     if table:
                         return table
             except Exception as error:
@@ -6667,12 +6837,7 @@ class GridCalendarParser(Parser["list[IcsEvent]"]):
         responses = response if isinstance(response, (list, tuple)) else [response]
         documents: list[Document] = []
         unread: list[tuple[int | None, Exception]] = []
-        lists = [
-            item
-            for item in responses
-            if self.street_lists
-            and self.street_lists.search(str(getattr(item, "url", "")))
-        ]
+        lists = [item for item in responses if self.is_list(item, source)]
         responses = [item for item in responses if item not in lists]
         table = (
             self._table(lists, params.get(self.municipality) or "", source)

@@ -31,8 +31,11 @@ kommunális hulladék begyűjtéséhez", read by
 :mod:`~waste_collection_schedule.service.HuStreetTable`): it is fetched with
 the calendars when ``street`` is given, and serves only the settlement it is
 headed with, not its outlying parts. A street gets the dates only where its
-listed weekday is one the calendar prints (Fegyvernek 2027 no longer prints
-Monday).
+listed weekday is one the calendar prints, or where the calendar's mixed line
+says that weekday's collection is now on another (Fegyvernek 2027: "a hétfői
+gyűjtést, pénteken végezzük", so the Monday streets get Fridays). A list that
+prints no street type at all also answers "Ady Endre utca" with "Ady Endre".
+The lists are undated documents of the provider.
 """
 
 from __future__ import annotations
@@ -176,6 +179,11 @@ class Source(BaseSource):
             "district": "Szerdai körzet",
         },
         "Abádszalók street": {"municipality": "Abádszalók", "street": "Aba út"},
+        "Fegyvernek Monday street": {
+            "municipality": "Fegyvernek",
+            "district": "I. GYŰJTŐJÁRAT (utcajegyzék, a hátoldalon)",
+            "street": "Fő út",
+        },
         "Karcag street and house number": {
             "municipality": "Karcag",
             "street": "Nyár utca",
@@ -219,7 +227,9 @@ class Source(BaseSource):
             "calendar prints several mixed waste weekdays (e.g. Abádszalók, "
             "Tiszacsege, Füzesabony), enter 'Street' exactly as printed in the "
             "'Utcajegyzék' linked on your settlement page (e.g. Abádszalók "
-            "'Ady Endre') to get the mixed waste dates."
+            "'Ady Endre') to get the mixed waste dates. The lists are undated "
+            "documents of the provider. From 2027 Fegyvernek's Monday streets "
+            "are collected on Friday, as the calendar states."
         ),
     }
 

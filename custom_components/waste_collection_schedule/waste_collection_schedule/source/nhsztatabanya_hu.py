@@ -11,13 +11,21 @@ The calendars are MOHU-template PDFs, read by
 :class:`~waste_collection_schedule.service.HuCalendarGrid.GridCalendarParser`.
 Tata, Tatabánya, Tát and Komárom print one row per district, picked
 with the ``district`` parameter by the district's full printed name. Tát also
-prints a mixed-waste day per district; in Tata and Tatabánya it depends on the
-street (a separate street plan on the site) and is not returned, and in Komárom
-it is not returned either.
+prints a mixed-waste day per district.
+
+The calendars of Komárom, Esztergom, Tata and Tatabánya print no mixed-waste
+day; they point to the route plan on the website. That is a "street | day" PDF
+per town ("Vegyes hulladékszállítási napok", read by
+:func:`~waste_collection_schedule.service.HuStreetTable.read_row_table`),
+fetched when ``street`` is given. It is the provider's stated source, but an
+undated document. Rows naming a part of a street, a block of flats or house
+numbers, streets listed under two days and names that look like one street
+spelled twice give no mixed dates. The days are those of family houses: blocks
+of flats are collected on more days.
 
 Esztergom prints separate district tables for selective and for garden waste
 under different names, so ``district`` takes one name of each, separated by
-";". Its mixed waste days are only in a route plan on the website.
+";".
 
 The newest calendar has to be readable; an older year that is not is left out,
 so it cannot block next year's. The 2026 calendars of Perbál and Tatabánya are
@@ -36,11 +44,17 @@ from urllib.parse import urljoin
 from waste_collection_schedule import lookups, parsers, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import district, municipality
+from waste_collection_schedule.config_params import district, municipality, street
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.transformers import ICSTransformer
 
 _HOME_URL = "https://nhsztatabanya.hu/"
+# "Vegyes hulladékszállítási napok": a "street | day" PDF for each town whose
+# calendar points to it instead of printing the mixed waste day.
+_STREET_PAGE = "https://nhsztatabanya.hu/tartalmak/vegyes_hulladekszallitasi_napok"
+_STREET_TOWNS = frozenset({"komarom", "esztergom", "tata", "tatabanya"})
+# Every calendar's file name says "Hulladéknaptár"; the street lists' do not.
+_STREET_LISTS = r"/(?![^/]*napt)[^/]*\.pdf$"
 
 # The home page's link to a year's calendars: "2027 évi hulladéknaptárak".
 _YEAR_PAGE = re.compile(r"(20\d\d)\.?\s*évi\s+hulladéknaptár", re.IGNORECASE)
@@ -59,6 +73,14 @@ def _year_pages(response: Any, *_keys: Any, **_params: Any) -> list[str]:
     this_year = datetime.date.today().year
     current = [pages[year] for year in sorted(pages, reverse=True) if year >= this_year]
     return current or [pages[max(pages)]]
+
+
+def _targets(source: BaseSource, year_pages: list[str]) -> list[str]:
+    """The year pages; with a street, the town's street list page after them."""
+    town = lookups.normalize_loose(source.params.get("municipality"))
+    if source.params.get("street") and town in _STREET_TOWNS:
+        return [*year_pages, _STREET_PAGE]
+    return year_pages
 
 
 @final
@@ -100,13 +122,23 @@ class Source(BaseSource):
                 "Ripária, Csalamádé, Kenderes, Diósvölgy"
             ),
         },
+        "Komárom Szőny, Balaton u.": {
+            "municipality": "Komárom",
+            "district": "Szőny",
+            "street": "Balaton u.",
+        },
     }
 
     ERROR_TEST_CASES: ClassVar[dict] = {
+        "Komárom unknown street": {
+            "municipality": "Komárom",
+            "district": "Szőny",
+            "street": "Nincsilyen utca",
+        },
         "Tát without district": {"municipality": "Tát"},
     }
 
-    PARAMS = (municipality(), district(optional=True))
+    PARAMS = (municipality(), district(optional=True), street(optional=True))
 
     HOWTO: ClassVar[dict] = {
         "en": (
@@ -119,8 +151,11 @@ class Source(BaseSource):
             "'1. Körzet'; Tát: 'Tát-Kertváros' or 'Tát-Falu'; Tatabánya: "
             "'Felsőgalla, Hatostelep, Mésztelep'; Komárom: 'Szőny' or "
             "'Koppánymonostor'. Leave it empty to get the list of names. The "
-            "mixed waste day in Tata, Tatabánya, Komárom and Esztergom is not "
-            "returned. Esztergom needs two names separated by ';', the one of your "
+            "mixed waste day in Komárom, Esztergom, Tata and Tatabánya is returned "
+            "when you enter 'Street' as printed in the town's list on the 'Vegyes "
+            "hulladékszállítási napok' page (e.g. Komárom 'Balaton u.'). The "
+            "lists are undated documents of the provider and give the days of "
+            "family houses; blocks of flats have more. Esztergom needs two names separated by ';', the one of your "
             "area in the selective table and the one in the garden waste table of "
             "the newest calendar, e.g. 'Szentpál, Szentlázár, Kovácsi, Ripária, "
             "Csalamádé, Kenderes, Diósvölgy;Hévíz, Örmény, Aranyhegy, Szentanna, "
@@ -133,7 +168,7 @@ class Source(BaseSource):
 
     retrieve = retrievers.FanOutRetriever(
         prepare=retrievers.Lookup(_HOME_URL, pick=_year_pages),
-        targets=lambda source, year_pages: year_pages,
+        targets=_targets,
         fetch=retrievers.Request(
             lambda year_page, year_pages, calendar_url, **_: calendar_url,
             before=(
@@ -145,7 +180,10 @@ class Source(BaseSource):
         ),
     )
     # Newest first: it must read, an older year that does not is left out.
-    parse = parsers.EachResponse(grid.GridCalendarParser(), skip_failures_from=1)
+    parse = grid.EachCalendar(
+        grid.GridCalendarParser(street="street", street_lists=_STREET_LISTS),
+        skip_failures_from=1,
+    )
     transform = ICSTransformer(
         type_value_map={
             grid.MIXED: wt.GENERAL_WASTE,
