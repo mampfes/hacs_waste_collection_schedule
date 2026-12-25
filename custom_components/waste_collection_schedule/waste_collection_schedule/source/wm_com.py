@@ -2,7 +2,13 @@ from typing import ClassVar, final
 
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import city, postcode, street, text_field
+from waste_collection_schedule.config_params import (
+    city,
+    customer_number,
+    postcode,
+    street,
+    text_field,
+)
 from waste_collection_schedule.service.WasteManagementCalendar import (
     CalendarParser,
     CalendarRetriever,
@@ -16,6 +22,9 @@ class Source(BaseSource):
     DESCRIPTION = "Source for Waste Management (wm.com) residential pickup schedules using the guest address lookup — no account required."
     URL = "https://www.wm.com"
     COUNTRY = "us"
+    HOWTO: ClassVar[dict] = {
+        "en": "Enter your WM service address. No account login is needed. If WM finds more than one account at your address, also enter the Customer ID shown on your WM bill."
+    }
     TEST_CASES: ClassVar[dict] = {
         "Example Address": {
             "street": "245 Emerson Ave",
@@ -30,6 +39,7 @@ class Source(BaseSource):
         text_field("state", "State"),
         postcode("zip_code"),
         text_field("country", "Service country", default="US"),
+        customer_number("customer_id", optional=True),
     )
     retrieve = CalendarRetriever()
     parse = CalendarParser()
