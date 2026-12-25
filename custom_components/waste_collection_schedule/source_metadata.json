@@ -2208,6 +2208,14 @@
     },
     "urls": {}
   },
+  "ca_pso_fr": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/ca_pso_fr.md",
+    "howto": {
+      "en": "Enter the name of your commune as it appears in the list of calendars on https://www.ca-pso.fr/quotidien/dechets/calendrier/.",
+      "fr": "Indiquez le nom de votre commune tel qu'il apparaît dans la liste des calendriers sur https://www.ca-pso.fr/quotidien/dechets/calendrier/."
+    },
+    "urls": {}
+  },
   "cc_plainedelain_fr": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/cc_plainedelain_fr.md",
     "howto": {

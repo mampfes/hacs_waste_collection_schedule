@@ -8781,6 +8781,29 @@
           "address": "Zure helbide osoa."
         }
       },
+      "args_ca_pso_fr": {
+        "title": "Konfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "city": "Udalerria"
+        },
+        "data_description": {
+          "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
+          "city": "Zure udalerriaren izena, hornitzailearen webgunean agertzen den bezala."
+        }
+      },
+      "reconfigure_ca_pso_fr": {
+        "title": "Birkonfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "city": "Udalerria"
+        },
+        "data_description": {
+          "city": "Zure udalerriaren izena, hornitzailearen webgunean agertzen den bezala."
+        }
+      },
       "args_cc_plainedelain_fr": {
         "title": "Konfiguratu iturria",
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",

@@ -7658,6 +7658,12 @@
       "id": "chartres_metropole_fr"
     },
     {
+      "title": "Communaut\u00e9 d'Agglom\u00e9ration du Pays de Saint-Omer",
+      "module": "ca_pso_fr",
+      "default_params": {},
+      "id": "ca_pso_fr"
+    },
+    {
       "title": "Communaut\u00e9 de Communes de la Plaine de l'Ain",
       "module": "cc_plainedelain_fr",
       "default_params": {},

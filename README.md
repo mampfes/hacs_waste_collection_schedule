@@ -1232,6 +1232,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Clévilliers](/doc/source/chartres_metropole_fr.md) / chartres-metropole.fr/dechets/collectes
 - [Coeur d'Yvelines](/doc/source/coeur_yvelines_fr.md) / coeur-yvelines.fr
 - [Coltainville](/doc/source/chartres_metropole_fr.md) / chartres-metropole.fr/dechets/collectes
+- [Communauté d'Agglomération du Pays de Saint-Omer](/doc/source/ca_pso_fr.md) / ca-pso.fr
 - [Communauté de Communes de la Plaine de l'Ain](/doc/source/cc_plainedelain_fr.md) / cc-plainedelain.fr
 - [Communauté de Communes de Montesquieu](/doc/source/cc-montesquieu_fr.md) / cc-montesquieu.fr
 - [Communauté de Communes du Kochersberg et de l'Ackerland](/doc/source/kochersberg_fr.md) / kochersberg.fr

@@ -8802,6 +8802,29 @@
           "address": "Your full address."
         }
       },
+      "args_ca_pso_fr": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "city": "Municipality"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
+          "city": "The name of your municipality, as shown on the provider's website."
+        }
+      },
+      "reconfigure_ca_pso_fr": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "city": "Municipality"
+        },
+        "data_description": {
+          "city": "The name of your municipality, as shown on the provider's website."
+        }
+      },
       "args_cc_plainedelain_fr": {
         "title": "Configure Source",
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
