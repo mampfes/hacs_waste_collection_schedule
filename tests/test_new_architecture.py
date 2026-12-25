@@ -1400,6 +1400,138 @@ class TestIndexAndYearlyFetch:
         source.session.get.return_value.raise_for_status.assert_called_once()
 
 
+class TestSourcesFetchNextYear:
+    """Yearly calendars that must also be asked for next year in December."""
+
+    @staticmethod
+    def _response(body, status=200):
+        response = MagicMock(status_code=status, headers={}, text=body)
+        response.json.side_effect = lambda: json.loads(response.text)
+        if status >= 400:
+            response.raise_for_status.side_effect = OSError(f"HTTP {status}")
+        return response
+
+    def _fetch(self, module_name, answer, **args):
+        from importlib import import_module
+
+        source = import_module(f"waste_collection_schedule.source.{module_name}")
+        instance = source.Source(**args)
+        session = MagicMock()
+        session.get.side_effect = lambda url, **kwargs: answer(url, kwargs)
+        session.post.side_effect = lambda url, **kwargs: answer(url, kwargs)
+        session.request.side_effect = lambda method, url, **kwargs: answer(url, kwargs)
+        with patch.object(source.Source, "session", session):
+            return sorted(entry.date for entry in instance.fetch())
+
+    @freeze_time("2026-12-24")
+    @pytest.mark.parametrize("next_status", [200, 404])
+    def test_hvcgroep_nl(self, next_status):
+        def day(date):
+            return {"ophaaldatum": date, "afvalstroom_id": 1}
+
+        def answer(url, kwargs):
+            if "/kalender/2026" in url:
+                days = [day("2026-12-28"), day("2027-01-05")]
+                return self._response(json.dumps(days))
+            if "/kalender/2027" in url:
+                days = [day("2027-01-05"), day("2027-01-19")]
+                return self._response(json.dumps(days), next_status)
+            if url.endswith("/afvalstromen"):
+                return self._response('[{"id": 1, "title": "GFT afval"}]')
+            return self._response('[{"bagid": "1"}]')
+
+        dates = self._fetch(
+            "hvcgroep_nl", answer, postal_code="2591BB", house_number="87"
+        )
+        expected = [datetime.date(2026, 12, 28), datetime.date(2027, 1, 5)]
+        if next_status == 200:
+            expected.append(datetime.date(2027, 1, 19))
+        assert dates == expected
+
+    @freeze_time("2026-12-24")
+    @pytest.mark.parametrize("next_status", [200, 404])
+    def test_moray_gov_uk(self, next_status):
+        def answer(url, kwargs):
+            year = int(re.search(r"cal_(\d{4})_view", url).group(1))
+            page = (
+                f'<div class="title_txt">Collections for {year}</div>'
+                '<div class="month-container"><div class="month-header">January'
+                '</div><div class="days-container"><div class="G">5</div></div></div>'
+            )
+            return self._response(page, 200 if year == 2026 else next_status)
+
+        dates = self._fetch("moray_gov_uk", answer, id="13734")
+        expected = [datetime.date(2026, 1, 5)]
+        if next_status == 200:
+            expected.append(datetime.date(2027, 1, 5))
+        assert dates == expected
+
+    @freeze_time("2026-12-24")
+    @pytest.mark.parametrize("published", [True, False])
+    def test_stadtservice_bruehl_de(self, published):
+        def answer(url, kwargs):
+            data = kwargs["data"]
+            if "post_year" not in data:
+                return self._response(
+                    '<input type="hidden" name="post_district" value="7O">'
+                )
+            year = data["post_year"]
+            day = {2026: "20261228", 2027: "20270105"}[year]
+            event = (
+                f"BEGIN:VEVENT\r\nUID:{year}\r\nDTSTART;VALUE=DATE:{day}\r\n"
+                "SUMMARY:Biotonne (Braun) - Abfuhr\r\nEND:VEVENT\r\n"
+            )
+            if year == 2027 and not published:
+                event = ""
+            return self._response(
+                f"BEGIN:VCALENDAR\r\nVERSION:2.0\r\n{event}END:VCALENDAR\r\n"
+            )
+
+        dates = self._fetch(
+            "stadtservice_bruehl_de", answer, strasse="Badorfer Straße", hnr="1"
+        )
+        expected = [datetime.date(2026, 12, 28)]
+        if published:
+            expected.append(datetime.date(2027, 1, 5))
+        assert dates == expected
+
+    @freeze_time("2026-12-24")
+    @pytest.mark.parametrize("published", [True, False])
+    @pytest.mark.parametrize(
+        "module_name,city",
+        [("gmrmatawinie_qc_ca", "Saint-Côme"), ("mrcjoliette_qc_ca", "Crabtree")],
+    )
+    def test_quebec(self, module_name, city, published):
+        days = [datetime.date(2026, 12, 29)]
+        if published:
+            days.append(datetime.date(2027, 1, 5))
+
+        def answer(url, kwargs):
+            start, end = (
+                datetime.datetime.fromtimestamp(
+                    kwargs["params"][key] / 1000, tz=datetime.UTC
+                ).date()
+                for key in ("from", "to")
+            )
+            # MRC Matawinie answers a window spanning two years with nothing.
+            if module_name == "gmrmatawinie_qc_ca" and start.year != end.year:
+                return self._response('{"result": []}')
+            noon = datetime.time(12, tzinfo=datetime.UTC)
+            events = [
+                {
+                    "color": "bac_noir",
+                    "start": int(
+                        datetime.datetime.combine(day, noon).timestamp() * 1000
+                    ),
+                }
+                for day in days
+                if start <= day <= end
+            ]
+            return self._response(json.dumps({"result": events}))
+
+        assert self._fetch(module_name, answer, city_id=city) == days
+
+
 class TestYearlyRetriever:
     """retrievers.YearlyRetriever year rollover and fallback behavior."""
 
