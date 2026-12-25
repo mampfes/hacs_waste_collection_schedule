@@ -11831,6 +11831,35 @@
         },
         "data_description": {}
       },
+      "args_knittel_entsorgung_de": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "gebiet": "Naselje",
+          "gemeinde": "Občina",
+          "tour": "Tour"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
+          "gebiet": "Vaše naselje ali del občine.",
+          "gemeinde": "Ime vaše občine, kot je prikazano na spletni strani ponudnika."
+        }
+      },
+      "reconfigure_knittel_entsorgung_de": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "gebiet": "Naselje",
+          "gemeinde": "Občina",
+          "tour": "Tour"
+        },
+        "data_description": {
+          "gebiet": "Vaše naselje ali del občine.",
+          "gemeinde": "Ime vaše občine, kot je prikazano na spletni strani ponudnika."
+        }
+      },
       "args_regioentsorgung_de": {
         "title": "Configure Source",
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
@@ -15111,50 +15140,6 @@
         }
       },
       "reconfigure_ics_kelkheim_de": {
-        "title": "Reconfigure Source",
-        "description": "Configure your service provider. {howto}More details: {docs_url}.",
-        "data": {
-          "calendar_title": "Calendar Title",
-          "file": "Ime datoteke",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Metoda",
-          "offset": "Offset",
-          "params": "Parametri",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "URL",
-          "verify_ssl": "Preveri SSL",
-          "version": "Verzija",
-          "year_field": "Year Field"
-        },
-        "data_description": {}
-      },
-      "args_ics_knittel_entsorgung_com": {
-        "title": "Configure Source",
-        "description": "Configure your service provider. {howto}More details: {docs_url}.",
-        "data": {
-          "calendar_title": "Calendar Title",
-          "file": "Ime datoteke",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Metoda",
-          "offset": "Offset",
-          "params": "Parametri",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "URL",
-          "verify_ssl": "Preveri SSL",
-          "version": "Verzija",
-          "year_field": "Year Field"
-        },
-        "data_description": {
-          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used."
-        }
-      },
-      "reconfigure_ics_knittel_entsorgung_com": {
         "title": "Reconfigure Source",
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {

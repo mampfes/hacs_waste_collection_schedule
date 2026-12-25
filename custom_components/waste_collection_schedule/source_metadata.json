@@ -2852,6 +2852,14 @@
     },
     "urls": {}
   },
+  "knittel_entsorgung_de": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/knittel_entsorgung_de.md",
+    "howto": {
+      "de": "Öffnen Sie den aktuellen Kalender auf https://shop.knittel-entsorgung.de und geben Sie die Gemeinde so an, wie sie dort aufgeführt ist, zum Beispiel `Bellenberg`. Hat die Gemeinde mehrere Abfuhrgebiete, geben Sie zusätzlich das Gebiet an, zum Beispiel `Illertissen-Ost`. Wird der Restmüll in zwei Touren abgeholt (Elchingen), setzen Sie `tour` auf `gerade` oder `ungerade` (Kalenderwochen).",
+      "en": "Open the current calendar on https://shop.knittel-entsorgung.de and enter the municipality (`Gemeinde`) as listed there, for example `Bellenberg`. Where the municipality has several collection areas (`Abfuhrgebiet`), also enter the area, for example `Illertissen-Ost`. Where residual waste is collected in two tours (Elchingen), set `tour` to `gerade` (even calendar weeks) or `ungerade` (odd calendar weeks)."
+    },
+    "urls": {}
+  },
   "regioentsorgung_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/regioentsorgung_de.md",
     "howto": {},
@@ -3527,13 +3535,6 @@
     "howto": {
       "de": "- Gehen Sie auf <https://www.kelkheim.de/mod_abfallkalender/> (Persönlicher Abfallkalender).\n- Geben Sie Ihre Straße und Hausnummer ein. Hausnummern mit Buchstabenzusatz (z. B. `9f`) werden unterstützt.\n- Lassen Sie alle Häkchen bei den Entsorgungsarten gesetzt (oder entfernen Sie nicht benötigte) und klicken Sie auf `Erstellen`.\n- Klicken Sie auf der Ergebnisseite bei `oder im iCal-Format abonnieren` auf `Link in Zwischenablage kopieren`, oder rechtsklicken Sie auf den `abonnieren`-Link und wählen Sie `Link kopieren`.\n- Verwenden Sie diesen Link (beginnend mit `https://`, nicht `webcal://`) als `url`-Parameter.\n",
       "en": "- Go to <https://www.kelkheim.de/mod_abfallkalender/> (Persönlicher Abfallkalender).\n- Enter your street (`Straße`) and house number (`Hausnummer`). House numbers with a letter suffix (e.g. `9f`) are supported.\n- Leave all `Entsorgungsarten` checkboxes checked (or uncheck the ones you don't need) and click `Erstellen`.\n- On the results page, click `Link in Zwischenablage kopieren` next to `oder im iCal-Format abonnieren` to copy the iCal link, or right-click the `abonnieren` link and select `copy link`.\n- Use this link (starting with `https://`, not `webcal://`) as the `url` parameter.\n"
-    },
-    "urls": {}
-  },
-  "ics_knittel_entsorgung_com": {
-    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/ics/knittel_entsorgung_com.md",
-    "howto": {
-      "en": "- Go to <https://www.knittel-entsorgung.com> and find the waste collection calendar for your area.\n- Right-click the ICS download link and copy the URL.\n- Use this URL as the `url` parameter.\n"
     },
     "urls": {}
   },

@@ -11854,6 +11854,35 @@
         },
         "data_description": {}
       },
+      "args_knittel_entsorgung_de": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "gebiet": "District",
+          "gemeinde": "Municipality",
+          "tour": "Residual waste tour"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
+          "gebiet": "Your district or part of the municipality.",
+          "gemeinde": "The name of your municipality, as shown on the provider's website."
+        }
+      },
+      "reconfigure_knittel_entsorgung_de": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "gebiet": "District",
+          "gemeinde": "Municipality",
+          "tour": "Residual waste tour"
+        },
+        "data_description": {
+          "gebiet": "Your district or part of the municipality.",
+          "gemeinde": "The name of your municipality, as shown on the provider's website."
+        }
+      },
       "args_regioentsorgung_de": {
         "title": "Configure Source",
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
@@ -15134,50 +15163,6 @@
         }
       },
       "reconfigure_ics_kelkheim_de": {
-        "title": "Reconfigure Source",
-        "description": "Configure your service provider. {howto}More details: {docs_url}.",
-        "data": {
-          "calendar_title": "Calendar Title",
-          "file": "File",
-          "headers": "Headers",
-          "impersonate": "Browser to impersonate (e.g. 'chrome') to pass TLS-fingerprinting WAFs",
-          "method": "Method",
-          "offset": "Offset",
-          "params": "Parameters",
-          "regex": "Regular expression",
-          "split_at": "Split at",
-          "title_template": "Title template",
-          "url": "URL",
-          "verify_ssl": "Verify SSL",
-          "version": "(Deprecated) Version, has no effect anymore",
-          "year_field": "Year field"
-        },
-        "data_description": {}
-      },
-      "args_ics_knittel_entsorgung_com": {
-        "title": "Configure Source",
-        "description": "Configure your service provider. {howto}More details: {docs_url}.",
-        "data": {
-          "calendar_title": "Calendar Title",
-          "file": "File",
-          "headers": "Headers",
-          "impersonate": "Browser to impersonate (e.g. 'chrome') to pass TLS-fingerprinting WAFs",
-          "method": "Method",
-          "offset": "Offset",
-          "params": "Parameters",
-          "regex": "Regular expression",
-          "split_at": "Split at",
-          "title_template": "Title template",
-          "url": "URL",
-          "verify_ssl": "Verify SSL",
-          "version": "(Deprecated) Version, has no effect anymore",
-          "year_field": "Year field"
-        },
-        "data_description": {
-          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used."
-        }
-      },
-      "reconfigure_ics_knittel_entsorgung_com": {
         "title": "Reconfigure Source",
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {

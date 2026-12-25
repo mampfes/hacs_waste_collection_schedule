@@ -11467,6 +11467,14 @@
       "id": "buergerportal_de"
     },
     {
+      "title": "Allmendingen",
+      "module": "knittel_entsorgung_de",
+      "default_params": {
+        "gemeinde": "Allmendingen"
+      },
+      "id": "knittel_entsorgung_de"
+    },
+    {
       "title": "Allmendingen (Ennahofen)",
       "module": "buergerportal_de",
       "default_params": {
@@ -11589,6 +11597,14 @@
       "id": "awb_neu_ulm_de"
     },
     {
+      "title": "Altenstadt",
+      "module": "knittel_entsorgung_de",
+      "default_params": {
+        "gemeinde": "Altenstadt"
+      },
+      "id": "knittel_entsorgung_de"
+    },
+    {
       "title": "Altgandersheim",
       "module": "nerdbridge_de",
       "default_params": {
@@ -11604,6 +11620,14 @@
         "operator": "alb_donau"
       },
       "id": "buergerportal_de"
+    },
+    {
+      "title": "Altheim",
+      "module": "knittel_entsorgung_de",
+      "default_params": {
+        "gemeinde": "Altheim"
+      },
+      "id": "knittel_entsorgung_de"
     },
     {
       "title": "Altheim (Alb)",
@@ -12585,6 +12609,14 @@
       "id": "lobbe_app"
     },
     {
+      "title": "Balzheim",
+      "module": "knittel_entsorgung_de",
+      "default_params": {
+        "gemeinde": "Balzheim"
+      },
+      "id": "knittel_entsorgung_de"
+    },
+    {
       "title": "Balzheim (Oberbalzheim)",
       "module": "buergerportal_de",
       "default_params": {
@@ -12850,6 +12882,14 @@
         "commune": "bellenberg"
       },
       "id": "heimat_info_de"
+    },
+    {
+      "title": "Bellenberg",
+      "module": "knittel_entsorgung_de",
+      "default_params": {
+        "gemeinde": "Bellenberg"
+      },
+      "id": "knittel_entsorgung_de"
     },
     {
       "title": "Beltershausen",
@@ -13905,6 +13945,14 @@
       "id": "heimat_info_de"
     },
     {
+      "title": "Buch",
+      "module": "knittel_entsorgung_de",
+      "default_params": {
+        "gemeinde": "Buch"
+      },
+      "id": "knittel_entsorgung_de"
+    },
+    {
       "title": "Buensen",
       "module": "nerdbridge_de",
       "default_params": {
@@ -14471,6 +14519,14 @@
       "id": "buergerportal_de"
     },
     {
+      "title": "Dietenheim",
+      "module": "knittel_entsorgung_de",
+      "default_params": {
+        "gemeinde": "Dietenheim"
+      },
+      "id": "knittel_entsorgung_de"
+    },
+    {
       "title": "Dietenheim (Regglisweiler - Kreuth\u00f6fe)",
       "module": "buergerportal_de",
       "default_params": {
@@ -14872,6 +14928,14 @@
       "id": "abfallnavi_de"
     },
     {
+      "title": "Ehingen",
+      "module": "knittel_entsorgung_de",
+      "default_params": {
+        "gemeinde": "Ehingen"
+      },
+      "id": "knittel_entsorgung_de"
+    },
+    {
       "title": "Ehingen (Donau)",
       "module": "buergerportal_de",
       "default_params": {
@@ -15266,6 +15330,14 @@
       "id": "ekm_mittelsachsen_de"
     },
     {
+      "title": "Elchingen",
+      "module": "knittel_entsorgung_de",
+      "default_params": {
+        "gemeinde": "Elchingen"
+      },
+      "id": "knittel_entsorgung_de"
+    },
+    {
       "title": "Ellensen",
       "module": "nerdbridge_de",
       "default_params": {
@@ -15362,6 +15434,14 @@
       "id": "buergerportal_de"
     },
     {
+      "title": "Emeringen",
+      "module": "knittel_entsorgung_de",
+      "default_params": {
+        "gemeinde": "Emeringen"
+      },
+      "id": "knittel_entsorgung_de"
+    },
+    {
       "title": "Emerkingen",
       "module": "buergerportal_de",
       "default_params": {
@@ -15369,6 +15449,14 @@
         "operator": "alb_donau"
       },
       "id": "buergerportal_de"
+    },
+    {
+      "title": "Emerkingen",
+      "module": "knittel_entsorgung_de",
+      "default_params": {
+        "gemeinde": "Emerkingen"
+      },
+      "id": "knittel_entsorgung_de"
     },
     {
       "title": "Emerkingen (K\u00f6hlberg)",
@@ -15484,6 +15572,14 @@
         "ort": "Erbach"
       },
       "id": "reso_gmbh_de"
+    },
+    {
+      "title": "Erbach",
+      "module": "knittel_entsorgung_de",
+      "default_params": {
+        "gemeinde": "Erbach"
+      },
+      "id": "knittel_entsorgung_de"
     },
     {
       "title": "Erbach (Bach)",
@@ -16611,6 +16707,14 @@
       "id": "buergerportal_de"
     },
     {
+      "title": "Griesingen",
+      "module": "knittel_entsorgung_de",
+      "default_params": {
+        "gemeinde": "Griesingen"
+      },
+      "id": "knittel_entsorgung_de"
+    },
+    {
       "title": "Griesst\u00e4tt",
       "module": "app_abfallplus_de",
       "default_params": {
@@ -16658,6 +16762,14 @@
         "operator": "alb_donau"
       },
       "id": "buergerportal_de"
+    },
+    {
+      "title": "Grundsheim",
+      "module": "knittel_entsorgung_de",
+      "default_params": {
+        "gemeinde": "Grundsheim"
+      },
+      "id": "knittel_entsorgung_de"
     },
     {
       "title": "Gr\u00e4felfing",
@@ -16883,6 +16995,14 @@
         "operator": "alb_donau"
       },
       "id": "buergerportal_de"
+    },
+    {
+      "title": "Hausen am Bussen",
+      "module": "knittel_entsorgung_de",
+      "default_params": {
+        "gemeinde": "Hausen am Bussen"
+      },
+      "id": "knittel_entsorgung_de"
     },
     {
       "title": "hausm\u00fcll.info",
@@ -17220,6 +17340,14 @@
       "id": "awb_neu_ulm_de"
     },
     {
+      "title": "Holzheim",
+      "module": "knittel_entsorgung_de",
+      "default_params": {
+        "gemeinde": "Holzheim"
+      },
+      "id": "knittel_entsorgung_de"
+    },
+    {
       "title": "Holzkirch",
       "module": "buergerportal_de",
       "default_params": {
@@ -17324,6 +17452,14 @@
       "id": "buergerportal_de"
     },
     {
+      "title": "H\u00fcttisheim",
+      "module": "knittel_entsorgung_de",
+      "default_params": {
+        "gemeinde": "H\u00fcttisheim"
+      },
+      "id": "knittel_entsorgung_de"
+    },
+    {
       "title": "H\u00fcttisheim (Humlangen)",
       "module": "buergerportal_de",
       "default_params": {
@@ -17359,6 +17495,14 @@
         "subdistrict": "Illerich"
       },
       "id": "buergerportal_de"
+    },
+    {
+      "title": "Illerkirchberg",
+      "module": "knittel_entsorgung_de",
+      "default_params": {
+        "gemeinde": "Illerkirchberg"
+      },
+      "id": "knittel_entsorgung_de"
     },
     {
       "title": "Illerkirchberg (Beutelreusch)",
@@ -17440,6 +17584,14 @@
       "id": "buergerportal_de"
     },
     {
+      "title": "Illerrieden",
+      "module": "knittel_entsorgung_de",
+      "default_params": {
+        "gemeinde": "Illerrieden"
+      },
+      "id": "knittel_entsorgung_de"
+    },
+    {
       "title": "Illerrieden (Dorndorf)",
       "module": "buergerportal_de",
       "default_params": {
@@ -17466,6 +17618,14 @@
         "gemeinde": "Illertissen"
       },
       "id": "awb_neu_ulm_de"
+    },
+    {
+      "title": "Illertissen",
+      "module": "knittel_entsorgung_de",
+      "default_params": {
+        "gemeinde": "Illertissen"
+      },
+      "id": "knittel_entsorgung_de"
     },
     {
       "title": "Ilm-Kreis",
@@ -17780,6 +17940,14 @@
       "id": "abfall_io_graphql"
     },
     {
+      "title": "Kellm\u00fcnz",
+      "module": "knittel_entsorgung_de",
+      "default_params": {
+        "gemeinde": "Kellm\u00fcnz"
+      },
+      "id": "knittel_entsorgung_de"
+    },
+    {
       "title": "Kellm\u00fcnz a. d. Iller",
       "module": "awb_neu_ulm_de",
       "default_params": {
@@ -17969,9 +18137,9 @@
     },
     {
       "title": "Knittel Entsorgung",
-      "module": "ics",
+      "module": "knittel_entsorgung_de",
       "default_params": {},
-      "id": "ics_knittel_entsorgung_com"
+      "id": "knittel_entsorgung_de"
     },
     {
       "title": "Kohnsen",
@@ -19726,6 +19894,14 @@
       "id": "buergerportal_de"
     },
     {
+      "title": "Lauterach",
+      "module": "knittel_entsorgung_de",
+      "default_params": {
+        "gemeinde": "Lauterach"
+      },
+      "id": "knittel_entsorgung_de"
+    },
+    {
       "title": "Lauterach (Laufenm\u00fchle)",
       "module": "buergerportal_de",
       "default_params": {
@@ -19815,6 +19991,14 @@
         "municipality": "Leinetal"
       },
       "id": "nerdbridge_de"
+    },
+    {
+      "title": "Leipheim",
+      "module": "knittel_entsorgung_de",
+      "default_params": {
+        "gemeinde": "Leipheim"
+      },
+      "id": "knittel_entsorgung_de"
     },
     {
       "title": "Lennestadt",
@@ -20610,6 +20794,14 @@
       "id": "buergerportal_de"
     },
     {
+      "title": "Munderkingen",
+      "module": "knittel_entsorgung_de",
+      "default_params": {
+        "gemeinde": "Munderkingen"
+      },
+      "id": "knittel_entsorgung_de"
+    },
+    {
       "title": "Munderkingen (Algershofen)",
       "module": "buergerportal_de",
       "default_params": {
@@ -20960,6 +21152,14 @@
       "id": "buergerportal_de"
     },
     {
+      "title": "Nersingen",
+      "module": "knittel_entsorgung_de",
+      "default_params": {
+        "gemeinde": "Nersingen"
+      },
+      "id": "knittel_entsorgung_de"
+    },
+    {
       "title": "Nettersheim",
       "module": "app_abfallplus_de",
       "default_params": {
@@ -20979,6 +21179,14 @@
       "module": "neu_ulm_de",
       "default_params": {},
       "id": "neu_ulm_de"
+    },
+    {
+      "title": "Neu-Ulm",
+      "module": "knittel_entsorgung_de",
+      "default_params": {
+        "gemeinde": "Neu-Ulm"
+      },
+      "id": "knittel_entsorgung_de"
     },
     {
       "title": "Neubeuern",
@@ -21226,6 +21434,14 @@
       "id": "buergerportal_de"
     },
     {
+      "title": "Oberdischingen",
+      "module": "knittel_entsorgung_de",
+      "default_params": {
+        "gemeinde": "Oberdischingen"
+      },
+      "id": "knittel_entsorgung_de"
+    },
+    {
       "title": "Oberhavel",
       "module": "app_abfallplus_de",
       "default_params": {
@@ -21248,6 +21464,14 @@
         "operator": "alb_donau"
       },
       "id": "buergerportal_de"
+    },
+    {
+      "title": "Obermarchtal",
+      "module": "knittel_entsorgung_de",
+      "default_params": {
+        "gemeinde": "Obermarchtal"
+      },
+      "id": "knittel_entsorgung_de"
     },
     {
       "title": "Obermarchtal (Datthausen)",
@@ -21333,6 +21557,14 @@
       "id": "heimat_info_de"
     },
     {
+      "title": "Oberroth",
+      "module": "knittel_entsorgung_de",
+      "default_params": {
+        "gemeinde": "Oberroth"
+      },
+      "id": "knittel_entsorgung_de"
+    },
+    {
       "title": "Oberstadion",
       "module": "buergerportal_de",
       "default_params": {
@@ -21340,6 +21572,14 @@
         "operator": "alb_donau"
       },
       "id": "buergerportal_de"
+    },
+    {
+      "title": "Oberstadion",
+      "module": "knittel_entsorgung_de",
+      "default_params": {
+        "gemeinde": "Oberstadion"
+      },
+      "id": "knittel_entsorgung_de"
     },
     {
       "title": "Oberstadion (Hundersingen)",
@@ -21537,6 +21777,14 @@
       "id": "awb_neu_ulm_de"
     },
     {
+      "title": "Osterberg",
+      "module": "knittel_entsorgung_de",
+      "default_params": {
+        "gemeinde": "Osterberg"
+      },
+      "id": "knittel_entsorgung_de"
+    },
+    {
       "title": "Osterbruch",
       "module": "nerdbridge_de",
       "default_params": {
@@ -21637,6 +21885,14 @@
         "commune": "pfaffenhausen"
       },
       "id": "heimat_info_de"
+    },
+    {
+      "title": "Pfaffenhofen",
+      "module": "knittel_entsorgung_de",
+      "default_params": {
+        "gemeinde": "Pfaffenhofen"
+      },
+      "id": "knittel_entsorgung_de"
     },
     {
       "title": "Pfaffenhofen a. d. Roth",
@@ -21857,6 +22113,14 @@
         "operator": "alb_donau"
       },
       "id": "buergerportal_de"
+    },
+    {
+      "title": "Rechtenstein",
+      "module": "knittel_entsorgung_de",
+      "default_params": {
+        "gemeinde": "Rechtenstein"
+      },
+      "id": "knittel_entsorgung_de"
     },
     {
       "title": "Recklinghausen",
@@ -22081,6 +22345,14 @@
       "id": "heimat_info_de"
     },
     {
+      "title": "Roggenburg",
+      "module": "knittel_entsorgung_de",
+      "default_params": {
+        "gemeinde": "Roggenburg"
+      },
+      "id": "knittel_entsorgung_de"
+    },
+    {
       "title": "Rohrdorf",
       "module": "app_abfallplus_de",
       "default_params": {
@@ -22157,6 +22429,14 @@
         "operator": "alb_donau"
       },
       "id": "buergerportal_de"
+    },
+    {
+      "title": "Rottenacker",
+      "module": "knittel_entsorgung_de",
+      "default_params": {
+        "gemeinde": "Rottenacker"
+      },
+      "id": "knittel_entsorgung_de"
     },
     {
       "title": "Rottenacker (Neudorf)",
@@ -22318,6 +22598,14 @@
         "operator": "alb_donau"
       },
       "id": "buergerportal_de"
+    },
+    {
+      "title": "Schelklingen",
+      "module": "knittel_entsorgung_de",
+      "default_params": {
+        "gemeinde": "Schelklingen"
+      },
+      "id": "knittel_entsorgung_de"
     },
     {
       "title": "Schelklingen (Gundershofen - Springen)",
@@ -22515,6 +22803,14 @@
       "id": "buergerportal_de"
     },
     {
+      "title": "Schn\u00fcrpflingen",
+      "module": "knittel_entsorgung_de",
+      "default_params": {
+        "gemeinde": "Schn\u00fcrpflingen"
+      },
+      "id": "knittel_entsorgung_de"
+    },
+    {
       "title": "Schn\u00fcrpflingen (Ammerstetten)",
       "module": "buergerportal_de",
       "default_params": {
@@ -22649,6 +22945,14 @@
         "service_id": "mymuell"
       },
       "id": "jumomind_de"
+    },
+    {
+      "title": "Senden",
+      "module": "knittel_entsorgung_de",
+      "default_params": {
+        "gemeinde": "Senden"
+      },
+      "id": "knittel_entsorgung_de"
     },
     {
       "title": "Senden (MyMuell App)",
@@ -23274,6 +23578,14 @@
       "id": "buergerportal_de"
     },
     {
+      "title": "Staig",
+      "module": "knittel_entsorgung_de",
+      "default_params": {
+        "gemeinde": "Staig"
+      },
+      "id": "knittel_entsorgung_de"
+    },
+    {
       "title": "Staig (Altheim)",
       "module": "buergerportal_de",
       "default_params": {
@@ -23864,6 +24176,14 @@
       "id": "buergerportal_de"
     },
     {
+      "title": "Untermarchtal",
+      "module": "knittel_entsorgung_de",
+      "default_params": {
+        "gemeinde": "Untermarchtal"
+      },
+      "id": "knittel_entsorgung_de"
+    },
+    {
       "title": "Unterroth",
       "module": "awb_neu_ulm_de",
       "default_params": {
@@ -23880,6 +24200,14 @@
       "id": "heimat_info_de"
     },
     {
+      "title": "Unterroth",
+      "module": "knittel_entsorgung_de",
+      "default_params": {
+        "gemeinde": "Unterroth"
+      },
+      "id": "knittel_entsorgung_de"
+    },
+    {
       "title": "Unterstadion",
       "module": "buergerportal_de",
       "default_params": {
@@ -23887,6 +24215,14 @@
         "operator": "alb_donau"
       },
       "id": "buergerportal_de"
+    },
+    {
+      "title": "Unterstadion",
+      "module": "knittel_entsorgung_de",
+      "default_params": {
+        "gemeinde": "Unterstadion"
+      },
+      "id": "knittel_entsorgung_de"
     },
     {
       "title": "Unterstadion (Bettighofen)",
@@ -23906,6 +24242,14 @@
         "operator": "alb_donau"
       },
       "id": "buergerportal_de"
+    },
+    {
+      "title": "Unterwachingen",
+      "module": "knittel_entsorgung_de",
+      "default_params": {
+        "gemeinde": "Unterwachingen"
+      },
+      "id": "knittel_entsorgung_de"
     },
     {
       "title": "Urmersbach",
@@ -24161,6 +24505,14 @@
       "id": "lobbe_app"
     },
     {
+      "title": "V\u00f6hringen",
+      "module": "knittel_entsorgung_de",
+      "default_params": {
+        "gemeinde": "V\u00f6hringen"
+      },
+      "id": "knittel_entsorgung_de"
+    },
+    {
       "title": "V\u00f6hringen (MyMuell App)",
       "module": "jumomind_de",
       "default_params": {
@@ -24353,6 +24705,14 @@
         "gemeinde": "Wei\u00dfenhorn"
       },
       "id": "awb_neu_ulm_de"
+    },
+    {
+      "title": "Wei\u00dfenhorn",
+      "module": "knittel_entsorgung_de",
+      "default_params": {
+        "gemeinde": "Wei\u00dfenhorn"
+      },
+      "id": "knittel_entsorgung_de"
     },
     {
       "title": "Wellersen",
@@ -25151,6 +25511,14 @@
         "operator": "alb_donau"
       },
       "id": "buergerportal_de"
+    },
+    {
+      "title": "\u00d6pfingen",
+      "module": "knittel_entsorgung_de",
+      "default_params": {
+        "gemeinde": "\u00d6pfingen"
+      },
+      "id": "knittel_entsorgung_de"
     },
     {
       "title": "\u00dcbach-Palenberg",
