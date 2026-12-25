@@ -103,6 +103,15 @@ SEASONAL_BIWEEKLY_PATTERN = re.compile(
 # all twelve MHM sectors against the 2025-26 and 2026-27 seasons.
 SECTOR_PHASE_PATTERN = re.compile(r"[-_]([AB])$", re.IGNORECASE)
 
+# How far into next year to carry an undated weekly rule.
+_MIN_LOOKAHEAD = timedelta(weeks=4)
+
+# A schedule headed by its own year ("Collection day(s) in 2026 : ...") holds
+# for that year only.
+DATED_SCHEDULE_PATTERN = re.compile(
+    r"collection days?(?:\(s\))?(?:\s+in|\s+for\s+\w+)?\s+20\d\d", re.IGNORECASE
+)
+
 
 def seasonal_biweekly_season(
     text: str | None,
@@ -205,16 +214,15 @@ def parse_collection(source_type, schedule_message):
     if not re.search(
         r"(?:every\s+(?:.*)week|of the month)", schedule_message, re.IGNORECASE
     ) and not enumerates_dates_across_months(schedule_message):
-        # Iterate through each month and day, and handle the "out of range" error
-        for month in range(1, 13):
-            for day in range(1, 32):
-                try:
-                    date = datetime(datetime.now().year, month, day)
-                    if date.weekday() != collection_day:  # Tuesday has index 1
-                        continue
-                    entries.append((date.date(), source_type))
-                except ValueError:
-                    pass  # Skip if the day is out of range for the month
+        today = datetime.now().date()
+        day = today.replace(month=1, day=1)
+        end = today.replace(month=12, day=31)
+        if not DATED_SCHEDULE_PATTERN.search(schedule_message):
+            end = max(end, today + _MIN_LOOKAHEAD)
+        while day <= end:
+            if day.weekday() == collection_day:
+                entries.append((day, source_type))
+            day += timedelta(days=1)
         return entries
 
     days = []
