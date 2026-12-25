@@ -10,7 +10,9 @@ URL answers with one block per district of the settlement: its postal code, a
 periods are read from the page, so next year's search is used as soon as it is
 there; every period of the current year and later is asked. A search also
 lists settlements of the wider region without a calendar link (served by
-another provider, or not published yet); those yield no calendar.
+another provider, or not published yet); those yield no calendar. A search
+that does not list the settlement (a 2027 one without a calendar for Derecske,
+say) is skipped, and only a settlement no asked search lists is unknown.
 
 The calendars are MOHU-template PDFs, read by
 :class:`~waste_collection_schedule.service.HuCalendarGrid.GridCalendarParser`.
@@ -22,11 +24,11 @@ separated by ";" where the waste types have their own districts.
 Békés, Gyula, Orosháza and Sarkad print most days as rules in words and need
 ``district`` (Békés and Orosháza: K1..K5; Gyula: Sz1..Sz5, Z1..Z5, K-1..K-5;
 Sarkad: Sz1, Sz2, Z1, Z2, K1..K3). Berettyóújfalu needs a selective and a
-mixed-waste district ("SZ1; K1"), Békésszentandrás a mixed-waste one (K1..K3).
+mixed-waste district ("SZ1; K1"), Békésszentandrás a mixed-waste one (K1..K3). A type that is split in one year only (selective in
+Berettyóújfalu: from 2027) has its name left aside for the other year.
 
 The newest calendar has to be readable. An older one that is not is left out by
-the parser, with a warning, so it cannot block the newest: the 2026 calendar of
-Berettyóújfalu cannot be read, so it has dates from 2027 only.
+the parser, with a warning, so it cannot block the newest.
 
 The calendar of Békésszentandrás lists the streets of its mixed-waste
 districts, so ``street`` (with ``house_number`` where a street is split, e.g.
@@ -34,14 +36,17 @@ districts, so ``street`` (with ``house_number`` where a street is split, e.g.
 calendars with that list are read (2027 on): the 2026 one has none and needs
 ``district``. A given ``district`` wins over ``street``.
 
-For Elek, Füzesgyarmat, Kétegyháza, Sarkad, Szabadkígyós, Újkígyós and Vésztő
-the search also links a district list ("Körzet link", dated 2025 or undated),
+For Békéscsaba, Elek, Füzesgyarmat, Gyula (5700), Kétegyháza, Orosháza,
+Sarkad, Szabadkígyós, Szeghalom, Újkígyós and Vésztő the search also links a district list ("Körzet link", dated 2025 or undated),
 read by :func:`~waste_collection_schedule.service.HuStreetTable.read_zone_list`
 when ``street`` is given: the street's zones pick the calendar's districts (in
 Szabadkígyós and Újkígyós, whose calendars print "Monday, Wednesday" only, its
 weekday gives the mixed-waste days). Other towns' lists are not used: they
-cannot be read completely, or are older than a regrouping (Békésszentandrás,
-Gyomaendrőd) or than one town-wide mixed day (Körösladány).
+cannot be read completely (Békés: a house range beside almost every name), or
+are older than a regrouping (Békésszentandrás, Gyomaendrőd) or than one
+town-wide mixed day (Körösladány). A street the list puts in two districts,
+names only a stretch of, or spells two ways in different districts ("Dózsa
+Gy." and "Dózsa György") is not placed.
 
 Mid-year change notices (linked as "Naptár link (Novembertől)" etc.) are read
 by :mod:`~waste_collection_schedule.service.HuChangeNotice`. A notice replaces
@@ -51,7 +56,8 @@ Békésszentandrás mixed waste from 2 November 2026, or Gyomaendrőd and
 Berettyóújfalu) has no dates from that day. The new street lists printed in
 such notices are not used.
 
-Known gaps: only the first calendar link of a settlement is read. Szarvas is
+Known gaps: only the first calendar link of a settlement is read. No rows are
+read from Püspökladány's 2026 calendar. Szarvas is
 not supported. Gyomaendrőd's 2026 calendar cannot be read. The link of
 Kardoskút's 2027 calendar is dead.
 """
@@ -98,11 +104,15 @@ _ZONE_LIST = re.compile(r"korzet[^/]*\.pdf", re.IGNORECASE)
 _LIST_TOWNS = frozenset(
     lookups.normalize_loose(town)
     for town in (
+        "Békéscsaba",
         "Elek",
         "Füzesgyarmat",
+        "Gyula",
         "Kétegyháza",
+        "Orosháza",
         "Sarkad",
         "Szabadkígyós",
+        "Szeghalom",
         "Újkígyós",
         "Vésztő",
     )
@@ -135,17 +145,21 @@ def _documents(
     period: tuple[str, str, str],
     periods: list[tuple[str, str, str]],
     **params: Any,
-) -> list[tuple[str, dict[str, str]]]:
+) -> list[tuple[str, dict[str, str]]] | None:
     """The settlement's PDFs in one period: [(url, query)].
 
     The calendar first, then the change notices linked beside it, marked with
-    the month they apply from. Empty where the period lists no calendar.
+    the month they apply from. Empty where the period lists the settlement
+    without a calendar, ``None`` where it does not list it.
     """
     by_code: dict[str, tuple[str, set[tuple[str, int]]]] = {}
-    lists: list[str] = []
+    lists_by_code: dict[str, list[str]] = {}
     blocks = parsers.HtmlParser('div[class$="-detail"]')(response)
-    if not blocks and period == periods[-1]:
-        raise SourceArgumentNotFound("municipality", params.get("municipality"))
+    if not blocks:
+        # Anything but the search's "no hit" is a page this cannot read.
+        if "Nincs találat" not in response.text:
+            raise ValueError(f"unexpected calendar search answer on {response.url}")
+        return None
     for block in blocks:
         code = _POSTAL_CODE.search(block.get_text(" ", strip=True))
         calendar = None
@@ -159,6 +173,7 @@ def _documents(
                 notices.add((url, month))
             elif calendar is None:
                 calendar = url
+        lists = lists_by_code.setdefault(code[1] if code else "", [])
         for link in block.select("a[href]"):
             url = urljoin(str(response.url), str(link["href"]))
             if _ZONE_LIST.search(url) and url not in lists:
@@ -172,6 +187,7 @@ def _documents(
     if len({url for url, _ in by_code.values()}) == 1:
         calendar = next(iter(by_code.values()))[0]
         notices = set().union(*(found for _, found in by_code.values()))
+        lists = [url for found in lists_by_code.values() for url in found]
     else:
         # One calendar per postal code.
         wanted = str(params.get("postcode") or "").strip()
@@ -186,6 +202,8 @@ def _documents(
                 sorted(by_code),
             )
         calendar, notices = by_code[wanted]
+        # (A list is of its own postal code's part: Gyula 5700, not 5711.)
+        lists = lists_by_code[wanted]
     year = 2000 + int(period[0][:2])
     town = lookups.normalize_loose(params.get("municipality") or "")
     return (
@@ -197,6 +215,15 @@ def _documents(
             if params.get("street") and town in _LIST_TOWNS and period == periods[-1]
             else []
         )
+    )
+
+
+def _unlisted(source: BaseSource) -> Exception:
+    return SourceArgumentNotFound(
+        "municipality",
+        source.params.get("municipality"),
+        "the calendar search lists no settlement of this name for the current "
+        "year or later; check the spelling.",
     )
 
 
@@ -231,6 +258,13 @@ class Source(BaseSource):
         "Sarkad Sz1, Z1, K1": {"municipality": "Sarkad", "district": "Sz1; Z1; K1"},
         "Békésszentandrás K2": {"municipality": "Békésszentandrás", "district": "K2"},
         "Elek street": {"municipality": "Elek", "street": "Árpád u."},
+        "Gyula street": {
+            "municipality": "Gyula",
+            "postcode": "5700",
+            "street": "Malom u.",
+        },
+        # Listed by the 2026 search only.
+        "Tetétlen": {"municipality": "Tetétlen"},
     }
 
     ERROR_TEST_CASES: ClassVar[dict] = {
@@ -259,10 +293,11 @@ class Source(BaseSource):
             "one per type separated by ';' (e.g. Elek: 'Sz1; Z1', Békéscsaba: "
             "'K1', Sarkad: 'Sz1; Z1; K1', Gyula: 'Sz1; Z1; K-1' with the "
             "hyphen, Békés and Orosháza: 'K1' to 'K5', Berettyóújfalu: "
-            "'SZ1; K1', Békésszentandrás: 'K1', 'K2' or 'K3'). In Elek, "
-            "Füzesgyarmat, Kétegyháza, Sarkad, Szabadkígyós, Újkígyós and "
-            "Vésztő you can instead leave 'District' empty and enter 'Street' "
-            "as the 'Körzet link' list prints it (e.g. Sarkad 'Ady Endre u.'); "
+            "'SZ1; K1', Békésszentandrás: 'K1', 'K2' or 'K3'). In Békéscsaba, "
+            "Elek, Füzesgyarmat, Gyula (with 'Postcode' 5700), Kétegyháza, "
+            "Orosháza, Sarkad, Szabadkígyós, Szeghalom, Újkígyós and Vésztő "
+            "you can instead leave 'District' empty and enter 'Street' as the "
+            "'Körzet link' list prints it (e.g. Sarkad 'Ady Endre u.'); "
             "Szabadkígyós and Újkígyós need it for the mixed waste dates. In "
             "Békésszentandrás 'Street' works the same way from 2027, with "
             "'House number' where the street is split (e.g. 'Arany János utca' "
@@ -287,6 +322,7 @@ class Source(BaseSource):
             },
             pick=_documents,
         ),
+        unlisted=_unlisted,
     )
     parse = grid.GridCalendarParser(
         street="street",

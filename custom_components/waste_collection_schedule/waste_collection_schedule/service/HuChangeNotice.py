@@ -389,6 +389,11 @@ class LinkListRetriever(retrievers.RetrieverFunc):
     :class:`~waste_collection_schedule.retrievers.Lookup`, called with
     ``(target, context)``) answers the ``(url, query)`` pairs to GET. Unlike
     ``FanOutRetriever`` one listing request can yield several documents.
+
+    ``links`` answers ``None`` for a target whose listing does not know the
+    asked entry at all (``[]`` where it knows it but has no document). Such a
+    target is skipped; where every target answers ``None``, the error
+    ``unlisted(source)`` makes is raised.
     """
 
     def __init__(
@@ -397,15 +402,24 @@ class LinkListRetriever(retrievers.RetrieverFunc):
         prepare: Callable[[BaseSource], Any],
         targets: Callable[[BaseSource, Any], list[Any]],
         links: retrievers.Lookup,
+        unlisted: Callable[[BaseSource], Exception],
     ) -> None:
         self.prepare = prepare
         self.targets = targets
         self.links = links
+        self.unlisted = unlisted
 
     def __call__(self, source: BaseSource) -> list[Any]:
         context = self.prepare(source)
         responses = []
+        listed = False
         for target in self.targets(source, context):
-            for url, query in self.links(source, (target, context)):
+            links = self.links(source, (target, context))
+            if links is None:
+                continue
+            listed = True
+            for url, query in links:
                 responses.append(retrievers.Request(url, params=query or None)(source))
+        if not listed:
+            raise self.unlisted(source)
         return responses

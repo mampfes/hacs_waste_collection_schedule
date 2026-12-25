@@ -50,6 +50,12 @@ list on the website ("dorog-utcalista.pdf", a table of day marks, read by
 :func:`~waste_collection_schedule.service.HuStreetTable.read_mark_table`): it
 is fetched when ``street`` is given. The list is an undated document of the
 provider; streets it lists in parts with other days give no mixed dates.
+
+Nagymaros' 2026 calendar prints "HÉTFŐ, KEDD, SZERDA" and its settlement page
+links four undated street lists named after the town: Monday, Tuesday, the
+Tuesday small-truck area and Wednesday
+(:func:`~waste_collection_schedule.service.HuStreetTable.read_part_tables`).
+They are fetched when ``street`` is given and used only all four together.
 """
 
 from __future__ import annotations
@@ -78,6 +84,9 @@ _CALENDAR_FILE = r"hulladeknaptar[_-]?(20\d\d)[^/]*\.pdf"
 # Settlements whose calendar leaves the mixed day to a list linked beside it
 # that can be read ("dorog-utcalista.pdf").
 _LIST_TOWNS = frozenset({"dorog"})
+# Nagymaros has a list per collection day instead, four files that only
+# together cover the town.
+_PART_TOWNS = {"nagymaros": 4}
 _yearly = retrievers.yearly_links(_CALENDAR_FILE)
 
 
@@ -105,12 +114,24 @@ def _documents(response: Any, *keys: Any, **params: Any) -> list[str]:
     """The page's calendars, newest last; with a street also its street list."""
     urls = _yearly(response, *keys, **params)[::-1]
     town = lookups.normalize_loose(params.get("municipality") or "")
-    if params.get("street") and town in _LIST_TOWNS:
-        urls += [
-            urljoin(str(response.url), str(anchor["href"]))
-            for anchor in parsers.HtmlParser("a[href]")(response)
-            if re.search(tables.LIST_URL, str(anchor["href"]), re.IGNORECASE)
-        ][:1]
+    if not params.get("street"):
+        return urls
+    links = [
+        urljoin(str(response.url), str(anchor["href"]))
+        for anchor in parsers.HtmlParser("a[href]")(response)
+    ]
+    if town in _LIST_TOWNS:
+        urls += [x for x in links if re.search(tables.LIST_URL, x, re.IGNORECASE)][:1]
+    parts = list(
+        dict.fromkeys(
+            x
+            for x in links
+            if (name := re.search(tables.PART_URL, x, re.IGNORECASE))
+            and name["town"] == town
+        )
+    )
+    if len(parts) == _PART_TOWNS.get(town):
+        urls += parts
     return urls
 
 
@@ -140,6 +161,7 @@ class Source(BaseSource):
             "district": "Tamási; Tamási DK-i, ÉK-i terület",
         },
         "Dorog Attila utca": {"municipality": "Dorog", "street": "Attila utca"},
+        "Nagymaros Váci út": {"municipality": "Nagymaros", "street": "Váci út"},
         "Törökbálint Bajor Gizi utca": {
             "municipality": "Törökbálint",
             "district": "KEMPELEN FARKAS KÖRZET",
@@ -180,7 +202,9 @@ class Source(BaseSource):
             "'Bajor Gizi utca') to add the mixed-waste dates; 'District' is "
             "needed there too. In Dorog enter 'Street' as printed in the "
             "'Dorog utcalista' linked on the settlement page (an undated list, "
-            "e.g. 'Attila utca'). For Gödöllő, Vác, "
+            "e.g. 'Attila utca'). In Nagymaros 'Street' works the same way, as "
+            "the 'Utcalista' files on the settlement page print it (e.g. 'Váci "
+            "út'). For Gödöllő, Vác, "
             "Veresegyház, Törökbálint, Őrbottyán and the villages around them "
             "the 'VERTIKAL Group' source knows the street-level "  # codespell:ignore vertikal
             "schedule."
@@ -200,7 +224,9 @@ class Source(BaseSource):
     )
     # Newest first: it must read, an older year that does not is left out.
     parse = grid.EachCalendar(
-        grid.GridCalendarParser(street="street", street_lists=tables.LIST_URL),
+        grid.GridCalendarParser(
+            street="street", street_lists=f"{tables.LIST_URL}|{tables.PART_URL}"
+        ),
         skip_failures_from=1,
     )
     transform = ICSTransformer(

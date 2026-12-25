@@ -112,12 +112,14 @@ from waste_collection_schedule.exceptions import (
 )
 from waste_collection_schedule.parsers import Parser
 from waste_collection_schedule.service.HuStreetTable import (
+    PART_URL,
     Listing,
     ZoneStreet,
     read_column_table,
     read_day_table,
     read_html_table,
     read_mark_table,
+    read_part_tables,
     read_row_table,
     read_search_table,
     read_zone_list,
@@ -6616,6 +6618,33 @@ def _disputed_new_year(
     return disputed
 
 
+def _names_for(
+    wanted: str | None,
+    rows: list[tuple[datetime.date, str, str]],
+    silent: AbstractSet[str],
+    kinds_of: dict[str, set[str]],
+) -> str | None:
+    """The district names that concern one of several calendars.
+
+    A type may be split in one year and not in another (Berettyóújfalu:
+    selective by "SZ1", "SZ2" from 2027 only, mixed by "K1".."K5" both years),
+    and one setting serves both. A name that is no district here, but is one in
+    another calendar only for types this one does not split, is left aside.
+    """
+    here = {_key(group) for _when, _kind, group in rows if group}
+    here |= {_key(group) for group in silent}
+    split = {kind for _when, kind, group in rows if group}
+    split |= {MIXED} if silent else set()
+    if not wanted or not split:
+        return wanted
+    kept = []
+    for part in str(wanted).split(";"):
+        key = _key(re.sub(rf"^\s*{MIXED}\s*:", "", part, flags=re.IGNORECASE))
+        if key in here or key not in kinds_of or kinds_of[key] & split:
+            kept.append(part)
+    return ";".join(kept)
+
+
 def choose_districts(
     rows: list[tuple[datetime.date, str, str]],
     wanted: str | None,
@@ -6871,6 +6900,8 @@ class GridCalendarParser(Parser["list[IcsEvent]"]):
         self.layout = parsers.PdfWordLayoutParser(
             min_words=min_words, include_strokes=True
         )
+        # (One day's list of a few streets has fewer words than a calendar.)
+        self.list_layout = parsers.PdfWordLayoutParser(include_strokes=True)
         # For a back page drawn as a form, read only where a street needs it.
         self.form = parsers.PdfWordLayoutParser(include_form_text=True)
         self.street_lists = (
@@ -6893,6 +6924,24 @@ class GridCalendarParser(Parser["list[IcsEvent]"]):
     def _table(
         self, lists: Sequence[Any], settlement: str, source: BaseSource | None
     ) -> _TableList | None:
+        parts = [
+            item
+            for item in lists
+            if re.search(PART_URL, str(getattr(item, "url", "")), re.IGNORECASE)
+        ]
+        if parts:
+            try:
+                read = read_part_tables(
+                    [
+                        (str(item.url), layout)
+                        for item in parts
+                        for layout in self.list_layout(item, source)
+                    ]
+                )
+                return _table_list(read, settlement, "")
+            except Exception as error:
+                _LOGGER.warning("The street list could not be read: %s", error)
+                return None
         for item in lists:
             try:
                 if item.content.startswith(b"%PDF"):
@@ -7012,6 +7061,12 @@ class GridCalendarParser(Parser["list[IcsEvent]"]):
                 raise failure
             _LOGGER.warning("The %s calendar could not be read: %s", year, failure)
         events: list[IcsEvent] = []
+        # The types each district name belongs to in the calendars read.
+        kinds_of: dict[str, set[str]] = {}
+        for _document, rows, reason in kept:
+            for _when, kind, group in rows if not reason else ():
+                if group:
+                    kinds_of.setdefault(_key(group), set()).add(kind)
         # Two PDFs of one year (halves, a notice) may print the same day.
         seen: set[tuple[datetime.date, str, str]] = set()
         for document, rows, reason in kept:
@@ -7030,7 +7085,7 @@ class GridCalendarParser(Parser["list[IcsEvent]"]):
                 raise self._number_needed(street)
             for when, kind, group in choose_districts(
                 rows,
-                chosen,
+                _names_for(chosen, rows, document.silent, kinds_of),
                 self.district or "district",
                 # (Zones cannot be asked for without the parameter.)
                 document.silent if self.district or not document.zoned else set(),
