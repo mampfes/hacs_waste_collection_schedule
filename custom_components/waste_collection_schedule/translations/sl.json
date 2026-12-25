@@ -37109,6 +37109,7 @@
           "calendar_title": "Calendar Title",
           "city": "Mesto",
           "country": "Country",
+          "customer_id": "Šifra stranke",
           "state": "State",
           "street": "Ulica",
           "zip_code": "Poštna številka"
@@ -37127,6 +37128,7 @@
           "calendar_title": "Calendar Title",
           "city": "Mesto",
           "country": "Country",
+          "customer_id": "Šifra stranke",
           "state": "State",
           "street": "Ulica",
           "zip_code": "Poštna številka"

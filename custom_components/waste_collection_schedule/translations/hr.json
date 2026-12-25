@@ -37105,6 +37105,7 @@
           "calendar_title": "Naziv kalendara",
           "city": "Grad",
           "country": "Country",
+          "customer_id": "Broj korisnika",
           "state": "State",
           "street": "Ulica",
           "zip_code": "Poštanski broj"
@@ -37123,6 +37124,7 @@
           "calendar_title": "Naziv kalendara",
           "city": "Grad",
           "country": "Country",
+          "customer_id": "Broj korisnika",
           "state": "State",
           "street": "Ulica",
           "zip_code": "Poštanski broj"
@@ -37274,12 +37276,15 @@
       },
       "waste_types": {
         "title": "Vrste otpada",
+        "description": "Zadane postavke uklanjaju pojedinačno pravilo i njegov zaseban kalendar, ako postoji. Onemogućavanje zadržava postavke. Upotrijebite neobavezni napredni odabir za uređivanje postojećih pravila ili pravila sa zamjenskim znakovima odvojeno od promjena pregleda.",
         "data": {
-          "types": "Vrste otpada"
+          "types": "Napredni odabir pravila (neobavezno)"
         }
       }
     },
     "error": {
+      "invalid_waste_type_mode": "Odaberite valjani način za vrstu otpada.",
+      "waste_type_selection_conflict": "Promijenite pregled ili upotrijebite napredni odabir, ne oboje istodobno.",
       "time_format": "Vrijeme mora biti uneseno u formatu HH:MM.",
       "invalid_template": "Predložak nije valjan. Provjerite sintaksu i pokušajte ponovno.",
       "name_exists": "Naziv senzora već postoji. Odaberite drugi naziv.",
@@ -37293,6 +37298,14 @@
     }
   },
   "selector": {
+    "waste_type_mode": {
+      "options": {
+        "disabled": "Onemogućeno",
+        "standard": "Omogućeno (zadano)",
+        "individual": "Omogućeno (prilagođeno)",
+        "keep": "Postojeća pravila (uredi zasebno)"
+      }
+    },
     "collection_plan": {
       "options": {
         "none": "Nema odvoza",

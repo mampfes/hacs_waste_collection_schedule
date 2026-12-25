@@ -37111,6 +37111,7 @@
           "calendar_title": "Titre du Calendrier",
           "city": "Ville",
           "country": "Country",
+          "customer_id": "Numéro de client",
           "state": "State",
           "street": "Rue",
           "zip_code": "Code postal"
@@ -37129,6 +37130,7 @@
           "calendar_title": "Titre du Calendrier",
           "city": "Ville",
           "country": "Country",
+          "customer_id": "Numéro de client",
           "state": "State",
           "street": "Rue",
           "zip_code": "Code postal"

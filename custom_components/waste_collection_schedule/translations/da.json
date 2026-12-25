@@ -37111,6 +37111,7 @@
           "calendar_title": "Kalender Titel",
           "city": "By",
           "country": "Country",
+          "customer_id": "Kundenummer",
           "state": "State",
           "street": "Gade",
           "zip_code": "Postnummer"
@@ -37129,6 +37130,7 @@
           "calendar_title": "Kalender Titel",
           "city": "By",
           "country": "Country",
+          "customer_id": "Kundenummer",
           "state": "State",
           "street": "Gade",
           "zip_code": "Postnummer"

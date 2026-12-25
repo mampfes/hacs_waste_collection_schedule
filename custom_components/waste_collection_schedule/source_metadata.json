@@ -9460,7 +9460,9 @@
   },
   "wm_com": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/wm_com.md",
-    "howto": {},
+    "howto": {
+      "en": "Enter your WM service address. No account login is needed. If WM finds more than one account at your address, also enter the Customer ID shown on your WM bill."
+    },
     "urls": {}
   },
   "ciudad_de_la_costa_uy": {

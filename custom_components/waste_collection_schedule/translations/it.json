@@ -37111,6 +37111,7 @@
           "calendar_title": "Nome Calendario",
           "city": "Città",
           "country": "Country",
+          "customer_id": "Numero cliente",
           "state": "State",
           "street": "Via",
           "zip_code": "CAP"
@@ -37129,6 +37130,7 @@
           "calendar_title": "Nome Calendario",
           "city": "Città",
           "country": "Country",
+          "customer_id": "Numero cliente",
           "state": "State",
           "street": "Via",
           "zip_code": "CAP"

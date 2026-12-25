@@ -37105,6 +37105,7 @@
           "calendar_title": "Egutegiaren izenburua",
           "city": "Herria",
           "country": "Country",
+          "customer_id": "Bezero-zenbakia",
           "state": "State",
           "street": "Kalea",
           "zip_code": "Posta-kodea"
@@ -37123,6 +37124,7 @@
           "calendar_title": "Egutegiaren izenburua",
           "city": "Herria",
           "country": "Country",
+          "customer_id": "Bezero-zenbakia",
           "state": "State",
           "street": "Kalea",
           "zip_code": "Posta-kodea"
@@ -37176,6 +37178,13 @@
   },
   "options": {
     "step": {
+      "waste_types": {
+        "title": "Hondakin motak",
+        "description": "Lehenetsitako ezarpenek banakako araua eta haren egutegi bereizia kentzen dituzte, halakorik badago. Desgaitzeak ezarpenak mantentzen ditu. Erabili aukerako hautaketa aurreratua dauden arauak edo komodinak dituzten arauak ikuspegi orokorreko aldaketetatik bereizita editatzeko.",
+        "data": {
+          "types": "Arauen hautaketa aurreratua (aukerakoa)"
+        }
+      },
       "init": {
         "title": "Hondakinen bilketa-egutegia",
         "menu_options": {
@@ -37271,15 +37280,11 @@
           "date_template": "Data-txantiloi pertsonalizatua",
           "color": "Kolorea (#RRGGBB; hutsik = lehenetsia)"
         }
-      },
-      "waste_types": {
-        "title": "Hondakin motak",
-        "data": {
-          "types": "Hondakin motak"
-        }
       }
     },
     "error": {
+      "invalid_waste_type_mode": "Hautatu baliozko hondakin mota modua.",
+      "waste_type_selection_conflict": "Aldatu ikuspegi orokorra edo erabili hautaketa aurreratua, ez biak batera.",
       "time_format": "Orduak HH:MM formatuan adierazi behar dira.",
       "invalid_template": "Txantiloia ez da baliozkoa. Egiaztatu sintaxia eta saiatu berriro.",
       "name_exists": "Badago izen hori duen sentsore bat. Aukeratu beste izen bat.",
@@ -37293,6 +37298,14 @@
     }
   },
   "selector": {
+    "waste_type_mode": {
+      "options": {
+        "disabled": "Desgaituta",
+        "standard": "Gaituta (lehenetsia)",
+        "individual": "Gaituta (pertsonalizatua)",
+        "keep": "Dauden arauak (editatu bereizita)"
+      }
+    },
     "collection_plan": {
       "options": {
         "none": "Bilketarik ez",
