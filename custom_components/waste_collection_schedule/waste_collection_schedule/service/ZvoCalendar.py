@@ -67,7 +67,9 @@ class ZvoCalendarRetriever:
         year, cities = self._calendar_year(source)
         try:
             rows = self._calendar_rows(source, year, cutoff, cities)
-        except SourceArgumentNotFound as calendar_error:
+        except SourceArgumentException as calendar_error:
+            if calendar_error.argument != "city":
+                raise
             # A town the new calendar does not know (it is a district there
             # now) can still be in the old one, so its dates are worth
             # returning before the address is called unknown.
