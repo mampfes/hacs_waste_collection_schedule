@@ -56,7 +56,8 @@
           "use_dedicated_calendar": "Brug dedikeret kalender",
           "day_offset": "Dagsforskydning (kun denne type)",
           "dedicated_calendar_title": "Dedikeret kalender titel",
-          "color": "Farve (#RRGGBB; tom = standard)"
+          "color": "Farve",
+          "reset_fields": "Nulstil enkelte indstillinger (valgfrit)"
         },
         "data_description": {
           "alias": "Det nye navn for afhentnings typen. (kun hvis du vil ændre det)",
@@ -65,7 +66,8 @@
           "picture": "Stien til et billede for afhentnings typen.",
           "use_dedicated_calendar": "Marker hvis denne afhentnings type skal have sin egen kalender entitet.",
           "day_offset": "Forskyder datoerne for denne affaldstype med dette antal dage (kan være negativ, f.eks. -1 = en dag tidligere). Erstatter kildens dagsforskydning for denne type. Lad feltet være tomt for at bruge kildens dagsforskydning.",
-          "dedicated_calendar_title": "Titlen til den dedikerede kalender entitet."
+          "dedicated_calendar_title": "Titlen til den dedikerede kalender entitet.",
+          "reset_fields": "Valgte indstillinger nulstilles til standardværdier, også hvis der er angivet en værdi ovenfor. Andre ændringer anvendes som normalt."
         }
       },
       "args": {
@@ -37219,6 +37221,13 @@
         "data_description": {
           "address": "Din fulde adresse"
         }
+      },
+      "waste_types": {
+        "title": "Affaldstyper",
+        "description": "Standardindstillinger fjerner den individuelle regel og dens separate kalender, hvis den findes. Deaktivering bevarer indstillingerne. Brug det valgfrie avancerede udvalg til at redigere eksisterende regler eller regler med jokertegn separat fra ændringer i oversigten.",
+        "data": {
+          "types": "Avanceret regelvalg (valgfrit)"
+        }
       }
     },
     "error": {
@@ -37235,7 +37244,9 @@
       "preset_selected": "Du kan ikke vælge en forudindstilling og angive en tilpasset værdi på samme tid.",
       "sensor_name_empty": "Sensor navnet må ikke være tomt. Angiv venligst et navn.",
       "dedicated_calendar_title_without_use_dedicated_calendar": "Du kan ikke angive en dedikeret kalender titel uden at slå den dedikerede kalender til.",
-      "invalid_sensor": "Kontrollér sensorindstillinger, skabeloner og farven #RRGGBB."
+      "invalid_sensor": "Kontrollér sensorindstillinger, skabeloner og farven #RRGGBB.",
+      "invalid_waste_type_mode": "Vælg en gyldig tilstand for affaldstypen.",
+      "waste_type_selection_conflict": "Rediger oversigten eller brug det avancerede udvalg, ikke begge dele samtidig."
     }
   },
   "options": {

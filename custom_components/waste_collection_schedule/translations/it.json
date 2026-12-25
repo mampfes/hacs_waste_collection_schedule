@@ -56,7 +56,8 @@
           "use_dedicated_calendar": "Usa calendario dedicato",
           "day_offset": "Offset giorni (solo questo tipo)",
           "dedicated_calendar_title": "Titolo calendario dedicato",
-          "color": "Colore (#RRGGBB; vuoto = predefinito)"
+          "color": "Colore",
+          "reset_fields": "Ripristina singole impostazioni (facoltativo)"
         },
         "data_description": {
           "alias": "Il nuovo nome del tipo di raccolta. (solo se vuoi cambiarlo)",
@@ -65,7 +66,8 @@
           "picture": "Il percorso di un'immagine per il tipo di raccolta.",
           "use_dedicated_calendar": "Seleziona se questo tipo di raccolta deve avere una propria entità calendario.",
           "day_offset": "Sposta le date di questo tipo di raccolta di questo numero di giorni (può essere negativo, ad es. -1 = un giorno prima). Sostituisce l'offset giorni della fonte per questo tipo. Lasciare vuoto per usare l'offset giorni della fonte.",
-          "dedicated_calendar_title": "Il titolo dell'entità calendario dedicata."
+          "dedicated_calendar_title": "Il titolo dell'entità calendario dedicata.",
+          "reset_fields": "Le impostazioni selezionate tornano ai valori predefiniti anche se sopra è inserito un valore. Le altre modifiche vengono applicate normalmente."
         }
       },
       "args": {
@@ -37219,6 +37221,13 @@
         "data_description": {
           "address": "Il vostro indirizzo completo."
         }
+      },
+      "waste_types": {
+        "title": "Tipi di rifiuti",
+        "description": "Le impostazioni predefinite rimuovono la regola individuale e il relativo calendario dedicato, se presente. La disattivazione conserva le impostazioni. Usa la selezione avanzata facoltativa per modificare le regole esistenti o con caratteri jolly separatamente dalle modifiche alla panoramica.",
+        "data": {
+          "types": "Selezione avanzata delle regole (facoltativa)"
+        }
       }
     },
     "error": {
@@ -37234,7 +37243,9 @@
       "preset_selected": "Non è possibile selezionare un preset e fornire valori personalizzati allo stesso tempo.",
       "sensor_name_empty": "Il nome del sensore non può essere vuoto. Si prega di fornire un nome.",
       "dedicated_calendar_title_without_use_dedicated_calendar": "Non è possibile fornire un titolo di calendario dedicato senza abilitare il calendario dedicato.",
-      "invalid_sensor": "Controlla impostazioni, modelli e colore #RRGGBB del sensore."
+      "invalid_sensor": "Controlla impostazioni, modelli e colore #RRGGBB del sensore.",
+      "invalid_waste_type_mode": "Seleziona una modalità valida per il tipo di rifiuto.",
+      "waste_type_selection_conflict": "Modifica la panoramica o usa la selezione avanzata, non entrambe contemporaneamente."
     }
   },
   "options": {
