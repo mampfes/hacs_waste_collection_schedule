@@ -19,10 +19,14 @@ Medgyesbodzás: 5663, 5664) needs the ``postcode`` parameter. A calendar that
 prints a row per district needs ``district``: the full printed name, several
 separated by ";" where the waste types have their own districts.
 
+Békés, Gyula, Orosháza and Sarkad print most days as rules in words and need
+``district`` (Békés and Orosháza: K1..K5; Gyula: Sz1..Sz5, Z1..Z5, K-1..K-5;
+Sarkad: Sz1, Sz2, Z1, Z2, K1..K3). Békés and Orosháza work only once their 2026
+calendar is no longer read (from 2027): it cannot be read and fails the town.
+
 Not supported, because the calendar cannot be read reliably: Berettyóújfalu,
-Békés, Békésszentandrás, Gyula, Orosháza, Sarkad, Szarvas, and Gyomaendrőd as
-long as its 2026 calendar is read. The link of Kardoskút's 2027 calendar is
-dead.
+Békésszentandrás, Szarvas, and Gyomaendrőd as long as its 2026 calendar is
+read. The link of Kardoskút's 2027 calendar is dead.
 """
 
 from __future__ import annotations
@@ -122,6 +126,7 @@ class Source(BaseSource):
 
     TEST_CASES: ClassVar[dict] = {
         "Elek Sz1, Z1": {"municipality": "Elek", "district": "Sz1; Z1"},
+        "Sarkad Sz1, Z1, K1": {"municipality": "Sarkad", "district": "Sz1; Z1; K1"},
     }
 
     ERROR_TEST_CASES: ClassVar[dict] = {
@@ -146,7 +151,9 @@ class Source(BaseSource):
             "where the calendar prints a row per district: enter the full name "
             "as printed, and where the waste types have their own districts "
             "one per type separated by ';' (e.g. Elek: 'Sz1; Z1', Békéscsaba: "
-            "'K1')."
+            "'K1', Sarkad: 'Sz1; Z1; K1', Gyula: 'Sz1; Z1; K-1' with the "
+            "hyphen). Békés and Orosháza (districts 'K1' to 'K5') work from "
+            "2027, when their 2026 calendar is no longer read."
         ),
     }
 
