@@ -1020,15 +1020,21 @@ class ArcGisTwoStepFeatureRetriever(RetrieverFunc):
     lookup response is validated by :class:`ArcGisFeatureParser`, so a no-match
     raises a clear argument error instead of an ``IndexError``.
 
+    Leave ``lookup_where`` unset for the spatial variant: the ``argument``
+    address is geocoded and the lookup is a point query (which zone polygon is
+    this?), after which the schedule is read by that zone's name.
+
     Args:
         feature_url: Full FeatureServer layer URL (e.g. ``.../FeatureServer/0``)
             the schedule is read from.
         lookup_where: SQL where clause for the lookup (string or a callable
-            resolved against ``**source.params``).
+            resolved against ``**source.params``), or ``None`` to geocode the
+            ``argument`` address and look up the feature at that point.
         schedule_where: ``callable(key, **source.params) -> str`` building the
             second where clause from the extracted key.
         argument: ``source.params`` field name reported in the not-found error,
-            and the value shown with it.
+            and the value shown with it. Without ``lookup_where`` it is also
+            the field holding the address to geocode.
         id_field: feature field pulled from the first match (default ``OBJECTID``).
         lookup_fields: ``outFields`` for the lookup query.
         out_fields: ``outFields`` for the final schedule query.
@@ -1044,7 +1050,7 @@ class ArcGisTwoStepFeatureRetriever(RetrieverFunc):
         self,
         feature_url: str,
         *,
-        lookup_where: str | Callable[..., str],
+        lookup_where: str | Callable[..., str] | None = None,
         schedule_where: Callable[..., str],
         argument: str = "address",
         id_field: str = "OBJECTID",
@@ -1071,6 +1077,7 @@ class ArcGisTwoStepFeatureRetriever(RetrieverFunc):
         )
         lookup = feature_query(
             self.lookup_url,
+            geometry=_locate(source, self.argument) if where is None else None,
             where=where,
             out_fields=self.lookup_fields,
             timeout=self.timeout,
