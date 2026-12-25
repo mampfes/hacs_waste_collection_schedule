@@ -14,9 +14,12 @@ The calendars are MOHU-template PDFs, read by
 Towns split into districts or collection programmes (Bátonyterenye, Domony,
 Heves, Jászberény, Mátraverebély, Salgótarján, Vizslás) need the ``district``
 parameter with the full printed name. Where the mixed waste day depends on the
-street (Heves), entering the ``street`` (as printed in the calendar's street
-list) adds the mixed waste dates. Not supported, and rejected rather than
-returned: Eger, Hatvan and Tura (every day the trucks run anywhere in town,
+street, entering the ``street`` (as printed in the calendar's street list) adds
+the mixed waste dates: Bátonyterenye, Heves and Salgótarján (``district`` is
+needed as well), Lőrinci (no district), Tura (district and street are both
+needed) and Hatvan (street only; only the mixed waste dates are returned).
+Salgótarján's list has bare names without "utca" or "út". Not supported, and
+rejected rather than returned: Eger (every day the trucks run anywhere in town,
 with the street plan on a later page) and Pásztó (the district lists of the
 waste types only partly agree).
 """
@@ -114,9 +117,12 @@ class Source(BaseSource):
             "'Domonyvölgy', which covers the whole village). Where each waste type "
             "has its own names, give one per type separated by ';' (Jászberény: "
             "'B. program; 3. program'; Heves: 'SZ1; Z1'). Where the mixed waste "
-            "day depends on the street (Heves), also enter 'Street' as printed in "
-            "the calendar's street list to add the mixed waste dates. Eger, "
-            "Hatvan, Pásztó and Tura are not supported."
+            "day depends on the street, also enter 'Street' as printed in the "
+            "calendar's street list to add the mixed waste dates: Bátonyterenye, "
+            "Heves and Salgótarján (with 'District'), Lőrinci, Tura (with "
+            "'District'; nothing is returned without the street) and Hatvan (mixed "
+            "waste only). In Salgótarján enter the bare name (e.g. 'Petőfi'). "
+            "Eger and Pásztó are not supported."
         ),
     }
 

@@ -13,9 +13,9 @@ Rows that only state a rule in words and refer to a street plan on a later page
 waste day depends on the street, entering the ``street`` (as printed in the
 calendar's street list) adds the mixed waste dates: Ajak, Baktalórántháza,
 Csenger, Demecser, Ibrány, Kállósemjén, Kisvárda, Nagyecsed, Nagykálló,
-Nyíregyháza, Nyírpazony, Rakamaz, Tiszavasvári, Tuzsér, Újfehértó and
-Vásárosnamény. Without a street list that can be read, and so not supported:
-Fehérgyarmat, Mátészalka, Nyírbátor and Tiszalök. The further entries of the
+Nyíregyháza, Nyírpazony, Rakamaz, Tiszalök, Tiszavasvári, Tuzsér, Újfehértó
+and Vásárosnamény. Without a street list that can be read, and so not
+supported: Fehérgyarmat, Mátészalka and Nyírbátor. The further entries of the
 larger towns are bulky-waste districts without a calendar.
 """
 
@@ -105,7 +105,7 @@ class Source(BaseSource):
             "optional, e.g. 'Anarcs'). Where the mixed waste day depends on the "
             "street (e.g. Nyíregyháza, Kisvárda, Tuzsér), also enter 'Street' as "
             "printed in the calendar's street list to add the mixed waste dates. "
-            "Fehérgyarmat, Mátészalka, Nyírbátor and Tiszalök are not supported."
+            "Fehérgyarmat, Mátészalka and Nyírbátor are not supported."
         ),
     }
 

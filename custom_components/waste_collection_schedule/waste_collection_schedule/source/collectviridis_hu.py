@@ -20,9 +20,11 @@ MOHU's list and name DEPÓNIA in their calendar, so they overlap with the
 lists.
 
 Bicske, Budakeszi and Solymár print several mixed-waste weekdays (the day
-depends on the street), so no mixed-waste dates are returned for them.
-Budakeszi's selective row lists the days of both of its street groups in one
-row and is not returned either (green waste only).
+depends on the street). In Budakeszi, entering the ``street`` (as printed in
+the calendar's street list) adds the mixed-waste dates; the list gives the days
+of family houses, blocks of flats are collected more often and are not covered.
+Bicske and Solymár return no mixed-waste dates. Budakeszi's selective row lists
+the days of both of its street groups in one row and is not returned.
 """
 
 from __future__ import annotations
@@ -32,7 +34,7 @@ from typing import ClassVar, final
 from waste_collection_schedule import lookups, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import municipality
+from waste_collection_schedule.config_params import municipality, street
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.transformers import ICSTransformer
 
@@ -61,17 +63,23 @@ class Source(BaseSource):
         "Pilisszántó": {"municipality": "pilisszanto"},
         "Telki": {"municipality": "Telki"},
         "Óbarok": {"municipality": "Óbarok"},
+        "Budakeszi Ady Endre utca": {
+            "municipality": "Budakeszi",
+            "street": "Ady Endre utca",
+        },
     }
 
-    PARAMS = (municipality(),)
+    PARAMS = (municipality(), street(optional=True))
 
     HOWTO: ClassVar[dict] = {
         "en": (
             "Enter your settlement as listed in the 'Hulladéknaptárak' menu of "
             "https://www.collectviridis.hu (accents optional, e.g. 'Bodmér'). "
-            "In Bicske, Budakeszi and Solymár the mixed-waste day depends on "
-            "the street and is not returned; in Budakeszi the selective day "
-            "does too."
+            "In Budakeszi enter the street as printed in the calendar's street "
+            "list (e.g. 'Ady Endre utca') to add the mixed waste dates. The list "
+            "gives the days of family houses; blocks of flats are collected more "
+            "often and are not covered. Budakeszi's selective dates are not "
+            "returned. Bicske and Solymár return no mixed waste dates."
         ),
     }
 
@@ -84,7 +92,7 @@ class Source(BaseSource):
         ),
         url=lambda calendar_url, **_: calendar_url,
     )
-    parse = grid.GridCalendarParser(district=None)
+    parse = grid.GridCalendarParser(district=None, street="street")
     transform = ICSTransformer(
         type_value_map={
             grid.MIXED: wt.GENERAL_WASTE,

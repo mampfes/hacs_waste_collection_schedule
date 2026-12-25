@@ -22,8 +22,9 @@ Most villages have no green-waste round, and Tiszabő no door-to-door selective
 collection either.
 
 Where the calendar gives several mixed-waste weekdays and lists the streets of
-each (for example Kengyel or Farmos), the optional ``street`` parameter, the
-name as printed in that list, adds that street's mixed-waste dates.
+each (for example Kengyel, Farmos or Újszász), the optional ``street``
+parameter, the name as printed in that list, adds that street's mixed-waste
+dates. Újszász needs ``district`` as well.
 
 The provider's former name was NHSZ Zounok; nhszzounok.hu is an outdated copy
 of this site.
@@ -141,7 +142,8 @@ class Source(BaseSource):
             "or wrong, the error lists the valid ones. Abony, Rákóczifalva and "
             "Tószeg are not supported. Where the mixed-waste day depends on the "
             "street, enter the street as printed in the calendar's street list "
-            "(e.g. 'Béke út' in Kengyel) to add the mixed-waste dates."
+            "(e.g. 'Béke út' in Kengyel) to add the mixed-waste dates. In Újszász "
+            "give both 'District' and 'Street'."
         ),
     }
 

@@ -16,8 +16,11 @@ error. No calendar published now has selectable districts; the optional
 covered by ``lentihuke_hu``. In Bocfölde and Csatár the mixed waste day differs
 by street and is left out.
 
-Zalaegerszeg's calendar has no month table: every waste type depends on the
-street, listed in a 17-page appendix. It is rejected with an argument error.
+Zalaegerszeg's calendar has no month table: the days depend on the street,
+listed in an appendix. With the ``street`` parameter (as printed there) the
+mixed-waste dates are returned, and no other waste type; without it the town is
+rejected with an argument error. The list gives the days of family houses,
+blocks of flats are collected more often and are not covered.
 """
 
 from __future__ import annotations
@@ -29,7 +32,7 @@ from urllib.parse import urljoin
 from waste_collection_schedule import lookups, parsers, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import district, municipality
+from waste_collection_schedule.config_params import district, municipality, street
 from waste_collection_schedule.exceptions import SourceArgumentException
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.transformers import ICSTransformer
@@ -37,18 +40,18 @@ from waste_collection_schedule.transformers import ICSTransformer
 _CALENDARS_URL = "https://www.zkn.hu/index.php/tevekenysegek/hulladeknaptarak"
 # "/images/telepules26/alibanfa.pdf": the calendars of 2026.
 _CALENDAR = re.compile(r"/telepules(\d\d)/[^/]+\.pdf$", re.IGNORECASE)
-# Calendars without a month table: a street plan for every waste type.
+# Calendars without a month table: a street plan, only usable with a street.
 _STREET_PLANS = {"zalaegerszeg"}
 
 
 def _calendars(response: Any, *_keys: Any, **params: Any) -> list[str]:
     """The settlement's calendars: "<a href=".../telepules26/x.pdf">NAME</a>"."""
     wanted = params.get("municipality")
-    if lookups.normalize_loose(wanted) in _STREET_PLANS:
+    if lookups.normalize_loose(wanted) in _STREET_PLANS and not params.get("street"):
         raise SourceArgumentException(
-            "municipality",
+            "street",
             f"The calendar of {wanted} gives the collection days street by "
-            "street instead of a month table; it is not supported.",
+            "street: enter your street as printed in its street list.",
         )
     found: dict[str, dict[int, str]] = {}
     for anchor in parsers.HtmlParser("a[href]")(response):
@@ -81,23 +84,34 @@ class Source(BaseSource):
         "Csöde": {"municipality": "Csöde"},
         "Zalalövő": {"municipality": "zalalovo"},
         "Hegyhátszentjakab": {"municipality": "Hegyhátszentjakab"},
+        "Zalaegerszeg Ady Endre utca": {
+            "municipality": "Zalaegerszeg",
+            "street": "Ady Endre utca",
+        },
     }
 
     ERROR_TEST_CASES: ClassVar[dict] = {
         "Vasvár (rows by part of town)": {"municipality": "Vasvár"},
         "Zalaegerszeg (street plan)": {"municipality": "Zalaegerszeg"},
+        "Zalaegerszeg unknown street": {
+            "municipality": "Zalaegerszeg",
+            "street": "Nincsilyen utca",
+        },
     }
 
-    PARAMS = (municipality(), district(optional=True))
+    PARAMS = (municipality(), district(optional=True), street(optional=True))
 
     HOWTO: ClassVar[dict] = {
         "en": (
             "Enter your settlement as listed on "
             "https://www.zkn.hu/index.php/tevekenysegek/hulladeknaptarak "
             "(accents optional, e.g. 'Alibánfa'). Leave 'District' empty: no calendar "
-            "published now needs it. Vasvár, Sárhida and Zalaegerszeg are not "
-            "supported (their days depend on the part of town or the street); for "
-            "Lenti use the Lenti Hulladékkezelő Kft. source."
+            "published now needs it. For Zalaegerszeg enter the street as printed "
+            "in the calendar's street list (e.g. 'Ady Endre utca'); this gives the "
+            "mixed waste dates only. The list gives the days of family houses; "
+            "blocks of flats are collected more often and are not covered. Vasvár "
+            "and Sárhida are not supported (their days depend on the part of town "
+            "or the street); for Lenti use the Lenti Hulladékkezelő Kft. source."
         ),
     }
 
@@ -106,7 +120,7 @@ class Source(BaseSource):
         targets=lambda source, urls: urls,
         fetch=retrievers.Request(lambda url, urls, **_: url),
     )
-    parse = grid.GridCalendarParser()
+    parse = grid.GridCalendarParser(street="street")
     transform = ICSTransformer(
         type_value_map={
             grid.MIXED: wt.GENERAL_WASTE,

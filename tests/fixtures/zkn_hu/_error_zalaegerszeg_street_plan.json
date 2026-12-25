@@ -15,19 +15,19 @@
         "alt-svc": "h3=\":443\"; ma=86400",
         "cache-control": "no-store, no-cache, must-revalidate, post-check=0, pre-check=0",
         "cf-cache-status": "DYNAMIC",
-        "cf-ray": "a6f807e60e97f6c0-IAD",
+        "cf-ray": "a6f891c27a6c5929-IAD",
         "content-encoding": "zstd",
         "content-type": "text/html; charset=utf-8",
-        "date": "Fri, 25 Dec 2026 13:00:49 GMT",
+        "date": "Fri, 25 Dec 2026 14:34:55 GMT",
         "expires": "Wed, 17 Aug 2005 00:00:00 GMT",
-        "last-modified": "Fri, 25 Dec 2026 13:00:49 GMT",
+        "last-modified": "Fri, 25 Dec 2026 14:34:55 GMT",
         "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
         "p3p": "CP=\"NOI ADM DEV PSAi COM NAV OUR OTRo STP IND DEM\"",
         "pragma": "no-cache",
-        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=4VtHFU73znCvxHAR944VQt4qGcnMY6DiOy9dyJt16tlSUrXeY3wthi9FprIbUxmM1oPGh3jIPYxbWZXRzApKCsCy40fi0uqEY%2FIBC61svJgKDoZso1IpwgUU1c%2BZ\"}]}",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=OFnx47f5lQtrJVeHlh5jqrb%2BgX%2FJzu1xjVLZe1D%2FqDnkeHiC3kklRVVdcbSLO%2FojvE4yq3rxpcMdMmv1jL3dnSr1JbUofnpqggt7srIeN3OnJSYz5r0BTrsKt0%2Bo\"}]}",
         "server": "cloudflare",
-        "server-timing": "cfCacheStatus;desc=\"DYNAMIC\", cfEdge;dur=15,cfOrigin;dur=157",
-        "set-cookie": "d365ffa9c6a99211515fa2a13e150a49=4mihr280bjkokbbg51r1cn8o33; path=/; HttpOnly",
+        "server-timing": "cfCacheStatus;desc=\"DYNAMIC\", cfEdge;dur=4,cfOrigin;dur=171",
+        "set-cookie": "d365ffa9c6a99211515fa2a13e150a49=ecj2s8m0pqe7222f0p1a9mu8i6; path=/; HttpOnly",
         "vary": "Accept-Encoding",
         "x-powered-by": "PHP/7.4.33, PleskLin"
       },
@@ -36,6 +36,6 @@
   ],
   "expected_error": {
     "type": "SourceArgumentException",
-    "message": "The calendar of Zalaegerszeg gives the collection days street by street instead of a month table; it is not supported."
+    "message": "The calendar of Zalaegerszeg gives the collection days street by street: enter your street as printed in its street list."
   }
 }

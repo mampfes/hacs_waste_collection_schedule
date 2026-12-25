@@ -18,8 +18,8 @@ few with a numeric suffix (``godollo-2``), which is ignored when matching.
 it reads the JSON behind the interactive calendar (``/hulladeknaptar``), which
 holds only the about 20 towns of the Gödöllő and Vác area, resolved by street
 and district. Prefer it for those towns; this source reads their PDF as well,
-but without the street-level split, except for the Törökbálint mixed-waste day
-(below).
+but without the street-level split, except for the mixed-waste day in the
+towns below.
 
 The calendars are MOHU-template PDFs, read by
 :class:`~waste_collection_schedule.service.HuCalendarGrid.GridCalendarParser`.
@@ -28,9 +28,10 @@ district's full printed name. The newest calendar has to be readable; an older
 year that is not (or prints other district names, as Törökbálint does) is left
 out, so it cannot block next year's.
 
-Törökbálint's mixed-waste day depends on the street: the optional ``street``
-parameter, the name as printed in the calendar's street list, adds its dates
-(from the 2027 calendar on). ``district`` is still needed for the other types.
+In Gödöllő, Vác, Őrbottyán and Törökbálint the mixed-waste day depends on the
+street: the optional ``street`` parameter, the name as printed in the
+calendar's street list, adds its dates (from the 2027 calendar on).
+``district`` is needed there as well.
 
 Not supported: Paks and Szekszárd (a row lists the days of the whole town, the
 street split is elsewhere) and Tamási (the waste types' districts only partly
@@ -132,9 +133,10 @@ class Source(BaseSource):
             "not work), e.g. Domony: 'Domonyvölgy'; Törökbálint: 'KEMPELEN "
             "FARKAS KÖRZET'. Leave it empty to get the list of names. Paks, "
             "Szekszárd and Tamási are not supported. Where the mixed-waste day "
-            "depends on the street (Törökbálint), enter the street as printed "
-            "in the calendar's street list (e.g. 'Bajor Gizi utca') to add the "
-            "mixed-waste dates. For Gödöllő, Vác, "
+            "depends on the street (Gödöllő, Vác, Őrbottyán, Törökbálint), also "
+            "enter the street as printed in the calendar's street list (e.g. "
+            "'Bajor Gizi utca') to add the mixed-waste dates; 'District' is "
+            "needed there too. For Gödöllő, Vác, "
             "Veresegyház, Törökbálint, Őrbottyán and the villages around them "
             "the 'VERTIKAL Group' source knows the street-level "  # codespell:ignore vertikal
             "schedule."
