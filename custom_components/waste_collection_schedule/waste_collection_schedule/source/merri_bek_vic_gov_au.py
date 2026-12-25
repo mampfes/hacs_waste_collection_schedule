@@ -1,24 +1,24 @@
+import re
+from datetime import date
 from typing import Any, ClassVar, final
-from urllib.parse import urlencode
 
-from waste_collection_schedule import parsers, preprocessors
+from waste_collection_schedule import parsers, preprocessors, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import street_address
 from waste_collection_schedule.date_parsers import for_format
 from waste_collection_schedule.exceptions import SourceArgumentNotFound
-from waste_collection_schedule.retrievers import TwoStepRetriever
+from waste_collection_schedule.service.ArcGis import ArcGisQueryError
 from waste_collection_schedule.transformers import RowTransformer
 
-# Merri-bek's own schedule API is not an ArcGIS endpoint: an ArcGIS FeatureServer
-# lookup resolves the address to a point plus a handful of rate/zone codes,
-# which then feed Merri-bek's separate AddressDetails REST API for the actual
-# schedule. That "lookup -> key -> schedule" shape is exactly what the generic,
-# platform-agnostic retrievers.TwoStepRetriever expresses -- it is not
-# ArcGIS-specific, so it is used declaratively here rather than a hand-rolled
-# two-request retrieve().
+# Three requests, mirroring the council's calendar page:
+# 1. an ArcGIS FeatureServer resolves the address to a point and rate/zone codes;
+# 2. the current year's calendar page carries the CMS page id, which selects the
+#    date range AddressDetails answers with (an old id serves an expired range);
+# 3. Merri-bek's AddressDetails REST API returns the schedule.
 
-FEATURE_QUERY_URL = "https://services6.arcgis.com/8L5sOwfzTAvcvQur/ArcGIS/rest/services/WasteServices4Bin/FeatureServer/0/query"
+FEATURE_QUERY_URL = "https://services-ap1.arcgis.com/GjgB2AceLD14EccZ/arcgis/rest/services/WasteServices4Bin/FeatureServer/0/query"
+CALENDAR_PAGE_URL = "https://www.merri-bek.vic.gov.au/living-in-merri-bek/waste-and-recycling/bins-and-collection-services/waste-calendar"
 ADDRESS_DETAILS_URL = "https://www.merri-bek.vic.gov.au/api/AddressDetails"
 
 # AddressDetails response key -> waste-type key emitted for that key's dates.
@@ -35,28 +35,44 @@ _TYPE_MAP = {
 }
 
 
-def _lookup_url(address: str, **_: Any) -> str:
-    params = {
-        "where": f"EZI_Address LIKE '{address}%'",
+def _lookup_params(*_: Any, address: str) -> dict[str, str]:
+    escaped = address.replace("'", "''")
+    return {
+        "where": f"EZI_Address LIKE '{escaped}%'",
         "outFields": (
             "EZI_Address,Waste_Rate_Code,Recycling_Rate_Code,"
             "FOGO_Rate_Code,Glass_Rate_Code,Day,Zone,GlassWeek"
         ),
         "returnGeometry": "true",
+        # AddressDetails takes MGA zone 55 coordinates.
+        "outSR": "28355",
         "f": "json",
     }
-    return f"{FEATURE_QUERY_URL}?{urlencode(params)}"
 
 
-def _extract_feature(lookup_response, source) -> dict:
-    lookup_response.raise_for_status()
-    features = lookup_response.json().get("features")
+def _pick_feature(response: Any, *_: Any, address: str) -> dict:
+    body = response.json()
+    # ArcGIS reports failures (e.g. "Token Required") with HTTP 200.
+    if "error" in body:
+        raise ArcGisQueryError(f"Merri-bek address lookup failed: {body['error']}")
+    features = body.get("features")
     if not features:
-        raise SourceArgumentNotFound("address", source.params["address"])
+        raise SourceArgumentNotFound("address", address)
     return features[0]
 
 
-def _schedule_url(feature: dict, address: str, **_: Any) -> str:
+def _calendar_page_url(*_: Any, **__: Any) -> str:
+    return f"{CALENDAR_PAGE_URL}{date.today():%y}/"
+
+
+def _pick_page_id(response: Any, *_: Any, **__: Any) -> str:
+    match = re.search(r'id="pageId"[^>]*value="(\d+)"', response.text)
+    if not match:
+        raise ValueError("No page id found on the Merri-bek waste calendar page")
+    return match.group(1)
+
+
+def _schedule_params(feature: dict, page_id: str, **_: Any) -> dict[str, Any]:
     attr = feature["attributes"]
     geom = feature["geometry"]
     params = {
@@ -70,9 +86,10 @@ def _schedule_url(feature: dict, address: str, **_: Any) -> str:
         "zone": attr["Zone"],
         "glassWeekNumber": attr["GlassWeek"],
         "address": attr["EZI_Address"],
-        "cpage": "86612",
+        "cpage": page_id,
     }
-    return f"{ADDRESS_DETAILS_URL}?{urlencode(params)}"
+    # The website sends a missing code as an empty value, not "None".
+    return {key: "" if value is None else value for key, value in params.items()}
 
 
 @final
@@ -90,10 +107,21 @@ class Source(BaseSource):
 
     PARAMS = (street_address(),)
 
-    retrieve = TwoStepRetriever(
-        lookup_url=_lookup_url,
-        extract=_extract_feature,
-        schedule_url=_schedule_url,
+    retrieve = retrievers.LookupChainRetriever(
+        steps=(
+            retrievers.Lookup(
+                FEATURE_QUERY_URL,
+                params=_lookup_params,
+                pick=_pick_feature,
+                raise_for_status=True,
+            ),
+            retrievers.Lookup(
+                _calendar_page_url, pick=_pick_page_id, raise_for_status=True
+            ),
+        ),
+        url=ADDRESS_DETAILS_URL,
+        params=_schedule_params,
+        raise_for_status=True,
     )
     # AddressDetails answers with a single-element list whose one object holds a
     # date array per round; the arrays repeat a date when a round is listed
