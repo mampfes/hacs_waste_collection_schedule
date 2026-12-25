@@ -90,6 +90,13 @@ SERVICE_PROVIDERS = {
         "supports_registration": True,
         "requires_token": False,
     },
+        "kinda": {
+        "title": "Kinda",
+        "url": "https://www.kinda.se/",
+        "api_url": "https://kinda.avfallsapp.se/wp-json/nova/v1/",
+        "supports_registration": True,
+        "requires_token": False,
+    },
     "motala": {
         "title": "Motala",
         "url": "https://www.motala.se/",
