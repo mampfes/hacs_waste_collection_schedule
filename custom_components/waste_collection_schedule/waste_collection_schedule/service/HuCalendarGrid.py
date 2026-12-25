@@ -1135,8 +1135,17 @@ def _group_name(
         return ""
     if _is_whole_and_parts(group, settlement):
         return group
+    # "Esztergom- Kertváros, ..." is the compound "Esztergom-Kertváros" with a
+    # space in print: its first half is not the settlement said on its own.
+    # (Only at the head of a list: "Tamási- Fornád" alone is the district
+    # "Fornád".)
+    joined = re.sub(
+        r"(\w+)- (?=[A-ZÁÉÍÓÖŐÚÜŰ]\w*,)",
+        lambda m: f"{m[1]}-" if _letters(m[1]) in settlement else m[0],
+        group,
+    )
     name = " ".join(
-        part for part in group.split() if _letters(part) not in settlement
+        part for part in joined.split() if _letters(part) not in settlement
     ).strip(" ,;:-")
     # "Balatonboglár és ...": what is left of the settlement's own phrase.
     return re.sub(r"^(?:és\b\s*)+|(?:\s*\bés)+$", "", name).strip(" ,;:-")
@@ -1339,7 +1348,7 @@ def _row_dates(
     """
     raw = {month: _lines(words) for month, words in cells.items()}
     # "2027.01.02" at the end of the December cell is next year's first
-    # collection, which next year's calendar lists.
+    # collection (next year's calendar need not list it).
     dated = re.compile(r"(20\d\d)\.(\d{1,2})\.(\d{1,2})\.?")
     if any(
         int(y) == year
@@ -1347,6 +1356,13 @@ def _row_dates(
         for y, _m, _d in dated.findall(" ".join(cell))
     ):
         return None  # dates spelled out with the year: not this table's style
+    following = []
+    for y, m, d in dated.findall(" ".join(raw.get(12, []))):
+        if int(y) == year + 1 and int(m) == 1:
+            try:
+                following.append(datetime.date(int(y), 1, int(d)))
+            except ValueError:
+                return None
     raw = {
         month: [dated.sub(" ", line) for line in cell] for month, cell in raw.items()
     }
@@ -1402,6 +1418,9 @@ def _row_dates(
         shared = found.pop("")
         for dates in found.values():
             dates.extend(shared)
+    # (Beside district prefixes it cannot be told whose it is.)
+    if len(found) == 1:
+        next(iter(found.values())).extend(following)
     return found
 
 
@@ -6229,7 +6248,13 @@ def current_rows(
 def drop_partial_mixed(
     documents: Sequence[Document],
 ) -> list[list[tuple[datetime.date, str, str]]]:
-    """Each calendar's current rows, without partly read printed mixed days.
+    """Each calendar's current rows, without partly read years.
+
+    A change notice covers only the end of its year. Where the annual calendar
+    of that year gives no day of a waste type because it was not read (its
+    days go by street, a row is unreadable, or it gives nothing at all), the
+    notice's days of that type are left out too: they would pass for the
+    year's.
 
     Where a district's mixed days are printed dates and one year's calendars
     (the annual one and its change notices) together leave a month their
@@ -6251,14 +6276,62 @@ def drop_partial_mixed(
             }
             if covered - months:
                 partial.add((year, group))
+    unread: set[tuple[int, str]] = set()
+    for year in {document.year for document in documents}:
+        of_year = [d for d in documents if d.year == year]
+        annual = [d for d in of_year if d.since is None]
+        had = {kind for d in annual for _when, kind, _group in d.rows}
+        if annual and (not had or any(d.street_list or d.dropped for d in annual)):
+            unread |= {
+                (year, kind)
+                for d in of_year
+                for _when, kind, _group in d.rows
+                if kind not in had
+            }
+    for year, kind in sorted(unread):
+        _LOGGER.warning(
+            "%s %s: only a change notice's days are known, so they are left out",
+            year,
+            kind,
+        )
+    disputed = _disputed_new_year(documents, rows)
     return [
         [
             row
             for row in own
-            if row[1] != MIXED or (document.year, row[2]) not in partial
+            if (row[1] != MIXED or (document.year, row[2]) not in partial)
+            and (document.year, row[1]) not in unread
+            and (row[0], row[1], _key(row[2])) not in disputed
         ]
         for document, own in zip(documents, rows, strict=True)
     ]
+
+
+def _disputed_new_year(
+    documents: Sequence[Document],
+    rows: Sequence[Sequence[tuple[datetime.date, str, str]]],
+) -> set[tuple[datetime.date, str, str]]:
+    """New-year days two years' calendars print differently.
+
+    Gyöngyös 2026 has "2027.01.02" where its 2027 calendar has 01.01 for the
+    same round: which holds cannot be told, so neither is given.
+    """
+    disputed: set[tuple[datetime.date, str, str]] = set()
+    for document, own in zip(documents, rows, strict=True):
+        for when, kind, group in own:
+            if when.year == document.year:
+                continue
+            listed = {
+                day
+                for other, theirs in zip(documents, rows, strict=True)
+                if other.year == when.year
+                for day, k, g in theirs
+                if k == kind and _key(g) == _key(group)
+            }
+            near = {day for day in listed if abs((day - when).days) <= 3}
+            if near and when not in near:
+                disputed |= {(day, kind, _key(group)) for day in near | {when}}
+    return disputed
 
 
 def choose_districts(
@@ -6276,6 +6349,13 @@ def choose_districts(
     exactly one of them, unless its districts are only some of those of a type
     that a name did match: that district then gets no rows of the type. ``silent`` names districts whose mixed round is left
     out: they can be chosen and get no mixed days.
+
+    The mixed round's areas need not be the districts of the other types
+    (Szeged 6725: the green "Alsóváros" also holds streets whose mixed days
+    differ from the "Alsóváros" area's). So a mixed area that another type
+    lists too is not taken from that name while the district chosen for some
+    other type is no mixed area: the user says it, by the mixed area's own
+    name or as "Vegyes: <name>".
     """
     districts: dict[str, set[str]] = {}
     for _when, kind, group in rows:
@@ -6286,7 +6366,15 @@ def choose_districts(
     if not districts:
         return list(rows)
     every = sorted(set().union(*districts.values()))
-    names = {_key(name): name for name in (wanted or "").split(";") if _key(name)}
+    names: dict[str, str] = {}
+    said: set[str] = set()  # names given as "Vegyes: <name>"
+    for part in (wanted or "").split(";"):
+        mixed = re.match(rf"\s*{MIXED}\s*:", part, re.IGNORECASE)
+        name = part[mixed.end() :] if mixed else part
+        if _key(name):
+            names[_key(name)] = name
+            if mixed:
+                said.add(_key(name))
     if not names:
         listed = "; ".join(
             f"{kind}: {' / '.join(sorted(groups))}"
@@ -6307,6 +6395,10 @@ def choose_districts(
     }
     for kind, groups in sorted(districts.items()):
         matched = sorted(group for group in groups if _key(group) in names)
+        # "Vegyes: x" is the mixed area; elsewhere it counts only where no
+        # plain name matches the type.
+        preferred = [g for g in matched if (_key(g) in said) == (kind == MIXED)]
+        matched = preferred or matched
         keys = {_key(group) for group in groups}
         # A name another type lists, where this type's list is a part of that
         # one: the district has no row of this type (no green for the flats).
@@ -6335,6 +6427,24 @@ def choose_districts(
             if len(own) != 1:
                 raise SourceArgAmbiguousWithSuggestions(argument, wanted, matched)
             matched = own
+        if kind == MIXED and _key(matched[0]) not in said:
+            mixed_keys = {_key(group) for group in groups}
+            shared = any(
+                _key(matched[0]) == _key(group)
+                for other, every_other in districts.items()
+                if other != MIXED
+                for group in every_other
+            )
+            if shared and any(
+                picked[other] - mixed_keys for other in districts if other != MIXED
+            ):
+                raise SourceArgumentRequiredWithSuggestions(
+                    argument,
+                    f"the {MIXED} areas are not the other types' districts, so "
+                    f"{matched[0]!r} does not tell yours: add your {MIXED} area's "
+                    f'full name, or "{MIXED}: {matched[0]}" if it is that area',
+                    sorted(groups),
+                )
         chosen.add((kind, matched[0]))
     return [row for row in rows if not row[2] or (row[1], row[2]) in chosen]
 
@@ -6533,6 +6643,17 @@ class GridCalendarParser(Parser["list[IcsEvent]"]):
                 "%s is split by house number: the types that differ by street "
                 "are left out until the house number is given",
                 street,
+            )
+        elif (
+            self.street
+            and not street
+            and not events
+            and any(d.street_list for d in documents)
+        ):
+            raise SourceArgumentRequired(
+                self.street,
+                "the calendar prints its collection days street by street; "
+                "give your street as printed in it",
             )
         elif street and not events and any(d.listed for d in documents):
             raise SourceArgumentException(
