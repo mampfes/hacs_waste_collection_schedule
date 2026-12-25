@@ -56,7 +56,8 @@
           "use_dedicated_calendar": "Använd egen kalender",
           "day_offset": "Dagsförskjutning (endast denna typ)",
           "dedicated_calendar_title": "Namn på egen kalender",
-          "color": "Färg (#RRGGBB; tomt = standard)"
+          "reset_fields": "Återställ enskilda inställningar (valfritt)",
+          "color": "Färg"
         },
         "data_description": {
           "alias": "Nytt namn på hämtningstypen (bara om du vill ändra det).",
@@ -65,7 +66,8 @@
           "picture": "Sökväg till en bild för hämtningstypen.",
           "use_dedicated_calendar": "Markera om hämtningstypen ska ha en egen kalenderentitet.",
           "day_offset": "Flyttar datumen för denna avfallstyp med så många dagar (kan vara negativt, t.ex. -1 = en dag tidigare). Ersätter källans dagsförskjutning för denna typ. Lämna tomt för att använda källans dagsförskjutning.",
-          "dedicated_calendar_title": "Namnet på den egna kalenderentiteten."
+          "dedicated_calendar_title": "Namnet på den egna kalenderentiteten.",
+          "reset_fields": "Valda inställningar återställs till standardvärden även om ett värde har angetts ovan. Övriga ändringar tillämpas som vanligt."
         }
       },
       "args": {
@@ -109,6 +111,13 @@
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernamn"
+        }
+      },
+      "waste_types": {
+        "title": "Avfallstyper",
+        "description": "Standard tar bort den individuella regeln och dess separata kalender, om en sådan finns. Inaktivering behåller inställningarna. Använd det valfria avancerade urvalet för att redigera befintliga regler eller jokerteckenregler separat från ändringar i översikten.",
+        "data": {
+          "types": "Avancerat regelurval (valfritt)"
         }
       },
       "args_1coast_com_au": {
@@ -8781,6 +8790,29 @@
           "address": "Din fullständiga adress."
         }
       },
+      "args_ca_pso_fr": {
+        "title": "Konfigurera källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "city": "Kommun"
+        },
+        "data_description": {
+          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
+          "city": "Namnet på din kommun, som det visas på leverantörens webbplats."
+        }
+      },
+      "reconfigure_ca_pso_fr": {
+        "title": "Konfigurera om källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "city": "Kommun"
+        },
+        "data_description": {
+          "city": "Namnet på din kommun, som det visas på leverantörens webbplats."
+        }
+      },
       "args_cc_plainedelain_fr": {
         "title": "Konfigurera källa",
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
@@ -11800,6 +11832,35 @@
           "year_field": "Year Field"
         },
         "data_description": {}
+      },
+      "args_knittel_entsorgung_de": {
+        "title": "Konfigurera källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "gebiet": "Distrikt",
+          "gemeinde": "Kommun",
+          "tour": "Tour"
+        },
+        "data_description": {
+          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
+          "gebiet": "Ditt distrikt eller del av kommunen.",
+          "gemeinde": "Namnet på din kommun, som det visas på leverantörens webbplats."
+        }
+      },
+      "reconfigure_knittel_entsorgung_de": {
+        "title": "Konfigurera om källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "gebiet": "Distrikt",
+          "gemeinde": "Kommun",
+          "tour": "Tour"
+        },
+        "data_description": {
+          "gebiet": "Ditt distrikt eller del av kommunen.",
+          "gemeinde": "Namnet på din kommun, som det visas på leverantörens webbplats."
+        }
       },
       "args_regioentsorgung_de": {
         "title": "Konfigurera källa",
@@ -15081,50 +15142,6 @@
         }
       },
       "reconfigure_ics_kelkheim_de": {
-        "title": "Konfigurera om källa",
-        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalendernamn",
-          "file": "File",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Method",
-          "offset": "Offset",
-          "params": "Params",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "URL",
-          "verify_ssl": "Verify Ssl",
-          "version": "Version",
-          "year_field": "Year Field"
-        },
-        "data_description": {}
-      },
-      "args_ics_knittel_entsorgung_com": {
-        "title": "Konfigurera källa",
-        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalendernamn",
-          "file": "File",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Method",
-          "offset": "Offset",
-          "params": "Params",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "URL",
-          "verify_ssl": "Verify Ssl",
-          "version": "Version",
-          "year_field": "Year Field"
-        },
-        "data_description": {
-          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger."
-        }
-      },
-      "reconfigure_ics_knittel_entsorgung_com": {
         "title": "Konfigurera om källa",
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
         "data": {
@@ -18963,11 +18980,13 @@
         "data": {
           "calendar_title": "Kalendernamn",
           "city": "Kommun",
+          "housenumber": "Husnummer",
           "street": "Gata"
         },
         "data_description": {
           "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
           "city": "Namnet på din kommun, som det visas på leverantörens webbplats.",
+          "housenumber": "Ditt husnummer.",
           "street": "Ditt gatunamn."
         }
       },
@@ -18977,10 +18996,12 @@
         "data": {
           "calendar_title": "Kalendernamn",
           "city": "Kommun",
+          "housenumber": "Husnummer",
           "street": "Gata"
         },
         "data_description": {
           "city": "Namnet på din kommun, som det visas på leverantörens webbplats.",
+          "housenumber": "Ditt husnummer.",
           "street": "Ditt gatunamn."
         }
       },
@@ -19993,6 +20014,33 @@
           "zone": "Zon"
         },
         "data_description": {}
+      },
+      "args_amaroma_it": {
+        "title": "Konfigurera källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "house_number": "Husnummer",
+          "street": "Gata"
+        },
+        "data_description": {
+          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
+          "house_number": "Ditt husnummer.",
+          "street": "Ditt gatunamn."
+        }
+      },
+      "reconfigure_amaroma_it": {
+        "title": "Konfigurera om källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "house_number": "Husnummer",
+          "street": "Gata"
+        },
+        "data_description": {
+          "house_number": "Ditt husnummer.",
+          "street": "Ditt gatunamn."
+        }
       },
       "args_amsa_it": {
         "title": "Konfigurera källa",
@@ -37181,6 +37229,8 @@
       "preset_selected": "Du kan inte välja en förinställning och samtidigt ange egna värden.",
       "sensor_name_empty": "Sensornamnet får inte vara tomt. Ange ett namn.",
       "dedicated_calendar_title_without_use_dedicated_calendar": "Du kan inte ange ett namn på en egen kalender utan att aktivera egen kalender.",
+      "invalid_waste_type_mode": "Välj ett giltigt läge för avfallstypen.",
+      "waste_type_selection_conflict": "Ändra översikten eller använd det avancerade urvalet, inte båda samtidigt.",
       "invalid_sensor": "Kontrollera sensorinställningar, mallar och färgen #RRGGBB."
     }
   },
@@ -37213,7 +37263,8 @@
           "use_dedicated_calendar": "Använd egen kalender",
           "day_offset": "Dagsförskjutning (endast denna typ)",
           "dedicated_calendar_title": "Namn på egen kalender",
-          "color": "Färg (#RRGGBB; tomt = standard)"
+          "reset_fields": "Återställ enskilda inställningar (valfritt)",
+          "color": "Färg"
         },
         "data_description": {
           "delete": "Ta bort den här anpassningen.",
@@ -37223,7 +37274,8 @@
           "picture": "Sökväg till en bild för hämtningstypen.",
           "use_dedicated_calendar": "Markera om hämtningstypen ska ha en egen kalenderentitet.",
           "day_offset": "Flyttar datumen för denna avfallstyp med så många dagar (kan vara negativt, t.ex. -1 = en dag tidigare). Ersätter källans dagsförskjutning för denna typ. Lämna tomt för att använda källans dagsförskjutning.",
-          "dedicated_calendar_title": "Namnet på den egna kalenderentiteten."
+          "dedicated_calendar_title": "Namnet på den egna kalenderentiteten.",
+          "reset_fields": "Valda inställningar återställs till standardvärden även om ett värde har angetts ovan. Övriga ändringar tillämpas som vanligt."
         }
       },
       "source_settings": {
@@ -37383,6 +37435,16 @@
     "sensor_select": {
       "options": {
         "sensor_select_add_new": "Lägg till ny sensor"
+      }
+    },
+    "customize_reset_fields": {
+      "options": {
+        "alias": "Alias",
+        "icon": "Ikon",
+        "picture": "Bild",
+        "color": "Färg",
+        "dedicated_calendar_title": "Titel på separat kalender",
+        "day_offset": "Dagförskjutning"
       }
     },
     "state_format": {

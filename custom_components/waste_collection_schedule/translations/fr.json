@@ -56,7 +56,8 @@
           "use_dedicated_calendar": "Utiliser un calendrier dédié",
           "day_offset": "Décalage en jours (ce type uniquement)",
           "dedicated_calendar_title": "Titre du calendrier dédié",
-          "color": "Couleur (#RRGGBB ; vide = valeur par défaut)"
+          "color": "Couleur",
+          "reset_fields": "Réinitialiser des réglages (facultatif)"
         },
         "data_description": {
           "alias": "Le nouveau nom du type de collecte. (seulement si vous souhaitez le modifier)",
@@ -65,7 +66,8 @@
           "picture": "Le chemin d'une image pour le type de collecte.",
           "use_dedicated_calendar": "Cochez si ce type de collecte doit avoir une entité de calendrier dédiée.",
           "day_offset": "Décale les dates de ce type de collecte de ce nombre de jours (peut être négatif, p. ex. -1 = un jour plus tôt). Remplace le décalage en jours de la source pour ce type. Laisser vide pour utiliser le décalage de la source.",
-          "dedicated_calendar_title": "Le titre de l'entité de calendrier dédiée."
+          "dedicated_calendar_title": "Le titre de l'entité de calendrier dédiée.",
+          "reset_fields": "Les réglages sélectionnés reprennent leur valeur par défaut, même si une valeur est saisie ci-dessus. Les autres modifications sont appliquées normalement."
         }
       },
       "args": {
@@ -109,6 +111,13 @@
         "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
         "data": {
           "calendar_title": "Titre du Calendrier"
+        }
+      },
+      "waste_types": {
+        "title": "Types de déchets",
+        "description": "Les valeurs par défaut suppriment la règle individuelle et son calendrier dédié, le cas échéant. La désactivation conserve ses paramètres. Utilisez la sélection avancée facultative pour modifier les règles existantes ou avec caractères génériques séparément des modifications de la vue d’ensemble.",
+        "data": {
+          "types": "Sélection avancée de règles (facultative)"
         }
       },
       "args_1coast_com_au": {
@@ -8781,6 +8790,29 @@
           "address": "Votre adresse complète."
         }
       },
+      "args_ca_pso_fr": {
+        "title": "Configurer la Source",
+        "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
+        "data": {
+          "calendar_title": "Titre du Calendrier",
+          "city": "Commune"
+        },
+        "data_description": {
+          "calendar_title": "Un nom plus lisible ou convivial pour le calendrier des déchets. Si aucun n'est fourni, le nom renvoyé par la source sera utilisé.",
+          "city": "Le nom de votre commune, tel qu'il apparaît sur le site du fournisseur."
+        }
+      },
+      "reconfigure_ca_pso_fr": {
+        "title": "Reconfigurer la Source",
+        "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
+        "data": {
+          "calendar_title": "Titre du Calendrier",
+          "city": "Commune"
+        },
+        "data_description": {
+          "city": "Le nom de votre commune, tel qu'il apparaît sur le site du fournisseur."
+        }
+      },
       "args_cc_plainedelain_fr": {
         "title": "Configurer la Source",
         "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
@@ -11800,6 +11832,35 @@
           "year_field": "Year Field"
         },
         "data_description": {}
+      },
+      "args_knittel_entsorgung_de": {
+        "title": "Configurer la Source",
+        "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
+        "data": {
+          "calendar_title": "Titre du Calendrier",
+          "gebiet": "Quartier",
+          "gemeinde": "Commune",
+          "tour": "Tour"
+        },
+        "data_description": {
+          "calendar_title": "Un nom plus lisible ou convivial pour le calendrier des déchets. Si aucun n'est fourni, le nom renvoyé par la source sera utilisé.",
+          "gebiet": "Votre quartier ou partie de la commune.",
+          "gemeinde": "Le nom de votre commune, tel qu'il apparaît sur le site du fournisseur."
+        }
+      },
+      "reconfigure_knittel_entsorgung_de": {
+        "title": "Reconfigurer la Source",
+        "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
+        "data": {
+          "calendar_title": "Titre du Calendrier",
+          "gebiet": "Quartier",
+          "gemeinde": "Commune",
+          "tour": "Tour"
+        },
+        "data_description": {
+          "gebiet": "Votre quartier ou partie de la commune.",
+          "gemeinde": "Le nom de votre commune, tel qu'il apparaît sur le site du fournisseur."
+        }
       },
       "args_regioentsorgung_de": {
         "title": "Configurer la Source",
@@ -15081,50 +15142,6 @@
         }
       },
       "reconfigure_ics_kelkheim_de": {
-        "title": "Reconfigurer la Source",
-        "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
-        "data": {
-          "calendar_title": "Titre du Calendrier",
-          "file": "File",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Méthode",
-          "offset": "Offset",
-          "params": "Paramètres",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "URL",
-          "verify_ssl": "Verify Ssl",
-          "version": "Version",
-          "year_field": "Year Field"
-        },
-        "data_description": {}
-      },
-      "args_ics_knittel_entsorgung_com": {
-        "title": "Configurer la Source",
-        "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
-        "data": {
-          "calendar_title": "Titre du Calendrier",
-          "file": "File",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Méthode",
-          "offset": "Offset",
-          "params": "Paramètres",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "URL",
-          "verify_ssl": "Verify Ssl",
-          "version": "Version",
-          "year_field": "Year Field"
-        },
-        "data_description": {
-          "calendar_title": "Un nom plus lisible ou convivial pour le calendrier des déchets. Si aucun n'est fourni, le nom renvoyé par la source sera utilisé."
-        }
-      },
-      "reconfigure_ics_knittel_entsorgung_com": {
         "title": "Reconfigurer la Source",
         "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
         "data": {
@@ -18963,11 +18980,13 @@
         "data": {
           "calendar_title": "Titre du Calendrier",
           "city": "Commune",
+          "housenumber": "Numéro",
           "street": "Rue"
         },
         "data_description": {
           "calendar_title": "Un nom plus lisible ou convivial pour le calendrier des déchets. Si aucun n'est fourni, le nom renvoyé par la source sera utilisé.",
           "city": "Le nom de votre commune, tel qu'il apparaît sur le site du fournisseur.",
+          "housenumber": "Votre numéro de rue.",
           "street": "Le nom de votre rue."
         }
       },
@@ -18977,10 +18996,12 @@
         "data": {
           "calendar_title": "Titre du Calendrier",
           "city": "Commune",
+          "housenumber": "Numéro",
           "street": "Rue"
         },
         "data_description": {
           "city": "Le nom de votre commune, tel qu'il apparaît sur le site du fournisseur.",
+          "housenumber": "Votre numéro de rue.",
           "street": "Le nom de votre rue."
         }
       },
@@ -19993,6 +20014,33 @@
           "zone": "Zone"
         },
         "data_description": {}
+      },
+      "args_amaroma_it": {
+        "title": "Configurer la Source",
+        "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
+        "data": {
+          "calendar_title": "Titre du Calendrier",
+          "house_number": "Numéro",
+          "street": "Rue"
+        },
+        "data_description": {
+          "calendar_title": "Un nom plus lisible ou convivial pour le calendrier des déchets. Si aucun n'est fourni, le nom renvoyé par la source sera utilisé.",
+          "house_number": "Votre numéro de rue.",
+          "street": "Le nom de votre rue."
+        }
+      },
+      "reconfigure_amaroma_it": {
+        "title": "Reconfigurer la Source",
+        "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
+        "data": {
+          "calendar_title": "Titre du Calendrier",
+          "house_number": "Numéro",
+          "street": "Rue"
+        },
+        "data_description": {
+          "house_number": "Votre numéro de rue.",
+          "street": "Le nom de votre rue."
+        }
       },
       "args_amsa_it": {
         "title": "Configurer la Source",
@@ -37168,7 +37216,9 @@
       }
     },
     "error": {
-      "invalid_sensor": "Vérifiez les paramètres du capteur, les modèles et la couleur #RRGGBB."
+      "invalid_sensor": "Vérifiez les paramètres du capteur, les modèles et la couleur #RRGGBB.",
+      "invalid_waste_type_mode": "Choisissez un mode de type de déchet valide.",
+      "waste_type_selection_conflict": "Modifiez la vue d’ensemble ou utilisez la sélection avancée, mais pas les deux à la fois."
     }
   },
   "selector": {
@@ -37462,6 +37512,16 @@
         "duplicate": "Dupliquer comme capteur personnalisé",
         "delete": "Supprimer le capteur personnalisé"
       }
+    },
+    "customize_reset_fields": {
+      "options": {
+        "alias": "Alias",
+        "icon": "Icône",
+        "picture": "Image",
+        "color": "Couleur",
+        "dedicated_calendar_title": "Titre du calendrier dédié",
+        "day_offset": "Décalage en jours"
+      }
     }
   },
   "options": {
@@ -37525,6 +37585,15 @@
         "description": "Les valeurs par défaut suppriment la règle individuelle et son calendrier dédié, le cas échéant. La désactivation conserve ses paramètres. Utilisez la sélection avancée facultative pour modifier les règles existantes ou avec caractères génériques séparément des modifications de la vue d’ensemble.",
         "data": {
           "types": "Sélection avancée de règles (facultative)"
+        }
+      },
+      "customize": {
+        "data": {
+          "reset_fields": "Réinitialiser des réglages (facultatif)",
+          "color": "Couleur"
+        },
+        "data_description": {
+          "reset_fields": "Les réglages sélectionnés reprennent leur valeur par défaut, même si une valeur est saisie ci-dessus. Les autres modifications sont appliquées normalement."
         }
       }
     },

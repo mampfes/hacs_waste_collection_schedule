@@ -56,7 +56,8 @@
           "use_dedicated_calendar": "Usa calendario dedicato",
           "day_offset": "Offset giorni (solo questo tipo)",
           "dedicated_calendar_title": "Titolo calendario dedicato",
-          "color": "Colore (#RRGGBB; vuoto = predefinito)"
+          "color": "Colore",
+          "reset_fields": "Ripristina singole impostazioni (facoltativo)"
         },
         "data_description": {
           "alias": "Il nuovo nome del tipo di raccolta. (solo se vuoi cambiarlo)",
@@ -65,7 +66,8 @@
           "picture": "Il percorso di un'immagine per il tipo di raccolta.",
           "use_dedicated_calendar": "Seleziona se questo tipo di raccolta deve avere una propria entità calendario.",
           "day_offset": "Sposta le date di questo tipo di raccolta di questo numero di giorni (può essere negativo, ad es. -1 = un giorno prima). Sostituisce l'offset giorni della fonte per questo tipo. Lasciare vuoto per usare l'offset giorni della fonte.",
-          "dedicated_calendar_title": "Il titolo dell'entità calendario dedicata."
+          "dedicated_calendar_title": "Il titolo dell'entità calendario dedicata.",
+          "reset_fields": "Le impostazioni selezionate tornano ai valori predefiniti anche se sopra è inserito un valore. Le altre modifiche vengono applicate normalmente."
         }
       },
       "args": {
@@ -109,6 +111,13 @@
         "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Per maggiori informazioni: {docs_url}.",
         "data": {
           "calendar_title": "Nome Calendario"
+        }
+      },
+      "waste_types": {
+        "title": "Tipi di rifiuti",
+        "description": "Le impostazioni predefinite rimuovono la regola individuale e il relativo calendario dedicato, se presente. La disattivazione conserva le impostazioni. Usa la selezione avanzata facoltativa per modificare le regole esistenti o con caratteri jolly separatamente dalle modifiche alla panoramica.",
+        "data": {
+          "types": "Selezione avanzata delle regole (facoltativa)"
         }
       },
       "args_1coast_com_au": {
@@ -8781,6 +8790,29 @@
           "address": "Il vostro indirizzo completo."
         }
       },
+      "args_ca_pso_fr": {
+        "title": "Configurazione Sorgente",
+        "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "city": "Comune"
+        },
+        "data_description": {
+          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
+          "city": "Il nome del vostro comune, come indicato sul sito del fornitore."
+        }
+      },
+      "reconfigure_ca_pso_fr": {
+        "title": "Riconfigurazione Sorgente",
+        "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Per maggiori informazioni: {docs_url}.",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "city": "Comune"
+        },
+        "data_description": {
+          "city": "Il nome del vostro comune, come indicato sul sito del fornitore."
+        }
+      },
       "args_cc_plainedelain_fr": {
         "title": "Configurazione Sorgente",
         "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
@@ -11800,6 +11832,35 @@
           "year_field": "Year Field"
         },
         "data_description": {}
+      },
+      "args_knittel_entsorgung_de": {
+        "title": "Configurazione Sorgente",
+        "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "gebiet": "Quartiere",
+          "gemeinde": "Comune",
+          "tour": "Tour"
+        },
+        "data_description": {
+          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
+          "gebiet": "Il vostro quartiere o parte del comune.",
+          "gemeinde": "Il nome del vostro comune, come indicato sul sito del fornitore."
+        }
+      },
+      "reconfigure_knittel_entsorgung_de": {
+        "title": "Riconfigurazione Sorgente",
+        "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Per maggiori informazioni: {docs_url}.",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "gebiet": "Quartiere",
+          "gemeinde": "Comune",
+          "tour": "Tour"
+        },
+        "data_description": {
+          "gebiet": "Il vostro quartiere o parte del comune.",
+          "gemeinde": "Il nome del vostro comune, come indicato sul sito del fornitore."
+        }
       },
       "args_regioentsorgung_de": {
         "title": "Configurazione Sorgente",
@@ -15081,50 +15142,6 @@
         }
       },
       "reconfigure_ics_kelkheim_de": {
-        "title": "Riconfigurazione Sorgente",
-        "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Per maggiori informazioni: {docs_url}.",
-        "data": {
-          "calendar_title": "Nome Calendario",
-          "file": "Nome File",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Metodo",
-          "offset": "Offset",
-          "params": "Parametri",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "Url",
-          "verify_ssl": "Verifica SSL",
-          "version": "Versione",
-          "year_field": "Year Field"
-        },
-        "data_description": {}
-      },
-      "args_ics_knittel_entsorgung_com": {
-        "title": "Configurazione Sorgente",
-        "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
-        "data": {
-          "calendar_title": "Nome Calendario",
-          "file": "Nome File",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Metodo",
-          "offset": "Offset",
-          "params": "Parametri",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "Url",
-          "verify_ssl": "Verifica SSL",
-          "version": "Versione",
-          "year_field": "Year Field"
-        },
-        "data_description": {
-          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi."
-        }
-      },
-      "reconfigure_ics_knittel_entsorgung_com": {
         "title": "Riconfigurazione Sorgente",
         "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Per maggiori informazioni: {docs_url}.",
         "data": {
@@ -18963,11 +18980,13 @@
         "data": {
           "calendar_title": "Nome Calendario",
           "city": "Comune",
+          "housenumber": "Numero civico",
           "street": "Via"
         },
         "data_description": {
           "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
           "city": "Il nome del vostro comune, come indicato sul sito del fornitore.",
+          "housenumber": "Il vostro numero civico.",
           "street": "Il nome della vostra via."
         }
       },
@@ -18977,10 +18996,12 @@
         "data": {
           "calendar_title": "Nome Calendario",
           "city": "Comune",
+          "housenumber": "Numero civico",
           "street": "Via"
         },
         "data_description": {
           "city": "Il nome del vostro comune, come indicato sul sito del fornitore.",
+          "housenumber": "Il vostro numero civico.",
           "street": "Il nome della vostra via."
         }
       },
@@ -19993,6 +20014,33 @@
           "zone": "Zona"
         },
         "data_description": {}
+      },
+      "args_amaroma_it": {
+        "title": "Configurazione Sorgente",
+        "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "house_number": "Numero civico",
+          "street": "Via"
+        },
+        "data_description": {
+          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
+          "house_number": "Il vostro numero civico.",
+          "street": "Il nome della vostra via."
+        }
+      },
+      "reconfigure_amaroma_it": {
+        "title": "Riconfigurazione Sorgente",
+        "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Per maggiori informazioni: {docs_url}.",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "house_number": "Numero civico",
+          "street": "Via"
+        },
+        "data_description": {
+          "house_number": "Il vostro numero civico.",
+          "street": "Il nome della vostra via."
+        }
       },
       "args_amsa_it": {
         "title": "Configurazione Sorgente",
@@ -37180,7 +37228,9 @@
       "preset_selected": "Non è possibile selezionare un preset e fornire valori personalizzati allo stesso tempo.",
       "sensor_name_empty": "Il nome del sensore non può essere vuoto. Si prega di fornire un nome.",
       "dedicated_calendar_title_without_use_dedicated_calendar": "Non è possibile fornire un titolo di calendario dedicato senza abilitare il calendario dedicato.",
-      "invalid_sensor": "Controlla impostazioni, modelli e colore #RRGGBB del sensore."
+      "invalid_sensor": "Controlla impostazioni, modelli e colore #RRGGBB del sensore.",
+      "invalid_waste_type_mode": "Seleziona una modalità valida per il tipo di rifiuto.",
+      "waste_type_selection_conflict": "Modifica la panoramica o usa la selezione avanzata, non entrambe contemporaneamente."
     }
   },
   "options": {
@@ -37205,7 +37255,8 @@
           "use_dedicated_calendar": "Usa calendario dedicato",
           "day_offset": "Offset giorni (solo questo tipo)",
           "dedicated_calendar_title": "Titolo del calendario dedicato",
-          "color": "Colore (#RRGGBB; vuoto = predefinito)"
+          "color": "Colore",
+          "reset_fields": "Ripristina singole impostazioni (facoltativo)"
         },
         "data_description": {
           "delete": "Elimina questa personalizzazione.",
@@ -37215,7 +37266,8 @@
           "picture": "Il percorso di un'immagine per il tipo di raccolta.",
           "use_dedicated_calendar": "Seleziona se questo tipo di raccolta dovrebbe avere una propria entità calendario.",
           "day_offset": "Sposta le date di questo tipo di raccolta di questo numero di giorni (può essere negativo, ad es. -1 = un giorno prima). Sostituisce l'offset giorni della fonte per questo tipo. Lasciare vuoto per usare l'offset giorni della fonte.",
-          "dedicated_calendar_title": "Il titolo dell'entità calendario dedicata."
+          "dedicated_calendar_title": "Il titolo dell'entità calendario dedicata.",
+          "reset_fields": "Le impostazioni selezionate tornano ai valori predefiniti anche se sopra è inserito un valore. Le altre modifiche vengono applicate normalmente."
         }
       },
       "source_settings": {
@@ -37607,6 +37659,16 @@
         "reset": "Ripristina valori predefiniti",
         "duplicate": "Duplica come sensore personalizzato",
         "delete": "Elimina sensore personalizzato"
+      }
+    },
+    "customize_reset_fields": {
+      "options": {
+        "alias": "Alias",
+        "icon": "Icona",
+        "picture": "Immagine",
+        "color": "Colore",
+        "dedicated_calendar_title": "Titolo del calendario dedicato",
+        "day_offset": "Offset giorni"
       }
     }
   },

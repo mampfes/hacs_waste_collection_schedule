@@ -1,0 +1,22 @@
+{
+  "recorded_at": "2026-12-25",
+  "interactions": [
+    {
+      "key": "GET https://www.amaroma.it/api/v0/differenziata 957cf6e917",
+      "method": "GET",
+      "url": "https://www.amaroma.it/api/v0/differenziata",
+      "final_url": "https://www.amaroma.it/api/v0/differenziata?via=VIA+INESISTENTE+XYZ&civico=1",
+      "body": "{\"params\":[[\"civico\",\"1\"],[\"via\",\"VIA INESISTENTE XYZ\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "content-type": "application/json; charset=utf-8"
+      },
+      "content_b64": "ewogICAgInJlc3VsdCI6IFsKICAgICAgICB7CiAgICAgICAgICAgICJSRVNQT05TRSI6IFsKICAgICAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgICAgICAiU1RSRUVUIjogIlZJQSBJTkVTSVNURU5URSBYWVoiLAogICAgICAgICAgICAgICAgICAgICJIT1VTRV9OVU0iOiAiMSIsCiAgICAgICAgICAgICAgICAgICAgIkVTSVRPIjogIktPIiwKICAgICAgICAgICAgICAgICAgICAiQ09EX01TRyI6ICIwMDMiLAogICAgICAgICAgICAgICAgICAgICJNRVNTQUdFIjogIlZpYSBub24gcHJlc2VudGUgaW4gU0FQIFZJQSBJTkVTSVNURU5URSBYWVoiCiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgIF0sCiAgICAgICAgICAgICJQQVAiOiBbXSwKICAgICAgICAgICAgIkRVQUxFX1BBUCI6IFtdLAogICAgICAgICAgICAiUEFQX0RVQUxFX1NUUkFEIjogW10sCiAgICAgICAgICAgICJSQUNDX1NUUkFEIjogW10sCiAgICAgICAgICAgICJSQUNDX1NUUkFEX05FVyI6IFtdCiAgICAgICAgfQogICAgXQp9"
+    }
+  ],
+  "expected_error": {
+    "type": "SourceArgumentNotFound",
+    "message": "We could not find values for the argument 'street' with the value 'VIA INESISTENTE XYZ', Via non presente in SAP VIA INESISTENTE XYZ"
+  }
+}

@@ -56,7 +56,8 @@
           "use_dedicated_calendar": "Eigenen Kalender verwenden",
           "day_offset": "Tagesoffset (nur dieser Typ)",
           "dedicated_calendar_title": "Titel des eigenen Kalenders",
-          "color": "Farbe (#RRGGBB; leer = Standard)"
+          "color": "Farbe",
+          "reset_fields": "Einzelne Einstellungen zurücksetzen (optional)"
         },
         "data_description": {
           "alias": "Der neue Name des Mülltyps. (nur ausfüllen wenn du ihn ändern möchtest)",
@@ -65,7 +66,8 @@
           "picture": "Der Pfad zu einem Bild für den Mülltyp.",
           "use_dedicated_calendar_title": "Anhaken wenn dieser Mülltyp einen eigenen Kalender haben soll.",
           "day_offset": "Verschiebt die Termine dieses Abfalltyps um so viele Tage (kann negativ sein, z.B. -1 = einen Tag früher). Ersetzt für diesen Typ den Tagesoffset der Quelle. Leer lassen, um den Tagesoffset der Quelle zu verwenden.",
-          "dedicated_calendar_title": "Der Titel der eigenen Kalender Entität."
+          "dedicated_calendar_title": "Der Titel der eigenen Kalender Entität.",
+          "reset_fields": "Ausgewählte Einstellungen werden auf Standard zurückgesetzt, auch wenn oben ein Wert eingetragen ist. Andere Änderungen werden wie gewohnt übernommen."
         }
       },
       "args": {
@@ -109,6 +111,13 @@
         "description": "Konfiguriere deinen Service Provider. {howto}Mehr details: {docs_url}",
         "data": {
           "calendar_title": "Kalender Titel"
+        }
+      },
+      "waste_types": {
+        "title": "Abfallarten",
+        "description": "Standard entfernt die individuelle Regel und ihren gegebenenfalls separaten Kalender. Deaktivieren erhält ihre Einstellungen. Über die optionale erweiterte Auswahl lassen sich bestehende Regeln oder Platzhalterregeln getrennt von Änderungen der Übersicht bearbeiten.",
+        "data": {
+          "types": "Erweiterte Regelauswahl (optional)"
         }
       },
       "args_1coast_com_au": {
@@ -8781,6 +8790,29 @@
           "address": "Ihre vollständige Adresse."
         }
       },
+      "args_ca_pso_fr": {
+        "title": "Quelle konfigurieren",
+        "description": "Konfiguriere deinen Service Provider. {howto}Mehr details: {docs_url}",
+        "data": {
+          "calendar_title": "Kalender Titel",
+          "city": "Gemeinde"
+        },
+        "data_description": {
+          "calendar_title": "Ein lesbarerer oder benutzerfreundlicherer Name für den Müllkalender. Wenn nichts angegeben wird, wird der Name der Quelle verwendet.",
+          "city": "Der Name Ihrer Gemeinde, wie auf der Website des Anbieters angezeigt."
+        }
+      },
+      "reconfigure_ca_pso_fr": {
+        "title": "Quelle Neu Konfigurieren",
+        "description": "Konfiguriere deinen Service Provider. {howto}Mehr details: {docs_url}",
+        "data": {
+          "calendar_title": "Kalender Titel",
+          "city": "Gemeinde"
+        },
+        "data_description": {
+          "city": "Der Name Ihrer Gemeinde, wie auf der Website des Anbieters angezeigt."
+        }
+      },
       "args_cc_plainedelain_fr": {
         "title": "Quelle konfigurieren",
         "description": "Konfiguriere deinen Service Provider. {howto}Mehr details: {docs_url}",
@@ -11800,6 +11832,35 @@
           "year_field": "Year Field"
         },
         "data_description": {}
+      },
+      "args_knittel_entsorgung_de": {
+        "title": "Quelle konfigurieren",
+        "description": "Konfiguriere deinen Service Provider. {howto}Mehr details: {docs_url}",
+        "data": {
+          "calendar_title": "Kalender Titel",
+          "gebiet": "Ortsteil",
+          "gemeinde": "Gemeinde",
+          "tour": "Tour"
+        },
+        "data_description": {
+          "calendar_title": "Ein lesbarerer oder benutzerfreundlicherer Name für den Müllkalender. Wenn nichts angegeben wird, wird der Name der Quelle verwendet.",
+          "gebiet": "Ihr Ortsteil oder Stadtteil.",
+          "gemeinde": "Der Name Ihrer Gemeinde, wie auf der Website des Anbieters angezeigt."
+        }
+      },
+      "reconfigure_knittel_entsorgung_de": {
+        "title": "Quelle Neu Konfigurieren",
+        "description": "Konfiguriere deinen Service Provider. {howto}Mehr details: {docs_url}",
+        "data": {
+          "calendar_title": "Kalender Titel",
+          "gebiet": "Ortsteil",
+          "gemeinde": "Gemeinde",
+          "tour": "Tour"
+        },
+        "data_description": {
+          "gebiet": "Ihr Ortsteil oder Stadtteil.",
+          "gemeinde": "Der Name Ihrer Gemeinde, wie auf der Website des Anbieters angezeigt."
+        }
       },
       "args_regioentsorgung_de": {
         "title": "Quelle konfigurieren",
@@ -15081,50 +15142,6 @@
         }
       },
       "reconfigure_ics_kelkheim_de": {
-        "title": "Quelle Neu Konfigurieren",
-        "description": "Konfiguriere deinen Service Provider. {howto}Mehr details: {docs_url}",
-        "data": {
-          "calendar_title": "Kalender Titel",
-          "file": "File",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Methode",
-          "offset": "Offset",
-          "params": "Params",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "URL",
-          "verify_ssl": "Verify Ssl",
-          "version": "Version",
-          "year_field": "Year Field"
-        },
-        "data_description": {}
-      },
-      "args_ics_knittel_entsorgung_com": {
-        "title": "Quelle konfigurieren",
-        "description": "Konfiguriere deinen Service Provider. {howto}Mehr details: {docs_url}",
-        "data": {
-          "calendar_title": "Kalender Titel",
-          "file": "File",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Methode",
-          "offset": "Offset",
-          "params": "Params",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "URL",
-          "verify_ssl": "Verify Ssl",
-          "version": "Version",
-          "year_field": "Year Field"
-        },
-        "data_description": {
-          "calendar_title": "Ein lesbarerer oder benutzerfreundlicherer Name für den Müllkalender. Wenn nichts angegeben wird, wird der Name der Quelle verwendet."
-        }
-      },
-      "reconfigure_ics_knittel_entsorgung_com": {
         "title": "Quelle Neu Konfigurieren",
         "description": "Konfiguriere deinen Service Provider. {howto}Mehr details: {docs_url}",
         "data": {
@@ -18963,11 +18980,13 @@
         "data": {
           "calendar_title": "Kalender Titel",
           "city": "Gemeinde",
+          "housenumber": "Hausnummer",
           "street": "Straße"
         },
         "data_description": {
           "calendar_title": "Ein lesbarerer oder benutzerfreundlicherer Name für den Müllkalender. Wenn nichts angegeben wird, wird der Name der Quelle verwendet.",
           "city": "Der Name Ihrer Gemeinde, wie auf der Website des Anbieters angezeigt.",
+          "housenumber": "Ihre Hausnummer.",
           "street": "Ihr Straßenname."
         }
       },
@@ -18977,10 +18996,12 @@
         "data": {
           "calendar_title": "Kalender Titel",
           "city": "Gemeinde",
+          "housenumber": "Hausnummer",
           "street": "Straße"
         },
         "data_description": {
           "city": "Der Name Ihrer Gemeinde, wie auf der Website des Anbieters angezeigt.",
+          "housenumber": "Ihre Hausnummer.",
           "street": "Ihr Straßenname."
         }
       },
@@ -19993,6 +20014,33 @@
           "zone": "Zone"
         },
         "data_description": {}
+      },
+      "args_amaroma_it": {
+        "title": "Quelle konfigurieren",
+        "description": "Konfiguriere deinen Service Provider. {howto}Mehr details: {docs_url}",
+        "data": {
+          "calendar_title": "Kalender Titel",
+          "house_number": "Hausnummer",
+          "street": "Straße"
+        },
+        "data_description": {
+          "calendar_title": "Ein lesbarerer oder benutzerfreundlicherer Name für den Müllkalender. Wenn nichts angegeben wird, wird der Name der Quelle verwendet.",
+          "house_number": "Ihre Hausnummer.",
+          "street": "Ihr Straßenname."
+        }
+      },
+      "reconfigure_amaroma_it": {
+        "title": "Quelle Neu Konfigurieren",
+        "description": "Konfiguriere deinen Service Provider. {howto}Mehr details: {docs_url}",
+        "data": {
+          "calendar_title": "Kalender Titel",
+          "house_number": "Hausnummer",
+          "street": "Straße"
+        },
+        "data_description": {
+          "house_number": "Ihre Hausnummer.",
+          "street": "Ihr Straßenname."
+        }
       },
       "args_amsa_it": {
         "title": "Quelle konfigurieren",
@@ -37181,7 +37229,9 @@
       "preset_selected": "Du kannst nicht ein Preset auswählen und gleichzeitig benutzerdefinierte Werte angeben.",
       "sensor_name_empty": "Der Sensorenname darf nicht leer sein. Bitte gib einen Namen an.",
       "dedicated_calendar_title_without_use_dedicated_calendar": "Du kannst keinen eigenen Kalendertitel angeben, ohne den eigenen Kalender zu aktivieren.",
-      "invalid_sensor": "Sensoreinstellungen, Vorlagen und Farbe im Format #RRGGBB prüfen."
+      "invalid_sensor": "Sensoreinstellungen, Vorlagen und Farbe im Format #RRGGBB prüfen.",
+      "invalid_waste_type_mode": "Wähle einen gültigen Modus für die Abfallart.",
+      "waste_type_selection_conflict": "Ändere die Übersicht oder nutze die erweiterte Auswahl, nicht beides gleichzeitig."
     }
   },
   "options": {
@@ -37206,7 +37256,8 @@
           "use_dedicated_calendar": "Eigenen Kalender verwenden",
           "day_offset": "Tagesoffset (nur dieser Typ)",
           "dedicated_calendar_title": "Titel des eigenen Kalenders",
-          "color": "Farbe (#RRGGBB; leer = Standard)"
+          "color": "Farbe",
+          "reset_fields": "Einzelne Einstellungen zurücksetzen (optional)"
         },
         "data_description": {
           "delete": "Diese Anpassung löschen.",
@@ -37216,7 +37267,8 @@
           "picture": "Der Pfad zu einem Bild für den Mülltyp.",
           "use_dedicated_calendar": "Anhaken wenn dieser Mülltyp einen eigenen Kalender haben soll.",
           "day_offset": "Verschiebt die Termine dieses Abfalltyps um so viele Tage (kann negativ sein, z.B. -1 = einen Tag früher). Ersetzt für diesen Typ den Tagesoffset der Quelle. Leer lassen, um den Tagesoffset der Quelle zu verwenden.",
-          "dedicated_calendar_title": "Der Titel der eigenen Kalender Entität."
+          "dedicated_calendar_title": "Der Titel der eigenen Kalender Entität.",
+          "reset_fields": "Ausgewählte Einstellungen werden auf Standard zurückgesetzt, auch wenn oben ein Wert eingetragen ist. Andere Änderungen werden wie gewohnt übernommen."
         }
       },
       "source_settings": {
@@ -37607,6 +37659,16 @@
         "reset": "Auf Standard zurücksetzen",
         "duplicate": "Als eigenen Sensor duplizieren",
         "delete": "Eigenen Sensor löschen"
+      }
+    },
+    "customize_reset_fields": {
+      "options": {
+        "alias": "Alias",
+        "icon": "Icon",
+        "picture": "Bild",
+        "color": "Farbe",
+        "dedicated_calendar_title": "Titel des eigenen Kalenders",
+        "day_offset": "Tagesoffset"
       }
     }
   },

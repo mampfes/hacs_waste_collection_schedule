@@ -1400,6 +1400,138 @@ class TestIndexAndYearlyFetch:
         source.session.get.return_value.raise_for_status.assert_called_once()
 
 
+class TestSourcesFetchNextYear:
+    """Yearly calendars that must also be asked for next year in December."""
+
+    @staticmethod
+    def _response(body, status=200):
+        response = MagicMock(status_code=status, headers={}, text=body)
+        response.json.side_effect = lambda: json.loads(response.text)
+        if status >= 400:
+            response.raise_for_status.side_effect = OSError(f"HTTP {status}")
+        return response
+
+    def _fetch(self, module_name, answer, **args):
+        from importlib import import_module
+
+        source = import_module(f"waste_collection_schedule.source.{module_name}")
+        instance = source.Source(**args)
+        session = MagicMock()
+        session.get.side_effect = lambda url, **kwargs: answer(url, kwargs)
+        session.post.side_effect = lambda url, **kwargs: answer(url, kwargs)
+        session.request.side_effect = lambda method, url, **kwargs: answer(url, kwargs)
+        with patch.object(source.Source, "session", session):
+            return sorted(entry.date for entry in instance.fetch())
+
+    @freeze_time("2026-12-24")
+    @pytest.mark.parametrize("next_status", [200, 404])
+    def test_hvcgroep_nl(self, next_status):
+        def day(date):
+            return {"ophaaldatum": date, "afvalstroom_id": 1}
+
+        def answer(url, kwargs):
+            if "/kalender/2026" in url:
+                days = [day("2026-12-28"), day("2027-01-05")]
+                return self._response(json.dumps(days))
+            if "/kalender/2027" in url:
+                days = [day("2027-01-05"), day("2027-01-19")]
+                return self._response(json.dumps(days), next_status)
+            if url.endswith("/afvalstromen"):
+                return self._response('[{"id": 1, "title": "GFT afval"}]')
+            return self._response('[{"bagid": "1"}]')
+
+        dates = self._fetch(
+            "hvcgroep_nl", answer, postal_code="2591BB", house_number="87"
+        )
+        expected = [datetime.date(2026, 12, 28), datetime.date(2027, 1, 5)]
+        if next_status == 200:
+            expected.append(datetime.date(2027, 1, 19))
+        assert dates == expected
+
+    @freeze_time("2026-12-24")
+    @pytest.mark.parametrize("next_status", [200, 404])
+    def test_moray_gov_uk(self, next_status):
+        def answer(url, kwargs):
+            year = int(re.search(r"cal_(\d{4})_view", url).group(1))
+            page = (
+                f'<div class="title_txt">Collections for {year}</div>'
+                '<div class="month-container"><div class="month-header">January'
+                '</div><div class="days-container"><div class="G">5</div></div></div>'
+            )
+            return self._response(page, 200 if year == 2026 else next_status)
+
+        dates = self._fetch("moray_gov_uk", answer, id="13734")
+        expected = [datetime.date(2026, 1, 5)]
+        if next_status == 200:
+            expected.append(datetime.date(2027, 1, 5))
+        assert dates == expected
+
+    @freeze_time("2026-12-24")
+    @pytest.mark.parametrize("published", [True, False])
+    def test_stadtservice_bruehl_de(self, published):
+        def answer(url, kwargs):
+            data = kwargs["data"]
+            if "post_year" not in data:
+                return self._response(
+                    '<input type="hidden" name="post_district" value="7O">'
+                )
+            year = data["post_year"]
+            day = {2026: "20261228", 2027: "20270105"}[year]
+            event = (
+                f"BEGIN:VEVENT\r\nUID:{year}\r\nDTSTART;VALUE=DATE:{day}\r\n"
+                "SUMMARY:Biotonne (Braun) - Abfuhr\r\nEND:VEVENT\r\n"
+            )
+            if year == 2027 and not published:
+                event = ""
+            return self._response(
+                f"BEGIN:VCALENDAR\r\nVERSION:2.0\r\n{event}END:VCALENDAR\r\n"
+            )
+
+        dates = self._fetch(
+            "stadtservice_bruehl_de", answer, strasse="Badorfer Straße", hnr="1"
+        )
+        expected = [datetime.date(2026, 12, 28)]
+        if published:
+            expected.append(datetime.date(2027, 1, 5))
+        assert dates == expected
+
+    @freeze_time("2026-12-24")
+    @pytest.mark.parametrize("published", [True, False])
+    @pytest.mark.parametrize(
+        "module_name,city",
+        [("gmrmatawinie_qc_ca", "Saint-Côme"), ("mrcjoliette_qc_ca", "Crabtree")],
+    )
+    def test_quebec(self, module_name, city, published):
+        days = [datetime.date(2026, 12, 29)]
+        if published:
+            days.append(datetime.date(2027, 1, 5))
+
+        def answer(url, kwargs):
+            start, end = (
+                datetime.datetime.fromtimestamp(
+                    kwargs["params"][key] / 1000, tz=datetime.UTC
+                ).date()
+                for key in ("from", "to")
+            )
+            # MRC Matawinie answers a window spanning two years with nothing.
+            if module_name == "gmrmatawinie_qc_ca" and start.year != end.year:
+                return self._response('{"result": []}')
+            noon = datetime.time(12, tzinfo=datetime.UTC)
+            events = [
+                {
+                    "color": "bac_noir",
+                    "start": int(
+                        datetime.datetime.combine(day, noon).timestamp() * 1000
+                    ),
+                }
+                for day in days
+                if start <= day <= end
+            ]
+            return self._response(json.dumps({"result": events}))
+
+        assert self._fetch(module_name, answer, city_id=city) == days
+
+
 class TestYearlyRetriever:
     """retrievers.YearlyRetriever year rollover and fallback behavior."""
 
@@ -1544,6 +1676,93 @@ class TestYearlyRetriever:
         with pytest.raises(SourceArgumentNotFoundWithSuggestions) as raised:
             src.fetch()
         assert raised.value.argument == "house_number"
+
+    @freeze_time("2026-10-15")
+    @pytest.mark.parametrize(
+        "make_error",
+        [
+            lambda: _make_requests_error("Timeout", "read timed out"),
+            lambda: _make_requests_error("ConnectionError", "connection reset"),
+            lambda: _make_requests_http_error(503),
+            lambda: _make_curl_timeout_error(),
+            lambda: _make_curl_http_error(502),
+            lambda: _make_requests_http_error(429),
+        ],
+    )
+    def test_reraises_transient_current_year_error_without_falling_back(
+        self, make_error
+    ):
+        from waste_collection_schedule import retrievers
+
+        requested_years: list[int] = []
+        err = make_error()
+
+        def fetch(source, year, context):
+            requested_years.append(year)
+            if year == 2026:
+                raise err
+            return MagicMock(name="resp_2027")
+
+        retriever = retrievers.YearlyRetriever(fetch=fetch, rollover_month=1)
+        with pytest.raises(type(err)):
+            retriever(MagicMock())
+        assert requested_years == [2026]
+
+    @freeze_time("2026-12-22")
+    def test_falls_back_on_http_404_and_logs_warning(self, caplog):
+        import logging
+
+        from waste_collection_schedule import retrievers
+
+        next_year_response = MagicMock(name="resp_2027")
+        requested_years: list[int] = []
+
+        def fetch(source, year, context):
+            requested_years.append(year)
+            if year == 2026:
+                raise _make_requests_http_error(404)
+            return next_year_response
+
+        source = MagicMock()
+        source.TITLE = "Test Source"
+        retriever = retrievers.YearlyRetriever(fetch=fetch, rollover_month=12)
+        with caplog.at_level(
+            logging.WARNING, logger="waste_collection_schedule.retrievers"
+        ):
+            assert retriever(source) == [next_year_response]
+
+        assert requested_years == [2026, 2027]
+        assert any(
+            "2026" in rec.message and "2027" in rec.message for rec in caplog.records
+        )
+
+
+def _make_requests_error(cls_name: str, message: str) -> Exception:
+    import requests
+
+    return getattr(requests, cls_name)(message)
+
+
+def _make_requests_http_error(status_code: int) -> Exception:
+    import requests
+
+    resp = requests.Response()
+    resp.status_code = status_code
+    return requests.HTTPError(f"HTTP {status_code}", response=resp)
+
+
+def _make_curl_timeout_error() -> Exception:
+    from curl_cffi.requests.exceptions import Timeout as CurlTimeout
+
+    return CurlTimeout("timed out")
+
+
+def _make_curl_http_error(status_code: int) -> Exception:
+    from curl_cffi.requests.exceptions import HTTPError as CurlHTTPError
+
+    resp = MagicMock()
+    resp.status_code = status_code
+    return CurlHTTPError(f"HTTP {status_code}", 0, resp)
 
 
 class TestDeclaredRequests:
@@ -3688,6 +3907,48 @@ class TestToolkitParsers:
         parse = date_parsers.nearest_year("%d %b")
         assert parse("30 Dec") == datetime.date(2026, 12, 30)
         assert parse("08 Jan") == datetime.date(2027, 1, 8)
+
+    @pytest.mark.parametrize(
+        "today, months, dates",
+        [
+            # December lists January and February, which are next year's.
+            (
+                "2026-12-24",
+                ("December", "January", "February"),
+                ((2026, 12), (2027, 1), (2027, 2)),
+            ),
+            # In early January a December date still listed is last year's.
+            (
+                "2027-01-02",
+                ("December", "January", "February"),
+                ((2026, 12), (2027, 1), (2027, 2)),
+            ),
+            (
+                "2027-06-15",
+                ("June", "July", "August"),
+                ((2027, 6), (2027, 7), (2027, 8)),
+            ),
+        ],
+    )
+    def test_plano_gov_dates_the_year_less_collections(self, today, months, dates):
+        import datetime
+
+        from waste_collection_schedule.source import plano_gov
+
+        attrs = {}
+        for suffix, month in zip(("CURR", "NEXT1", "NEXT2"), months, strict=True):
+            attrs[f"BLKY_{suffix}"] = f"{month} 13"
+            attrs[f"REC_{suffix}"] = f"{month} 11, 25"
+
+        with freeze_time(today):
+            source = plano_gov.Source(objectId="72866")
+            found = sorted(source.preprocess([attrs], source))
+
+        assert found == sorted(
+            (datetime.date(year, month, day), key)
+            for year, month in dates
+            for day, key in ((13, "BULKY"), (11, "RECYCLE"), (25, "RECYCLE"))
+        )
 
     def test_text_grouped_dates_reads_month_names(self):
         import datetime
@@ -11784,16 +12045,20 @@ def test_kaw_mainz_saved_legacy_args_are_accepted_without_unused_form_fields(mod
 def test_kaw_mainz_unknown_town_blames_ort_not_the_muellmax_form_fields():
     import cassette
     from fixtures_support import error_fixture_path
-    from waste_collection_schedule.exceptions import SourceArgumentExceptionMultiple
+    from waste_collection_schedule.exceptions import (
+        SourceArgumentNotFoundWithSuggestions,
+    )
     from waste_collection_schedule.source.awb_mainz_bingen_de import Source
 
     case = "Unknown town"
     with (
         cassette.replaying(error_fixture_path("awb_mainz_bingen_de", case)),
-        pytest.raises(SourceArgumentExceptionMultiple) as error,
+        pytest.raises(SourceArgumentNotFoundWithSuggestions) as error,
     ):
         Source(**Source.ERROR_TEST_CASES[case], bezirk="Stadt Bingen").fetch()
-    assert error.value.arguments == ["ort"]
+    assert error.value.argument == "ort"
+    # The towns Müllmax lists become the dropdown in the config flow.
+    assert "Jugenheim" in error.value.suggestions
 
 
 def _muellmax_walk(retriever, params, pages):
@@ -11801,11 +12066,17 @@ def _muellmax_walk(retriever, params, pages):
     posts: list[dict] = []
     replies = iter(pages)
     session = MagicMock()
-    session.get.side_effect = lambda url: SimpleNamespace(text=next(replies))
+
+    def reply(text):
+        return SimpleNamespace(
+            text=text, status_code=200, raise_for_status=lambda: None
+        )
+
+    session.get.side_effect = lambda url: reply(next(replies))
 
     def post(url, data):
         posts.append({"url": url, **data})
-        return SimpleNamespace(text=next(replies, ""))
+        return reply(next(replies, ""))
 
     session.post.side_effect = post
     try:
@@ -11836,7 +12107,7 @@ def test_muellmax_retriever_reads_and_blames_the_params_a_source_names():
     own = {"ort": " Ort ", "strasse": " Weg ", "nr": 7}
 
     # The fixed service id wins, and the form still gets Müllmax's field names.
-    posts, error = _muellmax_walk(named, own, [token, token, token, numbers])
+    posts, error = _muellmax_walk(named, own, [token, token, token, numbers, token])
     assert {post["url"] for post in posts} == {
         "https://www.muellmax.de/abfallkalender/abc/res/AbcStart.php"
     }
@@ -11869,6 +12140,76 @@ def test_muellmax_retriever_reads_and_blames_the_params_a_source_names():
     assert "mm_frm_ort_sel" not in posts[1]
     assert isinstance(error, SourceArgumentExceptionMultiple)
     assert error.arguments == ["mm_frm_ort_sel", "mm_frm_str_sel", "mm_frm_hnr_sel"]
+
+
+_MZB = {"service": "Mzb", "mm_frm_ort_sel": "Jugenheim"}
+_MZB_START = '<h2>Termine und Standorte</h2><input name="mm_ses" value="t">'
+_MZB_TOWNS = (
+    '<h2>Ortsauswahl</h2><input name="mm_ses" value="t"><select name="mm_frm_ort_sel">'
+    '<option value="Jugenheim">J</option><option value="Bingen-Stadt">B</option></select>'
+)
+
+
+@pytest.mark.parametrize(
+    "page",
+    [
+        "<p>Das Abfragelimit wurde überschritten!</p>",
+        "<p>Das Abfragelimit wurde\n<b>&uuml;berschritten</b>!</p>",
+    ],
+)
+def test_muellmax_recognises_the_query_limit_page_despite_markup(page):
+    from waste_collection_schedule.service.MuellmaxDe import MuellmaxRetriever
+
+    _, error = _muellmax_walk(MuellmaxRetriever(), _MZB, [_MZB_START, page])
+    assert "query limit" in str(error)
+
+
+def test_muellmax_does_not_blame_the_address_for_a_foreign_page():
+    # Before #8731 any unexpected answer read "offers no waste types".
+    from waste_collection_schedule.service.MuellmaxDe import MuellmaxRetriever
+
+    blocked = "<title>Access denied</title>"
+    _, error = _muellmax_walk(MuellmaxRetriever(), _MZB, [_MZB_START, blocked])
+    assert isinstance(error, ValueError)
+    assert "Access denied" in str(error)
+    assert "not a configuration problem" in str(error)
+
+
+def test_muellmax_tells_a_wrong_town_from_a_dropped_session():
+    from waste_collection_schedule.exceptions import (
+        SourceArgumentNotFoundWithSuggestions,
+        SourceArgumentRequiredWithSuggestions,
+    )
+    from waste_collection_schedule.service.MuellmaxDe import MuellmaxRetriever
+
+    # The form falls back to its start page in every one of these cases.
+    pages = [_MZB_START, _MZB_TOWNS, _MZB_START]
+
+    wrong = {**_MZB, "mm_frm_ort_sel": "55270 Jugenheim"}
+    _, error = _muellmax_walk(MuellmaxRetriever(), wrong, pages)
+    assert isinstance(error, SourceArgumentNotFoundWithSuggestions)
+    assert error.argument == "mm_frm_ort_sel"
+    assert error.suggestions == ["Jugenheim", "Bingen-Stadt"]
+
+    missing = {**_MZB, "mm_frm_ort_sel": None}
+    _, error = _muellmax_walk(MuellmaxRetriever(), missing, pages)
+    assert isinstance(error, SourceArgumentRequiredWithSuggestions)
+
+    # Müllmax lists this town, so the user's input cannot be the problem.
+    _, error = _muellmax_walk(
+        MuellmaxRetriever(), {**_MZB, "mm_frm_ort_sel": "jugenheim"}, pages
+    )
+    assert isinstance(error, ValueError)
+    assert "Termine und Standorte" in str(error)
+
+
+def test_muellmax_logs_each_step_without_the_address(caplog):
+    from waste_collection_schedule.service.MuellmaxDe import MuellmaxRetriever
+
+    with caplog.at_level("DEBUG"):
+        _muellmax_walk(MuellmaxRetriever(), _MZB, [_MZB_START, _MZB_TOWNS, _MZB_START])
+    assert "HTTP 200, page 'Ortsauswahl'" in caplog.text
+    assert "Jugenheim" not in caplog.text
 
 
 def test_achieveforms_rows_parser_merges_collect_all_responses():

@@ -56,7 +56,8 @@
           "use_dedicated_calendar": "Eigen kalender gebruiken",
           "day_offset": "Dagverschuiving (alleen dit type)",
           "dedicated_calendar_title": "Titel van eigen kalender",
-          "color": "Kleur (#RRGGBB; leeg = standaard)"
+          "color": "Kleur",
+          "reset_fields": "Afzonderlijke instellingen herstellen (optioneel)"
         },
         "data_description": {
           "alias": "De nieuwe naam van het ophaaltype. (alleen invullen als je deze wilt wijzigen)",
@@ -65,7 +66,8 @@
           "picture": "Het pad naar een afbeelding voor het ophaaltype.",
           "use_dedicated_calendar": "Vink aan als dit ophaaltype een eigen kalenderentity moet hebben.",
           "day_offset": "Verschuift de datums van dit afvaltype met dit aantal dagen (kan negatief zijn, bijv. -1 = een dag eerder). Vervangt voor dit type de dagverschuiving van de bron. Laat leeg om de dagverschuiving van de bron te gebruiken.",
-          "dedicated_calendar_title": "De titel van de eigen kalenderentity."
+          "dedicated_calendar_title": "De titel van de eigen kalenderentity.",
+          "reset_fields": "Geselecteerde instellingen krijgen hun standaardwaarde terug, ook als hierboven een waarde is ingevuld. Andere wijzigingen worden normaal toegepast."
         }
       },
       "args": {
@@ -109,6 +111,13 @@
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
         "data": {
           "calendar_title": "Kalendertitel"
+        }
+      },
+      "waste_types": {
+        "title": "Afvaltypen",
+        "description": "Standaardinstellingen verwijderen de individuele regel en de bijbehorende aparte kalender, indien aanwezig. Uitschakelen behoudt de instellingen. Gebruik de optionele geavanceerde selectie om bestaande regels of regels met jokertekens los van wijzigingen in het overzicht te bewerken.",
+        "data": {
+          "types": "Geavanceerde regelselectie (optioneel)"
         }
       },
       "args_1coast_com_au": {
@@ -8781,6 +8790,29 @@
           "address": "Uw volledige adres."
         }
       },
+      "args_ca_pso_fr": {
+        "title": "Bron configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "city": "Gemeente"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
+          "city": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder."
+        }
+      },
+      "reconfigure_ca_pso_fr": {
+        "title": "Bron opnieuw configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "city": "Gemeente"
+        },
+        "data_description": {
+          "city": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder."
+        }
+      },
       "args_cc_plainedelain_fr": {
         "title": "Bron configureren",
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
@@ -11800,6 +11832,35 @@
           "year_field": "Year Field"
         },
         "data_description": {}
+      },
+      "args_knittel_entsorgung_de": {
+        "title": "Bron configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "gebiet": "Wijk",
+          "gemeinde": "Gemeente",
+          "tour": "Tour"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
+          "gebiet": "Uw wijk of deel van de gemeente.",
+          "gemeinde": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder."
+        }
+      },
+      "reconfigure_knittel_entsorgung_de": {
+        "title": "Bron opnieuw configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "gebiet": "Wijk",
+          "gemeinde": "Gemeente",
+          "tour": "Tour"
+        },
+        "data_description": {
+          "gebiet": "Uw wijk of deel van de gemeente.",
+          "gemeinde": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder."
+        }
       },
       "args_regioentsorgung_de": {
         "title": "Bron configureren",
@@ -15081,50 +15142,6 @@
         }
       },
       "reconfigure_ics_kelkheim_de": {
-        "title": "Bron opnieuw configureren",
-        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalendertitel",
-          "file": "Bestandsnaam",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Methode",
-          "offset": "Offset",
-          "params": "Parameters",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "URL",
-          "verify_ssl": "SSL verifiëren",
-          "version": "Versie",
-          "year_field": "Year Field"
-        },
-        "data_description": {}
-      },
-      "args_ics_knittel_entsorgung_com": {
-        "title": "Bron configureren",
-        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalendertitel",
-          "file": "Bestandsnaam",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Methode",
-          "offset": "Offset",
-          "params": "Parameters",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "URL",
-          "verify_ssl": "SSL verifiëren",
-          "version": "Versie",
-          "year_field": "Year Field"
-        },
-        "data_description": {
-          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft."
-        }
-      },
-      "reconfigure_ics_knittel_entsorgung_com": {
         "title": "Bron opnieuw configureren",
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
         "data": {
@@ -18963,11 +18980,13 @@
         "data": {
           "calendar_title": "Kalendertitel",
           "city": "Gemeente",
+          "housenumber": "Huisnummer",
           "street": "Straat"
         },
         "data_description": {
           "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
           "city": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder.",
+          "housenumber": "Uw huisnummer.",
           "street": "Uw straatnaam."
         }
       },
@@ -18977,10 +18996,12 @@
         "data": {
           "calendar_title": "Kalendertitel",
           "city": "Gemeente",
+          "housenumber": "Huisnummer",
           "street": "Straat"
         },
         "data_description": {
           "city": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder.",
+          "housenumber": "Uw huisnummer.",
           "street": "Uw straatnaam."
         }
       },
@@ -19993,6 +20014,33 @@
           "zone": "Zone"
         },
         "data_description": {}
+      },
+      "args_amaroma_it": {
+        "title": "Bron configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "house_number": "Huisnummer",
+          "street": "Straat"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
+          "house_number": "Uw huisnummer.",
+          "street": "Uw straatnaam."
+        }
+      },
+      "reconfigure_amaroma_it": {
+        "title": "Bron opnieuw configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "house_number": "Huisnummer",
+          "street": "Straat"
+        },
+        "data_description": {
+          "house_number": "Uw huisnummer.",
+          "street": "Uw straatnaam."
+        }
       },
       "args_amsa_it": {
         "title": "Bron configureren",
@@ -37181,7 +37229,9 @@
       "preset_selected": "Je kunt geen preset selecteren en tegelijk eigen waarden opgeven.",
       "sensor_name_empty": "De sensornaam mag niet leeg zijn. Geef een naam op.",
       "dedicated_calendar_title_without_use_dedicated_calendar": "Je kunt geen titel voor een eigen kalender opgeven zonder de eigen kalender te activeren.",
-      "invalid_sensor": "Controleer sensorinstellingen, sjablonen en de kleur #RRGGBB."
+      "invalid_sensor": "Controleer sensorinstellingen, sjablonen en de kleur #RRGGBB.",
+      "invalid_waste_type_mode": "Kies een geldige modus voor het afvaltype.",
+      "waste_type_selection_conflict": "Wijzig het overzicht of gebruik de geavanceerde selectie, niet beide tegelijk."
     }
   },
   "options": {
@@ -37206,7 +37256,8 @@
           "use_dedicated_calendar": "Eigen kalender gebruiken",
           "day_offset": "Dagverschuiving (alleen dit type)",
           "dedicated_calendar_title": "Titel van eigen kalender",
-          "color": "Kleur (#RRGGBB; leeg = standaard)"
+          "color": "Kleur",
+          "reset_fields": "Afzonderlijke instellingen herstellen (optioneel)"
         },
         "data_description": {
           "delete": "Verwijder deze aanpassing.",
@@ -37216,7 +37267,8 @@
           "picture": "Het pad naar een afbeelding voor het ophaaltype.",
           "use_dedicated_calendar": "Vink aan als dit ophaaltype een eigen kalenderentity moet hebben.",
           "day_offset": "Verschuift de datums van dit afvaltype met dit aantal dagen (kan negatief zijn, bijv. -1 = een dag eerder). Vervangt voor dit type de dagverschuiving van de bron. Laat leeg om de dagverschuiving van de bron te gebruiken.",
-          "dedicated_calendar_title": "De titel van de eigen kalenderentity."
+          "dedicated_calendar_title": "De titel van de eigen kalenderentity.",
+          "reset_fields": "Geselecteerde instellingen krijgen hun standaardwaarde terug, ook als hierboven een waarde is ingevuld. Andere wijzigingen worden normaal toegepast."
         }
       },
       "source_settings": {
@@ -37608,6 +37660,16 @@
         "reset": "Standaardwaarden herstellen",
         "duplicate": "Dupliceren als eigen sensor",
         "delete": "Eigen sensor verwijderen"
+      }
+    },
+    "customize_reset_fields": {
+      "options": {
+        "alias": "Alias",
+        "icon": "Icoon",
+        "picture": "Afbeelding",
+        "color": "Kleur",
+        "dedicated_calendar_title": "Titel van eigen kalender",
+        "day_offset": "Dagverschuiving"
       }
     }
   },

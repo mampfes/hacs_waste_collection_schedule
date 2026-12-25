@@ -14,7 +14,12 @@ from homeassistant.helpers.selector import (
 )
 
 from . import const
-from .config_flow import get_customize_schema
+from .config_flow import (
+    RESETTABLE_CUSTOMIZE_FIELDS,
+    _customize_color_to_hex,
+    get_customize_schema,
+    waste_type_overview_schema,
+)
 from .const import DOMAIN
 from .default_sensors import catalogue
 from .sensor_model import (
@@ -25,12 +30,13 @@ from .sensor_model import (
     STATE_FORMATS,
     SensorConfig,
 )
+from .waste_collection_schedule.colors import validate_color
 from .waste_collection_schedule.source_shell import (
     _load_source_class,
     default_ignore_duplicates,
     source_supports_show_original_label,
 )
-from .waste_type_overview import KEEP, MODES, apply_modes, overview_rows
+from .waste_type_overview import apply_modes, form_rows, overview_rows
 
 
 def choices(values, *, multiple=False, custom_value=False):
@@ -452,8 +458,6 @@ class SensorOptionsFlow(OptionsFlow):
         )
 
     async def async_step_sensor_advanced(self, user_input=None):
-        from .waste_collection_schedule.colors import validate_color
-
         record = self._editing
         errors = {}
         if user_input is not None:
@@ -541,15 +545,9 @@ class SensorOptionsFlow(OptionsFlow):
                     labels.setdefault(raw, raw)
                 else:
                     labels.setdefault(key, known.get(key, label))
-            rows = overview_rows(labels, candidates, self._customize_base)
-            self._overview_rows = {}
-            for key, (label, target, default) in rows.items():
-                field = label
-                if field == "types" or field in self._overview_rows:
-                    field = f"{label} ({key})"
-                while field in self._overview_rows:
-                    field += " "
-                self._overview_rows[field] = (label, target, default)
+            self._overview_rows = form_rows(
+                overview_rows(labels, candidates, self._customize_base)
+            )
 
         errors = {}
         if user_input is not None:
@@ -570,38 +568,20 @@ class SensorOptionsFlow(OptionsFlow):
                     self._customize_select_idx = 0
                     return await self.async_step_customize()
 
-        schema = {}
-        for field, (_, target, default) in self._overview_rows.items():
-            modes = (KEEP,) if target is None else MODES
-            selected = (user_input or {}).get(field, default)
-            schema[
-                vol.Optional(field, default=selected if selected in modes else default)
-            ] = SelectSelector(
-                SelectSelectorConfig(
-                    options=list(modes),
-                    mode=SelectSelectorMode.DROPDOWN,
-                    translation_key="waste_type_mode",
-                )
-            )
-        schema[vol.Optional("types", default=(user_input or {}).get("types", []))] = (
-            choices(
+        return self.async_show_form(
+            step_id="waste_types",
+            data_schema=waste_type_overview_schema(
+                self._overview_rows,
+                user_input,
                 [
                     {"value": key, "label": key}
                     for key in dict.fromkeys([*self._customize_base, *self.raw_labels])
                 ],
-                multiple=True,
-                custom_value=True,
-            )
-        )
-        return self.async_show_form(
-            step_id="waste_types",
-            data_schema=vol.Schema(schema),
+            ),
             errors=errors,
         )
 
     async def async_step_customize(self, user_input=None):
-        from .waste_collection_schedule.colors import validate_color
-
         if self._customize_select_idx >= len(self._customize_select):
             current = deepcopy(dict(self._entry.options.get("customize", {})))
             for key in dict.fromkeys(
@@ -622,10 +602,23 @@ class SensorOptionsFlow(OptionsFlow):
         current = self._options.get("customize", {}).get(key, {})
         errors = {}
         if user_input is not None:
-            values = {k: v for k, v in user_input.items() if k != "delete"}
+            reset_fields = user_input.get("reset_fields", [])
+            # The form submits every filled-in field, so an omitted one was
+            # cleared by the user, whether or not a reset is selected as well.
+            values = {
+                k: v
+                for k, v in user_input.items()
+                if k not in ("delete", "reset_fields")
+            }
             try:
-                if values.get("color") and not user_input.get("delete"):
-                    values["color"] = validate_color(values["color"])
+                if not set(reset_fields).issubset(RESETTABLE_CUSTOMIZE_FIELDS):
+                    raise ValueError("Invalid customization reset field")
+                for field in reset_fields:
+                    values.pop(field, None)
+                if values.get("color") not in (None, "") and not user_input.get(
+                    "delete"
+                ):
+                    values["color"] = _customize_color_to_hex(values["color"])
                 else:
                     values.pop("color", None)
             except ValueError:
@@ -638,7 +631,10 @@ class SensorOptionsFlow(OptionsFlow):
                     customizations[key] = values
                 self._customize_select_idx += 1
                 return await self.async_step_customize()
-        schema = get_customize_schema(current if user_input is None else user_input)
+        suggested = current if user_input is None else user_input
+        schema = get_customize_schema(
+            suggested, (user_input or {}).get("reset_fields", [])
+        )
         schema[vol.Optional("delete", default=False)] = bool
         return self.async_show_form(
             step_id="customize",

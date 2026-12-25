@@ -35,10 +35,7 @@ waste_collection_schedule:
 
 ## How to get the source arguments
 
-By default no arguments are required. The integration will automatically
-retrieve the current XLSX link from the official city page (Lázně Bohdaneč
-website, sections "Odpady" -> "Svozový kalendář").
-* If you want to pin the exact URL, open that page, click the XLSX download link,
-  copy the direct XLSX URL, and use it as `url`.
-* As a fallback you can download the file and use a local `file` path. Beware you need to manually upload file to HA.
+By default no arguments are required. The integration automatically retrieves and combines available XLSX calendars for the current and upcoming years from the official city page ("Odpady" -> "Svozový kalendář"), including its confirmation page.
+* To use only one calendar, copy its direct XLSX download URL and set `url`.
+* Alternatively, download the XLSX file, upload it to Home Assistant and set `file` to its local path.
 * If you enable dedicated calendars per waste type, set colors per calendar in the HA calendar UI.

@@ -56,7 +56,8 @@
           "use_dedicated_calendar": "Upotrijebiti zaseban kalendar",
           "day_offset": "Pomak u danima (samo ova vrsta)",
           "dedicated_calendar_title": "Naziv zasebnog kalendara",
-          "color": "Boja (#RRGGBB; zadana ako je prazno)"
+          "color": "Boja",
+          "reset_fields": "Vrati pojedinačne postavke (neobavezno)"
         },
         "data_description": {
           "alias": "Novi naziv vrste odvoza (samo ako ga želite promijeniti).",
@@ -65,7 +66,8 @@
           "picture": "Putanja do slike za tu vrstu odvoza.",
           "use_dedicated_calendar": "Označite ako ova vrsta odvoza treba imati vlastiti entitet kalendara.",
           "day_offset": "Pomakne datume ove vrste odvoza za navedeni broj dana (može biti negativan, npr. -1 = jedan dan ranije). Za ovu vrstu zamjenjuje pomak u danima izvora. Ostavite prazno kako biste koristili pomak u danima izvora.",
-          "dedicated_calendar_title": "Naziv entiteta zasebnog kalendara."
+          "dedicated_calendar_title": "Naziv entiteta zasebnog kalendara.",
+          "reset_fields": "Odabrane postavke vraćaju se na zadane vrijednosti čak i ako je iznad unesena vrijednost. Ostale promjene primjenjuju se uobičajeno."
         }
       },
       "args": {
@@ -109,6 +111,13 @@
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
         "data": {
           "calendar_title": "Naziv kalendara"
+        }
+      },
+      "waste_types": {
+        "title": "Vrste otpada",
+        "description": "Zadane postavke uklanjaju pojedinačno pravilo i njegov zaseban kalendar, ako postoji. Onemogućavanje zadržava postavke. Upotrijebite neobavezni napredni odabir za uređivanje postojećih pravila ili pravila sa zamjenskim znakovima odvojeno od promjena pregleda.",
+        "data": {
+          "types": "Napredni odabir pravila (neobavezno)"
         }
       },
       "args_1coast_com_au": {
@@ -8781,6 +8790,29 @@
           "address": "Vaša potpuna adresa."
         }
       },
+      "args_ca_pso_fr": {
+        "title": "Konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "city": "Općina"
+        },
+        "data_description": {
+          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
+          "city": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge."
+        }
+      },
+      "reconfigure_ca_pso_fr": {
+        "title": "Ponovno konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "city": "Općina"
+        },
+        "data_description": {
+          "city": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge."
+        }
+      },
       "args_cc_plainedelain_fr": {
         "title": "Konfiguriraj izvor",
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
@@ -11800,6 +11832,35 @@
           "year_field": "Year Field"
         },
         "data_description": {}
+      },
+      "args_knittel_entsorgung_de": {
+        "title": "Konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "gebiet": "Četvrt",
+          "gemeinde": "Općina",
+          "tour": "Tour"
+        },
+        "data_description": {
+          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
+          "gebiet": "Vaša četvrt ili dio općine.",
+          "gemeinde": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge."
+        }
+      },
+      "reconfigure_knittel_entsorgung_de": {
+        "title": "Ponovno konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "gebiet": "Četvrt",
+          "gemeinde": "Općina",
+          "tour": "Tour"
+        },
+        "data_description": {
+          "gebiet": "Vaša četvrt ili dio općine.",
+          "gemeinde": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge."
+        }
       },
       "args_regioentsorgung_de": {
         "title": "Konfiguriraj izvor",
@@ -15081,50 +15142,6 @@
         }
       },
       "reconfigure_ics_kelkheim_de": {
-        "title": "Ponovno konfiguriraj izvor",
-        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
-        "data": {
-          "calendar_title": "Naziv kalendara",
-          "file": "File",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Method",
-          "offset": "Offset",
-          "params": "Params",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "URL",
-          "verify_ssl": "Verify Ssl",
-          "version": "Version",
-          "year_field": "Year Field"
-        },
-        "data_description": {}
-      },
-      "args_ics_knittel_entsorgung_com": {
-        "title": "Konfiguriraj izvor",
-        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
-        "data": {
-          "calendar_title": "Naziv kalendara",
-          "file": "File",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Method",
-          "offset": "Offset",
-          "params": "Params",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "URL",
-          "verify_ssl": "Verify Ssl",
-          "version": "Version",
-          "year_field": "Year Field"
-        },
-        "data_description": {
-          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor."
-        }
-      },
-      "reconfigure_ics_knittel_entsorgung_com": {
         "title": "Ponovno konfiguriraj izvor",
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
         "data": {
@@ -18963,11 +18980,13 @@
         "data": {
           "calendar_title": "Naziv kalendara",
           "city": "Općina",
+          "housenumber": "Kućni broj",
           "street": "Ulica"
         },
         "data_description": {
           "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
           "city": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge.",
+          "housenumber": "Vaš kućni broj.",
           "street": "Naziv vaše ulice."
         }
       },
@@ -18977,10 +18996,12 @@
         "data": {
           "calendar_title": "Naziv kalendara",
           "city": "Općina",
+          "housenumber": "Kućni broj",
           "street": "Ulica"
         },
         "data_description": {
           "city": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge.",
+          "housenumber": "Vaš kućni broj.",
           "street": "Naziv vaše ulice."
         }
       },
@@ -19993,6 +20014,33 @@
           "zone": "Zona"
         },
         "data_description": {}
+      },
+      "args_amaroma_it": {
+        "title": "Konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "house_number": "Kućni broj",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
+          "house_number": "Vaš kućni broj.",
+          "street": "Naziv vaše ulice."
+        }
+      },
+      "reconfigure_amaroma_it": {
+        "title": "Ponovno konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "house_number": "Kućni broj",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "house_number": "Vaš kućni broj.",
+          "street": "Naziv vaše ulice."
+        }
       },
       "args_amsa_it": {
         "title": "Konfiguriraj izvor",
@@ -37175,7 +37223,9 @@
       "preset_selected": "Ne možete istodobno odabrati unaprijed postavljenu vrijednost i unijeti prilagođene vrijednosti.",
       "sensor_name_empty": "Naziv senzora ne smije biti prazan. Unesite naziv.",
       "dedicated_calendar_title_without_use_dedicated_calendar": "Naziv zasebnog kalendara možete unijeti samo ako je zaseban kalendar omogućen.",
-      "invalid_sensor": "Provjerite postavke senzora, predloške i boju u formatu #RRGGBB."
+      "invalid_sensor": "Provjerite postavke senzora, predloške i boju u formatu #RRGGBB.",
+      "invalid_waste_type_mode": "Odaberite valjani način za vrstu otpada.",
+      "waste_type_selection_conflict": "Promijenite pregled ili upotrijebite napredni odabir, ne oboje istodobno."
     }
   },
   "options": {
@@ -37200,7 +37250,8 @@
           "use_dedicated_calendar": "Upotrijebiti zaseban kalendar",
           "day_offset": "Pomak u danima (samo ova vrsta)",
           "dedicated_calendar_title": "Naziv zasebnog kalendara",
-          "color": "Boja (#RRGGBB; zadana ako je prazno)"
+          "color": "Boja",
+          "reset_fields": "Vrati pojedinačne postavke (neobavezno)"
         },
         "data_description": {
           "delete": "Ukloni ovu prilagodbu.",
@@ -37210,7 +37261,8 @@
           "picture": "Putanja do slike za tu vrstu odvoza.",
           "use_dedicated_calendar": "Označite ako ova vrsta odvoza treba imati vlastiti entitet kalendara.",
           "day_offset": "Pomakne datume ove vrste odvoza za navedeni broj dana (može biti negativan, npr. -1 = jedan dan ranije). Za ovu vrstu zamjenjuje pomak u danima izvora. Ostavite prazno kako biste koristili pomak u danima izvora.",
-          "dedicated_calendar_title": "Naziv entiteta zasebnog kalendara."
+          "dedicated_calendar_title": "Naziv entiteta zasebnog kalendara.",
+          "reset_fields": "Odabrane postavke vraćaju se na zadane vrijednosti čak i ako je iznad unesena vrijednost. Ostale promjene primjenjuju se uobičajeno."
         }
       },
       "source_settings": {
@@ -37602,6 +37654,16 @@
         "reset": "Vrati na zadane vrijednosti",
         "duplicate": "Dupliciraj kao prilagođeni senzor",
         "delete": "Ukloni prilagođeni senzor"
+      }
+    },
+    "customize_reset_fields": {
+      "options": {
+        "alias": "Pseudonim",
+        "icon": "Ikona",
+        "picture": "Slika",
+        "color": "Boja",
+        "dedicated_calendar_title": "Naslov zasebnog kalendara",
+        "day_offset": "Pomak dana"
       }
     }
   },

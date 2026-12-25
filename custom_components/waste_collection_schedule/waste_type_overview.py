@@ -16,6 +16,35 @@ def mode(key, rules):
     return INDIVIDUAL if rules[key].get("show", True) else DISABLED
 
 
+def matching_rule_key(group, rules):
+    """Use the SourceShell precedence: exact candidates before glob rules."""
+    exact = next((candidate for candidate in group if candidate in rules), None)
+    if exact is not None:
+        return exact
+    return next(
+        (
+            pattern
+            for pattern in rules
+            if any(char in pattern for char in "*?[")
+            and any(fnmatchcase(candidate, pattern) for candidate in group)
+        ),
+        None,
+    )
+
+
+def form_rows(rows):
+    """Use readable unique field names without altering stored rule keys."""
+    fields = {}
+    for key, (label, target, default) in rows.items():
+        field = label
+        if field == "types" or field in fields:
+            field = f"{label} ({key})"
+        while field in fields:
+            field += " "
+        fields[field] = (label, target, default)
+    return fields
+
+
 def overview_rows(labels, candidates, rules):
     """Map each type to its existing exact key, if that mapping is unambiguous.
 
@@ -31,18 +60,7 @@ def overview_rows(labels, candidates, rules):
         groups = candidates.get(key) or {(key, label)}
         matches = set()
         for group in groups:
-            exact = next((candidate for candidate in group if candidate in rules), None)
-            if exact is None:
-                exact = next(
-                    (
-                        pattern
-                        for pattern in rules
-                        if any(char in pattern for char in "*?[")
-                        and any(fnmatchcase(candidate, pattern) for candidate in group)
-                    ),
-                    None,
-                )
-            matches.add(exact)
+            matches.add(matching_rule_key(group, rules))
         matches_by_type[key] = matches
 
     for key, label in labels.items():

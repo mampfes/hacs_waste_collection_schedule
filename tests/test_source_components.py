@@ -25,6 +25,23 @@ SOURCES_TO_EXCLUDE = ["__init__.py", "example.py"]
 SOURCES_EXCLUDE_TEST_CASE_CHECK = ["multiple"]
 
 
+def test_bohdanec_replays_current_and_next_year_calendars():
+    import cassette
+    from fixtures_support import fixture_path
+    from freezegun import freeze_time
+    from waste_collection_schedule.source.laznebohdanec_cz import Source
+
+    case = "Lázně Bohdaneč"
+    with (
+        cassette.replaying(fixture_path("laznebohdanec_cz", case)),
+        freeze_time("2026-12-25"),
+    ):
+        entries = Source(**Source.TEST_CASES[case]).fetch()
+
+    assert len(entries) == 131
+    assert {entry.date.year for entry in entries} == {2026, 2027}
+
+
 def test_avfallsapp_temab_config_flow_searches_addresses_after_device_registration() -> (
     None
 ):
@@ -3859,3 +3876,26 @@ def test_republic_services_keeps_first_visible_week_and_filters_carts():
         (date(2027, 1, 2), "RECYCLE CART"),
         (date(2027, 1, 2), "WASTE CART"),
     ]
+
+
+@pytest.mark.parametrize(
+    ("today", "last"),
+    [
+        ("2026-07-23", date(2026, 12, 29)),
+        ("2026-12-24", date(2027, 1, 19)),
+    ],
+)
+def test_phila_gov_keeps_listing_collections_across_the_new_year(today, last):
+    import cassette
+    from fixtures_support import fixture_path
+    from freezegun import freeze_time
+    from waste_collection_schedule.source.phila_gov import Source
+
+    case = "Test_001"
+    with (
+        cassette.replaying(fixture_path("phila_gov", case)),
+        freeze_time(today),
+    ):
+        entries = Source(**Source.TEST_CASES[case]).fetch()
+
+    assert max(entry.date for entry in entries) == last

@@ -121,6 +121,50 @@ def _gelbe_tonne_muenchen_west_de(
         interaction["content_b64"] = base64.b64encode(output.getvalue()).decode("ascii")
 
 
+def _ca_pso_fr(interactions: list[dict], args: dict[str, Any], today: str) -> None:
+    """Keep both calendar pages without the pictures and the editor's own data.
+
+    Most of each 7 MB file is Illustrator's private copy of the artwork
+    (``/PieceInfo``), its XMP metadata and the gradients of the decoration;
+    the calendar is plain text and flat fills.
+    """
+    from io import BytesIO
+
+    from pypdf import PdfReader, PdfWriter
+    from pypdf.constants import ImageType
+    from pypdf.generic import DictionaryObject, IndirectObject
+
+    for interaction in interactions:
+        if not interaction["url"].lower().endswith(".pdf"):
+            continue
+        reader = PdfReader(BytesIO(base64.b64decode(interaction["content_b64"])))
+        seen: set[int] = set()
+        pending: list[Any] = list(reader.pages)
+        while pending:
+            item = pending.pop()
+            if isinstance(item, IndirectObject):
+                if item.idnum in seen:
+                    continue
+                seen.add(item.idnum)
+                item = item.get_object()
+            if isinstance(item, DictionaryObject):
+                for key in ("/PieceInfo", "/Metadata", "/Shading", "/Pattern"):
+                    item.pop(key, None)
+                pending.extend(v for k, v in item.items() if k != "/Parent")
+            elif isinstance(item, list):
+                pending.extend(item)
+        writer = PdfWriter()
+        for page in reader.pages:
+            writer.add_page(page)
+        writer.remove_images(ImageType.XOBJECT_IMAGES | ImageType.INLINE_IMAGES)
+        for page in writer.pages:
+            page.compress_content_streams()
+        writer.compress_identical_objects(remove_orphans=True)
+        output = BytesIO()
+        writer.write(output)
+        interaction["content_b64"] = base64.b64encode(output.getvalue()).decode("ascii")
+
+
 def _cbcity_nsw_gov_au(
     interactions: list[dict], args: dict[str, Any], today: str
 ) -> None:
@@ -1091,6 +1135,7 @@ SCRUBBERS: dict[str, Scrubber] = {
     "tkeliai_lt": _tkeliai_lt,
     "vannas_se": _vannas_se,
     "gelbe_tonne_muenchen_west_de": _gelbe_tonne_muenchen_west_de,
+    "ca_pso_fr": _ca_pso_fr,
     "app_abfallplus_de": _app_abfallplus_de,
 }
 

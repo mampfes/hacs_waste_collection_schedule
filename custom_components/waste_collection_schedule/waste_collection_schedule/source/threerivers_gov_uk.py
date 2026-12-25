@@ -25,7 +25,12 @@ from waste_collection_schedule.service.AchieveForms import (
 from waste_collection_schedule.transformers import RowTransformer, label_cleaner
 
 HOSTNAME = "my.threerivers.gov.uk"
-INITIAL_URL = f"https://{HOSTNAME}/fillform/?iframe_id=fillform-frame-1&db_id="
+# The calendar form's page, which embeds the ticket its lookups require.
+INITIAL_URL = (
+    f"https://{HOSTNAME}/AchieveForms/?mode=fill&consentMessage=yes"
+    "&form_uri=sandbox-publish://AF-Process-52df96e3-992a-4b39-bba3-06cfaabcb42b/"
+    "AF-Stage-01ee28aa-1584-442c-8d1f-119b6e27114a/definition.json"
+)
 SECTION = "Your address details"
 
 LOOKUP_ADDRESSES = "569502c503341"  # postcode -> addresses (keyed by UPRN)

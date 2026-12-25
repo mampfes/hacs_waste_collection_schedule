@@ -4,6 +4,192 @@ from copy import deepcopy
 
 from sensor_translation_labels import COMMON_LABELS
 
+CUSTOMIZE_RESET_LABELS = {
+    "en": (
+        "Reset individual settings (optional)",
+        "Selected settings return to their defaults, even if a value is entered above. Other edits are applied normally.",
+        "Alias",
+        "Icon",
+        "Picture",
+        "Color",
+        "Dedicated calendar title",
+        "Day offset",
+    ),
+    "de": (
+        "Einzelne Einstellungen zurücksetzen (optional)",
+        "Ausgewählte Einstellungen werden auf Standard zurückgesetzt, auch wenn oben ein Wert eingetragen ist. Andere Änderungen werden wie gewohnt übernommen.",
+        "Alias",
+        "Icon",
+        "Bild",
+        "Farbe",
+        "Titel des eigenen Kalenders",
+        "Tagesoffset",
+    ),
+    "fr": (
+        "Réinitialiser des réglages (facultatif)",
+        "Les réglages sélectionnés reprennent leur valeur par défaut, même si une valeur est saisie ci-dessus. Les autres modifications sont appliquées normalement.",
+        "Alias",
+        "Icône",
+        "Image",
+        "Couleur",
+        "Titre du calendrier dédié",
+        "Décalage en jours",
+    ),
+    "it": (
+        "Ripristina singole impostazioni (facoltativo)",
+        "Le impostazioni selezionate tornano ai valori predefiniti anche se sopra è inserito un valore. Le altre modifiche vengono applicate normalmente.",
+        "Alias",
+        "Icona",
+        "Immagine",
+        "Colore",
+        "Titolo del calendario dedicato",
+        "Offset giorni",
+    ),
+    "nl": (
+        "Afzonderlijke instellingen herstellen (optioneel)",
+        "Geselecteerde instellingen krijgen hun standaardwaarde terug, ook als hierboven een waarde is ingevuld. Andere wijzigingen worden normaal toegepast.",
+        "Alias",
+        "Icoon",
+        "Afbeelding",
+        "Kleur",
+        "Titel van eigen kalender",
+        "Dagverschuiving",
+    ),
+    "sl": (
+        "Ponastavi posamezne nastavitve (izbirno)",
+        "Izbrane nastavitve se ponastavijo na privzete vrednosti, tudi če je zgoraj vnesena vrednost. Druge spremembe se uporabijo običajno.",
+        "Vzdevek",
+        "Ikona",
+        "Slika",
+        "Barva",
+        "Naslov namenskega koledarja",
+        "Zamik dni",
+    ),
+    "da": (
+        "Nulstil enkelte indstillinger (valgfrit)",
+        "Valgte indstillinger nulstilles til standardværdier, også hvis der er angivet en værdi ovenfor. Andre ændringer anvendes som normalt.",  # codespell:ignore som
+        "Alias",
+        "Ikon",
+        "Billede",
+        "Farve",
+        "Dedikeret kalendertitel",
+        "Dagsforskydning",
+    ),
+    "es": (
+        "Restablecer ajustes individuales (opcional)",
+        "Los ajustes seleccionados recuperan sus valores predeterminados aunque se haya introducido un valor arriba. Los demás cambios se aplican normalmente.",
+        "Alias",
+        "Icono",
+        "Imagen",
+        "Color",
+        "Título del calendario dedicado",
+        "Desplazamiento de días",
+    ),
+    "fi": (
+        "Palauta yksittäiset asetukset (valinnainen)",
+        "Valitut asetukset palautetaan oletusarvoihin, vaikka yllä olisi annettu arvo. Muut muutokset otetaan käyttöön normaalisti.",
+        "Alias",
+        "Kuvake",
+        "Kuva",
+        "Väri",
+        "Erillisen kalenterin nimi",
+        "Päiväsiirtymä",
+    ),
+    "hr": (
+        "Vrati pojedinačne postavke (neobavezno)",
+        "Odabrane postavke vraćaju se na zadane vrijednosti čak i ako je iznad unesena vrijednost. Ostale promjene primjenjuju se uobičajeno.",
+        "Pseudonim",
+        "Ikona",
+        "Slika",
+        "Boja",
+        "Naslov zasebnog kalendara",
+        "Pomak dana",
+    ),
+    "nb": (
+        "Tilbakestill enkelte innstillinger (valgfritt)",
+        "Valgte innstillinger tilbakestilles til standardverdier, selv om en verdi er angitt ovenfor. Andre endringer brukes som normalt.",  # codespell:ignore selv,som
+        "Alias",
+        "Ikon",
+        "Bilde",
+        "Farge",
+        "Tittel på egen kalender",
+        "Dagsforskyvning",
+    ),
+    "pl": (
+        "Przywróć ustawienia domyślne (opcjonalnie)",
+        "Wybrane ustawienia wrócą do wartości domyślnych, nawet jeśli powyżej wpisano wartość. Pozostałe zmiany są stosowane normalnie.",
+        "Alias",
+        "Ikona",
+        "Obraz",
+        "Kolor",
+        "Tytuł osobnego kalendarza",
+        "Przesunięcie dni",
+    ),
+    "sk": (
+        "Obnoviť jednotlivé nastavenia (voliteľné)",
+        "Vybrané nastavenia sa obnovia na predvolené hodnoty, aj keď je vyššie zadaná hodnota. Ostatné zmeny sa použijú normálne.",
+        "Alias",
+        "Ikona",
+        "Obrázok",
+        "Farba",
+        "Názov samostatného kalendára",
+        "Posun dní",
+    ),
+    "sv": (
+        "Återställ enskilda inställningar (valfritt)",
+        "Valda inställningar återställs till standardvärden även om ett värde har angetts ovan. Övriga ändringar tillämpas som vanligt.",  # codespell:ignore som
+        "Alias",
+        "Ikon",
+        "Bild",
+        "Färg",
+        "Titel på separat kalender",  # codespell:ignore separat
+        "Dagförskjutning",
+    ),
+    "eu": (
+        "Berrezarri banakako ezarpenak (aukerakoa)",
+        "Hautatutako ezarpenak balio lehenetsietara itzultzen dira, goian balio bat sartu bada ere. Gainerako aldaketak ohiko moduan aplikatzen dira.",
+        "Alias",
+        "Ikonoa",
+        "Irudia",
+        "Kolorea",
+        "Egutegi bereiziaren izenburua",
+        "Egunen desplazamendua",
+    ),
+}
+
+
+def apply_customize_reset_translations(translations, language):
+    """Keep reset and color controls shared across setup and options UI."""
+    label, description, *fields = CUSTOMIZE_RESET_LABELS.get(
+        language, CUSTOMIZE_RESET_LABELS["en"]
+    )
+    for context in ("config", "options"):
+        step = (
+            translations.setdefault(context, {})
+            .setdefault("step", {})
+            .setdefault("customize", {})
+        )
+        step.setdefault("data", {})["reset_fields"] = label
+        step["data"]["color"] = fields[3]
+        step.setdefault("data_description", {})["reset_fields"] = description
+    translations.setdefault("selector", {})["customize_reset_fields"] = {
+        "options": dict(
+            zip(
+                (
+                    "alias",
+                    "icon",
+                    "picture",
+                    "color",
+                    "dedicated_calendar_title",
+                    "day_offset",
+                ),
+                fields,
+                strict=True,
+            )
+        )
+    }
+
+
 FIELD_LABELS = {
     "en": (
         "Name",
@@ -530,14 +716,16 @@ def apply_sensor_translations(translations, language):
         "waste_type_selection_conflict",
         "Change the overview or use the advanced selection, not both at once.",
     )
+    config = translations.setdefault("config", {})
+    config.setdefault("step", {})["waste_types"] = deepcopy(options["waste_types"])
+    for key in ("invalid_waste_type_mode", "waste_type_selection_conflict"):
+        config.setdefault("error", {})[key] = errors[key]
     options.pop("sensor", None)
+    apply_customize_reset_translations(translations, language)
     for context in ("config", "options"):
         translations.setdefault(context, {}).setdefault("error", {})[
             "invalid_sensor"
         ] = ui["invalid_sensor"]
-        customize = translations[context].setdefault("step", {}).get("customize")
-        if customize:
-            customize.setdefault("data", {})["color"] = advanced_labels["color"]
     setup = translations["config"]["step"].get("flow_type", {})
     for group in ("data", "data_description"):
         setup.get(group, {}).pop("show_sensor_config", None)

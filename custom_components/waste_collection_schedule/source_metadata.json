@@ -1922,7 +1922,7 @@
   "laznebohdanec_cz": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/laznebohdanec_cz.md",
     "howto": {
-      "en": "By default no arguments are required. The integration will automatically\nretrieve the current XLSX link from the official city page (Lázně Bohdaneč\nwebsite, sections \"Odpady\" -> \"Svozový kalendář\").\n* If you want to pin the exact URL, open that page, click the XLSX download link,\n  copy the direct XLSX URL, and use it as `url`.\n* As a fallback you can download the file and use a local `file` path. Beware you need to manually upload file to HA.\n* If you enable dedicated calendars per waste type, set colors per calendar in the HA calendar UI."
+      "en": "By default no arguments are required. The integration automatically retrieves and combines available XLSX calendars for the current and upcoming years from the official city page (\"Odpady\" -> \"Svozový kalendář\"), including its confirmation page.\n* To use only one calendar, copy its direct XLSX download URL and set `url`.\n* Alternatively, download the XLSX file, upload it to Home Assistant and set `file` to its local path.\n* If you enable dedicated calendars per waste type, set colors per calendar in the HA calendar UI."
     },
     "urls": {}
   },
@@ -2205,6 +2205,14 @@
     "howto": {
       "en": "Pick your authority's Circular City app as the customer and enter your address exactly as the app's address search suggests it, including postcode and town (e.g. '41 Place de la Mairie 34160 Saussines').",
       "fr": "Choisissez l'application Circular City de votre collectivité et saisissez votre adresse telle que la recherche d'adresse de l'application la propose, avec code postal et commune (par ex. « 41 Place de la Mairie 34160 Saussines »)."
+    },
+    "urls": {}
+  },
+  "ca_pso_fr": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/ca_pso_fr.md",
+    "howto": {
+      "en": "Enter the name of your commune as it appears in the list of calendars on https://www.ca-pso.fr/quotidien/dechets/calendrier/.",
+      "fr": "Indiquez le nom de votre commune tel qu'il apparaît dans la liste des calendriers sur https://www.ca-pso.fr/quotidien/dechets/calendrier/."
     },
     "urls": {}
   },
@@ -2841,6 +2849,14 @@
     "howto": {
       "de": "- Besuchen Sie <https://www.gemeinde-allensbach.de/wohnen-leben/abfuhrkalender> und wählen Sie Ihren Standort aus.\n- Klicken Sie mit der rechten Maustaste auf den Link zur Kalenderdatei unter \"Müll-Abfuhrtermine als Kalender-Datei\" und kopieren Sie die Linkadresse.\n- Verwenden Sie diese URL als `url`-Parameter.\n- Sie können das Jahr in der URL durch `{%Y}` ersetzen, damit der Kalender für das aktuelle Jahr funktioniert (sofern sie die URL-Struktur nicht aktualisieren).\n",
       "en": "- Visit <https://www.gemeinde-allensbach.de/wohnen-leben/abfuhrkalender> and select your location.\n- Right-click on the link to the calendar below \"Müll-Abfuhrtermine als Kalender-Datei\" and copy the link address.\n- Use this URL as the `url` parameter.\n- You can replace the year in the URL with `{%Y}` so the calendar works for the current year (if they do not update the URL structure).\n"
+    },
+    "urls": {}
+  },
+  "knittel_entsorgung_de": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/knittel_entsorgung_de.md",
+    "howto": {
+      "de": "Öffnen Sie den aktuellen Kalender auf https://shop.knittel-entsorgung.de und geben Sie die Gemeinde so an, wie sie dort aufgeführt ist, zum Beispiel `Bellenberg`. Hat die Gemeinde mehrere Abfuhrgebiete, geben Sie zusätzlich das Gebiet an, zum Beispiel `Illertissen-Ost`. Wird der Restmüll in zwei Touren abgeholt (Elchingen), setzen Sie `tour` auf `gerade` oder `ungerade` (Kalenderwochen).",
+      "en": "Open the current calendar on https://shop.knittel-entsorgung.de and enter the municipality (`Gemeinde`) as listed there, for example `Bellenberg`. Where the municipality has several collection areas (`Abfuhrgebiet`), also enter the area, for example `Illertissen-Ost`. Where residual waste is collected in two tours (Elchingen), set `tour` to `gerade` (even calendar weeks) or `ungerade` (odd calendar weeks)."
     },
     "urls": {}
   },
@@ -3519,13 +3535,6 @@
     "howto": {
       "de": "- Gehen Sie auf <https://www.kelkheim.de/mod_abfallkalender/> (Persönlicher Abfallkalender).\n- Geben Sie Ihre Straße und Hausnummer ein. Hausnummern mit Buchstabenzusatz (z. B. `9f`) werden unterstützt.\n- Lassen Sie alle Häkchen bei den Entsorgungsarten gesetzt (oder entfernen Sie nicht benötigte) und klicken Sie auf `Erstellen`.\n- Klicken Sie auf der Ergebnisseite bei `oder im iCal-Format abonnieren` auf `Link in Zwischenablage kopieren`, oder rechtsklicken Sie auf den `abonnieren`-Link und wählen Sie `Link kopieren`.\n- Verwenden Sie diesen Link (beginnend mit `https://`, nicht `webcal://`) als `url`-Parameter.\n",
       "en": "- Go to <https://www.kelkheim.de/mod_abfallkalender/> (Persönlicher Abfallkalender).\n- Enter your street (`Straße`) and house number (`Hausnummer`). House numbers with a letter suffix (e.g. `9f`) are supported.\n- Leave all `Entsorgungsarten` checkboxes checked (or uncheck the ones you don't need) and click `Erstellen`.\n- On the results page, click `Link in Zwischenablage kopieren` next to `oder im iCal-Format abonnieren` to copy the iCal link, or right-click the `abonnieren` link and select `copy link`.\n- Use this link (starting with `https://`, not `webcal://`) as the `url` parameter.\n"
-    },
-    "urls": {}
-  },
-  "ics_knittel_entsorgung_com": {
-    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/ics/knittel_entsorgung_com.md",
-    "howto": {
-      "en": "- Go to <https://www.knittel-entsorgung.com> and find the waste collection calendar for your area.\n- Right-click the ICS download link and copy the URL.\n- Use this URL as the `url` parameter.\n"
     },
     "urls": {}
   },
@@ -4306,8 +4315,8 @@
   "zvo_com": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/zvo_com.md",
     "howto": {
-      "de": "Finden Sie Ihren Ort und Ihre Straße unter https://www.zvo.com/abfuhrkalender2026. Einige kleinere Orte benötigen keine Straße.",
-      "en": "Find your city and street at https://www.zvo.com/abfuhrkalender2026. Some smaller towns do not require a street."
+      "de": "Finden Sie Ihren Ort, Ihre Straße und Ihre Hausnummer unter https://www.zvo.com/abfuhrkalender. Die Hausnummer entscheidet, auf welcher Tour Ihre Straße abgefahren wird. Kleinere Orte sind in diesem Kalender Ortsteile ihrer Gemeinde; suchen Sie nach der Gemeinde, wenn Ihr Ort nicht gefunden wird (Curau gehört zum Beispiel zu Stockelsdorf).",
+      "en": "Find your city, street and house number at https://www.zvo.com/abfuhrkalender. The house number decides which round your street is collected on. Smaller villages are districts of their municipality in this calendar, so search for the municipality when your village is not found (Curau, for example, is under Stockelsdorf)."
     },
     "urls": {}
   },
@@ -4570,6 +4579,14 @@
     "howto": {
       "en": "Select your municipality or collection zone as named on contarina.it. Treviso, Asolo, Castelfranco Veneto and Montebelluna are split into zones; every other municipality is a single zone.",
       "it": "Seleziona il comune o la zona di raccolta come indicato su contarina.it. Treviso, Asolo, Castelfranco Veneto e Montebelluna sono divisi in zone; gli altri comuni sono una zona unica."
+    },
+    "urls": {}
+  },
+  "amaroma_it": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/amaroma_it.md",
+    "howto": {
+      "en": "Enter your street and house number in Rome as written on amaroma.it (for example 'VIA NOMENTANA' and '44'). AMA publishes only the weekly rhythm, so public holidays and strikes are not included.",
+      "it": "Inserisci via e numero civico a Roma come indicati su amaroma.it (per esempio 'VIA NOMENTANA' e '44'). AMA pubblica solo il ritmo settimanale: festività e scioperi non sono inclusi."
     },
     "urls": {}
   },

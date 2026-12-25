@@ -56,7 +56,8 @@
           "use_dedicated_calendar": "Brug dedikeret kalender",
           "day_offset": "Dagsforskydning (kun denne type)",
           "dedicated_calendar_title": "Dedikeret kalender titel",
-          "color": "Farve (#RRGGBB; tom = standard)"
+          "color": "Farve",
+          "reset_fields": "Nulstil enkelte indstillinger (valgfrit)"
         },
         "data_description": {
           "alias": "Det nye navn for afhentnings typen. (kun hvis du vil ændre det)",
@@ -65,7 +66,8 @@
           "picture": "Stien til et billede for afhentnings typen.",
           "use_dedicated_calendar": "Marker hvis denne afhentnings type skal have sin egen kalender entitet.",
           "day_offset": "Forskyder datoerne for denne affaldstype med dette antal dage (kan være negativ, f.eks. -1 = en dag tidligere). Erstatter kildens dagsforskydning for denne type. Lad feltet være tomt for at bruge kildens dagsforskydning.",
-          "dedicated_calendar_title": "Titlen til den dedikerede kalender entitet."
+          "dedicated_calendar_title": "Titlen til den dedikerede kalender entitet.",
+          "reset_fields": "Valgte indstillinger nulstilles til standardværdier, også hvis der er angivet en værdi ovenfor. Andre ændringer anvendes som normalt."
         }
       },
       "args": {
@@ -109,6 +111,13 @@
         "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
         "data": {
           "calendar_title": "Kalender Titel"
+        }
+      },
+      "waste_types": {
+        "title": "Affaldstyper",
+        "description": "Standardindstillinger fjerner den individuelle regel og dens separate kalender, hvis den findes. Deaktivering bevarer indstillingerne. Brug det valgfrie avancerede udvalg til at redigere eksisterende regler eller regler med jokertegn separat fra ændringer i oversigten.",
+        "data": {
+          "types": "Avanceret regelvalg (valgfrit)"
         }
       },
       "args_1coast_com_au": {
@@ -8781,6 +8790,29 @@
           "address": "Din fulde adresse"
         }
       },
+      "args_ca_pso_fr": {
+        "title": "Konfigurer Kilde",
+        "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalender Titel",
+          "city": "Kommune"
+        },
+        "data_description": {
+          "calendar_title": "Et mere læsevenligt eller brugervenligt navn til affaldskalenderen. Hvis der ikke angives noget, bruges det navn, som kilden returnerer.",
+          "city": "Navnet på din kommune, som vist på din leverandørs hjemmeside."
+        }
+      },
+      "reconfigure_ca_pso_fr": {
+        "title": "Omkonfigurer Kilde",
+        "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalender Titel",
+          "city": "Kommune"
+        },
+        "data_description": {
+          "city": "Navnet på din kommune, som vist på din leverandørs hjemmeside."
+        }
+      },
       "args_cc_plainedelain_fr": {
         "title": "Konfigurer Kilde",
         "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
@@ -11800,6 +11832,35 @@
           "year_field": "Year Field"
         },
         "data_description": {}
+      },
+      "args_knittel_entsorgung_de": {
+        "title": "Konfigurer Kilde",
+        "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalender Titel",
+          "gebiet": "Distrikt",
+          "gemeinde": "Kommune",
+          "tour": "Tour"
+        },
+        "data_description": {
+          "calendar_title": "Et mere læsevenligt eller brugervenligt navn til affaldskalenderen. Hvis der ikke angives noget, bruges det navn, som kilden returnerer.",
+          "gebiet": "Dit distrikt eller del af kommunen",
+          "gemeinde": "Navnet på din kommune, som vist på din leverandørs hjemmeside."
+        }
+      },
+      "reconfigure_knittel_entsorgung_de": {
+        "title": "Omkonfigurer Kilde",
+        "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalender Titel",
+          "gebiet": "Distrikt",
+          "gemeinde": "Kommune",
+          "tour": "Tour"
+        },
+        "data_description": {
+          "gebiet": "Dit distrikt eller del af kommunen",
+          "gemeinde": "Navnet på din kommune, som vist på din leverandørs hjemmeside."
+        }
       },
       "args_regioentsorgung_de": {
         "title": "Konfigurer Kilde",
@@ -15081,50 +15142,6 @@
         }
       },
       "reconfigure_ics_kelkheim_de": {
-        "title": "Omkonfigurer Kilde",
-        "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalender Titel",
-          "file": "File",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Method",
-          "offset": "Offset",
-          "params": "Parametre",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "Url",
-          "verify_ssl": "Verify Ssl",
-          "version": "Version",
-          "year_field": "Year Field"
-        },
-        "data_description": {}
-      },
-      "args_ics_knittel_entsorgung_com": {
-        "title": "Konfigurer Kilde",
-        "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalender Titel",
-          "file": "File",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Method",
-          "offset": "Offset",
-          "params": "Parametre",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "Url",
-          "verify_ssl": "Verify Ssl",
-          "version": "Version",
-          "year_field": "Year Field"
-        },
-        "data_description": {
-          "calendar_title": "Et mere læsevenligt eller brugervenligt navn til affaldskalenderen. Hvis der ikke angives noget, bruges det navn, som kilden returnerer."
-        }
-      },
-      "reconfigure_ics_knittel_entsorgung_com": {
         "title": "Omkonfigurer Kilde",
         "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
         "data": {
@@ -18963,11 +18980,13 @@
         "data": {
           "calendar_title": "Kalender Titel",
           "city": "Kommune",
+          "housenumber": "Husnummer",
           "street": "Gade"
         },
         "data_description": {
           "calendar_title": "Et mere læsevenligt eller brugervenligt navn til affaldskalenderen. Hvis der ikke angives noget, bruges det navn, som kilden returnerer.",
           "city": "Navnet på din kommune, som vist på din leverandørs hjemmeside.",
+          "housenumber": "Dit husnummer",
           "street": "Dit gadenavn"
         }
       },
@@ -18977,10 +18996,12 @@
         "data": {
           "calendar_title": "Kalender Titel",
           "city": "Kommune",
+          "housenumber": "Husnummer",
           "street": "Gade"
         },
         "data_description": {
           "city": "Navnet på din kommune, som vist på din leverandørs hjemmeside.",
+          "housenumber": "Dit husnummer",
           "street": "Dit gadenavn"
         }
       },
@@ -19993,6 +20014,33 @@
           "zone": "Zone"
         },
         "data_description": {}
+      },
+      "args_amaroma_it": {
+        "title": "Konfigurer Kilde",
+        "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalender Titel",
+          "house_number": "Husnummer",
+          "street": "Gade"
+        },
+        "data_description": {
+          "calendar_title": "Et mere læsevenligt eller brugervenligt navn til affaldskalenderen. Hvis der ikke angives noget, bruges det navn, som kilden returnerer.",
+          "house_number": "Dit husnummer",
+          "street": "Dit gadenavn"
+        }
+      },
+      "reconfigure_amaroma_it": {
+        "title": "Omkonfigurer Kilde",
+        "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalender Titel",
+          "house_number": "Husnummer",
+          "street": "Gade"
+        },
+        "data_description": {
+          "house_number": "Dit husnummer",
+          "street": "Dit gadenavn"
+        }
       },
       "args_amsa_it": {
         "title": "Konfigurer Kilde",
@@ -37181,7 +37229,9 @@
       "preset_selected": "Du kan ikke vælge en forudindstilling og angive en tilpasset værdi på samme tid.",
       "sensor_name_empty": "Sensor navnet må ikke være tomt. Angiv venligst et navn.",
       "dedicated_calendar_title_without_use_dedicated_calendar": "Du kan ikke angive en dedikeret kalender titel uden at slå den dedikerede kalender til.",
-      "invalid_sensor": "Kontrollér sensorindstillinger, skabeloner og farven #RRGGBB."
+      "invalid_sensor": "Kontrollér sensorindstillinger, skabeloner og farven #RRGGBB.",
+      "invalid_waste_type_mode": "Vælg en gyldig tilstand for affaldstypen.",
+      "waste_type_selection_conflict": "Rediger oversigten eller brug det avancerede udvalg, ikke begge dele samtidig."
     }
   },
   "options": {
@@ -37206,7 +37256,8 @@
           "use_dedicated_calendar": "Brug dedikeret kalender",
           "day_offset": "Dagsforskydning (kun denne type)",
           "dedicated_calendar_title": "Dedikeret kalender titel",
-          "color": "Farve (#RRGGBB; tom = standard)"
+          "color": "Farve",
+          "reset_fields": "Nulstil enkelte indstillinger (valgfrit)"
         },
         "data_description": {
           "delete": "Fjern denne tilpasning.",
@@ -37216,7 +37267,8 @@
           "picture": "Stien til et billede for afhentnings typen.",
           "use_dedicated_calendar": "Marker hvis denne afhentnings type skal have sin egen kalender entitet.",
           "day_offset": "Forskyder datoerne for denne affaldstype med dette antal dage (kan være negativ, f.eks. -1 = en dag tidligere). Erstatter kildens dagsforskydning for denne type. Lad feltet være tomt for at bruge kildens dagsforskydning.",
-          "dedicated_calendar_title": "Titlen til den dedikerede kalender entitet."
+          "dedicated_calendar_title": "Titlen til den dedikerede kalender entitet.",
+          "reset_fields": "Valgte indstillinger nulstilles til standardværdier, også hvis der er angivet en værdi ovenfor. Andre ændringer anvendes som normalt."
         }
       },
       "source_settings": {
@@ -37608,6 +37660,16 @@
         "reset": "Gendan standarder",
         "duplicate": "Dupliker som brugerdefineret sensor",
         "delete": "Slet brugerdefineret sensor"
+      }
+    },
+    "customize_reset_fields": {
+      "options": {
+        "alias": "Alias",
+        "icon": "Ikon",
+        "picture": "Billede",
+        "color": "Farve",
+        "dedicated_calendar_title": "Dedikeret kalendertitel",
+        "day_offset": "Dagsforskydning"
       }
     }
   },

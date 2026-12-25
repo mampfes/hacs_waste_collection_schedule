@@ -16,6 +16,16 @@ from waste_collection_schedule.waste_types import (
     RECYCLABLES,
 )
 
+from custom_components.waste_collection_schedule.calendar import (
+    _NATIVE_CALENDAR_COLORS,
+    _calendar_color_should_update,
+    _dedicated_calendar_color,
+)
+from custom_components.waste_collection_schedule.config_flow import (
+    WasteCollectionConfigFlow,
+    _customize_color_to_hex,
+    _customize_color_to_rgb,
+)
 from custom_components.waste_collection_schedule.const import DOMAIN
 from custom_components.waste_collection_schedule.default_sensors import (
     LEGACY_VALUE_TEMPLATE,
@@ -101,6 +111,130 @@ def test_overview_legacy_keys_remain_literal():
     assert draft == {"Papier": {"show": False}}
     assert changed == ["Papier"]
     assert edits == []
+
+
+def _setup_flow(ha, source_cls, collections):
+    flow = WasteCollectionConfigFlow()
+    flow.hass = ha
+    flow._title = "Setup acceptance"
+    flow._args_data = {"name": "fixture", "args": {}}
+    for collection in collections:
+        collection.set_display_language("de")
+    flow._prepare_waste_type_overview(source_cls, collections, "de")
+    return flow
+
+
+@pytest.mark.asyncio
+async def test_setup_overview_modes_sensor_selection_and_picker(ha):
+    source_cls = type(
+        "DeclaredSource", (), {"WASTE_TYPES": [PAPER, GLASS, RECYCLABLES]}
+    )
+    paper = Collection(date=date(2099, 1, 1), waste_type=PAPER)
+    paper.set_description_from_raw_label("PAPER_CODE")
+    glass = Collection(date=date(2099, 1, 2), waste_type=GLASS)
+    flow = _setup_flow(ha, source_cls, [paper, glass])
+    form = await flow.async_step_flow_type(
+        {"show_customize_config": True, "default_sensors": ["legacy"]}
+    )
+    assert form["step_id"] == "waste_types"
+    assert form["data_schema"]({}) == {
+        PAPER.names["de"]: "standard",
+        GLASS.names["de"]: "standard",
+        RECYCLABLES.names["de"]: "standard",
+        "types": [],
+    }
+    error = await flow.async_step_waste_types({PAPER.names["de"]: "bogus"})
+    assert error["errors"] == {"base": "invalid_waste_type_mode"}
+    error = await flow.async_step_waste_types(
+        {PAPER.names["de"]: "disabled", "types": ["paper*"]}
+    )
+    assert error["errors"] == {"base": "waste_type_selection_conflict"}
+    assert error["data_schema"]({})[PAPER.names["de"]] == "disabled"
+    assert flow._options.get("customize", {}) == {}
+    edit = await flow.async_step_waste_types(
+        {PAPER.names["de"]: "individual", GLASS.names["de"]: "disabled"}
+    )
+    assert edit["step_id"] == "customize"
+    assert edit["description_placeholders"]["type"] == PAPER.names["de"]
+    invalid = await flow.async_step_customize(
+        {"color": [255, 0, 0], "dedicated_calendar_title": "Paper"}
+    )
+    assert "dedicated_calendar_title" in invalid["errors"]
+    marker = next(k for k in invalid["data_schema"].schema if str(k) == "color")
+    assert marker.description["suggested_value"] == [255, 0, 0]
+    result = await flow.async_step_customize(
+        edit["data_schema"](
+            {
+                "alias": "My paper",
+                "color": [0, 0, 0],
+                "use_dedicated_calendar": True,
+                "day_offset": 0,
+            }
+        )
+    )
+    options = result["options"]
+    assert options["customize"] == {
+        "paper": {
+            "alias": "My paper",
+            "color": "#000000",
+            "use_dedicated_calendar": True,
+            "show": True,
+            "day_offset": 0,
+        },
+        "glass": {"show": False},
+    }
+    assert [(s["types"], s["name"]) for s in options["sensors"]] == [
+        (["paper"], "My paper")
+    ]
+
+
+@pytest.mark.asyncio
+async def test_setup_discovered_legacy_types_and_advanced_variant_rules(ha):
+    paper = Collection(date=date(2099, 1, 1), waste_type=PAPER)
+    paper.set_description_from_raw_label("PAPER_A")
+    second = Collection(date=date(2099, 1, 2), waste_type=PAPER)
+    second.set_description_from_raw_label("PAPER_B")
+    legacy = Collection(date(2099, 1, 3), "Legacy bins")
+    flow = _setup_flow(ha, object, [paper, second, legacy])
+    form = await flow.async_step_flow_type(
+        {"show_customize_config": True, "default_sensors": ["legacy"]}
+    )
+    assert set(form["data_schema"]({})) == {PAPER.names["de"], "Legacy bins", "types"}
+    selector = next(
+        v for k, v in form["data_schema"].schema.items() if str(k) == "types"
+    )
+    assert {"value": "PAPER_A", "label": "PAPER_A"} in selector.config["options"]
+    edit = await flow.async_step_waste_types({"types": ["PAPER_A", "Legacy bins"]})
+    assert edit["step_id"] == "customize"
+    edit = await flow.async_step_customize({"show": False})
+    assert edit["description_placeholders"]["type"] == "Legacy bins"
+    result = await flow.async_step_customize(
+        {"show": False, "color": [255, 0, 0], "reset_fields": ["color"]}
+    )
+    assert result["options"]["customize"] == {
+        "PAPER_A": {"show": False},
+        "Legacy bins": {"show": False},
+    }
+    assert [s["types"] for s in result["options"]["sensors"]] == [["paper"]]
+
+
+@pytest.mark.asyncio
+async def test_setup_default_path_and_unset_color(ha):
+    collection = Collection(date=date(2099, 1, 1), waste_type=PAPER)
+    flow = _setup_flow(ha, object, [collection])
+    result = await flow.async_step_flow_type({"default_sensors": []})
+    assert result["options"]["customize"] == {}
+    assert result["options"]["sensors"] == []
+    flow = _setup_flow(ha, object, [collection])
+    await flow.async_step_flow_type({"show_customize_config": True})
+    form = await flow.async_step_waste_types({PAPER.names["de"]: "individual"})
+    result = await flow.async_step_customize(
+        form["data_schema"]({"use_dedicated_calendar": True})
+    )
+    assert result["options"]["customize"]["paper"] == {
+        "show": True,
+        "use_dedicated_calendar": True,
+    }
 
 
 @pytest.mark.asyncio
@@ -295,6 +429,102 @@ async def test_overview_new_rules_use_canonical_key(running_entry, ha):
     assert form["data_schema"]({})[field] == "standard"
     saved = await flow.async_step_waste_types(form["data_schema"]({field: "disabled"}))
     assert saved["data"]["customize"]["paper"] == {"show": False}
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("running_entry", "key"),
+    [
+        (
+            {
+                "options": {
+                    "customize": {
+                        key: {
+                            "alias": "Blue",
+                            "icon": "mdi:trash-can",
+                            "picture": "/local/bin.png",
+                            "color": "#ABCDEF",
+                            "day_offset": 0,
+                            "show": False,
+                            "use_dedicated_calendar": True,
+                            "dedicated_calendar_title": "Blue calendar",
+                        },
+                        "glass": {"alias": "Glass"},
+                    }
+                }
+            },
+            key,
+        )
+        for key in ("Paper", "paper*")
+    ],
+    indirect=["running_entry"],
+)
+@pytest.mark.parametrize(
+    "fields",
+    [
+        ["color"],
+        ["alias", "icon", "picture"],
+        ["day_offset"],
+        ["dedicated_calendar_title"],
+    ],
+)
+async def test_customize_explicit_field_reset_preserves_rule(
+    running_entry, ha, key, fields
+):
+    entry, _ = running_entry
+    rule = dict(entry.options["customize"][key])
+    other = dict(entry.options["customize"]["glass"])
+    flow = SensorOptionsFlow(entry)
+    flow.hass = ha
+    form = await flow.async_step_waste_types()
+    editor = await flow.async_step_waste_types(form["data_schema"]({"types": [key]}))
+    assert editor["step_id"] == "customize"
+    # Reset wins even when the previous suggested value was submitted again.
+    saved = await flow.async_step_customize({**rule, "reset_fields": fields})
+    assert saved["data"]["customize"] == {
+        key: {k: v for k, v in rule.items() if k not in fields},
+        "glass": other,
+    }
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "running_entry",
+    [{"options": {"customize": {"paper": {"alias": "Blue", "color": "#ABCDEF"}}}}],
+    indirect=True,
+)
+async def test_customize_reset_still_applies_cleared_fields(running_entry, ha):
+    entry, _ = running_entry
+    flow = SensorOptionsFlow(entry)
+    flow.hass = ha
+    await flow.async_step_waste_types({"types": ["paper"]})
+    # The frontend omits a cleared field: the alias was emptied by the user.
+    error = await flow.async_step_customize(
+        {"show": True, "color": "bad", "reset_fields": ["icon"]}
+    )
+    alias = next(k for k in error["data_schema"].schema if k == "alias")
+    assert not alias.description
+    saved = await flow.async_step_customize(
+        {"show": True, "color": "#ABCDEF", "reset_fields": ["color"]}
+    )
+    assert saved["data"]["customize"]["paper"] == {"show": True}
+
+
+@pytest.mark.asyncio
+async def test_customize_reset_preserves_selection_on_validation_error(
+    running_entry, ha
+):
+    entry, _ = running_entry
+    flow = SensorOptionsFlow(entry)
+    flow.hass = ha
+    await flow.async_step_waste_types({"types": ["paper"]})
+    error = await flow.async_step_customize({"reset_fields": ["alias"], "color": "bad"})
+    assert error["errors"] == {"base": "invalid_sensor"}
+    assert error["data_schema"]({})["reset_fields"] == ["alias"]
+    saved = await flow.async_step_customize(
+        {"reset_fields": ["alias", "color"], "color": "bad", "day_offset": 0}
+    )
+    assert saved["data"]["customize"]["paper"] == {"day_offset": 0}
 
 
 @pytest.mark.asyncio
@@ -727,11 +957,14 @@ async def test_customization_form_serializes_and_validates_color(
         flow._title = "Acceptance"
     form = await flow.async_step_customize()
     serialized = FlowManagerIndexView(None)._prepare_result_json(form)
-    assert any(x["name"] == "color" for x in serialized["data_schema"])
+    field = next(x for x in serialized["data_schema"] if x["name"] == "color")
+    assert field["optional"]
+    assert "color_rgb" in field["selector"]
     invalid = await flow.async_step_customize({"color": "not-a-color"})
     assert invalid["type"] == "form"
     assert invalid["errors"]["base"] == "invalid_sensor"
-    saved = await flow.async_step_customize({"color": "#abcdef"})
+    color = [171, 205, 239]
+    saved = await flow.async_step_customize({"color": color})
     options = saved["data"] if surface == "options" else saved["options"]
     assert options["customize"]["paper"]["color"] == "#ABCDEF"
 
@@ -742,16 +975,14 @@ async def test_customization_form_serializes_and_validates_color(
     [{"options": {"customize": {"paper": {"alias": "Old", "icon": "mdi:newspaper"}}}}],
     indirect=True,
 )
+@pytest.mark.parametrize("reset_fields", [[], ["picture"]])
 async def test_options_keep_cleared_customization_empty_after_an_error(
-    running_entry, ha
+    running_entry, ha, reset_fields
 ):
     entry, _ = running_entry
-    options = ha.config_entries.options
-    form = await options.async_init(entry.entry_id)
-    form = await options.async_configure(
-        form["flow_id"], {"next_step_id": "waste_types"}
-    )
-    form = await options.async_configure(form["flow_id"], {"types": ["paper"]})
+    flow = SensorOptionsFlow(entry)
+    flow.hass = ha
+    form = await flow.async_step_waste_types({"types": ["paper"]})
 
     def suggested(form):
         return {
@@ -763,14 +994,210 @@ async def test_options_keep_cleared_customization_empty_after_an_error(
     assert suggested(form)["icon"] == "mdi:newspaper"
 
     # The frontend leaves the cleared alias and icon out of the submission.
-    form = await options.async_configure(
-        form["flow_id"], {"show": True, "color": "not-a-color"}
+    # The selector normally rejects malformed RGB before invoking the handler.
+    # Exercise the handler's defensive error path directly.
+    form = await flow.async_step_customize(
+        {"show": True, "color": [256, 0, 0], "reset_fields": reset_fields}
     )
 
     assert form["errors"] == {"base": "invalid_sensor"}
-    assert suggested(form)["color"] == "not-a-color"
+    assert form["data_schema"]({})["reset_fields"] == reset_fields
+    assert suggested(form)["color"] is None
     assert suggested(form)["alias"] is None
     assert suggested(form)["icon"] is None
+
+
+@pytest.mark.parametrize(
+    "rgb,hex_color",
+    [
+        ([0, 0, 0], "#000000"),
+        ([255, 255, 255], "#FFFFFF"),
+        ([255, 0, 128], "#FF0080"),
+        ("#abcdef", "#ABCDEF"),
+    ],
+)
+def test_customize_color_roundtrip(rgb, hex_color):
+    assert _customize_color_to_hex(rgb) == hex_color
+    assert _customize_color_to_rgb(hex_color) == [
+        int(hex_color[i : i + 2], 16) for i in (1, 3, 5)
+    ]
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        None,
+        "invalid",
+        [],
+        [1, 2],
+        [1, 2, 3, 4],
+        [-1, 0, 0],
+        [256, 0, 0],
+        [True, 0, 0],
+        [1.5, 0, 0],
+    ],
+)
+def test_customize_color_rejects_malformed_values(value):
+    with pytest.raises(ValueError):
+        _customize_color_to_hex(value)
+    assert _customize_color_to_rgb(value) is None
+
+
+def test_native_calendar_color_preserves_manual_registry_choice():
+    default = {"color": PAPER.color, "override": None}
+    custom = {"color": "#FF0000", "override": "#FF0000"}
+    assert _calendar_color_should_update(None, None, default)
+    assert not _calendar_color_should_update("#ABCDEF", None, default)
+    assert not _calendar_color_should_update("#ABCDEF", default, default)
+    assert not _calendar_color_should_update(None, default, default)
+    assert _calendar_color_should_update("#ABCDEF", default, custom)
+    assert _calendar_color_should_update("#ABCDEF", custom, default)
+    new_default = {"color": "#123456", "override": None}
+    assert _calendar_color_should_update(PAPER.color, default, new_default)
+    assert not _calendar_color_should_update("#ABCDEF", default, new_default)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "running_entry",
+    [
+        {
+            "types": [PAPER, GLASS],
+            "options": {"customize": {"paper": {"use_dedicated_calendar": True}}},
+        }
+    ],
+    indirect=True,
+)
+async def test_native_calendar_color_registry_lifecycle(running_entry, ha):
+    entry, _ = running_entry
+    registry = er.async_get(ha)
+    uid = f"{entry.entry_id}_paper_calendar"
+    entity_id = registry.async_get_entity_id("calendar", DOMAIN, uid)
+    main_id = registry.async_get_entity_id(
+        "calendar", DOMAIN, f"{entry.entry_id}_calendar"
+    )
+    assert entity_id and main_id
+
+    def options():
+        return registry.async_get(entity_id).options
+
+    assert "calendar_color" not in registry.async_get(main_id).options.get(DOMAIN, {})
+    if not _NATIVE_CALENDAR_COLORS:
+        assert "calendar_color" not in options().get(DOMAIN, {})
+        assert "color" not in options().get("calendar", {})
+        return
+
+    assert options()["calendar"]["color"] == PAPER.color
+    registry.async_update_entity_options(
+        entity_id, "calendar", {"color": "#ABCDEF", "other": True}
+    )
+    registry.async_update_entity_options(entity_id, DOMAIN, None)
+    # An existing manually colored calendar is preserved on first K4 observation.
+    assert await ha.config_entries.async_reload(entry.entry_id)
+    await ha.async_block_till_done()
+    assert options()["calendar"]["color"] == "#ABCDEF"
+    assert await ha.config_entries.async_reload(entry.entry_id)
+    await ha.async_block_till_done()
+    assert options()["calendar"]["color"] == "#ABCDEF"
+
+    async def edit(color):
+        # The offline fixture returns the same shell on every reload, so update
+        # its rule as a real SourceShell.create would do from entry.options.
+        shell = ha.data[DOMAIN][entry.entry_id].shell
+        rule = {"use_dedicated_calendar": True}
+        if color is not None:
+            rule["color"] = color
+        shell._customize["paper"] = Customize(waste_type="paper", **rule)
+        assert shell.fetch()
+        ha.config_entries.async_update_entry(
+            entry, options={**entry.options, "customize": {"paper": rule}}
+        )
+        await ha.async_block_till_done()
+        assert registry.async_get_entity_id("calendar", DOMAIN, uid) == entity_id
+        assert options()["calendar"]["other"] is True
+
+    await edit("#FF0000")
+    assert options()["calendar"]["color"] == "#FF0000"
+    await edit(None)
+    assert options()["calendar"]["color"] == PAPER.color
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "running_entry",
+    [{"options": {"customize": {"paper": {"use_dedicated_calendar": True}}}}],
+    indirect=True,
+)
+async def test_dedicated_calendar_uses_only_unambiguous_effective_color(
+    running_entry, ha
+):
+    entry, _ = running_entry
+    shell = ha.data[DOMAIN][entry.entry_id].shell
+    assert _dedicated_calendar_color(shell, "paper", []) == {
+        "color": PAPER.color,
+        "override": None,
+    }
+    a = Collection(date=date(2099, 1, 1), waste_type=PAPER)
+    b = Collection(date=date(2099, 1, 2), waste_type=PAPER)
+    a.set_source_color("#123456")
+    b.set_source_color("#123456")
+    assert _dedicated_calendar_color(shell, "paper", [a, b])["color"] == "#123456"
+    b.set_source_color("#654321")
+    assert _dedicated_calendar_color(shell, "paper", [a, b]) is None
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "running_entry",
+    [
+        {
+            "options": {
+                "customize": {
+                    "paper": {"color": "#ABCDEF", "alias": "Blue", "day_offset": 0}
+                }
+            }
+        }
+    ],
+    indirect=True,
+)
+async def test_customize_color_picker_prefills_and_resets_existing_hex(
+    running_entry, ha
+):
+    entry, _ = running_entry
+    flow = SensorOptionsFlow(entry)
+    flow.hass = ha
+    form = await flow.async_step_waste_types({"types": ["paper"]})
+    marker = next(key for key in form["data_schema"].schema if str(key) == "color")
+    assert marker.description["suggested_value"] == [171, 205, 239]
+    submitted = form["data_schema"](
+        {
+            "color": [171, 205, 239],
+            "reset_fields": ["color"],
+            "alias": "Blue",
+            "day_offset": 0,
+        }
+    )
+    saved = await flow.async_step_customize(submitted)
+    rule = saved["data"]["customize"]["paper"]
+    assert "color" not in rule
+    assert rule["alias"] == "Blue"
+    assert rule["day_offset"] == 0
+
+
+@pytest.mark.asyncio
+async def test_customize_color_picker_without_override_does_not_store_color(
+    running_entry, ha
+):
+    entry, _ = running_entry
+    flow = SensorOptionsFlow(entry)
+    flow.hass = ha
+    form = await flow.async_step_waste_types({"types": ["paper"]})
+    marker = next(key for key in form["data_schema"].schema if str(key) == "color")
+    assert not (marker.description or {}).get("suggested_value")
+    submitted = form["data_schema"]({"alias": "Blue"})
+    assert "color" not in submitted
+    saved = await flow.async_step_customize(submitted)
+    assert "color" not in saved["data"]["customize"]["paper"]
 
 
 @pytest.mark.asyncio

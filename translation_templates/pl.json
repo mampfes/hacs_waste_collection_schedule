@@ -151,7 +151,8 @@
           "use_dedicated_calendar": "Użyj osobnego kalendarza",
           "day_offset": "Przesunięcie dnia (tylko ten rodzaj)",
           "dedicated_calendar_title": "Nazwa osobnego kalendarza",
-          "color": "Kolor (#RRGGBB; pusty = domyślny)"
+          "color": "Kolor (#RRGGBB; pusty = domyślny)",
+          "reset_fields": "Przywróć ustawienia domyślne (opcjonalnie)"
         },
         "data_description": {
           "delete": "Usuń to dostosowanie.",
@@ -161,7 +162,8 @@
           "picture": "Ścieżka do obrazu dla danego rodzaju wywozu.",
           "use_dedicated_calendar": "Zaznacz, jeśli ten rodzaj wywozu ma mieć własną encję kalendarza.",
           "day_offset": "Przesuwa daty tego rodzaju wywozu o podaną liczbę dni (może być ujemne, np. -1 = o jeden dzień wcześniej). Zastępuje przesunięcie dnia źródła dla tego rodzaju. Pozostaw puste, aby użyć przesunięcia dnia źródła.",
-          "dedicated_calendar_title": "Nazwa encji osobnego kalendarza."
+          "dedicated_calendar_title": "Nazwa encji osobnego kalendarza.",
+          "reset_fields": "Wybrane ustawienia wrócą do wartości domyślnych, nawet jeśli powyżej wpisano wartość. Pozostałe zmiany są stosowane normalnie."
         }
       },
       "source_settings": {
@@ -523,6 +525,16 @@
         "reset": "Przywróć wartości domyślne",
         "duplicate": "Duplikuj jako własny sensor",
         "delete": "Usuń własny sensor"
+      }
+    },
+    "customize_reset_fields": {
+      "options": {
+        "alias": "Alias",
+        "icon": "Ikona",
+        "picture": "Obraz",
+        "color": "Kolor",
+        "dedicated_calendar_title": "Tytuł osobnego kalendarza",
+        "day_offset": "Przesunięcie dni"
       }
     }
   },

@@ -1,65 +1,13 @@
-from datetime import date, datetime
+"""ZVO Entsorgung - Zweckverband Ostholstein."""
+
 from typing import ClassVar, final
 
-from waste_collection_schedule import field_terms, regions, retrievers
+from waste_collection_schedule import field_terms, regions
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import text_field
-from waste_collection_schedule.exceptions import (
-    SourceArgumentNotFound,
-    SourceArgumentNotFoundWithSuggestions,
-)
+from waste_collection_schedule.service.ZvoCalendar import ZvoCalendarRetriever
 from waste_collection_schedule.transformers import RowTransformer
-
-API_URL = "https://www.zvo.com/api/wastecollection"
-
-
-def _city_id(response, *, city, **_):
-    cities = response.json()
-    for item in cities:
-        if item["name"].casefold() == city.casefold():
-            return item["id"]
-    suggestions = [
-        item["name"] for item in cities if city.casefold() in item["name"].casefold()
-    ]
-    if suggestions:
-        raise SourceArgumentNotFoundWithSuggestions("city", city, suggestions)
-    raise SourceArgumentNotFound("city", city)
-
-
-def _street_id(response, *_, street, **kwargs):
-    streets = response.json()
-    for item in streets:
-        if item["name"].casefold() == street.casefold():
-            return item["id"]
-    if streets:
-        raise SourceArgumentNotFoundWithSuggestions(
-            "street", street, [item["name"] for item in streets]
-        )
-    raise SourceArgumentNotFound("street", street)
-
-
-def _latest(response, *_, city, **kwargs):
-    collections = response.json()
-    if not collections:
-        raise SourceArgumentNotFound("city", city)
-    return max(collections, key=lambda item: item["tstamp"])
-
-
-def _events(response, city_id, street_id, collection, **_):
-    cutoff = date.today().replace(month=1, day=1)
-    rows = []
-    for item in response.json():
-        collection_date = datetime.strptime(
-            item["collect_date"]["date"], "%Y-%m-%d %H:%M:%S.%f"
-        ).date()
-        if collection_date < cutoff:
-            continue
-        labels = ["Gelbe Tonne", "Biotonne", "Restmülltonne"]
-        if item["color"] == collection["color"]:
-            labels.append("Papiertonne")
-        rows.extend((collection_date, label) for label in labels)
-    return rows
 
 
 @final
@@ -69,64 +17,77 @@ class Source(BaseSource):
     URL = "https://www.zvo.com"
     COUNTRY = "de"
     TEST_CASES: ClassVar[dict] = {
-        "Bad Schwartau, Lindenstraße": {
+        "Bad Schwartau, Lindenstraße 1": {
             "city": "Bad Schwartau",
             "street": "Lindenstraße",
+            "housenumber": "1",
         },
-        "Curau (no street)": {"city": "Curau"},
+        "Eutin, Bahnhofstraße": {
+            "city": "Eutin",
+            "street": "Bahnhofstraße",
+            "housenumber": "1",
+        },
+        "Curau (a district of Stockelsdorf)": {
+            "city": "Stockelsdorf",
+            "street": "Alter Kirchweg",
+            "housenumber": "1",
+        },
+        "Ahrensbök, Plöner Straße 75": {
+            "city": "Ahrensbök",
+            "street": "Plöner Straße",
+            "housenumber": "75",
+        },
+        "Malente, Bahnhofstraße 1": {
+            "city": "Malente",
+            "street": "Bahnhofstraße",
+            "housenumber": "1",
+        },
     }
     HOWTO: ClassVar[dict[str, str]] = {
-        "en": "Find your city and street at https://www.zvo.com/abfuhrkalender2026. Some "
-        "smaller towns do not require a street.",
-        "de": "Finden Sie Ihren Ort und Ihre Straße unter "
-        "https://www.zvo.com/abfuhrkalender2026. Einige kleinere Orte benötigen keine "
-        "Straße.",
+        "en": "Find your city, street and house number at "
+        "https://www.zvo.com/abfuhrkalender. The house number decides which "
+        "round your street is collected on. Smaller villages are districts of "
+        "their municipality in this calendar, so search for the municipality "
+        "when your village is not found (Curau, for example, is under "
+        "Stockelsdorf).",
+        "de": "Finden Sie Ihren Ort, Ihre Straße und Ihre Hausnummer unter "
+        "https://www.zvo.com/abfuhrkalender. Die Hausnummer entscheidet, auf "
+        "welcher Tour Ihre Straße abgefahren wird. Kleinere Orte sind in "
+        "diesem Kalender Ortsteile ihrer Gemeinde; suchen Sie nach der "
+        "Gemeinde, wenn Ihr Ort nicht gefunden wird (Curau gehört zum "
+        "Beispiel zu Stockelsdorf).",
     }
     RAISE_ON_EMPTY = True
 
     PARAMS = (
         text_field("city", term=field_terms.MUNICIPALITY),
-        text_field("street", term=field_terms.STREET, optional=True),
+        text_field("street", term=field_terms.STREET),
+        text_field("housenumber", term=field_terms.HOUSE_NUMBER),
     )
     REGIONS = regions.from_yaml("zvo_com", country="country")
-    ERROR_TEST_CASES: ClassVar[dict] = {"Unknown city": {"city": "__unknown_city__"}}
+    ERROR_TEST_CASES: ClassVar[dict] = {
+        "Unknown city": {
+            "city": "__unknown_city__",
+            "street": "Lindenstraße",
+            "housenumber": "1",
+        }
+    }
     WASTE_TYPES: ClassVar[list] = [
         wt.RECYCLABLES,
         wt.ORGANIC,
         wt.GENERAL_WASTE,
         wt.PAPER,
+        wt.GARDEN_WASTE,
     ]
-    retrieve = retrievers.Chain(
-        retrievers.Lookup(f"{API_URL}/cities", pick=_city_id),
-        retrievers.Lookup(
-            f"{API_URL}/streets",
-            method="POST",
-            json=lambda city_id, **_: {"city": city_id},
-            pick=_street_id,
-            given=lambda *_, street=None, **kwargs: 0 if not street else None,
-        ),
-        retrievers.Lookup(
-            f"{API_URL}/wastecollection",
-            method="POST",
-            json=lambda city_id, street_id, **_: {"city": city_id, "street": street_id},
-            pick=_latest,
-        ),
-        retrievers.Lookup(
-            f"{API_URL}/wastecollectiondates",
-            method="POST",
-            json=lambda city_id, street_id, collection, **_: {
-                "collection": collection["id"]
-            },
-            pick=_events,
-        ),
-    )
-    parse = staticmethod(lambda keys, source: keys[-1])
+    retrieve = ZvoCalendarRetriever()
+    parse = staticmethod(lambda rows, source: rows)
     transform = RowTransformer(
         type_value_map={
             "Gelbe Tonne": wt.RECYCLABLES,
             "Biotonne": wt.ORGANIC,
             "Restmülltonne": wt.GENERAL_WASTE,
             "Papiertonne": wt.PAPER,
+            "Tannenbaumabfuhr": wt.GARDEN_WASTE,
         },
         carry_raw_label=True,
     )

@@ -56,7 +56,8 @@
           "use_dedicated_calendar": "Erabili egutegi bereizia",
           "day_offset": "Egun-desplazamendua (mota honetarako soilik)",
           "dedicated_calendar_title": "Egutegi bereiziaren izenburua",
-          "color": "Kolorea (#RRGGBB; hutsik = lehenetsia)"
+          "reset_fields": "Berrezarri banakako ezarpenak (aukerakoa)",
+          "color": "Kolorea"
         },
         "data_description": {
           "alias": "Bilketa motaren izen berria (aldatu nahi baduzu soilik).",
@@ -65,7 +66,8 @@
           "picture": "Bilketa motarako irudi baten bide-izena.",
           "use_dedicated_calendar": "Markatu aukera hau bilketa mota honek bere egutegi-entitatea izan behar badu.",
           "day_offset": "Desplazatu bilketa mota honen datak adierazitako egun kopuruan (negatiboa izan daiteke, adibidez, -1 = egun bat lehenago). Mota honetarako, iturriaren egun-desplazamendua ordezten du. Utzi hutsik iturriaren egun-desplazamendua erabiltzeko.",
-          "dedicated_calendar_title": "Egutegi-entitate bereiziaren izenburua."
+          "dedicated_calendar_title": "Egutegi-entitate bereiziaren izenburua.",
+          "reset_fields": "Hautatutako ezarpenak balio lehenetsietara itzultzen dira, goian balio bat sartu bada ere. Gainerako aldaketak ohiko moduan aplikatzen dira."
         }
       },
       "args": {
@@ -109,6 +111,13 @@
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
         "data": {
           "calendar_title": "Egutegiaren izenburua"
+        }
+      },
+      "waste_types": {
+        "title": "Hondakin motak",
+        "description": "Lehenetsitako ezarpenek banakako araua eta haren egutegi bereizia kentzen dituzte, halakorik badago. Desgaitzeak ezarpenak mantentzen ditu. Erabili aukerako hautaketa aurreratua dauden arauak edo komodinak dituzten arauak ikuspegi orokorreko aldaketetatik bereizita editatzeko.",
+        "data": {
+          "types": "Arauen hautaketa aurreratua (aukerakoa)"
         }
       },
       "args_1coast_com_au": {
@@ -8781,6 +8790,29 @@
           "address": "Zure helbide osoa."
         }
       },
+      "args_ca_pso_fr": {
+        "title": "Konfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "city": "Udalerria"
+        },
+        "data_description": {
+          "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
+          "city": "Zure udalerriaren izena, hornitzailearen webgunean agertzen den bezala."
+        }
+      },
+      "reconfigure_ca_pso_fr": {
+        "title": "Birkonfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "city": "Udalerria"
+        },
+        "data_description": {
+          "city": "Zure udalerriaren izena, hornitzailearen webgunean agertzen den bezala."
+        }
+      },
       "args_cc_plainedelain_fr": {
         "title": "Konfiguratu iturria",
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
@@ -11800,6 +11832,35 @@
           "year_field": "Year Field"
         },
         "data_description": {}
+      },
+      "args_knittel_entsorgung_de": {
+        "title": "Konfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "gebiet": "Barrutia",
+          "gemeinde": "Udalerria",
+          "tour": "Tour"
+        },
+        "data_description": {
+          "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
+          "gebiet": "Zure barrutia edo udalerriko eremua.",
+          "gemeinde": "Zure udalerriaren izena, hornitzailearen webgunean agertzen den bezala."
+        }
+      },
+      "reconfigure_knittel_entsorgung_de": {
+        "title": "Birkonfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "gebiet": "Barrutia",
+          "gemeinde": "Udalerria",
+          "tour": "Tour"
+        },
+        "data_description": {
+          "gebiet": "Zure barrutia edo udalerriko eremua.",
+          "gemeinde": "Zure udalerriaren izena, hornitzailearen webgunean agertzen den bezala."
+        }
       },
       "args_regioentsorgung_de": {
         "title": "Konfiguratu iturria",
@@ -15081,50 +15142,6 @@
         }
       },
       "reconfigure_ics_kelkheim_de": {
-        "title": "Birkonfiguratu iturria",
-        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
-        "data": {
-          "calendar_title": "Egutegiaren izenburua",
-          "file": "File",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Method",
-          "offset": "Offset",
-          "params": "Params",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "URLa",
-          "verify_ssl": "Verify Ssl",
-          "version": "Version",
-          "year_field": "Year Field"
-        },
-        "data_description": {}
-      },
-      "args_ics_knittel_entsorgung_com": {
-        "title": "Konfiguratu iturria",
-        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
-        "data": {
-          "calendar_title": "Egutegiaren izenburua",
-          "file": "File",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Method",
-          "offset": "Offset",
-          "params": "Params",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "URLa",
-          "verify_ssl": "Verify Ssl",
-          "version": "Version",
-          "year_field": "Year Field"
-        },
-        "data_description": {
-          "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da."
-        }
-      },
-      "reconfigure_ics_knittel_entsorgung_com": {
         "title": "Birkonfiguratu iturria",
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
         "data": {
@@ -18963,11 +18980,13 @@
         "data": {
           "calendar_title": "Egutegiaren izenburua",
           "city": "Udalerria",
+          "housenumber": "Etxe-zenbakia",
           "street": "Kalea"
         },
         "data_description": {
           "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
           "city": "Zure udalerriaren izena, hornitzailearen webgunean agertzen den bezala.",
+          "housenumber": "Zure etxearen zenbakia.",
           "street": "Zure kalearen izena."
         }
       },
@@ -18977,10 +18996,12 @@
         "data": {
           "calendar_title": "Egutegiaren izenburua",
           "city": "Udalerria",
+          "housenumber": "Etxe-zenbakia",
           "street": "Kalea"
         },
         "data_description": {
           "city": "Zure udalerriaren izena, hornitzailearen webgunean agertzen den bezala.",
+          "housenumber": "Zure etxearen zenbakia.",
           "street": "Zure kalearen izena."
         }
       },
@@ -19993,6 +20014,33 @@
           "zone": "Eremua"
         },
         "data_description": {}
+      },
+      "args_amaroma_it": {
+        "title": "Konfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "house_number": "Etxe-zenbakia",
+          "street": "Kalea"
+        },
+        "data_description": {
+          "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
+          "house_number": "Zure etxearen zenbakia.",
+          "street": "Zure kalearen izena."
+        }
+      },
+      "reconfigure_amaroma_it": {
+        "title": "Birkonfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "house_number": "Etxe-zenbakia",
+          "street": "Kalea"
+        },
+        "data_description": {
+          "house_number": "Zure etxearen zenbakia.",
+          "street": "Zure kalearen izena."
+        }
       },
       "args_amsa_it": {
         "title": "Konfiguratu iturria",
@@ -37175,6 +37223,8 @@
       "preset_selected": "Ezin duzu aldi berean aurrezarpen bat hautatu eta balio pertsonalizatuak eman.",
       "sensor_name_empty": "Sentsorearen izena ezin da hutsik egon. Adierazi izen bat.",
       "dedicated_calendar_title_without_use_dedicated_calendar": "Ezin duzu egutegi bereiziaren izenbururik eman egutegi bereizia gaitu gabe.",
+      "invalid_waste_type_mode": "Hautatu baliozko hondakin mota modua.",
+      "waste_type_selection_conflict": "Aldatu ikuspegi orokorra edo erabili hautaketa aurreratua, ez biak batera.",
       "invalid_sensor": "Egiaztatu sentsorearen ezarpenak, txantiloiak eta #RRGGBB kolorea."
     }
   },
@@ -37207,7 +37257,8 @@
           "use_dedicated_calendar": "Erabili egutegi bereizia",
           "day_offset": "Egun-desplazamendua (mota honetarako soilik)",
           "dedicated_calendar_title": "Egutegi bereiziaren izenburua",
-          "color": "Kolorea (#RRGGBB; hutsik = lehenetsia)"
+          "reset_fields": "Berrezarri banakako ezarpenak (aukerakoa)",
+          "color": "Kolorea"
         },
         "data_description": {
           "delete": "Ezabatu pertsonalizazio hau.",
@@ -37217,7 +37268,8 @@
           "picture": "Bilketa motarako irudi baten bide-izena.",
           "use_dedicated_calendar": "Markatu aukera hau bilketa mota honek bere egutegi-entitatea izan behar badu.",
           "day_offset": "Desplazatu bilketa mota honen datak adierazitako egun kopuruan (negatiboa izan daiteke, adibidez, -1 = egun bat lehenago). Mota honetarako, iturriaren egun-desplazamendua ordezten du. Utzi hutsik iturriaren egun-desplazamendua erabiltzeko.",
-          "dedicated_calendar_title": "Egutegi-entitate bereiziaren izenburua."
+          "dedicated_calendar_title": "Egutegi-entitate bereiziaren izenburua.",
+          "reset_fields": "Hautatutako ezarpenak balio lehenetsietara itzultzen dira, goian balio bat sartu bada ere. Gainerako aldaketak ohiko moduan aplikatzen dira."
         }
       },
       "source_settings": {
@@ -37332,6 +37384,16 @@
     "sensor_select": {
       "options": {
         "sensor_select_add_new": "Gehitu sentsore berria"
+      }
+    },
+    "customize_reset_fields": {
+      "options": {
+        "alias": "Alias",
+        "icon": "Ikonoa",
+        "picture": "Irudia",
+        "color": "Kolorea",
+        "dedicated_calendar_title": "Egutegi bereiziaren izenburua",
+        "day_offset": "Egunen desplazamendua"
       }
     },
     "state_format": {

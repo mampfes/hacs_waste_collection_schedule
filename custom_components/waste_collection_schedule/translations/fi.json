@@ -56,7 +56,8 @@
           "use_dedicated_calendar": "Käytä omaa kalenteria",
           "day_offset": "Päivämäärän siirto (vain tämä tyyppi)",
           "dedicated_calendar_title": "Oman kalenterin nimi",
-          "color": "Väri (#RRGGBB; tyhjä = oletus)"
+          "reset_fields": "Palauta yksittäiset asetukset (valinnainen)",
+          "color": "Väri"
         },
         "data_description": {
           "alias": "Jätelajin uusi nimi (vain jos haluat muuttaa sitä).",
@@ -65,7 +66,8 @@
           "picture": "Jätelajin kuvan polku.",
           "use_dedicated_calendar": "Valitse, jos tällä jätelajilla tulee olla oma kalenterientiteetti.",
           "day_offset": "Siirtää tämän jätetyypin päivämääriä näin monella päivällä (voi olla negatiivinen, esim. -1 = yhtä päivää aiemmin). Korvaa tälle tyypille lähteen päivämäärän siirron. Jätä tyhjäksi käyttääksesi lähteen päivämäärän siirtoa.",
-          "dedicated_calendar_title": "Oman kalenterientiteetin nimi."
+          "dedicated_calendar_title": "Oman kalenterientiteetin nimi.",
+          "reset_fields": "Valitut asetukset palautetaan oletusarvoihin, vaikka yllä olisi annettu arvo. Muut muutokset otetaan käyttöön normaalisti."
         }
       },
       "args": {
@@ -109,6 +111,13 @@
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi"
+        }
+      },
+      "waste_types": {
+        "title": "Jätelajit",
+        "description": "Oletusasetukset poistavat yksilöllisen säännön ja sen erillisen kalenterin, jos sellainen on. Käytöstä poistaminen säilyttää asetukset. Valinnaisella lisävalinnalla voit muokata nykyisiä sääntöjä tai yleismerkkisääntöjä erillään yleisnäkymän muutoksista.",
+        "data": {
+          "types": "Sääntöjen lisävalinta (valinnainen)"
         }
       },
       "args_1coast_com_au": {
@@ -8786,6 +8795,29 @@
           "address": "Koko osoitteesi."
         }
       },
+      "args_ca_pso_fr": {
+        "title": "Määritä lähde",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "city": "Kunta"
+        },
+        "data_description": {
+          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
+          "city": "Kuntasi nimi palveluntarjoajan verkkosivuston mukaisesti."
+        }
+      },
+      "reconfigure_ca_pso_fr": {
+        "title": "Määritä lähde uudelleen",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "city": "Kunta"
+        },
+        "data_description": {
+          "city": "Kuntasi nimi palveluntarjoajan verkkosivuston mukaisesti."
+        }
+      },
       "args_cc_plainedelain_fr": {
         "title": "Määritä lähde",
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
@@ -11805,6 +11837,35 @@
           "year_field": "Year Field"
         },
         "data_description": {}
+      },
+      "args_knittel_entsorgung_de": {
+        "title": "Määritä lähde",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "gebiet": "Kaupunginosa",
+          "gemeinde": "Kunta",
+          "tour": "Tour"
+        },
+        "data_description": {
+          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
+          "gebiet": "Kaupunginosasi tai kunnan osa.",
+          "gemeinde": "Kuntasi nimi palveluntarjoajan verkkosivuston mukaisesti."
+        }
+      },
+      "reconfigure_knittel_entsorgung_de": {
+        "title": "Määritä lähde uudelleen",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "gebiet": "Kaupunginosa",
+          "gemeinde": "Kunta",
+          "tour": "Tour"
+        },
+        "data_description": {
+          "gebiet": "Kaupunginosasi tai kunnan osa.",
+          "gemeinde": "Kuntasi nimi palveluntarjoajan verkkosivuston mukaisesti."
+        }
       },
       "args_regioentsorgung_de": {
         "title": "Määritä lähde",
@@ -15086,50 +15147,6 @@
         }
       },
       "reconfigure_ics_kelkheim_de": {
-        "title": "Määritä lähde uudelleen",
-        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalenterin nimi",
-          "file": "File",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Method",
-          "offset": "Offset",
-          "params": "Params",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "URL",
-          "verify_ssl": "Verify Ssl",
-          "version": "Version",
-          "year_field": "Year Field"
-        },
-        "data_description": {}
-      },
-      "args_ics_knittel_entsorgung_com": {
-        "title": "Määritä lähde",
-        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalenterin nimi",
-          "file": "File",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Method",
-          "offset": "Offset",
-          "params": "Params",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "URL",
-          "verify_ssl": "Verify Ssl",
-          "version": "Version",
-          "year_field": "Year Field"
-        },
-        "data_description": {
-          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä."
-        }
-      },
-      "reconfigure_ics_knittel_entsorgung_com": {
         "title": "Määritä lähde uudelleen",
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
@@ -18968,11 +18985,13 @@
         "data": {
           "calendar_title": "Kalenterin nimi",
           "city": "Kunta",
+          "housenumber": "Talon numero",
           "street": "Katu"
         },
         "data_description": {
           "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
           "city": "Kuntasi nimi palveluntarjoajan verkkosivuston mukaisesti.",
+          "housenumber": "Talon numero.",
           "street": "Kadun nimi."
         }
       },
@@ -18982,10 +19001,12 @@
         "data": {
           "calendar_title": "Kalenterin nimi",
           "city": "Kunta",
+          "housenumber": "Talon numero",
           "street": "Katu"
         },
         "data_description": {
           "city": "Kuntasi nimi palveluntarjoajan verkkosivuston mukaisesti.",
+          "housenumber": "Talon numero.",
           "street": "Kadun nimi."
         }
       },
@@ -19998,6 +20019,33 @@
           "zone": "Vyöhyke"
         },
         "data_description": {}
+      },
+      "args_amaroma_it": {
+        "title": "Määritä lähde",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "house_number": "Talon numero",
+          "street": "Katu"
+        },
+        "data_description": {
+          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
+          "house_number": "Talon numero.",
+          "street": "Kadun nimi."
+        }
+      },
+      "reconfigure_amaroma_it": {
+        "title": "Määritä lähde uudelleen",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "house_number": "Talon numero",
+          "street": "Katu"
+        },
+        "data_description": {
+          "house_number": "Talon numero.",
+          "street": "Kadun nimi."
+        }
       },
       "args_amsa_it": {
         "title": "Määritä lähde",
@@ -37180,6 +37228,8 @@
       "preset_selected": "Et voi valita esiasetusta ja antaa omia arvoja samanaikaisesti.",
       "sensor_name_empty": "Anturin nimi ei voi olla tyhjä. Anna nimi.",
       "dedicated_calendar_title_without_use_dedicated_calendar": "Et voi antaa oman kalenterin nimeä ottamatta omaa kalenteria käyttöön.",
+      "invalid_waste_type_mode": "Valitse kelvollinen jätelajin tila.",
+      "waste_type_selection_conflict": "Muuta yleisnäkymää tai käytä lisävalintaa, älä molempia yhtä aikaa.",
       "invalid_sensor": "Tarkista anturin asetukset, mallit ja #RRGGBB-väri."
     }
   },
@@ -37212,7 +37262,8 @@
           "use_dedicated_calendar": "Käytä omaa kalenteria",
           "day_offset": "Päivämäärän siirto (vain tämä tyyppi)",
           "dedicated_calendar_title": "Oman kalenterin nimi",
-          "color": "Väri (#RRGGBB; tyhjä = oletus)"
+          "reset_fields": "Palauta yksittäiset asetukset (valinnainen)",
+          "color": "Väri"
         },
         "data_description": {
           "delete": "Poista tämä mukautus.",
@@ -37222,7 +37273,8 @@
           "picture": "Jätelajin kuvan polku.",
           "use_dedicated_calendar": "Valitse, jos tällä jätelajilla tulee olla oma kalenterientiteetti.",
           "day_offset": "Siirtää tämän jätetyypin päivämääriä näin monella päivällä (voi olla negatiivinen, esim. -1 = yhtä päivää aiemmin). Korvaa tälle tyypille lähteen päivämäärän siirron. Jätä tyhjäksi käyttääksesi lähteen päivämäärän siirtoa.",
-          "dedicated_calendar_title": "Oman kalenterientiteetin nimi."
+          "dedicated_calendar_title": "Oman kalenterientiteetin nimi.",
+          "reset_fields": "Valitut asetukset palautetaan oletusarvoihin, vaikka yllä olisi annettu arvo. Muut muutokset otetaan käyttöön normaalisti."
         }
       },
       "source_settings": {
@@ -37382,6 +37434,16 @@
     "sensor_select": {
       "options": {
         "sensor_select_add_new": "Lisää uusi anturi"
+      }
+    },
+    "customize_reset_fields": {
+      "options": {
+        "alias": "Alias",
+        "icon": "Kuvake",
+        "picture": "Kuva",
+        "color": "Väri",
+        "dedicated_calendar_title": "Erillisen kalenterin nimi",
+        "day_offset": "Päiväsiirtymä"
       }
     },
     "state_format": {
