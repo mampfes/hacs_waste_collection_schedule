@@ -3689,6 +3689,48 @@ class TestToolkitParsers:
         assert parse("30 Dec") == datetime.date(2026, 12, 30)
         assert parse("08 Jan") == datetime.date(2027, 1, 8)
 
+    @pytest.mark.parametrize(
+        "today, months, dates",
+        [
+            # December lists January and February, which are next year's.
+            (
+                "2026-12-24",
+                ("December", "January", "February"),
+                ((2026, 12), (2027, 1), (2027, 2)),
+            ),
+            # In early January a December date still listed is last year's.
+            (
+                "2027-01-02",
+                ("December", "January", "February"),
+                ((2026, 12), (2027, 1), (2027, 2)),
+            ),
+            (
+                "2027-06-15",
+                ("June", "July", "August"),
+                ((2027, 6), (2027, 7), (2027, 8)),
+            ),
+        ],
+    )
+    def test_plano_gov_dates_the_year_less_collections(self, today, months, dates):
+        import datetime
+
+        from waste_collection_schedule.source import plano_gov
+
+        attrs = {}
+        for suffix, month in zip(("CURR", "NEXT1", "NEXT2"), months, strict=True):
+            attrs[f"BLKY_{suffix}"] = f"{month} 13"
+            attrs[f"REC_{suffix}"] = f"{month} 11, 25"
+
+        with freeze_time(today):
+            source = plano_gov.Source(objectId="72866")
+            found = sorted(source.preprocess([attrs], source))
+
+        assert found == sorted(
+            (datetime.date(year, month, day), key)
+            for year, month in dates
+            for day, key in ((13, "BULKY"), (11, "RECYCLE"), (25, "RECYCLE"))
+        )
+
     def test_text_grouped_dates_reads_month_names(self):
         import datetime
 

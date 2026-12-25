@@ -1,7 +1,7 @@
 import datetime
 from typing import Any, ClassVar, final
 
-from waste_collection_schedule import recurrence
+from waste_collection_schedule import date_parsers, recurrence
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import text_field
@@ -46,19 +46,19 @@ def _where(**params: Any) -> str:
     return f"OBJECTID={params['objectId']}"
 
 
-def _parse_month_day(value: str, year: int) -> datetime.date:
-    """Parse a bare "Month Day" string (e.g. 'January 1'), tacking on a year."""
-    return datetime.datetime.strptime(f"{value.strip()} {year}", "%B %d %Y").date()
+# The city prints "January 13" with no year, for dates up to a few months either
+# side of today: pick the year nearest today.
+_parse_month_day = date_parsers.nearest_year("%B %d")
 
 
-def _bulky_dates(attrs: dict, year: int):
+def _bulky_dates(attrs: dict):
     for field_name in ("BLKY_CURR", "BLKY_NEXT1", "BLKY_NEXT2"):
         value = attrs.get(field_name)
         if value:
-            yield _parse_month_day(value, year)
+            yield _parse_month_day(value)
 
 
-def _recycle_dates(attrs: dict, year: int):
+def _recycle_dates(attrs: dict):
     """Parse REC_CURR/NEXT1/NEXT2: a "Month Day[, Day[, Day]]" string, one
     collection per comma-separated day, all sharing the first day's month."""
     for field_name in ("REC_CURR", "REC_NEXT1", "REC_NEXT2"):
@@ -66,12 +66,10 @@ def _recycle_dates(attrs: dict, year: int):
         if not value:
             continue
         parts = value.split(",")
-        first = _parse_month_day(parts[0], year)
+        first = _parse_month_day(parts[0])
         yield first
         for extra_day in parts[1:]:
-            yield datetime.datetime.strptime(
-                f"{first.month} {extra_day} {year}", "%m %d %Y"
-            ).date()
+            yield first.replace(day=int(extra_day))
 
 
 def _describe(attrs, source):
@@ -87,10 +85,10 @@ def _describe(attrs, source):
             weeks,
         )
 
-    for collection_date in _bulky_dates(attrs, today.year):
+    for collection_date in _bulky_dates(attrs):
         yield Schedule("BULKY", collection_date, count=1)
 
-    for collection_date in _recycle_dates(attrs, today.year):
+    for collection_date in _recycle_dates(attrs):
         yield Schedule("RECYCLE", collection_date, count=1)
 
 
