@@ -1,0 +1,112 @@
+"""GEO-Csobánc Kft., formerly NHSZ Tapolca Nonprofit Kft. (Hungary).
+
+About 44 settlements around Tapolca, Sümeg and Badacsony in Veszprém county
+and its surroundings. One page (``/hulladeknaptarak``) links a PDF per
+settlement and year; the link text names both ("Bazsi - Hulladéknaptár - 2027",
+"8297 - Tapolca - Hulladéknaptár - 2027"). The file names and folders are not
+regular, so only the link text is read. Every year from the current one on is
+read (the newest when none is current). nhsztapolca.hu redirects to this site.
+
+Badacsonytomaj and Tapolca have one calendar per postal code, so far with the
+same collection days. The name alone selects the lowest code; the name with
+its code in front ("8261 Badacsonytomaj") selects that calendar.
+
+The calendars are MOHU-template PDFs, read by
+:class:`~waste_collection_schedule.service.HuCalendarGrid.GridCalendarParser`.
+The recyclable and most garden waste days are printed as rules in words
+("MINDEN HÓNAP ELSŐ PÉNTEK"), with the holiday moves listed under the table.
+
+Limits: Tapolca and Sümeg print the mixed-waste day per street on the back
+page, which is not read; Tapolca's recyclables row describes two collection
+systems and is not read either.
+"""
+
+from __future__ import annotations
+
+import re
+from typing import Any, ClassVar, final
+from urllib.parse import urljoin
+
+from waste_collection_schedule import parsers, retrievers
+from waste_collection_schedule import waste_types as wt
+from waste_collection_schedule.base_source import BaseSource
+from waste_collection_schedule.config_params import municipality
+from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.transformers import ICSTransformer
+
+_CALENDARS_URL = "https://geo-tapolca.hu/hulladeknaptarak"
+# "Bazsi - Hulladéknaptár - 2027", "8257 - Badacsonytomaj - Hulladéknaptár - 2027"
+_LINK_TEXT = re.compile(
+    r"^\s*(?:(\d{4})\s*-\s*)?(.+?)\s*-\s*Hulladéknaptár\s*-\s*(20\d\d)\s*$"
+)
+
+
+def _calendars(response: Any, *_keys: Any, **params: Any) -> list[str]:
+    """The settlement's calendars, told apart from the others by the link text."""
+    found: dict[str, dict[int, str]] = {}
+    for anchor in parsers.HtmlParser("a[href]")(response):
+        match = _LINK_TEXT.match(anchor.get_text())
+        if not match:
+            continue
+        code, name, year = match.groups()
+        url = urljoin(str(response.url), str(anchor["href"]))
+        # The lowest postal code is linked first and stands for the bare name.
+        found.setdefault(name, {}).setdefault(int(year), url)
+        if code:
+            found.setdefault(f"{code} {name}", {})[int(year)] = url
+    if not found:
+        raise ValueError(f"no waste calendar linked on {response.url}")
+    return grid.current_calendars(found, params.get("municipality"))
+
+
+@final
+class Source(BaseSource):
+    TITLE = "GEO-Csobánc Kft. (formerly NHSZ Tapolca)"
+    DESCRIPTION = (
+        "Source for GEO-Csobánc Kft. (formerly NHSZ Tapolca and GEO-Tapolca) "
+        "waste calendars: settlements around Tapolca, Sümeg and Badacsony, "
+        "Hungary."
+    )
+    URL = "https://geo-tapolca.hu"
+    COUNTRY = "hu"
+    SOURCE_CODEOWNERS: ClassVar[list] = ["@adkulik"]
+    RAISE_ON_EMPTY = True
+
+    WASTE_TYPES: ClassVar[list] = [wt.GENERAL_WASTE, wt.RECYCLABLES, wt.GARDEN_WASTE]
+
+    TEST_CASES: ClassVar[dict] = {
+        "Bazsi": {"municipality": "Bazsi"},
+        "Salföld": {"municipality": "salfold"},
+        "Badacsonytomaj 8261": {"municipality": "8261 Badacsonytomaj"},
+    }
+
+    ERROR_TEST_CASES: ClassVar[dict] = {
+        "Unknown settlement": {"municipality": "Nincsilyen"},
+    }
+
+    PARAMS = (municipality(),)
+
+    HOWTO: ClassVar[dict] = {
+        "en": (
+            "Enter your settlement as listed on "
+            "https://geo-tapolca.hu/hulladeknaptarak (accents optional, e.g. "
+            "'Salföld'). For Badacsonytomaj and Tapolca you can put the postal "
+            "code in front, as listed (e.g. '8261 Badacsonytomaj'). The "
+            "mixed waste day of Tapolca and Sümeg depends on the street and is "
+            "not supported, nor are Tapolca's recyclables."
+        ),
+    }
+
+    retrieve = retrievers.FanOutRetriever(
+        prepare=retrievers.Lookup(_CALENDARS_URL, pick=_calendars),
+        targets=lambda source, urls: urls,
+        fetch=retrievers.Request(lambda url, urls, **_: url),
+    )
+    parse = grid.GridCalendarParser(district=None)
+    transform = ICSTransformer(
+        type_value_map={
+            grid.MIXED: wt.GENERAL_WASTE,
+            grid.SELECTIVE: wt.RECYCLABLES,
+            grid.GREEN: wt.GARDEN_WASTE,
+        }
+    )
