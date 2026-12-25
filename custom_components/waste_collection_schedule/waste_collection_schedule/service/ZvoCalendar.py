@@ -1,0 +1,234 @@
+"""ZVO Entsorgung - Zweckverband Ostholstein calendar retriever.
+
+The provider serves its calendar from two APIs. ``/api/wastecollection`` is the
+one this source used to read: it still answers, but it stopped taking new dates
+at the end of 2026. The calendar on the website now comes from
+``/api/wastecollectionNEW/calendar``, which publishes one year at a time through
+a city -> district -> street -> house number cascade. Both are read, so the
+remaining dates of the year that is running and the dates of the year that has
+just been published are both in the calendar.
+"""
+
+from datetime import date
+from typing import TYPE_CHECKING, Any
+
+from waste_collection_schedule.exceptions import (
+    SourceArgumentNotFound,
+    SourceArgumentNotFoundWithSuggestions,
+)
+
+if TYPE_CHECKING:
+    from waste_collection_schedule.base_source import BaseSource
+
+API_URL = "https://www.zvo.com/api/wastecollection"
+CALENDAR_URL = "https://www.zvo.com/api/wastecollectionNEW/calendar"
+
+# The calendar API's own keys. Two keys can share one label: the 2-weekly and
+# the 4-weekly residual bin are the same waste type on a different cycle.
+LABEL_BY_KEY = {
+    "yellow": "Gelbe Tonne",
+    "bio": "Biotonne",
+    "residual2w": "Restmülltonne",
+    "residual4w": "Restmülltonne",
+    "paper": "Papiertonne",
+    "christmasTree": "Tannenbaumabfuhr",
+}
+
+LEGACY_LABELS = ("Gelbe Tonne", "Biotonne", "Restmülltonne")
+
+
+def _payload(response: Any) -> Any:
+    response.raise_for_status()
+    return response.json()
+
+
+def _match(items: list[dict], wanted: str, field: str) -> dict:
+    """The item named ``wanted``, or the error that tells the user what is there."""
+    for item in items:
+        if item["name"].casefold() == wanted.casefold():
+            return item
+    suggestions = [
+        item["name"] for item in items if wanted.casefold() in item["name"].casefold()
+    ]
+    if suggestions:
+        raise SourceArgumentNotFoundWithSuggestions(field, wanted, suggestions)
+    raise SourceArgumentNotFound(field, wanted)
+
+
+class ZvoCalendarRetriever:
+    """Retrieve ZVO collection dates from the new calendar API and legacy API."""
+
+    def __call__(self, source: "BaseSource") -> list[tuple[date, str]]:
+        cutoff = date.today().replace(month=1, day=1)
+        try:
+            rows = self._calendar_rows(source, cutoff)
+        except SourceArgumentNotFound as calendar_error:
+            # A town the new calendar does not know (it is a district there
+            # now) can still be in the old one, so its dates are worth
+            # returning before the address is called unknown.
+            legacy = self._legacy_rows(source, cutoff)
+            if legacy:
+                return sorted(set(legacy))
+            raise calendar_error from None
+        # The old API is a supplement: a village it does not list must not
+        # take the whole calendar down with it.
+        rows.extend(self._legacy_rows(source, cutoff))
+        return sorted(set(rows))
+
+    # --- the year-scoped calendar API the website uses ---
+
+    def _calendar_rows(
+        self, source: "BaseSource", cutoff: date
+    ) -> list[tuple[date, str]]:
+        response = source.session.get(
+            f"{CALENDAR_URL}/cities",
+            params={"year": self._calendar_year(source)},
+            timeout=30,
+        )
+        city = _match(_payload(response), source.params["city"], "city")
+
+        district_id, street_id = self._street(source, city["id"])
+        numbers = _payload(
+            source.session.get(
+                f"{CALENDAR_URL}/housenumbers",
+                params={
+                    "year": self._calendar_year(source),
+                    "district": district_id,
+                    "street": street_id,
+                },
+                timeout=30,
+            )
+        )
+        number = _match(numbers, source.params["housenumber"], "housenumber")
+        calendar = _payload(
+            source.session.get(f"{CALENDAR_URL}/dates/{number['id']}", timeout=30)
+        )
+
+        rows = []
+        for waste_type in calendar.get("wasteTypes", []):
+            label = LABEL_BY_KEY.get(waste_type["key"])
+            if label is None:
+                continue
+            rows.extend(
+                (date.fromisoformat(day), label)
+                for day in waste_type.get("dates", [])
+                if date.fromisoformat(day) >= cutoff
+            )
+        return rows
+
+    def _calendar_year(self, source: "BaseSource") -> int:
+        """The year the calendar API publishes, which is not always this one.
+
+        The provider publishes next year's calendar in the autumn and only then
+        fills it, so the year is read from the API rather than assumed.
+        """
+        for year in (date.today().year, date.today().year + 1):
+            response = source.session.get(
+                f"{CALENDAR_URL}/cities", params={"year": year}, timeout=30
+            )
+            if _payload(response):
+                return year
+        return date.today().year + 1
+
+    def _street(self, source: "BaseSource", city_id: int) -> tuple[int, int]:
+        """The district and street ids for the requested street.
+
+        A city holds several districts and the street list is per district, so
+        the street is what picks the district. A name that matches in more than
+        one district prefers the district named like the city.
+        """
+        year = self._calendar_year(source)
+        districts = _payload(
+            source.session.get(
+                f"{CALENDAR_URL}/districts",
+                params={"year": year, "city": city_id},
+                timeout=30,
+            )
+        )
+        if not districts:
+            raise SourceArgumentNotFound("city", source.params["city"])
+        matches = []
+        for district in districts:
+            streets = _payload(
+                source.session.get(
+                    f"{CALENDAR_URL}/streets",
+                    params={"year": year, "district": district["id"]},
+                    timeout=30,
+                )
+            )
+            for street in streets:
+                if street["name"].casefold() == source.params["street"].casefold():
+                    matches.append((district, street))
+        if not matches:
+            _match(
+                _payload(
+                    source.session.get(
+                        f"{CALENDAR_URL}/streets",
+                        params={"year": year, "district": districts[0]["id"]},
+                        timeout=30,
+                    )
+                ),
+                source.params["street"],
+                "street",
+            )
+            raise SourceArgumentNotFound("street", source.params["street"])
+        named = [
+            match
+            for match in matches
+            if match[0]["name"].casefold() == source.params["city"].casefold()
+        ]
+        district, street = (named or matches)[0]
+        return district["id"], street["id"]
+
+    # --- the 2.x API, which still holds the dates of the year it covered ---
+
+    def _legacy_rows(
+        self, source: "BaseSource", cutoff: date
+    ) -> list[tuple[date, str]]:
+        """The dates the old API still holds, and nothing when it cannot help.
+
+        The old API lists villages as their own towns with their own street
+        lists, and those lists do not always carry the street the new calendar
+        knows, so a miss here means "no old dates", never an error.
+        """
+        cities = _payload(source.session.get(f"{API_URL}/cities", timeout=30))
+        try:
+            city = _match(cities, source.params["city"], "city")
+        except SourceArgumentNotFound:
+            return []
+        streets = _payload(
+            source.session.post(
+                f"{API_URL}/streets", json={"city": city["id"]}, timeout=30
+            )
+        )
+        try:
+            street = _match(streets, source.params["street"], "street")
+        except SourceArgumentNotFound:
+            return []
+        collections = _payload(
+            source.session.post(
+                f"{API_URL}/wastecollection",
+                json={"city": city["id"], "street": street["id"]},
+                timeout=30,
+            )
+        )
+        if not collections:
+            return []
+        latest = max(collections, key=lambda item: item["tstamp"])
+        dates = _payload(
+            source.session.post(
+                f"{API_URL}/wastecollectiondates",
+                json={"collection": latest["id"]},
+                timeout=30,
+            )
+        )
+        rows = []
+        for item in dates:
+            day = date.fromisoformat(item["collect_date"]["date"][:10])
+            if day < cutoff:
+                continue
+            labels = list(LEGACY_LABELS)
+            if item["color"] == latest["color"]:
+                labels.append("Papiertonne")
+            rows.extend((day, label) for label in labels)
+        return rows
