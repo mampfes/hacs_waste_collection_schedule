@@ -242,6 +242,36 @@ def test_customize_reset_labels_match_form_fields():
         assert "customize_select" not in translated["config"]["step"]
 
 
+@pytest.mark.parametrize("language", ["de", "fr"])
+@pytest.mark.parametrize("context", ["config", "options"])
+def test_customize_form_translation_is_complete(language, context):
+    """Keep every customization label, help text and formatting variable."""
+    root = pathlib.Path(__file__).resolve().parent.parent
+    directory = root / "custom_components/waste_collection_schedule/translations"
+    english = json.loads((directory / "en.json").read_text(encoding="utf-8"))
+    translated = json.loads(
+        (directory / f"{language}.json").read_text(encoding="utf-8")
+    )
+    expected = english[context]["step"]["customize"]
+    actual = json.loads(json.dumps(translated[context]["step"]["customize"]))
+
+    def placeholders(value):
+        return {field for _, field, _, _ in Formatter().parse(value) if field}
+
+    for key in ("title", "description"):
+        assert actual[key].strip()
+        assert placeholders(actual[key]) == placeholders(expected[key])
+    for group in ("data", "data_description"):
+        assert actual[group].keys() == expected[group].keys()
+        for key, value in actual[group].items():
+            assert value.strip()
+            assert placeholders(value) == placeholders(expected[group][key])
+
+    for _ in range(2):
+        apply_sensor_translations(translated, language)
+        assert translated[context]["step"]["customize"] == actual
+
+
 # (source_id, expects_howto)
 _CONVERTED_SOURCES = [
     ("launceston_tas_gov_au", True),
