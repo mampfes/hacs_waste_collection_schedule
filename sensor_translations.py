@@ -229,6 +229,10 @@ CUSTOMIZE_UI_HINTS = {
         "Kolore lehenetsia berreskuratzeko, hautatu Kolorea berrezartzeko zerrendan.",
         "Aukeratu modu bat hondakin mota bakoitzerako. Erabili arauen hautaketa aurreratua bereizita hornitzailearen etiketak edo komodinak dituzten ereduak konfiguratzeko.",
     ),
+    "hu": (
+        "Az alapértelmezett szín visszaállításához válaszd a Szín lehetőséget a visszaállítási listában.",
+        "Válassz módot minden hulladékfajtához. A szolgáltatói megnevezések és a helyettesítő karakteres minták beállításához használd külön a speciális szabálykijelölést.",
+    ),
 }
 
 

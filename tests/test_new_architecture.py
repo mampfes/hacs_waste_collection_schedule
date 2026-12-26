@@ -11622,6 +11622,19 @@ class TestSourceSessionImpersonation:
             _ = BaseSource().session
             factory.assert_called_once_with(impersonate="chrome")
 
+    def test_configured_http_version_is_used_for_the_session(self):
+        from curl_cffi import CurlHttpVersion
+        from waste_collection_schedule.base_source import BaseSource
+
+        class Http11Source(BaseSource):
+            HTTP_VERSION = "1.1"
+
+        with patch("curl_cffi.requests.Session") as factory:
+            _ = Http11Source().session
+            factory.assert_called_once_with(
+                impersonate="chrome", http_version=CurlHttpVersion.V1_1
+            )
+
 
 class TestSelectedRetrieval:
     def test_only_selected_flow_runs(self):

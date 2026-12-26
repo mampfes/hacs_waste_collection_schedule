@@ -1,0 +1,163 @@
+"""Zalai Közszolgáltató Nonprofit Kft. (ZKN; Zala county and nearby, Hungary).
+
+The "Hulladéknaptárak" article links one PDF per settlement, the settlement
+name being the link text ("ALIBÁNFA"): ZKN's own settlements first, then the
+Lenti area served by its subcontractor Lenti Hulladékkezelő Kft. The folder of
+the files carries the two-digit year (``/images/telepules26/alibanfa.pdf``),
+so next year's calendars are picked up as soon as they are linked.
+
+The calendars are MOHU-template PDFs, read by
+:class:`~waste_collection_schedule.service.HuCalendarGrid.GridCalendarParser`.
+Some calendars have rows for parts of the settlement and need the ``district``
+parameter with the full printed names, separated by ";" where the waste types
+name them differently: Bocfölde ("Normál utcákban" or "Szűk utcákban", the
+narrow streets listed in the calendar), Csatár (the same two names, for the
+mixed waste day), Sárhida ("Sárhida; Normál utcákban" or
+"szűk utcák; Szűk utcákban"), Vasvár ("KELET" or "NYUGAT") and Lenti (also covered by
+``lentihuke_hu``; no mixed waste dates, and "Városrészek" gets garden waste
+only).
+
+Vasvár's mixed-waste day depends on the street: with ``street`` (as printed in
+the list on the back page; ``house_number`` where the two sides of the street
+belong to different districts) those dates are added, and the list's side of
+the street serves as ``district``. The days are those of family houses.
+
+Zalaegerszeg's calendar has no month table: the days depend on the street,
+listed in an appendix. With the ``street`` parameter (as printed there) the
+mixed-waste dates are returned, the recyclables dates for most streets and the
+garden waste dates for many; without it the town is rejected with an argument
+error. The list gives the days of family houses, blocks of flats are collected
+more often and are not covered.
+
+1 January is left out when the calendar does not say what happens on that day.
+"""
+
+from __future__ import annotations
+
+import re
+from typing import Any, ClassVar, final
+from urllib.parse import urljoin
+
+from waste_collection_schedule import lookups, parsers, retrievers
+from waste_collection_schedule import waste_types as wt
+from waste_collection_schedule.base_source import BaseSource
+from waste_collection_schedule.config_params import (
+    district,
+    house_number,
+    municipality,
+    street,
+)
+from waste_collection_schedule.exceptions import SourceArgumentException
+from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.transformers import ICSTransformer
+
+_CALENDARS_URL = "https://www.zkn.hu/index.php/tevekenysegek/hulladeknaptarak"
+# "/images/telepules26/alibanfa.pdf": the calendars of 2026.
+_CALENDAR = re.compile(r"/telepules(\d\d)/[^/]+\.pdf$", re.IGNORECASE)
+# Calendars without a month table: a street plan, only usable with a street.
+_STREET_PLANS = {"zalaegerszeg"}
+
+
+def _calendars(response: Any, *_keys: Any, **params: Any) -> list[str]:
+    """The settlement's calendars: "<a href=".../telepules26/x.pdf">NAME</a>"."""
+    wanted = params.get("municipality")
+    if lookups.normalize_loose(wanted) in _STREET_PLANS and not params.get("street"):
+        raise SourceArgumentException(
+            "street",
+            f"The calendar of {wanted} gives the collection days street by "
+            "street: enter your street as printed in its street list.",
+        )
+    found: dict[str, dict[int, str]] = {}
+    for anchor in parsers.HtmlParser("a[href]")(response):
+        year = _CALENDAR.search(str(anchor["href"]).split("?")[0])
+        name = anchor.get_text(" ", strip=True)
+        if year and name:
+            url = urljoin(str(response.url), str(anchor["href"]))
+            found.setdefault(name.title(), {}).setdefault(2000 + int(year[1]), url)
+    if not found:
+        raise ValueError(f"no waste calendar linked on {response.url}")
+    return grid.current_calendars(found, wanted)
+
+
+@final
+class Source(BaseSource):
+    TITLE = "Zalai Közszolgáltató Nonprofit Kft. (ZKN)"
+    DESCRIPTION = (
+        "Source for Zalai Közszolgáltató Nonprofit Kft. waste calendars: "
+        "settlements around Zalaegerszeg, Lenti, Zalalövő, Vasvár and "
+        "Őriszentpéter in western Hungary."
+    )
+    URL = "https://www.zkn.hu"
+    COUNTRY = "hu"
+    SOURCE_CODEOWNERS: ClassVar[list] = ["@adkulik"]
+    RAISE_ON_EMPTY = True
+
+    WASTE_TYPES: ClassVar[list] = [wt.GENERAL_WASTE, wt.RECYCLABLES, wt.GARDEN_WASTE]
+
+    TEST_CASES: ClassVar[dict] = {
+        "Csöde": {"municipality": "Csöde"},
+        "Zalalövő": {"municipality": "zalalovo"},
+        "Hegyhátszentjakab": {"municipality": "Hegyhátszentjakab"},
+        "Zalaegerszeg Ady Endre utca": {
+            "municipality": "Zalaegerszeg",
+            "street": "Ady Endre utca",
+        },
+        "Sárhida": {"municipality": "Sárhida", "district": "Sárhida; Normál utcákban"},
+        "Vasvár KELET": {"municipality": "Vasvár", "district": "KELET"},
+        "Vasvár Alkotmány utca": {
+            "municipality": "Vasvár",
+            "street": "Alkotmány utca",
+        },
+    }
+
+    ERROR_TEST_CASES: ClassVar[dict] = {
+        "Vasvár without district": {"municipality": "Vasvár"},
+        "Zalaegerszeg (street plan)": {"municipality": "Zalaegerszeg"},
+        "Zalaegerszeg unknown street": {
+            "municipality": "Zalaegerszeg",
+            "street": "Nincsilyen utca",
+        },
+    }
+
+    PARAMS = (
+        municipality(),
+        district(optional=True),
+        street(optional=True),
+        house_number(optional=True),
+    )
+
+    HOWTO: ClassVar[dict] = {
+        "en": (
+            "Enter your settlement as listed on "
+            "https://www.zkn.hu/index.php/tevekenysegek/hulladeknaptarak "
+            "(accents optional, e.g. 'Alibánfa'). Leave 'District' empty except "
+            "for Bocfölde and Csatár ('Normál utcákban' or 'Szűk utcákban', the "
+            "narrow streets are listed in the calendar), Sárhida "
+            "('Sárhida; Normál utcákban' or 'szűk utcák; Szűk utcákban') and "
+            "Vasvár ('KELET' or 'NYUGAT', the side of your street in the "
+            "calendar's street list). In Vasvár you can instead enter 'Street' "
+            "as printed in that list (e.g. 'Alkotmány utca'): this also adds "
+            "the mixed waste dates of family houses; add 'House number' where "
+            "the two sides of the street differ. "
+            "For Zalaegerszeg enter the street as printed "
+            "in the calendar's street list (e.g. 'Ady Endre utca'); this gives the "
+            "mixed waste dates and, for most streets, the recyclables and garden "
+            "waste dates. The list gives the days of family houses; "
+            "blocks of flats are collected more often and are not covered. For Lenti "
+            "use the Lenti Hulladékkezelő Kft. source."
+        ),
+    }
+
+    retrieve = retrievers.FanOutRetriever(
+        prepare=retrievers.Lookup(_CALENDARS_URL, pick=_calendars),
+        targets=lambda source, urls: urls,
+        fetch=retrievers.Request(lambda url, urls, **_: url),
+    )
+    parse = grid.GridCalendarParser(street="street", house_number="house_number")
+    transform = ICSTransformer(
+        type_value_map={
+            grid.MIXED: wt.GENERAL_WASTE,
+            grid.SELECTIVE: wt.RECYCLABLES,
+            grid.GREEN: wt.GARDEN_WASTE,
+        }
+    )
