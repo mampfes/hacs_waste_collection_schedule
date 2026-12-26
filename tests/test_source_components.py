@@ -351,6 +351,96 @@ def test_anne_arundel_clips_the_window_after_moves():
     assert date(2026, 12, 25) not in dates
 
 
+_CHARLOTTE_HOLIDAYS = """
+<h1>2026 Holiday Collection Schedule</h1>
+<div class="tile-menu-item"><h3>Labor Day</h3><ul>
+<li>The city will be closed Monday, Sept. 7, and there will be no collection</li>
+<li>Crews will begin collecting Monday and Tuesday routes starting Tuesday, Sept. 8,
+and continue through the week until all routes are complete</li>
+<li>Collection will occur from Tuesday through Friday, and there is no Saturday collection</li>
+<li>No yard waste will be collected this week</li></ul></div>
+<div class="tile-menu-item"><h3>Thanksgiving</h3><ul>
+<li>The city will be closed Thursday, Nov. 26, and there will be no collection</li>
+<li>Service will operate on a one-day delay for Thursday and Friday routes with
+Friday collections occurring on Saturday, Nov. 28</li></ul></div>
+"""
+
+
+def _charlotte_tags(html, selector):
+    from bs4 import BeautifulSoup
+
+    return BeautifulSoup(html, "html.parser").select(selector)
+
+
+def test_charlotte_reads_published_holiday_rules():
+    from waste_collection_schedule.source.charlotte_nc_us import _holiday_rules
+
+    rules = _holiday_rules(_charlotte_tags(_CHARLOTTE_HOLIDAYS, "h1, .tile-menu-item"))
+    assert rules.year == 2026
+    assert rules.shifts == {
+        date(2026, 9, 7): date(2026, 9, 8),
+        date(2026, 11, 26): date(2026, 11, 27),
+        date(2026, 11, 27): date(2026, 11, 28),
+    }
+    assert rules.no_yard_waste == {date(2026, 9, 7)}
+
+
+@pytest.mark.parametrize(
+    ("old", "new"),
+    [
+        ("No yard waste will be collected this week", "Yard waste is on Sunday"),
+        ("closed Monday, Sept. 7", "closed Monday, Sept. 8"),
+        ("one-day delay", "two-day delay"),
+        ("2026 Holiday", "Holiday"),
+        ("tile-menu-item", "other"),
+    ],
+)
+def test_charlotte_rejects_holiday_rules_it_cannot_read(old, new):
+    from waste_collection_schedule.response_shape import ResponseShapeError
+    from waste_collection_schedule.source.charlotte_nc_us import _holiday_rules
+
+    html = _CHARLOTTE_HOLIDAYS.replace(old, new)
+    with pytest.raises(ResponseShapeError):
+        _holiday_rules(_charlotte_tags(html, "h1, .tile-menu-item"))
+
+
+def test_charlotte_applies_color_weeks_and_holidays():
+    from freezegun import freeze_time
+    from waste_collection_schedule.source.charlotte_nc_us import _collection_records
+
+    months = _charlotte_tags(
+        """<div class="month"><h3>September 2026</h3>
+        <div class="week green">Sept. 1-5 : Green Week</div>
+        <div class="week orange">Sept. 6-12* : Orange Week</div>
+        <div class="week green">Sept. 13-19: Green Week</div></div>""",
+        ".month",
+    )
+    record = {
+        "routes": [
+            {"WORK_ZONE": "GARBAGE", "WORK_DAY": "MON"},
+            {"WORK_ZONE": "YARD WASTE", "WORK_DAY": "MON"},
+            {
+                "WORK_ZONE": "RECYCLING",
+                "WORK_DAY": "MON",
+                "ROUTE_NOTE": "MON Collection for Recycling on ORANGE week",
+            },
+        ],
+        "recycling": months,
+        "holidays": _charlotte_tags(_CHARLOTTE_HOLIDAYS, "h1, .tile-menu-item"),
+    }
+    # The delayed pickup is still ahead on the day after the holiday.
+    with freeze_time("2026-09-08"):
+        pickups = _collection_records(record, None)
+    dates = {
+        zone: [p["date"] for p in pickups if p["zone"] == zone]
+        for zone in ("GARBAGE", "YARD WASTE", "RECYCLING")
+    }
+    assert dates["GARBAGE"][:2] == [date(2026, 9, 8), date(2026, 9, 14)]
+    assert dates["YARD WASTE"][0] == date(2026, 9, 14)
+    # Nothing is projected past the last week the city lists.
+    assert dates["RECYCLING"] == [date(2026, 9, 8)]
+
+
 def test_avfallsapp_tyreso_config_flow_and_waste_type_icons() -> None:
     from waste_collection_schedule import Icons
     from waste_collection_schedule.exceptions import (

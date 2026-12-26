@@ -1,0 +1,22 @@
+{
+  "recorded_at": "2026-12-26",
+  "interactions": [
+    {
+      "key": "GET https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates 322d2950ed",
+      "method": "GET",
+      "url": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates",
+      "final_url": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?SingleLine=99999+Hermitage+Rd%2C+Charlotte%2C+NC&outSR=%7B%22wkid%22%3A+4326%7D&maxLocations=1&f=json&outFields=Addr_type",
+      "body": "{\"params\":[[\"SingleLine\",\"99999 Hermitage Rd, Charlotte, NC\"],[\"f\",\"json\"],[\"maxLocations\",\"1\"],[\"outFields\",\"Addr_type\"],[\"outSR\",\"{\\\"wkid\\\": 4326}\"]]}",
+      "status": 200,
+      "encoding": "UTF-8",
+      "headers": {
+        "Content-Type": "application/json;charset=UTF-8"
+      },
+      "content_b64": "eyJzcGF0aWFsUmVmZXJlbmNlIjp7IndraWQiOjQzMjYsImxhdGVzdFdraWQiOjQzMjZ9LCJjYW5kaWRhdGVzIjpbeyJhZGRyZXNzIjoiSGVybWl0YWdlIFJkLCBDaGFybG90dGUsIE5vcnRoIENhcm9saW5hLCAyODIwNyIsImxvY2F0aW9uIjp7IngiOi04MC44Mjc2MTg5MjQzMzQsInkiOjM1LjIwMjQ0Mzc5MzcyNH0sInNjb3JlIjo5My41MiwiYXR0cmlidXRlcyI6eyJBZGRyX3R5cGUiOiJTdHJlZXROYW1lIn0sImV4dGVudCI6eyJ4bWluIjotODAuODI4NjE4OTI0MzM0LCJ5bWluIjozNS4yMDE0NDM3OTM3MjQsInhtYXgiOi04MC44MjY2MTg5MjQzMzQsInltYXgiOjM1LjIwMzQ0Mzc5MzcyNH19XX0="
+    }
+  ],
+  "expected_error": {
+    "type": "SourceArgumentNotFound",
+    "message": "We could not find values for the argument 'address' with the value '99999 Hermitage Rd, Charlotte, NC', please check the spelling and try again."
+  }
+}
