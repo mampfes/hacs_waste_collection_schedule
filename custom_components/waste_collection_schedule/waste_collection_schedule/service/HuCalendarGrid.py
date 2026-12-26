@@ -6665,8 +6665,6 @@ def _marked(day: datetime.date) -> datetime.date:
     return kind(day.year, day.month, day.day)
 
 
-# What tells "X, Y" is a move of X: a word between them, or the "to Saturday"
-# after Y ("újév csütörtök, 01.03. szombatra", "01.02-án szombaton").
 # Gödöllő 2026: "SZERDA / Társasházak: HÉTFŐ, PÉNTEK".
 _HOUSES_AND_FLATS = re.compile(
     rf"\s*(?P<houses>{_DAY_NAME})\s+Társasházak\s*:\s*{_DAY_NAME}"
@@ -6687,6 +6685,8 @@ def _house_rows(text: str, document: Document) -> list[tuple[datetime.date, str,
     return [(when, MIXED, "") for when in sorted(days)]
 
 
+# What tells "X, Y" is a move of X: a word between them, or the "to Saturday"
+# after Y ("újév csütörtök, 01.03. szombatra", "01.02-án szombaton").
 _MOVED_BETWEEN = re.compile(
     rf"helyett|áthelyez|áttéve|{_DAY_NAME}(?:ról|ről)|^\.?-r[óő]l\b", re.IGNORECASE
 )
@@ -8031,8 +8031,9 @@ _SEASON_LINE = re.compile(
     re.IGNORECASE,
 )
 # The provider announced that from 4 January 2027 streets move from Friday to
-# Thursday in these settlements without naming them: from then on a street with
-# a Friday in its table may be out of date.
+# Thursday in these settlements without naming them: in the 2027 calendar a
+# street with a Friday in its table may be out of date. Nothing published tells
+# when the table has been corrected, so this is limited to that calendar year.
 _FRIDAY_MOVED = frozenset({"balatonszepezd", "revfulop", "zanka"})
 _FRIDAY_MOVES_ON = datetime.date(2027, 1, 4)
 
@@ -8125,8 +8126,20 @@ def _season_days(
         for weekday in days:
             dates |= _weekly(weekday, start, end)
     used = frozenset().union(*(days for days, _start, _end in halves))
-    if _letters(document.name) in _FRIDAY_MOVED and 4 in used:
-        dates = {day for day in dates if day < _FRIDAY_MOVES_ON}
+    if (
+        document.year == _FRIDAY_MOVES_ON.year
+        and _letters(document.name) in _FRIDAY_MOVED
+        and 4 in used
+    ):
+        kept = {day for day in dates if day < _FRIDAY_MOVES_ON}
+        if kept != dates:
+            _LOGGER.warning(
+                "%s: mixed waste dates from %s are left out, the provider moves "
+                "some Friday streets to Thursday without naming them",
+                document.name,
+                _FRIDAY_MOVES_ON,
+            )
+        dates = kept
     return dates
 
 

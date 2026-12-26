@@ -89,6 +89,8 @@ Notes:
   `IMPERSONATE = None` only when live verification shows the provider rejects
   that fingerprint (see `blackpool_gov_uk`); this applies to lookup and schedule
   requests alike. Other sources keep the default browser session.
+- Declare `HTTP_VERSION = "1.1"` only when the provider's HTTP/2 responses are
+  broken, typically `curl: (92) Invalid HTTP header field` (see `khg_hu`).
 
 ## Building blocks
 

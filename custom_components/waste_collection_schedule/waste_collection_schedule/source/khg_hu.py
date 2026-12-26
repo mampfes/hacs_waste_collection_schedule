@@ -95,6 +95,8 @@ class Source(BaseSource):
     COUNTRY = "hu"
     SOURCE_CODEOWNERS: ClassVar[list] = ["@adkulik"]
     RAISE_ON_EMPTY = True
+    # Over HTTP/2 the server sends an Upgrade header, which curl rejects (error 92).
+    HTTP_VERSION = "1.1"
 
     WASTE_TYPES: ClassVar[list] = [wt.GENERAL_WASTE, wt.RECYCLABLES, wt.GARDEN_WASTE]
 

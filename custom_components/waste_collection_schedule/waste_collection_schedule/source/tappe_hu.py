@@ -108,7 +108,6 @@ from waste_collection_schedule.transformers import ICSTransformer
 
 _HOME_URL = "https://tappe.hu/"
 
-# var naptar27T1ajax = {"ajaxurl":"https:\/\/tappe.hu\/wp-admin\/admin-ajax.php","nonce":"2681972dbd"};
 # The district list beside a calendar ("Körzet link").
 _ZONE_LIST = re.compile(r"korzet[^/]*\.pdf", re.IGNORECASE)
 # Towns whose list reads completely and matches the calendars' districts. The
@@ -131,6 +130,7 @@ _LIST_TOWNS = frozenset(
     )
 )
 
+# var naptar27T1ajax = {"ajaxurl":"https:\/\/tappe.hu\/wp-admin\/admin-ajax.php","nonce":"2681972dbd"};
 _PERIOD = re.compile(
     r"var\s+naptar((\d\d)\w*?)ajax\s*=\s*\{\s*\"ajaxurl\"\s*:\s*\"([^\"]+)\"\s*,"
     r"\s*\"nonce\"\s*:\s*\"([^\"]+)\"",

@@ -589,3 +589,36 @@ def test_shropshire_scrubber_empties_service_images_and_keeps_schedules():
     scrubbed = json.loads(base64.b64decode(item["content_b64"]))
     body["activeServices"][0]["serviceImage"] = ""
     assert scrubbed == body
+
+
+def test_hu_calendar_scrubber_keeps_text_and_the_request_nonce():
+    import cassette_scrubbers
+
+    page = (
+        b"<!DOCTYPE html><html><head><style>p{}</style><script>track()</script>"
+        b'<script>var naptar27T1ajax = {"ajaxurl":"x","nonce":"1"};</script></head>'
+        b'<body><a style="color:red" href="a.pdf">Elek</a></body></html>'
+    )
+    item = {"content_b64": base64.b64encode(page).decode("ascii")}
+    cassette_scrubbers.SCRUBBERS["tappe_hu"]([item], {}, "2026-12-26")
+    assert base64.b64decode(item["content_b64"]) == (
+        b"<!DOCTYPE html><html><head>"
+        b'<script>var naptar27T1ajax = {"ajaxurl":"x","nonce":"1"};</script></head>'
+        b'<body><a href="a.pdf">Elek</a></body></html>'
+    )
+
+
+def test_bfhullkft_scrubber_keeps_the_own_table_and_all_headings():
+    import cassette_scrubbers
+
+    def fold(name):
+        rows = "".join(f"<tr><td>{name} {n}</td></tr>" for n in range(4))
+        return f"<details><summary>{name}</summary><table>{rows}</table></details>"
+
+    page = "<html>" + fold("Tihany") + fold("Zánka") + "</html>"
+    item = {"content_b64": base64.b64encode(page.encode()).decode("ascii")}
+    cassette_scrubbers.SCRUBBERS["bfhullkft_hu"](
+        [item], {"municipality": "tihany"}, "2026-12-26"
+    )
+    kept = base64.b64decode(item["content_b64"]).decode()
+    assert "Tihany 3" in kept and "Zánka 1" in kept and "Zánka 2" not in kept

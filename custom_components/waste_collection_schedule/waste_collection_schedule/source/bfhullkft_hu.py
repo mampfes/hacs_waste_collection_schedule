@@ -14,8 +14,8 @@ mixed line names for it. A street with an empty winter cell gets no mixed
 dates. Where every street of the table has the same days, no ``street`` is
 needed. A table is only applied to a calendar of a year the page is headed
 with. In Balatonszepezd, Révfülöp and Zánka a street with a Friday gets no
-dates from 4 January 2027 (the provider moves some to Thursday without naming
-them). Holiday changes published only as images on the provider's site are not
+dates from 4 January to the end of 2027, with a warning in the log (the
+provider moves some to Thursday without naming them). Holiday changes published only as images on the provider's site are not
 applied.
 
 Holiday-home owners pay for and are served in the summer period only (the

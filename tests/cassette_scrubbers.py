@@ -17,6 +17,7 @@ from __future__ import annotations
 import base64
 import datetime
 import difflib
+import html
 import json
 import re
 from collections.abc import Callable
@@ -1085,7 +1086,147 @@ def _howard_county_md_us(
         interaction["encoding"] = "utf-8"
 
 
+def _without_font_programs(root: Any) -> None:
+    """Drop what no text or line needs: private data and embedded font programs.
+
+    A font program goes only where the font tells its characters without it (a
+    ``/ToUnicode`` map, or a simple TrueType font with an ``/Encoding``); the
+    widths are in the font dictionary either way.
+    """
+    from pypdf.generic import DictionaryObject, IndirectObject
+
+    seen: set[int] = set()
+    pending: list[Any] = [root]
+    while pending:
+        item = pending.pop()
+        if isinstance(item, IndirectObject):
+            if item.idnum in seen:
+                continue
+            seen.add(item.idnum)
+            item = item.get_object()
+        if isinstance(item, DictionaryObject):
+            for key in ("/PieceInfo", "/Metadata", "/StructTreeRoot", "/Outlines"):
+                item.pop(key, None)
+            told = "/ToUnicode" in item or (
+                item.get("/Subtype") == "/TrueType" and "/Encoding" in item
+            )
+            if item.get("/Type") == "/Font" and told:
+                fonts = [item]
+                for child in item.get("/DescendantFonts") or []:
+                    fonts.append(child.get_object())
+                for font in fonts:
+                    descriptor = font.get("/FontDescriptor")
+                    if descriptor is not None:
+                        for key in ("/FontFile", "/FontFile2", "/FontFile3"):
+                            descriptor.get_object().pop(key, None)
+            pending.extend(v for k, v in item.items() if k != "/Parent")
+        elif isinstance(item, list):
+            pending.extend(item)
+
+
+def _hu_calendar(interactions: list[dict], args: dict[str, Any], today: str) -> None:
+    """Keep the text and lines of Hungarian calendar PDFs and the markup of pages.
+
+    A PDF is mostly a photo background, logos and embedded fonts; a page is
+    mostly inlined styles and scripts. The script that carries TAPPE's request
+    nonce stays.
+    """
+    from io import BytesIO
+
+    from pypdf import PdfReader, PdfWriter
+    from pypdf.constants import ImageType
+
+    for interaction in interactions:
+        raw = base64.b64decode(interaction["content_b64"])
+        if raw.startswith(b"%PDF"):
+            writer = PdfWriter(clone_from=PdfReader(BytesIO(raw)))
+            writer.remove_images(ImageType.XOBJECT_IMAGES | ImageType.INLINE_IMAGES)
+            _without_font_programs(writer.root_object)
+            for page in writer.pages:
+                page.compress_content_streams()
+            writer.compress_identical_objects()
+            output = BytesIO()
+            writer.write(output)
+            trimmed = output.getvalue()
+        elif re.match(
+            rb"\s*(?:<!--.*?-->\s*)*<(?:!doctype html|html)", raw, re.I | re.S
+        ):
+            trimmed = re.sub(
+                rb"<script\b(?:(?!</script>).)*</script>",
+                lambda m: m[0] if b"ajaxurl" in m[0] else b"",
+                raw,
+                flags=re.I | re.S,
+            )
+            trimmed = re.sub(
+                rb"<(style|svg)\b.*?</\1>|<!--.*?-->|"
+                rb"\s(?:style|srcset|sizes)=(?:\"[^\"]*\"|'[^']*')|(?<=\s)[ \t\r\n]+",
+                b"",
+                trimmed,
+                flags=re.I | re.S,
+            )
+        else:
+            continue
+        if len(trimmed) < len(raw):
+            interaction["content_b64"] = base64.b64encode(trimmed).decode("ascii")
+
+
+def _bfhullkft_hu(interactions: list[dict], args: dict[str, Any], today: str) -> None:
+    """Keep the case's own street table; of the other 30 the heading and one row.
+
+    The page cannot be asked for one settlement. The headings stay because the
+    season limits are read from all of them.
+    """
+    _hu_calendar(interactions, args, today)
+    from waste_collection_schedule.lookups import normalize_loose
+
+    wanted = normalize_loose(args.get("municipality", ""))
+    for interaction in interactions:
+        text = base64.b64decode(interaction["content_b64"])
+        if text.startswith(b"%PDF"):
+            continue
+        parts = re.split(r"(<summary\b[^>]*>.*?</summary>)", text.decode(), flags=re.S)
+        for index in range(1, len(parts), 2):
+            title = html.unescape(re.sub(r"<[^>]+>", "", parts[index]))
+            if normalize_loose(title) != wanted:
+                parts[index + 1] = re.sub(
+                    r"((?:<table\b(?:(?!<tr\b).)*)(?:<tr\b.*?</tr>\s*){1,2})"
+                    r"(?:<tr\b.*?</tr>\s*)*",
+                    r"\1",
+                    parts[index + 1],
+                    flags=re.S,
+                )
+        interaction["content_b64"] = base64.b64encode("".join(parts).encode()).decode(
+            "ascii"
+        )
+
+
 SCRUBBERS: dict[str, Scrubber] = {
+    "avarajkakft_hu": _hu_calendar,
+    "balkom_hu": _hu_calendar,
+    "bfhullkft_hu": _bfhullkft_hu,
+    "collectviridis_hu": _hu_calendar,
+    "delkom_hu": _hu_calendar,
+    "eakhulladek_hu": _hu_calendar,
+    "geo_tapolca_hu": _hu_calendar,
+    "inno_szolnok_hu": _hu_calendar,
+    "khg_hu": _hu_calendar,
+    "kisalfoldikhk_hu": _hu_calendar,
+    "kozszolg_hu": _hu_calendar,
+    "mohumiskolc_hu": _hu_calendar,
+    "nhszszolnok_hu": _hu_calendar,
+    "nhsztatabanya_hu": _hu_calendar,
+    "nhsztisza_hu": _hu_calendar,
+    "pelsokom_hu": _hu_calendar,
+    "szegedihulladek_hu": _hu_calendar,
+    "szelektivkft_hu": _hu_calendar,
+    "szova_hu": _hu_calendar,
+    "tappe_hu": _hu_calendar,
+    "vertikalgroup_hu": _hu_calendar,
+    "viridis_pannonia_hu": _hu_calendar,
+    "vknk_hu": _hu_calendar,
+    "zalaispa_hu": _hu_calendar,
+    "zkn_hu": _hu_calendar,
+    "zoldvolgy_hu": _hu_calendar,
     "howard_county_md_us": _howard_county_md_us,
     "shropshire_gov_uk": _shropshire_gov_uk,
     "a_region_ch": _citymobile,
