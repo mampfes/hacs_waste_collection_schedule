@@ -28,7 +28,10 @@ from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import house_number, municipality, street
 from waste_collection_schedule.regions import region
 from waste_collection_schedule.service.ICS import IcsFeedsParser, IcsSessionRetriever
-from waste_collection_schedule.transformers import ICSTransformer
+from waste_collection_schedule.transformers import (
+    ICSTransformer,
+    german_bin_label_cleaner,
+)
 
 _API_URL = "https://tonnen.regioentsorgung.de/WasteManagementRegioentsorgung/WasteManagementServlet"
 _HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 6.1; Win64; x64)"}
@@ -113,6 +116,8 @@ class Source(BaseSource):
     URL = "https://regioentsorgung.de"
     COUNTRY = "de"
     RAISE_ON_EMPTY = True
+    # The 2-wheel and 4-wheel bins of one stream are often emptied on one day.
+    IGNORE_DUPLICATES_DEFAULT = True
 
     TEST_CASES: ClassVar[dict] = {
         "Merzbrück": {"city": "Würselen", "street": "Merzbrück", "house_number": 200},
@@ -120,6 +125,11 @@ class Source(BaseSource):
             "city": "Würselen",
             "street": "Krefelder Straße",
             "house_number": 10,
+        },
+        "Rathaus Alsdorf": {
+            "city": "Alsdorf",
+            "street": "Hubertusstraße",
+            "house_number": 17,
         },
     }
 
@@ -168,8 +178,15 @@ class Source(BaseSource):
 
     parse = IcsFeedsParser(parsers.IcsParser())
 
-    # Confirmed by replaying the cassettes: a bare pass-through transformer has
-    # no type_value_map, and the shared vocabulary resolves the feed's German
-    # labels (Gelbe Saecke, Papierabfuhr, Gruenschnitt-Strassensammlung).
-    WASTE_TYPES: ClassVar[list] = [wt.GARDEN_WASTE, wt.PAPER, wt.RECYCLABLES]
-    transform = ICSTransformer()
+    # Confirmed by replaying the cassettes: there is no type_value_map, the
+    # shared vocabulary resolves the feed's German labels.
+    WASTE_TYPES: ClassVar[list] = [
+        wt.GARDEN_WASTE,
+        wt.GENERAL_WASTE,
+        wt.ORGANIC,
+        wt.PAPER,
+        wt.RECYCLABLES,
+    ]
+    # Bins come with their size and rhythm ("Restabfall 2-Rad Behaelter
+    # 02-woechentl."), and one address can have several variants of a stream.
+    transform = ICSTransformer(clean=german_bin_label_cleaner(), carry_raw_label=True)
