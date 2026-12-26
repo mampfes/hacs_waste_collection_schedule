@@ -47,6 +47,7 @@ _TEXT = {
         "{types}: {n} egun barru",
         "{date} egunean",
     ),
+    "hu": ("Ma", "Holnap", "{n} nap múlva", "{types} {n} nap múlva", "{date}"),
 }
 _DATES = {
     "dmy": "dd.MM.yyyy",

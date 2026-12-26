@@ -155,6 +155,16 @@ CUSTOMIZE_RESET_LABELS = {
         "Egutegi bereiziaren izenburua",
         "Egunen desplazamendua",
     ),
+    "hu": (
+        "Egyes beállítások visszaállítása (nem kötelező)",
+        "A kijelölt beállítások visszaállnak az alapértelmezett értékükre, akkor is, ha fent megadott egy értéket. A többi módosítás a szokásos módon érvényesül.",
+        "Megjelenített név",
+        "Ikon",
+        "Kép",
+        "Szín",
+        "Külön naptár neve",
+        "Napeltolás",
+    ),
 }
 
 
@@ -431,6 +441,22 @@ FIELD_LABELS = {
         "Vrste otpada",
         "Vrsta senzora",
     ),
+    "hu": (
+        "Név",
+        "Bekapcsolva",
+        "Állapot szövege",
+        "Nyelv",
+        "Dátumformátum",
+        "Részletek formátuma",
+        "Darabszám",
+        "Előretekintés (nap)",
+        "Minden típus csak egyszer",
+        "Kizárt típusok",
+        "Speciális beállítások",
+        "Művelet",
+        "Hulladéktípusok",
+        "Szenzor fajtája",
+    ),
 }
 FIELD_KEYS = (
     "name",
@@ -584,6 +610,15 @@ MENUS = {
         "Kontrole uređaja",
         "Automatski dodaj novo otkrivene vrste",
     ),
+    "hu": (
+        "Forrás beállításai",
+        "Szenzorok",
+        "Hulladéktípusok",
+        "Szenzor szerkesztése",
+        "Előre megadott szenzorok",
+        "Eszközvezérlők",
+        "Újonnan észlelt típusok automatikus hozzáadása",
+    ),
 }
 CHOICE_LABELS = {
     "types_in_days": "Types and countdown",
@@ -622,6 +657,7 @@ CHOICE_LABELS = {
     "pl": "Polski",
     "es": "Español",
     "eu": "Euskara",
+    "hu": "Magyar",
     "add_custom": "Add custom sensor",
     "save": "Save",
     "reset": "Reset to defaults",
