@@ -9378,6 +9378,13 @@
     },
     "urls": {}
   },
+  "charlotte_nc_us": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/charlotte_nc_us.md",
+    "howto": {
+      "en": "Enter the full street address with city and state, for example 400 Hermitage Rd, Charlotte, NC. Recycling dates end with the last green or orange week the city has published, so they can be missing around the turn of the year. Other dates in a year without a published holiday schedule are provisional. In the weeks of Martin Luther King Jr. Day, Memorial Day and Labor Day the city may collect later than shown."
+    },
+    "urls": {}
+  },
   "ics_recyclebycity_com": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/ics/recyclebycity_com.md",
     "howto": {

@@ -51453,6 +51453,12 @@
       "id": "ics_recollect"
     },
     {
+      "title": "City of Charlotte, NC",
+      "module": "charlotte_nc_us",
+      "default_params": {},
+      "id": "charlotte_nc_us"
+    },
+    {
       "title": "City of Chicago, IL",
       "module": "ics",
       "default_params": {},

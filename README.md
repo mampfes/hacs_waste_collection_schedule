@@ -6988,6 +6988,7 @@ If you already have enough information for your municipality/region, you are ver
 - [City of Beachwood, OH](/doc/source/beachwood_oh_us.md) / beachwoodohio.com/226/Rubbish-Recycling-More
 - [City of Bloomington](/doc/ics/recollect.md) / bloomington.in.gov
 - [City of Cambridge](/doc/ics/recollect.md) / cambridgema.gov
+- [City of Charlotte, NC](/doc/source/charlotte_nc_us.md) / charlottenc.gov/Services/Trash-and-Recycling
 - [City of Chicago, IL](/doc/ics/recyclebycity_com.md) / recyclebycity.com
 - [City of Denver, CO](/doc/ics/recollect.md) / denvergov.org
 - [City of Flagstaff, AZ](/doc/ics/recyclebycity_com.md) / flagstaff.az.gov
