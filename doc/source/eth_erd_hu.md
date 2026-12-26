@@ -35,3 +35,7 @@ waste_collection_schedule:
         city: Érd
         street: Hordó utca
 ```
+
+## How to get the source arguments
+
+Enter your town (Érd, Diósd, Ráckeresztúr, Sóskút or Tárnok) and your street exactly as the provider writes it, with accents and capital letters (e.g. 'Hordó utca'). Where the provider splits a street by house number, enter the full name with the numbers (e.g. 'Áfonya utca (1-15, 2-24)'). If the street is not found, the error message lists the valid names. The calendars are at https://eth-erd.hu/hulladeknaptar/.
