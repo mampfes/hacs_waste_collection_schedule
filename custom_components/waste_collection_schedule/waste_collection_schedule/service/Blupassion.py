@@ -39,6 +39,14 @@ _LOGGER = logging.getLogger(__name__)
 _REST = "https://blupassionsystem.de/city/rest"
 _FILTER_URL = f"{_REST}/garbageregion/filterRegion"
 _CALENDAR_URL = f"{_REST}/garbageorte/getAllGarbageCalendar"
+_ORIGIN = "https://blupassionsystem.de"
+# The backend answers requests without these browser headers with 403 (nginx
+# WAF); a browser sends Origin and Referer on every API call.
+_HEADERS: dict[str, str] = {
+    "Accept": "application/json, text/plain, */*",
+    "Origin": _ORIGIN,
+    "Referer": f"{_ORIGIN}/",
+}
 _TZ = ZoneInfo("Europe/Berlin")
 
 
@@ -127,6 +135,7 @@ class BlupassionApp:
                 method="POST",
                 json=lambda *keys, **_: self.body(*keys),
                 pick=pick,
+                headers=dict(_HEADERS),
             )
 
         return (
@@ -140,6 +149,11 @@ class BlupassionApp:
     @staticmethod
     def calendar_url(*_, **__) -> str:
         return _CALENDAR_URL
+
+    @staticmethod
+    def calendar_headers(*_, **__) -> dict[str, str]:
+        """The calendar request's headers: the WAF expects Origin and Referer."""
+        return dict(_HEADERS)
 
     def calendar_params(self, *keys, **_) -> dict:
         """The calendar query: the ids and a window from yesterday for a year."""
