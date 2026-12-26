@@ -1140,6 +1140,7 @@ def _hu_calendar(interactions: list[dict], args: dict[str, Any], today: str) -> 
         raw = base64.b64decode(interaction["content_b64"])
         if raw.startswith(b"%PDF"):
             writer = PdfWriter(clone_from=PdfReader(BytesIO(raw)))
+            writer.metadata = None  # names the person who made the file
             writer.remove_images(ImageType.XOBJECT_IMAGES | ImageType.INLINE_IMAGES)
             _without_font_programs(writer.root_object)
             for page in writer.pages:
@@ -1166,8 +1167,7 @@ def _hu_calendar(interactions: list[dict], args: dict[str, Any], today: str) -> 
             )
         else:
             continue
-        if len(trimmed) < len(raw):
-            interaction["content_b64"] = base64.b64encode(trimmed).decode("ascii")
+        interaction["content_b64"] = base64.b64encode(trimmed).decode("ascii")
 
 
 def _bfhullkft_hu(interactions: list[dict], args: dict[str, Any], today: str) -> None:

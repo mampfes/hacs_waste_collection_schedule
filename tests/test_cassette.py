@@ -622,3 +622,21 @@ def test_bfhullkft_scrubber_keeps_the_own_table_and_all_headings():
     )
     kept = base64.b64decode(item["content_b64"]).decode()
     assert "Tihany 3" in kept and "Zánka 1" in kept and "Zánka 2" not in kept
+
+
+def test_hu_calendar_scrubber_drops_the_author_even_from_a_small_pdf():
+    from io import BytesIO
+
+    import cassette_scrubbers
+    from pypdf import PdfReader, PdfWriter
+
+    writer = PdfWriter()
+    writer.add_blank_page(width=10, height=10)
+    writer.add_metadata({"/Author": "Jane Doe"})
+    output = BytesIO()
+    writer.write(output)
+    item = {"content_b64": base64.b64encode(output.getvalue()).decode("ascii")}
+    cassette_scrubbers.SCRUBBERS["tappe_hu"]([item], {}, "2026-12-26")
+    kept = base64.b64decode(item["content_b64"])
+    assert b"Jane Doe" not in kept
+    assert len(PdfReader(BytesIO(kept)).pages) == 1
