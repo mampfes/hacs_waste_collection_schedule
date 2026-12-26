@@ -134,7 +134,8 @@ cassettes pin nothing whatsoever.
 Two gates in `tests/test_offline_fixtures.py` hold that remainder, and it takes
 two because one number cannot do both jobs:
 
-- `UNPINNED_INTERACTIONS` counts recorded interactions with no stored body. It
+- `UNPINNED_INTERACTIONS` (its value is in `tests/unpinned_interactions.py`)
+  counts recorded interactions with no stored body. It
   is a static property of the committed fixtures, so it is exact, and only a
   re-record moves it. **That is the ratchet: lower it every time you re-record.**
 - `FALLBACK_BUDGET` caps how many requests a full replay serves off the

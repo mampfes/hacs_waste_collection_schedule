@@ -2,8 +2,12 @@
 name: Validate Waste Collection Schedule
 
 on:
+  # A PR replays only the cassettes it can affect; these replay all of them.
   push:
-    branches: [master]
+    branches: [master, release/**]
+  schedule:
+    # GitHub runs schedules for the default branch only.
+    - cron: 30 1 * * *
   pull_request:
   workflow_dispatch:
 
@@ -94,6 +98,9 @@ jobs:
 
     steps:
       - uses: actions/checkout@v5
+        with:
+          # The merge commit and its parents, to see what the PR changes.
+          fetch-depth: 2
       - name: Set up Python ${{ matrix.python_version }}
         uses: actions/setup-python@v6
         with:
@@ -118,11 +125,27 @@ jobs:
           # would count physical cores only, because Home Assistant pulls in
           # psutil, and start just two.
           pytest -m "not live" --ignore=tests/test_offline_fixtures.py -n logical --durations=20
+      - name: Select the cassettes to replay
+        # Everything unless a PR provably affects fewer sources. On a PR, HEAD is
+        # the merge commit and HEAD^1 the base branch. The label is read when
+        # the run is triggered, so push again after setting it.
+        id: replay
+        if: >-
+          github.event_name == 'pull_request' &&
+          !contains(github.event.pull_request.labels.*.name, 'full-replay')
+        run: |
+          sources=$(python tools/affected_sources.py --base HEAD^1)
+          echo "Replaying: $sources"
+          echo "sources=$sources" >> "$GITHUB_OUTPUT"
       - name: Replay offline cassettes on all runner CPUs
         # The fallback ceiling is merged across workers (tests/offline_replay.py),
         # so it still gates the full pass. loadgroup keeps the cases of one
         # source together, so a PDF they share is laid out only once.
-        run: pytest tests/test_offline_fixtures.py -n logical --dist loadgroup --durations=20
+        env:
+          SOURCES: ${{ steps.replay.outputs.sources || 'all' }}
+        run: >
+          pytest tests/test_offline_fixtures.py -n logical --dist loadgroup --durations=20
+          --replay-sources "$SOURCES"
       - name: Report BaseSource pipeline coverage
         run: |
           # Informational migration metric (RFC #6561); never fails the build.
