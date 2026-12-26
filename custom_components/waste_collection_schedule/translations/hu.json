@@ -35,6 +35,13 @@
           "default_sensors": "Válaszd ki, mely alapértelmezett érzékelők jöjjenek létre. Ezek a saját érzékelőiddel együtt is használhatók."
         }
       },
+      "waste_types": {
+        "title": "Hulladékfajták",
+        "description": "Válassz módot minden hulladékfajtához. A szolgáltatói megnevezések és a helyettesítő karakteres minták beállításához használd külön a speciális szabálykijelölést.",
+        "data": {
+          "types": "Speciális szabálykijelölés (nem kötelező)"
+        }
+      },
       "customize": {
         "title": "Hulladékfajta testreszabása ({index}/{total}): {type}",
         "description": "{type} testreszabása. Az alapértelmezett értékek használatához minden mezőt üresen hagyhatsz.",
@@ -57,8 +64,8 @@
           "use_dedicated_calendar": "Jelöld be, ha ennek a hulladékfajtának saját naptárentitást szeretnél.",
           "day_offset": "Ennyi nappal tolja el a hulladékfajta dátumait (lehet negatív is, például -1 = egy nappal korábban). Ennél a hulladékfajtánál felülírja a forrásnál megadott eltolást. Hagyd üresen, ha a forrásnál megadott eltolást szeretnéd használni.",
           "dedicated_calendar_title": "A külön naptárentitás neve.",
-          "reset_fields": "A kijelölt beállítások visszaállnak az alapértelmezett értékükre, akkor is, ha fent megadtál egy értéket. A többi módosítás a szokásos módon érvényesül.",
-          "color": "To restore the default color, select Color in the reset list."
+          "color": "Az alapértelmezett szín visszaállításához válaszd a Szín lehetőséget a visszaállítási listában.",
+          "reset_fields": "A kijelölt beállítások visszaállnak az alapértelmezett értékükre, akkor is, ha fent megadtál egy értéket. A többi módosítás a szokásos módon érvényesül."
         }
       },
       "args": {
@@ -102,13 +109,6 @@
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
         "data": {
           "calendar_title": "Naptár neve"
-        }
-      },
-      "waste_types": {
-        "title": "Hulladékfajták",
-        "description": "Choose a mode for each waste type. Use the advanced rule selection separately to configure provider labels or wildcard patterns.",
-        "data": {
-          "types": "Speciális szabálykijelölés (nem kötelező)"
         }
       },
       "args_1coast_com_au": {
@@ -38092,7 +38092,7 @@
           "day_offset": "Ennyi nappal tolja el a hulladékfajta dátumait (lehet negatív is, például -1 = egy nappal korábban). Ennél a hulladékfajtánál felülírja a forrásnál megadott eltolást. Hagyd üresen, ha a forrásnál megadott eltolást szeretnéd használni.",
           "dedicated_calendar_title": "A külön naptárentitás neve.",
           "reset_fields": "A kijelölt beállítások visszaállnak az alapértelmezett értékükre, akkor is, ha fent megadtál egy értéket. A többi módosítás a szokásos módon érvényesül.",
-          "color": "To restore the default color, select Color in the reset list."
+          "color": "Az alapértelmezett szín visszaállításához válaszd a Szín lehetőséget a visszaállítási listában."
         }
       },
       "source_settings": {
