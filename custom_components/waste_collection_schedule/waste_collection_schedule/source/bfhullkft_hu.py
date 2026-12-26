@@ -7,8 +7,14 @@ being the settlement's name; the file name ends in the year
 :class:`~waste_collection_schedule.service.HuCalendarGrid.GridCalendarParser`.
 
 Where the mixed waste day depends on the street (Balatonfüred, Tihany, Zánka
-and other resort towns name several weekdays) only the selective and green
-waste rounds are returned. Holiday changes published only as images on the
+and other resort towns name several weekdays), entering ``street`` adds the
+mixed-waste dates from the street table the same page folds under each
+settlement. A table prints a winter (1 October - 31 March) and a summer day:
+a street gets dates only where both name the same weekday, and the calendar
+names it too. In Balatonszepezd, Révfülöp and Zánka a Friday street gets none
+(the provider moves some of them to Thursday in 2027 without naming which).
+Without ``street`` only the selective and green waste rounds are returned
+there. Holiday changes published only as images on the
 provider's site are not applied.
 
 1 January is left out when the calendar does not say what happens on that day.
@@ -23,7 +29,7 @@ from urllib.parse import urljoin
 from waste_collection_schedule import parsers, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import municipality
+from waste_collection_schedule.config_params import municipality, street
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.transformers import ICSTransformer
 
@@ -49,7 +55,9 @@ def _calendars(response: Any, *_keys: Any, **params: Any) -> list[str]:
             found.setdefault(name, {}).setdefault(int(year[1]), url)
     if not found:
         raise ValueError(f"no waste calendar linked on {response.url}")
-    return grid.current_calendars(found, params.get("municipality"))
+    urls = grid.current_calendars(found, params.get("municipality"))
+    # The street tables are on the same page.
+    return [*urls, _CALENDARS_URL] if params.get("street") else urls
 
 
 @final
@@ -71,9 +79,10 @@ class Source(BaseSource):
         "Aszófő": {"municipality": "Aszófő"},
         "Kővágóörs-Pálköve": {"municipality": "kovagoors palkove"},
         "Balatonfüred": {"municipality": "Balatonfüred"},
+        "Tihany Árpád u.": {"municipality": "Tihany", "street": "Árpád u."},
     }
 
-    PARAMS = (municipality(),)
+    PARAMS = (municipality(), street(optional=True))
 
     HOWTO: ClassVar[dict] = {
         "en": (
@@ -81,8 +90,10 @@ class Source(BaseSource):
             "hulladéknaptár' heading on "
             "https://bfhullkft.hu/hulladekszallitasimenetrend/ (accents "
             "optional, e.g. 'Aszófő'). Where the mixed waste day depends on the "
-            "street (e.g. Balatonfüred, Tihany) only the selective and green "
-            "waste collections are returned. Holiday changes published only as "
+            "street (e.g. Balatonfüred, Tihany), add 'Street' as printed in the "
+            "settlement's street table on that page (e.g. 'Árpád u.') to get "
+            "the mixed waste dates; a street with different winter and summer "
+            "days gets none. Holiday changes published only as "
             "images on the provider's site are not applied."
         ),
     }
@@ -92,7 +103,11 @@ class Source(BaseSource):
         targets=lambda source, urls: urls,
         fetch=retrievers.Request(lambda url, urls, **_: url),
     )
-    parse = grid.GridCalendarParser(district=None)
+    parse = grid.GridCalendarParser(
+        district=None,
+        street="street",
+        street_lists=r"hulladekszallitasimenetrend/?$",
+    )
     transform = ICSTransformer(
         type_value_map={
             grid.MIXED: wt.GENERAL_WASTE,

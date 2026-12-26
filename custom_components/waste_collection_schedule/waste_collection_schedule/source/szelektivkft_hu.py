@@ -19,9 +19,28 @@ the mixed waste dates: Bátonyterenye, Heves and Salgótarján (``district`` is
 needed as well), Lőrinci (no district), Tura (district and street are both needed),
 Pásztó (``district``, plus ``street`` for mixed waste) and Hatvan (street only;
 without it an error is returned, with it all three waste types).
-Salgótarján's list has bare names without "utca" or "út". Not supported, and
-rejected rather than returned: Eger (every day the trucks run anywhere in town,
-with the street plan on a later page).
+Salgótarján's list has bare names without "utca" or "út".
+
+Eger (street only, all three types; without it an error is returned): the
+calendar's tables print all five weekday rounds together and later pages list
+the streets by weekday. A street gets the family houses' selective and green
+days of its weekday and the mixed waste day of the "Kommunális hulladék" list.
+``district`` "társasházas" takes the selective days from the blocks of flats'
+table and list instead (their green follows the family houses' list, as the
+calendar says), "családi házas" the family houses'. Without it, a street the
+flats' list has on another weekday gets no selective days. A street listed
+under two weekdays, or only for a part, gets no days of that list: the calendar
+does not say whether that is two collections a week or two stretches.
+
+Jászapáti, Jászárokszállás, Jászkisér and Jászladány (REGIO-KOM) print several
+mixed waste weekdays. With ``street`` the day is read from REGIO-KOM's
+spreadsheet of routes (:mod:`~waste_collection_schedule.service.HuStreetTable`),
+or from the calendar's own page of routes where it has one (Jászapáti and
+Jászárokszállás 2027), which goes before the spreadsheet. A street listed for a
+part or under two days gets no mixed waste. In Jászapáti and Jászárokszállás a
+green cell such as "08-09" is two days: the first for the Monday and Tuesday
+routes, the second for the others. Without a street only the Christmas tree
+days of such a calendar are returned as green waste.
 
 1 January is left out when the calendar does not say what happens on that day.
 """
@@ -38,6 +57,7 @@ from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import district, municipality, street
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.service import HuStreetTable as tables
 from waste_collection_schedule.transformers import ICSTransformer
 
 _SETTLEMENTS_URL = "https://szelektivkft.hu/telepulesek"
@@ -48,8 +68,31 @@ _CALENDAR_LINK = re.compile(
 )
 
 
-def _calendar_links(response: Any, *_keys: Any, **_params: Any) -> list[str]:
-    """The settlement page's calendars from this year on (else the newest year)."""
+# REGIO-KOM's mixed waste routes by street, a sheet for each of its settlements.
+_ROUTES_URL = (
+    "https://regiokomkft.hu/dokumentumok/gyujtesi_napok/jaratok_utca_szerint.xlsx"
+)
+_ROUTE_TOWNS = (
+    "Jászapáti",
+    "Jászárokszállás",
+    "Jászágó",
+    "Visznek",
+    "Pusztamonostor",
+    "Jászdózsa",
+    "Jászladány",
+    "Jászalsószentgyörgy",
+    "Jászkisér",
+    "Jászszentandrás",
+    "Jászivány",
+)
+
+
+def _calendar_links(response: Any, *_keys: Any, **params: Any) -> list[str]:
+    """The settlement page's calendars from this year on (else the newest year).
+
+    With a street, REGIO-KOM's spreadsheet of routes follows them for the
+    settlements it has a sheet of.
+    """
     by_year: dict[int, list[tuple[int, str]]] = {}
     for anchor in parsers.HtmlParser("a[href]")(response):
         match = _CALENDAR_LINK.search(anchor.get_text(" ", strip=True))
@@ -65,7 +108,11 @@ def _calendar_links(response: Any, *_keys: Any, **_params: Any) -> list[str]:
     this_year = datetime.date.today().year
     years = [year for year in sorted(by_year) if year >= this_year] or [max(by_year)]
     # A year has one calendar, or two half-year calendars.
-    return [url for year in years for _number, url in sorted(by_year[year])]
+    urls = [url for year in years for _number, url in sorted(by_year[year])]
+    wanted = lookups.normalize_loose(params.get("municipality") or "")
+    if params.get("street") and wanted in map(lookups.normalize_loose, _ROUTE_TOWNS):
+        urls.append(_ROUTES_URL)
+    return urls
 
 
 @final
@@ -96,6 +143,8 @@ class Source(BaseSource):
             "district": "Pásztó; Pásztó-Kelet",
             "street": "Ady Endre utca",
         },
+        "Eger street": {"municipality": "Eger", "street": "Blaskovics utca"},
+        "Jászkisér street": {"municipality": "Jászkisér", "street": "Ág utca"},
         "Heves street": {
             "municipality": "Heves",
             "district": "SZ2; Z1",
@@ -131,7 +180,12 @@ class Source(BaseSource):
             "(the street is required there). Pásztó needs one name per waste "
             "type, e.g. 'Pásztó; Pásztó-Kelet' or 'Pásztó; Pásztó-Nyugat', or "
             "'Mátrakeresztes, Hasznos'. In Salgótarján enter the bare name "
-            "(e.g. 'Petőfi'). Eger is not supported."
+            "(e.g. 'Petőfi'). Eger needs 'Street' (e.g. 'Blaskovics utca'); "
+            "enter 'District' 'társasházas' if you live in a block of flats "
+            "(their green waste follows the family houses' list). In "
+            "Jászapáti, Jászárokszállás, Jászkisér and Jászladány enter "
+            "'Street' to add the mixed waste dates (in Jászapáti and "
+            "Jászárokszállás also the green waste days of your route)."
         ),
     }
 
@@ -146,7 +200,7 @@ class Source(BaseSource):
         targets=lambda source, context: context[1],
         fetch=retrievers.Request(lambda url, context, **_: url),
     )
-    parse = grid.GridCalendarParser(street="street")
+    parse = grid.GridCalendarParser(street="street", street_lists=tables.SHEET_URL)
     transform = ICSTransformer(
         type_value_map={
             grid.MIXED: wt.GENERAL_WASTE,

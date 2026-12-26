@@ -15,18 +15,23 @@ NHSZ Tatabánya's ruled "street | weekday" PDFs, whose rows often name a part of
 a street, block of flats or a house range: all of those are marked as parts.
 :func:`read_search_table` reads NHSZ Szolnok's street finder, one initial
 letter at a time. :func:`read_column_table` reads Ajka's table of columns and
-:func:`read_mark_table` Dorog's table of day marks.
+:func:`read_mark_table` Dorog's table of day marks. :func:`read_sheet_table`
+reads REGIO-KOM's spreadsheet of mixed waste routes, one sheet per settlement
+(an .xlsx is a zip of XML files, read with the standard library).
 """
 
 from __future__ import annotations
 
+import io
 import re
 import unicodedata
+import zipfile
 from collections.abc import Sequence
 from itertools import pairwise
 from typing import Any, NamedTuple
+from xml.etree import ElementTree
 
-from waste_collection_schedule import parsers
+from waste_collection_schedule import lookups, parsers
 from waste_collection_schedule.parsers import PdfTextFragment, PdfWordLayout
 
 # Both the link a source follows and the response the parser takes for a list.
@@ -250,6 +255,68 @@ def read_html_table(response: Any) -> tuple[str, list[Listing]] | None:
         day = _DAYS.index(row[1].casefold())
         listings.append(Listing(row[0], day, None, bool(_PART.search(row[0]))))
     return titles[0], listings
+
+
+# Balatonfüred: one table per settlement, folded under its name, with one
+# mixed waste day column or one per half of the year.
+_FOLDED_HEAD = re.compile(r"utcanév", re.IGNORECASE)
+_AFTER_DAYS = re.compile(r"szelektív", re.IGNORECASE)
+# The provider announced that from 4 January 2027 the streets the small truck
+# serves move from Friday to Thursday in these settlements, without naming the
+# streets: a Friday in their tables may be out of date.
+_FRIDAY_MOVED = frozenset({"balatonszepezd", "révfülöp", "zánka"})
+
+
+def read_folded_table(
+    response: Any, settlement: str
+) -> tuple[str, list[Listing]] | None:
+    """(settlement, listings) of one settlement's folded "street | days" table.
+
+    A street keeps its weekday only where every mixed waste column (the winter
+    and the summer one) prints the same; otherwise it is listed only in part.
+    ``None`` unless every row of the table reads.
+    """
+    wanted = lookups.normalize_loose(settlement)
+    found = []
+    for fold in parsers.HtmlParser("details")(response):
+        title = fold.find("summary")
+        tables = fold.select("table")
+        if title and lookups.normalize_loose(_cell(title)) == wanted and tables:
+            found.append((_cell(title), tables))
+    if len(found) != 1 or len(found[0][1]) != 1:
+        return None
+    town, (table,) = found[0]
+    rows = [[_cell(c) for c in tr.select("td, th")] for tr in table.select("tr")]
+    head = next(
+        (i for i, r in enumerate(rows) if r and _FOLDED_HEAD.fullmatch(r[0])), None
+    )
+    if head is None:
+        return None
+    width = len(rows[head])
+    end = next((i for i, c in enumerate(rows[head]) if _AFTER_DAYS.search(c)), 0)
+    if end < 2:
+        return None
+    body = rows[head + 1 :]
+    # (A second heading row names the halves of the year.)
+    if body and not body[0][0]:
+        body = body[1:]
+    listings = []
+    for row in body:
+        if not any(row):
+            continue
+        cells = [c.casefold() for c in row[1:end]]
+        if len(row) != width or not row[0] or any(c and c not in _DAYS for c in cells):
+            return None
+        days = {_DAYS.index(c) for c in cells if c}
+        day = min(days) if days else None
+        partial = (
+            len(days) != 1
+            or not all(cells)
+            or bool(_PART.search(row[0]))
+            or (town.casefold() in _FRIDAY_MOVED and 4 in days)
+        )
+        listings.append(Listing(row[0], day, None, partial))
+    return (town, listings) if listings else None
 
 
 # NHSZ Tatabánya: "Komárom- vegyes hulladékszállítási napok összesítése".
@@ -1264,3 +1331,188 @@ def read_zone_list(layout: PdfWordLayout) -> tuple[str, list[ZoneStreet]] | None
     else:
         found = _cell_lists(layout)
     return (title, found) if found else None
+
+
+def _route(cell: str, weekday: int) -> Listing | None:
+    """A REGIO-KOM street; a remark in its cell limits it to a part."""
+    lines = [x.strip() for x in cell.split("\n") if x.strip()]
+    name = cell.split("(")[0] if "(" in lines[0] else lines[0]
+    name = name.strip(" ,;")
+    if not name or len(name) > 60:
+        return None
+    partial = len(lines) > 1 or "(" in cell or bool(_SHEET_REMARK.search(cell))
+    return Listing(name, weekday, None, partial)
+
+
+# The calendar's own page: "2027. évi hulladéknaptár – Jászapáti / Kommunális
+# járatok utcáinak listája", the spreadsheet's table drawn under it.
+_ROUTE_TITLE = re.compile(
+    r"hulladéknaptár\s*[–-]\s*(?P<town>[^\W\d][^\d]*?)\s+Kommunális\s+járatok\s+"
+    r"utcáinak\s+listája"
+)
+
+
+def read_route_page(layout: PdfWordLayout) -> tuple[str, list[Listing]] | None:
+    """(settlement in the title, listings) of a calendar's page of routes.
+
+    ``layout`` holds the text drawn as a form. All or nothing, like
+    :func:`read_day_table`.
+    """
+    for page in sorted({w.page for w in layout.words}):
+        words = [w for w in layout.words if w.page == page]
+        title = _ROUTE_TITLE.search(_text(words))
+        upright = [
+            v
+            for v in layout.vectors
+            if v.page == page and v.x1 - v.x0 < 2 and v.y1 - v.y0 > 5
+        ]
+        if not title or not upright:
+            continue
+        # (The note on the green round stands right of the table.)
+        right = max(v.x0 for v in upright)
+        top = max(v.y1 for v in upright)
+        table = [w for w in words if w.x < right and w.y < top]
+        read = read_day_table(layout._replace(words=table))
+        if read is None:
+            return None
+        listings = [_route(x.name, x.weekday) for x in read[1] if x.weekday is not None]
+        if len(listings) != len(read[1]) or None in listings:
+            return None
+        return title["town"], [x for x in listings if x]
+    return None
+
+
+# REGIO-KOM: "jaratok_utca_szerint.xlsx".
+SHEET_URL = r"jaratok_utca[^/]*\.xlsx"
+_SHEET_NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
+_SHEET_REL = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"
+_CELL_REF = re.compile(r"([A-Z]+)(\d+)")
+# A remark in a street's cell: a stretch or a part of the street.
+_SHEET_REMARK = re.compile(r"tól\b|től\b|\bfelé\b|ig\b|\bpáros\b|\bpáratlan\b")
+
+
+def _position(reference: str) -> tuple[int, int]:
+    """(row, column) of a cell reference such as "B12", both from 1."""
+    match = _CELL_REF.fullmatch(reference)
+    if not match:
+        raise ValueError(f"unreadable cell reference {reference!r}")
+    column = 0
+    for letter in match[1]:
+        column = column * 26 + ord(letter) - ord("A") + 1
+    return int(match[2]), column
+
+
+def _sheet_cells(
+    content: bytes, wanted: str
+) -> tuple[dict[tuple[int, int], str], dict[tuple[int, int], int]] | None:
+    """({(row, column): text}, {merged cell: its last column}) of one sheet."""
+
+    def fold(name: str) -> str:
+        plain = unicodedata.normalize("NFKD", name.casefold())
+        return "".join(c for c in plain if c.isalnum())
+
+    with zipfile.ZipFile(io.BytesIO(content)) as archive:
+
+        def xml(path: str) -> ElementTree.Element:
+            data = archive.read(path)
+            # A spreadsheet's parts declare no DTD; without one there are no
+            # entities to expand.
+            if b"<!DOCTYPE" in data or b"<!ENTITY" in data or b"\x00" in data:
+                raise ValueError(f"unexpected XML in {path}")
+            return ElementTree.fromstring(data)  # nosec B314
+
+        ids = [
+            sheet.get(_SHEET_REL)
+            for sheet in xml("xl/workbook.xml").findall("m:sheets/m:sheet", _SHEET_NS)
+            if fold(sheet.get("name", "")) == fold(wanted)
+            and sheet.get("state", "visible") == "visible"
+        ]
+        if len(ids) != 1:
+            return None
+        targets = {
+            rel.get("Id"): rel.get("Target", "")
+            for rel in xml("xl/_rels/workbook.xml.rels")
+        }
+        path = targets[ids[0]].lstrip("/")
+        sheet = xml(path if path.startswith("xl/") else f"xl/{path}")
+        shared = [
+            "".join(t.text or "" for t in item.iterfind(".//m:t", _SHEET_NS))
+            for item in xml("xl/sharedStrings.xml").findall("m:si", _SHEET_NS)
+        ]
+    cells: dict[tuple[int, int], str] = {}
+    for cell in sheet.iterfind("m:sheetData/m:row/m:c", _SHEET_NS):
+        if cell.find("m:f", _SHEET_NS) is not None:
+            return None
+        value = cell.findtext("m:v", None, _SHEET_NS)
+        kind = cell.get("t")
+        if kind == "inlineStr":
+            value = "".join(t.text or "" for t in cell.iterfind(".//m:t", _SHEET_NS))
+        elif value is not None and kind == "s":
+            value = shared[int(value)]
+        elif value is not None and kind != "str":
+            return None
+        if value and value.strip():
+            cells[_position(cell.get("r", ""))] = value.strip()
+    merged = {}
+    for span in sheet.iterfind("m:mergeCells/m:mergeCell", _SHEET_NS):
+        first, last = span.get("ref", "").split(":")
+        merged[_position(first)] = _position(last)[1]
+    return cells, merged
+
+
+def read_sheet_table(
+    content: bytes, settlement: str
+) -> tuple[str, list[Listing], str] | None:
+    """(settlement in the title, listings, note beside the table) of a sheet.
+
+    The sheet named for the settlement: its name above a header row of
+    weekdays (a day may span several columns), the streets below. ``None``
+    unless every cell of the sheet is accounted for.
+    """
+    try:
+        read = _sheet_cells(content, settlement)
+    except (zipfile.BadZipFile, KeyError, IndexError, ElementTree.ParseError) as error:
+        raise ValueError(f"unreadable spreadsheet: {error}") from error
+    if read is None:
+        return None
+    cells, merged = read
+
+    def day_of(text: str) -> int | None:
+        # ("Hétfői" heads Jászkisér's two Monday columns.)
+        word = text.strip().casefold().removesuffix("i")
+        return _DAYS.index(word) if word in _DAYS else None
+
+    headers = sorted({row for (row, _c), text in cells.items() if day_of(text) == 0})
+    if len(headers) != 1:
+        return None
+    header = headers[0]
+    days: dict[int, int] = {}
+    for (row, column), text in cells.items():
+        if row != header:
+            continue
+        day = day_of(text)
+        if day is None:
+            continue
+        for under in range(column, merged.get((row, column), column) + 1):
+            days[under] = day
+    titles: list[str] = []
+    listings: list[Listing] = []
+    notes: list[str] = []
+    for (row, column), text in sorted(cells.items()):
+        # Beside the table only the note on the other rounds may stand.
+        if column not in days and len(text) > 60 and "gyűjtés" in text:
+            notes.append(text)
+        elif row < header:
+            titles.append(text)
+        elif column not in days:
+            return None
+        elif row > header:
+            listing = _route(text, days[column])
+            if listing is None:
+                return None
+            listings.append(listing)
+    wanted = [t for t in titles if t.casefold() == settlement.casefold()]
+    title = wanted[0] if wanted else " / ".join(titles)
+    if not listings:
+        return None
+    return title, listings, "\n".join(notes)

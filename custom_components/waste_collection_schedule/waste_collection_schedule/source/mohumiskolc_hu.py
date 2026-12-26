@@ -20,9 +20,10 @@ names carry no type and are spelt unevenly, so only a street that reads one
 weekday everywhere gets dates; streets listed for blocks of flats get none.
 Its dates are taken as printed, including a few that fall on a Sunday.
 In Abasár and Bélapátfalva the mixed-waste day depends on the street. Without
-``street`` it is not returned there. In Abasár, entering the street (as printed
-in the calendar's street list) adds the mixed-waste dates; in Bélapátfalva they
-are not returned either way.
+``street`` it is not returned there; entering the street (as printed in the
+calendar's street list) adds the mixed-waste dates. Bélapátfalva lists its
+streets in a two-row table after the calendar; IV. Béla út is listed by the
+side of the road and gets none.
 
 The calendars are MOHU-template PDFs, read by
 :class:`~waste_collection_schedule.service.HuCalendarGrid.GridCalendarParser`.
@@ -127,6 +128,7 @@ class Source(BaseSource):
         "Gyöngyöspata": {"municipality": "gyongyospata"},
         "Balaton (2026 link dead)": {"municipality": "Balaton"},
         "Abasár Aba tér": {"municipality": "Abasár", "street": "Aba tér"},
+        "Bélapátfalva Sport u.": {"municipality": "Bélapátfalva", "street": "Sport u."},
         "Gyöngyös 3. körzet": {"municipality": "Gyöngyös", "district": "3. körzet"},
         "Gyöngyös Adácsi utca": {
             "municipality": "Gyöngyös",
@@ -154,9 +156,10 @@ class Source(BaseSource):
             "'Street' as printed in the list of weekdays (e.g. 'Adácsi utca') "
             "for the mixed waste dates; streets listed there on several days, "
             "or with blocks of flats, get none. Leave 'District' empty elsewhere. "
-            "In Abasár the mixed waste day "
-            "depends on the street: enter the street as printed in the calendar's "
-            "street list (e.g. 'Aba tér') to add the mixed waste dates."
+            "In Abasár and Bélapátfalva the "
+            "mixed waste day depends on the street: enter the street as printed "
+            "in the calendar's street list (e.g. 'Aba tér') to add the mixed "
+            "waste dates."
         ),
     }
 
