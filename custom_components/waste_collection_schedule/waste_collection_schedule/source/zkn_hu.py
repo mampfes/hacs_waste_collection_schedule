@@ -146,6 +146,25 @@ class Source(BaseSource):
             "blocks of flats are collected more often and are not covered. For Lenti "
             "use the Lenti Hulladékkezelő Kft. source."
         ),
+        "hu": (
+            "A települést úgy írd be, ahogy a "
+            "https://www.zkn.hu/index.php/tevekenysegek/hulladeknaptarak oldalon "
+            "szerepel (az ékezetek elhagyhatók), például „Alibánfa”. A „Körzet” mezőt "
+            "hagyd üresen, kivéve négy településen. Bocfölde és Csatár: „Normál "
+            "utcákban” vagy „Szűk utcákban” (a szűk utcákat a naptár sorolja fel). "
+            "Sárhida: „Sárhida; Normál utcákban” vagy „szűk utcák; Szűk utcákban”. "
+            "Vasvár: „KELET” vagy „NYUGAT”, aszerint, hogy az utcád a naptár "
+            "utcajegyzékében melyik oldalon van. Vasváron a körzet helyett az „Utca” "
+            "mezőt is kitöltheted, úgy, ahogy a jegyzékben áll, például „Alkotmány "
+            "utca”: így a családi házak vegyes hulladékának dátumai is megjelennek. "
+            "Ha az utca két oldala eltér, a „Házszám” mezőt is töltsd ki. "
+            "Zalaegerszegen az utcát úgy add meg, ahogy a naptár utcajegyzékében áll, "
+            "például „Ady Endre utca”: ettől jelennek meg a vegyes hulladék dátumai, "
+            "a legtöbb utcánál pedig a szelektív és a zöldhulladék dátumai is. A "
+            "jegyzék a családi házak napjait tartalmazza; a társasházaktól gyakrabban "
+            "szállítanak, ezeket a forrás nem kezeli. Lentihez a Lenti Hulladékkezelő "
+            "Kft. forrását válaszd."
+        ),
     }
 
     retrieve = retrievers.FanOutRetriever(

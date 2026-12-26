@@ -161,6 +161,22 @@ class Source(BaseSource):
             "in the calendar's street list (e.g. 'Aba tér') to add the mixed "
             "waste dates."
         ),
+        "hu": (
+            "A települést úgy írd be, ahogy a https://mohumiskolc.hu oldalon, az idei "
+            "„hulladéknaptárak” oldalon szerepel (az ékezetek elhagyhatók), például "
+            "„Visonta”. Mátrafürednek és Mátraházának saját naptára van: "
+            "„Gyöngyös-Mátrafüred”, „Gyöngyös-Mátraháza”. Gyöngyös városnál a "
+            "„Körzet” mezőt úgy töltsd ki, ahogy a naptárban áll: „1. körzet” – „5. "
+            "körzet” (családi házak, az utcajegyzék az 1. oldalon van), illetve "
+            "„Társashát I.” vagy „Társasház II.” (társasházak; az elsőt a naptár írja "
+            "így). A vegyes hulladék dátumaihoz az „Utca” mezőt is töltsd ki, úgy, "
+            "ahogy a hétköznapok listájában áll, például „Adácsi utca”. Azok az "
+            "utcák, amelyek ott több napnál is szerepelnek, vagy társasház is van "
+            "bennük, nem kapnak vegyes dátumot. Máshol hagyd üresen a „Körzet” mezőt. "
+            "Abasáron és Bélapátfalván a vegyes hulladék napja utcánként más: a "
+            "dátumokhoz add meg az utcát úgy, ahogy a naptár utcajegyzékében áll, "
+            "például „Aba tér”."
+        ),
     }
 
     retrieve = retrievers.FanOutRetriever(

@@ -91,6 +91,17 @@ class Source(BaseSource):
             "városrész', the second name giving your mixed waste day). "
             "Nagykanizsa has a street-dependent schedule and is not supported."
         ),
+        "hu": (
+            "A települést úgy írd be, ahogy a "
+            "https://www.nfv-pannonia.hu/aktualis/hulladekszallitasi-naptarak/ "
+            "oldalon a „MOHU-féle, szöveges naptárak” alatt szerepel (az ékezetek "
+            "elhagyhatók), például „Pötréte”. A „Körzet” mezőt csak akkor töltsd ki, "
+            "ha a településed naptárában körzetenként külön sor van: ekkor a teljes "
+            "nevet írd be. Nagyatád: „Hókamalom puszta”, illetve „Déli és Északi "
+            "városrész; Déli városrész” vagy „Déli és Északi városrész; Északi "
+            "városrész”; a második név adja meg a vegyes hulladék napját. "
+            "Nagykanizsát a forrás nem kezeli, mert ott utcánként más a rend."
+        ),
     }
 
     retrieve = retrievers.LookupChainRetriever(

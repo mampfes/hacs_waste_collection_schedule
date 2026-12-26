@@ -187,6 +187,30 @@ class Source(BaseSource):
             "'Street' to add the mixed waste dates (in Jászapáti and "
             "Jászárokszállás also the green waste days of your route)."
         ),
+        "hu": (
+            "A települést úgy írd be, ahogy a https://szelektivkft.hu/telepulesek "
+            "oldalon szerepel (az ékezetek elhagyhatók), például „Szirák”. A „Körzet” "
+            "mezőt csak akkor töltsd ki, ha a településed naptárában több körzet vagy "
+            "program van: ekkor a teljes nevet írd be, ahogy a naptárban áll. "
+            "Bátonyterenye: „Kisterenye” vagy „Nagybátony, Maconka”. Vizslás: "
+            "„Vizslás” vagy „Vizslás-Újlak”. Domony: „Domonyvölgy”, ez az egész "
+            "falura érvényes. Ha hulladékfajtánként más a név, mindegyikhez adj meg "
+            "egyet, pontosvesszővel elválasztva (Jászberény: „B. program; 3. "
+            "program”, Heves: „SZ1; Z1”). Ahol a vegyes hulladék napja utcánként más, "
+            "a dátumokhoz az „Utca” mezőt is töltsd ki, úgy, ahogy a naptár "
+            "utcajegyzékében áll: Bátonyterenyén, Hevesen, Pásztón és Salgótarjánban "
+            "(a „Körzet” mellett), Lőrinciben, Turán (a „Körzet” mellett; utca nélkül "
+            "semmi sem jelenik meg) és Hatvanban (itt az utca kötelező). Pásztón "
+            "hulladékfajtánként egy név kell: „Pásztó; Pásztó-Kelet”, „Pásztó; "
+            "Pásztó-Nyugat” vagy „Mátrakeresztes, Hasznos”. Salgótarjánban az utcának "
+            "csak a nevét írd be, például „Petőfi”. Egerben az „Utca” kötelező, "
+            "például „Blaskovics utca”; ha társasházban laksz, írd a „Körzet” mezőbe: "
+            "„társasházas” (a zöldhulladék napjai ekkor is a családi házak listája "
+            "szerint alakulnak). Jászapátin, Jászárokszálláson, Jászkiséren és "
+            "Jászladányban a vegyes hulladék dátumaihoz töltsd ki az „Utca” mezőt "
+            "(Jászapátin és Jászárokszálláson a járatod zöldhulladékos napjai is így "
+            "jelennek meg)."
+        ),
     }
 
     retrieve = retrievers.FanOutRetriever(

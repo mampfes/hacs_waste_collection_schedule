@@ -93,6 +93,16 @@ class Source(BaseSource):
             "leave it empty elsewhere. No mixed waste dates are returned for "
             "Alsóváros and Pétfürdő, which have two mixed waste days."
         ),
+        "hu": (
+            "A települést úgy írd be, ahogy a "
+            "https://vknk.hu/hulladeknaptar-szelektiv/ oldal naptárlistájában "
+            "szerepel (az ékezetek elhagyhatók), például „Olaszfalu”. Várpalotánál a "
+            "„Körzet” mezőbe a városrészed teljes nevét is írd be: „Alsóváros "
+            "városrész”, „Inota városrész”, „Kálvária városrész”, „Kismező városrész” "
+            "vagy „Loncsos városrész”. Máshol hagyd üresen. Alsóvárosban és Pétfürdőn "
+            "a vegyes hulladék dátumai nem jelennek meg, mert ott két vegyes "
+            "hulladékos nap van."
+        ),
     }
 
     retrieve = retrievers.FanOutRetriever(

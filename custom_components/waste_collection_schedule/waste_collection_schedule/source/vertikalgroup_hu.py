@@ -226,6 +226,30 @@ class Source(BaseSource):
             "the 'VERTIKAL Group' source knows the street-level "  # codespell:ignore vertikal
             "schedule."
         ),
+        "hu": (
+            "A települést úgy írd be, ahogy a "
+            "https://ugyfelszolgalat-vertikalgroup.hu/lakossagi-ugyfelek oldalon "
+            "szerepel (az ékezetek elhagyhatók), például „Pincehely”. A „Körzet” mező "
+            "csak ott kell, ahol a naptárban körzetenként külön sor van. A teljes "
+            "nevet írd be, ahogy a naptárban áll (a kis- és nagybetű, az ékezet és az "
+            "írásjel nem számít, de a név egy része nem elég). Domony: „Domonyvölgy”. "
+            "Törökbálint: „KEMPELEN FARKAS KÖRZET”. Paks: „Gyapa” vagy „Paks” (a "
+            "városnál csak a zöldhulladék jelenik meg). Szekszárd: „Szekszárd” vagy "
+            "„Társasházak” (a vegyes hulladék dátumai nem jelennek meg). Tamási: "
+            "„Fornád”, a városnál pedig két név pontosvesszővel elválasztva, például "
+            "„Tamási; Tamási DK-i, ÉK-i terület” (a szelektív dátumai nem jelennek "
+            "meg). Fadd: a „Fadd” a vegyes hulladék dátumait adja hozzá (Domborira "
+            "nem érvényes). Ha üresen hagyod, megkapod a nevek listáját. Ahol a "
+            "vegyes hulladék napja utcánként más (Gödöllő, Vác, Őrbottyán, "
+            "Törökbálint), a dátumokhoz add meg az utcát is, úgy, ahogy a naptár "
+            "utcajegyzékében áll, például „Bajor Gizi utca”; itt a „Körzet” is kell. "
+            "Dorogon az „Utca” mezőt úgy töltsd ki, ahogy a település oldalán lévő "
+            "„Dorog utcalista” írja, például „Attila utca” (ezen a listán nincs "
+            "dátum). Nagymaroson ugyanígy, a település oldalán lévő „Utcalista” "
+            "fájlok szerint, például „Váci út”. Gödöllő, Vác, Veresegyház, "
+            "Törökbálint, Őrbottyán és a környező falvak utcánkénti napjait a "
+            "„VERTIKAL Group” nevű forrás ismeri."  # codespell:ignore vertikal
+        ),
     }
 
     retrieve = retrievers.FanOutRetriever(

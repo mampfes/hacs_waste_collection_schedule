@@ -108,6 +108,20 @@ class Source(BaseSource):
             "Mucsony, Rudabánya), also enter the zone as printed; leave it empty "
             "to be shown the zones on offer."
         ),
+        "hu": (
+            "A települést úgy írd be, ahogy a https://zoldvolgy.hu/hulladeknaptar/ "
+            "oldalon szerepel (az ékezetek elhagyhatók), például „Abaújlak”. Ahol a "
+            "szállítás napja utcánként más (például Onga, Ózd, Putnok, Szikszó), "
+            "töltsd ki az „Utca” mezőt is, úgy, ahogy a naptár utcajegyzékében áll. "
+            "Ettől megjelennek a vegyes hulladék dátumai, néhány településen pedig a "
+            "szelektív és a zöldhulladék dátumai is. Edelényben és Kazincbarcikán az "
+            "„Utca” kötelező, és csak 2027-től vannak dátumok; néhány utcánál, főleg "
+            "Kazincbarcikán, csak egyes hulladékfajták jelennek meg, vagy semmi. Ahol "
+            "a naptár lakóövezetenként adja meg a vegyes hulladék napját (például "
+            "Berente, Mucsony, Rudabánya), a „Körzet” mezőbe az övezetet is írd be, "
+            "ahogy a naptárban áll; ha üresen hagyod, megkapod a választható "
+            "övezeteket."
+        ),
     }
 
     retrieve = retrievers.FanOutRetriever(

@@ -235,6 +235,29 @@ class Source(BaseSource):
             "documents of the provider. From 2027 Fegyvernek's Monday streets "
             "are collected on Friday, as the calendar states."
         ),
+        "hu": (
+            "A települést úgy írd be, ahogy a https://www.nhsztisza.hu oldal "
+            "„Településválasztó” listájában szerepel (az ékezetek elhagyhatók), "
+            "például „Tiszaigar”. Ha egy külső településrésznek saját naptára van, "
+            "azt írd be településként, ahogy a naptár linkjén áll, például "
+            "„Tiszafüred-Örvény” vagy „Fegyvernek-Szapárfalu”. A „Körzet” mezőt csak "
+            "akkor töltsd ki, ha a településed naptárában több sor van: ekkor a sor "
+            "teljes nevét írd be, ahogy a naptárban áll (a kis- és nagybetű, illetve "
+            "az ékezet nem számít). Fegyvernek, Füzesabony, Kunhegyes és Tiszafüred: "
+            "az utcád gyűjtőjárata, „I. GYŰJTŐJÁRAT (utcajegyzék, a hátoldalon)” vagy "
+            "„II. GYŰJTŐJÁRAT (utcajegyzék, a hátoldalon)”; az utcajegyzék a naptár "
+            "hátoldalán van. Karcag, Kisújszállás és Túrkeve: a körzeted napja, "
+            "például „Hétfői körzet”; a vegyes hulladék napja is ez. Karcagon és "
+            "Kisújszálláson a körzet helyett az „Utca” mezőt is kitöltheted, úgy, "
+            "ahogy a naptár utcajegyzékében áll (például Kisújszálláson „Apafi "
+            "utca”), és ha a jegyzék megosztja az utcát, a „Házszám” mezőt is "
+            "(például Karcagon „Nyár utca”, 34). Ahol a naptár a vegyes hulladékhoz "
+            "több napot ír (például Abádszalók, Tiszacsege, Füzesabony), a dátumokhoz "
+            "az „Utca” mezőt pontosan úgy töltsd ki, ahogy a településed oldalán lévő "
+            "„Utcajegyzék” írja, például Abádszalókon „Ady Endre”. Ezeken a listákon "
+            "nincs dátum. Fegyverneken a hétfői utcákból 2027-től pénteken "
+            "szállítanak, ahogy a naptár írja."
+        ),
     }
 
     retrieve = retrievers.FanOutRetriever(

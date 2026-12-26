@@ -140,6 +140,17 @@ class Source(BaseSource):
             "waste dates, e.g. Levél 'Akácos'. In Rajka this is required and only "
             "mixed waste is returned."
         ),
+        "hu": (
+            "A települést úgy írd be, ahogy a "
+            "https://kisalfoldikhk.hu/hulladeknaptarak/ oldalon szerepel (az ékezetek "
+            "elhagyhatók), például „Acsalag”. A „Körzet” mezőt hagyd üresen, a most "
+            "közzétett naptárak egyikéhez sem kell. Mosonmagyaróvárt a forrás nem "
+            "kezeli, mert a naptárában nincsenek dátumok. Csornán, Levélen és Rajkán "
+            "a vegyes hulladék dátumaihoz töltsd ki az „Utca” mezőt is, úgy, ahogy a "
+            "szolgáltató „utca bontásban” oldalán áll (ezen a listán nincs dátum), "
+            "például Levélen „Akácos”. Rajkán ez kötelező, és ott csak a vegyes "
+            "hulladék dátumai jelennek meg."
+        ),
     }
 
     retrieve = retrievers.FanOutRetriever(

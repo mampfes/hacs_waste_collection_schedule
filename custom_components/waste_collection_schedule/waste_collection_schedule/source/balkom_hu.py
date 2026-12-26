@@ -114,6 +114,20 @@ class Source(BaseSource):
             "provider publishes the 2027 calendar nothing is returned for 2027; "
             "its monthly notices are not read."
         ),
+        "hu": (
+            "A települést úgy írd be, ahogy a https://balkom.hu oldal "
+            "„Hulladéknaptár” menüjében szerepel (az ékezetek elhagyhatók), például "
+            "„Balatonfűzfő”. Alsóörsnél és Lovasnál a „falu” vagy „hegy” szó nélkül "
+            "add meg. A „Körzet” mezőre négy településen van szükség, mindig a teljes "
+            "névvel. Balatonalmádi: „I. körzet HÉTFŐ”, „II. körzet KEDD”, „III. "
+            "körzet SZERDA” vagy „IV. körzet PÉNTEK” (az utcák a naptár második "
+            "oldalán vannak). Balatonfűzfő: „Fűzfőfürdő, Tobruk” vagy "
+            "„Fűzfőgyártelep”. Alsóörs: „Falu, Vadtelep” vagy „Hegy”. Lovas: „Falu” "
+            "vagy „Hegy”. Fűzfőgyártelepen és Balatonakarattyán a vegyes hulladék "
+            "dátumai nem jelennek meg. 2027-re csak azután lesz dátum, hogy a szolgáltató "
+            "közzéteszi a 2027-es naptárt; a havi közleményeit a forrás nem "
+            "olvassa."
+        ),
     }
 
     retrieve = retrievers.FanOutRetriever(

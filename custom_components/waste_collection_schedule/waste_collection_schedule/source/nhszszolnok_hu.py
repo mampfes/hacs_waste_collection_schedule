@@ -186,6 +186,29 @@ class Source(BaseSource):
             "list). Tószeg's green waste dates "
             "are not returned."
         ),
+        "hu": (
+            "A települést úgy írd be, ahogy a https://nhszszolnok.hu oldal "
+            "településválasztójában szerepel (az ékezetek elhagyhatók), például "
+            "„Zagyvarékas”. A „Körzet” mezőt csak akkor töltsd ki, ha a településed "
+            "naptárában több sor van: ekkor a sor teljes nevét írd be, ahogy a "
+            "naptárban áll (a kis- és nagybetű, illetve az ékezet nem számít). "
+            "Szolnok: az utcád városrésze, például „Széchenyi városrész” (az oldal "
+            "utcakeresője megmutatja). Szajol: „Szajol” vagy „Alamand dűlő”. Martfű: "
+            "például „Óváros (utcajegyzék, a hátoldalon)”. Újszász: például „I. "
+            "Gyűjtőjárat - Hétfő (utcajegyzék a hátoldalon)”. Mezőtúr: a szelektív és "
+            "a zöldhulladék járata pontosvesszővel elválasztva, például „II. "
+            "Gyűjtőjárat (utcajegyzék, a hátoldalon); I. Zöldjárat (utcajegyzék, a "
+            "hátoldalon)”. Rákóczifalva: például „I. Gyűjtőjárat (utcajegyzék, a "
+            "hátoldalon)”. Tószeg: például „I. Gyűjtőjárat (utcajegyzék a "
+            "hátoldalon)”. Abony: az utcád napja, például „HÉTFŐ”. Ha a név hiányzik "
+            "vagy hibás, a hibaüzenet felsorolja a jókat. Ahol a vegyes hulladék "
+            "napja utcánként más, a dátumokhoz add meg az utcát is, úgy, ahogy a "
+            "naptár utcajegyzékében áll (például Kengyelen „Béke út”, Rákóczifalván "
+            "„Alma út”); ha a településen körzetek is vannak, a „Körzet” is kell. "
+            "Szolnokon az „Utca” mezőt úgy töltsd ki, ahogy az oldal „Utcakereső” "
+            "része írja, például „Sándor utca” (ezen a listán nincs dátum). Tószegen "
+            "a zöldhulladék dátumai nem jelennek meg."
+        ),
     }
 
     retrieve = retrievers.FanOutRetriever(

@@ -330,6 +330,33 @@ class Source(BaseSource):
             "that applies from 2 November 2026 ('K2' Tuesday, 'K3' Wednesday; "
             "'K1' is the holiday-home area)."
         ),
+        "hu": (
+            "A települést úgy írd be, ahogy a "
+            "https://tappe.hu/hulladek-gyujtese-es-szallitasa-2026/ oldal "
+            "naptárkeresője felkínálja (az ékezetek elhagyhatók), például "
+            "„Dombiratos”. Az „Irányítószám” és a „Körzet” mezőt hagyd üresen, hacsak "
+            "a hibaüzenet nem kéri. Az „Irányítószám” ott kell, ahol a településnek "
+            "irányítószámonként külön naptára van (például Medgyesbodzás: „5664”). A "
+            "„Körzet” ott kell, ahol a naptárban körzetenként külön sor van: a teljes "
+            "nevet írd be, ahogy a naptárban áll, és ha hulladékfajtánként más a "
+            "körzet, mindegyikhez adj meg egyet, pontosvesszővel elválasztva. Elek: "
+            "„Sz1; Z1”. Békéscsaba: „K1”. Sarkad: „Sz1; Z1; K1”. Gyula: „Sz1; Z1; "
+            "K-1”, kötőjellel. Békés és Orosháza: „K1” – „K5”. Berettyóújfalu: „SZ1; "
+            "K1”. Békésszentandrás: „K1”, „K2” vagy „K3”. Püspökladány: a szállítás "
+            "napja, „Hétfő”, „Kedd”, „Csütörtök” vagy „Péntek” (itt a vegyes hulladék "
+            "dátumai nem jelennek meg). Békéscsabán, Eleken, Füzesgyarmaton, Gyulán "
+            "(az 5700-as irányítószámmal), Kétegyházán, Orosházán, Sarkadon, "
+            "Szabadkígyóson, Szeghalmon, Újkígyóson és Vésztőn a „Körzet” helyett az "
+            "„Utca” mezőt is kitöltheted, úgy, ahogy a „Körzet link” listája írja, "
+            "például Sarkadon „Ady Endre u.”; Szabadkígyóson és Újkígyóson a vegyes "
+            "hulladék dátumaihoz ez szükséges. Békésszentandráson az „Utca” 2027-től "
+            "ugyanígy működik, a „Házszám” mezővel együtt, ha az utca meg van osztva "
+            "(például „Arany János utca”, 13). Az év közben kiadott változásokat a "
+            "forrás figyelembe veszi; ha egy értesítésből nem derül ki egyértelműen "
+            "egy hulladékfajta új napja, annak az év hátralévő részében nincs dátuma. "
+            "Békésszentandráson a 2026. november 2-tól érvényes körzetszámot írd be "
+            "(„K2” kedd, „K3” szerda, „K1” az üdülőövezet)."
+        ),
     }
 
     retrieve = LinkListRetriever(
