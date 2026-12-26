@@ -1059,10 +1059,26 @@ def test_native_calendar_color_preserves_manual_registry_choice():
 
     # Metadata from K4 did not record the effective override from other rules.
     legacy = {"color": "#FF0000", "override": None}
-    upgraded = {**legacy, "effective_override": "#FF0000"}
+    upgraded = {
+        **legacy,
+        "effective_override": "#FF0000",
+        "color_rules": [["Paper bin", "#FF0000"]],
+        "effective_rule_keys": ["Paper bin"],
+    }
     assert not _calendar_color_should_update("#ABCDEF", legacy, upgraded)
-    changed = {**upgraded, "color": "#00FF00", "effective_override": "#00FF00"}
+    changed = {
+        **upgraded,
+        "color": "#00FF00",
+        "effective_override": "#00FF00",
+        "color_rules": [["Paper bin", "#00FF00"]],
+    }
     assert _calendar_color_should_update("#ABCDEF", upgraded, changed)
+    # Neither K4 nor the original K7 metadata proves a shared rule was edited.
+    assert not _calendar_color_should_update("#ABCDEF", legacy, changed)
+    assert not _calendar_color_should_update(
+        "#ABCDEF", {**legacy, "effective_override": "#FF0000"}, changed
+    )
+    assert _calendar_color_should_update("#FF0000", legacy, changed)
 
 
 @pytest.mark.asyncio
@@ -1145,6 +1161,8 @@ async def test_dedicated_calendar_uses_only_unambiguous_effective_color(
         "color": PAPER.color,
         "override": None,
         "effective_override": None,
+        "color_rules": [],
+        "effective_rule_keys": [],
     }
     a = Collection(date=date(2099, 1, 1), waste_type=PAPER)
     b = Collection(date=date(2099, 1, 2), waste_type=PAPER)
@@ -1282,6 +1300,76 @@ async def test_native_calendar_color_from_matching_rule_and_conflicting_reset(
     refresh()
     assert options()["calendar"]["color"] == (manual_after_edit or "#123456")
     assert registry.async_get_entity_id("calendar", DOMAIN, uid) == entity_id
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("rule_key", ["Paper bin", "Paper b*"])
+@pytest.mark.parametrize("provider_color", ["#123456", "#FF0000"])
+@pytest.mark.parametrize("manual", [None, "#ABCDEF"])
+@pytest.mark.parametrize("unrelated_edit", [False, True])
+@pytest.mark.parametrize(
+    "running_entry",
+    [{"options": {"customize": {"paper": {"use_dedicated_calendar": True}}}}],
+    indirect=True,
+)
+async def test_native_calendar_color_label_changes_are_not_edits(
+    running_entry, ha, monkeypatch, rule_key, provider_color, manual, unrelated_edit
+):
+    """Changing provider labels must not overwrite a manual calendar color."""
+    monkeypatch.setattr(calendar_platform, "_NATIVE_CALENDAR_COLORS", True)
+    entry, source = running_entry
+    registry = er.async_get(ha)
+    entity_id = registry.async_get_entity_id(
+        "calendar", DOMAIN, f"{entry.entry_id}_paper_calendar"
+    )
+    assert entity_id
+    coordinator = ha.data[DOMAIN][entry.entry_id]
+    shell = coordinator.shell
+    shell._customize[rule_key] = Customize(waste_type=rule_key, color="#FF0000")
+    records = [("Paper bin", "#123456")]
+
+    def fetch():
+        result = []
+        for day, (label, color) in enumerate(records, 1):
+            record = Collection(date=date(2099, 1, day), waste_type=PAPER, color=color)
+            record.set_original_label(label)
+            result.append(record)
+        return result
+
+    monkeypatch.setattr(source, "fetch", fetch)
+
+    def refresh():
+        assert shell.fetch()
+        coordinator.async_set_updated_data({})
+
+    def color():
+        return registry.async_get(entity_id).options["calendar"].get("color")
+
+    refresh()
+    assert color() == "#FF0000"
+    if manual:
+        registry.async_update_entity_options(entity_id, "calendar", {"color": manual})
+    refresh()
+    assert color() == (manual or "#FF0000")
+    if unrelated_edit:
+        shell._customize["glass"] = Customize(waste_type="glass", color="#00FF00")
+    records[:] = [("Paper sack", provider_color)]
+    refresh()
+    assert color() == (manual or provider_color)
+    # When a previously matched label returns, it is still a data change.
+    records[:] = [("Paper bin", "#123456")]
+    refresh()
+    assert color() == (manual or "#FF0000")
+    # A data-only conflict must not clear the last WCS color either.
+    records[:] = [("Paper sack", provider_color), ("Paper bag", "#654321")]
+    refresh()
+    assert color() == (manual or "#FF0000")
+    records[:] = [("Paper bin", "#123456")]
+    refresh()
+    assert color() == (manual or "#FF0000")
+    shell._customize[rule_key] = Customize(waste_type=rule_key, color="#00FF00")
+    refresh()
+    assert color() == "#00FF00"
 
 
 @pytest.mark.asyncio

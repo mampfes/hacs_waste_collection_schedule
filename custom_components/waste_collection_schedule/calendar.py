@@ -39,6 +39,21 @@ _LOGGER = logging.getLogger(__name__)
 _NATIVE_CALENDAR_COLORS = (MAJOR_VERSION, MINOR_VERSION) >= (2026, 2)
 
 
+def _calendar_color_rules_changed(previous, desired):
+    """Detect configuration edits, not changes in which events match a rule."""
+    if "color_rules" not in previous:
+        # Older metadata tracked only the dedicated calendar's own override.
+        # A change to that value is known to be a config edit; a shared rule
+        # cannot safely be inferred on the first observation after upgrading.
+        return previous.get("override") != desired["override"]
+    relevant = set(previous.get("effective_rule_keys", ())) | set(
+        desired.get("effective_rule_keys", ())
+    )
+    return [rule for rule in previous["color_rules"] if rule[0] in relevant] != [
+        rule for rule in desired["color_rules"] if rule[0] in relevant
+    ]
+
+
 def _calendar_color_should_update(current, previous, desired):
     """Preserve manual HA choices unless the WCS color override changes."""
     if previous is None:
@@ -48,18 +63,18 @@ def _calendar_color_should_update(current, previous, desired):
     if desired["color"] is None:
         # A conflicting set of collections has no single replacement color.
         # Clear only the old WCS color, not a manual HA selection.
-        return current is not None and current == previous.get("color")
-    if (
-        "effective_override" not in previous
-        and "effective_override" in desired
-        and previous.get("color") == desired["color"]
-        and previous.get("override") == desired["override"]
-    ):
-        # Upgrade the old registry metadata without treating an already applied
-        # color from another rule as a new user edit.
-        return False
-    return previous.get("effective_override", previous.get("override")) != desired.get(
-        "effective_override", desired["override"]
+        return (
+            _calendar_color_rules_changed(previous, desired)
+            and current is not None
+            and current == previous.get("color")
+        )
+    return (
+        _calendar_color_rules_changed(previous, desired)
+        and (
+            previous.get("effective_override", previous.get("override"))
+            != desired.get("effective_override", desired["override"])
+            or previous.get("color") != desired["color"]
+        )
     ) or (
         current == previous.get("color") and previous.get("color") != desired["color"]
     )
@@ -71,6 +86,10 @@ def _dedicated_calendar_color(shell, key, records, previous=None):
     if rule is None:
         return None
     override = rule.color
+    # Keep the configured rule order: overlapping globs use the first match.
+    color_rules = [
+        [k, v.color] for k, v in shell._customize.items() if v.color is not None
+    ]
     keys = _calendar_filter_types({key}, records)
     matching = [
         event
@@ -89,11 +108,30 @@ def _dedicated_calendar_color(shell, key, records, previous=None):
         )
         if color is None:
             return None
-        return {"color": color, "override": override, "effective_override": override}
+        return {
+            "color": color,
+            "override": override,
+            "effective_override": override,
+            "color_rules": color_rules,
+            "effective_rule_keys": [key] if override is not None else [],
+        }
 
     colors = {event.color for event in matching}
     effective_overrides = {
         event.color for event in matching if event.color_source == "customize"
+    }
+    effective_rule_keys = sorted(
+        {
+            event._color_customize_key
+            for event in matching
+            if event.color_source == "customize"
+            and event._color_customize_key is not None
+        }
+    )
+    desired = {
+        "override": override,
+        "color_rules": color_rules,
+        "effective_rule_keys": effective_rule_keys,
     }
     if len(colors) != 1:
         if previous is not None:
@@ -103,15 +141,16 @@ def _dedicated_calendar_color(shell, key, records, previous=None):
             if (
                 previous_override is not None
                 and previous_override not in effective_overrides
+                and _calendar_color_rules_changed(previous, desired)
             ):
                 # Resetting a shared override may expose different provider
                 # colors. There is no common default to assign to this calendar.
-                return {"color": None, "override": override, "effective_override": None}
+                return {**desired, "color": None, "effective_override": None}
         return None
     color = colors.pop()
     return {
         "color": color,
-        "override": override,
+        **desired,
         "effective_override": color if effective_overrides else None,
     }
 

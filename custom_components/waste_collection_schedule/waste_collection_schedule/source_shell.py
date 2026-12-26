@@ -227,6 +227,7 @@ def customize_function(entry: Collection, customize: dict[str, Customize]):
     )
     if color is not None:
         entry.set_color(color.color)
+        entry._color_customize_key = color.waste_type
     return entry
 
 
