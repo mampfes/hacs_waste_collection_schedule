@@ -705,12 +705,12 @@ def label_cleaner(
 _GERMAN_SIZE = r"(?:\d+(?:\.\d+)*\s*(?:l|liter)|\d{3,4}|\d\.\d{3})"
 _GERMAN_QUALIFIER = (
     r"(?:"
-    r"(?:\d+\s*-?\s*)?(?:wöchentliche?|wchtl\.?|wö\.?|tägliche?|tägl\.?|tägig)"
+    r"(?:\d+\s*-?\s*)?(?:w(?:ö|oe)chentl(?:iche?)?|wchtl\.?|wö\.?|tägliche?|tägl\.?|tägig)"
     r"(?:\s+(?:abfuhr|leerung))?"
     r"|\d+\s*-?w"
     r"|\d+x\s*/\s*wo\."
     rf"|>?\s*{_GERMAN_SIZE}(?:\s*-\s*{_GERMAN_SIZE})?"
-    r"|(?:\d-/)?\d-radbehälter"
+    r"|(?:\d-/)?\d-rad[\s-]?(?:beh(?:ä|ae)lter|container)"
     r"|tonnen und container|tonne|container|großbehälter"
     r")"
 )

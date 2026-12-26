@@ -177,6 +177,8 @@ class TestWasteTypeResolution:
         from waste_collection_schedule import waste_types as wt
 
         assert wt.resolve("Abfuhr Weihnachtsbäume") is wt.GARDEN_WASTE
+        # regioentsorgung_de hyphenates it and leaves a trailing space (#8745).
+        assert wt.resolve("Weihnachtsbaum-Sammlung ") is wt.GARDEN_WASTE
 
     def test_resolve_papiertonne_1100_is_paper_8388(self):
         from waste_collection_schedule import waste_types as wt
@@ -8371,6 +8373,8 @@ class TestGermanBinLabelCleaner:
             ("Großbehälter Papier 1x/Wo.", "paper"),
             ("Gelbe Tonne (verlegt)", "recyclables"),
             ("Grüne Tonne plus 4-Radbehälter wöchentlich", "recyclables"),
+            ("Restabfall 2-Rad Behaelter 02-woechentl.", "general_waste"),
+            ("Papierabfuhr 4-Rad Container 04-woechentl.", "paper"),
         ],
     )
     def test_qualifier_is_dropped(self, label, expected):
