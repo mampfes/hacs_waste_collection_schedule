@@ -35,14 +35,11 @@
           "default_sensors": "Odaberite zadane senzore koje želite stvoriti. Možete ih kombinirati s vlastitim senzorima."
         }
       },
-      "customize_select": {
-        "title": "Prilagodba vrste odvoza: odabir (neobavezno)",
-        "description": "Odaberite vrste odvoza koje želite prilagoditi u sljedećem koraku.",
+      "waste_types": {
+        "title": "Vrste otpada",
+        "description": "Odaberi način za svaku vrstu otpada. Napredni odabir pravila koristi zasebno za postavljanje oznaka pružatelja ili uzoraka sa zamjenskim znakovima.",
         "data": {
-          "type": "Vrsta (neobavezno)"
-        },
-        "data_description": {
-          "type": "U sljedećem ćete koraku moći promijeniti naziv ili ikonu, postaviti zaseban kalendar ili sakriti vrstu odvoza."
+          "types": "Napredni odabir pravila (neobavezno)"
         }
       },
       "customize": {
@@ -56,7 +53,8 @@
           "use_dedicated_calendar": "Upotrijebiti zaseban kalendar",
           "day_offset": "Pomak u danima (samo ova vrsta)",
           "dedicated_calendar_title": "Naziv zasebnog kalendara",
-          "color": "Boja (#RRGGBB; zadana ako je prazno)"
+          "color": "Boja",
+          "reset_fields": "Vrati pojedinačne postavke (neobavezno)"
         },
         "data_description": {
           "alias": "Novi naziv vrste odvoza (samo ako ga želite promijeniti).",
@@ -65,7 +63,9 @@
           "picture": "Putanja do slike za tu vrstu odvoza.",
           "use_dedicated_calendar": "Označite ako ova vrsta odvoza treba imati vlastiti entitet kalendara.",
           "day_offset": "Pomakne datume ove vrste odvoza za navedeni broj dana (može biti negativan, npr. -1 = jedan dan ranije). Za ovu vrstu zamjenjuje pomak u danima izvora. Ostavite prazno kako biste koristili pomak u danima izvora.",
-          "dedicated_calendar_title": "Naziv entiteta zasebnog kalendara."
+          "dedicated_calendar_title": "Naziv entiteta zasebnog kalendara.",
+          "reset_fields": "Odabrane postavke vraćaju se na zadane vrijednosti čak i ako je iznad unesena vrijednost. Ostale promjene primjenjuju se uobičajeno.",
+          "color": "Za vraćanje zadane boje odaberi Boja na popisu za vraćanje postavki."
         }
       },
       "args": {
@@ -151,7 +151,7 @@
           "use_dedicated_calendar": "Upotrijebiti zaseban kalendar",
           "day_offset": "Pomak u danima (samo ova vrsta)",
           "dedicated_calendar_title": "Naziv zasebnog kalendara",
-          "color": "Boja (#RRGGBB; zadana ako je prazno)",
+          "color": "Boja",
           "reset_fields": "Vrati pojedinačne postavke (neobavezno)"
         },
         "data_description": {
@@ -163,7 +163,8 @@
           "use_dedicated_calendar": "Označite ako ova vrsta odvoza treba imati vlastiti entitet kalendara.",
           "day_offset": "Pomakne datume ove vrste odvoza za navedeni broj dana (može biti negativan, npr. -1 = jedan dan ranije). Za ovu vrstu zamjenjuje pomak u danima izvora. Ostavite prazno kako biste koristili pomak u danima izvora.",
           "dedicated_calendar_title": "Naziv entiteta zasebnog kalendara.",
-          "reset_fields": "Odabrane postavke vraćaju se na zadane vrijednosti čak i ako je iznad unesena vrijednost. Ostale promjene primjenjuju se uobičajeno."
+          "reset_fields": "Odabrane postavke vraćaju se na zadane vrijednosti čak i ako je iznad unesena vrijednost. Ostale promjene primjenjuju se uobičajeno.",
+          "color": "Za vraćanje zadane boje odaberi Boja na popisu za vraćanje postavki."
         }
       },
       "source_settings": {
@@ -529,12 +530,12 @@
     },
     "customize_reset_fields": {
       "options": {
-        "alias": "Pseudonim",
+        "alias": "Zamjenski naziv",
         "icon": "Ikona",
         "picture": "Slika",
         "color": "Boja",
-        "dedicated_calendar_title": "Naslov zasebnog kalendara",
-        "day_offset": "Pomak dana"
+        "dedicated_calendar_title": "Naziv zasebnog kalendara",
+        "day_offset": "Pomak u danima (samo ova vrsta)"
       }
     }
   },

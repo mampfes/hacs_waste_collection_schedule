@@ -158,35 +158,113 @@ CUSTOMIZE_RESET_LABELS = {
 }
 
 
+CUSTOMIZE_UI_HINTS = {
+    "en": (
+        "To restore the default color, select Color in the reset list.",
+        "Choose a mode for each waste type. Use the advanced rule selection separately to configure provider labels or wildcard patterns.",
+    ),
+    "de": (
+        "Wähle Farbe in der Liste zum Zurücksetzen, um die Standardfarbe wiederherzustellen.",
+        "Wähle für jede Abfallart einen Modus. Verwende die erweiterte Regelauswahl getrennt davon, um Anbieterbezeichnungen oder Platzhaltermuster zu konfigurieren.",
+    ),
+    "fr": (
+        "Pour restaurer la couleur par défaut, sélectionnez Couleur dans la liste de réinitialisation.",
+        "Choisissez un mode pour chaque type de déchet. Utilisez séparément la sélection avancée pour configurer les libellés du fournisseur ou les motifs avec caractères génériques.",
+    ),
+    "it": (
+        "Per ripristinare il colore predefinito, seleziona Colore nell'elenco di ripristino.",
+        "Scegli una modalità per ogni tipo di rifiuto. Usa separatamente la selezione avanzata per configurare le denominazioni del fornitore o i caratteri jolly.",
+    ),
+    "nl": (
+        "Selecteer Kleur in de herstellijst om de standaardkleur terug te zetten.",
+        "Kies een modus voor elk afvaltype. Gebruik de geavanceerde regelselectie afzonderlijk om leveranciersnamen of jokerpatronen te configureren.",
+    ),
+    "sl": (
+        "Za obnovitev privzete barve izberi Barva na seznamu za ponastavitev.",
+        "Izberi način za vsako vrsto odpadkov. Uporabi napredno izbiro pravil ločeno za nastavitev oznak ponudnika ali vzorcev z nadomestnimi znaki.",
+    ),
+    "da": (
+        "Vælg Farve på nulstillingslisten for at gendanne standardfarven.",
+        "Vælg en tilstand for hver affaldstype. Brug det avancerede regelvalg separat til at konfigurere udbyderens betegnelser eller mønstre med jokertegn.",  # codespell:ignore separat
+    ),
+    "es": (
+        "Para recuperar el color predeterminado, selecciona Color en la lista de restablecimiento.",
+        "Elige un modo para cada tipo de residuo. Usa por separado la selección avanzada de reglas para configurar las etiquetas del proveedor o patrones con comodines.",
+    ),
+    "fi": (
+        "Palauta oletusväri valitsemalla Väri palautusluettelosta.",
+        "Valitse kullekin jätelajille tila. Käytä sääntöjen lisävalintaa erikseen palveluntarjoajan nimien tai jokerimerkkien määrittämiseen.",
+    ),
+    "hr": (
+        "Za vraćanje zadane boje odaberi Boja na popisu za vraćanje postavki.",
+        "Odaberi način za svaku vrstu otpada. Napredni odabir pravila koristi zasebno za postavljanje oznaka pružatelja ili uzoraka sa zamjenskim znakovima.",
+    ),
+    "nb": (
+        "Velg Farge i tilbakestillingslisten for å gjenopprette standardfargen.",
+        "Velg en modus for hver avfallstype. Bruk det avanserte regelvalget separat for å konfigurere leverandørens betegnelser eller mønstre med jokertegn.",  # codespell:ignore separat
+    ),
+    "pl": (
+        "Aby przywrócić domyślny kolor, wybierz Kolor na liście przywracania ustawień.",
+        "Wybierz tryb dla każdego rodzaju odpadów. Użyj zaawansowanego wyboru reguł osobno, aby skonfigurować nazwy dostawcy lub wzorce z symbolami wieloznacznymi.",
+    ),
+    "sk": (
+        "Ak chceš obnoviť predvolenú farbu, vyber Farba v zozname obnovenia nastavení.",
+        "Vyber režim pre každý druh odpadu. Rozšírený výber pravidiel použi samostatne na nastavenie označení poskytovateľa alebo vzorov so zástupnými znakmi.",
+    ),
+    "sv": (
+        "Välj Färg i återställningslistan för att återställa standardfärgen.",
+        "Välj ett läge för varje avfallstyp. Använd det avancerade regelvalet separat för att konfigurera leverantörens beteckningar eller mönster med jokertecken.",  # codespell:ignore separat
+    ),
+    "eu": (
+        "Kolore lehenetsia berreskuratzeko, hautatu Kolorea berrezartzeko zerrendan.",
+        "Aukeratu modu bat hondakin mota bakoitzerako. Erabili arauen hautaketa aurreratua bereizita hornitzailearen etiketak edo komodinak dituzten ereduak konfiguratzeko.",
+    ),
+}
+
+
 def apply_customize_reset_translations(translations, language):
     """Keep reset and color controls shared across setup and options UI."""
     label, description, *fields = CUSTOMIZE_RESET_LABELS.get(
         language, CUSTOMIZE_RESET_LABELS["en"]
     )
-    for context in ("config", "options"):
-        step = (
+    steps = {
+        context: (
             translations.setdefault(context, {})
             .setdefault("step", {})
             .setdefault("customize", {})
         )
-        step.setdefault("data", {})["reset_fields"] = label
-        step["data"]["color"] = fields[3]
-        step.setdefault("data_description", {})["reset_fields"] = description
-    translations.setdefault("selector", {})["customize_reset_fields"] = {
-        "options": dict(
-            zip(
-                (
-                    "alias",
-                    "icon",
-                    "picture",
-                    "color",
-                    "dedicated_calendar_title",
-                    "day_offset",
-                ),
-                fields,
-                strict=True,
-            )
+        for context in ("config", "options")
+    }
+    keys = (
+        "alias",
+        "icon",
+        "picture",
+        "color",
+        "dedicated_calendar_title",
+        "day_offset",
+    )
+    fallback = dict(zip(keys, fields, strict=True))
+    labels = {
+        key: steps["options"].get("data", {}).get(key)
+        or steps["config"].get("data", {}).get(key)
+        or fallback[key]
+        for key in keys
+    }
+    # Prefer the translated fallback over an untranslated English field.
+    english_fields = dict(zip(keys, CUSTOMIZE_RESET_LABELS["en"][2:], strict=True))
+    for key in keys:
+        if labels[key] == english_fields[key]:
+            labels[key] = fallback[key]
+    labels["color"] = fallback["color"]
+    color_hint, _ = CUSTOMIZE_UI_HINTS.get(language, CUSTOMIZE_UI_HINTS["en"])
+    for step in steps.values():
+        step.setdefault("data", {}).update(labels)
+        step["data"]["reset_fields"] = label
+        step.setdefault("data_description", {}).update(
+            reset_fields=description, color=color_hint
         )
+    translations.setdefault("selector", {})["customize_reset_fields"] = {
+        "options": labels
     }
 
 
@@ -718,6 +796,10 @@ def apply_sensor_translations(translations, language):
     )
     config = translations.setdefault("config", {})
     config.setdefault("step", {})["waste_types"] = deepcopy(options["waste_types"])
+    config["step"]["waste_types"]["description"] = CUSTOMIZE_UI_HINTS.get(
+        language, CUSTOMIZE_UI_HINTS["en"]
+    )[1]
+    config["step"].pop("customize_select", None)
     for key in ("invalid_waste_type_mode", "waste_type_selection_conflict"):
         config.setdefault("error", {})[key] = errors[key]
     options.pop("sensor", None)

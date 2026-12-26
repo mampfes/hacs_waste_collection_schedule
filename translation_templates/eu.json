@@ -35,14 +35,11 @@
           "default_sensors": "Aukeratu zein sentsore lehenetsi sortu nahi dituzun. Zure sentsore propioekin konbina daitezke."
         }
       },
-      "customize_select": {
-        "title": "Bilketa moten pertsonalizazioa: hautapena (aukerakoa)",
-        "description": "Hautatu hurrengo urratsean pertsonalizatu nahi dituzun bilketa motak.",
+      "waste_types": {
+        "title": "Hondakin motak",
+        "description": "Aukeratu modu bat hondakin mota bakoitzerako. Erabili arauen hautaketa aurreratua bereizita hornitzailearen etiketak edo komodinak dituzten ereduak konfiguratzeko.",
         "data": {
-          "type": "Mota (aukerakoa)"
-        },
-        "data_description": {
-          "type": "Hurrengo urratsean, izena eta ikonoa aldatu ahal izango dituzu, bai eta egutegi bereizia erabili edo ezkutatu nahi duzun erabaki ere."
+          "types": "Arauen hautaketa aurreratua (aukerakoa)"
         }
       },
       "customize": {
@@ -55,7 +52,9 @@
           "picture": "Irudia",
           "use_dedicated_calendar": "Erabili egutegi bereizia",
           "day_offset": "Egun-desplazamendua (mota honetarako soilik)",
-          "dedicated_calendar_title": "Egutegi bereiziaren izenburua"
+          "dedicated_calendar_title": "Egutegi bereiziaren izenburua",
+          "color": "Kolorea",
+          "reset_fields": "Berrezarri banakako ezarpenak (aukerakoa)"
         },
         "data_description": {
           "alias": "Bilketa motaren izen berria (aldatu nahi baduzu soilik).",
@@ -64,7 +63,9 @@
           "picture": "Bilketa motarako irudi baten bide-izena.",
           "use_dedicated_calendar": "Markatu aukera hau bilketa mota honek bere egutegi-entitatea izan behar badu.",
           "day_offset": "Desplazatu bilketa mota honen datak adierazitako egun kopuruan (negatiboa izan daiteke, adibidez, -1 = egun bat lehenago). Mota honetarako, iturriaren egun-desplazamendua ordezten du. Utzi hutsik iturriaren egun-desplazamendua erabiltzeko.",
-          "dedicated_calendar_title": "Egutegi-entitate bereiziaren izenburua."
+          "dedicated_calendar_title": "Egutegi-entitate bereiziaren izenburua.",
+          "reset_fields": "Hautatutako ezarpenak balio lehenetsietara itzultzen dira, goian balio bat sartu bada ere. Gainerako aldaketak ohiko moduan aplikatzen dira.",
+          "color": "Kolore lehenetsia berreskuratzeko, hautatu Kolorea berrezartzeko zerrendan."
         }
       },
       "args": {
@@ -151,7 +152,8 @@
           "use_dedicated_calendar": "Erabili egutegi bereizia",
           "day_offset": "Egun-desplazamendua (mota honetarako soilik)",
           "dedicated_calendar_title": "Egutegi bereiziaren izenburua",
-          "reset_fields": "Berrezarri banakako ezarpenak (aukerakoa)"
+          "reset_fields": "Berrezarri banakako ezarpenak (aukerakoa)",
+          "color": "Kolorea"
         },
         "data_description": {
           "delete": "Ezabatu pertsonalizazio hau.",
@@ -162,7 +164,8 @@
           "use_dedicated_calendar": "Markatu aukera hau bilketa mota honek bere egutegi-entitatea izan behar badu.",
           "day_offset": "Desplazatu bilketa mota honen datak adierazitako egun kopuruan (negatiboa izan daiteke, adibidez, -1 = egun bat lehenago). Mota honetarako, iturriaren egun-desplazamendua ordezten du. Utzi hutsik iturriaren egun-desplazamendua erabiltzeko.",
           "dedicated_calendar_title": "Egutegi-entitate bereiziaren izenburua.",
-          "reset_fields": "Hautatutako ezarpenak balio lehenetsietara itzultzen dira, goian balio bat sartu bada ere. Gainerako aldaketak ohiko moduan aplikatzen dira."
+          "reset_fields": "Hautatutako ezarpenak balio lehenetsietara itzultzen dira, goian balio bat sartu bada ere. Gainerako aldaketak ohiko moduan aplikatzen dira.",
+          "color": "Kolore lehenetsia berreskuratzeko, hautatu Kolorea berrezartzeko zerrendan."
         }
       },
       "source_settings": {
@@ -238,12 +241,12 @@
     },
     "customize_reset_fields": {
       "options": {
-        "alias": "Alias",
+        "alias": "Aliasa",
         "icon": "Ikonoa",
         "picture": "Irudia",
         "color": "Kolorea",
         "dedicated_calendar_title": "Egutegi bereiziaren izenburua",
-        "day_offset": "Egunen desplazamendua"
+        "day_offset": "Egun-desplazamendua (mota honetarako soilik)"
       }
     }
   },
