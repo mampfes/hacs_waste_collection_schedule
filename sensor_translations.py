@@ -155,6 +155,16 @@ CUSTOMIZE_RESET_LABELS = {
         "Egutegi bereiziaren izenburua",
         "Egunen desplazamendua",
     ),
+    "hu": (
+        "Egyes beállítások visszaállítása (nem kötelező)",
+        "A kijelölt beállítások visszaállnak az alapértelmezett értékükre, akkor is, ha fent megadtál egy értéket. A többi módosítás a szokásos módon érvényesül.",
+        "Megjelenített név",
+        "Ikon",
+        "Kép",
+        "Szín",
+        "Külön naptár neve",
+        "Dátum eltolása (nap)",
+    ),
 }
 
 
@@ -218,6 +228,10 @@ CUSTOMIZE_UI_HINTS = {
     "eu": (
         "Kolore lehenetsia berreskuratzeko, hautatu Kolorea berrezartzeko zerrendan.",
         "Aukeratu modu bat hondakin mota bakoitzerako. Erabili arauen hautaketa aurreratua bereizita hornitzailearen etiketak edo komodinak dituzten ereduak konfiguratzeko.",
+    ),
+    "hu": (
+        "Az alapértelmezett szín visszaállításához válaszd a Szín lehetőséget a visszaállítási listában.",
+        "Válassz módot minden hulladékfajtához. A szolgáltatói megnevezések és a helyettesítő karakteres minták beállításához használd külön a speciális szabálykijelölést.",
     ),
 }
 
@@ -509,6 +523,22 @@ FIELD_LABELS = {
         "Vrste otpada",
         "Vrsta senzora",
     ),
+    "hu": (
+        "Név",
+        "Bekapcsolva",
+        "Állapot szövege",
+        "Nyelv",
+        "Dátumformátum",
+        "Részletek formátuma",
+        "Darabszám",
+        "Előretekintés (nap)",
+        "Minden hulladékfajta csak egyszer",
+        "Kizárt hulladékfajták",
+        "Speciális beállítások",
+        "Művelet",
+        "Hulladékfajták",
+        "Érzékelő típusa",
+    ),
 }
 FIELD_KEYS = (
     "name",
@@ -662,6 +692,15 @@ MENUS = {
         "Kontrole uređaja",
         "Automatski dodaj novo otkrivene vrste",
     ),
+    "hu": (
+        "Forrás beállításai",
+        "Érzékelők",
+        "Hulladékfajták",
+        "Érzékelő szerkesztése",
+        "Előre megadott érzékelők",
+        "Eszközvezérlők",
+        "Újonnan észlelt hulladékfajták automatikus hozzáadása",
+    ),
 }
 CHOICE_LABELS = {
     "types_in_days": "Types and countdown",
@@ -700,6 +739,7 @@ CHOICE_LABELS = {
     "pl": "Polski",
     "es": "Español",
     "eu": "Euskara",
+    "hu": "Magyar",
     "add_custom": "Add custom sensor",
     "save": "Save",
     "reset": "Reset to defaults",
