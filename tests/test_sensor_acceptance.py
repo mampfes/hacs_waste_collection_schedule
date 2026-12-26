@@ -16,6 +16,7 @@ from waste_collection_schedule.waste_types import (
     RECYCLABLES,
 )
 
+from custom_components.waste_collection_schedule import calendar as calendar_platform
 from custom_components.waste_collection_schedule.calendar import (
     _NATIVE_CALENDAR_COLORS,
     _calendar_color_should_update,
@@ -1056,6 +1057,13 @@ def test_native_calendar_color_preserves_manual_registry_choice():
     assert _calendar_color_should_update(PAPER.color, default, new_default)
     assert not _calendar_color_should_update("#ABCDEF", default, new_default)
 
+    # Metadata from K4 did not record the effective override from other rules.
+    legacy = {"color": "#FF0000", "override": None}
+    upgraded = {**legacy, "effective_override": "#FF0000"}
+    assert not _calendar_color_should_update("#ABCDEF", legacy, upgraded)
+    changed = {**upgraded, "color": "#00FF00", "effective_override": "#00FF00"}
+    assert _calendar_color_should_update("#ABCDEF", upgraded, changed)
+
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize(
@@ -1136,6 +1144,7 @@ async def test_dedicated_calendar_uses_only_unambiguous_effective_color(
     assert _dedicated_calendar_color(shell, "paper", []) == {
         "color": PAPER.color,
         "override": None,
+        "effective_override": None,
     }
     a = Collection(date=date(2099, 1, 1), waste_type=PAPER)
     b = Collection(date=date(2099, 1, 2), waste_type=PAPER)
@@ -1144,6 +1153,135 @@ async def test_dedicated_calendar_uses_only_unambiguous_effective_color(
     assert _dedicated_calendar_color(shell, "paper", [a, b])["color"] == "#123456"
     b.set_source_color("#654321")
     assert _dedicated_calendar_color(shell, "paper", [a, b]) is None
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("manual", [None, "#ABCDEF"])
+@pytest.mark.parametrize(
+    "running_entry",
+    [{"options": {"customize": {"paper": {"use_dedicated_calendar": True}}}}],
+    indirect=True,
+)
+async def test_native_calendar_color_retained_during_empty_schedule(
+    running_entry, ha, monkeypatch, manual
+):
+    """An empty fetch (and reload) cannot replace a known provider color."""
+    # Exercise registry synchronization on both CI HA versions. The actual
+    # version gate is covered by test_native_calendar_color_registry_lifecycle.
+    monkeypatch.setattr(calendar_platform, "_NATIVE_CALENDAR_COLORS", True)
+    entry, source = running_entry
+    registry = er.async_get(ha)
+    uid = f"{entry.entry_id}_paper_calendar"
+    entity_id = registry.async_get_entity_id("calendar", DOMAIN, uid)
+    assert entity_id
+    colors = ["#123456"]
+
+    def fetch():
+        return [
+            Collection(date=date(2099, 1, 1), waste_type=PAPER, color=c) for c in colors
+        ]
+
+    monkeypatch.setattr(source, "fetch", fetch)
+
+    def refresh():
+        coordinator = ha.data[DOMAIN][entry.entry_id]
+        assert coordinator.shell.fetch()
+        coordinator.async_set_updated_data({})
+
+    def options():
+        return registry.async_get(entity_id).options
+
+    refresh()
+    assert options()["calendar"]["color"] == "#123456"
+    if manual:
+        registry.async_update_entity_options(entity_id, "calendar", {"color": manual})
+    before = options()[DOMAIN]["calendar_color"]
+    colors.clear()
+    refresh()
+    assert options()["calendar"]["color"] == (manual or "#123456")
+    assert options()[DOMAIN]["calendar_color"] == before
+    assert await ha.config_entries.async_reload(entry.entry_id)
+    await ha.async_block_till_done()
+    assert registry.async_get_entity_id("calendar", DOMAIN, uid) == entity_id
+    assert options()["calendar"]["color"] == (manual or "#123456")
+    assert options()[DOMAIN]["calendar_color"] == before
+    colors.append("#654321")
+    refresh()
+    assert options()["calendar"]["color"] == (manual or "#654321")
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("manual_after_edit", [None, "#ABCDEF"])
+@pytest.mark.parametrize("rule_key", ["paper", "Pap*", "Paper bin"])
+@pytest.mark.parametrize(
+    "running_entry",
+    [{"options": {"customize": {"paper": {"use_dedicated_calendar": True}}}}],
+    indirect=True,
+)
+async def test_native_calendar_color_from_matching_rule_and_conflicting_reset(
+    running_entry, ha, monkeypatch, manual_after_edit, rule_key
+):
+    """Match the actual color rule, clear only WCS colors on conflicting reset."""
+    monkeypatch.setattr(calendar_platform, "_NATIVE_CALENDAR_COLORS", True)
+    entry, source = running_entry
+    registry = er.async_get(ha)
+    uid = f"{entry.entry_id}_paper_calendar"
+    entity_id = registry.async_get_entity_id("calendar", DOMAIN, uid)
+    assert entity_id
+    colors = ["#123456", "#654321"]
+
+    def fetch():
+        records = [
+            Collection(date=date(2099, 1, day), waste_type=PAPER, color=color)
+            for day, color in enumerate(colors, 1)
+        ]
+        for record in records:
+            record.set_original_label("Paper bin")
+        return records
+
+    monkeypatch.setattr(source, "fetch", fetch)
+    coordinator = ha.data[DOMAIN][entry.entry_id]
+    shell = coordinator.shell
+
+    def refresh():
+        assert shell.fetch()
+        coordinator.async_set_updated_data({})
+
+    def options():
+        return registry.async_get(entity_id).options
+
+    def set_override(color):
+        shell._customize[rule_key] = Customize(
+            waste_type=rule_key, color=color, use_dedicated_calendar=rule_key == "paper"
+        )
+
+    set_override("#FF0000")
+    refresh()
+    assert options()["calendar"]["color"] == "#FF0000"
+    assert options()[DOMAIN]["calendar_color"]["effective_override"] == "#FF0000"
+    registry.async_update_entity_options(
+        entity_id, "calendar", {"color": "#ABCDEF", "other": True}
+    )
+    refresh()
+    assert options()["calendar"]["color"] == "#ABCDEF"
+    set_override("#00FF00")
+    refresh()
+    assert options()["calendar"]["color"] == "#00FF00"
+    if manual_after_edit:
+        registry.async_update_entity_options(
+            entity_id, "calendar", {"color": manual_after_edit, "other": True}
+        )
+    set_override(None)
+    refresh()
+    assert options()["calendar"].get("color") == manual_after_edit
+    assert options()["calendar"]["other"] is True
+    assert options()[DOMAIN]["calendar_color"]["color"] is None
+    # After an unambiguous default returns, follow it only if no manual HA
+    # color was retained; a later refresh must not resurrect the old override.
+    colors[:] = ["#123456"]
+    refresh()
+    assert options()["calendar"]["color"] == (manual_after_edit or "#123456")
+    assert registry.async_get_entity_id("calendar", DOMAIN, uid) == entity_id
 
 
 @pytest.mark.asyncio

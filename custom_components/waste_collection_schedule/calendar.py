@@ -45,31 +45,75 @@ def _calendar_color_should_update(current, previous, desired):
         return current is None
     if previous == desired:
         return False
-    return previous.get("override") != desired["override"] or (
+    if desired["color"] is None:
+        # A conflicting set of collections has no single replacement color.
+        # Clear only the old WCS color, not a manual HA selection.
+        return current is not None and current == previous.get("color")
+    if (
+        "effective_override" not in previous
+        and "effective_override" in desired
+        and previous.get("color") == desired["color"]
+        and previous.get("override") == desired["override"]
+    ):
+        # Upgrade the old registry metadata without treating an already applied
+        # color from another rule as a new user edit.
+        return False
+    return previous.get("effective_override", previous.get("override")) != desired.get(
+        "effective_override", desired["override"]
+    ) or (
         current == previous.get("color") and previous.get("color") != desired["color"]
     )
 
 
-def _dedicated_calendar_color(shell, key, records):
+def _dedicated_calendar_color(shell, key, records, previous=None):
     """Use the effective color only if all matching collections agree."""
-    override = shell._customize[key].color
+    rule = shell._customize.get(key)
+    if rule is None:
+        return None
+    override = rule.color
     keys = _calendar_filter_types({key}, records)
-    colors = {
-        event.color
+    matching = [
+        event
         for event in records
         if any(CollectionAggregator.matches_type(event, value) for value in keys)
-    }
-    if not colors and override is not None:
-        colors.add(override)
-    elif not colors:
+    ]
+    if not matching:
+        # An empty schedule cannot tell us whether the provider's color or a
+        # different matching rule has changed. Retain the last WCS intention.
+        if previous is not None:
+            return previous
         # A declared/canonical type can have no scheduled events yet.
-        colors = {waste_type.color for waste_type in ALL_TYPES if waste_type.id == key}
+        color = override or next(
+            (waste_type.color for waste_type in ALL_TYPES if waste_type.id == key),
+            None,
+        )
+        if color is None:
+            return None
+        return {"color": color, "override": override, "effective_override": override}
+
+    colors = {event.color for event in matching}
+    effective_overrides = {
+        event.color for event in matching if event.color_source == "customize"
+    }
     if len(colors) != 1:
+        if previous is not None:
+            previous_override = previous.get(
+                "effective_override", previous.get("override")
+            )
+            if (
+                previous_override is not None
+                and previous_override not in effective_overrides
+            ):
+                # Resetting a shared override may expose different provider
+                # colors. There is no common default to assign to this calendar.
+                return {"color": None, "override": override, "effective_override": None}
         return None
     color = colors.pop()
-    if color is None:
-        return None
-    return {"color": color, "override": override}
+    return {
+        "color": color,
+        "override": override,
+        "effective_override": color if effective_overrides else None,
+    }
 
 
 def _calendar_filter_types(keys: set[str] | None, records: list[Collection]):
@@ -98,7 +142,7 @@ class WasteCollectionCalendar(CalendarEntity):
         api: WasteCollectionApi | None = None,
         include_types: set[str] | None = None,
         exclude_types: set[str] | None = None,
-        calendar_color: dict[str, str | None] | None = None,
+        calendar_color_key: str | None = None,
     ):
         self._api = api
         self._coordinator = coordinator
@@ -108,7 +152,7 @@ class WasteCollectionCalendar(CalendarEntity):
         self._exclude_types = exclude_types
         self._unique_id = unique_id
         self._attr_unique_id = unique_id
-        self._calendar_color = calendar_color
+        self._calendar_color_key = calendar_color_key
 
         if coordinator:
             self._attr_device_info = coordinator.device_info
@@ -129,7 +173,11 @@ class WasteCollectionCalendar(CalendarEntity):
     @callback
     def _sync_calendar_color(self) -> None:
         """Synchronize only dedicated UI calendars using HA's registry API."""
-        if not _NATIVE_CALENDAR_COLORS or self._calendar_color is None:
+        if (
+            not _NATIVE_CALENDAR_COLORS
+            or self._calendar_color_key is None
+            or self._coordinator is None
+        ):
             return
         registry = er.async_get(self.hass)
         entry = registry.async_get(self.entity_id)
@@ -138,12 +186,23 @@ class WasteCollectionCalendar(CalendarEntity):
         calendar_options = dict(entry.options.get("calendar", {}))
         own_options = dict(entry.options.get(DOMAIN, {}))
         previous = own_options.get("calendar_color")
-        desired = self._calendar_color
+        shell = self._coordinator.shell
+        desired = _dedicated_calendar_color(
+            shell,
+            self._calendar_color_key,
+            shell._sensor_entries or shell._entries,
+            previous,
+        )
+        if desired is None:
+            return
         if _calendar_color_should_update(
             calendar_options.get("color"), previous, desired
         ):
             if calendar_options.get("color") != desired["color"]:
-                calendar_options["color"] = desired["color"]
+                if desired["color"] is None:
+                    calendar_options.pop("color", None)
+                else:
+                    calendar_options["color"] = desired["color"]
                 registry.async_update_entity_options(
                     self.entity_id, "calendar", calendar_options
                 )
@@ -155,6 +214,7 @@ class WasteCollectionCalendar(CalendarEntity):
 
     @callback
     def _handle_coordinator_update(self) -> None:
+        self._sync_calendar_color()
         self.async_write_ha_state()
 
     @property
@@ -261,11 +321,7 @@ def create_calendar_entries(
                     name=shell.get_calendar_title_for_type(type),
                     include_types={type},
                     unique_id=calc_unique_calendar_id(shell, type, base_id=base_id),
-                    calendar_color=(
-                        _dedicated_calendar_color(shell, type, records)
-                        if coordinator
-                        else None
-                    ),
+                    calendar_color_key=type if coordinator else None,
                 )
             )
 
