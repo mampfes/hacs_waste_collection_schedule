@@ -22,7 +22,7 @@ runs twice (this year, then a best-effort next year), like the hand-written
 
 from typing import ClassVar, final
 
-from waste_collection_schedule import parsers
+from waste_collection_schedule import parsers, tls
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import house_number, municipality, street
@@ -133,6 +133,8 @@ class Source(BaseSource):
 
     retrieve = IcsSessionRetriever(
         headers=_HEADERS,
+        # The host sends its leaf certificate without the intermediates.
+        verify=tls.AIA,
         steps=[
             # The first three steps each read the options their own response
             # offers and resolve one address field against them, so the next
