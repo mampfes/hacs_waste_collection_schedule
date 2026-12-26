@@ -130,6 +130,17 @@ class Source(BaseSource):
             "list splits your street by house number or side, also enter 'House "
             "number' (e.g. Nyírbátor 'Széchenyi u.' 43)."
         ),
+        "hu": (
+            "A települést úgy írd be, ahogy a "
+            "https://www.eakhulladek.hu/ugyfelszolgalat/telepulesek oldalon szerepel "
+            "(az ékezetek elhagyhatók), például „Anarcs”. Ahol a szállítás napja "
+            "utcánként más (például Nyíregyháza, Kisvárda, Tuzsér), töltsd ki az "
+            "„Utca” mezőt is, úgy, ahogy a naptár utcajegyzékében áll. Ettől "
+            "megjelennek a vegyes hulladék dátumai, sok településen pedig a szelektív "
+            "és a zöldhulladék dátumai is. Ha a jegyzék házszám vagy oldal szerint "
+            "megosztja az utcádat, a „Házszám” mezőt is töltsd ki (például Nyírbátor, "
+            "„Széchenyi u.”, 43)."
+        ),
     }
 
     retrieve = retrievers.FanOutRetriever(

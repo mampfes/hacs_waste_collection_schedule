@@ -109,6 +109,14 @@ class Source(BaseSource):
             "https://www.kozszolg.hu/index.php/hulladekgyujtes-szallitas prints "
             "collection weeks, the day depending on the street."
         ),
+        "hu": (
+            "Írd be a települést: „Bakonykoppány”, „Bakonyszücs” vagy „Pápa” (az "
+            "ékezetek elhagyhatók). Pápánál a „Körzet” mezőbe a külső városrészt is "
+            "írd be: „Borsosgyőr”, „Kéttornyúlak” vagy „Tapolcafő”. Magát Pápa "
+            "városát a forrás nem kezeli: a "
+            "https://www.kozszolg.hu/index.php/hulladekgyujtes-szallitas oldalon lévő "
+            "naptára csak heteket ad meg, a nap pedig utcánként más."
+        ),
     }
 
     retrieve = retrievers.FanOutRetriever(

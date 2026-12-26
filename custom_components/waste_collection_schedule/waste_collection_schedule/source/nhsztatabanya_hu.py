@@ -172,6 +172,30 @@ class Source(BaseSource):
             "Diósvölgy'. Where the previous year's calendar prints a name "
             "differently, only the newest year is returned."
         ),
+        "hu": (
+            "A települést úgy írd be, ahogy a https://nhsztatabanya.hu oldalon, az "
+            "adott év „hulladéknaptárak” oldalán szerepel (az ékezetek elhagyhatók), "
+            "például „Tarján”. A „Körzet” mező csak Tatán, Tatabányán, Táton, "
+            "Komáromban és Esztergomban kell. A körzet teljes nevét írd be, ahogy a "
+            "naptárban áll (a kis- és nagybetű, az ékezet és az írásjel nem számít, "
+            "de a név egy része nem elég). Tata: „1. Körzet”. Tát: „Tát-Kertváros” "
+            "vagy „Tát-Falu”. Tatabánya: „Felsőgalla, Hatostelep, Mésztelep”. "
+            "Komárom: „Szőny” vagy „Koppánymonostor”. Ha üresen hagyod, megkapod a "
+            "nevek listáját. Vértesszőlősön a „Körzet” nem kötelező: a „Vértesszőlős” "
+            "vagy a „Baromállás dűlő” a vegyes hulladék dátumait adja hozzá. "
+            "Komáromban, Esztergomban, Tatán és Tatabányán a vegyes hulladék "
+            "dátumaihoz az „Utca” mezőt is töltsd ki, úgy, ahogy a „Vegyes "
+            "hulladékszállítási napok” oldalon a város listájában áll, például "
+            "Komáromban „Balaton u.”. Ezeken a listákon nincs dátum, és a családi "
+            "házak napjait adják meg; a társasházaktól gyakrabban szállítanak. "
+            "Esztergomban két név kell pontosvesszővel elválasztva: a területed neve "
+            "a legújabb naptár szelektív táblázatából és a zöldhulladék táblázatából, "
+            "például „Szentpál, Szentlázár, Kovácsi, Ripária, Csalamádé, Kenderes, "
+            "Diósvölgy;Hévíz, Örmény, Aranyhegy, Szentanna, Királyi város, Prímás "
+            "sziget, Csutimonostor, Pilisszentlélek, Szentpál, Szentlázár, Kovácsi, "
+            "Ripária, Csalamádé, Kenderes, Diósvölgy”. Ha az előző évi naptár másképp "
+            "ír egy nevet, csak a legújabb év dátumai jelennek meg."
+        ),
     }
 
     retrieve = retrievers.FanOutRetriever(

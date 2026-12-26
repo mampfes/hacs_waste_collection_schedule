@@ -202,6 +202,18 @@ class Source(BaseSource):
             "otherwise no mixed waste dates are given. Tab's mixed waste days are "
             "not included."
         ),
+        "hu": (
+            "A települést úgy írd be, ahogy a https://pelsokom.hu oldalon a "
+            "„Hulladékgyűjtési naptárak” alatti listákban szerepel (az ékezetek "
+            "elhagyhatók), például „Andocs”. A Balaton-parti naptárak évszakonként "
+            "adják meg a vegyes hulladék napjait; a forrás minden felsorolt napot "
+            "megjelenít. Balatonbogláron, Balatonlellén és Balatonfenyvesen a "
+            "„Körzet” mezőbe a területed táblázatának címét írd be („Balatonboglár” "
+            "vagy „Szőlőskislak”, „Balatonlelle” vagy „Irmapuszta, Rádpuszta”, "
+            "„Balatonfenyves” vagy „Imremajor”), különben a vegyes hulladék dátumai "
+            "nem jelennek meg. Tab vegyes hulladékos napjait a forrás nem "
+            "tartalmazza."
+        ),
     }
 
     # One download, read with or without a zone: without one the parser must

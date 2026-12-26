@@ -100,6 +100,14 @@ class Source(BaseSource):
             "on their own: 'Lenti', 'Lentikápolna', 'Lentiszombathely', "
             "'Bárszentmihályfa', 'Máhomfa', 'Mumor'."
         ),
+        "hu": (
+            "A települést úgy írd be, ahogy a "
+            "https://www.lentihuke.hu/szallitasi_naptar/oldal/14_ oldal legördülő "
+            "listájában szerepel (az ékezetek elhagyhatók), például "
+            "„Alsószenterzsébet”. Lenti részei külön szerepelnek a listában: „Lenti”, "
+            "„Lentikápolna”, „Lentiszombathely”, „Bárszentmihályfa”, „Máhomfa”, "
+            "„Mumor”."
+        ),
     }
 
     retrieve = retrievers.FanOutRetriever(

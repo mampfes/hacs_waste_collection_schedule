@@ -83,6 +83,16 @@ class Source(BaseSource):
             "days of family houses; blocks of flats are collected more often and "
             "are not covered. Bicske and Solymár return no mixed waste dates."
         ),
+        "hu": (
+            "A települést úgy írd be, ahogy a https://www.collectviridis.hu oldal "
+            "„Hulladéknaptárak” menüjében szerepel (az ékezetek elhagyhatók), például "
+            "„Bodmér”. Budakeszin add meg az utcát is, úgy, ahogy a naptár "
+            "utcajegyzékében áll, például „Ady Endre utca”: ettől jelennek meg a "
+            "vegyes és a szelektív hulladék dátumai, nélküle csak a zöldhulladéké. A "
+            "jegyzék a családi házak napjait tartalmazza; a társasházaktól gyakrabban "
+            "szállítanak, ezeket a forrás nem kezeli. Bicskén és Solymáron a vegyes "
+            "hulladék dátumai nem jelennek meg."
+        ),
     }
 
     retrieve = retrievers.LookupChainRetriever(

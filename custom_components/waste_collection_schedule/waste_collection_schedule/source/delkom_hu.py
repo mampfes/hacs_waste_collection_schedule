@@ -164,6 +164,20 @@ class Source(BaseSource):
             "empty elsewhere. Some Barcs streets (split by house numbers or "
             "spelled two ways in the calendar) get only some waste types or none."
         ),
+        "hu": (
+            "A települést úgy írd be, ahogy a naptárának linkjén szerepel a "
+            "https://delkom.hu/category/videk_telepules/ oldalon (az ékezetek "
+            "elhagyhatók), például „Abaliget”. A külső településrészeknek saját nevük "
+            "van, például „Pellérd-Szőlőhegy”. Barcson, Bonyhádon, Dombóváron, "
+            "Komlón, Pécsen, Sásdon, Siklóson, Szentlőrincen, Szigetváron és "
+            "Villányban az „Utca” mezőt is töltsd ki, úgy, ahogy a naptár "
+            "utcajegyzékében áll: a legtöbb utcánál így jelennek meg az egyébként "
+            "hiányzó dátumok (Pécsen a zöldhulladéké így sem). Bólyban a „Körzet” "
+            "mezőbe a teljes nevet írd be, például „Páros péntek”; máshol hagyd "
+            "üresen. Néhány barcsi utcánál, amelyet a naptár házszám szerint megoszt "
+            "vagy kétféleképpen ír, csak egyes hulladékfajtáknak van dátuma, vagy "
+            "egyiknek sincs."
+        ),
     }
 
     retrieve = retrievers.FanOutRetriever(

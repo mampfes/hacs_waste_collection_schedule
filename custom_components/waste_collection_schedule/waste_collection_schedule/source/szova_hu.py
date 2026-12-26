@@ -87,6 +87,14 @@ class Source(BaseSource):
             "Szombathely calendar linked on https://szova.hu. Mixed waste "
             "days are not returned for Szombathely."
         ),
+        "hu": (
+            "Írd be a települést: „Szombathely”, „Táplánszentkereszt” vagy "
+            "„Vasszécseny” (az ékezetek elhagyhatók). Szombathelynél a „Körzet” "
+            "mezőbe a körzeted teljes nevét is írd be, „1. körzet” és „9. körzet” "
+            "között. A körzetek utcáit a https://szova.hu oldalon lévő szombathelyi "
+            "naptár utolsó oldalai sorolják fel. Szombathelynél a vegyes hulladék "
+            "dátumai nem jelennek meg."
+        ),
     }
 
     retrieve = retrievers.FanOutRetriever(

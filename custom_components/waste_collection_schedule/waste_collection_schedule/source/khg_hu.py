@@ -119,6 +119,12 @@ class Source(BaseSource):
             "'Hőgyész'). The town of Kaposvár has a street table instead of a "
             "calendar and is not supported."
         ),
+        "hu": (
+            "A települést úgy írd be, ahogy a https://www.khg.hu oldalon a "
+            "„Hulladékszállítási naptár” > „Kaposvár Régió” alatt szerepel (az "
+            "ékezetek elhagyhatók), például „Hőgyész”. Kaposvár városnak naptár "
+            "helyett utcatáblázata van, ezért a forrás nem kezeli."
+        ),
     }
 
     retrieve = retrievers.FanOutRetriever(

@@ -129,6 +129,18 @@ class Source(BaseSource):
             "publishes its schedule as rules with a street list and is not "
             "supported."
         ),
+        "hu": (
+            "A települést úgy írd be, ahogy a "
+            "https://www.zalaispa.hu/informaciok/telepulesi-hulladekok-szallitasi-rendje "
+            "oldalon szerepel (az ékezetek elhagyhatók), például „Alsóújlak”. A "
+            "„Körzet” mezőt csak akkor töltsd ki, ha a településed naptárában több "
+            "körzet van (Zalaszentgrót: „I.” vagy „II.”, a naptárban lévő utcajegyzék "
+            "szerint). Hévíz, Balatongyörök és Vonyarcvashegy évszakonként adja meg a "
+            "vegyes hulladék napjait. A forrás minden felsorolt napot megjelenít, "
+            "azon az időszakon kívül is, amelyet az utóbbi kettő a "
+            "nyaralótulajdonosoknak ad meg (áprilistól szeptemberig). Keszthelyt a "
+            "forrás nem kezeli, mert ott a rend szabályokból és utcajegyzékből áll."
+        ),
     }
 
     retrieve = retrievers.FanOutRetriever(

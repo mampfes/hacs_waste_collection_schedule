@@ -128,6 +128,21 @@ class Source(BaseSource):
             "including '(egyéni)', '(társasházak)' or a house range, e.g. "
             "'Ady Endre utca' or 'Alkotmány utca (egyéni)'."
         ),
+        "hu": (
+            "A települést úgy írd be, ahogy a https://www.avarajkakft.hu oldalon a "
+            "„Hulladéknaptárak” alatt szerepel (az ékezetek elhagyhatók), például "
+            "„Adorjánháza”. A „Körzet” mezőt hagyd üresen, kivéve Ajkán és "
+            "Devecserben: ott a naptár második oldala sorolja fel a körzetek utcáit. "
+            "Mindkét körzetet teljes névvel, pontosvesszővel elválasztva add meg. "
+            "Ajkán ez a szelektív („SZ1” – „SZ4”) és a zöldhulladék körzete („Z1 és "
+            "Z3” vagy „Z2 és Z4”), például „SZ1; Z1 és Z3”. Devecserben a szelektív "
+            "és a vegyes hulladék körzete: „SZ1; V1” vagy „SZ2; V2”. Az ajkai vegyes "
+            "hulladék napjaihoz az „Utca” mezőt is töltsd ki, pontosan úgy, ahogy az "
+            "„Ajka - vegyes, háztartási hulladék” táblázatban áll (ezen a listán "
+            "nincs dátum), az „(egyéni)” vagy „(társasházak)” jelöléssel, illetve a "
+            "házszámokkal együtt, például „Ady Endre utca” vagy „Alkotmány utca "
+            "(egyéni)”."
+        ),
     }
 
     retrieve = retrievers.FanOutRetriever(

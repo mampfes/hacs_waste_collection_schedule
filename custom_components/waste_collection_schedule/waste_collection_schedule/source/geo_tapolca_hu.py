@@ -112,6 +112,17 @@ class Source(BaseSource):
             "recycling bin can enter 'District' 'Kiskukás rendszer' to get its "
             "recyclables dates; the recycling islands have no printed days."
         ),
+        "hu": (
+            "A települést úgy írd be, ahogy a https://geo-tapolca.hu/hulladeknaptarak "
+            "oldalon szerepel (az ékezetek elhagyhatók), például „Salföld”. "
+            "Badacsonytomajnál és Tapolcánál az irányítószámot is elé írhatod, ahogy "
+            "a listában áll, például „8261 Badacsonytomaj”. Tapolcán és Sümegen a "
+            "vegyes hulladék napja utcánként más: a dátumokhoz töltsd ki az „Utca” "
+            "mezőt úgy, ahogy a naptár hátoldalán áll (Tapolcán ezek a kis kukák "
+            "napjai, nem a társasházi konténereké). Ha Tapolcán saját kis szelektív "
+            "kukád van, írd a „Körzet” mezőbe: „Kiskukás rendszer”, és megkapod a "
+            "szelektív dátumait. A szelektív szigetekhez a naptár nem ad meg napokat."
+        ),
     }
 
     retrieve = retrievers.FanOutRetriever(

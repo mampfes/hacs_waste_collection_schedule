@@ -129,6 +129,14 @@ class Source(BaseSource):
             "calendar's street list (e.g. 'Lehel út') to add the mixed-waste "
             "dates."
         ),
+        "hu": (
+            "A települést úgy írd be, ahogy a https://www.inno-szolnok.hu oldalon, az "
+            "idei „Hulladéknaptár” oldalon szerepel (az ékezetek elhagyhatók), "
+            "például „Cibakháza”. Ahol a vegyes hulladék napja utcánként más "
+            "(Tiszaföldvár, Kunszentmárton), add meg az utcát is, úgy, ahogy a naptár "
+            "utcajegyzékében áll, például „Lehel út”. Ettől jelennek meg a vegyes "
+            "hulladék dátumai."
+        ),
     }
 
     retrieve = retrievers.FanOutRetriever(

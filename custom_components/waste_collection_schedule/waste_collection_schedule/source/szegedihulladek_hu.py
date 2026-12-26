@@ -108,6 +108,20 @@ class Source(BaseSource):
             "Some areas get no mixed or garden waste dates because the calendar's "
             "days cannot be read for them."
         ),
+        "hu": (
+            "Azt a négyjegyű irányítószámot írd be, amelyet a "
+            "https://www.szegedihulladek.hu oldal „Hulladéknaptár” keresőjébe is "
+            "beírnál, például Tompánál „6422”. A „Körzet” mezőt csak akkor töltsd ki, "
+            "ha az irányítószámod naptárában körzetenként külön sor van; a neveket "
+            "ilyenkor a hibaüzenet sorolja fel. A teljes nevet írd be, ahogy a "
+            "listában áll. Ha ugyanannak a területnek hulladékfajtánként más a neve, "
+            "mindegyiket add meg pontosvesszővel elválasztva. Például 6758: "
+            "„Belterület”. A 6725-ös irányítószámnál a vegyes hulladék területe elé "
+            "írd oda, hogy „Vegyes:”, ha egy zöldhulladékos területnek is ugyanaz a "
+            "neve, például „Móraváros Moszkvai krt; Vegyes: Móraváros”. Néhány "
+            "területnél a vegyes vagy a zöldhulladék dátumai nem jelennek meg, mert a "
+            "napjaik nem olvashatók ki a naptárból."
+        ),
     }
 
     retrieve = retrievers.FanOutRetriever(

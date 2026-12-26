@@ -150,6 +150,13 @@ class Source(BaseSource):
             "settlement and the street; the house number must be one of the listed "
             "values (e.g. '12', '104-108', '135/1')."
         ),
+        "hu": (
+            "Keresd meg a címedet a https://mirehu.bluespot.hu/waste_calendar "
+            "oldalon, és írd be a települést, az utcát (a típusával együtt, például "
+            "„Akác utca”) és a házszámot úgy, ahogy ott felkínálja. A településnél és "
+            "az utcánál az ékezetek elhagyhatók. A házszám csak a listában szereplő "
+            "értékek egyike lehet, például „12”, „104-108” vagy „135/1”."
+        ),
     }
 
     retrieve = retrievers.LookupChainRetriever(
