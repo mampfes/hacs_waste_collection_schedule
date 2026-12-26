@@ -37,7 +37,7 @@
       },
       "waste_types": {
         "title": "Druhy odpadu",
-        "description": "Vyber režim pre každý druh odpadu. Rozšírený výber pravidiel použi samostatne na nastavenie označení poskytovateľa alebo vzorov so zástupnými znakmi.",
+        "description": "Vyberte režim pre každý druh odpadu. Rozšírený výber pravidiel použite samostatne na nastavenie označení poskytovateľa alebo vzorov so zástupnými znakmi.",
         "data": {
           "types": "Rozšírený výber pravidiel (voliteľné)"
         }
@@ -65,7 +65,7 @@
           "day_offset": "Posunie dátumy tohto typu odvozu o toľko dní (môže byť záporný, napr. -1 = o deň skôr). Pre tento typ nahrádza posun dňa zdroja. Nechajte prázdne, aby sa použil posun dňa zdroja.",
           "dedicated_calendar_title": "Názov entity samostatného kalendára.",
           "reset_fields": "Vybrané nastavenia sa obnovia na predvolené hodnoty, aj keď je vyššie zadaná hodnota. Ostatné zmeny sa použijú normálne.",
-          "color": "Ak chceš obnoviť predvolenú farbu, vyber Farba v zozname obnovenia nastavení."
+          "color": "Ak chcete obnoviť predvolenú farbu, vyberte Farba v zozname obnovenia nastavení."
         }
       },
       "args": {
@@ -164,7 +164,7 @@
           "day_offset": "Posunie dátumy tohto typu odvozu o toľko dní (môže byť záporný, napr. -1 = o deň skôr). Pre tento typ nahrádza posun dňa zdroja. Nechajte prázdne, aby sa použil posun dňa zdroja.",
           "dedicated_calendar_title": "Názov entity samostatného kalendára.",
           "reset_fields": "Vybrané nastavenia sa obnovia na predvolené hodnoty, aj keď je vyššie zadaná hodnota. Ostatné zmeny sa použijú normálne.",
-          "color": "Ak chceš obnoviť predvolenú farbu, vyber Farba v zozname obnovenia nastavení."
+          "color": "Ak chcete obnoviť predvolenú farbu, vyberte Farba v zozname obnovenia nastavení."
         }
       },
       "source_settings": {

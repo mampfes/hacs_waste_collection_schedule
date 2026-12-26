@@ -45,7 +45,7 @@
           "picture": "Billede",
           "use_dedicated_calendar": "Brug dedikeret kalender",
           "day_offset": "Dagsforskydning (kun denne type)",
-          "dedicated_calendar_title": "Dedikeret kalender titel",
+          "dedicated_calendar_title": "Dedikeret kalendertitel",
           "color": "Farve",
           "reset_fields": "Nulstil enkelte indstillinger (valgfrit)"
         },
@@ -37270,7 +37270,7 @@
           "picture": "Billede",
           "use_dedicated_calendar": "Brug dedikeret kalender",
           "day_offset": "Dagsforskydning (kun denne type)",
-          "dedicated_calendar_title": "Dedikeret kalender titel",
+          "dedicated_calendar_title": "Dedikeret kalendertitel",
           "color": "Farve",
           "reset_fields": "Nulstil enkelte indstillinger (valgfrit)"
         },
@@ -37684,7 +37684,7 @@
         "icon": "Ikon",
         "picture": "Billede",
         "color": "Farve",
-        "dedicated_calendar_title": "Dedikeret kalender titel",
+        "dedicated_calendar_title": "Dedikeret kalendertitel",
         "day_offset": "Dagsforskydning (kun denne type)"
       }
     }

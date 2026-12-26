@@ -196,8 +196,8 @@ CUSTOMIZE_UI_HINTS = {
         "Valitse kullekin jätelajille tila. Käytä sääntöjen lisävalintaa erikseen palveluntarjoajan nimien tai jokerimerkkien määrittämiseen.",
     ),
     "hr": (
-        "Za vraćanje zadane boje odaberi Boja na popisu za vraćanje postavki.",
-        "Odaberi način za svaku vrstu otpada. Napredni odabir pravila koristi zasebno za postavljanje oznaka pružatelja ili uzoraka sa zamjenskim znakovima.",
+        "Za vraćanje zadane boje odaberite Boja na popisu za vraćanje postavki.",
+        "Odaberite način za svaku vrstu otpada. Napredni odabir pravila koristite zasebno za postavljanje oznaka pružatelja ili uzoraka sa zamjenskim znakovima.",
     ),
     "nb": (
         "Velg Farge i tilbakestillingslisten for å gjenopprette standardfargen.",
@@ -208,8 +208,8 @@ CUSTOMIZE_UI_HINTS = {
         "Wybierz tryb dla każdego rodzaju odpadów. Użyj zaawansowanego wyboru reguł osobno, aby skonfigurować nazwy dostawcy lub wzorce z symbolami wieloznacznymi.",
     ),
     "sk": (
-        "Ak chceš obnoviť predvolenú farbu, vyber Farba v zozname obnovenia nastavení.",
-        "Vyber režim pre každý druh odpadu. Rozšírený výber pravidiel použi samostatne na nastavenie označení poskytovateľa alebo vzorov so zástupnými znakmi.",
+        "Ak chcete obnoviť predvolenú farbu, vyberte Farba v zozname obnovenia nastavení.",
+        "Vyberte režim pre každý druh odpadu. Rozšírený výber pravidiel použite samostatne na nastavenie označení poskytovateľa alebo vzorov so zástupnými znakmi.",
     ),
     "sv": (
         "Välj Färg i återställningslistan för att återställa standardfärgen.",

@@ -37,7 +37,7 @@
       },
       "waste_types": {
         "title": "Vrste otpada",
-        "description": "Odaberi način za svaku vrstu otpada. Napredni odabir pravila koristi zasebno za postavljanje oznaka pružatelja ili uzoraka sa zamjenskim znakovima.",
+        "description": "Odaberite način za svaku vrstu otpada. Napredni odabir pravila koristite zasebno za postavljanje oznaka pružatelja ili uzoraka sa zamjenskim znakovima.",
         "data": {
           "types": "Napredni odabir pravila (neobavezno)"
         }
@@ -65,7 +65,7 @@
           "day_offset": "Pomakne datume ove vrste odvoza za navedeni broj dana (može biti negativan, npr. -1 = jedan dan ranije). Za ovu vrstu zamjenjuje pomak u danima izvora. Ostavite prazno kako biste koristili pomak u danima izvora.",
           "dedicated_calendar_title": "Naziv entiteta zasebnog kalendara.",
           "reset_fields": "Odabrane postavke vraćaju se na zadane vrijednosti čak i ako je iznad unesena vrijednost. Ostale promjene primjenjuju se uobičajeno.",
-          "color": "Za vraćanje zadane boje odaberi Boja na popisu za vraćanje postavki."
+          "color": "Za vraćanje zadane boje odaberite Boja na popisu za vraćanje postavki."
         }
       },
       "args": {
@@ -164,7 +164,7 @@
           "day_offset": "Pomakne datume ove vrste odvoza za navedeni broj dana (može biti negativan, npr. -1 = jedan dan ranije). Za ovu vrstu zamjenjuje pomak u danima izvora. Ostavite prazno kako biste koristili pomak u danima izvora.",
           "dedicated_calendar_title": "Naziv entiteta zasebnog kalendara.",
           "reset_fields": "Odabrane postavke vraćaju se na zadane vrijednosti čak i ako je iznad unesena vrijednost. Ostale promjene primjenjuju se uobičajeno.",
-          "color": "Za vraćanje zadane boje odaberi Boja na popisu za vraćanje postavki."
+          "color": "Za vraćanje zadane boje odaberite Boja na popisu za vraćanje postavki."
         }
       },
       "source_settings": {
