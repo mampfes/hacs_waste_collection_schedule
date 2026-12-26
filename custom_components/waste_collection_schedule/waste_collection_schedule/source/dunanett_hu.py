@@ -285,6 +285,36 @@ class Source(BaseSource):
             "municipalities are not supported: current machine-readable annual "
             "calendars could not be verified, or the available calendars are image-only."
         ),
+        "hu": (
+            "Válassz egy települést: Pusztaszabolcs, Rácalmás, Perkáta, Nagyvenyim "
+            "vagy Dunaföldvár. A naptárak hivatalos helyei: "
+            "https://pusztaszabolcs.hu/, https://racalmas.hu/category/hirek/, "
+            "https://perkata.munipolis.hu/p/hulladekszallitas, https://nagyvenyim.hu/ "
+            "és "
+            "https://dunafoldvar.hu/hir-kategoria/hulladekokkal-kapcsolatos-informaciok/. "
+            "A szolgáltató oldala: https://www.dunanett.hu. A forrás magától "
+            "megkeresi az idei és a későbbi évek PDF, HTML vagy DOCX naptárait, és a "
+            "legkésőbb feltöltött PDF-et vagy az egyetlen közzétett linket használja. "
+            "Ha a linkek nem egyértelműek, vagy az idei naptár nem érhető el, hibát "
+            "jelez, és nem a lejárt naptárt használja tovább. Az új naptár néha csak "
+            "januárban jelenik meg, ezért a forrás az év elején, a megjelenéséig nem "
+            "biztos, hogy működik.\n\n"
+            "A vegyes, a szelektív és a zöldhulladék dátumai jelennek meg. "
+            "Dunaföldvár kivétel: ott a közzétett naptárban csak a szelektív és a "
+            "zöldhulladék napjai vannak benne, ezért a vegyes hulladéké nem jelenik "
+            "meg. Ahol a naptár szerint januárban csak karácsonyfát visznek, ezek a "
+            "dátumok zöldhulladékként jelennek meg, a leírásukban azzal, hogy csak "
+            "fenyőfára érvényesek: a díszeket és minden más hulladékot távolíts el, "
+            "más zöldhulladékot ilyenkor nem visznek el. A lomtalanítás időpontra "
+            "megy, naptári dátuma nincs. Az állandó üveggyűjtő pontokhoz sem tartozik "
+            "dátum.\n\n"
+            "Ezek az évre tervezett dátumok. Az időjárás miatt elmaradó szállításokat "
+            "és az egyes utcákra vonatkozó változásokat a forrás nem tartalmazza; "
+            "ezeket a településed hírei között és a "
+            "https://www.dunanett.hu/nonprofit/hireink/ oldalon találod. A Dunanett "
+            "többi települését a forrás nem kezeli, mert nincs ellenőrizhető, géppel "
+            "olvasható idei naptáruk, vagy a naptáruk csak kép."
+        ),
     }
 
     retrieve = retrievers.FanOutRetriever(

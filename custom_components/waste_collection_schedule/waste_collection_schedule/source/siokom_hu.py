@@ -155,6 +155,13 @@ class Source(BaseSource):
             "neighbourhood description under Siófok rows. There is no street "
             "selector."
         ),
+        "hu": (
+            "Nyisd meg a https://www.siokom.hu/jaratterv/ oldalt, és a település vagy "
+            "a körzet nevét pontosan úgy másold át, ahogy ott szerepel, például "
+            "„Balatonvilágos”, „Siófok Cs-v” vagy „Zamárdi Kőhegy”. A rövid nevet írd "
+            "be, ne a siófoki sorok alatti leírást a városrészekről. Utcát nem kell "
+            "megadnod."
+        ),
     }
 
     retrieve = retrievers.LookupChainRetriever(

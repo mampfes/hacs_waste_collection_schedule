@@ -32,6 +32,12 @@ class Source(BaseSource):
     HOWTO: ClassVar[dict] = {
         "en": "Enter the street name exactly as it appears in the street search at https://www.aksd.hu/hulladeknaptar (e.g. `Kinizsi utca`). Upper/lower case and accents are ignored.",
         "de": "Geben Sie den Straßennamen genau so ein, wie er in der Straßensuche auf https://www.aksd.hu/hulladeknaptar erscheint (z. B. `Kinizsi utca`). Groß-/Kleinschreibung und Akzente werden ignoriert.",
+        "hu": (
+            "Az utca nevét pontosan úgy írd be, ahogy a "
+            "https://www.aksd.hu/hulladeknaptar oldal utcakeresőjében szerepel, "
+            "például „Kinizsi utca”. A kis- és nagybetű, illetve az ékezet nem "
+            "számít."
+        ),
     }
     PARAMS = (street(),)
 

@@ -56,6 +56,11 @@ class Source(BaseSource):
             "https://www.stkh.hu (Szolgáltatásaink), then enter the direct PDF "
             "link as the 'Calendar PDF URL' value."
         ),
+        "hu": (
+            "Keresd meg a településed hulladéknaptárát (PDF) a https://www.stkh.hu "
+            "oldalon, a „Szolgáltatásaink” alatt, majd a PDF közvetlen linkjét másold "
+            "be az „URL” mezőbe."
+        ),
     }
 
     retrieve = HttpGetRetriever(url=lambda url: url)

@@ -219,6 +219,13 @@ class Source(BaseSource):
             "Smaller settlements have a single calendar and do not need a street. "
             "No login is needed."
         ),
+        "hu": (
+            "Nyisd meg a https://deponia.hu/telepuleskereso oldalt, és válaszd ki a "
+            "településedet. Ha megjelenik egy utcalista, az utca nevét pontosan úgy "
+            "másold át, ahogy ott szerepel, a házszámokkal együtt, például „Ady Endre "
+            "utca 1-20.”. A kisebb településeknek egyetlen naptáruk van, ott nem kell "
+            "utca. Bejelentkezni nem kell."
+        ),
     }
 
     retrieve = retrievers.LookupChainRetriever(

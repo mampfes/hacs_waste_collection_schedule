@@ -45,6 +45,12 @@ class Source(BaseSource):
             "https://www.mohubudapest.hu/hulladeknaptar-budaors writes it. "
             "`ssl_verify` is no longer used."
         ),
+        "hu": (
+            "Az utcát úgy írd be, ahogy a "
+            "https://www.mohubudapest.hu/hulladeknaptar-budaors oldalon lévő naptár "
+            "utcalistájában szerepel. Az `ssl_verify` beállítást a forrás már nem "
+            "használja."
+        ),
     }
 
     retrieve = handler(

@@ -200,6 +200,14 @@ class Source(BaseSource):
             "a street that is split between two, for example between houses "
             "(családi házas rész) and apartment buildings (társasházak)."
         ),
+        "hu": (
+            "Válaszd ki a településedet úgy, ahogy a "
+            "https://ugyfelszolgalat-vertikalgroup.hu/hulladeknaptar oldalon "
+            "szerepel. Az utca csak ott kell, ahol a szállítás napja attól függ "
+            "(Gödöllő, Őrbottyán, Törökbálint, Vác és Veresegyház). A körzet csak "
+            "akkor kell, ha az utcád két körzet között oszlik meg, például családi "
+            "házas és társasházi részre."
+        ),
     }
 
     retrieve = FanOutRetriever(
