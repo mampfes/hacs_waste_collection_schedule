@@ -589,6 +589,25 @@ def test_howard_county_applies_holiday_shifts_to_each_original_pickup():
     assert {date(2026, 11, 28), date(2026, 12, 26), date(2027, 1, 2)} <= recycling
 
 
+def test_howard_county_keeps_sunday_holiday_shift_across_week_boundary():
+    from bs4 import BeautifulSoup
+    from freezegun import freeze_time
+    from waste_collection_schedule.source.howard_county_md_us import _holiday_shifts
+
+    tables = BeautifulSoup(
+        """
+        <table>
+            <tr><th>Holiday</th><th>Curbside Collections</th></tr>
+            <tr><td>July 4, 2027</td><td>Monday collections slide to Tuesday</td></tr>
+        </table>
+        """,
+        "html.parser",
+    ).select("table")
+    for today in ("2027-07-04", "2027-07-05", "2027-07-06"):
+        with freeze_time(today):
+            assert _holiday_shifts(tables) == {date(2027, 7, 5): date(2027, 7, 6)}
+
+
 def test_howard_county_ignores_obsolete_rules_but_keeps_current_slides():
     from bs4 import BeautifulSoup
     from freezegun import freeze_time
@@ -605,9 +624,10 @@ def test_howard_county_ignores_obsolete_rules_but_keeps_current_slides():
         """,
         "html.parser",
     ).select("table")
-    with freeze_time("2026-09-12"):
-        assert _holiday_shifts(tables) == {date(2026, 9, 11): date(2026, 9, 12)}
-    with freeze_time("2026-09-14"):
+    for today in ("2026-09-12", "2026-09-14"):
+        with freeze_time(today):
+            assert _holiday_shifts(tables) == {date(2026, 9, 11): date(2026, 9, 12)}
+    with freeze_time("2026-09-15"):
         assert _holiday_shifts(tables) == {}
     with (
         freeze_time("2026-05-25"),
