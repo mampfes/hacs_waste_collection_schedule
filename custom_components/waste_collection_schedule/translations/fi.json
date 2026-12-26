@@ -35,14 +35,11 @@
           "default_sensors": "Valitse luotavat oletusanturit. Niitä voi käyttää yhdessä omien antureiden kanssa."
         }
       },
-      "customize_select": {
-        "title": "Jätelajien mukautus: valitse (valinnainen)",
-        "description": "Valitse jätelajit, joita haluat mukauttaa seuraavassa vaiheessa.",
+      "waste_types": {
+        "title": "Jätelajit",
+        "description": "Valitse kullekin jätelajille tila. Käytä sääntöjen lisävalintaa erikseen palveluntarjoajan nimien tai jokerimerkkien määrittämiseen.",
         "data": {
-          "type": "Jätelaji (valinnainen)"
-        },
-        "data_description": {
-          "type": "Seuraavassa vaiheessa voit muuttaa nimeä ja kuvaketta, ottaa käyttöön oman kalenterin tai piilottaa jätelajin."
+          "types": "Sääntöjen lisävalinta (valinnainen)"
         }
       },
       "customize": {
@@ -56,8 +53,8 @@
           "use_dedicated_calendar": "Käytä omaa kalenteria",
           "day_offset": "Päivämäärän siirto (vain tämä tyyppi)",
           "dedicated_calendar_title": "Oman kalenterin nimi",
-          "reset_fields": "Palauta yksittäiset asetukset (valinnainen)",
-          "color": "Väri"
+          "color": "Väri",
+          "reset_fields": "Palauta yksittäiset asetukset (valinnainen)"
         },
         "data_description": {
           "alias": "Jätelajin uusi nimi (vain jos haluat muuttaa sitä).",
@@ -67,7 +64,8 @@
           "use_dedicated_calendar": "Valitse, jos tällä jätelajilla tulee olla oma kalenterientiteetti.",
           "day_offset": "Siirtää tämän jätetyypin päivämääriä näin monella päivällä (voi olla negatiivinen, esim. -1 = yhtä päivää aiemmin). Korvaa tälle tyypille lähteen päivämäärän siirron. Jätä tyhjäksi käyttääksesi lähteen päivämäärän siirtoa.",
           "dedicated_calendar_title": "Oman kalenterientiteetin nimi.",
-          "reset_fields": "Valitut asetukset palautetaan oletusarvoihin, vaikka yllä olisi annettu arvo. Muut muutokset otetaan käyttöön normaalisti."
+          "reset_fields": "Valitut asetukset palautetaan oletusarvoihin, vaikka yllä olisi annettu arvo. Muut muutokset otetaan käyttöön normaalisti.",
+          "color": "Palauta oletusväri valitsemalla Väri palautusluettelosta."
         }
       },
       "args": {
@@ -111,13 +109,6 @@
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi"
-        }
-      },
-      "waste_types": {
-        "title": "Jätelajit",
-        "description": "Oletusasetukset poistavat yksilöllisen säännön ja sen erillisen kalenterin, jos sellainen on. Käytöstä poistaminen säilyttää asetukset. Valinnaisella lisävalinnalla voit muokata nykyisiä sääntöjä tai yleismerkkisääntöjä erillään yleisnäkymän muutoksista.",
-        "data": {
-          "types": "Sääntöjen lisävalinta (valinnainen)"
         }
       },
       "args_1coast_com_au": {
@@ -37298,7 +37289,8 @@
           "use_dedicated_calendar": "Valitse, jos tällä jätelajilla tulee olla oma kalenterientiteetti.",
           "day_offset": "Siirtää tämän jätetyypin päivämääriä näin monella päivällä (voi olla negatiivinen, esim. -1 = yhtä päivää aiemmin). Korvaa tälle tyypille lähteen päivämäärän siirron. Jätä tyhjäksi käyttääksesi lähteen päivämäärän siirtoa.",
           "dedicated_calendar_title": "Oman kalenterientiteetin nimi.",
-          "reset_fields": "Valitut asetukset palautetaan oletusarvoihin, vaikka yllä olisi annettu arvo. Muut muutokset otetaan käyttöön normaalisti."
+          "reset_fields": "Valitut asetukset palautetaan oletusarvoihin, vaikka yllä olisi annettu arvo. Muut muutokset otetaan käyttöön normaalisti.",
+          "color": "Palauta oletusväri valitsemalla Väri palautusluettelosta."
         }
       },
       "source_settings": {
@@ -37434,6 +37426,7 @@
         "pl": "Polski",
         "es": "Espanja",
         "eu": "Baski",
+        "hu": "Magyar",
         "add_custom": "Lisää mukautettu anturi",
         "save": "Tallenna",
         "reset": "Palauta oletukset",
@@ -37462,12 +37455,12 @@
     },
     "customize_reset_fields": {
       "options": {
-        "alias": "Alias",
+        "alias": "Vaihtoehtoinen nimi",
         "icon": "Kuvake",
         "picture": "Kuva",
         "color": "Väri",
-        "dedicated_calendar_title": "Erillisen kalenterin nimi",
-        "day_offset": "Päiväsiirtymä"
+        "dedicated_calendar_title": "Oman kalenterin nimi",
+        "day_offset": "Päivämäärän siirto (vain tämä tyyppi)"
       }
     },
     "state_format": {
@@ -37508,6 +37501,7 @@
         "pl": "Polski",
         "es": "Espanja",
         "eu": "Baski",
+        "hu": "Magyar",
         "add_custom": "Lisää mukautettu anturi",
         "save": "Tallenna",
         "reset": "Palauta oletukset",
@@ -37553,6 +37547,7 @@
         "pl": "Polski",
         "es": "Espanja",
         "eu": "Baski",
+        "hu": "Magyar",
         "add_custom": "Lisää mukautettu anturi",
         "save": "Tallenna",
         "reset": "Palauta oletukset",
@@ -37598,6 +37593,7 @@
         "pl": "Polski",
         "es": "Espanja",
         "eu": "Baski",
+        "hu": "Magyar",
         "add_custom": "Lisää mukautettu anturi",
         "save": "Tallenna",
         "reset": "Palauta oletukset",
@@ -37643,6 +37639,7 @@
         "pl": "Polski",
         "es": "Espanja",
         "eu": "Baski",
+        "hu": "Magyar",
         "add_custom": "Lisää mukautettu anturi",
         "save": "Tallenna",
         "reset": "Palauta oletukset",
@@ -37688,6 +37685,7 @@
         "pl": "Polski",
         "es": "Espanja",
         "eu": "Baski",
+        "hu": "Magyar",
         "add_custom": "Lisää mukautettu anturi",
         "save": "Tallenna",
         "reset": "Palauta oletukset",
@@ -37754,6 +37752,7 @@
           "pl": "Polski",
           "es": "Espanja",
           "eu": "Baski",
+          "hu": "Magyar",
           "add_custom": "Lisää mukautettu anturi",
           "save": "Tallenna",
           "reset": "Palauta oletukset",
@@ -37800,6 +37799,7 @@
           "pl": "Polski",
           "es": "Espanja",
           "eu": "Baski",
+          "hu": "Magyar",
           "add_custom": "Lisää mukautettu anturi",
           "save": "Tallenna",
           "reset": "Palauta oletukset",
@@ -37846,6 +37846,7 @@
           "pl": "Polski",
           "es": "Espanja",
           "eu": "Baski",
+          "hu": "Magyar",
           "add_custom": "Lisää mukautettu anturi",
           "save": "Tallenna",
           "reset": "Palauta oletukset",
@@ -37892,6 +37893,7 @@
           "pl": "Polski",
           "es": "Espanja",
           "eu": "Baski",
+          "hu": "Magyar",
           "add_custom": "Lisää mukautettu anturi",
           "save": "Tallenna",
           "reset": "Palauta oletukset",

@@ -35,14 +35,11 @@
           "default_sensors": "Wybierz, które domyślne sensory mają zostać utworzone. Można je łączyć z własnymi sensorami."
         }
       },
-      "customize_select": {
-        "title": "Dostosowanie rodzaju wywozu: wybierz (opcjonalnie)",
-        "description": "Wybierz rodzaje wywozu, które chcesz dostosować w następnym kroku.",
+      "waste_types": {
+        "title": "Rodzaje odpadów",
+        "description": "Wybierz tryb dla każdego rodzaju odpadów. Użyj zaawansowanego wyboru reguł osobno, aby skonfigurować nazwy dostawcy lub wzorce z symbolami wieloznacznymi.",
         "data": {
-          "type": "Rodzaj (opcjonalnie)"
-        },
-        "data_description": {
-          "type": "W następnym kroku będzie można zmienić nazwę lub ikonę, ustawić osobny kalendarz albo ukryć rodzaj wywozu."
+          "types": "Zaawansowany wybór reguł (opcjonalnie)"
         }
       },
       "customize": {
@@ -67,7 +64,8 @@
           "use_dedicated_calendar": "Zaznacz, jeśli ten rodzaj wywozu ma mieć własną encję kalendarza.",
           "day_offset": "Przesuwa daty tego rodzaju wywozu o podaną liczbę dni (może być ujemne, np. -1 = o jeden dzień wcześniej). Zastępuje przesunięcie dnia źródła dla tego rodzaju. Pozostaw puste, aby użyć przesunięcia dnia źródła.",
           "dedicated_calendar_title": "Nazwa encji osobnego kalendarza.",
-          "reset_fields": "Wybrane ustawienia wrócą do wartości domyślnych, nawet jeśli powyżej wpisano wartość. Pozostałe zmiany są stosowane normalnie."
+          "reset_fields": "Wybrane ustawienia wrócą do wartości domyślnych, nawet jeśli powyżej wpisano wartość. Pozostałe zmiany są stosowane normalnie.",
+          "color": "Aby przywrócić domyślny kolor, wybierz Kolor na liście przywracania ustawień."
         }
       },
       "args": {
@@ -111,13 +109,6 @@
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
         "data": {
           "calendar_title": "Nazwa kalendarza"
-        }
-      },
-      "waste_types": {
-        "title": "Rodzaje odpadów",
-        "description": "Ustawienia domyślne usuwają indywidualną regułę oraz jej osobny kalendarz, jeśli istnieje. Wyłączenie zachowuje ustawienia. Użyj opcjonalnego zaawansowanego wyboru, aby edytować istniejące reguły lub reguły ze znakami wieloznacznymi niezależnie od zmian w przeglądzie.",
-        "data": {
-          "types": "Zaawansowany wybór reguł (opcjonalnie)"
         }
       },
       "args_1coast_com_au": {
@@ -37286,7 +37277,8 @@
           "use_dedicated_calendar": "Zaznacz, jeśli ten rodzaj wywozu ma mieć własną encję kalendarza.",
           "day_offset": "Przesuwa daty tego rodzaju wywozu o podaną liczbę dni (może być ujemne, np. -1 = o jeden dzień wcześniej). Zastępuje przesunięcie dnia źródła dla tego rodzaju. Pozostaw puste, aby użyć przesunięcia dnia źródła.",
           "dedicated_calendar_title": "Nazwa encji osobnego kalendarza.",
-          "reset_fields": "Wybrane ustawienia wrócą do wartości domyślnych, nawet jeśli powyżej wpisano wartość. Pozostałe zmiany są stosowane normalnie."
+          "reset_fields": "Wybrane ustawienia wrócą do wartości domyślnych, nawet jeśli powyżej wpisano wartość. Pozostałe zmiany są stosowane normalnie.",
+          "color": "Aby przywrócić domyślny kolor, wybierz Kolor na liście przywracania ustawień."
         }
       },
       "source_settings": {
@@ -37429,6 +37421,7 @@
         "pl": "Polski",
         "es": "Hiszpański",
         "eu": "Baskijski",
+        "hu": "Magyar",
         "add_custom": "Dodaj własny sensor",
         "save": "Zapisz",
         "reset": "Przywróć wartości domyślne",
@@ -37493,6 +37486,7 @@
         "pl": "Polski",
         "es": "Hiszpański",
         "eu": "Baskijski",
+        "hu": "Magyar",
         "add_custom": "Dodaj własny sensor",
         "save": "Zapisz",
         "reset": "Przywróć wartości domyślne",
@@ -37538,6 +37532,7 @@
         "pl": "Polski",
         "es": "Hiszpański",
         "eu": "Baskijski",
+        "hu": "Magyar",
         "add_custom": "Dodaj własny sensor",
         "save": "Zapisz",
         "reset": "Przywróć wartości domyślne",
@@ -37583,6 +37578,7 @@
         "pl": "Polski",
         "es": "Hiszpański",
         "eu": "Baskijski",
+        "hu": "Magyar",
         "add_custom": "Dodaj własny sensor",
         "save": "Zapisz",
         "reset": "Przywróć wartości domyślne",
@@ -37628,6 +37624,7 @@
         "pl": "Polski",
         "es": "Hiszpański",
         "eu": "Baskijski",
+        "hu": "Magyar",
         "add_custom": "Dodaj własny sensor",
         "save": "Zapisz",
         "reset": "Przywróć wartości domyślne",
@@ -37673,6 +37670,7 @@
         "pl": "Polski",
         "es": "Hiszpański",
         "eu": "Baskijski",
+        "hu": "Magyar",
         "add_custom": "Dodaj własny sensor",
         "save": "Zapisz",
         "reset": "Przywróć wartości domyślne",
@@ -37682,12 +37680,12 @@
     },
     "customize_reset_fields": {
       "options": {
-        "alias": "Alias",
+        "alias": "Nazwa alternatywna",
         "icon": "Ikona",
         "picture": "Obraz",
         "color": "Kolor",
-        "dedicated_calendar_title": "Tytuł osobnego kalendarza",
-        "day_offset": "Przesunięcie dni"
+        "dedicated_calendar_title": "Nazwa osobnego kalendarza",
+        "day_offset": "Przesunięcie dnia (tylko ten rodzaj)"
       }
     }
   },
@@ -37749,6 +37747,7 @@
           "pl": "Polski",
           "es": "Hiszpański",
           "eu": "Baskijski",
+          "hu": "Magyar",
           "add_custom": "Dodaj własny sensor",
           "save": "Zapisz",
           "reset": "Przywróć wartości domyślne",
@@ -37795,6 +37794,7 @@
           "pl": "Polski",
           "es": "Hiszpański",
           "eu": "Baskijski",
+          "hu": "Magyar",
           "add_custom": "Dodaj własny sensor",
           "save": "Zapisz",
           "reset": "Przywróć wartości domyślne",
@@ -37841,6 +37841,7 @@
           "pl": "Polski",
           "es": "Hiszpański",
           "eu": "Baskijski",
+          "hu": "Magyar",
           "add_custom": "Dodaj własny sensor",
           "save": "Zapisz",
           "reset": "Przywróć wartości domyślne",
@@ -37887,6 +37888,7 @@
           "pl": "Polski",
           "es": "Hiszpański",
           "eu": "Baskijski",
+          "hu": "Magyar",
           "add_custom": "Dodaj własny sensor",
           "save": "Zapisz",
           "reset": "Przywróć wartości domyślne",

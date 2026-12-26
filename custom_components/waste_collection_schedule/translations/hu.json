@@ -35,16 +35,6 @@
           "default_sensors": "Válaszd ki, mely alapértelmezett érzékelők jöjjenek létre. Ezek a saját érzékelőiddel együtt is használhatók."
         }
       },
-      "customize_select": {
-        "title": "Hulladékfajták testreszabása: kiválasztás (nem kötelező)",
-        "description": "Válaszd ki azokat a hulladékfajtákat, amelyeket a következő lépésben testre szeretnél szabni.",
-        "data": {
-          "type": "Hulladékfajta (nem kötelező)"
-        },
-        "data_description": {
-          "type": "A következő lépésben módosíthatod a nevet és az ikont, valamint megadhatod, hogy a hulladékfajta külön naptárt kapjon-e, vagy rejtett legyen."
-        }
-      },
       "customize": {
         "title": "Hulladékfajta testreszabása ({index}/{total}): {type}",
         "description": "{type} testreszabása. Az alapértelmezett értékek használatához minden mezőt üresen hagyhatsz.",
@@ -56,8 +46,8 @@
           "use_dedicated_calendar": "Külön naptár használata",
           "day_offset": "Dátum eltolása (nap, csak ennél a hulladékfajtánál)",
           "dedicated_calendar_title": "Külön naptár neve",
-          "reset_fields": "Egyes beállítások visszaállítása (nem kötelező)",
-          "color": "Szín"
+          "color": "Szín",
+          "reset_fields": "Egyes beállítások visszaállítása (nem kötelező)"
         },
         "data_description": {
           "alias": "A hulladékfajta új neve (csak akkor töltsd ki, ha módosítani szeretnéd).",
@@ -67,7 +57,8 @@
           "use_dedicated_calendar": "Jelöld be, ha ennek a hulladékfajtának saját naptárentitást szeretnél.",
           "day_offset": "Ennyi nappal tolja el a hulladékfajta dátumait (lehet negatív is, például -1 = egy nappal korábban). Ennél a hulladékfajtánál felülírja a forrásnál megadott eltolást. Hagyd üresen, ha a forrásnál megadott eltolást szeretnéd használni.",
           "dedicated_calendar_title": "A külön naptárentitás neve.",
-          "reset_fields": "A kijelölt beállítások visszaállnak az alapértelmezett értékükre, akkor is, ha fent megadtál egy értéket. A többi módosítás a szokásos módon érvényesül."
+          "reset_fields": "A kijelölt beállítások visszaállnak az alapértelmezett értékükre, akkor is, ha fent megadtál egy értéket. A többi módosítás a szokásos módon érvényesül.",
+          "color": "To restore the default color, select Color in the reset list."
         }
       },
       "args": {
@@ -115,7 +106,7 @@
       },
       "waste_types": {
         "title": "Hulladékfajták",
-        "description": "Az alapértelmezés visszaállítása törli az egyedi szabályt és a hozzá tartozó külön naptárt, ha van ilyen. A kikapcsolás megőrzi a beállításokat. A meglévő vagy helyettesítő karakteres szabályokat a speciális kijelöléssel, az áttekintés módosításaitól külön szerkesztheted.",
+        "description": "Choose a mode for each waste type. Use the advanced rule selection separately to configure provider labels or wildcard patterns.",
         "data": {
           "types": "Speciális szabálykijelölés (nem kötelező)"
         }
@@ -37299,7 +37290,8 @@
           "use_dedicated_calendar": "Jelöld be, ha ennek a hulladékfajtának saját naptárentitást szeretnél.",
           "day_offset": "Ennyi nappal tolja el a hulladékfajta dátumait (lehet negatív is, például -1 = egy nappal korábban). Ennél a hulladékfajtánál felülírja a forrásnál megadott eltolást. Hagyd üresen, ha a forrásnál megadott eltolást szeretnéd használni.",
           "dedicated_calendar_title": "A külön naptárentitás neve.",
-          "reset_fields": "A kijelölt beállítások visszaállnak az alapértelmezett értékükre, akkor is, ha fent megadtál egy értéket. A többi módosítás a szokásos módon érvényesül."
+          "reset_fields": "A kijelölt beállítások visszaállnak az alapértelmezett értékükre, akkor is, ha fent megadtál egy értéket. A többi módosítás a szokásos módon érvényesül.",
+          "color": "To restore the default color, select Color in the reset list."
         }
       },
       "source_settings": {
@@ -37423,7 +37415,7 @@
         "picture": "Kép",
         "color": "Szín",
         "dedicated_calendar_title": "Külön naptár neve",
-        "day_offset": "Dátum eltolása (nap)"
+        "day_offset": "Dátum eltolása (nap, csak ennél a hulladékfajtánál)"
       }
     },
     "state_format": {

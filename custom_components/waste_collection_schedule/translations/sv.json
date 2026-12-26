@@ -35,14 +35,11 @@
           "default_sensors": "Välj vilka standardsensorer som ska skapas. De kan kombineras med dina egna sensorer."
         }
       },
-      "customize_select": {
-        "title": "Anpassa hämtningstyper: välj (valfritt)",
-        "description": "Välj de hämtningstyper du vill anpassa i nästa steg.",
+      "waste_types": {
+        "title": "Avfallstyper",
+        "description": "Välj ett läge för varje avfallstyp. Använd det avancerade regelvalet separat för att konfigurera leverantörens beteckningar eller mönster med jokertecken.",
         "data": {
-          "type": "Typ (valfritt)"
-        },
-        "data_description": {
-          "type": "I nästa steg kan du ändra namn och ikon, välja en egen kalender eller dölja typen."
+          "types": "Avancerat regelurval (valfritt)"
         }
       },
       "customize": {
@@ -56,8 +53,8 @@
           "use_dedicated_calendar": "Använd egen kalender",
           "day_offset": "Dagsförskjutning (endast denna typ)",
           "dedicated_calendar_title": "Namn på egen kalender",
-          "reset_fields": "Återställ enskilda inställningar (valfritt)",
-          "color": "Färg"
+          "color": "Färg",
+          "reset_fields": "Återställ enskilda inställningar (valfritt)"
         },
         "data_description": {
           "alias": "Nytt namn på hämtningstypen (bara om du vill ändra det).",
@@ -67,7 +64,8 @@
           "use_dedicated_calendar": "Markera om hämtningstypen ska ha en egen kalenderentitet.",
           "day_offset": "Flyttar datumen för denna avfallstyp med så många dagar (kan vara negativt, t.ex. -1 = en dag tidigare). Ersätter källans dagsförskjutning för denna typ. Lämna tomt för att använda källans dagsförskjutning.",
           "dedicated_calendar_title": "Namnet på den egna kalenderentiteten.",
-          "reset_fields": "Valda inställningar återställs till standardvärden även om ett värde har angetts ovan. Övriga ändringar tillämpas som vanligt."
+          "reset_fields": "Valda inställningar återställs till standardvärden även om ett värde har angetts ovan. Övriga ändringar tillämpas som vanligt.",
+          "color": "Välj Färg i återställningslistan för att återställa standardfärgen."
         }
       },
       "args": {
@@ -111,13 +109,6 @@
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernamn"
-        }
-      },
-      "waste_types": {
-        "title": "Avfallstyper",
-        "description": "Standard tar bort den individuella regeln och dess separata kalender, om en sådan finns. Inaktivering behåller inställningarna. Använd det valfria avancerade urvalet för att redigera befintliga regler eller jokerteckenregler separat från ändringar i översikten.",
-        "data": {
-          "types": "Avancerat regelurval (valfritt)"
         }
       },
       "args_1coast_com_au": {
@@ -37299,7 +37290,8 @@
           "use_dedicated_calendar": "Markera om hämtningstypen ska ha en egen kalenderentitet.",
           "day_offset": "Flyttar datumen för denna avfallstyp med så många dagar (kan vara negativt, t.ex. -1 = en dag tidigare). Ersätter källans dagsförskjutning för denna typ. Lämna tomt för att använda källans dagsförskjutning.",
           "dedicated_calendar_title": "Namnet på den egna kalenderentiteten.",
-          "reset_fields": "Valda inställningar återställs till standardvärden även om ett värde har angetts ovan. Övriga ändringar tillämpas som vanligt."
+          "reset_fields": "Valda inställningar återställs till standardvärden även om ett värde har angetts ovan. Övriga ändringar tillämpas som vanligt.",
+          "color": "Välj Färg i återställningslistan för att återställa standardfärgen."
         }
       },
       "source_settings": {
@@ -37435,6 +37427,7 @@
         "pl": "Polski",
         "es": "Spanska",
         "eu": "Baskiska",
+        "hu": "Magyar",
         "add_custom": "Lägg till egen sensor",
         "save": "Spara",
         "reset": "Återställ standardvärden",
@@ -37467,8 +37460,8 @@
         "icon": "Ikon",
         "picture": "Bild",
         "color": "Färg",
-        "dedicated_calendar_title": "Titel på separat kalender",
-        "day_offset": "Dagförskjutning"
+        "dedicated_calendar_title": "Namn på egen kalender",
+        "day_offset": "Dagsförskjutning (endast denna typ)"
       }
     },
     "state_format": {
@@ -37509,6 +37502,7 @@
         "pl": "Polski",
         "es": "Spanska",
         "eu": "Baskiska",
+        "hu": "Magyar",
         "add_custom": "Lägg till egen sensor",
         "save": "Spara",
         "reset": "Återställ standardvärden",
@@ -37554,6 +37548,7 @@
         "pl": "Polski",
         "es": "Spanska",
         "eu": "Baskiska",
+        "hu": "Magyar",
         "add_custom": "Lägg till egen sensor",
         "save": "Spara",
         "reset": "Återställ standardvärden",
@@ -37599,6 +37594,7 @@
         "pl": "Polski",
         "es": "Spanska",
         "eu": "Baskiska",
+        "hu": "Magyar",
         "add_custom": "Lägg till egen sensor",
         "save": "Spara",
         "reset": "Återställ standardvärden",
@@ -37644,6 +37640,7 @@
         "pl": "Polski",
         "es": "Spanska",
         "eu": "Baskiska",
+        "hu": "Magyar",
         "add_custom": "Lägg till egen sensor",
         "save": "Spara",
         "reset": "Återställ standardvärden",
@@ -37689,6 +37686,7 @@
         "pl": "Polski",
         "es": "Spanska",
         "eu": "Baskiska",
+        "hu": "Magyar",
         "add_custom": "Lägg till egen sensor",
         "save": "Spara",
         "reset": "Återställ standardvärden",
@@ -37755,6 +37753,7 @@
           "pl": "Polski",
           "es": "Spanska",
           "eu": "Baskiska",
+          "hu": "Magyar",
           "add_custom": "Lägg till egen sensor",
           "save": "Spara",
           "reset": "Återställ standardvärden",
@@ -37801,6 +37800,7 @@
           "pl": "Polski",
           "es": "Spanska",
           "eu": "Baskiska",
+          "hu": "Magyar",
           "add_custom": "Lägg till egen sensor",
           "save": "Spara",
           "reset": "Återställ standardvärden",
@@ -37847,6 +37847,7 @@
           "pl": "Polski",
           "es": "Spanska",
           "eu": "Baskiska",
+          "hu": "Magyar",
           "add_custom": "Lägg till egen sensor",
           "save": "Spara",
           "reset": "Återställ standardvärden",
@@ -37893,6 +37894,7 @@
           "pl": "Polski",
           "es": "Spanska",
           "eu": "Baskiska",
+          "hu": "Magyar",
           "add_custom": "Lägg till egen sensor",
           "save": "Spara",
           "reset": "Återställ standardvärden",

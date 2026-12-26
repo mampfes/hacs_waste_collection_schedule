@@ -35,14 +35,11 @@
           "default_sensors": "Odaberite zadane senzore koje želite stvoriti. Možete ih kombinirati s vlastitim senzorima."
         }
       },
-      "customize_select": {
-        "title": "Prilagodba vrste odvoza: odabir (neobavezno)",
-        "description": "Odaberite vrste odvoza koje želite prilagoditi u sljedećem koraku.",
+      "waste_types": {
+        "title": "Vrste otpada",
+        "description": "Odaberite način za svaku vrstu otpada. Napredni odabir pravila koristite zasebno za postavljanje oznaka pružatelja ili uzoraka sa zamjenskim znakovima.",
         "data": {
-          "type": "Vrsta (neobavezno)"
-        },
-        "data_description": {
-          "type": "U sljedećem ćete koraku moći promijeniti naziv ili ikonu, postaviti zaseban kalendar ili sakriti vrstu odvoza."
+          "types": "Napredni odabir pravila (neobavezno)"
         }
       },
       "customize": {
@@ -67,7 +64,8 @@
           "use_dedicated_calendar": "Označite ako ova vrsta odvoza treba imati vlastiti entitet kalendara.",
           "day_offset": "Pomakne datume ove vrste odvoza za navedeni broj dana (može biti negativan, npr. -1 = jedan dan ranije). Za ovu vrstu zamjenjuje pomak u danima izvora. Ostavite prazno kako biste koristili pomak u danima izvora.",
           "dedicated_calendar_title": "Naziv entiteta zasebnog kalendara.",
-          "reset_fields": "Odabrane postavke vraćaju se na zadane vrijednosti čak i ako je iznad unesena vrijednost. Ostale promjene primjenjuju se uobičajeno."
+          "reset_fields": "Odabrane postavke vraćaju se na zadane vrijednosti čak i ako je iznad unesena vrijednost. Ostale promjene primjenjuju se uobičajeno.",
+          "color": "Za vraćanje zadane boje odaberite Boja na popisu za vraćanje postavki."
         }
       },
       "args": {
@@ -111,13 +109,6 @@
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
         "data": {
           "calendar_title": "Naziv kalendara"
-        }
-      },
-      "waste_types": {
-        "title": "Vrste otpada",
-        "description": "Zadane postavke uklanjaju pojedinačno pravilo i njegov zaseban kalendar, ako postoji. Onemogućavanje zadržava postavke. Upotrijebite neobavezni napredni odabir za uređivanje postojećih pravila ili pravila sa zamjenskim znakovima odvojeno od promjena pregleda.",
-        "data": {
-          "types": "Napredni odabir pravila (neobavezno)"
         }
       },
       "args_1coast_com_au": {
@@ -37286,7 +37277,8 @@
           "use_dedicated_calendar": "Označite ako ova vrsta odvoza treba imati vlastiti entitet kalendara.",
           "day_offset": "Pomakne datume ove vrste odvoza za navedeni broj dana (može biti negativan, npr. -1 = jedan dan ranije). Za ovu vrstu zamjenjuje pomak u danima izvora. Ostavite prazno kako biste koristili pomak u danima izvora.",
           "dedicated_calendar_title": "Naziv entiteta zasebnog kalendara.",
-          "reset_fields": "Odabrane postavke vraćaju se na zadane vrijednosti čak i ako je iznad unesena vrijednost. Ostale promjene primjenjuju se uobičajeno."
+          "reset_fields": "Odabrane postavke vraćaju se na zadane vrijednosti čak i ako je iznad unesena vrijednost. Ostale promjene primjenjuju se uobičajeno.",
+          "color": "Za vraćanje zadane boje odaberite Boja na popisu za vraćanje postavki."
         }
       },
       "source_settings": {
@@ -37429,6 +37421,7 @@
         "pl": "Poljski",
         "es": "Španjolski",
         "eu": "Baskijski",
+        "hu": "Magyar",
         "add_custom": "Dodaj prilagođeni senzor",
         "save": "Spremi",
         "reset": "Vrati na zadane vrijednosti",
@@ -37493,6 +37486,7 @@
         "pl": "Poljski",
         "es": "Španjolski",
         "eu": "Baskijski",
+        "hu": "Magyar",
         "add_custom": "Dodaj prilagođeni senzor",
         "save": "Spremi",
         "reset": "Vrati na zadane vrijednosti",
@@ -37538,6 +37532,7 @@
         "pl": "Poljski",
         "es": "Španjolski",
         "eu": "Baskijski",
+        "hu": "Magyar",
         "add_custom": "Dodaj prilagođeni senzor",
         "save": "Spremi",
         "reset": "Vrati na zadane vrijednosti",
@@ -37583,6 +37578,7 @@
         "pl": "Poljski",
         "es": "Španjolski",
         "eu": "Baskijski",
+        "hu": "Magyar",
         "add_custom": "Dodaj prilagođeni senzor",
         "save": "Spremi",
         "reset": "Vrati na zadane vrijednosti",
@@ -37628,6 +37624,7 @@
         "pl": "Poljski",
         "es": "Španjolski",
         "eu": "Baskijski",
+        "hu": "Magyar",
         "add_custom": "Dodaj prilagođeni senzor",
         "save": "Spremi",
         "reset": "Vrati na zadane vrijednosti",
@@ -37673,6 +37670,7 @@
         "pl": "Poljski",
         "es": "Španjolski",
         "eu": "Baskijski",
+        "hu": "Magyar",
         "add_custom": "Dodaj prilagođeni senzor",
         "save": "Spremi",
         "reset": "Vrati na zadane vrijednosti",
@@ -37682,12 +37680,12 @@
     },
     "customize_reset_fields": {
       "options": {
-        "alias": "Pseudonim",
+        "alias": "Zamjenski naziv",
         "icon": "Ikona",
         "picture": "Slika",
         "color": "Boja",
-        "dedicated_calendar_title": "Naslov zasebnog kalendara",
-        "day_offset": "Pomak dana"
+        "dedicated_calendar_title": "Naziv zasebnog kalendara",
+        "day_offset": "Pomak u danima (samo ova vrsta)"
       }
     }
   },
@@ -37749,6 +37747,7 @@
           "pl": "Poljski",
           "es": "Španjolski",
           "eu": "Baskijski",
+          "hu": "Magyar",
           "add_custom": "Dodaj prilagođeni senzor",
           "save": "Spremi",
           "reset": "Vrati na zadane vrijednosti",
@@ -37795,6 +37794,7 @@
           "pl": "Poljski",
           "es": "Španjolski",
           "eu": "Baskijski",
+          "hu": "Magyar",
           "add_custom": "Dodaj prilagođeni senzor",
           "save": "Spremi",
           "reset": "Vrati na zadane vrijednosti",
@@ -37841,6 +37841,7 @@
           "pl": "Poljski",
           "es": "Španjolski",
           "eu": "Baskijski",
+          "hu": "Magyar",
           "add_custom": "Dodaj prilagođeni senzor",
           "save": "Spremi",
           "reset": "Vrati na zadane vrijednosti",
@@ -37887,6 +37888,7 @@
           "pl": "Poljski",
           "es": "Španjolski",
           "eu": "Baskijski",
+          "hu": "Magyar",
           "add_custom": "Dodaj prilagođeni senzor",
           "save": "Spremi",
           "reset": "Vrati na zadane vrijednosti",

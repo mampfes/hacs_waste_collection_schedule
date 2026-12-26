@@ -35,14 +35,11 @@
           "default_sensors": "Elige qué sensores predeterminados quieres crear. Puedes combinarlos con tus propios sensores."
         }
       },
-      "customize_select": {
-        "title": "Personalización de tipos de recogida: selección (opcional)",
-        "description": "Selecciona los tipos de recogida que quieres personalizar en el siguiente paso.",
+      "waste_types": {
+        "title": "Tipos de residuo",
+        "description": "Elige un modo para cada tipo de residuo. Usa por separado la selección avanzada de reglas para configurar las etiquetas del proveedor o patrones con comodines.",
         "data": {
-          "type": "Tipo (opcional)"
-        },
-        "data_description": {
-          "type": "En el siguiente paso podrás cambiar el nombre y el icono, y decidir si usar un calendario propio o si ocultarlo."
+          "types": "Selección avanzada de reglas (opcional)"
         }
       },
       "customize": {
@@ -56,8 +53,8 @@
           "use_dedicated_calendar": "Usar calendario propio",
           "day_offset": "Desplazamiento de días (solo este tipo)",
           "dedicated_calendar_title": "Título del calendario propio",
-          "reset_fields": "Restablecer ajustes individuales (opcional)",
-          "color": "Color"
+          "color": "Color",
+          "reset_fields": "Restablecer ajustes individuales (opcional)"
         },
         "data_description": {
           "alias": "Nuevo nombre del tipo de recogida (solo si quieres cambiarlo).",
@@ -67,7 +64,8 @@
           "use_dedicated_calendar": "Marca esta opción si este tipo de recogida debe tener su propia entidad de calendario.",
           "day_offset": "Desplaza las fechas de este tipo de recogida el número de días indicado (puede ser negativo, p. ej., -1 = un día antes). Sustituye el desplazamiento de días de la fuente para este tipo. Déjalo vacío para usar el desplazamiento de días de la fuente.",
           "dedicated_calendar_title": "Título de la entidad del calendario propio.",
-          "reset_fields": "Los ajustes seleccionados recuperan sus valores predeterminados aunque se haya introducido un valor arriba. Los demás cambios se aplican normalmente."
+          "reset_fields": "Los ajustes seleccionados recuperan sus valores predeterminados aunque se haya introducido un valor arriba. Los demás cambios se aplican normalmente.",
+          "color": "Para recuperar el color predeterminado, selecciona Color en la lista de restablecimiento."
         }
       },
       "args": {
@@ -111,13 +109,6 @@
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
         "data": {
           "calendar_title": "Título del calendario"
-        }
-      },
-      "waste_types": {
-        "title": "Tipos de residuo",
-        "description": "Los valores predeterminados eliminan la regla individual y su calendario dedicado, si existe. La desactivación conserva la configuración. Utiliza la selección avanzada opcional para editar reglas existentes o con comodines por separado de los cambios en la vista general.",
-        "data": {
-          "types": "Selección avanzada de reglas (opcional)"
         }
       },
       "args_1coast_com_au": {
@@ -37293,7 +37284,8 @@
           "use_dedicated_calendar": "Marca esta opción si este tipo de recogida debe tener su propia entidad de calendario.",
           "day_offset": "Desplaza las fechas de este tipo de recogida el número de días indicado (puede ser negativo, p. ej., -1 = un día antes). Sustituye el desplazamiento de días de la fuente para este tipo. Déjalo vacío para usar el desplazamiento de días de la fuente.",
           "dedicated_calendar_title": "Título de la entidad del calendario propio.",
-          "reset_fields": "Los ajustes seleccionados recuperan sus valores predeterminados aunque se haya introducido un valor arriba. Los demás cambios se aplican normalmente."
+          "reset_fields": "Los ajustes seleccionados recuperan sus valores predeterminados aunque se haya introducido un valor arriba. Los demás cambios se aplican normalmente.",
+          "color": "Para recuperar el color predeterminado, selecciona Color en la lista de restablecimiento."
         }
       },
       "source_settings": {
@@ -37416,8 +37408,8 @@
         "icon": "Icono",
         "picture": "Imagen",
         "color": "Color",
-        "dedicated_calendar_title": "Título del calendario dedicado",
-        "day_offset": "Desplazamiento de días"
+        "dedicated_calendar_title": "Título del calendario propio",
+        "day_offset": "Desplazamiento de días (solo este tipo)"
       }
     },
     "state_format": {
@@ -37458,6 +37450,7 @@
         "pl": "Polaco",
         "es": "Español",
         "eu": "Euskera",
+        "hu": "Magyar",
         "add_custom": "Añadir sensor personalizado",
         "save": "Guardar",
         "reset": "Restablecer valores predeterminados",
@@ -37503,6 +37496,7 @@
         "pl": "Polaco",
         "es": "Español",
         "eu": "Euskera",
+        "hu": "Magyar",
         "add_custom": "Añadir sensor personalizado",
         "save": "Guardar",
         "reset": "Restablecer valores predeterminados",
@@ -37548,6 +37542,7 @@
         "pl": "Polaco",
         "es": "Español",
         "eu": "Euskera",
+        "hu": "Magyar",
         "add_custom": "Añadir sensor personalizado",
         "save": "Guardar",
         "reset": "Restablecer valores predeterminados",
@@ -37593,6 +37588,7 @@
         "pl": "Polaco",
         "es": "Español",
         "eu": "Euskera",
+        "hu": "Magyar",
         "add_custom": "Añadir sensor personalizado",
         "save": "Guardar",
         "reset": "Restablecer valores predeterminados",
@@ -37638,6 +37634,7 @@
         "pl": "Polaco",
         "es": "Español",
         "eu": "Euskera",
+        "hu": "Magyar",
         "add_custom": "Añadir sensor personalizado",
         "save": "Guardar",
         "reset": "Restablecer valores predeterminados",
@@ -37683,6 +37680,7 @@
         "pl": "Polaco",
         "es": "Español",
         "eu": "Euskera",
+        "hu": "Magyar",
         "add_custom": "Añadir sensor personalizado",
         "save": "Guardar",
         "reset": "Restablecer valores predeterminados",
@@ -37749,6 +37747,7 @@
           "pl": "Polaco",
           "es": "Español",
           "eu": "Euskera",
+          "hu": "Magyar",
           "add_custom": "Añadir sensor personalizado",
           "save": "Guardar",
           "reset": "Restablecer valores predeterminados",
@@ -37795,6 +37794,7 @@
           "pl": "Polaco",
           "es": "Español",
           "eu": "Euskera",
+          "hu": "Magyar",
           "add_custom": "Añadir sensor personalizado",
           "save": "Guardar",
           "reset": "Restablecer valores predeterminados",
@@ -37841,6 +37841,7 @@
           "pl": "Polaco",
           "es": "Español",
           "eu": "Euskera",
+          "hu": "Magyar",
           "add_custom": "Añadir sensor personalizado",
           "save": "Guardar",
           "reset": "Restablecer valores predeterminados",
@@ -37887,6 +37888,7 @@
           "pl": "Polaco",
           "es": "Español",
           "eu": "Euskera",
+          "hu": "Magyar",
           "add_custom": "Añadir sensor personalizado",
           "save": "Guardar",
           "reset": "Restablecer valores predeterminados",
