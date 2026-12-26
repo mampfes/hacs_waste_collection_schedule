@@ -2233,6 +2233,34 @@ class TestArcGisComponents:
             with pytest.raises(SourceArgumentNotFound):
                 retriever(source)
 
+    @pytest.mark.parametrize(
+        ("address_type", "accepted"),
+        [("PointAddress", True), ("StreetName", False), ("Locality", False)],
+    )
+    def test_feature_retriever_can_require_a_house_address(
+        self, address_type, accepted
+    ):
+        from waste_collection_schedule.exceptions import SourceArgumentNotFound
+        from waste_collection_schedule.service import ArcGis
+
+        source = MagicMock()
+        source.params = {"address": "99999 Test St"}
+        location = {"x": 1.0, "y": 2.0, "attributes": {"Addr_type": address_type}}
+        retriever = ArcGis.ArcGisFeatureRetriever(
+            "https://x/FeatureServer/0", address_types=ArcGis.HOUSE_ADDRESS_TYPES
+        )
+        with (
+            patch.object(ArcGis, "geocode", return_value=location) as geocode,
+            patch.object(ArcGis.requests, "get") as get,
+        ):
+            if accepted:
+                retriever(source)
+            else:
+                with pytest.raises(SourceArgumentNotFound):
+                    retriever(source)
+        assert geocode.call_args.kwargs["out_fields"] == "Addr_type"
+        assert get.called is accepted
+
     def test_feature_parser_extracts_attributes_from_raw_response(self):
         from waste_collection_schedule.service import ArcGis
 

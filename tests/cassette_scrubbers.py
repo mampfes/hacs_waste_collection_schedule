@@ -1085,7 +1085,29 @@ def _howard_county_md_us(
         interaction["encoding"] = "utf-8"
 
 
+def _charlotte_nc_us(
+    interactions: list[dict], _args: dict[str, Any], _today: str
+) -> None:
+    """Keep only the calendar and holiday cards of the city's large pages."""
+    from bs4 import BeautifulSoup
+
+    for interaction in interactions:
+        interaction["headers"] = {
+            key: value
+            for key, value in interaction["headers"].items()
+            if key.casefold() == "content-type"
+        }
+        if "charlottenc.gov" not in interaction["url"]:
+            continue
+        raw = base64.b64decode(interaction["content_b64"])
+        tags = BeautifulSoup(raw, "html.parser").select("h1, #months, .tile-menu-item")
+        body = "\n".join(map(str, tags)).encode("utf-8")
+        interaction["content_b64"] = base64.b64encode(body).decode("ascii")
+        interaction["encoding"] = "utf-8"
+
+
 SCRUBBERS: dict[str, Scrubber] = {
+    "charlotte_nc_us": _charlotte_nc_us,
     "howard_county_md_us": _howard_county_md_us,
     "shropshire_gov_uk": _shropshire_gov_uk,
     "a_region_ch": _citymobile,
