@@ -114,10 +114,12 @@ from waste_collection_schedule.parsers import Parser
 from waste_collection_schedule.service.HuStreetTable import (
     PART_URL,
     Listing,
+    SeasonStreet,
+    SeasonTables,
     ZoneStreet,
     read_column_table,
     read_day_table,
-    read_folded_table,
+    read_folded_tables,
     read_html_table,
     read_mark_table,
     read_part_tables,
@@ -8016,6 +8018,152 @@ def _zone_list(layout: PdfWordLayout, settlement: str) -> _TableList | None:
     return _TableList(entries, frozenset(), zones=tuple(zones))
 
 
+# ---- Street tables with a winter and a summer day ---------------------------
+
+# The contracts of a provider that serves holiday homes in summer only.
+_ALL_YEAR = "állandó lakos"
+_SUMMER_ONLY = "nyaralótulajdonos"
+# "HÉTFŐ, PÉNTEK", "PÉNTEK (télen CSÜTÖRTÖK)": the mixed line's days, those of
+# the winter in brackets.
+_SEASON_LINE = re.compile(
+    rf"\s*(?P<summer>{_DAY_NAME}(?:\s*,\s*{_DAY_NAME})*)"
+    rf"(?:\s*\(\s*télen\s+(?P<winter>{_DAY_NAME}(?:\s*,\s*{_DAY_NAME})*)\s*\))?\s*",
+    re.IGNORECASE,
+)
+# The provider announced that from 4 January 2027 streets move from Friday to
+# Thursday in these settlements without naming them: from then on a street with
+# a Friday in its table may be out of date.
+_FRIDAY_MOVED = frozenset({"balatonszepezd", "revfulop", "zanka"})
+_FRIDAY_MOVES_ON = datetime.date(2027, 1, 4)
+
+
+def _summer_contract(value: object, argument: str) -> bool:
+    """Whether the contract asked for is a holiday home's (summer only)."""
+    if value is None or not str(value).strip():
+        return False
+    return lookups.resolve(
+        {_ALL_YEAR: False, _SUMMER_ONLY: True},
+        value,
+        argument=argument,
+        normalize=lookups.normalize_loose,
+    )
+
+
+def _listed_season(
+    streets: Sequence[SeasonStreet], street: str, document: Document
+) -> SeasonStreet | None:
+    """The asked street's days, ``None`` where the table does not give them."""
+    kinds = list(dict.fromkeys((s.winter, s.summer) for s in streets))
+    entries = [
+        _Entry(
+            s.name,
+            frozenset({kinds.index((s.winter, s.summer))}),
+            s.partial,
+        )
+        for s in streets
+    ]
+    document.streets = sorted(_streets_of(entries))
+    document.listed, name, entry, _needs = _lookup_street(
+        entries, _bare_name(entries, street), None
+    )
+    if entry is None or len(entry.days) != 1:
+        return None
+    return SeasonStreet(name, *kinds[next(iter(entry.days))])
+
+
+def _season_days(
+    text: str,
+    document: Document,
+    street: str | None,
+    table: SeasonTables,
+    summer_only: bool,
+) -> set[datetime.date]:
+    """The mixed days of the asked street, or of a town whose streets agree.
+
+    Every weekday used must be one the calendar's mixed line prints for that
+    half of the year.
+    """
+    if table.streets is None or document.year not in table.years:
+        return set()
+    match = _MIXED_DAY.search(text)
+    note = _MIXED_DAY_END.split(match[1], maxsplit=1)[0] if match else ""
+    line = _SEASON_LINE.fullmatch(note)
+    flat = re.sub(r"\s+", " ", text)
+    if not line or _NEW_DAY.search(flat) or _day_change(flat, document.year):
+        return set()
+    if street:
+        found = _listed_season(table.streets, street, document)
+    else:
+        # (A holiday home does not care what the winter column says.)
+        told = {(None if summer_only else s.winter, s.summer) for s in table.streets}
+        found = SeasonStreet("", *next(iter(told))) if len(told) == 1 else None
+    if found is None or found.summer is None:
+        return set()
+    summer_days = _weekdays_in(line["summer"])
+    winter_days = _weekdays_in(line["winter"] or line["summer"])
+    if not found.summer <= summer_days:
+        return set()
+    year = document.year
+    if table.summer:
+        first, last = (datetime.date(year, *day) for day in table.summer)
+    elif found.winter == found.summer:
+        first, last = document.first, document.last
+    else:
+        return set()
+    one = datetime.timedelta(1)
+    halves = [(found.summer, first, last)]
+    if not summer_only:
+        # (An empty or unclear winter cell: not half a year without a word.)
+        if found.winter is None or not found.winter <= winter_days:
+            return set()
+        halves += [
+            (found.winter, document.first, first - one),
+            (found.winter, last + one, document.last),
+        ]
+    dates: set[datetime.date] = set()
+    for days, start, end in halves:
+        for weekday in days:
+            dates |= _weekly(weekday, start, end)
+    used = frozenset().union(*(days for days, _start, _end in halves))
+    if _letters(document.name) in _FRIDAY_MOVED and 4 in used:
+        dates = {day for day in dates if day < _FRIDAY_MOVES_ON}
+    return dates
+
+
+def _season_rounds(
+    text: str,
+    document: Document,
+    settlement: str,
+    street: str | None,
+    table: SeasonTables | None,
+    summer_only: bool,
+) -> None:
+    """Add the street table's mixed round where the calendar tells none.
+
+    For a holiday home every mixed day outside the summer period is dropped,
+    and all of them where no period is known.
+    """
+    if document.unsupported:
+        return
+    if table and not any(kind == MIXED for _when, kind, _group in document.rows):
+        if dates := _season_days(text, document, street, table, summer_only):
+            own = replace(document, rows=[])
+            _read_mixed(text, own, {_letters(settlement)}, {"": dates})
+            flat = re.sub(r"\s+", " ", text)
+            _apply_notices(own, _move_notices(flat, document.year))
+            document.rows += own.rows
+    if summer_only:
+        half = table.summer if table else None
+        first, last = (
+            (datetime.date(document.year, *day) for day in half)
+            if half
+            else (datetime.date.max, datetime.date.min)
+        )
+        document.rows = [
+            row for row in document.rows if row[1] != MIXED or first <= row[0] <= last
+        ]
+
+
 class EachCalendar(Parser["list[IcsEvent]"]):
     """``parsers.EachResponse`` for calendars that share a street list.
 
@@ -8069,6 +8217,12 @@ class GridCalendarParser(Parser["list[IcsEvent]"]):
             :mod:`~waste_collection_schedule.service.HuChangeNotice`), or
             ``None``. A notice changes the rows of the annual calendar of its
             year and yields none where there is no such calendar.
+        contract: name of the optional source parameter holding the contract
+            type ("állandó lakos", the default, or "nyaralótulajdonos"), or
+            ``None``. Where given, the ``street_lists`` pages are tables with
+            a winter and a summer mixed day
+            (:func:`~waste_collection_schedule.service.HuStreetTable.read_folded_tables`),
+            read with or without a street.
     """
 
     def __init__(
@@ -8081,7 +8235,9 @@ class GridCalendarParser(Parser["list[IcsEvent]"]):
         min_words: int = 50,
         street_lists: str | None = None,
         change_notices: ChangeNotices | None = None,
+        contract: str | None = None,
     ) -> None:
+        self.contract = contract
         self.change_notices = change_notices
         self.municipality = municipality
         self.district = district
@@ -8105,13 +8261,14 @@ class GridCalendarParser(Parser["list[IcsEvent]"]):
     def is_list(self, response: Any, source: BaseSource | None) -> bool:
         """Whether a response is a street list rather than a calendar.
 
-        Lists are only fetched with a street, so without one none is looked for.
+        Lists are only fetched with a street, so without one none is looked for
+        (season tables, see ``contract``, are read without one too).
         """
         return bool(
             self.street_lists
             and self.street
             and source is not None
-            and source.params.get(self.street)
+            and (self.contract or source.params.get(self.street))
             and self.street_lists.search(str(getattr(response, "url", "")))
         )
 
@@ -8159,11 +8316,7 @@ class GridCalendarParser(Parser["list[IcsEvent]"]):
                         stated = bool(columns or rows)
                         reads.append((read, lines, stated, bool(columns)))
                 else:
-                    page = (
-                        read_folded_table(item, settlement)
-                        or read_html_table(item)
-                        or read_search_table(item)
-                    )
+                    page = read_html_table(item) or read_search_table(item)
                     reads = [(page, [], False, False)]
                 for read, lines, stated, exact in reads:
                     table = _table_list(
@@ -8215,17 +8368,21 @@ class GridCalendarParser(Parser["list[IcsEvent]"]):
                 (self.change_notices.read(x, source) for x in marked),
                 key=lambda notice: notice.since,
             )
-        table = (
-            self._table(lists, params.get(self.municipality) or "", source)
-            if street
-            else None
-        )
+        settlement = params.get(self.municipality) or ""
+        table = seasons = None
+        summer_only = False
+        if self.contract:
+            summer_only = _summer_contract(params.get(self.contract), self.contract)
+            for item in lists:
+                seasons = seasons or read_folded_tables(item, settlement)
+        elif street:
+            table = self._table(lists, settlement, source)
         for item in responses:
             try:
-                documents += [
-                    read_document(
+                for layout in self.layout(item, source):
+                    document = read_document(
                         layout,
-                        params.get(self.municipality) or "",
+                        settlement,
                         street,
                         self.municipality,
                         self._back(item, layout, source) if street else None,
@@ -8233,8 +8390,16 @@ class GridCalendarParser(Parser["list[IcsEvent]"]):
                         table,
                         wanted,
                     )
-                    for layout in self.layout(item, source)
-                ]
+                    if self.contract:
+                        _season_rounds(
+                            "\n".join(line.text for line in layout.lines),
+                            document,
+                            settlement,
+                            street,
+                            seasons,
+                            summer_only,
+                        )
+                    documents.append(document)
             except Exception as error:
                 unread.append((_url_year(item), error))
         listed = {name for document in documents for name in document.streets}

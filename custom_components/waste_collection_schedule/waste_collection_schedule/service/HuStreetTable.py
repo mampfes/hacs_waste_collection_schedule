@@ -27,6 +27,7 @@ import re
 import unicodedata
 import zipfile
 from collections.abc import Sequence
+from datetime import date, timedelta
 from itertools import pairwise
 from typing import Any, NamedTuple
 from xml.etree import ElementTree
@@ -258,34 +259,81 @@ def read_html_table(response: Any) -> tuple[str, list[Listing]] | None:
 
 
 # Balatonfüred: one table per settlement, folded under its name, with one
-# mixed waste day column or one per half of the year.
+# mixed waste day column or one per half of the year, the halves in the heading
+# ("10.01. és 03.31. közötti hulladékszállítási nap").
 _FOLDED_HEAD = re.compile(r"utcanév", re.IGNORECASE)
 _AFTER_DAYS = re.compile(r"szelektív", re.IGNORECASE)
-# The provider announced that from 4 January 2027 the streets the small truck
-# serves move from Friday to Thursday in these settlements, without naming the
-# streets: a Friday in their tables may be out of date.
-_FRIDAY_MOVED = frozenset({"balatonszepezd", "révfülöp", "zánka"})
+_FOLDED_YEAR = re.compile(r"(20\d\d)\.\s*évi\s+hulladéknaptár", re.IGNORECASE)
+_MONTH_DAY = re.compile(r"(?<!\d)(\d\d)\.(\d\d)(?!\d)")
+_DAY_LIST = re.compile(
+    rf"(?:{'|'.join(_DAYS)})(?:\s*(?:,|és)\s*(?:{'|'.join(_DAYS)}))*"
+)
+
+# ((month, day), (month, day)): the first and last day of a half of the year.
+Period = tuple[tuple[int, int], tuple[int, int]]
 
 
-def read_folded_table(
-    response: Any, settlement: str
-) -> tuple[str, list[Listing]] | None:
-    """(settlement, listings) of one settlement's folded "street | days" table.
+class SeasonStreet(NamedTuple):
+    """A street's weekdays in winter and summer.
 
-    A street keeps its weekday only where every mixed waste column (the winter
-    and the summer one) prints the same; otherwise it is listed only in part.
-    ``None`` unless every row of the table reads.
+    ``None`` where the cell is empty or says more than a list of weekdays.
     """
-    wanted = lookups.normalize_loose(settlement)
-    found = []
-    for fold in parsers.HtmlParser("details")(response):
-        title = fold.find("summary")
-        tables = fold.select("table")
-        if title and lookups.normalize_loose(_cell(title)) == wanted and tables:
-            found.append((_cell(title), tables))
-    if len(found) != 1 or len(found[0][1]) != 1:
+
+    name: str
+    winter: frozenset[int] | None
+    summer: frozenset[int] | None
+    # Whether the name means only a stretch or a side of a street.
+    partial: bool = False
+
+
+class SeasonTables(NamedTuple):
+    """One settlement's table of a page of folded "street | days" tables."""
+
+    # The years the page's calendar lists are headed with.
+    years: frozenset[int]
+    # The summer half: of this table's heading, else the one every heading of
+    # the page that names one agrees on.
+    summer: Period | None
+    # ``None`` where the settlement has no table that reads.
+    streets: list[SeasonStreet] | None
+
+
+def _summer_half(headings: Sequence[str]) -> Period | None:
+    """The summer period of a winter and a summer column heading.
+
+    ``None`` unless each names two days and the two periods make up the year.
+    """
+    periods = []
+    for heading in headings:
+        found = [(int(m), int(d)) for m, d in _MONTH_DAY.findall(heading)]
+        if len(found) != 2:
+            return None
+        periods.append((found[0], found[1]))
+    if len(periods) != 2:
         return None
-    town, (table,) = found[0]
+    summer, winter = sorted(periods, key=lambda p: p[0] > p[1])
+    try:
+        # (Any common year: the halves must follow each other day by day.)
+        first, last, start, end = (date(2001, *d) for d in (*summer, *winter))
+    except ValueError:
+        return None
+    one = timedelta(days=1)
+    if not (first <= last and start == last + one and end == first - one):
+        return None
+    return summer
+
+
+def _day_list(cell: str) -> frozenset[int] | None:
+    text = cell.casefold()
+    if not _DAY_LIST.fullmatch(text):
+        return None
+    return frozenset(
+        _DAYS.index(word) for word in re.findall(r"\w+", text) if word in _DAYS
+    )
+
+
+def _folded(table: Any) -> tuple[Period | None, list[SeasonStreet]] | None:
+    """(the heading's summer period, streets) of one table, ``None`` if unread."""
     rows = [[_cell(c) for c in tr.select("td, th")] for tr in table.select("tr")]
     head = next(
         (i for i, r in enumerate(rows) if r and _FOLDED_HEAD.fullmatch(r[0])), None
@@ -296,27 +344,64 @@ def read_folded_table(
     end = next((i for i, c in enumerate(rows[head]) if _AFTER_DAYS.search(c)), 0)
     if end < 2:
         return None
-    body = rows[head + 1 :]
+    headings, body = rows[head][1:end], rows[head + 1 :]
     # (A second heading row names the halves of the year.)
-    if body and not body[0][0]:
+    if body and not body[0][0] and len(body[0]) == width:
+        headings = [f"{a} {b}" for a, b in zip(headings, body[0][1:end], strict=True)]
         body = body[1:]
-    listings = []
+    summer = _summer_half(headings)
+    # Where the summer column stands among the two.
+    second = 0
+    if summer:
+        starts = [_MONTH_DAY.search(h) for h in headings]
+        second = next(
+            i for i, m in enumerate(starts) if m and (int(m[1]), int(m[2])) == summer[0]
+        )
+    streets = []
     for row in body:
         if not any(row):
             continue
-        cells = [c.casefold() for c in row[1:end]]
-        if len(row) != width or not row[0] or any(c and c not in _DAYS for c in cells):
+        if len(row) != width or not row[0]:
             return None
-        days = {_DAYS.index(c) for c in cells if c}
-        day = min(days) if days else None
-        partial = (
-            len(days) != 1
-            or not all(cells)
-            or bool(_PART.search(row[0]))
-            or (town.casefold() in _FRIDAY_MOVED and 4 in days)
-        )
-        listings.append(Listing(row[0], day, None, partial))
-    return (town, listings) if listings else None
+        cells = [_day_list(c) for c in row[1:end]]
+        if summer:
+            days = cells[1 - second], cells[second]
+        else:
+            # Halves that are not told apart: only one day for both is sure.
+            same = cells[0] if len(set(cells)) == 1 else None
+            days = same, same
+        streets.append(SeasonStreet(row[0], *days, bool(_PART.search(row[0]))))
+    return (summer, streets) if streets else None
+
+
+def read_folded_tables(response: Any, settlement: str) -> SeasonTables | None:
+    """One settlement's table of a page of folded tables, ``None`` if it has none.
+
+    The years and (for a table with a single day column) the summer period are
+    the page's. ``None`` for a response without any such table.
+    """
+    wanted = lookups.normalize_loose(settlement)
+    years: set[int] = set()
+    periods: set[Period] = set()
+    found = []
+    for fold in parsers.HtmlParser("details")(response):
+        title = fold.find("summary")
+        if title is None:
+            continue
+        if year := _FOLDED_YEAR.search(_cell(title)):
+            years.add(int(year[1]))
+        tables = fold.select("table")
+        read = [_folded(table) for table in tables]
+        periods |= {one[0] for one in read if one and one[0]}
+        if tables and lookups.normalize_loose(_cell(title)) == wanted:
+            found.append(read)
+    if not years:
+        return None
+    summer = next(iter(periods)) if len(periods) == 1 else None
+    one = found[0][0] if len(found) == 1 and len(found[0]) == 1 else None
+    if one is None:
+        return SeasonTables(frozenset(years), summer, None)
+    return SeasonTables(frozenset(years), one[0] or summer, one[1])
 
 
 # NHSZ Tatabánya: "Komárom- vegyes hulladékszállítási napok összesítése".

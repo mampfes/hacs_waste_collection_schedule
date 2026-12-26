@@ -6,16 +6,22 @@ being the settlement's name; the file name ends in the year
 (``.../Aszofo2026.pdf``). The calendars are MOHU-template PDFs, read by
 :class:`~waste_collection_schedule.service.HuCalendarGrid.GridCalendarParser`.
 
-Where the mixed waste day depends on the street (Balatonfüred, Tihany, Zánka
-and other resort towns name several weekdays), entering ``street`` adds the
-mixed-waste dates from the street table the same page folds under each
-settlement. A table prints a winter (1 October - 31 March) and a summer day:
-a street gets dates only where both name the same weekday, and the calendar
-names it too. In Balatonszepezd, Révfülöp and Zánka a Friday street gets none
-(the provider moves some of them to Thursday in 2027 without naming which).
-Without ``street`` only the selective and green waste rounds are returned
-there. Holiday changes published only as images on the
-provider's site are not applied.
+Where the mixed waste day depends on the street or the season, the dates come
+from the street table the same page folds under each settlement. A table
+prints a winter (1 October - 31 March) and a summer (1 April - 30 September)
+day, the limits read from its heading; each half must be a day the calendar's
+mixed line names for it. A street with an empty winter cell gets no mixed
+dates. Where every street of the table has the same days, no ``street`` is
+needed. A table is only applied to a calendar of a year the page is headed
+with. In Balatonszepezd, Révfülöp and Zánka a street with a Friday gets no
+dates from 4 January 2027 (the provider moves some to Thursday without naming
+them). Holiday changes published only as images on the provider's site are not
+applied.
+
+Holiday-home owners pay for and are served in the summer period only (the
+provider's FAQ; "26 szállítási alkalom a nyaralótulajdonosoknak" in some
+table headings): with ``district`` "nyaralótulajdonos" the mixed dates are
+those of the summer period. Selective and green dates are the calendar's.
 
 1 January is left out when the calendar does not say what happens on that day.
 """
@@ -29,7 +35,11 @@ from urllib.parse import urljoin
 from waste_collection_schedule import parsers, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import municipality, street
+from waste_collection_schedule.config_params import (
+    district,
+    municipality,
+    street,
+)
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.transformers import ICSTransformer
 
@@ -55,9 +65,8 @@ def _calendars(response: Any, *_keys: Any, **params: Any) -> list[str]:
             found.setdefault(name, {}).setdefault(int(year[1]), url)
     if not found:
         raise ValueError(f"no waste calendar linked on {response.url}")
-    urls = grid.current_calendars(found, params.get("municipality"))
     # The street tables are on the same page.
-    return [*urls, _CALENDARS_URL] if params.get("street") else urls
+    return [*grid.current_calendars(found, params.get("municipality")), _CALENDARS_URL]
 
 
 @final
@@ -80,9 +89,13 @@ class Source(BaseSource):
         "Kővágóörs-Pálköve": {"municipality": "kovagoors palkove"},
         "Balatonfüred": {"municipality": "Balatonfüred"},
         "Tihany Árpád u.": {"municipality": "Tihany", "street": "Árpád u."},
+        "Révfülöp Ady Endre u.": {
+            "municipality": "Révfülöp",
+            "street": "Ady Endre u.",
+        },
     }
 
-    PARAMS = (municipality(), street(optional=True))
+    PARAMS = (municipality(), street(optional=True), district(optional=True))
 
     HOWTO: ClassVar[dict] = {
         "en": (
@@ -90,11 +103,15 @@ class Source(BaseSource):
             "hulladéknaptár' heading on "
             "https://bfhullkft.hu/hulladekszallitasimenetrend/ (accents "
             "optional, e.g. 'Aszófő'). Where the mixed waste day depends on the "
-            "street (e.g. Balatonfüred, Tihany), add 'Street' as printed in the "
-            "settlement's street table on that page (e.g. 'Árpád u.') to get "
-            "the mixed waste dates; a street with different winter and summer "
-            "days gets none. Holiday changes published only as "
-            "images on the provider's site are not applied."
+            "street (e.g. Balatonfüred, Tihany, Révfülöp), add 'Street' as "
+            "printed in the settlement's street table on that page (e.g. "
+            "'Árpád u.') to get the mixed waste dates, with the winter and "
+            "summer days of that table. A street with an empty winter cell "
+            "gets none. Holiday-home owners, who are served from 1 April to "
+            "30 September only, enter 'nyaralótulajdonos' as 'District'; "
+            "leave it empty (or 'állandó lakos') for a permanent resident. "
+            "Holiday changes published only as images on the provider's site "
+            "are not applied."
         ),
     }
 
@@ -107,6 +124,7 @@ class Source(BaseSource):
         district=None,
         street="street",
         street_lists=r"hulladekszallitasimenetrend/?$",
+        contract="district",
     )
     transform = ICSTransformer(
         type_value_map={
