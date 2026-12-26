@@ -8,7 +8,10 @@ being the settlement's name; the file name ends in the year
 
 Where the mixed waste day depends on the street (Balatonfüred, Tihany, Zánka
 and other resort towns name several weekdays) only the selective and green
-waste rounds are returned.
+waste rounds are returned. Holiday changes published only as images on the
+provider's site are not applied.
+
+1 January is left out when the calendar does not say what happens on that day.
 """
 
 from __future__ import annotations
@@ -79,7 +82,8 @@ class Source(BaseSource):
             "https://bfhullkft.hu/hulladekszallitasimenetrend/ (accents "
             "optional, e.g. 'Aszófő'). Where the mixed waste day depends on the "
             "street (e.g. Balatonfüred, Tihany) only the selective and green "
-            "waste collections are returned."
+            "waste collections are returned. Holiday changes published only as "
+            "images on the provider's site are not applied."
         ),
     }
 

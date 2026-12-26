@@ -24,6 +24,8 @@ Gedó", "Lakótelep", "Lakópark"), "Odessza" in 6726 and "külterület" in 6765
 Mixed waste on two or more weekdays is left out (also 6760, and "Külterület" in
 6758 and 6762). The 6710 calendar prints the same garden days for August and
 September (7, 21), which looks like a misprint; they are read as printed.
+
+1 January is left out when the calendar does not say what happens on that day.
 """
 
 from __future__ import annotations

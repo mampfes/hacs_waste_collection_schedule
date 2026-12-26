@@ -22,6 +22,8 @@ without it an error is returned, with it all three waste types).
 Salgótarján's list has bare names without "utca" or "út". Not supported, and
 rejected rather than returned: Eger (every day the trucks run anywhere in town,
 with the street plan on a later page).
+
+1 January is left out when the calendar does not say what happens on that day.
 """
 
 from __future__ import annotations

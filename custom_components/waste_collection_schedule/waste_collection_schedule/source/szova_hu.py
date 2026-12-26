@@ -11,6 +11,8 @@ The calendars are MOHU-template PDFs, read by
 Szombathely prints a block per district ("1. körzet" to "9. körzet", the
 streets of each listed on the following pages), chosen with the ``district``
 parameter. Its mixed waste day depends on the street and is left out.
+
+1 January is left out when the calendar does not say what happens on that day.
 """
 
 from __future__ import annotations
@@ -82,7 +84,8 @@ class Source(BaseSource):
             "'Vasszécseny' (accents optional). For Szombathely also enter your "
             "district in full in 'District', from '1. körzet' to '9. körzet'; "
             "the streets of each district are listed on the last pages of the "
-            "Szombathely calendar linked on https://szova.hu."
+            "Szombathely calendar linked on https://szova.hu. Mixed waste "
+            "days are not returned for Szombathely."
         ),
     }
 

@@ -12,6 +12,8 @@ parameter with the full printed name ("Inota városrész"). The row names state
 the mixed waste day, which is returned except where it is two days
 ("Alsóváros városrész"). Where the mixed waste round runs on several weekdays
 (Pétfürdő) it is left out.
+
+1 January is left out when the calendar does not say what happens on that day.
 """
 
 from __future__ import annotations

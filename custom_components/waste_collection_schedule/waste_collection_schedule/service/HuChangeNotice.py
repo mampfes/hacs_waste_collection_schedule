@@ -127,6 +127,14 @@ class Notice(NamedTuple):
     # Types whose whole schedule from ``since`` on is printed here.
     replaced: dict[str, frozenset[datetime.date]]
     statements: tuple[Statement, ...]
+    # The notice's words, for the holiday moves it prints.
+    text: str = ""
+    # Rows of its own table of dates, every day checked against its weekday.
+    printed: tuple[tuple[datetime.date, str, str], ...] = ()
+    # Mixed-waste weekdays by district: those it says a district number has
+    # from now on ("K2 – Kedd (korábban szerdai nap volt)"), and all it lists.
+    regrouped: tuple[tuple[str, int], ...] = ()
+    weekdays: tuple[tuple[str, int], ...] = ()
 
     def apply(
         self, rows: list[tuple[datetime.date, str, str]]
@@ -155,6 +163,7 @@ class Notice(NamedTuple):
             for when in sorted(days)
             if when >= self.since
         ]
+        kept += [row for row in self.printed if row[1] in dropped]
         return kept
 
 
@@ -303,6 +312,104 @@ def _replaced_cells(
     return kinds.pop(), frozenset(found.values())
 
 
+# "Vegyes hulladékgyűjtési napok: K(örzet)1 – HÉTFŐ, K2 – KEDD, ..."; a day
+# with a season in brackets is not a whole year's.
+_ONE_DAY = re.compile(
+    r"\b(?:K\(örzet\)|K)\s?(\d)\s?[–-]\s?(hétfő|kedd|szerda|csütörtök|péntek)\b(?!\s*\()",
+    re.IGNORECASE,
+)
+_MIXED_DAYS = re.compile(
+    r"Vegyes hulladékgyűjtési nap(?:ok)?:(?:[^!.]{0,20}?K(?:\(örzet\))?\s?\d\s?[–-]\s?\w+,?)+",
+    re.IGNORECASE,
+)
+# "K2 – Kedd (korábban szerdai nap volt)".
+_REGROUPED_DAY = re.compile(
+    r"\bK(\d) [–-] (hétfő|kedd|szerda|csütörtök|péntek) \(korábban \w+ nap volt\)",
+    re.IGNORECASE,
+)
+_WEEKDAYS = ("hétfő", "kedd", "szerda", "csütörtök", "péntek")
+# "Szelektív K1, K2-es körzet", "Szelektív 1-es körzet (SZ1)", "Zöldhulladék".
+_ROW_LABEL = re.compile(
+    r"(?P<kind>Szelektív|Zöldhulladék|zöldhulladék)"
+    r"(?: (?:(?P<codes>K\d(?:, K\d)*)-\S+ körzet|\d-\S+ körzet \((?P<code>SZ\d)\)))?"
+)
+# "12. (csütörtök) és 26. (csütörtök)"; "28.! (HÉTFŐ)".
+_DAY_CELL = re.compile(r"(\d{1,2})\.!?(?: ?\((\w+)[^)]*\))?")
+
+
+def _weekday(name: str) -> int:
+    return _WEEKDAYS.index(name.casefold())
+
+
+def _table_rows(
+    layout: PdfWordLayout, since: datetime.date
+) -> list[tuple[datetime.date, str, str]]:
+    """The dates of a notice's table of months, by waste type and district.
+
+    All rows of a type or none: every month from the notice's to December
+    needs a cell (dates or a dash), and every date from the notice's day on
+    must be followed by its own weekday.
+    """
+    words = [w for w in layout.words if w.page == 0 and w.text.strip()]
+    wanted = range(since.month, 13)
+    months = {
+        number: word
+        for word in words
+        if word.text.istitle()
+        and (number := recurrence.month(word.text, "hu")) in wanted
+    }
+    if (
+        set(months) != set(wanted)
+        or len(months) < 2
+        or len({round(w.y) for w in months.values()}) != 1
+    ):
+        return []
+    top = next(iter(months.values())).y
+    heads = sorted(w.x for w in months.values())
+    left = heads[0] - (heads[1] - heads[0]) / 2
+    found: list[tuple[datetime.date, str, str]] = []
+    bad: set[str] = set()
+    for first in words:
+        if not first.text.lower().startswith(("szelektív", "zöldhulladék")):
+            continue
+        if not (top - 90 < first.y < top and first.x < left):
+            continue
+        line = sorted(
+            (w for w in words if abs(w.y - first.y) <= 3 and w.x >= first.x),
+            key=lambda w: w.x,
+        )
+        label = " ".join(w.text.strip() for w in line if w.x < left)
+        named = _ROW_LABEL.fullmatch(label)
+        kind = SELECTIVE if first.text.lower().startswith("sze") else GREEN
+        if not named:
+            bad.add(kind)
+            continue
+        cells: dict[int, list[str]] = {}
+        for word in (w for w in line if w.x >= left):
+            month = min(months, key=lambda m: abs(months[m].x - word.x))
+            cells.setdefault(month, []).append(word.text.strip())
+        if set(cells) != set(wanted):
+            bad.add(kind)
+            continue
+        group = named["codes"] or named["code"] or ""
+        for month, cell in cells.items():
+            text = " ".join(cell)
+            days = list(_DAY_CELL.finditer(text))
+            if not days and not re.match(r"[–-]", text):
+                bad.add(kind)
+            for day in days:
+                when = _date(str(since.year), str(month), day[1])
+                if when is None:
+                    bad.add(kind)
+                elif when >= since:
+                    said = (day[2] or "").casefold()
+                    if said in _WEEKDAYS and _WEEKDAYS.index(said) == when.weekday():
+                        found.append((when, kind, group))
+                    else:
+                        bad.add(kind)
+    return [row for row in found if row[1] not in bad]
+
+
 def read_notice(layout: PdfWordLayout, year: int, month: int) -> Notice:
     """The notice linked as applying from ``month`` of ``year``."""
     flat = " ".join(" ".join(line.text for line in layout.lines).split())
@@ -314,7 +421,7 @@ def read_notice(layout: PdfWordLayout, year: int, month: int) -> Notice:
         statements, unread = _statements(flat)
         if not statements and not unread:
             return unreadable
-        return Notice(unreadable.since, frozenset(unread), {}, tuple(statements))
+        return Notice(unreadable.since, frozenset(unread), {}, tuple(statements), flat)
     since = _date(*valid.groups())
     if since is None or since.year != year:
         return unreadable
@@ -346,7 +453,23 @@ def read_notice(layout: PdfWordLayout, year: int, month: int) -> Notice:
     named = _kinds(flat)
     dropped = named - keeps - set(replaced)
     statements, unread = _statements(flat)
-    return Notice(since, frozenset(dropped | unread), replaced, tuple(statements))
+    printed = _table_rows(layout, since)
+    listed = _MIXED_DAYS.search(flat)
+    return Notice(
+        since,
+        frozenset(dropped | unread),
+        replaced,
+        tuple(statements),
+        flat,
+        tuple(printed),
+        tuple(
+            (f"K{code}", _weekday(day)) for code, day in _REGROUPED_DAY.findall(flat)
+        ),
+        tuple(
+            (f"K{code}", _weekday(day))
+            for code, day in _ONE_DAY.findall(listed[0] if listed else "")
+        ),
+    )
 
 
 class ChangeNotices:

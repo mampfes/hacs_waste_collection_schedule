@@ -38,6 +38,8 @@ none.
 
 Harkány prints its mixed-waste dates by season, all for the whole town. Mohács
 returns only what its calendar prints for the whole town.
+
+1 January is left out when the calendar does not say what happens on that day.
 """
 
 from __future__ import annotations

@@ -23,6 +23,8 @@ their own mixed waste day, so they give both names, separated by ";"
 ("Déli és Északi városrész; Északi városrész").
 Nagykanizsa prints a street-dependent weekday table instead of the settlement
 table and is not supported (no collection is found for it).
+
+1 January is left out when the calendar does not say what happens on that day.
 """
 
 from __future__ import annotations

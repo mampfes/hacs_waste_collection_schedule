@@ -15,6 +15,8 @@ In Tiszaföldvár and Kunszentmárton the mixed-waste day depends on the street.
 The optional ``street`` parameter, the name as printed in the calendar's street
 list, adds that street's mixed-waste dates. A calendar without a readable list
 (the 2026 ones) gives no mixed-waste dates for these two towns.
+
+1 January is left out when the calendar does not say what happens on that day.
 """
 
 from __future__ import annotations

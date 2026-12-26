@@ -20,6 +20,8 @@ calendar prints (Csorna's page also lists Friday streets, which the calendar
 does not name: they get none). Rajka's calendar prints two days of the
 selective round per month in one cell, which is not read: without a street the
 town is rejected, with one only the mixed waste dates are returned.
+
+1 January is left out when the calendar does not say what happens on that day.
 """
 
 from __future__ import annotations

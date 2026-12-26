@@ -25,6 +25,8 @@ the calendar's street list) adds the mixed-waste and selective dates; without
 it only green waste is returned. The list gives the days of family houses,
 blocks of flats are collected more often and are not covered. Bicske and
 Solymár return no mixed-waste dates.
+
+1 January is left out when the calendar does not say what happens on that day.
 """
 
 from __future__ import annotations

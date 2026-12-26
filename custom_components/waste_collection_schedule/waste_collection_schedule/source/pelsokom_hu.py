@@ -17,6 +17,8 @@ these calendars have two such tables, chosen with the ``district`` parameter:
 "Balatonfenyves" or "Imremajor". Without it such a calendar is read without the
 mixed waste round, so the parser and the retrieve branch depend on whether a
 district was entered. Tab's "KEDD, PÉNTEK" (no date ranges) is not read.
+
+1 January is left out when the calendar does not say what happens on that day.
 """
 
 from __future__ import annotations

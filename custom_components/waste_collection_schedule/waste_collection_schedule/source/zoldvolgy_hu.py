@@ -26,6 +26,8 @@ get nothing (the source then reports that the calendar cannot be read).
 Nine settlements (Berente, Mucsony, Rudabánya ...) print the mixed-waste day
 per housing zone ("társasházas övezet", "családi házas övezet"); they need
 ``district``, the zone as printed.
+
+1 January is left out when the calendar does not say what happens on that day.
 """
 
 from __future__ import annotations

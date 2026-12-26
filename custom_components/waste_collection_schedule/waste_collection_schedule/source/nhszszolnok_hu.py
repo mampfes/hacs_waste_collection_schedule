@@ -36,6 +36,8 @@ gets none. ``district`` is still needed (the calendar's own rows).
 
 The provider's former name was NHSZ Zounok; nhszzounok.hu is an outdated copy
 of this site.
+
+1 January is left out when the calendar does not say what happens on that day.
 """
 
 from __future__ import annotations

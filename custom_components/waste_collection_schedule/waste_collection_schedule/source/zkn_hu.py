@@ -28,6 +28,8 @@ mixed-waste dates are returned, the recyclables dates for most streets and the
 garden waste dates for many; without it the town is rejected with an argument
 error. The list gives the days of family houses, blocks of flats are collected
 more often and are not covered.
+
+1 January is left out when the calendar does not say what happens on that day.
 """
 
 from __future__ import annotations

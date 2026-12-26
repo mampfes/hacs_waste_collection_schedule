@@ -27,6 +27,8 @@ In most of the towns of the last two groups nothing is returned without a
 street. The 2026 calendars have no street list that can be read (except
 Rakamaz), so these dates come from the 2027 ones. The further entries of the
 larger towns are bulky-waste districts without a calendar.
+
+1 January is left out when the calendar does not say what happens on that day.
 """
 
 from __future__ import annotations

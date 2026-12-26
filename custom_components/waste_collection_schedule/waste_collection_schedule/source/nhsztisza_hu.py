@@ -38,6 +38,8 @@ with its type also finds a listed name without one ("Ady Endre utca" the entry
 "Ady Endre"), and a name typed without it the only entry of that name; where two
 listed streets share the name, type it as printed.
 The lists are undated documents of the provider.
+
+1 January is left out when the calendar does not say what happens on that day.
 """
 
 from __future__ import annotations

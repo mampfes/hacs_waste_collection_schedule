@@ -12,6 +12,8 @@ Pápa's outer districts (Borsosgyőr, Kéttornyúlak, Tapolcafő) have a calenda
 each, chosen with the ``district`` parameter. The calendar of the town itself
 prints the weeks of the collections ("5-9, 19-23"), the day depending on the
 street; it is rejected rather than returned.
+
+1 January is left out when the calendar does not say what happens on that day.
 """
 
 from __future__ import annotations

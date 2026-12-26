@@ -19,6 +19,8 @@ fetched when ``street`` is given. It is the provider's stated source, an
 undated list headed with a year. It lists family houses "(egyéni)" and blocks of
 flats "(társasházak)" and house ranges separately, so ``street`` must be the
 name exactly as printed, with that addition.
+
+1 January is left out when the calendar does not say what happens on that day.
 """
 
 from __future__ import annotations

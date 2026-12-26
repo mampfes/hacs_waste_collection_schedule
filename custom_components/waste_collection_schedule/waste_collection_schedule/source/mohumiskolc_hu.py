@@ -29,6 +29,8 @@ The calendars are MOHU-template PDFs, read by
 The neighbouring Egri Hulladékgazdálkodási, PEVIK, Jászberényi VV and
 REGIO-KOM settlements are published on szelektivkft.hu (source
 ``szelektivkft_hu``).
+
+1 January is left out when the calendar does not say what happens on that day.
 """
 
 from __future__ import annotations

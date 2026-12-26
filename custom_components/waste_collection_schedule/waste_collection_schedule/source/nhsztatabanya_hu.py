@@ -32,6 +32,8 @@ so it cannot block next year's. The 2026 calendars of Perbál and Tatabánya are
 image scans without text, so only their 2027 dates are returned. A district
 name printed differently in the two years (Tát: "Falu" in 2026, "Tát-Falu" in
 2027) gets the newest year only.
+
+1 January is left out when the calendar does not say what happens on that day.
 """
 
 from __future__ import annotations

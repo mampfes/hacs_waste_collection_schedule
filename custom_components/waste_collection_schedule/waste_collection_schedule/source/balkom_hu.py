@@ -19,6 +19,13 @@ The ``district`` parameter takes the full printed name:
 
 Balatonakarattya, whose mixed waste days depend on the season, gets no mixed
 waste dates.
+
+Until the provider publishes the 2027 calendar nothing is returned for 2027:
+its monthly notice
+(https://balkom.hu/wp-content/uploads/2027.-januari-hulladekszallitas.pdf) is
+not read.
+
+1 January is left out when the calendar does not say what happens on that day.
 """
 
 from __future__ import annotations
@@ -103,7 +110,9 @@ class Source(BaseSource):
             "on the calendar's second page), Balatonfűzfő ('Fűzfőfürdő, Tobruk' "
             "or 'Fűzfőgyártelep'), Alsóörs ('Falu, Vadtelep' or 'Hegy') and "
             "Lovas ('Falu' or 'Hegy'); enter the full name. No mixed waste dates "
-            "are returned for Fűzfőgyártelep and Balatonakarattya."
+            "are returned for Fűzfőgyártelep and Balatonakarattya. Until the "
+            "provider publishes the 2027 calendar nothing is returned for 2027; "
+            "its monthly notices are not read."
         ),
     }
 

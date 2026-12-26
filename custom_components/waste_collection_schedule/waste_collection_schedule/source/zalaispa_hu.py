@@ -20,6 +20,8 @@ which is not applied.
 Keszthely's calendar describes the rounds in words ("páratlan hét csütörtök")
 with a street list instead of a month table. It is rejected with an argument
 error.
+
+1 January is left out when the calendar does not say what happens on that day.
 """
 
 from __future__ import annotations

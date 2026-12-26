@@ -59,6 +59,8 @@ links four undated street lists named after the town: Monday, Tuesday, the
 Tuesday small-truck area and Wednesday
 (:func:`~waste_collection_schedule.service.HuStreetTable.read_part_tables`).
 They are fetched when ``street`` is given and used only all four together.
+
+1 January is left out when the calendar does not say what happens on that day.
 """
 
 from __future__ import annotations
@@ -165,6 +167,16 @@ class Source(BaseSource):
             "district": "Tamási; Tamási DK-i, ÉK-i terület",
         },
         "Dorog Attila utca": {"municipality": "Dorog", "street": "Attila utca"},
+        # The street list gives Thursday; other streets share the name in part.
+        "Dorog Béla király utca": {
+            "municipality": "Dorog",
+            "street": "Béla király utca",
+        },
+        # The mixed day of family houses is printed apart from that of flats.
+        "Gödöllő Kármán Tódor körzet": {
+            "municipality": "Gödöllő",
+            "district": "KÁRMÁN TÓDOR KÖRZET (CSALÁDI HÁZAS RÉSZ)",
+        },
         "Nagymaros Váci út": {"municipality": "Nagymaros", "street": "Váci út"},
         "Törökbálint Bajor Gizi utca": {
             "municipality": "Törökbálint",

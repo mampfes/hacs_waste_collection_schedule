@@ -24,6 +24,8 @@ Three streets in each town (e.g. Tapolca's "Ady E. u.", two days) get none.
 Tapolca's recyclables row describes two collection systems. With ``district``
 "Kiskukás rendszer" the small bins' days (first and third Thursday of each
 month) are returned; the island system prints no days.
+
+1 January is left out when the calendar does not say what happens on that day.
 """
 
 from __future__ import annotations

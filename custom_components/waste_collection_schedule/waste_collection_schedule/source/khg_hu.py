@@ -14,6 +14,8 @@ The calendars are MOHU-template PDFs, read by
 Kaposvár itself is not in the regional list: the town has its own pages
 (``/kaposvar-2027``) with a street table of weekdays instead of a calendar, and
 is not supported.
+
+1 January is left out when the calendar does not say what happens on that day.
 """
 
 from __future__ import annotations

@@ -136,7 +136,7 @@ if TYPE_CHECKING:
         PdfVector,
         PdfWordLayout,
     )
-    from waste_collection_schedule.service.HuChangeNotice import ChangeNotices
+    from waste_collection_schedule.service.HuChangeNotice import ChangeNotices, Notice
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -269,6 +269,9 @@ _MOVE = re.compile(
     rf"(?P<old>{_DATE})(?P<mid>(?:(?!\d{{1,2}}\.\s?\d{{1,2}})[^•]){{0,70}}?)"
     rf"(?P<new>{_DATE})\s*,?\s*(?P<day>{_WEEKDAY})(?:ra|re)\b",
     re.IGNORECASE,
+)
+_FROM_TO = re.compile(
+    rf"(?P<old>{_DATE})\s?-r[óő]l\s+(?P<new>{_DATE})\s?-r[ea]\b", re.IGNORECASE
 )
 # A day announced as moved whose new day the pattern above did not find.
 _MOVE_START = re.compile(
@@ -548,6 +551,16 @@ class Document:
     # A district row without a cell or ruled lines of its own: its name may
     # hold a piece of the next one.
     unbounded: bool = False
+    # What the PDF says of a public holiday: a collection moved from it, and
+    # (waste types or None for all, district words, New Year only) collected
+    # on it as usual.
+    holiday_moves: list[_Move] = field(default_factory=list)
+    # The houses' mixed days beside blocks of flats' own, in a calendar that
+    # names no district: only for a district said to be family houses.
+    house_rows: list[tuple[datetime.date, str, str]] = field(default_factory=list)
+    as_usual: list[tuple[frozenset[str] | None, str, bool]] = field(
+        default_factory=list
+    )
 
 
 def _type_of(text: str) -> str | None:
@@ -1672,6 +1685,17 @@ def _parity_days(
     )
 
 
+def _week_end(year: int, last: datetime.date) -> datetime.date:
+    """``last``, or the end of week 53 for a rule that runs to the year's end.
+
+    Week 53 reaches into January; the rule of the old year covers all of it.
+    """
+    week_53 = datetime.date(year, 12, 28).isocalendar()[1] == 53
+    if week_53 and last == datetime.date(year, 12, 31):
+        return last + datetime.timedelta(6 - last.weekday())
+    return last
+
+
 def _month_end(year: int, month: int) -> datetime.date:
     following = datetime.date(year + month // 12, month % 12 + 1, 1)
     return following - datetime.timedelta(days=1)
@@ -1928,7 +1952,11 @@ def _rule_row(
             days = (
                 sorted(_weekly(weekday, datetime.date(year, months[0], 1), end))
                 if start is None or parity is None
-                else _parity_days(weekday, parity, start, end)
+                # (TAPPE counts week 53 as odd: its next calendars start two
+                # weeks after it, with the other parity.)
+                else _parity_days(
+                    weekday, parity, start, _week_end(year, end), keep_53=True
+                )
             )
             found[code] = sorted({*fixed, *days})
         return found or None
@@ -1965,11 +1993,19 @@ def _own_day_rows(
     for rule in document.own_day:
         for group, (weekday,) in weekdays.items():
             dates = {*rule.dates}
-            dates.update(_parity_days(weekday, rule.parity, rule.first, rule.last))
-            for week in rule.weeks:
-                dates.add(
-                    datetime.date.fromisocalendar(document.year, week, weekday + 1)
+            # (Week 53 as above; Orosháza prints its 31 December.)
+            dates.update(
+                _parity_days(
+                    weekday,
+                    rule.parity,
+                    rule.first,
+                    _week_end(document.year, rule.last),
+                    keep_53=True,
                 )
+            )
+            for week in rule.weeks:
+                day = datetime.date.fromisocalendar(document.year, week, weekday + 1)
+                dates.add(_marked(day))
             name = _as_row_district(group, document.rows, settlement)
             found += [(when, rule.kind, name) for when in sorted(dates)]
     return found
@@ -3318,14 +3354,15 @@ def _weekday_of(word: str) -> int:
 def _weekly(weekday: int, first: datetime.date, last: datetime.date) -> set:
     if first > last:
         return set()
-    return set(
-        recurrence.recurring_within(
+    return {
+        _marked(day)
+        for day in recurrence.recurring_within(
             recurrence.next_weekday(weekday, on_or_after=first),
             datetime.timedelta(weeks=1),
             not_before=first,
             until=last,
         )
-    )
+    }
 
 
 def _spelled_dates(text: str, year: int) -> list[datetime.date]:
@@ -5776,10 +5813,19 @@ def _street_info(entries: Sequence[_Entry]) -> dict[str, _Entry | None]:
             if tuple(_words_of(other.name)) != key
             and any(_may_be_same(entry, other) for entry in same)
         ]
-        certain = all(
-            e.days == first.days and e.dates == first.dates and not e.partial
-            for e in [*bases[base], *rivals]
-        ) and not any(part and base[: len(part)] == part for part in loose)
+        # (A part of another name on the same days, "Béla Király -
+        # munkásszálló" beside "Béla király utca", takes nothing from a street
+        # listed whole.)
+        certain = (
+            all(
+                e.days == first.days
+                and e.dates == first.dates
+                and (not e.partial or (e not in same and e.houses is None))
+                for e in [*bases[base], *rivals]
+            )
+            and all(not e.partial for e in same)
+            and not any(part and base[: len(part)] == part for part in loose)
+        )
         if not certain:
             streets[first.name] = None
             continue
@@ -6285,6 +6331,14 @@ def _move_notices(text: str, year: int) -> list[_Move]:
             day = moves[-1].new
             if day and day.weekday() != _weekday_of(match["day"]):
                 moves[-1] = replace(moves[-1], new=None)
+    # "2026.04.06-ról 04.04-re", "01.01-ről 01.03-ra": no weekday beside it.
+    for match in _FROM_TO.finditer(text):
+        if inside(match.start("old")) or inside(match.start("new")):
+            continue
+        ends = {d[0]: i for i, d in enumerate(dates)}
+        old, new = ends.get(match.start("old")), ends.get(match.start("new"))
+        if old is not None and new is not None:
+            add([old], new)
     # A notice that could not be read: its days are dropped.
     announced = [m.start("old") for m in _MOVE_START.finditer(text)]
     unread = {i for i, d in enumerate(dates) if d[0] in announced}
@@ -6492,9 +6546,282 @@ def _small_bin_rows(text: str, document: Document) -> list:
         first = start + datetime.timedelta((weekday - start.weekday()) % 7)
         days += [first, first + datetime.timedelta(14)]
     document.optional_area = True
-    # (New Year's Day: no move is printed for it, so it is left out.)
-    new_year = datetime.date(document.year, 1, 1)
-    return [(when, SELECTIVE, _SMALL_BINS) for when in days if when != new_year]
+    return [(_marked(when), SELECTIVE, _SMALL_BINS) for when in days]
+
+
+# ---- Public holidays --------------------------------------------------------
+
+
+class _Generated(datetime.date):
+    """A public holiday that only follows from a weekday, not a printed date."""
+
+
+def _holidays(year: int) -> set[datetime.date]:
+    """Hungary's public holidays of a year."""
+    a, b, c = year % 19, year // 100, year % 100
+    h = (19 * a + b - b // 4 - (b - (b + 8) // 25 + 1) // 3 + 15) % 30
+    r = (32 + 2 * (b % 4) + 2 * (c // 4) - h - c % 4) % 7
+    m = (a + 11 * h + 22 * r) // 451
+    month, day = divmod(h + r - 7 * m + 114, 31)
+    easter = datetime.date(year, month, day + 1)
+    fixed = ((1, 1), (3, 15), (5, 1), (8, 20), (10, 23), (11, 1), (12, 25), (12, 26))
+    return {datetime.date(year, m, d) for m, d in fixed} | {
+        easter + datetime.timedelta(n) for n in (-2, 1, 50)
+    }
+
+
+def _marked(day: datetime.date) -> datetime.date:
+    """``day`` as a generated date, told apart where it is a public holiday."""
+    kind = _Generated if day in _holidays(day.year) else datetime.date
+    return kind(day.year, day.month, day.day)
+
+
+# What tells "X, Y" is a move of X: a word between them, or the "to Saturday"
+# after Y ("újév csütörtök, 01.03. szombatra", "01.02-án szombaton").
+# Gödöllő 2026: "SZERDA / Társasházak: HÉTFŐ, PÉNTEK".
+_HOUSES_AND_FLATS = re.compile(
+    rf"\s*(?P<houses>{_DAY_NAME})\s+Társasházak\s*:\s*{_DAY_NAME}"
+    rf"(?:\s*(?:,|és)\s*{_DAY_NAME})+\s*",
+    re.IGNORECASE,
+)
+
+
+def _house_rows(text: str, document: Document) -> list[tuple[datetime.date, str, str]]:
+    match = _MIXED_DAY.search(text)
+    if not match or any(kind == MIXED for _when, kind, _group in document.rows):
+        return []
+    note = _MIXED_DAY_END.split(match[1], maxsplit=1)[0]
+    said = _HOUSES_AND_FLATS.fullmatch(note)
+    if not said:
+        return []
+    days = _weekly(_weekday_of(said["houses"]), document.first, document.last)
+    return [(when, MIXED, "") for when in sorted(days)]
+
+
+_MOVED_BETWEEN = re.compile(
+    rf"helyett|áthelyez|áttéve|{_DAY_NAME}(?:ról|ről)|^\.?-r[óő]l\b", re.IGNORECASE
+)
+_MOVED_AFTER = re.compile(
+    rf"\.?\s*-?(?:án|én|ra|re)?\.?,?\s*{_DAY_NAME}(?:ra|re|on|en|ön|án|én)\b",
+    re.IGNORECASE,
+)
+_BRACKET_AFTER = re.compile(r"[^()\d•;]{0,30}\(([^()]{0,90})\)")
+_NOT_MOVED = re.compile(r"[•;]|Kérjük|nem lesz|lesz gyűjtés", re.IGNORECASE)
+
+
+def _holiday_moves(flat: str, year: int) -> list[_Move]:
+    """The moves a text prints from a holiday of its year or the next New Year.
+
+    A calendar of one year also says what happens on the following 1 January.
+    Moves of blocks of flats only are left out.
+    """
+    dates = [
+        (match.start(), match.end(), day)
+        for match in re.finditer(_DATE, flat, re.IGNORECASE)
+        if (day := _spelled_date(match[0], year)) is not None
+    ]
+    following = datetime.date(year + 1, 1, 1)
+    days = _holidays(year) | {following}
+    moves = []
+    for (start, end, old), (new_start, new_end, new) in pairwise(dates):
+        between = flat[end:new_start]
+        if len(between) > 75 or _NOT_MOVED.search(between):
+            continue
+        if not (_MOVED_BETWEEN.search(between) or _MOVED_AFTER.match(flat, new_end)):
+            continue
+        # "január 1." without a year, in December's notes: the next one.
+        if (old.month, old.day) == (1, 1) and not flat[start:end].startswith("20"):
+            if new.month == 12:
+                old = following
+        target = _plausible(old, new)
+        if old not in days or target is None:
+            continue
+        kinds, codes, boxed, flats = _scope(flat, start, new_start, new_end)
+        # "..., csütörtökre (Kommunális és szelektív hulladék, K5)": what is
+        # moved, further on than _scope looks.
+        bracket = _BRACKET_AFTER.match(flat, new_end)
+        if bracket:
+            kinds = _kinds_in(bracket[1]) or kinds
+            codes = _codes_in(bracket[1]) or codes
+            flats = flats or bool(_FOR_FLATS.search(bracket[1]))
+            boxed = boxed and kinds is None
+        if not flats:
+            moves.append(_Move(old, target, kinds, codes, boxed))
+    return moves
+
+
+# "a hulladékszállítás ünnepnapokra ... tekintet nélkül, a megszokott módon".
+_USUAL_HOLIDAYS = re.compile(
+    r"ünnepnapokra, munkaszünet\w* napokra tekintet nélkül, a megszokott módon"
+    r"|ha a gyűjtés napja ünnepnapra esik, akkor a szolgáltatást az ünnepnapon",
+    re.IGNORECASE,
+)
+# "2027. január 1-jén (péntek) is van gyűjtés: vegyes (társasházak), szelektív."
+_USUAL_NEW_YEAR = re.compile(
+    r"(?P<year>20\d\d)\. január 1-jén (?:\([^)]*\) )?is van gyűjtés:"
+    r"(?P<what>(?:[^.()]|\([^)]*\))+)\.",
+    re.IGNORECASE,
+)
+# "Tehát az év első gyűjtési napja 2026.01.01 csütörtök."
+_FIRST_DAY = re.compile(
+    r"év első gyűjtési napja (?P<year>20\d\d)\.\s?01\.\s?01", re.IGNORECASE
+)
+
+
+def _as_usual(flat: str, year: int) -> list[tuple[frozenset[str] | None, str, bool]]:
+    """What a text says is collected on a holiday like on any other day."""
+    found: list[tuple[frozenset[str] | None, str, bool]] = []
+    if _USUAL_HOLIDAYS.search(flat):
+        found.append((None, "", False))
+    for match in _USUAL_NEW_YEAR.finditer(flat):
+        if int(match["year"]) != year:
+            continue
+        for part in re.split(r",(?![^()]*\))", match["what"]):
+            said = re.fullmatch(r"\s*(\w+)\s*(?:\(([^)]*)\))?\s*", part)
+            kinds = _kinds_in(said[1]) if said else None
+            if said and kinds:
+                found.append((kinds, said[2] or "", True))
+    first = _FIRST_DAY.search(flat)
+    if first and int(first["year"]) == year:
+        found.append((frozenset({MIXED}), "", True))
+    return found
+
+
+def usual_new_year(text: str, year: int) -> bool:
+    """Whether a text says ``year``'s 1 January is collected as usual."""
+    said = _as_usual(re.sub(r"\s+", " ", text), year)
+    return any(kinds is None or MIXED in kinds for kinds, _words, _new in said)
+
+
+def _collected_as_usual(
+    document: Document, when: datetime.date, kind: str, group: str
+) -> bool:
+    new_year = (when.month, when.day) == (1, 1)
+    for kinds, words, only_new_year in document.as_usual:
+        if when.year != document.year or (only_new_year and not new_year):
+            continue
+        if kinds is not None and kind not in kinds:
+            continue
+        # "(Tihanyi Kálmán körzet)": that district's only.
+        wanted = [w for w in _loose(words).split() if w != "korzet"]
+        if all(word[:8] in _loose(group) for word in wanted):
+            return True
+    return False
+
+
+def settle_holidays(
+    documents: Sequence[Document],
+    rows: Sequence[list[tuple[datetime.date, str, str]]],
+    notices: Sequence[tuple[int, str]] = (),
+) -> list[list[tuple[datetime.date, str, str]]]:
+    """Each calendar's rows with the holidays put right.
+
+    A day that only follows from a weekday is moved as any of the documents
+    says ("2027.01.01 helyett 2026.12.31" stands in either year's calendar or
+    in a change notice); a change notice (``(year, text)`` in ``notices``)
+    counts before the holiday's own year's calendar, and that before another
+    year's. Moves that disagree give nothing. 1 January is left out where no
+    document says what happens on it. Printed dates stay as printed.
+    """
+    said = [(2, move) for year, text in notices for move in _holiday_moves(text, year)]
+    said += [
+        (int(move.old.year == document.year), move)
+        for document in documents
+        for move in document.holiday_moves
+    ]
+    result = [list(own) for own in rows]
+    series = {(kind, group) for own in result for _when, kind, group in own}
+    for old in sorted({move.old for _rank, move in said}):
+        week = datetime.timedelta(7)
+        for kind, group in sorted(series):
+            codes = _codes_in(group)
+            relevant = [
+                (rank, move)
+                for rank, move in said
+                if move.old == old
+                and (move.kinds is None or kind in move.kinds)
+                and (not move.codes or not codes or move.codes & codes)
+                and (not move.boxed or move.kinds is not None or kind == MIXED)
+            ]
+            if not relevant:
+                continue
+            best = max(rank for rank, _move in relevant)
+            chosen = [move for rank, move in relevant if rank == best]
+            targets = {move.new for move in chosen}
+            # A district code beside a row without one: whose is not told.
+            sure = len(targets) == 1 and all(codes or not m.codes for m in chosen)
+            target = chosen[0].new if sure else None
+            had = False
+            for own in result:
+                gone = [
+                    row
+                    for row in own
+                    if isinstance(row[0], _Generated) and row == (old, kind, group)
+                ]
+                if gone:
+                    had = True
+                    own[:] = [row for row in own if row not in gone]
+                    if target:
+                        own.append((target, kind, group))
+            if had or target is None or (old.month, old.day) != (1, 1):
+                continue
+            # Its year is not read, or the day was dropped on the way: only a
+            # district named, or a weekly mixed round that must have had it.
+            named = bool(codes) and any(
+                m.codes & codes and (m.kinds is not None or kind == MIXED)
+                for m in chosen
+            )
+            for own in result:
+                days = {d for d, k, g in own if k == kind and g == group}
+                if not days:
+                    continue
+                usual = Counter(d.weekday() for d in days).most_common(1)[0][0]
+                weekly = (old - week in days) or (old + week in days)
+                if named or (kind == MIXED and weekly and usual == old.weekday()):
+                    own.append((target, kind, group))
+                    break
+    for document, own in zip(documents, result, strict=True):
+        own[:] = [
+            (datetime.date(when.year, when.month, when.day), kind, group)
+            for when, kind, group in own
+            if not isinstance(when, _Generated)
+            or (when.month, when.day) != (1, 1)
+            or _collected_as_usual(document, when, kind, group)
+        ]
+    return result
+
+
+def _district_days(
+    since: datetime.date,
+    days: Sequence[tuple[str, int]],
+    districts: AbstractSet[str],
+) -> list[tuple[datetime.date, str, str]]:
+    """Weekly mixed days a change notice states for districts the year knows."""
+    last = datetime.date(since.year, 12, 31)
+    return [
+        (when, MIXED, group)
+        for group, weekday in days
+        if group in districts
+        for when in sorted(_weekly(weekday, since, last))
+    ]
+
+
+def _notice_document(notice: Notice, settlement: str) -> Document:
+    """A change notice's own dates, standing in for an unreadable calendar."""
+    year = notice.since.year
+    document = Document(
+        year,
+        notice.since,
+        datetime.date(year, 12, 31),
+        since=notice.since,
+        name=settlement,
+    )
+    districts = {code for code, _day in notice.weekdays}
+    document.rows = [
+        *notice.printed,
+        *_district_days(notice.since, notice.weekdays, districts),
+    ]
+    return document
 
 
 def read_document(
@@ -6600,7 +6927,11 @@ def read_document(
         kind == MIXED for _when, kind, _group in document.rows
     )
     document.rows += _small_bin_rows(text, document)
-    moves = _move_notices(re.sub(r"\s+", " ", text), number)
+    flat = re.sub(r"\s+", " ", text)
+    moves = _move_notices(flat, number)
+    document.holiday_moves = _holiday_moves(flat, number)
+    document.as_usual = _as_usual(flat, number)
+    document.house_rows = _house_rows(text, document)
     _apply_notices(document, moves)
     if by_street and street:
         # A list of its own only serves a calendar that has none, and only for
@@ -7434,6 +7765,16 @@ class GridCalendarParser(Parser["list[IcsEvent]"]):
             raise SourceArgumentNotFoundWithSuggestions(
                 self.street, street, sorted(listed)
             )
+        # A calendar that cannot be read, beside a change notice that prints
+        # its own dates: the notice's part of the year is read from it alone.
+        from_notice: list[Document] = []
+        for notice in notices:
+            year = notice.since.year
+            of_year = [d for d in documents if d.year == year]
+            if notice.printed and all(d.unsupported for d in of_year):
+                own = _notice_document(notice, params.get(self.municipality) or "")
+                documents = [d for d in documents if d not in of_year] + [own]
+                from_notice.append(own)
         kept: list[tuple[Document, list[tuple[datetime.date, str, str]], str | None]]
         kept = []
         for document, rows in zip(
@@ -7443,12 +7784,16 @@ class GridCalendarParser(Parser["list[IcsEvent]"]):
             # housing zone: its mixed round stays out, the rest is kept.
             if document.zoned and not self.district:
                 rows = [row for row in rows if row[1] != MIXED or not row[2]]
+            if "csaladihaz" in _letters(str(wanted or "")):
+                rows = rows + document.house_rows
             # (Nor is a part asked of a household that gave none.)
             if document.optional_area and not wanted:
                 rows = [row for row in rows if not row[2]]
             for notice in notices:
                 if document.since is None and notice.since.year == document.year:
+                    had = {g for _when, k, g in rows if k == MIXED}
                     rows = notice.apply(rows)
+                    rows += _district_days(notice.since, notice.regrouped, had)
             reason = document.unsupported
             if not reason and not self.district and any(g for _d, _k, g in rows):
                 reason = "the collection days differ by district"
@@ -7458,7 +7803,20 @@ class GridCalendarParser(Parser["list[IcsEvent]"]):
                     "street plan on a separate page"
                 )
             kept.append((document, rows, reason))
-        read = {d.year for d, rows, reason in kept if rows and not reason}
+        settled = settle_holidays(
+            [document for document, _rows, _reason in kept],
+            [[] if reason else rows for _document, rows, reason in kept],
+            [(notice.since.year, notice.text) for notice in notices],
+        )
+        kept = [
+            (document, rows, reason)
+            for (document, _rows, reason), rows in zip(kept, settled, strict=True)
+        ]
+        read = {
+            d.year
+            for d, rows, reason in kept
+            if rows and not reason and d not in from_notice
+        }
         for year, failure in unread:
             if not _superseded(year, read):
                 raise failure

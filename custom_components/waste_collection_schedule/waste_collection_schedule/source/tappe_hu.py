@@ -48,21 +48,31 @@ town-wide mixed day (Körösladány). A street the list puts in two districts,
 names only a stretch of, or spells two ways in different districts ("Dózsa
 Gy." and "Dózsa György") is not placed.
 
+Week 53 counts as an odd week for the rules in words ("páratlan heteken"):
+the next year's calendars start two weeks after it, with the other parity.
+
 Mid-year change notices (linked as "Naptár link (Novembertől)" etc.) are read
 by :mod:`~waste_collection_schedule.service.HuChangeNotice`. A notice replaces
 the annual dates of the types it names from the day it takes effect; a type
-whose new days it does not tell clearly (districts regrouped, e.g.
-Békésszentandrás mixed waste from 2 November 2026, or Gyomaendrőd and
-Berettyóújfalu) has no dates from that day. The new street lists printed in
-such notices are not used.
+whose new days it does not tell clearly has no dates from that day. A table of
+dates in a notice is used where every day matches its printed weekday (and
+alone where the annual calendar cannot be read: Gyomaendrőd 2026, whose dates
+then start on 2 November). In Békésszentandrás ``district`` is the number the
+notice of 2 November 2026 and the 2027 calendar give: "K2" is collected on
+Tuesday and "K3" on Wednesday from that day (before it the 2026 calendar's own
+K1..K3 are shown), and "K1", the holiday-home area, has no mixed-waste dates
+from then to the end of 2026. The new street lists printed in notices are not
+used.
 
 Püspökladány's 2026 calendar has a row per collection weekday: ``district`` is
 "Hétfő", "Kedd", "Csütörtök" or "Péntek". It gives no mixed-waste dates there
 (the calendar names Thursday and Friday only, which contradicts its rows).
 
 Known gaps: only the first calendar link of a settlement is read. Szarvas is
-not supported. Gyomaendrőd's 2026 calendar cannot be read. The link of
+not supported. The link of
 Kardoskút's 2027 calendar is dead.
+
+1 January is left out when the calendar does not say what happens on that day.
 """
 
 from __future__ import annotations
@@ -269,6 +279,13 @@ class Source(BaseSource):
         # Listed by the 2026 search only.
         "Tetétlen": {"municipality": "Tetétlen"},
         "Püspökladány Hétfő": {"municipality": "Püspökladány", "district": "Hétfő"},
+        # 31 December 2026 (week 53) is moved there by the 2027 calendar.
+        "Orosháza K5": {"municipality": "Orosháza", "district": "K5"},
+        # 2026 is known from the change notice of November alone.
+        "Gyomaendrőd K5": {
+            "municipality": "Gyomaendrőd",
+            "district": "K5; K3, K4, K5",
+        },
     }
 
     ERROR_TEST_CASES: ClassVar[dict] = {
@@ -307,9 +324,11 @@ class Source(BaseSource):
             "Szabadkígyós and Újkígyós need it for the mixed waste dates. In "
             "Békésszentandrás 'Street' works the same way from 2027, with "
             "'House number' where the street is split (e.g. 'Arany János utca' "
-            "13). Change notices issued during a year are applied; where one "
-            "regroups the districts, the affected waste types have no dates "
-            "for the rest of that year."
+            "13). Change notices issued during a year are applied; a waste type "
+            "whose new days a notice does not tell clearly has no dates for the "
+            "rest of that year. In Békésszentandrás use the district number "
+            "that applies from 2 November 2026 ('K2' Tuesday, 'K3' Wednesday; "
+            "'K1' is the holiday-home area)."
         ),
     }
 
