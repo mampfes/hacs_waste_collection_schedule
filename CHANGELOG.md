@@ -4,6 +4,112 @@ All notable changes to this project will be documented in this file.
 
 Releases are listed in reverse chronological order.
 
+## [3.0.0-beta.16] - 2026-12-26
+
+> **This beta is the release candidate for 3.0.0.** The final 3.0.0 is planned for **31 December 2026**. Please test this version now and report problems as [GitHub issues](https://github.com/mampfes/hacs_waste_collection_schedule/issues). Include the integration version, the source name and the relevant logs, and remove addresses and other personal data first.
+>
+> **Changed waste-type names are intended and are not a bug.** Please do not open an issue for them, see "Breaking changes when coming from 2.x" under beta.14 below.
+
+This is a pre-release (beta) following beta.15. It adds 39 new sources (27 of them from one large Hungarian contribution), adds Hungarian as a display language, reworks how waste types are customised in the UI, and fixes many sources for the change to 2027. A few sources need new settings, see below. The breaking changes listed under beta.14 still apply. Stable installs are unaffected until 3.0.0 ships; to try the beta, opt in via HACS' "show beta versions" toggle.
+
+### Action needed when updating
+
+- **nottingham_city_gov_uk**: now takes `address` instead of `uprn`, because the council retired the old API. Set the source up again.
+- **portsmouth_gov_uk**: now needs `postcode` in addition to `uprn`.
+- **zvo_com**: `street` and `housenumber` are now required.
+- **wm_com**: an address with several usable residential accounts now needs `customer_id`.
+- **baden_umweltverbaende_at**: in Klausen-Leopoldsdorf, Leobersdorf and Pottenstein the provider renamed the calendars; select one of the names listed in the error message.
+- **ismaning_de**: the provider renamed some streets, and `Biotonne`/`Papiertonne` are now reported by the provider as `Biomüll`/`Papier`.
+- **gfa_lueneburg_de**: a misspelled city, street or house number is now rejected. Before, it silently returned the calendar of another address.
+- **Knittel Entsorgung via `ics`**: switch to the new `knittel_entsorgung_de` source (see "Removed").
+
+A warm welcome and huge thank-you to our **first-time contributors** in this release:
+@adam-blakey, @frankfnord, @ifi1234, @kordys, @mkverse, @Philipp-X1, @philogical, @respecreload, @sjabby, @TheNetherWatcher, @Tuhin-SnapD, @varszegik, @vincent-d, @vincentDcmps and @yuriireal. 🎉
+Thanks as well to our returning contributors (@adkulik, @aliassar, @bbr111, @bglowacki, @carefulcomputer, @djz88, @ElDany90, @iScabrous, @ksandig, @satu, @sclutzo, @shaguarger, @vchatela) for the fixes and additions below.
+
+### Removed
+
+- removed the Knittel Entsorgung preset of the `ics` source; use `knittel_entsorgung_de`. Existing `ics` configurations still load, but the old feed has no dates after 2026 (#8741)
+- removed the Peterborough, ON ReCollect listing of the `ics` source; the city moved to Recycle Coach, use `recyclecoach_com` (#8717)
+- removed the `gelber_sack` argument of landkreis_helmstedt_de, which no longer returns dates; use `gelbe_tonne` with the PreZero area number. A saved value is ignored (thanks @shaguarger) (#8694)
+
+### Added Sources
+
+- added 27 Hungarian sources reading the providers' MOHU-template calendars, Hungary (thanks @adkulik) (#8750):
+  - avarajkakft_hu, balkom_hu, bfhullkft_hu, collectviridis_hu, delkom_hu, eakhulladek_hu, geo_tapolca_hu, inno_szolnok_hu, khg_hu
+  - kisalfoldikhk_hu, kozszolg_hu, lentihuke_hu, mirehu_hu, mohumiskolc_hu, nhszszolnok_hu, nhsztatabanya_hu, nhsztisza_hu, pelsokom_hu
+  - szegedihulladek_hu, szova_hu, tappe_hu, vertikalgroup_hu, viridis_pannonia_hu, vknk_hu, zalaispa_hu, zkn_hu, zoldvolgy_hu
+- added VERTIKAL Group (ugyfelszolgalat_vertikalgroup_hu), Hungary (thanks @varszegik) (#8670) <!-- codespell:ignore vertikal -->
+- added KTS Ekologie (svozodpadu_eu), Czech Republic (thanks @kordys) (#8622)
+- added Communauté d'Agglomération du Pays de Saint-Omer (ca_pso_fr), France (thanks @vincentDcmps) (#8678)
+- added Knittel Entsorgung (knittel_entsorgung_de), Germany (#8741)
+- added AIMAG (aimag_it), Italy, for the province of Modena (#8742)
+- added AMA Roma (amaroma_it), Italy (thanks @ElDany90) (#8660)
+- added COGESA (cogesa_it), Italy, for 51 municipalities in Abruzzo (thanks @ElDany90) (#8657)
+- added Contarina (contarina_it), Italy, with a zone dropdown (thanks @ElDany90) (#8651)
+- added GESPA (gespaspa_it), Italy, for the Verona Nord area (thanks @ElDany90) (#8659)
+- added Idealservice Rifiuto Zero (idealservice_it), Italy (thanks @ElDany90) (#8653)
+- added Alpine Shire Council (alpineshire_vic_gov_au), Australia (thanks @yuriireal) (#8685)
+- added City of Charlotte, NC (charlotte_nc_us), USA (#8759)
+- added Stadt Ansbach to the `ics` source, Germany (thanks @Philipp-X1) (#8705)
+- added Peterborough, ON to recyclecoach_com, Canada (#8717)
+- added municipality listings for irenambiente_it, apricaspa_it, etraspa_it, gruppoveritas_it and ilrifiutologo_it (Marche Multiservizi), Italy (thanks @ElDany90) (#8652, #8654, #8655, #8656, #8658)
+- added green-waste schedules to toulouse_metropole_fr, with a map location and a choice of collection plan; this also separates streets that share a name (thanks @vincent-d) (#8625)
+- added the put-out window and notes to the event description of satservizi_it, and a log warning when its published rules are about to expire (thanks @ElDany90) (#8646)
+- added a waste-type overview to the initial setup and the options, with an enabled, disabled or customised state per type (thanks @ksandig) (#8633, #8740, #8754)
+- added a colour picker and a per-field reset for waste-type customisations (thanks @ksandig) (#8730, #8734)
+- added colour synchronisation for dedicated waste calendars created in the UI (Home Assistant 2026.2 or newer) (thanks @ksandig) (#8737, #8755)
+- added a map picker for sources that take coordinates (#8642)
+- added keeping the rest of the current year when a provider only offers next year's calendar, used by aw_harburg_de (thanks @TheNetherWatcher) (#8637)
+
+### Fixed Sources
+
+- fixed AchieveForms councils that answered 403 `missing_context_token`, including eastcambs_gov_uk (#8735)
+- fixed the change of year in shared retrievers: try next year when the current year is no longer offered, without dropping this year's dates after a temporary error (thanks @iScabrous) (#8698, #8728)
+- fixed hvcgroep_nl, moray_gov_uk, stadtservice_bruehl_de, gmrmatawinie_qc_ca and mrcjoliette_qc_ca: fetch next year's dates too (thanks @philogical) (#8724)
+- fixed montreal_ca and phila_gov: keep listing weekly pickups past 31 December (thanks @philogical) (#8726)
+- fixed plano_gov: January and February dates were placed in the past (thanks @philogical) (#8725)
+- fixed mags_de: fetch next year's calendar (#8723)
+- fixed kwu_de: fetch next year's calendar in December (thanks @ifi1234) (#8669)
+- fixed zvo_com: read the provider's new calendar API, which has the 2027 dates (thanks @Tuhin-SnapD) (#8668)
+- fixed ismaning_de: use the new 2027 calendar API and add an optional `bin_type` (#8722)
+- fixed zva_wmk_de: add the 2027 calendar path (thanks @respecreload) (#8682)
+- fixed barrie_ca: use the newer collection events file (#8713)
+- fixed buende_de: use the new iCal export URL (#8639)
+- fixed shawinigan_ca: use the city's new collection sectors and calendar; leaf and Christmas tree collections are no longer published (#8721)
+- fixed nottingham_city_gov_uk: move to ReCollect (thanks @adam-blakey) (#8701)
+- fixed portsmouth_gov_uk: use the council's new collection dashboard, which also lists food waste (#8715)
+- fixed stavanger_no: send the municipality number the calendar now requires (thanks @sjabby) (#8692)
+- fixed merri_bek_vic_gov_au: use the new ArcGIS service and calendar page (#8719)
+- fixed msva_se: use the msva.se address register, as the old API now needs a token (#8716)
+- fixed wm_com: support addresses with several accounts (#8718)
+- fixed gfa_lueneburg_de: reject unknown city, street and house number (#8720)
+- fixed recycleapp_be: map more fraction names to standard waste types (#8714)
+- fixed regioentsorgung_de: complete the certificate chain and resolve all bin labels (#8749)
+- fixed awb_bad_kreuznach_de: send the headers the provider now requires (thanks @frankfnord) (#8748)
+- fixed gelbe_tonne_muenchen_ost_de: read the republished calendar file (thanks @mkverse) (#8691)
+- fixed muellmax_de: report why Müllmax refused a request instead of blaming the address (#8739)
+- fixed republicservices_com: pickups were skipped in holiday weeks (thanks @carefulcomputer) (#8732)
+- fixed howard_county_md_us: street matching, duplicate suggestions and holiday shifts (thanks @sclutzo) (#8687, #8757)
+- fixed anne_arundel_county_md_us: address matching for directional streets and mixed-service parcels (thanks @sclutzo) (#8686)
+- fixed brighton_hove_gov_uk: an unsubscribed garden waste row without a date no longer fails the fetch (thanks @satu) (#8643)
+- fixed laznebohdanec_cz: handle the website's new protection page and keep the available calendars on partial failure (thanks @djz88) (#8736, #8746)
+- fixed memotri_agglo_pau_fr: apply the holiday, winter and 53-week-year rules (thanks @vchatela) (#8634)
+- fixed gaf_fricktal_ch: drop cancelled holiday dates and merge duplicate garden waste (#8690)
+- fixed gmina_sroda_slaska_pl: follow the renamed municipality page (thanks @bglowacki) (#8661)
+- fixed baden_umweltverbaende_at: read calendars that are listed once per year (thanks @aliassar) (#8671)
+- fixed umweltverbaende_at and baden_umweltverbaende_at: two entries fetching at the same time could receive each other's calendar (thanks @aliassar) (#8672)
+- fixed waste-type labels of awigo_de, a_region_ch and jumomind_de (#8663)
+
+### Other
+
+- added Hungarian as a display language, and Hungarian setup instructions for the Hungarian sources (thanks @adkulik) (#8753, #8761, #8762, #8763)
+- completed the French customisation translations and the German calendar help text (thanks @ksandig) (#8760)
+- improved the handling of provider rate limits (HTTP 429 and 503 with `Retry-After`) (#8641, #8711)
+- improved the speed of reading calendar PDFs (#8743)
+- docs: added an address example for Anne Arundel County (thanks @sclutzo) (#8688), listed Faaborg-Midtfyn under affaldonline_dk (#8712) and added Junker test cases (thanks @ElDany90) (#8650)
+- tests, CI and maintenance: re-recorded test fixtures (#8644, #8662, #8664, #8665, #8666), faster CI replay (#8744), documentation generation and codespell fixes (#8709, #8710), and internal cleanup (#8640, #8696)
+
 ## [3.0.0-beta.15] - 2026-12-21
 
 > **This beta is the release candidate for 3.0.0.** The final 3.0.0 is planned for **31 December 2026**. Please test this version now and report problems as [GitHub issues](https://github.com/mampfes/hacs_waste_collection_schedule/issues). Include the integration version, the source name and the relevant logs, and remove addresses and other personal data first.
