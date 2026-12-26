@@ -35,16 +35,6 @@
           "default_sensors": "Choisissez les capteurs par défaut à créer. Ils peuvent être combinés avec vos propres capteurs."
         }
       },
-      "customize_select": {
-        "title": "Personnalisation des Types de Collecte : Sélectionner (optionnel)",
-        "description": "Sélectionnez les types de collecte que vous souhaitez personnaliser à l'étape suivante.",
-        "data": {
-          "type": "Type (Optionnel)"
-        },
-        "data_description": {
-          "type": "Vous pourrez modifier le nom, l'icône, les paramètres météorologiques ou utiliser un calendrier propre pour masquer ce type à l'étape suivante."
-        }
-      },
       "customize": {
         "title": "Personnalisation du Type de Collecte ({index}/{total}) : {type}",
         "description": "Personnalisez {type}. Vous pouvez laisser tous les champs vides pour utiliser les valeurs par défaut.",
@@ -67,7 +57,8 @@
           "use_dedicated_calendar": "Cochez si ce type de collecte doit avoir une entité de calendrier dédiée.",
           "day_offset": "Décale les dates de ce type de collecte de ce nombre de jours (peut être négatif, p. ex. -1 = un jour plus tôt). Remplace le décalage en jours de la source pour ce type. Laisser vide pour utiliser le décalage de la source.",
           "dedicated_calendar_title": "Le titre de l'entité de calendrier dédiée.",
-          "reset_fields": "Les réglages sélectionnés reprennent leur valeur par défaut, même si une valeur est saisie ci-dessus. Les autres modifications sont appliquées normalement."
+          "reset_fields": "Les réglages sélectionnés reprennent leur valeur par défaut, même si une valeur est saisie ci-dessus. Les autres modifications sont appliquées normalement.",
+          "color": "Pour restaurer la couleur par défaut, sélectionnez Couleur dans la liste de réinitialisation."
         }
       },
       "args": {
@@ -115,7 +106,7 @@
       },
       "waste_types": {
         "title": "Types de déchets",
-        "description": "Les valeurs par défaut suppriment la règle individuelle et son calendrier dédié, le cas échéant. La désactivation conserve ses paramètres. Utilisez la sélection avancée facultative pour modifier les règles existantes ou avec caractères génériques séparément des modifications de la vue d’ensemble.",
+        "description": "Choisissez un mode pour chaque type de déchet. Utilisez séparément la sélection avancée pour configurer les libellés du fournisseur ou les motifs avec caractères génériques.",
         "data": {
           "types": "Sélection avancée de règles (facultative)"
         }
@@ -37544,7 +37535,7 @@
         "picture": "Image",
         "color": "Couleur",
         "dedicated_calendar_title": "Titre du calendrier dédié",
-        "day_offset": "Décalage en jours"
+        "day_offset": "Décalage en jours (ce type uniquement)"
       }
     }
   },
@@ -37614,10 +37605,16 @@
       "customize": {
         "data": {
           "reset_fields": "Réinitialiser des réglages (facultatif)",
-          "color": "Couleur"
+          "color": "Couleur",
+          "alias": "Alias",
+          "icon": "Icône",
+          "picture": "Image",
+          "dedicated_calendar_title": "Titre du calendrier dédié",
+          "day_offset": "Décalage en jours (ce type uniquement)"
         },
         "data_description": {
-          "reset_fields": "Les réglages sélectionnés reprennent leur valeur par défaut, même si une valeur est saisie ci-dessus. Les autres modifications sont appliquées normalement."
+          "reset_fields": "Les réglages sélectionnés reprennent leur valeur par défaut, même si une valeur est saisie ci-dessus. Les autres modifications sont appliquées normalement.",
+          "color": "Pour restaurer la couleur par défaut, sélectionnez Couleur dans la liste de réinitialisation."
         }
       }
     },

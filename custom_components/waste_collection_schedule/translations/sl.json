@@ -33,27 +33,17 @@
           "show_customize_config": "Select this if you want to customize the collection types."
         }
       },
-      "customize_select": {
-        "title": "Collection Type Customization: Select (optional)",
-        "description": "Select the collection types you want to customize in the next step.",
-        "data": {
-          "type": "Type (Optional)"
-        },
-        "data_description": {
-          "type": "You will be able to change the name/the icon/weather to use a own calendar/weather to hide in the next step."
-        }
-      },
       "customize": {
         "title": "Collection Type Customization ({index}/{total}): {type}",
         "description": "Customize {type}. You can leave all fields empty to use the default values.",
         "data": {
-          "alias": "Alias",
+          "alias": "Vzdevek",
           "show": "Show",
-          "icon": "Icon",
-          "picture": "Picture",
+          "icon": "Ikona",
+          "picture": "Slika",
           "use_dedicated_calendar": "Use dedicated calendar",
           "day_offset": "Zamik dni (samo ta vrsta)",
-          "dedicated_calendar_title": "Dedicated calendar title",
+          "dedicated_calendar_title": "Naslov namenskega koledarja",
           "color": "Barva",
           "reset_fields": "Ponastavi posamezne nastavitve (izbirno)"
         },
@@ -65,7 +55,8 @@
           "use_dedicated_calendar": "Check if this collection type should have its own calendar entity.",
           "day_offset": "Premakne datume te vrste odpadkov za toliko dni (lahko je negativno, npr. -1 = en dan prej). Za to vrsto nadomesti zamik dni vira. Pustite prazno, da se uporabi zamik dni vira.",
           "dedicated_calendar_title": "The title of the dedicated calendar entity.",
-          "reset_fields": "Izbrane nastavitve se ponastavijo na privzete vrednosti, tudi če je zgoraj vnesena vrednost. Druge spremembe se uporabijo običajno."
+          "reset_fields": "Izbrane nastavitve se ponastavijo na privzete vrednosti, tudi če je zgoraj vnesena vrednost. Druge spremembe se uporabijo običajno.",
+          "color": "Za obnovitev privzete barve izberi Barva na seznamu za ponastavitev."
         }
       },
       "args": {
@@ -113,7 +104,7 @@
       },
       "waste_types": {
         "title": "Vrste odpadkov",
-        "description": "Privzete nastavitve odstranijo posamezno pravilo in njegov ločeni koledar, če obstaja. Onemogočanje ohrani nastavitve. Z izbirnim naprednim izborom urejajte obstoječa pravila ali pravila z nadomestnimi znaki ločeno od sprememb pregleda.",
+        "description": "Izberi način za vsako vrsto odpadkov. Uporabi napredno izbiro pravil ločeno za nastavitev oznak ponudnika ali vzorcev z nadomestnimi znaki.",
         "data": {
           "types": "Napredni izbor pravil (izbirno)"
         }
@@ -37271,13 +37262,13 @@
         "description": "Modify/Create Customization for \"{type}\". You can leave all fields empty to use the default values.",
         "data": {
           "delete": "Delete",
-          "alias": "Alias",
+          "alias": "Vzdevek",
           "show": "Show",
-          "icon": "Icon",
-          "picture": "Picture",
+          "icon": "Ikona",
+          "picture": "Slika",
           "use_dedicated_calendar": "Use dedicated calendar",
           "day_offset": "Zamik dni (samo ta vrsta)",
-          "dedicated_calendar_title": "Dedicated calendar title",
+          "dedicated_calendar_title": "Naslov namenskega koledarja",
           "color": "Barva",
           "reset_fields": "Ponastavi posamezne nastavitve (izbirno)"
         },
@@ -37290,7 +37281,8 @@
           "use_dedicated_calendar": "Check if this collection type should have its own calendar entity.",
           "day_offset": "Premakne datume te vrste odpadkov za toliko dni (lahko je negativno, npr. -1 = en dan prej). Za to vrsto nadomesti zamik dni vira. Pustite prazno, da se uporabi zamik dni vira.",
           "dedicated_calendar_title": "The title of the dedicated calendar entity.",
-          "reset_fields": "Izbrane nastavitve se ponastavijo na privzete vrednosti, tudi če je zgoraj vnesena vrednost. Druge spremembe se uporabijo običajno."
+          "reset_fields": "Izbrane nastavitve se ponastavijo na privzete vrednosti, tudi če je zgoraj vnesena vrednost. Druge spremembe se uporabijo običajno.",
+          "color": "Za obnovitev privzete barve izberi Barva na seznamu za ponastavitev."
         }
       },
       "source_settings": {
@@ -37685,7 +37677,7 @@
         "picture": "Slika",
         "color": "Barva",
         "dedicated_calendar_title": "Naslov namenskega koledarja",
-        "day_offset": "Zamik dni"
+        "day_offset": "Zamik dni (samo ta vrsta)"
       }
     }
   },

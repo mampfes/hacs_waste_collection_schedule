@@ -64,8 +64,8 @@ As of version 2.0.0 of the Waste Collection Schedule component, you can configur
 1. You will be asked to select your country (or Generic)
 1. You will be asked to select your service provider
 1. You will be asked to enter the required arguments for the service provider (you can find a detailed description of the arguments in the documentation of the source you selected (linked in the [README](/README.md#supported-service-providers))) and the name of the calendar.
-1. You will be asked to select the waste types you to customize (you will be able to change the name, icon, and picture of the waste type and decide if you want to show or hide it). Detailed information can be found in the [Attributes for customize](#attributes-for-customize) section.
-1. Choose the default sensor sets to create. Add custom sensors afterwards under **Configure → Sensors**.
+1. Choose the default sensor sets to create. To configure waste types during setup, enable the optional waste type customization menu. Add custom sensors afterwards under **Configure → Sensors**.
+1. If customization is enabled, choose a mode for each discovered waste type: **Enabled (defaults)** uses the source defaults, **Enabled (customized)** opens the individual settings, and **Disabled** hides collections of that type. Individual settings include the name, icon, picture, color and dedicated calendar. Select fields in the reset list to restore their defaults. Alternatively, use the advanced rule selection to configure provider-specific labels or wildcard patterns; do not combine this with overview changes in the same submission. See [Attributes for customize](#attributes-for-customize) for details.
 1. Open **Configure** to edit **Source settings**, **Sensors**, or **Waste types**. Use the entry's three-dot menu → **Reconfigure** to change provider arguments or address.
 
 ### Default sensors and editing

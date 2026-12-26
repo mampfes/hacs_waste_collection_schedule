@@ -35,16 +35,6 @@
           "default_sensors": "Scegli quali sensori predefiniti creare. Possono essere combinati con sensori personalizzati."
         }
       },
-      "customize_select": {
-        "title": "Personalizzazione Tipo di Raccolta: Seleziona (opzionale)",
-        "description": "Seleziona i tipi di raccolta che vuoi personalizzare nel passaggio successivo.",
-        "data": {
-          "type": "Tipo (Opzionale)"
-        },
-        "data_description": {
-          "type": "Potrai cambiare il nome/l'icona/il meteo per utilizzare un proprio calendario/meteo per nascondere nel passaggio successivo."
-        }
-      },
       "customize": {
         "title": "Personalizzazione Tipo di Raccolta ({index}/{total}): {type}",
         "description": "Personalizza {type}. Puoi lasciare tutti i campi vuoti per usare i valori predefiniti.",
@@ -55,7 +45,7 @@
           "picture": "Immagine",
           "use_dedicated_calendar": "Usa calendario dedicato",
           "day_offset": "Offset giorni (solo questo tipo)",
-          "dedicated_calendar_title": "Titolo calendario dedicato",
+          "dedicated_calendar_title": "Titolo del calendario dedicato",
           "color": "Colore",
           "reset_fields": "Ripristina singole impostazioni (facoltativo)"
         },
@@ -67,7 +57,8 @@
           "use_dedicated_calendar": "Seleziona se questo tipo di raccolta deve avere una propria entità calendario.",
           "day_offset": "Sposta le date di questo tipo di raccolta di questo numero di giorni (può essere negativo, ad es. -1 = un giorno prima). Sostituisce l'offset giorni della fonte per questo tipo. Lasciare vuoto per usare l'offset giorni della fonte.",
           "dedicated_calendar_title": "Il titolo dell'entità calendario dedicata.",
-          "reset_fields": "Le impostazioni selezionate tornano ai valori predefiniti anche se sopra è inserito un valore. Le altre modifiche vengono applicate normalmente."
+          "reset_fields": "Le impostazioni selezionate tornano ai valori predefiniti anche se sopra è inserito un valore. Le altre modifiche vengono applicate normalmente.",
+          "color": "Per ripristinare il colore predefinito, seleziona Colore nell'elenco di ripristino."
         }
       },
       "args": {
@@ -115,7 +106,7 @@
       },
       "waste_types": {
         "title": "Tipi di rifiuti",
-        "description": "Le impostazioni predefinite rimuovono la regola individuale e il relativo calendario dedicato, se presente. La disattivazione conserva le impostazioni. Usa la selezione avanzata facoltativa per modificare le regole esistenti o con caratteri jolly separatamente dalle modifiche alla panoramica.",
+        "description": "Scegli una modalità per ogni tipo di rifiuto. Usa separatamente la selezione avanzata per configurare le denominazioni del fornitore o i caratteri jolly.",
         "data": {
           "types": "Selezione avanzata delle regole (facoltativa)"
         }
@@ -37291,7 +37282,8 @@
           "use_dedicated_calendar": "Seleziona se questo tipo di raccolta dovrebbe avere una propria entità calendario.",
           "day_offset": "Sposta le date di questo tipo di raccolta di questo numero di giorni (può essere negativo, ad es. -1 = un giorno prima). Sostituisce l'offset giorni della fonte per questo tipo. Lasciare vuoto per usare l'offset giorni della fonte.",
           "dedicated_calendar_title": "Il titolo dell'entità calendario dedicata.",
-          "reset_fields": "Le impostazioni selezionate tornano ai valori predefiniti anche se sopra è inserito un valore. Le altre modifiche vengono applicate normalmente."
+          "reset_fields": "Le impostazioni selezionate tornano ai valori predefiniti anche se sopra è inserito un valore. Le altre modifiche vengono applicate normalmente.",
+          "color": "Per ripristinare il colore predefinito, seleziona Colore nell'elenco di ripristino."
         }
       },
       "source_settings": {
@@ -37692,7 +37684,7 @@
         "picture": "Immagine",
         "color": "Colore",
         "dedicated_calendar_title": "Titolo del calendario dedicato",
-        "day_offset": "Offset giorni"
+        "day_offset": "Offset giorni (solo questo tipo)"
       }
     }
   },

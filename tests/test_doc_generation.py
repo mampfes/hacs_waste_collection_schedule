@@ -145,13 +145,16 @@ def test_waste_type_overview_translation_survives_generation(lang):
         )
     translated = json.loads(path.read_text(encoding="utf-8"))
     expected_step = translated["options"]["step"]["waste_types"].copy()
+    expected_setup = translated["config"]["step"]["waste_types"].copy()
+    assert expected_setup["description"] != expected_step["description"]
     expected_selector = translated["selector"]["waste_type_mode"].copy()
     error_keys = ("invalid_waste_type_mode", "waste_type_selection_conflict")
     expected_errors = {key: translated["options"]["error"][key] for key in error_keys}
     for _ in range(2):
         apply_sensor_translations(translated, lang)
         assert translated["options"]["step"]["waste_types"] == expected_step
-        assert translated["config"]["step"]["waste_types"] == expected_step
+        assert translated["config"]["step"]["waste_types"] == expected_setup
+        assert "customize_select" not in translated["config"]["step"]
         assert translated["selector"]["waste_type_mode"] == expected_selector
         assert {
             key: translated["options"]["error"][key] for key in error_keys
@@ -188,6 +191,7 @@ def test_customize_reset_labels_survive_generation():
         step = translated["options"]["step"]["customize"]
         assert step["data"]["reset_fields"]
         assert step["data_description"]["reset_fields"]
+        assert step["data_description"]["color"]
         assert step["data"]["color"] == CUSTOMIZE_RESET_LABELS[language][5]
         selector = translated["selector"]["customize_reset_fields"]
         assert set(selector["options"]) == {
@@ -201,7 +205,40 @@ def test_customize_reset_labels_survive_generation():
         apply_sensor_translations(translated, language)
         assert translated["selector"]["customize_reset_fields"] == selector
         assert translated["config"]["step"]["customize"] == step
+        assert selector["options"] == {
+            key: step["data"][key] for key in selector["options"]
+        }
         assert translated["options"]["step"]["sensor_advanced"]["data"]["color"]
+
+
+def test_customize_reset_labels_match_form_fields():
+    """Use actual form labels and remove the obsolete setup step."""
+    translated = {
+        "config": {
+            "step": {
+                "customize_select": {"title": "Old step"},
+                "customize": {"data": {"alias": "Setup name", "picture": "Photo"}},
+            }
+        },
+        "options": {
+            "step": {
+                "customize": {
+                    "data": {"alias": "Display name", "color": "Old color label"}
+                }
+            }
+        },
+    }
+    for _ in range(2):
+        apply_sensor_translations(translated, "en")
+        selector = translated["selector"]["customize_reset_fields"]["options"]
+        assert selector["alias"] == "Display name"
+        assert selector["picture"] == "Photo"
+        assert selector["color"] == "Color"
+        for context in ("config", "options"):
+            step = translated[context]["step"]["customize"]
+            assert {key: step["data"][key] for key in selector} == selector
+            assert step["data_description"]["color"]
+        assert "customize_select" not in translated["config"]["step"]
 
 
 # (source_id, expects_howto)

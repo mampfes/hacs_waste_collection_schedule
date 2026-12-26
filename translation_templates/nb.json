@@ -37,14 +37,11 @@
           "default_sensors": "Velg hvilke standardsensorer som skal opprettes. De kan kombineres med dine egne sensorer."
         }
       },
-      "customize_select": {
-        "title": "Tilpass tømmetyper: velg (valgfritt)",
-        "description": "Velg tømmetypene du vil tilpasse i neste steg.",
+      "waste_types": {
+        "title": "Avfallstyper",
+        "description": "Velg en modus for hver avfallstype. Bruk det avanserte regelvalget separat for å konfigurere leverandørens betegnelser eller mønstre med jokertegn.",
         "data": {
-          "type": "Type (valgfritt)"
-        },
-        "data_description": {
-          "type": "I neste steg kan du endre navn og ikon, velge en egen kalender eller skjule typen."
+          "types": "Avansert regelutvalg (valgfritt)"
         }
       },
       "customize": {
@@ -57,7 +54,9 @@
           "picture": "Bilde",
           "use_dedicated_calendar": "Bruk egen kalender",
           "day_offset": "Dagsforskyvning (kun denne typen)",
-          "dedicated_calendar_title": "Navn på egen kalender"
+          "dedicated_calendar_title": "Navn på egen kalender",
+          "color": "Farge",
+          "reset_fields": "Tilbakestill enkelte innstillinger (valgfritt)"
         },
         "data_description": {
           "alias": "Nytt navn på tømmetypen (bare hvis du vil endre det).",
@@ -66,7 +65,9 @@
           "picture": "Sti til et bilde for tømmetypen.",
           "use_dedicated_calendar": "Merk av hvis tømmetypen skal ha sin egen kalenderentitet.",
           "day_offset": "Flytter datoene for denne avfallstypen med så mange dager (kan være negativt, f.eks. -1 = én dag tidligere). Erstatter kildens dagsforskyvning for denne typen. La feltet stå tomt for å bruke kildens dagsforskyvning.",
-          "dedicated_calendar_title": "Navnet på den egne kalenderentiteten."
+          "dedicated_calendar_title": "Navnet på den egne kalenderentiteten.",
+          "reset_fields": "Valgte innstillinger tilbakestilles til standardverdier, selv om en verdi er angitt ovenfor. Andre endringer brukes som normalt.",
+          "color": "Velg Farge i tilbakestillingslisten for å gjenopprette standardfargen."
         }
       },
       "args": {
@@ -210,7 +211,8 @@
           "use_dedicated_calendar": "Bruk egen kalender",
           "day_offset": "Dagsforskyvning (kun denne typen)",
           "dedicated_calendar_title": "Navn på egen kalender",
-          "reset_fields": "Tilbakestill enkelte innstillinger (valgfritt)"
+          "reset_fields": "Tilbakestill enkelte innstillinger (valgfritt)",
+          "color": "Farge"
         },
         "data_description": {
           "delete": "Slett denne tilpasningen.",
@@ -221,7 +223,8 @@
           "use_dedicated_calendar": "Merk av hvis tømmetypen skal ha sin egen kalenderentitet.",
           "day_offset": "Flytter datoene for denne avfallstypen med så mange dager (kan være negativt, f.eks. -1 = én dag tidligere). Erstatter kildens dagsforskyvning for denne typen. La feltet stå tomt for å bruke kildens dagsforskyvning.",
           "dedicated_calendar_title": "Navnet på den egne kalenderentiteten.",
-          "reset_fields": "Valgte innstillinger tilbakestilles til standardverdier, selv om en verdi er angitt ovenfor. Andre endringer brukes som normalt."
+          "reset_fields": "Valgte innstillinger tilbakestilles til standardverdier, selv om en verdi er angitt ovenfor. Andre endringer brukes som normalt.",
+          "color": "Velg Farge i tilbakestillingslisten for å gjenopprette standardfargen."
         }
       },
       "sensor": {
@@ -317,8 +320,8 @@
         "icon": "Ikon",
         "picture": "Bilde",
         "color": "Farge",
-        "dedicated_calendar_title": "Tittel på egen kalender",
-        "day_offset": "Dagsforskyvning"
+        "dedicated_calendar_title": "Navn på egen kalender",
+        "day_offset": "Dagsforskyvning (kun denne typen)"
       }
     }
   },
