@@ -37603,16 +37603,29 @@
         }
       },
       "customize": {
+        "title": "Modifier ou créer une personnalisation du type de collecte ({index}/{total}) : {type}",
+        "description": "Modifiez ou créez une personnalisation pour \"{type}\". Vous pouvez laisser tous les champs vides pour utiliser les valeurs par défaut.",
         "data": {
-          "reset_fields": "Réinitialiser des réglages (facultatif)",
-          "color": "Couleur",
+          "delete": "Supprimer",
           "alias": "Alias",
+          "show": "Afficher",
           "icon": "Icône",
           "picture": "Image",
+          "use_dedicated_calendar": "Utiliser un calendrier dédié",
+          "day_offset": "Décalage en jours (ce type uniquement)",
           "dedicated_calendar_title": "Titre du calendrier dédié",
-          "day_offset": "Décalage en jours (ce type uniquement)"
+          "color": "Couleur",
+          "reset_fields": "Réinitialiser des réglages (facultatif)"
         },
         "data_description": {
+          "delete": "Supprimer cette personnalisation.",
+          "alias": "Le nouveau nom du type de collecte. (seulement si vous souhaitez le modifier)",
+          "show": "Décochez pour masquer le type de collecte.",
+          "icon": "L'icône du type de collecte. (seulement si vous souhaitez la modifier)",
+          "picture": "Le chemin d'une image pour le type de collecte.",
+          "use_dedicated_calendar": "Cochez si ce type de collecte doit avoir une entité de calendrier dédiée.",
+          "day_offset": "Décale les dates de ce type de collecte de ce nombre de jours (peut être négatif, p. ex. -1 = un jour plus tôt). Remplace le décalage en jours de la source pour ce type. Laisser vide pour utiliser le décalage de la source.",
+          "dedicated_calendar_title": "Le titre de l'entité de calendrier dédiée.",
           "reset_fields": "Les réglages sélectionnés reprennent leur valeur par défaut, même si une valeur est saisie ci-dessus. Les autres modifications sont appliquées normalement.",
           "color": "Pour restaurer la couleur par défaut, sélectionnez Couleur dans la liste de réinitialisation."
         }
