@@ -39,6 +39,7 @@ SUPPORTED_LANGUAGES = (
     "pl",
     "es",
     "eu",
+    "hu",
 )
 
 
@@ -108,6 +109,7 @@ GENERAL_WASTE = WasteType(
         "pl": "Zmieszane odpady komunalne",
         "es": "Fracción resto",
         "eu": "Errefusa",
+        "hu": "Vegyes hulladék",
     },
     aliases={
         "en": [
@@ -150,6 +152,7 @@ GENERAL_WASTE = WasteType(
             "ostali komunalni otpad",
             "komunalni otpad",
         ],
+        "hu": ["kommunális hulladék", "háztartási hulladék"],
     },
 )
 
@@ -173,6 +176,7 @@ RECYCLABLES = WasteType(
         "pl": "Odpady recyklingowe",
         "es": "Residuos reciclables",
         "eu": "Hondakin birziklagarriak",
+        "hu": "Szelektív hulladék",
     },
     aliases={
         "en": [
@@ -227,6 +231,7 @@ RECYCLABLES = WasteType(
             "reciklaža",
             "miješana ambalaža",
         ],
+        "hu": ["szelektív", "szelektív hulladékgyűjtés"],
     },
 )
 
@@ -250,6 +255,7 @@ ORGANIC = WasteType(
         "pl": "Odpady biodegradowalne",
         "es": "Residuos orgánicos",
         "eu": "Hondakin organikoak",
+        "hu": "Biohulladék",
     },
     aliases={
         "en": ["organic", "biowaste", "fogo", "food and garden"],
@@ -303,6 +309,7 @@ PAPER = WasteType(
         "pl": "Papier i tektura",
         "es": "Papel y cartón",
         "eu": "Papera eta kartoia",
+        "hu": "Papír és karton",
     },
     aliases={
         "en": ["paper", "cardboard", "paper and card", "blue bin"],
@@ -348,6 +355,7 @@ PAPER = WasteType(
             "karton",
             "papir i karton",
         ],
+        "hu": ["papír", "papírhulladék"],
     },
 )
 
@@ -371,6 +379,7 @@ GLASS = WasteType(
         "pl": "Szkło",
         "es": "Vidrio",
         "eu": "Beira",
+        "hu": "Üveg",
     },
     aliases={
         "en": ["glass bottles"],
@@ -383,6 +392,7 @@ GLASS = WasteType(
             "staklena ambalaža",
             "staklo",
         ],
+        "hu": ["üveghulladék"],
     },
 )
 
@@ -406,6 +416,7 @@ FOOD_WASTE = WasteType(
         "pl": "Odpady kuchenne",
         "es": "Residuos alimentarios",
         "eu": "Elikagai-hondakinak",
+        "hu": "Élelmiszer-hulladék",
     },
     aliases={
         "en": ["food", "food scraps", "food caddy"],
@@ -421,6 +432,7 @@ FOOD_WASTE = WasteType(
             "kuhinjski biootpad",
             "ostaci hrane",
         ],
+        "hu": ["élelmiszerhulladék", "konyhai hulladék"],
     },
 )
 
@@ -444,6 +456,7 @@ GARDEN_WASTE = WasteType(
         "pl": "Odpady zielone",
         "es": "Residuos de jardinería",
         "eu": "Lorategiko hondakinak",
+        "hu": "Zöldhulladék",
     },
     aliases={
         "en": [
@@ -513,6 +526,7 @@ GARDEN_WASTE = WasteType(
             "zeleno rezanje",
             "lišće",
         ],
+        "hu": ["zöld hulladék", "kerti hulladék"],
     },
 )
 
@@ -536,6 +550,7 @@ BULKY_WASTE = WasteType(
         "pl": "Odpady wielkogabarytowe",
         "es": "Residuos voluminosos",
         "eu": "Hondakin handiak",
+        "hu": "Lomhulladék",
     },
     aliases={
         "en": ["bulky", "bulk waste", "hard waste", "large items"],
@@ -550,6 +565,7 @@ BULKY_WASTE = WasteType(
             "glomazni",
             "krupni otpad",
         ],
+        "hu": ["lomtalanítás", "lom"],
     },
 )
 
@@ -573,6 +589,7 @@ HAZARDOUS = WasteType(
         "pl": "Odpady niebezpieczne",
         "es": "Residuos peligrosos",
         "eu": "Hondakin arriskutsuak",
+        "hu": "Veszélyes hulladék",
     },
     aliases={
         "en": ["hazardous", "household hazardous waste", "hhw", "chemicals"],
@@ -626,6 +643,7 @@ ELECTRONICS = WasteType(
         "pl": "Elektroodpady",
         "es": "Residuos de aparatos eléctricos y electrónicos",
         "eu": "Gailu elektriko eta elektronikoen hondakinak",
+        "hu": "Elektronikai hulladék",
     },
     aliases={
         "en": ["electronics", "e-waste", "weee", "white goods", "appliances"],
@@ -679,6 +697,7 @@ TEXTILES = WasteType(
         "pl": "Tekstylia",
         "es": "Textiles",
         "eu": "Ehungaiak",
+        "hu": "Textil",
     },
     aliases={
         "en": [
@@ -712,6 +731,7 @@ TEXTILES = WasteType(
             "tekstilni otpad",
             "odjeća",
         ],
+        "hu": ["textilhulladék"],
     },
 )
 
@@ -745,6 +765,7 @@ METAL = WasteType(
         "pl": "Metale",
         "es": "Metal",
         "eu": "Metala",
+        "hu": "Fém",
     },
     aliases={},
     auto_resolve=False,
@@ -770,6 +791,7 @@ PLASTIC = WasteType(
         "pl": "Tworzywa sztuczne",
         "es": "Plástico",
         "eu": "Plastikoa",
+        "hu": "Műanyag",
     },
     aliases={},
     auto_resolve=False,
@@ -795,6 +817,7 @@ CARTONS = WasteType(
         "pl": "Kartony po napojach",
         "es": "Envases de cartón para alimentos y bebidas",
         "eu": "Janari- eta edari-kartoizko ontziak",
+        "hu": "Élelmiszer- és italoskartonok",
     },
     aliases={},
     auto_resolve=False,
@@ -820,6 +843,7 @@ OTHER = WasteType(
         "pl": "Inne",
         "es": "Otros",
         "eu": "Beste batzuk",
+        "hu": "Egyéb",
     },
     auto_resolve=False,
 )

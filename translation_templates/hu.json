@@ -1,0 +1,256 @@
+{
+  "title": "Hulladékszállítási naptár",
+  "config": {
+    "abort": {
+      "already_configured": "Ez a forrás már be van állítva.",
+      "reconfigure_successful": "Az újrakonfigurálás sikeres volt.",
+      "reconfigure_failed": "A meglévő bejegyzés nem található."
+    },
+    "step": {
+      "user": {
+        "title": "Ország kiválasztása",
+        "data": {
+          "country": "Ország"
+        },
+        "data_description": {
+          "country": "Válassza ki az országot, vagy a *Generic* lehetőséget, ha *ICS*-forrást szeretne beállítani."
+        }
+      },
+      "source": {
+        "title": "Forrás kiválasztása",
+        "description": "Válassza ki a szolgáltatóját a listából.",
+        "data": {
+          "name": "Forrás"
+        }
+      },
+      "flow_type": {
+        "title": "A beállítás részletessége",
+        "description": "Válassza ki, milyen részletesen szeretné beállítani az integrációt. Hagyja üresen, ha csak egy egyszerű naptárra van szüksége.",
+        "data": {
+          "show_customize_config": "A gyűjtési típusok testreszabásának megjelenítése",
+          "default_sensors": "Alapértelmezett szenzorok"
+        },
+        "data_description": {
+          "show_customize_config": "Jelölje be, ha testre szeretné szabni a gyűjtési típusokat.",
+          "default_sensors": "Válassza ki, mely alapértelmezett szenzorok jöjjenek létre. Ezek a saját szenzoraival együtt is használhatók."
+        }
+      },
+      "customize_select": {
+        "title": "Gyűjtési típusok testreszabása: kiválasztás (nem kötelező)",
+        "description": "Válassza ki azokat a gyűjtési típusokat, amelyeket a következő lépésben testre szeretne szabni.",
+        "data": {
+          "type": "Típus (nem kötelező)"
+        },
+        "data_description": {
+          "type": "A következő lépésben módosíthatja a nevet és az ikont, valamint megadhatja, hogy a típus külön naptárt kapjon-e, vagy rejtett legyen."
+        }
+      },
+      "customize": {
+        "title": "Gyűjtési típus testreszabása ({index}/{total}): {type}",
+        "description": "{type} testreszabása. Az alapértelmezett értékek használatához minden mezőt üresen hagyhat.",
+        "data": {
+          "alias": "Megjelenített név",
+          "show": "Megjelenítés",
+          "icon": "Ikon",
+          "picture": "Kép",
+          "use_dedicated_calendar": "Külön naptár használata",
+          "day_offset": "Napeltolás (csak ennél a típusnál)",
+          "dedicated_calendar_title": "Külön naptár neve"
+        },
+        "data_description": {
+          "alias": "A gyűjtési típus új neve (csak akkor töltse ki, ha módosítani szeretné).",
+          "show": "Törölje a jelölést a gyűjtési típus elrejtéséhez.",
+          "icon": "A gyűjtési típus ikonja (csak akkor töltse ki, ha módosítani szeretné).",
+          "picture": "A gyűjtési típushoz tartozó kép elérési útja.",
+          "use_dedicated_calendar": "Jelölje be, ha ennek a gyűjtési típusnak saját naptárentitást szeretne.",
+          "day_offset": "Ennyi nappal tolja el a gyűjtési típus dátumait (lehet negatív is, például -1 = egy nappal korábban). Ennél a típusnál felülírja a forrás napeltolását. Hagyja üresen a forrás napeltolásának használatához.",
+          "dedicated_calendar_title": "A külön naptárentitás neve."
+        }
+      },
+      "args": {
+        "title": "Forrás beállítása",
+        "description": "Állítsa be a szolgáltatóját. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva."
+        }
+      },
+      "cascade_confirm": {
+        "title": "Forrás beállítása",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "app_id": "Alkalmazásazonosító",
+          "exclude": "Az ezt tartalmazó járatok kizárása",
+          "f_abfallarten": "Hulladéktípusok",
+          "hpid": "Honlapazonosító",
+          "include": "Az ezt tartalmazó járatok előnyben részesítése",
+          "key": "API-kulcs",
+          "municipality": "Település",
+          "ort": "Településrész",
+          "realmid": "Realm-azonosító",
+          "split_bins": "Edények felbontása frakciókra",
+          "wasteTypes": "Hulladéktípusok",
+          "zip": "Irányítószám",
+          "house_number": "Házszám"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "exclude": "Nem kötelező: kifejezések a járat leírásából, vesszővel elválasztva. Az ezek bármelyikét tartalmazó járat kimarad.",
+          "f_abfallarten": "Nem kötelező szűrő: a megjelenítendő hulladéktípusok.",
+          "include": "Nem kötelező: kifejezések a járat leírásából, vesszővel elválasztva. Az ezek bármelyikét tartalmazó járat élvez elsőbbséget a saját hulladéktípusánál."
+        }
+      },
+      "reconfigure": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsa be a szolgáltatóját. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve"
+        }
+      }
+    },
+    "error": {
+      "invalid_weekday": "Érvénytelen nap. Adjon meg egy érvényes napot (H = MO, K = TU, Sze = WE, Cs = TH, P = FR, Szo = SA, V = SU).",
+      "invalid_count": "Érvénytelen darabszám. Adjon meg egy érvényes számot.",
+      "invalid_weekdays": "Érvénytelen napformátum. Adjon meg egy napot (H = MO, K = TU, Sze = WE, Cs = TH, P = FR, Szo = SA, V = SU) vagy egy szótárat, például MO: 1.",
+      "invalid_source": "Nem választott forrást. Válasszon egy érvényes forrást.",
+      "fetch_error": "A forrás érvénytelen választ adott: \"{fetch_error_message}\". Ellenőrizze a megadott adatokat, és próbálja újra.",
+      "invalid_arg": "Érvénytelen adat: \"{invalid_arg_message}\"",
+      "fetch_empty": "A forrás üres választ adott. Ellenőrizze a megadott adatokat, és próbálja újra.",
+      "invalid_template": "A sablon érvénytelen. Ellenőrizze a szintaxist, és próbálja újra.",
+      "skip_additional": "Nem hagyhatja ki az aktuális szenzort, ha egyúttal továbbiakat is hozzáad.",
+      "name_exists": "Már létezik ilyen nevű szenzor. Válasszon másik nevet.",
+      "preset_selected": "Nem választhat előre megadott beállítást, ha egyúttal egyéni értékeket is megad.",
+      "sensor_name_empty": "A szenzor neve nem lehet üres. Adjon meg egy nevet.",
+      "dedicated_calendar_title_without_use_dedicated_calendar": "A külön naptár neve csak akkor adható meg, ha a külön naptár használata be van kapcsolva."
+    }
+  },
+  "options": {
+    "step": {
+      "waste_types": {
+        "title": "Hulladéktípusok",
+        "description": "Az alapértelmezés visszaállítása törli az egyedi szabályt és a hozzá tartozó külön naptárt, ha van ilyen. A kikapcsolás megőrzi a beállításokat. A meglévő vagy helyettesítő karakteres szabályokat a speciális kijelöléssel, az áttekintés módosításaitól külön szerkesztheti.",
+        "data": {
+          "types": "Speciális szabálykijelölés (nem kötelező)"
+        }
+      },
+      "init": {
+        "title": "Hulladékszállítási naptár"
+      },
+      "customize": {
+        "title": "Gyűjtési típus testreszabásának módosítása/létrehozása ({index}/{total}): {type}",
+        "description": "A(z) \"{type}\" testreszabásának módosítása/létrehozása. Az alapértelmezett értékek használatához minden mezőt üresen hagyhat.",
+        "data": {
+          "delete": "Törlés",
+          "alias": "Megjelenített név",
+          "show": "Megjelenítés",
+          "icon": "Ikon",
+          "picture": "Kép",
+          "use_dedicated_calendar": "Külön naptár használata",
+          "day_offset": "Napeltolás (csak ennél a típusnál)",
+          "dedicated_calendar_title": "Külön naptár neve",
+          "reset_fields": "Egyes beállítások visszaállítása (nem kötelező)"
+        },
+        "data_description": {
+          "delete": "A testreszabás törlése.",
+          "alias": "A gyűjtési típus új neve (csak akkor töltse ki, ha módosítani szeretné).",
+          "show": "Törölje a jelölést a gyűjtési típus elrejtéséhez.",
+          "icon": "A gyűjtési típus ikonja (csak akkor töltse ki, ha módosítani szeretné).",
+          "picture": "A gyűjtési típushoz tartozó kép elérési útja.",
+          "use_dedicated_calendar": "Jelölje be, ha ennek a gyűjtési típusnak saját naptárentitást szeretne.",
+          "day_offset": "Ennyi nappal tolja el a gyűjtési típus dátumait (lehet negatív is, például -1 = egy nappal korábban). Ennél a típusnál felülírja a forrás napeltolását. Hagyja üresen a forrás napeltolásának használatához.",
+          "dedicated_calendar_title": "A külön naptárentitás neve.",
+          "reset_fields": "A kijelölt beállítások visszaállnak az alapértelmezett értékükre, akkor is, ha fent megadott egy értéket. A többi módosítás a szokásos módon érvényesül."
+        }
+      },
+      "source_settings": {
+        "description": "A hulladékszállítási naptár adatainak módosítása.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "separator": "Elválasztó",
+          "fetch_time": "Lekérdezés időpontja",
+          "day_switch_time": "Napváltás időpontja",
+          "fetch_interval_days": "Lekérdezések közötti napok száma",
+          "day_offset": "Napeltolás",
+          "ignore_duplicates": "Azonos napi ismétlődések kihagyása",
+          "show_original_label": "A szolgáltató eredeti megnevezésének megjelenítése"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "separator": "Ezzel kapcsolja össze a bejegyzéseket, ha a forrás egy napra több értéket ad vissza.",
+          "fetch_time": "Az az időpont 'HH:MM' formátumban, amikor a Home Assistant lekérdezi a szolgáltatótól a legfrissebb gyűjtési naptárt.",
+          "random_fetch_time_offset": "Legfeljebb x perccel, véletlenszerűen eltolja a lekérdezés időpontját. Így a Home Assistant-példányok lekérdezései hosszabb időre oszlanak el, és nem terhelik egyszerre a szolgáltatót.",
+          "day_switch_time": "Az az időpont 'HH:MM' formátumban, amikor a Home Assistant elveti az aktuális bejegyzést, és a következőre vált.",
+          "fetch_interval_days": "Megadja, milyen gyakran kérdezi le a Home Assistant a gyűjtési eseményeket ebből a forrásból. Az alapértelmezett érték 1 nap. 2 megadása esetén a lekérdezés kétnaponta történik.",
+          "day_offset": "A gyűjtési dátumhoz hozzáadandó napok száma (lehet negatív is). Ha nem ad meg értéket, az alapértelmezett 0 érvényes.",
+          "ignore_duplicates": "Bekapcsolva az azonos napra eső, azonos típusú ismétlődő gyűjtések közül típusonként és naponként csak egy marad meg.",
+          "show_original_label": "Bekapcsolva (ez az alapértelmezés) egyes források a gyűjtés leírásában akkor is megőrzik a szolgáltató eredeti megnevezését (például az edény pontos nevét), ha a típust egy szabványos hulladéktípushoz rendelték. Kapcsolja ki az eredeti megnevezés elrejtéséhez."
+        }
+      }
+    },
+    "error": {
+      "invalid_waste_type_mode": "Válasszon érvényes módot a hulladéktípushoz.",
+      "waste_type_selection_conflict": "Vagy az áttekintést módosítsa, vagy a speciális kijelölést használja, a kettőt egyszerre ne.",
+      "time_format": "Az időpontokat HH:MM formátumban kell megadni.",
+      "invalid_template": "A sablon érvénytelen. Ellenőrizze a szintaxist, és próbálja újra.",
+      "name_exists": "Már létezik ilyen nevű szenzor. Válasszon másik nevet.",
+      "preset_selected": "Nem választhat előre megadott beállítást, ha egyúttal egyéni értékeket is megad.",
+      "sensor_name_empty": "A szenzor neve nem lehet üres. Adjon meg egy nevet.",
+      "dedicated_calendar_title_without_use_dedicated_calendar": "A külön naptár neve csak akkor adható meg, ha a külön naptár használata be van kapcsolva."
+    }
+  },
+  "selector": {
+    "waste_type_mode": {
+      "options": {
+        "disabled": "Kikapcsolva",
+        "standard": "Bekapcsolva (alapértelmezett)",
+        "individual": "Bekapcsolva (testreszabott)",
+        "keep": "Meglévő szabályok (külön szerkeszthetők)"
+      }
+    },
+    "collection_plan": {
+      "options": {
+        "none": "Nincs gyűjtés",
+        "free": "Ingyenes gyűjtés",
+        "paid": "Díjköteles gyűjtés"
+      }
+    },
+    "default_sensors": {
+      "options": {
+        "legacy": "Hulladéktípusonként egy szenzor",
+        "new": "Áttekintő szenzorok (következő gyűjtés, hátralévő napok, utolsó frissítés)"
+      }
+    },
+    "custom_flow_types": {
+      "options": {
+        "yearly": "Évente",
+        "monthly": "Havonta",
+        "weekly": "Hetente",
+        "daily": "Naponta"
+      }
+    },
+    "sensor_select": {
+      "options": {
+        "sensor_select_add_new": "Új szenzor hozzáadása"
+      }
+    },
+    "customize_reset_fields": {
+      "options": {
+        "alias": "Megjelenített név",
+        "icon": "Ikon",
+        "picture": "Kép",
+        "color": "Szín",
+        "dedicated_calendar_title": "Külön naptár neve",
+        "day_offset": "Napeltolás"
+      }
+    }
+  },
+  "issues": {
+    "fetch_failed": {
+      "title": "{title}: a gyűjtési dátumok már nem kérdezhetők le",
+      "description": "Nem sikerült új gyűjtési dátumokat lekérdezni ehhez: **{title}**. A még látható dátumok elavultak lehetnek.\n\nUtolsó sikeres lekérdezés: {last_success}\n\nHiba:\n\n> {error}\n\nEllenőrizze a bejegyzés beállításait, és javítsa őket az *Újrakonfigurálás* lehetőséggel. Ez az üzenet a következő sikeres lekérdezés után eltűnik."
+    }
+  }
+}
