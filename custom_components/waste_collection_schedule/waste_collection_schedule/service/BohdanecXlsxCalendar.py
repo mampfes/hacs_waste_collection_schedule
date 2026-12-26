@@ -3,6 +3,7 @@
 import datetime as dt
 import logging
 import re
+import zlib
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -357,6 +358,7 @@ class CalendarParser(Parser[list[dict[str, Any]]]):
                 ResponseShapeError,
                 ValueError,
                 BadZipFile,
+                zlib.error,
                 XMLSyntaxError,
                 KeyError,
                 IndexError,
@@ -375,9 +377,6 @@ class CalendarParser(Parser[list[dict[str, Any]]]):
         if not entries:
             raise ValueError("No valid waste collection calendar found")
         today = dt.date.today()
-        end = max(last_dates.values(), default=dt.date.min)
-        if end < today and links:
-            raise ValueError(f"Published waste collection calendar expired on {end}")
         if links:
             for year, last in state.last_dates.items():
                 if last >= today and year not in last_dates:
@@ -390,7 +389,9 @@ class CalendarParser(Parser[list[dict[str, Any]]]):
                     )
                     last_dates[year] = last
                     links.extend(link for link in state.links if link.year == year)
-            end = max(last_dates.values())
+        end = max(last_dates.values())
+        if end < today and links:
+            raise ValueError(f"Published waste collection calendar expired on {end}")
         if (
             end <= today + dt.timedelta(days=_EXPIRY_WARNING_DAYS)
             and state.warned_end != end
