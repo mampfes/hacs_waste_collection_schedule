@@ -35,14 +35,11 @@
           "default_sensors": "Vyberte základné senzory, ktoré chcete vytvoriť. Môžete ich kombinovať s vlastnými senzormi."
         }
       },
-      "customize_select": {
-        "title": "Prispôsobenie typu odvozu: vyberte (voliteľné)",
-        "description": "Vyberte typy odvozu, ktoré chcete prispôsobiť v ďalšom kroku.",
+      "waste_types": {
+        "title": "Druhy odpadu",
+        "description": "Vyber režim pre každý druh odpadu. Rozšírený výber pravidiel použi samostatne na nastavenie označení poskytovateľa alebo vzorov so zástupnými znakmi.",
         "data": {
-          "type": "Typ (voliteľné)"
-        },
-        "data_description": {
-          "type": "V ďalšom kroku budete môcť zmeniť názov alebo ikonu, nastaviť samostatný kalendár alebo typ odvozu skryť."
+          "types": "Rozšírený výber pravidiel (voliteľné)"
         }
       },
       "customize": {
@@ -56,7 +53,8 @@
           "use_dedicated_calendar": "Použiť samostatný kalendár",
           "day_offset": "Posun dňa (iba tento typ)",
           "dedicated_calendar_title": "Názov samostatného kalendára",
-          "color": "Farba (#RRGGBB; predvolená pri prázdnom poli)"
+          "color": "Farba",
+          "reset_fields": "Obnoviť jednotlivé nastavenia (voliteľné)"
         },
         "data_description": {
           "alias": "Nový názov typu odvozu (iba ak ho chcete zmeniť).",
@@ -65,7 +63,9 @@
           "picture": "Cesta k obrázku pre daný typ odvozu.",
           "use_dedicated_calendar": "Začiarknite, ak má mať tento typ odvozu vlastnú entitu kalendára.",
           "day_offset": "Posunie dátumy tohto typu odvozu o toľko dní (môže byť záporný, napr. -1 = o deň skôr). Pre tento typ nahrádza posun dňa zdroja. Nechajte prázdne, aby sa použil posun dňa zdroja.",
-          "dedicated_calendar_title": "Názov entity samostatného kalendára."
+          "dedicated_calendar_title": "Názov entity samostatného kalendára.",
+          "reset_fields": "Vybrané nastavenia sa obnovia na predvolené hodnoty, aj keď je vyššie zadaná hodnota. Ostatné zmeny sa použijú normálne.",
+          "color": "Ak chceš obnoviť predvolenú farbu, vyber Farba v zozname obnovenia nastavení."
         }
       },
       "args": {
@@ -151,7 +151,7 @@
           "use_dedicated_calendar": "Použiť samostatný kalendár",
           "day_offset": "Posun dňa (iba tento typ)",
           "dedicated_calendar_title": "Názov samostatného kalendára",
-          "color": "Farba (#RRGGBB; predvolená pri prázdnom poli)",
+          "color": "Farba",
           "reset_fields": "Obnoviť jednotlivé nastavenia (voliteľné)"
         },
         "data_description": {
@@ -163,7 +163,8 @@
           "use_dedicated_calendar": "Začiarknite, ak má mať tento typ odvozu vlastnú entitu kalendára.",
           "day_offset": "Posunie dátumy tohto typu odvozu o toľko dní (môže byť záporný, napr. -1 = o deň skôr). Pre tento typ nahrádza posun dňa zdroja. Nechajte prázdne, aby sa použil posun dňa zdroja.",
           "dedicated_calendar_title": "Názov entity samostatného kalendára.",
-          "reset_fields": "Vybrané nastavenia sa obnovia na predvolené hodnoty, aj keď je vyššie zadaná hodnota. Ostatné zmeny sa použijú normálne."
+          "reset_fields": "Vybrané nastavenia sa obnovia na predvolené hodnoty, aj keď je vyššie zadaná hodnota. Ostatné zmeny sa použijú normálne.",
+          "color": "Ak chceš obnoviť predvolenú farbu, vyber Farba v zozname obnovenia nastavení."
         }
       },
       "source_settings": {
@@ -529,12 +530,12 @@
     },
     "customize_reset_fields": {
       "options": {
-        "alias": "Alias",
+        "alias": "Alternatívny názov",
         "icon": "Ikona",
         "picture": "Obrázok",
         "color": "Farba",
         "dedicated_calendar_title": "Názov samostatného kalendára",
-        "day_offset": "Posun dní"
+        "day_offset": "Posun dňa (iba tento typ)"
       }
     }
   },

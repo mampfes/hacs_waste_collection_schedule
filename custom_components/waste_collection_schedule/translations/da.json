@@ -35,16 +35,6 @@
           "default_sensors": "Vælg hvilke standard sensorer du vil oprette. De kan kombineres med dine egne sensorer."
         }
       },
-      "customize_select": {
-        "title": "Afhentnings Type Tilpasning: Vælg (Valgfri)",
-        "description": "Vælger din afhentnings type du vil tilpasse i næste skridt.",
-        "data": {
-          "type": "Type (Valgfri)"
-        },
-        "data_description": {
-          "type": "Du vil have muligheden for at ændre navn/ikonet/vejret for at kunne bruge din egen kalender/vejr til at skjule i næste skridt."
-        }
-      },
       "customize": {
         "title": "Afhentning Type Tilpasning ({index}/{total}): {type}",
         "description": "Tilpasser {type}. Du kan lade alle felter være tomme for at bruge standard værdierne.",
@@ -67,7 +57,8 @@
           "use_dedicated_calendar": "Marker hvis denne afhentnings type skal have sin egen kalender entitet.",
           "day_offset": "Forskyder datoerne for denne affaldstype med dette antal dage (kan være negativ, f.eks. -1 = en dag tidligere). Erstatter kildens dagsforskydning for denne type. Lad feltet være tomt for at bruge kildens dagsforskydning.",
           "dedicated_calendar_title": "Titlen til den dedikerede kalender entitet.",
-          "reset_fields": "Valgte indstillinger nulstilles til standardværdier, også hvis der er angivet en værdi ovenfor. Andre ændringer anvendes som normalt."
+          "reset_fields": "Valgte indstillinger nulstilles til standardværdier, også hvis der er angivet en værdi ovenfor. Andre ændringer anvendes som normalt.",
+          "color": "Vælg Farve på nulstillingslisten for at gendanne standardfarven."
         }
       },
       "args": {
@@ -115,7 +106,7 @@
       },
       "waste_types": {
         "title": "Affaldstyper",
-        "description": "Standardindstillinger fjerner den individuelle regel og dens separate kalender, hvis den findes. Deaktivering bevarer indstillingerne. Brug det valgfrie avancerede udvalg til at redigere eksisterende regler eller regler med jokertegn separat fra ændringer i oversigten.",
+        "description": "Vælg en tilstand for hver affaldstype. Brug det avancerede regelvalg separat til at konfigurere udbyderens betegnelser eller mønstre med jokertegn.",
         "data": {
           "types": "Avanceret regelvalg (valgfrit)"
         }
@@ -37292,7 +37283,8 @@
           "use_dedicated_calendar": "Marker hvis denne afhentnings type skal have sin egen kalender entitet.",
           "day_offset": "Forskyder datoerne for denne affaldstype med dette antal dage (kan være negativ, f.eks. -1 = en dag tidligere). Erstatter kildens dagsforskydning for denne type. Lad feltet være tomt for at bruge kildens dagsforskydning.",
           "dedicated_calendar_title": "Titlen til den dedikerede kalender entitet.",
-          "reset_fields": "Valgte indstillinger nulstilles til standardværdier, også hvis der er angivet en værdi ovenfor. Andre ændringer anvendes som normalt."
+          "reset_fields": "Valgte indstillinger nulstilles til standardværdier, også hvis der er angivet en værdi ovenfor. Andre ændringer anvendes som normalt.",
+          "color": "Vælg Farve på nulstillingslisten for at gendanne standardfarven."
         }
       },
       "source_settings": {
@@ -37692,8 +37684,8 @@
         "icon": "Ikon",
         "picture": "Billede",
         "color": "Farve",
-        "dedicated_calendar_title": "Dedikeret kalendertitel",
-        "day_offset": "Dagsforskydning"
+        "dedicated_calendar_title": "Dedikeret kalender titel",
+        "day_offset": "Dagsforskydning (kun denne type)"
       }
     }
   },

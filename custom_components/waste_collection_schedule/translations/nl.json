@@ -35,16 +35,6 @@
           "default_sensors": "Kies welke standaardsensoren worden aangemaakt. Ze kunnen worden gecombineerd met eigen sensoren."
         }
       },
-      "customize_select": {
-        "title": "Ophaaltypes aanpassen: kiezen (optioneel)",
-        "description": "Kies de ophaaltypes die je in de volgende stap wilt aanpassen.",
-        "data": {
-          "type": "Type (optioneel)"
-        },
-        "data_description": {
-          "type": "In de volgende stap kun je de naam en het icoon wijzigen, een eigen kalender voor dit type gebruiken of het type verbergen."
-        }
-      },
       "customize": {
         "title": "Ophaaltype aanpassen ({index}/{total}): {type}",
         "description": "Pas {type} aan. Je kunt alle velden leeg laten om de standaardwaarden te gebruiken.",
@@ -67,7 +57,8 @@
           "use_dedicated_calendar": "Vink aan als dit ophaaltype een eigen kalenderentity moet hebben.",
           "day_offset": "Verschuift de datums van dit afvaltype met dit aantal dagen (kan negatief zijn, bijv. -1 = een dag eerder). Vervangt voor dit type de dagverschuiving van de bron. Laat leeg om de dagverschuiving van de bron te gebruiken.",
           "dedicated_calendar_title": "De titel van de eigen kalenderentity.",
-          "reset_fields": "Geselecteerde instellingen krijgen hun standaardwaarde terug, ook als hierboven een waarde is ingevuld. Andere wijzigingen worden normaal toegepast."
+          "reset_fields": "Geselecteerde instellingen krijgen hun standaardwaarde terug, ook als hierboven een waarde is ingevuld. Andere wijzigingen worden normaal toegepast.",
+          "color": "Selecteer Kleur in de herstellijst om de standaardkleur terug te zetten."
         }
       },
       "args": {
@@ -115,7 +106,7 @@
       },
       "waste_types": {
         "title": "Afvaltypen",
-        "description": "Standaardinstellingen verwijderen de individuele regel en de bijbehorende aparte kalender, indien aanwezig. Uitschakelen behoudt de instellingen. Gebruik de optionele geavanceerde selectie om bestaande regels of regels met jokertekens los van wijzigingen in het overzicht te bewerken.",
+        "description": "Kies een modus voor elk afvaltype. Gebruik de geavanceerde regelselectie afzonderlijk om leveranciersnamen of jokerpatronen te configureren.",
         "data": {
           "types": "Geavanceerde regelselectie (optioneel)"
         }
@@ -37292,7 +37283,8 @@
           "use_dedicated_calendar": "Vink aan als dit ophaaltype een eigen kalenderentity moet hebben.",
           "day_offset": "Verschuift de datums van dit afvaltype met dit aantal dagen (kan negatief zijn, bijv. -1 = een dag eerder). Vervangt voor dit type de dagverschuiving van de bron. Laat leeg om de dagverschuiving van de bron te gebruiken.",
           "dedicated_calendar_title": "De titel van de eigen kalenderentity.",
-          "reset_fields": "Geselecteerde instellingen krijgen hun standaardwaarde terug, ook als hierboven een waarde is ingevuld. Andere wijzigingen worden normaal toegepast."
+          "reset_fields": "Geselecteerde instellingen krijgen hun standaardwaarde terug, ook als hierboven een waarde is ingevuld. Andere wijzigingen worden normaal toegepast.",
+          "color": "Selecteer Kleur in de herstellijst om de standaardkleur terug te zetten."
         }
       },
       "source_settings": {
@@ -37693,7 +37685,7 @@
         "picture": "Afbeelding",
         "color": "Kleur",
         "dedicated_calendar_title": "Titel van eigen kalender",
-        "day_offset": "Dagverschuiving"
+        "day_offset": "Dagverschuiving (alleen dit type)"
       }
     }
   },

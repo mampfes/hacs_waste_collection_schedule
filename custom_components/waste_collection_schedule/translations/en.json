@@ -35,16 +35,6 @@
           "default_sensors": "Choose which default sensors to create. They can be combined with your own sensors."
         }
       },
-      "customize_select": {
-        "title": "Collection Type Customization: Select (optional)",
-        "description": "Select the collection types you want to customize in the next step.",
-        "data": {
-          "type": "Type (Optional)"
-        },
-        "data_description": {
-          "type": "You will be able to change the name/the icon/weather to use a own calendar/weather to hide in the next step."
-        }
-      },
       "customize": {
         "title": "Collection Type Customization ({index}/{total}): {type}",
         "description": "Customize {type}. You can leave all fields empty to use the default values.",
@@ -67,7 +57,8 @@
           "use_dedicated_calendar": "Check if this collection type should have its own calendar entity.",
           "day_offset": "Shift the dates of this collection type by this many days (can be negative, e.g. -1 = one day earlier). Replaces the source's day offset for this type. Leave empty to use the source's day offset.",
           "dedicated_calendar_title": "The title of the dedicated calendar entity.",
-          "reset_fields": "Selected settings return to their defaults, even if a value is entered above. Other edits are applied normally."
+          "reset_fields": "Selected settings return to their defaults, even if a value is entered above. Other edits are applied normally.",
+          "color": "To restore the default color, select Color in the reset list."
         }
       },
       "args": {
@@ -115,7 +106,7 @@
       },
       "waste_types": {
         "title": "Waste types",
-        "description": "Defaults remove the individual rule and its dedicated calendar, if any. Disabling retains its settings. Use the optional advanced selection to edit existing or wildcard rules separately from overview changes.",
+        "description": "Choose a mode for each waste type. Use the advanced rule selection separately to configure provider labels or wildcard patterns.",
         "data": {
           "types": "Advanced rule selection (optional)"
         }
@@ -37374,7 +37365,8 @@
           "use_dedicated_calendar": "Check if this collection type should have its own calendar entity.",
           "day_offset": "Shift the dates of this collection type by this many days (can be negative, e.g. -1 = one day earlier). Replaces the source's day offset for this type. Leave empty to use the source's day offset.",
           "dedicated_calendar_title": "The title of the dedicated calendar entity.",
-          "reset_fields": "Selected settings return to their defaults, even if a value is entered above. Other edits are applied normally."
+          "reset_fields": "Selected settings return to their defaults, even if a value is entered above. Other edits are applied normally.",
+          "color": "To restore the default color, select Color in the reset list."
         }
       },
       "source_settings": {
@@ -37775,7 +37767,7 @@
         "picture": "Picture",
         "color": "Color",
         "dedicated_calendar_title": "Dedicated calendar title",
-        "day_offset": "Day offset"
+        "day_offset": "Day offset (this type only)"
       }
     }
   },
