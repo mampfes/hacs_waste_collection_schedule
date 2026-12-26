@@ -148,9 +148,10 @@ class CalendarParser(Parser):
     """The one-page January-December residential schedule, five waste columns."""
 
     def __call__(self, response, source=None):
-        from pdfminer.high_level import extract_pages
         from pdfminer.layout import LTCurve
         from pypdf import PdfReader
+
+        from waste_collection_schedule.service.PdfPages import extract_pages
 
         reader = PdfReader(BytesIO(response.content))
         if len(reader.pages) != 1:

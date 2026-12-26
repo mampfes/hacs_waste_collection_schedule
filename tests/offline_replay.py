@@ -64,8 +64,37 @@ def pytest_configure(config):
     config.stash[_ERRORS] = []
 
 
+def pytest_addoption(parser):
+    parser.addoption(
+        "--replay-sources",
+        default="all",
+        help="cassettes to replay in test_offline_fixtures.py: all, none or a "
+        "comma-separated list of source modules (see tools/affected_sources.py)",
+    )
+
+
+def _deselect_other_sources(config, items):
+    """Apply ``--replay-sources``; checks that replay nothing always run."""
+    wanted = config.getoption("--replay-sources")
+    if wanted == "all":
+        return
+    names = set() if wanted == "none" else set(wanted.split(","))
+    dropped = [
+        item
+        for item in items
+        if item.path.name == "test_offline_fixtures.py"
+        and hasattr(item, "callspec")
+        and item.callspec.params.get("module_name", "") not in names
+    ]
+    if dropped:
+        config.hook.pytest_deselected(items=dropped)
+        gone = set(dropped)
+        items[:] = [item for item in items if item not in gone]
+
+
 @pytest.hookimpl(trylast=True)
 def pytest_collection_modifyitems(config, items):
+    _deselect_other_sources(config, items)
     if not hasattr(config, "workerinput"):
         return
     offline = [i for i in items if i.path.name == "test_offline_fixtures.py"]

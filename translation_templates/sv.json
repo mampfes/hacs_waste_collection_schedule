@@ -37,14 +37,11 @@
           "default_sensors": "Välj vilka standardsensorer som ska skapas. De kan kombineras med dina egna sensorer."
         }
       },
-      "customize_select": {
-        "title": "Anpassa hämtningstyper: välj (valfritt)",
-        "description": "Välj de hämtningstyper du vill anpassa i nästa steg.",
+      "waste_types": {
+        "title": "Avfallstyper",
+        "description": "Välj ett läge för varje avfallstyp. Använd det avancerade regelvalet separat för att konfigurera leverantörens beteckningar eller mönster med jokertecken.",
         "data": {
-          "type": "Typ (valfritt)"
-        },
-        "data_description": {
-          "type": "I nästa steg kan du ändra namn och ikon, välja en egen kalender eller dölja typen."
+          "types": "Avancerat regelurval (valfritt)"
         }
       },
       "customize": {
@@ -57,7 +54,9 @@
           "picture": "Bild",
           "use_dedicated_calendar": "Använd egen kalender",
           "day_offset": "Dagsförskjutning (endast denna typ)",
-          "dedicated_calendar_title": "Namn på egen kalender"
+          "dedicated_calendar_title": "Namn på egen kalender",
+          "color": "Färg",
+          "reset_fields": "Återställ enskilda inställningar (valfritt)"
         },
         "data_description": {
           "alias": "Nytt namn på hämtningstypen (bara om du vill ändra det).",
@@ -66,7 +65,9 @@
           "picture": "Sökväg till en bild för hämtningstypen.",
           "use_dedicated_calendar": "Markera om hämtningstypen ska ha en egen kalenderentitet.",
           "day_offset": "Flyttar datumen för denna avfallstyp med så många dagar (kan vara negativt, t.ex. -1 = en dag tidigare). Ersätter källans dagsförskjutning för denna typ. Lämna tomt för att använda källans dagsförskjutning.",
-          "dedicated_calendar_title": "Namnet på den egna kalenderentiteten."
+          "dedicated_calendar_title": "Namnet på den egna kalenderentiteten.",
+          "reset_fields": "Valda inställningar återställs till standardvärden även om ett värde har angetts ovan. Övriga ändringar tillämpas som vanligt.",
+          "color": "Välj Färg i återställningslistan för att återställa standardfärgen."
         }
       },
       "args": {
@@ -210,7 +211,8 @@
           "use_dedicated_calendar": "Använd egen kalender",
           "day_offset": "Dagsförskjutning (endast denna typ)",
           "dedicated_calendar_title": "Namn på egen kalender",
-          "reset_fields": "Återställ enskilda inställningar (valfritt)"
+          "reset_fields": "Återställ enskilda inställningar (valfritt)",
+          "color": "Färg"
         },
         "data_description": {
           "delete": "Ta bort den här anpassningen.",
@@ -221,7 +223,8 @@
           "use_dedicated_calendar": "Markera om hämtningstypen ska ha en egen kalenderentitet.",
           "day_offset": "Flyttar datumen för denna avfallstyp med så många dagar (kan vara negativt, t.ex. -1 = en dag tidigare). Ersätter källans dagsförskjutning för denna typ. Lämna tomt för att använda källans dagsförskjutning.",
           "dedicated_calendar_title": "Namnet på den egna kalenderentiteten.",
-          "reset_fields": "Valda inställningar återställs till standardvärden även om ett värde har angetts ovan. Övriga ändringar tillämpas som vanligt."
+          "reset_fields": "Valda inställningar återställs till standardvärden även om ett värde har angetts ovan. Övriga ändringar tillämpas som vanligt.",
+          "color": "Välj Färg i återställningslistan för att återställa standardfärgen."
         }
       },
       "sensor": {
@@ -317,8 +320,8 @@
         "icon": "Ikon",
         "picture": "Bild",
         "color": "Färg",
-        "dedicated_calendar_title": "Titel på separat kalender",
-        "day_offset": "Dagförskjutning"
+        "dedicated_calendar_title": "Namn på egen kalender",
+        "day_offset": "Dagsförskjutning (endast denna typ)"
       }
     }
   },

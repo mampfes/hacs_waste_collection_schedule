@@ -275,8 +275,9 @@ class MarkedPdfCalendarParser(Parser[list[dict[str, Any]]]):
     def __call__(
         self, response: Any, source: BaseSource | None = None
     ) -> list[dict[str, Any]]:
-        from pdfminer.high_level import extract_pages
         from pdfminer.layout import LTCurve, LTTextLine
+
+        from waste_collection_schedule.service.PdfPages import extract_pages
 
         pages = []
         heading_years: set[int] = set()

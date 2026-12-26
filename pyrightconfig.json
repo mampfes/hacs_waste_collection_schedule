@@ -175,6 +175,7 @@
     "custom_components/waste_collection_schedule/waste_collection_schedule/source/centralbedfordshire_gov_uk.py",
     "custom_components/waste_collection_schedule/waste_collection_schedule/source/charleston_sc_gov.py",
     "custom_components/waste_collection_schedule/waste_collection_schedule/source/charlestoncounty_org.py",
+    "custom_components/waste_collection_schedule/waste_collection_schedule/source/charlotte_nc_us.py",
     "custom_components/waste_collection_schedule/waste_collection_schedule/source/cherwell_gov_uk.py",
     "custom_components/waste_collection_schedule/waste_collection_schedule/source/chesapeake_va_us.py",
     "custom_components/waste_collection_schedule/waste_collection_schedule/source/cheshire_west_and_chester_gov_uk.py",

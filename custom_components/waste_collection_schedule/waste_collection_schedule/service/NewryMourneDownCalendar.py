@@ -33,8 +33,10 @@ class CalendarParser(Parser):
     """Read the 13 dated rows (April to April), without projecting a bin cycle."""
 
     def __call__(self, response, source=None):
-        from pdfminer.high_level import extract_pages, extract_text
+        from pdfminer.high_level import extract_text
         from pdfminer.layout import LTCurve
+
+        from waste_collection_schedule.service.PdfPages import extract_pages
 
         text = extract_text(BytesIO(response.content))
         match = re.search(r"Calendar\s+(20\d{2})\s*-\s*(20\d{2})", text)

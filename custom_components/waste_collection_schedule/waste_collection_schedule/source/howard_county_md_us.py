@@ -244,9 +244,8 @@ def _holiday_date(label: str) -> date:
 
 def _holiday_shifts(tables: Sequence[Tag]) -> dict[date, date]:
     shifts: dict[date, date] = {}
-    # Monday holidays can still move Friday pickups to Saturday.
-    today = date.today()
-    week_start = today - timedelta(days=today.weekday())
+    # A Sunday holiday can still shift pickups in the following week.
+    cutoff = date.today() - timedelta(days=7)
     found_row = False
     for table in tables:
         headings = [
@@ -266,7 +265,7 @@ def _holiday_shifts(tables: Sequence[Tag]) -> dict[date, date]:
                 cells[headings.index("holiday")].get_text(" ", strip=True)
             )
             found_row = True
-            if holiday < week_start:
+            if holiday < cutoff:
                 continue
             rule = cells[headings.index("curbside collections")].get_text(
                 " ", strip=True

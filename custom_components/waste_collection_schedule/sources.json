@@ -25546,6 +25546,30 @@
       "id": "aksd_hu"
     },
     {
+      "title": "AVAR AJKA V\u00e1rosgazd\u00e1lkod\u00e1si \u00e9s Hullad\u00e9kgazd\u00e1lkod\u00e1si K\u00f6zszolg\u00e1ltat\u00f3 Nonprofit Kft.",
+      "module": "avarajkakft_hu",
+      "default_params": {},
+      "id": "avarajkakft_hu"
+    },
+    {
+      "title": "Balatonalm\u00e1di Kommun\u00e1lis \u00e9s Szolg\u00e1ltat\u00f3 Nonprofit Kft. (BALKOM)",
+      "module": "balkom_hu",
+      "default_params": {},
+      "id": "balkom_hu"
+    },
+    {
+      "title": "Balatonf\u00fcredi Hullad\u00e9kgazd\u00e1lkod\u00e1si Nonprofit Kft.",
+      "module": "bfhullkft_hu",
+      "default_params": {},
+      "id": "bfhullkft_hu"
+    },
+    {
+      "title": "Collect Viridis Kft.",
+      "module": "collectviridis_hu",
+      "default_params": {},
+      "id": "collectviridis_hu"
+    },
+    {
       "title": "Dep\u00f3nia Nonprofit Kft.",
       "module": "deponia_hu",
       "default_params": {},
@@ -25572,10 +25596,22 @@
       "id": "dunanett_hu"
     },
     {
+      "title": "D\u00e9l-Kom D\u00e9l-Dun\u00e1nt\u00fali Kommun\u00e1lis Szolg\u00e1ltat\u00f3 Nonprofit Kft.",
+      "module": "delkom_hu",
+      "default_params": {},
+      "id": "delkom_hu"
+    },
+    {
       "title": "FKF Buda\u00f6rs",
       "module": "fkf_bo_hu",
       "default_params": {},
       "id": "fkf_bo_hu"
+    },
+    {
+      "title": "GEO-Csob\u00e1nc Kft. (formerly NHSZ Tapolca)",
+      "module": "geo_tapolca_hu",
+      "default_params": {},
+      "id": "geo_tapolca_hu"
     },
     {
       "title": "Gy\u0151ri Hullad\u00e9kgazd\u00e1lkod\u00e1si Nonprofit Kft.",
@@ -25584,10 +25620,52 @@
       "id": "gyhg_hu"
     },
     {
+      "title": "Inno-Szolnok Nonprofit Kft.",
+      "module": "inno_szolnok_hu",
+      "default_params": {},
+      "id": "inno_szolnok_hu"
+    },
+    {
+      "title": "Kaposv\u00e1ri Hullad\u00e9kgazd\u00e1lkod\u00e1si Nonprofit Kft.",
+      "module": "khg_hu",
+      "default_params": {},
+      "id": "khg_hu"
+    },
+    {
+      "title": "Kisalf\u00f6ldi Hullad\u00e9kgazd\u00e1lkod\u00e1si Nonprofit Kft.",
+      "module": "kisalfoldikhk_hu",
+      "default_params": {},
+      "id": "kisalfoldikhk_hu"
+    },
+    {
+      "title": "K\u00d6ZSZOLG P\u00e1pai K\u00f6ztisztas\u00e1gi \u00e9s Szolg\u00e1ltat\u00f3 Nonprofit Kft.",
+      "module": "kozszolg_hu",
+      "default_params": {},
+      "id": "kozszolg_hu"
+    },
+    {
+      "title": "Lenti Hullad\u00e9kkezel\u0151 Kft.",
+      "module": "lentihuke_hu",
+      "default_params": {},
+      "id": "lentihuke_hu"
+    },
+    {
+      "title": "MiReHu Miskolci Region\u00e1lis Hullad\u00e9kgazd\u00e1lkod\u00e1si Nonprofit Kft.",
+      "module": "mirehu_hu",
+      "default_params": {},
+      "id": "mirehu_hu"
+    },
+    {
       "title": "MOHU Budapest",
       "module": "mohu_bp_hu",
       "default_params": {},
       "id": "mohu_bp_hu"
+    },
+    {
+      "title": "MOHU Miskolc Kft.",
+      "module": "mohumiskolc_hu",
+      "default_params": {},
+      "id": "mohumiskolc_hu"
     },
     {
       "title": "Nagyvenyim",
@@ -25596,6 +25674,30 @@
         "municipality": "Nagyvenyim"
       },
       "id": "dunanett_hu"
+    },
+    {
+      "title": "NHSZ Szolnok K\u00f6zszolg\u00e1ltat\u00f3 Nonprofit Kft.",
+      "module": "nhszszolnok_hu",
+      "default_params": {},
+      "id": "nhszszolnok_hu"
+    },
+    {
+      "title": "NHSZ Tatab\u00e1nya Zrt.",
+      "module": "nhsztatabanya_hu",
+      "default_params": {},
+      "id": "nhsztatabanya_hu"
+    },
+    {
+      "title": "NHSZ Tisza Nonprofit Kft.",
+      "module": "nhsztisza_hu",
+      "default_params": {},
+      "id": "nhsztisza_hu"
+    },
+    {
+      "title": "PELSO-KOM Nonprofit Kft.",
+      "module": "pelsokom_hu",
+      "default_params": {},
+      "id": "pelsokom_hu"
     },
     {
       "title": "Perk\u00e1ta",
@@ -25634,16 +25736,76 @@
       "id": "stkh_hu"
     },
     {
-      "title": "Szelekt\u00edv Nonprofit Kft.",
+      "title": "Szegedi Hullad\u00e9kgazd\u00e1lkod\u00e1si Nonprofit Kft.",
+      "module": "szegedihulladek_hu",
+      "default_params": {},
+      "id": "szegedihulladek_hu"
+    },
+    {
+      "title": "Szelekt\u00edv Hullad\u00e9khasznos\u00edt\u00f3 \u00e9s K\u00f6rnyezetv\u00e9delmi Nonprofit Kft.",
       "module": "szelektivkft_hu",
       "default_params": {},
       "id": "szelektivkft_hu"
+    },
+    {
+      "title": "SZOVA Szombathelyi Vagyonhasznos\u00edt\u00f3 \u00e9s V\u00e1rosgazd\u00e1lkod\u00e1si Nonprofit Zrt.",
+      "module": "szova_hu",
+      "default_params": {},
+      "id": "szova_hu"
+    },
+    {
+      "title": "TAPPE Hullad\u00e9kgazd\u00e1lkod\u00e1si K\u00f6ztisztas\u00e1gi, Szolg\u00e1ltat\u00f3 Kft.",
+      "module": "tappe_hu",
+      "default_params": {},
+      "id": "tappe_hu"
     },
     {
       "title": "VERTIKAL Group",
       "module": "ugyfelszolgalat_vertikalgroup_hu",
       "default_params": {},
       "id": "ugyfelszolgalat_vertikalgroup_hu"
+    },
+    {
+      "title": "VERTIKAL Group Nyrt. and Alisca Terra Region\u00e1lis Hullad\u00e9kgazd\u00e1lkod\u00e1si Nonprofit Kft.",
+      "module": "vertikalgroup_hu",
+      "default_params": {},
+      "id": "vertikalgroup_hu"
+    },
+    {
+      "title": "Viridis-Pannonia Nonprofit Kft.",
+      "module": "viridis_pannonia_hu",
+      "default_params": {},
+      "id": "viridis_pannonia_hu"
+    },
+    {
+      "title": "V\u00e1rpalotai K\u00f6zszolg\u00e1ltat\u00f3 Nonprofit Kft.",
+      "module": "vknk_hu",
+      "default_params": {},
+      "id": "vknk_hu"
+    },
+    {
+      "title": "Zalai K\u00f6zszolg\u00e1ltat\u00f3 Nonprofit Kft. (ZKN)",
+      "module": "zkn_hu",
+      "default_params": {},
+      "id": "zkn_hu"
+    },
+    {
+      "title": "ZALAISPA Region\u00e1lis Hullad\u00e9kgazd\u00e1lkod\u00e1si \u00e9s K\u00f6rnyezetv\u00e9delmi Nonprofit Zrt.",
+      "module": "zalaispa_hu",
+      "default_params": {},
+      "id": "zalaispa_hu"
+    },
+    {
+      "title": "ZV Z\u00f6ld V\u00f6lgy Nonprofit Kft.",
+      "module": "zoldvolgy_hu",
+      "default_params": {},
+      "id": "zoldvolgy_hu"
+    },
+    {
+      "title": "\u00c9AK Nonprofit Kft.",
+      "module": "eakhulladek_hu",
+      "default_params": {},
+      "id": "eakhulladek_hu"
     },
     {
       "title": "\u00c9TH (\u00c9rd, Di\u00f3sd, R\u00e1ckereszt\u00far, S\u00f3sk\u00fat, T\u00e1rnok)",
@@ -25881,6 +26043,12 @@
         "comune": "AICURZIO"
       },
       "id": "siunet_it"
+    },
+    {
+      "title": "AIMAG",
+      "module": "aimag_it",
+      "default_params": {},
+      "id": "aimag_it"
     },
     {
       "title": "Airuno",
@@ -28309,6 +28477,14 @@
       "id": "etraspa_it"
     },
     {
+      "title": "Campogalliano",
+      "module": "aimag_it",
+      "default_params": {
+        "municipality": "Campogalliano"
+      },
+      "id": "aimag_it"
+    },
+    {
       "title": "Campolieto - Smaltimenti Sud",
       "module": "junker_app",
       "default_params": {},
@@ -28321,6 +28497,14 @@
         "municipality": "CAMPOSAMPIERO"
       },
       "id": "etraspa_it"
+    },
+    {
+      "title": "Camposanto",
+      "module": "aimag_it",
+      "default_params": {
+        "municipality": "Camposanto"
+      },
+      "id": "aimag_it"
     },
     {
       "title": "Cancello ed Arnone - WM Magenta Srl",
@@ -28720,6 +28904,14 @@
         "comune": "Carpeneto"
       },
       "id": "econetsrl_eu"
+    },
+    {
+      "title": "Carpi",
+      "module": "aimag_it",
+      "default_params": {
+        "municipality": "Carpi"
+      },
+      "id": "aimag_it"
     },
     {
       "title": "Carpiano",
@@ -29688,6 +29880,14 @@
       "id": "siunet_it"
     },
     {
+      "title": "Cavezzo",
+      "module": "aimag_it",
+      "default_params": {
+        "municipality": "Cavezzo"
+      },
+      "id": "aimag_it"
+    },
+    {
       "title": "Cavriago",
       "module": "irenambiente_it",
       "default_params": {
@@ -30485,6 +30685,14 @@
         "city": "Concesio"
       },
       "id": "apricaspa_it"
+    },
+    {
+      "title": "Concordia sulla Secchia",
+      "module": "aimag_it",
+      "default_params": {
+        "municipality": "Concordia sulla Secchia"
+      },
+      "id": "aimag_it"
     },
     {
       "title": "Concorezzo",
@@ -34080,6 +34288,14 @@
       "id": "mantovaambiente_it"
     },
     {
+      "title": "Medolla",
+      "module": "aimag_it",
+      "default_params": {
+        "municipality": "Medolla"
+      },
+      "id": "aimag_it"
+    },
+    {
       "title": "Meina",
       "module": "consorziomedionovarese_it",
       "default_params": {
@@ -34300,6 +34516,14 @@
       "module": "junker_app",
       "default_params": {},
       "id": "junker_app"
+    },
+    {
+      "title": "Mirandola",
+      "module": "aimag_it",
+      "default_params": {
+        "municipality": "Mirandola"
+      },
+      "id": "aimag_it"
     },
     {
       "title": "Misinto",
@@ -35266,6 +35490,14 @@
       "module": "junker_app",
       "default_params": {},
       "id": "junker_app"
+    },
+    {
+      "title": "Novi di Modena",
+      "module": "aimag_it",
+      "default_params": {
+        "municipality": "Novi di Modena"
+      },
+      "id": "aimag_it"
     },
     {
       "title": "Noviglio",
@@ -38103,6 +38335,14 @@
       "id": "cogesa_it"
     },
     {
+      "title": "San Felice sul Panaro",
+      "module": "aimag_it",
+      "default_params": {
+        "municipality": "San Felice sul Panaro"
+      },
+      "id": "aimag_it"
+    },
+    {
       "title": "San Ferdinando Di Puglia",
       "module": "siunet_it",
       "default_params": {
@@ -38323,6 +38563,22 @@
         "city": "San Polo D'Enza"
       },
       "id": "irenambiente_it"
+    },
+    {
+      "title": "San Possidonio",
+      "module": "aimag_it",
+      "default_params": {
+        "municipality": "San Possidonio"
+      },
+      "id": "aimag_it"
+    },
+    {
+      "title": "San Prospero",
+      "module": "aimag_it",
+      "default_params": {
+        "municipality": "San Prospero"
+      },
+      "id": "aimag_it"
     },
     {
       "title": "San Rocco al Porto",
@@ -39073,6 +39329,14 @@
         "comune": "Solferino"
       },
       "id": "mantovaambiente_it"
+    },
+    {
+      "title": "Soliera",
+      "module": "aimag_it",
+      "default_params": {
+        "municipality": "Soliera"
+      },
+      "id": "aimag_it"
     },
     {
       "title": "Solignano",
@@ -51187,6 +51451,12 @@
         "split_at": "\\, (?:and )?|(?: and )"
       },
       "id": "ics_recollect"
+    },
+    {
+      "title": "City of Charlotte, NC",
+      "module": "charlotte_nc_us",
+      "default_params": {},
+      "id": "charlotte_nc_us"
     },
     {
       "title": "City of Chicago, IL",

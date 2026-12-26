@@ -66,6 +66,7 @@ LANGUAGES = [
     "pl",
     "es",
     "eu",
+    "hu",
 ]
 ARG_TRANSLATIONS_TO_KEEP = ["calendar_title"]
 ARG_DESCRIPTIONS_TO_KEEP = ["calendar_title"]

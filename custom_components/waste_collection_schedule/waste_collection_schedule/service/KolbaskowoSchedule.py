@@ -573,7 +573,7 @@ class ScheduleParser:
     def __call__(
         self, response: Response, source: BaseSource | None = None
     ) -> list[tuple[date, str]]:
-        from pdfminer.high_level import extract_pages
+        from waste_collection_schedule.service.PdfPages import extract_pages
 
         rows: list[tuple[date, str]] = []
         for page in extract_pages(BytesIO(response.content)):

@@ -392,12 +392,11 @@ class DayGridCalendarParser(Parser["list[tuple[date, str]]"]):
     def __call__(
         self, response: Any, source: BaseSource | None = None
     ) -> list[tuple[date, str]]:
-        from io import BytesIO
+        from waste_collection_schedule.service.PdfPages import text_pages
 
-        from pypdf import PdfReader
-
-        reader = PdfReader(BytesIO(response.content))
-        plain_texts = [(page.extract_text() or "") for page in reader.pages]
+        plain_texts = [
+            (page.extract_text() or "") for page in text_pages(response.content)
+        ]
         full_text = "\n".join(plain_texts)
         page_texts = (
             _layout_page_texts(response, source, self._weekdays)

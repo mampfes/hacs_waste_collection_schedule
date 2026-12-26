@@ -1,4 +1,5 @@
 import datetime
+import functools
 import logging
 import re
 import unicodedata
@@ -13,6 +14,7 @@ from bs4 import BeautifulSoup, Tag
 from curl_cffi import requests
 from icalevents import icalevents
 
+from waste_collection_schedule import tls
 from waste_collection_schedule.exceptions import (
     SourceArgumentException,
     SourceArgumentExceptionMultiple,
@@ -1318,6 +1320,10 @@ class IcsSessionRetriever(RetrieverFunc):
             fields, so the blamed one is whichever the user filled in.
         argument_message: what that error says about the value (default: the
             service does not know it, check the address and try again).
+        verify: TLS trust for every request of the chain, the feed included.
+            ``True`` (default) leaves the session's own verification alone;
+            :data:`tls.AIA` completes the chain of a host that omits its
+            intermediate certificate; a CA bundle path is passed through.
     """
 
     def __init__(
@@ -1337,6 +1343,7 @@ class IcsSessionRetriever(RetrieverFunc):
         empty_message: str | None = None,
         argument: "str | Callable[..., str] | None" = None,
         argument_message: str | None = None,
+        verify: tls.Verify = True,
     ):
         if feed_url is None and not steps:
             raise ValueError(
@@ -1363,6 +1370,7 @@ class IcsSessionRetriever(RetrieverFunc):
         self.empty_message = empty_message
         self.argument = argument
         self.argument_message = argument_message
+        self.verify = verify
 
     def __call__(self, source: "BaseSource") -> "list[Response]":
         feeds: list[Response] = []
@@ -1395,9 +1403,10 @@ class IcsSessionRetriever(RetrieverFunc):
         for step in self.steps:
             if "when" in step and not step["when"](**context):
                 continue
-            response = source.session.request(
-                step.get("method", "GET"),
+            response = tls.send(
+                functools.partial(source.session.request, step.get("method", "GET")),
                 _resolve_context(step["url"], context),
+                self.verify,
                 params=_resolve_context(step.get("params"), context),
                 data=_resolve_context(step.get("data"), context),
                 json=_resolve_context(step.get("json"), context),
@@ -1453,8 +1462,10 @@ class IcsSessionRetriever(RetrieverFunc):
         context: "dict[str, Any]",
         cookies: "dict[str, str]",
     ) -> "Response":
-        feed = source.session.get(
+        feed = tls.send(
+            source.session.get,
             url,
+            self.verify,
             params=_resolve_context(self.feed_params, context),
             headers=_resolve_context(self.headers, context),
             cookies=cookies or None,

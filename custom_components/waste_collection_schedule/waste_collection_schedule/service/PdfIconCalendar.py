@@ -65,8 +65,10 @@ def _words(line):
 def _layout(content: bytes, page_number: int):
     from pdfminer.converter import PDFPageAggregator
     from pdfminer.layout import LAParams
-    from pdfminer.pdfinterp import PDFPageInterpreter, PDFResourceManager
+    from pdfminer.pdfinterp import PDFResourceManager
     from pdfminer.pdfpage import PDFPage
+
+    from waste_collection_schedule.service.PdfPages import FastPageInterpreter
 
     class TextImages(PDFPageAggregator):
         # Provider booklets can contain hundreds of thousands of paths in an
@@ -75,8 +77,9 @@ def _layout(content: bytes, page_number: int):
             pass
 
     manager = PDFResourceManager()
-    device = TextImages(manager, laparams=LAParams(all_texts=True))
-    interpreter = PDFPageInterpreter(manager, device)
+    # Everything is read by position, so skip the reading-order grouping.
+    device = TextImages(manager, laparams=LAParams(all_texts=True, boxes_flow=None))
+    interpreter = FastPageInterpreter(manager, device)
     try:
         for index, page in enumerate(PDFPage.get_pages(BytesIO(content))):
             if index == page_number:
@@ -166,13 +169,18 @@ class IconMonthGridParser(Parser):
         lines = [o for o in objects if isinstance(o, LTTextLine)]
         words = [w for line in lines for w in _words(line)]
         images = [o for o in objects if isinstance(o, LTImage)]
+        # Not page.images: it parses the whole content stream, street map and all,
+        # to look for inline images.
         page = PdfReader(BytesIO(content)).pages[self.page]
+        pictures = page["/Resources"]["/XObject"]
         thumbnails = {}
 
         def thumbnail(image):
             key = image.stream.objid
             if key not in thumbnails:
-                thumbnails[key] = _thumbnail(page.images["/" + image.name].image)
+                thumbnails[key] = _thumbnail(
+                    pictures["/" + image.name].decode_as_image()
+                )
             return thumbnails[key]
 
         templates = {}

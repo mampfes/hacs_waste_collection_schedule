@@ -35,14 +35,11 @@
           "default_sensors": "Wybierz, które domyślne sensory mają zostać utworzone. Można je łączyć z własnymi sensorami."
         }
       },
-      "customize_select": {
-        "title": "Dostosowanie rodzaju wywozu: wybierz (opcjonalnie)",
-        "description": "Wybierz rodzaje wywozu, które chcesz dostosować w następnym kroku.",
+      "waste_types": {
+        "title": "Rodzaje odpadów",
+        "description": "Wybierz tryb dla każdego rodzaju odpadów. Użyj zaawansowanego wyboru reguł osobno, aby skonfigurować nazwy dostawcy lub wzorce z symbolami wieloznacznymi.",
         "data": {
-          "type": "Rodzaj (opcjonalnie)"
-        },
-        "data_description": {
-          "type": "W następnym kroku będzie można zmienić nazwę lub ikonę, ustawić osobny kalendarz albo ukryć rodzaj wywozu."
+          "types": "Zaawansowany wybór reguł (opcjonalnie)"
         }
       },
       "customize": {
@@ -56,7 +53,8 @@
           "use_dedicated_calendar": "Użyj osobnego kalendarza",
           "day_offset": "Przesunięcie dnia (tylko ten rodzaj)",
           "dedicated_calendar_title": "Nazwa osobnego kalendarza",
-          "color": "Kolor (#RRGGBB; pusty = domyślny)"
+          "color": "Kolor",
+          "reset_fields": "Przywróć ustawienia domyślne (opcjonalnie)"
         },
         "data_description": {
           "alias": "Nowa nazwa rodzaju wywozu (tylko jeśli chcesz ją zmienić).",
@@ -65,7 +63,9 @@
           "picture": "Ścieżka do obrazu dla danego rodzaju wywozu.",
           "use_dedicated_calendar": "Zaznacz, jeśli ten rodzaj wywozu ma mieć własną encję kalendarza.",
           "day_offset": "Przesuwa daty tego rodzaju wywozu o podaną liczbę dni (może być ujemne, np. -1 = o jeden dzień wcześniej). Zastępuje przesunięcie dnia źródła dla tego rodzaju. Pozostaw puste, aby użyć przesunięcia dnia źródła.",
-          "dedicated_calendar_title": "Nazwa encji osobnego kalendarza."
+          "dedicated_calendar_title": "Nazwa encji osobnego kalendarza.",
+          "reset_fields": "Wybrane ustawienia wrócą do wartości domyślnych, nawet jeśli powyżej wpisano wartość. Pozostałe zmiany są stosowane normalnie.",
+          "color": "Aby przywrócić domyślny kolor, wybierz Kolor na liście przywracania ustawień."
         }
       },
       "args": {
@@ -151,7 +151,7 @@
           "use_dedicated_calendar": "Użyj osobnego kalendarza",
           "day_offset": "Przesunięcie dnia (tylko ten rodzaj)",
           "dedicated_calendar_title": "Nazwa osobnego kalendarza",
-          "color": "Kolor (#RRGGBB; pusty = domyślny)",
+          "color": "Kolor",
           "reset_fields": "Przywróć ustawienia domyślne (opcjonalnie)"
         },
         "data_description": {
@@ -163,7 +163,8 @@
           "use_dedicated_calendar": "Zaznacz, jeśli ten rodzaj wywozu ma mieć własną encję kalendarza.",
           "day_offset": "Przesuwa daty tego rodzaju wywozu o podaną liczbę dni (może być ujemne, np. -1 = o jeden dzień wcześniej). Zastępuje przesunięcie dnia źródła dla tego rodzaju. Pozostaw puste, aby użyć przesunięcia dnia źródła.",
           "dedicated_calendar_title": "Nazwa encji osobnego kalendarza.",
-          "reset_fields": "Wybrane ustawienia wrócą do wartości domyślnych, nawet jeśli powyżej wpisano wartość. Pozostałe zmiany są stosowane normalnie."
+          "reset_fields": "Wybrane ustawienia wrócą do wartości domyślnych, nawet jeśli powyżej wpisano wartość. Pozostałe zmiany są stosowane normalnie.",
+          "color": "Aby przywrócić domyślny kolor, wybierz Kolor na liście przywracania ustawień."
         }
       },
       "source_settings": {
@@ -529,12 +530,12 @@
     },
     "customize_reset_fields": {
       "options": {
-        "alias": "Alias",
+        "alias": "Nazwa alternatywna",
         "icon": "Ikona",
         "picture": "Obraz",
         "color": "Kolor",
-        "dedicated_calendar_title": "Tytuł osobnego kalendarza",
-        "day_offset": "Przesunięcie dni"
+        "dedicated_calendar_title": "Nazwa osobnego kalendarza",
+        "day_offset": "Przesunięcie dnia (tylko ten rodzaj)"
       }
     }
   },

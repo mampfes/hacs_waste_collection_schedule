@@ -68,7 +68,7 @@ class Source(BaseSource):
         steps=_APP.steps(),
         url=_APP.calendar_url,
         params=_APP.calendar_params,
-        headers={"Accept": "application/json, text/plain, */*"},
+        headers=_APP.calendar_headers,
     )
     parse = BlupassionParser()
     # The mobile hazardous waste collection (Schadstoffmobil) stops.

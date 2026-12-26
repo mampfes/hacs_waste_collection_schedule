@@ -161,8 +161,9 @@ class CalendarParser(Parser["list[tuple[date, str]]"]):
     def __call__(
         self, response: Any, source: BaseSource | None = None
     ) -> list[tuple[date, str]]:
-        from pdfminer.high_level import extract_pages
         from pdfminer.layout import LTRect, LTTextContainer, LTTextLine
+
+        from waste_collection_schedule.service.PdfPages import extract_pages
 
         name = response_shape.source_name(source)
         pages = list(extract_pages(BytesIO(response.content)))

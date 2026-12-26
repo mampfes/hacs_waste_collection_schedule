@@ -1319,6 +1319,38 @@ var Z = {
 		icon: "Ikonoa",
 		color: "Kolorea",
 		picture: "Irudiaren URLa"
+	},
+	hu: {
+		appearance: "Megjelenés",
+		filters: "Szűrők",
+		next: "Következő gyűjtés",
+		schedule: "Szállítási naptár",
+		bins: "Kukák",
+		loading: "Gyűjtések betöltése…",
+		empty: "Ebben az időszakban nincs gyűjtés",
+		choose: "Válaszd ki a hulladéknaptáraidat a kártyaszerkesztőben.",
+		error: "A gyűjtések betöltése nem sikerült",
+		partial: "Néhány naptár betöltése nem sikerült",
+		retry: "Újra",
+		calendar: "Naptár",
+		title: "Cím",
+		entities: "Naptárak",
+		days: "Megjelenített napok száma",
+		max_items: "Elemek maximális száma",
+		show_countdown: "Visszaszámlálás megjelenítése",
+		show_date: "Dátum megjelenítése",
+		show_icons: "Ikonok megjelenítése",
+		show_pictures: "Képek megjelenítése",
+		show_colors: "Színek megjelenítése",
+		types: "Hulladékfajták megjelenése",
+		include_types: "Csak ezek a hulladékfajták",
+		exclude_types: "E hulladékfajták elrejtése",
+		language: "Nyelv (nem kötelező)",
+		type: "A szolgáltató hulladékfajtája",
+		name: "Megjelenített név",
+		icon: "Ikon",
+		color: "Szín",
+		picture: "Kép URL-címe"
 	}
 };
 function Q(e, t) {

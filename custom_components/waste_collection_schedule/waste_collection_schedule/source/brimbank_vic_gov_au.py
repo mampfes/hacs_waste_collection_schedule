@@ -55,7 +55,8 @@ def calendar_link(response, *_keys, **_params) -> str:
         if re.search(r"waste\s+calendar", link.get_text(" ", strip=True), re.I):
             return urljoin(str(response.url), str(link["href"]))
     raise response_shape.ResponseShapeError(
-        "Brimbank City Council: no waste calendar link on the bins page"
+        "brimbank_vic_gov_au",
+        "Brimbank City Council: no waste calendar link on the bins page",
     )
 
 

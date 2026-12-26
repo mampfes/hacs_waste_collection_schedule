@@ -3407,21 +3407,48 @@ If you already have enough information for your municipality/region, you are ver
 <summary>Hungary</summary>
 
 - [AKSD Debrecen](/doc/source/aksd_hu.md) / aksd.hu
+- [AVAR AJKA Városgazdálkodási és Hulladékgazdálkodási Közszolgáltató Nonprofit Kft.](/doc/source/avarajkakft_hu.md) / avarajkakft.hu
+- [Balatonalmádi Kommunális és Szolgáltató Nonprofit Kft. (BALKOM)](/doc/source/balkom_hu.md) / balkom.hu
+- [Balatonfüredi Hulladékgazdálkodási Nonprofit Kft.](/doc/source/bfhullkft_hu.md) / bfhullkft.hu
+- [Collect Viridis Kft.](/doc/source/collectviridis_hu.md) / collectviridis.hu
 - [Depónia Nonprofit Kft.](/doc/source/deponia_hu.md) / deponia.hu
 - [DTKH Nonprofit Kft.](/doc/source/dtkh_hu.md) / dtkh.hu
 - [Dunaföldvár](/doc/source/dunanett_hu.md) / dunafoldvar.hu
 - [Dunanett Nonprofit Kft.](/doc/source/dunanett_hu.md) / dunanett.hu
+- [Dél-Kom Dél-Dunántúli Kommunális Szolgáltató Nonprofit Kft.](/doc/source/delkom_hu.md) / delkom.hu
 - [FKF Budaörs](/doc/source/fkf_bo_hu.md) / fkf.hu
+- [GEO-Csobánc Kft. (formerly NHSZ Tapolca)](/doc/source/geo_tapolca_hu.md) / geo-tapolca.hu
 - [Győri Hulladékgazdálkodási Nonprofit Kft.](/doc/source/gyhg_hu.md) / gyhg.hu
+- [Inno-Szolnok Nonprofit Kft.](/doc/source/inno_szolnok_hu.md) / inno-szolnok.hu
+- [Kaposvári Hulladékgazdálkodási Nonprofit Kft.](/doc/source/khg_hu.md) / khg.hu
+- [Kisalföldi Hulladékgazdálkodási Nonprofit Kft.](/doc/source/kisalfoldikhk_hu.md) / kisalfoldikhk.hu
+- [KÖZSZOLG Pápai Köztisztasági és Szolgáltató Nonprofit Kft.](/doc/source/kozszolg_hu.md) / kozszolg.hu
+- [Lenti Hulladékkezelő Kft.](/doc/source/lentihuke_hu.md) / lentihuke.hu
+- [MiReHu Miskolci Regionális Hulladékgazdálkodási Nonprofit Kft.](/doc/source/mirehu_hu.md) / mirehu.hu
 - [MOHU Budapest](/doc/source/mohu_bp_hu.md) / mohubudapest.hu
+- [MOHU Miskolc Kft.](/doc/source/mohumiskolc_hu.md) / mohumiskolc.hu
 - [Nagyvenyim](/doc/source/dunanett_hu.md) / nagyvenyim.hu
+- [NHSZ Szolnok Közszolgáltató Nonprofit Kft.](/doc/source/nhszszolnok_hu.md) / nhszszolnok.hu
+- [NHSZ Tatabánya Zrt.](/doc/source/nhsztatabanya_hu.md) / nhsztatabanya.hu
+- [NHSZ Tisza Nonprofit Kft.](/doc/source/nhsztisza_hu.md) / nhsztisza.hu
+- [PELSO-KOM Nonprofit Kft.](/doc/source/pelsokom_hu.md) / pelsokom.hu
 - [Perkáta](/doc/source/dunanett_hu.md) / perkata.munipolis.hu
 - [Pusztaszabolcs](/doc/source/dunanett_hu.md) / pusztaszabolcs.hu
 - [Rácalmás](/doc/source/dunanett_hu.md) / racalmas.hu
 - [Siókom Nonprofit Kft.](/doc/source/siokom_hu.md) / siokom.hu
 - [STKH Sopron és Térsége](/doc/source/stkh_hu.md) / stkh.hu
-- [Szelektív Nonprofit Kft.](/doc/source/szelektivkft_hu.md) / szelektivkft.hu
+- [Szegedi Hulladékgazdálkodási Nonprofit Kft.](/doc/source/szegedihulladek_hu.md) / szegedihulladek.hu
+- [Szelektív Hulladékhasznosító és Környezetvédelmi Nonprofit Kft.](/doc/source/szelektivkft_hu.md) / szelektivkft.hu
+- [SZOVA Szombathelyi Vagyonhasznosító és Városgazdálkodási Nonprofit Zrt.](/doc/source/szova_hu.md) / szova.hu
+- [TAPPE Hulladékgazdálkodási Köztisztasági, Szolgáltató Kft.](/doc/source/tappe_hu.md) / tappe.hu
 - [VERTIKAL Group](/doc/source/ugyfelszolgalat_vertikalgroup_hu.md) / ugyfelszolgalat-vertikalgroup.hu
+- [VERTIKAL Group Nyrt. and Alisca Terra Regionális Hulladékgazdálkodási Nonprofit Kft.](/doc/source/vertikalgroup_hu.md) / ugyfelszolgalat-vertikalgroup.hu
+- [Viridis-Pannonia Nonprofit Kft.](/doc/source/viridis_pannonia_hu.md) / viridis-pannonia.hu
+- [Várpalotai Közszolgáltató Nonprofit Kft.](/doc/source/vknk_hu.md) / vknk.hu
+- [Zalai Közszolgáltató Nonprofit Kft. (ZKN)](/doc/source/zkn_hu.md) / zkn.hu
+- [ZALAISPA Regionális Hulladékgazdálkodási és Környezetvédelmi Nonprofit Zrt.](/doc/source/zalaispa_hu.md) / zalaispa.hu
+- [ZV Zöld Völgy Nonprofit Kft.](/doc/source/zoldvolgy_hu.md) / zoldvolgy.hu
+- [ÉAK Nonprofit Kft.](/doc/source/eakhulladek_hu.md) / eakhulladek.hu
 - [ÉTH (Érd, Diósd, Ráckeresztúr, Sóskút, Tárnok)](/doc/source/eth_erd_hu.md) / eth-erd.hu
 </details>
 
@@ -3468,6 +3495,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Agrate Conturbia](/doc/source/consorziomedionovarese_it.md) / consorziomedionovarese.it
 - [Aicurzio](/doc/source/cem_ambiente_it.md) / cemambiente.it
 - [Aicurzio](/doc/source/siunet_it.md) / siunet.it
+- [AIMAG](/doc/source/aimag_it.md) / aimag.it
 - [Airuno](/doc/source/siunet_it.md) / siunet.it
 - [Aisone](/doc/source/irenambiente_it.md) / servizi.irenambiente.it
 - [Alassio (UD Sopra Ferrovia Condomini)](/doc/source/satservizi_it.md) / satservizi.org
@@ -3782,8 +3810,10 @@ If you already have enough information for your municipality/region, you are ver
 - [Campobasso - S.E.A. Servizi e Ambiente SPA](/doc/source/junker_app.md) / junker.app
 - [Campodarsego](/doc/source/etraspa_it.md) / etraspa.it
 - [Campodoro](/doc/source/etraspa_it.md) / etraspa.it
+- [Campogalliano](/doc/source/aimag_it.md) / aimag.it
 - [Campolieto - Smaltimenti Sud](/doc/source/junker_app.md) / junker.app
 - [Camposampiero](/doc/source/etraspa_it.md) / etraspa.it
+- [Camposanto](/doc/source/aimag_it.md) / aimag.it
 - [Cancello ed Arnone - WM Magenta Srl](/doc/source/junker_app.md) / junker.app
 - [Candia Lomellina](/doc/source/castelnovetto_pv_it.md) / comune.castelnovetto.pv.it
 - [Canegrate](/doc/source/siunet_it.md) / siunet.it
@@ -3835,6 +3865,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Carpegna](/doc/source/ilrifiutologo_it.md) / ilrifiutologo.it
 - [Carpenedolo](/doc/source/cbbo_it.md) / cbbo.it
 - [Carpeneto](/doc/source/econetsrl_eu.md) / econetsrl.eu
+- [Carpi](/doc/source/aimag_it.md) / aimag.it
 - [Carpiano](/doc/source/cem_ambiente_it.md) / cemambiente.it
 - [Carpiano](/doc/source/siunet_it.md) / siunet.it
 - [Carpignano Salentino](/doc/source/junker_app.md) / junker.app
@@ -3959,6 +3990,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Cavenago d'Adda](/doc/source/apricaspa_it.md) / apricaspa.it
 - [Cavenago Di Brianza](/doc/source/cem_ambiente_it.md) / cemambiente.it
 - [Cavenago Di Brianza](/doc/source/siunet_it.md) / siunet.it
+- [Cavezzo](/doc/source/aimag_it.md) / aimag.it
 - [Cavriago](/doc/source/irenambiente_it.md) / servizi.irenambiente.it
 - [Cavriana](/doc/source/apricaspa_it.md) / apricaspa.it
 - [Cazzago San Martino](/doc/source/apricaspa_it.md) / apricaspa.it
@@ -4065,6 +4097,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Conca Casale e Venafro - Smaltimenti Sud](/doc/source/junker_app.md) / junker.app
 - [Concamarise](/doc/source/siunet_it.md) / siunet.it
 - [Concesio](/doc/source/apricaspa_it.md) / apricaspa.it
+- [Concordia sulla Secchia](/doc/source/aimag_it.md) / aimag.it
 - [Concorezzo](/doc/source/cem_ambiente_it.md) / cemambiente.it
 - [Concorezzo](/doc/source/siunet_it.md) / siunet.it
 - [Consac](/doc/source/junker_app.md) / junker.app
@@ -4539,6 +4572,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Mediglia](/doc/source/cem_ambiente_it.md) / cemambiente.it
 - [Mediglia](/doc/source/siunet_it.md) / siunet.it
 - [Medole](/doc/source/mantovaambiente_it.md) / mantovaambiente.it/comuni/medole
+- [Medolla](/doc/source/aimag_it.md) / aimag.it
 - [Meina](/doc/source/consorziomedionovarese_it.md) / consorziomedionovarese.it
 - [Melegnano](/doc/source/cem_ambiente_it.md) / cemambiente.it
 - [Melegnano](/doc/source/siunet_it.md) / siunet.it
@@ -4568,6 +4602,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Minturno](/doc/source/junker_app.md) / junker.app
 - [Mioglia](/doc/source/satservizi_it.md) / satservizi.org
 - [Miramare Service Srl](/doc/source/junker_app.md) / junker.app
+- [Mirandola](/doc/source/aimag_it.md) / aimag.it
 - [Misinto](/doc/source/siunet_it.md) / siunet.it
 - [Missaglia](/doc/source/siunet_it.md) / siunet.it
 - [Moggio](/doc/source/siunet_it.md) / siunet.it
@@ -4695,6 +4730,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Nove](/doc/source/etraspa_it.md) / etraspa.it
 - [Noventa di Piave](/doc/source/gruppoveritas_it.md) / gruppoveritas.it
 - [Noventa di Piave](/doc/source/junker_app.md) / junker.app
+- [Novi di Modena](/doc/source/aimag_it.md) / aimag.it
 - [Noviglio](/doc/source/siunet_it.md) / siunet.it
 - [Nuoro - È-Comune srl](/doc/source/junker_app.md) / junker.app
 - [Nus](/doc/source/apricaspa_it.md) / apricaspa.it
@@ -5060,6 +5096,7 @@ If you already have enough information for your municipality/region, you are ver
 - [San Damiano Macra](/doc/source/irenambiente_it.md) / servizi.irenambiente.it
 - [San Daniele Po](/doc/source/apricaspa_it.md) / apricaspa.it
 - [San Demetrio ne' Vestini (AQ)](/doc/source/cogesa_it.md) / cogesambiente.it
+- [San Felice sul Panaro](/doc/source/aimag_it.md) / aimag.it
 - [San Ferdinando Di Puglia](/doc/source/siunet_it.md) / siunet.it
 - [San Fiorano](/doc/source/apricaspa_it.md) / apricaspa.it
 - [San Giacomo delle Segnate](/doc/source/mantovaambiente_it.md) / mantovaambiente.it/comuni/san-giacomo-delle-segnate
@@ -5088,6 +5125,8 @@ If you already have enough information for your municipality/region, you are ver
 - [San Pietro In Cerro](/doc/source/irenambiente_it.md) / servizi.irenambiente.it
 - [San Pietro in Gu](/doc/source/etraspa_it.md) / etraspa.it
 - [San Polo D'Enza](/doc/source/irenambiente_it.md) / servizi.irenambiente.it
+- [San Possidonio](/doc/source/aimag_it.md) / aimag.it
+- [San Prospero](/doc/source/aimag_it.md) / aimag.it
 - [San Rocco al Porto](/doc/source/apricaspa_it.md) / apricaspa.it
 - [San Secondo Parmense](/doc/source/irenambiente_it.md) / servizi.irenambiente.it
 - [San Stino di Livenza](/doc/source/gruppoveritas_it.md) / gruppoveritas.it
@@ -5188,6 +5227,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Solbiate Olona](/doc/source/siunet_it.md) / siunet.it
 - [Soleto](/doc/source/junker_app.md) / junker.app
 - [Solferino](/doc/source/mantovaambiente_it.md) / mantovaambiente.it/comuni/solferino
+- [Soliera](/doc/source/aimag_it.md) / aimag.it
 - [Solignano](/doc/source/irenambiente_it.md) / servizi.irenambiente.it
 - [Solza](/doc/source/junker_app.md) / junker.app
 - [Somaglia](/doc/source/apricaspa_it.md) / apricaspa.it
@@ -6948,6 +6988,7 @@ If you already have enough information for your municipality/region, you are ver
 - [City of Beachwood, OH](/doc/source/beachwood_oh_us.md) / beachwoodohio.com/226/Rubbish-Recycling-More
 - [City of Bloomington](/doc/ics/recollect.md) / bloomington.in.gov
 - [City of Cambridge](/doc/ics/recollect.md) / cambridgema.gov
+- [City of Charlotte, NC](/doc/source/charlotte_nc_us.md) / charlottenc.gov/Services/Trash-and-Recycling
 - [City of Chicago, IL](/doc/ics/recyclebycity_com.md) / recyclebycity.com
 - [City of Denver, CO](/doc/ics/recollect.md) / denvergov.org
 - [City of Flagstaff, AZ](/doc/ics/recyclebycity_com.md) / flagstaff.az.gov

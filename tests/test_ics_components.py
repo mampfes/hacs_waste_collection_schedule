@@ -51,9 +51,11 @@ class FakeSession:
     def __init__(self, responses: "dict[str, FakeResponse]"):
         self.responses = responses
         self.calls: list[str] = []
+        self.verify: list[Any] = []
 
-    def request(self, method: str, url: str, **_: Any) -> FakeResponse:
+    def request(self, method: str, url: str, **kwargs: Any) -> FakeResponse:
         self.calls.append(url)
+        self.verify.append(kwargs.get("verify"))
         return self.responses[url]
 
     def get(self, url: str, **kwargs: Any) -> FakeResponse:
@@ -222,6 +224,32 @@ def test_session_argument_needs_a_feed_request() -> None:
         IcsSessionRetriever(
             steps=[{"url": "https://x.test/last"}], argument="postcode", feed_url=None
         )
+
+
+def test_session_verify_reaches_every_request() -> None:
+    session = FakeSession(
+        {
+            "https://x.test/lookup": FakeResponse("L"),
+            "https://x.test/feed": FakeResponse("FEED"),
+        }
+    )
+    retriever = IcsSessionRetriever(
+        steps=[{"url": "https://x.test/lookup"}],
+        feed_url="https://x.test/feed",
+        lookahead_month=None,
+        verify="bundle.pem",
+    )
+    retriever(FakeSource({}, session))  # type: ignore[arg-type]
+    assert session.verify == ["bundle.pem", "bundle.pem"]
+
+
+def test_session_leaves_verification_to_the_session_by_default() -> None:
+    session = FakeSession({"https://x.test/feed": FakeResponse("FEED")})
+    retriever = IcsSessionRetriever(
+        feed_url="https://x.test/feed", lookahead_month=None
+    )
+    retriever(FakeSource({}, session))  # type: ignore[arg-type]
+    assert session.verify == [None]
 
 
 # --- IcsFeedsParser ---------------------------------------------------------

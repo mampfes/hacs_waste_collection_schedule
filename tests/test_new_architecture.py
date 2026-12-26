@@ -177,6 +177,8 @@ class TestWasteTypeResolution:
         from waste_collection_schedule import waste_types as wt
 
         assert wt.resolve("Abfuhr Weihnachtsbäume") is wt.GARDEN_WASTE
+        # regioentsorgung_de hyphenates it and leaves a trailing space (#8745).
+        assert wt.resolve("Weihnachtsbaum-Sammlung ") is wt.GARDEN_WASTE
 
     def test_resolve_papiertonne_1100_is_paper_8388(self):
         from waste_collection_schedule import waste_types as wt
@@ -2230,6 +2232,34 @@ class TestArcGisComponents:
         ):
             with pytest.raises(SourceArgumentNotFound):
                 retriever(source)
+
+    @pytest.mark.parametrize(
+        ("address_type", "accepted"),
+        [("PointAddress", True), ("StreetName", False), ("Locality", False)],
+    )
+    def test_feature_retriever_can_require_a_house_address(
+        self, address_type, accepted
+    ):
+        from waste_collection_schedule.exceptions import SourceArgumentNotFound
+        from waste_collection_schedule.service import ArcGis
+
+        source = MagicMock()
+        source.params = {"address": "99999 Test St"}
+        location = {"x": 1.0, "y": 2.0, "attributes": {"Addr_type": address_type}}
+        retriever = ArcGis.ArcGisFeatureRetriever(
+            "https://x/FeatureServer/0", address_types=ArcGis.HOUSE_ADDRESS_TYPES
+        )
+        with (
+            patch.object(ArcGis, "geocode", return_value=location) as geocode,
+            patch.object(ArcGis.requests, "get") as get,
+        ):
+            if accepted:
+                retriever(source)
+            else:
+                with pytest.raises(SourceArgumentNotFound):
+                    retriever(source)
+        assert geocode.call_args.kwargs["out_fields"] == "Addr_type"
+        assert get.called is accepted
 
     def test_feature_parser_extracts_attributes_from_raw_response(self):
         from waste_collection_schedule.service import ArcGis
@@ -7854,7 +7884,10 @@ class TestPdfTableParser:
         from waste_collection_schedule.parsers import PdfTableParser
 
         with (
-            patch("pdfminer.high_level.extract_pages", return_value=pages),
+            patch(
+                "waste_collection_schedule.service.PdfPages.extract_pages",
+                return_value=pages,
+            ),
             patch("pdfminer.layout.LTTextContainer", self._FakeContainer),
             patch("pdfminer.layout.LTTextLineHorizontal", self._FakeLine),
         ):
@@ -7905,7 +7938,10 @@ class TestPdfTableParser:
         from waste_collection_schedule.parsers import PdfTableParser
 
         with (
-            patch("pdfminer.high_level.extract_pages", return_value=[]) as extract,
+            patch(
+                "waste_collection_schedule.service.PdfPages.extract_pages",
+                return_value=[],
+            ) as extract,
             patch("pdfminer.layout.LTTextContainer", self._FakeContainer),
             patch("pdfminer.layout.LTTextLineHorizontal", self._FakeLine),
         ):
@@ -7939,7 +7975,10 @@ class TestPdfTableParser:
 
         def run(**kwargs):
             with (
-                patch("pdfminer.high_level.extract_pages", return_value=[page]),
+                patch(
+                    "waste_collection_schedule.service.PdfPages.extract_pages",
+                    return_value=[page],
+                ),
                 patch("pdfminer.layout.LTTextContainer", self._FakeContainer),
                 patch("pdfminer.layout.LTTextLineHorizontal", self._FakeLine),
                 patch("pdfminer.layout.LTFigure", FakeFigure),
@@ -8014,6 +8053,9 @@ class TestPdfLayoutParser:
     """PdfLayoutParser exposes positioned pypdf text and pdfminer vectors."""
 
     class _FakePdfPage:
+        def get(self, _key):
+            return None
+
         def extract_text(self, visitor_text=None):
             if visitor_text is not None:
                 visitor_text(" January 2026 ", None, [1, 0, 0, 1, 12, 34], None, 10)
@@ -8037,7 +8079,10 @@ class TestPdfLayoutParser:
         layout = self._FakeContainer([self._FakeCurve()])
         with (
             patch("pypdf.PdfReader", self._FakeReader),
-            patch("pdfminer.high_level.extract_pages", return_value=[layout]),
+            patch(
+                "waste_collection_schedule.service.PdfPages.extract_pages",
+                return_value=[layout],
+            ),
             patch("pdfminer.layout.LTContainer", self._FakeContainer),
             patch("pdfminer.layout.LTCurve", self._FakeCurve),
         ):
@@ -8134,6 +8179,35 @@ class TestPdfWordLayoutParser:
         assert (vector.y0, vector.y1) == pytest.approx((44, 56))
         assert vector.stroke_color == pytest.approx((0.2, 0.4, 0.6))
         assert vector.fill_color is None
+
+    def test_visible_only_drops_clipped_and_painted_over_text(self):
+        from io import BytesIO
+
+        from pypdf import PdfReader, PdfWriter
+        from pypdf.generic import DecodedStreamObject, NameObject
+        from waste_collection_schedule.parsers import PdfWordLayoutParser
+
+        writer = PdfWriter(clone_from=PdfReader(BytesIO(self.response().content)))
+        stream = DecodedStreamObject()
+        stream.set_data(
+            # "11" is covered by a later fill, "22" is outside the clip that
+            # ends with Q, "33" is inside it and "44" follows it.
+            b"BT /F1 12 Tf 20 20 Td (11) Tj ET 0.5 g 10 10 40 30 re f 0 g "
+            b"q 60 0 40 100 re W n BT /F1 12 Tf 120 20 Td (22) Tj ET "
+            b"BT /F1 12 Tf 70 20 Td (33) Tj ET Q "
+            b"BT /F1 12 Tf 160 20 Td (44) Tj ET"
+        )
+        writer.pages[0][NameObject("/Contents")] = writer._add_object(stream)
+        output = BytesIO()
+        writer.write(output)
+        response = SimpleNamespace(content=output.getvalue(), status_code=200)
+
+        def words(**options):
+            layout = PdfWordLayoutParser(min_words=0, **options)(response)[0]
+            return sorted(word.text for word in layout.words)
+
+        assert words() == ["11", "22", "33", "44"]
+        assert words(visible_only=True) == ["33", "44"]
 
     @staticmethod
     def image_response(
@@ -8327,6 +8401,8 @@ class TestGermanBinLabelCleaner:
             ("Großbehälter Papier 1x/Wo.", "paper"),
             ("Gelbe Tonne (verlegt)", "recyclables"),
             ("Grüne Tonne plus 4-Radbehälter wöchentlich", "recyclables"),
+            ("Restabfall 2-Rad Behaelter 02-woechentl.", "general_waste"),
+            ("Papierabfuhr 4-Rad Container 04-woechentl.", "paper"),
         ],
     )
     def test_qualifier_is_dropped(self, label, expected):
@@ -11545,6 +11621,19 @@ class TestSourceSessionImpersonation:
         with patch("curl_cffi.requests.Session") as factory:
             _ = BaseSource().session
             factory.assert_called_once_with(impersonate="chrome")
+
+    def test_configured_http_version_is_used_for_the_session(self):
+        from curl_cffi import CurlHttpVersion
+        from waste_collection_schedule.base_source import BaseSource
+
+        class Http11Source(BaseSource):
+            HTTP_VERSION = "1.1"
+
+        with patch("curl_cffi.requests.Session") as factory:
+            _ = Http11Source().session
+            factory.assert_called_once_with(
+                impersonate="chrome", http_version=CurlHttpVersion.V1_1
+            )
 
 
 class TestSelectedRetrieval:

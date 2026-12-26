@@ -36,7 +36,7 @@ For complex sources that don't fit the standard transformers, implement
 import logging
 from abc import ABC
 from collections.abc import Callable, Iterable
-from typing import Any, ClassVar, Generic, TypeVar
+from typing import Any, ClassVar, Generic, Literal, TypeVar
 
 from waste_collection_schedule import date_parsers, parsers, preprocessors, retrievers
 from waste_collection_schedule.collection import Collection
@@ -112,6 +112,9 @@ class BaseSource(ABC, Generic[ParserType, TransformerType]):
     # Some APIs reject the browser fingerprint and require a neutral HTTP client.
     # None disables impersonation for every request in this source's session.
     IMPERSONATE: str | None = "chrome"
+    # "1.1" for a server whose HTTP/2 responses are broken (curl error 92).
+    # None lets curl negotiate the version.
+    HTTP_VERSION: Literal["1.1"] | None = None
 
     # When True, fetch() raises instead of returning an empty list if the
     # pipeline produced no collections. Set on address/lookup sources where an
@@ -252,7 +255,12 @@ class BaseSource(ABC, Generic[ParserType, TransformerType]):
         if self._session is None:
             from curl_cffi import requests as _cffi_requests
 
-            self._session = _cffi_requests.Session(impersonate=self.IMPERSONATE)
+            options: dict[str, Any] = {"impersonate": self.IMPERSONATE}
+            if self.HTTP_VERSION == "1.1":
+                from curl_cffi import CurlHttpVersion
+
+                options["http_version"] = CurlHttpVersion.V1_1
+            self._session = _cffi_requests.Session(**options)
         return self._session
 
     # --- Pipeline orchestration ---

@@ -89,6 +89,8 @@ Notes:
   `IMPERSONATE = None` only when live verification shows the provider rejects
   that fingerprint (see `blackpool_gov_uk`); this applies to lookup and schedule
   requests alike. Other sources keep the default browser session.
+- Declare `HTTP_VERSION = "1.1"` only when the provider's HTTP/2 responses are
+  broken, typically `curl: (92) Invalid HTTP header field` (see `khg_hu`).
 
 ## Building blocks
 
@@ -293,7 +295,7 @@ Two consequences worth knowing. An empty string counts as unset, so a field the 
 
 `cascading_select(*levels)` is the N-level generalisation, for a wizard deeper than two levels (e.g. kommune to district to street to house number). The source implements `get_choices(field, selections) -> list[str] | list[(label, value)]`, returning one level's options given the levels chosen so far. A `(label, value)` pair shows a human name while storing an opaque id (so the stored config and `TEST_CASES` can stay id-based); a level whose `get_choices` returns `[]` for the current selections is not applicable and is skipped. Pair it with `RAISE_ON_EMPTY = True`. See `abfall_io.py`.
 
-**Field labels and translations.** A config field is a standard *concept*; the only thing that varies per source is the *wire name* (the property the value is sent as / the `__init__` kwarg). Use the standard field factories and bind each to its wire name. The localised label and per-field help come from the shared catalogue (`field_terms.py`) in every supported language (en/de/fr/it/nl/sl/da/fi/sv/nb/sk/hr/pl/es/eu), so you never hand-write a label, a translation, or a HOWTO for a standard field:
+**Field labels and translations.** A config field is a standard *concept*; the only thing that varies per source is the *wire name* (the property the value is sent as / the `__init__` kwarg). Use the standard field factories and bind each to its wire name. The localised label and per-field help come from the shared catalogue (`field_terms.py`) in every supported language (en/de/fr/it/nl/sl/da/fi/sv/nb/sk/hr/pl/es/eu/hu), so you never hand-write a label, a translation, or a HOWTO for a standard field:
 
 ```python
 PARAMS = [
@@ -397,7 +399,7 @@ Before writing a retriever or parser, check whether the provider runs on a platf
 
 | Platform | Components | Notes |
 |---|---|---|
-| ArcGIS | `feature_query`, `ArcGisFeatureRetriever` / `ArcGisFeatureParser`, `ArcGisMultiFeatureRetriever` / `ArcGisMultiFeatureParser`, `ArcGisTwoStepFeatureRetriever` (`lookup_url`), `coded_values` / `ArcGisCodedValueParser`, `holiday_impacts` / `ArcGisHolidayShift`, `geocode` | Address or spatial queries against FeatureServer layers. The multi-layer pair tolerates a single failing layer. The two-step retriever's `lookup_url` covers a MapServer that splits its address index and its dated schedule across two layers; `ArcGisCodedValueParser` decodes a field stored as an integer through the layer's own coded-value domain; `ArcGisHolidayShift` moves or cancels rows against a holidays layer's `IMPACT*` columns. |
+| ArcGIS | `feature_query`, `ArcGisFeatureRetriever` / `ArcGisFeatureParser`, `ArcGisMultiFeatureRetriever` / `ArcGisMultiFeatureParser`, `ArcGisTwoStepFeatureRetriever` (`lookup_url`), `coded_values` / `ArcGisCodedValueParser`, `holiday_impacts` / `ArcGisHolidayShift`, `geocode` | Address or spatial queries against FeatureServer layers. The multi-layer pair tolerates a single failing layer. The two-step retriever's `lookup_url` covers a MapServer that splits its address index and its dated schedule across two layers; `ArcGisCodedValueParser` decodes a field stored as an integer through the layer's own coded-value domain; `ArcGisHolidayShift` moves or cancels rows against a holidays layer's `IMPACT*` columns. Pass `address_types=HOUSE_ADDRESS_TYPES` to `ArcGisFeatureRetriever` when a zone layer covers a whole city: the geocoder answers an unknown house number with the middle of the street or city, which would return the wrong schedule. |
 | RiSKommunal (AT) | `RiSKommunalRetriever` (`lookahead_days`), `RiSKommunalParser` (`paginate_list`), `RiSKommunalMultiIcsRetriever` / `RiSKommunalMultiIcsParser` | Austrian RiS calendars, paged HTML fetched lazily; `lookahead_days` bounds the date window, `paginate_list` pages through list-mode; the multi-ICS pair fetches several labelled ICS feeds. |
 | AchieveForms / Firmstep (UK) | `AchieveFormsRetriever` (session handshake + a `LookupStep`/`GetStep` chain, `collect_all`), `AchieveFormsRowsParser`, `AchieveFormsFieldMapPreprocessor` / `AchieveFormsDynamicRowsPreprocessor` | UK council `apibroker/runLookup` portals; data-driven lookup steps decode to `(date, label)` rows. `FirmstepSelfService` (`renderform`) is the sibling for the older self-service variant. |
 | Abfallnavi / regio iT (DE) | `AbfallnaviRetriever`, `AbfallnaviParser` | Multi-request place resolution plus a separate fraktionen reference map. |
@@ -711,7 +713,7 @@ On a pipeline source the metadata lives on the class:
 | `COUNTRY` | str | Lowercase country code. Optional if the file name ends in a valid code; otherwise required. UK is `"uk"`, Canada is `"ca"`. This is ISO 3166-1 alpha-2 (Slovenia is `si`); language codes in translations are ISO 639-1, a different namespace (Slovenian is `sl`). |
 | `TEST_CASES` | dict | Maps a case name to constructor kwargs. Must not be empty. |
 | `PARAMS` | list | Typed `ConfigParam` descriptors driving the config flow and validation. |
-| `HOWTO` | dict | Optional per-language guidance shown above the config form. Keys must be in the supported set: `en`, `de`, `it`, `fr`, `nl`, `sl`, `da`, `fi`, `sv`, `nb`, `sk`, `hr`. |
+| `HOWTO` | dict | Optional per-language guidance shown above the config form. Keys must be in the supported set: `en`, `de`, `it`, `fr`, `nl`, `sl`, `da`, `fi`, `sv`, `nb`, `sk`, `hr`, `pl`, `es`, `eu`, `hu`. |
 | `RAISE_ON_EMPTY` | bool | Optional. `True` for address/lookup sources so an empty result raises. |
 | `KEEP_CURRENT_YEAR` | bool | Optional. Default `False`. `True` only for a provider that stops offering the current year early (see "Providers that drop the current year early", above). |
 | `IGNORE_DUPLICATES_DEFAULT` | bool | Optional. Default `False`. The source's own recommendation for the end-user "Ignore Duplicate Entries per Day" option (`ignore_duplicates`) — the value it's preselected with the first time a user opens this source's config-entry options, before they've explicitly chosen either way. A legacy source declares the same name as a plain module-level variable instead (no `BaseSource` class to hang it on). Set `True` when a `type_value_map` collapses labels whose underlying schedules can land on the same day for some occurrences (see "Carrying the provider's raw label", above); leave unset otherwise. Never changes anything on its own — the actual merge happens in `SourceShell`, keyed on the user's stored choice (or this default, until they make one), never inside `fetch()` itself, so a bare `Source().fetch()` call (offline fixtures, `test_sources.py -l`, `dump_collections.py`) always sees the raw, un-merged output. |
@@ -875,6 +877,14 @@ python -m pytest tests/test_offline_fixtures.py -k <module> -p tests.mutate_requ
 ```
 
 A replay that still passes there checked nothing about what it sent.
+
+**What CI replays.** A PR replays only the cassettes its changes can affect.
+`tools/affected_sources.py` follows the imports: a source or its cassettes select
+that source, a `service/` module selects the sources built on it, and a change to
+`parsers`, `retrievers` or anything else shared replays everything. The full
+replay runs after the merge, and on a PR with the `full-replay` label (it takes
+effect with the next push). To replay a selection locally, pass
+`--replay-sources <module>,<module>` to `tests/test_offline_fixtures.py`.
 
 For JSON sources, also declare the response shape and pass it to the parser
 (`parse = parsers.JsonParser(shape=MyResponse)`). A `TypedDict`/`list[...]`
