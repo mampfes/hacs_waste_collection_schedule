@@ -4001,3 +4001,26 @@ def test_republic_services_week_boundaries(
     assert dates[: len(expected)] == expected
     if unit == "M":
         assert dates == expected
+
+
+def test_republic_services_move_into_last_day_of_forecast():
+    from datetime import datetime, timedelta
+
+    from waste_collection_schedule.service.RepublicServicesCalendar import _schedule
+
+    cart = {
+        "nextServiceDays": ["2027-03-08"],
+        "numberOfPickupsPeriodUnit": "W",
+        "numberOfPickupsPeriodLength": 1,
+        "mondayPickups": 1,
+    }
+    holiday = {
+        "date": "2027-09-06",
+        "LOB": "Residential",
+        "description": "Service Moved",
+        "serviceImpacted": True,
+        "altPickUpDate": "2027-09-04",
+    }
+    events = _schedule({"residential": [cart]}, [holiday], datetime(2027, 3, 6))
+    mondays = [date(2027, 3, 8) + timedelta(weeks=i) for i in range(26)]
+    assert sorted(day for day, _ in events) == [*mondays, date(2027, 9, 4)]

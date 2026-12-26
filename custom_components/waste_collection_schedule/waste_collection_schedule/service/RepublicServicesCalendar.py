@@ -133,8 +133,16 @@ def _schedule(assets, rows, now):
     end = today + 182 * DAY
     # Include pickups delayed into this week. Filter only after holiday changes.
     first = _sunday(today) - WEEK
-    weeks = [first + i * WEEK for i in range((end - first) // WEEK + 1)]
     holidays = _holidays(rows)
+    # A pickup outside the forecast can be moved into it, even across weeks.
+    move_weeks = {
+        _sunday(day)
+        for day, group in holidays
+        if any(row.get("altPickUpDate") for row in group.values())
+    }
+    weeks = sorted(
+        move_weeks.union(first + i * WEEK for i in range((end - first) // WEEK + 1))
+    )
     for bucket in _BUCKETS:
         seen = set()
         for cart in assets.get(bucket) or []:
