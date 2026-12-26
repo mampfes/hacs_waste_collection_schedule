@@ -157,13 +157,13 @@ CUSTOMIZE_RESET_LABELS = {
     ),
     "hu": (
         "Egyes beállítások visszaállítása (nem kötelező)",
-        "A kijelölt beállítások visszaállnak az alapértelmezett értékükre, akkor is, ha fent megadott egy értéket. A többi módosítás a szokásos módon érvényesül.",
+        "A kijelölt beállítások visszaállnak az alapértelmezett értékükre, akkor is, ha fent megadtál egy értéket. A többi módosítás a szokásos módon érvényesül.",
         "Megjelenített név",
         "Ikon",
         "Kép",
         "Szín",
         "Külön naptár neve",
-        "Napeltolás",
+        "Dátum eltolása (nap)",
     ),
 }
 
@@ -450,12 +450,12 @@ FIELD_LABELS = {
         "Részletek formátuma",
         "Darabszám",
         "Előretekintés (nap)",
-        "Minden típus csak egyszer",
-        "Kizárt típusok",
+        "Minden hulladékfajta csak egyszer",
+        "Kizárt hulladékfajták",
         "Speciális beállítások",
         "Művelet",
-        "Hulladéktípusok",
-        "Szenzor fajtája",
+        "Hulladékfajták",
+        "Érzékelő típusa",
     ),
 }
 FIELD_KEYS = (
@@ -612,12 +612,12 @@ MENUS = {
     ),
     "hu": (
         "Forrás beállításai",
-        "Szenzorok",
-        "Hulladéktípusok",
-        "Szenzor szerkesztése",
-        "Előre megadott szenzorok",
+        "Érzékelők",
+        "Hulladékfajták",
+        "Érzékelő szerkesztése",
+        "Előre megadott érzékelők",
         "Eszközvezérlők",
-        "Újonnan észlelt típusok automatikus hozzáadása",
+        "Újonnan észlelt hulladékfajták automatikus hozzáadása",
     ),
 }
 CHOICE_LABELS = {

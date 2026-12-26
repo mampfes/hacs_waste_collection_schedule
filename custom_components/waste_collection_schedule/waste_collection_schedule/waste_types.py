@@ -550,7 +550,7 @@ BULKY_WASTE = WasteType(
         "pl": "Odpady wielkogabarytowe",
         "es": "Residuos voluminosos",
         "eu": "Hondakin handiak",
-        "hu": "Lomhulladék",
+        "hu": "Lomtalanítás",
     },
     aliases={
         "en": ["bulky", "bulk waste", "hard waste", "large items"],
@@ -565,7 +565,7 @@ BULKY_WASTE = WasteType(
             "glomazni",
             "krupni otpad",
         ],
-        "hu": ["lomtalanítás", "lom"],
+        "hu": ["lomhulladék", "lom"],
     },
 )
 

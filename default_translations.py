@@ -871,7 +871,7 @@ DEFAULT_PARAM_TRANSLATIONS = {
         "housenumberorname": "Házszám vagy név",
         "hpid": "HPID",
         "id": "Azonosító",
-        "ignored_containers": "Figyelmen kívül hagyott edények",
+        "ignored_containers": "Figyelmen kívül hagyott kukák",
         "interval": "Időköz",
         "kommune": "Település",
         "ladeort": "Rakodási hely",
@@ -934,14 +934,14 @@ DEFAULT_PARAM_TRANSLATIONS = {
         "street_number": "Házszám",
         "street_town": "Település",
         "subdomain": "Aldomain",
-        "suburb": "Külváros",
+        "suburb": "Városrész",
         "suffix": "Utótag",
         "teilgebiet": "Részterület",
         "terretory": "Terület",
         "territory": "Terület",
         "town": "Település",
         "turnus": "Ciklus",
-        "types": "Hulladéktípusok",
+        "types": "Hulladékfajták",
         "unit_number": "Lakásszám",
         "until": "Befejezés",
         "uprn": "UPRN",
@@ -993,7 +993,7 @@ DEFAULT_PARAM_DESCRIPTIONS = {
         "uprn": "En enkel måte å finne ditt Unique Property Reference Number (UPRN) på er å gå til https://www.findmyaddress.co.uk/ og skrive inn adressen din.",
     },
     "hu": {
-        "uprn": "Az ingatlan egyedi azonosítóját (UPRN) a legegyszerűbben a https://www.findmyaddress.co.uk/ oldalon, a címe megadásával találhatja meg."
+        "uprn": "Az ingatlan egyedi azonosítóját (UPRN) a legegyszerűbben a https://www.findmyaddress.co.uk/ oldalon, a címed megadásával találhatod meg."
     },
 }
 
