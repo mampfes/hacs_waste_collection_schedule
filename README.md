@@ -3407,21 +3407,48 @@ If you already have enough information for your municipality/region, you are ver
 <summary>Hungary</summary>
 
 - [AKSD Debrecen](/doc/source/aksd_hu.md) / aksd.hu
+- [AVAR AJKA Városgazdálkodási és Hulladékgazdálkodási Közszolgáltató Nonprofit Kft.](/doc/source/avarajkakft_hu.md) / avarajkakft.hu
+- [Balatonalmádi Kommunális és Szolgáltató Nonprofit Kft. (BALKOM)](/doc/source/balkom_hu.md) / balkom.hu
+- [Balatonfüredi Hulladékgazdálkodási Nonprofit Kft.](/doc/source/bfhullkft_hu.md) / bfhullkft.hu
+- [Collect Viridis Kft.](/doc/source/collectviridis_hu.md) / collectviridis.hu
 - [Depónia Nonprofit Kft.](/doc/source/deponia_hu.md) / deponia.hu
 - [DTKH Nonprofit Kft.](/doc/source/dtkh_hu.md) / dtkh.hu
 - [Dunaföldvár](/doc/source/dunanett_hu.md) / dunafoldvar.hu
 - [Dunanett Nonprofit Kft.](/doc/source/dunanett_hu.md) / dunanett.hu
+- [Dél-Kom Dél-Dunántúli Kommunális Szolgáltató Nonprofit Kft.](/doc/source/delkom_hu.md) / delkom.hu
 - [FKF Budaörs](/doc/source/fkf_bo_hu.md) / fkf.hu
+- [GEO-Csobánc Kft. (formerly NHSZ Tapolca)](/doc/source/geo_tapolca_hu.md) / geo-tapolca.hu
 - [Győri Hulladékgazdálkodási Nonprofit Kft.](/doc/source/gyhg_hu.md) / gyhg.hu
+- [Inno-Szolnok Nonprofit Kft.](/doc/source/inno_szolnok_hu.md) / inno-szolnok.hu
+- [Kaposvári Hulladékgazdálkodási Nonprofit Kft.](/doc/source/khg_hu.md) / khg.hu
+- [Kisalföldi Hulladékgazdálkodási Nonprofit Kft.](/doc/source/kisalfoldikhk_hu.md) / kisalfoldikhk.hu
+- [KÖZSZOLG Pápai Köztisztasági és Szolgáltató Nonprofit Kft.](/doc/source/kozszolg_hu.md) / kozszolg.hu
+- [Lenti Hulladékkezelő Kft.](/doc/source/lentihuke_hu.md) / lentihuke.hu
+- [MiReHu Miskolci Regionális Hulladékgazdálkodási Nonprofit Kft.](/doc/source/mirehu_hu.md) / mirehu.hu
 - [MOHU Budapest](/doc/source/mohu_bp_hu.md) / mohubudapest.hu
+- [MOHU Miskolc Kft.](/doc/source/mohumiskolc_hu.md) / mohumiskolc.hu
 - [Nagyvenyim](/doc/source/dunanett_hu.md) / nagyvenyim.hu
+- [NHSZ Szolnok Közszolgáltató Nonprofit Kft.](/doc/source/nhszszolnok_hu.md) / nhszszolnok.hu
+- [NHSZ Tatabánya Zrt.](/doc/source/nhsztatabanya_hu.md) / nhsztatabanya.hu
+- [NHSZ Tisza Nonprofit Kft.](/doc/source/nhsztisza_hu.md) / nhsztisza.hu
+- [PELSO-KOM Nonprofit Kft.](/doc/source/pelsokom_hu.md) / pelsokom.hu
 - [Perkáta](/doc/source/dunanett_hu.md) / perkata.munipolis.hu
 - [Pusztaszabolcs](/doc/source/dunanett_hu.md) / pusztaszabolcs.hu
 - [Rácalmás](/doc/source/dunanett_hu.md) / racalmas.hu
 - [Siókom Nonprofit Kft.](/doc/source/siokom_hu.md) / siokom.hu
 - [STKH Sopron és Térsége](/doc/source/stkh_hu.md) / stkh.hu
-- [Szelektív Nonprofit Kft.](/doc/source/szelektivkft_hu.md) / szelektivkft.hu
+- [Szegedi Hulladékgazdálkodási Nonprofit Kft.](/doc/source/szegedihulladek_hu.md) / szegedihulladek.hu
+- [Szelektív Hulladékhasznosító és Környezetvédelmi Nonprofit Kft.](/doc/source/szelektivkft_hu.md) / szelektivkft.hu
+- [SZOVA Szombathelyi Vagyonhasznosító és Városgazdálkodási Nonprofit Zrt.](/doc/source/szova_hu.md) / szova.hu
+- [TAPPE Hulladékgazdálkodási Köztisztasági, Szolgáltató Kft.](/doc/source/tappe_hu.md) / tappe.hu
 - [VERTIKAL Group](/doc/source/ugyfelszolgalat_vertikalgroup_hu.md) / ugyfelszolgalat-vertikalgroup.hu
+- [VERTIKAL Group Nyrt. and Alisca Terra Regionális Hulladékgazdálkodási Nonprofit Kft.](/doc/source/vertikalgroup_hu.md) / ugyfelszolgalat-vertikalgroup.hu
+- [Viridis-Pannonia Nonprofit Kft.](/doc/source/viridis_pannonia_hu.md) / viridis-pannonia.hu
+- [Várpalotai Közszolgáltató Nonprofit Kft.](/doc/source/vknk_hu.md) / vknk.hu
+- [Zalai Közszolgáltató Nonprofit Kft. (ZKN)](/doc/source/zkn_hu.md) / zkn.hu
+- [ZALAISPA Regionális Hulladékgazdálkodási és Környezetvédelmi Nonprofit Zrt.](/doc/source/zalaispa_hu.md) / zalaispa.hu
+- [ZV Zöld Völgy Nonprofit Kft.](/doc/source/zoldvolgy_hu.md) / zoldvolgy.hu
+- [ÉAK Nonprofit Kft.](/doc/source/eakhulladek_hu.md) / eakhulladek.hu
 - [ÉTH (Érd, Diósd, Ráckeresztúr, Sóskút, Tárnok)](/doc/source/eth_erd_hu.md) / eth-erd.hu
 </details>
 

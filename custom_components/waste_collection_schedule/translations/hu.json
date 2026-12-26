@@ -19204,6 +19204,122 @@
           "street": "Az utca neve."
         }
       },
+      "args_avarajkakft_hu": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "municipality": "Település",
+          "street": "Utca"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "district": "A körzeted vagy a településrész, ahol laksz.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "street": "Az utca neve."
+        }
+      },
+      "reconfigure_avarajkakft_hu": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "municipality": "Település",
+          "street": "Utca"
+        },
+        "data_description": {
+          "district": "A körzeted vagy a településrész, ahol laksz.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "street": "Az utca neve."
+        }
+      },
+      "args_balkom_hu": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "municipality": "Település"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "district": "A körzeted vagy a településrész, ahol laksz.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel."
+        }
+      },
+      "reconfigure_balkom_hu": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "municipality": "Település"
+        },
+        "data_description": {
+          "district": "A körzeted vagy a településrész, ahol laksz.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel."
+        }
+      },
+      "args_bfhullkft_hu": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "municipality": "Település",
+          "street": "Utca"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "district": "A körzeted vagy a településrész, ahol laksz.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "street": "Az utca neve."
+        }
+      },
+      "reconfigure_bfhullkft_hu": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "municipality": "Település",
+          "street": "Utca"
+        },
+        "data_description": {
+          "district": "A körzeted vagy a településrész, ahol laksz.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "street": "Az utca neve."
+        }
+      },
+      "args_collectviridis_hu": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "municipality": "Település",
+          "street": "Utca"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "street": "Az utca neve."
+        }
+      },
+      "reconfigure_collectviridis_hu": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "municipality": "Település",
+          "street": "Utca"
+        },
+        "data_description": {
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "street": "Az utca neve."
+        }
+      },
       "args_deponia_hu": {
         "title": "Forrás beállítása",
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
@@ -19285,6 +19401,37 @@
           "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel."
         }
       },
+      "args_delkom_hu": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "municipality": "Település",
+          "street": "Utca"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "district": "A körzeted vagy a településrész, ahol laksz.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "street": "Az utca neve."
+        }
+      },
+      "reconfigure_delkom_hu": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "municipality": "Település",
+          "street": "Utca"
+        },
+        "data_description": {
+          "district": "A körzeted vagy a településrész, ahol laksz.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "street": "Az utca neve."
+        }
+      },
       "args_fkf_bo_hu": {
         "title": "Forrás beállítása",
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
@@ -19307,6 +19454,37 @@
           "street": "Utca"
         },
         "data_description": {
+          "street": "Az utca neve."
+        }
+      },
+      "args_geo_tapolca_hu": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "municipality": "Település",
+          "street": "Utca"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "district": "A körzeted vagy a településrész, ahol laksz.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "street": "Az utca neve."
+        }
+      },
+      "reconfigure_geo_tapolca_hu": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "municipality": "Település",
+          "street": "Utca"
+        },
+        "data_description": {
+          "district": "A körzeted vagy a településrész, ahol laksz.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
           "street": "Az utca neve."
         }
       },
@@ -19341,6 +19519,168 @@
           "street": "Az utca neve."
         }
       },
+      "args_inno_szolnok_hu": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "municipality": "Település",
+          "street": "Utca"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "street": "Az utca neve."
+        }
+      },
+      "reconfigure_inno_szolnok_hu": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "municipality": "Település",
+          "street": "Utca"
+        },
+        "data_description": {
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "street": "Az utca neve."
+        }
+      },
+      "args_khg_hu": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "municipality": "Település"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel."
+        }
+      },
+      "reconfigure_khg_hu": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "municipality": "Település"
+        },
+        "data_description": {
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel."
+        }
+      },
+      "args_kisalfoldikhk_hu": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "municipality": "Település",
+          "street": "Utca"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "district": "A körzeted vagy a településrész, ahol laksz.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "street": "Az utca neve."
+        }
+      },
+      "reconfigure_kisalfoldikhk_hu": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "municipality": "Település",
+          "street": "Utca"
+        },
+        "data_description": {
+          "district": "A körzeted vagy a településrész, ahol laksz.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "street": "Az utca neve."
+        }
+      },
+      "args_kozszolg_hu": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "municipality": "Település"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "district": "A körzeted vagy a településrész, ahol laksz.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel."
+        }
+      },
+      "reconfigure_kozszolg_hu": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "municipality": "Település"
+        },
+        "data_description": {
+          "district": "A körzeted vagy a településrész, ahol laksz.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel."
+        }
+      },
+      "args_lentihuke_hu": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "municipality": "Település"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel."
+        }
+      },
+      "reconfigure_lentihuke_hu": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "municipality": "Település"
+        },
+        "data_description": {
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel."
+        }
+      },
+      "args_mirehu_hu": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "house_number": "Házszám",
+          "municipality": "Település",
+          "street": "Utca"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "house_number": "A házszámod.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "street": "Az utca neve."
+        }
+      },
+      "reconfigure_mirehu_hu": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "house_number": "Házszám",
+          "municipality": "Település",
+          "street": "Utca"
+        },
+        "data_description": {
+          "house_number": "A házszámod.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "street": "Az utca neve."
+        }
+      },
       "args_mohu_bp_hu": {
         "title": "Forrás beállítása",
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
@@ -19370,6 +19710,161 @@
         "data_description": {
           "house_number": "A házszámod.",
           "street": "Az utca neve."
+        }
+      },
+      "args_mohumiskolc_hu": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "municipality": "Település",
+          "street": "Utca"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "district": "A körzeted vagy a településrész, ahol laksz.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "street": "Az utca neve."
+        }
+      },
+      "reconfigure_mohumiskolc_hu": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "municipality": "Település",
+          "street": "Utca"
+        },
+        "data_description": {
+          "district": "A körzeted vagy a településrész, ahol laksz.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "street": "Az utca neve."
+        }
+      },
+      "args_nhszszolnok_hu": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "municipality": "Település",
+          "street": "Utca"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "district": "A körzeted vagy a településrész, ahol laksz.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "street": "Az utca neve."
+        }
+      },
+      "reconfigure_nhszszolnok_hu": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "municipality": "Település",
+          "street": "Utca"
+        },
+        "data_description": {
+          "district": "A körzeted vagy a településrész, ahol laksz.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "street": "Az utca neve."
+        }
+      },
+      "args_nhsztatabanya_hu": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "municipality": "Település",
+          "street": "Utca"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "district": "A körzeted vagy a településrész, ahol laksz.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "street": "Az utca neve."
+        }
+      },
+      "reconfigure_nhsztatabanya_hu": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "municipality": "Település",
+          "street": "Utca"
+        },
+        "data_description": {
+          "district": "A körzeted vagy a településrész, ahol laksz.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "street": "Az utca neve."
+        }
+      },
+      "args_nhsztisza_hu": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "house_number": "Házszám",
+          "municipality": "Település",
+          "street": "Utca"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "district": "A körzeted vagy a településrész, ahol laksz.",
+          "house_number": "A házszámod.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "street": "Az utca neve."
+        }
+      },
+      "reconfigure_nhsztisza_hu": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "house_number": "Házszám",
+          "municipality": "Település",
+          "street": "Utca"
+        },
+        "data_description": {
+          "district": "A körzeted vagy a településrész, ahol laksz.",
+          "house_number": "A házszámod.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "street": "Az utca neve."
+        }
+      },
+      "args_pelsokom_hu": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "municipality": "Település"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "district": "A körzeted vagy a településrész, ahol laksz.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel."
+        }
+      },
+      "reconfigure_pelsokom_hu": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "municipality": "Település"
+        },
+        "data_description": {
+          "district": "A körzeted vagy a településrész, ahol laksz.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel."
         }
       },
       "args_siokom_hu": {
@@ -19412,7 +19907,65 @@
         },
         "data_description": {}
       },
+      "args_szegedihulladek_hu": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "postcode": "Irányítószám"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "district": "A körzeted vagy a településrész, ahol laksz.",
+          "postcode": "Az irányítószámod."
+        }
+      },
+      "reconfigure_szegedihulladek_hu": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "postcode": "Irányítószám"
+        },
+        "data_description": {
+          "district": "A körzeted vagy a településrész, ahol laksz.",
+          "postcode": "Az irányítószámod."
+        }
+      },
       "args_szelektivkft_hu": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "municipality": "Település",
+          "street": "Utca"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "district": "A körzeted vagy a településrész, ahol laksz.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "street": "Az utca neve."
+        }
+      },
+      "reconfigure_szelektivkft_hu": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "municipality": "Település",
+          "street": "Utca"
+        },
+        "data_description": {
+          "district": "A körzeted vagy a településrész, ahol laksz.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "street": "Az utca neve."
+        }
+      },
+      "args_szova_hu": {
         "title": "Forrás beállítása",
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
         "data": {
@@ -19426,7 +19979,7 @@
           "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel."
         }
       },
-      "reconfigure_szelektivkft_hu": {
+      "reconfigure_szova_hu": {
         "title": "Forrás újrakonfigurálása",
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
         "data": {
@@ -19437,6 +19990,45 @@
         "data_description": {
           "district": "A körzeted vagy a településrész, ahol laksz.",
           "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel."
+        }
+      },
+      "args_tappe_hu": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "house_number": "Házszám",
+          "municipality": "Település",
+          "postcode": "Irányítószám",
+          "street": "Utca"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "district": "A körzeted vagy a településrész, ahol laksz.",
+          "house_number": "A házszámod.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "postcode": "Az irányítószámod.",
+          "street": "Az utca neve."
+        }
+      },
+      "reconfigure_tappe_hu": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "house_number": "Házszám",
+          "municipality": "Település",
+          "postcode": "Irányítószám",
+          "street": "Utca"
+        },
+        "data_description": {
+          "district": "A körzeted vagy a településrész, ahol laksz.",
+          "house_number": "A házszámod.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "postcode": "Az irányítószámod.",
+          "street": "Az utca neve."
         }
       },
       "args_ugyfelszolgalat_vertikalgroup_hu": {
@@ -19466,6 +20058,215 @@
         },
         "data_description": {
           "district": "A körzeted vagy a településrész, ahol laksz.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "street": "Az utca neve."
+        }
+      },
+      "args_vertikalgroup_hu": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "municipality": "Település",
+          "street": "Utca"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "district": "A körzeted vagy a településrész, ahol laksz.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "street": "Az utca neve."
+        }
+      },
+      "reconfigure_vertikalgroup_hu": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "municipality": "Település",
+          "street": "Utca"
+        },
+        "data_description": {
+          "district": "A körzeted vagy a településrész, ahol laksz.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "street": "Az utca neve."
+        }
+      },
+      "args_viridis_pannonia_hu": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "municipality": "Település"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "district": "A körzeted vagy a településrész, ahol laksz.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel."
+        }
+      },
+      "reconfigure_viridis_pannonia_hu": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "municipality": "Település"
+        },
+        "data_description": {
+          "district": "A körzeted vagy a településrész, ahol laksz.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel."
+        }
+      },
+      "args_vknk_hu": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "municipality": "Település"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "district": "A körzeted vagy a településrész, ahol laksz.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel."
+        }
+      },
+      "reconfigure_vknk_hu": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "municipality": "Település"
+        },
+        "data_description": {
+          "district": "A körzeted vagy a településrész, ahol laksz.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel."
+        }
+      },
+      "args_zkn_hu": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "house_number": "Házszám",
+          "municipality": "Település",
+          "street": "Utca"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "district": "A körzeted vagy a településrész, ahol laksz.",
+          "house_number": "A házszámod.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "street": "Az utca neve."
+        }
+      },
+      "reconfigure_zkn_hu": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "house_number": "Házszám",
+          "municipality": "Település",
+          "street": "Utca"
+        },
+        "data_description": {
+          "district": "A körzeted vagy a településrész, ahol laksz.",
+          "house_number": "A házszámod.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "street": "Az utca neve."
+        }
+      },
+      "args_zalaispa_hu": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "municipality": "Település"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "district": "A körzeted vagy a településrész, ahol laksz.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel."
+        }
+      },
+      "reconfigure_zalaispa_hu": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "municipality": "Település"
+        },
+        "data_description": {
+          "district": "A körzeted vagy a településrész, ahol laksz.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel."
+        }
+      },
+      "args_zoldvolgy_hu": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "municipality": "Település",
+          "street": "Utca"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "district": "A körzeted vagy a településrész, ahol laksz.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "street": "Az utca neve."
+        }
+      },
+      "reconfigure_zoldvolgy_hu": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "municipality": "Település",
+          "street": "Utca"
+        },
+        "data_description": {
+          "district": "A körzeted vagy a településrész, ahol laksz.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "street": "Az utca neve."
+        }
+      },
+      "args_eakhulladek_hu": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "house_number": "Házszám",
+          "municipality": "Település",
+          "street": "Utca"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "house_number": "A házszámod.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "street": "Az utca neve."
+        }
+      },
+      "reconfigure_eakhulladek_hu": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "house_number": "Házszám",
+          "municipality": "Település",
+          "street": "Utca"
+        },
+        "data_description": {
+          "house_number": "A házszámod.",
           "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
           "street": "Az utca neve."
         }
