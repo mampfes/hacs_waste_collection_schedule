@@ -3899,6 +3899,98 @@ def test_umweltverbaende_suggests_each_calendar_without_its_years():
 
 
 @pytest.mark.parametrize(
+    ("statuses", "expected"),
+    [
+        (["One Day Delay"], date(2026, 12, 26)),
+        (["One Day Delay", "One Day Delay"], date(2026, 12, 27)),
+        (["Not Running"], None),
+        (["One Day Delay", "Not Running"], date(2026, 12, 26)),
+        (["Service Moved", "One Day Delay"], date(2026, 12, 26)),
+        (["One Day Delay", "Service Moved"], date(2026, 12, 28)),
+    ],
+)
+def test_republic_services_holiday_before_next_service_day(statuses, expected):
+    """A Friday can still be due this week when the API points to next Friday."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+
+    from waste_collection_schedule.service.RepublicServicesCalendar import _schedule
+
+    now = datetime(2026, 12, 25, 8, 30, tzinfo=ZoneInfo("America/Los_Angeles"))
+    cart = {
+        "containerCategory": "Residential",
+        "productDescription": "WASTE CART",
+        "serviceStartDate": "2021-07-16",
+        "fridayPickups": 1,
+        "numberOfPickupsPeriodUnit": "W",
+        "numberOfPickupsPeriodLength": 1,
+        "nextServiceDays": ["2027-01-01"],
+    }
+    holidays = [
+        {
+            "date": f"2026-12-{25 + i}T00:00:00.000Z",
+            "LOB": "Residential",
+            "description": status,
+            "serviceImpacted": True,
+            "altPickUpDate": ["2026-12-26", "2026-12-28"][i],
+        }
+        for i, status in enumerate(statuses)
+    ]
+    # The API may repeat a holiday or return it out of order.
+    holidays.extend([holidays[0], dict(holidays[0], LOB="Commercial")])
+    dates = [
+        day
+        for day, _ in _schedule({"residential": [cart]}, holidays[::-1], now)
+        if day.year == 2026
+    ]
+    assert dates == ([expected] if expected else [])
+
+
+def test_republic_services_adjusts_new_year_and_filters_carts():
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+
+    from waste_collection_schedule.service.RepublicServicesCalendar import _schedule
+
+    now = datetime(2026, 12, 25, 8, 30, tzinfo=ZoneInfo("America/Los_Angeles"))
+    weekly = {
+        "containerCategory": "Residential",
+        "productDescription": "WASTE CART",
+        "fridayPickups": 1,
+        "numberOfPickupsPeriodUnit": "W",
+        "numberOfPickupsPeriodLength": 1,
+        "nextServiceDays": ["2027-01-01"],
+        "serviceCloseDate": "2027-01-05",
+    }
+    carts = [
+        weekly,
+        dict(weekly, productDescription="On call", onCallInd=True),
+        dict(weekly, productDescription="Hidden", linkedEligibilityFlag="X"),
+        dict(weekly, productDescription="No service", nextServiceDays=[]),
+        dict(weekly, productDescription="Future", serviceStartDate="2027-02-01"),
+        dict(
+            weekly,
+            productDescription="RECYCLE CART",
+            numberOfPickupsPeriodLength=2,
+            pickups={"tuesdayPickups": 1, "fridayPickups": 1},
+        ),
+    ]
+    holiday = {
+        "date": "2027-01-01",
+        "LOB": "Residential",
+        "serviceImpacted": True,
+        "description": "One Day Delay",
+    }
+    events = _schedule({"residential": carts}, [holiday], now)
+    assert sorted((day, cart["productDescription"]) for day, cart in events) == [
+        (date(2026, 12, 25), "WASTE CART"),
+        (date(2026, 12, 29), "RECYCLE CART"),
+        (date(2027, 1, 2), "RECYCLE CART"),
+        (date(2027, 1, 2), "WASTE CART"),
+    ]
+
+
+@pytest.mark.parametrize(
     ("today", "last"),
     [
         ("2026-07-23", date(2026, 12, 29)),
@@ -3919,6 +4011,129 @@ def test_phila_gov_keeps_listing_collections_across_the_new_year(today, last):
         entries = Source(**Source.TEST_CASES[case]).fetch()
 
     assert max(entry.date for entry in entries) == last
+
+
+@pytest.mark.parametrize(
+    ("today", "weekday", "seed", "period", "unit", "holiday", "move", "expected"),
+    [
+        (
+            "2026-12-20",
+            "saturday",
+            "2026-12-26",
+            1,
+            "W",
+            "2027-01-01",
+            None,
+            ["2026-12-26", "2027-01-03", "2027-01-09"],
+        ),
+        (
+            "2026-06-20",
+            "monday",
+            "2026-06-22",
+            1,
+            "W",
+            "2026-07-04",
+            None,
+            ["2026-06-22", "2026-06-29", "2026-07-06"],
+        ),
+        (
+            "2027-08-20",
+            "monday",
+            "2027-08-23",
+            1,
+            "W",
+            "2027-09-06",
+            "2027-09-04",
+            ["2027-08-23", "2027-08-30", "2027-09-04"],
+        ),
+        (
+            "2026-12-07",
+            "monday",
+            "2026-12-07",
+            3,
+            "Week",
+            None,
+            None,
+            ["2026-12-07", "2026-12-28", "2027-01-18"],
+        ),
+        (
+            "2027-03-01",
+            "sunday",
+            "2027-03-07",
+            2,
+            "W",
+            None,
+            None,
+            ["2027-03-07", "2027-03-21"],
+        ),
+        ("2027-03-01", "sunday", "2027-03-07", 1, "M", None, None, ["2027-03-07"]),
+        (
+            "2027-01-03",
+            "saturday",
+            "2027-01-09",
+            1,
+            "W",
+            "2027-01-01",
+            None,
+            ["2027-01-03", "2027-01-09"],
+        ),
+    ],
+)
+def test_republic_services_week_boundaries(
+    today, weekday, seed, period, unit, holiday, move, expected
+):
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+
+    from waste_collection_schedule.service.RepublicServicesCalendar import _schedule
+
+    now = datetime.fromisoformat(today).replace(tzinfo=ZoneInfo("America/Los_Angeles"))
+    cart = {
+        "nextServiceDays": [seed],
+        "numberOfPickupsPeriodLength": period,
+        "numberOfPickupsPeriodUnit": unit,
+        weekday + "Pickups": 1,
+    }
+    rows = []
+    if holiday:
+        rows.append(
+            {
+                "date": holiday,
+                "LOB": "Residential",
+                "description": "Service Moved" if move else "One Day Delay",
+                "serviceImpacted": True,
+                "altPickUpDate": move,
+            }
+        )
+    dates = sorted(
+        day.isoformat() for day, _ in _schedule({"residential": [cart]}, rows, now)
+    )
+    assert dates[: len(expected)] == expected
+    if unit == "M":
+        assert dates == expected
+
+
+def test_republic_services_move_into_last_day_of_forecast():
+    from datetime import datetime, timedelta
+
+    from waste_collection_schedule.service.RepublicServicesCalendar import _schedule
+
+    cart = {
+        "nextServiceDays": ["2027-03-08"],
+        "numberOfPickupsPeriodUnit": "W",
+        "numberOfPickupsPeriodLength": 1,
+        "mondayPickups": 1,
+    }
+    holiday = {
+        "date": "2027-09-06",
+        "LOB": "Residential",
+        "description": "Service Moved",
+        "serviceImpacted": True,
+        "altPickUpDate": "2027-09-04",
+    }
+    events = _schedule({"residential": [cart]}, [holiday], datetime(2027, 3, 6))
+    mondays = [date(2027, 3, 8) + timedelta(weeks=i) for i in range(26)]
+    assert sorted(day for day, _ in events) == [*mondays, date(2027, 9, 4)]
 
 
 @pytest.mark.parametrize("text", ["", "<html><body>Error 500</body></html>"])
