@@ -28,6 +28,26 @@ class Source(BaseSource):
         street(),
     )
 
+    HOWTO: ClassVar[dict] = {
+        "en": (
+            "Enter your town (Érd, Diósd, Ráckeresztúr, Sóskút or Tárnok) and your "
+            "street exactly as the provider writes it, with accents and capital "
+            "letters (e.g. 'Hordó utca'). Where the provider splits a street by house "
+            "number, enter the full name with the numbers (e.g. 'Áfonya utca (1-15, "
+            "2-24)'). If the street is not found, the error message lists the valid "
+            "names. The calendars are at https://eth-erd.hu/hulladeknaptar/."
+        ),
+        "hu": (
+            "Írd be a várost vagy települést (Érd, Diósd, Ráckeresztúr, Sóskút vagy "
+            "Tárnok), az utcát pedig pontosan úgy, ahogy a szolgáltató írja, "
+            "ékezetekkel és nagybetűkkel, például „Hordó utca”. Ahol a szolgáltató "
+            "házszám szerint megosztja az utcát, a teljes nevet írd be a számokkal "
+            "együtt, például „Áfonya utca (1-15, 2-24)”. Ha az utca nem található, a "
+            "hibaüzenet felsorolja a jó neveket. A naptárak itt vannak: "
+            "https://eth-erd.hu/hulladeknaptar/."
+        ),
+    }
+
     retrieve = CalendarRetriever()
     parse = CalendarParser()
     transform = JsonTransformer(

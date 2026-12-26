@@ -45,6 +45,10 @@ class Source(BaseSource):
 
     HOWTO: ClassVar[dict] = {
         "en": "Select the desired address on the https://www.gyhg.hu/hulladeknaptar#/ website. The town, street name, and house number must be entered in this integration in the exact same format as they appear there.",
+        "hu": (
+            "Keresd meg a címedet a https://www.gyhg.hu/hulladeknaptar#/ oldalon. A "
+            "várost, az utcát és a házszámot pontosan úgy írd be, ahogy ott szerepel."
+        ),
     }
 
     retrieve = HttpGetRetriever(

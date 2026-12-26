@@ -87,6 +87,12 @@ class Source(BaseSource):
             "number as the calendar at https://www.mohubudapest.hu/hulladeknaptar "
             "writes them. `verify` is no longer used."
         ),
+        "hu": (
+            "Add meg a kerületedet (az irányítószámával, például 1114), az utcát és a "
+            "házszámot úgy, ahogy a https://www.mohubudapest.hu/hulladeknaptar "
+            "oldalon lévő naptár írja. A `verify` beállítást a forrás már nem "
+            "használja."
+        ),
     }
 
     # The handlers keep their state in the session: the district narrows the street

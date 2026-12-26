@@ -463,6 +463,23 @@ class Source(BaseSource):
             "Mindszent) or with a misprinted one (Kiskunhalas, Sándorfalva, "
             "Újszentiván), and Úri, whose calendar is not a PDF."
         ),
+        "hu": (
+            "A települést úgy írd be, ahogy a https://dtkh.hu/telepules oldalon "
+            "szerepel, például „Kiskunfélegyháza”. Ha az éves hulladéknaptárban a "
+            "szállítás napja vagy a terület szerint több táblázat van, a „Körzet” "
+            "mezőt is töltsd ki: azt a napot írd be, amikor a vegyes hulladékot "
+            "viszik („Hétfő”, „Kedd”, „Szerda”, „Csütörtök” vagy „Péntek”), vagy a "
+            "területet úgy, ahogy a naptárban áll, például „Lakitelek - üdülő”. Ha a "
+            "körzet hibás vagy hiányzik, a hibaüzenet felsorolja a lehetségeseket. "
+            "Ahol a naptárban zöld utcajegyzék is van (például Kiskunfélegyháza), a "
+            "zöldhulladék napja utcánként más: az „Utca” mezőt úgy töltsd ki, ahogy "
+            "ott áll, például „Petőfi Sándor utca”, vagy a teljes bejegyzéssel, ha az "
+            "utca házszám szerint meg van osztva („Nádasdy utca 1-5, 2-10”). Ha "
+            "üresen hagyod, a zöldhulladék dátumai nem jelennek meg. A forrás nem "
+            "kezeli azokat a naptárakat, amelyekben nincs havi táblázat (Kecskemét, "
+            "Szeged, Kalocsa, Mindszent), vagy hibásan van nyomtatva (Kiskunhalas, "
+            "Sándorfalva, Újszentiván), és Úrit sem, mert annak a naptára nem PDF."
+        ),
     }
 
     retrieve = retrievers.Request(
