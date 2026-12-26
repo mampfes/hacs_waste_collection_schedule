@@ -22,6 +22,7 @@ from custom_components.waste_collection_schedule.waste_collection_schedule.colle
 )
 from custom_components.waste_collection_schedule.waste_collection_schedule.source_shell import (
     SourceShell,
+    _is_glob,
 )
 from custom_components.waste_collection_schedule.waste_collection_schedule.waste_types import (
     ALL_TYPES,
@@ -39,6 +40,13 @@ _LOGGER = logging.getLogger(__name__)
 _NATIVE_CALENDAR_COLORS = (MAJOR_VERSION, MINOR_VERSION) >= (2026, 2)
 
 
+def _ordered_color_rules(rules):
+    """Exact rule order is immaterial; overlapping globs retain precedence."""
+    return sorted(rule for rule in rules if not _is_glob(rule[0])) + [
+        rule for rule in rules if _is_glob(rule[0])
+    ]
+
+
 def _calendar_color_rules_changed(previous, desired):
     """Detect configuration edits, not changes in which events match a rule."""
     if "color_rules" not in previous:
@@ -49,9 +57,11 @@ def _calendar_color_rules_changed(previous, desired):
     relevant = set(previous.get("effective_rule_keys", ())) | set(
         desired.get("effective_rule_keys", ())
     )
-    return [rule for rule in previous["color_rules"] if rule[0] in relevant] != [
-        rule for rule in desired["color_rules"] if rule[0] in relevant
-    ]
+    return _ordered_color_rules(
+        [rule for rule in previous["color_rules"] if rule[0] in relevant]
+    ) != _ordered_color_rules(
+        [rule for rule in desired["color_rules"] if rule[0] in relevant]
+    )
 
 
 def _calendar_color_should_update(current, previous, desired):
@@ -86,10 +96,9 @@ def _dedicated_calendar_color(shell, key, records, previous=None):
     if rule is None:
         return None
     override = rule.color
-    # Keep the configured rule order: overlapping globs use the first match.
-    color_rules = [
-        [k, v.color] for k, v in shell._customize.items() if v.color is not None
-    ]
+    color_rules = _ordered_color_rules(
+        [[k, v.color] for k, v in shell._customize.items() if v.color is not None]
+    )
     keys = _calendar_filter_types({key}, records)
     matching = [
         event

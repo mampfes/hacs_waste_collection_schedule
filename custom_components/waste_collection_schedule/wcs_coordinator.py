@@ -28,7 +28,7 @@ from .waste_collection_schedule.service.DeviceKeyStore import get_device_key_sto
 _LOGGER = logging.getLogger(__name__)
 FETCH_WARNING_SECONDS = 120
 
-CACHE_STORAGE_VERSION = 1
+CACHE_STORAGE_VERSION = 2
 FETCH_STATES = f"{const.DOMAIN}_fetch_states"
 # minutes between fetch retries while running on cached data; the last repeats
 CACHE_RETRY_MINUTES = (5, 15, 60)

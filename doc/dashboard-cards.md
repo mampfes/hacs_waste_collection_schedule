@@ -47,9 +47,10 @@ manually changed Home Assistant calendar color is kept on ordinary reloads;
 changing or resetting the effective waste-type color override in the WCS
 configuration (including one applied by a different matching rule) synchronizes
 it again. Changes to provider data or labels alone keep a manual HA color.
-If there are temporarily no matching collections, the last synchronized color is retained
-until collections return. A calendar with conflicting collection colors is left
-unchanged, except when a previous override is removed: its old WCS color is
+If there are temporarily no matching collections, the last synchronized color is
+retained until collections return and the integration is reloaded. A calendar
+with conflicting collection colors is left unchanged, except when a previous
+override is removed: its old WCS color is
 cleared if still present, leaving any manual HA color untouched. This does not
 assign separate colors to events within the combined calendar or change YAML
 calendar behavior. Older Home Assistant versions continue to use their existing

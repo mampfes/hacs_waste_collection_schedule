@@ -267,6 +267,7 @@ class Collection:
         "source_color",
         "color_override",
         "color_override_source",
+        "color_customize_key",
         "type_override",
         "customize_key",
         "icon_override",
