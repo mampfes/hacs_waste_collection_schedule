@@ -1,4 +1,4 @@
-"""AVAR AJKA Nonprofit Kft. (Ajka, Veszprém county, Hungary).
+"""AVAR AJKA Városgazdálkodási és Hulladékgazdálkodási Közszolgáltató Nonprofit Kft. (Ajka, Veszprém county, Hungary).
 
 The calendar article lists one link per settlement, the link text being the
 settlement's name; the file name carries the year
@@ -78,9 +78,9 @@ def _street_tables(response: Any, settlement: object) -> list[str]:
 
 @final
 class Source(BaseSource):
-    TITLE = "AVAR AJKA Nonprofit Kft."
+    TITLE = "AVAR AJKA Városgazdálkodási és Hulladékgazdálkodási Közszolgáltató Nonprofit Kft."
     DESCRIPTION = (
-        "Source for AVAR AJKA Nonprofit Kft. waste calendars: Ajka, Devecser "
+        "Source for AVAR AJKA Városgazdálkodási és Hulladékgazdálkodási Közszolgáltató Nonprofit Kft. waste calendars: Ajka, Devecser "
         "and the surrounding settlements in Veszprém county, Hungary."
     )
     URL = "https://www.avarajkakft.hu"

@@ -1,4 +1,4 @@
-"""SZOVA Nonprofit Zrt. (Szombathely, Hungary).
+"""SZOVA Szombathelyi Vagyonhasznosító és Városgazdálkodási Nonprofit Zrt. (Szombathely, Hungary).
 
 The waste management page links one calendar per settlement and year, each
 link named by the settlement ("Szombathely", "Táplánszentkereszt",
@@ -52,9 +52,9 @@ def _calendars(response: Any, *_keys: Any, **params: Any) -> list[str]:
 
 @final
 class Source(BaseSource):
-    TITLE = "SZOVA Nonprofit Zrt."
+    TITLE = "SZOVA Szombathelyi Vagyonhasznosító és Városgazdálkodási Nonprofit Zrt."
     DESCRIPTION = (
-        "Source for SZOVA Nonprofit Zrt. waste calendars: Szombathely, "
+        "Source for SZOVA Szombathelyi Vagyonhasznosító és Városgazdálkodási Nonprofit Zrt. waste calendars: Szombathely, "
         "Táplánszentkereszt and Vasszécseny in western Hungary."
     )
     URL = "https://szova.hu"

@@ -1,4 +1,4 @@
-"""Dél-Kom Nonprofit Kft. (Pécs, Hungary).
+"""Dél-Kom Dél-Dunántúli Kommunális Szolgáltató Nonprofit Kft. (Pécs, Hungary).
 
 Dél-Kom serves about 320 settlements in Baranya, Somogy and Tolna county. The
 schedule page ("Hulladékszállítási menetrendek" > "Vidék") is a WordPress
@@ -115,9 +115,9 @@ def _calendars(response: Any, *_keys: Any, **params: Any) -> list[str]:
 
 @final
 class Source(BaseSource):
-    TITLE = "Dél-Kom Nonprofit Kft."
+    TITLE = "Dél-Kom Dél-Dunántúli Kommunális Szolgáltató Nonprofit Kft."
     DESCRIPTION = (
-        "Source for Dél-Kom Nonprofit Kft. (Pécs) waste calendars: settlements "
+        "Source for Dél-Kom Dél-Dunántúli Kommunális Szolgáltató Nonprofit Kft. (Pécs) waste calendars: settlements "
         "in Baranya, Somogy and Tolna county, Hungary."
     )
     URL = "https://delkom.hu"

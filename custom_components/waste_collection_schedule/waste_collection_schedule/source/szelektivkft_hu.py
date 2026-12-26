@@ -1,4 +1,4 @@
-"""Szelektív Nonprofit Kft. (Hatvan, Hungary).
+"""Szelektív Hulladékhasznosító és Környezetvédelmi Nonprofit Kft. (Hatvan, Hungary).
 
 Szelektív serves about 180 settlements in Heves, Nógrád, Jász-Nagykun-Szolnok
 and Pest county. The settlement list (``/telepulesek``) links one page per
@@ -117,9 +117,9 @@ def _calendar_links(response: Any, *_keys: Any, **params: Any) -> list[str]:
 
 @final
 class Source(BaseSource):
-    TITLE = "Szelektív Nonprofit Kft."
+    TITLE = "Szelektív Hulladékhasznosító és Környezetvédelmi Nonprofit Kft."
     DESCRIPTION = (
-        "Source for Szelektív Nonprofit Kft. (Hatvan) waste calendars: "
+        "Source for Szelektív Hulladékhasznosító és Környezetvédelmi Nonprofit Kft. (Hatvan) waste calendars: "
         "settlements in Heves, Nógrád, Jász-Nagykun-Szolnok and Pest county, "
         "Hungary."
     )

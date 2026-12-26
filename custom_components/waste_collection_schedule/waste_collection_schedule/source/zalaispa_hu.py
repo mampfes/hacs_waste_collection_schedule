@@ -1,4 +1,4 @@
-"""ZALAISPA Nonprofit Zrt. (western Hungary: Zala county and nearby).
+"""ZALAISPA Regionális Hulladékgazdálkodási és Környezetvédelmi Nonprofit Zrt. (western Hungary: Zala county and nearby).
 
 The collection schedule page lists every settlement in one table: the first
 cell names the calendar ("Alsóújlak hulladékszállítási naptár 2026"), the
@@ -87,9 +87,11 @@ def _calendars(response: Any, *_keys: Any, **params: Any) -> list[str]:
 
 @final
 class Source(BaseSource):
-    TITLE = "ZALAISPA Nonprofit Zrt."
+    TITLE = (
+        "ZALAISPA Regionális Hulladékgazdálkodási és Környezetvédelmi Nonprofit Zrt."
+    )
     DESCRIPTION = (
-        "Source for ZALAISPA Nonprofit Zrt. waste calendars: settlements around "
+        "Source for ZALAISPA Regionális Hulladékgazdálkodási és Környezetvédelmi Nonprofit Zrt. waste calendars: settlements around "
         "Zalaszentgrót, Hévíz and Keszthely in Zala county and around Rum, "
         "Hungary."
     )
