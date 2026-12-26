@@ -3812,6 +3812,7 @@ def test_republic_services_holiday_before_next_service_day(statuses, expected):
         "productDescription": "WASTE CART",
         "serviceStartDate": "2021-07-16",
         "fridayPickups": 1,
+        "numberOfPickupsPeriodUnit": "W",
         "numberOfPickupsPeriodLength": 1,
         "nextServiceDays": ["2027-01-01"],
     }
@@ -3835,7 +3836,7 @@ def test_republic_services_holiday_before_next_service_day(statuses, expected):
     assert dates == ([expected] if expected else [])
 
 
-def test_republic_services_keeps_first_visible_week_and_filters_carts():
+def test_republic_services_adjusts_new_year_and_filters_carts():
     from datetime import datetime
     from zoneinfo import ZoneInfo
 
@@ -3846,6 +3847,7 @@ def test_republic_services_keeps_first_visible_week_and_filters_carts():
         "containerCategory": "Residential",
         "productDescription": "WASTE CART",
         "fridayPickups": 1,
+        "numberOfPickupsPeriodUnit": "W",
         "numberOfPickupsPeriodLength": 1,
         "nextServiceDays": ["2027-01-01"],
         "serviceCloseDate": "2027-01-05",
@@ -3899,3 +3901,103 @@ def test_phila_gov_keeps_listing_collections_across_the_new_year(today, last):
         entries = Source(**Source.TEST_CASES[case]).fetch()
 
     assert max(entry.date for entry in entries) == last
+
+
+@pytest.mark.parametrize(
+    ("today", "weekday", "seed", "period", "unit", "holiday", "move", "expected"),
+    [
+        (
+            "2026-12-20",
+            "saturday",
+            "2026-12-26",
+            1,
+            "W",
+            "2027-01-01",
+            None,
+            ["2026-12-26", "2027-01-03", "2027-01-09"],
+        ),
+        (
+            "2026-06-20",
+            "monday",
+            "2026-06-22",
+            1,
+            "W",
+            "2026-07-04",
+            None,
+            ["2026-06-22", "2026-06-29", "2026-07-06"],
+        ),
+        (
+            "2027-08-20",
+            "monday",
+            "2027-08-23",
+            1,
+            "W",
+            "2027-09-06",
+            "2027-09-04",
+            ["2027-08-23", "2027-08-30", "2027-09-04"],
+        ),
+        (
+            "2026-12-07",
+            "monday",
+            "2026-12-07",
+            3,
+            "Week",
+            None,
+            None,
+            ["2026-12-07", "2026-12-28", "2027-01-18"],
+        ),
+        (
+            "2027-03-01",
+            "sunday",
+            "2027-03-07",
+            2,
+            "W",
+            None,
+            None,
+            ["2027-03-07", "2027-03-21"],
+        ),
+        ("2027-03-01", "sunday", "2027-03-07", 1, "M", None, None, ["2027-03-07"]),
+        (
+            "2027-01-03",
+            "saturday",
+            "2027-01-09",
+            1,
+            "W",
+            "2027-01-01",
+            None,
+            ["2027-01-03", "2027-01-09"],
+        ),
+    ],
+)
+def test_republic_services_week_boundaries(
+    today, weekday, seed, period, unit, holiday, move, expected
+):
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+
+    from waste_collection_schedule.service.RepublicServicesCalendar import _schedule
+
+    now = datetime.fromisoformat(today).replace(tzinfo=ZoneInfo("America/Los_Angeles"))
+    cart = {
+        "nextServiceDays": [seed],
+        "numberOfPickupsPeriodLength": period,
+        "numberOfPickupsPeriodUnit": unit,
+        weekday + "Pickups": 1,
+    }
+    rows = []
+    if holiday:
+        rows.append(
+            {
+                "date": holiday,
+                "LOB": "Residential",
+                "description": "Service Moved" if move else "One Day Delay",
+                "serviceImpacted": True,
+                "altPickUpDate": move,
+            }
+        )
+    dates = sorted(
+        day.isoformat() for day, _ in _schedule({"residential": [cart]}, rows, now)
+    )
+    assert dates[: len(expected)] == expected
+    if unit == "M":
+        assert dates == expected
