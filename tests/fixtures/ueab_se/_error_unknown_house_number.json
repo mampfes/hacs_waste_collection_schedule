@@ -1,0 +1,31 @@
+{
+  "recorded_at": "2026-12-26",
+  "interactions": [
+    {
+      "key": "GET https://ulricehamn.avfallsapp.se/api/widget/nova/v1/next-pickup/search eb67f35c53",
+      "method": "GET",
+      "url": "https://ulricehamn.avfallsapp.se/api/widget/nova/v1/next-pickup/search",
+      "final_url": "https://ulricehamn.avfallsapp.se/api/widget/nova/v1/next-pickup/search?address=J%C3%A4rnv%C3%A4gstorget+999",
+      "body": "{\"params\":[[\"address\",\"J\u00e4rnv\u00e4gstorget 999\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "x-powered-by": "PHP/8.3.38",
+        "cache-control": "no-cache, private",
+        "content-type": "application/json",
+        "access-control-allow-origin": "*",
+        "content-length": "6",
+        "content-encoding": "br",
+        "vary": "Accept-Encoding",
+        "date": "Sat, 26 Dec 2026 12:07:06 GMT",
+        "server": "LiteSpeed",
+        "alt-svc": "h3=\":443\"; ma=2592000, h3-29=\":443\"; ma=2592000"
+      },
+      "content_b64": "W10="
+    }
+  ],
+  "expected_error": {
+    "type": "SourceArgumentNotFound",
+    "message": "We could not find values for the argument 'address' with the value 'J\u00e4rnv\u00e4gstorget 999', please check the spelling and try again."
+  }
+}

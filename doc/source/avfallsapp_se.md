@@ -33,7 +33,6 @@ The following providers are known to use Avfallsapp but do not expose the
 `gullspang`: Gullspång
 `molndal`: Mölndal
 `soderhamn`: Söderhamn
-`ulricehamn`: Ulricehamn
 <!--End of service section-->
 
 ## Current un-supported generic service providers (Companies?)
