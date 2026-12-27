@@ -1,4 +1,3 @@
-import datetime
 from typing import Any, ClassVar, final
 
 from waste_collection_schedule import waste_types as wt
@@ -96,13 +95,8 @@ _CODE_TYPES: dict[str, wt.WasteType | list[wt.WasteType]] = {
 }
 
 
-# Map Swedish month names to month numbers.
 def _autocomplete_params(address: str, **_: Any) -> dict:
-    return {
-        "svar": address,
-        "limit": "500",
-        "timestamp": str(int(datetime.datetime.now().timestamp() * 1000)),
-    }
+    return {"svar": address, "limit": "500"}
 
 
 def _pick_address(response, address: str, kundNr=0, **_: Any) -> tuple:
