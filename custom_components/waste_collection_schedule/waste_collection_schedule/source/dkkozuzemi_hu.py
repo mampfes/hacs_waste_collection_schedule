@@ -52,6 +52,12 @@ def _calendars(response: Any, *_keys: Any, **params: Any) -> list[str]:
         raise ValueError(f"no street or calendar list on {response.url}")
     for area in set(calendars).difference(*streets.values()):
         streets[area] = {area}
+    # "Duna sor" and "Duna-sor" are two streets in two districts, but equal once
+    # normalised: give both names both districts, so that the district is asked.
+    merged: dict[str, set[str]] = {}
+    for name, found in streets.items():
+        streets[name] = merged.setdefault(dunakeszi.street_key(name), found)
+        streets[name].update(found)
 
     areas = lookups.resolve(
         streets,
@@ -97,6 +103,7 @@ class Source(BaseSource):
         "Nagykert utca": {"street": "Nagykert utca"},
         "Rákóczi út": {"street": "Rákóczi út", "district": "Határ utcai körzet"},
         "Fő út páratlan oldal": {"street": "Fő út páratlan oldal"},
+        "Duna-sor": {"street": "Duna-sor", "district": "Liget utcai körzet"},
     }
 
     ERROR_TEST_CASES: ClassVar[dict] = {
