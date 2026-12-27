@@ -1,14 +1,16 @@
 {
-  "recorded_at": "2026-07-11",
+  "recorded_at": "2026-12-27",
   "interactions": [
     {
       "key": "GET https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates b91ea4aee8",
       "method": "GET",
       "url": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates",
+      "final_url": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?SingleLine=301+King+St%2C+Alexandria%2C+VA+22314&outSR=%7B%22wkid%22%3A+4326%7D&maxLocations=1&f=json",
+      "body": "{\"params\":[[\"SingleLine\",\"301 King St, Alexandria, VA 22314\"],[\"f\",\"json\"],[\"maxLocations\",\"1\"],[\"outSR\",\"{\\\"wkid\\\": 4326}\"]]}",
       "status": 200,
       "encoding": "UTF-8",
       "headers": {
-        "Date": "Sat, 11 Jul 2026 06:30:24 GMT",
+        "Date": "Sun, 27 Dec 2026 20:03:42 GMT",
         "Content-Type": "application/json;charset=UTF-8",
         "Content-Length": "219",
         "Connection": "keep-alive",
@@ -17,7 +19,7 @@
         "ETag": "\"16274d65\"",
         "Content-Encoding": "gzip",
         "Cache-Control": "max-age=300",
-        "X-Cached": "HIT",
+        "X-Cached": "MISS",
         "Vary": "Origin,Accept-Encoding",
         "Strict-Transport-Security": "max-age=63072000"
       },
@@ -27,6 +29,8 @@
       "key": "GET https://maps.alexandriava.gov/alexmaps/rest/services/alx311Info/MapServer/3/query 056a5fabd3",
       "method": "GET",
       "url": "https://maps.alexandriava.gov/alexmaps/rest/services/alx311Info/MapServer/3/query",
+      "final_url": "https://maps.alexandriava.gov/alexmaps/rest/services/alx311Info/MapServer/3/query?outFields=DAYSERVED&returnGeometry=false&f=json&geometry=%7B%22x%22%3A+-77.042964937651%2C+%22y%22%3A+38.805233109186%7D&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&inSR=4326",
+      "body": "{\"params\":[[\"f\",\"json\"],[\"geometry\",\"{\\\"x\\\": -77.042964937651, \\\"y\\\": 38.805233109186}\"],[\"geometryType\",\"esriGeometryPoint\"],[\"inSR\",\"4326\"],[\"outFields\",\"DAYSERVED\"],[\"returnGeometry\",\"false\"],[\"spatialRel\",\"esriSpatialRelIntersects\"]]}",
       "status": 200,
       "encoding": "UTF-8",
       "headers": {
@@ -40,7 +44,7 @@
         "X-XSS-Protection": "1; mode=block",
         "X-AspNet-Version": "4.0.30319",
         "X-Powered-By": "ASP.NET",
-        "Date": "Sat, 11 Jul 2026 06:30:22 GMT",
+        "Date": "Sun, 27 Dec 2026 20:03:43 GMT",
         "Content-Length": "150"
       },
       "content_b64": "eyJkaXNwbGF5RmllbGROYW1lIjoiREFZU0VSVkVEIiwiZmllbGRBbGlhc2VzIjp7IkRBWVNFUlZFRCI6IkRBWVNFUlZFRCJ9LCJmaWVsZHMiOlt7Im5hbWUiOiJEQVlTRVJWRUQiLCJ0eXBlIjoiZXNyaUZpZWxkVHlwZVN0cmluZyIsImFsaWFzIjoiREFZU0VSVkVEIiwibGVuZ3RoIjoxMH1dLCJmZWF0dXJlcyI6W3siYXR0cmlidXRlcyI6eyJEQVlTRVJWRUQiOiJNb25kYXkifX1dfQ=="
@@ -49,6 +53,8 @@
       "key": "GET https://maps.alexandriava.gov/alexmaps/rest/services/alx311Info/MapServer/2/query 3543cf805c",
       "method": "GET",
       "url": "https://maps.alexandriava.gov/alexmaps/rest/services/alx311Info/MapServer/2/query",
+      "final_url": "https://maps.alexandriava.gov/alexmaps/rest/services/alx311Info/MapServer/2/query?outFields=PICKUPDAY&returnGeometry=false&f=json&geometry=%7B%22x%22%3A+-77.042964937651%2C+%22y%22%3A+38.805233109186%7D&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&inSR=4326",
+      "body": "{\"params\":[[\"f\",\"json\"],[\"geometry\",\"{\\\"x\\\": -77.042964937651, \\\"y\\\": 38.805233109186}\"],[\"geometryType\",\"esriGeometryPoint\"],[\"inSR\",\"4326\"],[\"outFields\",\"PICKUPDAY\"],[\"returnGeometry\",\"false\"],[\"spatialRel\",\"esriSpatialRelIntersects\"]]}",
       "status": 200,
       "encoding": "UTF-8",
       "headers": {
@@ -62,7 +68,7 @@
         "X-XSS-Protection": "1; mode=block",
         "X-AspNet-Version": "4.0.30319",
         "X-Powered-By": "ASP.NET",
-        "Date": "Sat, 11 Jul 2026 06:30:24 GMT",
+        "Date": "Sun, 27 Dec 2026 20:03:45 GMT",
         "Content-Length": "150"
       },
       "content_b64": "eyJkaXNwbGF5RmllbGROYW1lIjoiUElDS1VQREFZIiwiZmllbGRBbGlhc2VzIjp7IlBJQ0tVUERBWSI6IlBJQ0tVUERBWSJ9LCJmaWVsZHMiOlt7Im5hbWUiOiJQSUNLVVBEQVkiLCJ0eXBlIjoiZXNyaUZpZWxkVHlwZVN0cmluZyIsImFsaWFzIjoiUElDS1VQREFZIiwibGVuZ3RoIjoxMH1dLCJmZWF0dXJlcyI6W3siYXR0cmlidXRlcyI6eyJQSUNLVVBEQVkiOiJNb25kYXkifX1dfQ=="
@@ -71,23 +77,25 @@
       "key": "GET https://maps.alexandriava.gov/alexmaps/rest/services/alx311Info/MapServer/16/query d1190cda17",
       "method": "GET",
       "url": "https://maps.alexandriava.gov/alexmaps/rest/services/alx311Info/MapServer/16/query",
+      "final_url": "https://maps.alexandriava.gov/alexmaps/rest/services/alx311Info/MapServer/16/query?outFields=PassDate&returnGeometry=false&f=json&geometry=%7B%22x%22%3A+-77.042964937651%2C+%22y%22%3A+38.805233109186%7D&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&inSR=4326",
+      "body": "{\"params\":[[\"f\",\"json\"],[\"geometry\",\"{\\\"x\\\": -77.042964937651, \\\"y\\\": 38.805233109186}\"],[\"geometryType\",\"esriGeometryPoint\"],[\"inSR\",\"4326\"],[\"outFields\",\"PassDate\"],[\"returnGeometry\",\"false\"],[\"spatialRel\",\"esriSpatialRelIntersects\"]]}",
       "status": 200,
       "encoding": "UTF-8",
       "headers": {
         "Cache-Control": "private, must-revalidate, max-age=0",
         "Content-Type": "application/json;charset=UTF-8",
         "Content-Encoding": "gzip",
-        "ETag": "cffc8602",
+        "ETag": "4734dd9e",
         "Vary": "Origin",
         "Server": "Microsoft-IIS/10.0, ",
         "X-Content-Type-Options": "nosniff",
         "X-XSS-Protection": "1; mode=block",
         "X-AspNet-Version": "4.0.30319",
         "X-Powered-By": "ASP.NET",
-        "Date": "Sat, 11 Jul 2026 06:30:26 GMT",
-        "Content-Length": "170"
+        "Date": "Sun, 27 Dec 2026 20:03:45 GMT",
+        "Content-Length": "169"
       },
-      "content_b64": "eyJkaXNwbGF5RmllbGROYW1lIjoiWk9ORSIsImZpZWxkQWxpYXNlcyI6eyJQYXNzRGF0ZSI6IlBhc3NEYXRlIn0sImZpZWxkcyI6W3sibmFtZSI6IlBhc3NEYXRlIiwidHlwZSI6ImVzcmlGaWVsZFR5cGVEYXRlIiwiYWxpYXMiOiJQYXNzRGF0ZSIsImxlbmd0aCI6OH1dLCJmZWF0dXJlcyI6W3siYXR0cmlidXRlcyI6eyJQYXNzRGF0ZSI6MTc2MjczMjgwMDAwMH19LHsiYXR0cmlidXRlcyI6eyJQYXNzRGF0ZSI6MTc2NTQxMTIwMDAwMH19LHsiYXR0cmlidXRlcyI6eyJQYXNzRGF0ZSI6MTc2ODM0ODgwMDAwMH19XX0="
+      "content_b64": "eyJkaXNwbGF5RmllbGROYW1lIjoiWk9ORSIsImZpZWxkQWxpYXNlcyI6eyJQYXNzRGF0ZSI6IlBhc3NEYXRlIn0sImZpZWxkcyI6W3sibmFtZSI6IlBhc3NEYXRlIiwidHlwZSI6ImVzcmlGaWVsZFR5cGVEYXRlIiwiYWxpYXMiOiJQYXNzRGF0ZSIsImxlbmd0aCI6OH1dLCJmZWF0dXJlcyI6W3siYXR0cmlidXRlcyI6eyJQYXNzRGF0ZSI6MTc5NDE4MjQwMDAwMH19LHsiYXR0cmlidXRlcyI6eyJQYXNzRGF0ZSI6MTc5NzIwNjQwMDAwMH19LHsiYXR0cmlidXRlcyI6eyJQYXNzRGF0ZSI6MTc5OTg4NDgwMDAwMH19XX0="
     }
   ]
 }

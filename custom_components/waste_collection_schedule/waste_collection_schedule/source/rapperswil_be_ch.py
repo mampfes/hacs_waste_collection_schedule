@@ -66,5 +66,6 @@ class Source(BaseSource):
             "Hauskehricht": wt.GENERAL_WASTE,
             "Grüngut": wt.ORGANIC,
             "Papier und Karton": wt.PAPER,
+            "Weihnachtsbäume": wt.GARDEN_WASTE,
         }
     )

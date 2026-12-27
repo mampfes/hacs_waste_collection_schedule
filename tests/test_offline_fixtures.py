@@ -92,13 +92,13 @@ def _by_source(fixtures):
 #    back, which is what a request-building regression looks like.
 #
 #    Unlike the ratchet this figure is not exactly reproducible. Measured
-#    over the full tree it currently lands around 110, because two
+#    over the full tree it currently lands around 100, because two
 #    sources do not issue identical requests twice: app_abfallplus_de puts a
 #    fresh uuid4 in its POST body (AppAbfallplusDe._client), and lobbe_app
 #    varies by one on three cassettes. Nine cassettes are involved, so the
 #    ceiling carries a margin of that order and no more. Never raise it for any
 #    other reason: a refactor that unpins a source adds far more than nine.
-FALLBACK_BUDGET = 119
+FALLBACK_BUDGET = 109
 
 # Cassettes this run replayed to completion. The ceiling is only meaningful over
 # a full pass, so a filtered run (``-k``) or one with a failing replay skips it

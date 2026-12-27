@@ -27,6 +27,7 @@ class Source(BaseSource):
     URL = _BASE_URL
     COUNTRY = "de"
     WASTE_TYPES: ClassVar[list] = [
+        wt.GARDEN_WASTE,
         wt.GENERAL_WASTE,
         wt.ORGANIC,
         wt.PAPER,

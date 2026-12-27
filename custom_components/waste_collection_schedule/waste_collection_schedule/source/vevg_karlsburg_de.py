@@ -139,6 +139,7 @@ class Source(BaseSource):
         type_value_map={
             "restmülltonne": wt.GENERAL_WASTE,
             "gelben säcke": wt.RECYCLABLES,
+            "gelben tonne": wt.RECYCLABLES,
             "papiertonne": wt.PAPER,
             "mobile schadstoffsammlung": wt.HAZARDOUS,
         },

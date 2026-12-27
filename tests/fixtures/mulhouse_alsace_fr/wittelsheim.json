@@ -1,19 +1,23 @@
 {
-  "recorded_at": "2026-06-21",
+  "recorded_at": "2026-12-27",
   "interactions": [
     {
       "key": "GET https://data.mulhouse-alsace.fr/api/explore/v2.1/catalog/datasets/m2a_collecte-en-porte-a-porte-des-dechets-menagers_m2a/records a050162471",
       "method": "GET",
       "url": "https://data.mulhouse-alsace.fr/api/explore/v2.1/catalog/datasets/m2a_collecte-en-porte-a-porte-des-dechets-menagers_m2a/records",
+      "final_url": "https://data.mulhouse-alsace.fr/api/explore/v2.1/catalog/datasets/m2a_collecte-en-porte-a-porte-des-dechets-menagers_m2a/records?where=com_nom%3D%22Wittelsheim%22&limit=100",
+      "body": "{\"params\":[[\"limit\",\"100\"],[\"where\",\"com_nom=\\\"Wittelsheim\\\"\"]]}",
       "status": 200,
       "encoding": "utf-8",
       "headers": {
         "server": "openresty",
-        "date": "Sun, 21 Jun 2026 12:15:44 GMT",
+        "date": "Sun, 27 Dec 2026 20:03:46 GMT",
         "content-type": "application/json; charset=utf-8",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
         "x-ratelimit-remaining": "4999",
         "x-ratelimit-limit": "5000",
-        "x-ratelimit-reset": "2026-06-22 00:00:00+00:00",
+        "x-ratelimit-reset": "2026-12-28 00:00:00+00:00",
         "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
         "vary": "Accept-Language, Cookie, Host",
         "content-language": "fr-fr",

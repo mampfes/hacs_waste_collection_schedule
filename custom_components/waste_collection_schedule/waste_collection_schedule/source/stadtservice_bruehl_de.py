@@ -106,5 +106,8 @@ class Source(BaseSource):
     )
     transform = ICSTransformer(
         clean=_clean_type,
-        type_value_map={"Straßenlaub": wt.GARDEN_WASTE},
+        type_value_map={
+            "Straßenlaub": wt.GARDEN_WASTE,
+            "Weihnachsbäume": wt.GARDEN_WASTE,  # sic
+        },
     )

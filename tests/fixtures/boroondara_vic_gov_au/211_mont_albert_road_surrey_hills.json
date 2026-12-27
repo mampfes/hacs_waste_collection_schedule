@@ -1,14 +1,16 @@
 {
-  "recorded_at": "2026-07-11",
+  "recorded_at": "2026-12-27",
   "interactions": [
     {
       "key": "GET https://cdn.boroondara.vic.gov.au/binday/js/main-v2.min.js ",
       "method": "GET",
       "url": "https://cdn.boroondara.vic.gov.au/binday/js/main-v2.min.js",
+      "final_url": "https://cdn.boroondara.vic.gov.au/binday/js/main-v2.min.js",
+      "body": "",
       "status": 200,
       "encoding": "utf-8",
       "headers": {
-        "date": "Sat, 11 Jul 2026 06:47:53 GMT",
+        "date": "Sun, 27 Dec 2026 19:57:25 GMT",
         "server": "Apache",
         "last-modified": "Tue, 16 Dec 2025 01:09:32 GMT",
         "accept-ranges": "bytes",
@@ -21,23 +23,25 @@
       "key": "GET https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates 8756e273da",
       "method": "GET",
       "url": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates",
+      "final_url": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?SingleLine=211+Mont+Albert+Road%2C+Surrey+Hills%2C+Victoria%2C+Australia&outSR=%7B%22wkid%22%3A+4326%7D&maxLocations=1&f=json",
+      "body": "{\"params\":[[\"SingleLine\",\"211 Mont Albert Road, Surrey Hills, Victoria, Australia\"],[\"f\",\"json\"],[\"maxLocations\",\"1\"],[\"outSR\",\"{\\\"wkid\\\": 4326}\"]]}",
       "status": 200,
       "encoding": "UTF-8",
       "headers": {
-        "Date": "Sat, 11 Jul 2026 06:47:54 GMT",
+        "Date": "Sun, 27 Dec 2026 19:57:27 GMT",
         "Content-Type": "application/json;charset=UTF-8",
         "Content-Length": "237",
         "Connection": "keep-alive",
         "X-Content-Type-Options": "nosniff",
         "Server": "ArcGIS Online",
-        "ETag": "\"8cdf19e0\"",
+        "ETag": "\"8bbaf518\"",
         "Content-Encoding": "gzip",
         "Cache-Control": "max-age=300",
         "X-Cached": "MISS",
         "Vary": "Origin,Accept-Encoding",
         "Strict-Transport-Security": "max-age=63072000"
       },
-      "content_b64": "eyJzcGF0aWFsUmVmZXJlbmNlIjp7IndraWQiOjQzMjYsImxhdGVzdFdraWQiOjQzMjZ9LCJjYW5kaWRhdGVzIjpbeyJhZGRyZXNzIjoiMjExIE1vbnQgQWxiZXJ0IFJvYWQsIFN1cnJleSBIaWxscywgTWVsYm91cm5lLCBWaWN0b3JpYSwgMzEyNyIsImxvY2F0aW9uIjp7IngiOjE0NS4wODgyODA4NjA4NDEsInkiOi0zNy44MTg5ODM3NjQzMDN9LCJzY29yZSI6MTAwLCJhdHRyaWJ1dGVzIjp7fSwiZXh0ZW50Ijp7InhtaW4iOjE0NS4wODcyODA4NjA4NDEsInltaW4iOi0zNy44MTk5ODM3NjQzMDMsInhtYXgiOjE0NS4wODkyODA4NjA4NDEsInltYXgiOi0zNy44MTc5ODM3NjQzMDN9fV19"
+      "content_b64": "eyJzcGF0aWFsUmVmZXJlbmNlIjp7IndraWQiOjQzMjYsImxhdGVzdFdraWQiOjQzMjZ9LCJjYW5kaWRhdGVzIjpbeyJhZGRyZXNzIjoiMjExIE1vbnQgQWxiZXJ0IFJvYWQsIFN1cnJleSBIaWxscywgTWVsYm91cm5lLCBWaWN0b3JpYSwgMzEyNyIsImxvY2F0aW9uIjp7IngiOjE0NS4wODgyNTc5NzgyNDYsInkiOi0zNy44MTkwOTk5NzkzOTF9LCJzY29yZSI6MTAwLCJhdHRyaWJ1dGVzIjp7fSwiZXh0ZW50Ijp7InhtaW4iOjE0NS4wODcyNTc5NzgyNDYsInltaW4iOi0zNy44MjAwOTk5NzkzOTEsInhtYXgiOjE0NS4wODkyNTc5NzgyNDYsInltYXgiOi0zNy44MTgwOTk5NzkzOTF9fV19"
     }
   ]
 }

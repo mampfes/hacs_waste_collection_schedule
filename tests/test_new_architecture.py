@@ -10463,7 +10463,6 @@ class TestRegionsFromYaml:
 # --------------------------------------------------------------------------- #
 
 CASES_AWAITING_CASSETTE = {
-    "1coast_com_au::56_everglades_cr_woy_woy_central_coast_2256",
     "a_region_ch::tuebach",
     "a_region_ch::wolfhalden",
     "abfallnavi_de::nds_norderstedt_friedrichsgaber_weg_house_number_range_as_street",
@@ -10491,7 +10490,6 @@ CASES_AWAITING_CASSETTE = {
     "ics::utf_8_sig_utf_8_with_bom",
     "jumomind_de::mymuell_senden_birkenweg",
     "junker_app::san_giovanni_teatino_zona_a",
-    "junker_app::scalea",
     "junker_app::unione_dei_comuni_di_valmalenco_boroneddu",
     "oberndorf_schwanenstadt_at::bergstra_e_5",
     "wellington_govt_nz::chelsea_st",

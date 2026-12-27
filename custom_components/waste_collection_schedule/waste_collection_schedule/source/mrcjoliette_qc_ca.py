@@ -41,6 +41,7 @@ _TYPE_MAP = {
     "bac_brun": wt.ORGANIC,
     "bac_noir": wt.GENERAL_WASTE,
     "encombrants": wt.BULKY_WASTE,
+    "sapins": wt.GARDEN_WASTE,
     "residus_verts": wt.GARDEN_WASTE,
 }
 

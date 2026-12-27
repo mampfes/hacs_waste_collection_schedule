@@ -30,6 +30,8 @@ class Source(BaseSource):
     # Canonical types observed in the calendar feed; the cleaned German labels
     # resolve through the shared multilingual vocabulary.
     WASTE_TYPES: ClassVar[list] = [
+        wt.BULKY_WASTE,
+        wt.GARDEN_WASTE,
         wt.GENERAL_WASTE,
         wt.ORGANIC,
         wt.PAPER,

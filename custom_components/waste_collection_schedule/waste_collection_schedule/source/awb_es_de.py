@@ -170,6 +170,7 @@ class Source(BaseSource):
             "biotonne": wt.ORGANIC,
             "gelbe/r sack/tonne": wt.RECYCLABLES,
             "papiersammlung (vereine)": wt.PAPER,
+            "warentauschtag": None,  # swap day, not a collection
             "restmüll 2-wöchentlich": wt.GENERAL_WASTE,
             "restmüll 4-wöchentlich": wt.GENERAL_WASTE,
         }
