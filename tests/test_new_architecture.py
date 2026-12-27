@@ -10490,7 +10490,6 @@ CASES_AWAITING_CASSETTE = {
     "ics::utf_8_sig_utf_8_with_bom",
     "jumomind_de::mymuell_senden_birkenweg",
     "oberndorf_schwanenstadt_at::bergstra_e_5",
-    "wellington_govt_nz::chelsea_st",
 }
 
 
