@@ -95,6 +95,28 @@ TYPE_VALUE_MAP = {
     "wielkogabaryty i zseie": wt.BULKY_WASTE,
     "gabaryty": wt.BULKY_WASTE,
     "choinki": wt.GARDEN_WASTE,
+    # Ukrainian names, sent for language "uk".
+    "термін платежу": None,
+    "змішані відходи": wt.GENERAL_WASTE,
+    "біо": wt.ORGANIC,
+    "сегреговані відходи": wt.RECYCLABLES,
+    "великогабарит": wt.BULKY_WASTE,
+    "ялинки": wt.GARDEN_WASTE,
+    "одяг і текстиль": wt.TEXTILES,
+    # Russian names, sent for language "ru".
+    "срок платежа": None,
+    "смешанные отходы": wt.GENERAL_WASTE,
+    "био": wt.ORGANIC,
+    "сегрегированные отходы": wt.RECYCLABLES,
+    "крупногабарит": wt.BULKY_WASTE,
+    "ёлки": wt.GARDEN_WASTE,
+    "одежда и текстиль": wt.TEXTILES,
+    # English names, sent for language "en".
+    "payment date": None,
+    "non-recyclable waste": wt.GENERAL_WASTE,
+    "segregated waste": wt.RECYCLABLES,
+    "large-size waste": wt.BULKY_WASTE,
+    "clothing and textiles": wt.TEXTILES,
     "drzewka świąteczne": wt.GARDEN_WASTE,
     "odpady zielone": wt.GARDEN_WASTE,
     "zielone": wt.GARDEN_WASTE,
@@ -164,29 +186,12 @@ class Source(BaseSource):
             "street": "Bartnicza",
             "house_number": "9",
             "district": "Częstochowa",
-            "additional_sides_matcher": "Szkło (1 x miesiąc)",
-            "g1": "Firmy (5 fakcji + popiół 2,3,4 x mc)",
-            "g2": "Zmieszane (5 x miesiąc)",
-            "g3": "Bio (3 x miesiąc)",
-            "g4": "Metale i Tworzywa (4 x miesiąc)",
-            "g5": "Papier (1 x miesiąc)",
         },
         "Simple test case": {
             "town": "Krzeszowice",
             "street": "Wyki",
             "house_number": "1",
             "additional_sides_matcher": "Zabudowa jednorodzinna",
-        },
-        "Sides multi test case": {
-            "town": "Częstochowa",
-            "house_number": "1",
-            "street": "Boczna",
-            "g1": "Firmy (5 frakcji)",
-            "g2": "Zmieszane (5 x miesiąc)",
-            "g3": "Bio (3 x miesiąc)",
-            "g4": "Metale i Tworzywa (2 x miesiąc)",
-            "g5": "Papier (4 x miesiąc)",
-            "additional_sides_matcher": "Szkło (4 x miesiąc)",
         },
         "Sides test case": {
             "town": "Częstochowa",
@@ -234,7 +239,7 @@ class Source(BaseSource):
             "street": "Buczków",
             "house_number": "1",
             "app": "eco-przyszlosc",
-            "additional_sides_matcher": "Zabudowa wielolokalowa i niezamieszkała o zwiększonej częstotliwości",
+            "additional_sides_matcher": "Zabudowa wielolokalowa",
         },
         "Rzeszów, Krakowska 317E (individual customers, range match numberFrom=16)": {
             "town": "Rzeszów",
@@ -248,7 +253,7 @@ class Source(BaseSource):
             "town": "Krzeszowice",
             "street": "Wyki",
             "house_number": "1",
-            "additional_sides_matcher": "Заміська забудова",
+            "additional_sides_matcher": "Zabudowa jednorodzinna",
             "language": "uk",
         },
         "Sławków (mixed sides: empty + non-empty, no matcher)": {
@@ -275,6 +280,17 @@ class Source(BaseSource):
             "house_number": "200",
             "additional_sides_matcher": "Zabudowa jednorodzinna",
             "region": "Nowy Ramiszów",
+        },
+    }
+
+    ERROR_TEST_CASES: ClassVar[dict] = {
+        # Częstochowa used to offer these choices and now has a single schedule.
+        "Outdated sides matcher": {
+            "town": "Częstochowa",
+            "house_number": "1",
+            "street": "Boczna",
+            "g1": "Firmy (5 frakcji)",
+            "additional_sides_matcher": "Szkło (4 x miesiąc)",
         },
     }
 
