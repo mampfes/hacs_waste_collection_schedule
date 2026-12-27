@@ -17,7 +17,13 @@ point (lat/lng):
       filter. ``PoziWfsRetriever`` issues both requests; ``PoziWfsParser``
       extracts the matching feature's properties (no I/O).
 
-Both parsers return the matching zone's ``properties`` dict as a 0- or
+  WFS address lookup (e.g. Bathurst):
+      The layer holds one feature per property, with its address as an
+      attribute, so no geocoding is needed. ``PoziAddressRetriever`` asks for
+      the properties matching the house number, street and suburb;
+      ``PoziAddressParser`` picks the property (no I/O).
+
+The parsers return the matching zone's ``properties`` dict as a 0- or
 1-item list (``[]`` when the point matched nothing), for a source's
 ``preprocess = preprocessors.RecurrenceExpander(_describe)`` to expand into
 concrete collection dates. An address/lookup source built on either
@@ -29,11 +35,16 @@ instead of a silently-empty schedule.
 from __future__ import annotations
 
 import logging
+import re
 from collections.abc import Callable
 from typing import TYPE_CHECKING, Any, TypedDict
+from xml.sax.saxutils import escape
 
 from waste_collection_schedule import response_shape
-from waste_collection_schedule.exceptions import SourceArgumentNotFound
+from waste_collection_schedule.exceptions import (
+    SourceArgumentNotFound,
+    SourceArgumentNotFoundWithSuggestions,
+)
 from waste_collection_schedule.parsers import Parser
 from waste_collection_schedule.retrievers import RetrieverFunc
 
@@ -378,3 +389,140 @@ class PoziWfsParser(Parser["list[dict[str, Any]]"]):
         props = features[0].get("properties", {})
         _LOGGER.debug("WFS query matched: %s", props)
         return [props]
+
+
+# --------------------------------------------------------------------------- #
+# WFS address lookup (one feature per property)
+# --------------------------------------------------------------------------- #
+
+
+def _street_address(value: str) -> str:
+    """The house number and street of an address, without a suburb after a comma."""
+    return " ".join(value.split(",")[0].split())
+
+
+class PoziAddressRetriever(RetrieverFunc):
+    """Query a Pozi WFS layer that holds one feature per property, by address.
+
+    The street type is left out of the query, because the layer spells it out
+    ("Street") where users often abbreviate it ("St"). Returns the raw HTTP
+    Response; pair with :class:`PoziAddressParser`, which picks the property.
+
+    Args:
+        base_url: WFS URL, or a ``callable(source) -> str`` looking it up live
+            (see :class:`PoziDatasetProxyUrl`).
+        typename: WFS typename / layer name (e.g. 'Waste_Collections').
+        address: ``source.params`` field with the house number and street.
+        suburb: ``source.params`` field with the suburb.
+        address_property: Feature property holding the full address.
+        max_features: Upper limit of properties to return.
+        timeout: Request timeout in seconds.
+    """
+
+    def __init__(
+        self,
+        base_url: str | Callable[[BaseSource], str],
+        typename: str,
+        *,
+        address: str = "address",
+        suburb: str = "suburb",
+        address_property: str = "Address",
+        max_features: int = 50,
+        timeout: int = 20,
+    ):
+        self.base_url = base_url
+        self.typename = typename
+        self.address = address
+        self.suburb = suburb
+        self.address_property = address_property
+        self.max_features = max_features
+        self.timeout = timeout
+
+    def _pattern(self, source: BaseSource) -> str:
+        words = _street_address(source.params[self.address]).split()
+        if len(words) > 2:
+            words = words[:-1]
+        suburb = source.params[self.suburb].split()
+        # Wildcards inside the suburb: the data is not consistent about spaces.
+        return "%".join([" ".join(words) + " ", *suburb, ""])
+
+    def __call__(self, source: BaseSource) -> Response:
+        wfs_filter = (
+            "<Filter>"
+            '<PropertyIsLike wildCard="%" singleChar="_" escapeChar="!" '
+            'matchCase="false">'
+            f"<PropertyName>{self.address_property}</PropertyName>"
+            f"<Literal>{escape(self._pattern(source))}</Literal>"
+            "</PropertyIsLike>"
+            "</Filter>"
+        )
+        base_url = self.base_url(source) if callable(self.base_url) else self.base_url
+        return source.session.get(
+            base_url,
+            params={
+                "SERVICE": "WFS",
+                "REQUEST": "GetFeature",
+                "VERSION": "1.1.0",
+                "TYPENAME": self.typename,
+                "OUTPUTFORMAT": "application/json",
+                "MAXFEATURES": str(self.max_features),
+                "FILTER": wfs_filter,
+            },
+            timeout=self.timeout,
+        )
+
+
+class PoziAddressParser(Parser["list[dict[str, Any]]"]):
+    """Pick the property the user means from a :class:`PoziAddressRetriever` reply.
+
+    A property whose address starts with what the user entered wins ("230 Howick
+    St" for "230 Howick Street"). Otherwise the only match is taken, and several
+    are offered as suggestions rather than guessing, without the suburb so that
+    one can be entered as it is. Returns the ``properties`` as a 1-item list.
+    """
+
+    def __init__(
+        self,
+        address: str = "address",
+        suburb: str = "suburb",
+        address_property: str = "Address",
+    ):
+        self.address = address
+        self.suburb = suburb
+        self.address_property = address_property
+
+    def __call__(
+        self,
+        response: Response,
+        source: BaseSource | None = None,
+    ) -> list[dict[str, Any]]:
+        response.raise_for_status()
+        data = response_shape.validate(
+            response.json(),
+            _FeatureCollection,
+            source_name=response_shape.source_name(source),
+        )
+        found: dict[str, dict[str, Any]] = {}
+        for feature in data["features"]:
+            properties = feature.get("properties", {})
+            name = " ".join(str(properties.get(self.address_property) or "").split())
+            found.setdefault(name, properties)
+
+        entered = source.params[self.address] if source is not None else ""
+        suburb = source.params[self.suburb] if source is not None else ""
+        wanted = _street_address(entered).casefold()
+        exact = [name for name in found if name.casefold().startswith(wanted)]
+        candidates = exact or list(found)
+        if not candidates:
+            raise SourceArgumentNotFound(self.address, entered)
+        if len(candidates) > 1:
+            suburb_onwards = rf"\s+{re.escape(' '.join(suburb.split()))}\b.*$"
+            raise SourceArgumentNotFoundWithSuggestions(
+                self.address,
+                entered,
+                [
+                    re.sub(suburb_onwards, "", name, flags=re.IGNORECASE)
+                    for name in candidates
+                ],
+            )
+        return [found[candidates[0]]]

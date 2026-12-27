@@ -9,66 +9,56 @@ from waste_collection_schedule.config_params import (
     text_field,
 )
 from waste_collection_schedule.preprocessors import RecurrenceExpander, Schedule
-from waste_collection_schedule.service.IntraMaps import (
-    IntraMapsPanelParser,
-    IntraMapsRetriever,
-    MapsClientConfig,
+from waste_collection_schedule.service.Pozi import (
+    PoziAddressParser,
+    PoziAddressRetriever,
+    PoziDatasetProxyUrl,
 )
 from waste_collection_schedule.transformers import ICSTransformer
 
-# Address + suburb lookup (IntraMapsRetriever's optional suburb disambiguates
-# multiple search matches). Two columns are weekly (a bare weekday name);
-# Recycling is fortnightly with an explicit "next date". The only
-# source-specific code is _describe, which tells each column apart.
+# The council moved its map from a self-hosted IntraMaps server to Pozi, which
+# holds one feature per property. Garbage and Organic are weekly (a bare weekday
+# name); Recycling is fortnightly with an explicit "next date". The only
+# source-specific code is _describe, which tells the fields apart. A property
+# without a service holds a "could not be found" text in every field.
 
-INTRAMAPS_CONFIG = MapsClientConfig(
-    base_url="https://maps.bathurst.nsw.gov.au",
-    instance="IntraMaps23A",
-    project="00000000-0000-0000-0000-000000000000",
-    lite_config_id="24d1884e-fc58-45df-bca0-11bddc554781",
-    module_id="aa22688c-60ba-4db6-8db1-60f89ba2c5ed",
-)
+DATASETS_API_URL = "https://bathurst.pozi.com/api/v1/public/maps/public/datasets"
+WFS_TYPENAME = "Waste_Collections"
 
-# IntraMaps column name -> canonical waste type.
+# Property field -> canonical waste type.
 _TYPE_MAP = {
     "Garbage": wt.GENERAL_WASTE,
     "Organic": wt.ORGANIC,
     "Recycling": wt.RECYCLABLES,
 }
 
-# Columns whose value is a bare weekday name (weekly); every other mapped
-# column is a fortnightly "next date" field.
-_WEEKLY_COLUMNS = {"Garbage", "Organic"}
+# Fields whose value is a bare weekday name (weekly); every other mapped
+# field is a fortnightly "next date".
+_WEEKLY_FIELDS = {"Garbage", "Organic"}
 
 # The Recycling value is free text such as "Thursday, 23 July 2026"; pull out
 # just the date rather than parsing the whole string, in case the provider
 # prefixes it with wording dateutil can't handle unaided (e.g. "next").
-_DATE_RE = re.compile(r"(\d{1,2}\s+\w+\s+\d{4})")
+_DATE_RE = re.compile(r"(\d{1,2}\s+[A-Za-z]+\s+\d{4})")
 
 
 def _describe(record, source):
-    column = record.get("column", "")
-    if column not in _TYPE_MAP:
-        return
-    text = record.get("value", "").strip()
-    if not text:
-        return
+    for field in _TYPE_MAP:
+        text = str(record.get(field) or "").strip()
 
-    if column in _WEEKLY_COLUMNS:
-        weekday = recurrence.weekday(text)
-        if weekday is None:
-            return
-        yield Schedule(column, recurrence.next_weekday(weekday), recurrence.WEEKLY, 26)
-        return
+        if field in _WEEKLY_FIELDS:
+            weekday = recurrence.weekday(text)
+            if weekday is not None:
+                yield Schedule(
+                    field, recurrence.next_weekday(weekday), recurrence.WEEKLY, 26
+                )
+            continue
 
-    match = _DATE_RE.search(text)
-    if not match:
-        return
-    try:
-        next_date = date_parsers.auto(match.group(1))
-    except (ValueError, TypeError):
-        return
-    yield Schedule(column, next_date, recurrence.FORTNIGHTLY, 13)
+        match = _DATE_RE.search(text)
+        if match:
+            yield Schedule(
+                field, date_parsers.auto(match.group(1)), recurrence.FORTNIGHTLY, 13
+            )
 
 
 @final
@@ -89,6 +79,11 @@ class Source(BaseSource):
         "Keppel Street": {"address": "1 Keppel St", "suburb": "Bathurst"},
     }
 
+    ERROR_TEST_CASES: ClassVar[dict] = {
+        "No collection day": {"address": "5 Culnane Place", "suburb": "Kelso"},
+        "Unknown address": {"address": "999 Nowhere St", "suburb": "Bathurst"},
+    }
+
     PARAMS = (
         street_address(),
         text_field("suburb", "Suburb"),
@@ -98,15 +93,14 @@ class Source(BaseSource):
         "en": (
             "Enter your street address and suburb "
             "(e.g. address '230 Howick St', suburb 'Bathurst'). "
-            "Search at https://maps.bathurst.nsw.gov.au/IntraMaps23A/"
-            "ApplicationEngine/frontend/mapbuilder/default.htm"
-            "?configId=00000000-0000-0000-0000-000000000000"
-            "&liteConfigId=24d1884e-fc58-45df-bca0-11bddc554781"
+            "Look up your address at "
+            "https://www.bathurst.nsw.gov.au/Services/Waste-Recycling/"
+            "Waste-Recycling-Calendar"
         ),
     }
 
-    retrieve = IntraMapsRetriever(INTRAMAPS_CONFIG, address="address", suburb="suburb")
-    parse = IntraMapsPanelParser()
+    retrieve = PoziAddressRetriever(PoziDatasetProxyUrl(DATASETS_API_URL), WFS_TYPENAME)
+    parse = PoziAddressParser()
     preprocess = RecurrenceExpander(_describe)
 
     transform = ICSTransformer(type_value_map=_TYPE_MAP)
