@@ -1591,6 +1591,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Truchtersheim](/doc/source/kochersberg_fr.md) / kochersberg.fr
 - [Umpeau](/doc/source/chartres_metropole_fr.md) / chartres-metropole.fr/dechets/collectes
 - [Ungersheim](/doc/source/mulhouse_alsace_fr.md) / data.mulhouse-alsace.fr
+- [Val de Garonne Agglomération](/doc/source/valdegaronne_fr.md) / valdegaronne.fr
 - [Val ès Dunes](/doc/source/valesdunes_fr.md) / valesdunes.fr
 - [Valambray](/doc/source/valesdunes_fr.md) / valesdunes.fr
 - [Valcobreizh](/doc/source/publidata_fr.md) / dechets.valcobreizh.fr

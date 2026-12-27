@@ -2420,6 +2420,15 @@
     },
     "urls": {}
   },
+  "valdegaronne_fr": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/valdegaronne_fr.md",
+    "howto": {
+      "de": "Gib deine Gemeinde so ein, wie sie in der Tabelle des Abfallkalenders steht (https://valdegaronne.fr/80-collecte-des-dechets.htm). Manche sind unterteilt, z. B. 'Marmande Centre-Ville' oder 'Tonneins Extérieur'.",
+      "en": "Enter your municipality as listed in the table of the collection calendar (https://valdegaronne.fr/80-collecte-des-dechets.htm). Some are split, e.g. 'Marmande Centre-Ville' or 'Tonneins Extérieur'.",
+      "fr": "Saisissez votre commune telle qu'elle figure dans le tableau du calendrier de collecte (https://valdegaronne.fr/80-collecte-des-dechets.htm). Certaines sont divisées, comme « Marmande Centre-Ville » ou « Tonneins Extérieur »."
+    },
+    "urls": {}
+  },
   "123abfallkalender_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/123abfallkalender_de.md",
     "howto": {

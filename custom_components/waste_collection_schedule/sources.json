@@ -10458,6 +10458,12 @@
       "id": "mulhouse_alsace_fr"
     },
     {
+      "title": "Val de Garonne Agglom\u00e9ration",
+      "module": "valdegaronne_fr",
+      "default_params": {},
+      "id": "valdegaronne_fr"
+    },
+    {
       "title": "Val \u00e8s Dunes",
       "module": "valesdunes_fr",
       "default_params": {},
