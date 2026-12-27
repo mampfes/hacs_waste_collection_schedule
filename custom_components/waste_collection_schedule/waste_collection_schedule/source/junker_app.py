@@ -348,7 +348,10 @@ SERVICE_PROVIDERS = {
 # Sogliano Cavour - Teknowaste Srl, Tarvisio.
 
 TEST_CASES = {
-    "Unione dei Comuni di Valmalenco, Boroneddu": {"municipality": "Boroneddu"},
+    "Boroneddu, Utenze domestiche": {
+        "municipality": "Boroneddu",
+        "area": "Utenze domestiche",
+    },
     "Mosciano Sant'Angelo": {"municipality": "Mosciano Sant'Angelo"},
     "Lodè": {"municipality": "Lodè", "area": "Utenze non domestiche"},
     "Udine": {"municipality": "Udine", "area": "Zona 2-4-5-6 - Utenze domestiche"},
