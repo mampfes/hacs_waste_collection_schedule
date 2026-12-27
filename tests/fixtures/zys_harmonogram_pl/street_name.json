@@ -1,15 +1,17 @@
 {
-  "recorded_at": "2026-06-21",
+  "recorded_at": "2026-12-27",
   "interactions": [
     {
       "key": "GET https://zys-harmonogram.smok.net.pl/kleszczewo/2026/addresses/cities ",
       "method": "GET",
       "url": "https://zys-harmonogram.smok.net.pl/kleszczewo/2026/addresses/cities",
+      "final_url": "https://zys-harmonogram.smok.net.pl/kleszczewo/2026/addresses/cities",
+      "body": "",
       "status": 200,
       "encoding": "utf-8",
       "headers": {
         "server": "nginx",
-        "date": "Sun, 21 Jun 2026 08:52:49 GMT",
+        "date": "Sun, 27 Dec 2026 20:03:27 GMT",
         "content-type": "application/json; charset=utf-8",
         "content-length": "493",
         "connection": "keep-alive",
@@ -37,11 +39,13 @@
       "key": "GET https://zys-harmonogram.smok.net.pl/kleszczewo/2026/addresses/streets/1099 ",
       "method": "GET",
       "url": "https://zys-harmonogram.smok.net.pl/kleszczewo/2026/addresses/streets/1099",
+      "final_url": "https://zys-harmonogram.smok.net.pl/kleszczewo/2026/addresses/streets/1099",
+      "body": "",
       "status": 200,
       "encoding": "utf-8",
       "headers": {
         "server": "nginx",
-        "date": "Sun, 21 Jun 2026 08:52:50 GMT",
+        "date": "Sun, 27 Dec 2026 20:03:27 GMT",
         "content-type": "application/json; charset=utf-8",
         "content-length": "194",
         "connection": "keep-alive",
@@ -69,13 +73,15 @@
       "key": "GET https://zys-harmonogram.smok.net.pl/kleszczewo/2026/addresses/numbers/1099/1099 ",
       "method": "GET",
       "url": "https://zys-harmonogram.smok.net.pl/kleszczewo/2026/addresses/numbers/1099/1099",
+      "final_url": "https://zys-harmonogram.smok.net.pl/kleszczewo/2026/addresses/numbers/1099/1099",
+      "body": "",
       "status": 200,
       "encoding": "utf-8",
       "headers": {
         "server": "nginx",
-        "date": "Sun, 21 Jun 2026 08:52:50 GMT",
+        "date": "Sun, 27 Dec 2026 20:03:27 GMT",
         "content-type": "application/json; charset=utf-8",
-        "content-length": "4179",
+        "content-length": "4329",
         "connection": "keep-alive",
         "content-security-policy": "default-src 'self';base-uri 'self';block-all-mixed-content;font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
         "cross-origin-embedder-policy": "require-corp",
@@ -93,19 +99,21 @@
         "x-xss-protection": "0",
         "access-control-allow-origin": "*",
         "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept",
-        "etag": "W/\"1053-NjHar4wkLGO6itvUiqapTOwtAFc\""
+        "etag": "W/\"10e9-UpxQnNCRyJgzNks9YzGDJDovYAQ\""
       },
-      "content_b64": "W3siaWQiOiI0ODU0IiwidmFsdWUiOiIxIn0seyJpZCI6IjMzMDAiLCJ2YWx1ZSI6IjMvNSJ9LHsiaWQiOiIzMzA2IiwidmFsdWUiOiI1LzYifSx7ImlkIjoiNDg5MSIsInZhbHVlIjoiNi80In0seyJpZCI6IjQ4OTIiLCJ2YWx1ZSI6IjcvMyJ9LHsiaWQiOiIzMzEzIiwidmFsdWUiOiI4LzYifSx7ImlkIjoiMzMwOSIsInZhbHVlIjoiOC8xIn0seyJpZCI6IjMyODQiLCJ2YWx1ZSI6IjEwLzEifSx7ImlkIjoiMzI4NiIsInZhbHVlIjoiMTAvMyJ9LHsiaWQiOiIxMDE4MSwyNzI2OCwzMTAyNiIsInZhbHVlIjoiMTMifSx7ImlkIjoiMjgyOTIiLCJ2YWx1ZSI6IjE0In0seyJpZCI6IjMyODkiLCJ2YWx1ZSI6IjE0LzcifSx7ImlkIjoiNDg1Niw4NDQ0LDI5NzQ2IiwidmFsdWUiOiIxNSJ9LHsiaWQiOiIzMjk4IiwidmFsdWUiOiIxNy8xIn0seyJpZCI6IjMyOTkiLCJ2YWx1ZSI6IjE3LzIifSx7ImlkIjoiNDg1NyIsInZhbHVlIjoiMTgifSx7ImlkIjoiNDg1OCIsInZhbHVlIjoiMTkifSx7ImlkIjoiNDg2MiIsInZhbHVlIjoiMjAifSx7ImlkIjoiNDg2MyIsInZhbHVlIjoiMjEifSx7ImlkIjoiNDg2NCIsInZhbHVlIjoiMjIifSx7ImlkIjoiNDg2NSIsInZhbHVlIjoiMjMifSx7ImlkIjoiODIzOCIsInZhbHVlIjoiMjQifSx7ImlkIjoiNDg2NiIsInZhbHVlIjoiMjUifSx7ImlkIjoiNDg2OCIsInZhbHVlIjoiMjYifSx7ImlkIjoiMjgyMDQsMjk3NzIsNDMwODAiLCJ2YWx1ZSI6IjI3In0seyJpZCI6IjQ4NzAiLCJ2YWx1ZSI6IjI4In0seyJpZCI6IjQ4NzEiLCJ2YWx1ZSI6IjI5In0seyJpZCI6IjMwMDgyIiwidmFsdWUiOiIyQSJ9LHsiaWQiOiI1NDg3NSIsInZhbHVlIjoiMkMifSx7ImlkIjoiNTQ0MjUiLCJ2YWx1ZSI6IjJEIn0seyJpZCI6IjU0NTk4IiwidmFsdWUiOiIyRSJ9LHsiaWQiOiI1NDYyNSIsInZhbHVlIjoiMkYifSx7ImlkIjoiNDg3NyIsInZhbHVlIjoiMzAifSx7ImlkIjoiMzE4NyIsInZhbHVlIjoiMzEifSx7ImlkIjoiNDg3OCIsInZhbHVlIjoiMzIifSx7ImlkIjoiNTQxOTYsNTQxOTciLCJ2YWx1ZSI6IjMzIn0seyJpZCI6IjQ4NzksMjg1NTYsMjg1NzYiLCJ2YWx1ZSI6IjM2In0seyJpZCI6IjQ4ODAiLCJ2YWx1ZSI6IjM3In0seyJpZCI6IjQ4ODEiLCJ2YWx1ZSI6IjM5In0seyJpZCI6IjI4MjUzIiwidmFsdWUiOiI0MCJ9LHsiaWQiOiI0ODg0IiwidmFsdWUiOiI0MSJ9LHsiaWQiOiI1NTk0MyIsInZhbHVlIjoiNDIifSx7ImlkIjoiODg0MSIsInZhbHVlIjoiNDMifSx7ImlkIjoiMjk2NzAiLCJ2YWx1ZSI6IjQ0In0seyJpZCI6IjMzMDIiLCJ2YWx1ZSI6IjQ1In0seyJpZCI6Ijk2MTEiLCJ2YWx1ZSI6IjQ3In0seyJpZCI6IjQ4ODUiLCJ2YWx1ZSI6IjQ5In0seyJpZCI6IjQ4ODgiLCJ2YWx1ZSI6IjUxIn0seyJpZCI6Ijk3MzMiLCJ2YWx1ZSI6IjUyIn0seyJpZCI6IjMxMzgwIiwidmFsdWUiOiI1OCJ9LHsiaWQiOiI4OTE0IiwidmFsdWUiOiI1OSJ9LHsiaWQiOiI5MzA2IiwidmFsdWUiOiI2MCJ9LHsiaWQiOiIzNzc3IiwidmFsdWUiOiI2MiJ9LHsiaWQiOiI4Mjg0IiwidmFsdWUiOiI2OSJ9LHsiaWQiOiI4OTEwIiwidmFsdWUiOiI3MSJ9LHsiaWQiOiI5NzM4IiwidmFsdWUiOiI3NiJ9LHsiaWQiOiIyODgxMCIsInZhbHVlIjoiOTgifSx7ImlkIjoiMzMxNCIsInZhbHVlIjoiOUEifSx7ImlkIjoiNDg5NyIsInZhbHVlIjoiOUIifSx7ImlkIjoiODk4NiIsInZhbHVlIjoiMTAwIn0seyJpZCI6IjQ2NDMyIiwidmFsdWUiOiIxMEEifSx7ImlkIjoiNTM4MDkiLCJ2YWx1ZSI6IjExNSJ9LHsiaWQiOiI0ODU5IiwidmFsdWUiOiIyLzIifSx7ImlkIjoiNDg2MCIsInZhbHVlIjoiMi8zIn0seyJpZCI6IjQ4NjEiLCJ2YWx1ZSI6IjIvNCJ9LHsiaWQiOiI0ODY3IiwidmFsdWUiOiIyNUEifSx7ImlkIjoiMjc1NzYiLCJ2YWx1ZSI6IjI3QSJ9LHsiaWQiOiI2MjE1NyIsInZhbHVlIjoiMjdCIn0seyJpZCI6IjMxMzMxIiwidmFsdWUiOiIyN0MifSx7ImlkIjoiNTU1ODkiLCJ2YWx1ZSI6IjI4QSJ9LHsiaWQiOiI0ODcyIiwidmFsdWUiOiIzLzEifSx7ImlkIjoiNDg3MyIsInZhbHVlIjoiMy8yIn0seyJpZCI6IjM3MTUiLCJ2YWx1ZSI6IjMvMyJ9LHsiaWQiOiI0ODc1IiwidmFsdWUiOiIzLzYifSx7ImlkIjoiNDg3NiIsInZhbHVlIjoiMy83LzcifSx7ImlkIjoiODQ3NSIsInZhbHVlIjoiMzBBIn0seyJpZCI6IjQ1MzcwIiwidmFsdWUiOiIzMEIifSx7ImlkIjoiOTg2NCIsInZhbHVlIjoiMzBDIn0seyJpZCI6IjU0NDU0IiwidmFsdWUiOiIzMEQifSx7ImlkIjoiOTc5MiIsInZhbHVlIjoiMzBNIn0seyJpZCI6IjMyNjcyIiwidmFsdWUiOiIzME4ifSx7ImlkIjoiNTQxMTEiLCJ2YWx1ZSI6IjMwUiJ9LHsiaWQiOiIyOTM1MiwzMDk4MCIsInZhbHVlIjoiMzJBIn0seyJpZCI6IjYyMTc2IiwidmFsdWUiOiIzNUMifSx7ImlkIjoiNDg4MiIsInZhbHVlIjoiNC8xIn0seyJpZCI6IjU1ODE2IiwidmFsdWUiOiI0LzMifSx7ImlkIjoiNDg4MyIsInZhbHVlIjoiNC80In0seyJpZCI6IjMzMDEiLCJ2YWx1ZSI6IjQvNSJ9LHsiaWQiOiI0ODg2IiwidmFsdWUiOiI0OUEifSx7ImlkIjoiNDg4NyIsInZhbHVlIjoiNS8xIn0seyJpZCI6IjQ2Njc5IiwidmFsdWUiOiI1LzIifSx7ImlkIjoiNTUyNjAiLCJ2YWx1ZSI6IjUvMyJ9LHsiaWQiOiIzMzA0IiwidmFsdWUiOiI1LzQifSx7ImlkIjoiMzA0MjMiLCJ2YWx1ZSI6IjUvNSJ9LHsiaWQiOiIzMzA3IiwidmFsdWUiOiI1LzcifSx7ImlkIjoiMjg5MjciLCJ2YWx1ZSI6IjU1QSJ9LHsiaWQiOiIzMjcyNiIsInZhbHVlIjoiNTVCIn0seyJpZCI6IjMzMDgiLCJ2YWx1ZSI6IjYvMSJ9LHsiaWQiOiI0ODg5IiwidmFsdWUiOiI2LzIifSx7ImlkIjoiNDg5MCIsInZhbHVlIjoiNi8zIn0seyJpZCI6IjQ2MTY1IiwidmFsdWUiOiI2NEEifSx7ImlkIjoiNDI3NDIiLCJ2YWx1ZSI6IjY0QiJ9LHsiaWQiOiI1NTYxOSIsInZhbHVlIjoiNjZBIn0seyJpZCI6IjQ4OTMiLCJ2YWx1ZSI6IjcvMSJ9LHsiaWQiOiI0ODk0IiwidmFsdWUiOiI3LzIifSx7ImlkIjoiMzMxMCIsInZhbHVlIjoiOC8yIn0seyJpZCI6IjU0MTQ5IiwidmFsdWUiOiI4LzMifSx7ImlkIjoiMzE1NjciLCJ2YWx1ZSI6IjgvNCJ9LHsiaWQiOiI0ODk2IiwidmFsdWUiOiI4LzcifSx7ImlkIjoiMzI4NSIsInZhbHVlIjoiMTAvMiJ9LHsiaWQiOiIzMjg3IiwidmFsdWUiOiIxMC80In0seyJpZCI6IjMyODgiLCJ2YWx1ZSI6IjEwLzUifSx7ImlkIjoiMzI5MSIsInZhbHVlIjoiMTYvMSJ9LHsiaWQiOiIzMjkyIiwidmFsdWUiOiIxNi8yIn0seyJpZCI6IjMyOTMiLCJ2YWx1ZSI6IjE2LzMifSx7ImlkIjoiMzI5NCIsInZhbHVlIjoiMTYvNCJ9LHsiaWQiOiIzMjk1IiwidmFsdWUiOiIxNi81In0seyJpZCI6IjMyOTYiLCJ2YWx1ZSI6IjE2LzYifSx7ImlkIjoiMzI5MCIsInZhbHVlIjoiMTYvNyJ9LHsiaWQiOiIzMjk3IiwidmFsdWUiOiIxNi84In0seyJpZCI6IjMyODI1IiwidmFsdWUiOiI4OC8xIn0seyJpZCI6IjMyODI0IiwidmFsdWUiOiI4OC8yIn0seyJpZCI6IjMwNzM0IiwidmFsdWUiOiI4OS8xIn0seyJpZCI6IjMwNzYwIiwidmFsdWUiOiI4OS8yIn0seyJpZCI6IjMyNzI3IiwidmFsdWUiOiI5MC8xIn0seyJpZCI6IjMyNzI4IiwidmFsdWUiOiI5MC8yIn0seyJpZCI6IjMwOTc3IiwidmFsdWUiOiI5MS8xIn0seyJpZCI6IjMyNzczIiwidmFsdWUiOiI5Mi8xIn0seyJpZCI6IjMyNzA3IiwidmFsdWUiOiI5Mi8yIn0seyJpZCI6IjYxNTkwIiwidmFsdWUiOiI5My8xIn0seyJpZCI6IjMwOTQ0IiwidmFsdWUiOiI5My8yIn0seyJpZCI6IjYxNTM1IiwidmFsdWUiOiIxNDcvMSJ9LHsiaWQiOiI1NTczMSIsInZhbHVlIjoiMTQ4LzEifSx7ImlkIjoiNTUzNzAiLCJ2YWx1ZSI6IjE0OC8yIn0seyJpZCI6IjU1NTEwIiwidmFsdWUiOiIxNDkvMSJ9LHsiaWQiOiI1NTU4MSIsInZhbHVlIjoiMTQ5LzIifSx7ImlkIjoiNDkyNDUiLCJ2YWx1ZSI6IjE1My8xIn0seyJpZCI6IjU0MTczIiwidmFsdWUiOiIxNTMvMiJ9LHsiaWQiOiI0OTQwNyIsInZhbHVlIjoiMTU0LzEifSx7ImlkIjoiNDkyNjEiLCJ2YWx1ZSI6IjE1NC8yIn0seyJpZCI6IjQ5NDE0IiwidmFsdWUiOiIxNTUvMSJ9LHsiaWQiOiI0OTI1NSIsInZhbHVlIjoiMTU1LzIifSx7ImlkIjoiMjk2OTciLCJ2YWx1ZSI6ImR6LiBuciA3NC8yOSJ9LHsiaWQiOiIzMTM3OCIsInZhbHVlIjoiMTZBIChkei4gbnIgNzAvMTMpIn1d"
+      "content_b64": "W3siaWQiOiI0ODU0IiwidmFsdWUiOiIxIn0seyJpZCI6IjMzMDAiLCJ2YWx1ZSI6IjMvNSJ9LHsiaWQiOiIzMzA2IiwidmFsdWUiOiI1LzYifSx7ImlkIjoiNDg5MiIsInZhbHVlIjoiNy8zIn0seyJpZCI6IjMzMTMiLCJ2YWx1ZSI6IjgvNiJ9LHsiaWQiOiIzMzA5IiwidmFsdWUiOiI4LzEifSx7ImlkIjoiMzI4NCIsInZhbHVlIjoiMTAvMSJ9LHsiaWQiOiIzMjg2IiwidmFsdWUiOiIxMC8zIn0seyJpZCI6IjEwMTgxLDI3MjY4LDMxMDI2IiwidmFsdWUiOiIxMyJ9LHsiaWQiOiIyODI5MiIsInZhbHVlIjoiMTQifSx7ImlkIjoiMzI4OSIsInZhbHVlIjoiMTQvNyJ9LHsiaWQiOiI0ODU2LDg0NDQsMjk3NDYiLCJ2YWx1ZSI6IjE1In0seyJpZCI6IjMyOTgiLCJ2YWx1ZSI6IjE3LzEifSx7ImlkIjoiMzI5OSIsInZhbHVlIjoiMTcvMiJ9LHsiaWQiOiI0ODU3IiwidmFsdWUiOiIxOCJ9LHsiaWQiOiI0ODU4IiwidmFsdWUiOiIxOSJ9LHsiaWQiOiI0ODYyIiwidmFsdWUiOiIyMCJ9LHsiaWQiOiI0ODYzIiwidmFsdWUiOiIyMSJ9LHsiaWQiOiI0ODY0IiwidmFsdWUiOiIyMiJ9LHsiaWQiOiI0ODY1IiwidmFsdWUiOiIyMyJ9LHsiaWQiOiI4MjM4IiwidmFsdWUiOiIyNCJ9LHsiaWQiOiI0ODY2IiwidmFsdWUiOiIyNSJ9LHsiaWQiOiI0ODY4IiwidmFsdWUiOiIyNiJ9LHsiaWQiOiIyODIwNCwyOTc3Miw0MzA4MCIsInZhbHVlIjoiMjcifSx7ImlkIjoiNDg3MCIsInZhbHVlIjoiMjgifSx7ImlkIjoiNDg3MSIsInZhbHVlIjoiMjkifSx7ImlkIjoiMzAwODIiLCJ2YWx1ZSI6IjJBIn0seyJpZCI6IjU0ODc1IiwidmFsdWUiOiIyQyJ9LHsiaWQiOiI1NDQyNSIsInZhbHVlIjoiMkQifSx7ImlkIjoiNTQ1OTgiLCJ2YWx1ZSI6IjJFIn0seyJpZCI6IjU0NjI1IiwidmFsdWUiOiIyRiJ9LHsiaWQiOiI0ODc3IiwidmFsdWUiOiIzMCJ9LHsiaWQiOiIzMTg3IiwidmFsdWUiOiIzMSJ9LHsiaWQiOiI0ODc4IiwidmFsdWUiOiIzMiJ9LHsiaWQiOiI1NDE5Niw1NDE5NyIsInZhbHVlIjoiMzMifSx7ImlkIjoiNjI2MjciLCJ2YWx1ZSI6IjM0In0seyJpZCI6IjQ4NzksMjg1NTYsMjg1NzYiLCJ2YWx1ZSI6IjM2In0seyJpZCI6IjQ4ODAiLCJ2YWx1ZSI6IjM3In0seyJpZCI6IjYyNTQ1IiwidmFsdWUiOiIzOCJ9LHsiaWQiOiI0ODgxIiwidmFsdWUiOiIzOSJ9LHsiaWQiOiIyODI1MyIsInZhbHVlIjoiNDAifSx7ImlkIjoiNDg4NCIsInZhbHVlIjoiNDEifSx7ImlkIjoiNTU5NDMiLCJ2YWx1ZSI6IjQyIn0seyJpZCI6Ijg4NDEiLCJ2YWx1ZSI6IjQzIn0seyJpZCI6IjI5NjcwIiwidmFsdWUiOiI0NCJ9LHsiaWQiOiIzMzAyIiwidmFsdWUiOiI0NSJ9LHsiaWQiOiI5NjExIiwidmFsdWUiOiI0NyJ9LHsiaWQiOiI0ODg1IiwidmFsdWUiOiI0OSJ9LHsiaWQiOiI0ODg4IiwidmFsdWUiOiI1MSJ9LHsiaWQiOiI5NzMzIiwidmFsdWUiOiI1MiJ9LHsiaWQiOiIzMTM4MCIsInZhbHVlIjoiNTgifSx7ImlkIjoiODkxNCIsInZhbHVlIjoiNTkifSx7ImlkIjoiOTMwNiIsInZhbHVlIjoiNjAifSx7ImlkIjoiMzc3NyIsInZhbHVlIjoiNjIifSx7ImlkIjoiODI4NCIsInZhbHVlIjoiNjkifSx7ImlkIjoiODkxMCIsInZhbHVlIjoiNzEifSx7ImlkIjoiOTczOCIsInZhbHVlIjoiNzYifSx7ImlkIjoiNjI3OTkiLCJ2YWx1ZSI6Ijk1In0seyJpZCI6IjI4ODEwIiwidmFsdWUiOiI5OCJ9LHsiaWQiOiIzMzE0IiwidmFsdWUiOiI5QSJ9LHsiaWQiOiI0ODk3IiwidmFsdWUiOiI5QiJ9LHsiaWQiOiI4OTg2IiwidmFsdWUiOiIxMDAifSx7ImlkIjoiNDY0MzIiLCJ2YWx1ZSI6IjEwQSJ9LHsiaWQiOiI1MzgwOSIsInZhbHVlIjoiMTE1In0seyJpZCI6IjYyNDYxIiwidmFsdWUiOiIxNTEifSx7ImlkIjoiNDg1OSIsInZhbHVlIjoiMi8yIn0seyJpZCI6IjQ4NjAiLCJ2YWx1ZSI6IjIvMyJ9LHsiaWQiOiI0ODYxIiwidmFsdWUiOiIyLzQifSx7ImlkIjoiNDg2NyIsInZhbHVlIjoiMjVBIn0seyJpZCI6IjI3NTc2IiwidmFsdWUiOiIyN0EifSx7ImlkIjoiNjIxNTciLCJ2YWx1ZSI6IjI3QiJ9LHsiaWQiOiIzMTMzMSIsInZhbHVlIjoiMjdDIn0seyJpZCI6IjU1NTg5IiwidmFsdWUiOiIyOEEifSx7ImlkIjoiNDg3MiIsInZhbHVlIjoiMy8xIn0seyJpZCI6IjQ4NzMiLCJ2YWx1ZSI6IjMvMiJ9LHsiaWQiOiIzNzE1IiwidmFsdWUiOiIzLzMifSx7ImlkIjoiNDg3NSIsInZhbHVlIjoiMy82In0seyJpZCI6IjQ4NzYiLCJ2YWx1ZSI6IjMvNy83In0seyJpZCI6Ijg0NzUiLCJ2YWx1ZSI6IjMwQSJ9LHsiaWQiOiI0NTM3MCIsInZhbHVlIjoiMzBCIn0seyJpZCI6Ijk4NjQiLCJ2YWx1ZSI6IjMwQyJ9LHsiaWQiOiI1NDQ1NCIsInZhbHVlIjoiMzBEIn0seyJpZCI6Ijk3OTIiLCJ2YWx1ZSI6IjMwTSJ9LHsiaWQiOiIzMjY3MiIsInZhbHVlIjoiMzBOIn0seyJpZCI6IjU0MTExIiwidmFsdWUiOiIzMFIifSx7ImlkIjoiMjkzNTIsMzA5ODAiLCJ2YWx1ZSI6IjMyQSJ9LHsiaWQiOiI2MjE3NiIsInZhbHVlIjoiMzVDIn0seyJpZCI6IjQ4ODIiLCJ2YWx1ZSI6IjQvMSJ9LHsiaWQiOiI1NTgxNiIsInZhbHVlIjoiNC8zIn0seyJpZCI6IjQ4ODMiLCJ2YWx1ZSI6IjQvNCJ9LHsiaWQiOiIzMzAxIiwidmFsdWUiOiI0LzUifSx7ImlkIjoiNDg4NiIsInZhbHVlIjoiNDlBIn0seyJpZCI6IjQ4ODciLCJ2YWx1ZSI6IjUvMSJ9LHsiaWQiOiI0NjY3OSIsInZhbHVlIjoiNS8yIn0seyJpZCI6IjU1MjYwIiwidmFsdWUiOiI1LzMifSx7ImlkIjoiMzMwNCIsInZhbHVlIjoiNS80In0seyJpZCI6IjMwNDIzIiwidmFsdWUiOiI1LzUifSx7ImlkIjoiMzMwNyIsInZhbHVlIjoiNS83In0seyJpZCI6IjI4OTI3IiwidmFsdWUiOiI1NUEifSx7ImlkIjoiMzI3MjYiLCJ2YWx1ZSI6IjU1QiJ9LHsiaWQiOiIzMzA4IiwidmFsdWUiOiI2LzEifSx7ImlkIjoiNDg4OSIsInZhbHVlIjoiNi8yIn0seyJpZCI6IjQ4OTAiLCJ2YWx1ZSI6IjYvMyJ9LHsiaWQiOiI0ODkxIiwidmFsdWUiOiI2LzQifSx7ImlkIjoiNDYxNjUiLCJ2YWx1ZSI6IjY0QSJ9LHsiaWQiOiI0Mjc0MiIsInZhbHVlIjoiNjRCIn0seyJpZCI6IjU1NjE5IiwidmFsdWUiOiI2NkEifSx7ImlkIjoiNDg5MyIsInZhbHVlIjoiNy8xIn0seyJpZCI6IjQ4OTQiLCJ2YWx1ZSI6IjcvMiJ9LHsiaWQiOiIzMzEwIiwidmFsdWUiOiI4LzIifSx7ImlkIjoiNTQxNDkiLCJ2YWx1ZSI6IjgvMyJ9LHsiaWQiOiIzMTU2NyIsInZhbHVlIjoiOC80In0seyJpZCI6IjQ4OTYiLCJ2YWx1ZSI6IjgvNyJ9LHsiaWQiOiIzMjg1IiwidmFsdWUiOiIxMC8yIn0seyJpZCI6IjMyODciLCJ2YWx1ZSI6IjEwLzQifSx7ImlkIjoiMzI4OCIsInZhbHVlIjoiMTAvNSJ9LHsiaWQiOiIzMjkxIiwidmFsdWUiOiIxNi8xIn0seyJpZCI6IjMyOTIiLCJ2YWx1ZSI6IjE2LzIifSx7ImlkIjoiMzI5MyIsInZhbHVlIjoiMTYvMyJ9LHsiaWQiOiIzMjk0IiwidmFsdWUiOiIxNi80In0seyJpZCI6IjMyOTUiLCJ2YWx1ZSI6IjE2LzUifSx7ImlkIjoiMzI5NiIsInZhbHVlIjoiMTYvNiJ9LHsiaWQiOiIzMjkwIiwidmFsdWUiOiIxNi83In0seyJpZCI6IjMyOTciLCJ2YWx1ZSI6IjE2LzgifSx7ImlkIjoiMzI4MjUiLCJ2YWx1ZSI6Ijg4LzEifSx7ImlkIjoiMzI4MjQiLCJ2YWx1ZSI6Ijg4LzIifSx7ImlkIjoiMzA3MzQsNjIyNDIiLCJ2YWx1ZSI6Ijg5LzEifSx7ImlkIjoiMzA3NjAiLCJ2YWx1ZSI6Ijg5LzIifSx7ImlkIjoiMzI3MjciLCJ2YWx1ZSI6IjkwLzEifSx7ImlkIjoiMzI3MjgiLCJ2YWx1ZSI6IjkwLzIifSx7ImlkIjoiMzA5NzciLCJ2YWx1ZSI6IjkxLzEifSx7ImlkIjoiMzI3NzMiLCJ2YWx1ZSI6IjkyLzEifSx7ImlkIjoiMzI3MDciLCJ2YWx1ZSI6IjkyLzIifSx7ImlkIjoiNjE1OTAiLCJ2YWx1ZSI6IjkzLzEifSx7ImlkIjoiMzA5NDQiLCJ2YWx1ZSI6IjkzLzIifSx7ImlkIjoiNjE1MzUiLCJ2YWx1ZSI6IjE0Ny8xIn0seyJpZCI6IjU1NzMxIiwidmFsdWUiOiIxNDgvMSJ9LHsiaWQiOiI1NTM3MCIsInZhbHVlIjoiMTQ4LzIifSx7ImlkIjoiNTU1MTAiLCJ2YWx1ZSI6IjE0OS8xIn0seyJpZCI6IjU1NTgxIiwidmFsdWUiOiIxNDkvMiJ9LHsiaWQiOiI2MjU5OCIsInZhbHVlIjoiMTUxLzIifSx7ImlkIjoiNDkyNDUiLCJ2YWx1ZSI6IjE1My8xIn0seyJpZCI6IjU0MTczIiwidmFsdWUiOiIxNTMvMiJ9LHsiaWQiOiI0OTQwNyIsInZhbHVlIjoiMTU0LzEifSx7ImlkIjoiNDkyNjEiLCJ2YWx1ZSI6IjE1NC8yIn0seyJpZCI6IjQ5NDE0IiwidmFsdWUiOiIxNTUvMSJ9LHsiaWQiOiI0OTI1NSIsInZhbHVlIjoiMTU1LzIifSx7ImlkIjoiMjk2OTciLCJ2YWx1ZSI6ImR6LiBuciA3NC8yOSJ9LHsiaWQiOiIzMTM3OCIsInZhbHVlIjoiMTZBIChkei4gbnIgNzAvMTMpIn1d"
     },
     {
       "key": "GET https://zys-harmonogram.smok.net.pl/kleszczewo/2026/reports 8d12d7c1d5",
       "method": "GET",
       "url": "https://zys-harmonogram.smok.net.pl/kleszczewo/2026/reports",
+      "final_url": "https://zys-harmonogram.smok.net.pl/kleszczewo/2026/reports?type=html&id=30944",
+      "body": "{\"params\":[[\"id\",\"30944\"],[\"type\",\"html\"]]}",
       "status": 200,
       "encoding": "utf-8",
       "headers": {
         "server": "nginx",
-        "date": "Sun, 21 Jun 2026 08:52:51 GMT",
+        "date": "Sun, 27 Dec 2026 20:03:28 GMT",
         "content-type": "application/json; charset=utf-8",
         "content-length": "267",
         "connection": "keep-alive",
@@ -125,24 +133,26 @@
         "x-xss-protection": "0",
         "access-control-allow-origin": "*",
         "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept",
-        "etag": "W/\"10b-4YXjCfXXwf29tGdVQ8/VLieu0Cs\""
+        "etag": "W/\"10b-RkuYAskwOd0WYvWYnVHQStZ3CaM\""
       },
-      "content_b64": "eyJzdGF0dXMiOiJzdWNjZXNzIiwiZmlsZVBhdGgiOiJodHRwczovL2hhcm1vbm9ncmFtLnNtb2submV0LnBsL2ZpbGVzLzkxMWI3NWZmLTkyZGYtNGQwZi04NmZhLTJlMWM2OGQ2N2QwYS85MTFiNzVmZi05MmRmLTRkMGYtODZmYS0yZTFjNjhkNjdkMGEuaHRtbCIsImZpbGVOYW1lIjoiOTExYjc1ZmYtOTJkZi00ZDBmLTg2ZmEtMmUxYzY4ZDY3ZDBhIiwibWVzc2FnZSI6IlJlcG9ydCB6b3N0YcWCIHd5Z2VuZXJvd2FueSIsInR5cGUiOiJodG1sIiwiaWQiOlszMDk0NF19"
+      "content_b64": "eyJzdGF0dXMiOiJzdWNjZXNzIiwiZmlsZVBhdGgiOiJodHRwczovL2hhcm1vbm9ncmFtLnNtb2submV0LnBsL2ZpbGVzL2MzY2IzY2YwLWIyMzMtNGU2Ny1hYTExLWIxYzkzMzdiNTE0NS9jM2NiM2NmMC1iMjMzLTRlNjctYWExMS1iMWM5MzM3YjUxNDUuaHRtbCIsImZpbGVOYW1lIjoiYzNjYjNjZjAtYjIzMy00ZTY3LWFhMTEtYjFjOTMzN2I1MTQ1IiwibWVzc2FnZSI6IlJlcG9ydCB6b3N0YcWCIHd5Z2VuZXJvd2FueSIsInR5cGUiOiJodG1sIiwiaWQiOlszMDk0NF19"
     },
     {
-      "key": "GET https://harmonogram.smok.net.pl/files/911b75ff-92df-4d0f-86fa-2e1c68d67d0a/911b75ff-92df-4d0f-86fa-2e1c68d67d0a.html ",
+      "key": "GET https://harmonogram.smok.net.pl/files/c3cb3cf0-b233-4e67-aa11-b1c9337b5145/c3cb3cf0-b233-4e67-aa11-b1c9337b5145.html ",
       "method": "GET",
-      "url": "https://harmonogram.smok.net.pl/files/911b75ff-92df-4d0f-86fa-2e1c68d67d0a/911b75ff-92df-4d0f-86fa-2e1c68d67d0a.html",
+      "url": "https://harmonogram.smok.net.pl/files/c3cb3cf0-b233-4e67-aa11-b1c9337b5145/c3cb3cf0-b233-4e67-aa11-b1c9337b5145.html",
+      "final_url": "https://harmonogram.smok.net.pl/files/c3cb3cf0-b233-4e67-aa11-b1c9337b5145/c3cb3cf0-b233-4e67-aa11-b1c9337b5145.html",
+      "body": "",
       "status": 200,
       "encoding": "utf-8",
       "headers": {
         "server": "nginx",
-        "date": "Sun, 21 Jun 2026 08:52:52 GMT",
+        "date": "Sun, 27 Dec 2026 20:03:28 GMT",
         "content-type": "text/html",
-        "last-modified": "Sun, 21 Jun 2026 08:52:51 GMT",
+        "last-modified": "Sun, 27 Dec 2026 20:03:28 GMT",
         "transfer-encoding": "chunked",
         "connection": "keep-alive",
-        "etag": "W/\"6a37a663-27ae\"",
+        "etag": "W/\"6b316f10-27ae\"",
         "access-control-allow-origin": "*",
         "access-control-allow-methods": "GET, POST,OPTIONS",
         "access-control-allow-headers": "Access-Control-Allow-Headers, Origin,Accept, X-Requested-With, Content-Type, Access-Control-Request-Method, Access-Control-Request-Headers, Vary, access-control-allow-origin",

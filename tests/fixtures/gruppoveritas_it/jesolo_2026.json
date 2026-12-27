@@ -1,19 +1,22 @@
 {
-  "recorded_at": "2026-07-23",
+  "recorded_at": "2026-12-27",
   "interactions": [
     {
       "key": "GET https://www.gruppoveritas.it/sites/default/files/documenti/calendari/jesolo_calendario_raccolta_differenziata_2026.pdf ",
       "method": "GET",
       "url": "https://www.gruppoveritas.it/sites/default/files/documenti/calendari/jesolo_calendario_raccolta_differenziata_2026.pdf",
+      "final_url": "https://www.gruppoveritas.it/sites/default/files/documenti/calendari/jesolo_calendario_raccolta_differenziata_2026.pdf",
+      "body": "",
       "status": 200,
       "encoding": "utf-8",
       "headers": {
-        "date": "Thu, 23 Jul 2026 10:15:44 GMT",
+        "date": "Sun, 27 Dec 2026 20:03:53 GMT",
         "content-type": "application/pdf",
         "content-length": "1124750",
         "set-cookie": "ApplicationGatewayAffinityCORS=3945bcabf237eff3c17caab8ecada816; Path=/; SameSite=None; Secure, ApplicationGatewayAffinity=3945bcabf237eff3c17caab8ecada816; Path=/",
-        "server": "Apache/2.4.58 (Ubuntu)",
+        "server": "Apache",
         "x-content-type-options": "nosniff",
+        "x-mcp-node": "drupal-1",
         "last-modified": "Fri, 09 Jan 2026 08:02:06 GMT",
         "etag": "\"11298e-647eff0fc9467\"",
         "accept-ranges": "bytes"
