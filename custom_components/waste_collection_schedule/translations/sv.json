@@ -19424,6 +19424,33 @@
           "municipality": "Namnet på din kommun, som det visas på leverantörens webbplats."
         }
       },
+      "args_dkkozuzemi_hu": {
+        "title": "Konfigurera källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "district": "Distrikt",
+          "street": "Gata"
+        },
+        "data_description": {
+          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
+          "district": "Ditt distrikt eller del av kommunen.",
+          "street": "Ditt gatunamn."
+        }
+      },
+      "reconfigure_dkkozuzemi_hu": {
+        "title": "Konfigurera om källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "district": "Distrikt",
+          "street": "Gata"
+        },
+        "data_description": {
+          "district": "Ditt distrikt eller del av kommunen.",
+          "street": "Ditt gatunamn."
+        }
+      },
       "args_delkom_hu": {
         "title": "Konfigurera källa",
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",

@@ -19424,6 +19424,33 @@
           "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy."
         }
       },
+      "args_dkkozuzemi_hu": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "district": "Dzielnica",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "district": "Twoja dzielnica lub część gminy.",
+          "street": "Nazwa Twojej ulicy."
+        }
+      },
+      "reconfigure_dkkozuzemi_hu": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "district": "Dzielnica",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "district": "Twoja dzielnica lub część gminy.",
+          "street": "Nazwa Twojej ulicy."
+        }
+      },
       "args_delkom_hu": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",

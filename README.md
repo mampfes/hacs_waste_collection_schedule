@@ -3415,6 +3415,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Depónia Nonprofit Kft.](/doc/source/deponia_hu.md) / deponia.hu
 - [DTKH Nonprofit Kft.](/doc/source/dtkh_hu.md) / dtkh.hu
 - [Dunaföldvár](/doc/source/dunanett_hu.md) / dunafoldvar.hu
+- [Dunakeszi Közüzemi Nonprofit Kft.](/doc/source/dkkozuzemi_hu.md) / dkkozuzemi.hu
 - [Dunanett Nonprofit Kft.](/doc/source/dunanett_hu.md) / dunanett.hu
 - [Dél-Kom Dél-Dunántúli Kommunális Szolgáltató Nonprofit Kft.](/doc/source/delkom_hu.md) / delkom.hu
 - [FKF Budaörs](/doc/source/fkf_bo_hu.md) / fkf.hu

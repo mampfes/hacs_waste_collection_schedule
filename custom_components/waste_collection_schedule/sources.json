@@ -25596,6 +25596,12 @@
       "id": "dunanett_hu"
     },
     {
+      "title": "Dunakeszi K\u00f6z\u00fczemi Nonprofit Kft.",
+      "module": "dkkozuzemi_hu",
+      "default_params": {},
+      "id": "dkkozuzemi_hu"
+    },
+    {
       "title": "Dunanett Nonprofit Kft.",
       "module": "dunanett_hu",
       "default_params": {},
