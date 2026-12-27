@@ -30,10 +30,7 @@ from waste_collection_schedule.transformers import ICSTransformer
 # The district weekdays and the season window are read live from the page, so
 # nothing is hardcoded.
 
-API_URL = (
-    "https://www.hhkborough.com/recycling-solid-waste/pages/"
-    "trash-recycling-special-events-schedule"
-)
+API_URL = "https://www.hhkborough.com/1246/Trash-Recycling-Special-Events-Schedule"
 
 # "If your regular pick-up is Monday & Thursday, (District 1) ... only on Thursday"
 _DISTRICT_RE = re.compile(
