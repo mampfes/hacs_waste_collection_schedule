@@ -1,0 +1,69 @@
+{
+  "recorded_at": "2026-12-26",
+  "interactions": [
+    {
+      "key": "GET https://ulricehamn.avfallsapp.se/api/widget/nova/v1/next-pickup/search bf5f8583c3",
+      "method": "GET",
+      "url": "https://ulricehamn.avfallsapp.se/api/widget/nova/v1/next-pickup/search",
+      "final_url": "https://ulricehamn.avfallsapp.se/api/widget/nova/v1/next-pickup/search?address=Storgatan+12",
+      "body": "{\"params\":[[\"address\",\"Storgatan 12\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "x-powered-by": "PHP/8.3.38",
+        "cache-control": "no-cache, private",
+        "content-type": "application/json",
+        "access-control-allow-origin": "*",
+        "content-length": "623",
+        "content-encoding": "br",
+        "vary": "Accept-Encoding",
+        "date": "Sat, 26 Dec 2026 12:07:05 GMT",
+        "server": "LiteSpeed",
+        "alt-svc": "h3=\":443\"; ma=2592000, h3-29=\":443\"; ma=2592000"
+      },
+      "content_b64": "eyJVbHJpY2VoYW1uIjpbeyJhZGRyZXNzIjoiU3RvcmdhdGFuIDEyICIsInppcF9jaXR5IjoiVWxyaWNlaGFtbiIsInBsYW50X251bWJlciI6ImV5SnBkaUk2SW5kT01IWkNkRWtyTHpKdmJrTkNiMjFQWlUxaGFuYzlQU0lzSW5aaGJIVmxJam9pY2tJck9URldXVEZaWlRRNFVTdEJNVGRoYkVKS1VUMDlJaXdpYldGaklqb2lNV0ZtTnpNME1HWXdZMlUyT0RjMlpXRTFabUppTVdObVpETXdObU5pWVRrNE5qVTJZelU1WkdZNU5UQTFOVE5qWVdSbE5UTmpaVGRrTnpka1pqRTROU0lzSW5SaFp5STZJaUo5IiwidHlwZSI6IlNvcGhcdTAwZTRtdG5pbmciLCJhZGRyZXNzVHlwZSI6Im5leHQtcGlja3VwIn0seyJhZGRyZXNzIjoiU3RvcmdhdGFuIDEyICIsInppcF9jaXR5IjoiVWxyaWNlaGFtbiIsInBsYW50X251bWJlciI6ImV5SnBkaUk2SWtSTlV6QnNORnB0YkRkamVsVm5UVnBFWTJaU2NIYzlQU0lzSW5aaGJIVmxJam9pWldwR1ZWcDNZVmxVVmtKM01HOUZXazlpZDBSMFVUMDlJaXdpYldGaklqb2lNelk0TkdReE1XSTNaVE5oWTJWa01tUTRaV1E1Tm1RME9UUXpNVGRrWmpVME1qWTNaamcxWWpnNVpEZzJaVGxrTTJaa09UUmlNemxpWlRNeE9XTmhZU0lzSW5SaFp5STZJaUo5IiwidHlwZSI6IlNvcGhcdTAwZTRtdG5pbmciLCJhZGRyZXNzVHlwZSI6Im5leHQtcGlja3VwIn0seyJhZGRyZXNzIjoiU3RvcmdhdGFuIDEyIEEiLCJ6aXBfY2l0eSI6IlVscmljZWhhbW4iLCJwbGFudF9udW1iZXIiOiJleUpwZGlJNkltMHdaSFJIY25WRGMwNDVWakE0TTFobFptWTNNSGM5UFNJc0luWmhiSFZsSWpvaVVVWTJaUzloVW10dFEzZE5UMkZRSzJRMVdUTkhRVDA5SWl3aWJXRmpJam9pTm1Rd1lXRTVZVEU0TUdJMlptTXhNRFpsWVdZMll6UmlaV1ZtTXpabU5qQXpZamxsTUdVek56Qm1OMlZoT0dVMk5XRmpaVGhtTURReU9UTmpZalExTmlJc0luUmhaeUk2SWlKOSIsInR5cGUiOiJTb3BoXHUwMGU0bXRuaW5nIiwiYWRkcmVzc1R5cGUiOiJuZXh0LXBpY2t1cCJ9LHsiYWRkcmVzcyI6IlN0b3JnYXRhbiAxMiBCIiwiemlwX2NpdHkiOiJVbHJpY2VoYW1uIiwicGxhbnRfbnVtYmVyIjoiZXlKcGRpSTZJakUzUjNadWVtUjVlRU5LYWxJM1kwa3llRmhyU0djOVBTSXNJblpoYkhWbElqb2lSMlJEYVhWRWEwNXJaMjl5ZGtSSmIwOUZaMlphWnowOUlpd2liV0ZqSWpvaU1UZzNOR1UyTXpBeU5ERTFObUl3TW1Sa1lXTTNOVGhtWldJelpUTmxOekJsWWpsbU56bG1NVGMzWm1FMVlqWTJabVV5TlRjMk5UVTJOek0xT0dGaE15SXNJblJoWnlJNklpSjkiLCJ0eXBlIjoiU29waFx1MDBlNG10bmluZyIsImFkZHJlc3NUeXBlIjoibmV4dC1waWNrdXAifV19"
+    },
+    {
+      "key": "POST https://ulricehamn.avfallsapp.se/api/widget/nova/v1/next-pickup/address 36bddf3b80",
+      "method": "POST",
+      "url": "https://ulricehamn.avfallsapp.se/api/widget/nova/v1/next-pickup/address",
+      "final_url": "https://ulricehamn.avfallsapp.se/api/widget/nova/v1/next-pickup/address",
+      "body": "{\"body\":[[\"plant_id\",\"eyJpdiI6IndOMHZCdEkrLzJvbkNCb21PZU1hanc9PSIsInZhbHVlIjoickIrOTFWWTFZZTQ4UStBMTdhbEJKUT09IiwibWFjIjoiMWFmNzM0MGYwY2U2ODc2ZWE1ZmJiMWNmZDMwNmNiYTk4NjU2YzU5ZGY5NTA1NTNjYWRlNTNjZTdkNzdkZjE4NSIsInRhZyI6IiJ9\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "x-powered-by": "PHP/8.3.38",
+        "cache-control": "no-cache, private",
+        "content-type": "application/json",
+        "access-control-allow-origin": "*",
+        "content-length": "330",
+        "content-encoding": "br",
+        "vary": "Accept-Encoding",
+        "date": "Sat, 26 Dec 2026 12:07:05 GMT",
+        "server": "LiteSpeed"
+      },
+      "content_b64": "eyJhZGRyZXNzIjoiU3RvcmdhdGFuIDEyICIsImNpdHkiOiJVbHJpY2VoYW1uIiwicGxhbnRfaWQiOiJleUpwZGlJNklsQldibXN5T0RCME5VTTFWRE4wVDBwVk1URTBkbEU5UFNJc0luWmhiSFZsSWpvaWFFTjFiSEo1ZEhOSlVtbElVRUp3V1ZCek9VRXJkejA5SWl3aWJXRmpJam9pTmpZd1ltSXlNbVpqTW1NNE9EUXpaVFJpTURRM1lUZzRZbVJrTm1JM09HVmxZemhqTXpZMFlXSTFNVEF4TlRVeVpUWTFPR1JoT0dFMU56aGlZek15TVNJc0luUmhaeUk2SWlKOSIsImJpbnMiOlt7InR5cGUiOiJSZXN0YXZmYWxsIiwicGlja3VwX2RhdGUiOiIyMDI3LTAxLTA2IiwiZm9ybWF0dGVkIjoiNiBqYW51YXJpIn0seyJ0eXBlIjoiTWF0YXZmYWxsIiwicGlja3VwX2RhdGUiOiIyMDI2LTEyLTMwIiwiZm9ybWF0dGVkIjoiMzAgZGVjZW1iZXIifV19"
+    },
+    {
+      "key": "POST https://ulricehamn.avfallsapp.se/api/widget/nova/v1/next-pickup/address 97f52bb0d9",
+      "method": "POST",
+      "url": "https://ulricehamn.avfallsapp.se/api/widget/nova/v1/next-pickup/address",
+      "final_url": "https://ulricehamn.avfallsapp.se/api/widget/nova/v1/next-pickup/address",
+      "body": "{\"body\":[[\"plant_id\",\"eyJpdiI6IkRNUzBsNFptbDdjelVnTVpEY2ZScHc9PSIsInZhbHVlIjoiZWpGVVp3YVlUVkJ3MG9FWk9id0R0UT09IiwibWFjIjoiMzY4NGQxMWI3ZTNhY2VkMmQ4ZWQ5NmQ0OTQzMTdkZjU0MjY3Zjg1Yjg5ZDg2ZTlkM2ZkOTRiMzliZTMxOWNhYSIsInRhZyI6IiJ9\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "x-powered-by": "PHP/8.3.38",
+        "cache-control": "no-cache, private",
+        "content-type": "application/json",
+        "access-control-allow-origin": "*",
+        "content-length": "326",
+        "content-encoding": "br",
+        "vary": "Accept-Encoding",
+        "date": "Sat, 26 Dec 2026 12:07:05 GMT",
+        "server": "LiteSpeed"
+      },
+      "content_b64": "eyJhZGRyZXNzIjoiU3RvcmdhdGFuIDEyICIsImNpdHkiOiJVbHJpY2VoYW1uIiwicGxhbnRfaWQiOiJleUpwZGlJNkltOUdVak5YUVdKWlYzbGlUMHBGZG5GQk1Ua3pTRkU5UFNJc0luWmhiSFZsSWpvaVdXMWhURXhUVEhOWFpGaFFSR2xqUlZORk5uZHRVVDA5SWl3aWJXRmpJam9pTkRFMlpqZ3hNekppWm1JeFlXTmxZemMzT0RRMFltUmpOemMwTXpJd1lUbGpOR015TTJSaU0ySTROREpsWldZNFlqUTVZV1E1TmpCaE5UQm1NREJpTmlJc0luUmhaeUk2SWlKOSIsImJpbnMiOlt7InR5cGUiOiJLXHUwMGU0cmwgMSIsInBpY2t1cF9kYXRlIjoiMjAyNi0xMi0yNiIsImZvcm1hdHRlZCI6IjI2IGRlY2VtYmVyIn0seyJ0eXBlIjoiS1x1MDBlNHJsIDIiLCJwaWNrdXBfZGF0ZSI6IjIwMjctMDEtMDciLCJmb3JtYXR0ZWQiOiI3IGphbnVhcmkifV19"
+    }
+  ]
+}
