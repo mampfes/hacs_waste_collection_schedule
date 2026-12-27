@@ -19601,11 +19601,13 @@
         "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernavn",
-          "municipality": "Kommune"
+          "municipality": "Kommune",
+          "street": "Gate"
         },
         "data_description": {
           "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
-          "municipality": "Navnet på kommunen din, slik det står på leverandørens nettside."
+          "municipality": "Navnet på kommunen din, slik det står på leverandørens nettside.",
+          "street": "Gatenavnet ditt."
         }
       },
       "reconfigure_khg_hu": {
@@ -19613,10 +19615,12 @@
         "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernavn",
-          "municipality": "Kommune"
+          "municipality": "Kommune",
+          "street": "Gate"
         },
         "data_description": {
-          "municipality": "Navnet på kommunen din, slik det står på leverandørens nettside."
+          "municipality": "Navnet på kommunen din, slik det står på leverandørens nettside.",
+          "street": "Gatenavnet ditt."
         }
       },
       "args_kisalfoldikhk_hu": {
@@ -19791,6 +19795,33 @@
           "district": "Bydelen eller delen av kommunen du bor i.",
           "municipality": "Navnet på kommunen din, slik det står på leverandørens nettside.",
           "street": "Gatenavnet ditt."
+        }
+      },
+      "args_mtksz_hu": {
+        "title": "Konfigurer kilde",
+        "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "district": "Område",
+          "municipality": "Kommune"
+        },
+        "data_description": {
+          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
+          "district": "Bydelen eller delen av kommunen du bor i.",
+          "municipality": "Navnet på kommunen din, slik det står på leverandørens nettside."
+        }
+      },
+      "reconfigure_mtksz_hu": {
+        "title": "Konfigurer kilde på nytt",
+        "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "district": "Område",
+          "municipality": "Kommune"
+        },
+        "data_description": {
+          "district": "Bydelen eller delen av kommunen du bor i.",
+          "municipality": "Navnet på kommunen din, slik det står på leverandørens nettside."
         }
       },
       "args_nhszszolnok_hu": {
@@ -20257,6 +20288,33 @@
         "data_description": {
           "district": "Bydelen eller delen av kommunen du bor i.",
           "municipality": "Navnet på kommunen din, slik det står på leverandørens nettside."
+        }
+      },
+      "args_zhk_hu": {
+        "title": "Konfigurer kilde",
+        "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "municipality": "Kommune",
+          "street": "Gate"
+        },
+        "data_description": {
+          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
+          "municipality": "Navnet på kommunen din, slik det står på leverandørens nettside.",
+          "street": "Gatenavnet ditt."
+        }
+      },
+      "reconfigure_zhk_hu": {
+        "title": "Konfigurer kilde på nytt",
+        "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "municipality": "Kommune",
+          "street": "Gate"
+        },
+        "data_description": {
+          "municipality": "Navnet på kommunen din, slik det står på leverandørens nettside.",
+          "street": "Gatenavnet ditt."
         }
       },
       "args_zoldvolgy_hu": {
