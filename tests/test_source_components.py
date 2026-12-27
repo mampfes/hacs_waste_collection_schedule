@@ -4145,3 +4145,21 @@ def test_okp_reports_a_page_that_is_not_the_overview(text):
 
     with pytest.raises(ResponseShapeError, match="Koledar za leto"):
         OverviewParser()(SimpleNamespace(text=text))
+
+
+def test_tommekalender_parser_explains_underground_containers() -> None:
+    from types import SimpleNamespace
+
+    from waste_collection_schedule.exceptions import SourceArgumentExceptionMultiple
+    from waste_collection_schedule.service.Tommekalender import TommekalenderParser
+
+    response = SimpleNamespace(
+        text=(
+            "<p>Denne adressen er tilknyttet nedgravd avfallscontainer og "
+            "trenger derfor ikke t&oslash;mmekalender.</p>"
+        ),
+        raise_for_status=lambda: None,
+    )
+
+    with pytest.raises(SourceArgumentExceptionMultiple, match="underground"):
+        TommekalenderParser()(response)

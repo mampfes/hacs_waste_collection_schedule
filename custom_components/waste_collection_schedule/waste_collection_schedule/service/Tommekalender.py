@@ -7,6 +7,9 @@ A property's calendar (``.../tommekalender/show?id=...&gnumber=...``) lists one
 calendar month and year (for example, ``10-2026``).
 
 :class:`TommekalenderParser` yields one ``(date, fraction)`` row per icon.
+
+A property served by underground containers has no calendar: the page says so
+instead of listing rows, and the parser raises an error that repeats it.
 """
 
 import datetime
@@ -15,12 +18,16 @@ from typing import TYPE_CHECKING, Any
 
 from bs4 import BeautifulSoup
 
+from waste_collection_schedule.exceptions import SourceArgumentExceptionMultiple
 from waste_collection_schedule.parsers import Parser
 
 if TYPE_CHECKING:
     from waste_collection_schedule.base_source import BaseSource
 
 _DAY_MONTH = re.compile(r"\d{1,2}\.\d{1,2}")
+# "This address is connected to an underground waste container and therefore
+# needs no collection calendar."
+_UNDERGROUND_CONTAINER = "tilknyttet nedgravd avfallscontainer"
 
 
 class TommekalenderParser(Parser["list[tuple[datetime.date, str]]"]):
@@ -51,4 +58,10 @@ class TommekalenderParser(Parser["list[tuple[datetime.date, str]]"]):
                 raise ValueError("Collection date does not match data-month metadata")
             for icon in item.select("img[title]"):
                 rows.append((day, str(icon["title"]).strip()))
+        if not rows and _UNDERGROUND_CONTAINER in soup.get_text():
+            raise SourceArgumentExceptionMultiple(
+                ["gnumber", "bnumber"],
+                "The municipality publishes no collection calendar for this "
+                "property because it uses underground waste containers.",
+            )
         return rows
