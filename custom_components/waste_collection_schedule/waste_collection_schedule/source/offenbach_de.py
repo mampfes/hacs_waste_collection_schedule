@@ -21,6 +21,7 @@ class Source(InsertItSource):
     URL = "https://www.offenbach.de"
     COUNTRY = "de"
     WASTE_TYPES: ClassVar[list] = [
+        wt.GARDEN_WASTE,
         wt.GENERAL_WASTE,
         wt.ORGANIC,
         wt.PAPER,
