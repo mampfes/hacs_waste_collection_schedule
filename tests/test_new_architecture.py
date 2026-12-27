@@ -10473,7 +10473,6 @@ CASES_AWAITING_CASSETTE = {
     "app_abfallplus_de::de_k4systems_abfallappwug_bergen_hauptstr_1",
     "c_trace_de::roth",
     "cheshire_west_and_chester_gov_uk::knutsford_no_results",
-    "ecoharmonogram_pl::ukrainian_language",
     # edpevent_se (2026-09-25): Boden, Kiruna and Lidköping answer 502 from
     # outside Sweden, NVOA's firewall rejects the request, and the Roslagsvatten
     # host answers 404 on every path; none could be recorded.

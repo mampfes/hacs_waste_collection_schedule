@@ -649,7 +649,8 @@ class EcoharmonogramParser(Parser["list[EcoharmonogramRecord]"]):
     decode-time check, distinct from the EXACT-match street narrowing already
     applied by the retriever before any schedule was even fetched), then
     cross-references each schedule against its ``scheduleDescription`` to
-    resolve its name. Deduplicates by (date, name) across every report. Does
+    resolve its name. Raises when the matcher fits none of the fetched
+    responses. Deduplicates by (date, name) across every report. Does
     no I/O, so it runs standalone against a cached
     ``{"reports": [...], "additional_sides_matcher": ...}`` fixture.
     """
@@ -668,8 +669,20 @@ class EcoharmonogramParser(Parser["list[EcoharmonogramRecord]"]):
         entries: list[EcoharmonogramRecord] = []
         seen: set[tuple[datetime.date, str]] = set()
 
-        for schedules_response in raw["reports"]:
-            sides = str(schedules_response.get("street", {}).get("sides") or "")
+        offered = [
+            str(report.get("street", {}).get("sides") or "")
+            for report in raw["reports"]
+        ]
+        if offered and not any(matcher in sides.lower() for sides in offered):
+            # The provider renamed or dropped the configured choice. Without this
+            # the calendar would just be empty.
+            raise SourceArgumentNotFoundWithSuggestions(
+                "additional_sides_matcher",
+                raw["additional_sides_matcher"],
+                sorted(set(offered) - {""}),
+            )
+
+        for schedules_response, sides in zip(raw["reports"], offered, strict=True):
             if matcher not in sides.lower():
                 continue
 
