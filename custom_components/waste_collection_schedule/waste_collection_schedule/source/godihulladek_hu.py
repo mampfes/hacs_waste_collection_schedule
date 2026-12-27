@@ -4,7 +4,12 @@ The page "Nyomtatvány" links the calendars of all years
 (``Hulladeknaptar_2026.pdf``) and the list of the streets' collection days
 (``Szallitasi-napok-utca-szerint_2024.10.15.pdf``, still the current one in
 December 2026). The calendars from the current year on are read, so next year's
-is used as soon as it is linked; that of 2026 appeared on 12 January 2026.
+is used as soon as it is linked; that of 2026 appeared on 12 January 2026. Of
+several calendars for one year the last uploaded one is used.
+
+The site answers some connections with a bot check ("One moment, please...")
+instead of the page; the PDFs are not affected. The page is asked for again a
+few times, and an error says so if the check stays.
 
 Both PDFs are read by
 :class:`~waste_collection_schedule.service.GodCalendar.GodCalendarParser`.
@@ -26,25 +31,40 @@ from waste_collection_schedule.service import GodCalendar as god
 from waste_collection_schedule.transformers import ICSTransformer
 
 _CALENDAR = re.compile(r"naptar[^/]*?(20\d\d)[^/]*\.pdf$", re.IGNORECASE)
+_UPLOADED = re.compile(r"/uploads/(\d{4}/\d{2})/")
+
+
+def _is_bot_check(response: Any) -> bool:
+    return "request is being verified" in response.text
+
+
+def _uploaded(url: str) -> str:
+    """The upload month in a link ("2026/01"), empty if it has none."""
+    match = _UPLOADED.search(url)
+    return match[1] if match else ""
 
 
 def _documents(response: Any, *_keys: Any, **_params: Any) -> list[str]:
     """The street list, then the calendars from this year on (else the newest)."""
-    by_year: dict[int, list[str]] = {}
+    if _is_bot_check(response):
+        raise ValueError(
+            f"{response.url} answered with a bot check instead of the page; "
+            "this depends on the connection and may pass by itself"
+        )
+    by_year: dict[int, str] = {}
     lists: list[str] = []
     for anchor in parsers.HtmlParser("a[href]")(response):
         url = urljoin(str(response.url), str(anchor["href"]))
         if god.STREET_LIST in url.lower():
             lists.append(url)
-        elif (match := _CALENDAR.search(url)) and url not in by_year.setdefault(
-            int(match[1]), []
-        ):
-            by_year[int(match[1])].append(url)
+        elif match := _CALENDAR.search(url):
+            year = int(match[1])
+            by_year[year] = max(by_year.get(year, url), url, key=_uploaded)
     if not lists or not by_year:
         raise ValueError(f"no calendar or street list linked on {response.url}")
     this_year = datetime.date.today().year
     years = [year for year in sorted(by_year) if year >= this_year] or [max(by_year)]
-    return [lists[0], *(url for year in years for url in by_year[year])]
+    return [lists[0], *(by_year[year] for year in years)]
 
 
 @final
@@ -109,7 +129,12 @@ class Source(BaseSource):
 
     retrieve = retrievers.FanOutRetriever(
         prepare=retrievers.Lookup(
-            "https://godihulladek.hu/nyomtatvany/", pick=_documents
+            "https://godihulladek.hu/nyomtatvany/",
+            pick=_documents,
+            # The bot check page reloads itself after a few seconds.
+            retry_if=_is_bot_check,
+            retries=3,
+            retry_delay=6,
         ),
         targets=lambda source, documents: documents,
         fetch=retrievers.Request(lambda document, documents, **_: document),
