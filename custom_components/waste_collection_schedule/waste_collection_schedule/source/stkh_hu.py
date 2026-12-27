@@ -43,8 +43,8 @@ class Source(BaseSource):
     RAISE_ON_EMPTY = True
 
     TEST_CASES: ClassVar[dict] = {
-        "Újkér 2026": {
-            "url": "https://stkh.hu/wp-content/uploads/2025/12/9472_Ujker_Hulladeknaptar2026.pdf"
+        "Újkér 2027": {
+            "url": "https://stkh.hu/wp-content/uploads/2026/12/9472_Ujker_Hulladeknaptar2027.pdf"
         },
     }
 
@@ -53,13 +53,15 @@ class Source(BaseSource):
     HOWTO: ClassVar[dict] = {
         "en": (
             "Find your municipality's waste calendar (hulladéknaptár) PDF on "
-            "https://www.stkh.hu (Szolgáltatásaink), then enter the direct PDF "
-            "link as the 'Calendar PDF URL' value."
+            "https://stkh.hu/hulladeknaptar/, then enter the direct PDF link as the "
+            "'Calendar PDF URL' value. A new PDF is published each year, so the link "
+            "has to be updated every year."
         ),
         "hu": (
-            "Keresd meg a településed hulladéknaptárát (PDF) a https://www.stkh.hu "
-            "oldalon, a „Szolgáltatásaink” alatt, majd a PDF közvetlen linkjét másold "
-            "be az „URL” mezőbe."
+            "Keresd meg a településed hulladéknaptárát (PDF) a "
+            "https://stkh.hu/hulladeknaptar/ oldalon, majd a PDF közvetlen linkjét "
+            "másold be az „URL” mezőbe. A naptár évente új PDF-ben jelenik meg, ezért "
+            "a linket minden évben frissíteni kell."
         ),
     }
 

@@ -975,6 +975,17 @@ class IcsConfiguredParser:
         return events
 
 
+class _NoCollectionsLeft(ValueError):
+    """The provider's calendar for this year has no upcoming entries.
+
+    ``extras`` are the year's optional feeds that still have some.
+    """
+
+    def __init__(self, year: int, extras: "list[Response]"):
+        super().__init__(f"No ICS entries found for {year}")
+        self.extras = extras
+
+
 class IcsYearRetriever(RetrieverFunc):
     """GET one ICS feed per calendar year the schedule can span.
 
@@ -989,7 +1000,10 @@ class IcsYearRetriever(RetrieverFunc):
     any year whose first attempt fails or comes back with no dated entries.
 
     A year that yields nothing from both attempts raises, so a silently empty
-    calendar is never mistaken for "no collections this year".
+    calendar is never mistaken for "no collections this year". The one exception
+    is the turn of the year: once the current year's last collection has passed,
+    its calendar has no upcoming entries, and it is left out when next year's
+    calendar has some.
 
     Where one address's calendar is spread over several parallel feeds (a
     separate paper contractor per district, say), ``optional_urls`` names the
@@ -1063,25 +1077,41 @@ class IcsYearRetriever(RetrieverFunc):
 
     def __call__(self, source: "BaseSource") -> "list[Response]":
         feeds: list[Response] = []
-        for index, year in enumerate(_calendar_years(self.lookahead_month)):
+        years = _calendar_years(self.lookahead_month)
+        exhausted: _NoCollectionsLeft | None = None
+        for index, year in enumerate(years):
             try:
                 feeds.extend(self._fetch_year(source, year))
+            except _NoCollectionsLeft as err:
+                if index == 0:
+                    exhausted = err
+                elif self.require_lookahead:
+                    raise
             except Exception:
                 if index == 0 or self.require_lookahead:
                     raise
+        if exhausted is not None:
+            if not feeds:
+                raise exhausted
+            feeds = [*exhausted.extras, *feeds]
         return feeds
 
     def _fetch_year(self, source: "BaseSource", year: int) -> "list[Response]":
-        response = self._attempt(source, year, self.url, self.params)
+        used_up: list[Response] = []
+        response = self._attempt(source, year, self.url, self.params, used_up)
         if response is None and self.fallback_url is not None:
             fallbacks = self._resolve(self.fallback_url, source, year=year)
             if isinstance(fallbacks, str):
                 fallbacks = [fallbacks]
             for fallback in fallbacks:
-                response = self._attempt(source, year, fallback, self.fallback_params)
+                response = self._attempt(
+                    source, year, fallback, self.fallback_params, used_up
+                )
                 if response is not None:
                     break
         if response is None:
+            if used_up:
+                raise _NoCollectionsLeft(year, self._optional(source, year))
             raise ValueError(f"No ICS entries found for {year}")
         return [response, *self._optional(source, year)]
 
@@ -1099,11 +1129,14 @@ class IcsYearRetriever(RetrieverFunc):
         year: int,
         url: "UrlArgs",
         params: "QueryArgs",
+        used_up: "list[Response] | None" = None,
     ) -> "Response | None":
-        """Request one year's feed; return it only if it holds dated entries.
+        """Request one year's feed; return it only if it holds upcoming entries.
 
-        Returns ``None`` for a transport error or an empty calendar, which is
-        what makes the caller move on to the fallback request. Reading the body
+        Returns ``None`` for a transport error, a page that is not a calendar or
+        a calendar without upcoming entries, which is what makes the caller move
+        on to the fallback request. Such a calendar is also added to ``used_up``,
+        so the caller can tell it from a failed request. Reading the body
         is normally the parser's job, but "did this year's calendar come back
         populated?" is the only question that can drive the retry, and it is an
         ICS question, which is why this retriever lives beside the converter.
@@ -1119,7 +1152,13 @@ class IcsYearRetriever(RetrieverFunc):
         except Exception:
             # Any failure here just means "try the fallback request".
             return None
-        return response if ICS().convert(response.text) else None
+        if "BEGIN:VCALENDAR" not in response.text:
+            return None
+        if ICS().convert(response.text):
+            return response
+        if used_up is not None:
+            used_up.append(response)
+        return None
 
     @staticmethod
     def _resolve(mapping: Any, source: "BaseSource", **extra: Any) -> Any:
