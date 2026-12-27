@@ -33,4 +33,5 @@ waste_collection_schedule:
     - name: junker_app
       args:
         municipality: Boroneddu
+        area: Utenze domestiche
 ```

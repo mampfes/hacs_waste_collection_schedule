@@ -43872,6 +43872,14 @@
       "id": "sims_pl"
     },
     {
+      "title": "Gmina Kobierzyce",
+      "module": "kiedyodpady_pl",
+      "default_params": {
+        "municipality": "kobierzyce"
+      },
+      "id": "kiedyodpady_pl"
+    },
+    {
       "title": "Gmina Kolbudy",
       "module": "sims_pl",
       "default_params": {

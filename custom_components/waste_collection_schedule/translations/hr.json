@@ -24415,6 +24415,45 @@
         },
         "data_description": {}
       },
+      "args_kiedyodpady_pl": {
+        "title": "Konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "building_type": "Building Type",
+          "city": "Grad",
+          "lookahead_days": "Lookahead Days",
+          "municipality": "Općina",
+          "number": "Kućni broj",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
+          "city": "Vaš grad ili mjesto.",
+          "municipality": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge.",
+          "number": "Vaš kućni broj.",
+          "street": "Naziv vaše ulice."
+        }
+      },
+      "reconfigure_kiedyodpady_pl": {
+        "title": "Ponovno konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "building_type": "Building Type",
+          "city": "Grad",
+          "lookahead_days": "Lookahead Days",
+          "municipality": "Općina",
+          "number": "Kućni broj",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "city": "Vaš grad ili mjesto.",
+          "municipality": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge.",
+          "number": "Vaš kućni broj.",
+          "street": "Naziv vaše ulice."
+        }
+      },
       "args_tamax_koniusza_pl": {
         "title": "Konfiguriraj izvor",
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
@@ -24485,43 +24524,6 @@
           "area": "Area"
         },
         "data_description": {}
-      },
-      "args_kiedyodpady_pl": {
-        "title": "Konfiguriraj izvor",
-        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
-        "data": {
-          "calendar_title": "Naziv kalendara",
-          "city": "Grad",
-          "lookahead_days": "Lookahead Days",
-          "municipality": "Općina",
-          "number": "Kućni broj",
-          "street": "Ulica"
-        },
-        "data_description": {
-          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
-          "city": "Vaš grad ili mjesto.",
-          "municipality": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge.",
-          "number": "Vaš kućni broj.",
-          "street": "Naziv vaše ulice."
-        }
-      },
-      "reconfigure_kiedyodpady_pl": {
-        "title": "Ponovno konfiguriraj izvor",
-        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
-        "data": {
-          "calendar_title": "Naziv kalendara",
-          "city": "Grad",
-          "lookahead_days": "Lookahead Days",
-          "municipality": "Općina",
-          "number": "Kućni broj",
-          "street": "Ulica"
-        },
-        "data_description": {
-          "city": "Vaš grad ili mjesto.",
-          "municipality": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge.",
-          "number": "Vaš kućni broj.",
-          "street": "Naziv vaše ulice."
-        }
       },
       "args_tamax_lelow_pl": {
         "title": "Konfiguriraj izvor",

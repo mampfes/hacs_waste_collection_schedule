@@ -24415,6 +24415,45 @@
         },
         "data_description": {}
       },
+      "args_kiedyodpady_pl": {
+        "title": "Konfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "building_type": "Building Type",
+          "city": "Mesto",
+          "lookahead_days": "Lookahead Days",
+          "municipality": "Obec",
+          "number": "Číslo domu",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
+          "city": "Vaše mesto alebo obec.",
+          "municipality": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa.",
+          "number": "Vaše číslo domu.",
+          "street": "Názov vašej ulice."
+        }
+      },
+      "reconfigure_kiedyodpady_pl": {
+        "title": "Znovu nakonfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "building_type": "Building Type",
+          "city": "Mesto",
+          "lookahead_days": "Lookahead Days",
+          "municipality": "Obec",
+          "number": "Číslo domu",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "city": "Vaše mesto alebo obec.",
+          "municipality": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa.",
+          "number": "Vaše číslo domu.",
+          "street": "Názov vašej ulice."
+        }
+      },
       "args_tamax_koniusza_pl": {
         "title": "Konfigurovať zdroj",
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
@@ -24485,43 +24524,6 @@
           "area": "Area"
         },
         "data_description": {}
-      },
-      "args_kiedyodpady_pl": {
-        "title": "Konfigurovať zdroj",
-        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
-        "data": {
-          "calendar_title": "Názov kalendára",
-          "city": "Mesto",
-          "lookahead_days": "Lookahead Days",
-          "municipality": "Obec",
-          "number": "Číslo domu",
-          "street": "Ulica"
-        },
-        "data_description": {
-          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
-          "city": "Vaše mesto alebo obec.",
-          "municipality": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa.",
-          "number": "Vaše číslo domu.",
-          "street": "Názov vašej ulice."
-        }
-      },
-      "reconfigure_kiedyodpady_pl": {
-        "title": "Znovu nakonfigurovať zdroj",
-        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
-        "data": {
-          "calendar_title": "Názov kalendára",
-          "city": "Mesto",
-          "lookahead_days": "Lookahead Days",
-          "municipality": "Obec",
-          "number": "Číslo domu",
-          "street": "Ulica"
-        },
-        "data_description": {
-          "city": "Vaše mesto alebo obec.",
-          "municipality": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa.",
-          "number": "Vaše číslo domu.",
-          "street": "Názov vašej ulice."
-        }
       },
       "args_tamax_lelow_pl": {
         "title": "Konfigurovať zdroj",

@@ -24415,6 +24415,45 @@
         },
         "data_description": {}
       },
+      "args_kiedyodpady_pl": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "building_type": "Building Type",
+          "city": "Miasto",
+          "lookahead_days": "Lookahead Days",
+          "municipality": "Gmina",
+          "number": "Numer domu",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "city": "Twoje miasto lub miejscowość.",
+          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
+          "number": "Twój numer domu.",
+          "street": "Nazwa Twojej ulicy."
+        }
+      },
+      "reconfigure_kiedyodpady_pl": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "building_type": "Building Type",
+          "city": "Miasto",
+          "lookahead_days": "Lookahead Days",
+          "municipality": "Gmina",
+          "number": "Numer domu",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "city": "Twoje miasto lub miejscowość.",
+          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
+          "number": "Twój numer domu.",
+          "street": "Nazwa Twojej ulicy."
+        }
+      },
       "args_tamax_koniusza_pl": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
@@ -24485,43 +24524,6 @@
           "area": "Area"
         },
         "data_description": {}
-      },
-      "args_kiedyodpady_pl": {
-        "title": "Konfiguruj źródło",
-        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
-        "data": {
-          "calendar_title": "Nazwa kalendarza",
-          "city": "Miasto",
-          "lookahead_days": "Lookahead Days",
-          "municipality": "Gmina",
-          "number": "Numer domu",
-          "street": "Ulica"
-        },
-        "data_description": {
-          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
-          "city": "Twoje miasto lub miejscowość.",
-          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
-          "number": "Twój numer domu.",
-          "street": "Nazwa Twojej ulicy."
-        }
-      },
-      "reconfigure_kiedyodpady_pl": {
-        "title": "Ponownie skonfiguruj źródło",
-        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
-        "data": {
-          "calendar_title": "Nazwa kalendarza",
-          "city": "Miasto",
-          "lookahead_days": "Lookahead Days",
-          "municipality": "Gmina",
-          "number": "Numer domu",
-          "street": "Ulica"
-        },
-        "data_description": {
-          "city": "Twoje miasto lub miejscowość.",
-          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
-          "number": "Twój numer domu.",
-          "street": "Nazwa Twojej ulicy."
-        }
       },
       "args_tamax_lelow_pl": {
         "title": "Konfiguruj źródło",

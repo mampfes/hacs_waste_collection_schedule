@@ -5733,6 +5733,13 @@
     },
     "urls": {}
   },
+  "kiedyodpady_pl": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/kiedyodpady_pl.md",
+    "howto": {
+      "en": "Open https://{municipality}.kiedyodpady.pl (e.g. https://pabianice.kiedyodpady.pl) and step through the address selection. The municipality is the subdomain prefix (everything before `.kiedyodpady.pl`). Copy the city, street and house number exactly as displayed in the dropdown lists; street and house number are optional for some localities. If the site also asks for a building type (rodzaj zabudowy), select the same value as building type; without it the schedules of all building types are combined."
+    },
+    "urls": {}
+  },
   "tamax_koniusza_pl": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/tamax_koniusza_pl.md",
     "howto": {
@@ -5751,13 +5758,6 @@
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/tamax_ksiaz_wielki_pl.md",
     "howto": {
       "en": "Open Gmina Książ Wielki (mieszkańcy) at https://www.tamax.net.pl/harmonogramy/malopolskie/gmina-ksiaz-wielki/ and select the village group your village appears in. The current half-year calendar is found on the page each time, so a new upload is picked up without a change. Mixed waste is collected together with either the segregated waste or the bio waste; the bulky waste collection also takes car tyres and textiles. Apartment blocks (BLOKI) are only given as weekday rules without dates and are not supported."
-    },
-    "urls": {}
-  },
-  "kiedyodpady_pl": {
-    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/kiedyodpady_pl.md",
-    "howto": {
-      "en": "Open https://{municipality}.kiedyodpady.pl (e.g. https://pabianice.kiedyodpady.pl) and step through the address selection. The municipality is the subdomain prefix (everything before `.kiedyodpady.pl`). Copy the city, street and house number exactly as displayed in the dropdown lists; street and house number are optional for some localities."
     },
     "urls": {}
   },

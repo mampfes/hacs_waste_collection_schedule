@@ -17,6 +17,7 @@ waste_collection_schedule:
         city: CITY
         street: STREET
         number: NUMBER
+        building_type: BUILDING_TYPE
         lookahead_days: LOOKAHEAD_DAYS
 ```
 
@@ -32,6 +33,9 @@ waste_collection_schedule:
 *(string) (optional)*
 
 **number**  
+*(string) (optional)*
+
+**building_type**  
 *(string) (optional)*
 
 **lookahead_days**  
@@ -52,4 +56,4 @@ waste_collection_schedule:
 
 ## How to get the source arguments
 
-Open https://{municipality}.kiedyodpady.pl (e.g. https://pabianice.kiedyodpady.pl) and step through the address selection. The municipality is the subdomain prefix (everything before `.kiedyodpady.pl`). Copy the city, street and house number exactly as displayed in the dropdown lists; street and house number are optional for some localities.
+Open https://{municipality}.kiedyodpady.pl (e.g. https://pabianice.kiedyodpady.pl) and step through the address selection. The municipality is the subdomain prefix (everything before `.kiedyodpady.pl`). Copy the city, street and house number exactly as displayed in the dropdown lists; street and house number are optional for some localities. If the site also asks for a building type (rodzaj zabudowy), select the same value as building type; without it the schedules of all building types are combined.

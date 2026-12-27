@@ -24415,6 +24415,45 @@
         },
         "data_description": {}
       },
+      "args_kiedyodpady_pl": {
+        "title": "Konfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "building_type": "Building Type",
+          "city": "Herria",
+          "lookahead_days": "Lookahead Days",
+          "municipality": "Udalerria",
+          "number": "Etxe-zenbakia",
+          "street": "Kalea"
+        },
+        "data_description": {
+          "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
+          "city": "Zure hiria edo herria.",
+          "municipality": "Zure udalerriaren izena, hornitzailearen webgunean agertzen den bezala.",
+          "number": "Zure etxearen zenbakia.",
+          "street": "Zure kalearen izena."
+        }
+      },
+      "reconfigure_kiedyodpady_pl": {
+        "title": "Birkonfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "building_type": "Building Type",
+          "city": "Herria",
+          "lookahead_days": "Lookahead Days",
+          "municipality": "Udalerria",
+          "number": "Etxe-zenbakia",
+          "street": "Kalea"
+        },
+        "data_description": {
+          "city": "Zure hiria edo herria.",
+          "municipality": "Zure udalerriaren izena, hornitzailearen webgunean agertzen den bezala.",
+          "number": "Zure etxearen zenbakia.",
+          "street": "Zure kalearen izena."
+        }
+      },
       "args_tamax_koniusza_pl": {
         "title": "Konfiguratu iturria",
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
@@ -24485,43 +24524,6 @@
           "area": "Area"
         },
         "data_description": {}
-      },
-      "args_kiedyodpady_pl": {
-        "title": "Konfiguratu iturria",
-        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
-        "data": {
-          "calendar_title": "Egutegiaren izenburua",
-          "city": "Herria",
-          "lookahead_days": "Lookahead Days",
-          "municipality": "Udalerria",
-          "number": "Etxe-zenbakia",
-          "street": "Kalea"
-        },
-        "data_description": {
-          "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
-          "city": "Zure hiria edo herria.",
-          "municipality": "Zure udalerriaren izena, hornitzailearen webgunean agertzen den bezala.",
-          "number": "Zure etxearen zenbakia.",
-          "street": "Zure kalearen izena."
-        }
-      },
-      "reconfigure_kiedyodpady_pl": {
-        "title": "Birkonfiguratu iturria",
-        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
-        "data": {
-          "calendar_title": "Egutegiaren izenburua",
-          "city": "Herria",
-          "lookahead_days": "Lookahead Days",
-          "municipality": "Udalerria",
-          "number": "Etxe-zenbakia",
-          "street": "Kalea"
-        },
-        "data_description": {
-          "city": "Zure hiria edo herria.",
-          "municipality": "Zure udalerriaren izena, hornitzailearen webgunean agertzen den bezala.",
-          "number": "Zure etxearen zenbakia.",
-          "street": "Zure kalearen izena."
-        }
       },
       "args_tamax_lelow_pl": {
         "title": "Konfiguratu iturria",

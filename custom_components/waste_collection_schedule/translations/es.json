@@ -24415,6 +24415,45 @@
         },
         "data_description": {}
       },
+      "args_kiedyodpady_pl": {
+        "title": "Configurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "building_type": "Building Type",
+          "city": "Localidad",
+          "lookahead_days": "Lookahead Days",
+          "municipality": "Municipio",
+          "number": "Número",
+          "street": "Calle"
+        },
+        "data_description": {
+          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
+          "city": "Tu ciudad o localidad.",
+          "municipality": "El nombre de tu municipio, tal como aparece en el sitio web del proveedor.",
+          "number": "El número de tu domicilio.",
+          "street": "El nombre de tu calle."
+        }
+      },
+      "reconfigure_kiedyodpady_pl": {
+        "title": "Reconfigurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "building_type": "Building Type",
+          "city": "Localidad",
+          "lookahead_days": "Lookahead Days",
+          "municipality": "Municipio",
+          "number": "Número",
+          "street": "Calle"
+        },
+        "data_description": {
+          "city": "Tu ciudad o localidad.",
+          "municipality": "El nombre de tu municipio, tal como aparece en el sitio web del proveedor.",
+          "number": "El número de tu domicilio.",
+          "street": "El nombre de tu calle."
+        }
+      },
       "args_tamax_koniusza_pl": {
         "title": "Configurar fuente",
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
@@ -24485,43 +24524,6 @@
           "area": "Area"
         },
         "data_description": {}
-      },
-      "args_kiedyodpady_pl": {
-        "title": "Configurar fuente",
-        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
-        "data": {
-          "calendar_title": "Título del calendario",
-          "city": "Localidad",
-          "lookahead_days": "Lookahead Days",
-          "municipality": "Municipio",
-          "number": "Número",
-          "street": "Calle"
-        },
-        "data_description": {
-          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
-          "city": "Tu ciudad o localidad.",
-          "municipality": "El nombre de tu municipio, tal como aparece en el sitio web del proveedor.",
-          "number": "El número de tu domicilio.",
-          "street": "El nombre de tu calle."
-        }
-      },
-      "reconfigure_kiedyodpady_pl": {
-        "title": "Reconfigurar fuente",
-        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
-        "data": {
-          "calendar_title": "Título del calendario",
-          "city": "Localidad",
-          "lookahead_days": "Lookahead Days",
-          "municipality": "Municipio",
-          "number": "Número",
-          "street": "Calle"
-        },
-        "data_description": {
-          "city": "Tu ciudad o localidad.",
-          "municipality": "El nombre de tu municipio, tal como aparece en el sitio web del proveedor.",
-          "number": "El número de tu domicilio.",
-          "street": "El nombre de tu calle."
-        }
       },
       "args_tamax_lelow_pl": {
         "title": "Configurar fuente",

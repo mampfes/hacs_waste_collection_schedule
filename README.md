@@ -5874,6 +5874,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Gmina Jeżewo](/doc/source/sims_pl.md) / sisms.pl
 - [Gmina Kamionka Wielka](/doc/source/sims_pl.md) / sisms.pl
 - [Gmina Kluczbork](/doc/source/sims_pl.md) / sisms.pl
+- [Gmina Kobierzyce](/doc/source/kiedyodpady_pl.md) / kobierzyce.kiedyodpady.pl
 - [Gmina Kolbudy](/doc/source/sims_pl.md) / sisms.pl
 - [Gmina Koniusza](/doc/source/tamax_koniusza_pl.md) / tamax.net.pl
 - [Gmina Kozy](/doc/source/sims_pl.md) / sisms.pl
