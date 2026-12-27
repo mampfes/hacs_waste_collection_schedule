@@ -1015,6 +1015,45 @@ class KeyedDateListsParser(Parser["list[tuple[Any, str]]"]):
         ]
 
 
+class ParallelListsParser(Parser["list[tuple[datetime.date, str]]"]):
+    """Pair a list of ISO dates with the list of labels beside it.
+
+    For a JSON reply that spells a schedule as two parallel arrays, the nth
+    label naming the round collected on the nth date::
+
+        {"Datum": ["2026-12-28", "2027-01-12"], "AvfallsTyp": ["Bin 1", "Bin 2"]}
+
+    Args:
+        record: ``callable(response, source) -> Mapping`` returning the object
+            that holds the two arrays. It reads the response and issues
+            nothing. An object without them yields no rows.
+        dates: key of the array of ISO 8601 dates.
+        labels: key of the array of labels.
+    """
+
+    def __init__(
+        self,
+        record: "Callable[[Response, BaseSource | None], Mapping[str, Any]]",
+        *,
+        dates: str,
+        labels: str,
+    ):
+        self.record = record
+        self.dates = dates
+        self.labels = labels
+
+    def __call__(
+        self, response: Response, source: "BaseSource | None" = None
+    ) -> "list[tuple[datetime.date, str]]":
+        data = self.record(response, source)
+        return [
+            (datetime.date.fromisoformat(day), label)
+            for day, label in zip(
+                data.get(self.dates) or [], data.get(self.labels) or [], strict=True
+            )
+        ]
+
+
 class TextParser(Parser[str]):
     """Return response as plain text.
 
