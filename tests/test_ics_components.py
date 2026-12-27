@@ -570,3 +570,19 @@ def test_row_relabel_mapping_keeps_unknown_and_empty_replacement() -> None:
         (date, "Unknown"),
         (date, ""),
     ]
+
+
+def test_calendar_with_only_an_orphan_event_end_is_empty() -> None:
+    from waste_collection_schedule.service.ICS import ICS
+
+    feed = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\n\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+    assert ICS().convert(feed) == []
+
+
+def test_orphan_event_end_repair_leaves_event_data_alone() -> None:
+    from waste_collection_schedule.service.ICS import _drop_orphan_event_end
+
+    # An event missing its BEGIN is a different defect: dropping its END would
+    # silently lose the collection, so the feed is left to fail loudly.
+    feed = "BEGIN:VCALENDAR\r\nDTSTART:20270105\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+    assert _drop_orphan_event_end(feed) == feed
