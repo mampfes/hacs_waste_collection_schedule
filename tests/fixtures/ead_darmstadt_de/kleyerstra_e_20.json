@@ -1,0 +1,55 @@
+{
+  "recorded_at": "2026-12-27",
+  "interactions": [
+    {
+      "key": "GET https://ead-elog-planung.clickbar.app/api/v1/waste-calendar/search 08c3b9df40",
+      "method": "GET",
+      "url": "https://ead-elog-planung.clickbar.app/api/v1/waste-calendar/search",
+      "final_url": "https://ead-elog-planung.clickbar.app/api/v1/waste-calendar/search?q=Kleyerstra%C3%9Fe+20&limit=50",
+      "body": "{\"params\":[[\"limit\",\"50\"],[\"q\",\"Kleyerstra\u00dfe 20\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "server": "nginx",
+        "content-type": "application/json",
+        "vary": "Accept-Encoding",
+        "cache-control": "no-cache, private",
+        "date": "Sun, 27 Dec 2026 22:13:52 GMT",
+        "x-ratelimit-limit": "120",
+        "x-ratelimit-remaining": "115",
+        "access-control-allow-origin": "*",
+        "access-control-expose-headers": "Retry-After, X-RateLimit-Limit, X-RateLimit-Remaining",
+        "x-frame-options": "SAMEORIGIN",
+        "x-xss-protection": "1; mode=block",
+        "x-content-type-options": "nosniff",
+        "content-encoding": "gzip"
+      },
+      "content_b64": "eyJkYXRhIjpbeyJpZCI6IldETy0xNTYxMCIsInN0cmVldCI6IktsZXllcnN0cmFcdTAwZGZlIiwiaG91c2VfbnVtYmVyIjoiMjAiLCJwb3N0YWxfY29kZSI6IjY0Mjk1IiwiY2l0eSI6IkRhcm1zdGFkdCIsImRpc3RyaWN0IjoiV2VzdCIsImxvY2F0aW9uIjp7InR5cGUiOiJQb2ludCIsImNvb3JkaW5hdGVzIjpbOC42MjQ1NTUyODI2MTkyMzYsNDkuODU3MTIxOTkxMDE3NDddfX1dfQ=="
+    },
+    {
+      "key": "GET https://ead-elog-planung.clickbar.app/api/v1/waste-calendar/waste-disposal-objects/WDO-15610/emptyings 66c1fd6a26",
+      "method": "GET",
+      "url": "https://ead-elog-planung.clickbar.app/api/v1/waste-calendar/waste-disposal-objects/WDO-15610/emptyings",
+      "final_url": "https://ead-elog-planung.clickbar.app/api/v1/waste-calendar/waste-disposal-objects/WDO-15610/emptyings?from=2026-01-01&to=2027-12-31",
+      "body": "{\"params\":[[\"from\",\"2026-01-01\"],[\"to\",\"2027-12-31\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "server": "nginx",
+        "content-type": "application/json",
+        "vary": "Accept-Encoding",
+        "cache-control": "no-cache, private",
+        "date": "Sun, 27 Dec 2026 22:13:52 GMT",
+        "x-ratelimit-limit": "120",
+        "x-ratelimit-remaining": "114",
+        "access-control-allow-origin": "*",
+        "access-control-expose-headers": "Retry-After, X-RateLimit-Limit, X-RateLimit-Remaining",
+        "x-frame-options": "SAMEORIGIN",
+        "x-xss-protection": "1; mode=block",
+        "x-content-type-options": "nosniff",
+        "content-encoding": "gzip"
+      },
+      "content_b64": "eyIyMDI2LTAxLTAyIjpbIkJJTyJdLCIyMDI2LTAxLTAzIjpbIlJNIl0sIjIwMjYtMDEtMDYiOlsiUk0iXSwiMjAyNi0wMS0wOSI6WyJSTSJdLCIyMDI2LTAxLTEzIjpbIlJNIl0sIjIwMjYtMDEtMTUiOlsiQklPIl0sIjIwMjYtMDEtMTYiOlsiUk0iXSwiMjAyNi0wMS0yMCI6WyJSTSJdLCIyMDI2LTAxLTIzIjpbIlJNIl0sIjIwMjYtMDEtMjciOlsiUk0iXSwiMjAyNi0wMS0yOSI6WyJCSU8iXSwiMjAyNi0wMS0zMCI6WyJSTSJdLCIyMDI2LTAyLTAzIjpbIlJNIl0sIjIwMjYtMDItMDYiOlsiUk0iXSwiMjAyNi0wMi0xMCI6WyJSTSJdLCIyMDI2LTAyLTEyIjpbIkJJTyJdLCIyMDI2LTAyLTEzIjpbIlJNIl0sIjIwMjYtMDItMTciOlsiUk0iXSwiMjAyNi0wMi0yMCI6WyJSTSJdLCIyMDI2LTAyLTI0IjpbIlJNIl0sIjIwMjYtMDItMjYiOlsiQklPIl0sIjIwMjYtMDItMjciOlsiUk0iXSwiMjAyNi0wMy0wMyI6WyJSTSJdLCIyMDI2LTAzLTA2IjpbIlJNIl0sIjIwMjYtMDMtMTAiOlsiUk0iXSwiMjAyNi0wMy0xMiI6WyJCSU8iXSwiMjAyNi0wMy0xMyI6WyJSTSJdLCIyMDI2LTAzLTE3IjpbIlJNIl0sIjIwMjYtMDMtMjAiOlsiUk0iXSwiMjAyNi0wMy0yNCI6WyJSTSJdLCIyMDI2LTAzLTI2IjpbIkJJTyJdLCIyMDI2LTAzLTI3IjpbIlJNIl0sIjIwMjYtMDMtMzAiOlsiUk0iXSwiMjAyNi0wNC0wMiI6WyJSTSJdLCIyMDI2LTA0LTA4IjpbIlJNIl0sIjIwMjYtMDQtMTAiOlsiQklPIl0sIjIwMjYtMDQtMTEiOlsiUk0iXSwiMjAyNi0wNC0xNCI6WyJSTSJdLCIyMDI2LTA0LTE3IjpbIlJNIl0sIjIwMjYtMDQtMjEiOlsiUk0iXSwiMjAyNi0wNC0yMyI6WyJCSU8iXSwiMjAyNi0wNC0yNCI6WyJSTSJdLCIyMDI2LTA0LTI3IjpbIlJNIl0sIjIwMjYtMDQtMzAiOlsiUk0iXSwiMjAyNi0wNS0wNSI6WyJSTSJdLCIyMDI2LTA1LTA3IjpbIkJJTyJdLCIyMDI2LTA1LTA4IjpbIlJNIl0sIjIwMjYtMDUtMTIiOlsiUk0iXSwiMjAyNi0wNS0xNSI6WyJCSU8iXSwiMjAyNi0wNS0xNiI6WyJSTSJdLCIyMDI2LTA1LTE5IjpbIlJNIl0sIjIwMjYtMDUtMjEiOlsiQklPIl0sIjIwMjYtMDUtMjIiOlsiUk0iXSwiMjAyNi0wNS0yNyI6WyJSTSJdLCIyMDI2LTA1LTI5IjpbIkJJTyJdLCIyMDI2LTA1LTMwIjpbIlJNIl0sIjIwMjYtMDYtMDIiOlsiUk0iXSwiMjAyNi0wNi0wNSI6WyJCSU8iXSwiMjAyNi0wNi0wNiI6WyJSTSJdLCIyMDI2LTA2LTA5IjpbIlJNIl0sIjIwMjYtMDYtMTEiOlsiQklPIl0sIjIwMjYtMDYtMTIiOlsiUk0iXSwiMjAyNi0wNi0xNiI6WyJSTSJdLCIyMDI2LTA2LTE4IjpbIkJJTyJdLCIyMDI2LTA2LTE5IjpbIlJNIl0sIjIwMjYtMDYtMjMiOlsiUk0iXSwiMjAyNi0wNi0yNSI6WyJCSU8iXSwiMjAyNi0wNi0yNiI6WyJSTSJdLCIyMDI2LTA2LTMwIjpbIlJNIl0sIjIwMjYtMDctMDIiOlsiQklPIl0sIjIwMjYtMDctMDMiOlsiUk0iXSwiMjAyNi0wNy0wOCI6WyJSTSJdLCIyMDI2LTA3LTEwIjpbIkJJTyJdLCIyMDI2LTA3LTExIjpbIlJNIl0sIjIwMjYtMDctMTQiOlsiUk0iXSwiMjAyNi0wNy0xNiI6WyJCSU8iXSwiMjAyNi0wNy0xNyI6WyJSTSJdLCIyMDI2LTA3LTIxIjpbIlJNIl0sIjIwMjYtMDctMjMiOlsiQklPIl0sIjIwMjYtMDctMjQiOlsiUk0iXSwiMjAyNi0wNy0yOCI6WyJSTSJdLCIyMDI2LTA3LTMwIjpbIkJJTyJdLCIyMDI2LTA3LTMxIjpbIlJNIl0sIjIwMjYtMDgtMDQiOlsiUk0iXSwiMjAyNi0wOC0wNiI6WyJCSU8iXSwiMjAyNi0wOC0wNyI6WyJSTSJdLCIyMDI2LTA4LTExIjpbIlJNIl0sIjIwMjYtMDgtMTMiOlsiQklPIl0sIjIwMjYtMDgtMTQiOlsiUk0iXSwiMjAyNi0wOC0xOCI6WyJSTSJdLCIyMDI2LTA4LTIwIjpbIkJJTyJdLCIyMDI2LTA4LTIxIjpbIlJNIl0sIjIwMjYtMDgtMjUiOlsiUk0iXSwiMjAyNi0wOC0yNyI6WyJCSU8iXSwiMjAyNi0wOC0yOCI6WyJSTSJdLCIyMDI2LTA5LTAxIjpbIlJNIl0sIjIwMjYtMDktMDMiOlsiQklPIl0sIjIwMjYtMDktMDQiOlsiUk0iXSwiMjAyNi0wOS0wOCI6WyJSTSJdLCIyMDI2LTA5LTEwIjpbIkJJTyJdLCIyMDI2LTA5LTExIjpbIlJNIl0sIjIwMjYtMDktMTUiOlsiUk0iXSwiMjAyNi0wOS0xNyI6WyJCSU8iXSwiMjAyNi0wOS0xOCI6WyJSTSJdLCIyMDI2LTA5LTIyIjpbIlJNIl0sIjIwMjYtMDktMjQiOlsiQklPIl0sIjIwMjYtMDktMjUiOlsiUk0iXSwiMjAyNi0wOS0yOSI6WyJSTSJdLCIyMDI2LTEwLTAyIjpbIlJNIl0sIjIwMjYtMTAtMDYiOlsiUk0iXSwiMjAyNi0xMC0wOCI6WyJCSU8iXSwiMjAyNi0xMC0wOSI6WyJSTSJdLCIyMDI2LTEwLTEzIjpbIlJNIl0sIjIwMjYtMTAtMTYiOlsiUk0iXSwiMjAyNi0xMC0yMCI6WyJSTSJdLCIyMDI2LTEwLTIyIjpbIkJJTyJdLCIyMDI2LTEwLTIzIjpbIlJNIl0sIjIwMjYtMTAtMjciOlsiUk0iXSwiMjAyNi0xMC0zMCI6WyJSTSJdLCIyMDI2LTExLTAzIjpbIlJNIl0sIjIwMjYtMTEtMDUiOlsiQklPIl0sIjIwMjYtMTEtMDYiOlsiUk0iXSwiMjAyNi0xMS0xMCI6WyJSTSJdLCIyMDI2LTExLTEzIjpbIlJNIl0sIjIwMjYtMTEtMTciOlsiUk0iXSwiMjAyNi0xMS0xOSI6WyJCSU8iXSwiMjAyNi0xMS0yMCI6WyJSTSJdLCIyMDI2LTExLTI0IjpbIlJNIl0sIjIwMjYtMTEtMjciOlsiUk0iXSwiMjAyNi0xMi0wMSI6WyJSTSJdLCIyMDI2LTEyLTAzIjpbIkJJTyJdLCIyMDI2LTEyLTA0IjpbIlJNIl0sIjIwMjYtMTItMDgiOlsiUk0iXSwiMjAyNi0xMi0xMSI6WyJSTSJdLCIyMDI2LTEyLTE1IjpbIlJNIl0sIjIwMjYtMTItMTciOlsiQklPIl0sIjIwMjYtMTItMTgiOlsiUk0iXSwiMjAyNi0xMi0yMSI6WyJSTSJdLCIyMDI2LTEyLTI0IjpbIlJNIl0sIjIwMjYtMTItMjkiOlsiUk0iXSwiMjAyNi0xMi0zMSI6WyJCSU8iXSwiMjAyNy0wMS0wMiI6WyJSTSJdLCIyMDI3LTAxLTA1IjpbIlJNIl0sIjIwMjctMDEtMDgiOlsiUk0iXSwiMjAyNy0wMS0xMiI6WyJSTSJdLCIyMDI3LTAxLTE0IjpbIkJJTyJdLCIyMDI3LTAxLTE1IjpbIlJNIl0sIjIwMjctMDEtMTkiOlsiUk0iXSwiMjAyNy0wMS0yMiI6WyJSTSJdLCIyMDI3LTAxLTI2IjpbIlJNIl0sIjIwMjctMDEtMjgiOlsiQklPIl0sIjIwMjctMDEtMjkiOlsiUk0iXSwiMjAyNy0wMi0wMiI6WyJSTSJdLCIyMDI3LTAyLTA1IjpbIlJNIl0sIjIwMjctMDItMDkiOlsiUk0iXSwiMjAyNy0wMi0xMSI6WyJCSU8iXSwiMjAyNy0wMi0xMiI6WyJSTSJdLCIyMDI3LTAyLTE2IjpbIlJNIl0sIjIwMjctMDItMTkiOlsiUk0iXSwiMjAyNy0wMi0yMyI6WyJSTSJdLCIyMDI3LTAyLTI1IjpbIkJJTyJdLCIyMDI3LTAyLTI2IjpbIlJNIl0sIjIwMjctMDMtMDIiOlsiUk0iXSwiMjAyNy0wMy0wNSI6WyJSTSJdLCIyMDI3LTAzLTA5IjpbIlJNIl0sIjIwMjctMDMtMTEiOlsiQklPIl0sIjIwMjctMDMtMTIiOlsiUk0iXSwiMjAyNy0wMy0xNiI6WyJSTSJdLCIyMDI3LTAzLTE5IjpbIlJNIl0sIjIwMjctMDMtMjIiOlsiUk0iXSwiMjAyNy0wMy0yNCI6WyJCSU8iXSwiMjAyNy0wMy0yNSI6WyJSTSJdLCIyMDI3LTAzLTMxIjpbIlJNIl0sIjIwMjctMDQtMDMiOlsiUk0iXSwiMjAyNy0wNC0wNiI6WyJSTSJdLCIyMDI3LTA0LTA4IjpbIkJJTyJdLCIyMDI3LTA0LTA5IjpbIlJNIl0sIjIwMjctMDQtMTMiOlsiUk0iXSwiMjAyNy0wNC0xNiI6WyJSTSJdLCIyMDI3LTA0LTIwIjpbIlJNIl0sIjIwMjctMDQtMjIiOlsiQklPIl0sIjIwMjctMDQtMjMiOlsiUk0iXSwiMjAyNy0wNC0yNyI6WyJSTSJdLCIyMDI3LTA0LTMwIjpbIlJNIl0sIjIwMjctMDUtMDQiOlsiUk0iXSwiMjAyNy0wNS0wNyI6WyJCSU8iXSwiMjAyNy0wNS0wOCI6WyJSTSJdLCIyMDI3LTA1LTExIjpbIlJNIl0sIjIwMjctMDUtMTMiOlsiQklPIl0sIjIwMjctMDUtMTQiOlsiUk0iXSwiMjAyNy0wNS0xOSI6WyJSTSJdLCIyMDI3LTA1LTIxIjpbIkJJTyJdLCIyMDI3LTA1LTIyIjpbIlJNIl0sIjIwMjctMDUtMjUiOlsiUk0iXSwiMjAyNy0wNS0yOCI6WyJCSU8iXSwiMjAyNy0wNS0yOSI6WyJSTSJdLCIyMDI3LTA2LTAxIjpbIlJNIl0sIjIwMjctMDYtMDMiOlsiQklPIl0sIjIwMjctMDYtMDQiOlsiUk0iXSwiMjAyNy0wNi0wOCI6WyJSTSJdLCIyMDI3LTA2LTEwIjpbIkJJTyJdLCIyMDI3LTA2LTExIjpbIlJNIl0sIjIwMjctMDYtMTUiOlsiUk0iXSwiMjAyNy0wNi0xNyI6WyJCSU8iXSwiMjAyNy0wNi0xOCI6WyJSTSJdLCIyMDI3LTA2LTIyIjpbIlJNIl0sIjIwMjctMDYtMjQiOlsiQklPIl0sIjIwMjctMDYtMjUiOlsiUk0iXSwiMjAyNy0wNi0yOSI6WyJSTSJdLCIyMDI3LTA3LTAxIjpbIkJJTyJdLCIyMDI3LTA3LTAyIjpbIlJNIl0sIjIwMjctMDctMDciOlsiUk0iXSwiMjAyNy0wNy0wOSI6WyJCSU8iXSwiMjAyNy0wNy0xMCI6WyJSTSJdLCIyMDI3LTA3LTEzIjpbIlJNIl0sIjIwMjctMDctMTUiOlsiQklPIl0sIjIwMjctMDctMTYiOlsiUk0iXSwiMjAyNy0wNy0yMCI6WyJSTSJdLCIyMDI3LTA3LTIyIjpbIkJJTyJdLCIyMDI3LTA3LTIzIjpbIlJNIl0sIjIwMjctMDctMjciOlsiUk0iXSwiMjAyNy0wNy0yOSI6WyJCSU8iXSwiMjAyNy0wNy0zMCI6WyJSTSJdLCIyMDI3LTA4LTAzIjpbIlJNIl0sIjIwMjctMDgtMDUiOlsiQklPIl0sIjIwMjctMDgtMDYiOlsiUk0iXSwiMjAyNy0wOC0xMCI6WyJSTSJdLCIyMDI3LTA4LTEyIjpbIkJJTyJdLCIyMDI3LTA4LTEzIjpbIlJNIl0sIjIwMjctMDgtMTciOlsiUk0iXSwiMjAyNy0wOC0xOSI6WyJCSU8iXSwiMjAyNy0wOC0yMCI6WyJSTSJdLCIyMDI3LTA4LTI0IjpbIlJNIl0sIjIwMjctMDgtMjYiOlsiQklPIl0sIjIwMjctMDgtMjciOlsiUk0iXSwiMjAyNy0wOC0zMSI6WyJSTSJdLCIyMDI3LTA5LTAyIjpbIkJJTyJdLCIyMDI3LTA5LTAzIjpbIlJNIl0sIjIwMjctMDktMDciOlsiUk0iXSwiMjAyNy0wOS0wOSI6WyJCSU8iXSwiMjAyNy0wOS0xMCI6WyJSTSJdLCIyMDI3LTA5LTE0IjpbIlJNIl0sIjIwMjctMDktMTYiOlsiQklPIl0sIjIwMjctMDktMTciOlsiUk0iXSwiMjAyNy0wOS0yMSI6WyJSTSJdLCIyMDI3LTA5LTIzIjpbIkJJTyJdLCIyMDI3LTA5LTI0IjpbIlJNIl0sIjIwMjctMDktMjgiOlsiUk0iXSwiMjAyNy0wOS0zMCI6WyJCSU8iXSwiMjAyNy0xMC0wMSI6WyJSTSJdLCIyMDI3LTEwLTA1IjpbIlJNIl0sIjIwMjctMTAtMDciOlsiQklPIl0sIjIwMjctMTAtMDgiOlsiUk0iXSwiMjAyNy0xMC0xMiI6WyJSTSJdLCIyMDI3LTEwLTE1IjpbIlJNIl0sIjIwMjctMTAtMTkiOlsiUk0iXSwiMjAyNy0xMC0yMSI6WyJCSU8iXSwiMjAyNy0xMC0yMiI6WyJSTSJdLCIyMDI3LTEwLTI2IjpbIlJNIl0sIjIwMjctMTAtMjkiOlsiUk0iXSwiMjAyNy0xMS0wMiI6WyJSTSJdLCIyMDI3LTExLTA0IjpbIkJJTyJdLCIyMDI3LTExLTA1IjpbIlJNIl0sIjIwMjctMTEtMDkiOlsiUk0iXSwiMjAyNy0xMS0xMiI6WyJSTSJdLCIyMDI3LTExLTE2IjpbIlJNIl0sIjIwMjctMTEtMTgiOlsiQklPIl0sIjIwMjctMTEtMTkiOlsiUk0iXSwiMjAyNy0xMS0yMyI6WyJSTSJdLCIyMDI3LTExLTI2IjpbIlJNIl0sIjIwMjctMTEtMzAiOlsiUk0iXSwiMjAyNy0xMi0wMiI6WyJCSU8iXSwiMjAyNy0xMi0wMyI6WyJSTSJdLCIyMDI3LTEyLTA3IjpbIlJNIl0sIjIwMjctMTItMTAiOlsiUk0iXSwiMjAyNy0xMi0xNCI6WyJSTSJdLCIyMDI3LTEyLTE2IjpbIkJJTyJdLCIyMDI3LTEyLTE3IjpbIlJNIl0sIjIwMjctMTItMjEiOlsiUk0iXSwiMjAyNy0xMi0yNCI6WyJSTSJdLCIyMDI3LTEyLTI4IjpbIlJNIl0sIjIwMjctMTItMzAiOlsiQklPIl0sIjIwMjctMTItMzEiOlsiUk0iXX0="
+    }
+  ]
+}
