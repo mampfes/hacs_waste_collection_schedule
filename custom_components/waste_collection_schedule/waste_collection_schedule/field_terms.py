@@ -557,6 +557,25 @@ LOCATION = _term(
     "Gyűjtési hely",
     desc=_MAP_HELP,
 )
+GREEN_BIN_VOLUME = _term(
+    "green_bin_volume",
+    "Garden waste bin volume (litres)",
+    "Volumen der Grünabfalltonne (Liter)",
+    "Volume du bac à déchets verts (litres)",
+    "Volume del contenitore per rifiuti verdi (litri)",
+    "Inhoud van de tuinafvalcontainer (liter)",
+    "Prostornina zabojnika za zeleni odrez (litri)",
+    "Haveaffaldsbeholderens volumen (liter)",
+    "Puutarhajäteastian tilavuus (litraa)",
+    "Trädgårdskärlets volym (liter)",
+    "Hageavfallsdunkens volum (liter)",
+    "Objem nádoby na záhradný odpad (litre)",
+    "Volumen spremnika za vrtni otpad (litre)",
+    "Pojemność pojemnika na odpady zielone (litry)",
+    "Volumen del contenedor de residuos de jardín (litros)",
+    "Lorategiko hondakinen edukiontziaren bolumena (litroak)",
+    "Zöldhulladékos kuka mérete (liter)",
+)
 GARDEN_WASTE_PLAN = _term(
     "garden_waste_plan",
     "Garden waste collection",
