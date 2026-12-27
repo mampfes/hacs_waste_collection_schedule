@@ -314,6 +314,10 @@ class MapsClient:
         if not results:
             raise IntraMapsSearchError(f"No results found for address: {address}")
 
+        results = self._matching_results(results, address)
+        if not results:
+            raise IntraMapsSearchError(f"No exact match found for address: {address}")
+
         # If a suburb is provided, prefer results that mention it
         if suburb and suburb.strip():
             suburb_lower = suburb.strip().casefold()
@@ -323,6 +327,31 @@ class MapsClient:
                     return result
 
         return results[0]
+
+    @staticmethod
+    def _matching_results(
+        results: list[dict[str, Any]], address: str
+    ) -> list[dict[str, Any]]:
+        """Order the matches by how well they fit, dropping other house numbers.
+
+        The search matches substrings, so "6 Paterson Street" also returns
+        "56 Paterson Street", and may list it first. A result that only contains
+        the address behind a further digit is another property. Results starting
+        with the address come first; the server's order is kept otherwise.
+        """
+        wanted = " ".join(address.split()).casefold()
+        if not wanted[:1].isdigit():
+            return results
+        starting, others = [], []
+        for result in results:
+            display = " ".join(str(result.get("displayValue", "")).split()).casefold()
+            if display.startswith(wanted):
+                starting.append(result)
+            elif wanted not in display or re.search(
+                rf"(?<!\d){re.escape(wanted)}", display
+            ):
+                others.append(result)
+        return starting + others
 
     def select_address(self, address: str, suburb: str | None = None) -> dict[str, Any]:
         """
@@ -531,6 +560,8 @@ class IntraMapsRetriever(RetrieverFunc):
         config: A fully-populated :class:`MapsClientConfig` for the council.
         address: ``source.params`` field name holding the address string.
         suburb: Optional ``source.params`` field name to disambiguate matches.
+        clean: Optional function applied to the address before searching, for a
+            council whose search rejects part of what users enter.
     """
 
     def __init__(
@@ -538,17 +569,21 @@ class IntraMapsRetriever(RetrieverFunc):
         config: MapsClientConfig,
         address: str = "address",
         suburb: str | None = None,
+        clean: Callable[[str], str] | None = None,
     ):
         self.config = config
         self.address = address
         self.suburb = suburb
+        self.clean = clean
 
     def __call__(self, source: BaseSource) -> dict[str, Any]:
         addr = source.params[self.address]
         suburb = source.params.get(self.suburb) if self.suburb else None
         try:
             with MapsClient(self.config) as client:
-                result = client.select_address(addr, suburb)
+                result = client.select_address(
+                    self.clean(addr) if self.clean else addr, suburb
+                )
         except IntraMapsError as e:
             raise SourceArgumentNotFound(self.address, addr) from e
 

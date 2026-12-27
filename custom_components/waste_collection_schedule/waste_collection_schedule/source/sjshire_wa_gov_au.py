@@ -48,6 +48,18 @@ _TYPE_MAP = {
 _RECYCLE_SUFFIX = re.compile(r"\s*(?:this|next)\s*week\s*$")
 
 
+# The search only matches number, street and suburb: it finds nothing once the
+# state or postcode follows, however either is written.
+_STATE_POSTCODE = re.compile(
+    r"[\s,]+(?:(?:WA|Western\s+Australia)(?:[\s,]+\d{4})?|\d{4})\s*$", re.IGNORECASE
+)
+
+
+def _search_text(address: str) -> str:
+    """Drop commas and a trailing state and postcode from the address."""
+    return _STATE_POSTCODE.sub("", " ".join(address.replace(",", " ").split()))
+
+
 def _this_or_next_week(weekday: int, next_week: bool) -> date:
     """Resolve "<day> this/next week" to a date: that week's Monday + offset.
 
@@ -107,7 +119,9 @@ class Source(BaseSource):
 
     PARAMS = (street_address(),)
 
-    retrieve = IntraMapsRetriever(INTRAMAPS_CONFIG, address="address")
+    retrieve = IntraMapsRetriever(
+        INTRAMAPS_CONFIG, address="address", clean=_search_text
+    )
     parse = IntraMapsPanelParser()
     preprocess = RecurrenceExpander(_describe)
 
