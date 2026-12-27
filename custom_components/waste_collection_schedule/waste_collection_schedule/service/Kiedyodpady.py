@@ -35,6 +35,19 @@ if TYPE_CHECKING:
 API_URL = "https://api.kiedyodpady.pl/public"
 DEFAULT_LOOKAHEAD_DAYS = 365
 
+# The "rodzaj zabudowy" choices of the site's schedule form, as displayed there,
+# mapped to the (propertyType, buildingType) pair the site sends for each. Which
+# of them a municipality offers is its own setting; some offer none.
+BUILDING_TYPES: dict[str, tuple[str, str]] = {
+    "Zamieszkana - jednorodzinna": ("Zamieszkana", "Jednorodzinna"),
+    "Zamieszkana - wielorodzinna": ("Zamieszkana", "Wielorodzinna"),
+    "Zamieszkana śródmiejska": ("Zamieszkana", "Srodmiejska"),
+    "Mieszana - jednorodzinna": ("Mieszana", "Jednorodzinna"),
+    "Mieszana - wielorodzinna": ("Mieszana", "Wielorodzinna"),
+    "Niezamieszkana": ("Niezamieszkana", ""),
+    "Rekreacyjna": ("Rekreacyjna", ""),
+}
+
 
 def _normalize(value: str) -> str:
     return value.strip().lower().casefold()
@@ -80,6 +93,19 @@ def _check_number(response: Any, *_: Any, number: str, **__: Any) -> bool:
     return True
 
 
+def _building_filter(building_type: str | None) -> tuple[str, str]:
+    """``(propertyType, buildingType)``; empty strings leave the schedule unfiltered."""
+    if not building_type or not building_type.strip():
+        return "", ""
+    target = _normalize(building_type)
+    for label, pair in BUILDING_TYPES.items():
+        if _normalize(label) == target:
+            return pair
+    raise SourceArgumentNotFoundWithSuggestions(
+        "building_type", building_type, suggestions=list(BUILDING_TYPES)
+    )
+
+
 def _has_street(*_: Any, street: str | None = None, **__: Any) -> bool:
     return bool(street and street.strip())
 
@@ -102,11 +128,13 @@ def _query(
     *keys: Any,
     number: str | None = None,
     lookahead_days: int | None = None,
+    building_type: str | None = None,
     **__: Any,
 ) -> dict[str, Any]:
     locality_id, street_id = keys[0], keys[1]
     today = datetime.date.today()
     days = DEFAULT_LOOKAHEAD_DAYS if lookahead_days is None else int(lookahead_days)
+    property_type, building = _building_filter(building_type)
     return {
         "from": today.isoformat(),
         "to": (today + datetime.timedelta(days=days)).isoformat(),
@@ -115,8 +143,8 @@ def _query(
                 "localityId": locality_id,
                 "streetId": street_id or "",
                 "number": (number or "").strip(),
-                "propertyType": "",
-                "buildingType": "",
+                "propertyType": property_type,
+                "buildingType": building,
             }
         ],
     }
