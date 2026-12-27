@@ -1,14 +1,13 @@
+import re
 from typing import ClassVar, final
 
-from waste_collection_schedule import date_parsers, parsers
+from waste_collection_schedule import date_parsers, parsers, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import uprn
-from waste_collection_schedule.preprocessors import Compose, ExplodeList
-from waste_collection_schedule.service.BristolAlloyCalendar import (
-    calendar_retriever,
-)
-from waste_collection_schedule.transformers import JsonTransformer
+from waste_collection_schedule.transformers import RowTransformer
+
+FINDER_URL = "https://waste.bristol.gov.uk/collection-day-finder"
 
 
 @final
@@ -20,42 +19,68 @@ class Source(BaseSource):
         "Test_001": {"uprn": "107652"},
         "Test_002": {"uprn": "2987"},
         "Test_003": {"uprn": 17929},
+        "Communal bins": {"uprn": "309409"},
     }
     COUNTRY = "uk"
     PARAMS = (uprn(),)
+    # An unknown UPRN is answered with the address search page again.
+    RAISE_ON_EMPTY = True
+    WASTE_TYPES: ClassVar[list] = [
+        wt.GENERAL_WASTE,
+        wt.RECYCLABLES,
+        wt.FOOD_WASTE,
+        wt.GARDEN_WASTE,
+        wt.GLASS,
+        wt.PAPER,
+        wt.PLASTIC,
+        wt.METAL,
+    ]
 
-    retrieve = calendar_retriever
-    parse = parsers.JsonParser("data")
-    preprocess = Compose(
-        ExplodeList("collection", into="collection"),
-        ExplodeList(
-            lambda record, _: [
-                record["collection"][key]
-                for key in ("nextCollectionDate", "lastCollectionDate")
-            ],
-            into="date",
+    retrieve = retrievers.Request(
+        f"{FINDER_URL}/your-collections",
+        method="POST",
+        before=(
+            retrievers.Lookup(
+                FINDER_URL,
+                pick=lambda response, **_: retrievers.form_inputs(
+                    response.text, required=("_csrf",)
+                )["_csrf"],
+            ),
         ),
+        # The empty postcode field must be present, or the request is rejected.
+        data=lambda csrf, uprn, **_: {
+            "_csrf": csrf,
+            "gazId": "UPRN" + str(uprn).zfill(12),
+            "postcode": "",
+        },
+        # Some addresses take close to a minute to answer.
+        timeout=90,
     )
-    transform = JsonTransformer(
-        date_key="date",
-        type_key="containerName",
-        parse_date=lambda *values: date_parsers.for_format("%Y-%m-%d")(
-            values[-1].split("T")[0]
-        ),
+    # Each container shows its last and next collection, without a year.
+    parse = parsers.HtmlLabelledDates(
+        "#containers > div",
+        label="h2",
+        date=":scope",
+        date_pattern=r"day (\d{1,2} [A-Z][a-z]+)",
+        all_dates=True,
+    )
+    transform = RowTransformer(
+        parse_date=date_parsers.nearest_year("%d %B"),
+        # Drop the container size: "Food waste bin (140 litres)".
+        clean=lambda label: re.sub(r"\s*\(\d+ litres\)", "", label),
         type_value_map={
-            "90L BLUE SACK": wt.RECYCLABLES,
-            "90L Blue Bag": wt.RECYCLABLES,
-            "90L Red Bag": wt.RECYCLABLES,
-            "240L GARDEN WASTE BIN": wt.GARDEN_WASTE,
-            "180L GENERAL WASTE": wt.GENERAL_WASTE,
-            "45L BLACK RECYCLING BOX": wt.RECYCLABLES,
-            "23L FOOD WASTE BIN": wt.FOOD_WASTE,
-            "55L GREEN RECYCLING BOX": wt.RECYCLABLES,
-            "140L FOOD WASTE BIN": wt.FOOD_WASTE,
-            "240L RECYCLING MIXED GLASS": wt.GLASS,
-            "240L RECYCLING PAPER": wt.PAPER,
-            "1100L GENERAL WASTE": wt.GENERAL_WASTE,
-            "1100L RECYCLING CARD": wt.PAPER,
-            "360L RECYCLING PLASTIC/CANS": [wt.PLASTIC, wt.METAL],
+            "black wheelie bin": wt.GENERAL_WASTE,
+            "general waste bin": wt.GENERAL_WASTE,
+            "black recycling box": wt.RECYCLABLES,
+            "green recycling box": wt.RECYCLABLES,
+            "blue recycling bag": wt.RECYCLABLES,
+            "red recycling bag": wt.RECYCLABLES,
+            "brown food waste bin": wt.FOOD_WASTE,
+            "food waste bin": wt.FOOD_WASTE,
+            "green garden waste bin": wt.GARDEN_WASTE,
+            "mixed glass recycling bin": wt.GLASS,
+            "paper recycling bin": wt.PAPER,
+            "cardboard recycling bin": wt.PAPER,
+            "cans, foil and plastic recycling bin": [wt.PLASTIC, wt.METAL],
         },
     )
