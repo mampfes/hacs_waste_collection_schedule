@@ -15,6 +15,7 @@ _TYPE_VALUE_MAP = {
     "grey": wt.GENERAL_WASTE,
     "blue": wt.PAPER,
     "wertstoff": wt.RECYCLABLES,
+    "xmastree": wt.GARDEN_WASTE,
 }
 
 # Standalone JSON-API source. The calendar endpoint takes the street_code +
@@ -44,7 +45,12 @@ class Source(BaseSource):
     DESCRIPTION = "Source for Abfallwirtschaftsbetriebe Köln waste collection."
     URL = "https://www.awbkoeln.de"
     COUNTRY = "de"
-    WASTE_TYPES: ClassVar[list] = [wt.GENERAL_WASTE, wt.PAPER, wt.RECYCLABLES]
+    WASTE_TYPES: ClassVar[list] = [
+        wt.GARDEN_WASTE,
+        wt.GENERAL_WASTE,
+        wt.PAPER,
+        wt.RECYCLABLES,
+    ]
 
     TEST_CASES: ClassVar[dict] = {"Koeln": {"street_code": 2, "building_number": 50}}
 

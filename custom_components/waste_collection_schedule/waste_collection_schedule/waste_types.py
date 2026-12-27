@@ -559,7 +559,7 @@ BULKY_WASTE = WasteType(
     },
     aliases={
         "en": ["bulky", "bulk waste", "hard waste", "large items"],
-        "de": ["sperrgut", "grobmüll"],
+        "de": ["sperrgut", "grobmüll", "sperrmüllabfuhr"],
         "fr": ["objets encombrants"],  # codespell:ignore objets
         "it": ["rifiuti ingombranti"],
         "nl": ["grofvuil", "grof huishoudelijk afval"],

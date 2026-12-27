@@ -99,6 +99,7 @@ class Source(BaseSource):
             "Grünschnitt": wt.GARDEN_WASTE,
             "Elektrokleingeräte-Sammlung": wt.ELECTRONICS,
             "Abholung Weihnachtsbäume": wt.GARDEN_WASTE,
+            "Frühjahrsputz": None,  # community clean-up day
         }
     )
 

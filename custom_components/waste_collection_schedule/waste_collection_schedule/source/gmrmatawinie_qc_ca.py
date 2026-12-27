@@ -36,6 +36,7 @@ _TYPE_MAP = {
     "bac_brun": wt.ORGANIC,
     "bac_noir": wt.GENERAL_WASTE,
     "encombrants": wt.BULKY_WASTE,
+    "sapins": wt.GARDEN_WASTE,
 }
 
 
@@ -70,6 +71,7 @@ class Source(BaseSource):
 
     WASTE_TYPES: ClassVar[list] = [
         wt.BULKY_WASTE,
+        wt.GARDEN_WASTE,
         wt.GENERAL_WASTE,
         wt.ORGANIC,
         wt.RECYCLABLES,

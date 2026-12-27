@@ -152,6 +152,7 @@ class Source(BaseSource):
             "Papiertonne": wt.PAPER,
             "Schadstoffsammlung": wt.HAZARDOUS,
             "Biotonne-Reinigung": wt.OTHER,  # bin washing
+            "Biotonnenspülung": wt.OTHER,
         },
         carry_raw_label=True,
     )

@@ -197,6 +197,7 @@ class Source(BaseSource):
         type_value_map={
             "GFE+T (etensresten + klein tuinafval)": wt.ORGANIC,
             "GFT afval": wt.ORGANIC,
+            "GFT+E": wt.ORGANIC,
             "GFT daar kun je wat mee!": wt.ORGANIC,
             "Gft en etensresten": wt.ORGANIC,
             "Gfte": wt.ORGANIC,
