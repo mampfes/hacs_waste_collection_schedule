@@ -1,14 +1,16 @@
 {
-  "recorded_at": "2026-07-11",
+  "recorded_at": "2026-12-27",
   "interactions": [
     {
       "key": "GET https://cdn.boroondara.vic.gov.au/binday/js/main-v2.min.js ",
       "method": "GET",
       "url": "https://cdn.boroondara.vic.gov.au/binday/js/main-v2.min.js",
+      "final_url": "https://cdn.boroondara.vic.gov.au/binday/js/main-v2.min.js",
+      "body": "",
       "status": 200,
       "encoding": "utf-8",
       "headers": {
-        "date": "Sat, 11 Jul 2026 06:47:54 GMT",
+        "date": "Sun, 27 Dec 2026 19:57:28 GMT",
         "server": "Apache",
         "last-modified": "Tue, 16 Dec 2025 01:09:32 GMT",
         "accept-ranges": "bytes",
@@ -21,10 +23,12 @@
       "key": "GET https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates b43754d4ac",
       "method": "GET",
       "url": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates",
+      "final_url": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?SingleLine=60+Barkers+Road%2C+Hawthorn+East%2C+Victoria%2C+Australia&outSR=%7B%22wkid%22%3A+4326%7D&maxLocations=1&f=json",
+      "body": "{\"params\":[[\"SingleLine\",\"60 Barkers Road, Hawthorn East, Victoria, Australia\"],[\"f\",\"json\"],[\"maxLocations\",\"1\"],[\"outSR\",\"{\\\"wkid\\\": 4326}\"]]}",
       "status": 200,
       "encoding": "UTF-8",
       "headers": {
-        "Date": "Sat, 11 Jul 2026 06:47:55 GMT",
+        "Date": "Sun, 27 Dec 2026 19:57:31 GMT",
         "Content-Type": "application/json;charset=UTF-8",
         "Content-Length": "232",
         "Connection": "keep-alive",
