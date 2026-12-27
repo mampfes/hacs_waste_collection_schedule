@@ -38,4 +38,4 @@ waste_collection_schedule:
 
 ## How to get the source arguments
 
-Enter your street address and suburb (e.g. address '230 Howick St', suburb 'Bathurst'). Search at https://maps.bathurst.nsw.gov.au/IntraMaps23A/ApplicationEngine/frontend/mapbuilder/default.htm?configId=00000000-0000-0000-0000-000000000000&liteConfigId=24d1884e-fc58-45df-bca0-11bddc554781
+Enter your street address and suburb (e.g. address '230 Howick St', suburb 'Bathurst'). Look up your address at https://www.bathurst.nsw.gov.au/Services/Waste-Recycling/Waste-Recycling-Calendar
