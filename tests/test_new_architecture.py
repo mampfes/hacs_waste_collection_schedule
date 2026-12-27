@@ -8647,6 +8647,63 @@ class TestIcsYearRetrieverOptionalUrls:
         with self.frozen(), pytest.raises(ValueError):
             retriever(source)
 
+    def _year_end_retriever(self):
+        from waste_collection_schedule.service.ICS import IcsYearRetriever
+
+        return IcsYearRetriever(
+            url=lambda year, **_: f"https://example.com/{year}.ics",
+            fallback_url="https://example.com/",
+            lookahead_month=1,
+        )
+
+    def _page(self):
+        page = MagicMock()
+        page.text = "<!DOCTYPE html><html></html>"
+        return page
+
+    def test_a_used_up_current_year_leaves_next_year_standing(self):
+        source = self._source()
+        upcoming = self._feed()
+        source.session.get.side_effect = [
+            self._feed(populated=False),
+            self._page(),
+            upcoming,
+        ]
+        with self.frozen():
+            assert self._year_end_retriever()(source) == [upcoming]
+
+    def test_a_used_up_current_year_keeps_its_extra_feeds(self):
+        from waste_collection_schedule.service.ICS import IcsYearRetriever
+
+        source = self._source()
+        past, paper, upcoming = self._feed(), self._feed(), self._feed()
+        past.text = past.text.replace("20260709", "20260609")
+        source.session.get.side_effect = [past, paper, upcoming, OSError("404")]
+        retriever = IcsYearRetriever(
+            url=lambda year, **_: f"https://example.com/{year}.ics",
+            optional_urls=lambda year, **_: [f"https://example.com/paper{year}.ics"],
+            lookahead_month=1,
+        )
+        with self.frozen():
+            assert retriever(source) == [paper, upcoming]
+
+    def test_a_used_up_current_year_raises_without_a_next_year(self):
+        source = self._source()
+        source.session.get.side_effect = [
+            self._feed(populated=False),
+            self._page(),
+            self._feed(populated=False),
+            self._page(),
+        ]
+        with self.frozen(), pytest.raises(ValueError, match="No ICS entries found"):
+            self._year_end_retriever()(source)
+
+    def test_a_current_year_without_a_calendar_still_raises(self):
+        source = self._source()
+        source.session.get.side_effect = [self._page(), self._page(), self._feed()]
+        with self.frozen(), pytest.raises(ValueError, match="No ICS entries found"):
+            self._year_end_retriever()(source)
+
 
 class TestIcsSessionRetrieverFeedFromLastStep:
     """A form submission whose own response is the calendar."""
