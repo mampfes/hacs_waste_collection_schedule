@@ -83,6 +83,9 @@ _BARE_UNTIL = re.compile(r"(UNTIL=\d{8})(?=[;\r\n]|$)")
 # "-P1D" and "-P1DT10H" are both valid and do not match.
 _TIMELESS_DURATION = re.compile(r"(TRIGGER[^:\r\n]*:-?P)(\d+[HMS])")
 
+# An END:VEVENT line, with its line break.
+_ORPHAN_EVENT_END = re.compile(r"^END:VEVENT\r?\n", re.MULTILINE)
+
 # The few German letters NFKD does not decompose, so a folded UID stays legible
 # rather than losing the character entirely.
 _UID_TRANSLITERATIONS = str.maketrans(
@@ -126,6 +129,20 @@ def _drop_malformed_content_lines(ics_data: str) -> str:
                 continue
         kept.append(line)
     return "".join(kept)
+
+
+def _drop_orphan_event_end(ics_data: str) -> str:
+    """Drop the ``END:VEVENT`` of a calendar that holds no event at all.
+
+    A provider that writes the closing line outside its event loop answers a
+    period without collections with an ``END:VEVENT`` that nothing opened
+    (Kirchlengern), and icalendar rejects the whole feed. A feed with a
+    ``BEGIN:VEVENT`` or a ``DTSTART`` is returned untouched, so no event data
+    can be discarded.
+    """
+    if "BEGIN:VEVENT" in ics_data or "DTSTART" in ics_data:
+        return ics_data
+    return _ORPHAN_EVENT_END.sub("", ics_data)
 
 
 def _is_date_only(line: str) -> bool:
@@ -458,6 +475,10 @@ def _repair_ics_data(ics_data: str) -> str:
     # Drop a DTEND that disagrees with its DTSTART's value type; nothing in the
     # conversion reads DTEND, and the mismatch aborts the feed.
     ics_data = _drop_mismatched_dtend(ics_data)
+
+    # Drop the closing line of an event that was never opened; a calendar
+    # without events has nothing else in it to lose.
+    ics_data = _drop_orphan_event_end(ics_data)
 
     # Fold non-ASCII UID values to ASCII; the schedule never reads a UID except
     # to match a recurrence exception to its parent.
