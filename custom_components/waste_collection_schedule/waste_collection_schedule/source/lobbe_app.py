@@ -231,5 +231,7 @@ class Source(BaseSource):
             "Altpapier": wt.PAPER,
             "Gelber Sack / Wertstofftonne": wt.RECYCLABLES,
             "Elektroschrott": wt.ELECTRONICS,
+            "Schadstoffsammlung": wt.HAZARDOUS,
+            "Altreifensammlung": wt.OTHER,
         }
     )

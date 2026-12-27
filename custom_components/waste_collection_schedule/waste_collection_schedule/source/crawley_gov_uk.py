@@ -102,6 +102,7 @@ class Source(BaseSource):
             "rubbish": wt.GENERAL_WASTE,
             "recycle": wt.RECYCLABLES,
             "green": wt.GARDEN_WASTE,
+            "food": wt.FOOD_WASTE,
         },
     )
 

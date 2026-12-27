@@ -63,6 +63,9 @@ class Source(BaseSource):
         type_value_map={
             "Restabfall 2-wöchentlich": wt.GENERAL_WASTE,
             "Restabfall 4-wöchentlich": wt.GENERAL_WASTE,
+            # Municipal events in the same feed, not collections.
+            "Bauberatungstermine": None,
+            "Eltern-Kind-Treff": None,
         },
     )
 
