@@ -27162,6 +27162,33 @@
           "address": "Twój pełny adres."
         }
       },
+      "args_ueab_se": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "address": "Adres",
+          "city": "Miasto"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "address": "Twój pełny adres.",
+          "city": "Twoje miasto lub miejscowość."
+        }
+      },
+      "reconfigure_ueab_se": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "address": "Adres",
+          "city": "Miasto"
+        },
+        "data_description": {
+          "address": "Twój pełny adres.",
+          "city": "Twoje miasto lub miejscowość."
+        }
+      },
       "args_uppsalavatten_se": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",

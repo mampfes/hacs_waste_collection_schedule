@@ -6284,6 +6284,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Täby (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Uddevalla (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Uddevalla Energi](/doc/source/uddevallaenergi_se.md) / uddevallaenergi.se/privat/sophamtning.html
+- [Ulricehamns Energi (UEAB)](/doc/source/ueab_se.md) / ueab.se
 - [Umeå](/doc/source/vakin_se.md) / vakin.se
 - [Umeå (Sopdag)](/doc/source/sopdag_se.md) / sopdag.se
 - [Upplands-Bro](/doc/source/avfallsapp_se.md) / upplands-bro.se

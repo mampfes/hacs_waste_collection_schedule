@@ -46712,6 +46712,12 @@
       "id": "uddevallaenergi_se"
     },
     {
+      "title": "Ulricehamns Energi (UEAB)",
+      "module": "ueab_se",
+      "default_params": {},
+      "id": "ueab_se"
+    },
+    {
       "title": "Ume\u00e5",
       "module": "vakin_se",
       "default_params": {},

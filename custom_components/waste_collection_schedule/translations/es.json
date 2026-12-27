@@ -27162,6 +27162,33 @@
           "address": "Tu dirección completa."
         }
       },
+      "args_ueab_se": {
+        "title": "Configurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "address": "Dirección",
+          "city": "Localidad"
+        },
+        "data_description": {
+          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
+          "address": "Tu dirección completa.",
+          "city": "Tu ciudad o localidad."
+        }
+      },
+      "reconfigure_ueab_se": {
+        "title": "Reconfigurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "address": "Dirección",
+          "city": "Localidad"
+        },
+        "data_description": {
+          "address": "Tu dirección completa.",
+          "city": "Tu ciudad o localidad."
+        }
+      },
       "args_uppsalavatten_se": {
         "title": "Configurar fuente",
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",

@@ -27162,6 +27162,33 @@
           "address": "Vaša potpuna adresa."
         }
       },
+      "args_ueab_se": {
+        "title": "Konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "address": "Adresa",
+          "city": "Grad"
+        },
+        "data_description": {
+          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
+          "address": "Vaša potpuna adresa.",
+          "city": "Vaš grad ili mjesto."
+        }
+      },
+      "reconfigure_ueab_se": {
+        "title": "Ponovno konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "address": "Adresa",
+          "city": "Grad"
+        },
+        "data_description": {
+          "address": "Vaša potpuna adresa.",
+          "city": "Vaš grad ili mjesto."
+        }
+      },
       "args_uppsalavatten_se": {
         "title": "Konfiguriraj izvor",
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
