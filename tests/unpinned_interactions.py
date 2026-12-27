@@ -10,4 +10,4 @@ It has a file of its own so that lowering it does not count as a change to the
 replay, which would replay every cassette (see ``tools/affected_sources.py``).
 """
 
-UNPINNED_INTERACTIONS = 976
+UNPINNED_INTERACTIONS = 805

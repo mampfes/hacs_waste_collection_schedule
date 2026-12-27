@@ -25,6 +25,8 @@ _TYPE_VALUE_MAP = {
     "restabfall": wt.GENERAL_WASTE,
     "gelber sack": wt.RECYCLABLES,
     "papier": wt.PAPER,
+    "schadstoffmobil": wt.HAZARDOUS,
+    "weihnachtsbaum": wt.GARDEN_WASTE,
 }
 
 
@@ -36,6 +38,10 @@ def _clean(label: str) -> str:
         return "gelber sack"
     if "papier" in text:
         return "papier"
+    if "schadstoffmobil" in text:
+        return "schadstoffmobil"
+    if "weihnachtsbaum" in text:
+        return "weihnachtsbaum"
     return label
 
 

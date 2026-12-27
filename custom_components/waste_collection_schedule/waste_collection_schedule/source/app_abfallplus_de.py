@@ -84,6 +84,7 @@ _TYPE_VALUE_MAP: dict = {
     "Saisonkomposttonne bis Nov.": wt.ORGANIC,
     # Opening days of the green-waste site, not a collection.
     "Grünschnittplatz -": None,
+    "Weihnachtsbaumsammlung - Sammlung vom Sammelplatz": wt.GARDEN_WASTE,
     **_BONN_TYPE_MAP,
 }
 
