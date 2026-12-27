@@ -49,6 +49,12 @@ _PARSE_DATE = date_parsers.for_format("%d/%m/%Y")
 # How many weeks ahead to generate dates
 _WEEKS_AHEAD = 8
 
+# The street datasets name the fortnightly rounds by their ISO-week parity in
+# 2026. The rounds keep running every 14 days, so after the 53-week year 2026
+# "semaine paire" falls on odd weeks (see the provider's 2027 calendars). These
+# are the 2026 weeks each cycle is counted from.
+_CYCLE_ANCHOR_WEEKS = {"even": 2, "odd": 3}
+
 _WORD = re.compile(r"[^\W\d_]+")
 _MAX_DISTANCE_M = 100
 _TIE_DISTANCE_M = 1
@@ -98,6 +104,20 @@ def _describe(record: dict, source: BaseSource | None = None) -> Iterator[Schedu
         if not flux:
             return
         weekdays, parity = _week_pattern(record.get("infobulle_pdi") or "")
+        if parity is not None:
+            for weekday in sorted(weekdays):
+                anchor = datetime.date.fromisocalendar(
+                    2026, _CYCLE_ANCHOR_WEEKS[parity], weekday + 1
+                )
+                # The first date is strictly after today, as for weekly rounds.
+                (start,) = recurrence.recurring_from_anchor(
+                    anchor,
+                    recurrence.FORTNIGHTLY,
+                    1,
+                    after=today + datetime.timedelta(days=1),
+                )
+                yield Schedule(flux, start, recurrence.FORTNIGHTLY, _WEEKS_AHEAD // 2)
+            return
 
     for weekday in sorted(weekdays):
         # Legacy behaviour: the first date is strictly after today.
