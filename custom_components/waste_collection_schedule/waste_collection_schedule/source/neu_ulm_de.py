@@ -1,54 +1,36 @@
 """Neu-Ulm (neu-ulm.de).
 
-Demonstrates: the "scrape a page for the district's ICS link, then GET it"
-shape, a direct fit for ``TwoStepRetriever`` -- ``extract`` finds the matching
-anchor and resolves its (possibly relative) href to an absolute URL, which
-``schedule_url`` then simply returns unchanged.
+The calendar page links one ICS file per district and year ("Abfuhrtermine
+2027_Bezirk 5"), and next year's files appear while this year's are still
+linked. ``yearly_links`` picks every file of the district from the current year
+on and ``FanOutRetriever`` reads them all, so the remaining dates of December
+and the new year's dates are both returned.
 """
 
 from typing import ClassVar, final
 
-from bs4 import BeautifulSoup, Tag
-from waste_collection_schedule import parsers
+from waste_collection_schedule import parsers, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import district
-from waste_collection_schedule.exceptions import SourceArgumentNotFound
-from waste_collection_schedule.retrievers import TwoStepRetriever
 from waste_collection_schedule.transformers import ICSTransformer
 
-_HOST_URI = "https://nu.neu-ulm.de"
 _CALENDAR_PAGE = (
-    f"{_HOST_URI}/buerger-service/leben-in-neu-ulm/abfall-sauberkeit/abfallkalender"
+    "https://nu.neu-ulm.de/buerger-service/leben-in-neu-ulm/"
+    "abfall-sauberkeit/abfallkalender"
 )
 
 
-def _pick_ics_url(lookup, source) -> str:
-    region = source.params["region"]
-    soup = BeautifulSoup(lookup.text, "html.parser")
-    link = soup.find(lambda tag: tag.name == "a" and region in tag.text)
-
-    if not link or not isinstance(link, Tag):
-        raise SourceArgumentNotFound(
-            "region",
-            region,
-            "Check the available Bezirke on "
-            "https://nu.neu-ulm.de/buerger-service/leben-in-neu-ulm/abfall-sauberkeit/abfallkalender",
-        )
-
-    href = link["href"]
-    return (
-        href
-        if isinstance(href, str) and href.startswith("http")
-        else f"{_HOST_URI}{href}"
-    )
+def _district_name(link_text: str) -> str:
+    """Read the district off a link: "Abfuhrtermine 2027_Bezirk 5" -> "Bezirk 5"."""
+    return link_text.split("_", 1)[-1]
 
 
 @final
 class Source(BaseSource):
     TITLE = "Neu-Ulm"
     DESCRIPTION = "Source for Neu-Ulm."
-    URL = "https://nu.neu-ulm.de/buerger-service/leben-in-neu-ulm/abfall-sauberkeit/abfallkalender"
+    URL = _CALENDAR_PAGE
     COUNTRY = "de"
     WASTE_TYPES: ClassVar[list] = [
         wt.GENERAL_WASTE,
@@ -66,18 +48,29 @@ class Source(BaseSource):
 
     RAISE_ON_EMPTY = True
 
-    retrieve = TwoStepRetriever(
-        lookup_url=_CALENDAR_PAGE,
-        extract=_pick_ics_url,
-        schedule_url=lambda key, **_: key,
+    retrieve = retrievers.FanOutRetriever(
+        prepare=retrievers.Lookup(
+            _CALENDAR_PAGE,
+            pick=retrievers.yearly_links(
+                r"(20\d\d)_Bezirk-\d+\.ics",
+                argument="region",
+                link_name=_district_name,
+            ),
+        ),
+        targets=lambda source, urls: urls,
+        fetch=retrievers.Request(lambda url, urls, **_: url),
     )
-    parse = parsers.IcsParser()
+    parse = parsers.EachResponse(parsers.IcsParser())
     transform = ICSTransformer(
         type_value_map={
             "Gelber Sack": wt.RECYCLABLES,
+            # Named like this from the 2027 calendars on.
+            "Gelbe Tonne": wt.RECYCLABLES,
             "Grüngut": wt.ORGANIC,
             "Rest- und Biomüll": [wt.GENERAL_WASTE, wt.ORGANIC],
             "Wertstoffhof geschlossen": None,
+            # Typo in the 2027 calendar of Bezirk 2.
+            "Werstoffhof geschlossen": None,
         },
         clean=lambda label: label.replace("Abfuhr ", "").strip(),
     )
