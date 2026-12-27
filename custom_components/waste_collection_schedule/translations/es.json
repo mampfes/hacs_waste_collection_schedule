@@ -19569,6 +19569,31 @@
           "street": "El nombre de tu calle."
         }
       },
+      "args_godihulladek_hu": {
+        "title": "Configurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "green_bin_volume": "Volumen del contenedor de residuos de jardín (litros)",
+          "street": "Calle"
+        },
+        "data_description": {
+          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
+          "street": "El nombre de tu calle."
+        }
+      },
+      "reconfigure_godihulladek_hu": {
+        "title": "Reconfigurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "green_bin_volume": "Volumen del contenedor de residuos de jardín (litros)",
+          "street": "Calle"
+        },
+        "data_description": {
+          "street": "El nombre de tu calle."
+        }
+      },
       "args_inno_szolnok_hu": {
         "title": "Configurar fuente",
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",

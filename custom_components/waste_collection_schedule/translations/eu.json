@@ -19569,6 +19569,31 @@
           "street": "Zure kalearen izena."
         }
       },
+      "args_godihulladek_hu": {
+        "title": "Konfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "green_bin_volume": "Lorategiko hondakinen edukiontziaren bolumena (litroak)",
+          "street": "Kalea"
+        },
+        "data_description": {
+          "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
+          "street": "Zure kalearen izena."
+        }
+      },
+      "reconfigure_godihulladek_hu": {
+        "title": "Birkonfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "green_bin_volume": "Lorategiko hondakinen edukiontziaren bolumena (litroak)",
+          "street": "Kalea"
+        },
+        "data_description": {
+          "street": "Zure kalearen izena."
+        }
+      },
       "args_inno_szolnok_hu": {
         "title": "Konfiguratu iturria",
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",

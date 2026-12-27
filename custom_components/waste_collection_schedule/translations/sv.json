@@ -19569,6 +19569,31 @@
           "street": "Ditt gatunamn."
         }
       },
+      "args_godihulladek_hu": {
+        "title": "Konfigurera källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "green_bin_volume": "Trädgårdskärlets volym (liter)",
+          "street": "Gata"
+        },
+        "data_description": {
+          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
+          "street": "Ditt gatunamn."
+        }
+      },
+      "reconfigure_godihulladek_hu": {
+        "title": "Konfigurera om källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "green_bin_volume": "Trädgårdskärlets volym (liter)",
+          "street": "Gata"
+        },
+        "data_description": {
+          "street": "Ditt gatunamn."
+        }
+      },
       "args_inno_szolnok_hu": {
         "title": "Konfigurera källa",
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",

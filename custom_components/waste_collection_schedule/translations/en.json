@@ -19590,6 +19590,31 @@
           "street": "Your street name."
         }
       },
+      "args_godihulladek_hu": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "green_bin_volume": "Garden waste bin volume (litres)",
+          "street": "Street"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
+          "street": "Your street name."
+        }
+      },
+      "reconfigure_godihulladek_hu": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "green_bin_volume": "Garden waste bin volume (litres)",
+          "street": "Street"
+        },
+        "data_description": {
+          "street": "Your street name."
+        }
+      },
       "args_inno_szolnok_hu": {
         "title": "Configure Source",
         "description": "Configure your service provider. {howto}More details: {docs_url}.",

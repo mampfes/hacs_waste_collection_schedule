@@ -19569,6 +19569,31 @@
           "street": "Az utca neve."
         }
       },
+      "args_godihulladek_hu": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "green_bin_volume": "Zöldhulladékos kuka mérete (liter)",
+          "street": "Utca"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "street": "Az utca neve."
+        }
+      },
+      "reconfigure_godihulladek_hu": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "green_bin_volume": "Zöldhulladékos kuka mérete (liter)",
+          "street": "Utca"
+        },
+        "data_description": {
+          "street": "Az utca neve."
+        }
+      },
       "args_inno_szolnok_hu": {
         "title": "Forrás beállítása",
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",

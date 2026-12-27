@@ -2745,6 +2745,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Lichtenau](/doc/source/lobbe_app.md) / lobbe.app
 - [Lichtenborn](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Lichtenfels](/doc/source/lobbe_app.md) / lobbe.app
+- [Liederbach (MyMuell App)](/doc/source/jumomind_de.md) / mymuell.de
 - [Lieg](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Lieg (Lieg)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Liesenich (Liesenich)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
@@ -3421,6 +3422,7 @@ If you already have enough information for your municipality/region, you are ver
 - [FKF Budaörs](/doc/source/fkf_bo_hu.md) / fkf.hu
 - [GEO-Csobánc Kft. (formerly NHSZ Tapolca)](/doc/source/geo_tapolca_hu.md) / geo-tapolca.hu
 - [Győri Hulladékgazdálkodási Nonprofit Kft.](/doc/source/gyhg_hu.md) / gyhg.hu
+- [Gödi Hulladékgazdálkodási Nonprofit Kft.](/doc/source/godihulladek_hu.md) / godihulladek.hu
 - [Inno-Szolnok Nonprofit Kft.](/doc/source/inno_szolnok_hu.md) / inno-szolnok.hu
 - [Kaposvári Hulladékgazdálkodási Nonprofit Kft.](/doc/source/khg_hu.md) / khg.hu
 - [Kisalföldi Hulladékgazdálkodási Nonprofit Kft.](/doc/source/kisalfoldikhk_hu.md) / kisalfoldikhk.hu

@@ -4463,6 +4463,14 @@
     },
     "urls": {}
   },
+  "godihulladek_hu": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/godihulladek_hu.md",
+    "howto": {
+      "en": "Enter your street as in the PDF 'Hulladékszállítási napok utca szerinti besorolása' on https://godihulladek.hu/nyomtatvany/ (accents and case optional), e.g. 'Ady Endre utca'. Where the list splits a street by house number, enter the whole name of your part, e.g. 'Béke út 1-20. és 2-24.'; if you enter the street alone, the error message lists the parts. Also choose the size of your garden waste bin: the 240 litre one is emptied less often.",
+      "hu": "Az utcát úgy írd be, ahogy a https://godihulladek.hu/nyomtatvany/ oldalon a „Hulladékszállítási napok utca szerinti besorolása” PDF-ben szerepel (a kis- és nagybetű mindegy, az ékezetek elhagyhatók), például „Ady Endre utca”. Ha a lista házszám szerint megosztja az utcát, a te részed teljes nevét írd be, például „Béke út 1-20. és 2-24.”. Ha csak az utcát írod be, a hibaüzenet felsorolja a részeit. Válaszd ki a zöldhulladékos kukád méretét is: a 240 litereset ritkábban ürítik."
+    },
+    "urls": {}
+  },
   "inno_szolnok_hu": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/inno_szolnok_hu.md",
     "howto": {

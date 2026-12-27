@@ -20065,6 +20065,14 @@
       "id": "lobbe_app"
     },
     {
+      "title": "Liederbach (MyMuell App)",
+      "module": "jumomind_de",
+      "default_params": {
+        "service_id": "mymuell"
+      },
+      "id": "jumomind_de"
+    },
+    {
       "title": "Lieg",
       "module": "buergerportal_de",
       "default_params": {
@@ -25630,6 +25638,12 @@
       "module": "gyhg_hu",
       "default_params": {},
       "id": "gyhg_hu"
+    },
+    {
+      "title": "G\u00f6di Hullad\u00e9kgazd\u00e1lkod\u00e1si Nonprofit Kft.",
+      "module": "godihulladek_hu",
+      "default_params": {},
+      "id": "godihulladek_hu"
     },
     {
       "title": "Inno-Szolnok Nonprofit Kft.",
