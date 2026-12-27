@@ -1,33 +1,45 @@
-"""MRC de La Vallée-du-Richelieu, Québec, Canada.
-
-The regional county municipality publishes one yearly PDF calendar per
-municipality on
-https://www.mrcvr.ca/services/matieres-residuelles/calendriers-des-collectes/.
-Its twelve month grids (Monday to Friday) mark each collection with a symbol
-behind the day number: a brown apple for food waste, a blue disc for
-recycling, a black square for household waste, a green leaf for yard waste and
-a red sofa for bulky items.
-"""
+"""MRC de La Vallée-du-Richelieu citizen portal collection calendars."""
 
 from typing import ClassVar, final
 
-from waste_collection_schedule import config_params, lookups, retrievers
+from waste_collection_schedule import config_params, lookups, parsers, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.service.PdfMarkerCalendar import (
-    Marker,
-    MarkerCalendarParser,
-)
 from waste_collection_schedule.transformers import ICSTransformer
 
 _URL = "https://www.mrcvr.ca"
-_INDEX_URL = f"{_URL}/services/matieres-residuelles/calendriers-des-collectes/"
+_ICS_URL = "https://citoyen.mrcvr.ca/avis/collectes/v2/calendrier.ics"
+# Collection IDs returned by the citizen portal for these municipalities.
+_ICS_COLLECTS = {
+    "Beloeil": "2,37",
+    "Carignan": "3,36",
+    "McMasterville": "1,35",
+    "Mont-Saint-Hilaire": "4,34",
+    "Otterburn Park": "5,33",
+    "Saint-Antoine-sur-Richelieu": "6,32",
+    "Saint-Basile-le-Grand": "7,31",
+    "Saint-Charles-sur-Richelieu": "8,30",
+    "Saint-Denis-sur-Richelieu": "9,29",
+    "Saint-Jean-Baptiste": "10,28",
+    "Saint-Marc-sur-Richelieu": "11,27",
+    "Saint-Mathieu-de-Beloeil": "12,26",
+}
 
-FOOD = "Résidus alimentaires"
-RECYCLING = "Récupération"
-GENERAL = "Ordures"
-GARDEN = "Résidus verts"
-BULKY = "Encombrants"
+
+def _calendar_params(municipalite: str) -> dict[str, str]:
+    collects = lookups.resolve(
+        _ICS_COLLECTS,
+        municipalite,
+        argument="municipalite",
+        normalize=lookups.normalize_loose,
+    )
+    return {"collects": collects}
+
+
+class _IcsParser(parsers.IcsParser):
+    def __call__(self, response, source=None):
+        response.raise_for_status()
+        return super().__call__(response, source)
 
 
 @final
@@ -58,52 +70,27 @@ class Source(BaseSource):
     HOWTO: ClassVar[dict[str, str]] = {
         "en": (
             "Enter your municipality as listed on "
-            "https://www.mrcvr.ca/services/matieres-residuelles/calendriers-des-collectes/, "
+            "https://citoyen.mrcvr.ca/calendrier-de-collectes, "
             "for example `Otterburn Park`."
         ),
         "fr": (
             "Indiquez votre municipalité telle qu'elle figure sur "
-            "https://www.mrcvr.ca/services/matieres-residuelles/calendriers-des-collectes/, "
+            "https://citoyen.mrcvr.ca/calendrier-de-collectes, "
             "par exemple `Otterburn Park`."  # codespell:ignore exemple
         ),
     }
 
-    retrieve = retrievers.LookupChainRetriever(
-        steps=(
-            retrievers.Lookup(
-                _INDEX_URL,
-                pick=lookups.link_pick(
-                    "municipalite", href=r"Calendrier_collectes_\d{4}_.*\.pdf$"
-                ),
-            ),
-        ),
-        url=lambda pdf_url, **_: pdf_url,
-        timeout=60,
+    retrieve = retrievers.HttpGetRetriever(
+        _ICS_URL, params=_calendar_params, timeout=60
     )
-    parse = MarkerCalendarParser(
-        [
-            Marker(FOOD, (0.56, 0.37, 0.26), width=(10, 16), height=(10, 16)),
-            Marker(RECYCLING, (0.0, 0.31, 0.62), width=(11, 16), height=(11, 16)),
-            # Partly hidden behind the recycling disc on a shared day.
-            Marker(
-                GENERAL,
-                (0.0, 0.0, 0.01),
-                tolerance=0.03,
-                width=(7, 15),
-                height=(5, 12),
-            ),
-            Marker(BULKY, (0.67, 0.09, 0.19), width=(9, 13), height=(6, 9)),
-            Marker(GARDEN, (0.0, 0.42, 0.17), width=(7, 12), height=(7, 12)),
-        ],
-        placement="cell",
-        year_pattern=r"collectes_(20\d{2})",
-    )
+    parse = _IcsParser(min_events=1)
     transform = ICSTransformer(
         type_value_map={
-            FOOD: wt.FOOD_WASTE,
-            RECYCLING: wt.RECYCLABLES,
-            GENERAL: wt.GENERAL_WASTE,
-            GARDEN: wt.GARDEN_WASTE,
-            BULKY: wt.BULKY_WASTE,
+            "Résidus alimentaires": wt.FOOD_WASTE,
+            "Récupération": wt.RECYCLABLES,
+            "Ordures": wt.GENERAL_WASTE,
+            "Résidus verts": wt.GARDEN_WASTE,
+            "Encombrants": wt.BULKY_WASTE,
+            "Arbre de Noël": wt.GARDEN_WASTE,
         }
     )
