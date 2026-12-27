@@ -4,7 +4,7 @@
 
 Support for schedules provided by [Kaposvári Hulladékgazdálkodási Nonprofit Kft.](https://www.khg.hu).
 
-Source for Kaposvári Hulladékgazdálkodási Nonprofit Kft. (KHG) waste calendars: settlements of the Kaposvár region in Somogy, Baranya and Tolna county, Hungary.
+Source for Kaposvári Hulladékgazdálkodási Nonprofit Kft. (KHG) waste calendars: Kaposvár and the settlements of its region in Somogy, Baranya and Tolna county, Hungary.
 
 ## Configuration via configuration.yaml
 
@@ -14,12 +14,16 @@ waste_collection_schedule:
     - name: khg_hu
       args:
         municipality: MUNICIPALITY
+        street: STREET
 ```
 
 ### Configuration Variables
 
 **municipality**  
 *(string) (required)*
+
+**street**  
+*(string) (optional)*
 
 ## Example
 
@@ -33,4 +37,4 @@ waste_collection_schedule:
 
 ## How to get the source arguments
 
-Enter your settlement as listed under 'Hulladékszállítási naptár' > 'Kaposvár Régió' on https://www.khg.hu (accents optional, e.g. 'Hőgyész'). The town of Kaposvár has a street table instead of a calendar and is not supported.
+Enter your settlement as listed under 'Hulladékszállítási naptár' > 'Kaposvár Régió' on https://www.khg.hu (accents optional, e.g. 'Hőgyész'), and leave 'Street' empty. For the town of Kaposvár enter 'Kaposvár' and also your street as listed under 'Kaposvár 2027' in the same menu, e.g. 'Ady Endre utca'. Where the list splits a street by house number, enter the whole name of your part, e.g. 'Benedek Elek utca 61-ig'. The error message lists the parts if you enter the street alone.

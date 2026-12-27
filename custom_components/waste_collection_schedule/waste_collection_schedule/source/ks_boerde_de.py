@@ -55,6 +55,7 @@ class Source(BaseSource):
     COUNTRY = "de"
     RAISE_ON_EMPTY = True
     WASTE_TYPES: ClassVar[list] = [
+        wt.GARDEN_WASTE,
         wt.GENERAL_WASTE,
         wt.HAZARDOUS,
         wt.ORGANIC,

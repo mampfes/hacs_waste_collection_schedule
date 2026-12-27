@@ -25596,6 +25596,12 @@
       "id": "dunanett_hu"
     },
     {
+      "title": "Dunakeszi K\u00f6z\u00fczemi Nonprofit Kft.",
+      "module": "dkkozuzemi_hu",
+      "default_params": {},
+      "id": "dkkozuzemi_hu"
+    },
+    {
       "title": "Dunanett Nonprofit Kft.",
       "module": "dunanett_hu",
       "default_params": {},
@@ -25672,6 +25678,12 @@
       "module": "mohumiskolc_hu",
       "default_params": {},
       "id": "mohumiskolc_hu"
+    },
+    {
+      "title": "MTKSZ Marcali \u00e9s T\u00e9rs\u00e9ge K\u00f6zszolg\u00e1ltat\u00f3 Nonprofit Kft.",
+      "module": "mtksz_hu",
+      "default_params": {},
+      "id": "mtksz_hu"
     },
     {
       "title": "Nagyvenyim",
@@ -25800,6 +25812,12 @@
       "module": "zalaispa_hu",
       "default_params": {},
       "id": "zalaispa_hu"
+    },
+    {
+      "title": "Zempl\u00e9ni Z.H.K. Hullad\u00e9kkezel\u00e9si K\u00f6zszolg\u00e1ltat\u00f3 Nonprofit Kft.",
+      "module": "zhk_hu",
+      "default_params": {},
+      "id": "zhk_hu"
     },
     {
       "title": "ZV Z\u00f6ld V\u00f6lgy Nonprofit Kft.",

@@ -3415,6 +3415,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Depónia Nonprofit Kft.](/doc/source/deponia_hu.md) / deponia.hu
 - [DTKH Nonprofit Kft.](/doc/source/dtkh_hu.md) / dtkh.hu
 - [Dunaföldvár](/doc/source/dunanett_hu.md) / dunafoldvar.hu
+- [Dunakeszi Közüzemi Nonprofit Kft.](/doc/source/dkkozuzemi_hu.md) / dkkozuzemi.hu
 - [Dunanett Nonprofit Kft.](/doc/source/dunanett_hu.md) / dunanett.hu
 - [Dél-Kom Dél-Dunántúli Kommunális Szolgáltató Nonprofit Kft.](/doc/source/delkom_hu.md) / delkom.hu
 - [FKF Budaörs](/doc/source/fkf_bo_hu.md) / fkf.hu
@@ -3428,6 +3429,7 @@ If you already have enough information for your municipality/region, you are ver
 - [MiReHu Miskolci Regionális Hulladékgazdálkodási Nonprofit Kft.](/doc/source/mirehu_hu.md) / mirehu.hu
 - [MOHU Budapest](/doc/source/mohu_bp_hu.md) / mohubudapest.hu
 - [MOHU Miskolc Kft.](/doc/source/mohumiskolc_hu.md) / mohumiskolc.hu
+- [MTKSZ Marcali és Térsége Közszolgáltató Nonprofit Kft.](/doc/source/mtksz_hu.md) / mtksz.hu
 - [Nagyvenyim](/doc/source/dunanett_hu.md) / nagyvenyim.hu
 - [NHSZ Szolnok Közszolgáltató Nonprofit Kft.](/doc/source/nhszszolnok_hu.md) / nhszszolnok.hu
 - [NHSZ Tatabánya Zrt.](/doc/source/nhsztatabanya_hu.md) / nhsztatabanya.hu
@@ -3448,6 +3450,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Várpalotai Közszolgáltató Nonprofit Kft.](/doc/source/vknk_hu.md) / vknk.hu
 - [Zalai Közszolgáltató Nonprofit Kft. (ZKN)](/doc/source/zkn_hu.md) / zkn.hu
 - [ZALAISPA Regionális Hulladékgazdálkodási és Környezetvédelmi Nonprofit Zrt.](/doc/source/zalaispa_hu.md) / zalaispa.hu
+- [Zempléni Z.H.K. Hulladékkezelési Közszolgáltató Nonprofit Kft.](/doc/source/zhk_hu.md) / zhk.hu
 - [ZV Zöld Völgy Nonprofit Kft.](/doc/source/zoldvolgy_hu.md) / zoldvolgy.hu
 - [ÉAK Nonprofit Kft.](/doc/source/eakhulladek_hu.md) / eakhulladek.hu
 - [ÉTH (Érd, Diósd, Ráckeresztúr, Sóskút, Tárnok)](/doc/source/eth_erd_hu.md) / eth-erd.hu
