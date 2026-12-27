@@ -5825,6 +5825,37 @@ class TestToulouseStreetSections:
         ]
         return source
 
+    @pytest.mark.parametrize(
+        ("schedule", "expected"),
+        [
+            # Saint-Jean, Blagnac sector 3 and Blagnac sector 1 calendars.
+            (
+                "Jeudi semaine paire",
+                ["2027-01-07", "2027-01-21", "2027-02-04", "2027-02-18"],
+            ),
+            (
+                "Mercredi semaine paire",
+                ["2027-01-06", "2027-01-20", "2027-02-03", "2027-02-17"],
+            ),
+            (
+                "Mercredi semaine impaire",
+                ["2026-12-30", "2027-01-13", "2027-01-27", "2027-02-10"],
+            ),
+        ],
+    )
+    @freeze_time("2026-12-27")
+    def test_fortnightly_rounds_continue_across_the_53_week_year(
+        self, schedule, expected
+    ):
+        from waste_collection_schedule.source.toulouse_metropole_fr import Source
+
+        source = Source(street_name="Rue Fernand Léger")
+        source._session = MagicMock()
+        source._session.get.return_value.json.return_value = {
+            "results": [{"flux": "Collecte sélective", "infobulle_pdi": schedule}]
+        }
+        assert [entry.date.isoformat() for entry in source.fetch()] == expected
+
     def test_selects_closest_line_for_each_collection_type(self):
         source = self._source()
         entries = source.fetch()
