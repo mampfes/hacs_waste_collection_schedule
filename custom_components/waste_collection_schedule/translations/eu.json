@@ -13481,10 +13481,12 @@
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
         "data": {
           "calendar_title": "Egutegiaren izenburua",
+          "house_number": "Etxe-zenbakia",
           "street": "Kalea"
         },
         "data_description": {
           "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
+          "house_number": "Zure etxearen zenbakia.",
           "street": "Zure kalearen izena."
         }
       },
@@ -13493,9 +13495,11 @@
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
         "data": {
           "calendar_title": "Egutegiaren izenburua",
+          "house_number": "Etxe-zenbakia",
           "street": "Kalea"
         },
         "data_description": {
+          "house_number": "Zure etxearen zenbakia.",
           "street": "Zure kalearen izena."
         }
       },

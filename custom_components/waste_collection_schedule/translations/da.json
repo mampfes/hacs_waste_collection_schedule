@@ -13481,10 +13481,12 @@
         "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
         "data": {
           "calendar_title": "Kalender Titel",
+          "house_number": "Husnummer",
           "street": "Gade"
         },
         "data_description": {
           "calendar_title": "Et mere læsevenligt eller brugervenligt navn til affaldskalenderen. Hvis der ikke angives noget, bruges det navn, som kilden returnerer.",
+          "house_number": "Dit husnummer",
           "street": "Dit gadenavn"
         }
       },
@@ -13493,9 +13495,11 @@
         "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
         "data": {
           "calendar_title": "Kalender Titel",
+          "house_number": "Husnummer",
           "street": "Gade"
         },
         "data_description": {
+          "house_number": "Dit husnummer",
           "street": "Dit gadenavn"
         }
       },

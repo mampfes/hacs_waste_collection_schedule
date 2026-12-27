@@ -13481,10 +13481,12 @@
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
         "data": {
           "calendar_title": "Naptár neve",
+          "house_number": "Házszám",
           "street": "Utca"
         },
         "data_description": {
           "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "house_number": "A házszámod.",
           "street": "Az utca neve."
         }
       },
@@ -13493,9 +13495,11 @@
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
         "data": {
           "calendar_title": "Naptár neve",
+          "house_number": "Házszám",
           "street": "Utca"
         },
         "data_description": {
+          "house_number": "A házszámod.",
           "street": "Az utca neve."
         }
       },

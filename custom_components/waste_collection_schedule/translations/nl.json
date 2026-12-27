@@ -13481,10 +13481,12 @@
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
         "data": {
           "calendar_title": "Kalendertitel",
+          "house_number": "Huisnummer",
           "street": "Straat"
         },
         "data_description": {
           "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
+          "house_number": "Uw huisnummer.",
           "street": "Uw straatnaam."
         }
       },
@@ -13493,9 +13495,11 @@
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
         "data": {
           "calendar_title": "Kalendertitel",
+          "house_number": "Huisnummer",
           "street": "Straat"
         },
         "data_description": {
+          "house_number": "Uw huisnummer.",
           "street": "Uw straatnaam."
         }
       },

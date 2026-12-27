@@ -13481,10 +13481,12 @@
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernamn",
+          "house_number": "Husnummer",
           "street": "Gata"
         },
         "data_description": {
           "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
+          "house_number": "Ditt husnummer.",
           "street": "Ditt gatunamn."
         }
       },
@@ -13493,9 +13495,11 @@
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernamn",
+          "house_number": "Husnummer",
           "street": "Gata"
         },
         "data_description": {
+          "house_number": "Ditt husnummer.",
           "street": "Ditt gatunamn."
         }
       },

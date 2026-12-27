@@ -14,11 +14,15 @@ waste_collection_schedule:
     - name: ead_darmstadt_de
       args:
         street: STREET
+        house_number: HOUSE_NUMBER
 ```
 
 ### Configuration Variables
 
 **street**  
+*(string) (required)*
+
+**house_number**  
 *(string) (required)*
 
 ## Example
@@ -28,5 +32,10 @@ waste_collection_schedule:
   sources:
     - name: ead_darmstadt_de
       args:
-        street: Stresemannstraße
+        street: Achatweg
+        house_number: '1'
 ```
+
+## How to get the source arguments
+
+Enter your street and house number as they are suggested by the address search on https://ead.darmstadt.de/unser-angebot/privathaushalte/abfallkalender/.

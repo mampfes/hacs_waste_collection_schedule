@@ -3199,7 +3199,10 @@
   },
   "ead_darmstadt_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/ead_darmstadt_de.md",
-    "howto": {},
+    "howto": {
+      "de": "Geben Sie Straße und Hausnummer so ein, wie sie die Adresssuche auf https://ead.darmstadt.de/unser-angebot/privathaushalte/abfallkalender/ vorschlägt.",
+      "en": "Enter your street and house number as they are suggested by the address search on https://ead.darmstadt.de/unser-angebot/privathaushalte/abfallkalender/."
+    },
     "urls": {}
   },
   "ics_eaw_rheingau_taunus_de": {

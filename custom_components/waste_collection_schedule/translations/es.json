@@ -13481,10 +13481,12 @@
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
         "data": {
           "calendar_title": "Título del calendario",
+          "house_number": "Número",
           "street": "Calle"
         },
         "data_description": {
           "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
+          "house_number": "El número de tu domicilio.",
           "street": "El nombre de tu calle."
         }
       },
@@ -13493,9 +13495,11 @@
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
         "data": {
           "calendar_title": "Título del calendario",
+          "house_number": "Número",
           "street": "Calle"
         },
         "data_description": {
+          "house_number": "El número de tu domicilio.",
           "street": "El nombre de tu calle."
         }
       },
