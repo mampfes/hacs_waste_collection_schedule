@@ -4,6 +4,7 @@ from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import (
     city,
+    dropdown,
     house_number,
     integer,
     municipality,
@@ -58,6 +59,13 @@ class Source(BaseSource):
             "municipality": "kornik",
             "city": "Dachowa (wieś)",
         },
+        "Gmina Kobierzyce, ul. Bukowa, jednorodzinna": {
+            "municipality": "kobierzyce",
+            "city": "Kobierzyce (wieś)",
+            "street": "ul. Bukowa",
+            "number": "pozostałe",
+            "building_type": "Zamieszkana - jednorodzinna",
+        },
     }
 
     PARAMS = (
@@ -65,6 +73,12 @@ class Source(BaseSource):
         city(),
         street(optional=True),
         house_number("number", optional=True),
+        dropdown(
+            "building_type",
+            list(Kiedyodpady.BUILDING_TYPES),
+            label="Building type",
+            optional=True,
+        ),
         integer("lookahead_days", "Lookahead Days", default=365),
     )
 
@@ -83,6 +97,11 @@ class Source(BaseSource):
             "Gmina Kórnik",
             url="https://kornik.kiedyodpady.pl",
             municipality="kornik",
+        ),
+        region(
+            "Gmina Kobierzyce",
+            url="https://kobierzyce.kiedyodpady.pl",
+            municipality="kobierzyce",
         ),
     )
 
@@ -104,7 +123,10 @@ class Source(BaseSource):
             "and step through the address selection. The municipality is the "
             "subdomain prefix (everything before `.kiedyodpady.pl`). Copy the city, "
             "street and house number exactly as displayed in the dropdown lists; "
-            "street and house number are optional for some localities."
+            "street and house number are optional for some localities. If the "
+            "site also asks for a building type (rodzaj zabudowy), select the same "
+            "value as building type; without it the schedules of all building types "
+            "are combined."
         ),
     }
 
