@@ -28,9 +28,9 @@ waste_collection_schedule:
   sources:
     - name: stkh_hu
       args:
-        url: https://stkh.hu/wp-content/uploads/2025/12/9472_Ujker_Hulladeknaptar2026.pdf
+        url: https://stkh.hu/wp-content/uploads/2026/12/9472_Ujker_Hulladeknaptar2027.pdf
 ```
 
 ## How to get the source arguments
 
-Find your municipality's waste calendar (hulladéknaptár) PDF on https://www.stkh.hu (Szolgáltatásaink), then enter the direct PDF link as the 'Calendar PDF URL' value.
+Find your municipality's waste calendar (hulladéknaptár) PDF on https://stkh.hu/hulladeknaptar/, then enter the direct PDF link as the 'Calendar PDF URL' value. A new PDF is published each year, so the link has to be updated every year.
