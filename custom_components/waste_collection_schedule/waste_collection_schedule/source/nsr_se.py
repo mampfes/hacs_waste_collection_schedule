@@ -1,14 +1,16 @@
 """NSR - Nordvästra Skånes Renhållnings AB (nsr.se).
 
 Demonstrates: an address-search lookup (optionally filtered by a trailing
-", City") feeding an ICS-download request, via ``TwoStepRetriever``. The feed
-itself duplicates every event, which ``IcsFeedsParser(dedupe=True)`` handles.
+", City") whose reply is kept beside the ICS download it points to
+(``FanOutRetriever(include_prepared=True)``). Near year end the ICS feed only
+holds next year, while the search reply still lists the remaining pickups of
+this year, so both are read and de-duplicated.
 """
 
 from typing import ClassVar, final
 from urllib.parse import urlencode
 
-from waste_collection_schedule import parsers
+from waste_collection_schedule import parsers, preprocessors, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import street_address
@@ -16,8 +18,6 @@ from waste_collection_schedule.exceptions import (
     SourceArgumentNotFound,
     SourceArgumentNotFoundWithSuggestions,
 )
-from waste_collection_schedule.retrievers import TwoStepRetriever
-from waste_collection_schedule.service.ICS import IcsFeedsParser
 from waste_collection_schedule.transformers import ICSTransformer
 
 _API_URL = "https://nsr.se/api/wastecalendar"
@@ -31,8 +31,8 @@ def _split(full_address: str) -> tuple[str, str]:
     return full_address, ""
 
 
-def _pick_address_id(lookup, source) -> str:
-    full_address = source.params["address"]
+def _match_address(lookup, full_address: str) -> dict:
+    """Pick the search result for the configured address."""
     street, city_filter = _split(full_address)
 
     results = lookup.json().get("fp", [])
@@ -52,9 +52,9 @@ def _pick_address_id(lookup, source) -> str:
         None,
     )
     if match is not None:
-        return match["id"]
+        return match
     if len(results) == 1:
-        return results[0]["id"]
+        return results[0]
 
     # codespell:ignore-next-line adress
     suggestions = [f"{e['Adress']}, {e['Ort']}" for e in results if "Adress" in e]
@@ -74,6 +74,11 @@ def _schedule_url(address_id: str, address: str, **_) -> str:
         }
     )
     return f"{_API_URL}/calendar?{query}"
+
+
+def _upcoming_pickups(response, source) -> dict:
+    """The matched address's next pickups, as parallel date and type lists."""
+    return _match_address(response, source.params["address"]).get("Exec") or {}
 
 
 @final
@@ -103,15 +108,35 @@ class Source(BaseSource):
 
     RAISE_ON_EMPTY = True
 
-    retrieve = TwoStepRetriever(
-        lookup_url=lambda address, **_: (
-            f"{_API_URL}/search?{urlencode({'query': _split(address)[0]})}"
+    retrieve = retrievers.FanOutRetriever(
+        prepare=retrievers.Request(
+            lambda address, **_: (
+                f"{_API_URL}/search?{urlencode({'query': _split(address)[0]})}"
+            )
         ),
-        extract=_pick_address_id,
-        schedule_url=_schedule_url,
+        targets=lambda source, search: [
+            _schedule_url(
+                _match_address(search, source.params["address"])["id"],
+                **source.params,
+            )
+        ],
+        include_prepared=True,
     )
 
-    parse = IcsFeedsParser(parsers.IcsParser(), dedupe=True)
+    parse = parsers.RoutedResponses(
+        route=lambda response: (
+            "search" if response.text.lstrip().startswith("{") else "ics"
+        ),
+        parsers={
+            "search": parsers.ParallelListsParser(
+                _upcoming_pickups, dates="Datum", labels="AvfallsTyp"
+            ),
+            "ics": parsers.IcsParser(),
+        },
+    )
+
+    # The two replies overlap, and the feed itself repeats every event.
+    preprocess = preprocessors.Deduplicate()
 
     transform = ICSTransformer(
         type_value_map={
