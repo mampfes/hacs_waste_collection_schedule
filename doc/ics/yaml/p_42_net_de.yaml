@@ -1,14 +1,18 @@
 ---
-title: Stadt Ansbach
+title: Stadt Ansbach (ICS, recommended)
 url: https://www.p-42.net/cal/sansbcal/
 country: de
 howto:
   en: |
+    Recommended for new installations: uses the city's official ICS calendar subscription.
+
     - Open <https://www.p-42.net/cal/sansbcal/> and select your street.
     - Copy the link address of `Kalender abonnieren`.
     - Replace `webcal://` with `https://` and use the link as the `url` parameter.
     - Keep the `regex` parameter to remove the street name.
   de: |
+    Für neue Einrichtungen empfohlen: nutzt das offizielle ICS-Kalenderabonnement der Stadt.
+
     - Öffnen Sie <https://www.p-42.net/cal/sansbcal/> und wählen Sie Ihre Straße aus.
     - Kopieren Sie die Linkadresse von `Kalender abonnieren`.
     - Ersetzen Sie `webcal://` durch `https://` und verwenden Sie den Link als Parameter `url`.
