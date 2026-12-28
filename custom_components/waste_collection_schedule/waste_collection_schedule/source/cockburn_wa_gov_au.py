@@ -185,7 +185,8 @@ class Source:
             # Format the Green Waste collection dates
             grn_waste_dates = [
                 datetime.strptime(data["GreenWaste1"], "%d-%b-%Y").date(),
-                datetime.strptime(data["GreenWaste2"], "%d-%b-%Y").date(),
+            # City of Cockburn is trialling a single Green Waste collection in 2027
+            #    datetime.strptime(data["GreenWaste2"], "%d-%b-%Y").date(),
             ]
 
             collections: list[Collections] = []
