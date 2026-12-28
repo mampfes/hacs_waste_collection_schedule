@@ -649,3 +649,80 @@ async def test_yaml_source_index_is_stable_when_a_source_fails_to_load(
         assert f"Sensor {name}:" not in caplog.text
     assert "source_index 3 out of range (0-2)" in caplog.text
     assert len(ha.states.async_all("calendar")) == 2
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "running_entry", [{"device_controls": True}], indirect=True, ids=["controls"]
+)
+async def test_only_devices_no_longer_in_use_can_be_deleted(running_entry, ha):
+    from homeassistant.helpers import device_registry as dr
+
+    from custom_components.waste_collection_schedule import (
+        async_remove_config_entry_device,
+    )
+
+    entry, _ = running_entry
+    devices = dr.async_get(ha)
+    registry = er.async_get(ha)
+    in_use = dr.async_entries_for_config_entry(devices, entry.entry_id)
+    # the entry's own device and at least one per-sensor device
+    assert len(in_use) > 1
+    for device in in_use:
+        assert not await async_remove_config_entry_device(ha, entry, device)
+
+    # what a reconfigure under 2.x left behind: identified by the old arguments
+    orphan = devices.async_get_or_create(
+        config_entry_id=entry.entry_id,
+        identifiers={(DOMAIN, "ecoharmonogram_pl[('town', 'Old town')]")},
+    )
+    entity = registry.async_get_or_create(
+        "sensor",
+        DOMAIN,
+        "ecoharmonogram_pl[('town', 'Old town')]_ui_sensor_Paper",
+        config_entry=entry,
+        device_id=orphan.id,
+    )
+    assert await async_remove_config_entry_device(ha, entry, orphan)
+
+    # what Home Assistant does once the callback agrees
+    devices.async_remove_device(orphan.id)
+    await ha.async_block_till_done()
+    assert devices.async_get(orphan.id) is None
+    assert registry.async_get(entity.entity_id) is None
+
+
+@pytest.mark.asyncio
+async def test_disabled_unmigrated_entry_keeps_its_current_device(ha):
+    from homeassistant.config_entries import ConfigEntryDisabler
+    from homeassistant.helpers import device_registry as dr
+
+    from custom_components.waste_collection_schedule import (
+        async_remove_config_entry_device,
+    )
+
+    # a disabled entry is not set up, so it is still on the 2.x version and
+    # its device in use is identified by the current source arguments
+    entry = entry_for(ha, {}, version=2)
+    object.__setattr__(entry, "disabled_by", ConfigEntryDisabler.USER)
+    devices = dr.async_get(ha)
+    current = devices.async_get_or_create(
+        config_entry_id=entry.entry_id,
+        identifiers={(DOMAIN, "ecoharmonogram_pl[]")},
+    )
+    orphan = devices.async_get_or_create(
+        config_entry_id=entry.entry_id,
+        identifiers={(DOMAIN, "ecoharmonogram_pl[('town', 'Old town')]")},
+    )
+    assert not await async_remove_config_entry_device(ha, entry, current)
+    assert await async_remove_config_entry_device(ha, entry, orphan)
+
+    # after the migration the current arguments no longer identify a device,
+    # and the orphan is still deletable
+    assert await async_migrate_entry(ha, entry)
+    migrated = devices.async_get_or_create(
+        config_entry_id=entry.entry_id,
+        identifiers={(DOMAIN, entry.entry_id)},
+    )
+    assert not await async_remove_config_entry_device(ha, entry, migrated)
+    assert await async_remove_config_entry_device(ha, entry, orphan)

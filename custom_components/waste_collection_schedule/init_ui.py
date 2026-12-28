@@ -209,6 +209,35 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     return True
 
 
+async def async_remove_config_entry_device(
+    hass: HomeAssistant,
+    config_entry: ConfigEntry,
+    device_entry: dr.DeviceEntry,
+) -> bool:
+    """Allow deleting a device this entry no longer uses.
+
+    Before 3.0 the device identifier followed the source arguments, so every
+    reconfigure left the previous device and its entities behind. The devices
+    in use are the entry's own one and, with device controls, one per sensor;
+    both are identified by the config entry id. Deleting one of them would take
+    the entity customisations with it, so that is refused.
+
+    A disabled entry is never set up, so it is not migrated and its device in
+    use still carries the identifier built from the current source arguments.
+    That identifier is refused as well; devices left by earlier arguments do
+    not match it and stay deletable.
+    """
+    entry_id = config_entry.entry_id
+    in_use = {entry_id}
+    if (source_id := _get_source_unique_id(config_entry.data)) is not None:
+        in_use.add(source_id)
+    return not any(
+        domain == const.DOMAIN
+        and (identifier in in_use or identifier.startswith(f"{entry_id}_sensor_"))
+        for domain, identifier in device_entry.identifiers
+    )
+
+
 async def async_update_listener(hass: HomeAssistant, entry: ConfigEntry) -> None:
     coordinator = hass.data.get(const.DOMAIN, {}).get(entry.entry_id)
     manager = getattr(coordinator, "sensor_manager", None)
