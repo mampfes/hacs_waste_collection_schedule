@@ -33,4 +33,4 @@ waste_collection_schedule:
 
 ## How to get the source arguments
 
-Enter your municipality as listed on https://www.mrcvr.ca/services/matieres-residuelles/calendriers-des-collectes/, for example `Otterburn Park`.
+Enter your municipality as listed on https://citoyen.mrcvr.ca/calendrier-de-collectes, for example `Otterburn Park`.

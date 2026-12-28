@@ -1717,8 +1717,8 @@
   "mrcvr_ca": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/mrcvr_ca.md",
     "howto": {
-      "en": "Enter your municipality as listed on https://www.mrcvr.ca/services/matieres-residuelles/calendriers-des-collectes/, for example `Otterburn Park`.",
-      "fr": "Indiquez votre municipalité telle qu'elle figure sur https://www.mrcvr.ca/services/matieres-residuelles/calendriers-des-collectes/, par exemple `Otterburn Park`."
+      "en": "Enter your municipality as listed on https://citoyen.mrcvr.ca/calendrier-de-collectes, for example `Otterburn Park`.",
+      "fr": "Indiquez votre municipalité telle qu'elle figure sur https://citoyen.mrcvr.ca/calendrier-de-collectes, par exemple `Otterburn Park`."
     },
     "urls": {}
   },
