@@ -690,3 +690,39 @@ async def test_only_devices_no_longer_in_use_can_be_deleted(running_entry, ha):
     await ha.async_block_till_done()
     assert devices.async_get(orphan.id) is None
     assert registry.async_get(entity.entity_id) is None
+
+
+@pytest.mark.asyncio
+async def test_disabled_unmigrated_entry_keeps_its_current_device(ha):
+    from homeassistant.config_entries import ConfigEntryDisabler
+    from homeassistant.helpers import device_registry as dr
+
+    from custom_components.waste_collection_schedule import (
+        async_remove_config_entry_device,
+    )
+
+    # a disabled entry is not set up, so it is still on the 2.x version and
+    # its device in use is identified by the current source arguments
+    entry = entry_for(ha, {}, version=2)
+    object.__setattr__(entry, "disabled_by", ConfigEntryDisabler.USER)
+    devices = dr.async_get(ha)
+    current = devices.async_get_or_create(
+        config_entry_id=entry.entry_id,
+        identifiers={(DOMAIN, "ecoharmonogram_pl[]")},
+    )
+    orphan = devices.async_get_or_create(
+        config_entry_id=entry.entry_id,
+        identifiers={(DOMAIN, "ecoharmonogram_pl[('town', 'Old town')]")},
+    )
+    assert not await async_remove_config_entry_device(ha, entry, current)
+    assert await async_remove_config_entry_device(ha, entry, orphan)
+
+    # after the migration the current arguments no longer identify a device,
+    # and the orphan is still deletable
+    assert await async_migrate_entry(ha, entry)
+    migrated = devices.async_get_or_create(
+        config_entry_id=entry.entry_id,
+        identifiers={(DOMAIN, entry.entry_id)},
+    )
+    assert not await async_remove_config_entry_device(ha, entry, migrated)
+    assert await async_remove_config_entry_device(ha, entry, orphan)
