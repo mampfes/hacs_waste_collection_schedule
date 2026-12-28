@@ -76,6 +76,14 @@ Open **Configure → Sensors** to enable or disable predefined sensors, edit a s
 
 State text, language, date format, details, count, lead time, include/exclude filters, and **Each type only once** are ordinary settings. **Advanced settings** opens a separate form for pickup index, custom templates, and a sensor color override. Existing templates remain custom until you explicitly replace them. Clearing a template or color restores built-in behavior.
 
+### Sensors that combine several sources
+
+A sensor can show the collections of several configured sources, like a `source_index` list in the YAML configuration. Open **Configure → Sensors** on one of the entries, edit or add a sensor and select the other entries under **Also include these sources**. The field is only offered if there is another entry, and not for **Last update** sensors.
+
+The sensor stays with the entry it was created in and uses its separator and day switch time. Waste type customizations and day offsets apply per source, as usual. A source that is disabled, removed or fails to load is left out, and the sensor continues with the others. After a restart the sensor is unavailable until its sources have been loaded.
+
+### Device controls
+
 **Device controls** is optional and off by default. It adds a device for each sensor and native select, number, switch, text, and button controls. These edit the same saved records as the options editor. The source device offers creation buttons for predefined sensors. Sensor-only edits update in place. Reloading an unchanged source reuses its in-memory schedule and retries a due fetch in the background. A failed attempt leaves cached sensors available. This also applies after re-enabling an entry or an entity.
 
 On the device page, a count of `0` means unlimited. Lead time uses `-1` for unlimited and `0` for today only; positive values limit the number of days shown.
@@ -95,7 +103,6 @@ Negative legacy lead time and pickup indexes normalize to zero and produce a war
 ### GUI limitations
 
 - You cannot define sensors in the YAML configuration that access the GUI sources (or the other way around)
-- You cannot have sensors, that access multiple sources (source_index of YAML configuration)
 - static source configuration is not ideal (but should work)
 - `multiple` sources wrapper is currently not supported
 
@@ -321,9 +328,9 @@ Examples:
 
 ## Combine Data from multiple Sources
 
-### Combine Sensor Data (YAML only)
+### Combine Sensor Data
 
-To combine data from multiple sources into one sensor, just add the source indexes like that:
+In the GUI, see [Sensors that combine several sources](#sensors-that-combine-several-sources). In YAML, add the source indexes like that:
 
 ```yaml
     source_index: [0, 1]

@@ -556,6 +556,25 @@ FIELD_KEYS = (
     "types",
     "kind",
 )
+# The further sources a sensor merges with its own; only the options form has it.
+INCLUDED_SOURCES_LABELS = {
+    "en": "Also include these sources",
+    "de": "Auch diese Quellen einbeziehen",
+    "fr": "Inclure aussi ces sources",
+    "it": "Includi anche queste fonti",
+    "nl": "Ook deze bronnen meenemen",
+    "sl": "Vključi tudi te vire",
+    "da": "Medtag også disse kilder",
+    "fi": "Sisällytä myös nämä lähteet",
+    "sv": "Ta även med dessa källor",
+    "nb": "Ta også med disse kildene",
+    "sk": "Zahrnúť aj tieto zdroje",
+    "hr": "Uključi i ove izvore",
+    "pl": "Uwzględnij też te źródła",
+    "es": "Incluir también estas fuentes",
+    "eu": "Sartu iturri hauek ere",
+    "hu": "Ezek a források is",
+}
 MENUS = {
     "en": (
         "Source settings",
@@ -793,7 +812,15 @@ def apply_sensor_translations(translations, language):
             "auto_add_types": automatic,
         },
     }
-    options["edit_sensor"] = {"title": edit, "data": labels}
+    options["edit_sensor"] = {
+        "title": edit,
+        "data": {
+            **labels,
+            "sources": INCLUDED_SOURCES_LABELS.get(
+                language, INCLUDED_SOURCES_LABELS["en"]
+            ),
+        },
+    }
     advanced_labels = {
         key: ui[key]
         for key in ("event_index", "value_template", "date_template", "color")
