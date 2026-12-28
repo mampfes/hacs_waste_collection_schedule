@@ -463,7 +463,7 @@ class ScheduleSensor(SensorEntity):
             )
             for collection in upcoming:
                 attributes[self._render_date(collection)] = self._separator.join(
-                    collection.types
+                    dict.fromkeys(collection.types)
                 )
         elif self._details_format == DetailsFormat.appointment_types:
             # show list of collections in details

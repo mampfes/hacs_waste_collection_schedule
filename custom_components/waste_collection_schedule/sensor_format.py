@@ -87,7 +87,10 @@ def render_state(
     collection, style: str, date_style: str, language: str, separator: str
 ):
     today, tomorrow, countdown, types_countdown, dated = _TEXT[language]
-    values = {"n": collection.daysTo, "types": separator.join(collection.types)}
+    # A day can hold several collections of one type (two sources, or one
+    # source with two locations); the label names the type once.
+    labels = list(dict.fromkeys(collection.types))
+    values = {"n": collection.daysTo, "types": separator.join(labels)}
     if style == "relative":
         return (
             today

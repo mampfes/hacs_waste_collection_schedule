@@ -679,3 +679,25 @@ async def test_enabling_discovery_immediately_uses_the_cached_schedule(
     }
     assert all(sensor_id(ha, entry, r["id"]) for r in entry.options["sensors"])
     assert source.fetch_count == 1
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "running_entry",
+    [
+        {
+            "types": [PAPER, PAPER],
+            "records": [{"id": "next", "name": "Next", "state_format": "types"}],
+        }
+    ],
+    indirect=True,
+)
+async def test_state_and_day_details_name_a_type_once_for_two_bins(running_entry, ha):
+    entry, _ = running_entry
+    state = ha.states.get(sensor_id(ha, entry, entry.options["sensors"][0]["id"]))
+    paper = PAPER.names["en"]
+    assert state.state == paper
+    assert state.attributes["2099-01-01"] == paper
+    # Structured data still carries one entry per collection.
+    assert state.attributes["next_types"] == [paper, paper]
+    assert len(state.attributes["upcoming"]) == 2
