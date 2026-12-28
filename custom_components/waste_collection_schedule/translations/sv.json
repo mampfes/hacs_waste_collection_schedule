@@ -16972,29 +16972,6 @@
         },
         "data_description": {}
       },
-      "args_stadt_ansbach_de": {
-        "title": "Konfigurera källa",
-        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalendernamn",
-          "street": "Gata"
-        },
-        "data_description": {
-          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
-          "street": "Ditt gatunamn."
-        }
-      },
-      "reconfigure_stadt_ansbach_de": {
-        "title": "Konfigurera om källa",
-        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalendernamn",
-          "street": "Gata"
-        },
-        "data_description": {
-          "street": "Ditt gatunamn."
-        }
-      },
       "args_ics_p_42_net_de": {
         "title": "Konfigurera källa",
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
@@ -17038,6 +17015,29 @@
           "year_field": "Year Field"
         },
         "data_description": {}
+      },
+      "args_stadt_ansbach_de": {
+        "title": "Konfigurera källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "street": "Gata"
+        },
+        "data_description": {
+          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
+          "street": "Ditt gatunamn."
+        }
+      },
+      "reconfigure_stadt_ansbach_de": {
+        "title": "Konfigurera om källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "street": "Gata"
+        },
+        "data_description": {
+          "street": "Ditt gatunamn."
+        }
       },
       "args_bad_wildungen_de": {
         "title": "Konfigurera källa",

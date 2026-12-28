@@ -16972,29 +16972,6 @@
         },
         "data_description": {}
       },
-      "args_stadt_ansbach_de": {
-        "title": "Konfiguruj źródło",
-        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
-        "data": {
-          "calendar_title": "Nazwa kalendarza",
-          "street": "Ulica"
-        },
-        "data_description": {
-          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
-          "street": "Nazwa Twojej ulicy."
-        }
-      },
-      "reconfigure_stadt_ansbach_de": {
-        "title": "Ponownie skonfiguruj źródło",
-        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
-        "data": {
-          "calendar_title": "Nazwa kalendarza",
-          "street": "Ulica"
-        },
-        "data_description": {
-          "street": "Nazwa Twojej ulicy."
-        }
-      },
       "args_ics_p_42_net_de": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
@@ -17038,6 +17015,29 @@
           "year_field": "Year Field"
         },
         "data_description": {}
+      },
+      "args_stadt_ansbach_de": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "street": "Nazwa Twojej ulicy."
+        }
+      },
+      "reconfigure_stadt_ansbach_de": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "street": "Nazwa Twojej ulicy."
+        }
       },
       "args_bad_wildungen_de": {
         "title": "Konfiguruj źródło",

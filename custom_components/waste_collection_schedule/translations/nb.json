@@ -16972,29 +16972,6 @@
         },
         "data_description": {}
       },
-      "args_stadt_ansbach_de": {
-        "title": "Konfigurer kilde",
-        "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalendernavn",
-          "street": "Gate"
-        },
-        "data_description": {
-          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
-          "street": "Gatenavnet ditt."
-        }
-      },
-      "reconfigure_stadt_ansbach_de": {
-        "title": "Konfigurer kilde på nytt",
-        "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalendernavn",
-          "street": "Gate"
-        },
-        "data_description": {
-          "street": "Gatenavnet ditt."
-        }
-      },
       "args_ics_p_42_net_de": {
         "title": "Konfigurer kilde",
         "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
@@ -17038,6 +17015,29 @@
           "year_field": "Year Field"
         },
         "data_description": {}
+      },
+      "args_stadt_ansbach_de": {
+        "title": "Konfigurer kilde",
+        "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "street": "Gate"
+        },
+        "data_description": {
+          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
+          "street": "Gatenavnet ditt."
+        }
+      },
+      "reconfigure_stadt_ansbach_de": {
+        "title": "Konfigurer kilde på nytt",
+        "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "street": "Gate"
+        },
+        "data_description": {
+          "street": "Gatenavnet ditt."
+        }
       },
       "args_bad_wildungen_de": {
         "title": "Konfigurer kilde",

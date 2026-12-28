@@ -16972,29 +16972,6 @@
         },
         "data_description": {}
       },
-      "args_stadt_ansbach_de": {
-        "title": "Configurar fuente",
-        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
-        "data": {
-          "calendar_title": "Título del calendario",
-          "street": "Calle"
-        },
-        "data_description": {
-          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
-          "street": "El nombre de tu calle."
-        }
-      },
-      "reconfigure_stadt_ansbach_de": {
-        "title": "Reconfigurar fuente",
-        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
-        "data": {
-          "calendar_title": "Título del calendario",
-          "street": "Calle"
-        },
-        "data_description": {
-          "street": "El nombre de tu calle."
-        }
-      },
       "args_ics_p_42_net_de": {
         "title": "Configurar fuente",
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
@@ -17038,6 +17015,29 @@
           "year_field": "Year Field"
         },
         "data_description": {}
+      },
+      "args_stadt_ansbach_de": {
+        "title": "Configurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "street": "Calle"
+        },
+        "data_description": {
+          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
+          "street": "El nombre de tu calle."
+        }
+      },
+      "reconfigure_stadt_ansbach_de": {
+        "title": "Reconfigurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "street": "Calle"
+        },
+        "data_description": {
+          "street": "El nombre de tu calle."
+        }
       },
       "args_bad_wildungen_de": {
         "title": "Configurar fuente",

@@ -3910,19 +3910,19 @@
     },
     "urls": {}
   },
-  "stadt_ansbach_de": {
-    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/stadt_ansbach_de.md",
-    "howto": {
-      "de": "Straße genau wie in der Auswahl auf https://www.ansbach.de/B%C3%BCrger/Umwelt-Natur/Abfall-Recycling/Abfuhrpl%C3%A4ne angeben (z. B. 'Feuchtwanger Straße'). Für die Stadtteile Bernhardswinden, Brodswinden, Claffheim, Elpersdorf, Höfstetten, Kaltengreuth, Meinhardswinden, Neuses, Obereichenbach und Schalkhausen den Stadtteilnamen angeben.",
-      "en": "Enter the street exactly as listed on https://www.ansbach.de/B%C3%BCrger/Umwelt-Natur/Abfall-Recycling/Abfuhrpl%C3%A4ne (e.g. 'Feuchtwanger Straße'). For the districts Bernhardswinden, Brodswinden, Claffheim, Elpersdorf, Höfstetten, Kaltengreuth, Meinhardswinden, Neuses, Obereichenbach and Schalkhausen enter the district name instead."
-    },
-    "urls": {}
-  },
   "ics_p_42_net_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/ics/p_42_net_de.md",
     "howto": {
-      "de": "- Öffnen Sie <https://www.p-42.net/cal/sansbcal/> und wählen Sie Ihre Straße aus.\n- Kopieren Sie die Linkadresse von `Kalender abonnieren`.\n- Ersetzen Sie `webcal://` durch `https://` und verwenden Sie den Link als Parameter `url`.\n- Lassen Sie den Parameter `regex` unverändert.\n",
-      "en": "- Open <https://www.p-42.net/cal/sansbcal/> and select your street.\n- Copy the link address of `Kalender abonnieren`.\n- Replace `webcal://` with `https://` and use the link as the `url` parameter.\n- Keep the `regex` parameter to remove the street name.\n"
+      "de": "Für neue Einrichtungen empfohlen: nutzt das offizielle ICS-Kalenderabonnement der Stadt.\n\n- Öffnen Sie <https://www.p-42.net/cal/sansbcal/> und wählen Sie Ihre Straße aus.\n- Kopieren Sie die Linkadresse von `Kalender abonnieren`.\n- Ersetzen Sie `webcal://` durch `https://` und verwenden Sie den Link als Parameter `url`.\n- Lassen Sie den Parameter `regex` unverändert.\n",
+      "en": "Recommended for new installations: uses the city's official ICS calendar subscription.\n\n- Open <https://www.p-42.net/cal/sansbcal/> and select your street.\n- Copy the link address of `Kalender abonnieren`.\n- Replace `webcal://` with `https://` and use the link as the `url` parameter.\n- Keep the `regex` parameter to remove the street name.\n"
+    },
+    "urls": {}
+  },
+  "stadt_ansbach_de": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/stadt_ansbach_de.md",
+    "howto": {
+      "de": "Für neue Einrichtungen empfehlen wir 'Stadt Ansbach (ICS, recommended)' mit dem offiziellen Kalenderabonnement der Stadt. Bestehende PDF-Konfigurationen können weiterverwendet werden.\n\nStraße genau wie in der Auswahl auf https://www.ansbach.de/B%C3%BCrger/Umwelt-Natur/Abfall-Recycling/Abfuhrpl%C3%A4ne angeben (z. B. 'Feuchtwanger Straße'). Für die Stadtteile Bernhardswinden, Brodswinden, Claffheim, Elpersdorf, Höfstetten, Kaltengreuth, Meinhardswinden, Neuses, Obereichenbach und Schalkhausen den Stadtteilnamen angeben.",
+      "en": "For new installations, select 'Stadt Ansbach (ICS, recommended)' to use the city's official calendar subscription. Existing PDF configurations can continue to be used.\n\nEnter the street exactly as listed on https://www.ansbach.de/B%C3%BCrger/Umwelt-Natur/Abfall-Recycling/Abfuhrpl%C3%A4ne (e.g. 'Feuchtwanger Straße'). For the districts Bernhardswinden, Brodswinden, Claffheim, Elpersdorf, Höfstetten, Kaltengreuth, Meinhardswinden, Neuses, Obereichenbach and Schalkhausen enter the district name instead."
     },
     "urls": {}
   },

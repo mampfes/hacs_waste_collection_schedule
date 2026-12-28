@@ -23119,18 +23119,18 @@
       "id": "abfallnavi_de"
     },
     {
-      "title": "Stadt Ansbach",
-      "module": "stadt_ansbach_de",
-      "default_params": {},
-      "id": "stadt_ansbach_de"
-    },
-    {
-      "title": "Stadt Ansbach",
+      "title": "Stadt Ansbach (ICS, recommended)",
       "module": "ics",
       "default_params": {
         "regex": "^(.+?) - .+$"
       },
       "id": "ics_p_42_net_de"
+    },
+    {
+      "title": "Stadt Ansbach (PDF)",
+      "module": "stadt_ansbach_de",
+      "default_params": {},
+      "id": "stadt_ansbach_de"
     },
     {
       "title": "Stadt Arnsberg",
