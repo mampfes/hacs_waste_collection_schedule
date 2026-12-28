@@ -28,9 +28,9 @@ waste_collection_schedule:
   sources:
     - name: bochnia_gmina_pl
       args:
-        town: Baczków
+        town: Cikowice
 ```
 
 ## How to get the source arguments
 
-Enter the name of the town in Gmina Bochnia (e.g. Baczków, Damienice, Proszówki, Łapczyca, etc.).
+Enter the name of the town in Gmina Bochnia (e.g. Cikowice, Baczków, Damienice, Proszówki, Łapczyca, etc.).
