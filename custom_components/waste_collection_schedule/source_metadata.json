@@ -4405,8 +4405,8 @@
   "deponia_hu": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/deponia_hu.md",
     "howto": {
-      "en": "Open https://deponia.hu/telepuleskereso and pick your settlement. If a street dropdown appears, copy the street name exactly as listed (including house-number ranges such as 'Ady Endre utca 1-20.'). Smaller settlements have a single calendar and do not need a street. No login is needed.",
-      "hu": "Nyisd meg a https://deponia.hu/telepuleskereso oldalt, és válaszd ki a településedet. Ha megjelenik egy utcalista, az utca nevét pontosan úgy másold át, ahogy ott szerepel, a házszámokkal együtt, például „Ady Endre utca 1-20.”. A kisebb településeknek egyetlen naptáruk van, ott nem kell utca. Bejelentkezni nem kell."
+      "en": "Open https://deponia.hu/telepuleskereso and pick your settlement. If a street dropdown appears, copy the street name exactly as listed (including house-number ranges such as 'Ady Endre utca 1-20.'). Smaller settlements have a single calendar and do not need a street. No login is needed. Settlements that Collect Viridis Kft. has taken over (e.g. Biatorbágy, Etyek, Páty) have no calendar for 2027 there: use the source 'Collect Viridis Kft.' instead.",
+      "hu": "Nyisd meg a https://deponia.hu/telepuleskereso oldalt, és válaszd ki a településedet. Ha megjelenik egy utcalista, az utca nevét pontosan úgy másold át, ahogy ott szerepel, a házszámokkal együtt, például „Ady Endre utca 1-20.”. A kisebb településeknek egyetlen naptáruk van, ott nem kell utca. Bejelentkezni nem kell. A Collect Viridis Kft.-hez átkerült településeknek (például Biatorbágy, Etyek, Páty) itt nincs 2027-es naptára, náluk a „Collect Viridis Kft.” forrást válaszd."
     },
     "urls": {}
   },
