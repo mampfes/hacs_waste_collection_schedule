@@ -686,7 +686,7 @@ async def test_only_devices_no_longer_in_use_can_be_deleted(running_entry, ha):
     assert await async_remove_config_entry_device(ha, entry, orphan)
 
     # what Home Assistant does once the callback agrees
-    devices.async_update_device(orphan.id, remove_config_entry_id=entry.entry_id)
+    devices.async_remove_device(orphan.id)
     await ha.async_block_till_done()
     assert devices.async_get(orphan.id) is None
     assert registry.async_get(entity.entity_id) is None
