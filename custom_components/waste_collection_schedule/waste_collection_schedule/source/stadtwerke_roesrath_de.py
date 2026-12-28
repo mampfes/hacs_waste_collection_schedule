@@ -21,8 +21,9 @@ def _street_value(response: Any, *, street: str, **_: Any) -> str:
         'select[name="street"] option[value]'
     )
     values = {o.get_text(strip=True): str(o["value"]) for o in options if o["value"]}
-    if street in values.values():
-        return street
+    # The provider ignores the case of the value.
+    if street.lower() in values.values():
+        return street.lower()
     return lookups.resolve(
         values, street, argument="street", normalize=lookups.normalize_loose
     )
