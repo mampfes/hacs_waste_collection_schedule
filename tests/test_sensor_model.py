@@ -157,6 +157,22 @@ def test_migrated_date_presets_render_exact_legacy_text(template):
     ).render(value=collection)
 
 
+def test_state_names_a_type_once_when_a_day_holds_two_bins_of_it():
+    with freeze_time("2026-10-31"):
+        group = CollectionGroup.create(
+            [
+                Collection(date=date(2026, 10, 31), waste_type=RECYCLABLES),
+                Collection(date=date(2026, 10, 31), waste_type=RECYCLABLES),
+            ]
+        )
+        assert group.types == ["Recycling", "Recycling"]
+        assert render_state(group, "types", "iso", "en", ", ") == "Recycling"
+        assert (
+            render_state(group, "types_in_days", "iso", "en", ", ")
+            == "Recycling in 0 days"
+        )
+
+
 @pytest.mark.parametrize(
     "language,today,tomorrow",
     [
