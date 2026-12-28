@@ -23,10 +23,8 @@ from waste_collection_schedule.transformers import RowTransformer
 # text the city uses for it. Only the weekday is published; holiday and
 # emergency changes are announced separately and are not reflected here.
 
-_URL = (
-    "https://www.cityofhanahan.com/publicworks/page/household-trash-collection-schedule"
-)
-_BODY = ".node-page__body-image-wrapper .field--name-body"
+_URL = "https://www.cityofhanahan.com/300/Household-Trash-Collection-Schedule"
+_BODY = ".pageContent .widget.editor .fr-view"
 
 _HOUSEHOLD = "Household Waste"
 _BROWN = "Brown Trash"
