@@ -1,17 +1,13 @@
 import datetime
 import re
 import urllib.parse
-from collections.abc import Iterable, Iterator
+from collections.abc import Iterator
 from typing import ClassVar, final
 
 from waste_collection_schedule import config_params, lookups, recurrence
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.parsers import (
-    PdfTextParser,
-    PdfWordLayout,
-    PdfWordLayoutParser,
-)
+from waste_collection_schedule.parsers import PdfWordLayout, PdfWordLayoutParser
 from waste_collection_schedule.regions import region
 from waste_collection_schedule.retrievers import HttpGetRetriever
 from waste_collection_schedule.transformers import ICSTransformer
@@ -19,9 +15,6 @@ from waste_collection_schedule.transformers import ICSTransformer
 MIXED_WASTE = "Odpady zmieszane i segregowane"
 BULKY_WASTE = "Gabaryty i niebezpieczne"
 TEXTILES = "Tekstylia"
-
-# Heading that introduces the bulky / hazardous waste dates in the old PDFs.
-_BULKY_HEADING = "Odpady wielkogabarytowe"
 
 _UPLOADS_URL = "https://bochnia-gmina.pl/wp-content/uploads/"
 
@@ -66,9 +59,6 @@ _TOWNS_PDF_MAP = {
 
 _TOWN_NAMES = {lookups.normalize_loose(town) for town in _TOWNS_PDF_MAP}
 
-_WORD_LAYOUT = PdfWordLayoutParser(min_words=50)
-_TEXT_PARSER = PdfTextParser(min_chars=100)
-
 
 def _pdf_url(town: str, **_) -> str:
     pdf_file = lookups.resolve(
@@ -77,76 +67,11 @@ def _pdf_url(town: str, **_) -> str:
     return _UPLOADS_URL + urllib.parse.quote(pdf_file)
 
 
-def _month_days(table: str) -> list[list[int]]:
-    """Day numbers per month from the "zmieszane" row.
-
-    A month's days wrap over several extracted lines; a trailing comma means the
-    month continues with the next token, anything else closes it.
-    """
-    row = table.split("Worek:")[0].replace("\n", " ")
-    months: list[list[int]] = []
-    current: list[int] = []
-    for token in row.split():
-        days = [
-            int(n) for n in re.findall(r"\b(\d{1,2})\b", token) if 1 <= int(n) <= 31
-        ]
-        if not days:
-            continue
-        current.extend(days)
-        if token.endswith(","):
-            continue
-        months.append(current)
-        current = []
-        if len(months) == 12:
-            break
-    if current and len(months) < 12:
-        months.append(current)
-    return months
-
-
-def _legacy_rows(text: str) -> Iterator[tuple[datetime.date, str]]:
-    year_match = re.search(r"\b(20\d{2})\b", text)
-    year = int(year_match.group(1)) if year_match else datetime.date.today().year
-
-    # Bulky / hazardous dates ("LUTY (27.02.2026)") follow the bulky heading.
-    heading = text.find(_BULKY_HEADING)
-    bulky_text = text[heading:] if heading != -1 else text
-    for day, month, bulky_year in re.findall(
-        r"(\d{1,2})\.(\d{1,2})\.(\d{4})", bulky_text
-    ):
-        try:
-            yield datetime.date(int(bulky_year), int(month), int(day)), BULKY_WASTE
-        except ValueError:
-            continue
-
-    # Monthly collection table: one run of day numbers per month.
-    table = re.search(
-        r"zmieszane\s+(?:20\d{2})?\s*(.*?)\s*" + re.escape(_BULKY_HEADING),
-        text,
-        re.DOTALL | re.IGNORECASE,
-    )
-    for month, days in enumerate(_month_days(table.group(1) if table else text), 1):
-        for day in days:
-            try:
-                yield datetime.date(year, month, day), MIXED_WASTE
-            except ValueError:
-                continue
-
-
 def _text_from_layout(layout: PdfWordLayout) -> str:
     return "\n".join(
         line.text
         for line in sorted(layout.lines, key=lambda line: (line.page, -line.y, line.x))
     )
-
-
-def _parse(response, source: BaseSource | None = None):
-    layout = _WORD_LAYOUT(response, source)[0]
-    text = _text_from_layout(layout)
-    legacy_text = (
-        _TEXT_PARSER(response, source) if "wywozu" in text.casefold() else None
-    )
-    return legacy_text, layout
 
 
 def _document_year(layout: PdfWordLayout) -> int:
@@ -407,20 +332,15 @@ def _route_rows(layout: PdfWordLayout) -> list[tuple[datetime.date, str]]:
 
 
 def _rows(
-    parsed: tuple[str | None, PdfWordLayout],
+    layouts: list[PdfWordLayout],
     source: BaseSource | None = None,
-) -> Iterable[tuple[datetime.date, str]]:
-    legacy_text, layout = parsed
-    if legacy_text is not None:
-        yield from _legacy_rows(legacy_text)
-        return
-
-    if _north_headers(layout):
-        town = source.params.get("town", "") if source is not None else ""
-        yield from sorted(_north_rows(layout, town))
-        return
-
-    yield from sorted(_route_rows(layout))
+) -> Iterator[tuple[datetime.date, str]]:
+    for layout in layouts:
+        if _north_headers(layout):
+            town = source.params.get("town", "") if source is not None else ""
+            yield from sorted(_north_rows(layout, town))
+        else:
+            yield from sorted(_route_rows(layout))
 
 
 @final
@@ -431,6 +351,8 @@ class Source(BaseSource):
     COUNTRY = "pl"
     SOURCE_CODEOWNERS: ClassVar[list] = ["@Sairento-92"]
     RAISE_ON_EMPTY = True
+    # The municipality replaces the PDFs with next year's in December.
+    KEEP_CURRENT_YEAR = True
 
     REGIONS = tuple(region(town, town=town) for town in _TOWNS_PDF_MAP)
 
@@ -458,7 +380,7 @@ class Source(BaseSource):
     }
 
     retrieve = HttpGetRetriever(url=_pdf_url)
-    parse = staticmethod(_parse)
+    parse = PdfWordLayoutParser(min_words=50)
     preprocess = staticmethod(_rows)
     transform = ICSTransformer(
         type_value_map={
