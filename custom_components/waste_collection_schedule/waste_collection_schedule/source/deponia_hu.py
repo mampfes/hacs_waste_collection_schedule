@@ -1,10 +1,11 @@
+import datetime
 import json
 import re
 from typing import Any, ClassVar, NamedTuple, final
 from urllib.parse import unquote, urljoin
 
 from bs4 import BeautifulSoup
-from waste_collection_schedule import retrievers
+from waste_collection_schedule import parsers, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import city, street
@@ -169,13 +170,33 @@ def _street_value(
     return links
 
 
-def _pdf_url(*keys: Any, city: str, **_params: Any) -> str:
-    """The calendar PDF: the street's if one was chosen, else the city's."""
+def _calendar_year(link: str) -> int | None:
+    """The year in a file name: the last one, as it may start with a postcode.
+
+    "2051_Biatorbágy_Hulladéknaptár2026.pdf" -> 2026
+    """
+    years = re.findall(r"20\d\d", unquote(link).rsplit("/", 1)[-1])
+    return int(years[-1]) if years else None
+
+
+def _pdf_urls(source: BaseSource, keys: tuple[Any, _Form, list[str] | None]) -> list:
+    """The calendars from this year on: the street's if one was chosen, else the city's.
+
+    Next year's calendar is linked beside this year's in December.
+    """
     _form_state, state, street_links = keys
-    links = street_links or state.links
+    links = street_links or list(state.links)
     if not links:
-        raise SourceArgumentNotFoundWithSuggestions("city", city, [])
-    return links[0]
+        raise SourceArgumentNotFoundWithSuggestions("city", source.params["city"], [])
+    by_year: dict[int, str] = {}
+    for link in links:
+        if (year := _calendar_year(link)) is not None:
+            by_year.setdefault(year, link)
+    if not by_year:
+        return links[:1]
+    this_year = datetime.date.today().year
+    years = [year for year in sorted(by_year) if year >= this_year] or [max(by_year)]
+    return [by_year[year] for year in years]
 
 
 def _street_id(form: _Form, state: _Form, **params: Any) -> str:
@@ -217,19 +238,23 @@ class Source(BaseSource):
             "If a street dropdown appears, copy the street name exactly as listed "
             "(including house-number ranges such as 'Ady Endre utca 1-20.'). "
             "Smaller settlements have a single calendar and do not need a street. "
-            "No login is needed."
+            "No login is needed. Settlements that Collect Viridis Kft. has taken over "
+            "(e.g. Biatorbágy, Etyek, Páty) have no calendar for 2027 there: use the "
+            "source 'Collect Viridis Kft.' instead."
         ),
         "hu": (
             "Nyisd meg a https://deponia.hu/telepuleskereso oldalt, és válaszd ki a "
             "településedet. Ha megjelenik egy utcalista, az utca nevét pontosan úgy "
             "másold át, ahogy ott szerepel, a házszámokkal együtt, például „Ady Endre "
             "utca 1-20.”. A kisebb településeknek egyetlen naptáruk van, ott nem kell "
-            "utca. Bejelentkezni nem kell."
+            "utca. Bejelentkezni nem kell. A Collect Viridis Kft.-hez átkerült "
+            "településeknek (például Biatorbágy, Etyek, Páty) itt nincs 2027-es "
+            "naptára, náluk a „Collect Viridis Kft.” forrást válaszd."
         ),
     }
 
-    retrieve = retrievers.LookupChainRetriever(
-        steps=(
+    retrieve = retrievers.FanOutRetriever(
+        prepare=retrievers.Chain(
             retrievers.Lookup(_SEARCH_URL, pick=_form),
             retrievers.Lookup(
                 _AJAX_URL,
@@ -256,17 +281,20 @@ class Source(BaseSource):
                 pick=_street_value,
             ),
         ),
-        url=_pdf_url,
-        timeout=60,
-        raise_for_status=True,
+        targets=_pdf_urls,
+        fetch=retrievers.Request(lambda url, *_keys, **_params: url, timeout=60),
     )
-    parse = hu.CalendarParser(
-        types={
-            "szelektív": "szelektív",
-            "zöldhulladék": "zöldhulladék",
-            "konyhai": "konyhai",
-        },
-        cells=hu.DOTTED_CELLS,
-        holiday_moves=True,
+    parse = parsers.EachResponse(
+        hu.CalendarParser(
+            types={
+                "szelektív": "szelektív",
+                "zöldhulladék": "zöldhulladék",
+                "konyhai": "konyhai",
+            },
+            cells=hu.DOTTED_CELLS,
+            holiday_moves=True,
+        ),
+        # One year's calendar that is laid out differently does not hide the other's.
+        skip_failures=True,
     )
     transform = ICSTransformer(type_value_map=_TYPE_VALUE_MAP)
