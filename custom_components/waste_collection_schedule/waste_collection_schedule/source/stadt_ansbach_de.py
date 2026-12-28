@@ -98,7 +98,7 @@ def _pdf_url(street: str, **_: object) -> str:
 
 @final
 class Source(BaseSource):
-    TITLE = "Stadt Ansbach"
+    TITLE = "Stadt Ansbach (PDF)"
     DESCRIPTION = "Source for Stadt Ansbach (city), Germany."
     URL = "https://www.ansbach.de"
     COUNTRY = "de"
@@ -113,6 +113,9 @@ class Source(BaseSource):
 
     HOWTO: ClassVar[dict] = {
         "en": (
+            "For new installations, select 'Stadt Ansbach (ICS, recommended)' "
+            "to use the city's official calendar subscription. "
+            "Existing PDF configurations can continue to be used.\n\n"
             "Enter the street exactly as listed on "
             "https://www.ansbach.de/B%C3%BCrger/Umwelt-Natur/Abfall-Recycling/Abfuhrpl%C3%A4ne "
             "(e.g. 'Feuchtwanger Straße'). For the districts Bernhardswinden, "
@@ -121,6 +124,9 @@ class Source(BaseSource):
             "district name instead."
         ),
         "de": (
+            "Für neue Einrichtungen empfehlen wir 'Stadt Ansbach (ICS, recommended)' "
+            "mit dem offiziellen Kalenderabonnement der Stadt. "
+            "Bestehende PDF-Konfigurationen können weiterverwendet werden.\n\n"
             "Straße genau wie in der Auswahl auf "
             "https://www.ansbach.de/B%C3%BCrger/Umwelt-Natur/Abfall-Recycling/Abfuhrpl%C3%A4ne "
             "angeben (z. B. 'Feuchtwanger Straße'). Für die Stadtteile "
