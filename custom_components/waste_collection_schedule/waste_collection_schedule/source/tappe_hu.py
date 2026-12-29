@@ -255,9 +255,8 @@ def _labelled_links(block: Any) -> list[tuple[Any, str]]:
 class Source(BaseSource):
     TITLE = "TAPPE Hulladékgazd. Kft."
     DESCRIPTION = (
-        "Source for TAPPE Hulladékgazdálkodási Köztisztasági, Szolgáltató Kft. "
-        "(Békéscsaba) waste calendars: settlements in Békés and Hajdú-Bihar "
-        "county, Hungary."
+        "Source for TAPPE Hulladékgazd. Kft. (Békéscsaba) waste calendars: "
+        "settlements in Békés and Hajdú-Bihar county, Hungary."
     )
     URL = "https://tappe.hu"
     COUNTRY = "hu"

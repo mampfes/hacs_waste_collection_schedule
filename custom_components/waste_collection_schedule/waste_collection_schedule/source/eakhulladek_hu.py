@@ -85,9 +85,8 @@ def _calendars(response: Any, settlement: str, **_params: Any) -> list[str]:
 class Source(BaseSource):
     TITLE = "ÉAK Nonprofit Kft."
     DESCRIPTION = (
-        "Source for ÉAK Észak-Alföldi Környezetgazdálkodási Nonprofit Kft. "
-        "(Nyíregyháza) waste calendars: settlements in Szabolcs-Szatmár-Bereg "
-        "and Borsod-Abaúj-Zemplén county, Hungary."
+        "Source for ÉAK Nonprofit Kft. (Nyíregyháza) waste calendars: settlements in "
+        "Szabolcs-Szatmár-Bereg and Borsod-Abaúj-Zemplén county, Hungary."
     )
     URL = "https://www.eakhulladek.hu"
     COUNTRY = "hu"

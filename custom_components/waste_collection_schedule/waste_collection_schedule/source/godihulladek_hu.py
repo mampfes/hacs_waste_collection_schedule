@@ -71,8 +71,7 @@ def _documents(response: Any, *_keys: Any, **_params: Any) -> list[str]:
 class Source(BaseSource):
     TITLE = "Gödi Hulladékgazd. Nonprofit Kft."
     DESCRIPTION = (
-        "Source for Gödi Hulladékgazdálkodási Nonprofit Kft. waste calendars: "
-        "Göd, Hungary."
+        "Source for Gödi Hulladékgazd. Nonprofit Kft. waste calendars: Göd, Hungary."
     )
     URL = "https://godihulladek.hu"
     COUNTRY = "hu"

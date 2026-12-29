@@ -62,9 +62,9 @@ def _calendars(response: Any, *_keys: Any, **params: Any) -> list[str]:
 class Source(BaseSource):
     TITLE = "Szegedi Hulladékgazd. Nonprofit Kft."
     DESCRIPTION = (
-        "Source for Szegedi Hulladékgazdálkodási Nonprofit Kft. waste "
-        "calendars: Szeged and the settlements around it in Csongrád-Csanád "
-        "and Bács-Kiskun county, Hungary."
+        "Source for Szegedi Hulladékgazd. Nonprofit Kft. waste calendars: Szeged and "
+        "the settlements around it in Csongrád-Csanád and Bács-Kiskun county, "
+        "Hungary."
     )
     URL = "https://www.szegedihulladek.hu"
     COUNTRY = "hu"
