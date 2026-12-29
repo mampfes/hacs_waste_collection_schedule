@@ -8180,11 +8180,12 @@ def choose_districts(
             f"{kind}: {' / '.join(sorted(groups))}"
             for kind, groups in sorted(districts.items())
         )
+        every = _complete_districts(rows, districts, argument, silent) or every
         raise SourceArgumentRequiredWithSuggestions(
             argument,
             "the collection days differ by district; give the full name for each "
             f'waste type, separated by ";" ({listed})',
-            _complete_districts(rows, districts, argument, silent) or every,
+            every,
         )
     if not names.keys() <= {_key(group) for group in every}:
         raise SourceArgumentNotFoundWithSuggestions(argument, wanted, every)
