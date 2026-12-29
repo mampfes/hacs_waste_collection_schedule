@@ -2591,7 +2591,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Kreisstadt Friedberg](/doc/source/muellmax_de.md) / friedberg-hessen.de
 - [Kreisstadt Groß-Gerau](/doc/source/gross_gerau_de.md) / gross-gerau.de
 - [Kreisstadt St. Wendel](/doc/source/c_trace_de.md) / sankt-wendel.de
-- [Kreiswerke Schmalkalden-Meiningen GmbH](/doc/source/hausmuell_info.md) / kwsm.de
+- [Kreiswerke Schmalkalden-Meiningen GmbH](/doc/source/awido_de.md) / kwsm.de
 - [Kreiswirtschaftsbetriebe Goslar](/doc/source/kwb_goslar_de.md) / kwb-goslar.de
 - [Kreuztal](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Kreuztal](/doc/ics/abfuhrtermine_info.md) / kreuztal.de

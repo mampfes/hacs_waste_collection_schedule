@@ -18829,11 +18829,11 @@
     },
     {
       "title": "Kreiswerke Schmalkalden-Meiningen GmbH",
-      "module": "hausmuell_info",
+      "module": "awido_de",
       "default_params": {
-        "subdomain": "schmalkalden-meiningen"
+        "customer": "kwsm"
       },
-      "id": "hausmuell_info"
+      "id": "awido_de"
     },
     {
       "title": "Kreiswirtschaftsbetriebe Goslar",
