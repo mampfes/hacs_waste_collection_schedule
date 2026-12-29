@@ -32,13 +32,13 @@ class Source(BaseSource):
     HOWTO: ClassVar[dict] = {
         "en": (
             "Open https://www.dresden.de/apps_ext/AbfallApp/wastebins and search "
-            "for your address. Then download the PDF calendar: the URL will "
-            "contain '?STANDORT=<number>'. Use that number as the location ID."
+            "for your address. Copy the iCal subscription link and use the number "
+            "after '/stand/' as the location ID (e.g. 80542 for Neumarkt 6)."
         ),
         "de": (
             "Öffne https://www.dresden.de/apps_ext/AbfallApp/wastebins und suche "
-            "deine Adresse. Lade den PDF-Kalender herunter: die URL enthält "
-            "'?STANDORT=<Zahl>'. Diese Zahl ist die Standort-ID."
+            "deine Adresse. Kopiere den Link zum iCal-Abonnement und verwende die "
+            "Zahl hinter '/stand/' als Standort-ID (z. B. 80542 für Neumarkt 6)."
         ),
     }
 
