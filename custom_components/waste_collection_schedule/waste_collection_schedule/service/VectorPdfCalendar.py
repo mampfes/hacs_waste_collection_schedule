@@ -306,8 +306,8 @@ class VectorPdfCalendarParser(Parser[list[dict[str, Any]]]):
         blocks: list[tuple[int, float, float, list[float], list[float], int]] = []
         # (month, x0, x1, xs, ys, header_rows)
         for band_index in range(band_count):
-            for column_index, column in enumerate(per_column):
-                x0, x1, ys = column[band_index]
+            for column_index, column_blocks in enumerate(per_column):
+                x0, x1, ys = column_blocks[band_index]
                 xs = grid_columns[column_index]
                 month = band_index * len(per_column) + column_index + 1
                 blocks.append(

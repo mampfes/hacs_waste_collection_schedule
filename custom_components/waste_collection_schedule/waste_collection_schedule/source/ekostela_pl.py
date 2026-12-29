@@ -755,7 +755,7 @@ class Source(BaseSource):
             "lista ulic zawiera Twoją ulicę; dla Wisły 'Centrum i Obłaziec' "
             "wybierz (Boczna) lub (1 Maja) według listy ulic w treści linku. "
             "Dla Istebnej wybierz miejscowość i grupę ulic zawierającą "
-            "Twój adres. Źródło odczytuje harmonogramy z bieżącego i przyszłego "
+            "Twój adres. Źródło odczytuje harmonogramy z bieżącego i przyszłego "  # codespell:ignore adres
             "roku ze strony Eko Stela. Dodatkowe letnie odbiory dla "
             "nieruchomości mieszanych w Wiśle są dołączone do odpadów "
             "zmieszanych i segregowanych. Specjalny odbiór w Cieszynie jest "
