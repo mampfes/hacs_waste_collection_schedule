@@ -3784,3 +3784,50 @@ def test_text_pages_read_like_pypdfs():
     assert any("3 4 m" in str(entry) for entry in expected)
     assert any("in a form" in str(entry) for entry in expected)
     assert read(text_pages(output.getvalue())) == expected
+
+
+@pytest.mark.parametrize(
+    ("rows", "offered"),
+    [
+        # Each name tells every type's district: one is a complete answer.
+        (
+            [
+                ("Vegyes", "I."),
+                ("Vegyes", "II."),
+                ("Szelektív", "I."),
+                ("Szelektív", "II."),
+            ],
+            ["I.", "II."],
+        ),
+        # The types have districts of their own: one of each, joined.
+        (
+            [("Szelektív", "SZ1"), ("Szelektív", "SZ2"), ("Vegyes", "V1")],
+            ["SZ1; V1", "SZ2; V1"],
+        ),
+        # "Kelet" has no selective round.
+        (
+            [
+                ("Szelektív", "Falu"),
+                ("Vegyes", "Falu"),
+                ("Vegyes", "Kelet"),
+                ("Zöldhulladék", "Falu"),
+                ("Zöldhulladék", "Város"),
+            ],
+            ["Falu", "Kelet; Város"],
+        ),
+        # Two spellings of one district are offered once.
+        ([("Szelektív", "Panel A"), ("Vegyes", "Panel (A)")], ["Panel A"]),
+    ],
+)
+def test_a_missing_hungarian_district_suggests_complete_answers(rows, offered):
+    from waste_collection_schedule.exceptions import (
+        SourceArgumentRequiredWithSuggestions,
+    )
+    from waste_collection_schedule.service import HuCalendarGrid as grid
+
+    dated = [(datetime.date(2027, 1, 4), kind, name) for kind, name in rows]
+    with pytest.raises(SourceArgumentRequiredWithSuggestions) as error:
+        grid.choose_districts(dated, None)
+    assert list(error.value.suggestions) == offered
+    for answer in offered:
+        assert grid.choose_districts(dated, answer)
