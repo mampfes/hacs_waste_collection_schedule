@@ -166,6 +166,8 @@ def _weekday(name: str) -> int:
 _TYPES = {
     "u": "utca",
     "utc": "utca",
+    "uca": "utca",
+    "stny": "setany",
     "krt": "korut",
     "ltp": "lakotelep",
     "d": "dulo",
@@ -707,7 +709,7 @@ class SettlementCalendarParser(Parser["list[IcsEvent]"]):
     """The dated entries of a settlement's calendars at the configured address.
 
     Reads the source's ``street`` and ``district`` params; see
-    :func:`_chosen_rounds` for what they select.
+    :func:`chosen_rounds` for what they select.
     """
 
     _layout = parsers.PdfWordLayoutParser(reading_order=False, include_form_text=True)
@@ -751,12 +753,10 @@ class SettlementCalendarParser(Parser["list[IcsEvent]"]):
                 raise read
             else:
                 # The year that is ending; next year's calendar is there.
-                _LOGGER.warning(
-                    "Left out an STKH calendar of %s, %s: %s", year, url, read
-                )
+                _LOGGER.warning("Left out the calendar of %s, %s: %s", year, url, read)
         events: set[tuple[datetime.date, str]] = set()
         for year, calendar in sorted(years.items()):
-            rounds = _chosen_rounds(
+            rounds = chosen_rounds(
                 calendar,
                 params.get("street"),
                 params.get("district"),
@@ -770,7 +770,7 @@ class SettlementCalendarParser(Parser["list[IcsEvent]"]):
         return [IcsEvent(date, kind) for date, kind in sorted(events)]
 
 
-def _chosen_rounds(
+def chosen_rounds(
     calendar: Calendar, street: str | None, district: str | None, *, strict: bool
 ) -> dict[str, str]:
     """The round of each waste type at this address.
@@ -786,15 +786,16 @@ def _chosen_rounds(
             rounds.setdefault(kind, set()).add(name)
     if not rounds:
         return {}
-    by_key = {
-        _plain(name): (kind, name) for kind, names in rounds.items() for name in names
-    }
+    # One name can be the round of several waste types ("II. körzet").
+    by_key: dict[str, list[tuple[str, str]]] = {}
+    for kind, names in rounds.items():
+        for name in names:
+            by_key.setdefault(_plain(name).replace(" ", ""), []).append((kind, name))
     chosen: dict[str, str] = {}
     for part in (district or "").split(";"):
         key = _plain(part).replace(" ", "")
         if key in by_key:
-            kind, name = by_key[key]
-            chosen[kind] = name
+            chosen.update(by_key[key])
         elif key and strict:
             raise SourceArgumentNotFoundWithSuggestions(
                 "district", district, _answers(rounds, {})
@@ -848,12 +849,13 @@ def _chosen_rounds(
 
 def _answers(rounds: Mapping[str, set[str]], given: Mapping[str, str]) -> list[str]:
     """Every complete ``district``: one round of each waste type, "SZ1; V2"."""
-    choices = [
-        sorted(names, key=_round_order) for _kind, names in sorted(rounds.items())
-    ]
-    return [
-        "; ".join((*given.values(), *picked)) for picked in itertools.product(*choices)
-    ]
+    # Waste types with the same rounds are asked for once.
+    choices = dict.fromkeys(
+        tuple(sorted(names, key=_round_order))
+        for _kind, names in sorted(rounds.items())
+    )
+    told = dict.fromkeys(given.values())
+    return ["; ".join((*told, *picked)) for picked in itertools.product(*choices)]
 
 
 def _round_order(name: str) -> tuple[int, str]:

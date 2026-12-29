@@ -8622,6 +8622,7 @@ class GridCalendarParser(Parser["list[IcsEvent]"]):
             set of weekdays.
         part: name of the optional source parameter naming the part of the
             town for ``mixed_days``; without it the first part's days are given.
+        form_text: the calendars' table is drawn as a form (a Form XObject).
     """
 
     def __init__(
@@ -8637,6 +8638,7 @@ class GridCalendarParser(Parser["list[IcsEvent]"]):
         contract: str | None = None,
         mixed_days: Mapping[str, Mapping[str, AbstractSet[int]]] | None = None,
         part: str | None = None,
+        form_text: bool = False,
     ) -> None:
         self.contract = contract
         self.part = part
@@ -8650,7 +8652,7 @@ class GridCalendarParser(Parser["list[IcsEvent]"]):
         self.street = street
         self.house_number = house_number
         self.layout = parsers.PdfWordLayoutParser(
-            min_words=min_words, include_strokes=True
+            min_words=min_words, include_strokes=True, include_form_text=form_text
         )
         # (One day's list of a few streets has fewer words than a calendar.)
         self.list_layout = parsers.PdfWordLayoutParser(include_strokes=True)

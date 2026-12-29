@@ -1251,6 +1251,7 @@ SCRUBBERS: dict[str, Scrubber] = {
     "khg_hu": _hu_calendar,
     "kisalfoldikhk_hu": _hu_calendar,
     "kozszolg_hu": _hu_calendar,
+    "mohu_agglomeracio_hu": _hu_calendar,
     "mohumiskolc_hu": _hu_calendar,
     "mtksz_hu": _hu_calendar,
     "nhszszolnok_hu": _hu_calendar,
@@ -1324,6 +1325,7 @@ SCRUBBERS: dict[str, Scrubber] = {
 
 CHOICE_SCRUBBERS = {
     "aksd_hu": _aksd_hu_choices,
+    "mohu_agglomeracio_hu": _hu_calendar,
     "stkh_hu": _hu_calendar,
     "luxembourg_lu": _luxembourg_lu_choices,
     "gelbe_tonne_muenchen_west_de": _gelbe_tonne_muenchen_west_de,
