@@ -49,10 +49,10 @@ waste_collection_schedule:
   sources:
     - name: gmina_sroda_slaska_pl
       args:
-        location: szczepanow
+        location: ciechow
         property_type: single_family
 ```
 
 ## How to get the source arguments
 
-Open the COM-D schedule linked from the [Gmina Środa Śląska schedule page](https://srodowisko.srodaslaska.pl/gospodarka-odpadami/harmonogram-odbioru-odpadow-komunalnych/), choose your locality or Środa Śląska district, and copy the last part of its URL. For example, use `szczepanow` for `https://www.com-d.pl/komunalne/harm/sroda-slaska/szczepanow`.
+Open the COM-D schedule linked from the [Gmina Środa Śląska schedule page](https://srodowisko.srodaslaska.pl/gospodarka-odpadami/harmonogram-odbioru-odpadow-komunalnych/), choose your locality or Środa Śląska district, and copy the last part of its URL. For example, use `ciechow` for `https://www.com-d.pl/komunalne/harm/sroda-slaska-2027r-gmina/ciechow`.

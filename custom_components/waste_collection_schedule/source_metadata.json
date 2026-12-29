@@ -4346,7 +4346,7 @@
   "gmina_sroda_slaska_pl": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/gmina_sroda_slaska_pl.md",
     "howto": {
-      "en": "Visit https://www.com-d.pl/komunalne/harm/sroda-slaska, select your locality or Środa Śląska district, and enter the final part of its URL."
+      "en": "Visit https://www.com-d.pl/komunalne/harm/sroda-slaska-2027r-gmina, select your locality or Środa Śląska district, and enter the final part of its URL."
     },
     "urls": {}
   },

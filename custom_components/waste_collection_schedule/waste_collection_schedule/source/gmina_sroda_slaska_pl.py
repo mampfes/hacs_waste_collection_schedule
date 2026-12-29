@@ -15,7 +15,7 @@ URL = "https://srodowisko.srodaslaska.pl/gospodarka-odpadami/harmonogram-odbioru
 COUNTRY = "pl"
 
 BASE_URL = "https://www.com-d.pl"
-SCHEDULE_URL = f"{BASE_URL}/komunalne/harm/sroda-slaska"
+SCHEDULE_URL = f"{BASE_URL}/komunalne/harm/sroda-slaska-2027r-gmina"
 
 TEST_CASES = {
     "Szczepanów": {"location": "szczepanow"},
@@ -46,7 +46,7 @@ TYPE_MAP = {
 }
 
 HOW_TO_GET_ARGUMENTS_DESCRIPTION = {
-    "en": "Visit https://www.com-d.pl/komunalne/harm/sroda-slaska, select your locality or Środa Śląska district, and enter the final part of its URL.",
+    "en": "Visit https://www.com-d.pl/komunalne/harm/sroda-slaska-2027r-gmina, select your locality or Środa Śląska district, and enter the final part of its URL.",
 }
 
 PARAM_TRANSLATIONS = {
@@ -94,7 +94,7 @@ def _get_locations(session: requests.Session) -> list[str]:
         {
             link["href"].rsplit("/", 1)[-1]
             for link in soup.find_all("a", href=True)
-            if "sroda-slaska/" in link["href"]
+            if "sroda-slaska-2027r-gmina/" in link["href"]
         }
     )
 
@@ -189,7 +189,7 @@ class Source:
             )
 
         category_urls = {
-            link["href"] for link in schedule_table.select('a[href*="/sroda-slaska/"]')
+            link["href"] for link in schedule_table.select('a[href*="/sroda-slaska-2027r-gmina/"]')
         }
 
         entries: list[Collection] = []
