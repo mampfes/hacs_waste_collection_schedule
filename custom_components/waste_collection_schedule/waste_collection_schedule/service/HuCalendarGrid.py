@@ -42,6 +42,9 @@ Rules:
   district's day limits that day. A holiday move printed with it
   ("március 29. helyett március 27.") is applied, a start date ("(2026.07.01-
   től)") respected.
+* Where a calendar prints several weekdays without saying whose they are, a
+  source that knows it from the provider passes ``mixed_days``. It only holds
+  while the calendar prints exactly those weekdays.
 * A line naming the flats' day beside the houses' ("Társasházak: HÉTFŐ") is
   left aside. Housing zones named after their days ("KEDD (társasházak)") are
   districts of the mixed round (left out where the source has no ``district``
@@ -553,6 +556,10 @@ class Document:
     needs_number: bool = False
     # The one district whose street list holds the asked street.
     street_district: str | None = None
+    # Its districts' streets are listed below headings (:func:`_headed_streets`), and the
+    # parts to choose from where the asked one is in several.
+    headed: bool = False
+    parts: list[str] = field(default_factory=list)
     # The green row's cells by month, where the table has one such row.
     green_cells: dict[int, str] = field(default_factory=dict)
     # The asked street's mixed-waste weekday(s), by a list apart from the table.
@@ -3123,6 +3130,9 @@ def _mixed_name(text: str) -> str:
     return name
 
 
+_ROMAN_DISTRICT = re.compile(r"\([IVX]+\.\s+körzet\)", re.IGNORECASE)
+
+
 def _mixed_rules(head: str) -> list[tuple[str, int]]:
     """The weekly mixed-waste day(s) the note names: [(district, weekday)].
 
@@ -3150,6 +3160,13 @@ def _mixed_rules(head: str) -> list[tuple[str, int]]:
     if not texts[0].strip() and all(_CODE.fullmatch(name) for name in after):
         if len(set(after)) == len(after):
             return list(zip(after, weekdays, strict=True))
+    # "CSÜTÖRTÖK (I. körzet), PÉNTEK (II. körzet)"
+    if (
+        not texts[0].strip()
+        and all(_ROMAN_DISTRICT.fullmatch(text.strip(" ,;")) for text in texts[1:])
+        and len(set(after)) == len(after)
+    ):
+        return list(zip(after, weekdays, strict=True))
     return []
 
 
@@ -6241,6 +6258,91 @@ def _district_lists(layout: PdfWordLayout) -> dict[str, list[_Entry]] | None:
     return found if len(found) > 1 else None
 
 
+# "I. KÖRZET vegyes: CSÜTÖRTÖK · szelektív: HÉTFŐ"
+_DISTRICT_HEAD = re.compile(
+    rf"(?P<label>[IVX]+\. körzet) vegyes: (?P<mixed>{_DAY_NAME})"
+    rf" · szelektív: (?P<selective>{_DAY_NAME})",
+    re.IGNORECASE,
+)
+
+
+def _headed_streets(
+    layout: PdfWordLayout, rows: Sequence[tuple[datetime.date, str, str]]
+) -> dict[str, str] | None:
+    """Budakeszi: {street: district}, in columns below each district's heading.
+
+    A street divided between them is listed by its parts: "Erkel Ferenc utca (a
+    Fő utcától keletre eső rész)".
+
+    ``None`` unless every cell reads and the days of the headings are those of
+    the calendar.
+    """
+    found: dict[str, str] = {}
+    for page in sorted({w.page for w in layout.words}):
+        lines: list[list[PdfTextFragment]] = []
+        words = (w for w in layout.words if w.page == page and w.text.strip())
+        for word in sorted(words, key=lambda w: -w.y):
+            if lines and lines[-1][0].y - word.y < 4:
+                lines[-1].append(word)
+            else:
+                lines.append([word])
+        for line in lines:
+            line.sort(key=lambda w: w.x)
+        heads = [
+            (index, head)
+            for index, line in enumerate(lines)
+            if (head := _DISTRICT_HEAD.fullmatch(" ".join(w.text for w in line)))
+        ]
+        if not heads:
+            continue
+        ends = [index for index, _head in heads[1:]] + [len(lines)]
+        for (start, head), end in zip(heads, ends, strict=True):
+            for kind, day in ((MIXED, head["mixed"]), (SELECTIVE, head["selective"])):
+                days = Counter(
+                    when.weekday()
+                    for when, k, group in rows
+                    if k == kind and _letters(group) == _letters(head["label"])
+                )
+                if not days or days.most_common(1)[0][0] != _weekday_of(day):
+                    return None
+            body = lines[start + 1 : end]
+            # The names are centred: a column is where words start close together,
+            # line after line. A long name's last words stand right of that.
+            starts = [w.x for line in body for w in line]
+            lefts = sorted(
+                left
+                for left, right in _clusters(starts, 15)
+                if sum(left <= x <= right for x in starts) * 2 >= len(body)
+            )
+            if not starts or not lefts or min(starts) < lefts[0]:
+                return None
+            streets: list[str] = []
+            for left, right in pairwise([*lefts, float("inf")]):
+                cell = ""
+                for line in body:
+                    here = [w.text for w in line if left <= w.x < right]
+                    cell = " ".join([cell, *here]).strip()
+                    # A remark in brackets may run on in the next line.
+                    if not cell or cell.count("(") > cell.count(")"):
+                        continue
+                    streets.append(cell)
+                    cell = ""
+                if cell:
+                    return None
+            if not streets or head["label"] in found.values():
+                return None
+            for street in streets:
+                if street in found or not _list_entries([street], frozenset({0})):
+                    return None
+                found[street] = head["label"]
+    return found if len(set(found.values())) > 1 else None
+
+
+def _street_name(listed: str) -> str:
+    """The letters of a listed street without the part it is limited to."""
+    return _letters(listed.split("(")[0])
+
+
 def _as_row_district(
     group: str, rows: Sequence[tuple[datetime.date, str, str]], settlement: set[str]
 ) -> str:
@@ -7261,6 +7363,24 @@ def _zoned_street(
     return rows
 
 
+# "jan. 1. helyett jan. 5.", "márc. 26."
+_SHORT_MONTH = re.compile(
+    r"\b(jan|febr?|márc|ápr|máj|jún|júl|aug|szept?|okt|nov|dec)\.\s*(?=\d{1,2}\.)",
+    re.IGNORECASE,
+)
+
+
+def _spell_months(text: str) -> str:
+    """The text with the shortened month names of its dates written out."""
+    names = recurrence.month_names("hu")
+
+    def full(match: re.Match[str]) -> str:
+        short = match[1].lower()
+        return next(name for name in names if name.startswith(short)) + " "
+
+    return _SHORT_MONTH.sub(full, text)
+
+
 def read_document(
     layout: PdfWordLayout,
     settlement_param: str,
@@ -7270,6 +7390,7 @@ def read_document(
     house: int | None = None,
     table: _TableList | None = None,
     zone: str | None = None,
+    mixed_days: AbstractSet[int] | None = None,
 ) -> Document:
     # Ruled borders (stroke-only paths) only tell the cells of a rule in
     # words; everything else reads the filled cells.
@@ -7278,7 +7399,7 @@ def read_document(
     layout = layout._replace(
         vectors=[v for v in layout.vectors if v.fill_color is not None]
     )
-    text = "\n".join(line.text for line in layout.lines)
+    text = _spell_months("\n".join(line.text for line in layout.lines))
     since = _since(text)
     year = _PDF_YEAR.search(text)
     if not year and since is None:
@@ -7358,7 +7479,14 @@ def read_document(
         document.seasons = _holiday_zones(text, number) or ranged
     if document.own_day:
         document.rows += _own_day_rows(text, document, settlement)
-    _read_mixed(text, document, settlement)
+    known = None
+    if mixed_days:
+        known = {
+            "": set().union(
+                *(_weekly(d, document.first, document.last) for d in mixed_days)
+            )
+        }
+    _read_mixed(text, document, settlement, known)
     if since is None and not any(kind == MIXED for _w, kind, _g in document.rows):
         dated = _period_mixed(layout, borders, number)
         if dated:
@@ -7395,6 +7523,7 @@ def read_document(
         document.rows += _read_street(
             listing, text, document, settlement, street, moves, back, house, listed
         )
+    document.headed = bool(_headed_streets(layout, document.rows))
     if street and zone_lists is not None:
         document.rows += _zoned_street(
             layout, text, document, settlement, zone_lists, street, zone, moves
@@ -7424,7 +7553,28 @@ def _street_district(
 ) -> None:
     """The district a street (and house number) belongs to, by the PDF's lists."""
     groups = {_letters(g): g for _when, _kind, g in document.rows if g}
-    lists = _district_lists(layout) if groups else None
+    headed = _headed_streets(layout, document.rows)
+    if headed:
+        same = {n: d for n, d in headed.items() if _letters(n) == _letters(street)}
+        # A street listed by its parts, all in one district, is that district's.
+        same = same or {
+            n: d for n, d in headed.items() if _street_name(n) == _letters(street)
+        }
+        if len(set(same.values())) > 1:
+            document.parts = list(same)
+        elif same:
+            document.listed = True
+            document.street_district = groups[_letters(next(iter(same.values())))]
+        if same:
+            return
+    lists: dict[str, list[_Entry]] | None = None
+    if headed:
+        lists = {label: [] for label in headed.values()}
+        for index, label in enumerate(lists):
+            for name in (n for n, d in headed.items() if d == label):
+                lists[label] += _list_entries([name], frozenset({index})) or []
+    elif groups:
+        lists = _district_lists(layout)
     if not lists or not all(_letters(label) in groups for label in lists):
         return
     labels = list(lists)
@@ -8177,6 +8327,17 @@ def _season_rounds(
         ]
 
 
+def _prints_days(layout: PdfWordLayout, parts: Mapping[str, AbstractSet[int]]) -> bool:
+    """Whether the calendar still prints exactly the weekdays the source knows."""
+    if not parts:
+        return False
+    match = _MIXED_DAY.search("\n".join(line.text for line in layout.lines))
+    head = _MIXED_HEAD_END.split(match[1], maxsplit=1)[0] if match else ""
+    # Weekdays and nothing else: any word beside them says something new.
+    only = not re.sub(rf"{_WEEKDAY}|[\s,;–-]", "", head, flags=re.IGNORECASE)
+    return only and _weekdays_in(head) == frozenset().union(*parts.values())
+
+
 class EachCalendar(Parser["list[IcsEvent]"]):
     """``parsers.EachResponse`` for calendars that share a street list.
 
@@ -8236,6 +8397,12 @@ class GridCalendarParser(Parser["list[IcsEvent]"]):
             a winter and a summer mixed day
             (:func:`~waste_collection_schedule.service.HuStreetTable.read_folded_tables`),
             read with or without a street.
+        mixed_days: ``{settlement: {part: weekdays}}`` (Monday is 0) of the
+            settlements whose calendar prints several mixed-waste weekdays but
+            not whose they are. Not used where the calendar prints any other
+            set of weekdays.
+        part: name of the optional source parameter naming the part of the
+            town for ``mixed_days``; without it the first part's days are given.
     """
 
     def __init__(
@@ -8249,8 +8416,15 @@ class GridCalendarParser(Parser["list[IcsEvent]"]):
         street_lists: str | None = None,
         change_notices: ChangeNotices | None = None,
         contract: str | None = None,
+        mixed_days: Mapping[str, Mapping[str, AbstractSet[int]]] | None = None,
+        part: str | None = None,
     ) -> None:
         self.contract = contract
+        self.part = part
+        self.mixed_days = {
+            _letters(settlement): parts
+            for settlement, parts in (mixed_days or {}).items()
+        }
         self.change_notices = change_notices
         self.municipality = municipality
         self.district = district
@@ -8270,6 +8444,34 @@ class GridCalendarParser(Parser["list[IcsEvent]"]):
         self.street_lists = (
             re.compile(street_lists, re.IGNORECASE) if street_lists else None
         )
+
+    def _part_days(
+        self, parts: Mapping[str, AbstractSet[int]], params: Mapping[str, Any]
+    ) -> AbstractSet[int] | None:
+        wanted = params.get(self.part) if self.part else None
+        if not parts:
+            return None
+        if not wanted:
+            return next(iter(parts.values()))
+        return lookups.resolve(
+            parts,
+            wanted,
+            argument=self.part or "part",
+            normalize=lookups.normalize_loose,
+        )
+
+    def parts(self, settlement: object) -> list[str]:
+        """The parts of a town whose mixed-waste days differ, for a form."""
+        return list(self.mixed_days.get(_letters(str(settlement or "")), {}))
+
+    def streets(self, response: Any, source: BaseSource | None = None) -> list[str]:
+        """The streets listed below their districts, for a form."""
+        settlement = (source.params if source else {}).get(self.municipality) or ""
+        for layout in self.layout(response, source):
+            document = read_document(layout, settlement, argument=self.municipality)
+            if found := _headed_streets(layout, document.rows):
+                return sorted(found, key=lookups.normalize_loose)
+        return []
 
     def is_list(self, response: Any, source: BaseSource | None) -> bool:
         """Whether a response is a street list rather than a calendar.
@@ -8382,6 +8584,8 @@ class GridCalendarParser(Parser["list[IcsEvent]"]):
                 key=lambda notice: notice.since,
             )
         settlement = params.get(self.municipality) or ""
+        parts = self.mixed_days.get(_letters(settlement), {})
+        part_days = self._part_days(parts, params)
         table = seasons = None
         summer_only = False
         if self.contract:
@@ -8393,6 +8597,7 @@ class GridCalendarParser(Parser["list[IcsEvent]"]):
         for item in responses:
             try:
                 for layout in self.layout(item, source):
+                    known = part_days if _prints_days(layout, parts) else None
                     document = read_document(
                         layout,
                         settlement,
@@ -8402,6 +8607,7 @@ class GridCalendarParser(Parser["list[IcsEvent]"]):
                         number,
                         table,
                         wanted,
+                        known,
                     )
                     if self.contract:
                         _season_rounds(
@@ -8450,7 +8656,16 @@ class GridCalendarParser(Parser["list[IcsEvent]"]):
                     rows = notice.apply(rows)
                     rows += _district_days(notice.since, notice.regrouped, had)
             reason = document.unsupported
-            if not reason and not self.district and any(g for _d, _k, g in rows):
+            # The street tells the district, where the source has no other way
+            # to ask. Without it only what is the same everywhere is given.
+            if document.headed and not self.district and self.street:
+                if document.parts:
+                    raise SourceArgAmbiguousWithSuggestions(
+                        self.street, street, document.parts
+                    )
+                if not document.street_district:
+                    rows = [row for row in rows if not row[2]]
+            elif not reason and not self.district and any(g for _d, _k, g in rows):
                 reason = "the collection days differ by district"
             if not reason and not document.rows and document.town_wide:
                 reason = (

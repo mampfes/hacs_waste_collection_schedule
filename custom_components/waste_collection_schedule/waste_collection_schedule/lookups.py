@@ -82,6 +82,20 @@ def resolve(
 _YEAR = re.compile(r"(?<!\d)20\d{2}(?!\d)")
 
 
+def link_names(
+    response: Any, *, href: str = r"\.pdf(?:$|[?#])", selector: str = "a[href]"
+) -> list[str]:
+    """The names :func:`link_pick` chooses from, for a drop-down of a form."""
+    pattern = re.compile(href, re.IGNORECASE)
+    soup = BeautifulSoup(response.text, "html.parser")
+    names = (
+        tag.get_text(" ", strip=True)
+        for tag in soup.select(selector)
+        if pattern.search(str(tag.get("href") or ""))
+    )
+    return list(dict.fromkeys(name for name in names if name))
+
+
 def link_pick(
     argument: str,
     *,
