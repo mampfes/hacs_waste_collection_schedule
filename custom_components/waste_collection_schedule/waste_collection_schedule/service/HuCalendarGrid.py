@@ -594,6 +594,9 @@ def _type_of(text: str) -> str | None:
     # ("zöldhullad" / "k" is a misprinted wrapped label in Királyszentistván.)
     if word.startswith(("zoldhulladek", "zoldhulladk", "fenyogyujtes")):
         return GREEN
+    # (BALKOM's narrow column cuts letters off: "zöldhulladé", "zöldhulla" / "ék".)
+    if word == "zoldhullade" or word.startswith("zoldhullaek"):
+        return GREEN
     if word.startswith("uveghullad"):
         return GLASS
     return None
@@ -689,7 +692,7 @@ def _wrapped_labels(
     wrapped: dict[int, tuple[PdfTextFragment, str]] = {}
     for word in label_area:
         start = _letters(word.text)
-        if len(start) < 4 or _type_of(word.text):
+        if len(start) < 4 or (_type_of(word.text) and start != "zoldhullade"):
             continue
         if any(
             abs(other.y - word.y) < 1.5 and 0 < word.x - other.x < 60
@@ -703,7 +706,7 @@ def _wrapped_labels(
             below = 3 <= word.y - other.y < 16 and abs(other.x - word.x) < 30
             beside = abs(other.y - word.y) < 3 and 0 < other.x - word.x < 60
             if (below or beside) and (start + _letters(other.text)).startswith(
-                ("szelektiv", "zoldhulladek", "zoldhulladk")
+                ("szelektiv", "zoldhulladek", "zoldhulladk", "zoldhullaek")
             ):
                 wrapped[index] = (word, kind)
                 break
@@ -8159,8 +8162,12 @@ def choose_districts(
 
 
 def _key(name: str) -> str:
-    """A district name as compared: no case, accents, punctuation or spaces."""
-    return _letters(name)
+    """A district name as compared: no case, accents, punctuation or spaces.
+
+    Nor the "körzet" after a Roman number: BALKOM's "II. körzet KEDD" of one
+    year is "II. KEDD" the next.
+    """
+    return _letters(re.sub(r"\b([IVX]+\.)\s*körzet\b", r"\1", name, flags=re.I))
 
 
 def current_calendars(
