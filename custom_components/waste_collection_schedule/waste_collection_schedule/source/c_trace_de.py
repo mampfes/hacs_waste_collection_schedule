@@ -162,7 +162,9 @@ class Source(BaseSource):
     }
 
     retrieve = CTraceCalendarRetriever()
-    parse = parsers.IcsParser(regex=r"Abfuhr: (.*)")
+    parse = parsers.EachResponse(
+        parsers.IcsParser(regex=r"Abfuhr: (.*)"), skip_failures_from=1
+    )
     transform = ICSTransformer(
         type_value_map=_TYPE_VALUE_MAP,
         clean=german_bin_label_cleaner(_TYPE_VALUE_MAP),
