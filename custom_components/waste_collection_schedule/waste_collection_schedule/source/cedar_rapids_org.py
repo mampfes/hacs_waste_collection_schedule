@@ -96,6 +96,7 @@ class Source(BaseSource):
     )
     URL = "https://www.cedar-rapids.org/residents/utilities/collection.php"
     COUNTRY = "us"
+    SOURCE_CODEOWNERS: ClassVar[list[str]] = ["@jbone81"]
     RAISE_ON_EMPTY = True
 
     TEST_CASES: ClassVar[dict] = {
