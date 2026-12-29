@@ -93,6 +93,7 @@ from waste_collection_schedule.config_params import (
     text_field,
 )
 from waste_collection_schedule.exceptions import (
+    Localized,
     SourceArgumentNotFound,
     SourceArgumentNotFoundWithSuggestions,
     SourceArgumentRequiredWithSuggestions,
@@ -211,7 +212,10 @@ def _documents(
         if not wanted:
             raise SourceArgumentRequiredWithSuggestions(
                 "postcode",
-                "this settlement has a calendar per postal code",
+                Localized(
+                    "this settlement has a calendar per postal code",
+                    hu="Ennek a településnek irányítószámonként külön naptára van.",
+                ),
                 sorted(by_code),
             )
         calendar, notices = by_code[wanted]

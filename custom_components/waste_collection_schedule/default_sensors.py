@@ -16,6 +16,7 @@ from homeassistant.helpers.selector import (
 )
 
 from .sensor_model import SensorConfig, catalogue_id
+from .texts import sensor_names
 
 # Keep the stored setup-choice names while creating catalogue records.
 KIND_LEGACY = "legacy"
@@ -28,10 +29,9 @@ LEGACY_VALUE_TEMPLATE = (
 # The sensors that expose language-neutral raw values for cards and templates.
 KIND_NEW = "new"
 
-# English overview names preserve familiar defaults; identity comes from origin.
-NEXT_COLLECTION_NAME = "Next collection"
-DAYS_TO_NAME = "Days until collection"
-LAST_UPDATE_NAME = "Last update"
+# The English names; a new sensor is named in Home Assistant's language
+# (texts.sensor_names). Identity comes from origin, not from the name.
+NEXT_COLLECTION_NAME, DAYS_TO_NAME, LAST_UPDATE_NAME = sensor_names("en")
 NEW_SENSOR_NAMES = (NEXT_COLLECTION_NAME, DAYS_TO_NAME, LAST_UPDATE_NAME)
 
 DEFAULT_SENSOR_KINDS = (KIND_LEGACY, KIND_NEW)
@@ -49,7 +49,9 @@ def default_sensors_selector() -> SelectSelector:
     )
 
 
-def catalogue(type_labels: dict[str, str]) -> dict[str, dict[str, Any]]:
+def catalogue(
+    type_labels: dict[str, str], language: str | None = "en"
+) -> dict[str, dict[str, Any]]:
     """Offer one sensor per canonical category and the three overview sensors."""
     records = {}
     for type_id, label in type_labels.items():
@@ -62,10 +64,11 @@ def catalogue(type_labels: dict[str, str]) -> dict[str, dict[str, Any]]:
             state_format="relative",
             language="auto",
         ).as_dict()
+    next_collection, days_until, last_update = sensor_names(language)
     for origin, name, kind, state_format in (
-        ("next_collection", "Next collection", "schedule", "types"),
-        ("days_until", "Days until collection", "days_to", "days"),
-        ("last_update", "Last update", "last_update", "types_in_days"),
+        ("next_collection", next_collection, "schedule", "types"),
+        ("days_until", days_until, "days_to", "days"),
+        ("last_update", last_update, "last_update", "types_in_days"),
     ):
         records[origin] = SensorConfig(
             name=name,
@@ -79,13 +82,15 @@ def catalogue(type_labels: dict[str, str]) -> dict[str, dict[str, Any]]:
     return records
 
 
-def build_default_sensors(kinds, fetched_types: dict[str, str], existing=()):
+def build_default_sensors(
+    kinds, fetched_types: dict[str, str], existing=(), language: str | None = "en"
+):
     """Materialize missing catalogue records, deduplicating by origin, not name."""
     kinds = set(kinds)
     present = {s.get("origin") for s in existing}
     return [
         r
-        for origin, r in catalogue(fetched_types).items()
+        for origin, r in catalogue(fetched_types, language).items()
         if origin not in present
         and (
             (origin.startswith("type:") and KIND_LEGACY in kinds)

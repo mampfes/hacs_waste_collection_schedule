@@ -34,7 +34,7 @@ from waste_collection_schedule import lookups, parsers, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import district, municipality
-from waste_collection_schedule.exceptions import SourceArgumentException
+from waste_collection_schedule.exceptions import Localized, SourceArgumentException
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.transformers import ICSTransformer
 
@@ -55,8 +55,12 @@ def _calendars(response: Any, *_keys: Any, **params: Any) -> list[str]:
     if lookups.normalize_loose(wanted) in _RULE_TEXTS:
         raise SourceArgumentException(
             "municipality",
-            f"The calendar of {wanted} gives the collection days as rules by "
-            "street instead of a month table; it is not supported.",
+            Localized(
+                f"The calendar of {wanted} gives the collection days as rules by "
+                "street instead of a month table; it is not supported.",
+                hu=f"A(z) „{wanted}” naptára utcánkénti szabályokkal adja meg a napokat, "
+                "ezért nem használható.",
+            ),
         )
     found: dict[str, dict[int, str]] = {}
     for row in parsers.HtmlParser("table tr")(response):

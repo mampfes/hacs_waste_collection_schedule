@@ -38,6 +38,7 @@ from waste_collection_schedule import (
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.exceptions import (
+    Localized,
     SourceArgumentException,
     SourceArgumentNotFoundWithSuggestions,
 )
@@ -150,8 +151,12 @@ _PICK_CALENDAR = lookups.link_pick(
 def _not_supported(params: dict) -> SourceArgumentException:
     return SourceArgumentException(
         "city",
-        f"The calendar of {params.get('city')} has another layout than those of the "
-        "other settlements and is not supported yet.",
+        Localized(
+            f"The calendar of {params.get('city')} has another layout than those of the "
+            "other settlements and is not supported yet.",
+            hu=f"A(z) „{params.get('city')}” naptára más felépítésű, mint a többi "
+            "településé, ezért egyelőre nem használható.",
+        ),
     )
 
 

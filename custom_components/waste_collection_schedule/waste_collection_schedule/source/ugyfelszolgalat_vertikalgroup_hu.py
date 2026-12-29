@@ -23,6 +23,7 @@ from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import cascading_select
 from waste_collection_schedule.exceptions import (
+    Localized,
     SourceArgAmbiguousWithSuggestions,
     SourceArgumentRequiredWithSuggestions,
 )
@@ -122,7 +123,12 @@ def _districts(calendar: Calendar, town: Town, street: Any) -> dict[str, Schedul
         streets = _streets(town)
         if not street:
             raise SourceArgumentRequiredWithSuggestions(
-                "street", f"the schedule of {town['n']} depends on it", sorted(streets)
+                "street",
+                Localized(
+                    f"the schedule of {town['n']} depends on it",
+                    hu="A gyűjtési napok utcánként eltérnek.",
+                ),
+                sorted(streets),
             )
         indexes = lookups.resolve(
             streets, street, argument="street", normalize=lookups.normalize_loose

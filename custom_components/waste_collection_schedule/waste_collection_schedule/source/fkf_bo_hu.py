@@ -4,6 +4,7 @@ from waste_collection_schedule import date_parsers, parsers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import boolean, street
+from waste_collection_schedule.field_terms import VERIFY_SSL
 from waste_collection_schedule.service.OctoberCms import handler
 from waste_collection_schedule.transformers import RowTransformer
 
@@ -36,7 +37,7 @@ class Source(BaseSource):
         street(),
         # Kept so configurations that set it keep loading; certificates are
         # always verified now.
-        boolean("ssl_verify", default=True),
+        boolean("ssl_verify", default=True, term=VERIFY_SSL),
     )
 
     HOWTO: ClassVar[dict] = {

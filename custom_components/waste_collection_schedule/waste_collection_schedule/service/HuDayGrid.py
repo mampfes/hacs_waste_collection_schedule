@@ -48,6 +48,7 @@ from typing import TYPE_CHECKING, Any, ClassVar, NamedTuple
 
 from waste_collection_schedule import lookups, parsers, recurrence
 from waste_collection_schedule.exceptions import (
+    Localized,
     SourceArgAmbiguousWithSuggestions,
     SourceArgumentNotFoundWithSuggestions,
     SourceArgumentRequiredWithSuggestions,
@@ -366,7 +367,10 @@ class ZhkCalendarParser(Parser["list[IcsEvent]"]):
                 if not street:
                     raise SourceArgumentRequiredWithSuggestions(
                         "street",
-                        "in this town the collection days depend on the street",
+                        Localized(
+                            "in this town the collection days depend on the street",
+                            hu="Ezen a településen a gyűjtési napok utcánként eltérnek.",
+                        ),
                         lists.names(),
                     )
                 try:
@@ -425,7 +429,10 @@ class MtkszCalendarParser(Parser["list[IcsEvent]"]):
             if districts and not district:
                 raise SourceArgumentRequiredWithSuggestions(
                     "district",
-                    "the mixed waste days of this town depend on the district",
+                    Localized(
+                        "the mixed waste days of this town depend on the district",
+                        hu="Ezen a településen a vegyes hulladék napjai körzetenként eltérnek.",
+                    ),
                     districts,
                 )
             if districts and district not in districts:

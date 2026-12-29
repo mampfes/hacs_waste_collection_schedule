@@ -348,7 +348,12 @@ class WCSCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     def _report_failed_fetch(self) -> None:
         """Raise a repair issue if the source is unlikely to recover on its own."""
         # same package as the sources, whose exceptions are checked here
-        from waste_collection_schedule.exceptions import SourcePermanentError
+        from waste_collection_schedule.exceptions import (
+            SourceArgumentException,
+            SourcePermanentError,
+        )
+
+        from .texts import error_message
 
         error = self.shell.last_error
         last_success = self.shell.refreshtime
@@ -363,7 +368,11 @@ class WCSCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if not overdue and not isinstance(error, SourcePermanentError):
             return
         # a blank line would end the quote around the error in the issue text
-        message = " ".join(f"{type(error).__name__}: {error}".split())
+        language = self._hass.config.language
+        described = f"{type(error).__name__}: {error}"
+        if isinstance(error, SourceArgumentException) and not language.startswith("en"):
+            described = f"{error.argument}: {error_message(error, language)}"
+        message = " ".join(described.split())
         if len(message) > FETCH_ISSUE_ERROR_LENGTH:
             message = f"{message[: FETCH_ISSUE_ERROR_LENGTH - 1]}…"
         ir.async_create_issue(
