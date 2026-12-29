@@ -759,6 +759,13 @@
     "howto": {},
     "urls": {}
   },
+  "randwick_nsw_gov_au": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/randwick_nsw_gov_au.md",
+    "howto": {
+      "en": "Enter your street address with suburb, state and postcode, e.g. 30 Frances Street, Randwick NSW 2031."
+    },
+    "urls": {}
+  },
   "recyclesmart_com": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/recyclesmart_com.md",
     "howto": {},
@@ -4091,8 +4098,8 @@
   "stadtreinigung_dresden_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/stadtreinigung_dresden_de.md",
     "howto": {
-      "de": "Öffne https://www.dresden.de/apps_ext/AbfallApp/wastebins und suche deine Adresse. Lade den PDF-Kalender herunter: die URL enthält '?STANDORT=<Zahl>'. Diese Zahl ist die Standort-ID.",
-      "en": "Open https://www.dresden.de/apps_ext/AbfallApp/wastebins and search for your address. Then download the PDF calendar: the URL will contain '?STANDORT=<number>'. Use that number as the location ID."
+      "de": "Öffne https://www.dresden.de/apps_ext/AbfallApp/wastebins und suche deine Adresse. Kopiere den Link zum iCal-Abonnement und verwende die Zahl hinter '/stand/' als Standort-ID (z. B. 80542 für Neumarkt 6).",
+      "en": "Open https://www.dresden.de/apps_ext/AbfallApp/wastebins and search for your address. Copy the iCal subscription link and use the number after '/stand/' as the location ID (e.g. 80542 for Neumarkt 6)."
     },
     "urls": {}
   },

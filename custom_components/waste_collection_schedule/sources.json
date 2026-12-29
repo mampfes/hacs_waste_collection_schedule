@@ -1219,6 +1219,12 @@
       "id": "impactapps_com_au"
     },
     {
+      "title": "Randwick City Council",
+      "module": "randwick_nsw_gov_au",
+      "default_params": {},
+      "id": "randwick_nsw_gov_au"
+    },
+    {
       "title": "RecycleSmart",
       "module": "recyclesmart_com",
       "default_params": {},

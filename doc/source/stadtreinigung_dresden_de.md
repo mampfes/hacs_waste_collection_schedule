@@ -33,4 +33,4 @@ waste_collection_schedule:
 
 ## How to get the source arguments
 
-Open https://www.dresden.de/apps_ext/AbfallApp/wastebins and search for your address. Then download the PDF calendar: the URL will contain '?STANDORT=<number>'. Use that number as the location ID.
+Open https://www.dresden.de/apps_ext/AbfallApp/wastebins and search for your address. Copy the iCal subscription link and use the number after '/stand/' as the location ID (e.g. 80542 for Neumarkt 6).

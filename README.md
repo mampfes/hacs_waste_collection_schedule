@@ -223,6 +223,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Port Stephens Council](/doc/source/impactapps_com_au.md) / portstephens.nsw.gov.au
 - [Port Stephens Council](/doc/source/portstephens_nsw_gov_au.md) / portstephens.nsw.gov.au
 - [Queanbeyan-Palerang Regional Council](/doc/source/impactapps_com_au.md) / qprc.nsw.gov.au
+- [Randwick City Council](/doc/source/randwick_nsw_gov_au.md) / randwick.nsw.gov.au
 - [RecycleSmart](/doc/source/recyclesmart_com.md) / recyclesmart.com
 - [Redland City Council](/doc/source/impactapps_com_au.md) / redland.qld.gov.au
 - [Redland City Council (QLD)](/doc/source/redland_qld_gov_au.md) / redland.qld.gov.au
