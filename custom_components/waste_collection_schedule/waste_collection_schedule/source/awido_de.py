@@ -135,6 +135,11 @@ class Source(BaseSource):
             "city": "Bad Hersfeld",
             "street": "Allmershausen",
         },
+        "Schmalkalden-Meiningen, Meiningen, Schulgasse": {
+            "customer": "kwsm",
+            "city": "Meiningen",
+            "street": "Schulgasse",
+        },
     }
 
     REGIONS = regions.from_yaml("awido_de", customer="customer", city="city")
