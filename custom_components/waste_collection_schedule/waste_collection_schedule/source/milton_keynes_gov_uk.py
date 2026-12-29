@@ -1,18 +1,13 @@
 from typing import ClassVar, final
 
-from waste_collection_schedule import date_parsers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import uprn
-from waste_collection_schedule.service.AchieveForms import (
-    AchieveFormsRetriever,
-    AchieveFormsRowFieldsPreprocessor,
-    AchieveFormsRowsParser,
-    LookupStep,
+from waste_collection_schedule.service.uk_cloud9_apps import (
+    Cloud9Parser,
+    Cloud9Retriever,
 )
 from waste_collection_schedule.transformers import RowTransformer
-
-_HOSTNAME = "mycouncil.milton-keynes.gov.uk"
 
 
 @final
@@ -38,38 +33,28 @@ class Source(BaseSource):
         ),
     }
 
-    retrieve = AchieveFormsRetriever(
-        hostname=_HOSTNAME,
-        initial_url=f"https://{_HOSTNAME}/service/Waste_Collection_Round_Checker",
-        skip_landing_page=True,
-        auth_test_url=f"https://{_HOSTNAME}/apibroker/domain/{_HOSTNAME}",
-        steps=[
-            LookupStep(
-                "64d9feda3a507",
-                form_values=lambda ctx, source: {
-                    "uprnCore": {"value": source.params["uprn"]}
-                },
-            ),
-        ],
-    )
-    parse = AchieveFormsRowsParser()
-    # One row per container, with its last and its next collection. The
-    # container names vary by property ("Red Plastic Sacks", "1100L Refuse
-    # (Black)"); the service name is the stable label. Two sack colours of the
-    # recycling service collected on one day are one collection.
-    preprocess = AchieveFormsRowFieldsPreprocessor(
-        date_field=("NextInstance", "LastInstance"),
-        label_fields=("ServiceName",),
-        dedupe=True,
-    )
+    # The council's pilot app is built on Cloud9's Citizen Mobile platform.
+    # Unlike the AchieveForms round checker this replaces, its API applies
+    # holiday revisions: a shifted collection carries the revised date (with
+    # dateChanged set) instead of the usual weekday. It returns the next
+    # collection per container, keyed by UPRN.
+    retrieve = Cloud9Retriever("milton-keynes", uprn_field="uprn")
+    parse = Cloud9Parser()
+    # Container descriptions vary by property type: houses have bins, some
+    # properties have sacks, and flats have communal bins. Blue- and red-lid
+    # recycling are alternate weeks of the same recycling service, as with
+    # the previous source.
     transform = RowTransformer(
-        parse_date=date_parsers.for_format("%Y-%m-%d"),
         type_value_map={
-            "Communal Refuse Collection": wt.GENERAL_WASTE,
-            "Domestic Refuse Collection": wt.GENERAL_WASTE,
-            "Communal Recycling Collection": wt.RECYCLABLES,
-            "Domestic Recycling Collection": wt.RECYCLABLES,
-            "Food and Garden": wt.ORGANIC,
+            "Refuse Bins": wt.GENERAL_WASTE,
+            "Communal Refuse Bins": wt.GENERAL_WASTE,
+            "Black Refuse Sacks": wt.GENERAL_WASTE,
+            "Blue Lid Recycling Bins": wt.RECYCLABLES,
+            "Red Lid Recycling Bins": wt.RECYCLABLES,
+            "Communal Recycling Bins": wt.RECYCLABLES,
+            "Blue Recycling Sacks": wt.RECYCLABLES,
+            "Red Recycling Sacks": wt.RECYCLABLES,
+            "Food and Garden Waste Bins": wt.ORGANIC,
         },
         carry_raw_label=True,
     )
