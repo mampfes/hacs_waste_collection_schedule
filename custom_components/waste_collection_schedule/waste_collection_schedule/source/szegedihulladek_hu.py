@@ -74,6 +74,13 @@ class Source(BaseSource):
     WASTE_TYPES: ClassVar[list] = [wt.GENERAL_WASTE, wt.RECYCLABLES, wt.GARDEN_WASTE]
 
     TEST_CASES: ClassVar[dict] = {
+        "6724 Kálvária-Rókus": {
+            "postcode": "6724",
+            "district": (
+                "Kálvária – Rókus; "
+                "Kálvária-Rókus- Párizsi krt-Londoni krt páratlan oldal"
+            ),
+        },
         "Tompa": {"postcode": "6422"},
         "Nagyér": {"postcode": 6917},
         "Dóc belterület": {"postcode": "6766", "district": "belterület"},
@@ -100,9 +107,11 @@ class Source(BaseSource):
             "'Hulladéknaptár' search on https://www.szegedihulladek.hu (e.g. "
             "'6422' for Tompa). Leave 'District' empty unless the calendar of "
             "your postal code has a row per district; the error message then "
-            "lists the names. Enter the full name as listed, and where the same "
-            "area has different names for different waste types enter all of "
-            "them separated by ';', e.g. 6758: 'Belterület'. In 6725 write the "
+            "lists the names. Choose or enter one of them as listed, e.g. 6758: "
+            "'Belterület'. Where the mixed waste areas are not those of the "
+            "other types, the list has them in pairs separated by ';' (6724: "
+            "'Kálvária – Rókus; Kálvária-Rókus- Párizsi krt-Londoni krt "
+            "páratlan oldal'). In 6725 write the "
             "mixed waste area as 'Vegyes: <name>' where a garden waste area has "
             "the same name, e.g. 'Móraváros Moszkvai krt; Vegyes: Móraváros'. "
             "Some areas get no mixed or garden waste dates because the calendar's "
@@ -113,10 +122,12 @@ class Source(BaseSource):
             "https://www.szegedihulladek.hu oldal „Hulladéknaptár” keresőjébe is "
             "beírnál, például Tompánál „6422”. A „Körzet” mezőt csak akkor töltsd ki, "
             "ha az irányítószámod naptárában körzetenként külön sor van; a neveket "
-            "ilyenkor a hibaüzenet sorolja fel. A teljes nevet írd be, ahogy a "
-            "listában áll. Ha ugyanannak a területnek hulladékfajtánként más a neve, "
-            "mindegyiket add meg pontosvesszővel elválasztva. Például 6758: "
-            "„Belterület”. A 6725-ös irányítószámnál a vegyes hulladék területe elé "
+            "ilyenkor a hibaüzenet sorolja fel. Válaszd ki vagy írd be valamelyiket "
+            "úgy, ahogy a listában áll. Például 6758: „Belterület”. Ahol a vegyes "
+            "hulladék körzetei mások, mint a többié, a lista pontosvesszővel "
+            "elválasztott párokat ad (6724: „Kálvária – Rókus; Kálvária-Rókus- Párizsi "
+            "krt-Londoni krt páratlan oldal”). A 6725-ös irányítószámnál a vegyes "
+            "hulladék területe elé "
             "írd oda, hogy „Vegyes:”, ha egy zöldhulladékos területnek is ugyanaz a "
             "neve, például „Móraváros Moszkvai krt; Vegyes: Móraváros”. Néhány "
             "területnél a vegyes vagy a zöldhulladék dátumai nem jelennek meg, mert a "
