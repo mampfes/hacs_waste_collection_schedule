@@ -90,14 +90,18 @@
           "wasteTypes": "Affaldstyper",
           "zip": "Postnummer",
           "green_bin_volume": "Haveaffaldsbeholderens volumen (liter)",
-          "url": "Link til kalenderens PDF"
+          "url": "Link til kalenderens PDF",
+          "verify": "Kontrollér SSL-certifikat",
+          "ssl_verify": "Kontrollér SSL-certifikat"
         },
         "data_description": {
           "calendar_title": "Et mere læsevenligt eller brugervenligt navn til affaldskalenderen. Hvis der ikke angives noget, bruges det navn, som kilden returnerer.",
           "exclude": "Valgfrit: tekst fra en rutes beskrivelse, adskilt med kommaer. En rute, der indeholder en af dem, udelades.",
           "f_abfallarten": "Valgfrit filter: affaldstyperne du vil inkludere.",
           "include": "Valgfrit: tekst fra en rutes beskrivelse, adskilt med kommaer. En rute, der indeholder en af dem, foretrækkes for sin affaldstype.",
-          "url": "Valgfrit: lad feltet være tomt, hvis du har valgt din by ovenfor."
+          "url": "Valgfrit: lad feltet være tomt, hvis du har valgt din by ovenfor.",
+          "verify": "Bruges ikke længere: certifikatet kontrolleres altid.",
+          "ssl_verify": "Bruges ikke længere: certifikatet kontrolleres altid."
         }
       },
       "reconfigure": {

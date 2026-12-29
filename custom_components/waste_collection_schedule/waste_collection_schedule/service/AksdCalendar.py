@@ -9,7 +9,6 @@ from typing import Any
 from waste_collection_schedule import recurrence
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.exceptions import (
-    SourceArgumentNotFound,
     SourceArgumentNotFoundWithSuggestions,
 )
 from waste_collection_schedule.parsers import Parser
@@ -52,8 +51,8 @@ def _parse_rule(text: str) -> tuple[bool, set[int]]:
 class _CalendarClient:
     _session: Any
 
-    def __init__(self, street: str):
-        self._street = street
+    def __init__(self, street: str | None = None):
+        self._street = street or ""
 
     def _get_streets(self) -> list[dict]:
         session = self._session
@@ -90,18 +89,11 @@ class _CalendarClient:
             None,
         )
         if street is None:
-            suggestions = sorted(
-                {
-                    s["label"]
-                    for s in streets
-                    if wanted and wanted in _normalize(s["label"])
-                }
+            names = sorted({s["label"] for s in streets})
+            close = [name for name in names if wanted and wanted in _normalize(name)]
+            raise SourceArgumentNotFoundWithSuggestions(
+                "street", self._street, close or names
             )
-            if suggestions:
-                raise SourceArgumentNotFoundWithSuggestions(
-                    "street", self._street, suggestions[:20]
-                )
-            raise SourceArgumentNotFound("street", self._street)
         today = date.today()
         schedules = []
         for bin_type, rules in street["options"].items():

@@ -1,12 +1,15 @@
 from typing import ClassVar, final
 
+from waste_collection_schedule import field_terms
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import city, street
+from waste_collection_schedule.choices import SuggestedChoices
+from waste_collection_schedule.config_params import cascading_select
 from waste_collection_schedule.service.EthErdCalendar import (
     CalendarParser,
     CalendarRetriever,
 )
+from waste_collection_schedule.step_hints import StepHints
 from waste_collection_schedule.transformers import JsonTransformer
 
 
@@ -24,8 +27,16 @@ class Source(BaseSource):
         "Test_Rackeresztur_Ady": {"city": "Ráckeresztúr", "street": "Ady Endre utca"},
     }
     PARAMS = (
-        city(),
-        street(),
+        cascading_select(("city", field_terms.CITY), ("street", field_terms.STREET)),
+    )
+    get_choices = SuggestedChoices()
+    STEP_HINTS = StepHints(
+        street={
+            "en": "Choose your street. Where it is listed with house numbers, choose "
+            "the line that has yours.",
+            "hu": "Válaszd ki az utcádat. Ha házszámokkal együtt szerepel, azt a sort "
+            "válaszd, amelyikben a tiéd is benne van.",
+        },
     )
 
     HOWTO: ClassVar[dict] = {

@@ -97,14 +97,18 @@
           "wasteTypes": "Druhy odpadu",
           "zip": "Poštové smerovacie číslo",
           "green_bin_volume": "Objem nádoby na záhradný odpad (litre)",
-          "url": "Odkaz na PDF kalendára"
+          "url": "Odkaz na PDF kalendára",
+          "verify": "Overiť certifikát SSL",
+          "ssl_verify": "Overiť certifikát SSL"
         },
         "data_description": {
           "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
           "exclude": "Voliteľné: texty z popisu trasy oddelené čiarkami. Trasa, ktorá obsahuje niektorý z nich, sa vynechá.",
           "f_abfallarten": "Voliteľný filter: druhy odpadu, ktoré sa majú zahrnúť.",
           "include": "Voliteľné: texty z popisu trasy oddelené čiarkami. Trasa, ktorá obsahuje niektorý z nich, má pri svojom druhu odpadu prednosť.",
-          "url": "Voliteľné: nechajte prázdne, ak ste obec vybrali vyššie."
+          "url": "Voliteľné: nechajte prázdne, ak ste obec vybrali vyššie.",
+          "verify": "Už sa nepoužíva: certifikát sa overuje vždy.",
+          "ssl_verify": "Už sa nepoužíva: certifikát sa overuje vždy."
         }
       },
       "reconfigure": {

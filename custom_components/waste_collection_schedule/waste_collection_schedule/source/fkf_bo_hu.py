@@ -1,17 +1,29 @@
-from typing import ClassVar, final
+from typing import Any, ClassVar, final
 
-from waste_collection_schedule import date_parsers, parsers
+from waste_collection_schedule import (
+    date_parsers,
+    field_terms,
+    parsers,
+    retrievers,
+)
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import boolean, street
-from waste_collection_schedule.field_terms import VERIFY_SSL
+from waste_collection_schedule.choices import SuggestedChoices
+from waste_collection_schedule.config_params import boolean, cascading_select
 from waste_collection_schedule.service.OctoberCms import handler
+from waste_collection_schedule.step_hints import StepHints
 from waste_collection_schedule.transformers import RowTransformer
 
 # The page lives on the bare host: "www." redirects to it, and a redirected POST
 # turns into a GET that answers the whole page instead of the handler's JSON.
 _URL = "https://mohubudapest.hu/hulladeknaptar-budaors"
 _PARTIAL = "ajax/budaorsResults"
+
+
+def _streets(response: Any, *_keys: Any, **_params: Any) -> list[str]:
+    options = parsers.HtmlParser('select[name="publicPlace"] option')(response)
+    # The first option is "please choose".
+    return [str(option["value"]) for option in options[1:]]
 
 
 @final
@@ -34,11 +46,14 @@ class Source(BaseSource):
     }
 
     PARAMS = (
-        street(),
+        cascading_select(("street", field_terms.STREET)),
         # Kept so configurations that set it keep loading; certificates are
         # always verified now.
-        boolean("ssl_verify", default=True, term=VERIFY_SSL),
+        boolean("ssl_verify", default=True, term=field_terms.VERIFY_SSL),
     )
+
+    get_choices = SuggestedChoices(street=retrievers.Lookup(_URL, pick=_streets))
+    STEP_HINTS = StepHints()
 
     HOWTO: ClassVar[dict] = {
         "en": (

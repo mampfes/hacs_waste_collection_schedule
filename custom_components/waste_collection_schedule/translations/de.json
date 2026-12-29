@@ -90,14 +90,18 @@
           "wasteTypes": "Abfallarten",
           "zip": "Postleitzahl",
           "green_bin_volume": "Volumen der Grünabfalltonne (Liter)",
-          "url": "Link zum Kalender-PDF"
+          "url": "Link zum Kalender-PDF",
+          "verify": "SSL-Zertifikat prüfen",
+          "ssl_verify": "SSL-Zertifikat prüfen"
         },
         "data_description": {
           "calendar_title": "Ein lesbarerer oder benutzerfreundlicherer Name für den Müllkalender. Wenn nichts angegeben wird, wird der Name der Quelle verwendet.",
           "exclude": "Optional: Textstellen aus einer Tourbeschreibung, durch Kommas getrennt. Eine Tour, die eine davon enthält, wird verworfen.",
           "f_abfallarten": "Optionaler Filter: die einzuschließenden Abfallarten.",
           "include": "Optional: Textstellen aus einer Tourbeschreibung, durch Kommas getrennt. Eine Tour, die eine davon enthält, wird für ihre Abfallart bevorzugt.",
-          "url": "Optional: leer lassen, wenn oben der Ort gewählt wurde."
+          "url": "Optional: leer lassen, wenn oben der Ort gewählt wurde.",
+          "verify": "Wird nicht mehr verwendet: Das Zertifikat wird immer geprüft.",
+          "ssl_verify": "Wird nicht mehr verwendet: Das Zertifikat wird immer geprüft."
         }
       },
       "reconfigure": {

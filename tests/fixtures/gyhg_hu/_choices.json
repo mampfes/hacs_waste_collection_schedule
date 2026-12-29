@@ -1,0 +1,83 @@
+{
+  "recorded_at": "2026-12-29",
+  "interactions": [
+    {
+      "key": "GET https://gyhg.bluespot.hu/api/cities ",
+      "method": "GET",
+      "url": "https://gyhg.bluespot.hu/api/cities",
+      "final_url": "https://gyhg.bluespot.hu/api/cities",
+      "body": "",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "connection": "close",
+        "content-length": "776",
+        "cache-control": "no-cache, private",
+        "content-encoding": "gzip",
+        "content-type": "application/json",
+        "date": "Tue, 29 Dec 2026 15:04:57 GMT",
+        "server": "Apache/2.4.72 (Debian)",
+        "vary": "Accept-Encoding",
+        "x-ratelimit-limit": "60",
+        "x-ratelimit-remaining": "52"
+      },
+      "content_b64": "eyJkYXRhIjpbIkFiZGEiLCJcdTAwYzFjcyIsIkFkXHUwMGUxc3p0ZXZlbCIsIlx1MDBjMXJwXHUwMGUxcyIsIkJcdTAwZTFib2xuYSIsIkJha29ueWd5aXJcdTAwZjN0IiwiQmFrb255b3N6bG9wIiwiQmFrb255cFx1MDBlOXRlcmQiLCJCYWtvbnlzXHUwMGUxZyIsIkJha29ueXN6ZW50aXZcdTAwZTFuIiwiQmFrb255c3plbnRraXJcdTAwZTFseSIsIkJha29ueXN6ZW50bFx1MDBlMXN6bFx1MDBmMyIsIkJha29ueXRhbVx1MDBlMXNpIiwiQmFuYSIsIkJcdTAwZTliIiwiQlx1MDBlOWtcdTAwZTFzIiwiQlx1MDE1MW55IiwiQlx1MDBmNnJjcyIsIkNzZXN6bmVrIiwiQ3NldFx1MDBlOW55IiwiQ3Npa3ZcdTAwZTFuZCIsIkNzXHUwMGYzdCIsIkRvYmEiLCJEdWRhciIsIkR1bmFzemVnIiwiRHVuYXN6ZW50cFx1MDBlMWwiLCJcdTAwYzljcyIsIkVneWVkIiwiRWd5aFx1MDBlMXphc2tlc3pcdTAxNTEiLCJGZWxwXHUwMGU5YyIsIkZlbnlcdTAxNTFmXHUwMTUxIiwiR2Vjc2UiLCJHaWMiLCJHXHUwMGY2bnlcdTAxNzEiLCJHeWFybWF0IiwiR3lcdTAwZjZtXHUwMGY2cmUiLCJHeVx1MDE1MXIiLCJHeVx1MDE1MXJhc3N6b255ZmEiLCJHeVx1MDE1MXJsYWRhbVx1MDBlOXIiLCJHeVx1MDE1MXJzXHUwMGUxZyIsIkd5XHUwMTUxcnN6ZW1lcmUiLCJHeVx1MDE1MXJcdTAwZmFqYmFyXHUwMGUxdCIsIkd5XHUwMTUxclx1MDBmYWpmYWx1IiwiR3lcdTAxNTFyelx1MDBlMW1vbHkiLCJIb21va2JcdTAwZjZkXHUwMGY2Z2UiLCJJa3JcdTAwZTlueSIsIkpcdTAwZTFzZCIsIkthalx1MDBlMXJwXHUwMGU5YyIsIktlbWVuZXNoXHUwMTUxZ3lcdTAwZTlzeiIsIktlbWVuZXNzemVudHBcdTAwZTl0ZXIiLCJLaXNiYWJvdCIsIktpc2JhamNzIiwiS2lzc3pcdTAxNTFsXHUwMTUxcyIsIktvcm9uY1x1MDBmMyIsIkt1bnN6aWdldCIsIkt1cCIsIkxcdTAwZTF6aSIsIkxvdlx1MDBlMXN6cGF0b25hIiwiTWFneWFyZ2VuY3MiLCJNYWxvbXNvayIsIk1hcmNhbHRcdTAxNTEiLCJNYXJjYWx0XHUwMTUxLUloXHUwMGUxc3pwdXN6dGEiLCJNXHUwMGU5cmdlcyIsIk1lelx1MDE1MWxhayIsIk1lelx1MDE1MVx1MDBmNnJzIiwiTWloXHUwMGUxbHloXHUwMGUxemEiLCJNaW5kc3plbnRwdXN6dGEiLCJNXHUwMGYzcmljaGlkYSIsIk1vc29uc3plbnRtaWtsXHUwMGYzcyIsIk1vc29uc3plbnRtaWtsXHUwMGYzcy1Nb3Nvblx1MDBmYWpoZWx5IiwiTmFneWFjc1x1MDBlMWQiLCJOYWd5YmFqY3MiLCJOYWd5ZFx1MDBlOW0iLCJOYWd5Z3lpbVx1MDBmM3QiLCJOYWd5c3plbnRqXHUwMGUxbm9zIiwiTmFneXRldmVsIiwiTmVtZXNnXHUwMGY2cnpzXHUwMGY2bnkiLCJOXHUwMGYzclx1MDBlMXAiLCJOeWFsa2EiLCJOeVx1MDBmYWwiLCJcdTAwZDZ0dGV2XHUwMGU5bnkiLCJQYW5ub25oYWxtYSIsIlBcdTAwZTFwYWtvdlx1MDBlMWNzaSIsIlBcdTAwZTFwYXRlc3pcdTAwZTlyIiwiUFx1MDBlMXptXHUwMGUxbmRmYWx1IiwiUFx1MDBlOXIiLCJSXHUwMGUxYmFjc1x1MDBlOWNzXHUwMGU5bnkiLCJSXHUwMGUxYmFwYXRvbmEiLCJSXHUwMGUxYmFzemVudGFuZHJcdTAwZTFzIiwiUlx1MDBlMWJhc3plbnRtaWhcdTAwZTFseSIsIlJcdTAwZTFiYXN6ZW50bWlrbFx1MDBmM3MiLCJSYXZhemQiLCJSXHUwMGU5dGFsYXAiLCJSb21cdTAwZTFuZCIsIlNpa1x1MDBlMXRvciIsIlNvYm9yIiwiU29rb3JcdTAwZjNwXHUwMGUxdGthIiwiU29tbFx1MDBmM2plblx1MDE1MSIsIlNvbWxcdTAwZjNzelx1MDE1MWxcdTAxNTFzIiwiU29tbFx1MDBmM3ZcdTAwZTFzXHUwMGUxcmhlbHkiLCJTemVyZWNzZW55IiwiVGFrXHUwMGUxY3NpIiwiVFx1MDBlMXAiLCJUXHUwMGUxcHN6ZW50bWlrbFx1MDBmM3MiLCJUYXJqXHUwMGUxbnB1c3p0YSIsIlRcdTAwZTlueVx1MDE1MSIsIlRcdTAwZTl0IiwiVFx1MDBmNmx0XHUwMGU5c3RhdmEiLCJVZ29kIiwiVlx1MDBlMW1vc3N6YWJhZGkiLCJWYW55b2xhIiwiVlx1MDBlMXJrZXN6XHUwMTUxIiwiVmFzemFyIiwiVlx1MDBlOW5layIsIlZlc3pwclx1MDBlOW12YXJzXHUwMGUxbnkiXX0="
+    },
+    {
+      "key": "POST https://gyhg.bluespot.hu/api/streets d40278aee7",
+      "method": "POST",
+      "url": "https://gyhg.bluespot.hu/api/streets",
+      "final_url": "https://gyhg.bluespot.hu/api/streets",
+      "body": "{\"body\":{\"city_name\":\"\u00c9cs\"}}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "connection": "close",
+        "content-length": "349",
+        "cache-control": "no-cache, private",
+        "content-encoding": "gzip",
+        "content-type": "application/json",
+        "date": "Tue, 29 Dec 2026 15:04:57 GMT",
+        "server": "Apache/2.4.72 (Debian)",
+        "vary": "Accept-Encoding",
+        "x-ratelimit-limit": "60",
+        "x-ratelimit-remaining": "51"
+      },
+      "content_b64": "eyJkYXRhIjpbIkFkeSBFbmRyZSB1dGNhIiwiQlx1MDBlOWtlIGtcdTAwZjZ6IiwiQmVyXHUwMGU5bnkgdXRjYSIsIkJcdTAwZmF6YXZpclx1MDBlMWcgXHUwMGZhdCIsIkNzYXAgdXRjYSIsIkRlXHUwMGUxayBGZXJlbmMgdXRjYSIsIkRvbWIgdXRjYSIsIkRcdTAwZjN6c2EgR3lcdTAwZjZyZ3kgdXRjYSIsIkZlbnlcdTAxNTFzIHV0Y2EiLCJGXHUwMTUxIHV0Y2EiLCJIZWd5YWxqYSB1dGNhIiwiSWZqXHUwMGZhc1x1MDBlMWcgdXRjYSIsIkpcdTAwZjNrYWkgdXRjYSIsIkpcdTAwZjN6c2VmIEF0dGlsYSB1dGNhIiwiS1x1MDBlMWx2XHUwMGUxcmlhIHV0Y2EiLCJLXHUwMGUxcG9sbmEgdXRjYSIsIktpcyB1dGNhIiwiS2lzdFx1MDBlOW55XHUwMTUxIHV0Y2EiLCJLb3NzdXRoIExham9zIHV0Y2EiLCJLXHUwMGZjbHNcdTAxNTEgTWVzdGVyZmEgIHV0Y2EiLCJLXHUwMGZjbHRlclx1MDBmY2xldCBIUlNaIiwiTGV2ZW5kdWxhIHV0Y2EiLCJNZXN0ZXJmYSB1dGNhIiwiTWV6XHUwMTUxc3pcdTAwZTlsIHV0Y2EiLCJNb2d5b3JcdTAwZjNzIFx1MDBmYXQiLCJcdTAwZDZyZWcgXHUwMGZhdCIsIlBcdTAwZTFuZHpzYSB1dGNhIiwiUGV0XHUwMTUxZmkgU1x1MDBlMW5kb3IgdXRjYSIsIlJcdTAwZTFrXHUwMGYzY3ppIEZlcmVuYyB1dGNhIiwiU3phYmFkc1x1MDBlMWcgdXRjYSIsIlN6XHUwMGU5bGRvbWIgdXRjYSIsIlRcdTAwZTFuY3NpY3MgTWloXHUwMGUxbHkgdXRjYSIsIlRcdTAwZjMgdXRjYSIsIlRcdTAwZjZua1x1MDBmNnMgZFx1MDE3MWxcdTAxNTEiLCJUXHUwMGY2clx1MDBlOXNlayB1dGNhIl19"
+    },
+    {
+      "key": "POST https://gyhg.bluespot.hu/api/house_numbers 5417ab1fb4",
+      "method": "POST",
+      "url": "https://gyhg.bluespot.hu/api/house_numbers",
+      "final_url": "https://gyhg.bluespot.hu/api/house_numbers",
+      "body": "{\"body\":{\"city_name\":\"\u00c9cs\",\"street\":\"Ady Endre utca\"}}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "connection": "close",
+        "content-length": "125",
+        "cache-control": "no-cache, private",
+        "content-encoding": "gzip",
+        "content-type": "application/json",
+        "date": "Tue, 29 Dec 2026 15:04:57 GMT",
+        "server": "Apache/2.4.72 (Debian)",
+        "vary": "Accept-Encoding",
+        "x-ratelimit-limit": "60",
+        "x-ratelimit-remaining": "50"
+      },
+      "content_b64": "eyJkYXRhIjpbIjEiLCIxXC9BIiwiMTAiLCIxMSIsIjExXC8xIiwiMTIiLCIxMyIsIjE0IiwiMTUiLCIxNiIsIjE3IiwiMThcLzEiLCIxOSIsIjIiLCIyMCIsIjIxIiwiMjIiLCIyMyIsIjI0IiwiMjUiLCIyNiIsIjI3IiwiMjgiLCIyOSIsIjMiLCIzMCIsIjMxIiwiMzIiLCIzMyIsIjM0IiwiMzUiLCIzNiIsIjM4IiwiMzkiLCI0IiwiNDEiLCI0MyIsIjUiLCI2IiwiNyIsIjgiLCI4XC9BIiwiOSJdfQ=="
+    }
+  ],
+  "widget": "cascading_select",
+  "fields": [
+    "city",
+    "street",
+    "house_number"
+  ],
+  "context": {},
+  "expected": {
+    "city": "\u00c9cs",
+    "street": "Ady Endre utca",
+    "house_number": "1/A"
+  }
+}

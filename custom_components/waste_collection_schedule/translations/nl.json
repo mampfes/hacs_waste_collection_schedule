@@ -90,14 +90,18 @@
           "wasteTypes": "Afvalsoorten",
           "zip": "Postcode",
           "green_bin_volume": "Inhoud van de tuinafvalcontainer (liter)",
-          "url": "Link naar de kalender-pdf"
+          "url": "Link naar de kalender-pdf",
+          "verify": "SSL-certificaat controleren",
+          "ssl_verify": "SSL-certificaat controleren"
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
           "exclude": "Optioneel: tekst uit de beschrijving van een route, gescheiden door komma's. Een route die er een bevat, wordt weggelaten.",
           "f_abfallarten": "Optioneel filter: de op te nemen afvalsoorten.",
           "include": "Optioneel: tekst uit de beschrijving van een route, gescheiden door komma's. Een route die er een bevat, krijgt voorrang voor haar afvalsoort.",
-          "url": "Optioneel: laat leeg als je hierboven je plaats hebt gekozen."
+          "url": "Optioneel: laat leeg als je hierboven je plaats hebt gekozen.",
+          "verify": "Wordt niet meer gebruikt: het certificaat wordt altijd gecontroleerd.",
+          "ssl_verify": "Wordt niet meer gebruikt: het certificaat wordt altijd gecontroleerd."
         }
       },
       "reconfigure": {

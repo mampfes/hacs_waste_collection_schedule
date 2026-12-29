@@ -97,14 +97,18 @@
           "wasteTypes": "Rodzaje odpadów",
           "zip": "Kod pocztowy",
           "green_bin_volume": "Pojemność pojemnika na odpady zielone (litry)",
-          "url": "Link do pliku PDF z kalendarzem"
+          "url": "Link do pliku PDF z kalendarzem",
+          "verify": "Weryfikuj certyfikat SSL",
+          "ssl_verify": "Weryfikuj certyfikat SSL"
         },
         "data_description": {
           "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
           "exclude": "Opcjonalnie: fragmenty opisu trasy oddzielone przecinkami. Trasa zawierająca któryś z nich jest pomijana.",
           "f_abfallarten": "Opcjonalny filtr: rodzaje odpadów, które mają zostać uwzględnione.",
           "include": "Opcjonalnie: fragmenty opisu trasy oddzielone przecinkami. Trasa zawierająca któryś z nich ma pierwszeństwo dla swojego rodzaju odpadów.",
-          "url": "Opcjonalnie: pozostaw puste, jeśli wybrano miejscowość powyżej."
+          "url": "Opcjonalnie: pozostaw puste, jeśli wybrano miejscowość powyżej.",
+          "verify": "Nie jest już używane: certyfikat jest zawsze weryfikowany.",
+          "ssl_verify": "Nie jest już używane: certyfikat jest zawsze weryfikowany."
         }
       },
       "reconfigure": {

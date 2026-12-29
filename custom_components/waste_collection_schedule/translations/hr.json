@@ -97,14 +97,18 @@
           "wasteTypes": "Vrste otpada",
           "zip": "Poštanski broj",
           "green_bin_volume": "Volumen spremnika za vrtni otpad (litre)",
-          "url": "Poveznica na PDF kalendara"
+          "url": "Poveznica na PDF kalendara",
+          "verify": "Provjeri SSL certifikat",
+          "ssl_verify": "Provjeri SSL certifikat"
         },
         "data_description": {
           "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
           "exclude": "Neobavezno: tekstovi iz opisa rute, odvojeni zarezima. Ruta koja sadrži jedan od njih se izostavlja.",
           "f_abfallarten": "Neobavezni filtar: vrste otpada koje treba uključiti.",
           "include": "Neobavezno: tekstovi iz opisa rute, odvojeni zarezima. Ruta koja sadrži jedan od njih ima prednost za svoju vrstu otpada.",
-          "url": "Neobavezno: ostavite prazno ako ste mjesto odabrali iznad."
+          "url": "Neobavezno: ostavite prazno ako ste mjesto odabrali iznad.",
+          "verify": "Više se ne koristi: certifikat se uvijek provjerava.",
+          "ssl_verify": "Više se ne koristi: certifikat se uvijek provjerava."
         }
       },
       "reconfigure": {

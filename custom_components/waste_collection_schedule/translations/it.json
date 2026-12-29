@@ -90,14 +90,18 @@
           "wasteTypes": "Tipi di rifiuto",
           "zip": "CAP",
           "green_bin_volume": "Volume del contenitore per rifiuti verdi (litri)",
-          "url": "Link al PDF del calendario"
+          "url": "Link al PDF del calendario",
+          "verify": "Verifica il certificato SSL",
+          "ssl_verify": "Verifica il certificato SSL"
         },
         "data_description": {
           "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
           "exclude": "Facoltativo: frasi dalla descrizione di un percorso, separate da virgole. Un percorso che ne contiene una viene escluso.",
           "f_abfallarten": "Filtro facoltativo: i tipi di rifiuto da includere.",
           "include": "Facoltativo: frasi dalla descrizione di un percorso, separate da virgole. Un percorso che ne contiene una ha la precedenza per il suo tipo di rifiuto.",
-          "url": "Facoltativo: lascia vuoto se hai scelto il comune qui sopra."
+          "url": "Facoltativo: lascia vuoto se hai scelto il comune qui sopra.",
+          "verify": "Non più utilizzato: il certificato viene sempre verificato.",
+          "ssl_verify": "Non più utilizzato: il certificato viene sempre verificato."
         }
       },
       "reconfigure": {

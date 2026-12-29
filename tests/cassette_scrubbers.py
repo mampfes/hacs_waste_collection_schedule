@@ -508,6 +508,21 @@ def _aksd_hu(interactions: list[dict], args: dict[str, Any], today: str) -> None
             interaction["content_b64"] = base64.b64encode(text.encode()).decode()
 
 
+def _aksd_hu_choices(
+    interactions: list[dict], args: dict[str, Any], today: str
+) -> None:
+    """Keep the first few streets of the city-wide list, and the test case's."""
+    pattern = re.compile(r"const wasteCalendarStreets = (\[.*?\]);\s*\n", re.S)
+    for interaction in interactions:
+        text = base64.b64decode(interaction["content_b64"]).decode("utf-8")
+        if match := pattern.search(text):
+            streets = json.loads(match[1])
+            some = streets[:20] + [s for s in streets if s["label"] == "Kinizsi utca"]
+            kept = json.dumps(some, ensure_ascii=False)
+            text = text[: match.start(1)] + kept + text[match.end(1) :]
+            interaction["content_b64"] = base64.b64encode(text.encode()).decode()
+
+
 def _vattenmiljoresurs_se(
     interactions: list[dict], args: dict[str, Any], today: str
 ) -> None:
@@ -1308,6 +1323,7 @@ SCRUBBERS: dict[str, Scrubber] = {
 }
 
 CHOICE_SCRUBBERS = {
+    "aksd_hu": _aksd_hu_choices,
     "stkh_hu": _hu_calendar,
     "luxembourg_lu": _luxembourg_lu_choices,
     "gelbe_tonne_muenchen_west_de": _gelbe_tonne_muenchen_west_de,

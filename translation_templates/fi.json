@@ -99,14 +99,18 @@
           "wasteTypes": "Jätelajit",
           "zip": "Postinumero",
           "green_bin_volume": "Puutarhajäteastian tilavuus (litraa)",
-          "url": "Linkki kalenterin PDF-tiedostoon"
+          "url": "Linkki kalenterin PDF-tiedostoon",
+          "verify": "Tarkista SSL-varmenne",
+          "ssl_verify": "Tarkista SSL-varmenne"
         },
         "data_description": {
           "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
           "exclude": "Valinnainen: tekstejä reitin kuvauksesta pilkuilla erotettuina. Reitti, jossa on jokin niistä, jätetään pois.",
           "f_abfallarten": "Valinnainen suodatin: sisällytettävät jätelajit.",
           "include": "Valinnainen: tekstejä reitin kuvauksesta pilkuilla erotettuina. Reitti, jossa on jokin niistä, on etusijalla jätelajinsa osalta.",
-          "url": "Valinnainen: jätä tyhjäksi, jos valitsit paikkakunnan yllä."
+          "url": "Valinnainen: jätä tyhjäksi, jos valitsit paikkakunnan yllä.",
+          "verify": "Ei enää käytössä: varmenne tarkistetaan aina.",
+          "ssl_verify": "Ei enää käytössä: varmenne tarkistetaan aina."
         }
       },
       "sensor": {

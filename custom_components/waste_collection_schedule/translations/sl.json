@@ -88,14 +88,18 @@
           "wasteTypes": "Tipi odpadkov",
           "zip": "Poštna številka",
           "green_bin_volume": "Prostornina zabojnika za zeleni odrez (litri)",
-          "url": "Povezava do PDF-ja koledarja"
+          "url": "Povezava do PDF-ja koledarja",
+          "verify": "Preveri potrdilo SSL",
+          "ssl_verify": "Preveri potrdilo SSL"
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
           "exclude": "Neobvezno: besedila iz opisa poti, ločena z vejicami. Pot, ki vsebuje eno od njih, se izpusti.",
           "f_abfallarten": "Opcijski filter: tipi odpadkov, ki naj bodo vključeni.",
           "include": "Neobvezno: besedila iz opisa poti, ločena z vejicami. Pot, ki vsebuje eno od njih, ima pri svoji vrsti odpadkov prednost.",
-          "url": "Neobvezno: pustite prazno, če ste zgoraj izbrali kraj."
+          "url": "Neobvezno: pustite prazno, če ste zgoraj izbrali kraj.",
+          "verify": "Se ne uporablja več: potrdilo se vedno preveri.",
+          "ssl_verify": "Se ne uporablja več: potrdilo se vedno preveri."
         }
       },
       "reconfigure": {

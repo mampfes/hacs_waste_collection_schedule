@@ -90,14 +90,18 @@
           "wasteTypes": "Types de déchets",
           "zip": "Code postal",
           "green_bin_volume": "Volume du bac à déchets verts (litres)",
-          "url": "Lien vers le PDF du calendrier"
+          "url": "Lien vers le PDF du calendrier",
+          "verify": "Vérifier le certificat SSL",
+          "ssl_verify": "Vérifier le certificat SSL"
         },
         "data_description": {
           "calendar_title": "Un nom plus lisible ou convivial pour le calendrier des déchets. Si aucun n'est fourni, le nom renvoyé par la source sera utilisé.",
           "exclude": "Facultatif : des extraits de la description d'une tournée, séparés par des virgules. Une tournée qui en contient un est ignorée.",
           "f_abfallarten": "Filtre facultatif : les types de déchets à inclure.",
           "include": "Facultatif : des extraits de la description d'une tournée, séparés par des virgules. Une tournée qui en contient un est privilégiée pour son type de déchets.",
-          "url": "Facultatif : laissez ce champ vide si la commune est choisie ci-dessus."
+          "url": "Facultatif : laissez ce champ vide si la commune est choisie ci-dessus.",
+          "verify": "N'est plus utilisé : le certificat est toujours vérifié.",
+          "ssl_verify": "N'est plus utilisé : le certificat est toujours vérifié."
         }
       },
       "reconfigure": {

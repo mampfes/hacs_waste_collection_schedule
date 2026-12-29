@@ -5,6 +5,7 @@ import logging
 import re
 from typing import Any
 
+from waste_collection_schedule import lookups
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.exceptions import (
     SourceArgumentException,
@@ -15,11 +16,11 @@ from waste_collection_schedule.parsers import Parser
 from waste_collection_schedule.retrievers import RetrieverFunc
 
 CITY_SLUG_MAP = {
-    "érd": "erd",
-    "diósd": "diosd",
-    "sóskút": "soskut",
-    "tárnok": "tarnok",
-    "ráckeresztúr": "rackeresztur",
+    "Érd": "erd",
+    "Diósd": "diosd",
+    "Sóskút": "soskut",
+    "Tárnok": "tarnok",
+    "Ráckeresztúr": "rackeresztur",
 }
 HTML_BASE_URL = "https://www.eth-erd.hu/storage/uploads/{slug}.html"
 # ".../erdzoldhulladek/2026/telepveglegesfinalerd20265.js"
@@ -39,17 +40,13 @@ def _parse_date(date_str: str) -> datetime.date | None:
 class _CalendarClient:
     _session: Any
 
-    def __init__(self, city: str, street: str = "") -> None:
-        self._city = city
-        self._street = street
+    def __init__(self, city: str | None = None, street: str | None = None) -> None:
+        self._city = city or ""
+        self._street = street or ""
 
     def retrieve(self) -> Any:
         session = self._session
-        city_slug = CITY_SLUG_MAP.get(self._city.lower())
-        if city_slug is None:
-            raise SourceArgumentNotFoundWithSuggestions(
-                "city", self._city, list(CITY_SLUG_MAP.keys())
-            )
+        city_slug = lookups.resolve(CITY_SLUG_MAP, self._city, argument="city")
         html_url = HTML_BASE_URL.format(slug=city_slug)
         r = session.get(html_url, timeout=30)
         r.raise_for_status()

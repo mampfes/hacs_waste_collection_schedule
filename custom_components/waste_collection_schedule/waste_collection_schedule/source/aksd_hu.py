@@ -1,8 +1,10 @@
 from typing import ClassVar, final
 
+from waste_collection_schedule import field_terms
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import street
+from waste_collection_schedule.choices import SuggestedChoices
+from waste_collection_schedule.config_params import cascading_select
 from waste_collection_schedule.preprocessors import (
     Compose,
     RecurrenceExpander,
@@ -13,6 +15,7 @@ from waste_collection_schedule.service.AksdCalendar import (
     CalendarRetriever,
     in_season,
 )
+from waste_collection_schedule.step_hints import StepHints
 from waste_collection_schedule.transformers import RowTransformer
 
 
@@ -39,7 +42,9 @@ class Source(BaseSource):
             "számít."
         ),
     }
-    PARAMS = (street(),)
+    PARAMS = (cascading_select(("street", field_terms.STREET)),)
+    get_choices = SuggestedChoices()
+    STEP_HINTS = StepHints()
 
     retrieve = CalendarRetriever()
     parse = CalendarParser()
