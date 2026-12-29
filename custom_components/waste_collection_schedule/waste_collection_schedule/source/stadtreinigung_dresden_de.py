@@ -1,16 +1,5 @@
-"""Stadtreinigung Dresden (dresden.de).
+"""Stadtreinigung Dresden iCalendar feed from the municipal AbfallApp."""
 
-Demonstrates: a static, param-built ICS GET whose date-range query params are
-computed fresh at request time (today .. today + 365 days) rather than being
-literal, and whose feed needs two things ``parsers.IcsParser`` does not
-expose: rejecting a bad ``standort`` (the endpoint answers 200 with a non-ICS
-body instead of an HTTP error) and dropping a housekeeping "calendar ends
-soon" VEVENT that carries no waste type at all. Both are ``IcsFeedsParser``
-options (``require_calendar`` and ``exclude``); retrieval itself is the
-standard ``HttpGetRetriever``.
-"""
-
-import datetime
 from typing import ClassVar, final
 
 from waste_collection_schedule import parsers
@@ -21,22 +10,9 @@ from waste_collection_schedule.retrievers import HttpGetRetriever
 from waste_collection_schedule.service.ICS import IcsFeedsParser
 from waste_collection_schedule.transformers import ICSTransformer
 
-_ICAL_URL = (
-    "https://stadtplan.dresden.de/project/cardo3Apps/IDU_DDStadtplan/abfall/ical.ashx"
-)
-
 # Housekeeping VEVENT the feed emits once the published window nears its end;
 # it carries no waste type and must be dropped rather than surfaced.
 _END_OF_CALENDAR_NOTICE = r"^Abfallkalender endet bald$"
-
-
-def _date_range_params(standort) -> dict:
-    today = datetime.date.today()
-    return {
-        "STANDORT": standort,
-        "DATUM_VON": today.strftime("%d.%m.%Y"),
-        "DATUM_BIS": (today + datetime.timedelta(days=365)).strftime("%d.%m.%Y"),
-    }
 
 
 @final
@@ -56,18 +32,20 @@ class Source(BaseSource):
     HOWTO: ClassVar[dict] = {
         "en": (
             "Open https://www.dresden.de/apps_ext/AbfallApp/wastebins and search "
-            "for your address. Then download the PDF calendar: the URL will "
-            "contain '?STANDORT=<number>'. Use that number as the location ID."
+            "for your address. Copy the iCal subscription link and use the number "
+            "after '/stand/' as the location ID (e.g. 80542 for Neumarkt 6)."
         ),
         "de": (
             "Öffne https://www.dresden.de/apps_ext/AbfallApp/wastebins und suche "
-            "deine Adresse. Lade den PDF-Kalender herunter: die URL enthält "
-            "'?STANDORT=<Zahl>'. Diese Zahl ist die Standort-ID."
+            "deine Adresse. Kopiere den Link zum iCal-Abonnement und verwende die "
+            "Zahl hinter '/stand/' als Standort-ID (z. B. 80542 für Neumarkt 6)."
         ),
     }
 
     retrieve = HttpGetRetriever(
-        url=_ICAL_URL, params=lambda standort, **_: _date_range_params(standort)
+        url=lambda standort, **_: (
+            f"https://www.dresden.de/apps_ext/AbfallApp/rest/collection-calendar/v1/stand/{standort}"
+        )
     )
 
     parse = IcsFeedsParser(
