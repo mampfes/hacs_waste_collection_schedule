@@ -335,7 +335,8 @@ class WasteCollectionCalendar(CalendarEntity):
         start: date | datetime = collection.date
         end: date | datetime = collection.date + timedelta(days=1)
         if collection.start_time is not None:
-            tz = dt_util.get_default_time_zone()
+            # get_default_time_zone() is missing in our minimum HA version
+            tz = dt_util.DEFAULT_TIME_ZONE
             start = datetime.combine(collection.date, collection.start_time, tz)
             if (
                 collection.end_time is not None
