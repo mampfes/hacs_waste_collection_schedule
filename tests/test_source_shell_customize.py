@@ -208,3 +208,52 @@ def test_hiding_a_type_by_its_display_label_applies():
 
     assert "Differenziata" not in labels
     assert "Organico" in labels  # unrelated types are untouched
+
+
+# ---------------------------------------------------------------------------
+# WM sends a stream code ("MSW") and a container name ("96 Gallon Toter"). 2.x
+# showed the container name as the waste type, and its config flow created one
+# sensor per type, so that name is what existing sensors and customizations
+# hold. v3 classifies by the code, but the name must stay matchable.
+# ---------------------------------------------------------------------------
+
+_WM_FIXTURE = os.path.join(
+    os.path.dirname(__file__), "fixtures", "wm_com", "example_address.json"
+)
+
+
+def _wm_upcoming(types: list[str], customize: dict[str, Customize]):
+    """Replay the WM cassette and return what a sensor filtering on ``types`` sees."""
+    from waste_collection_schedule import CollectionAggregator
+    from waste_collection_schedule.source.wm_com import Source
+
+    shell = SourceShell.create(
+        "wm_com", customize, Source.TEST_CASES["Example Address"]
+    )
+    assert shell is not None
+    with cassette.replaying(_WM_FIXTURE):
+        assert shell.fetch(), "cassette replay produced no collections"
+        upcoming = CollectionAggregator([shell]).get_upcoming(include_types=types)
+    return {(entry.waste_type.id, entry.type) for entry in upcoming}
+
+
+@pytest.mark.parametrize(
+    "container,expected",
+    [
+        ("96 Gallon Toter", ("general_waste", "General Waste")),
+        ("96 Gallon Toter Recycle Limited", ("recyclables", "Recycling")),
+        ("Green/Yard Waste Service", ("garden_waste", "Garden Waste")),
+    ],
+)
+def test_wm_sensor_filtering_on_a_container_name_still_matches(container, expected):
+    assert _wm_upcoming([container], {}) == {expected}
+
+
+def test_wm_alias_on_a_container_name_still_applies():
+    customize = {
+        "96 Gallon Toter": Customize("96 Gallon Toter", alias="Trash Collection")
+    }
+
+    assert _wm_upcoming(["Trash Collection"], customize) == {
+        ("general_waste", "Trash Collection")
+    }

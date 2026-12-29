@@ -12138,6 +12138,25 @@ def test_json_picture_metadata_survives_combined_type_expansion(picture):
     assert all(e.picture == picture for e in entries)
 
 
+@pytest.mark.parametrize(
+    "name,label", [("96 Gallon Toter", "96 Gallon Toter"), ("", "MSW"), (None, "MSW")]
+)
+def test_json_label_key_keeps_the_name_of_a_type_classified_by_code(name, label):
+    from waste_collection_schedule import waste_types as wt
+    from waste_collection_schedule.transformers import JsonTransformer
+
+    transform = JsonTransformer(
+        date_key="date",
+        type_key="code",
+        label_key="name",
+        type_value_map={"MSW": [wt.GENERAL_WASTE, wt.BULKY_WASTE]},
+    )
+    entries = transform({"date": "2026-10-26", "code": "MSW", "name": name})
+    assert [e.waste_type for e in entries] == [wt.GENERAL_WASTE, wt.BULKY_WASTE]
+    assert [e.original_label for e in entries] == [label, label]
+    assert [e.description for e in entries] == [None, None]
+
+
 def test_wolverhampton_dated_calendar_keeps_all_services_and_year_boundary():
     from waste_collection_schedule.service.DrupalServiceCalendar import (
         ServiceCalendarParser,
