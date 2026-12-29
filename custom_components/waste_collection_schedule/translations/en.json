@@ -89,13 +89,15 @@
           "split_bins": "Split Bins Into Fractions",
           "wasteTypes": "Waste Types",
           "zip": "Postcode",
-          "green_bin_volume": "Garden waste bin volume (litres)"
+          "green_bin_volume": "Garden waste bin volume (litres)",
+          "url": "Link to the calendar PDF"
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
           "exclude": "Optional: phrases from a route description, comma-separated. A route containing one is dropped.",
           "f_abfallarten": "Optional filter: the waste types to include.",
-          "include": "Optional: phrases from a route description, comma-separated. A route containing one is preferred for its waste type."
+          "include": "Optional: phrases from a route description, comma-separated. A route containing one is preferred for its waste type.",
+          "url": "Optional: leave it empty if you chose your settlement above."
         }
       },
       "reconfigure": {

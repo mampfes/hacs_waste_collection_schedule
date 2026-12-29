@@ -96,13 +96,15 @@
           "wasteTypes": "Tipos de residuo",
           "zip": "Código postal",
           "house_number": "Número",
-          "green_bin_volume": "Volumen del contenedor de residuos de jardín (litros)"
+          "green_bin_volume": "Volumen del contenedor de residuos de jardín (litros)",
+          "url": "Enlace al PDF del calendario"
         },
         "data_description": {
           "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
           "exclude": "Opcional: fragmentos de la descripción de una ruta, separados por comas. Una ruta que contenga alguno se descarta.",
           "f_abfallarten": "Filtro opcional: los tipos de residuo que quieres incluir.",
-          "include": "Opcional: fragmentos de la descripción de una ruta, separados por comas. Una ruta que contenga alguno tiene prioridad para su tipo de residuo."
+          "include": "Opcional: fragmentos de la descripción de una ruta, separados por comas. Una ruta que contenga alguno tiene prioridad para su tipo de residuo.",
+          "url": "Opcional: déjalo vacío si has elegido tu localidad arriba."
         }
       },
       "reconfigure": {

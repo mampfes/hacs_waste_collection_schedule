@@ -1283,6 +1283,7 @@ SCRUBBERS: dict[str, Scrubber] = {
     "awb_bad_kreuznach_de": _awb_bad_kreuznach_de,
     "segreguj_gliwice_eu": _segreguj_gliwice_eu,
     "eth_erd_hu": _eth_erd_hu,
+    "stkh_hu": _hu_calendar,
     "aksd_hu": _aksd_hu,
     "vattenmiljoresurs_se": _vattenmiljoresurs_se,
     "data_montpellier3m_fr": _data_montpellier3m_fr,
@@ -1307,6 +1308,7 @@ SCRUBBERS: dict[str, Scrubber] = {
 }
 
 CHOICE_SCRUBBERS = {
+    "stkh_hu": _hu_calendar,
     "luxembourg_lu": _luxembourg_lu_choices,
     "gelbe_tonne_muenchen_west_de": _gelbe_tonne_muenchen_west_de,
 }

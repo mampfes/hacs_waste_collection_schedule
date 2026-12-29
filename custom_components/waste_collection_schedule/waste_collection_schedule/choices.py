@@ -18,6 +18,7 @@ wizard, so the source declares nothing twice::
 from __future__ import annotations
 
 import re
+import unicodedata
 from collections.abc import Callable, Iterable, Mapping
 from functools import partial
 from typing import Any
@@ -80,7 +81,9 @@ class PagedNames:
 
 def _natural(value: object) -> list[tuple[int, int, str]]:
     """Sort key: accents ignored, numbers by value ("2." before "10.")."""
-    parts = re.split(r"(\d+)", normalize_text(value))
+    letters = unicodedata.normalize("NFKD", normalize_text(value))
+    plain = "".join(char for char in letters if not unicodedata.combining(char))
+    parts = re.split(r"(\d+)", plain)
     return [(0, int(p), "") if p.isdigit() else (1, 0, p) for p in parts if p]
 
 

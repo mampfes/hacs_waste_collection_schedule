@@ -96,13 +96,15 @@
           "split_bins": "Del opp beholdere i fraksjoner",
           "wasteTypes": "Avfallstyper",
           "zip": "Postnummer",
-          "green_bin_volume": "Hageavfallsdunkens volum (liter)"
+          "green_bin_volume": "Hageavfallsdunkens volum (liter)",
+          "url": "Lenke til kalenderens PDF"
         },
         "data_description": {
           "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
           "exclude": "Valgfritt: tekst fra beskrivelsen av en rute, kommaseparert. En rute som inneholder en av dem, utelates.",
           "f_abfallarten": "Valgfritt filter: avfallstypene som skal tas med.",
-          "include": "Valgfritt: tekst fra beskrivelsen av en rute, kommaseparert. En rute som inneholder en av dem, foretrekkes for sin avfallstype."
+          "include": "Valgfritt: tekst fra beskrivelsen av en rute, kommaseparert. En rute som inneholder en av dem, foretrekkes for sin avfallstype.",
+          "url": "Valgfritt: la feltet stå tomt hvis du har valgt stedet ditt ovenfor."
         }
       },
       "reconfigure": {

@@ -96,13 +96,15 @@
           "wasteTypes": "Hulladékfajták",
           "zip": "Irányítószám",
           "house_number": "Házszám",
-          "green_bin_volume": "Zöldhulladékos kuka mérete (liter)"
+          "green_bin_volume": "Zöldhulladékos kuka mérete (liter)",
+          "url": "A naptár PDF-jének linkje"
         },
         "data_description": {
           "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
           "exclude": "Nem kötelező: kifejezések a járat leírásából, vesszővel elválasztva. Az ezek bármelyikét tartalmazó járat kimarad.",
           "f_abfallarten": "Nem kötelező szűrő: a megjelenítendő hulladékfajták.",
-          "include": "Nem kötelező: kifejezések a járat leírásából, vesszővel elválasztva. Az ezek bármelyikét tartalmazó járat élvez elsőbbséget a saját hulladékfajtájánál."
+          "include": "Nem kötelező: kifejezések a járat leírásából, vesszővel elválasztva. Az ezek bármelyikét tartalmazó járat élvez elsőbbséget a saját hulladékfajtájánál.",
+          "url": "Nem kell kitölteni, ha fent kiválasztottad a települést."
         }
       },
       "reconfigure": {

@@ -98,13 +98,15 @@
           "split_bins": "Dela upp kärl i fraktioner",
           "wasteTypes": "Avfallstyper",
           "zip": "Postnummer",
-          "green_bin_volume": "Trädgårdskärlets volym (liter)"
+          "green_bin_volume": "Trädgårdskärlets volym (liter)",
+          "url": "Länk till kalenderns PDF"
         },
         "data_description": {
           "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
           "exclude": "Valfritt: text ur en rutts beskrivning, kommaseparerad. En rutt som innehåller någon av dem utesluts.",
           "f_abfallarten": "Valfritt filter: de avfallstyper som ska tas med.",
-          "include": "Valfritt: text ur en rutts beskrivning, kommaseparerad. En rutt som innehåller någon av dem prioriteras för sin avfallstyp."
+          "include": "Valfritt: text ur en rutts beskrivning, kommaseparerad. En rutt som innehåller någon av dem prioriteras för sin avfallstyp.",
+          "url": "Valfritt: lämna tomt om du har valt din ort ovan."
         }
       },
       "sensor": {

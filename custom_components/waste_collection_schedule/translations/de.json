@@ -89,13 +89,15 @@
           "split_bins": "Behälter in Fraktionen aufteilen",
           "wasteTypes": "Abfallarten",
           "zip": "Postleitzahl",
-          "green_bin_volume": "Volumen der Grünabfalltonne (Liter)"
+          "green_bin_volume": "Volumen der Grünabfalltonne (Liter)",
+          "url": "Link zum Kalender-PDF"
         },
         "data_description": {
           "calendar_title": "Ein lesbarerer oder benutzerfreundlicherer Name für den Müllkalender. Wenn nichts angegeben wird, wird der Name der Quelle verwendet.",
           "exclude": "Optional: Textstellen aus einer Tourbeschreibung, durch Kommas getrennt. Eine Tour, die eine davon enthält, wird verworfen.",
           "f_abfallarten": "Optionaler Filter: die einzuschließenden Abfallarten.",
-          "include": "Optional: Textstellen aus einer Tourbeschreibung, durch Kommas getrennt. Eine Tour, die eine davon enthält, wird für ihre Abfallart bevorzugt."
+          "include": "Optional: Textstellen aus einer Tourbeschreibung, durch Kommas getrennt. Eine Tour, die eine davon enthält, wird für ihre Abfallart bevorzugt.",
+          "url": "Optional: leer lassen, wenn oben der Ort gewählt wurde."
         }
       },
       "reconfigure": {
