@@ -16,7 +16,7 @@ _TYPE_MAP = {
 
 @final
 class Source(BaseSource):
-    TITLE = "Győri Hulladékgazdálkodási Nonprofit Kft."
+    TITLE = "Győri Hulladékgazd. Nonprofit Kft."
     DESCRIPTION = "Source script using GYHG API at https://gyhg.bluespot.hu/api"
     URL = "https://www.gyhg.hu"
     COUNTRY = "hu"

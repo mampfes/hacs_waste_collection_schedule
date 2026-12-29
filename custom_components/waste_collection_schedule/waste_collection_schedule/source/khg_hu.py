@@ -96,7 +96,7 @@ def _calendar(response: Any, page: str, pages: list[str], **params: Any) -> str 
 
 @final
 class Source(BaseSource):
-    TITLE = "Kaposvári Hulladékgazdálkodási Nonprofit Kft."
+    TITLE = "Kaposvári Hulladékgazd. Nonprofit Kft."
     DESCRIPTION = (
         "Source for Kaposvári Hulladékgazdálkodási Nonprofit Kft. (KHG) waste "
         "calendars: Kaposvár and the settlements of its region in Somogy, "

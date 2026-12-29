@@ -92,7 +92,7 @@ def _place_code(response: Any, *_keys: Any, house_number: Any, **_params: Any) -
 
 @final
 class Source(BaseSource):
-    TITLE = "MiReHu Miskolci Regionális Hulladékgazdálkodási Nonprofit Kft."
+    TITLE = "MiReHu Miskolci Nonprofit Kft."
     DESCRIPTION = (
         "Source for the MiReHu waste calendar: Miskolc and 60 more settlements "
         "in Borsod-Abaúj-Zemplén and Hajdú-Bihar county, Hungary."

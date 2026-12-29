@@ -85,7 +85,7 @@ def _calendar(
 
 @final
 class Source(BaseSource):
-    TITLE = "MTKSZ Marcali és Térsége Közszolgáltató Nonprofit Kft."
+    TITLE = "MTKSZ Marcali és Térsége Nonprofit Kft."
     DESCRIPTION = (
         "Source for MTKSZ Marcali és Térsége Közszolgáltató Nonprofit Kft. waste "
         "calendars: Marcali and the settlements around it, Hungary."

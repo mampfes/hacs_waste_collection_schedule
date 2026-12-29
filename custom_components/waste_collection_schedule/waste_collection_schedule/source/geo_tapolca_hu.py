@@ -68,7 +68,7 @@ def _calendars(response: Any, *_keys: Any, **params: Any) -> list[str]:
 
 @final
 class Source(BaseSource):
-    TITLE = "GEO-Csobánc Kft. (korábban NHSZ Tapolca)"
+    TITLE = "GEO-Csobánc Kft. (Tapolca)"
     DESCRIPTION = (
         "Source for GEO-Csobánc Kft. (formerly NHSZ Tapolca and GEO-Tapolca) "
         "waste calendars: settlements around Tapolca, Sümeg and Badacsony, "

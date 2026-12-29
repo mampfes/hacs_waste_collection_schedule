@@ -253,7 +253,7 @@ def _labelled_links(block: Any) -> list[tuple[Any, str]]:
 
 @final
 class Source(BaseSource):
-    TITLE = "TAPPE Hulladékgazdálkodási Köztisztasági, Szolgáltató Kft."
+    TITLE = "TAPPE Hulladékgazd. Kft."
     DESCRIPTION = (
         "Source for TAPPE Hulladékgazdálkodási Köztisztasági, Szolgáltató Kft. "
         "(Békéscsaba) waste calendars: settlements in Békés and Hajdú-Bihar "

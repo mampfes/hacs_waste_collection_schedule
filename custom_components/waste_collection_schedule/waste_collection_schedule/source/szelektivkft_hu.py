@@ -117,7 +117,7 @@ def _calendar_links(response: Any, *_keys: Any, **params: Any) -> list[str]:
 
 @final
 class Source(BaseSource):
-    TITLE = "Szelektív Hulladékhasznosító és Környezetvédelmi Nonprofit Kft."
+    TITLE = "Szelektív Hulladékhasznosító Nonprofit Kft."
     DESCRIPTION = (
         "Source for Szelektív Hulladékhasznosító és Környezetvédelmi Nonprofit Kft. (Hatvan) waste calendars: "
         "settlements in Heves, Nógrád, Jász-Nagykun-Szolnok and Pest county, "

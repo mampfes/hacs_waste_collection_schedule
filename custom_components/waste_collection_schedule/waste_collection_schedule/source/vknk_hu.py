@@ -54,7 +54,7 @@ def _calendars(response: Any, *_keys: Any, **params: Any) -> list[str]:
 
 @final
 class Source(BaseSource):
-    TITLE = "Várpalotai Közszolgáltató Nonprofit Kft."
+    TITLE = "Várpalotai Közszolg. Nonprofit Kft."
     DESCRIPTION = (
         "Source for Várpalotai Közszolgáltató Nonprofit Kft. waste calendars: "
         "Pétfürdő, Berhida and the other settlements around Várpalota in "
