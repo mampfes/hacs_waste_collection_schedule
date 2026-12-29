@@ -46,6 +46,9 @@ class Source(BaseSource):
     transform = JsonTransformer(
         date_key="date",
         type_key="type",
+        # WM's container name ("96 Gallon Toter"): the waste type 2.x showed, so
+        # existing sensor filters and customizations still use it.
+        label_key="label",
         type_value_map={
             "GARBAGE": wt.GENERAL_WASTE,
             "MSW": wt.GENERAL_WASTE,

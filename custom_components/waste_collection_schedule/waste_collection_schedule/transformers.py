@@ -319,6 +319,11 @@ class JsonTransformer(BaseTransformer[Mapping[str, Any]]):
         parse_date:    A ``date_parsers`` callable. Defaults to ``date_parsers.auto``.
                        Use ``date_parsers.for_format("%d/%m/%Y")`` for a known format.
         picture_key:   Optional field or callable returning a collection image URL.
+        label_key:     Optional field or callable returning the provider's readable
+                       name, for a provider whose ``type_key`` is an internal code.
+                       The code still selects the WasteType; the name becomes
+                       ``Collection.original_label``, which sensor filters and
+                       customizations match. A record without one keeps the code.
     """
 
     def __init__(
@@ -337,6 +342,7 @@ class JsonTransformer(BaseTransformer[Mapping[str, Any]]):
         color_key: "str | Callable[[Any], Any] | None" = None,
         carry_raw_label: bool = False,
         picture_key: "str | Callable[[Any], Any] | None" = None,
+        label_key: "str | Callable[[Any], Any] | None" = None,
     ):
         super().__init__(
             type_value_map,
@@ -351,6 +357,7 @@ class JsonTransformer(BaseTransformer[Mapping[str, Any]]):
         self._date_key = date_key
         self._type_key = type_key
         self._picture_key = picture_key
+        self._label_key = label_key
 
     def __call__(
         self, record: Mapping[str, Any]
@@ -360,6 +367,9 @@ class JsonTransformer(BaseTransformer[Mapping[str, Any]]):
             return None
         raw_type = str(self._get(record, self._type_key) or "")
         resolved = self._resolve_type(raw_type)
+        raw_label = raw_type
+        if self._label_key is not None:
+            raw_label = str(self._get(record, self._label_key) or "") or raw_type
         location, description, color = self._meta(record)
         result = self._collections(
             date,
@@ -367,7 +377,7 @@ class JsonTransformer(BaseTransformer[Mapping[str, Any]]):
             location,
             description,
             color,
-            raw_label=raw_type,
+            raw_label=raw_label,
         )
 
         if self._picture_key is not None and result is not None:

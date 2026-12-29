@@ -269,6 +269,21 @@ When the source hasn't set its own `description` (via `description_key`, above),
 
 `carry_raw_label` does not need `IGNORE_DUPLICATES_DEFAULT` set, and vice versa — Neunkirchen and Koppl set both because their overlapping schedules need dedup *and* the labels are worth keeping, but a source could reasonably want only one.
 
+#### When the provider sends a code and a readable name
+
+Every transformer keeps the raw label it classified as `Collection.original_label`, which sensor filters and customizations match. When that label is an internal code, pass `label_key` to `JsonTransformer` to keep the provider's readable name instead (`wm_com`):
+
+```python
+transform = JsonTransformer(
+    date_key="date",
+    type_key="type",    # "MSW": selects the WasteType
+    label_key="label",  # "96 Gallon Toter": becomes original_label
+    type_value_map={"MSW": wt.GENERAL_WASTE},
+)
+```
+
+When you migrate a legacy source, this should be the string it passed as `t=`. The 2.x config flow created one sensor per `t=` value, so those sensors go `unknown` if the name is lost.
+
 ### Config params (`waste_collection_schedule.config_params`)
 
 `PARAMS` is a list of typed `ConfigParam` descriptors. They drive both the config flow (the UI form) and up-front validation, so retrievers and transformers can assume clean arguments.
