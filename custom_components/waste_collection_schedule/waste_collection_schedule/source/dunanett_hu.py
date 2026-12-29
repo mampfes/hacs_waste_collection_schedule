@@ -13,7 +13,6 @@ from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import municipality
 from waste_collection_schedule.exceptions import SourceArgumentNotFoundWithSuggestions
-from waste_collection_schedule.regions import region
 from waste_collection_schedule.service import HuWasteCalendar as hu
 from waste_collection_schedule.transformers import ICSTransformer
 
@@ -252,10 +251,6 @@ class Source(BaseSource):
         "Dunaföldvár": {"municipality": "Dunaföldvár"},
     }
     PARAMS = (replace(municipality(), widget="select", options=list(_SITES)),)
-    REGIONS: ClassVar[list] = [
-        region(town, url=urljoin(site, "/"), municipality=town)
-        for town, site in _SITES.items()
-    ]
     HOWTO: ClassVar[dict[str, str]] = {
         "en": (
             "Select one municipality: Pusztaszabolcs, Rácalmás, Perkáta, Nagyvenyim "
