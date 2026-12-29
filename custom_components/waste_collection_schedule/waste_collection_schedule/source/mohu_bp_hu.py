@@ -14,6 +14,7 @@ from waste_collection_schedule.exceptions import (
     SourceArgumentNotFound,
     SourceArgumentNotFoundWithSuggestions,
 )
+from waste_collection_schedule.field_terms import VERIFY_SSL
 from waste_collection_schedule.retrievers import Lookup
 from waste_collection_schedule.service.OctoberCms import handler, partial_html
 from waste_collection_schedule.transformers import RowTransformer
@@ -78,7 +79,7 @@ class Source(BaseSource):
         house_number(),
         # Kept so configurations that set it keep loading; certificates are
         # always verified now.
-        boolean("verify", default=True),
+        boolean("verify", default=True, term=VERIFY_SSL),
     )
 
     HOWTO: ClassVar[dict] = {

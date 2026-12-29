@@ -576,6 +576,25 @@ GREEN_BIN_VOLUME = _term(
     "Lorategiko hondakinen edukiontziaren bolumena (litroak)",
     "Zöldhulladékos kuka mérete (liter)",
 )
+VERIFY_SSL = _term(
+    "verify_ssl",
+    "Verify SSL certificate",
+    "SSL-Zertifikat prüfen",
+    "Vérifier le certificat SSL",  # codespell:ignore certificat
+    "Verifica il certificato SSL",
+    "SSL-certificaat controleren",
+    "Preveri potrdilo SSL",
+    "Kontrollér SSL-certifikat",
+    "Tarkista SSL-varmenne",
+    "Verifiera SSL-certifikat",
+    "Kontroller SSL-sertifikat",
+    "Overiť certifikát SSL",
+    "Provjeri SSL certifikat",
+    "Weryfikuj certyfikat SSL",
+    "Verificar el certificado SSL",
+    "Egiaztatu SSL ziurtagiria",
+    "SSL-tanúsítvány ellenőrzése",
+)
 GARDEN_WASTE_PLAN = _term(
     "garden_waste_plan",
     "Garden waste collection",
@@ -1020,6 +1039,7 @@ ALL_TERMS = [
     CUSTOMER_NUMBER,
     API_KEY,
     WASTE_TYPES,
+    VERIFY_SSL,
 ]
 
 

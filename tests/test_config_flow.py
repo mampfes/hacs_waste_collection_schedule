@@ -716,8 +716,13 @@ def test_shell_exposes_raw_labels_but_not_genuine_descriptions() -> None:
 # --- default sensors are optional and combine with custom sensors --------------
 
 
-def _finish_options(kinds: list[str] | None, custom: list[dict]) -> list[dict]:
+def _finish_options(
+    kinds: list[str] | None, custom: list[dict], language: str = "en"
+) -> list[dict]:
     flow = object.__new__(WasteCollectionConfigFlow)
+    flow.hass = cast(
+        Any, types.SimpleNamespace(config=types.SimpleNamespace(language=language))
+    )
     flow._title = "t"
     flow._args_data = {}
     flow._options = {CONF_SENSORS: custom} if custom else {}
@@ -754,6 +759,14 @@ def test_only_the_new_default_sensors() -> None:
     assert [s[CONF_NAME] for s in _finish_options([KIND_NEW], [])] == list(
         NEW_SENSOR_NAMES
     )
+
+
+def test_the_new_default_sensors_are_named_in_home_assistants_language() -> None:
+    assert [s[CONF_NAME] for s in _finish_options([KIND_NEW], [], "hu")] == [
+        "Következő gyűjtés",
+        "Napok a gyűjtésig",
+        "Utolsó frissítés",
+    ]
 
 
 def test_default_sensors_can_be_switched_off() -> None:
@@ -1348,6 +1361,9 @@ def test_the_closing_step_labels_every_field_it_can_show() -> None:
 
 def _flow_type_schema_and_choice(submitted: dict | None):
     flow = object.__new__(WasteCollectionConfigFlow)
+    flow.hass = cast(
+        Any, types.SimpleNamespace(config=types.SimpleNamespace(language="en"))
+    )
     flow._title = "t"
     flow._args_data = {}
     flow._options = {}

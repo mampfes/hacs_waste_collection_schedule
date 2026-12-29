@@ -108,6 +108,7 @@ from urllib.parse import unquote, urlsplit
 
 from waste_collection_schedule import lookups, parsers, recurrence
 from waste_collection_schedule.exceptions import (
+    Localized,
     SourceArgAmbiguousWithSuggestions,
     SourceArgumentException,
     SourceArgumentNotFoundWithSuggestions,
@@ -7498,8 +7499,12 @@ def read_document(
     if not year and since is None:
         raise SourceArgumentException(
             argument,
-            "This town's calendar is not supported: the text of its PDF cannot "
-            "be read (it names no year).",
+            Localized(
+                "This town's calendar is not supported: the text of its PDF cannot "
+                "be read (it names no year).",
+                hu="Ennek a településnek a naptára egyelőre nem használható, mert a "
+                "PDF szövege nem olvasható.",
+            ),
         )
     number = since.year if since else 0
     if since is None and year:
@@ -8183,8 +8188,11 @@ def choose_districts(
         every = _complete_districts(rows, districts, argument, silent) or every
         raise SourceArgumentRequiredWithSuggestions(
             argument,
-            "the collection days differ by district; give the full name for each "
-            f'waste type, separated by ";" ({listed})',
+            Localized(
+                "the collection days differ by district; give the full name for "
+                f'each waste type, separated by ";" ({listed})',
+                hu="A gyűjtési napok körzetenként eltérnek.",
+            ),
             every,
         )
     if not names.keys() <= {_key(group) for group in every}:
@@ -8211,8 +8219,12 @@ def choose_districts(
         if not matched:
             raise SourceArgumentRequiredWithSuggestions(
                 argument,
-                f"give your {kind} district's full name too (several names are "
-                'separated by ";")',
+                Localized(
+                    f"give your {kind} district's full name too (several names are "
+                    'separated by ";")',
+                    hu=f"Add meg a(z) „{kind}” hulladék körzetét is, a neveket "
+                    "pontosvesszővel elválasztva.",
+                ),
                 sorted(groups),
             )
         if len(matched) > 1:
@@ -8241,9 +8253,14 @@ def choose_districts(
             ):
                 raise SourceArgumentRequiredWithSuggestions(
                     argument,
-                    f"the {MIXED} areas are not the other types' districts, so "
-                    f"{matched[0]!r} does not tell yours: add your {MIXED} area's "
-                    f'full name, or "{MIXED}: {matched[0]}" if it is that area',
+                    Localized(
+                        f"the {MIXED} areas are not the other types' districts, so "
+                        f"{matched[0]!r} does not tell yours: add your {MIXED} area's "
+                        f'full name, or "{MIXED}: {matched[0]}" if it is that area',
+                        hu="A vegyes hulladék körzetei mások, mint a többié. Add hozzá "
+                        "pontosvesszővel a vegyes hulladék körzetét is, vagy írd be "
+                        f"így, ha ez az: „{MIXED}: {matched[0]}”.",
+                    ),
                     sorted(groups),
                 )
         chosen.add((kind, matched[0]))
@@ -8287,8 +8304,11 @@ def _choose_or_ask(
             raise
         raise SourceArgumentRequiredWithSuggestions(
             argument,
-            "this names the district of some waste types only; choose the answer "
-            "that names all of yours",
+            Localized(
+                "this names the district of some waste types only; choose the answer "
+                "that names all of yours",
+                hu="Ebből csak néhány hulladékfajta körzete derül ki.",
+            ),
             whole,
         ) from error
 
@@ -8766,7 +8786,10 @@ class GridCalendarParser(Parser["list[IcsEvent]"]):
             if not digits:
                 raise SourceArgumentException(
                     self.house_number or "house_number",
-                    "Give the house number starting with its digits, e.g. '12/A'.",
+                    Localized(
+                        "Give the house number starting with its digits, e.g. '12/A'.",
+                        hu="A házszámot számmal kezdve írd be, például „12/A”.",
+                    ),
                 )
             number = int(digits[1])
         responses = response if isinstance(response, (list, tuple)) else [response]
@@ -8908,7 +8931,11 @@ class GridCalendarParser(Parser["list[IcsEvent]"]):
                     continue
                 raise SourceArgumentException(
                     self.municipality,
-                    "This town's district layout is not supported: " + reason + ".",
+                    Localized(
+                        "This town's district layout is not supported: " + reason + ".",
+                        hu="Ennek a településnek a körzetbeosztása egyelőre nem "
+                        "használható, mert nem olvasható ki biztosan a naptárából.",
+                    ),
                 )
             chosen = wanted or document.street_district
             if not chosen and document.needs_number and any(g for _d, _k, g in rows):
@@ -8942,15 +8969,24 @@ class GridCalendarParser(Parser["list[IcsEvent]"]):
         ):
             raise SourceArgumentRequired(
                 self.street,
-                "the calendar prints its collection days street by street; "
-                "give your street as printed in it",
+                Localized(
+                    "the calendar prints its collection days street by street; "
+                    "give your street as printed in it",
+                    hu="A gyűjtési napok utcánként eltérnek. Úgy írd be az utcádat, "
+                    "ahogy a naptárban szerepel.",
+                ),
             )
         elif street and not events and any(d.listed for d in documents):
             raise SourceArgumentException(
                 self.street or "street",
-                f"{street!r} is in the calendar's street list, but its "
-                "collection days cannot be told from it (e.g. it is split "
-                "between areas).",
+                Localized(
+                    f"{street!r} is in the calendar's street list, but its "
+                    "collection days cannot be told from it (e.g. it is split "
+                    "between areas).",
+                    hu=f"A(z) „{street}” szerepel a naptár utcajegyzékében, de a "
+                    "gyűjtési napjai nem derülnek ki belőle, például mert több "
+                    "körzethez tartozik.",
+                ),
             )
         return events
 
@@ -8958,10 +8994,18 @@ class GridCalendarParser(Parser["list[IcsEvent]"]):
         if not self.house_number:
             return SourceArgumentException(
                 self.street or "street",
-                f"the calendar splits {street!r} by house number, so its days "
-                "cannot be told.",
+                Localized(
+                    f"the calendar splits {street!r} by house number, so its days "
+                    "cannot be told.",
+                    hu=f"A naptár a(z) „{street}” utcát házszám szerint osztja fel, "
+                    "ezért a napjai nem állapíthatók meg.",
+                ),
             )
         return SourceArgumentRequired(
             self.house_number,
-            f"the calendar splits {street!r} by house number; give yours",
+            Localized(
+                f"the calendar splits {street!r} by house number; give yours",
+                hu=f"A naptár a(z) „{street}” utcát házszám szerint osztja fel, ezért "
+                "a házszám is kell.",
+            ),
         )

@@ -72,6 +72,7 @@ from .default_sensors import (
     DEFAULT_SENSOR_KINDS,
     default_sensors_selector,
 )
+from .texts import error_message
 from .waste_collection_schedule.colors import validate_color
 from .waste_type_overview import (
     KEEP,
@@ -1190,16 +1191,16 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
                 self._error_suggestions = {}
             self._error_suggestions[e.argument] = list(e.suggestions)
             errors[e.argument] = "invalid_arg"
-            description_placeholders["invalid_arg_message"] = e.simple_message
+            description_placeholders["invalid_arg_message"] = error_message(e, language)
             description_placeholders["invalid_arg_full_message"] = e.message
             if e.suggestion_type != str and e.suggestion_type != int:
                 description_placeholders["invalid_arg_message"] = e.message
         except SourceArgumentRequired as e:
             errors[e.argument] = "invalid_arg"
-            description_placeholders["invalid_arg_message"] = e.message
+            description_placeholders["invalid_arg_message"] = error_message(e, language)
         except SourceArgumentException as e:
             errors[e.argument] = "invalid_arg"
-            description_placeholders["invalid_arg_message"] = e.message
+            description_placeholders["invalid_arg_message"] = error_message(e, language)
         except SourceArgumentExceptionMultiple as e:
             description_placeholders["invalid_arg_message"] = e.message
             arguments = list(e.arguments)
@@ -1766,7 +1767,9 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
             }
             if names:
                 visible[key] = next(iter(names)) if len(names) == 1 else label
-        self._options[CONF_SENSORS] = build_default_sensors(kinds, visible)
+        self._options[CONF_SENSORS] = build_default_sensors(
+            kinds, visible, language=self.hass.config.language
+        )
         self._options["auto_add_types"] = KIND_LEGACY in kinds
         self._options["device_controls"] = False
         self._options[CONF_CUSTOMIZE] = rules

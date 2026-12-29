@@ -24,6 +24,7 @@ from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.choices import SuggestedChoices
 from waste_collection_schedule.config_params import cascading_select
 from waste_collection_schedule.exceptions import (
+    Localized,
     SourceArgumentNotFoundWithSuggestions,
     SourceArgumentRequiredWithSuggestions,
 )
@@ -77,7 +78,12 @@ def _calendars(response: Any, *_keys: Any, **params: Any) -> list[str]:
         )
     else:
         raise SourceArgumentRequiredWithSuggestions(
-            "district", "this street runs through several districts", sorted(areas)
+            "district",
+            Localized(
+                "this street runs through several districts",
+                hu="Ez az utca több körzethez tartozik.",
+            ),
+            sorted(areas),
         )
     try:
         return grid.current_calendars(calendars, area, argument="district")

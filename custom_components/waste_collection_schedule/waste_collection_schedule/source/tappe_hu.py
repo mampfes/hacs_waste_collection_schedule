@@ -94,6 +94,7 @@ from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.choices import SuggestedChoices
 from waste_collection_schedule.config_params import cascading_select, house_number
 from waste_collection_schedule.exceptions import (
+    Localized,
     SourceArgumentNotFoundWithSuggestions,
     SourceArgumentRequiredWithSuggestions,
 )
@@ -309,7 +310,10 @@ def _documents(
         if not wanted:
             raise SourceArgumentRequiredWithSuggestions(
                 "postcode",
-                "this settlement has a calendar per postal code",
+                Localized(
+                    "this settlement has a calendar per postal code",
+                    hu="Ennek a településnek irányítószámonként külön naptára van.",
+                ),
                 sorted(by_code),
             )
         calendar, notices = by_code[wanted]

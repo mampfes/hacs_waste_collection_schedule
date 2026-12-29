@@ -7,7 +7,7 @@ Sources declare PARAMS as a list of param types. The framework reads
 these to build the config flow GUI automatically.
 """
 
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field, replace
 from typing import Any
 
@@ -109,7 +109,7 @@ def _compose(
     widget: str,
     *bindings: "tuple[FieldTerm, str]",
     optional: bool = False,
-    defaults: dict[str, str] | None = None,
+    defaults: Mapping[str, Any] | None = None,
     groups: tuple[tuple[str, ...], ...] = (),
 ) -> ConfigParam:
     """Build a ConfigParam by binding standard ``FieldTerm``s to wire names.
@@ -137,7 +137,7 @@ def _compose(
         labels=labels,
         descriptions=descriptions,
         required=(not optional) and not groups,
-        defaults=defaults or {},
+        defaults=dict(defaults or {}),
         coercions=coercions,
         groups=groups,
     )
@@ -640,15 +640,23 @@ def boolean(
     label: str | None = None,
     *,
     default: bool | None = None,
+    term: "FieldTerm | None" = None,
 ) -> ConfigParam:
     """A true/false toggle (e.g. verify_ssl).
 
-    An opaque/advanced field with no standard concept behind it, so the label
-    is English-only. Always optional in the form: HA's BooleanSelector always
+    A plain ``label`` is English-only; pass ``term=`` where a standard concept
+    (``field_terms.VERIFY_SSL``) has the label in every language. Always optional in the form: HA's BooleanSelector always
     submits a concrete True/False, so there is no "missing value" case to
     require against; pass ``default=`` for the value used when the field is
     left at its initial state.
     """
+    if term is not None:
+        return _compose(
+            "boolean",
+            (term, field_name),
+            optional=True,
+            defaults={field_name: default} if default is not None else None,
+        )
     display = _title(field_name, label)
     return ConfigParam(
         fields={field_name: display},

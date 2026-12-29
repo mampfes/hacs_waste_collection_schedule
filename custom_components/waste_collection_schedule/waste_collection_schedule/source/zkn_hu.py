@@ -43,7 +43,7 @@ from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.choices import SuggestedChoices
 from waste_collection_schedule.config_params import cascading_select, house_number
-from waste_collection_schedule.exceptions import SourceArgumentException
+from waste_collection_schedule.exceptions import Localized, SourceArgumentException
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.transformers import ICSTransformer
 
@@ -60,8 +60,12 @@ def _calendars(response: Any, *_keys: Any, **params: Any) -> list[str]:
     if lookups.normalize_loose(wanted) in _STREET_PLANS and not params.get("street"):
         raise SourceArgumentException(
             "street",
-            f"The calendar of {wanted} gives the collection days street by "
-            "street: enter your street as printed in its street list.",
+            Localized(
+                f"The calendar of {wanted} gives the collection days street by "
+                "street: enter your street as printed in its street list.",
+                hu=f"A(z) „{wanted}” naptára utcánként adja meg a napokat: úgy írd be az "
+                "utcádat, ahogy az utcajegyzékben szerepel.",
+            ),
         )
     found: dict[str, dict[int, str]] = {}
     for anchor in parsers.HtmlParser("a[href]")(response):

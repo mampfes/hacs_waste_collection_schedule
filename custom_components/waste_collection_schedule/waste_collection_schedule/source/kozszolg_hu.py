@@ -28,6 +28,7 @@ from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.choices import SuggestedChoices
 from waste_collection_schedule.config_params import cascading_select
 from waste_collection_schedule.exceptions import (
+    Localized,
     SourceArgumentRequiredWithSuggestions,
 )
 from waste_collection_schedule.service import HuCalendarGrid as grid
@@ -77,8 +78,12 @@ def _calendars(response: Any, *_keys: Any, **params: Any) -> list[str]:
     if not params.get("district"):
         raise SourceArgumentRequiredWithSuggestions(
             "district",
-            "only the outer districts have a calendar with dates (in the town "
-            "itself the collection day depends on the street)",
+            Localized(
+                "only the outer districts have a calendar with dates (in the town "
+                "itself the collection day depends on the street)",
+                hu="Dátumos naptára csak a külső városrészeknek van, a városban a nap "
+                "utcánként eltér.",
+            ),
             sorted(districts),
         )
     return grid.current_calendars(districts, params["district"], argument="district")

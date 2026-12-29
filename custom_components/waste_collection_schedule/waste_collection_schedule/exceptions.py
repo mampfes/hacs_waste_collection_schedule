@@ -11,6 +11,26 @@ class SourcePermanentError(Exception):
     """
 
 
+class Localized(str):
+    """An error text of a source, with translations.
+
+    It is the English text everywhere (logs, YAML set-ups); the user interface
+    shows the one of Home Assistant's language, if there is one::
+
+        raise SourceArgumentException(
+            "street", Localized("Not supported.", hu="Nem támogatott.")
+        )
+    """
+
+    __slots__ = ("translations",)
+    translations: dict[str, str]
+
+    def __new__(cls, english: str, **translations: str) -> "Localized":
+        text = super().__new__(cls, english)
+        text.translations = translations
+        return text
+
+
 class SourceArgumentExceptionMultiple(Exception):
     """Error base class for errors associated with multiple arguments."""
 
@@ -40,6 +60,9 @@ class SourceArgumentException(Exception):
         """
         self._argument = argument
         self.message = message
+        # The source's own words: the message, or a part of it that a subclass
+        # was given (a reason).
+        self.wording = message
         super().__init__(self.message)
 
     @property
@@ -107,6 +130,8 @@ class SourceArgumentNotFound(SourceArgumentException):
         if message_addition:
             self.message += f", {message_addition}"
         super().__init__(argument, self.message)
+        self.value = value
+        self.wording = message_addition
 
     @property
     def simple_message(self) -> str:
@@ -142,6 +167,7 @@ class SourceArgumentNotFoundWithSuggestions(SourceArgumentSuggestionsExceptionBa
             message_addition=message_addition,
             suggestions=suggestions,
         )
+        self.value = value
 
 
 class SourceArgAmbiguousWithSuggestions(SourceArgumentSuggestionsExceptionBase):
@@ -166,6 +192,7 @@ class SourceArgAmbiguousWithSuggestions(SourceArgumentSuggestionsExceptionBase):
             suggestions=suggestions,
             message_addition=message_addition,
         )
+        self.value = value
 
 
 class SourceArgumentRequired(SourceArgumentException):
@@ -185,6 +212,7 @@ class SourceArgumentRequired(SourceArgumentException):
         if reason:
             self.message += f", {reason}"
         super().__init__(argument, self.message)
+        self.wording = reason
 
 
 class SourceArgumentRequiredWithSuggestions(SourceArgumentSuggestionsExceptionBase):
@@ -213,3 +241,4 @@ class SourceArgumentRequiredWithSuggestions(SourceArgumentSuggestionsExceptionBa
             message_addition=message_addition,
             suggestions=suggestions,
         )
+        self.wording = reason

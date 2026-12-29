@@ -42,6 +42,7 @@ from .const import (
 # fmt: on
 from .sensor_format import async_prepare_formats
 from .sensor_schema import yaml_sensor_fields
+from .texts import attribution
 from .waste_collection_api import WasteCollectionApi
 
 # CollectionBase is the real Collection class; the exported `Collection` is a
@@ -369,10 +370,9 @@ class ScheduleSensor(SensorEntity):
 
     def _add_refreshtime(self):
         """Add refresh-time (= last fetch time) to device-state-attributes."""
-        refreshtime = ""
-        if self._aggregator.refreshtime is not None:
-            refreshtime = self._aggregator.refreshtime.strftime("%x %X")
-        self._attr_attribution = f"Last update: {refreshtime}"
+        self._attr_attribution = attribution(
+            self._aggregator.refreshtime, self.hass and self.hass.config.language
+        )
 
     def _set_state(self, upcoming: list[CollectionGroup]):
         """Set entity state with default format."""
