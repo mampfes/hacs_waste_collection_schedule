@@ -8067,27 +8067,27 @@ def _complete_districts(
             return False
         return True
 
-    single = [
-        name for name in sorted(set().union(*districts.values())) if complete(name)
-    ]
+    # ("Lakótelep Panel" of one table is "Lakótelep (panel)" of another.)
+    spelled = {_key(name): name for name in sorted(set().union(*districts.values()))}
+    single = [name for name in spelled.values() if complete(name)]
     kinds = sorted(districts)
     if math.prod(len(districts[kind]) for kind in kinds) > _MAX_COMBINATIONS:
         return []
     answers = dict.fromkeys(single)
-    used = set(single)
+    used = {_key(name) for name in single}
     told: list[set[str]] = []
     # (A district of only some waste types has no name for the others.)
     for names in product(*((None, *sorted(districts[kind])) for kind in kinds)):
         given = [(k, n) for k, n in zip(kinds, names, strict=True) if n is not None]
-        named = {name for _kind, name in given}
-        if len(named) < 2 or named & set(single) or named in told:
+        named = {_key(name) for _kind, name in given}
+        if len(named) < 2 or named & {_key(name) for name in single} or named in told:
             continue
-        value = "; ".join(dict.fromkeys(name for _kind, name in given))
+        value = "; ".join(dict.fromkeys(spelled[_key(name)] for _kind, name in given))
         if not complete(value):
             # The mixed area may have to be named as such.
             value = "; ".join(
                 dict.fromkeys(
-                    f"{MIXED}: {name}" if kind == MIXED else name
+                    f"{MIXED}: {name}" if kind == MIXED else spelled[_key(name)]
                     for kind, name in given
                 )
             )
@@ -8096,7 +8096,7 @@ def _complete_districts(
             used |= named
             told.append(named)
     # A district that is part of no answer must not go missing from the list.
-    return list(answers) if used == set().union(*districts.values()) else []
+    return list(answers) if used == set(spelled) else []
 
 
 def choose_districts(
@@ -8214,7 +8214,7 @@ def choose_districts(
     return [row for row in rows if not row[2] or (row[1], row[2]) in chosen]
 
 
-# More answers than this are no help in a drop-down.
+# More answers than this are no help in a list.
 _MAX_COMBINATIONS = 200
 
 

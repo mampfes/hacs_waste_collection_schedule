@@ -95,6 +95,33 @@ def test_one_walk_downloads_nothing_twice_and_the_next_starts_afresh():
         assert _Session.sent == ["index", "Barcs"]
 
 
+def test_a_level_an_earlier_answer_settles_is_not_asked():
+    class Settled(_Town):
+        PARAMS = (
+            cascading_select(
+                ("municipality", field_terms.MUNICIPALITY),
+                ("street", field_terms.STREET),
+                ("district", field_terms.DISTRICT),
+            ),
+        )
+        get_choices = SuggestedChoices(settled_by={"district": "street"})
+
+        def fetch(self):
+            street = self.params.get("street")
+            district = self.params.get("district")
+            if street in (None, "Fő tér") and district is None:
+                raise SourceArgumentRequiredWithSuggestions("district", "", ["K1"])
+            if district not in (None, "K1"):
+                raise SourceArgumentNotFoundWithSuggestions("district", "", ["K1"])
+            return []
+
+    town = {"municipality": "Barcs"}
+    assert Settled.get_choices("district", town) == ["K1"]
+    # This street does not tell the district, the other does.
+    assert Settled.get_choices("district", {**town, "street": "Fő tér"}) == ["K1"]
+    assert Settled.get_choices("district", {**town, "street": "Fő utca"}) == []
+
+
 def test_a_source_that_names_no_first_level_is_left_to_the_text_form():
     class Silent(_Town):
         get_choices = SuggestedChoices()

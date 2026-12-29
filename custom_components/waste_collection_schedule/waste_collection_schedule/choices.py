@@ -131,9 +131,17 @@ class SuggestedChoices:
     Args:
         lists: for a field whose error names no values, a ``Lookup`` (or
             ``callable(source) -> names``) that reads them.
+        settled_by: for a field that is another way to say what an earlier one
+            does, that earlier field: ``{"district": "street"}`` asks for the
+            district only where the street given does not tell it.
     """
 
-    def __init__(self, **lists: Callable[[Any], Iterable[str]]) -> None:
+    def __init__(
+        self,
+        settled_by: Mapping[str, str] | None = None,
+        **lists: Callable[[Any], Iterable[str]],
+    ) -> None:
+        self._settled_by = settled_by or {}
         self._lists = lists
         self._session: _Remembering | None = None
 
@@ -199,6 +207,8 @@ class SuggestedChoices:
         without = self._error(source_cls, params)
         if options := named(without):
             return options
+        if without is None and self._settled_by.get(field) in params:
+            return []
         options = named(self._error(source_cls, {**params, field: _UNKNOWN}))
         later = levels[levels.index(field) + 1 :]
         if without is None or without.argument in later:

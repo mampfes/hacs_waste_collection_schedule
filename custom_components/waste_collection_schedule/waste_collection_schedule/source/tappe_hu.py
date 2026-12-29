@@ -82,22 +82,21 @@ import re
 from typing import Any, ClassVar, final
 from urllib.parse import urljoin
 
-from waste_collection_schedule import lookups, parsers, recurrence, retrievers
+from waste_collection_schedule import (
+    field_terms,
+    lookups,
+    parsers,
+    recurrence,
+    retrievers,
+)
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import (
-    district,
-    house_number,
-    municipality,
-    street,
-    text_field,
-)
+from waste_collection_schedule.choices import SuggestedChoices
+from waste_collection_schedule.config_params import cascading_select, house_number
 from waste_collection_schedule.exceptions import (
-    SourceArgumentNotFound,
     SourceArgumentNotFoundWithSuggestions,
     SourceArgumentRequiredWithSuggestions,
 )
-from waste_collection_schedule.field_terms import POSTCODE
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.service.HuChangeNotice import (
     ChangeNotices,
@@ -128,6 +127,105 @@ _LIST_TOWNS = frozenset(
         "Újkígyós",
         "Vésztő",
     )
+)
+
+# The settlements of TAPPE's own area, as the 2027 search lists them. The search
+# answers ten names at most, so the whole list cannot be read while setting up.
+# (The 2026 one also has neighbouring providers' settlements, which still work
+# when typed.) Only offered as suggestions: the search itself decides.
+_SETTLEMENTS = (
+    "Almáskamarás",
+    "Bakonszeg",
+    "Battonya",
+    "Békés",
+    "Békéscsaba",
+    "Békéssámson",
+    "Békésszentandrás",
+    "Bélmegyer",
+    "Berettyóújfalu",
+    "Bihardancsháza",
+    "Bihartorda",
+    "Biharugra",
+    "Bucsa",
+    "Csabacsűd",
+    "Csabaszabadi",
+    "Csanádapáca",
+    "Csárdaszállás",
+    "Csökmő",
+    "Csorvás",
+    "Darvas",
+    "Dévaványa",
+    "Doboz",
+    "Dombegyház",
+    "Dombiratos",
+    "Ecsegfalva",
+    "Elek",
+    "Furta",
+    "Füzesgyarmat",
+    "Gádoros",
+    "Gerendás",
+    "Geszt",
+    "Gyomaendrőd",
+    "Gyula",
+    "Hunya",
+    "Kamut",
+    "Kardos",
+    "Kardoskút",
+    "Kaszaper",
+    "Kertészsziget",
+    "Kétegyháza",
+    "Kétsoprony",
+    "Kevermes",
+    "Kisdombegyház",
+    "Komádi",
+    "Kondoros",
+    "Körösladány",
+    "Körösnagyharsány",
+    "Körösszakál",
+    "Köröstarcsa",
+    "Körösújfalu",
+    "Kötegyán",
+    "Kunágota",
+    "Lőkösháza",
+    "Magyarbánhegyes",
+    "Magyardombegyház",
+    "Magyarhomorog",
+    "Medgyesbodzás",
+    "Medgyesegyháza",
+    "Méhkerék",
+    "Mezőberény",
+    "Mezőgyán",
+    "Mezőhegyes",
+    "Mezőkovácsháza",
+    "Murony",
+    "Nagybánhegyes",
+    "Nagykamarás",
+    "Nagyrábé",
+    "Nagyszénás",
+    "Okány",
+    "Örménykút",
+    "Orosháza",
+    "Pusztaföldvár",
+    "Pusztaottlaka",
+    "Sáp",
+    "Sarkad",
+    "Sarkadkeresztúr",
+    "Sárrétudvari",
+    "Szabadkígyós",
+    "Szarvas",
+    "Szeghalom",
+    "Szerep",
+    "Tarhos",
+    "Telekgerendás",
+    "Tótkomlós",
+    "Újiráz",
+    "Újkígyós",
+    "Újszalonta",
+    "Végegyháza",
+    "Vekerd",
+    "Vésztő",
+    "Zsadány",
+    "Zsáka",
 )
 
 # var naptar27T1ajax = {"ajaxurl":"https:\/\/tappe.hu\/wp-admin\/admin-ajax.php","nonce":"2681972dbd"};
@@ -232,11 +330,8 @@ def _documents(
 
 
 def _unlisted(source: BaseSource) -> Exception:
-    return SourceArgumentNotFound(
-        "municipality",
-        source.params.get("municipality"),
-        "the calendar search lists no settlement of this name for the current "
-        "year or later; check the spelling.",
+    return SourceArgumentNotFoundWithSuggestions(
+        "municipality", source.params.get("municipality"), _SETTLEMENTS
     )
 
 
@@ -294,11 +389,17 @@ class Source(BaseSource):
     }
 
     PARAMS = (
-        municipality(),
-        district(optional=True),
-        street(optional=True),
+        cascading_select(
+            ("municipality", field_terms.MUNICIPALITY),
+            ("postcode", field_terms.POSTCODE),
+            ("street", field_terms.STREET),
+            ("district", field_terms.DISTRICT),
+        ),
         house_number(optional=True),
-        text_field("postcode", term=POSTCODE, optional=True),
+    )
+    get_choices = SuggestedChoices(
+        settled_by={"district": "street"},
+        municipality=lambda _source: _SETTLEMENTS,
     )
 
     HOWTO: ClassVar[dict] = {
