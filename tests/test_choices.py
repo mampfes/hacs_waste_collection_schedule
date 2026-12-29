@@ -198,3 +198,13 @@ def test_a_missing_hungarian_district_suggests_complete_answers(rows, offered):
     assert list(error.value.suggestions) == offered
     for answer in offered:
         assert grid.choose_districts(dated, answer)
+
+
+def test_a_value_the_source_does_not_suggest_can_be_offered():
+    class Offering(_Town):
+        get_choices = SuggestedChoices(offers={"street": {"Csót": ["Tanya"]}})
+
+    offered = Offering.get_choices("street", {"municipality": "Csót"})
+    assert offered == ["Tanya"]
+    assert isinstance(offered, OptionalChoices)
+    assert Offering.get_choices("street", {"municipality": "Barcs"}) == ["Fő utca"]

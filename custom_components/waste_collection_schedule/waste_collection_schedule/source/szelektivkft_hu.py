@@ -169,7 +169,8 @@ class Source(BaseSource):
             ("street", field_terms.STREET),
         ),
     )
-    get_choices = SuggestedChoices()
+    # (Eger's street is asked for first, so its error never names the housing.)
+    get_choices = SuggestedChoices(offers={"district": {"Eger": ("társasházas",)}})
 
     HOWTO: ClassVar[dict] = {
         "en": (

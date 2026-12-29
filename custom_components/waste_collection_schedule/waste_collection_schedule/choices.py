@@ -134,14 +134,19 @@ class SuggestedChoices:
         settled_by: for a field that is another way to say what an earlier one
             does, that earlier field: ``{"district": "street"}`` asks for the
             district only where the street given does not tell it.
+        offers: values the source accepts in one settlement without suggesting
+            them there: ``{"district": {"Eger": ["társasházas"]}}``. The level
+            may be left empty.
     """
 
     def __init__(
         self,
         settled_by: Mapping[str, str] | None = None,
+        offers: Mapping[str, Mapping[str, Iterable[str]]] | None = None,
         **lists: Callable[[Any], Iterable[str]],
     ) -> None:
         self._settled_by = settled_by or {}
+        self._offers = offers or {}
         self._lists = lists
         self._session: _Remembering | None = None
 
@@ -190,6 +195,9 @@ class SuggestedChoices:
         if field in self._lists:
             names = self._lists[field](retrievers.detached_source(params))
             return sorted(set(names), key=_natural)
+
+        if offered := self._offers.get(field, {}).get(str(params.get(levels[0], ""))):
+            return OptionalChoices(offered)
 
         def named(error: SourceArgumentException | None) -> list[str]:
             if not isinstance(error, SourceArgumentSuggestionsExceptionBase):
