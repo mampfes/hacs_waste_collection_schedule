@@ -7441,6 +7441,39 @@ def _spell_months(text: str) -> str:
     return _SHORT_MONTH.sub(full, text)
 
 
+# A full date with its weekday: "2027. 12. 24. péntek".
+_DATED_WEEKDAY = re.compile(
+    rf"(20\d\d)\.\s*(\d{{1,2}})\.\s*(\d{{1,2}})\.?,?\s*({_WEEKDAY})", re.IGNORECASE
+)
+
+
+def _calendar_year(text: str, titled: int) -> int:
+    """The year of a calendar titled ``titled``.
+
+    Végegyháza's calendar for 2027 is titled "2026. évi hulladéknaptár"; the
+    collections it moves are all of 2027. The next year is taken only where
+    nothing is dated in the titled one, a date after January is among them (a
+    calendar may tell where next year's first collection goes) and every
+    weekday is right for it.
+    """
+    dated = {
+        (int(year), int(month), int(day), _weekday_of(name))
+        for year, month, day, name in _DATED_WEEKDAY.findall(text)
+    }
+    if {year for year, *_rest in dated} != {titled + 1}:
+        return titled
+    if all(month == 1 for _year, month, _day, _name in dated):
+        return titled
+    try:
+        right = all(
+            datetime.date(year, month, day).weekday() == weekday
+            for year, month, day, weekday in dated
+        )
+    except ValueError:
+        return titled
+    return titled + 1 if right else titled
+
+
 def read_document(
     layout: PdfWordLayout,
     settlement_param: str,
@@ -7468,7 +7501,9 @@ def read_document(
             "This town's calendar is not supported: the text of its PDF cannot "
             "be read (it names no year).",
         )
-    number = since.year if since else int(year[1]) if year else 0
+    number = since.year if since else 0
+    if since is None and year:
+        number = _calendar_year(text, int(year[1]))
     title = _PDF_TITLE.search(text)
     # "Szeged (Felsőváros – Fodorkert)": the part in brackets names districts.
     heading = title[1].split("(")[0] if title else ""
@@ -8214,6 +8249,49 @@ def choose_districts(
     return [row for row in rows if not row[2] or (row[1], row[2]) in chosen]
 
 
+def _choose_or_ask(
+    rows: list[tuple[datetime.date, str, str]],
+    wanted: str | None,
+    argument: str,
+    silent: AbstractSet[str],
+) -> list[tuple[datetime.date, str, str]]:
+    """:func:`choose_districts`, suggesting whole answers where a part is known.
+
+    A street may tell the mixed district alone (Gyula). The answers offered
+    then keep that part and name the others too, so any of them is complete.
+    """
+    try:
+        return choose_districts(rows, wanted, argument, silent)
+    except SourceArgumentRequiredWithSuggestions as error:
+        districts: dict[str, set[str]] = {}
+        for _when, kind, group in rows:
+            if group:
+                districts.setdefault(kind, set()).add(group)
+        if silent:
+            districts.setdefault(MIXED, set()).update(silent)
+
+        def names(value: str) -> set[str]:
+            return {
+                _key(re.sub(rf"^\s*{MIXED}\s*:", "", part, flags=re.IGNORECASE))
+                for part in value.split(";")
+            } - {""}
+
+        known = names(wanted or "")
+        whole = [
+            answer
+            for answer in _complete_districts(rows, districts, argument, silent)
+            if known <= names(answer)
+        ]
+        if not known or not whole:
+            raise
+        raise SourceArgumentRequiredWithSuggestions(
+            argument,
+            "this names the district of some waste types only; choose the answer "
+            "that names all of yours",
+            whole,
+        ) from error
+
+
 # More answers than this are no help in a list.
 _MAX_COMBINATIONS = 200
 
@@ -8834,7 +8912,7 @@ class GridCalendarParser(Parser["list[IcsEvent]"]):
             chosen = wanted or document.street_district
             if not chosen and document.needs_number and any(g for _d, _k, g in rows):
                 raise self._number_needed(street)
-            for when, kind, group in choose_districts(
+            for when, kind, group in _choose_or_ask(
                 rows,
                 _names_for(chosen, rows, document.silent, kinds_of),
                 self.district or "district",

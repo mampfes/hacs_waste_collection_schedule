@@ -3831,3 +3831,49 @@ def test_a_missing_hungarian_district_suggests_complete_answers(rows, offered):
     assert list(error.value.suggestions) == offered
     for answer in offered:
         assert grid.choose_districts(dated, answer)
+
+
+@pytest.mark.parametrize(
+    ("dated", "year"),
+    [
+        # Végegyháza 2027, titled "2026. évi hulladéknaptár".
+        (
+            "2027. 01. 01., péntek ÁTTÉVE 2027. 01. 02. szombatra\n"
+            "2027. 12. 24. péntek ÁTTÉVE 2027. 12. 22., szerdára",
+            2027,
+        ),
+        ("2027. 01. 01., péntek ÁTTÉVE 2027. 01. 02. szombatra", 2026),
+        ("2026. 12. 25. péntek ÁTTÉVE 2027. 02. 01. hétfőre", 2026),
+        ("2027. 12. 24. csütörtök ÁTTÉVE 2027. 12. 22. szerdára", 2026),
+        ("2027. 13. 24. péntek", 2026),
+        ("", 2026),
+    ],
+)
+def test_a_hungarian_calendar_titled_with_the_year_before(dated, year):
+    from waste_collection_schedule.service import HuCalendarGrid as grid
+
+    assert grid._calendar_year(dated, 2026) == year
+
+
+def test_a_partly_known_hungarian_district_suggests_whole_answers():
+    """A Gyula street tells the mixed district only."""
+    from waste_collection_schedule.exceptions import (
+        SourceArgumentRequiredWithSuggestions,
+    )
+    from waste_collection_schedule.service import HuCalendarGrid as grid
+
+    rows = [
+        (datetime.date(2027, 1, 4), kind, name)
+        for kind, names in (
+            (grid.SELECTIVE, ("Sz1", "Sz2")),
+            (grid.MIXED, ("K-1", "K-2")),
+            (grid.GREEN, ("Z1",)),
+        )
+        for name in names
+    ]
+    with pytest.raises(SourceArgumentRequiredWithSuggestions) as error:
+        grid._choose_or_ask(rows, "K-2", "district", frozenset())
+    offered = list(error.value.suggestions)
+    assert offered == ["Sz1; K-2; Z1", "Sz2; K-2; Z1"]
+    for answer in offered:
+        assert grid._choose_or_ask(rows, answer, "district", frozenset())

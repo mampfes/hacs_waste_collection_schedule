@@ -381,6 +381,8 @@ class Source(BaseSource):
             "municipality": "Gyomaendrőd",
             "district": "K5; K3, K4, K5",
         },
+        # Its 2027 calendar is titled 2026.
+        "Végegyháza": {"municipality": "Végegyháza"},
     }
 
     ERROR_TEST_CASES: ClassVar[dict] = {
