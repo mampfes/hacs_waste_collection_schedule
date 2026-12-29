@@ -24150,6 +24150,30 @@
           "street_number": "Husnummeret ditt."
         }
       },
+      "args_ekostela_pl": {
+        "title": "Konfigurer kilde",
+        "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "area": "Area",
+          "municipality": "Kommune",
+          "weekday": "Weekday"
+        },
+        "data_description": {
+          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir."
+        }
+      },
+      "reconfigure_ekostela_pl": {
+        "title": "Konfigurer kilde på nytt",
+        "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "area": "Area",
+          "municipality": "Kommune",
+          "weekday": "Weekday"
+        },
+        "data_description": {}
+      },
       "args_eko_tom_pl": {
         "title": "Konfigurer kilde",
         "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",

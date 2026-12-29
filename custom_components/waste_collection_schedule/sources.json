@@ -43480,6 +43480,14 @@
       "id": "bochnia_gmina_pl"
     },
     {
+      "title": "Cieszyn",
+      "module": "ekostela_pl",
+      "default_params": {
+        "municipality": "Cieszyn"
+      },
+      "id": "ekostela_pl"
+    },
+    {
       "title": "Cikowice",
       "module": "bochnia_gmina_pl",
       "default_params": {
@@ -43540,6 +43548,12 @@
       "module": "ecoszczecin_pl",
       "default_params": {},
       "id": "ecoszczecin_pl"
+    },
+    {
+      "title": "Eko Stela",
+      "module": "ekostela_pl",
+      "default_params": {},
+      "id": "ekostela_pl"
     },
     {
       "title": "EKO-REGION (Gmina Szczerc\u00f3w)",
@@ -44554,10 +44568,26 @@
       "id": "ecoharmonogram_pl"
     },
     {
+      "title": "Ha\u017clach",
+      "module": "ekostela_pl",
+      "default_params": {
+        "municipality": "Ha\u017clach"
+      },
+      "id": "ekostela_pl"
+    },
+    {
       "title": "Hemar (ichisystem.eu)",
       "module": "ichisystem_eu",
       "default_params": {},
       "id": "ichisystem_eu"
+    },
+    {
+      "title": "Istebna",
+      "module": "ekostela_pl",
+      "default_params": {
+        "municipality": "Istebna"
+      },
+      "id": "ekostela_pl"
     },
     {
       "title": "I\u0142\u017ca",
@@ -44938,6 +44968,14 @@
       "id": "sims_pl"
     },
     {
+      "title": "Skocz\u00f3w",
+      "module": "ekostela_pl",
+      "default_params": {
+        "municipality": "Skocz\u00f3w"
+      },
+      "id": "ekostela_pl"
+    },
+    {
       "title": "SmiecioPlan",
       "module": "smiecioplan_pl",
       "default_params": {},
@@ -45092,6 +45130,14 @@
       "module": "wieliczka_kiedyodpady_pl",
       "default_params": {},
       "id": "wieliczka_kiedyodpady_pl"
+    },
+    {
+      "title": "Wis\u0142a",
+      "module": "ekostela_pl",
+      "default_params": {
+        "municipality": "Wis\u0142a"
+      },
+      "id": "ekostela_pl"
     },
     {
       "title": "Wola Nieszkowska",

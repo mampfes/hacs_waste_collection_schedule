@@ -5822,6 +5822,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Bydgoszcz Pronatura](/doc/source/pronatura_bydgoszcz_pl.md) / pronatura.bydgoszcz.pl
 - [Cerekiew](/doc/source/bochnia_gmina_pl.md) / bochnia-gmina.pl
 - [Chełm](/doc/source/bochnia_gmina_pl.md) / bochnia-gmina.pl
+- [Cieszyn](/doc/source/ekostela_pl.md) / ekostela.pl/harmonogram-wywozu-odpadow
 - [Cikowice](/doc/source/bochnia_gmina_pl.md) / bochnia-gmina.pl
 - [Czerwonak, Murowana Goślina, Oborniki](/doc/source/eko_tom_pl.md) / eko-tom.pl
 - [Czysty Region](/doc/source/czystyregion_pl.md) / czystyregion.pl
@@ -5831,6 +5832,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Ecoharmonogram](/doc/source/ecoharmonogram_pl.md) / ecoharmonogram.pl
 - [Ecoharmonogram.pl (generic)](/doc/source/ecoharmonogram_pl.md) / ecoharmonogram.pl
 - [EcoSzczecin](/doc/source/ecoszczecin_pl.md) / ecoszczecin.pl
+- [Eko Stela](/doc/source/ekostela_pl.md) / ekostela.pl/harmonogram-wywozu-odpadow
 - [EKO-REGION (Gmina Szczerców)](/doc/source/eko_region_pl.md) / eko-region.pl
 - [Ekoland Polska (Kraśnik area)](/doc/source/ekolandpolska_com_pl.md) / ekolandpolska.com.pl
 - [Gawłów](/doc/source/bochnia_gmina_pl.md) / bochnia-gmina.pl
@@ -5965,7 +5967,9 @@ If you already have enough information for your municipality/region, you are ver
 - [Gospodarka Odpadami - Starogard Gdański](/doc/source/sims_pl.md) / sisms.pl
 - [Grabina](/doc/source/bochnia_gmina_pl.md) / bochnia-gmina.pl
 - [Hajnówka](/doc/source/ecoharmonogram_pl.md) / ecoharmonogram.pl
+- [Hażlach](/doc/source/ekostela_pl.md) / ekostela.pl/harmonogram-wywozu-odpadow
 - [Hemar (ichisystem.eu)](/doc/source/ichisystem_eu.md) / harmonogram.ichisystem.eu/hemar
+- [Istebna](/doc/source/ekostela_pl.md) / ekostela.pl/harmonogram-wywozu-odpadow
 - [Iłża](/doc/source/ecoharmonogram_pl.md) / ecoharmonogram.pl
 - [Kiedy Odpady (kiedyodpady.pl)](/doc/source/kiedyodpady_pl.md) / kiedyodpady.pl
 - [Kiedy śmieci](/doc/source/kiedysmieci_info.md) / kiedysmieci.info
@@ -6018,6 +6022,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Rybnik](/doc/source/rybnik_pl.md) / rybnik.eu
 - [Siedlec](/doc/source/bochnia_gmina_pl.md) / bochnia-gmina.pl
 - [SISMS.pl / BLISKO](/doc/source/sims_pl.md) / sisms.pl
+- [Skoczów](/doc/source/ekostela_pl.md) / ekostela.pl/harmonogram-wywozu-odpadow
 - [SmiecioPlan](/doc/source/smiecioplan_pl.md) / smiecioplan.pl
 - [Sopot](/doc/source/smiecioplan_pl.md) / smiecioplan.pl
 - [Stanisławice](/doc/source/bochnia_gmina_pl.md) / bochnia-gmina.pl
@@ -6041,6 +6046,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Warsaw](/doc/source/warszawa19115_pl.md) / warszawa19115.pl
 - [Wieliczka](/doc/source/kiedyodpady_pl.md) / wieliczka.kiedyodpady.pl
 - [Wieliczka Kiedy Odpady (Deprecated)](/doc/source/wieliczka_kiedyodpady_pl.md) / wieliczka.kiedyodpady.pl
+- [Wisła](/doc/source/ekostela_pl.md) / ekostela.pl/harmonogram-wywozu-odpadow
 - [Wola Nieszkowska](/doc/source/bochnia_gmina_pl.md) / bochnia-gmina.pl
 - [Wrocław](/doc/source/ekosystem_wroc_pl.md) / ekosystem.wroc.pl
 - [Zatoka](/doc/source/bochnia_gmina_pl.md) / bochnia-gmina.pl

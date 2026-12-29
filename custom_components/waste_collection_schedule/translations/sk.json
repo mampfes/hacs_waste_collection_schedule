@@ -24150,6 +24150,30 @@
           "street_number": "Vaše číslo domu."
         }
       },
+      "args_ekostela_pl": {
+        "title": "Konfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "area": "Area",
+          "municipality": "Obec",
+          "weekday": "Weekday"
+        },
+        "data_description": {
+          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom."
+        }
+      },
+      "reconfigure_ekostela_pl": {
+        "title": "Znovu nakonfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "area": "Area",
+          "municipality": "Obec",
+          "weekday": "Weekday"
+        },
+        "data_description": {}
+      },
       "args_eko_tom_pl": {
         "title": "Konfigurovať zdroj",
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",

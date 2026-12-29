@@ -5671,6 +5671,14 @@
     },
     "urls": {}
   },
+  "ekostela_pl": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/ekostela_pl.md",
+    "howto": {
+      "en": "Open https://ekostela.pl/harmonogram-wywozu-odpadow and choose your municipality and area. For Cieszyn choose your Rejon from the street list in the 'odpady segregowane' PDF and your weekday group from the 'odpady zmieszane' PDF. For Hażlach, Wisła and Skoczów choose the area whose PDF street list contains your street; for Wisła's 'Centrum i Obłaziec' choose (Boczna) or (1 Maja) by the first street in the PDF link. For Istebna choose the village and street group whose list contains your street. The source reads the current and next year's schedules from the Eko Stela page. Wisła's additional summer collections for hotel/mixed-use properties are included with the mixed and segregated rounds. Cieszyn's special collection is reported as bulky, hazardous, electronics and textiles.",
+      "pl": "Otwórz https://ekostela.pl/harmonogram-wywozu-odpadow i wybierz gminę oraz obszar. Dla Cieszyna wybierz Rejon z listy ulic w PDF 'odpady segregowane' oraz grupę dni tygodnia z PDF 'odpady zmieszane'. Dla Hażlacha, Wisły i Skoczowa wybierz obszar, którego lista ulic zawiera Twoją ulicę; dla Wisły 'Centrum i Obłaziec' wybierz (Boczna) lub (1 Maja) według listy ulic w treści linku. Dla Istebnej wybierz miejscowość i grupę ulic zawierającą Twój adres. Źródło odczytuje harmonogramy z bieżącego i przyszłego roku ze strony Eko Stela. Dodatkowe letnie odbiory dla nieruchomości mieszanych w Wiśle są dołączone do odpadów zmieszanych i segregowanych. Specjalny odbiór w Cieszynie jest zgłaszany jako odpady wielkogabarytowe, niebezpieczne, elektroniczne i tekstylia."
+    },
+    "urls": {}
+  },
   "eko_tom_pl": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/eko_tom_pl.md",
     "howto": {},
