@@ -13,7 +13,7 @@ import asyncio
 import json
 import os
 import sys
-from datetime import date, datetime
+from datetime import date, datetime, time
 from unittest.mock import Mock
 
 import homeassistant.util.dt as dt_util
@@ -108,3 +108,30 @@ def test_event_uid_is_a_unique_json_serializable_string():
     assert all(isinstance(uid, str) for uid in uids)
     assert len(set(uids)) == len(uids)
     assert json.loads(json.dumps(uids)) == uids
+
+
+@pytest.mark.parametrize(
+    ("end_time", "expected_end"),
+    [(time(17, 30), (17, 30)), (None, (17, 0))],
+)
+def test_collection_with_times_is_a_timed_event(end_time, expected_end):
+    collection = Collection(date(2026, 11, 5), "Textiles")
+    collection.set_times(time(16, 0), end_time)
+    # times survive the coordinator's cache
+    collection = type(collection).from_storage_dict(collection.as_storage_dict())
+    aggregator = Mock()
+    aggregator.get_upcoming.return_value = [collection]
+    calendar = WasteCollectionCalendar(
+        aggregator=aggregator, name="Test", unique_id="test_calendar"
+    )
+
+    event = calendar.event
+
+    assert (event.start, event.end) == (_local(5, 16), _local(5, *expected_end))
+    assert collection.as_dict()["start_time"] == "16:00"
+
+
+def test_all_day_collection_stores_no_times():
+    collection = COLLECTIONS[0]
+    assert "start_time" not in collection.as_storage_dict()
+    assert "start_time" not in collection.as_dict()

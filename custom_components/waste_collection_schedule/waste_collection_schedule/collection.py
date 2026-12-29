@@ -86,6 +86,9 @@ class Collection:
         self._picture: str | None = None
         self._location: str | None = None
         self._description: str | None = None
+        # None means an all-day collection.
+        self._start_time: datetime.time | None = None
+        self._end_time: datetime.time | None = None
         self._original_label: str | None = None
         self._bin_label: str | None = None
         # True only when _description was filled in by a transformer's
@@ -175,6 +178,26 @@ class Collection:
         return self._description
 
     @property
+    def start_time(self) -> datetime.time | None:
+        """Local start time; None means an all-day collection."""
+        return self._start_time
+
+    @property
+    def end_time(self) -> datetime.time | None:
+        return self._end_time
+
+    def set_times(
+        self, start: datetime.time | None, end: datetime.time | None = None
+    ) -> None:
+        """Set the time window of a collection that is not all-day."""
+        self._start_time = start
+        self._end_time = end if start is not None else None
+
+    def _times_dict(self) -> dict[str, str]:
+        times = {"start_time": self._start_time, "end_time": self._end_time}
+        return {k: v.strftime("%H:%M") for k, v in times.items() if v is not None}
+
+    @property
     def original_label(self) -> str | None:
         """Provider label for filtering and metadata, independent of description."""
         return self._original_label
@@ -259,6 +282,7 @@ class Collection:
             d["location"] = self._location
         if self.description is not None:
             d["description"] = self.description
+        d.update(self._times_dict())
         return d
 
     # State that as_dict() (the display view) drops but customize and the
@@ -294,6 +318,8 @@ class Collection:
                 "names": wt.names,
             },
             **{k: getattr(self, f"_{k}") for k in self._STORED_STATE},
+            # optional keys: all-day entries are stored as before
+            **self._times_dict(),
         }
 
     @staticmethod
@@ -309,6 +335,12 @@ class Collection:
         c = Collection(datetime.date.fromisoformat(d["date"]), waste_type)
         for k in Collection._STORED_STATE:
             setattr(c, f"_{k}", d[k])
+        c.set_times(
+            *(
+                datetime.time.fromisoformat(d[k]) if k in d else None
+                for k in ("start_time", "end_time")
+            )
+        )
         return c
 
     def __getitem__(self, key):
