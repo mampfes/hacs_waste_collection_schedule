@@ -16,9 +16,9 @@ downloads the box's newest "Hulladéknaptár <year>". The shared
 or area; this module only picks the block and adds the weekly general waste.
 
 Kecskemét has a table of its districts instead, read by
-``service.KecskemetCalendar``. A town whose calendar cannot be read for sure is
-reported as not supported: Szeged links a calendar per postcode, and Mindszent,
-Kalocsa and Kiskunhalas print several weekdays into one table.
+``service.KecskemetCalendar``. ``service.DtkhTownCalendar`` reads the towns whose
+waste types have weekdays of their own. Szeged links a calendar per postcode and is
+reported as not supported; it has a source of its own (``szegedihulladek_hu``).
 """
 
 import datetime
@@ -47,9 +47,9 @@ from waste_collection_schedule.exceptions import (
 from waste_collection_schedule.parsers import (
     PdfTextFragment,
     PdfWordLayout,
-    PdfWordLayoutParser,
 )
 from waste_collection_schedule.preprocessors import GridBlock, PdfRoundMonthGrid
+from waste_collection_schedule.service import DtkhTownCalendar as towns
 from waste_collection_schedule.service import KecskemetCalendar as kecskemet
 from waste_collection_schedule.step_hints import StepHints
 from waste_collection_schedule.transformers import ICSTransformer
@@ -381,9 +381,16 @@ def _weekly(year: int, weekday: int) -> list[datetime.date]:
 
 
 def _rows(
-    layouts: list[PdfWordLayout], source: BaseSource | None = None
+    layouts: list[Any], source: BaseSource | None = None
 ) -> Iterator[tuple[datetime.date, str]]:
     params = source.params if source else {}
+    try:
+        town = towns.town_rows(layouts[0], params)
+    except ValueError as error:
+        raise _not_supported(params) from error
+    if town is not None:
+        yield from town
+        return
     if lookups.normalize_loose(params.get("city") or "") == _KECSKEMET:
         yield from kecskemet.read_kecskemet(layouts[0].words, params.get("district"))
         return
@@ -393,7 +400,7 @@ def _rows(
     block = _select(blocks, params)
     layout = layouts[0]
     # One round of one block runs on one weekday. Rows of several weekdays
-    # read into one block (Mindszent prints its weekdays inside the table)
+    # read into one block (a town that prints its weekdays inside the table)
     # would give the household another weekday's dates.
     for label in (SELECTIVE, PAPER, GREEN):
         days = Counter(date.weekday() for date, row in block.rows if row == label)
@@ -487,6 +494,22 @@ class Source(BaseSource):
             "city": "kecskemet",
             "district": "Társasházi Belváros",
         },
+        "Dunapataj Szelid": {"city": "Dunapataj", "district": "Szelid, hétfő"},
+        "Gyál": {"city": "Gyál", "street": "Ady E. u."},
+        "Kalocsa": {
+            "city": "Kalocsa",
+            "district": "Vegyes: hétfő; zöld: kedd; szelektív: páros csütörtök",
+        },
+        "Kiskunhalas": {
+            "city": "Kiskunhalas",
+            "district": "Vegyes: hétfő; zöld: kedd",
+            "street": "Avar utca (páratlan hétfő)",
+        },
+        "Mindszent": {
+            "city": "Mindszent",
+            "district": "Vegyes: szerda; szelektív: péntek",
+        },
+        "Paks": {"city": "Paks", "district": "Vegyes: péntek; szelektív: kedd"},
     }
 
     ERROR_TEST_CASES: ClassVar[dict] = {
@@ -507,6 +530,20 @@ class Source(BaseSource):
 
     STEP_HINTS = StepHints(
         places={
+            ("Kalocsa", "Kiskunhalas", "Mindszent", "Paks"): {
+                "district": {
+                    "en": (
+                        "The calendar does not say which streets have which day. "
+                        "Choose the line with the days on which each waste is collected "
+                        "from you (vegyes = mixed, szelektív = selective, zöld = garden "
+                        "waste)."
+                    ),
+                    "hu": (
+                        "A naptár nem írja meg, melyik utcában melyik nap van. Azt a "
+                        "sort válaszd, amelyikben a te napjaid vannak."
+                    ),
+                }
+            },
             "Kecskemét": {
                 "district": {
                     "en": (
@@ -524,12 +561,12 @@ class Source(BaseSource):
         },
         street={
             "en": (
-                "Choose your street. If you leave it empty, the garden waste dates "
-                "are not shown."
+                "Choose your street. Where it can be left empty, the garden waste dates "
+                "are not shown without it."
             ),
             "hu": (
-                "Válaszd ki az utcádat. Ha üresen hagyod, a zöldhulladék dátumai "
-                "nem jelennek meg."
+                "Válaszd ki az utcádat. Ahol üresen is hagyható, ott nélküle a "
+                "zöldhulladék dátumai nem jelennek meg."
             ),
         },
     )
@@ -556,9 +593,12 @@ class Source(BaseSource):
             'collected: add the weekday in brackets, e.g. "Petőfiváros (szerda)", '
             'or several, "(hétfő, csütörtök)"; without it general waste is left '
             "out.\n\n"
-            "Not supported: calendars with another layout (Szeged, Kalocsa, "
-            "Kiskunhalas, Mindszent) or with a misprinted one (Dunapataj, "
-            "Sándorfalva, Újszentiván), and Gyál, whose calendar is not a PDF."
+            "In Dunapataj, Kalocsa, Kiskunhalas, Mindszent and Paks the calendar does "
+            "not say which streets have which day: choose as district the line with "
+            "your own days. In Gyál and Kiskunhalas choose your street too, as the "
+            "calendar's street list writes it.\n\n"
+            "Not supported: Szeged (use the source of Szegedi Hulladékgazd. Nonprofit "
+            "Kft.) and the misprinted 2026 calendars of Sándorfalva and Újszentiván."
         ),
         "hu": (
             "A települést úgy írd be, ahogy a https://dtkh.hu/telepules oldalon "
@@ -580,10 +620,13 @@ class Source(BaseSource):
             "hulladékot, ezért tedd mögé zárójelben a napot, például „Petőfiváros "
             "(szerda)”, vagy ha több van, „(hétfő, csütörtök)”. Enélkül a vegyes "
             "hulladék kimarad.\n\n"
-            "A forrás nem kezeli azokat a naptárakat, amelyek más felépítésűek "
-            "(Szeged, Kalocsa, Kiskunhalas, Mindszent), vagy hibásan van nyomtatva "
-            "(Dunapataj, Sándorfalva, Újszentiván), és Gyált sem, mert annak a "
-            "naptára nem PDF."
+            "Dunapataj, Kalocsa, Kiskunhalas, Mindszent és Paks naptára nem írja meg, "
+            "melyik utcában melyik nap van: a „Körzet” mezőben azt a sort válaszd, "
+            "amelyikben a te napjaid vannak. Gyálon és Kiskunhalason az utcát is add "
+            "meg, úgy, ahogy a naptár utcalistája írja.\n\n"
+            "A forrás nem kezeli Szegedet (ahhoz a Szegedi Hulladékgazd. Nonprofit "
+            "Kft. forrását használd), sem Sándorfalva és Újszentiván hibásan "
+            "nyomtatott 2026-os naptárát."
         ),
     }
 
@@ -602,7 +645,7 @@ class Source(BaseSource):
             ),
         ),
     )
-    parse = PdfWordLayoutParser(min_words=100)
+    parse = towns.LayoutParser(min_words=100)
     preprocess = staticmethod(_rows)
     transform = ICSTransformer(
         type_value_map={

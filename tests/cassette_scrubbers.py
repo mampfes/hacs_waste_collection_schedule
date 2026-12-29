@@ -1206,6 +1206,27 @@ def _hu_calendar(interactions: list[dict], args: dict[str, Any], today: str) -> 
         interaction["content_b64"] = base64.b64encode(trimmed).decode("ascii")
 
 
+def _dtkh_hu(interactions: list[dict], args: dict[str, Any], today: str) -> None:
+    """Like the others, and only the slides' text of Gyál's presentation."""
+    from io import BytesIO
+    from zipfile import ZIP_DEFLATED, ZipFile
+
+    _hu_calendar(interactions, args, today)
+    for interaction in interactions:
+        raw = base64.b64decode(interaction["content_b64"])
+        if not raw.startswith(b"PK"):
+            continue
+        output = BytesIO()
+        with (
+            ZipFile(BytesIO(raw)) as archive,
+            ZipFile(output, "w", ZIP_DEFLATED) as kept,
+        ):
+            for name in archive.namelist():
+                if re.fullmatch(r"ppt/slides/slide\d+\.xml", name):
+                    kept.writestr(name, archive.read(name))
+        interaction["content_b64"] = base64.b64encode(output.getvalue()).decode("ascii")
+
+
 def _bfhullkft_hu(interactions: list[dict], args: dict[str, Any], today: str) -> None:
     """Keep the case's own street table; of the other 30 the heading and one row.
 
@@ -1244,6 +1265,7 @@ SCRUBBERS: dict[str, Scrubber] = {
     "collectviridis_hu": _hu_calendar,
     "delkom_hu": _hu_calendar,
     "dkkozuzemi_hu": _hu_calendar,
+    "dtkh_hu": _dtkh_hu,
     "eakhulladek_hu": _hu_calendar,
     "geo_tapolca_hu": _hu_calendar,
     "godihulladek_hu": _hu_calendar,
