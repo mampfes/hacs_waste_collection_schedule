@@ -1,0 +1,55 @@
+{
+  "recorded_at": "2026-12-28",
+  "interactions": [
+    {
+      "key": "GET https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates 2dec2693b2",
+      "method": "GET",
+      "url": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates",
+      "final_url": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?SingleLine=3750+Williams+Blvd+SW%2C+Cedar+Rapids%2C+IA+52404&outSR=%7B%22wkid%22%3A+4326%7D&maxLocations=1&f=json&outFields=Addr_type",
+      "body": "{\"params\":[[\"SingleLine\",\"3750 Williams Blvd SW, Cedar Rapids, IA 52404\"],[\"f\",\"json\"],[\"maxLocations\",\"1\"],[\"outFields\",\"Addr_type\"],[\"outSR\",\"{\\\"wkid\\\": 4326}\"]]}",
+      "status": 200,
+      "encoding": "UTF-8",
+      "headers": {
+        "Date": "Tue, 29 Dec 2026 01:03:44 GMT",
+        "Content-Type": "application/json;charset=UTF-8",
+        "Content-Length": "243",
+        "Connection": "keep-alive",
+        "X-Content-Type-Options": "nosniff",
+        "Server": "ArcGIS Online",
+        "ETag": "\"536ee629\"",
+        "Content-Encoding": "gzip",
+        "Cache-Control": "max-age=300",
+        "X-Cached": "MISS",
+        "Vary": "Origin,Accept-Encoding",
+        "Strict-Transport-Security": "max-age=63072000"
+      },
+      "content_b64": "eyJzcGF0aWFsUmVmZXJlbmNlIjp7IndraWQiOjQzMjYsImxhdGVzdFdraWQiOjQzMjZ9LCJjYW5kaWRhdGVzIjpbeyJhZGRyZXNzIjoiMzc1MCBXaWxsaWFtcyBCbHZkIFNXLCBDZWRhciBSYXBpZHMsIElvd2EsIDUyNDA0IiwibG9jYXRpb24iOnsieCI6LTkxLjcyMzUyODU0NzA4NCwieSI6NDEuOTU1NDc0MzU1MjM3fSwic2NvcmUiOjEwMCwiYXR0cmlidXRlcyI6eyJBZGRyX3R5cGUiOiJQb2ludEFkZHJlc3MifSwiZXh0ZW50Ijp7InhtaW4iOi05MS43MjQ1Mjg1NDcwODQsInltaW4iOjQxLjk1NDQ3NDM1NTIzNywieG1heCI6LTkxLjcyMjUyODU0NzA4NCwieW1heCI6NDEuOTU2NDc0MzU1MjM3fX1dfQ=="
+    },
+    {
+      "key": "GET https://crgis.cedar-rapids.org/arcgisserver/rest/services/SolidWaste/Solid_Waste_Editing_Layers/MapServer/1/query 7945aa962d",
+      "method": "GET",
+      "url": "https://crgis.cedar-rapids.org/arcgisserver/rest/services/SolidWaste/Solid_Waste_Editing_Layers/MapServer/1/query",
+      "final_url": "https://crgis.cedar-rapids.org/arcgisserver/rest/services/SolidWaste/Solid_Waste_Editing_Layers/MapServer/1/query?outFields=DayOfWeek&returnGeometry=false&f=json&geometry=%7B%22x%22%3A+-91.723528547084%2C+%22y%22%3A+41.955474355237%7D&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&inSR=4326",
+      "body": "{\"params\":[[\"f\",\"json\"],[\"geometry\",\"{\\\"x\\\": -91.723528547084, \\\"y\\\": 41.955474355237}\"],[\"geometryType\",\"esriGeometryPoint\"],[\"inSR\",\"4326\"],[\"outFields\",\"DayOfWeek\"],[\"returnGeometry\",\"false\"],[\"spatialRel\",\"esriSpatialRelIntersects\"]]}",
+      "status": 200,
+      "encoding": "UTF-8",
+      "headers": {
+        "Date": "Tue, 29 Dec 2026 01:03:45 GMT",
+        "Content-Type": "application/json; charset=UTF-8",
+        "Content-Length": "150",
+        "Connection": "keep-alive",
+        "Server": "cloudflare",
+        "Cache-Control": "must-revalidate,max-age=0,public",
+        "Content-Encoding": "gzip",
+        "ETag": "\"86ed3023\"",
+        "Vary": "Origin, accept-encoding",
+        "X-Content-Type-Options": "nosniff",
+        "X-Powered-By": "ASP.NET",
+        "Set-Cookie": "AGS_ROLES=\"sym-gcm|1|Nv8MuV5kUWdqrd_nLPHvfA==|avsZGRriAfAEi3fumXqlM6CAMGRusrkAQLLNYwyg\"; Version=1; Max-Age=60; Expires=Tue, 29 Dec 2026 01:04:44 GMT; Path=/arcgisserver/rest; Secure; HttpOnly",
+        "cf-cache-status": "DYNAMIC",
+        "CF-RAY": "a714e300cdf06d2a-OMA"
+      },
+      "content_b64": "eyJkaXNwbGF5RmllbGROYW1lIjoiRGF5T2ZXZWVrIiwiZmllbGRBbGlhc2VzIjp7IkRheU9mV2VlayI6IkRheU9mV2VlayJ9LCJmaWVsZHMiOlt7Im5hbWUiOiJEYXlPZldlZWsiLCJ0eXBlIjoiZXNyaUZpZWxkVHlwZVN0cmluZyIsImFsaWFzIjoiRGF5T2ZXZWVrIiwibGVuZ3RoIjoyNTV9XSwiZmVhdHVyZXMiOlt7ImF0dHJpYnV0ZXMiOnsiRGF5T2ZXZWVrIjoiVHVlc2RheSJ9fV19"
+    }
+  ]
+}
