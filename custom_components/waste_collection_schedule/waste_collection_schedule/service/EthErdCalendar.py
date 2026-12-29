@@ -1,11 +1,13 @@
 """EthErdCalendar retrieval and parsing, using the pipeline HTTP session."""
 
 import datetime
+import logging
 import re
 from typing import Any
 
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.exceptions import (
+    SourceArgumentException,
     SourceArgumentNotFound,
     SourceArgumentNotFoundWithSuggestions,
 )
@@ -20,6 +22,9 @@ CITY_SLUG_MAP = {
     "ráckeresztúr": "rackeresztur",
 }
 HTML_BASE_URL = "https://www.eth-erd.hu/storage/uploads/{slug}.html"
+# ".../erdzoldhulladek/2026/telepveglegesfinalerd20265.js"
+_YEAR_IN_URL = re.compile(r"/(20\d\d)/(telepvegleges[a-z]+)\1\d*\.js$")
+_LOGGER = logging.getLogger(__name__)
 
 
 def _parse_date(date_str: str) -> datetime.date | None:
@@ -61,10 +66,46 @@ class _CalendarClient:
         telepvegleges_url = cdn_scripts[0]
         r2 = session.get(telepvegleges_url, timeout=60)
         r2.raise_for_status()
-        return r2
+        responses = [r2]
+        following = self._next_year(telepvegleges_url)
+        if following is not None:
+            responses.append(following)
+        return responses
 
-    def parse(self, response):
-        js_content = response.text
+    def _next_year(self, url: str) -> Any:
+        """The next year's data, before the provider's page links it.
+
+        Its files are published beside the current ones some weeks earlier
+        (".../2026/telepveglegesfinaltarnok2026.js",
+        ".../2027/telepveglegesfinaltarnok20272.js": a corrected file gets a
+        further digit). Asked for from December on, and as long as the page
+        stays on a past year.
+        """
+        found = _YEAR_IN_URL.search(url)
+        if found is None:
+            return None
+        year = int(found[1]) + 1
+        if (datetime.date.today() + datetime.timedelta(days=31)).year < year:
+            return None
+        base = f"{url[: found.start()]}/{year}/{found[2]}{year}"
+        for revision in ("5", "4", "3", "2", ""):
+            response = self._session.get(f"{base}{revision}.js", timeout=60)
+            if response.status_code == 200:
+                return response
+        return None
+
+    def parse(self, responses):
+        # The page's own year decides whether the street is known; the next one
+        # may spell it differently.
+        entries = self._entries(responses[0].text)
+        for response in responses[1:]:
+            try:
+                entries += self._entries(response.text)
+            except SourceArgumentException as error:
+                _LOGGER.warning("The next year's calendar is left out: %s", error)
+        return entries
+
+    def _entries(self, js_content: str) -> list[dict]:
         available_streets = re.findall("telep === '([^']+)'", js_content)
         if not available_streets:
             raise SourceArgumentNotFound(
@@ -96,11 +137,14 @@ class _CalendarClient:
             if d is None:
                 continue
             for css_class in classes:
+                # The class names say "mixed only" and "mixed + selective", but
+                # the page colours its "Szelektív" days with the first and its
+                # "Kommunális" days with the second (Diósd: selective every
+                # second Saturday, mixed on Fridays), as its PDFs do.
                 if css_class == "csakkomm":
-                    entries.append({"date": d, "type": "Communal"})
+                    entries.append({"date": d, "type": "Selective"})
                 elif css_class == "kommszel":
                     entries.append({"date": d, "type": "Communal"})
-                    entries.append({"date": d, "type": "Selective"})
                 elif re.match("week\\d+$", css_class) or css_class == "kommzold":
                     entries.append({"date": d, "type": "Green"})
                     if css_class == "kommzold":
