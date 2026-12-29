@@ -3784,3 +3784,25 @@ def test_text_pages_read_like_pypdfs():
     assert any("3 4 m" in str(entry) for entry in expected)
     assert any("in a form" in str(entry) for entry in expected)
     assert read(text_pages(output.getvalue())) == expected
+
+
+@pytest.mark.parametrize(
+    ("dated", "year"),
+    [
+        # Végegyháza 2027, titled "2026. évi hulladéknaptár".
+        (
+            "2027. 01. 01., péntek ÁTTÉVE 2027. 01. 02. szombatra\n"
+            "2027. 12. 24. péntek ÁTTÉVE 2027. 12. 22., szerdára",
+            2027,
+        ),
+        ("2027. 01. 01., péntek ÁTTÉVE 2027. 01. 02. szombatra", 2026),
+        ("2026. 12. 25. péntek ÁTTÉVE 2027. 02. 01. hétfőre", 2026),
+        ("2027. 12. 24. csütörtök ÁTTÉVE 2027. 12. 22. szerdára", 2026),
+        ("2027. 13. 24. péntek", 2026),
+        ("", 2026),
+    ],
+)
+def test_a_hungarian_calendar_titled_with_the_year_before(dated, year):
+    from waste_collection_schedule.service import HuCalendarGrid as grid
+
+    assert grid._calendar_year(dated, 2026) == year
