@@ -64,7 +64,7 @@ def _settlement_page(response: Any, *_keys: Any, **params: Any) -> str:
 
 @final
 class Source(BaseSource):
-    TITLE = "Balatonalmádi Kommunális és Szolgáltató Nonprofit Kft. (BALKOM)"
+    TITLE = "BALKOM Balatonalmádi Nonprofit Kft."
     DESCRIPTION = (
         "Source for BALKOM waste calendars: Balatonalmádi, Balatonfűzfő, "
         "Balatonakarattya, Alsóörs, Lovas and Királyszentistván in Veszprém "

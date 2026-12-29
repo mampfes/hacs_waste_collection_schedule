@@ -18,7 +18,7 @@ from waste_collection_schedule.transformers import RowTransformer
 
 @final
 class Source(BaseSource):
-    TITLE = "AKSD Debrecen"
+    TITLE = "A.K.S.D. Városgazd. Kft. (Debrecen)"
     DESCRIPTION = (
         "Source for waste collection in Debrecen, Hungary, provided by A.K.S.D. Kft."
     )

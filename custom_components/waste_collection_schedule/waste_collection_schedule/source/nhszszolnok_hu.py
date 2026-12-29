@@ -121,7 +121,7 @@ def _calendars(response: Any, *_keys: Any, **params: Any) -> list[str]:
 
 @final
 class Source(BaseSource):
-    TITLE = "NHSZ Szolnok Közszolgáltató Nonprofit Kft."
+    TITLE = "NHSZ Szolnok Nonprofit Kft."
     DESCRIPTION = (
         "Source for NHSZ Szolnok Nonprofit Kft. waste calendars: "
         "settlements around Szolnok and Balassagyarmat in Jász-Nagykun-Szolnok, "

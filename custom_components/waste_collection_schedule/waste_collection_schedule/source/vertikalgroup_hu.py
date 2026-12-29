@@ -142,7 +142,7 @@ def _documents(response: Any, *keys: Any, **params: Any) -> list[str]:
 
 @final
 class Source(BaseSource):
-    TITLE = "VERTIKAL Group Nyrt. and Alisca Terra Regionális Hulladékgazdálkodási Nonprofit Kft."  # codespell:ignore vertikal
+    TITLE = "VERTIKAL Group Nyrt. és Alisca Terra Nonprofit Kft."  # codespell:ignore vertikal
     DESCRIPTION = (
         "Source for the per-settlement waste calendars of VERTIKAL Group Nyrt.: "  # codespell:ignore vertikal
         "its areas in Pest, Nógrád, Komárom-Esztergom and Fejér county and the "

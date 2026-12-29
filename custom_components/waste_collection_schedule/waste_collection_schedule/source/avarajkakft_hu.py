@@ -78,10 +78,10 @@ def _street_tables(response: Any, settlement: object) -> list[str]:
 
 @final
 class Source(BaseSource):
-    TITLE = "AVAR AJKA Városgazdálkodási és Hulladékgazdálkodási Közszolgáltató Nonprofit Kft."
+    TITLE = "AVAR AJKA Nonprofit Kft."
     DESCRIPTION = (
-        "Source for AVAR AJKA Városgazdálkodási és Hulladékgazdálkodási Közszolgáltató Nonprofit Kft. waste calendars: Ajka, Devecser "
-        "and the surrounding settlements in Veszprém county, Hungary."
+        "Source for AVAR AJKA Nonprofit Kft. waste calendars: Ajka, Devecser and the "
+        "surrounding settlements in Veszprém county, Hungary."
     )
     URL = "https://www.avarajkakft.hu"
     COUNTRY = "hu"
