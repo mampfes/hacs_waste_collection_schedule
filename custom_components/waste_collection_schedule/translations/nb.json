@@ -4324,6 +4324,7 @@
         "data": {
           "calendar_title": "Kalendernavn",
           "hausnummer": "Husnummer",
+          "kundennummer": "Kundenummer",
           "ort": "Sted",
           "strasse": "Gate"
         },
@@ -4340,6 +4341,7 @@
         "data": {
           "calendar_title": "Kalendernavn",
           "hausnummer": "Husnummer",
+          "kundennummer": "Kundenummer",
           "ort": "Sted",
           "strasse": "Gate"
         },

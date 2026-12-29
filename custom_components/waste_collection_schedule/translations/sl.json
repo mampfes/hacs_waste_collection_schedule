@@ -4322,6 +4322,7 @@
         "data": {
           "calendar_title": "Calendar Title",
           "hausnummer": "Hišna številka",
+          "kundennummer": "Šifra stranke",
           "ort": "Mesto",
           "strasse": "Ulica"
         },
@@ -4338,6 +4339,7 @@
         "data": {
           "calendar_title": "Calendar Title",
           "hausnummer": "Hišna številka",
+          "kundennummer": "Šifra stranke",
           "ort": "Mesto",
           "strasse": "Ulica"
         },

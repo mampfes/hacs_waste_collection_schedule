@@ -4324,6 +4324,7 @@
         "data": {
           "calendar_title": "Egutegiaren izenburua",
           "hausnummer": "Etxe-zenbakia",
+          "kundennummer": "Bezero-zenbakia",
           "ort": "Herria",
           "strasse": "Kalea"
         },
@@ -4340,6 +4341,7 @@
         "data": {
           "calendar_title": "Egutegiaren izenburua",
           "hausnummer": "Etxe-zenbakia",
+          "kundennummer": "Bezero-zenbakia",
           "ort": "Herria",
           "strasse": "Kalea"
         },

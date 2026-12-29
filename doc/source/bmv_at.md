@@ -16,6 +16,7 @@ waste_collection_schedule:
         ort: ORT
         strasse: STRASSE
         hausnummer: HAUSNUMMER
+        kundennummer: KUNDENNUMMER
 ```
 
 ### Configuration Variables
@@ -29,6 +30,9 @@ waste_collection_schedule:
 **hausnummer**  
 *(string) (required)*
 
+**kundennummer**  
+*(string) (optional)*
+
 ## Example
 
 ```yaml
@@ -40,3 +44,7 @@ waste_collection_schedule:
         strasse: HAUSNUMMER
         hausnummer: 9
 ```
+
+## How to get the source arguments
+
+Select your village, street and house number as listed on bmv.at. The customer number is only needed if the website asks for it after you have selected your address.

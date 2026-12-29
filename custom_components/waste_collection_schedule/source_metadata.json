@@ -1086,7 +1086,10 @@
   },
   "bmv_at": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/bmv_at.md",
-    "howto": {},
+    "howto": {
+      "de": "Ort, Straße und Hausnummer wie auf bmv.at auswählen. Die Kundennummer ist nur nötig, wenn die Website nach Auswahl der Adresse danach fragt.",
+      "en": "Select your village, street and house number as listed on bmv.at. The customer number is only needed if the website asks for it after you have selected your address."
+    },
     "urls": {}
   },
   "ics_kremsstadt_umweltverbaende_at": {

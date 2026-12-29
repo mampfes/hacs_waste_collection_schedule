@@ -4324,6 +4324,7 @@
         "data": {
           "calendar_title": "Naziv kalendara",
           "hausnummer": "Kućni broj",
+          "kundennummer": "Broj korisnika",
           "ort": "Grad",
           "strasse": "Ulica"
         },
@@ -4340,6 +4341,7 @@
         "data": {
           "calendar_title": "Naziv kalendara",
           "hausnummer": "Kućni broj",
+          "kundennummer": "Broj korisnika",
           "ort": "Grad",
           "strasse": "Ulica"
         },

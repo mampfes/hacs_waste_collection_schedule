@@ -4324,6 +4324,7 @@
         "data": {
           "calendar_title": "Nome Calendario",
           "hausnummer": "Numero civico",
+          "kundennummer": "Numero cliente",
           "ort": "Città",
           "strasse": "Via"
         },
@@ -4340,6 +4341,7 @@
         "data": {
           "calendar_title": "Nome Calendario",
           "hausnummer": "Numero civico",
+          "kundennummer": "Numero cliente",
           "ort": "Città",
           "strasse": "Via"
         },

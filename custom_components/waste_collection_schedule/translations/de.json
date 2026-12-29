@@ -4324,6 +4324,7 @@
         "data": {
           "calendar_title": "Kalender Titel",
           "hausnummer": "Hausnummer",
+          "kundennummer": "Kundennummer",
           "ort": "Stadt",
           "strasse": "Straße"
         },
@@ -4340,6 +4341,7 @@
         "data": {
           "calendar_title": "Kalender Titel",
           "hausnummer": "Hausnummer",
+          "kundennummer": "Kundennummer",
           "ort": "Stadt",
           "strasse": "Straße"
         },
