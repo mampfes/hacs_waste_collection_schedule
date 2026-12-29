@@ -56,6 +56,7 @@ from waste_collection_schedule.choices import PagedNames, SuggestedChoices
 from waste_collection_schedule.config_params import cascading_select
 from waste_collection_schedule.exceptions import SourceArgumentNotFound
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.step_hints import StepHints
 from waste_collection_schedule.transformers import ICSTransformer
 
 _POSTS_URL = "https://delkom.hu/wp-json/wp/v2/posts"
@@ -182,6 +183,42 @@ class Source(BaseSource):
             lambda source: [_SETTLEMENT_POSTS],
             pick=_settlements,
         )
+    )
+
+    STEP_HINTS = StepHints(
+        places={
+            "Pécs": {
+                "confirm": {
+                    "en": "The garden waste dates are not shown for Pécs.",
+                    "hu": "Pécsen a zöldhulladék dátumai nem jelennek meg.",
+                }
+            },
+            "Barcs": {
+                "confirm": {
+                    "en": (
+                        "For a few streets of Barcs only some waste types have dates, "
+                        "because the calendar splits them or spells them in two ways."
+                    ),
+                    "hu": (
+                        "Néhány barcsi utcánál csak egyes hulladékfajták dátumai jelennek "
+                        "meg, mert a naptár megosztja vagy kétféleképpen írja őket."
+                    ),
+                }
+            },
+        },
+        municipality={
+            "en": (
+                "Choose your settlement. Outlying parts have entries of their own, "
+                "e.g. 'Pellérd-Szőlőhegy'. If the collection days differ by street "
+                "or district, the next step asks for yours."
+            ),
+            "hu": (
+                "Válaszd ki a településedet. A külső településrészek külön "
+                "szerepelnek, például „Pellérd-Szőlőhegy”. Ha a gyűjtési napok "
+                "utcánként vagy körzetenként eltérnek, a következő lépésben azt is "
+                "kiválaszthatod."
+            ),
+        },
     )
 
     HOWTO: ClassVar[dict] = {

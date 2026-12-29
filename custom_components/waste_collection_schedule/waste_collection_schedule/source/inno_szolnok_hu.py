@@ -33,6 +33,7 @@ from waste_collection_schedule.choices import SuggestedChoices
 from waste_collection_schedule.config_params import cascading_select
 from waste_collection_schedule.exceptions import SourceArgumentNotFoundWithSuggestions
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.step_hints import StepHints
 from waste_collection_schedule.transformers import ICSTransformer
 
 _HOME_URL = "https://www.inno-szolnok.hu/"
@@ -126,6 +127,8 @@ class Source(BaseSource):
         ),
     )
     get_choices = SuggestedChoices()
+
+    STEP_HINTS = StepHints()
 
     HOWTO: ClassVar[dict] = {
         "en": (

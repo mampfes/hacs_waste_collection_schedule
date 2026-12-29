@@ -32,6 +32,7 @@ from waste_collection_schedule.exceptions import (
     SourceArgumentRequiredWithSuggestions,
 )
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.step_hints import StepHints
 from waste_collection_schedule.transformers import ICSTransformer
 
 _CALENDARS_URL = "https://www.kozszolg.hu/index.php/hulladekgyujtes-szallitas"
@@ -122,6 +123,23 @@ class Source(BaseSource):
         ),
     )
     get_choices = SuggestedChoices()
+
+    STEP_HINTS = StepHints(
+        places={
+            "Pápa": {
+                "district": {
+                    "en": (
+                        "Only the outer districts have a calendar with dates, the town "
+                        "itself has none."
+                    ),
+                    "hu": (
+                        "Dátumos naptára csak a külső városrészeknek van, magának a "
+                        "városnak nincs."
+                    ),
+                }
+            },
+        },
+    )
 
     HOWTO: ClassVar[dict] = {
         "en": (

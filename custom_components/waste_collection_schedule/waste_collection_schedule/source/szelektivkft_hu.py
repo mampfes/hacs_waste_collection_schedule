@@ -59,6 +59,7 @@ from waste_collection_schedule.choices import SuggestedChoices
 from waste_collection_schedule.config_params import cascading_select
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.service import HuStreetTable as tables
+from waste_collection_schedule.step_hints import StepHints
 from waste_collection_schedule.transformers import ICSTransformer
 
 _SETTLEMENTS_URL = "https://szelektivkft.hu/telepulesek"
@@ -169,55 +170,83 @@ class Source(BaseSource):
             ("street", field_terms.STREET),
         ),
     )
-    get_choices = SuggestedChoices()
+    # (Eger's street is asked for first, so its error never names the housing.)
+    get_choices = SuggestedChoices(offers={"district": {"Eger": ("társasházas",)}})
+
+    STEP_HINTS = StepHints(
+        places={
+            "Eger": {
+                "district": {
+                    "en": (
+                        "This is for blocks of flats ('társasházas') only: leave it empty for a family house."
+                    ),
+                    "hu": (
+                        "Ez csak a társasházakra vonatkozik: ha családi házban laksz, hagyd üresen."
+                    ),
+                }
+            },
+            "Domony": {
+                "district": {
+                    "en": "'Domonyvölgy' covers the whole village.",
+                    "hu": "A „Domonyvölgy” az egész falura érvényes.",
+                }
+            },
+        },
+    )
 
     HOWTO: ClassVar[dict] = {
         "en": (
             "Enter your settlement as listed on https://szelektivkft.hu/telepulesek "
-            "(accents optional, e.g. 'Szirák'). Leave 'District' empty unless your "
-            "town's calendar has several districts or programmes; then enter the "
-            "full printed name (e.g. Bátonyterenye: 'Kisterenye' or 'Nagybátony, "
-            "Maconka'; Vizslás: 'Vizslás' or 'Vizslás-Újlak'; Domony: "
-            "'Domonyvölgy', which covers the whole village). Where each waste type "
-            "has its own names, give one per type separated by ';' (Jászberény: "
-            "'B. program; 3. program'; Heves: 'SZ1; Z1'). Where the mixed waste "
-            "day depends on the street, also enter 'Street' as printed in the "
-            "calendar's street list to add the mixed waste dates: Bátonyterenye, "
-            "Heves, Pásztó and Salgótarján (with 'District'), Lőrinci, Tura (with "
-            "'District'; nothing is returned without the street) and Hatvan "
-            "(the street is required there). Pásztó needs one name per waste "
-            "type, e.g. 'Pásztó; Pásztó-Kelet' or 'Pásztó; Pásztó-Nyugat', or "
-            "'Mátrakeresztes, Hasznos'. In Salgótarján enter the bare name "
-            "(e.g. 'Petőfi'). Eger needs 'Street' (e.g. 'Blaskovics utca'); "
-            "enter 'District' 'társasházas' if you live in a block of flats "
-            "(their green waste follows the family houses' list). In "
-            "Jászapáti, Jászárokszállás, Jászkisér and Jászladány enter "
-            "'Street' to add the mixed waste dates (in Jászapáti and "
-            "Jászárokszállás also the green waste days of your route)."
+            "(accents optional, e.g. 'Szirák').\n\n"
+            "Leave 'District' empty unless your town's calendar has several "
+            "districts or programmes; then enter the full printed name (e.g. "
+            "Bátonyterenye: 'Kisterenye' or 'Nagybátony, Maconka'; Vizslás: "
+            "'Vizslás' or 'Vizslás-Újlak'; Domony: 'Domonyvölgy', which covers the "
+            "whole village).\n\n"
+            "Where each waste type has its own names, give one per type separated "
+            "by ';' (Jászberény: 'B. program; 3. program'; Heves: 'SZ1; Z1').\n\n"
+            "Where the mixed waste day depends on the street, also enter 'Street' "
+            "as printed in the calendar's street list to add the mixed waste dates: "
+            "Bátonyterenye, Heves, Pásztó and Salgótarján (with 'District'), "
+            "Lőrinci, Tura (with 'District'; nothing is returned without the "
+            "street) and Hatvan (the street is required there).\n\n"
+            "Pásztó needs one name per waste type, e.g. 'Pásztó; Pásztó-Kelet' or "
+            "'Pásztó; Pásztó-Nyugat', or 'Mátrakeresztes, Hasznos'.\n\n"
+            "In Salgótarján enter the bare name (e.g. 'Petőfi').\n\n"
+            "Eger needs 'Street' (e.g. 'Blaskovics utca'); enter 'District' "
+            "'társasházas' if you live in a block of flats (their green waste "
+            "follows the family houses' list).\n\n"
+            "In Jászapáti, Jászárokszállás, Jászkisér and Jászladány enter 'Street' "
+            "to add the mixed waste dates (in Jászapáti and Jászárokszállás also "
+            "the green waste days of your route)."
         ),
         "hu": (
             "A települést úgy írd be, ahogy a https://szelektivkft.hu/telepulesek "
-            "oldalon szerepel (az ékezetek elhagyhatók), például „Szirák”. A „Körzet” "
-            "mezőt csak akkor töltsd ki, ha a településed naptárában több körzet vagy "
-            "program van: ekkor a teljes nevet írd be, ahogy a naptárban áll. "
-            "Bátonyterenye: „Kisterenye” vagy „Nagybátony, Maconka”. Vizslás: "
-            "„Vizslás” vagy „Vizslás-Újlak”. Domony: „Domonyvölgy”, ez az egész "
-            "falura érvényes. Ha hulladékfajtánként más a név, mindegyikhez adj meg "
-            "egyet, pontosvesszővel elválasztva (Jászberény: „B. program; 3. "
-            "program”, Heves: „SZ1; Z1”). Ahol a vegyes hulladék napja utcánként más, "
-            "a dátumokhoz az „Utca” mezőt is töltsd ki, úgy, ahogy a naptár "
-            "utcajegyzékében áll: Bátonyterenyén, Hevesen, Pásztón és Salgótarjánban "
-            "(a „Körzet” mellett), Lőrinciben, Turán (a „Körzet” mellett; utca nélkül "
-            "semmi sem jelenik meg) és Hatvanban (itt az utca kötelező). Pásztón "
-            "hulladékfajtánként egy név kell: „Pásztó; Pásztó-Kelet”, „Pásztó; "
-            "Pásztó-Nyugat” vagy „Mátrakeresztes, Hasznos”. Salgótarjánban az utcának "
-            "csak a nevét írd be, például „Petőfi”. Egerben az „Utca” kötelező, "
-            "például „Blaskovics utca”; ha társasházban laksz, írd a „Körzet” mezőbe: "
-            "„társasházas” (a zöldhulladék napjai ekkor is a családi házak listája "
-            "szerint alakulnak). Jászapátin, Jászárokszálláson, Jászkiséren és "
-            "Jászladányban a vegyes hulladék dátumaihoz töltsd ki az „Utca” mezőt "
-            "(Jászapátin és Jászárokszálláson a járatod zöldhulladékos napjai is így "
-            "jelennek meg)."
+            "oldalon szerepel (az ékezetek elhagyhatók), például „Szirák”.\n\n"
+            "A „Körzet” mezőt csak akkor töltsd ki, ha a településed naptárában "
+            "több körzet vagy program van: ekkor a teljes nevet írd be, ahogy a "
+            "naptárban áll.\n\n"
+            "- Bátonyterenye: „Kisterenye” vagy „Nagybátony, Maconka”.\n"
+            "- Vizslás: „Vizslás” vagy „Vizslás-Újlak”.\n"
+            "- Domony: „Domonyvölgy”, ez az egész falura érvényes.\n\n"
+            "Ha hulladékfajtánként más a név, mindegyikhez adj meg egyet, "
+            "pontosvesszővel elválasztva (Jászberény: „B. program; 3. program”, "
+            "Heves: „SZ1; Z1”).\n\n"
+            "Ahol a vegyes hulladék napja utcánként más, a dátumokhoz az „Utca” "
+            "mezőt is töltsd ki, úgy, ahogy a naptár utcajegyzékében áll: "
+            "Bátonyterenyén, Hevesen, Pásztón és Salgótarjánban (a „Körzet” "
+            "mellett), Lőrinciben, Turán (a „Körzet” mellett; utca nélkül semmi sem "
+            "jelenik meg) és Hatvanban (itt az utca kötelező).\n\n"
+            "Pásztón hulladékfajtánként egy név kell: „Pásztó; Pásztó-Kelet”, "
+            "„Pásztó; Pásztó-Nyugat” vagy „Mátrakeresztes, Hasznos”.\n\n"
+            "Salgótarjánban az utcának csak a nevét írd be, például „Petőfi”.\n\n"
+            "Egerben az „Utca” kötelező, például „Blaskovics utca”; ha társasházban "
+            "laksz, írd a „Körzet” mezőbe: „társasházas” (a zöldhulladék napjai "
+            "ekkor is a családi házak listája szerint alakulnak).\n\n"
+            "Jászapátin, Jászárokszálláson, Jászkiséren és Jászladányban a vegyes "
+            "hulladék dátumaihoz töltsd ki az „Utca” mezőt (Jászapátin és "
+            "Jászárokszálláson a járatod zöldhulladékos napjai is így jelennek "
+            "meg)."
         ),
     }
 

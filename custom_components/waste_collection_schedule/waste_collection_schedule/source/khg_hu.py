@@ -34,6 +34,7 @@ from waste_collection_schedule.config_params import cascading_select
 from waste_collection_schedule.exceptions import SourceArgumentNotFoundWithSuggestions
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.service import KaposvarTable as town
+from waste_collection_schedule.step_hints import StepHints
 from waste_collection_schedule.transformers import ICSTransformer
 
 _HOME_URL = "https://www.khg.hu/"
@@ -142,6 +143,20 @@ class Source(BaseSource):
         ),
     )
     get_choices = SuggestedChoices()
+
+    STEP_HINTS = StepHints(
+        places={
+            "Kaposvár": {
+                "street": {
+                    "en": "If your street is split by house number, choose your part.",
+                    "hu": (
+                        "Ha az utcád házszám szerint több részre oszlik, a te részedet "
+                        "válaszd."
+                    ),
+                }
+            },
+        },
+    )
 
     HOWTO: ClassVar[dict] = {
         "en": (

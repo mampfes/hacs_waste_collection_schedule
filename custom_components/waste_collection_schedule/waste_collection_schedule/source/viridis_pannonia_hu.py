@@ -37,6 +37,7 @@ from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.choices import SuggestedChoices
 from waste_collection_schedule.config_params import cascading_select
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.step_hints import StepHints
 from waste_collection_schedule.transformers import ICSTransformer
 
 _CALENDARS_URL = "https://www.nfv-pannonia.hu/aktualis/hulladekszallitasi-naptarak/"
@@ -86,6 +87,17 @@ class Source(BaseSource):
         ),
     )
     get_choices = SuggestedChoices()
+
+    STEP_HINTS = StepHints(
+        places={
+            "Nagyatád": {
+                "district": {
+                    "en": "One of the names gives the mixed waste day: it has to be your part of town, or 'Társasházak' for a block of flats.",
+                    "hu": "Az egyik név a vegyes hulladék napját adja meg, ott a te városrészed vagy a „Társasházak” szerepeljen.",
+                }
+            },
+        },
+    )
 
     HOWTO: ClassVar[dict] = {
         "en": (

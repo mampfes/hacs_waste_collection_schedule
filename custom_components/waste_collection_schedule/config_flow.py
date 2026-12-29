@@ -1417,8 +1417,8 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
                             )
                         }
                     ),
-                    description_placeholders=self._get_description_placeholders(
-                        self._id
+                    description_placeholders=self._cascade_placeholders(
+                        module.Source, field
                     ),
                 )
             # A level with no options does not apply to this selection
@@ -1434,6 +1434,27 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
         # so the ordinary form keeps all of them editable.
         self._finish_cascade(complete=bool(self._cascade_selections))
         return None
+
+    def _cascade_placeholders(self, source_cls, field: str) -> dict[str, str]:
+        """The texts of one level's view: its hint, where the source has any.
+
+        The HOWTO says how to type what this view offers as a list, so a source
+        with ``STEP_HINTS`` shows those here and links the rest.
+        """
+        placeholders = self._get_description_placeholders(self._id)
+        hints = getattr(source_cls, "STEP_HINTS", None)
+        if hints is not None:
+            language = self.hass.config.language
+            hint = hints.step(
+                field,
+                self._cascade_selections,
+                self._cascade_offered.values(),
+                self._cascade_optional,
+                language,
+            )
+            link = hints.details(self._source, language)
+            placeholders["howto"] = f"{hint}\n\n{link}\n\n"
+        return placeholders
 
     def _finish_cascade(self, complete: bool) -> None:
         """Leave the wizard, carrying the levels answered so far.
@@ -1515,7 +1536,9 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
             for field in omitted
             if field in self._cascade_selections
         ]
-        return "\n".join(lines)
+        hints = getattr(module.Source, "STEP_HINTS", None)
+        note = hints.closing(self._cascade_selections, language) if hints else ""
+        return "\n".join(lines) + (f"\n\n{note}" if note else "")
 
     # Step 3: User fills in source arguments
     async def async_step_args(self, args_input=None) -> ConfigFlowResult:

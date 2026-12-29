@@ -39,6 +39,7 @@ from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import cascading_select
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.step_hints import NO_MIXED_DATES, StepHints
 from waste_collection_schedule.transformers import ICSTransformer
 
 _HOME_URL = "https://home.collectviridis.hu/"
@@ -114,6 +115,24 @@ class Source(BaseSource):
             ("district", field_terms.DISTRICT),
             ("street", field_terms.STREET),
         ),
+    )
+
+    STEP_HINTS = StepHints(
+        places={
+            "Solymár": {
+                "district": {
+                    "en": "The mixed waste of the housing estate is also collected on Friday.",
+                    "hu": "A lakótelepről pénteken is elviszik a vegyes hulladékot.",
+                }
+            },
+            "Budakeszi": {
+                "street": {
+                    "en": "Without the street, only the garden waste dates are shown here.",
+                    "hu": "Utca nélkül itt csak a zöldhulladék dátumai jelennek meg.",
+                }
+            },
+            ("Bicske", "Dorog"): {"confirm": NO_MIXED_DATES},
+        },
     )
 
     HOWTO: ClassVar[dict] = {

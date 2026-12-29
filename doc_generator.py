@@ -21,6 +21,9 @@ import yaml
 # phrasing used in the existing hand-written files (e.g. "(string)"). Listed
 # explicitly (rather than defaulting silently) so a new widget is a visible
 # omission here. The map widgets yield either separate coordinates or a mapping.
+# For the further languages of a guidance text.
+_LANGUAGE_NAMES: dict[str, str] = {"de": "Deutsch", "hu": "Magyar"}
+
 _WIDGET_TYPE: dict[str, str] = {
     "map": "float",
     "location": "mapping",
@@ -268,6 +271,15 @@ def render_source_doc(source_id: str, source_cls: Any) -> str:
         lines.append("")
         lines.append(howto_text.strip())
         lines.append("")
+        # The wizard of a source with STEP_HINTS shows a sentence per step and
+        # links here for the rest, so the other languages are needed too.
+        if getattr(source_cls, "STEP_HINTS", None) is not None:
+            for language, text in sorted(howto.items()):
+                if text and text != howto_text:
+                    lines.append(f"### {_LANGUAGE_NAMES.get(language, language)}")
+                    lines.append("")
+                    lines.append(text.strip())
+                    lines.append("")
 
     # Single trailing newline, like the hand-written files.
     return "\n".join(lines).rstrip("\n") + "\n"

@@ -37,6 +37,7 @@ from waste_collection_schedule.choices import SuggestedChoices
 from waste_collection_schedule.config_params import cascading_select
 from waste_collection_schedule.exceptions import Localized, SourceArgumentException
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.step_hints import StepHints
 from waste_collection_schedule.transformers import ICSTransformer
 
 _CALENDARS_URL = "https://kisalfoldikhk.hu/hulladeknaptarak/"
@@ -140,6 +141,17 @@ class Source(BaseSource):
         ),
     )
     get_choices = SuggestedChoices()
+
+    STEP_HINTS = StepHints(
+        places={
+            "Rajka": {
+                "confirm": {
+                    "en": "Only the mixed waste dates are shown for Rajka.",
+                    "hu": "Rajkán csak a vegyes hulladék dátumai jelennek meg.",
+                }
+            },
+        },
+    )
 
     HOWTO: ClassVar[dict] = {
         "en": (

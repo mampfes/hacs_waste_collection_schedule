@@ -26,6 +26,7 @@ import datetime
 import logging
 import re
 from collections.abc import Iterator, Sequence
+from itertools import combinations
 from typing import NamedTuple
 
 from waste_collection_schedule import lookups, recurrence
@@ -38,6 +39,7 @@ from waste_collection_schedule.parsers import PdfTextFragment
 _LOGGER = logging.getLogger(__name__)
 
 TOWN = "Kecskemét"
+_WORKDAYS = ("hétfő", "kedd", "szerda", "csütörtök", "péntek")
 SELECTIVE = "selective"
 GREEN = "green"
 TREE = "tree"
@@ -168,6 +170,20 @@ def read_districts(
     return year, districts
 
 
+def _with_weekdays(name: str) -> list[str]:
+    """The answers a district can be given as.
+
+    The calendar does not tell the mixed waste day, so it is a part of the
+    answer. Blocks of flats ("Társasházi Belváros") are served twice a week.
+    """
+    answers = [name, *(f"{name} ({day})" for day in _WORKDAYS)]
+    if name.casefold().startswith("társasház"):
+        answers += [
+            f"{name} ({', '.join(pair)})" for pair in combinations(_WORKDAYS, 2)
+        ]
+    return answers
+
+
 def read_kecskemet(
     words: Sequence[PdfTextFragment], district: object
 ) -> Iterator[tuple[datetime.date, str]]:
@@ -179,7 +195,7 @@ def read_kecskemet(
         raise SourceArgumentRequiredWithSuggestions(
             "district",
             "in Kecskemét the collection days depend on the district",
-            suggestions,
+            [answer for name in suggestions for answer in _with_weekdays(name)],
         )
     chosen = _DAYS.search(wanted)
     found = districts.get(_key(wanted[: chosen.start()] if chosen else wanted))
@@ -195,10 +211,7 @@ def read_kecskemet(
             raise SourceArgumentNotFoundWithSuggestions(
                 "district",
                 wanted,
-                [
-                    f"{found.name} ({day})"
-                    for day in ("hétfő", "kedd", "szerda", "csütörtök", "péntek")
-                ],
+                [f"{found.name} ({day})" for day in _WORKDAYS],
             )
         date = datetime.date(year, 1, 1)
         date += datetime.timedelta((weekday - date.weekday()) % 7)

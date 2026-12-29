@@ -35,6 +35,7 @@ from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.choices import SuggestedChoices
 from waste_collection_schedule.config_params import cascading_select
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.step_hints import STREETS_IN_CALENDAR, StepHints
 from waste_collection_schedule.transformers import ICSTransformer
 
 _CALENDARS_URL = (
@@ -121,35 +122,55 @@ class Source(BaseSource):
     )
     get_choices = SuggestedChoices()
 
+    STEP_HINTS = StepHints(
+        places={
+            "Ajka": {
+                "district": STREETS_IN_CALENDAR,
+                "street": {
+                    "en": (
+                        "'(egyéni)' stands for family houses, '(társasházak)' for blocks of "
+                        "flats."
+                    ),
+                    "hu": (
+                        "Az „(egyéni)” a családi házakat jelöli, a „(társasházak)” a "
+                        "társasházakat."
+                    ),
+                },
+            },
+            "Devecser": {"district": STREETS_IN_CALENDAR},
+        },
+    )
+
     HOWTO: ClassVar[dict] = {
         "en": (
             "Enter your settlement as listed under 'Hulladéknaptárak' on "
-            "https://www.avarajkakft.hu (accents optional, e.g. 'Adorjánháza'). "
+            "https://www.avarajkakft.hu (accents optional, e.g. 'Adorjánháza').\n\n"
             "Leave 'District' empty except in Ajka and Devecser, whose calendar "
             "lists the streets of each district on its second page. Enter both "
             "district names in full, as printed, separated by ';': in Ajka the "
-            "selective ('SZ1' .. 'SZ4') and the green waste district ('Z1 és Z3' "
-            "or 'Z2 és Z4'), e.g. 'SZ1; Z1 és Z3'; in Devecser the selective "
-            "and the mixed waste district, e.g. 'SZ1; V1' or 'SZ2; V2'. For "
-            "Ajka's mixed waste days enter 'Street' exactly as printed in the "
+            "selective ('SZ1' .. 'SZ4') and the green waste district ('Z1 és Z3' or "
+            "'Z2 és Z4'), e.g. 'SZ1; Z1 és Z3'; in Devecser the selective and the "
+            "mixed waste district, e.g. 'SZ1; V1' or 'SZ2; V2'.\n\n"
+            "For Ajka's mixed waste days enter 'Street' exactly as printed in the "
             "'Ajka - vegyes, háztartási hulladék' table (an undated list), "
-            "including '(egyéni)', '(társasházak)' or a house range, e.g. "
-            "'Ady Endre utca' or 'Alkotmány utca (egyéni)'."
+            "including '(egyéni)', '(társasházak)' or a house range, e.g. 'Ady "
+            "Endre utca' or 'Alkotmány utca (egyéni)'."
         ),
         "hu": (
             "A települést úgy írd be, ahogy a https://www.avarajkakft.hu oldalon a "
             "„Hulladéknaptárak” alatt szerepel (az ékezetek elhagyhatók), például "
-            "„Adorjánháza”. A „Körzet” mezőt hagyd üresen, kivéve Ajkán és "
-            "Devecserben: ott a naptár második oldala sorolja fel a körzetek utcáit. "
-            "Mindkét körzetet teljes névvel, pontosvesszővel elválasztva add meg. "
-            "Ajkán ez a szelektív („SZ1” – „SZ4”) és a zöldhulladék körzete („Z1 és "
-            "Z3” vagy „Z2 és Z4”), például „SZ1; Z1 és Z3”. Devecserben a szelektív "
-            "és a vegyes hulladék körzete: „SZ1; V1” vagy „SZ2; V2”. Az ajkai vegyes "
-            "hulladék napjaihoz az „Utca” mezőt is töltsd ki, pontosan úgy, ahogy az "
-            "„Ajka - vegyes, háztartási hulladék” táblázatban áll (ezen a listán "
-            "nincs dátum), az „(egyéni)” vagy „(társasházak)” jelöléssel, illetve a "
-            "házszámokkal együtt, például „Ady Endre utca” vagy „Alkotmány utca "
-            "(egyéni)”."
+            "„Adorjánháza”.\n\n"
+            "A „Körzet” mezőt hagyd üresen, kivéve Ajkán és Devecserben: ott a "
+            "naptár második oldala sorolja fel a körzetek utcáit. Mindkét körzetet "
+            "teljes névvel, pontosvesszővel elválasztva add meg. Ajkán ez a "
+            "szelektív („SZ1” – „SZ4”) és a zöldhulladék körzete („Z1 és Z3” vagy "
+            "„Z2 és Z4”), például „SZ1; Z1 és Z3”. Devecserben a szelektív és a "
+            "vegyes hulladék körzete: „SZ1; V1” vagy „SZ2; V2”.\n\n"
+            "Az ajkai vegyes hulladék napjaihoz az „Utca” mezőt is töltsd ki, "
+            "pontosan úgy, ahogy az „Ajka - vegyes, háztartási hulladék” "
+            "táblázatban áll (ezen a listán nincs dátum), az „(egyéni)” vagy "
+            "„(társasházak)” jelöléssel, illetve a házszámokkal együtt, például "
+            "„Ady Endre utca” vagy „Alkotmány utca (egyéni)”."
         ),
     }
 

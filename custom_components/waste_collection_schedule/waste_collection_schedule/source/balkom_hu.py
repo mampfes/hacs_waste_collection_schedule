@@ -37,6 +37,11 @@ from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.choices import SuggestedChoices
 from waste_collection_schedule.config_params import cascading_select
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.step_hints import (
+    NO_MIXED_DATES,
+    STREETS_IN_CALENDAR,
+    StepHints,
+)
 from waste_collection_schedule.transformers import ICSTransformer
 
 _INDEX_URL = "https://balkom.hu/hulladeknaptar-telepulesenkent/"
@@ -103,6 +108,19 @@ class Source(BaseSource):
         ),
     )
     get_choices = SuggestedChoices()
+
+    STEP_HINTS = StepHints(
+        places={
+            "Balatonalmádi": {"district": STREETS_IN_CALENDAR},
+            "Balatonfűzfő": {
+                "confirm": {
+                    "en": "The mixed waste dates are not shown for Fűzfőgyártelep.",
+                    "hu": "Fűzfőgyártelepen a vegyes hulladék dátumai nem jelennek meg.",
+                }
+            },
+            "Balatonakarattya": {"confirm": NO_MIXED_DATES},
+        },
+    )
 
     HOWTO: ClassVar[dict] = {
         "en": (

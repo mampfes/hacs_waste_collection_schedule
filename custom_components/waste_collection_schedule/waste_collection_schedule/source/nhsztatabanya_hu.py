@@ -49,6 +49,7 @@ from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.choices import SuggestedChoices
 from waste_collection_schedule.config_params import cascading_select
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.step_hints import StepHints
 from waste_collection_schedule.transformers import ICSTransformer
 
 _HOME_URL = "https://nhsztatabanya.hu/"
@@ -154,55 +155,85 @@ class Source(BaseSource):
     )
     get_choices = SuggestedChoices()
 
+    STEP_HINTS = StepHints(
+        places={
+            ("Komárom", "Tata", "Tatabánya", "Esztergom"): {
+                "street": {
+                    "en": (
+                        "The list gives the days of family houses; blocks of flats are "
+                        "served more often."
+                    ),
+                    "hu": (
+                        "A lista a családi házak napjait adja meg, a társasházaktól "
+                        "gyakrabban szállítanak."
+                    ),
+                }
+            },
+            "Vértesszőlős": {
+                "district": {
+                    "en": "This adds the mixed waste dates.",
+                    "hu": "Ettől jelennek meg a vegyes hulladék dátumai.",
+                }
+            },
+        },
+    )
+
     HOWTO: ClassVar[dict] = {
         "en": (
-            "Enter your settlement as listed on the yearly 'hulladéknaptárak' "
-            "page of https://nhsztatabanya.hu (accents optional, e.g. 'Tarján'). "
+            "Enter your settlement as listed on the yearly 'hulladéknaptárak' page "
+            "of https://nhsztatabanya.hu (accents optional, e.g. 'Tarján').\n\n"
             "'District' is needed only in Tata, Tatabánya, Tát, Komárom and "
-            "Esztergom: give the "
-            "full district name as the calendar prints it (case, accents and "
-            "punctuation ignored, partial names do not work), e.g. Tata: "
-            "'1. Körzet'; Tát: 'Tát-Kertváros' or 'Tát-Falu'; Tatabánya: "
+            "Esztergom: give the full district name as the calendar prints it "
+            "(case, accents and punctuation ignored, partial names do not work), "
+            "e.g. Tata: '1. Körzet'; Tát: 'Tát-Kertváros' or 'Tát-Falu'; Tatabánya: "
             "'Felsőgalla, Hatostelep, Mésztelep'; Komárom: 'Szőny' or "
-            "'Koppánymonostor'. Leave it empty to get the list of names. In "
-            "Vértesszőlős 'District' is optional: 'Vértesszőlős' or 'Baromállás "
-            "dűlő' adds the mixed waste dates. The "
-            "mixed waste day in Komárom, Esztergom, Tata and Tatabánya is returned "
-            "when you enter 'Street' as printed in the town's list on the 'Vegyes "
-            "hulladékszállítási napok' page (e.g. Komárom 'Balaton u.'). The "
-            "lists are undated documents of the provider and give the days of "
-            "family houses; blocks of flats have more. Esztergom needs two names separated by ';', the one of your "
-            "area in the selective table and the one in the garden waste table of "
-            "the newest calendar, e.g. 'Szentpál, Szentlázár, Kovácsi, Ripária, "
+            "'Koppánymonostor'. Leave it empty to get the list of names.\n\n"
+            "In Vértesszőlős 'District' is optional: 'Vértesszőlős' or 'Baromállás "
+            "dűlő' adds the mixed waste dates.\n\n"
+            "The mixed waste day in Komárom, Esztergom, Tata and Tatabánya is "
+            "returned when you enter 'Street' as printed in the town's list on the "
+            "'Vegyes hulladékszállítási napok' page (e.g. Komárom 'Balaton u.'). "
+            "The lists are undated documents of the provider and give the days of "
+            "family houses; blocks of flats have more.\n\n"
+            "Esztergom needs two names separated by ';', the one of your area in "
+            "the selective table and the one in the garden waste table of the "
+            "newest calendar, e.g. 'Szentpál, Szentlázár, Kovácsi, Ripária, "
             "Csalamádé, Kenderes, Diósvölgy;Hévíz, Örmény, Aranyhegy, Szentanna, "
             "Királyi város, Prímás sziget, Csutimonostor, Pilisszentlélek, "
             "Szentpál, Szentlázár, Kovácsi, Ripária, Csalamádé, Kenderes, "
-            "Diósvölgy'. Where the previous year's calendar prints a name "
-            "differently, only the newest year is returned."
+            "Diósvölgy'.\n\n"
+            "Where the previous year's calendar prints a name differently, only the "
+            "newest year is returned."
         ),
         "hu": (
             "A települést úgy írd be, ahogy a https://nhsztatabanya.hu oldalon, az "
-            "adott év „hulladéknaptárak” oldalán szerepel (az ékezetek elhagyhatók), "
-            "például „Tarján”. A „Körzet” mező csak Tatán, Tatabányán, Táton, "
-            "Komáromban és Esztergomban kell. A körzet teljes nevét írd be, ahogy a "
-            "naptárban áll (a kis- és nagybetű, az ékezet és az írásjel nem számít, "
-            "de a név egy része nem elég). Tata: „1. Körzet”. Tát: „Tát-Kertváros” "
-            "vagy „Tát-Falu”. Tatabánya: „Felsőgalla, Hatostelep, Mésztelep”. "
-            "Komárom: „Szőny” vagy „Koppánymonostor”. Ha üresen hagyod, megkapod a "
-            "nevek listáját. Vértesszőlősön a „Körzet” nem kötelező: a „Vértesszőlős” "
-            "vagy a „Baromállás dűlő” a vegyes hulladék dátumait adja hozzá. "
+            "adott év „hulladéknaptárak” oldalán szerepel (az ékezetek "
+            "elhagyhatók), például „Tarján”.\n\n"
+            "A „Körzet” mező csak Tatán, Tatabányán, Táton, Komáromban és "
+            "Esztergomban kell. A körzet teljes nevét írd be, ahogy a naptárban áll "
+            "(a kis- és nagybetű, az ékezet és az írásjel nem számít, de a név egy "
+            "része nem elég).\n\n"
+            "- Tata: „1. Körzet”.\n"
+            "- Tát: „Tát-Kertváros” vagy „Tát-Falu”.\n"
+            "- Tatabánya: „Felsőgalla, Hatostelep, Mésztelep”.\n"
+            "- Komárom: „Szőny” vagy „Koppánymonostor”.\n\n"
+            "Ha üresen hagyod, megkapod a nevek listáját.\n\n"
+            "Vértesszőlősön a „Körzet” nem kötelező: a „Vértesszőlős” vagy a "
+            "„Baromállás dűlő” a vegyes hulladék dátumait adja hozzá.\n\n"
             "Komáromban, Esztergomban, Tatán és Tatabányán a vegyes hulladék "
             "dátumaihoz az „Utca” mezőt is töltsd ki, úgy, ahogy a „Vegyes "
             "hulladékszállítási napok” oldalon a város listájában áll, például "
             "Komáromban „Balaton u.”. Ezeken a listákon nincs dátum, és a családi "
-            "házak napjait adják meg; a társasházaktól gyakrabban szállítanak. "
-            "Esztergomban két név kell pontosvesszővel elválasztva: a területed neve "
-            "a legújabb naptár szelektív táblázatából és a zöldhulladék táblázatából, "
-            "például „Szentpál, Szentlázár, Kovácsi, Ripária, Csalamádé, Kenderes, "
-            "Diósvölgy;Hévíz, Örmény, Aranyhegy, Szentanna, Királyi város, Prímás "
-            "sziget, Csutimonostor, Pilisszentlélek, Szentpál, Szentlázár, Kovácsi, "
-            "Ripária, Csalamádé, Kenderes, Diósvölgy”. Ha az előző évi naptár másképp "
-            "ír egy nevet, csak a legújabb év dátumai jelennek meg."
+            "házak napjait adják meg; a társasházaktól gyakrabban szállítanak.\n\n"
+            "Esztergomban két név kell pontosvesszővel elválasztva: a területed "
+            "neve a legújabb naptár szelektív táblázatából és a zöldhulladék "
+            "táblázatából, például „Szentpál, Szentlázár, Kovácsi, Ripária, "
+            "Csalamádé, Kenderes, Diósvölgy;Hévíz, Örmény, Aranyhegy, Szentanna, "
+            "Királyi város, Prímás sziget, Csutimonostor, Pilisszentlélek, "
+            "Szentpál, Szentlázár, Kovácsi, Ripária, Csalamádé, Kenderes, "
+            "Diósvölgy”.\n\n"
+            "Ha az előző évi naptár másképp ír egy nevet, csak a legújabb év "
+            "dátumai jelennek meg."
         ),
     }
 

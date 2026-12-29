@@ -16,6 +16,7 @@ from waste_collection_schedule.exceptions import (
     SourceArgumentNotFoundWithSuggestions,
     SourceArgumentRequiredWithSuggestions,
 )
+from waste_collection_schedule.step_hints import StepHints
 
 _STREETS = {"Ajka": ["Út 10.", "Út 2.", "Ács utca"], "Barcs": ["Fő utca"], "Csót": []}
 
@@ -198,3 +199,81 @@ def test_a_missing_hungarian_district_suggests_complete_answers(rows, offered):
     assert list(error.value.suggestions) == offered
     for answer in offered:
         assert grid.choose_districts(dated, answer)
+
+
+# --- the short texts above the lists -----------------------------------------
+
+_HINTS = StepHints(
+    places={
+        ("Eger", "Gyöngyös"): {"district": {"en": "Flats: T.", "hu": "Társasház: T."}},
+        "Tab": {"confirm": {"en": "No mixed waste.", "hu": "Nincs vegyes."}},
+    },
+    house_number={"en": "Your number.", "hu": "A számod."},
+)
+
+
+def test_a_hint_is_for_the_level_and_the_settlement():
+    first = _HINTS.step("municipality", {}, ["Eger", "Tab"], False, "hu")
+    assert first.startswith("Válaszd ki a településedet.")
+    needed = _HINTS.step(
+        "district", {"municipality": "Tab"}, ["I.", "II."], False, "hu"
+    )
+    assert needed == "Itt a gyűjtési napok körzetenként eltérnek. Válaszd ki a tiédet."
+    eger = _HINTS.step("district", {"municipality": "EGER"}, ["T"], True, "hu")
+    assert eger == "Válaszd ki a körzetedet. Társasház: T."
+    tab = _HINTS.step("district", {"municipality": "Tab"}, ["T"], True, "hu")
+    assert tab.startswith("Válaszd ki a körzetedet. Ha üresen hagyod")
+    # A language without the text gets the English one.
+    assert (
+        _HINTS.step("house_number", {"street": "x"}, [], False, "de") == "Your number."
+    )
+
+
+def test_a_district_per_waste_type_is_explained():
+    hint = _HINTS.step("district", {"municipality": "Elek"}, ["Sz1; Z1"], False, "en")
+    assert "separated by ';'" in hint
+
+
+def test_the_closing_view_tells_what_is_missing():
+    assert _HINTS.closing({"municipality": "Tab"}, "en") == "No mixed waste."
+    assert _HINTS.closing({"municipality": "Eger"}, "en") == ""
+
+
+def _sources_with_hints():
+    import importlib
+    import pkgutil
+
+    from waste_collection_schedule import source
+
+    for module in pkgutil.iter_modules(source.__path__):
+        if module.name.endswith("_hu"):
+            cls = importlib.import_module(f"{source.__name__}.{module.name}").Source
+            if getattr(cls, "STEP_HINTS", None) is not None:
+                yield pytest.param(cls, id=module.name)
+
+
+@pytest.mark.parametrize("source_cls", _sources_with_hints())
+def test_a_sources_hints_fit_its_levels(source_cls):
+    hints = source_cls.STEP_HINTS
+    levels = {
+        field
+        for param in source_cls.PARAMS
+        if param.widget == "cascading_select"
+        for field in param.fields
+    } | {"confirm"}
+    assert set(hints.levels) <= levels
+    for texts in hints.places.values():
+        assert set(texts) <= levels
+    for text in hints.texts():
+        assert set(text) >= {"en", "hu"}
+        assert all(0 < len(value) < 420 for value in text.values())
+
+
+def test_a_value_the_source_does_not_suggest_can_be_offered():
+    class Offering(_Town):
+        get_choices = SuggestedChoices(offers={"street": {"Csót": ["Tanya"]}})
+
+    offered = Offering.get_choices("street", {"municipality": "Csót"})
+    assert offered == ["Tanya"]
+    assert isinstance(offered, OptionalChoices)
+    assert Offering.get_choices("street", {"municipality": "Barcs"}) == ["Fő utca"]

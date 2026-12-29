@@ -38,6 +38,7 @@ from waste_collection_schedule.exceptions import (
     SourceArgumentNotFoundWithSuggestions,
 )
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.step_hints import StepHints
 from waste_collection_schedule.transformers import ICSTransformer
 
 _HOME_URL = "https://pelsokom.hu/"
@@ -217,6 +218,17 @@ class Source(BaseSource):
             lambda source: _NEWEST_LISTS(source)[1],
             pick=lambda response: _settlement(response, None, None)[:0:-1],
         )
+    )
+
+    STEP_HINTS = StepHints(
+        places={
+            "Tab": {
+                "confirm": {
+                    "en": "The mixed waste dates are not shown for Tab.",
+                    "hu": "Tabon a vegyes hulladék dátumai nem jelennek meg.",
+                }
+            },
+        },
     )
 
     HOWTO: ClassVar[dict] = {

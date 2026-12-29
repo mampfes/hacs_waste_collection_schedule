@@ -30,6 +30,7 @@ from waste_collection_schedule.exceptions import (
 )
 from waste_collection_schedule.service import DunakesziCalendar as dunakeszi
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.step_hints import StepHints
 from waste_collection_schedule.transformers import ICSTransformer
 
 _PAGE_URL = "https://www.dkkozuzemi.hu/szelektiv-es-zoldhulladek-korzetek"
@@ -126,6 +127,24 @@ class Source(BaseSource):
         ),
     )
     get_choices = SuggestedChoices()
+
+    STEP_HINTS = StepHints(
+        street={
+            "en": (
+                "Choose your street. If a part of it (some house numbers or one "
+                "side) has an entry of its own and you live there, choose that one."
+            ),
+            "hu": (
+                "Válaszd ki az utcádat. Ha az utca egy része (bizonyos házszámok "
+                "vagy az egyik oldala) külön szerepel, és te ott laksz, azt "
+                "válaszd."
+            ),
+        },
+        district={
+            "en": "This street belongs to two districts. Choose yours.",
+            "hu": "Ez az utca két körzethez is tartozik. Válaszd ki a tiédet.",
+        },
+    )
 
     HOWTO: ClassVar[dict] = {
         "en": (

@@ -297,6 +297,8 @@ Two consequences worth knowing. An empty string counts as unset, so a field the 
 
 A source that already answers a wrong value with `SourceArgumentNotFoundWithSuggestions` or `SourceArgumentRequiredWithSuggestions` needs no code for this: `get_choices = SuggestedChoices()` (from `waste_collection_schedule.choices`) offers the values those errors name, level by level. For a field whose error names none, pass a `Lookup`, or `PagedNames` for an index over several pages: `SuggestedChoices(municipality=PagedNames(...))`. A level the source works without is returned as `OptionalChoices`, which the form lets the user leave empty; a hand-written `get_choices` may return it too. See `szelektivkft_hu.py` and `delkom_hu.py`.
 
+The wizard shows `HOWTO` above every level, but most of it explains how to *type* the values. Declare `STEP_HINTS = StepHints()` (from `waste_collection_schedule.step_hints`) to show a sentence or two per level instead. Add `places={"Eger": {"district": {"en": ..., "hu": ...}}}` for what matters in one settlement only, and the level `"confirm"` for the closing view. `HOWTO` stays the text for typed values and for the documentation, which every hint links to. See `szelektivkft_hu.py`.
+
 **Field labels and translations.** A config field is a standard *concept*; the only thing that varies per source is the *wire name* (the property the value is sent as / the `__init__` kwarg). Use the standard field factories and bind each to its wire name. The localised label and per-field help come from the shared catalogue (`field_terms.py`) in every supported language (en/de/fr/it/nl/sl/da/fi/sv/nb/sk/hr/pl/es/eu/hu), so you never hand-write a label, a translation, or a HOWTO for a standard field:
 
 ```python

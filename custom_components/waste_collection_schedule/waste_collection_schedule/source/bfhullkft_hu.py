@@ -38,6 +38,7 @@ from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.choices import SuggestedChoices
 from waste_collection_schedule.config_params import cascading_select
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.step_hints import StepHints
 from waste_collection_schedule.transformers import ICSTransformer
 
 _CALENDARS_URL = "https://bfhullkft.hu/hulladekszallitasimenetrend/"
@@ -101,39 +102,76 @@ class Source(BaseSource):
     )
     get_choices = SuggestedChoices()
 
+    STEP_HINTS = StepHints(
+        places={
+            ("Balatonszepezd", "Révfülöp", "Zánka"): {
+                "confirm": {
+                    "en": (
+                        "Streets with a Friday mixed waste round have no mixed waste dates "
+                        "in 2027: the provider moves some of them to Thursday without "
+                        "saying which."
+                    ),
+                    "hu": (
+                        "Azoknál az utcáknál, ahol a vegyes hulladékot pénteken viszik, "
+                        "2027-ben hiányoznak a vegyes dátumok: a szolgáltató egy részüket "
+                        "csütörtökre teszi át, de nem írja meg, melyeket."
+                    ),
+                }
+            },
+        },
+        district={
+            "en": (
+                "If you own a holiday home that is only served from 1 April to 30 "
+                "September, choose 'nyaralótulajdonos'. Leave it empty as a "
+                "permanent resident."
+            ),
+            "hu": (
+                "Ha nyaralótulajdonos vagy, és csak április 1. és szeptember 30. "
+                "között szállítanak tőled, válaszd ezt: „nyaralótulajdonos”. "
+                "Állandó lakosként hagyd üresen."
+            ),
+        },
+    )
+
     HOWTO: ClassVar[dict] = {
         "en": (
             "Enter your settlement as listed under the year's 'évi hulladéknaptár' "
             "heading on https://bfhullkft.hu/hulladekszallitasimenetrend/ (accents "
-            "optional, e.g. 'Aszófő'). Where the mixed waste day depends on the "
-            "street (e.g. Balatonfüred, Tihany, Révfülöp), add 'Street' as printed "
-            "in the settlement's street table on that page (e.g. 'Árpád u.') to get "
-            "the mixed waste dates, with the winter and summer days of that table. "
-            "A street with an empty winter cell gets none. In Balatonszepezd, "
-            "Révfülöp and Zánka, streets with a Friday collection get no mixed "
-            "waste dates from 4 January 2027 to the end of 2027: the provider moves "
-            "some of them to Thursday without naming which. Holiday-home owners, "
-            "who are served from 1 April to 30 September only, enter "
-            "'nyaralótulajdonos' as 'District'; leave it empty (or 'állandó lakos') "
-            "for a permanent resident. Holiday changes published only as images on "
-            "the provider's site are not applied."
+            "optional, e.g. 'Aszófő').\n\n"
+            "Where the mixed waste day depends on the street (e.g. Balatonfüred, "
+            "Tihany, Révfülöp), add 'Street' as printed in the settlement's street "
+            "table on that page (e.g. 'Árpád u.') to get the mixed waste dates, "
+            "with the winter and summer days of that table. A street with an empty "
+            "winter cell gets none.\n\n"
+            "In Balatonszepezd, Révfülöp and Zánka, streets with a Friday "
+            "collection get no mixed waste dates from 4 January 2027 to the end of "
+            "2027: the provider moves some of them to Thursday without naming "
+            "which.\n\n"
+            "Holiday-home owners, who are served from 1 April to 30 September only, "
+            "enter 'nyaralótulajdonos' as 'District'; leave it empty (or 'állandó "
+            "lakos') for a permanent resident.\n\n"
+            "Holiday changes published only as images on the provider's site are "
+            "not applied."
         ),
         "hu": (
             "A települést úgy írd be, ahogy a "
             "https://bfhullkft.hu/hulladekszallitasimenetrend/ oldalon az adott év "
             "„évi hulladéknaptár” címe alatt szerepel (az ékezetek elhagyhatók), "
-            "például „Aszófő”. Ahol a vegyes hulladék napja utcánként más (például "
-            "Balatonfüred, Tihany, Révfülöp), töltsd ki az „Utca” mezőt is, úgy, "
-            "ahogy a település utcatáblázatában áll ugyanezen az oldalon, például "
-            "„Árpád u.”. Így a vegyes hulladék dátumai is megjelennek, a táblázat "
-            "téli és nyári napjai szerint. Az az utca, amelynél a téli cella üres, "
-            "nem kap vegyes dátumot. Balatonszepezden, Révfülöpön és Zánkán a pénteki "
-            "utcák 2027. január 4-től az év végéig nem kapnak vegyes dátumot, mert a "
-            "szolgáltató egy részüket csütörtökre teszi át, de nem írja meg, "
-            "melyeket. Nyaralótulajdonosként, akitől csak április 1. és szeptember "
-            "30. között szállítanak, a „Körzet” mezőbe írd be: „nyaralótulajdonos”. "
-            "Állandó lakosként hagyd üresen, vagy írd be: „állandó lakos”. A csak "
-            "képként közzétett ünnepi változásokat a forrás nem veszi figyelembe."
+            "például „Aszófő”.\n\n"
+            "Ahol a vegyes hulladék napja utcánként más (például Balatonfüred, "
+            "Tihany, Révfülöp), töltsd ki az „Utca” mezőt is, úgy, ahogy a "
+            "település utcatáblázatában áll ugyanezen az oldalon, például „Árpád "
+            "u.”. Így a vegyes hulladék dátumai is megjelennek, a táblázat téli és "
+            "nyári napjai szerint. Az az utca, amelynél a téli cella üres, nem kap "
+            "vegyes dátumot.\n\n"
+            "Balatonszepezden, Révfülöpön és Zánkán a pénteki utcák 2027. január "
+            "4-től az év végéig nem kapnak vegyes dátumot, mert a szolgáltató egy "
+            "részüket csütörtökre teszi át, de nem írja meg, melyeket.\n\n"
+            "Nyaralótulajdonosként, akitől csak április 1. és szeptember 30. között "
+            "szállítanak, a „Körzet” mezőbe írd be: „nyaralótulajdonos”. Állandó "
+            "lakosként hagyd üresen, vagy írd be: „állandó lakos”.\n\n"
+            "A csak képként közzétett ünnepi változásokat a forrás nem veszi "
+            "figyelembe."
         ),
     }
 

@@ -27,6 +27,7 @@ from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.choices import SuggestedChoices
 from waste_collection_schedule.config_params import cascading_select
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.step_hints import STREETS_IN_CALENDAR, StepHints
 from waste_collection_schedule.transformers import ICSTransformer
 
 _CALENDARS_URL = (
@@ -84,6 +85,18 @@ class Source(BaseSource):
         ),
     )
     get_choices = SuggestedChoices()
+
+    STEP_HINTS = StepHints(
+        places={
+            "Szombathely": {
+                "district": STREETS_IN_CALENDAR,
+                "confirm": {
+                    "en": "The mixed waste dates are not shown for Szombathely.",
+                    "hu": "Szombathelyen a vegyes hulladék dátumai nem jelennek meg.",
+                },
+            },
+        },
+    )
 
     HOWTO: ClassVar[dict] = {
         "en": (

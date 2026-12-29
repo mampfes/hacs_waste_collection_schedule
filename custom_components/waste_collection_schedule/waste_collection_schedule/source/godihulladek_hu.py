@@ -29,6 +29,7 @@ from waste_collection_schedule.choices import SuggestedChoices
 from waste_collection_schedule.config_params import cascading_select, dropdown
 from waste_collection_schedule.field_terms import GREEN_BIN_VOLUME
 from waste_collection_schedule.service import GodCalendar as god
+from waste_collection_schedule.step_hints import StepHints
 from waste_collection_schedule.transformers import ICSTransformer
 
 _CALENDAR = re.compile(r"naptar[^/]*?(20\d\d)[^/]*\.pdf$", re.IGNORECASE)
@@ -109,6 +110,30 @@ class Source(BaseSource):
         ),
     )
     get_choices = SuggestedChoices()
+
+    STEP_HINTS = StepHints(
+        street={
+            "en": (
+                "Choose your street. If a part of it (some house numbers or one "
+                "side) has an entry of its own and you live there, choose that one."
+            ),
+            "hu": (
+                "Válaszd ki az utcádat. Ha az utca egy része (bizonyos házszámok "
+                "vagy az egyik oldala) külön szerepel, és te ott laksz, azt "
+                "válaszd."
+            ),
+        },
+        confirm={
+            "en": (
+                "Also choose the volume of your garden waste bin: the 240 litre one "
+                "is emptied less often."
+            ),
+            "hu": (
+                "Válaszd ki a zöldhulladékos kukád méretét is, mert a 240 litereset "
+                "ritkábban ürítik."
+            ),
+        },
+    )
 
     HOWTO: ClassVar[dict] = {
         "en": (

@@ -17,6 +17,7 @@ from waste_collection_schedule.exceptions import (
 )
 from waste_collection_schedule.response_shape import ResponseShapeError
 from waste_collection_schedule.service import HuWasteCalendar as hu
+from waste_collection_schedule.step_hints import StepHints
 from waste_collection_schedule.transformers import ICSTransformer
 
 _BASE_URL = "https://deponia.hu"
@@ -238,6 +239,23 @@ class Source(BaseSource):
         ),
     )
     get_choices = SuggestedChoices()
+
+    STEP_HINTS = StepHints(
+        city={
+            "en": (
+                "Choose your settlement. If the days differ by street, the next "
+                "step asks for yours. Some settlements (e.g. Biatorbágy, Etyek, "
+                "Páty) belong to Collect Viridis Kft. from 2027: choose that "
+                "provider there."
+            ),
+            "hu": (
+                "Válaszd ki a településedet. Ha utcánként eltérnek a napok, a "
+                "következő lépésben az utcádat is kiválaszthatod. Néhány település "
+                "(például Biatorbágy, Etyek, Páty) 2027-től a Collect Viridis "
+                "Kft.-hez tartozik: ott azt a szolgáltatót válaszd."
+            ),
+        },
+    )
 
     HOWTO: ClassVar[dict[str, str]] = {
         "en": (

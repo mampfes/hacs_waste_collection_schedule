@@ -51,6 +51,7 @@ from waste_collection_schedule.parsers import (
 )
 from waste_collection_schedule.preprocessors import GridBlock, PdfRoundMonthGrid
 from waste_collection_schedule.service import KecskemetCalendar as kecskemet
+from waste_collection_schedule.step_hints import StepHints
 from waste_collection_schedule.transformers import ICSTransformer
 
 GENERAL = "Vegyes hulladék"
@@ -503,51 +504,85 @@ class Source(BaseSource):
     )
     get_choices = SuggestedChoices()
 
+    STEP_HINTS = StepHints(
+        places={
+            "Kecskemét": {
+                "district": {
+                    "en": (
+                        "The calendar does not say on which day your mixed waste is "
+                        "collected. Choose a line with your day in brackets, otherwise the "
+                        "mixed waste is left out."
+                    ),
+                    "hu": (
+                        "A naptár nem írja meg, melyik napon viszik nálad a vegyes "
+                        "hulladékot. Olyan sort válassz, amelyikben a te napod is benne van "
+                        "zárójelben, különben a vegyes hulladék kimarad."
+                    ),
+                }
+            },
+        },
+        street={
+            "en": (
+                "Choose your street. If you leave it empty, the garden waste dates "
+                "are not shown."
+            ),
+            "hu": (
+                "Válaszd ki az utcádat. Ha üresen hagyod, a zöldhulladék dátumai "
+                "nem jelennek meg."
+            ),
+        },
+    )
+
     HOWTO: ClassVar[dict] = {
         "en": (
             "Enter your settlement as listed at https://dtkh.hu/telepules, e.g. "
-            '"Kiskunfélegyháza". Where the yearly calendar (Hulladéknaptár) '
-            "prints one table per collection weekday or per area, also enter "
-            "yours as district: the weekday your general waste (vegyes "
-            "hulladék) is collected (Hétfő = Monday, Kedd = Tuesday, Szerda = "
-            "Wednesday, Csütörtök = Thursday, Péntek = Friday; either name "
-            'works), or the area as printed, e.g. "Lakitelek - üdülő"; a '
-            "wrong or missing district lists the possible ones. Towns that "
-            "print a green-waste street list (Zöld utcajegyzék, e.g. "
-            "Kiskunfélegyháza) collect green waste by street: enter your street "
-            'as printed there, e.g. "Petőfi Sándor utca", or the full entry '
-            'where a street is split by house numbers ("Nádasdy utca 1-5, '
-            '2-10"); leave it empty to skip green waste. In Kecskemét enter your '
-            'district (városrész) as printed in the calendar, e.g. "Petőfiváros", '
-            'for a block of flats "Társasházi Belváros". The calendar does not say '
-            "when your general waste is collected: add the weekday in brackets, "
-            'e.g. "Petőfiváros (szerda)", or several, "(hétfő, csütörtök)"; '
-            "without it general waste is left out. Not supported: "
-            "calendars with another layout (Szeged, Kalocsa, Kiskunhalas, "
-            "Mindszent) or with a misprinted one (Dunapataj, Sándorfalva, "
-            "Újszentiván), and Gyál, whose calendar is not a PDF."
+            '"Kiskunfélegyháza".\n\n'
+            "Where the yearly calendar (Hulladéknaptár) prints one table per "
+            "collection weekday or per area, also enter yours as district: the "
+            "weekday your general waste (vegyes hulladék) is collected (Hétfő = "
+            "Monday, Kedd = Tuesday, Szerda = Wednesday, Csütörtök = Thursday, "
+            "Péntek = Friday; either name works), or the area as printed, e.g. "
+            '"Lakitelek - üdülő"; a wrong or missing district lists the possible '
+            "ones.\n\n"
+            "Towns that print a green-waste street list (Zöld utcajegyzék, e.g. "
+            "Kiskunfélegyháza) collect green waste by street: enter your street as "
+            'printed there, e.g. "Petőfi Sándor utca", or the full entry where a '
+            'street is split by house numbers ("Nádasdy utca 1-5, 2-10"); leave it '
+            "empty to skip green waste.\n\n"
+            "In Kecskemét enter your district (városrész) as printed in the "
+            'calendar, e.g. "Petőfiváros", for a block of flats "Társasházi '
+            'Belváros". The calendar does not say when your general waste is '
+            'collected: add the weekday in brackets, e.g. "Petőfiváros (szerda)", '
+            'or several, "(hétfő, csütörtök)"; without it general waste is left '
+            "out.\n\n"
+            "Not supported: calendars with another layout (Szeged, Kalocsa, "
+            "Kiskunhalas, Mindszent) or with a misprinted one (Dunapataj, "
+            "Sándorfalva, Újszentiván), and Gyál, whose calendar is not a PDF."
         ),
         "hu": (
             "A települést úgy írd be, ahogy a https://dtkh.hu/telepules oldalon "
-            "szerepel, például „Kiskunfélegyháza”. Ha az éves hulladéknaptárban a "
-            "szállítás napja vagy a terület szerint több táblázat van, a „Körzet” "
-            "mezőt is töltsd ki: azt a napot írd be, amikor a vegyes hulladékot "
-            "viszik („Hétfő”, „Kedd”, „Szerda”, „Csütörtök” vagy „Péntek”), vagy a "
-            "területet úgy, ahogy a naptárban áll, például „Lakitelek - üdülő”. Ha a "
-            "körzet hibás vagy hiányzik, a hibaüzenet felsorolja a lehetségeseket. "
+            "szerepel, például „Kiskunfélegyháza”.\n\n"
+            "Ha az éves hulladéknaptárban a szállítás napja vagy a terület szerint "
+            "több táblázat van, a „Körzet” mezőt is töltsd ki: azt a napot írd be, "
+            "amikor a vegyes hulladékot viszik („Hétfő”, „Kedd”, „Szerda”, "
+            "„Csütörtök” vagy „Péntek”), vagy a területet úgy, ahogy a naptárban "
+            "áll, például „Lakitelek - üdülő”. Ha a körzet hibás vagy hiányzik, a "
+            "hibaüzenet felsorolja a lehetségeseket.\n\n"
             "Ahol a naptárban zöld utcajegyzék is van (például Kiskunfélegyháza), a "
             "zöldhulladék napja utcánként más: az „Utca” mezőt úgy töltsd ki, ahogy "
-            "ott áll, például „Petőfi Sándor utca”, vagy a teljes bejegyzéssel, ha az "
-            "utca házszám szerint meg van osztva („Nádasdy utca 1-5, 2-10”). Ha "
-            "üresen hagyod, a zöldhulladék dátumai nem jelennek meg. Kecskeméten a "
-            "„Körzet” mezőbe a városrészedet írd, úgy, ahogy a naptárban szerepel, "
-            "például „Petőfiváros”, társasháznál „Társasházi Belváros”. A naptár nem "
-            "írja, hogy nálad melyik nap viszik a vegyes hulladékot, ezért tedd mögé "
-            "zárójelben a napot, például „Petőfiváros (szerda)”, vagy ha több van, "
-            "„(hétfő, csütörtök)”. Enélkül a vegyes hulladék kimarad. A forrás nem "
-            "kezeli azokat a naptárakat, amelyek más felépítésűek ("
-            "Szeged, Kalocsa, Kiskunhalas, Mindszent), vagy hibásan van nyomtatva ("
-            "Dunapataj, Sándorfalva, Újszentiván), és Gyált sem, mert annak a naptára nem PDF."
+            "ott áll, például „Petőfi Sándor utca”, vagy a teljes bejegyzéssel, ha "
+            "az utca házszám szerint meg van osztva („Nádasdy utca 1-5, 2-10”). Ha "
+            "üresen hagyod, a zöldhulladék dátumai nem jelennek meg.\n\n"
+            "Kecskeméten a „Körzet” mezőbe a városrészedet írd, úgy, ahogy a "
+            "naptárban szerepel, például „Petőfiváros”, társasháznál „Társasházi "
+            "Belváros”. A naptár nem írja, hogy nálad melyik nap viszik a vegyes "
+            "hulladékot, ezért tedd mögé zárójelben a napot, például „Petőfiváros "
+            "(szerda)”, vagy ha több van, „(hétfő, csütörtök)”. Enélkül a vegyes "
+            "hulladék kimarad.\n\n"
+            "A forrás nem kezeli azokat a naptárakat, amelyek más felépítésűek "
+            "(Szeged, Kalocsa, Kiskunhalas, Mindszent), vagy hibásan van nyomtatva "
+            "(Dunapataj, Sándorfalva, Újszentiván), és Gyált sem, mert annak a "
+            "naptára nem PDF."
         ),
     }
 

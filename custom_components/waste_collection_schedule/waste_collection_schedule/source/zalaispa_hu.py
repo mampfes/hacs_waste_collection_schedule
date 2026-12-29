@@ -37,6 +37,7 @@ from waste_collection_schedule.choices import SuggestedChoices
 from waste_collection_schedule.config_params import cascading_select
 from waste_collection_schedule.exceptions import Localized, SourceArgumentException
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.step_hints import STREETS_IN_CALENDAR, StepHints
 from waste_collection_schedule.transformers import ICSTransformer
 
 _CALENDARS_URL = (
@@ -126,6 +127,25 @@ class Source(BaseSource):
         ),
     )
     get_choices = SuggestedChoices()
+
+    STEP_HINTS = StepHints(
+        places={
+            "Zalaszentgrót": {"district": STREETS_IN_CALENDAR},
+            ("Balatongyörök", "Vonyarcvashegy"): {
+                "confirm": {
+                    "en": (
+                        "The calendar gives the mixed waste days by season. Every listed "
+                        "day is shown, even if it only applies to holiday-home owners."
+                    ),
+                    "hu": (
+                        "A naptár évszakonként adja meg a vegyes hulladék napjait. Minden "
+                        "felsorolt nap megjelenik, akkor is, ha csak a "
+                        "nyaralótulajdonosokra vonatkozik."
+                    ),
+                }
+            },
+        },
+    )
 
     HOWTO: ClassVar[dict] = {
         "en": (

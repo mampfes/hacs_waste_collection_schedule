@@ -39,6 +39,7 @@ from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.choices import SuggestedChoices
 from waste_collection_schedule.config_params import cascading_select
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.step_hints import StepHints
 from waste_collection_schedule.transformers import ICSTransformer
 
 _HOME_URL = "https://www.szegedihulladek.hu/"
@@ -107,6 +108,19 @@ class Source(BaseSource):
         ),
     )
     get_choices = SuggestedChoices()
+
+    STEP_HINTS = StepHints(
+        confirm={
+            "en": (
+                "For some areas the dates of some waste types may be missing, "
+                "because they cannot be read from the calendar for certain."
+            ),
+            "hu": (
+                "Néhány területnél egyes hulladékfajták dátumai hiányozhatnak, mert "
+                "a naptárból nem olvashatók ki biztosan."
+            ),
+        },
+    )
 
     HOWTO: ClassVar[dict] = {
         "en": (

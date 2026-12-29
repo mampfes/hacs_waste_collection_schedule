@@ -42,6 +42,7 @@ from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.choices import SuggestedChoices
 from waste_collection_schedule.config_params import cascading_select
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.step_hints import StepHints
 from waste_collection_schedule.transformers import ICSTransformer
 
 _CALENDARS_URL = "https://zoldvolgy.hu/hulladeknaptar/"
@@ -103,32 +104,52 @@ class Source(BaseSource):
     )
     get_choices = SuggestedChoices()
 
+    STEP_HINTS = StepHints(
+        places={
+            ("Edelény", "Kazincbarcika"): {
+                "confirm": {
+                    "en": (
+                        "There are dates from 2027 only, and for some streets only those of "
+                        "some waste types."
+                    ),
+                    "hu": (
+                        "Itt csak 2027-től vannak dátumok, és néhány utcánál csak egyes "
+                        "hulladékfajtáké jelennek meg."
+                    ),
+                }
+            },
+        },
+    )
+
     HOWTO: ClassVar[dict] = {
         "en": (
-            "Enter your settlement as listed on https://zoldvolgy.hu/hulladeknaptar/ "
-            "(accents optional, e.g. 'Abaújlak'). Where the collection days depend "
-            "on the street (e.g. Onga, Ózd, Putnok, Szikszó), also enter 'Street' "
-            "as printed in the calendar's street list: it adds the mixed waste "
-            "dates and in some towns the recyclables and garden waste dates. "
-            "Edelény and Kazincbarcika need 'Street' and have dates from 2027 "
-            "only; some streets, mostly in Kazincbarcika, get nothing or only "
-            "some types. Where the calendar prints the mixed-waste day per housing zone (e.g. Berente, "
-            "Mucsony, Rudabánya), also enter the zone as printed; leave it empty "
-            "to be shown the zones on offer."
+            "Enter your settlement as listed on "
+            "https://zoldvolgy.hu/hulladeknaptar/ (accents optional, e.g. "
+            "'Abaújlak').\n\n"
+            "Where the collection days depend on the street (e.g. Onga, Ózd, "
+            "Putnok, Szikszó), also enter 'Street' as printed in the calendar's "
+            "street list: it adds the mixed waste dates and in some towns the "
+            "recyclables and garden waste dates.\n\n"
+            "Edelény and Kazincbarcika need 'Street' and have dates from 2027 only; "
+            "some streets, mostly in Kazincbarcika, get nothing or only some types.\n\n"
+            "Where the calendar prints the mixed-waste day per housing zone (e.g. "
+            "Berente, Mucsony, Rudabánya), also enter the zone as printed; leave it "
+            "empty to be shown the zones on offer."
         ),
         "hu": (
             "A települést úgy írd be, ahogy a https://zoldvolgy.hu/hulladeknaptar/ "
-            "oldalon szerepel (az ékezetek elhagyhatók), például „Abaújlak”. Ahol a "
-            "szállítás napja utcánként más (például Onga, Ózd, Putnok, Szikszó), "
-            "töltsd ki az „Utca” mezőt is, úgy, ahogy a naptár utcajegyzékében áll. "
-            "Ettől megjelennek a vegyes hulladék dátumai, néhány településen pedig a "
-            "szelektív és a zöldhulladék dátumai is. Edelényben és Kazincbarcikán az "
-            "„Utca” kötelező, és csak 2027-től vannak dátumok; néhány utcánál, főleg "
-            "Kazincbarcikán, csak egyes hulladékfajták jelennek meg, vagy semmi. Ahol "
-            "a naptár lakóövezetenként adja meg a vegyes hulladék napját (például "
-            "Berente, Mucsony, Rudabánya), a „Körzet” mezőbe az övezetet is írd be, "
-            "ahogy a naptárban áll; ha üresen hagyod, megkapod a választható "
-            "övezeteket."
+            "oldalon szerepel (az ékezetek elhagyhatók), például „Abaújlak”.\n\n"
+            "Ahol a szállítás napja utcánként más (például Onga, Ózd, Putnok, "
+            "Szikszó), töltsd ki az „Utca” mezőt is, úgy, ahogy a naptár "
+            "utcajegyzékében áll. Ettől megjelennek a vegyes hulladék dátumai, "
+            "néhány településen pedig a szelektív és a zöldhulladék dátumai is.\n\n"
+            "Edelényben és Kazincbarcikán az „Utca” kötelező, és csak 2027-től "
+            "vannak dátumok; néhány utcánál, főleg Kazincbarcikán, csak egyes "
+            "hulladékfajták jelennek meg, vagy semmi.\n\n"
+            "Ahol a naptár lakóövezetenként adja meg a vegyes hulladék napját "
+            "(például Berente, Mucsony, Rudabánya), a „Körzet” mezőbe az övezetet "
+            "is írd be, ahogy a naptárban áll; ha üresen hagyod, megkapod a "
+            "választható övezeteket."
         ),
     }
 

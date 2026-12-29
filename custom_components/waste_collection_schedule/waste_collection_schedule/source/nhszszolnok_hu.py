@@ -56,6 +56,7 @@ from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.choices import SuggestedChoices
 from waste_collection_schedule.config_params import cascading_select
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.step_hints import STREETS_IN_CALENDAR, StepHints
 from waste_collection_schedule.transformers import ICSTransformer
 
 _HOME_URL = "https://nhszszolnok.hu/"
@@ -176,56 +177,94 @@ class Source(BaseSource):
     )
     get_choices = SuggestedChoices()
 
+    STEP_HINTS = StepHints(
+        places={
+            "Szolnok": {
+                "district": {
+                    "en": (
+                        "The street finder on https://nhszszolnok.hu names the part of town "
+                        "of your street."
+                    ),
+                    "hu": (
+                        "Az utcád városrészét a https://nhszszolnok.hu utcakeresője mutatja "
+                        "meg."
+                    ),
+                }
+            },
+            "Abony": {
+                "district": {
+                    "en": "Choose the weekday of your street.",
+                    "hu": "Azt a napot válaszd, amelyik az utcádhoz tartozik.",
+                }
+            },
+            ("Martfű", "Újszász", "Mezőtúr", "Rákóczifalva"): {
+                "district": STREETS_IN_CALENDAR
+            },
+            "Tószeg": {
+                "district": STREETS_IN_CALENDAR,
+                "confirm": {
+                    "en": "The garden waste dates are not shown for Tószeg.",
+                    "hu": "Tószegen a zöldhulladék dátumai nem jelennek meg.",
+                },
+            },
+        },
+    )
+
     HOWTO: ClassVar[dict] = {
         "en": (
             "Enter your settlement as listed in the settlement selector on "
-            "https://nhszszolnok.hu (accents optional, e.g. 'Zagyvarékas'). "
-            "Leave 'District' empty unless your town's calendar has several "
-            "rows, then enter the row's full name as printed (case and accents "
-            "optional). Szolnok: the part of town of your street, e.g. "
-            "'Széchenyi városrész' (the street finder on the site names it). "
-            "Szajol: 'Szajol' or 'Alamand dűlő'. Martfű: e.g. "
-            "'Óváros (utcajegyzék, a hátoldalon)'. Újszász: e.g. "
-            "'I. Gyűjtőjárat - Hétfő (utcajegyzék a hátoldalon)'. Mezőtúr: the "
-            "selective and the green-waste route separated by ';', e.g. "
-            "'II. Gyűjtőjárat (utcajegyzék, a hátoldalon); "
-            "I. Zöldjárat (utcajegyzék, a hátoldalon)'. Rákóczifalva: e.g. "
-            "'I. Gyűjtőjárat (utcajegyzék, a hátoldalon)'. Tószeg: e.g. "
-            "'I. Gyűjtőjárat (utcajegyzék a hátoldalon)'. Balassagyarmat: "
-            "'Észak' or 'Dél'. Abony: the weekday "
-            "of your street, e.g. 'HÉTFŐ'. If the name is missing or wrong, "
-            "the error lists the valid ones. Where the mixed waste day depends "
-            "on the street, enter the street as printed in the calendar's "
-            "street list (e.g. 'Béke út' in Kengyel, 'Béke u.' in Szécsény, 'Alma út' in "
-            "Rákóczifalva) to add the mixed waste dates; where the town has "
-            "district rows, give 'District' too. Szolnok: enter 'Street' as the "
-            "'Utcakereső' on the site prints it (e.g. 'Sándor utca'; an undated "
-            "list). Tószeg's green waste dates "
-            "are not returned."
+            "https://nhszszolnok.hu (accents optional, e.g. 'Zagyvarékas').\n\n"
+            "Leave 'District' empty unless your town's calendar has several rows, "
+            "then enter the row's full name as printed (case and accents optional).\n\n"
+            "- Szolnok: the part of town of your street, e.g. 'Széchenyi városrész' "
+            "(the street finder on the site names it).\n"
+            "- Szajol: 'Szajol' or 'Alamand dűlő'.\n"
+            "- Martfű: e.g. 'Óváros (utcajegyzék, a hátoldalon)'.\n"
+            "- Újszász: e.g. 'I. Gyűjtőjárat - Hétfő (utcajegyzék a hátoldalon)'.\n"
+            "- Mezőtúr: the selective and the green-waste route separated by ';', "
+            "e.g. 'II. Gyűjtőjárat (utcajegyzék, a hátoldalon); I. Zöldjárat "
+            "(utcajegyzék, a hátoldalon)'.\n"
+            "- Rákóczifalva: e.g. 'I. Gyűjtőjárat (utcajegyzék, a hátoldalon)'.\n"
+            "- Tószeg: e.g. 'I. Gyűjtőjárat (utcajegyzék a hátoldalon)'.\n"
+            "- Balassagyarmat: 'Észak' or 'Dél'.\n"
+            "- Abony: the weekday of your street, e.g. 'HÉTFŐ'.\n\n"
+            "If the name is missing or wrong, the error lists the valid ones.\n\n"
+            "Where the mixed waste day depends on the street, enter the street as "
+            "printed in the calendar's street list (e.g. 'Béke út' in Kengyel, "
+            "'Béke u.' in Szécsény, 'Alma út' in Rákóczifalva) to add the mixed "
+            "waste dates; where the town has district rows, give 'District' too.\n\n"
+            "Szolnok: enter 'Street' as the 'Utcakereső' on the site prints it "
+            "(e.g. 'Sándor utca'; an undated list).\n\n"
+            "Tószeg's green waste dates are not returned."
         ),
         "hu": (
             "A települést úgy írd be, ahogy a https://nhszszolnok.hu oldal "
             "településválasztójában szerepel (az ékezetek elhagyhatók), például "
-            "„Zagyvarékas”. A „Körzet” mezőt csak akkor töltsd ki, ha a településed "
-            "naptárában több sor van: ekkor a sor teljes nevét írd be, ahogy a "
-            "naptárban áll (a kis- és nagybetű, illetve az ékezet nem számít). "
-            "Szolnok: az utcád városrésze, például „Széchenyi városrész” (az oldal "
-            "utcakeresője megmutatja). Szajol: „Szajol” vagy „Alamand dűlő”. Martfű: "
-            "például „Óváros (utcajegyzék, a hátoldalon)”. Újszász: például „I. "
-            "Gyűjtőjárat - Hétfő (utcajegyzék a hátoldalon)”. Mezőtúr: a szelektív és "
-            "a zöldhulladék járata pontosvesszővel elválasztva, például „II. "
-            "Gyűjtőjárat (utcajegyzék, a hátoldalon); I. Zöldjárat (utcajegyzék, a "
-            "hátoldalon)”. Rákóczifalva: például „I. Gyűjtőjárat (utcajegyzék, a "
-            "hátoldalon)”. Tószeg: például „I. Gyűjtőjárat (utcajegyzék a "
-            "hátoldalon)”. Balassagyarmat: „Észak” vagy „Dél”. Abony: az utcád napja, például „HÉTFŐ”. Ha a név hiányzik "
-            "vagy hibás, a hibaüzenet felsorolja a jókat. Ahol a vegyes hulladék "
-            "napja utcánként más, a dátumokhoz add meg az utcát is, úgy, ahogy a "
-            "naptár utcajegyzékében áll (például Kengyelen „Béke út”, Szécsényben "
-            "„Béke u.”, Rákóczifalván "
-            "„Alma út”); ha a településen körzetek is vannak, a „Körzet” is kell. "
+            "„Zagyvarékas”.\n\n"
+            "A „Körzet” mezőt csak akkor töltsd ki, ha a településed naptárában "
+            "több sor van: ekkor a sor teljes nevét írd be, ahogy a naptárban áll "
+            "(a kis- és nagybetű, illetve az ékezet nem számít).\n\n"
+            "- Szolnok: az utcád városrésze, például „Széchenyi városrész” (az "
+            "oldal utcakeresője megmutatja).\n"
+            "- Szajol: „Szajol” vagy „Alamand dűlő”.\n"
+            "- Martfű: például „Óváros (utcajegyzék, a hátoldalon)”.\n"
+            "- Újszász: például „I. Gyűjtőjárat - Hétfő (utcajegyzék a "
+            "hátoldalon)”.\n"
+            "- Mezőtúr: a szelektív és a zöldhulladék járata pontosvesszővel "
+            "elválasztva, például „II. Gyűjtőjárat (utcajegyzék, a hátoldalon); I. "
+            "Zöldjárat (utcajegyzék, a hátoldalon)”.\n"
+            "- Rákóczifalva: például „I. Gyűjtőjárat (utcajegyzék, a hátoldalon)”.\n"
+            "- Tószeg: például „I. Gyűjtőjárat (utcajegyzék a hátoldalon)”.\n"
+            "- Balassagyarmat: „Észak” vagy „Dél”.\n"
+            "- Abony: az utcád napja, például „HÉTFŐ”.\n\n"
+            "Ha a név hiányzik vagy hibás, a hibaüzenet felsorolja a jókat.\n\n"
+            "Ahol a vegyes hulladék napja utcánként más, a dátumokhoz add meg az "
+            "utcát is, úgy, ahogy a naptár utcajegyzékében áll (például Kengyelen "
+            "„Béke út”, Szécsényben „Béke u.”, Rákóczifalván „Alma út”); ha a "
+            "településen körzetek is vannak, a „Körzet” is kell.\n\n"
             "Szolnokon az „Utca” mezőt úgy töltsd ki, ahogy az oldal „Utcakereső” "
-            "része írja, például „Sándor utca” (ezen a listán nincs dátum). Tószegen "
-            "a zöldhulladék dátumai nem jelennek meg."
+            "része írja, például „Sándor utca” (ezen a listán nincs dátum).\n\n"
+            "Tószegen a zöldhulladék dátumai nem jelennek meg."
         ),
     }
 

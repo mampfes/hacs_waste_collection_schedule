@@ -34,6 +34,7 @@ from waste_collection_schedule.retrievers import (
     Response,
     detached_source,
 )
+from waste_collection_schedule.step_hints import StepHints
 from waste_collection_schedule.transformers import RowTransformer
 
 
@@ -195,6 +196,19 @@ class Source(BaseSource):
             ("street", field_terms.STREET),
             ("district", field_terms.DISTRICT),
         ),
+    )
+
+    STEP_HINTS = StepHints(
+        district={
+            "en": (
+                "Your street is split into parts, e.g. family houses and blocks of "
+                "flats. Choose yours."
+            ),
+            "hu": (
+                "Az utcád több részre oszlik, például családi házas és társasházi "
+                "részre. Válaszd ki a tiédet."
+            ),
+        },
     )
 
     HOWTO: ClassVar[dict] = {

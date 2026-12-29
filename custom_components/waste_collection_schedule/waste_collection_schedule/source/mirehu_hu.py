@@ -33,6 +33,7 @@ from waste_collection_schedule.exceptions import (
     SourceArgAmbiguousWithSuggestions,
     SourceArgumentNotFoundWithSuggestions,
 )
+from waste_collection_schedule.step_hints import StepHints
 from waste_collection_schedule.transformers import RowTransformer
 
 _API = "https://mirehu.bluespot.hu/api"
@@ -155,6 +156,8 @@ class Source(BaseSource):
         ),
     )
     get_choices = SuggestedChoices()
+
+    STEP_HINTS = StepHints()
 
     HOWTO: ClassVar[dict] = {
         "en": (

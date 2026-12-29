@@ -28,6 +28,7 @@ from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.choices import SuggestedChoices
 from waste_collection_schedule.config_params import cascading_select
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.step_hints import StepHints
 from waste_collection_schedule.transformers import ICSTransformer
 
 _CALENDARS_URL = "https://vknk.hu/hulladeknaptar-szelektiv/"
@@ -89,6 +90,35 @@ class Source(BaseSource):
         ),
     )
     get_choices = SuggestedChoices()
+
+    STEP_HINTS = StepHints(
+        places={
+            "Várpalota": {
+                "confirm": {
+                    "en": (
+                        "The mixed waste dates are not shown for Alsóváros, because it has "
+                        "two mixed waste days."
+                    ),
+                    "hu": (
+                        "Alsóvárosban a vegyes hulladék dátumai nem jelennek meg, mert ott "
+                        "két napon is viszik."
+                    ),
+                }
+            },
+            "Pétfürdő": {
+                "confirm": {
+                    "en": (
+                        "The mixed waste dates are not shown for Pétfürdő, because it has "
+                        "two mixed waste days."
+                    ),
+                    "hu": (
+                        "Pétfürdőn a vegyes hulladék dátumai nem jelennek meg, mert ott két "
+                        "napon is viszik."
+                    ),
+                }
+            },
+        },
+    )
 
     HOWTO: ClassVar[dict] = {
         "en": (

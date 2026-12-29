@@ -76,6 +76,7 @@ from waste_collection_schedule.choices import SuggestedChoices
 from waste_collection_schedule.config_params import cascading_select
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.service import HuStreetTable as tables
+from waste_collection_schedule.step_hints import StepHints
 from waste_collection_schedule.transformers import ICSTransformer
 
 _SITEMAP_URL = "https://ugyfelszolgalat-vertikalgroup.hu/sitemap.xml"
@@ -205,55 +206,110 @@ class Source(BaseSource):
     )
     get_choices = SuggestedChoices()
 
+    STEP_HINTS = StepHints(
+        places={
+            "Paks": {
+                "confirm": {
+                    "en": "Only the garden waste dates are shown for the town of Paks.",
+                    "hu": "Paks városnál csak a zöldhulladék dátumai jelennek meg.",
+                }
+            },
+            "Szekszárd": {
+                "confirm": {
+                    "en": "The mixed waste dates are not shown for Szekszárd.",
+                    "hu": "Szekszárdon a vegyes hulladék dátumai nem jelennek meg.",
+                }
+            },
+            "Tamási": {
+                "confirm": {
+                    "en": "The recycling dates are not shown for the town of Tamási.",
+                    "hu": "Tamási városnál a szelektív hulladék dátumai nem jelennek meg.",
+                }
+            },
+            "Fadd": {
+                "district": {
+                    "en": "'Fadd' adds the mixed waste dates; it does not apply to Dombori.",
+                    "hu": (
+                        "A „Fadd” a vegyes hulladék dátumait adja hozzá, Domborira nem "
+                        "érvényes."
+                    ),
+                }
+            },
+        },
+        municipality={
+            "en": (
+                "Choose your settlement. If the collection days differ by district "
+                "or street, the next step asks for yours. For Gödöllő, Vác, "
+                "Veresegyház, Törökbálint, Őrbottyán and their surroundings, the "
+                "other VERTIKAL Group Nyrt. entry in the provider list knows the "  # codespell:ignore vertikal
+                "days of each street."
+            ),
+            "hu": (
+                "Válaszd ki a településedet. Ha a gyűjtési napok körzetenként vagy "
+                "utcánként eltérnek, a következő lépésben azt is kiválaszthatod. "
+                "Gödöllő, Vác, Veresegyház, Törökbálint, Őrbottyán és környékük "
+                "utcánkénti napjait a másik VERTIKAL Group Nyrt. szolgáltató ismeri "  # codespell:ignore vertikal
+                "a listában."
+            ),
+        },
+    )
+
     HOWTO: ClassVar[dict] = {
         "en": (
             "Enter your settlement as listed on "
             "https://ugyfelszolgalat-vertikalgroup.hu/lakossagi-ugyfelek (accents "
-            "optional, e.g. 'Pincehely'). 'District' is needed only where the "
-            "calendar has a row per district: give the full district name as "
-            "printed (case, accents and punctuation ignored, partial names do "
-            "not work), e.g. Domony: 'Domonyvölgy'; Törökbálint: 'KEMPELEN "
-            "FARKAS KÖRZET'; Paks: 'Gyapa' or 'Paks' (town: green waste only); "
-            "Szekszárd: 'Szekszárd' or 'Társasházak' (no mixed waste dates); "
-            "Tamási: 'Fornád', or for the town two names separated by ';', e.g. "
-            "'Tamási; Tamási DK-i, ÉK-i terület' (no selective dates); Fadd: "
-            "'Fadd' adds the mixed waste dates (not for Dombori). Leave it "
-            "empty to get the list of names. Where the mixed-waste day "
-            "depends on the street (Gödöllő, Vác, Őrbottyán, Törökbálint), also "
-            "enter the street as printed in the calendar's street list (e.g. "
-            "'Bajor Gizi utca') to add the mixed-waste dates; 'District' is "
-            "needed there too. In Dorog enter 'Street' as printed in the "
-            "'Dorog utcalista' linked on the settlement page (an undated list, "
-            "e.g. 'Attila utca'). In Nagymaros 'Street' works the same way, as "
-            "the 'Utcalista' files on the settlement page print it (e.g. 'Váci "
-            "út'). For Gödöllő, Vác, "
-            "Veresegyház, Törökbálint, Őrbottyán and the villages around them "
-            "the 'VERTIKAL Group' source knows the street-level "  # codespell:ignore vertikal
+            "optional, e.g. 'Pincehely').\n\n"
+            "'District' is needed only where the calendar has a row per district: "
+            "give the full district name as printed (case, accents and punctuation "
+            "ignored, partial names do not work), e.g. Domony: 'Domonyvölgy'; "
+            "Törökbálint: 'KEMPELEN FARKAS KÖRZET'; Paks: 'Gyapa' or 'Paks' (town: "
+            "green waste only); Szekszárd: 'Szekszárd' or 'Társasházak' (no mixed "
+            "waste dates); Tamási: 'Fornád', or for the town two names separated by "
+            "';', e.g. 'Tamási; Tamási DK-i, ÉK-i terület' (no selective dates); "
+            "Fadd: 'Fadd' adds the mixed waste dates (not for Dombori). Leave it "
+            "empty to get the list of names.\n\n"
+            "Where the mixed-waste day depends on the street (Gödöllő, Vác, "
+            "Őrbottyán, Törökbálint), also enter the street as printed in the "
+            "calendar's street list (e.g. 'Bajor Gizi utca') to add the mixed-waste "
+            "dates; 'District' is needed there too.\n\n"
+            "In Dorog enter 'Street' as printed in the 'Dorog utcalista' linked on "
+            "the settlement page (an undated list, e.g. 'Attila utca').\n\n"
+            "In Nagymaros 'Street' works the same way, as the 'Utcalista' files on "
+            "the settlement page print it (e.g. 'Váci út').\n\n"
+            "For Gödöllő, Vác, Veresegyház, Törökbálint, Őrbottyán and the villages "
+            "around them the 'VERTIKAL Group' source knows the street-level "  # codespell:ignore vertikal
             "schedule."
         ),
         "hu": (
             "A települést úgy írd be, ahogy a "
             "https://ugyfelszolgalat-vertikalgroup.hu/lakossagi-ugyfelek oldalon "
-            "szerepel (az ékezetek elhagyhatók), például „Pincehely”. A „Körzet” mező "
-            "csak ott kell, ahol a naptárban körzetenként külön sor van. A teljes "
-            "nevet írd be, ahogy a naptárban áll (a kis- és nagybetű, az ékezet és az "
-            "írásjel nem számít, de a név egy része nem elég). Domony: „Domonyvölgy”. "
-            "Törökbálint: „KEMPELEN FARKAS KÖRZET”. Paks: „Gyapa” vagy „Paks” (a "
-            "városnál csak a zöldhulladék jelenik meg). Szekszárd: „Szekszárd” vagy "
-            "„Társasházak” (a vegyes hulladék dátumai nem jelennek meg). Tamási: "
-            "„Fornád”, a városnál pedig két név pontosvesszővel elválasztva, például "
-            "„Tamási; Tamási DK-i, ÉK-i terület” (a szelektív dátumai nem jelennek "
-            "meg). Fadd: a „Fadd” a vegyes hulladék dátumait adja hozzá (Domborira "
-            "nem érvényes). Ha üresen hagyod, megkapod a nevek listáját. Ahol a "
-            "vegyes hulladék napja utcánként más (Gödöllő, Vác, Őrbottyán, "
+            "szerepel (az ékezetek elhagyhatók), például „Pincehely”.\n\n"
+            "A „Körzet” mező csak ott kell, ahol a naptárban körzetenként külön sor "
+            "van. A teljes nevet írd be, ahogy a naptárban áll (a kis- és nagybetű, "
+            "az ékezet és az írásjel nem számít, de a név egy része nem elég).\n\n"
+            "- Domony: „Domonyvölgy”.\n"
+            "- Törökbálint: „KEMPELEN FARKAS KÖRZET”.\n"
+            "- Paks: „Gyapa” vagy „Paks” (a városnál csak a zöldhulladék jelenik "
+            "meg).\n"
+            "- Szekszárd: „Szekszárd” vagy „Társasházak” (a vegyes hulladék dátumai "
+            "nem jelennek meg).\n"
+            "- Tamási: „Fornád”, a városnál pedig két név pontosvesszővel "
+            "elválasztva, például „Tamási; Tamási DK-i, ÉK-i terület” (a szelektív "
+            "dátumai nem jelennek meg).\n"
+            "- Fadd: a „Fadd” a vegyes hulladék dátumait adja hozzá (Domborira nem "
+            "érvényes).\n\n"
+            "Ha üresen hagyod, megkapod a nevek listáját.\n\n"
+            "Ahol a vegyes hulladék napja utcánként más (Gödöllő, Vác, Őrbottyán, "
             "Törökbálint), a dátumokhoz add meg az utcát is, úgy, ahogy a naptár "
-            "utcajegyzékében áll, például „Bajor Gizi utca”; itt a „Körzet” is kell. "
+            "utcajegyzékében áll, például „Bajor Gizi utca”; itt a „Körzet” is "
+            "kell.\n\n"
             "Dorogon az „Utca” mezőt úgy töltsd ki, ahogy a település oldalán lévő "
             "„Dorog utcalista” írja, például „Attila utca” (ezen a listán nincs "
-            "dátum). Nagymaroson ugyanígy, a település oldalán lévő „Utcalista” "
-            "fájlok szerint, például „Váci út”. Gödöllő, Vác, Veresegyház, "
-            "Törökbálint, Őrbottyán és a környező falvak utcánkénti napjait a "
-            "„VERTIKAL Group” nevű forrás ismeri."  # codespell:ignore vertikal
+            "dátum).\n\n"
+            "Nagymaroson ugyanígy, a település oldalán lévő „Utcalista” fájlok "
+            "szerint, például „Váci út”.\n\n"
+            "Gödöllő, Vác, Veresegyház, Törökbálint, Őrbottyán és a környező falvak "
+            "utcánkénti napjait a „VERTIKAL Group” nevű forrás ismeri."  # codespell:ignore vertikal
         ),
     }
 

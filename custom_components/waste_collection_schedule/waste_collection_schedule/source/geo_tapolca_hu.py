@@ -40,6 +40,7 @@ from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.choices import SuggestedChoices
 from waste_collection_schedule.config_params import cascading_select
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.step_hints import StepHints
 from waste_collection_schedule.transformers import ICSTransformer
 
 _CALENDARS_URL = "https://geo-tapolca.hu/hulladeknaptarak"
@@ -106,6 +107,30 @@ class Source(BaseSource):
         ),
     )
     get_choices = SuggestedChoices()
+
+    STEP_HINTS = StepHints(
+        places={
+            "Tapolca": {
+                "district": {
+                    "en": (
+                        "If you have a small recycling bin of your own, choose 'Kiskukás "
+                        "rendszer'. The calendar gives no days for the recycling points."
+                    ),
+                    "hu": (
+                        "Ha saját kis szelektív kukád van, válaszd ezt: „Kiskukás "
+                        "rendszer”. A szelektív szigetekhez a naptár nem ad meg napokat."
+                    ),
+                },
+                "street": {
+                    "en": (
+                        "These are the days of the small bins, not of the containers of "
+                        "blocks of flats."
+                    ),
+                    "hu": "Ezek a kis kukák napjai, nem a társasházi konténereké.",
+                },
+            },
+        },
+    )
 
     HOWTO: ClassVar[dict] = {
         "en": (

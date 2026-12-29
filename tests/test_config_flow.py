@@ -1669,3 +1669,32 @@ async def test_coords_in_alternatives_accepts_location_or_address(
     assert flow2._args_data["args"] == {
         "address": "100 Cedric Street, Stirling, WA, Australia"
     }
+
+
+def test_a_level_shows_its_hint_instead_of_the_howto() -> None:
+    from waste_collection_schedule.step_hints import StepHints
+
+    module = _register_cascade_source(
+        "cascade_hints",
+        lambda field, selections: ["Eger", "Tab"] if field == "one" else ["I."],
+        levels=("one", "two"),
+    )
+    module.Source.HOWTO = {"en": "How to type it."}
+    module.Source.STEP_HINTS = StepHints(
+        one={"en": "Pick a town."},
+        places={"Eger": {"two": {"en": "In Eger."}, "confirm": {"en": "No glass."}}},
+    )
+    flow, _ = _cascade_flow("cascade_hints")
+
+    form = asyncio.run(flow.async_step_args())
+    howto = cast(dict, form["description_placeholders"])["howto"]
+    assert howto.startswith("Pick a town.\n\n[Detailed guide](https://")
+    assert "doc/source/cascade_hints.md" in howto
+    assert "How to type it." not in howto
+
+    form = asyncio.run(flow.async_step_args({"one": "Eger"}))
+    assert cast(dict, form["description_placeholders"])["howto"].startswith("In Eger.")
+
+    form = asyncio.run(flow.async_step_args({"two": "I."}))
+    summary = cast(dict, form["description_placeholders"])["cascade_summary"]
+    assert summary.endswith("I.\n\nNo glass.")

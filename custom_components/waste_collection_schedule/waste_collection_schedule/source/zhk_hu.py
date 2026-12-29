@@ -34,6 +34,7 @@ from waste_collection_schedule.choices import SuggestedChoices
 from waste_collection_schedule.config_params import cascading_select
 from waste_collection_schedule.exceptions import SourceArgumentNotFoundWithSuggestions
 from waste_collection_schedule.service import HuDayGrid as grid
+from waste_collection_schedule.step_hints import StepHints
 from waste_collection_schedule.transformers import ICSTransformer
 
 _CALENDAR = re.compile(r"/(20\d\d)HULLNAP/[^/]+\.pdf$", re.IGNORECASE)
@@ -118,6 +119,20 @@ class Source(BaseSource):
         ),
     )
     get_choices = SuggestedChoices()
+
+    STEP_HINTS = StepHints(
+        street={
+            "en": (
+                "The collection days differ by street here. Choose your street. If "
+                "it is listed with two days, choose the one with yours."
+            ),
+            "hu": (
+                "Itt a gyűjtési napok utcánként eltérnek. Válaszd ki az utcádat. Ha "
+                "két nappal is szerepel, azt válaszd, amelyik mögött a te napod "
+                "áll."
+            ),
+        },
+    )
 
     HOWTO: ClassVar[dict] = {
         "en": (

@@ -57,6 +57,11 @@ from waste_collection_schedule.config_params import cascading_select, house_numb
 from waste_collection_schedule.exceptions import SourceArgumentNotFoundWithSuggestions
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.service import HuStreetTable as tables
+from waste_collection_schedule.step_hints import (
+    HOUSE_NUMBER_IF_SPLIT,
+    STREETS_IN_CALENDAR,
+    StepHints,
+)
 from waste_collection_schedule.transformers import ICSTransformer
 
 _SELECTOR_URL = (
@@ -209,53 +214,108 @@ class Source(BaseSource):
     )
     get_choices = SuggestedChoices()
 
+    STEP_HINTS = StepHints(
+        places={
+            ("Füzesabony", "Kunhegyes", "Tiszafüred"): {
+                "district": STREETS_IN_CALENDAR
+            },
+            "Fegyvernek": {
+                "district": STREETS_IN_CALENDAR,
+                "confirm": {
+                    "en": (
+                        "The Monday streets are collected on Friday from 2027, as the "
+                        "calendar states."
+                    ),
+                    "hu": (
+                        "Azokból az utcákból, ahonnan eddig hétfőn vitték a vegyes "
+                        "hulladékot, 2027-től pénteken viszik, ahogy a naptár írja."
+                    ),
+                },
+            },
+            ("Karcag", "Kisújszállás"): {
+                "district": {
+                    "en": (
+                        "Your district is named after the weekday of your mixed waste."
+                    ),
+                    "hu": (
+                        "A körzeted neve az a nap, amelyiken a vegyes hulladékot viszik nálad."
+                    ),
+                },
+                "street": {
+                    "en": "The district is enough here, so you can leave this empty.",
+                    "hu": "Itt elég a körzet, ezt üresen hagyhatod.",
+                },
+            },
+        },
+        municipality={
+            "en": (
+                "Choose your settlement. Some outlying parts have entries of their "
+                "own, e.g. 'Tiszafüred-Örvény' or 'Fegyvernek-Szapárfalu'. If the "
+                "collection days differ by district or street, the next step asks "
+                "for yours."
+            ),
+            "hu": (
+                "Válaszd ki a településedet. Néhány külső településrész külön "
+                "szerepel, például „Tiszafüred-Örvény” vagy "
+                "„Fegyvernek-Szapárfalu”. Ha a gyűjtési napok körzetenként vagy "
+                "utcánként eltérnek, a következő lépésben azt is kiválaszthatod."
+            ),
+        },
+        confirm=HOUSE_NUMBER_IF_SPLIT,
+    )
+
     HOWTO: ClassVar[dict] = {
         "en": (
-            "Enter your settlement as listed in the 'Településválasztó' selector "
-            "on https://www.nhsztisza.hu (accents optional, e.g. 'Tiszaigar'). An "
-            "outlying part with its own calendar is entered as the settlement, "
-            "as its calendar link names it (e.g. 'Tiszafüred-Örvény', "
-            "'Fegyvernek-Szapárfalu'). Leave 'District' empty unless your "
-            "town's calendar has several rows, then enter the row's full name "
-            "as printed (case and accents optional). Fegyvernek, Füzesabony, "
-            "Kunhegyes and Tiszafüred: the collection route of your street, "
-            "'I. GYŰJTŐJÁRAT (utcajegyzék, a hátoldalon)' or "
-            "'II. GYŰJTŐJÁRAT (utcajegyzék, a hátoldalon)' (the street list is "
-            "on the back of the calendar). Karcag, Kisújszállás and Túrkeve: "
-            "your weekday district, e.g. 'Hétfői körzet'; the mixed waste day "
-            "is taken from that weekday. In Karcag and Kisújszállás you can "
-            "instead enter 'Street' as printed in the calendar's street list "
-            "(e.g. Kisújszállás 'Apafi utca'), with 'House number' where the "
-            "list splits the street (e.g. Karcag 'Nyár utca' 34). Where the "
-            "calendar prints several mixed waste weekdays (e.g. Abádszalók, "
-            "Tiszacsege, Füzesabony), enter 'Street' exactly as printed in the "
-            "'Utcajegyzék' linked on your settlement page (e.g. Abádszalók "
+            "Enter your settlement as listed in the 'Településválasztó' selector on "
+            "https://www.nhsztisza.hu (accents optional, e.g. 'Tiszaigar'). An "
+            "outlying part with its own calendar is entered as the settlement, as "
+            "its calendar link names it (e.g. 'Tiszafüred-Örvény', "
+            "'Fegyvernek-Szapárfalu').\n\n"
+            "Leave 'District' empty unless your town's calendar has several rows, "
+            "then enter the row's full name as printed (case and accents optional).\n\n"
+            "- Fegyvernek, Füzesabony, Kunhegyes and Tiszafüred: the collection "
+            "route of your street, 'I. GYŰJTŐJÁRAT (utcajegyzék, a hátoldalon)' or "
+            "'II. GYŰJTŐJÁRAT (utcajegyzék, a hátoldalon)' (the street list is on "
+            "the back of the calendar).\n"
+            "- Karcag, Kisújszállás and Túrkeve: your weekday district, e.g. "
+            "'Hétfői körzet'; the mixed waste day is taken from that weekday.\n\n"
+            "In Karcag and Kisújszállás you can instead enter 'Street' as printed "
+            "in the calendar's street list (e.g. Kisújszállás 'Apafi utca'), with "
+            "'House number' where the list splits the street (e.g. Karcag 'Nyár "
+            "utca' 34).\n\n"
+            "Where the calendar prints several mixed waste weekdays (e.g. "
+            "Abádszalók, Tiszacsege, Füzesabony), enter 'Street' exactly as printed "
+            "in the 'Utcajegyzék' linked on your settlement page (e.g. Abádszalók "
             "'Ady Endre') to get the mixed waste dates. The lists are undated "
-            "documents of the provider. From 2027 Fegyvernek's Monday streets "
-            "are collected on Friday, as the calendar states."
+            "documents of the provider.\n\n"
+            "From 2027 Fegyvernek's Monday streets are collected on Friday, as the "
+            "calendar states."
         ),
         "hu": (
             "A települést úgy írd be, ahogy a https://www.nhsztisza.hu oldal "
             "„Településválasztó” listájában szerepel (az ékezetek elhagyhatók), "
             "például „Tiszaigar”. Ha egy külső településrésznek saját naptára van, "
             "azt írd be településként, ahogy a naptár linkjén áll, például "
-            "„Tiszafüred-Örvény” vagy „Fegyvernek-Szapárfalu”. A „Körzet” mezőt csak "
-            "akkor töltsd ki, ha a településed naptárában több sor van: ekkor a sor "
-            "teljes nevét írd be, ahogy a naptárban áll (a kis- és nagybetű, illetve "
-            "az ékezet nem számít). Fegyvernek, Füzesabony, Kunhegyes és Tiszafüred: "
-            "az utcád gyűjtőjárata, „I. GYŰJTŐJÁRAT (utcajegyzék, a hátoldalon)” vagy "
-            "„II. GYŰJTŐJÁRAT (utcajegyzék, a hátoldalon)”; az utcajegyzék a naptár "
-            "hátoldalán van. Karcag, Kisújszállás és Túrkeve: a körzeted napja, "
-            "például „Hétfői körzet”; a vegyes hulladék napja is ez. Karcagon és "
-            "Kisújszálláson a körzet helyett az „Utca” mezőt is kitöltheted, úgy, "
-            "ahogy a naptár utcajegyzékében áll (például Kisújszálláson „Apafi "
-            "utca”), és ha a jegyzék megosztja az utcát, a „Házszám” mezőt is "
-            "(például Karcagon „Nyár utca”, 34). Ahol a naptár a vegyes hulladékhoz "
-            "több napot ír (például Abádszalók, Tiszacsege, Füzesabony), a dátumokhoz "
-            "az „Utca” mezőt pontosan úgy töltsd ki, ahogy a településed oldalán lévő "
-            "„Utcajegyzék” írja, például Abádszalókon „Ady Endre”. Ezeken a listákon "
-            "nincs dátum. Fegyverneken a hétfői utcákból 2027-től pénteken "
-            "szállítanak, ahogy a naptár írja."
+            "„Tiszafüred-Örvény” vagy „Fegyvernek-Szapárfalu”.\n\n"
+            "A „Körzet” mezőt csak akkor töltsd ki, ha a településed naptárában "
+            "több sor van: ekkor a sor teljes nevét írd be, ahogy a naptárban áll "
+            "(a kis- és nagybetű, illetve az ékezet nem számít).\n\n"
+            "- Fegyvernek, Füzesabony, Kunhegyes és Tiszafüred: az utcád "
+            "gyűjtőjárata, „I. GYŰJTŐJÁRAT (utcajegyzék, a hátoldalon)” vagy „II. "
+            "GYŰJTŐJÁRAT (utcajegyzék, a hátoldalon)”; az utcajegyzék a naptár "
+            "hátoldalán van.\n"
+            "- Karcag, Kisújszállás és Túrkeve: a körzeted napja, például „Hétfői "
+            "körzet”; a vegyes hulladék napja is ez.\n\n"
+            "Karcagon és Kisújszálláson a körzet helyett az „Utca” mezőt is "
+            "kitöltheted, úgy, ahogy a naptár utcajegyzékében áll (például "
+            "Kisújszálláson „Apafi utca”), és ha a jegyzék megosztja az utcát, a "
+            "„Házszám” mezőt is (például Karcagon „Nyár utca”, 34).\n\n"
+            "Ahol a naptár a vegyes hulladékhoz több napot ír (például Abádszalók, "
+            "Tiszacsege, Füzesabony), a dátumokhoz az „Utca” mezőt pontosan úgy "
+            "töltsd ki, ahogy a településed oldalán lévő „Utcajegyzék” írja, "
+            "például Abádszalókon „Ady Endre”. Ezeken a listákon nincs dátum.\n\n"
+            "Fegyverneken a hétfői utcákból 2027-től pénteken szállítanak, ahogy a "
+            "naptár írja."
         ),
     }
 

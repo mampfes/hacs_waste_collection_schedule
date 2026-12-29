@@ -43,6 +43,7 @@ from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.choices import SuggestedChoices
 from waste_collection_schedule.config_params import cascading_select, house_number
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.step_hints import HOUSE_NUMBER_IF_SPLIT, StepHints
 from waste_collection_schedule.transformers import ICSTransformer
 
 _SETTLEMENTS_URL = "https://www.eakhulladek.hu/ugyfelszolgalat/telepulesek"
@@ -126,6 +127,10 @@ class Source(BaseSource):
         house_number(optional=True),
     )
     get_choices = SuggestedChoices()
+
+    STEP_HINTS = StepHints(
+        confirm=HOUSE_NUMBER_IF_SPLIT,
+    )
 
     HOWTO: ClassVar[dict] = {
         "en": (

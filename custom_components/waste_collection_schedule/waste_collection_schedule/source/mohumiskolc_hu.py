@@ -48,6 +48,7 @@ from waste_collection_schedule.choices import SuggestedChoices
 from waste_collection_schedule.config_params import cascading_select
 from waste_collection_schedule.exceptions import SourceArgumentNotFoundWithSuggestions
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.step_hints import StepHints
 from waste_collection_schedule.transformers import ICSTransformer
 
 _HOME_URL = "https://mohumiskolc.hu/"
@@ -152,35 +153,76 @@ class Source(BaseSource):
     )
     get_choices = SuggestedChoices()
 
+    STEP_HINTS = StepHints(
+        places={
+            "Gyöngyös": {
+                "district": {
+                    "en": (
+                        "The numbered districts are for family houses, the 'Társasház' "
+                        "lines for blocks of flats."
+                    ),
+                    "hu": (
+                        "A számozott körzetek a családi házakra vonatkoznak, a „Társasház” "
+                        "sorok a társasházakra."
+                    ),
+                },
+                "street": {
+                    "en": (
+                        "Streets the calendar lists under several days have no mixed waste "
+                        "dates."
+                    ),
+                    "hu": (
+                        "Azoknál az utcáknál, amelyek a naptárban több napnál is "
+                        "szerepelnek, a vegyes hulladék dátumai nem jelennek meg."
+                    ),
+                },
+            },
+        },
+        municipality={
+            "en": (
+                "Choose your settlement. Mátrafüred and Mátraháza have entries of "
+                "their own, 'Gyöngyös-Mátrafüred' and 'Gyöngyös-Mátraháza'. If the "
+                "collection days differ by district or street, the next step asks "
+                "for yours."
+            ),
+            "hu": (
+                "Válaszd ki a településedet. Mátrafüred és Mátraháza külön "
+                "szerepel, „Gyöngyös-Mátrafüred” és „Gyöngyös-Mátraháza” néven. Ha "
+                "a gyűjtési napok körzetenként vagy utcánként eltérnek, a következő "
+                "lépésben azt is kiválaszthatod."
+            ),
+        },
+    )
+
     HOWTO: ClassVar[dict] = {
         "en": (
             "Enter your settlement as listed on the current year's "
-            "'hulladéknaptárak' page of https://mohumiskolc.hu (accents "
-            "optional, e.g. 'Visonta'). Mátrafüred and Mátraháza have their own "
-            "calendars: 'Gyöngyös-Mátrafüred', 'Gyöngyös-Mátraháza'. For the "
-            "town of Gyöngyös enter 'District' as the calendar prints it: "
-            "'1. körzet' to '5. körzet' (family houses, see the street list on "
-            "page 1), 'Társashát I.' or 'Társasház II.' (blocks of flats). Add "
-            "'Street' as printed in the list of weekdays (e.g. 'Adácsi utca') "
-            "for the mixed waste dates; streets listed there on several days, "
-            "or with blocks of flats, get none. Leave 'District' empty elsewhere. "
-            "In Abasár and Bélapátfalva the "
-            "mixed waste day depends on the street: enter the street as printed "
-            "in the calendar's street list (e.g. 'Aba tér') to add the mixed "
-            "waste dates."
+            "'hulladéknaptárak' page of https://mohumiskolc.hu (accents optional, "
+            "e.g. 'Visonta'). Mátrafüred and Mátraháza have their own calendars: "
+            "'Gyöngyös-Mátrafüred', 'Gyöngyös-Mátraháza'.\n\n"
+            "For the town of Gyöngyös enter 'District' as the calendar prints it: "
+            "'1. körzet' to '5. körzet' (family houses, see the street list on page "
+            "1), 'Társashát I.' or 'Társasház II.' (blocks of flats). Add 'Street' "
+            "as printed in the list of weekdays (e.g. 'Adácsi utca') for the mixed "
+            "waste dates; streets listed there on several days, or with blocks of "
+            "flats, get none. Leave 'District' empty elsewhere.\n\n"
+            "In Abasár and Bélapátfalva the mixed waste day depends on the street: "
+            "enter the street as printed in the calendar's street list (e.g. 'Aba "
+            "tér') to add the mixed waste dates."
         ),
         "hu": (
-            "A települést úgy írd be, ahogy a https://mohumiskolc.hu oldalon, az idei "
-            "„hulladéknaptárak” oldalon szerepel (az ékezetek elhagyhatók), például "
-            "„Visonta”. Mátrafürednek és Mátraházának saját naptára van: "
-            "„Gyöngyös-Mátrafüred”, „Gyöngyös-Mátraháza”. Gyöngyös városnál a "
-            "„Körzet” mezőt úgy töltsd ki, ahogy a naptárban áll: „1. körzet” – „5. "
-            "körzet” (családi házak, az utcajegyzék az 1. oldalon van), illetve "
-            "„Társashát I.” vagy „Társasház II.” (társasházak; az elsőt a naptár írja "
-            "így). A vegyes hulladék dátumaihoz az „Utca” mezőt is töltsd ki, úgy, "
-            "ahogy a hétköznapok listájában áll, például „Adácsi utca”. Azok az "
-            "utcák, amelyek ott több napnál is szerepelnek, vagy társasház is van "
-            "bennük, nem kapnak vegyes dátumot. Máshol hagyd üresen a „Körzet” mezőt. "
+            "A települést úgy írd be, ahogy a https://mohumiskolc.hu oldalon, az "
+            "idei „hulladéknaptárak” oldalon szerepel (az ékezetek elhagyhatók), "
+            "például „Visonta”. Mátrafürednek és Mátraházának saját naptára van: "
+            "„Gyöngyös-Mátrafüred”, „Gyöngyös-Mátraháza”.\n\n"
+            "Gyöngyös városnál a „Körzet” mezőt úgy töltsd ki, ahogy a naptárban "
+            "áll: „1. körzet” – „5. körzet” (családi házak, az utcajegyzék az 1. "
+            "oldalon van), illetve „Társashát I.” vagy „Társasház II.” "
+            "(társasházak; az elsőt a naptár írja így). A vegyes hulladék "
+            "dátumaihoz az „Utca” mezőt is töltsd ki, úgy, ahogy a hétköznapok "
+            "listájában áll, például „Adácsi utca”. Azok az utcák, amelyek ott több "
+            "napnál is szerepelnek, vagy társasház is van bennük, nem kapnak vegyes "
+            "dátumot. Máshol hagyd üresen a „Körzet” mezőt.\n\n"
             "Abasáron és Bélapátfalván a vegyes hulladék napja utcánként más: a "
             "dátumokhoz add meg az utcát úgy, ahogy a naptár utcajegyzékében áll, "
             "például „Aba tér”."

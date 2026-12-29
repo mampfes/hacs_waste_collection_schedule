@@ -45,6 +45,7 @@ from waste_collection_schedule.choices import SuggestedChoices
 from waste_collection_schedule.config_params import cascading_select, house_number
 from waste_collection_schedule.exceptions import Localized, SourceArgumentException
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.step_hints import HOUSE_NUMBER_IF_SPLIT, StepHints
 from waste_collection_schedule.transformers import ICSTransformer
 
 _CALENDARS_URL = "https://www.zkn.hu/index.php/tevekenysegek/hulladeknaptarak"
@@ -129,44 +130,95 @@ class Source(BaseSource):
     )
     get_choices = SuggestedChoices()
 
+    STEP_HINTS = StepHints(
+        places={
+            ("Bocfölde", "Csatár", "Sárhida"): {
+                "district": {
+                    "en": "The narrow streets ('Szűk utcák') are listed in the calendar.",
+                    "hu": "A szűk utcákat a naptár sorolja fel.",
+                }
+            },
+            "Vasvár": {
+                "district": {
+                    "en": ("The provider's calendar lists the streets of each side."),
+                    "hu": (
+                        "A szolgáltató naptára felsorolja, melyik utca melyik oldalhoz tartozik."
+                    ),
+                },
+                "street": {
+                    "en": "This adds the mixed waste dates of family houses.",
+                    "hu": "Ettől jelennek meg a családi házak vegyes hulladékának dátumai.",
+                },
+                "confirm": HOUSE_NUMBER_IF_SPLIT,
+            },
+            "Zalaegerszeg": {
+                "street": {
+                    "en": (
+                        "The list gives the days of family houses; blocks of flats are "
+                        "served more often."
+                    ),
+                    "hu": (
+                        "A lista a családi házak napjait adja meg, a társasházaktól "
+                        "gyakrabban szállítanak."
+                    ),
+                }
+            },
+        },
+        municipality={
+            "en": (
+                "Choose your settlement. If the collection days differ by district "
+                "or street, the next step asks for yours. Lenti belongs to Lenti "
+                "Hulladékkezelő Kft."
+            ),
+            "hu": (
+                "Válaszd ki a településedet. Ha a gyűjtési napok körzetenként vagy "
+                "utcánként eltérnek, a következő lépésben azt is kiválaszthatod. "
+                "Lenti a Lenti Hulladékkezelő Kft.-hez tartozik."
+            ),
+        },
+    )
+
     HOWTO: ClassVar[dict] = {
         "en": (
             "Enter your settlement as listed on "
-            "https://www.zkn.hu/index.php/tevekenysegek/hulladeknaptarak "
-            "(accents optional, e.g. 'Alibánfa'). Leave 'District' empty except "
-            "for Bocfölde and Csatár ('Normál utcákban' or 'Szűk utcákban', the "
-            "narrow streets are listed in the calendar), Sárhida "
-            "('Sárhida; Normál utcákban' or 'szűk utcák; Szűk utcákban') and "
-            "Vasvár ('KELET' or 'NYUGAT', the side of your street in the "
-            "calendar's street list). In Vasvár you can instead enter 'Street' "
-            "as printed in that list (e.g. 'Alkotmány utca'): this also adds "
-            "the mixed waste dates of family houses; add 'House number' where "
-            "the two sides of the street differ. "
-            "For Zalaegerszeg enter the street as printed "
-            "in the calendar's street list (e.g. 'Ady Endre utca'); this gives the "
-            "mixed waste dates and, for most streets, the recyclables and garden "
-            "waste dates. The list gives the days of family houses; "
-            "blocks of flats are collected more often and are not covered. For Lenti "
-            "use the Lenti Hulladékkezelő Kft. source."
+            "https://www.zkn.hu/index.php/tevekenysegek/hulladeknaptarak (accents "
+            "optional, e.g. 'Alibánfa').\n\n"
+            "Leave 'District' empty except for Bocfölde and Csatár ('Normál "
+            "utcákban' or 'Szűk utcákban', the narrow streets are listed in the "
+            "calendar), Sárhida ('Sárhida; Normál utcákban' or 'szűk utcák; Szűk "
+            "utcákban') and Vasvár ('KELET' or 'NYUGAT', the side of your street in "
+            "the calendar's street list).\n\n"
+            "In Vasvár you can instead enter 'Street' as printed in that list (e.g. "
+            "'Alkotmány utca'): this also adds the mixed waste dates of family "
+            "houses; add 'House number' where the two sides of the street differ.\n\n"
+            "For Zalaegerszeg enter the street as printed in the calendar's street "
+            "list (e.g. 'Ady Endre utca'); this gives the mixed waste dates and, "
+            "for most streets, the recyclables and garden waste dates. The list "
+            "gives the days of family houses; blocks of flats are collected more "
+            "often and are not covered.\n\n"
+            "For Lenti use the Lenti Hulladékkezelő Kft. source."
         ),
         "hu": (
             "A települést úgy írd be, ahogy a "
             "https://www.zkn.hu/index.php/tevekenysegek/hulladeknaptarak oldalon "
-            "szerepel (az ékezetek elhagyhatók), például „Alibánfa”. A „Körzet” mezőt "
-            "hagyd üresen, kivéve négy településen. Bocfölde és Csatár: „Normál "
-            "utcákban” vagy „Szűk utcákban” (a szűk utcákat a naptár sorolja fel). "
-            "Sárhida: „Sárhida; Normál utcákban” vagy „szűk utcák; Szűk utcákban”. "
-            "Vasvár: „KELET” vagy „NYUGAT”, aszerint, hogy az utcád a naptár "
-            "utcajegyzékében melyik oldalon van. Vasváron a körzet helyett az „Utca” "
-            "mezőt is kitöltheted, úgy, ahogy a jegyzékben áll, például „Alkotmány "
-            "utca”: így a családi házak vegyes hulladékának dátumai is megjelennek. "
-            "Ha az utca két oldala eltér, a „Házszám” mezőt is töltsd ki. "
-            "Zalaegerszegen az utcát úgy add meg, ahogy a naptár utcajegyzékében áll, "
-            "például „Ady Endre utca”: ettől jelennek meg a vegyes hulladék dátumai, "
-            "a legtöbb utcánál pedig a szelektív és a zöldhulladék dátumai is. A "
-            "jegyzék a családi házak napjait tartalmazza; a társasházaktól gyakrabban "
-            "szállítanak, ezeket a forrás nem kezeli. Lentihez a Lenti Hulladékkezelő "
-            "Kft. forrását válaszd."
+            "szerepel (az ékezetek elhagyhatók), például „Alibánfa”.\n\n"
+            "A „Körzet” mezőt hagyd üresen, kivéve négy településen.\n\n"
+            "- Bocfölde és Csatár: „Normál utcákban” vagy „Szűk utcákban” (a szűk "
+            "utcákat a naptár sorolja fel).\n"
+            "- Sárhida: „Sárhida; Normál utcákban” vagy „szűk utcák; Szűk "
+            "utcákban”.\n"
+            "- Vasvár: „KELET” vagy „NYUGAT”, aszerint, hogy az utcád a naptár "
+            "utcajegyzékében melyik oldalon van.\n\n"
+            "Vasváron a körzet helyett az „Utca” mezőt is kitöltheted, úgy, ahogy a "
+            "jegyzékben áll, például „Alkotmány utca”: így a családi házak vegyes "
+            "hulladékának dátumai is megjelennek. Ha az utca két oldala eltér, a "
+            "„Házszám” mezőt is töltsd ki.\n\n"
+            "Zalaegerszegen az utcát úgy add meg, ahogy a naptár utcajegyzékében "
+            "áll, például „Ady Endre utca”: ettől jelennek meg a vegyes hulladék "
+            "dátumai, a legtöbb utcánál pedig a szelektív és a zöldhulladék dátumai "
+            "is. A jegyzék a családi házak napjait tartalmazza; a társasházaktól "
+            "gyakrabban szállítanak, ezeket a forrás nem kezeli.\n\n"
+            "Lentihez a Lenti Hulladékkezelő Kft. forrását válaszd."
         ),
     }
 

@@ -35,6 +35,7 @@ from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.choices import SuggestedChoices
 from waste_collection_schedule.config_params import cascading_select
 from waste_collection_schedule.service import HuDayGrid as grid
+from waste_collection_schedule.step_hints import StepHints
 from waste_collection_schedule.transformers import ICSTransformer
 
 _HOME_URL = "https://mtksz.hu/"
@@ -123,6 +124,23 @@ class Source(BaseSource):
         ),
     )
     get_choices = SuggestedChoices()
+
+    STEP_HINTS = StepHints(
+        places={
+            "Marcali": {
+                "district": {
+                    "en": (
+                        "The sign gives the mixed waste day: 'T' block of flats (Monday and "
+                        "Friday), '1' Tuesday, '2' Wednesday, '3' Thursday."
+                    ),
+                    "hu": (
+                        "A jel a vegyes hulladék napját adja meg: „T” társasház (hétfő és "
+                        "péntek), „1” kedd, „2” szerda, „3” csütörtök."
+                    ),
+                }
+            },
+        },
+    )
 
     HOWTO: ClassVar[dict] = {
         "en": (

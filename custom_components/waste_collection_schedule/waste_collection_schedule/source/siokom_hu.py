@@ -13,6 +13,7 @@ from waste_collection_schedule.exceptions import (
     SourceArgumentNotFoundWithSuggestions,
 )
 from waste_collection_schedule.service import HuWasteCalendar as hu
+from waste_collection_schedule.step_hints import StepHints
 from waste_collection_schedule.transformers import ICSTransformer
 
 _BASE_URL = "https://www.siokom.hu"
@@ -152,6 +153,19 @@ class Source(BaseSource):
         ),
     )
     get_choices = SuggestedChoices()
+
+    STEP_HINTS = StepHints(
+        area={
+            "en": (
+                "Choose your settlement or district. The parts of Siófok in each "
+                "district are listed on https://www.siokom.hu/jaratterv/."
+            ),
+            "hu": (
+                "Válaszd ki a településedet vagy a körzetedet. A siófoki körzetek "
+                "városrészeit a https://www.siokom.hu/jaratterv/ oldal sorolja fel."
+            ),
+        },
+    )
 
     HOWTO: ClassVar[dict[str, str]] = {
         "en": (

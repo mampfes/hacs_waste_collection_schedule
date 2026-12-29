@@ -104,6 +104,7 @@ from waste_collection_schedule.service.HuChangeNotice import (
     LinkListRetriever,
     marked_params,
 )
+from waste_collection_schedule.step_hints import HOUSE_NUMBER_IF_SPLIT, StepHints
 from waste_collection_schedule.transformers import ICSTransformer
 
 _HOME_URL = "https://tappe.hu/"
@@ -408,59 +409,99 @@ class Source(BaseSource):
         municipality=lambda _source: _SETTLEMENTS,
     )
 
+    STEP_HINTS = StepHints(
+        places={
+            ("Szabadkígyós", "Újkígyós"): {
+                "street": {
+                    "en": "Without it the mixed waste dates are not shown.",
+                    "hu": "Enélkül a vegyes hulladék dátumai nem jelennek meg.",
+                }
+            },
+            "Békésszentandrás": {
+                "district": {
+                    "en": (
+                        "'K2' is the Tuesday district, 'K3' the Wednesday one and 'K1' the "
+                        "holiday-home area."
+                    ),
+                    "hu": "„K2” a keddi, „K3” a szerdai körzet, „K1” az üdülőövezet.",
+                },
+                "confirm": HOUSE_NUMBER_IF_SPLIT,
+            },
+        },
+        street={
+            "en": (
+                "Choose your street. If it is not listed, leave it empty: where "
+                "needed, the next step asks for your district."
+            ),
+            "hu": (
+                "Válaszd ki az utcádat. Ha nem találod, hagyd üresen: ahol "
+                "szükséges, a következő lépésben a körzetedet választhatod ki."
+            ),
+        },
+    )
+
     HOWTO: ClassVar[dict] = {
         "en": (
             "Enter your settlement as the calendar search on "
             "https://tappe.hu/hulladek-gyujtese-es-szallitasa-2026/ offers it "
-            "(accents optional, e.g. 'Dombiratos'). Leave 'Postcode' and "
-            "'District' empty unless the error message asks for them. "
-            "'Postcode' is needed where a settlement has one calendar per "
-            "postal code (e.g. Medgyesbodzás: '5664'). 'District' is needed "
-            "where the calendar prints a row per district: enter the full name "
-            "as printed, and where the waste types have their own districts "
-            "one per type separated by ';' (e.g. Elek: 'Sz1; Z1', Békéscsaba: "
-            "'K1', Sarkad: 'Sz1; Z1; K1', Gyula: 'Sz1; Z1; K-1' with the "
-            "hyphen, Békés and Orosháza: 'K1' to 'K5', Berettyóújfalu: "
-            "'SZ1; K1', Békésszentandrás: 'K1', 'K2' or 'K3', Püspökladány: your "
-            "collection day, 'Hétfő', 'Kedd', 'Csütörtök' or 'Péntek'; mixed "
-            "waste is not returned there). In Békéscsaba, "
-            "Elek, Füzesgyarmat, Gyula (with 'Postcode' 5700), Kétegyháza, "
-            "Orosháza, Sarkad, Szabadkígyós, Szeghalom, Újkígyós and Vésztő "
-            "you can instead leave 'District' empty and enter 'Street' as the "
-            "'Körzet link' list prints it (e.g. Sarkad 'Ady Endre u.'); "
-            "Szabadkígyós and Újkígyós need it for the mixed waste dates. In "
-            "Békésszentandrás 'Street' works the same way from 2027, with "
-            "'House number' where the street is split (e.g. 'Arany János utca' "
-            "13). Change notices issued during a year are applied; a waste type "
-            "whose new days a notice does not tell clearly has no dates for the "
-            "rest of that year. In Békésszentandrás use the district number "
-            "that applies from 2 November 2026 ('K2' Tuesday, 'K3' Wednesday; "
-            "'K1' is the holiday-home area)."
+            "(accents optional, e.g. 'Dombiratos'). Leave 'Postcode' and 'District' "
+            "empty unless the error message asks for them.\n\n"
+            "'Postcode' is needed where a settlement has one calendar per postal "
+            "code (e.g. Medgyesbodzás: '5664').\n\n"
+            "'District' is needed where the calendar prints a row per district: "
+            "enter the full name as printed, and where the waste types have their "
+            "own districts one per type separated by ';' (e.g. Elek: 'Sz1; Z1', "
+            "Békéscsaba: 'K1', Sarkad: 'Sz1; Z1; K1', Gyula: 'Sz1; Z1; K-1' with "
+            "the hyphen, Békés and Orosháza: 'K1' to 'K5', Berettyóújfalu: 'SZ1; "
+            "K1', Békésszentandrás: 'K1', 'K2' or 'K3', Püspökladány: your "
+            "collection day, 'Hétfő', 'Kedd', 'Csütörtök' or 'Péntek'; mixed waste "
+            "is not returned there).\n\n"
+            "In Békéscsaba, Elek, Füzesgyarmat, Gyula (with 'Postcode' 5700), "
+            "Kétegyháza, Orosháza, Sarkad, Szabadkígyós, Szeghalom, Újkígyós and "
+            "Vésztő you can instead leave 'District' empty and enter 'Street' as "
+            "the 'Körzet link' list prints it (e.g. Sarkad 'Ady Endre u.'); "
+            "Szabadkígyós and Újkígyós need it for the mixed waste dates.\n\n"
+            "In Békésszentandrás 'Street' works the same way from 2027, with 'House "
+            "number' where the street is split (e.g. 'Arany János utca' 13).\n\n"
+            "Change notices issued during a year are applied; a waste type whose "
+            "new days a notice does not tell clearly has no dates for the rest of "
+            "that year.\n\n"
+            "In Békésszentandrás use the district number that applies from 2 "
+            "November 2026 ('K2' Tuesday, 'K3' Wednesday; 'K1' is the holiday-home "
+            "area)."
         ),
         "hu": (
             "A települést úgy írd be, ahogy a "
             "https://tappe.hu/hulladek-gyujtese-es-szallitasa-2026/ oldal "
             "naptárkeresője felkínálja (az ékezetek elhagyhatók), például "
-            "„Dombiratos”. Az „Irányítószám” és a „Körzet” mezőt hagyd üresen, hacsak "
-            "a hibaüzenet nem kéri. Az „Irányítószám” ott kell, ahol a településnek "
-            "irányítószámonként külön naptára van (például Medgyesbodzás: „5664”). A "
-            "„Körzet” ott kell, ahol a naptárban körzetenként külön sor van: a teljes "
-            "nevet írd be, ahogy a naptárban áll, és ha hulladékfajtánként más a "
-            "körzet, mindegyikhez adj meg egyet, pontosvesszővel elválasztva. Elek: "
-            "„Sz1; Z1”. Békéscsaba: „K1”. Sarkad: „Sz1; Z1; K1”. Gyula: „Sz1; Z1; "
-            "K-1”, kötőjellel. Békés és Orosháza: „K1” – „K5”. Berettyóújfalu: „SZ1; "
-            "K1”. Békésszentandrás: „K1”, „K2” vagy „K3”. Püspökladány: a szállítás "
-            "napja, „Hétfő”, „Kedd”, „Csütörtök” vagy „Péntek” (itt a vegyes hulladék "
-            "dátumai nem jelennek meg). Békéscsabán, Eleken, Füzesgyarmaton, Gyulán "
-            "(az 5700-as irányítószámmal), Kétegyházán, Orosházán, Sarkadon, "
-            "Szabadkígyóson, Szeghalmon, Újkígyóson és Vésztőn a „Körzet” helyett az "
-            "„Utca” mezőt is kitöltheted, úgy, ahogy a „Körzet link” listája írja, "
-            "például Sarkadon „Ady Endre u.”; Szabadkígyóson és Újkígyóson a vegyes "
-            "hulladék dátumaihoz ez szükséges. Békésszentandráson az „Utca” 2027-től "
-            "ugyanígy működik, a „Házszám” mezővel együtt, ha az utca meg van osztva "
-            "(például „Arany János utca”, 13). Az év közben kiadott változásokat a "
-            "forrás figyelembe veszi; ha egy értesítésből nem derül ki egyértelműen "
-            "egy hulladékfajta új napja, annak az év hátralévő részében nincs dátuma. "
+            "„Dombiratos”. Az „Irányítószám” és a „Körzet” mezőt hagyd üresen, "
+            "hacsak a hibaüzenet nem kéri.\n\n"
+            "Az „Irányítószám” ott kell, ahol a településnek irányítószámonként "
+            "külön naptára van (például Medgyesbodzás: „5664”).\n\n"
+            "A „Körzet” ott kell, ahol a naptárban körzetenként külön sor van: a "
+            "teljes nevet írd be, ahogy a naptárban áll, és ha hulladékfajtánként "
+            "más a körzet, mindegyikhez adj meg egyet, pontosvesszővel elválasztva.\n\n"
+            "- Elek: „Sz1; Z1”.\n"
+            "- Békéscsaba: „K1”.\n"
+            "- Sarkad: „Sz1; Z1; K1”.\n"
+            "- Gyula: „Sz1; Z1; K-1”, kötőjellel.\n"
+            "- Békés és Orosháza: „K1” – „K5”.\n"
+            "- Berettyóújfalu: „SZ1; K1”.\n"
+            "- Békésszentandrás: „K1”, „K2” vagy „K3”.\n"
+            "- Püspökladány: a szállítás napja, „Hétfő”, „Kedd”, „Csütörtök” vagy "
+            "„Péntek” (itt a vegyes hulladék dátumai nem jelennek meg).\n\n"
+            "Békéscsabán, Eleken, Füzesgyarmaton, Gyulán (az 5700-as "
+            "irányítószámmal), Kétegyházán, Orosházán, Sarkadon, Szabadkígyóson, "
+            "Szeghalmon, Újkígyóson és Vésztőn a „Körzet” helyett az „Utca” mezőt "
+            "is kitöltheted, úgy, ahogy a „Körzet link” listája írja, például "
+            "Sarkadon „Ady Endre u.”; Szabadkígyóson és Újkígyóson a vegyes "
+            "hulladék dátumaihoz ez szükséges.\n\n"
+            "Békésszentandráson az „Utca” 2027-től ugyanígy működik, a „Házszám” "
+            "mezővel együtt, ha az utca meg van osztva (például „Arany János utca”, "
+            "13).\n\n"
+            "Az év közben kiadott változásokat a forrás figyelembe veszi; ha egy "
+            "értesítésből nem derül ki egyértelműen egy hulladékfajta új napja, "
+            "annak az év hátralévő részében nincs dátuma.\n\n"
             "Békésszentandráson a 2026. november 2-tól érvényes körzetszámot írd be "
             "(„K2” kedd, „K3” szerda, „K1” az üdülőövezet)."
         ),
