@@ -93,12 +93,13 @@ from __future__ import annotations
 
 import datetime
 import logging
+import math
 import re
 import unicodedata
 from collections import Counter
 from dataclasses import dataclass, field, replace
 from difflib import SequenceMatcher
-from itertools import combinations, groupby, pairwise
+from itertools import combinations, groupby, pairwise, product
 from typing import TYPE_CHECKING, Any, NamedTuple
 from urllib.parse import unquote, urlsplit
 
@@ -7837,6 +7838,58 @@ def _names_for(
     return ";".join(kept)
 
 
+def _complete_districts(
+    rows: list[tuple[datetime.date, str, str]],
+    districts: Mapping[str, AbstractSet[str]],
+    argument: str,
+    silent: AbstractSet[str],
+) -> list[str]:
+    """What ``district`` can be given as, each a complete answer.
+
+    A district of its own where its name tells every waste type's; else one
+    name per waste type, joined as the parameter takes them ("SZ1; V2"). Empty
+    where these are too many to choose from or leave a district out.
+    """
+
+    def complete(value: str) -> bool:
+        try:
+            choose_districts(rows, value, argument, silent)
+        except SourceArgumentException:
+            return False
+        return True
+
+    # ("Lakótelep Panel" of one table is "Lakótelep (panel)" of another.)
+    spelled = {_key(name): name for name in sorted(set().union(*districts.values()))}
+    single = [name for name in spelled.values() if complete(name)]
+    kinds = sorted(districts)
+    if math.prod(len(districts[kind]) for kind in kinds) > _MAX_COMBINATIONS:
+        return []
+    answers = dict.fromkeys(single)
+    used = {_key(name) for name in single}
+    told: list[set[str]] = []
+    # (A district of only some waste types has no name for the others.)
+    for names in product(*((None, *sorted(districts[kind])) for kind in kinds)):
+        given = [(k, n) for k, n in zip(kinds, names, strict=True) if n is not None]
+        named = {_key(name) for _kind, name in given}
+        if len(named) < 2 or named & {_key(name) for name in single} or named in told:
+            continue
+        value = "; ".join(dict.fromkeys(spelled[_key(name)] for _kind, name in given))
+        if not complete(value):
+            # The mixed area may have to be named as such.
+            value = "; ".join(
+                dict.fromkeys(
+                    f"{MIXED}: {name}" if kind == MIXED else spelled[_key(name)]
+                    for kind, name in given
+                )
+            )
+        if complete(value):
+            answers[value] = None
+            used |= named
+            told.append(named)
+    # A district that is part of no answer must not go missing from the list.
+    return list(answers) if used == set(spelled) else []
+
+
 def choose_districts(
     rows: list[tuple[datetime.date, str, str]],
     wanted: str | None,
@@ -7883,6 +7936,7 @@ def choose_districts(
             f"{kind}: {' / '.join(sorted(groups))}"
             for kind, groups in sorted(districts.items())
         )
+        every = _complete_districts(rows, districts, argument, silent) or every
         raise SourceArgumentRequiredWithSuggestions(
             argument,
             "the collection days differ by district; give the full name for each "
@@ -7950,6 +8004,10 @@ def choose_districts(
                 )
         chosen.add((kind, matched[0]))
     return [row for row in rows if not row[2] or (row[1], row[2]) in chosen]
+
+
+# More answers than this are no help in a list.
+_MAX_COMBINATIONS = 200
 
 
 def _key(name: str) -> str:
