@@ -11030,6 +11030,22 @@ class TestSharedCalendarRefactoring:
             (dates[0], "Bac vert (Résiduels)"),
         ]
 
+    def test_aksd_rules_name_the_nth_even_or_odd_week_of_the_month(self):
+        from waste_collection_schedule.service.AksdCalendar import _parse_rule
+
+        def days(rule: str, month: int) -> list[int]:
+            first = datetime.date(2027, month, 1)
+            month_days = (first + datetime.timedelta(n) for n in range(28))
+            return [d.day for d in month_days if _parse_rule(rule).includes(d)]
+
+        assert days("Minden páros héten kedd", 1) == [12, 26]
+        assert days("Tárgyhó első páratlan hét kedd", 1) == [5]
+        assert days("Tárgyhó második páratlan hét kedd", 1) == [19]
+        assert days("Márciustól novemberig minden páros héten kedd", 1) == []
+        assert days("Márciustól novemberig minden páros héten kedd", 3) == [9, 23]
+        with pytest.raises(ValueError):
+            _parse_rule("Tárgyhó utolsó hét kedd")
+
     def test_aksd_odd_weeks_do_not_drift_at_the_new_year(self):
         from waste_collection_schedule.source.aksd_hu import Source
 
@@ -11050,7 +11066,7 @@ class TestSharedCalendarRefactoring:
         )
         source = Source(street="Test street")
         with freeze_time("2020-12-31"):
-            rows = list(source.preprocess(source.parse(response, source), source))
+            rows = list(source.parse(response, source))
         assert (datetime.date(2020, 12, 31), "General waste") in rows
         assert (datetime.date(2021, 1, 7), "General waste") in rows
         assert (datetime.date(2021, 1, 14), "General waste") not in rows

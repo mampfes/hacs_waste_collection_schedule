@@ -481,6 +481,12 @@ def _eth_erd_hu(interactions: list[dict], args: dict[str, Any], today: str) -> N
             interaction["content_b64"] = base64.b64encode(text.encode()).decode()
 
 
+def _without_drawings(text: str) -> str:
+    return re.sub(
+        r"<svg\b.*?</svg>|data:[^\"')]{200,}|(?<=\s)\s+", "", text, flags=re.S
+    )
+
+
 def _aksd_hu(interactions: list[dict], args: dict[str, Any], today: str) -> None:
     """Keep only the requested street's published recurrence rules."""
     from waste_collection_schedule.service.AksdCalendar import _normalize
@@ -489,6 +495,8 @@ def _aksd_hu(interactions: list[dict], args: dict[str, Any], today: str) -> None
     pattern = re.compile(r"const wasteCalendarStreets = (\[.*?\]);\s*\n", re.S)
     for interaction in interactions:
         text = base64.b64decode(interaction["content_b64"]).decode("utf-8")
+        text = _without_drawings(text)
+        interaction["content_b64"] = base64.b64encode(text.encode()).decode()
         match = pattern.search(text)
         if not match:
             continue
@@ -515,6 +523,8 @@ def _aksd_hu_choices(
     pattern = re.compile(r"const wasteCalendarStreets = (\[.*?\]);\s*\n", re.S)
     for interaction in interactions:
         text = base64.b64decode(interaction["content_b64"]).decode("utf-8")
+        text = _without_drawings(text)
+        interaction["content_b64"] = base64.b64encode(text.encode()).decode()
         if match := pattern.search(text):
             streets = json.loads(match[1])
             some = streets[:20] + [s for s in streets if s["label"] == "Kinizsi utca"]
