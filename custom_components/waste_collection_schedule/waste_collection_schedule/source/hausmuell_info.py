@@ -45,11 +45,6 @@ SUPPORTED_PROVIDERS: list = [
         "url": "https://www.stadtwerke-erfurt.de/",
     },
     {
-        "subdomain": "schmalkalden-meiningen",
-        "title": "Kreiswerke Schmalkalden-Meiningen GmbH",
-        "url": "https://www.kwsm.de/",
-    },
-    {
         "subdomain": "ew",
         "title": "Eichsfeldwerke GmbH",
         "url": "https://www.eichsfeldwerke.de/",
@@ -136,25 +131,6 @@ class Source(BaseSource):
             "subdomain": "erfurt",
             "strasse": "Adam-Ries-Straße",
             "hausnummer": "5",
-        },
-        "schmalkalden-meiningen, Obermaßfeld-Grimmenthal": {
-            "subdomain": "schmalkalden-meiningen",
-            "ort": "Obermaßfeld-Grimmenthal",
-        },
-        "schmalkalden-meiningen, Dillstädt": {
-            "subdomain": "schmalkalden-meiningen",
-            "ort": "Dillstädt",
-        },
-        "schmalkalden-meiningen Zella-Mehils Benshausen Albrechter Straße": {
-            "subdomain": "schmalkalden-meiningen",
-            "ort": "Zella-Mehlis",
-            "ortsteil": "Benshausen",
-            "strasse": "Albrechtser Straße",
-        },
-        "schmalkalden-meiningen Breitungen, Bußhof": {
-            "subdomain": "schmalkalden-meiningen",
-            "ort": "Breitungen",
-            "ortsteil": "Bußhof",
         },
         "ew, Döringsdorf, Wanfrieder Str.": {
             "subdomain": "ew",
