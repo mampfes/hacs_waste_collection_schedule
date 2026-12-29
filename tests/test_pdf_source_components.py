@@ -1540,6 +1540,28 @@ def test_dunanett_discovery_uses_latest_correction_and_all_published_future_year
     ]
 
 
+@freeze_time("2026-12-29")
+def test_dunanett_discovery_finds_racalmas_calendar_of_next_year() -> None:
+    """Rácalmás names it the other way round, and removed this year's by then."""
+    from waste_collection_schedule.source.dunanett_hu import _calendar_urls
+
+    url = "https://racalmas.hu/wp-content/uploads/2026/12/hulladeknaptar-2027-racalmas"
+    records = [
+        {
+            "date": "2026-12-17T10:21:01",
+            "title": {"rendered": "2027. évi hulladéknaptár, Rácalmás (PDF)"},
+            "source_url": f"{url}.pdf",
+        },
+        {
+            "date": "2026-12-17T10:20:58",
+            "title": {"rendered": "2027. évi hulladéknaptár, Rácalmás"},
+            "source_url": f"{url}.jpg",
+        },
+    ]
+    response = SimpleNamespace(json=lambda: records, headers={"X-WP-TotalPages": "1"})
+    assert _calendar_urls(response, municipality="Rácalmás") == [f"{url}.pdf"]
+
+
 @freeze_time("2027-01-01")
 def test_dunanett_discovery_never_reuses_an_expired_calendar() -> None:
     from waste_collection_schedule.source.dunanett_hu import _calendar_urls
