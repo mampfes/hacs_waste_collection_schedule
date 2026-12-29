@@ -1,0 +1,56 @@
+{
+  "recorded_at": "2026-12-29",
+  "interactions": [
+    {
+      "key": "GET https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates cb99a070c4",
+      "method": "GET",
+      "url": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates",
+      "final_url": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?SingleLine=1203+Anzac+Parade%2C+Matraville+NSW+2036&outSR=%7B%22wkid%22%3A+4326%7D&maxLocations=1&f=json&outFields=Addr_type",
+      "body": "{\"params\":[[\"SingleLine\",\"1203 Anzac Parade, Matraville NSW 2036\"],[\"f\",\"json\"],[\"maxLocations\",\"1\"],[\"outFields\",\"Addr_type\"],[\"outSR\",\"{\\\"wkid\\\": 4326}\"]]}",
+      "status": 200,
+      "encoding": "UTF-8",
+      "headers": {
+        "Date": "Tue, 29 Dec 2026 01:18:54 GMT",
+        "Content-Type": "application/json;charset=UTF-8",
+        "Content-Length": "251",
+        "Connection": "keep-alive",
+        "X-Content-Type-Options": "nosniff",
+        "Server": "ArcGIS Online",
+        "ETag": "\"5a6568e9\"",
+        "Content-Encoding": "gzip",
+        "Cache-Control": "max-age=300",
+        "X-Cached": "MISS",
+        "Vary": "Origin,Accept-Encoding",
+        "Strict-Transport-Security": "max-age=63072000"
+      },
+      "content_b64": "eyJzcGF0aWFsUmVmZXJlbmNlIjp7IndraWQiOjQzMjYsImxhdGVzdFdraWQiOjQzMjZ9LCJjYW5kaWRhdGVzIjpbeyJhZGRyZXNzIjoiMTIwMyBBbnphYyBQYXJhZGUsIE1hdHJhdmlsbGUsIFN5ZG5leSwgTmV3IFNvdXRoIFdhbGVzLCAyMDM2IiwibG9jYXRpb24iOnsieCI6MTUxLjI0NTk1ODg1Njg4NywieSI6LTMzLjk2MjI5MjQ1ODg0NX0sInNjb3JlIjoxMDAsImF0dHJpYnV0ZXMiOnsiQWRkcl90eXBlIjoiUG9pbnRBZGRyZXNzIn0sImV4dGVudCI6eyJ4bWluIjoxNTEuMjQ0OTU4ODU2ODg3LCJ5bWluIjotMzMuOTYzMjkyNDU4ODQ1LCJ4bWF4IjoxNTEuMjQ2OTU4ODU2ODg3LCJ5bWF4IjotMzMuOTYxMjkyNDU4ODQ1fX1dfQ=="
+    },
+    {
+      "key": "GET https://mapservices.randwick.nsw.gov.au/arcgis/rest/services/extWaste/WasteZonesArcPro/MapServer/2/query 0e311070af",
+      "method": "GET",
+      "url": "https://mapservices.randwick.nsw.gov.au/arcgis/rest/services/extWaste/WasteZonesArcPro/MapServer/2/query",
+      "final_url": "https://mapservices.randwick.nsw.gov.au/arcgis/rest/services/extWaste/WasteZonesArcPro/MapServer/2/query?outFields=%2A&returnGeometry=false&f=json&geometry=%7B%22x%22%3A+151.245958856887%2C+%22y%22%3A+-33.962292458845%7D&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&inSR=4326",
+      "body": "{\"params\":[[\"f\",\"json\"],[\"geometry\",\"{\\\"x\\\": 151.245958856887, \\\"y\\\": -33.962292458845}\"],[\"geometryType\",\"esriGeometryPoint\"],[\"inSR\",\"4326\"],[\"outFields\",\"*\"],[\"returnGeometry\",\"false\"],[\"spatialRel\",\"esriSpatialRelIntersects\"]]}",
+      "status": 200,
+      "encoding": "UTF-8",
+      "headers": {
+        "cache-control": "must-revalidate,max-age=0,public",
+        "content-length": "650",
+        "content-type": "application/json; charset=UTF-8",
+        "content-encoding": "gzip",
+        "etag": "\"da79ac8f\"",
+        "vary": "Origin",
+        "server": "Microsoft-IIS/10.0",
+        "x-content-type-options": "nosniff",
+        "set-cookie": "AGS_ROLES=sym-gcm|1|ZKokTEfQDKTbbBcxGFNspw==|WxjoHiBELdwANtOc9Msrtv-UVdQjuFTacyG6Jd_D; Max-Age=60; Expires=Tue, 29 Dec 2026 01:19:54 GMT; Path=/arcgis/rest; HttpOnly; SameSite=Lax, FGTServer=982E9153419B7E7AD83F2E3B3A0DC586A00EB188F01BA43FABC874CCAC7C21383E46D09FBF43B58EDC6D28A32BBF1DADCD5A6F514968; Version=1; Max-Age=3600",
+        "x-powered-by": "ASP.NET",
+        "access-control-allow-private-network": "true",
+        "access-control-allow-methods": "GET, POST, OPTIONS",
+        "access-control-allow-headers": "Content-Type, Authorization, X-Requested-With",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "date": "Tue, 29 Dec 2026 01:18:54 GMT"
+      },
+      "content_b64": "eyJkaXNwbGF5RmllbGROYW1lIjoiR0lTQURNSU4uRG9tZXN0aWNXYXN0ZVpvbmUuR0lTQURNSU4uRG9tZXN0aWNXYXN0ZVpvbmUuem9uZU5hbWUiLCJmaWVsZEFsaWFzZXMiOnsiR0lTQURNSU4uRG9tZXN0aWNXYXN0ZVpvbmUuT0JKRUNUSUQiOiJPQkpFQ1RJRCIsIkdJU0FETUlOLkRvbWVzdGljV2FzdGVab25lLnpvbmVOdW1iZXIiOiJ6b25lTnVtYmVyIiwiR0lTQURNSU4uRG9tZXN0aWNXYXN0ZVpvbmUud2Vla2RheSI6IndlZWtkYXkiLCJHSVNBRE1JTi5Eb21lc3RpY1dhc3RlWm9uZS53ZWVrIjoid2VlayIsIkdJU0FETUlOLkRvbWVzdGljV2FzdGVab25lLnRydWNrIjoidHJ1Y2siLCJHSVNBRE1JTi5Eb21lc3RpY1dhc3RlWm9uZS5HbG9iYWxJRCI6Ikdsb2JhbElEIiwiR0lTQURNSU4uRG9tZXN0aWNXYXN0ZVpvbmUuem9uZU5hbWUiOiJ6b25lTmFtZSIsImRiby52TmV4dENvbGxlY3Rpb25EYXRlLlpvbmUiOiJab25lIiwiZGJvLnZOZXh0Q29sbGVjdGlvbkRhdGUuQ2xlYW51cCI6IkNsZWFudXAiLCJkYm8udk5leHRDb2xsZWN0aW9uRGF0ZS5HYXJiYWdlIjoiR2FyYmFnZSIsImRiby52TmV4dENvbGxlY3Rpb25EYXRlLlJlY3ljbGluZyI6IlJlY3ljbGluZyIsImRiby52TmV4dENvbGxlY3Rpb25EYXRlLkdyZWVuV2FzdGUiOiJHcmVlbldhc3RlIiwiZGJvLnZOZXh0Q29sbGVjdGlvbkRhdGUuQ2hyaXN0bWFzVHJlZSI6IkNocmlzdG1hc1RyZWUiLCJTaGFwZS5TVEFyZWEoKSI6IlNoYXBlLlNUQXJlYSgpIiwiU2hhcGUuU1RMZW5ndGgoKSI6IlNoYXBlLlNUTGVuZ3RoKCkifSwiZmllbGRzIjpbeyJuYW1lIjoiR0lTQURNSU4uRG9tZXN0aWNXYXN0ZVpvbmUuT0JKRUNUSUQiLCJ0eXBlIjoiZXNyaUZpZWxkVHlwZU9JRCIsImFsaWFzIjoiT0JKRUNUSUQifSx7Im5hbWUiOiJHSVNBRE1JTi5Eb21lc3RpY1dhc3RlWm9uZS56b25lTnVtYmVyIiwidHlwZSI6ImVzcmlGaWVsZFR5cGVJbnRlZ2VyIiwiYWxpYXMiOiJ6b25lTnVtYmVyIn0seyJuYW1lIjoiR0lTQURNSU4uRG9tZXN0aWNXYXN0ZVpvbmUud2Vla2RheSIsInR5cGUiOiJlc3JpRmllbGRUeXBlU3RyaW5nIiwiYWxpYXMiOiJ3ZWVrZGF5IiwibGVuZ3RoIjoyNX0seyJuYW1lIjoiR0lTQURNSU4uRG9tZXN0aWNXYXN0ZVpvbmUud2VlayIsInR5cGUiOiJlc3JpRmllbGRUeXBlU3RyaW5nIiwiYWxpYXMiOiJ3ZWVrIiwibGVuZ3RoIjoyNX0seyJuYW1lIjoiR0lTQURNSU4uRG9tZXN0aWNXYXN0ZVpvbmUudHJ1Y2siLCJ0eXBlIjoiZXNyaUZpZWxkVHlwZVN0cmluZyIsImFsaWFzIjoidHJ1Y2siLCJsZW5ndGgiOjE1fSx7Im5hbWUiOiJHSVNBRE1JTi5Eb21lc3RpY1dhc3RlWm9uZS5HbG9iYWxJRCIsInR5cGUiOiJlc3JpRmllbGRUeXBlR2xvYmFsSUQiLCJhbGlhcyI6Ikdsb2JhbElEIiwibGVuZ3RoIjozOH0seyJuYW1lIjoiR0lTQURNSU4uRG9tZXN0aWNXYXN0ZVpvbmUuem9uZU5hbWUiLCJ0eXBlIjoiZXNyaUZpZWxkVHlwZVN0cmluZyIsImFsaWFzIjoiem9uZU5hbWUiLCJsZW5ndGgiOjEwfSx7Im5hbWUiOiJkYm8udk5leHRDb2xsZWN0aW9uRGF0ZS5ab25lIiwidHlwZSI6ImVzcmlGaWVsZFR5cGVTdHJpbmciLCJhbGlhcyI6IlpvbmUiLCJsZW5ndGgiOjE1fSx7Im5hbWUiOiJkYm8udk5leHRDb2xsZWN0aW9uRGF0ZS5DbGVhbnVwIiwidHlwZSI6ImVzcmlGaWVsZFR5cGVEYXRlIiwiYWxpYXMiOiJDbGVhbnVwIiwibGVuZ3RoIjo4fSx7Im5hbWUiOiJkYm8udk5leHRDb2xsZWN0aW9uRGF0ZS5HYXJiYWdlIiwidHlwZSI6ImVzcmlGaWVsZFR5cGVEYXRlIiwiYWxpYXMiOiJHYXJiYWdlIiwibGVuZ3RoIjo4fSx7Im5hbWUiOiJkYm8udk5leHRDb2xsZWN0aW9uRGF0ZS5SZWN5Y2xpbmciLCJ0eXBlIjoiZXNyaUZpZWxkVHlwZURhdGUiLCJhbGlhcyI6IlJlY3ljbGluZyIsImxlbmd0aCI6OH0seyJuYW1lIjoiZGJvLnZOZXh0Q29sbGVjdGlvbkRhdGUuR3JlZW5XYXN0ZSIsInR5cGUiOiJlc3JpRmllbGRUeXBlRGF0ZSIsImFsaWFzIjoiR3JlZW5XYXN0ZSIsImxlbmd0aCI6OH0seyJuYW1lIjoiZGJvLnZOZXh0Q29sbGVjdGlvbkRhdGUuQ2hyaXN0bWFzVHJlZSIsInR5cGUiOiJlc3JpRmllbGRUeXBlRGF0ZSIsImFsaWFzIjoiQ2hyaXN0bWFzVHJlZSIsImxlbmd0aCI6OH0seyJuYW1lIjoiU2hhcGUuU1RBcmVhKCkiLCJ0eXBlIjoiZXNyaUZpZWxkVHlwZURvdWJsZSIsImFsaWFzIjoiU2hhcGUuU1RBcmVhKCkifSx7Im5hbWUiOiJTaGFwZS5TVExlbmd0aCgpIiwidHlwZSI6ImVzcmlGaWVsZFR5cGVEb3VibGUiLCJhbGlhcyI6IlNoYXBlLlNUTGVuZ3RoKCkifV0sImZlYXR1cmVzIjpbeyJhdHRyaWJ1dGVzIjp7IkdJU0FETUlOLkRvbWVzdGljV2FzdGVab25lLk9CSkVDVElEIjoxOSwiR0lTQURNSU4uRG9tZXN0aWNXYXN0ZVpvbmUuem9uZU51bWJlciI6MjAsIkdJU0FETUlOLkRvbWVzdGljV2FzdGVab25lLndlZWtkYXkiOiJUaHVyc2RheSIsIkdJU0FETUlOLkRvbWVzdGljV2FzdGVab25lLndlZWsiOiJCIiwiR0lTQURNSU4uRG9tZXN0aWNXYXN0ZVpvbmUudHJ1Y2siOiIyIiwiR0lTQURNSU4uRG9tZXN0aWNXYXN0ZVpvbmUuR2xvYmFsSUQiOiJ7QTE5MTFCODctNzQxNC00ODA0LThCNjMtNEE3ODQyQzM3QjIxfSIsIkdJU0FETUlOLkRvbWVzdGljV2FzdGVab25lLnpvbmVOYW1lIjoiWjA1VGh1QiIsImRiby52TmV4dENvbGxlY3Rpb25EYXRlLlpvbmUiOiJaMDVUaHVCIiwiZGJvLnZOZXh0Q29sbGVjdGlvbkRhdGUuQ2xlYW51cCI6MTgwNjg4MzIwMDAwMCwiZGJvLnZOZXh0Q29sbGVjdGlvbkRhdGUuR2FyYmFnZSI6MTc5OTI4MDAwMDAwMCwiZGJvLnZOZXh0Q29sbGVjdGlvbkRhdGUuUmVjeWNsaW5nIjoxNzk4Njc1MjAwMDAwLCJkYm8udk5leHRDb2xsZWN0aW9uRGF0ZS5HcmVlbldhc3RlIjoxNzk4Njc1MjAwMDAwLCJkYm8udk5leHRDb2xsZWN0aW9uRGF0ZS5DaHJpc3RtYXNUcmVlIjoxNzk5MDIwODAwMDAwLCJTaGFwZS5TVEFyZWEoKSI6Njg0MTE2LjEzNDgwNjY0NDk5LCJTaGFwZS5TVExlbmd0aCgpIjo0NDkzLjY3OTI3MjcwNTMzOH19XX0="
+    }
+  ]
+}
