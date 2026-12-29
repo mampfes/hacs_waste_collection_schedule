@@ -1586,6 +1586,61 @@ def test_uk_cloud9_retriever_requires_api_domains() -> None:
         assert "At least one API domain" in str(err)
 
 
+@pytest.mark.parametrize(
+    ("today", "case", "next_year"),
+    [
+        ("2026-11-30", "AugsburgLand", None),
+        ("2026-12-29", "AugsburgLand", "published"),
+        ("2026-12-29", "AugsburgLand", "unavailable"),
+        ("2026-12-29", "AugsburgLand", "html"),
+        ("2026-12-29", "Bremen", None),
+    ],
+)
+def test_c_trace_fetches_augsburgs_next_calendar_in_december(today, case, next_year):
+    from freezegun import freeze_time
+    from waste_collection_schedule.source.c_trace_de import Source
+
+    def calendar(day):
+        return MagicMock(
+            status_code=200,
+            text=(
+                "BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:test\nBEGIN:VEVENT\n"
+                f"UID:{day}\nDTSTART;VALUE=DATE:{day}\nSUMMARY:Abfuhr: Papier\n"
+                "END:VEVENT\nEND:VCALENDAR\n"
+            ),
+        )
+
+    replies = [MagicMock(headers={}), calendar("20261230")]
+    if next_year == "published":
+        replies.append(calendar("20270104"))
+    elif next_year == "unavailable":
+        replies.append(TimeoutError())
+    elif next_year == "html":
+        replies.append(MagicMock(status_code=200, text="<html>No calendar</html>"))
+
+    source = Source(**Source.TEST_CASES[case])
+    with (
+        freeze_time(today),
+        patch.object(source.session, "get", side_effect=replies) as get,
+    ):
+        entries = source.fetch()
+
+    expected = [date(2026, 12, 30)]
+    if next_year == "published":
+        expected.append(date(2027, 1, 4))
+    assert [entry.date for entry in entries] == expected
+    assert get.call_count == len(replies)
+    current = get.call_args_list[1]
+    assert "Jahr" not in current.kwargs["params"]
+    if next_year:
+        following = get.call_args_list[2]
+        assert following.args == current.args
+        assert following.kwargs["params"] == {
+            **current.kwargs["params"],
+            "Jahr": "2027",
+        }
+
+
 def test_umweltverbaende_overlapping_fetches_keep_their_own_calendar() -> None:
     """Two entries share one retriever, and Home Assistant may run both at once."""
     from waste_collection_schedule.service.Umweltverbaende import (

@@ -15,15 +15,21 @@ Getting to an operator's ICS feed is a two-request handshake:
    the address as query arguments.
 
 :class:`CTraceCalendarRetriever` is that handshake, so a source on this
-platform is metadata plus ``retrieve = CTraceCalendarRetriever()``.
+platform is metadata plus ``retrieve = CTraceCalendarRetriever()``. In December
+Augsburg offers a second calendar for the following year at the same URL.
 """
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from datetime import date
+from typing import TYPE_CHECKING, Any
 
 from waste_collection_schedule.exceptions import SourceArgumentRequired
-from waste_collection_schedule.retrievers import Response, RetrieverFunc
+from waste_collection_schedule.retrievers import (
+    Response,
+    RetrieverFunc,
+    YearlyRetriever,
+)
 
 if TYPE_CHECKING:
     from waste_collection_schedule.base_source import BaseSource
@@ -171,7 +177,7 @@ class CTraceCalendarRetriever(RetrieverFunc):
     are the platform's, not one council's).
     """
 
-    def __call__(self, source: BaseSource) -> Response:
+    def __call__(self, source: BaseSource) -> Any:
         p = source.params
         base_url = BASE_URL.format(subdomain=p["subdomain"])
 
@@ -190,11 +196,25 @@ class CTraceCalendarRetriever(RetrieverFunc):
         if p["ortsteil"]:
             args["Ortsteil"] = p["ortsteil"]
 
-        response = source.session.get(
+        url = (
             f"{base_url}/{p['service']}/{session_id}"
-            f"/{CALENDAR_FILE_PATH}/{p['ical_url_file']}",
-            params=args,
+            f"/{CALENDAR_FILE_PATH}/{p['ical_url_file']}"
         )
-        response.raise_for_status()
-        response.encoding = ICAL_ENCODING
-        return response
+
+        current_year = date.today().year
+
+        def calendar(
+            source: BaseSource, year: int = current_year, _context: object = None
+        ) -> Response:
+            # Keep the provider's default request for the current year.
+            params = args
+            if year != current_year:
+                params = {**args, "Jahr": str(year)}
+            response = source.session.get(url, params=params)
+            response.raise_for_status()
+            response.encoding = ICAL_ENCODING
+            return response
+
+        if p["service"] == "augsburglandkreis":
+            return YearlyRetriever(fetch=calendar)(source)
+        return calendar(source)
