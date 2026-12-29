@@ -33,13 +33,16 @@ def _given_street_code(**params):
 
 
 def _rows(data, source=None) -> list[tuple[datetime.date, str]]:
-    """Flatten ``{"<month 0-11>-<year>": {"<day>": [colour, ...]}}`` into rows."""
+    """Flatten each day's colour strings or ``{"color": ...}`` objects into rows."""
     rows = []
     for key, days in data.items():
         month, year = (int(part) for part in key.split("-"))
-        for day, colours in days.items():
+        for day, entries in days.items():
             date = datetime.date(year, month + 1, int(day))
-            rows.extend((date, colour) for colour in colours)
+            for entry in entries:
+                colour = entry.get("color") if isinstance(entry, dict) else entry
+                if isinstance(colour, str) and colour:
+                    rows.append((date, colour))
     return rows
 
 
@@ -92,25 +95,24 @@ class Source(BaseSource):
         wt.RECYCLABLES,
     ]
 
-    retrieve = retrievers.LookupChainRetriever(
-        steps=(
-            retrievers.Lookup(
-                f"{API_URL}/townarea-streets",
-                given=_given_street_code,
-                pick=_street_code,
-            ),
+    retrieve = retrievers.YearlyRetriever(
+        prepare=retrievers.Lookup(
+            f"{API_URL}/townarea-streets",
+            given=_given_street_code,
+            pick=_street_code,
         ),
-        url=API_URL,
-        params=lambda resolved_code, *, building_number, **_: {
-            "streetNum": resolved_code,
-            "homeNummber": building_number,
-            "startMonth": datetime.datetime.now().year,
-            "isTreeMonthRange": "false",
-            "isYear": "true",
-        },
+        fetch=retrievers.Request(
+            API_URL,
+            params=lambda year, resolved_code, *, building_number, **_: {
+                "streetNum": resolved_code,
+                "homeNummber": building_number,
+                "startMonth": year,
+                "isTreeMonthRange": "false",
+                "isYear": "true",
+            },
+        ),
     )
-    parse = parsers.JsonParser()
-    preprocess = staticmethod(_rows)
+    parse = parsers.EachResponse(parsers.JsonParser(), then=_rows)
     transform = RowTransformer(
         type_value_map={
             "grau": wt.GENERAL_WASTE,

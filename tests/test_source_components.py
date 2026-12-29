@@ -25,6 +25,25 @@ SOURCES_TO_EXCLUDE = ["__init__.py", "example.py"]
 SOURCES_EXCLUDE_TEST_CASE_CHECK = ["multiple"]
 
 
+def test_awlneuss_maps_colour_objects_across_the_new_year():
+    import cassette
+    from fixtures_support import fixture_path
+    from waste_collection_schedule import waste_types as wt
+    from waste_collection_schedule.source.awlneuss_de import Source
+
+    case = "Neuss, Niederstrasse 42"
+    with cassette.replaying(fixture_path("awlneuss_de", case)):
+        entries = Source(**Source.TEST_CASES[case]).fetch()
+
+    assert [(e.date, e.waste_type, e.description) for e in entries[:5]] == [
+        (date(2026, 12, 29), wt.GENERAL_WASTE, "grau"),
+        (date(2026, 12, 29), wt.GENERAL_WASTE, "pink"),
+        (date(2026, 12, 30), wt.RECYCLABLES, "gelb"),
+        (date(2027, 1, 5), wt.GENERAL_WASTE, "grau"),
+        (date(2027, 1, 5), wt.GENERAL_WASTE, "pink"),
+    ]
+
+
 def test_bohdanec_replays_current_and_next_year_calendars():
     import cassette
     from fixtures_support import fixture_path
