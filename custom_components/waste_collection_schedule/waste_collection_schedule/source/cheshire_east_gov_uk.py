@@ -14,6 +14,8 @@ _TYPE_MAP = {
     "general waste": wt.GENERAL_WASTE,
     "mixed recycling": wt.RECYCLABLES,
     "garden waste": wt.GARDEN_WASTE,
+    # Food waste is named after its container: "Empty Bin 23L Kerbside Caddy".
+    "caddy": wt.FOOD_WASTE,
 }
 
 
@@ -60,6 +62,7 @@ class Source(BaseSource):
         wt.GARDEN_WASTE,
         wt.RECYCLABLES,
         wt.GENERAL_WASTE,
+        wt.FOOD_WASTE,
     ]
 
     TEST_CASES: ClassVar[dict] = {
