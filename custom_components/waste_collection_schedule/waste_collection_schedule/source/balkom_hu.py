@@ -3,15 +3,17 @@
 The "Hulladéknaptár" menu links one page per settlement ("Hulladéknaptár
 Balatonfűzfő"; Alsóörs and Lovas have a "falu" and a "hegy" page linking the
 same calendar). Each page links the settlement's calendar, whose file name
-carries the year and an unpredictable revision suffix
-(``8175_Balatonfuzfo_Hulladeknaptar2026_01.pdf``), so it is always read off
+carries the year in changing places
+(``8175_Balatonfuzfo_Hulladeknaptar2026_01.pdf``,
+``2027-1-8175_Balatonfuzfo_Hulladeknaptar.pdf``), so it is always read off
 the page. The calendars are MOHU-template PDFs, read by
 :class:`~waste_collection_schedule.service.HuCalendarGrid.GridCalendarParser`.
 
 The ``district`` parameter takes the full printed name:
 
 * Balatonalmádi: "I. körzet HÉTFŐ", "II. körzet KEDD", "III. körzet SZERDA" or
-  "IV. körzet PÉNTEK" (one block per district);
+  "IV. körzet PÉNTEK" (one block per district; the 2027 calendar leaves out
+  "körzet" in the last three, and either spelling is accepted);
 * Balatonfűzfő: "Fűzfőfürdő, Tobruk" or "Fűzfőgyártelep" (two mixed waste days
   a week there, so no mixed waste dates);
 * Alsóörs: "Falu, Vadtelep" or "Hegy"; Lovas: "Falu" or "Hegy". "Hegy" has
@@ -19,11 +21,6 @@ The ``district`` parameter takes the full printed name:
 
 Balatonakarattya, whose mixed waste days depend on the season, gets no mixed
 waste dates.
-
-Until the provider publishes the 2027 calendar nothing is returned for 2027:
-its monthly notice
-(https://balkom.hu/wp-content/uploads/2027.-januari-hulladekszallitas.pdf) is
-not read.
 
 1 January is left out when the calendar does not say what happens on that day.
 """
@@ -110,9 +107,7 @@ class Source(BaseSource):
             "on the calendar's second page), Balatonfűzfő ('Fűzfőfürdő, Tobruk' "
             "or 'Fűzfőgyártelep'), Alsóörs ('Falu, Vadtelep' or 'Hegy') and "
             "Lovas ('Falu' or 'Hegy'); enter the full name. No mixed waste dates "
-            "are returned for Fűzfőgyártelep and Balatonakarattya. Until the "
-            "provider publishes the 2027 calendar nothing is returned for 2027; "
-            "its monthly notices are not read."
+            "are returned for Fűzfőgyártelep and Balatonakarattya."
         ),
         "hu": (
             "A települést úgy írd be, ahogy a https://balkom.hu oldal "
@@ -124,9 +119,7 @@ class Source(BaseSource):
             "oldalán vannak). Balatonfűzfő: „Fűzfőfürdő, Tobruk” vagy "
             "„Fűzfőgyártelep”. Alsóörs: „Falu, Vadtelep” vagy „Hegy”. Lovas: „Falu” "
             "vagy „Hegy”. Fűzfőgyártelepen és Balatonakarattyán a vegyes hulladék "
-            "dátumai nem jelennek meg. 2027-re csak azután lesz dátum, hogy a szolgáltató "
-            "közzéteszi a 2027-es naptárt; a havi közleményeit a forrás nem "
-            "olvassa."
+            "dátumai nem jelennek meg."
         ),
     }
 
@@ -135,7 +128,10 @@ class Source(BaseSource):
             retrievers.Lookup(_INDEX_URL, pick=_settlement_page),
             retrievers.Lookup(
                 lambda page, **_: page,
-                pick=retrievers.yearly_links(r"Hulladeknaptar[_-]?(20\d\d)[^/]*\.pdf"),
+                pick=retrievers.yearly_links(
+                    r"Hulladeknaptar[_-]?(20\d\d)[^/]*\.pdf"
+                    r"|/(20\d\d)[^/]*Hulladeknaptar[^/]*\.pdf"
+                ),
             ),
         ),
         targets=lambda source, context: context[1],
