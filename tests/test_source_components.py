@@ -2554,6 +2554,55 @@ def test_wm_com_parses_delay_length_after_the_word_delay() -> None:
     )
 
 
+def _wm_source(get: Any) -> Any:
+    source_cls = import_module("waste_collection_schedule.source.wm_com").Source
+    source = source_cls(**source_cls.TEST_CASES["Example Address"])
+    source._session = MagicMock(get=get)
+    return source
+
+
+def _wm_response(status: int, body: dict | None = None) -> MagicMock:
+    response = MagicMock(status_code=status, content=b"{}")
+    response.json.return_value = body
+    if status >= 400:
+        response.raise_for_status.side_effect = RuntimeError(status)
+    return response
+
+
+def test_wm_com_repeats_every_request_after_a_gateway_error(monkeypatch) -> None:
+    """WM answers 502/503/504 under load, which must not fail the whole fetch."""
+    monkeypatch.setattr("time.sleep", lambda _: None)
+    bodies = {
+        "account/search": {"accounts": [{"ezpayId": "a"}]},
+        "account/a/services": {"services": [{"serviceId": "1"}]},
+        "account/a/services/1/pickupinfo": {},
+        "holidays": {},
+    }
+    failed = set()
+
+    def get(url: str, **_: Any) -> MagicMock:
+        path = url.removeprefix("https://rest-api.wm.com/")
+        if path not in failed:
+            failed.add(path)
+            return _wm_response(504)
+        return _wm_response(200, bodies[path])
+
+    source = _wm_source(get)
+    source.retrieve(source)
+    assert failed == set(bodies)
+
+
+@pytest.mark.parametrize("status,requests", [(504, 4), (403, 1)])
+def test_wm_com_reports_an_error_that_lasts(monkeypatch, status, requests) -> None:
+    monkeypatch.setattr("time.sleep", lambda _: None)
+    get = MagicMock(return_value=_wm_response(status))
+
+    source = _wm_source(get)
+    with pytest.raises(RuntimeError):
+        source.retrieve(source)
+    assert get.call_count == requests
+
+
 # Zone names as Junker publishes them for CIDIU towns, including the shapes that
 # are not a plain "street + range": dedicated single-number zones, parity-only
 # zones and streets whose name contains "da" or a number.

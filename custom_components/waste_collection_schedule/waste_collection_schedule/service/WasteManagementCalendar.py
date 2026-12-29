@@ -6,21 +6,21 @@ import datetime
 import re
 from typing import Any
 
-from curl_cffi import requests
-
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.exceptions import (
     SourceArgumentNotFound,
     SourceArgumentRequired,
 )
 from waste_collection_schedule.parsers import Parser
-from waste_collection_schedule.retrievers import RetrieverFunc
+from waste_collection_schedule.retrievers import Request, RetrieverFunc
 
 _REST_BASE = "https://rest-api.wm.com/"
 _TIMEOUT = 30
-_MAX_RETRIES = 3
-_BACKOFF_FACTOR = 2
+# WM's guest API occasionally returns one of these under load. Asking again keeps
+# such a blip from failing the whole fetch.
 _RETRY_STATUS_CODES = (502, 503, 504)
+_MAX_RETRIES = 3
+_RETRY_DELAY = 5
 _API_KEY_GUEST = "498C9CEE262DA37A80AA"
 _API_KEY_HOLIDAYS = "C2068E03CB6B73D4FEBA"
 # Account states wm.com treats as usable (a closed one is not in this list).
@@ -77,6 +77,18 @@ def _guest_headers(api_key: str) -> dict[str, str]:
         "origin": "https://www.wm.com",
         "referer": "https://www.wm.com/",
     }
+
+
+def _get(source: BaseSource, url: str, **request: Any) -> Any:
+    """GET from WM. The caller checks the status, as some errors are an answer."""
+    return Request(
+        url,
+        retry_if=lambda response: response.status_code in _RETRY_STATUS_CODES,
+        retries=_MAX_RETRIES,
+        retry_delay=_RETRY_DELAY,
+        raise_for_status=False,
+        **request,
+    )(source)
 
 
 def _to_ezpay_id(customer_id: str) -> str | None:
@@ -219,7 +231,7 @@ def _parse_holiday_message(
 
 
 class _CalendarClient:
-    _session: Any
+    _source: BaseSource
 
     def __init__(
         self,
@@ -237,7 +249,7 @@ class _CalendarClient:
         self._zip_code = zip_code
         self._country = country.upper()
 
-    def _search_account(self, session: requests.Session) -> str:
+    def _search_account(self, source: BaseSource) -> str:
         """
         Step 1: Resolve the service address to a hashed ezpayId token.
         Returns the ezpayId string used in all subsequent API calls.
@@ -246,8 +258,9 @@ class _CalendarClient:
         way in when WM reports several accounts for one address.
         """
         if self._customer_id:
-            return self._search_customer_id(session)
-        resp = session.get(
+            return self._search_customer_id(source)
+        resp = _get(
+            source,
             _REST_BASE + "account/search",
             params={
                 "street": self._street,
@@ -278,7 +291,7 @@ class _CalendarClient:
             raise SourceArgumentRequired("customer_id", _MULTIPLE_ACCOUNTS_REASON)
         return ezpay_id
 
-    def _search_customer_id(self, session: requests.Session) -> str:
+    def _search_customer_id(self, source: BaseSource) -> str:
         not_found = SourceArgumentNotFound(
             "customer_id",
             self._customer_id,
@@ -287,7 +300,8 @@ class _CalendarClient:
         ezpay_id = _to_ezpay_id(self._customer_id)
         if ezpay_id is None:
             raise not_found
-        resp = session.get(
+        resp = _get(
+            source,
             _REST_BASE + "account/search",
             params={"ezpayId": ezpay_id, "lang": "en_US"},
             headers=_guest_headers(_API_KEY_GUEST),
@@ -305,13 +319,14 @@ class _CalendarClient:
             raise not_found
         return accounts[0]["ezpayId"]
 
-    def _get_services(self, session: requests.Session, ezpay_id: str) -> list[dict]:
+    def _get_services(self, source: BaseSource, ezpay_id: str) -> list[dict]:
         """
         Step 2: List the waste collection services on this account.
         Returns a list of service dicts with at least 'serviceId' and
         'serviceDescription'.
         """
-        resp = session.get(
+        resp = _get(
+            source,
             _REST_BASE + f"account/{ezpay_id}/services",
             params={"lang": "en_US", "serviceChangeEligibility": "Y"},
             headers=_guest_headers(_API_KEY_GUEST),
@@ -323,13 +338,14 @@ class _CalendarClient:
         return resp.json().get("services") or []
 
     def _get_pickup_info(
-        self, session: requests.Session, ezpay_id: str, service_id: str
+        self, source: BaseSource, ezpay_id: str, service_id: str
     ) -> Any:
         """
         Step 3: Fetch pickup dates for one service.
         Returns a list of (waste_type_name, waste_stream_code, date) tuples.
         """
-        resp = session.get(
+        resp = _get(
+            source,
             _REST_BASE + f"account/{ezpay_id}/services/{service_id}/pickupinfo",
             params={"lang": "en_US", "checkAlerts": "Y"},
             headers=_guest_headers(_API_KEY_GUEST),
@@ -360,11 +376,12 @@ class _CalendarClient:
                     results.append((name, stream_code, date))
         return results
 
-    def _get_holiday_adjustments(self, session: requests.Session) -> Any:
+    def _get_holiday_adjustments(self, source: BaseSource) -> Any:
         """
         Step 4: Fetch upcoming holiday schedule shifts for this address.
         """
-        resp = session.get(
+        resp = _get(
+            source,
             _REST_BASE + "holidays",
             params={
                 "lang": "en_US",
@@ -415,9 +432,9 @@ class _CalendarClient:
         return adjustments
 
     def retrieve(self) -> Any:
-        session = self._session
-        ezpay_id = self._search_account(session)
-        services = self._get_services(session, ezpay_id)
+        source = self._source
+        ezpay_id = self._search_account(source)
+        services = self._get_services(source, ezpay_id)
         if not services:
             raise SourceArgumentNotFound(
                 "street", self._street, "No active WM services found for this address."
@@ -425,8 +442,8 @@ class _CalendarClient:
         responses = []
         for svc in services:
             service_id = str(svc["serviceId"])
-            responses.append(self._get_pickup_info(session, ezpay_id, service_id))
-        holidays = self._get_holiday_adjustments(session)
+            responses.append(self._get_pickup_info(source, ezpay_id, service_id))
+        holidays = self._get_holiday_adjustments(source)
         return responses, holidays
 
     def parse(self, response):
@@ -455,7 +472,7 @@ class _CalendarClient:
 class CalendarRetriever(RetrieverFunc):
     def __call__(self, source: BaseSource) -> Any:
         client = _CalendarClient(**source.params)
-        client._session = source.session
+        client._source = source
         return client.retrieve()
 
 
@@ -466,5 +483,5 @@ class CalendarParser(Parser[list[dict[str, Any]]]):
         if source is None:
             raise ValueError("Calendar parser requires a source")
         client = _CalendarClient(**source.params)
-        client._session = source.session
+        client._source = source
         return client.parse(response)

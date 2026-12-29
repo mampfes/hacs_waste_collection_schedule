@@ -45,7 +45,7 @@ def _search(session, customer_id=None):
     client = _CalendarClient(
         "1 Main St", "Town", "MI", "00000", customer_id=customer_id
     )
-    return client._search_account(session)
+    return client._search_account(MagicMock(session=session, params={}))
 
 
 def test_narrow_search_asks_for_customer_id():
