@@ -593,6 +593,28 @@ class TestPdfMonthRows:
             list(pre([self.rows()[0], self.rows()[3]], None))  # no headings
 
 
+@pytest.mark.parametrize(
+    ("dated", "year"),
+    [
+        # Végegyháza 2027, titled "2026. évi hulladéknaptár".
+        (
+            "2027. 01. 01., péntek ÁTTÉVE 2027. 01. 02. szombatra\n"
+            "2027. 12. 24. péntek ÁTTÉVE 2027. 12. 22., szerdára",
+            2027,
+        ),
+        ("2027. 01. 01., péntek ÁTTÉVE 2027. 01. 02. szombatra", 2026),
+        ("2026. 12. 25. péntek ÁTTÉVE 2027. 02. 01. hétfőre", 2026),
+        ("2027. 12. 24. csütörtök ÁTTÉVE 2027. 12. 22. szerdára", 2026),
+        ("2027. 13. 24. péntek", 2026),
+        ("", 2026),
+    ],
+)
+def test_a_hungarian_calendar_titled_with_the_year_before(dated, year):
+    from waste_collection_schedule.service import HuCalendarGrid as grid
+
+    assert grid._calendar_year(dated, 2026) == year
+
+
 def test_marion_new_year_thursday_is_collected_on_january_second():
     import cassette
     from fixtures_support import fixture_path
