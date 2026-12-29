@@ -79,6 +79,56 @@ def test_marked_pdf_duplicate_day_repair_requires_an_explicit_limit_and_a_missin
         )
 
 
+@freeze_time("2026-12-29")
+def test_newest_link_is_not_told_by_a_record_number_in_the_url() -> None:
+    from waste_collection_schedule import lookups
+
+    page = (
+        '<a href="/dl/city/2094/1049_Solt_Hulladeknaptar2025.pdf">Solt 2026</a>'
+        '<a href="/dl/city/2714/6320_Solt_Hulladéknaptár2027.pdf">Solt 2027</a>'
+        '<a href="/dl/city/2050/Pilis_2027.pdf">Pilis</a>'
+        '<a href="/dl/city/2760/Pilis_2026.pdf">Pilis</a>'
+    )
+    pick = lookups.link_pick(
+        "town", newest=True, label=lambda tag: tag.get_text().split()[0]
+    )
+    response = SimpleNamespace(text=page, url="https://example.com/")
+    assert "Solt_Hulladéknaptár2027" in pick(response, town="Solt")
+    assert "Pilis_2027" in pick(response, town="Pilis")
+
+
+def test_month_grid_reads_carelessly_typed_days() -> None:
+    from waste_collection_schedule.parsers import PdfTextFragment, PdfWordLayout
+    from waste_collection_schedule.preprocessors import PdfRoundMonthGrid
+
+    months = "Január Február Március Április Május Június Július Augusztus".split()
+    months += ["Szeptember", "Október", "November", "December"]
+    cells = {1: "4.18", 2: "2", 3: "5,12,,19", 4: "2,3O", 5: "2027."}
+    words = [PdfTextFragment(0, m, 100 + 50 * n, 500) for n, m in enumerate(months, 1)]
+    words += [PdfTextFragment(0, c, 100 + 50 * n, 480) for n, c in cells.items()]
+    words.append(PdfTextFragment(0, ",16", 206, 480))
+    lines = [
+        PdfTextFragment(0, "2027. évi", 300, 520),
+        PdfTextFragment(0, "Szelektív", 90, 480),
+    ]
+
+    def read(**options: Any) -> list[str]:
+        grid = PdfRoundMonthGrid(
+            labels={"Szelektív": "S"},
+            block_start="S",
+            year_pattern=r"(20\d\d)\. évi",
+            **options,
+        )
+        [block] = grid([PdfWordLayout(lines, words, [])])
+        return [f"{date:%m-%d}" for date, _label in block.rows]
+
+    assert sorted(read(loose_days=True)) == [
+        *("01-04", "01-18", "02-02", "02-16", "03-05", "03-12", "03-19"),
+        *("04-02", "04-30"),
+    ]
+    assert read() == ["02-02"]
+
+
 def test_edinburgh_printed_markers_keep_christmas_shift_and_the_january_grid_date():
     import cassette
     from fixtures_support import fixture_path
