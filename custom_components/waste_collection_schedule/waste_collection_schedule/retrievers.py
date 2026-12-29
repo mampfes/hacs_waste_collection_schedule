@@ -1530,6 +1530,12 @@ def yearly_links(
 #       running state before this step's POST (a step that must not resend
 #       fields an earlier step set, e.g. the final step of the bmv_at
 #       variant).
+#   when          -- (optional) ``callable(response, source) -> bool`` given the
+#       previous step's response; False skips the step. For a page the servlet
+#       only inserts for some addresses (bmv_at's customer number prompt). A
+#       step that runs posts that page's own hidden inputs, and the step after
+#       it re-seeds from its response in the same way (unless ``state`` is
+#       "none").
 #   reset         -- (optional) True to empty the running state before this
 #       step's `fields` are applied, so the step posts only its own fields
 #       (a deployment whose download step takes a fresh two-field payload
@@ -1772,10 +1778,20 @@ class AthosWasteManagementRetriever(_BaseRetriever):
         )
 
         response = initial
+        after_conditional = False
 
         for index, step in enumerate(self.steps):
-            if self.state == "rescrape" and index:
+            when = step.get("when")
+            if when is not None and not when(response, source):
+                continue
+
+            rescrape = self.state == "rescrape" and index
+            # Entering or leaving a conditional page: the carried state belongs
+            # to the page before it, so take the current page's instead.
+            detour = self.state != "none" and (when is not None or after_conditional)
+            if rescrape or detour:
                 state = _scrape_hidden_inputs(response.text)
+            after_conditional = when is not None
 
             if step.get("reset"):
                 state = {}

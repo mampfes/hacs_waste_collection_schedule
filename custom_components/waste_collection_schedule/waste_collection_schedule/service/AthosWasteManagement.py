@@ -13,9 +13,68 @@ from typing import Any
 from bs4 import BeautifulSoup
 
 from waste_collection_schedule.exceptions import (
+    SourceArgumentException,
     SourceArgumentExceptionMultiple,
     SourceArgumentNotFoundWithSuggestions,
+    SourceArgumentRequired,
 )
+
+# Form field of the page some deployments insert after the house number.
+CUSTOMER_NUMBER_FIELD = "KundenNrBlock"
+
+
+def _asks_for_customer_number(response: Any) -> bool:
+    soup = BeautifulSoup(response.text, "html.parser")
+    return soup.find("input", {"name": CUSTOMER_NUMBER_FIELD}) is not None
+
+
+class AthosCustomerNumberRequested:
+    """Step ``when``: run the step only if the servlet asks for a customer number.
+
+    Some addresses are protected by an extra page asking for the customer
+    number before the calendar. Fails with a clear argument error if the page
+    appears and ``argument`` is not configured. Usage::
+
+        {
+            "submit_action": "forward",
+            "when": AthosCustomerNumberRequested("customer_number"),
+            "fields": lambda customer_number=None, **_: {
+                CUSTOMER_NUMBER_FIELD: customer_number,
+            },
+            "validate": AthosCustomerNumberAccepted("customer_number"),
+        }
+    """
+
+    def __init__(self, argument: str) -> None:
+        self.argument = argument
+
+    def __call__(self, response: Any, source: Any) -> bool:
+        if not _asks_for_customer_number(response):
+            return False
+        if not source.params.get(self.argument):
+            raise SourceArgumentRequired(
+                self.argument,
+                "the provider asks for your customer number for this address",
+            )
+        return True
+
+
+class AthosCustomerNumberAccepted:
+    """Step ``validate``: the servlet must not ask for the customer number again.
+
+    The number itself is left out of the message, so that it does not end up in
+    logs people paste into bug reports.
+    """
+
+    def __init__(self, argument: str) -> None:
+        self.argument = argument
+
+    def __call__(self, response: Any, source: Any) -> None:
+        if _asks_for_customer_number(response):
+            raise SourceArgumentException(
+                self.argument,
+                "The provider did not accept the customer number for this address.",
+            )
 
 
 class AthosCalendarRequired:
