@@ -2,11 +2,11 @@
   "recorded_at": "2026-12-27",
   "interactions": [
     {
-      "key": "GET https://stadtplan.dresden.de/project/cardo3Apps/IDU_DDStadtplan/abfall/ical.ashx d418448ad4",
+      "key": "GET https://www.dresden.de/apps_ext/AbfallApp/rest/collection-calendar/v1/stand/80542 ",
       "method": "GET",
-      "url": "https://stadtplan.dresden.de/project/cardo3Apps/IDU_DDStadtplan/abfall/ical.ashx",
-      "final_url": "https://stadtplan.dresden.de/project/cardo3Apps/IDU_DDStadtplan/abfall/ical.ashx?STANDORT=80542&DATUM_VON=27.12.2026&DATUM_BIS=27.12.2027",
-      "body": "{\"params\":[[\"DATUM_BIS\",\"27.12.2027\"],[\"DATUM_VON\",\"27.12.2026\"],[\"STANDORT\",\"80542\"]]}",
+      "url": "https://www.dresden.de/apps_ext/AbfallApp/rest/collection-calendar/v1/stand/80542",
+      "final_url": "https://www.dresden.de/apps_ext/AbfallApp/rest/collection-calendar/v1/stand/80542",
+      "body": "",
       "status": 200,
       "encoding": "utf-8",
       "headers": {
