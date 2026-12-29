@@ -3399,6 +3399,39 @@ def _weekday_of(word: str) -> int:
     return stems.index(word[:3].lower())
 
 
+# A full date with its weekday: "2027. 12. 24. péntek".
+_DATED_WEEKDAY = re.compile(
+    rf"(20\d\d)\.\s*(\d{{1,2}})\.\s*(\d{{1,2}})\.?,?\s*({_WEEKDAY})", re.IGNORECASE
+)
+
+
+def _calendar_year(text: str, titled: int) -> int:
+    """The year of a calendar titled ``titled``.
+
+    Végegyháza's calendar for 2027 is titled "2026. évi hulladéknaptár"; the
+    collections it moves are all of 2027. The next year is taken only where
+    nothing is dated in the titled one, a date after January is among them (a
+    calendar may tell where next year's first collection goes) and every
+    weekday is right for it.
+    """
+    dated = {
+        (int(year), int(month), int(day), _weekday_of(name))
+        for year, month, day, name in _DATED_WEEKDAY.findall(text)
+    }
+    if {year for year, *_rest in dated} != {titled + 1}:
+        return titled
+    if all(month == 1 for _year, month, _day, _name in dated):
+        return titled
+    try:
+        right = all(
+            datetime.date(year, month, day).weekday() == weekday
+            for year, month, day, weekday in dated
+        )
+    except ValueError:
+        return titled
+    return titled + 1 if right else titled
+
+
 def _weekly(weekday: int, first: datetime.date, last: datetime.date) -> set:
     if first > last:
         return set()
@@ -7439,39 +7472,6 @@ def _spell_months(text: str) -> str:
         return next(name for name in names if name.startswith(short)) + " "
 
     return _SHORT_MONTH.sub(full, text)
-
-
-# A full date with its weekday: "2027. 12. 24. péntek".
-_DATED_WEEKDAY = re.compile(
-    rf"(20\d\d)\.\s*(\d{{1,2}})\.\s*(\d{{1,2}})\.?,?\s*({_WEEKDAY})", re.IGNORECASE
-)
-
-
-def _calendar_year(text: str, titled: int) -> int:
-    """The year of a calendar titled ``titled``.
-
-    Végegyháza's calendar for 2027 is titled "2026. évi hulladéknaptár"; the
-    collections it moves are all of 2027. The next year is taken only where
-    nothing is dated in the titled one, a date after January is among them (a
-    calendar may tell where next year's first collection goes) and every
-    weekday is right for it.
-    """
-    dated = {
-        (int(year), int(month), int(day), _weekday_of(name))
-        for year, month, day, name in _DATED_WEEKDAY.findall(text)
-    }
-    if {year for year, *_rest in dated} != {titled + 1}:
-        return titled
-    if all(month == 1 for _year, month, _day, _name in dated):
-        return titled
-    try:
-        right = all(
-            datetime.date(year, month, day).weekday() == weekday
-            for year, month, day, weekday in dated
-        )
-    except ValueError:
-        return titled
-    return titled + 1 if right else titled
 
 
 def read_document(
