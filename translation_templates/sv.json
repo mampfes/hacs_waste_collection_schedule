@@ -23,6 +23,13 @@
           "name": "Källa"
         }
       },
+      "source_finder": {
+        "title": "Välj källa",
+        "description": "Välj din avfallsleverantör i listan. Vet du inte vem din leverantör är? [Sök efter din ort]({provider_finder}).",
+        "data": {
+          "name": "Källa"
+        }
+      },
       "flow_type": {
         "title": "Välj konfigurationsnivå",
         "description": "Välj hur detaljerat du vill konfigurera integrationen. Lämna tomt om du bara vill konfigurera en enkel kalender.",

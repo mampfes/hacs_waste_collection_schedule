@@ -23,6 +23,13 @@
           "name": "Fuente"
         }
       },
+      "source_finder": {
+        "title": "Seleccionar fuente",
+        "description": "Selecciona tu proveedor de servicios en la lista. ¿No sabes cuál es tu proveedor? [Búscalo por tu localidad]({provider_finder}).",
+        "data": {
+          "name": "Fuente"
+        }
+      },
       "flow_type": {
         "title": "Seleccionar detalles de configuración",
         "description": "Selecciona con qué nivel de detalle quieres configurar esta integración. Déjalo vacío si solo quieres configurar un calendario básico.",

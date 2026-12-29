@@ -23,6 +23,13 @@
           "name": "Kilde"
         }
       },
+      "source_finder": {
+        "title": "Velg kilde",
+        "description": "Velg renovatøren din i listen. Vet du ikke hvem leverandøren din er? [Søk etter stedet ditt]({provider_finder}).",
+        "data": {
+          "name": "Kilde"
+        }
+      },
       "flow_type": {
         "title": "Velg konfigurasjonsnivå",
         "description": "Velg hvor detaljert du vil konfigurere integrasjonen. La feltet stå tomt hvis du bare vil sette opp en enkel kalender.",

@@ -23,6 +23,13 @@
           "name": "Bron"
         }
       },
+      "source_finder": {
+        "title": "Bron kiezen",
+        "description": "Kies je serviceprovider uit de lijst. Weet je niet wie je aanbieder is? [Zoek hem op via je woonplaats]({provider_finder}).",
+        "data": {
+          "name": "Bron"
+        }
+      },
       "flow_type": {
         "title": "Configuratieopties kiezen",
         "description": "Kies hoe gedetailleerd je deze integratie wilt configureren. Laat leeg als je alleen een basiskalender wilt.",

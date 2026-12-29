@@ -23,6 +23,13 @@
           "name": "Forrás"
         }
       },
+      "source_finder": {
+        "title": "Forrás kiválasztása",
+        "description": "Válaszd ki a szolgáltatódat a listából. Nem tudod, ki a szolgáltatód? [Keresd meg a településed alapján]({provider_finder}).",
+        "data": {
+          "name": "Forrás"
+        }
+      },
       "flow_type": {
         "title": "A beállítás részletessége",
         "description": "Válaszd ki, milyen részletesen szeretnéd beállítani az integrációt. Hagyd üresen, ha csak egy egyszerű naptárra van szükséged.",

@@ -23,6 +23,13 @@
           "name": "Izvor"
         }
       },
+      "source_finder": {
+        "title": "Odaberite izvor",
+        "description": "Odaberite pružatelja usluge s popisa. Ne znate tko je vaš davatelj usluge? [Potražite ga prema mjestu]({provider_finder}).",
+        "data": {
+          "name": "Izvor"
+        }
+      },
       "flow_type": {
         "title": "Odaberite pojedinosti konfiguracije",
         "description": "Odaberite koliko detaljno želite konfigurirati ovu integraciju. Ostavite prazno ako želite postaviti samo osnovni kalendar.",

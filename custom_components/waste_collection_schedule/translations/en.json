@@ -23,6 +23,13 @@
           "name": "Source"
         }
       },
+      "source_finder": {
+        "title": "Select Source",
+        "description": "Select your service provider from the list. Not sure who your provider is? [Look it up by your town]({provider_finder}).",
+        "data": {
+          "name": "Source"
+        }
+      },
       "flow_type": {
         "title": "Select Configuration Details",
         "description": "Select How detailed you want to configure this integration. Leave empty if you only want to configure a basic calendar.",

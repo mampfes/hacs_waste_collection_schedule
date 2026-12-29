@@ -23,6 +23,13 @@
           "name": "Sorgente"
         }
       },
+      "source_finder": {
+        "title": "Seleziona una sorgente",
+        "description": "Seleziona una sorgente dalla lista. Non sai qual è il tuo gestore? [Cercalo in base al comune]({provider_finder}).",
+        "data": {
+          "name": "Sorgente"
+        }
+      },
       "flow_type": {
         "title": "Seleziona i Dettagli della Configurazione",
         "description": "Seleziona quanto dettagliata vuoi che sia la configurazione di questa integrazione. Lascia vuoto se desideri configurare solo un semplice calendario.",

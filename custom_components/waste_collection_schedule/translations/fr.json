@@ -23,6 +23,13 @@
           "name": "Source"
         }
       },
+      "source_finder": {
+        "title": "Sélectionner une Source",
+        "description": "Sélectionnez votre fournisseur de services dans la liste. Vous ne connaissez pas votre prestataire ? [Recherchez-le par commune]({provider_finder}).",
+        "data": {
+          "name": "Source"
+        }
+      },
       "flow_type": {
         "title": "Sélectionner les Détails de la Configuration",
         "description": "Choisissez le niveau de détail souhaité pour cette intégration. Laissez vide si vous souhaitez simplement configurer un calendrier de base.",

@@ -23,6 +23,13 @@
           "name": "Zdroj"
         }
       },
+      "source_finder": {
+        "title": "Vyberte zdroj",
+        "description": "Vyberte poskytovateľa služby zo zoznamu. Neviete, kto je váš poskytovateľ? [Vyhľadajte ho podľa obce]({provider_finder}).",
+        "data": {
+          "name": "Zdroj"
+        }
+      },
       "flow_type": {
         "title": "Vyberte podrobnosti konfigurácie",
         "description": "Vyberte, do akej miery chcete túto integráciu nakonfigurovať. Ak chcete nastaviť iba základný kalendár, ponechajte pole prázdne.",

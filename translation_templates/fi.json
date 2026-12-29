@@ -23,6 +23,13 @@
           "name": "Lähde"
         }
       },
+      "source_finder": {
+        "title": "Valitse lähde",
+        "description": "Valitse palveluntarjoajasi luettelosta. Etkö tiedä, kuka palveluntarjoajasi on? [Hae se paikkakunnan perusteella]({provider_finder}).",
+        "data": {
+          "name": "Lähde"
+        }
+      },
       "flow_type": {
         "title": "Valitse määrityksen yksityiskohdat",
         "description": "Valitse, kuinka yksityiskohtaisesti haluat määrittää integraation. Jätä tyhjäksi, jos haluat vain peruskalenterin.",

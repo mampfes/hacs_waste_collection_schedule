@@ -637,6 +637,13 @@ def _source_difference(source: SourceDict, namesakes: list[SourceDict]) -> str:
     )
 
 
+# Official pages that name the waste provider of an address, by country (as in
+# sources.json). The source step links them for a user who does not know theirs.
+PROVIDER_FINDERS = {
+    "Hungary": "https://mohu.hu/hu/teruleti-szolgaltato-kereso",
+}
+
+
 def _source_options(sources: list[SourceDict]) -> dict[str, SourceDict]:
     """Map the searchable picker's visible values to their catalog entries."""
     titles = Counter(source["title"] for source in sources)
@@ -815,7 +822,21 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
             }
         )
 
+        finder = PROVIDER_FINDERS.get(self._country)
+        if finder:
+            return self.async_show_form(
+                step_id="source_finder",
+                data_schema=SCHEMA,
+                errors=errors,
+                description_placeholders={"provider_finder": finder},
+            )
         return self.async_show_form(step_id="source", data_schema=SCHEMA, errors=errors)
+
+    async def async_step_source_finder(
+        self, info: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """The source step of a country in ``PROVIDER_FINDERS``."""
+        return await self.async_step_source(info)
 
     async def __get_simple_annotation_type(self, annotation: Any) -> Any:
         if annotation in SUPPORTED_ARG_TYPES:

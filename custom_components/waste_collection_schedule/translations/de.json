@@ -23,6 +23,13 @@
           "name": "Quelle"
         }
       },
+      "source_finder": {
+        "title": "Quelle auswählen",
+        "description": "Wähle deinen Service Provider aus der Liste aus. Du kennst deinen Anbieter nicht? [Suche ihn über deinen Wohnort]({provider_finder}).",
+        "data": {
+          "name": "Quelle"
+        }
+      },
       "flow_type": {
         "title": "Konfigurations-detailgrad auswählen",
         "description": "Wähle den Detailgrad der Konfiguration aus. Leer lassen, für einen Einfachen Kalender ohne Anpassungen und Sensoren.",

@@ -1628,3 +1628,25 @@ async def test_coords_in_alternatives_accepts_location_or_address(
     assert flow2._args_data["args"] == {
         "address": "100 Cedric Street, Stirling, WA, Australia"
     }
+
+
+@pytest.mark.parametrize(
+    ("country", "step"), [("Hungary", "source_finder"), ("Austria", "source")]
+)
+def test_the_source_step_links_the_countrys_provider_finder(country, step) -> None:
+    from custom_components.waste_collection_schedule.config_flow import PROVIDER_FINDERS
+
+    flow, _shown = _cascade_flow("koppl_at")
+    flow._country = country
+    flow._sources = {
+        country: [{"title": "A", "module": "a", "id": "a", "default_params": {}}]
+    }
+
+    form = asyncio.run(flow.async_step_source())
+    assert form["step_id"] == step
+    placeholders = form.get("description_placeholders") or {}
+    assert placeholders.get("provider_finder") == PROVIDER_FINDERS.get(country)
+    # The step answers under its own id, with its errors.
+    answered = asyncio.run(getattr(flow, f"async_step_{step}")({"name": "nobody"}))
+    assert answered["step_id"] == step
+    assert answered["errors"] == {"name": "invalid_source"}

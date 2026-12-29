@@ -23,6 +23,13 @@
           "name": "Iturria"
         }
       },
+      "source_finder": {
+        "title": "Hautatu iturria",
+        "description": "Hautatu zure zerbitzu-hornitzailea zerrendan. Ez dakizu zein den zure hornitzailea? [Bilatu zure herriaren arabera]({provider_finder}).",
+        "data": {
+          "name": "Iturria"
+        }
+      },
       "flow_type": {
         "title": "Hautatu konfigurazio-xehetasunak",
         "description": "Hautatu integrazio hau zenbateko xehetasunez konfiguratu nahi duzun. Utzi hutsik oinarrizko egutegi bat soilik konfiguratu nahi baduzu.",

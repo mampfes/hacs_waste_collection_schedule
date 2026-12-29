@@ -23,6 +23,13 @@
           "name": "Kilde"
         }
       },
+      "source_finder": {
+        "title": "Vælg Kilde",
+        "description": "Vælg din service levenradør udbyder fra listen. Ved du ikke, hvem din udbyder er? [Find den ud fra din by]({provider_finder}).",
+        "data": {
+          "name": "Kilde"
+        }
+      },
       "flow_type": {
         "title": "Konfigurations Detaljer",
         "description": "Vælg hvordan du vil konfigurere denne integration. Lad den være tom hvis du bare vil konfigurere en standard kalender.",
