@@ -97,7 +97,8 @@
           "realmid": "Realm-ID",
           "split_bins": "Dela upp kärl i fraktioner",
           "wasteTypes": "Avfallstyper",
-        "zip": "Postnummer"
+          "zip": "Postnummer",
+          "green_bin_volume": "Trädgårdskärlets volym (liter)"
         },
         "data_description": {
           "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",

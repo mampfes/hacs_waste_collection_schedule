@@ -22,10 +22,11 @@ import re
 from typing import Any, ClassVar, final
 from urllib.parse import urljoin
 
-from waste_collection_schedule import parsers, retrievers
+from waste_collection_schedule import field_terms, parsers, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import dropdown, street
+from waste_collection_schedule.choices import SuggestedChoices
+from waste_collection_schedule.config_params import cascading_select, dropdown
 from waste_collection_schedule.field_terms import GREEN_BIN_VOLUME
 from waste_collection_schedule.service import GodCalendar as god
 from waste_collection_schedule.transformers import ICSTransformer
@@ -97,7 +98,9 @@ class Source(BaseSource):
     }
 
     PARAMS = (
-        street(),
+        cascading_select(
+            ("street", field_terms.STREET),
+        ),
         dropdown(
             "green_bin_volume",
             list(god.BINS),
@@ -105,6 +108,7 @@ class Source(BaseSource):
             default=god.BINS[0],
         ),
     )
+    get_choices = SuggestedChoices()
 
     HOWTO: ClassVar[dict] = {
         "en": (

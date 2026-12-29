@@ -49,10 +49,11 @@ import re
 from typing import Any, ClassVar, final
 from urllib.parse import urljoin
 
-from waste_collection_schedule import lookups, retrievers
+from waste_collection_schedule import field_terms, lookups, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import district, municipality, street
+from waste_collection_schedule.choices import PagedNames, SuggestedChoices
+from waste_collection_schedule.config_params import cascading_select
 from waste_collection_schedule.exceptions import SourceArgumentNotFound
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.transformers import ICSTransformer
@@ -60,6 +61,10 @@ from waste_collection_schedule.transformers import ICSTransformer
 _POSTS_URL = "https://delkom.hu/wp-json/wp/v2/posts"
 # The "Vidék Település" category (https://delkom.hu/category/videk_telepules/).
 _SETTLEMENTS_CATEGORY = 6
+_SETTLEMENT_POSTS = (
+    f"{_POSTS_URL}?categories={_SETTLEMENTS_CATEGORY}"
+    "&per_page=100&orderby=id&_fields=title,content"
+)
 # Pécs has no post among them: its calendar (a street table) has its own page.
 _PECS_PAGE = "https://delkom.hu/pecs-hulladeknaptar/"
 # <a href='https://delkom.hu/letoltes/hulladeknaptar/Abaliget.pdf'>Abaliget</a>
@@ -70,6 +75,9 @@ _CALENDAR_LINK = re.compile(
 )
 # "Kisdobsza – november 1-jétől": a change notice for the calendar "Kisdobsza".
 _NOTICE = re.compile(r"^(.+?)\s+[–—-]\s+\S")
+
+# Link: <https://delkom.hu/wp-json/...&page=2>; rel="next"
+_NEXT_PAGE = re.compile(r'<([^<>]+)>;\s*rel="next"')
 
 
 def _is_pecs(municipality: str) -> bool:
@@ -113,6 +121,19 @@ def _calendars(response: Any, *_keys: Any, **params: Any) -> list[str]:
     )
 
 
+def _settlements(response: Any) -> tuple[list[str], str | None]:
+    """The settlements on one page of the category, and the next page."""
+    names = ["Pécs"]
+    for post in response.json():
+        for _href, label in _CALENDAR_LINK.findall(post["content"]["rendered"]):
+            name = html.unescape(re.sub(r"<[^>]+>", "", label))
+            name = re.sub(r"\s+", " ", name).strip()
+            if name and not _NOTICE.match(name):
+                names.append(name)
+    following = _NEXT_PAGE.search(response.headers.get("link") or "")
+    return names, following[1] if following else None
+
+
 @final
 class Source(BaseSource):
     TITLE = "Dél-Kom Dél-Dunántúli Kommunális Szolgáltató Nonprofit Kft."
@@ -149,7 +170,19 @@ class Source(BaseSource):
         "Unknown settlement": {"municipality": "Hatvan"},
     }
 
-    PARAMS = (municipality(), district(optional=True), street(optional=True))
+    PARAMS = (
+        cascading_select(
+            ("municipality", field_terms.MUNICIPALITY),
+            ("district", field_terms.DISTRICT),
+            ("street", field_terms.STREET),
+        ),
+    )
+    get_choices = SuggestedChoices(
+        municipality=PagedNames(
+            lambda source: [_SETTLEMENT_POSTS],
+            pick=_settlements,
+        )
+    )
 
     HOWTO: ClassVar[dict] = {
         "en": (

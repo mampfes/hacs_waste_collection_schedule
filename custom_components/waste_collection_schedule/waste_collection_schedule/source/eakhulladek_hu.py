@@ -37,10 +37,11 @@ import json
 import re
 from typing import Any, ClassVar, final
 
-from waste_collection_schedule import lookups, parsers, retrievers
+from waste_collection_schedule import field_terms, lookups, parsers, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import house_number, municipality, street
+from waste_collection_schedule.choices import SuggestedChoices
+from waste_collection_schedule.config_params import cascading_select, house_number
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.transformers import ICSTransformer
 
@@ -117,7 +118,14 @@ class Source(BaseSource):
         "Unknown street": {"municipality": "Tuzsér", "street": "Nincsilyen utca"},
     }
 
-    PARAMS = (municipality(), street(optional=True), house_number(optional=True))
+    PARAMS = (
+        cascading_select(
+            ("municipality", field_terms.MUNICIPALITY),
+            ("street", field_terms.STREET),
+        ),
+        house_number(optional=True),
+    )
+    get_choices = SuggestedChoices()
 
     HOWTO: ClassVar[dict] = {
         "en": (

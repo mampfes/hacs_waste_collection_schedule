@@ -28,10 +28,11 @@ import re
 from typing import Any, ClassVar, NamedTuple, final
 from urllib.parse import urljoin
 
-from waste_collection_schedule import lookups, parsers, retrievers
+from waste_collection_schedule import field_terms, lookups, parsers, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import district, municipality
+from waste_collection_schedule.choices import PagedNames, SuggestedChoices
+from waste_collection_schedule.config_params import cascading_select
 from waste_collection_schedule.exceptions import (
     SourceArgumentNotFound,
     SourceArgumentNotFoundWithSuggestions,
@@ -64,9 +65,8 @@ def _index_page(response: Any, *_keys: Any, **_params: Any) -> str:
     raise ValueError(f"no calendar page linked on {response.url}")
 
 
-def _listings(response: Any, *_keys: Any, **params: Any) -> list[str]:
-    """The lists holding the settlement's initial, from this year on."""
-    wanted = lookups.normalize_loose(params.get("municipality") or "")
+def _lists_by_year(response: Any) -> dict[int, dict[tuple[str, str], str]]:
+    """{year: {(first initial, last initial): the list's page}}."""
     by_year: dict[int, dict[tuple[str, str], str]] = {}
     for anchor in parsers.HtmlParser("a[href]")(response):
         url = urljoin(str(response.url), str(anchor["href"]))
@@ -76,6 +76,13 @@ def _listings(response: Any, *_keys: Any, **params: Any) -> list[str]:
             by_year.setdefault(int(listing[1]), {}).setdefault(letters, url)
     if not by_year:
         raise ValueError(f"no settlement list linked on {response.url}")
+    return by_year
+
+
+def _listings(response: Any, *_keys: Any, **params: Any) -> list[str]:
+    """The lists holding the settlement's initial, from this year on."""
+    wanted = lookups.normalize_loose(params.get("municipality") or "")
+    by_year = _lists_by_year(response)
     this_year = datetime.date.today().year
     years = [year for year in sorted(by_year) if year >= this_year] or [max(by_year)]
     found = [
@@ -162,6 +169,17 @@ _CALENDARS = retrievers.FanOutRetriever(
     ),
 )
 
+# Every list of the newest year, for the form's drop-down.
+_NEWEST_LISTS = retrievers.Chain(
+    retrievers.Lookup(_HOME_URL, pick=_index_page),
+    retrievers.Lookup(
+        lambda index, **_: index,
+        pick=lambda response, *_keys, **_params: list(
+            max(_lists_by_year(response).items())[1].values()
+        ),
+    ),
+)
+
 
 @final
 class Source(BaseSource):
@@ -188,7 +206,18 @@ class Source(BaseSource):
         },
     }
 
-    PARAMS = (municipality(), district(optional=True))
+    PARAMS = (
+        cascading_select(
+            ("municipality", field_terms.MUNICIPALITY),
+            ("district", field_terms.DISTRICT),
+        ),
+    )
+    get_choices = SuggestedChoices(
+        municipality=PagedNames(
+            lambda source: _NEWEST_LISTS(source)[1],
+            pick=lambda response: _settlement(response, None, None)[:0:-1],
+        )
+    )
 
     HOWTO: ClassVar[dict] = {
         "en": (

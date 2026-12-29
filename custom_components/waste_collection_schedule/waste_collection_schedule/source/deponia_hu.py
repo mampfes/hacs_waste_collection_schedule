@@ -5,10 +5,11 @@ from typing import Any, ClassVar, NamedTuple, final
 from urllib.parse import unquote, urljoin
 
 from bs4 import BeautifulSoup
-from waste_collection_schedule import parsers, retrievers
+from waste_collection_schedule import field_terms, parsers, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import city, street
+from waste_collection_schedule.choices import SuggestedChoices
+from waste_collection_schedule.config_params import cascading_select
 from waste_collection_schedule.exceptions import (
     SourceArgAmbiguousWithSuggestions,
     SourceArgumentNotFoundWithSuggestions,
@@ -230,7 +231,13 @@ class Source(BaseSource):
         "Velence Adria körút": {"city": "Velence", "street": "Adria körút"},
     }
 
-    PARAMS = (city("city"), street("street", optional=True))
+    PARAMS = (
+        cascading_select(
+            ("city", field_terms.CITY),
+            ("street", field_terms.STREET),
+        ),
+    )
+    get_choices = SuggestedChoices()
 
     HOWTO: ClassVar[dict[str, str]] = {
         "en": (

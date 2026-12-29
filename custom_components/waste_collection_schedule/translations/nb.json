@@ -95,7 +95,8 @@
           "realmid": "Realm-ID",
           "split_bins": "Del opp beholdere i fraksjoner",
           "wasteTypes": "Avfallstyper",
-          "zip": "Postnummer"
+          "zip": "Postnummer",
+          "green_bin_volume": "Hageavfallsdunkens volum (liter)"
         },
         "data_description": {
           "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",

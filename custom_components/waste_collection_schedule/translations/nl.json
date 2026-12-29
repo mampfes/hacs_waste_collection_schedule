@@ -88,7 +88,8 @@
           "realmid": "Realm-ID",
           "split_bins": "Containers opsplitsen in fracties",
           "wasteTypes": "Afvalsoorten",
-          "zip": "Postcode"
+          "zip": "Postcode",
+          "green_bin_volume": "Inhoud van de tuinafvalcontainer (liter)"
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",

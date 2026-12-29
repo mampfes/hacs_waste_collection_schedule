@@ -95,7 +95,8 @@
           "split_bins": "Dividir contenedores en fracciones",
           "wasteTypes": "Tipos de residuo",
           "zip": "Código postal",
-          "house_number": "Número"
+          "house_number": "Número",
+          "green_bin_volume": "Volumen del contenedor de residuos de jardín (litros)"
         },
         "data_description": {
           "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",

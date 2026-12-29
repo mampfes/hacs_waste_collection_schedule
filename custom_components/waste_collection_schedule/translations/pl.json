@@ -95,7 +95,8 @@
           "realmid": "ID realm",
           "split_bins": "Podziel pojemniki według frakcji odpadów",
           "wasteTypes": "Rodzaje odpadów",
-          "zip": "Kod pocztowy"
+          "zip": "Kod pocztowy",
+          "green_bin_volume": "Pojemność pojemnika na odpady zielone (litry)"
         },
         "data_description": {
           "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",

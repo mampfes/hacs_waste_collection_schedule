@@ -946,6 +946,31 @@ def test_a_cascade_level_with_no_options_is_skipped() -> None:
     assert "two" not in flow._cascade_selections
 
 
+def test_an_optional_cascade_level_can_be_left_empty() -> None:
+    # A street that is not on the provider's list must not end the wizard.
+    from waste_collection_schedule.choices import OptionalChoices
+
+    def choices(field, selections):
+        return OptionalChoices(["B"]) if field == "two" else ["A"]
+
+    _register_cascade_source("cascade_optional", choices)
+    flow, _shown = _cascade_flow("cascade_optional")
+
+    form = asyncio.run(flow.async_step_args())
+    assert isinstance(next(iter(form["data_schema"].schema)), vol.Required)
+    # A required level left empty is asked again.
+    assert _shown_fields(asyncio.run(flow.async_step_args({}))) == ["one"]
+
+    form = asyncio.run(flow.async_step_args({"one": "A"}))
+    assert _shown_fields(form) == ["two"]
+    assert isinstance(next(iter(form["data_schema"].schema)), vol.Optional)
+
+    assert _shown_fields(asyncio.run(flow.async_step_args({}))) == ["three"]
+    form = asyncio.run(flow.async_step_args({"three": "A"}))
+    assert _shown_fields(form) == [CONF_SOURCE_CALENDAR_TITLE]
+    assert flow._cascade_values() == {"one": "A", "three": "A"}
+
+
 def test_an_unreachable_cascade_falls_back_to_the_plain_form() -> None:
     # A dead provider must not dead-end the flow: the user still gets the
     # ordinary form (free text), which is what they had before the wizard.

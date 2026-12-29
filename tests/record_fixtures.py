@@ -34,6 +34,7 @@ from importlib import import_module
 import cassette
 import cassette_scrubbers
 from fixtures_support import choices_path, error_fixture_path, fixture_path, slug
+from waste_collection_schedule.choices import SuggestedChoices
 from waste_collection_schedule.exceptions import (
     SourceArgumentException,
     SourceArgumentExceptionMultiple,
@@ -135,6 +136,24 @@ def record_errors(module_name: str) -> None:
             )
 
 
+def _walks_the_form(source_cls, fields: list[str], case: dict) -> bool:
+    """Whether every value of the case is spelled as the drop-downs offer it.
+
+    A case may also test a looser spelling ("Ady Endre u."), which the source
+    accepts and no form offers.
+    """
+    selections = {k: v for k, v in case.items() if k not in fields}
+    for field in fields:
+        if case.get(field) in (None, ""):
+            continue
+        choices = source_cls.get_choices(field, dict(selections))
+        values = [str(c[1]) if isinstance(c, tuple) else str(c) for c in choices]
+        if values and str(case[field]) not in values:
+            return False
+        selections[field] = case[field]
+    return True
+
+
 def record_cascading_choices(module_name: str) -> bool:
     """Record the HTTP for a cascading_select source's get_choices walk.
 
@@ -150,10 +169,13 @@ def record_cascading_choices(module_name: str) -> bool:
     if casc is None or not hasattr(source_cls, "get_choices"):
         return False
     fields = list(casc.fields)
-    case = max(
+    cases = sorted(
         source_cls.TEST_CASES.values(),
-        key=lambda c: sum(1 for f in fields if c.get(f) not in (None, "")),
+        key=lambda c: -sum(1 for f in fields if c.get(f) not in (None, "")),
     )
+    case = cases[0]
+    if isinstance(source_cls.__dict__.get("get_choices"), SuggestedChoices):
+        case = next((c for c in cases if _walks_the_form(source_cls, fields, c)), case)
     context = {k: v for k, v in case.items() if k not in fields}
     expected = {f: case[f] for f in fields if case.get(f) not in (None, "")}
     if not expected:

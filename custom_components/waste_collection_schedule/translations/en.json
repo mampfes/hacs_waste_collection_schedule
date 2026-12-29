@@ -88,7 +88,8 @@
           "realmid": "Realm ID",
           "split_bins": "Split Bins Into Fractions",
           "wasteTypes": "Waste Types",
-          "zip": "Postcode"
+          "zip": "Postcode",
+          "green_bin_volume": "Garden waste bin volume (litres)"
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",

@@ -3,10 +3,11 @@ from typing import Any, ClassVar, final
 from urllib.parse import quote, unquote, urljoin
 
 from bs4 import BeautifulSoup
-from waste_collection_schedule import retrievers
+from waste_collection_schedule import field_terms, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import text_field
+from waste_collection_schedule.choices import SuggestedChoices
+from waste_collection_schedule.config_params import cascading_select
 from waste_collection_schedule.exceptions import (
     SourceArgAmbiguousWithSuggestions,
     SourceArgumentNotFoundWithSuggestions,
@@ -145,7 +146,12 @@ class Source(BaseSource):
         "Enying": {"area": "Enying"},
     }
 
-    PARAMS = (text_field("area", "Settlement / district"),)
+    PARAMS = (
+        cascading_select(
+            ("area", field_terms.MUNICIPALITY),
+        ),
+    )
+    get_choices = SuggestedChoices()
 
     HOWTO: ClassVar[dict[str, str]] = {
         "en": (

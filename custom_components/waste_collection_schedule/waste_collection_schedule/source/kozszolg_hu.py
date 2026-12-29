@@ -22,10 +22,11 @@ import re
 from typing import Any, ClassVar, final
 from urllib.parse import urljoin
 
-from waste_collection_schedule import lookups, parsers, retrievers
+from waste_collection_schedule import field_terms, lookups, parsers, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import district, municipality
+from waste_collection_schedule.choices import SuggestedChoices
+from waste_collection_schedule.config_params import cascading_select
 from waste_collection_schedule.exceptions import (
     SourceArgumentRequiredWithSuggestions,
 )
@@ -38,6 +39,15 @@ _FILE_NAME = re.compile(
     r"/(?:\d{4}_)?([^/_]+)(?:_([^/]+?))?_Hulladeknaptar(20\d\d)[^/]*\.pdf$",
     re.IGNORECASE,
 )
+# The file names have no accents.
+_ACCENTED = {
+    "Bakonykoppany": "Bakonykoppány",
+    "Bakonyszucs": "Bakonyszücs",
+    "Borsosgyor": "Borsosgyőr",
+    "Kettornyulak": "Kéttornyúlak",
+    "Papa": "Pápa",
+    "Tapolcafo": "Tapolcafő",
+}
 
 
 def _calendars(response: Any, *_keys: Any, **params: Any) -> list[str]:
@@ -47,9 +57,11 @@ def _calendars(response: Any, *_keys: Any, **params: Any) -> list[str]:
         address = str(frame.get("src") or frame.get("href"))
         named = _FILE_NAME.search(address)
         if named:
+            town = _ACCENTED.get(named[1], named[1])
             part = (named[2] or "").replace("_", " ")
+            part = _ACCENTED.get(part, part)
             url = urljoin(str(response.url), address)
-            years = found.setdefault(named[1], {}).setdefault(part, {})
+            years = found.setdefault(town, {}).setdefault(part, {})
             years.setdefault(int(named[3]), url)
     if not found:
         raise ValueError(f"no waste calendar embedded on {response.url}")
@@ -98,7 +110,13 @@ class Source(BaseSource):
         "Pápa without district": {"municipality": "Pápa"},
     }
 
-    PARAMS = (municipality(), district(optional=True))
+    PARAMS = (
+        cascading_select(
+            ("municipality", field_terms.MUNICIPALITY),
+            ("district", field_terms.DISTRICT),
+        ),
+    )
+    get_choices = SuggestedChoices()
 
     HOWTO: ClassVar[dict] = {
         "en": (

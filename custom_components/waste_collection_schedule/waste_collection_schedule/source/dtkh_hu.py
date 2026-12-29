@@ -29,7 +29,7 @@ from typing import Any, ClassVar, final
 
 from bs4 import Tag
 from waste_collection_schedule import (
-    config_params,
+    field_terms,
     lookups,
     recurrence,
     response_shape,
@@ -37,6 +37,8 @@ from waste_collection_schedule import (
 )
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
+from waste_collection_schedule.choices import SuggestedChoices
+from waste_collection_schedule.config_params import cascading_select
 from waste_collection_schedule.exceptions import (
     SourceArgumentException,
     SourceArgumentNotFoundWithSuggestions,
@@ -488,10 +490,13 @@ class Source(BaseSource):
     }
 
     PARAMS = (
-        config_params.city(),
-        config_params.district(optional=True),
-        config_params.street(optional=True),
+        cascading_select(
+            ("city", field_terms.CITY),
+            ("district", field_terms.DISTRICT),
+            ("street", field_terms.STREET),
+        ),
     )
+    get_choices = SuggestedChoices()
 
     HOWTO: ClassVar[dict] = {
         "en": (

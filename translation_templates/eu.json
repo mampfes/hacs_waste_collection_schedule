@@ -95,7 +95,8 @@
           "split_bins": "Zatitu edukiontziak frakzioetan",
           "wasteTypes": "Hondakin motak",
           "zip": "Posta-kodea",
-          "house_number": "Etxe-zenbakia"
+          "house_number": "Etxe-zenbakia",
+          "green_bin_volume": "Lorategiko hondakinen edukiontziaren bolumena (litroak)"
         },
         "data_description": {
           "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",

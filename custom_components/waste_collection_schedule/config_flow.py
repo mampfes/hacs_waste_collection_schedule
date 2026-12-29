@@ -37,6 +37,7 @@ from homeassistant.helpers.selector import (
 from voluptuous.schema_builder import UNDEFINED
 
 from waste_collection_schedule.base_source import BaseSource
+from waste_collection_schedule.choices import OptionalChoices
 from waste_collection_schedule.collection import Collection
 from waste_collection_schedule.config_params import ConfigParam
 from waste_collection_schedule.exceptions import (
@@ -706,6 +707,9 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
     # submit that answers the last level carries only that level, so the form is
     # rendered once more before anything is validated.
     _cascade_answered: bool
+    # Whether the level on screen may be left empty (its get_choices returned
+    # OptionalChoices).
+    _cascade_optional: bool
 
     def __init__(self) -> None:
         """Give each config-flow run its own mutable state.
@@ -724,6 +728,7 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
         self._cascade_done = False
         self._cascade_complete = False
         self._cascade_answered = False
+        self._cascade_optional = False
         self._cascade_visited = []
         self._cascade_labels = {}
         self._cascade_offered = {}
@@ -1353,6 +1358,10 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
                     self._cascade_labels[field] = label
                 self._cascade_visited.append(field)
                 self._cascade_level += 1
+            elif self._cascade_optional:
+                # Left empty on purpose: settled, with nothing to store.
+                self._cascade_visited.append(field)
+                self._cascade_level += 1
 
         while self._cascade_level < len(levels):
             field = levels[self._cascade_level]
@@ -1387,13 +1396,13 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
                     )
                     for opt in options
                 }
+                self._cascade_optional = isinstance(options, OptionalChoices)
+                marker = vol.Optional if self._cascade_optional else vol.Required
                 return self.async_show_form(
                     step_id=f"args_{self._id}",
                     data_schema=vol.Schema(
                         {
-                            vol.Required(
-                                field, description=description
-                            ): SelectSelector(
+                            marker(field, description=description): SelectSelector(
                                 SelectSelectorConfig(
                                     options=[
                                         SelectOptionDict(label=opt[0], value=opt[1])

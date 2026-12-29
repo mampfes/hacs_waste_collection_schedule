@@ -18,10 +18,17 @@ from __future__ import annotations
 import re
 from typing import Any, ClassVar, final
 
-from waste_collection_schedule import date_parsers, lookups, parsers, retrievers
+from waste_collection_schedule import (
+    date_parsers,
+    field_terms,
+    lookups,
+    parsers,
+    retrievers,
+)
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import house_number, municipality, street
+from waste_collection_schedule.choices import SuggestedChoices
+from waste_collection_schedule.config_params import cascading_select
 from waste_collection_schedule.exceptions import (
     SourceArgAmbiguousWithSuggestions,
     SourceArgumentNotFoundWithSuggestions,
@@ -140,7 +147,14 @@ class Source(BaseSource):
         },
     }
 
-    PARAMS = (municipality(), street(), house_number())
+    PARAMS = (
+        cascading_select(
+            ("municipality", field_terms.MUNICIPALITY),
+            ("street", field_terms.STREET),
+            ("house_number", field_terms.HOUSE_NUMBER),
+        ),
+    )
+    get_choices = SuggestedChoices()
 
     HOWTO: ClassVar[dict] = {
         "en": (

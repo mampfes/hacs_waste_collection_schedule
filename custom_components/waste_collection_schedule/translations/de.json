@@ -88,7 +88,8 @@
           "realmid": "Realm-ID",
           "split_bins": "Behälter in Fraktionen aufteilen",
           "wasteTypes": "Abfallarten",
-          "zip": "Postleitzahl"
+          "zip": "Postleitzahl",
+          "green_bin_volume": "Volumen der Grünabfalltonne (Liter)"
         },
         "data_description": {
           "calendar_title": "Ein lesbarerer oder benutzerfreundlicherer Name für den Müllkalender. Wenn nichts angegeben wird, wird der Name der Quelle verwendet.",

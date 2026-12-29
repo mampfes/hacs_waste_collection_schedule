@@ -1,0 +1,173 @@
+"""The config flow's drop-downs read from a source's own suggestions."""
+
+from types import SimpleNamespace
+from typing import ClassVar
+
+import pytest
+from waste_collection_schedule import field_terms
+from waste_collection_schedule.base_source import BaseSource
+from waste_collection_schedule.choices import (
+    OptionalChoices,
+    PagedNames,
+    SuggestedChoices,
+)
+from waste_collection_schedule.config_params import cascading_select
+from waste_collection_schedule.exceptions import (
+    SourceArgumentNotFoundWithSuggestions,
+    SourceArgumentRequiredWithSuggestions,
+)
+
+_STREETS = {"Ajka": ["Út 10.", "Út 2.", "Ács utca"], "Barcs": ["Fő utca"], "Csót": []}
+
+
+class _Session:
+    """Counts what is really sent."""
+
+    sent: ClassVar[list[str]] = []
+
+    def get(self, url, **_kwargs):
+        self.sent.append(url)
+        return SimpleNamespace(status_code=200, url=url)
+
+
+class _Town(BaseSource):
+    TITLE = "Town"
+    PARAMS = (
+        cascading_select(
+            ("municipality", field_terms.MUNICIPALITY),
+            ("street", field_terms.STREET),
+        ),
+    )
+    get_choices = SuggestedChoices()
+
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self._session = _Session()
+
+    def fetch(self):
+        self.session.get("index")
+        town = self.params.get("municipality")
+        if town not in _STREETS:
+            raise SourceArgumentNotFoundWithSuggestions(
+                "municipality", town, list(_STREETS)
+            )
+        self.session.get(town)
+        street = self.params.get("street")
+        streets = _STREETS[town]
+        # Ajka needs the street, Barcs works without, Csót has no list.
+        if street is None and town == "Ajka":
+            raise SourceArgumentRequiredWithSuggestions("street", "", streets)
+        if street is not None and streets and street not in streets:
+            raise SourceArgumentNotFoundWithSuggestions("street", street, streets)
+        return []
+
+
+@pytest.fixture(autouse=True)
+def _nothing_sent():
+    _Session.sent = []
+
+
+def test_the_first_level_lists_what_the_source_suggests():
+    assert _Town.get_choices("municipality", {}) == ["Ajka", "Barcs", "Csót"]
+
+
+def test_a_required_level_is_sorted_by_name_and_number():
+    offered = _Town.get_choices("street", {"municipality": "Ajka"})
+    assert offered == ["Ács utca", "Út 2.", "Út 10."]
+    assert not isinstance(offered, OptionalChoices)
+
+
+def test_a_level_the_source_works_without_may_be_left_empty():
+    offered = _Town.get_choices("street", {"municipality": "Barcs"})
+    assert offered == ["Fő utca"]
+    assert isinstance(offered, OptionalChoices)
+
+
+def test_a_level_the_source_does_not_ask_about_is_skipped():
+    assert _Town.get_choices("street", {"municipality": "Csót"}) == []
+
+
+def test_one_walk_downloads_nothing_twice_and_the_next_starts_afresh():
+    for _walk in range(2):
+        _Session.sent = []
+        _Town.get_choices("municipality", {})
+        _Town.get_choices("street", {"municipality": "Barcs"})
+        assert _Session.sent == ["index", "Barcs"]
+
+
+def test_a_source_that_names_no_first_level_is_left_to_the_text_form():
+    class Silent(_Town):
+        get_choices = SuggestedChoices()
+
+        def fetch(self):
+            return []
+
+    with pytest.raises(ValueError, match="names no municipality"):
+        Silent.get_choices("municipality", {})
+
+
+def test_a_retry_within_one_fetch_is_sent_again():
+    class Busy(_Town):
+        get_choices = SuggestedChoices()
+
+        def fetch(self):
+            assert self.session.get("page") is not self.session.get("page")
+            raise SourceArgumentNotFoundWithSuggestions("municipality", "", ["A"])
+
+    assert Busy.get_choices("municipality", {}) == ["A"]
+    assert _Session.sent == ["page", "page"]
+
+
+def test_a_listed_level_reads_every_page_once(monkeypatch):
+    pages = {"1": (["B"], "2"), "2": (["A", "B"], "1")}
+    names = PagedNames(lambda _source: ["1"], pick=pages.__getitem__)
+    monkeypatch.setattr(names, "_page", lambda _source, url: url)
+
+    class Listed(_Town):
+        get_choices = SuggestedChoices(municipality=names)
+
+    assert Listed.get_choices("municipality", {}) == ["A", "B"]
+
+
+@pytest.mark.parametrize(
+    ("rows", "offered"),
+    [
+        # Each district names every type's: one name is a complete answer.
+        (
+            [
+                ("Vegyes", "I."),
+                ("Vegyes", "II."),
+                ("Szelektív", "I."),
+                ("Szelektív", "II."),
+            ],
+            ["I.", "II."],
+        ),
+        # The types have districts of their own: one of each, joined.
+        (
+            [("Szelektív", "SZ1"), ("Szelektív", "SZ2"), ("Vegyes", "V1")],
+            ["SZ1; V1", "SZ2; V1"],
+        ),
+        # "Kelet" has no selective round.
+        (
+            [
+                ("Szelektív", "Falu"),
+                ("Vegyes", "Falu"),
+                ("Vegyes", "Kelet"),
+                ("Zöldhulladék", "Falu"),
+                ("Zöldhulladék", "Város"),
+            ],
+            ["Falu", "Kelet; Város"],
+        ),
+    ],
+)
+def test_a_missing_hungarian_district_suggests_complete_answers(rows, offered):
+    import datetime
+
+    from waste_collection_schedule.service import HuCalendarGrid as grid
+
+    dated = [(datetime.date(2027, 1, 4), kind, name) for kind, name in rows]
+    with pytest.raises(SourceArgumentRequiredWithSuggestions) as error:
+        grid.choose_districts(dated, None)
+    assert list(error.value.suggestions) == offered
+    for answer in offered:
+        assert grid.choose_districts(dated, answer)
