@@ -12,7 +12,7 @@ from waste_collection_schedule.transformers import JsonTransformer
 
 @final
 class Source(BaseSource):
-    TITLE = "ÉTH (Érd, Diósd, Ráckeresztúr, Sóskút, Tárnok)"
+    TITLE = "ÉTH Érd és Térsége Hulladékkezelési Nonprofit Kft."
     DESCRIPTION = "Source script for www.eth-erd.hu"
     URL = "https://www.eth-erd.hu"
     COUNTRY = "hu"

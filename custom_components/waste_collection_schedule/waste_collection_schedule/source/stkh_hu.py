@@ -32,7 +32,9 @@ _TYPE_VALUE_MAP = {
 
 @final
 class Source(BaseSource):
-    TITLE = "STKH Sopron és Térsége"
+    TITLE = (
+        "STKH Sopron és Térsége Környezetvédelmi és Hulladékgazdálkodási Nonprofit Kft."
+    )
     DESCRIPTION = (
         "Waste collection schedule for municipalities served by STKH "
         "(Sopron és Térsége), Hungary, published as a per-municipality PDF."

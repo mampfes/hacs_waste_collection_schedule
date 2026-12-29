@@ -15,7 +15,7 @@ _PARTIAL = "ajax/budaorsResults"
 
 @final
 class Source(BaseSource):
-    TITLE = "FKF Budaörs"
+    TITLE = "MOHU BUDAPEST Zrt. (Budaörs)"
     DESCRIPTION = "Source script for www.fkf.hu"
     URL = "https://www.fkf.hu"
     COUNTRY = "hu"

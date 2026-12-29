@@ -57,7 +57,7 @@ def _house_numbers(response, streets, *_, street, **__) -> list[str]:
 
 @final
 class Source(BaseSource):
-    TITLE = "MOHU Budapest"
+    TITLE = "MOHU BUDAPEST Zrt. (Budapest)"
     DESCRIPTION = "Source script for www.mohubudapest.hu"
     URL = "https://www.mohubudapest.hu"
     COUNTRY = "hu"

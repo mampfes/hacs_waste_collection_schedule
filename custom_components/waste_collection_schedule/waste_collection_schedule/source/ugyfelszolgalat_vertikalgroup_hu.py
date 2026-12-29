@@ -151,7 +151,7 @@ def _collections(calendar: Calendar, source: BaseSource) -> Iterator[tuple[str, 
 
 @final
 class Source(BaseSource):
-    TITLE = "VERTIKAL Group"  # codespell:ignore vertikal
+    TITLE = "VERTIKAL Group Nyrt. (Gödöllő, Vác, Veresegyház és környéke)"  # codespell:ignore vertikal
     DESCRIPTION = (
         "Source for VERTIKAL Group waste collection in Gödöllő, Vác, Veresegyház, "  # codespell:ignore vertikal
         "Törökbálint, Őrbottyán and surrounding towns, Hungary."
