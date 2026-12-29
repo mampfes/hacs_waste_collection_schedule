@@ -189,7 +189,8 @@ class Source:
             )
 
         category_urls = {
-            link["href"] for link in schedule_table.select('a[href*="/sroda-slaska-2027r-gmina/"]')
+            link["href"]
+            for link in schedule_table.select('a[href*="/sroda-slaska-2027r-gmina/"]')
         }
 
         entries: list[Collection] = []
