@@ -190,6 +190,13 @@ _MIXED_FLATS_LINE = re.compile(
     r"(?!\s*(?:[,;/–-]|és\b))",
     re.IGNORECASE,
 )
+# "PÉNTEK (01.01. helyett 01.02. szombat)": the weekday in the remark is that of
+# the one moved collection.
+_MIXED_MOVED = re.compile(
+    r"\(\s*\d{1,2}\.\s?\d{1,2}\.?\s+helyett\s+\d{1,2}\.\s?\d{1,2}\.?"
+    r"(?:\s+(?:hétfő|kedd|szerda|csütörtök|péntek|szombat|vasárnap))?\s*\)",
+    re.IGNORECASE,
+)
 # Zones by type of housing named after their days: "HÉTFŐ (társasházas övezet),
 # CSÜTÖRTÖK (családi házas övezet és társasházas övezet)".
 _ZONE_NAME = r"(?:családi házas övezet|társasházas övezet|társasházak)"
@@ -3463,6 +3470,12 @@ def _listed_moves(
             if shifted.weekday() != _weekday_of(match["day"]):
                 target = None  # the date and the weekday disagree
         add(match["old"], target, match["mid"] + " " + tail)
+    # ("kivéve újév napját: ennek gyűjtése január 2-án (szombaton) lesz")
+    new_year = _NEW_YEAR_ON.search(text)
+    if new_year and datetime.date(year, 1, 1) not in moves:
+        target = datetime.date(year, 1, int(new_year["new"]))
+        if target.weekday() == _weekday_of(new_year["day"]):
+            moves[datetime.date(year, 1, 1)] = [(target, set())]
     for match in _MOVE_START.finditer(text):
         if not any(m.start() <= match.start() < m.end() for m in found):
             add(match["old"], None, text[match.start() : match.end() + 60])
@@ -3695,6 +3708,7 @@ def _mixed_series(text: str, document: Document, settlement: set[str]) -> dict:
         return series
     zones = _zone_rules(head)
     head = _MIXED_FLATS_LINE.sub(" ", _MIXED_FLATS.sub(" ", head))
+    head = _MIXED_MOVED.sub(" ", head)
     first = document.first
     since = _MIXED_FROM.search(head)
     after = _AFTER_DAY.search(head)
@@ -4156,7 +4170,7 @@ _LIST_CONTAINERS = re.compile(
 _LIST_END = re.compile(
     r"Szolgáltató|E-mail|Telefon|Kérjük|Lomtalan|Hulladékudvar|hulladéknaptár|Vegyes\s+hulladékgyűjtési"
     r"|Tisztelt|Figyelem|Alamand dűlő\s*:|Havonta|www\.|Áthelyez|Ügyfélszolg"
-    r"|^\s*(?:A\s+)?(?:szelektív|zöld)\s*hulladék|^\s*(?:A\s+)?zöld\b.{0,30}hulladék"
+    r"|^\s*(?:A\s+)?(?:szelektív(?:\s+és\s+zöld)?|zöld)\s*hulladék|^\s*(?:A\s+)?zöld\b.{0,30}hulladék"
     r"|^\s*A\s+(?:szelektív|zöld)",
     re.IGNORECASE,
 )
@@ -4838,8 +4852,18 @@ def _agrees(text: str, entries: Sequence[_Entry]) -> bool:
     note = re.sub(r"\s+", " ", match[1]) if match else ""
     head = _MIXED_HEAD_END.split(note[:_MIXED_HEAD], maxsplit=1)[0]
     # "(Kedd, péntek lakótelep)": the blocks of flats have no list.
-    printed = _weekdays_in(re.sub(r"\([^()]*lakótelep[^()]*\)", "", head))
-    return not printed or printed == {day for e in entries for day in e.days}
+    head = re.sub(r"\([^()]*lakótelep[^()]*\)", "", head)
+    printed = _weekdays_in(head)
+    listed = {day for e in entries for day in e.days}
+    if not printed or printed == listed:
+        return True
+    # "HÉTFŐ–PÉNTEK" over five lists: every day from the one to the other.
+    span = re.search(rf"({_DAY_NAME})\s*[-–—]\s*({_DAY_NAME})", head, re.IGNORECASE)
+    return bool(
+        span
+        and len(printed) == 2
+        and listed == set(range(_weekday_of(span[1]), _weekday_of(span[2]) + 1))
+    )
 
 
 def _paragraphs(
@@ -5957,6 +5981,31 @@ def _find_street(
     return False, ""
 
 
+def _printed_part(entries: Sequence[_Entry], value: str) -> _Entry | None:
+    """The listed part of a street, asked for exactly as the list prints it.
+
+    "Hunyadi u. emeletes házak", "Szügyi út páratlan oldal": its day is its
+    own, whatever the rest of the street has. ``None`` where the list prints
+    the part twice with other days ("Jókai u. emeletes házak", "Jókai út
+    emeletes házak").
+    """
+
+    def bare(entry: _Entry) -> list[str]:
+        return [w for w in _words_of(entry.name) if w not in _STREET_TYPES]
+
+    wanted = _words_of(value)
+    found = [e for e in entries if e.partial and _words_of(e.name) == wanted]
+    # (A name without a remark is the street, not one of its parts.)
+    if not found or not wanted or wanted[-1] in _STREET_TYPES or found[0].dates:
+        return None
+    if not _STREET_TYPES & set(wanted[1:]):
+        return None
+    same = [e for e in entries if bare(e) == bare(found[0])]
+    if any(e.days != found[0].days for e in same):
+        return None
+    return found[0]._replace(partial=False)
+
+
 def _lookup_street(
     entries: Sequence[_Entry], value: str, number: int | None
 ) -> tuple[bool, str, _Entry | None, bool]:
@@ -5971,6 +6020,8 @@ def _lookup_street(
     entry = _street_info(entries)[name] if listed else None
     if entry:
         return True, name, entry, False
+    if part := _printed_part(entries, value):
+        return True, part.name, part, False
     wanted = _words_of(value)
     own = [e for e in entries if _words_of(e.plain or e.name) == wanted]
     if not own:
@@ -6746,6 +6797,11 @@ _USUAL_HOLIDAYS = re.compile(
     re.IGNORECASE,
 )
 # "2027. január 1-jén (péntek) is van gyűjtés: vegyes (társasházak), szelektív."
+_NEW_YEAR_ON = re.compile(
+    r"kivéve újév napját: ennek gyűjtése január (?P<new>[2-9])-[áé]n"
+    rf" \((?P<day>{_DAY_NAME})\w*\) lesz",
+    re.IGNORECASE,
+)
 _USUAL_NEW_YEAR = re.compile(
     r"(?P<year>20\d\d)\. január 1-jén (?:\([^)]*\) )?is van gyűjtés:"
     r"(?P<what>(?:[^.()]|\([^)]*\))+)\.",
