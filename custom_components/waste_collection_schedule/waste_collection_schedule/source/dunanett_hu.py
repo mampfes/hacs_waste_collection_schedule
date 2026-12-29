@@ -46,7 +46,7 @@ def _site(municipality: str) -> str:
 
 
 def _calendar_urls(response: Any, *, municipality: str, **_: Any) -> list[str]:
-    """Latest published annual calendar per year, requiring the current year."""
+    """Latest published annual calendar per year, from the current year on."""
     records = response_shape.validate(
         response.json(), list[_Media], source_name="dunanett_hu"
     )
@@ -58,22 +58,30 @@ def _calendar_urls(response: Any, *, municipality: str, **_: Any) -> list[str]:
         detail="media lookup is missing pagination headers or exceeds one page",
         raw=dict(response.headers),
     )
-    pattern = (
-        rf"(?:\d+[_ -]+)?{re.escape(hu.fold(municipality))}[_ -]+"
-        r"hulladeknaptar[_ -]*(20\d{2})(?:[_ -].*)?"
+    town = re.escape(hu.fold(municipality))
+    # "2490_Pusztaszabolcs_Hulladeknaptar2026", "hulladeknaptar-2027-racalmas" with
+    # the title "2027. évi hulladéknaptár, Rácalmás (PDF)".
+    patterns = (
+        rf"(?:\d+[_ -]+)?{town}[_ -]+hulladeknaptar[_ -]*(20\d{{2}})(?:[_ -].*)?",
+        rf"hulladeknaptar[_ -]+(20\d{{2}})[_ -]+{town}(?:[_ -].*)?",
+        rf"(20\d{{2}})\. evi hulladeknaptar, {town}(?: .*)?",
     )
+
+    def year_of(name: str) -> int | None:
+        found = (re.fullmatch(pattern, name) for pattern in patterns)
+        return next((int(match[1]) for match in found if match), None)
+
     calendars: dict[int, tuple[datetime, str]] = {}
     for record in records:
         url = record["source_url"]
         parsed = urlsplit(url)
         filename = hu.fold(unquote(parsed.path.rsplit("/", 1)[-1]))
-        match = re.fullmatch(pattern + r"\.pdf", filename)
-        title = re.fullmatch(pattern, hu.fold(unescape(record["title"]["rendered"])))
-        if not match or not title:
+        year = year_of(filename.removesuffix(".pdf"))
+        titled = year_of(hu.fold(unescape(record["title"]["rendered"])))
+        if not filename.endswith(".pdf") or year is None or titled is None:
             continue
-        year = int(match.group(1))
         response_shape.expect(
-            title.group(1) == str(year)
+            titled == year
             and parsed.scheme == "https"
             and parsed.netloc == urlsplit(_SITES[municipality]).netloc,
             source_name="dunanett_hu",
@@ -92,7 +100,8 @@ def _calendar_urls(response: Any, *, municipality: str, **_: Any) -> list[str]:
         if year not in calendars or candidate > calendars[year]:
             calendars[year] = candidate
     response_shape.expect(
-        date.today().year in calendars,
+        # A town may replace this year's calendar by next year's in December.
+        bool(calendars),
         source_name="dunanett_hu",
         detail=f"no current annual calendar for {municipality} ({date.today().year})",
         raw=records,
@@ -176,7 +185,7 @@ def _annual_targets(
         )
         calendars[year] = url
     response_shape.expect(
-        date.today().year in calendars,
+        bool(calendars),
         source_name="dunanett_hu",
         detail=f"no current annual calendar for {municipality} ({date.today().year})",
         raw=candidates,
@@ -262,8 +271,8 @@ class Source(BaseSource):
             "The provider is https://www.dunanett.hu. The source discovers annual "
             "PDF, HTML or DOCX calendars for current/future years automatically, "
             "uses the latest timestamped PDF upload or the uniquely published link, "
-            "and fails on ambiguous links or if the current "
-            "year is unavailable rather than reusing an expired calendar. "
+            "and fails on ambiguous links or if no calendar of the "
+            "current or a later year is available rather than reusing an expired one. "
             "New calendars may only be published in January, so the source can be "
             "unavailable at the start of the year until publication.\n\n"
             "General waste, recycling and garden waste are included, except in "
@@ -290,7 +299,7 @@ class Source(BaseSource):
             "A szolgáltató oldala: https://www.dunanett.hu. A forrás magától "
             "megkeresi az idei és a későbbi évek PDF, HTML vagy DOCX naptárait, és a "
             "legkésőbb feltöltött PDF-et vagy az egyetlen közzétett linket használja. "
-            "Ha a linkek nem egyértelműek, vagy az idei naptár nem érhető el, hibát "
+            "Ha a linkek nem egyértelműek, vagy nincs idei vagy későbbi naptár, hibát "
             "jelez, és nem a lejárt naptárt használja tovább. Az új naptár néha csak "
             "januárban jelenik meg, ezért a forrás az év elején, a megjelenéséig nem "
             "biztos, hogy működik.\n\n"
