@@ -2,7 +2,7 @@
 
 import logging
 import uuid
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 
 from homeassistant.components.calendar import CalendarEntity, CalendarEvent
 from homeassistant.config_entries import ConfigEntry
@@ -11,6 +11,7 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
+from homeassistant.util import dt as dt_util
 
 from custom_components.waste_collection_schedule.waste_collection_schedule import (
     Collection,
@@ -331,10 +332,23 @@ class WasteCollectionCalendar(CalendarEntity):
 
     def _convert(self, collection: Collection) -> CalendarEvent:
         """Convert an collection into a Home Assistant calendar event."""
+        start: date | datetime = collection.date
+        end: date | datetime = collection.date + timedelta(days=1)
+        if collection.start_time is not None:
+            # get_default_time_zone() is missing in our minimum HA version
+            tz = dt_util.DEFAULT_TIME_ZONE
+            start = datetime.combine(collection.date, collection.start_time, tz)
+            if (
+                collection.end_time is not None
+                and collection.end_time > collection.start_time
+            ):
+                end = datetime.combine(collection.date, collection.end_time, tz)
+            else:
+                end = start + timedelta(hours=1)
         return CalendarEvent(
             summary=collection.type,
-            start=collection.date,
-            end=collection.date + timedelta(days=1),
+            start=start,
+            end=end,
             description=collection.description,
             location=collection.location,
             uid=str(uuid.uuid4()),
