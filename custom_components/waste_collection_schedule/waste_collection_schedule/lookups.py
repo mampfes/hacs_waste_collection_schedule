@@ -14,11 +14,12 @@ with ``recurrence.next_weekday`` and a ``Schedule`` in the source's describe().
 
 from __future__ import annotations
 
+import datetime
 import re
 import unicodedata
 from collections.abc import Callable, Mapping
 from typing import Any, TypeVar
-from urllib.parse import urljoin
+from urllib.parse import unquote, urljoin
 
 from bs4 import BeautifulSoup, Tag
 
@@ -129,8 +130,8 @@ def link_pick(
         label: ``callable(tag) -> name`` for a link not named by its own text
             (a card whose heading is a sibling); defaults to the link text.
         newest: when several links share a name (this season's calendar and
-            last season's), keep the one whose text and URL name the latest
-            year rather than the first.
+            last season's), keep the one that names the latest year rather
+            than the first (see :func:`_named_year`).
     """
     pattern = re.compile(href, re.IGNORECASE)
 
@@ -145,10 +146,7 @@ def link_pick(
             name = (label(tag) if label else tag.get_text(" ", strip=True)).strip()
             if not name:
                 continue
-            year = max(
-                (int(y) for y in _YEAR.findall(f"{tag.get_text(' ')} {url}")),
-                default=0,
-            )
+            year = _named_year(tag.get_text(" "), url)
             if name not in links or (newest and year > latest[name]):
                 links[name] = urljoin(str(response.url), url)
                 latest[name] = year
@@ -156,3 +154,17 @@ def link_pick(
         return resolve(links, value, argument=argument, normalize=normalize_loose)
 
     return pick
+
+
+def _named_year(text: str, url: str) -> int:
+    """The latest year a link names in its text, or else in its file name.
+
+    The URL's folders are only read last, and no year is further off than the
+    next one: "2094" in "/dl/city/2094/Solt_2026.pdf" is a record's number.
+    """
+    limit = datetime.date.today().year + 1
+    for part in (text, unquote(url).rstrip("/").rsplit("/", 1)[-1], url):
+        years = [int(y) for y in _YEAR.findall(part) if int(y) <= limit]
+        if years:
+            return max(years)
+    return 0

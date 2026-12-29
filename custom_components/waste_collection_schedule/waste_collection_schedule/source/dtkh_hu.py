@@ -116,6 +116,7 @@ _GRID = PdfRoundMonthGrid(
     block_start=SELECTIVE,
     year_pattern=r"(?i)(20\d\d)\b[^\n]*hullad[eé]knapt[aá]r",
     side_margin=40,
+    loose_days=True,
 )
 
 

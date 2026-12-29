@@ -1983,6 +1983,8 @@ _EN_MONTH_ABBREVIATIONS = {
 # A grid cell's word: one day ("5", "5,", "5.") or several run together
 # ("2,16,30", "2.,"), but never a year or a street number such as "1/A".
 _GRID_DAYS = re.compile(r"\d{1,2}\.?(?:,\d{1,2}\.?)*,?")
+# The same, typed carelessly: ",29", "4.18", "5,12,,19", "2,3O" (a letter O).
+_LOOSE_GRID_DAYS = re.compile(r"[.,]?\d[\dO]?(?:[.,]+\d[\dO]?)*[.,]*")
 
 
 class GridBlock(NamedTuple):
@@ -2252,6 +2254,9 @@ class PdfRoundMonthGrid(Preprocessor["list[PdfWordLayout]", GridBlock]):
             left of the first month column's centre; ``None`` to skip it.
         side_band: ``(above, below)``: a block's side text runs from this far
             above its first row label down to this far above the next block's.
+        loose_days: also read days typed carelessly in a cell: ",29" (after "15 "),
+            "4.18", "5,12,,19" and "2,3O" with a letter O. Without it such a word
+            is skipped.
     """
 
     def __init__(
@@ -2268,7 +2273,9 @@ class PdfRoundMonthGrid(Preprocessor["list[PdfWordLayout]", GridBlock]):
         row_tolerance: "float | None" = 12.0,
         side_margin: "float | None" = None,
         side_band: tuple[float, float] = (15.0, 8.0),
+        loose_days: bool = False,
     ):
+        self._days_re = _LOOSE_GRID_DAYS if loose_days else _GRID_DAYS
         if callable(labels):
             self._classify = labels
         else:
@@ -2385,7 +2392,7 @@ class PdfRoundMonthGrid(Preprocessor["list[PdfWordLayout]", GridBlock]):
         rows: list[list[tuple[datetime.date, str]]] = [[] for _ in tops]
 
         for word in words:
-            days = _GRID_DAYS.fullmatch(word.text)
+            days = self._days_re.fullmatch(word.text)
             if not (
                 days
                 and word.x > first_x - self._day_margin
@@ -2400,7 +2407,7 @@ class PdfRoundMonthGrid(Preprocessor["list[PdfWordLayout]", GridBlock]):
             ):
                 continue
             _, month = min(months, key=lambda column: abs(column[0] - word.x))
-            for day in re.findall(r"\d+", days.group(0)):
+            for day in re.findall(r"\d+", days.group(0).replace("O", "0")):
                 try:
                     collection_date = datetime.date(year, month, int(day))
                 except ValueError:
