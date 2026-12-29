@@ -19264,33 +19264,6 @@
           "street": "Naziv vaše ulice."
         }
       },
-      "args_balkom_hu": {
-        "title": "Konfiguriraj izvor",
-        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
-        "data": {
-          "calendar_title": "Naziv kalendara",
-          "district": "Četvrt",
-          "municipality": "Općina"
-        },
-        "data_description": {
-          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
-          "district": "Vaša četvrt ili dio općine.",
-          "municipality": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge."
-        }
-      },
-      "reconfigure_balkom_hu": {
-        "title": "Ponovno konfiguriraj izvor",
-        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
-        "data": {
-          "calendar_title": "Naziv kalendara",
-          "district": "Četvrt",
-          "municipality": "Općina"
-        },
-        "data_description": {
-          "district": "Vaša četvrt ili dio općine.",
-          "municipality": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge."
-        }
-      },
       "args_bfhullkft_hu": {
         "title": "Konfiguriraj izvor",
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
@@ -19322,16 +19295,45 @@
           "street": "Naziv vaše ulice."
         }
       },
+      "args_balkom_hu": {
+        "title": "Konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "district": "Četvrt",
+          "municipality": "Općina"
+        },
+        "data_description": {
+          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
+          "district": "Vaša četvrt ili dio općine.",
+          "municipality": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge."
+        }
+      },
+      "reconfigure_balkom_hu": {
+        "title": "Ponovno konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "district": "Četvrt",
+          "municipality": "Općina"
+        },
+        "data_description": {
+          "district": "Vaša četvrt ili dio općine.",
+          "municipality": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge."
+        }
+      },
       "args_collectviridis_hu": {
         "title": "Konfiguriraj izvor",
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
         "data": {
           "calendar_title": "Naziv kalendara",
+          "district": "Četvrt",
           "municipality": "Općina",
           "street": "Ulica"
         },
         "data_description": {
           "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
+          "district": "Vaša četvrt ili dio općine.",
           "municipality": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge.",
           "street": "Naziv vaše ulice."
         }
@@ -19341,10 +19343,12 @@
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
         "data": {
           "calendar_title": "Naziv kalendara",
+          "district": "Četvrt",
           "municipality": "Općina",
           "street": "Ulica"
         },
         "data_description": {
+          "district": "Vaša četvrt ili dio općine.",
           "municipality": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge.",
           "street": "Naziv vaše ulice."
         }
@@ -19407,29 +19411,6 @@
           "street": "Naziv vaše ulice."
         }
       },
-      "args_dunanett_hu": {
-        "title": "Konfiguriraj izvor",
-        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
-        "data": {
-          "calendar_title": "Naziv kalendara",
-          "municipality": "Općina"
-        },
-        "data_description": {
-          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
-          "municipality": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge."
-        }
-      },
-      "reconfigure_dunanett_hu": {
-        "title": "Ponovno konfiguriraj izvor",
-        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
-        "data": {
-          "calendar_title": "Naziv kalendara",
-          "municipality": "Općina"
-        },
-        "data_description": {
-          "municipality": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge."
-        }
-      },
       "args_dkkozuzemi_hu": {
         "title": "Konfiguriraj izvor",
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
@@ -19455,6 +19436,29 @@
         "data_description": {
           "district": "Vaša četvrt ili dio općine.",
           "street": "Naziv vaše ulice."
+        }
+      },
+      "args_dunanett_hu": {
+        "title": "Konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "municipality": "Općina"
+        },
+        "data_description": {
+          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
+          "municipality": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge."
+        }
+      },
+      "reconfigure_dunanett_hu": {
+        "title": "Ponovno konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "municipality": "Općina"
+        },
+        "data_description": {
+          "municipality": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge."
         }
       },
       "args_delkom_hu": {
@@ -19485,31 +19489,6 @@
         "data_description": {
           "district": "Vaša četvrt ili dio općine.",
           "municipality": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge.",
-          "street": "Naziv vaše ulice."
-        }
-      },
-      "args_fkf_bo_hu": {
-        "title": "Konfiguriraj izvor",
-        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
-        "data": {
-          "calendar_title": "Naziv kalendara",
-          "ssl_verify": "Ssl Verify",
-          "street": "Ulica"
-        },
-        "data_description": {
-          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
-          "street": "Naziv vaše ulice."
-        }
-      },
-      "reconfigure_fkf_bo_hu": {
-        "title": "Ponovno konfiguriraj izvor",
-        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
-        "data": {
-          "calendar_title": "Naziv kalendara",
-          "ssl_verify": "Ssl Verify",
-          "street": "Ulica"
-        },
-        "data_description": {
           "street": "Naziv vaše ulice."
         }
       },
@@ -19794,6 +19773,31 @@
         },
         "data_description": {
           "house_number": "Vaš kućni broj.",
+          "street": "Naziv vaše ulice."
+        }
+      },
+      "args_fkf_bo_hu": {
+        "title": "Konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "ssl_verify": "Ssl Verify",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
+          "street": "Naziv vaše ulice."
+        }
+      },
+      "reconfigure_fkf_bo_hu": {
+        "title": "Ponovno konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "ssl_verify": "Ssl Verify",
+          "street": "Ulica"
+        },
+        "data_description": {
           "street": "Naziv vaše ulice."
         }
       },
@@ -20259,41 +20263,6 @@
           "municipality": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge."
         }
       },
-      "args_zkn_hu": {
-        "title": "Konfiguriraj izvor",
-        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
-        "data": {
-          "calendar_title": "Naziv kalendara",
-          "district": "Četvrt",
-          "house_number": "Kućni broj",
-          "municipality": "Općina",
-          "street": "Ulica"
-        },
-        "data_description": {
-          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
-          "district": "Vaša četvrt ili dio općine.",
-          "house_number": "Vaš kućni broj.",
-          "municipality": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge.",
-          "street": "Naziv vaše ulice."
-        }
-      },
-      "reconfigure_zkn_hu": {
-        "title": "Ponovno konfiguriraj izvor",
-        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
-        "data": {
-          "calendar_title": "Naziv kalendara",
-          "district": "Četvrt",
-          "house_number": "Kućni broj",
-          "municipality": "Općina",
-          "street": "Ulica"
-        },
-        "data_description": {
-          "district": "Vaša četvrt ili dio općine.",
-          "house_number": "Vaš kućni broj.",
-          "municipality": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge.",
-          "street": "Naziv vaše ulice."
-        }
-      },
       "args_zalaispa_hu": {
         "title": "Konfiguriraj izvor",
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
@@ -20344,6 +20313,41 @@
           "street": "Ulica"
         },
         "data_description": {
+          "municipality": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge.",
+          "street": "Naziv vaše ulice."
+        }
+      },
+      "args_zkn_hu": {
+        "title": "Konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "district": "Četvrt",
+          "house_number": "Kućni broj",
+          "municipality": "Općina",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
+          "district": "Vaša četvrt ili dio općine.",
+          "house_number": "Vaš kućni broj.",
+          "municipality": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge.",
+          "street": "Naziv vaše ulice."
+        }
+      },
+      "reconfigure_zkn_hu": {
+        "title": "Ponovno konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "district": "Četvrt",
+          "house_number": "Kućni broj",
+          "municipality": "Općina",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "district": "Vaša četvrt ili dio općine.",
+          "house_number": "Vaš kućni broj.",
           "municipality": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge.",
           "street": "Naziv vaše ulice."
         }

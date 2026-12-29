@@ -19264,33 +19264,6 @@
           "street": "Nazwa Twojej ulicy."
         }
       },
-      "args_balkom_hu": {
-        "title": "Konfiguruj źródło",
-        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
-        "data": {
-          "calendar_title": "Nazwa kalendarza",
-          "district": "Dzielnica",
-          "municipality": "Gmina"
-        },
-        "data_description": {
-          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
-          "district": "Twoja dzielnica lub część gminy.",
-          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy."
-        }
-      },
-      "reconfigure_balkom_hu": {
-        "title": "Ponownie skonfiguruj źródło",
-        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
-        "data": {
-          "calendar_title": "Nazwa kalendarza",
-          "district": "Dzielnica",
-          "municipality": "Gmina"
-        },
-        "data_description": {
-          "district": "Twoja dzielnica lub część gminy.",
-          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy."
-        }
-      },
       "args_bfhullkft_hu": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
@@ -19322,16 +19295,45 @@
           "street": "Nazwa Twojej ulicy."
         }
       },
+      "args_balkom_hu": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "district": "Dzielnica",
+          "municipality": "Gmina"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "district": "Twoja dzielnica lub część gminy.",
+          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy."
+        }
+      },
+      "reconfigure_balkom_hu": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "district": "Dzielnica",
+          "municipality": "Gmina"
+        },
+        "data_description": {
+          "district": "Twoja dzielnica lub część gminy.",
+          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy."
+        }
+      },
       "args_collectviridis_hu": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
         "data": {
           "calendar_title": "Nazwa kalendarza",
+          "district": "Dzielnica",
           "municipality": "Gmina",
           "street": "Ulica"
         },
         "data_description": {
           "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "district": "Twoja dzielnica lub część gminy.",
           "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
           "street": "Nazwa Twojej ulicy."
         }
@@ -19341,10 +19343,12 @@
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
         "data": {
           "calendar_title": "Nazwa kalendarza",
+          "district": "Dzielnica",
           "municipality": "Gmina",
           "street": "Ulica"
         },
         "data_description": {
+          "district": "Twoja dzielnica lub część gminy.",
           "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
           "street": "Nazwa Twojej ulicy."
         }
@@ -19407,29 +19411,6 @@
           "street": "Nazwa Twojej ulicy."
         }
       },
-      "args_dunanett_hu": {
-        "title": "Konfiguruj źródło",
-        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
-        "data": {
-          "calendar_title": "Nazwa kalendarza",
-          "municipality": "Gmina"
-        },
-        "data_description": {
-          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
-          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy."
-        }
-      },
-      "reconfigure_dunanett_hu": {
-        "title": "Ponownie skonfiguruj źródło",
-        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
-        "data": {
-          "calendar_title": "Nazwa kalendarza",
-          "municipality": "Gmina"
-        },
-        "data_description": {
-          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy."
-        }
-      },
       "args_dkkozuzemi_hu": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
@@ -19455,6 +19436,29 @@
         "data_description": {
           "district": "Twoja dzielnica lub część gminy.",
           "street": "Nazwa Twojej ulicy."
+        }
+      },
+      "args_dunanett_hu": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "municipality": "Gmina"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy."
+        }
+      },
+      "reconfigure_dunanett_hu": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "municipality": "Gmina"
+        },
+        "data_description": {
+          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy."
         }
       },
       "args_delkom_hu": {
@@ -19485,31 +19489,6 @@
         "data_description": {
           "district": "Twoja dzielnica lub część gminy.",
           "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
-          "street": "Nazwa Twojej ulicy."
-        }
-      },
-      "args_fkf_bo_hu": {
-        "title": "Konfiguruj źródło",
-        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
-        "data": {
-          "calendar_title": "Nazwa kalendarza",
-          "ssl_verify": "Ssl Verify",
-          "street": "Ulica"
-        },
-        "data_description": {
-          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
-          "street": "Nazwa Twojej ulicy."
-        }
-      },
-      "reconfigure_fkf_bo_hu": {
-        "title": "Ponownie skonfiguruj źródło",
-        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
-        "data": {
-          "calendar_title": "Nazwa kalendarza",
-          "ssl_verify": "Ssl Verify",
-          "street": "Ulica"
-        },
-        "data_description": {
           "street": "Nazwa Twojej ulicy."
         }
       },
@@ -19794,6 +19773,31 @@
         },
         "data_description": {
           "house_number": "Twój numer domu.",
+          "street": "Nazwa Twojej ulicy."
+        }
+      },
+      "args_fkf_bo_hu": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "ssl_verify": "Ssl Verify",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "street": "Nazwa Twojej ulicy."
+        }
+      },
+      "reconfigure_fkf_bo_hu": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "ssl_verify": "Ssl Verify",
+          "street": "Ulica"
+        },
+        "data_description": {
           "street": "Nazwa Twojej ulicy."
         }
       },
@@ -20259,41 +20263,6 @@
           "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy."
         }
       },
-      "args_zkn_hu": {
-        "title": "Konfiguruj źródło",
-        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
-        "data": {
-          "calendar_title": "Nazwa kalendarza",
-          "district": "Dzielnica",
-          "house_number": "Numer domu",
-          "municipality": "Gmina",
-          "street": "Ulica"
-        },
-        "data_description": {
-          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
-          "district": "Twoja dzielnica lub część gminy.",
-          "house_number": "Twój numer domu.",
-          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
-          "street": "Nazwa Twojej ulicy."
-        }
-      },
-      "reconfigure_zkn_hu": {
-        "title": "Ponownie skonfiguruj źródło",
-        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
-        "data": {
-          "calendar_title": "Nazwa kalendarza",
-          "district": "Dzielnica",
-          "house_number": "Numer domu",
-          "municipality": "Gmina",
-          "street": "Ulica"
-        },
-        "data_description": {
-          "district": "Twoja dzielnica lub część gminy.",
-          "house_number": "Twój numer domu.",
-          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
-          "street": "Nazwa Twojej ulicy."
-        }
-      },
       "args_zalaispa_hu": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
@@ -20344,6 +20313,41 @@
           "street": "Ulica"
         },
         "data_description": {
+          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
+          "street": "Nazwa Twojej ulicy."
+        }
+      },
+      "args_zkn_hu": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "district": "Dzielnica",
+          "house_number": "Numer domu",
+          "municipality": "Gmina",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "district": "Twoja dzielnica lub część gminy.",
+          "house_number": "Twój numer domu.",
+          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
+          "street": "Nazwa Twojej ulicy."
+        }
+      },
+      "reconfigure_zkn_hu": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "district": "Dzielnica",
+          "house_number": "Numer domu",
+          "municipality": "Gmina",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "district": "Twoja dzielnica lub część gminy.",
+          "house_number": "Twój numer domu.",
           "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
           "street": "Nazwa Twojej ulicy."
         }

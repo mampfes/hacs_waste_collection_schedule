@@ -14,13 +14,17 @@ waste_collection_schedule:
     - name: collectviridis_hu
       args:
         municipality: MUNICIPALITY
+        district: DISTRICT
         street: STREET
 ```
 
 ### Configuration Variables
 
 **municipality**  
-*(string) (required)*
+*(string) (optional)*
+
+**district**  
+*(string) (optional)*
 
 **street**  
 *(string) (optional)*
@@ -37,4 +41,4 @@ waste_collection_schedule:
 
 ## How to get the source arguments
 
-Enter your settlement as listed in the 'Hulladéknaptárak' menu of https://www.collectviridis.hu (accents optional, e.g. 'Bodmér'). In Budakeszi enter the street as printed in the calendar's street list (e.g. 'Ady Endre utca') to add the mixed waste and selective dates; without it only green waste is returned. The list gives the days of family houses; blocks of flats are collected more often and are not covered. Bicske and Solymár return no mixed waste dates.
+Choose your settlement as listed in the 'Hulladéknaptárak' menu of https://www.collectviridis.hu. The street is only needed in Budakeszi: without it only green waste is returned there. The district is only needed in Solymár, where the housing estate ('Lakótelep') has mixed waste collected on Fridays too. Bicske and Dorog return no mixed waste dates, because their calendar does not say whose each day is.

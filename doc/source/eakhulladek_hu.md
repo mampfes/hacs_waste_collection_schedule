@@ -4,7 +4,7 @@
 
 Support for schedules provided by [ÉAK Nonprofit Kft.](https://www.eakhulladek.hu).
 
-Source for ÉAK Észak-Alföldi Környezetgazdálkodási Nonprofit Kft. (Nyíregyháza) waste calendars: settlements in Szabolcs-Szatmár-Bereg and Borsod-Abaúj-Zemplén county, Hungary.
+Source for ÉAK Nonprofit Kft. (Nyíregyháza) waste calendars: settlements in Szabolcs-Szatmár-Bereg and Borsod-Abaúj-Zemplén county, Hungary.
 
 ## Configuration via configuration.yaml
 

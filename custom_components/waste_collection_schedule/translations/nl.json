@@ -19264,33 +19264,6 @@
           "street": "Uw straatnaam."
         }
       },
-      "args_balkom_hu": {
-        "title": "Bron configureren",
-        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalendertitel",
-          "district": "Wijk",
-          "municipality": "Gemeente"
-        },
-        "data_description": {
-          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
-          "district": "Uw wijk of deel van de gemeente.",
-          "municipality": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder."
-        }
-      },
-      "reconfigure_balkom_hu": {
-        "title": "Bron opnieuw configureren",
-        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalendertitel",
-          "district": "Wijk",
-          "municipality": "Gemeente"
-        },
-        "data_description": {
-          "district": "Uw wijk of deel van de gemeente.",
-          "municipality": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder."
-        }
-      },
       "args_bfhullkft_hu": {
         "title": "Bron configureren",
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
@@ -19322,16 +19295,45 @@
           "street": "Uw straatnaam."
         }
       },
+      "args_balkom_hu": {
+        "title": "Bron configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "district": "Wijk",
+          "municipality": "Gemeente"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
+          "district": "Uw wijk of deel van de gemeente.",
+          "municipality": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder."
+        }
+      },
+      "reconfigure_balkom_hu": {
+        "title": "Bron opnieuw configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "district": "Wijk",
+          "municipality": "Gemeente"
+        },
+        "data_description": {
+          "district": "Uw wijk of deel van de gemeente.",
+          "municipality": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder."
+        }
+      },
       "args_collectviridis_hu": {
         "title": "Bron configureren",
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
         "data": {
           "calendar_title": "Kalendertitel",
+          "district": "Wijk",
           "municipality": "Gemeente",
           "street": "Straat"
         },
         "data_description": {
           "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
+          "district": "Uw wijk of deel van de gemeente.",
           "municipality": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder.",
           "street": "Uw straatnaam."
         }
@@ -19341,10 +19343,12 @@
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
         "data": {
           "calendar_title": "Kalendertitel",
+          "district": "Wijk",
           "municipality": "Gemeente",
           "street": "Straat"
         },
         "data_description": {
+          "district": "Uw wijk of deel van de gemeente.",
           "municipality": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder.",
           "street": "Uw straatnaam."
         }
@@ -19407,29 +19411,6 @@
           "street": "Uw straatnaam."
         }
       },
-      "args_dunanett_hu": {
-        "title": "Bron configureren",
-        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalendertitel",
-          "municipality": "Gemeente"
-        },
-        "data_description": {
-          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
-          "municipality": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder."
-        }
-      },
-      "reconfigure_dunanett_hu": {
-        "title": "Bron opnieuw configureren",
-        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalendertitel",
-          "municipality": "Gemeente"
-        },
-        "data_description": {
-          "municipality": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder."
-        }
-      },
       "args_dkkozuzemi_hu": {
         "title": "Bron configureren",
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
@@ -19455,6 +19436,29 @@
         "data_description": {
           "district": "Uw wijk of deel van de gemeente.",
           "street": "Uw straatnaam."
+        }
+      },
+      "args_dunanett_hu": {
+        "title": "Bron configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "municipality": "Gemeente"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
+          "municipality": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder."
+        }
+      },
+      "reconfigure_dunanett_hu": {
+        "title": "Bron opnieuw configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "municipality": "Gemeente"
+        },
+        "data_description": {
+          "municipality": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder."
         }
       },
       "args_delkom_hu": {
@@ -19485,31 +19489,6 @@
         "data_description": {
           "district": "Uw wijk of deel van de gemeente.",
           "municipality": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder.",
-          "street": "Uw straatnaam."
-        }
-      },
-      "args_fkf_bo_hu": {
-        "title": "Bron configureren",
-        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalendertitel",
-          "ssl_verify": "Ssl Verify",
-          "street": "Straat"
-        },
-        "data_description": {
-          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
-          "street": "Uw straatnaam."
-        }
-      },
-      "reconfigure_fkf_bo_hu": {
-        "title": "Bron opnieuw configureren",
-        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalendertitel",
-          "ssl_verify": "Ssl Verify",
-          "street": "Straat"
-        },
-        "data_description": {
           "street": "Uw straatnaam."
         }
       },
@@ -19794,6 +19773,31 @@
         },
         "data_description": {
           "house_number": "Uw huisnummer.",
+          "street": "Uw straatnaam."
+        }
+      },
+      "args_fkf_bo_hu": {
+        "title": "Bron configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "ssl_verify": "Ssl Verify",
+          "street": "Straat"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
+          "street": "Uw straatnaam."
+        }
+      },
+      "reconfigure_fkf_bo_hu": {
+        "title": "Bron opnieuw configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "ssl_verify": "Ssl Verify",
+          "street": "Straat"
+        },
+        "data_description": {
           "street": "Uw straatnaam."
         }
       },
@@ -20259,41 +20263,6 @@
           "municipality": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder."
         }
       },
-      "args_zkn_hu": {
-        "title": "Bron configureren",
-        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalendertitel",
-          "district": "Wijk",
-          "house_number": "Huisnummer",
-          "municipality": "Gemeente",
-          "street": "Straat"
-        },
-        "data_description": {
-          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
-          "district": "Uw wijk of deel van de gemeente.",
-          "house_number": "Uw huisnummer.",
-          "municipality": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder.",
-          "street": "Uw straatnaam."
-        }
-      },
-      "reconfigure_zkn_hu": {
-        "title": "Bron opnieuw configureren",
-        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalendertitel",
-          "district": "Wijk",
-          "house_number": "Huisnummer",
-          "municipality": "Gemeente",
-          "street": "Straat"
-        },
-        "data_description": {
-          "district": "Uw wijk of deel van de gemeente.",
-          "house_number": "Uw huisnummer.",
-          "municipality": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder.",
-          "street": "Uw straatnaam."
-        }
-      },
       "args_zalaispa_hu": {
         "title": "Bron configureren",
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
@@ -20344,6 +20313,41 @@
           "street": "Straat"
         },
         "data_description": {
+          "municipality": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder.",
+          "street": "Uw straatnaam."
+        }
+      },
+      "args_zkn_hu": {
+        "title": "Bron configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "district": "Wijk",
+          "house_number": "Huisnummer",
+          "municipality": "Gemeente",
+          "street": "Straat"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
+          "district": "Uw wijk of deel van de gemeente.",
+          "house_number": "Uw huisnummer.",
+          "municipality": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder.",
+          "street": "Uw straatnaam."
+        }
+      },
+      "reconfigure_zkn_hu": {
+        "title": "Bron opnieuw configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "district": "Wijk",
+          "house_number": "Huisnummer",
+          "municipality": "Gemeente",
+          "street": "Straat"
+        },
+        "data_description": {
+          "district": "Uw wijk of deel van de gemeente.",
+          "house_number": "Uw huisnummer.",
           "municipality": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder.",
           "street": "Uw straatnaam."
         }

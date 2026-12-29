@@ -19264,33 +19264,6 @@
           "street": "El nombre de tu calle."
         }
       },
-      "args_balkom_hu": {
-        "title": "Configurar fuente",
-        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
-        "data": {
-          "calendar_title": "Título del calendario",
-          "district": "Distrito",
-          "municipality": "Municipio"
-        },
-        "data_description": {
-          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
-          "district": "Tu distrito o zona del municipio.",
-          "municipality": "El nombre de tu municipio, tal como aparece en el sitio web del proveedor."
-        }
-      },
-      "reconfigure_balkom_hu": {
-        "title": "Reconfigurar fuente",
-        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
-        "data": {
-          "calendar_title": "Título del calendario",
-          "district": "Distrito",
-          "municipality": "Municipio"
-        },
-        "data_description": {
-          "district": "Tu distrito o zona del municipio.",
-          "municipality": "El nombre de tu municipio, tal como aparece en el sitio web del proveedor."
-        }
-      },
       "args_bfhullkft_hu": {
         "title": "Configurar fuente",
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
@@ -19322,16 +19295,45 @@
           "street": "El nombre de tu calle."
         }
       },
+      "args_balkom_hu": {
+        "title": "Configurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "district": "Distrito",
+          "municipality": "Municipio"
+        },
+        "data_description": {
+          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
+          "district": "Tu distrito o zona del municipio.",
+          "municipality": "El nombre de tu municipio, tal como aparece en el sitio web del proveedor."
+        }
+      },
+      "reconfigure_balkom_hu": {
+        "title": "Reconfigurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "district": "Distrito",
+          "municipality": "Municipio"
+        },
+        "data_description": {
+          "district": "Tu distrito o zona del municipio.",
+          "municipality": "El nombre de tu municipio, tal como aparece en el sitio web del proveedor."
+        }
+      },
       "args_collectviridis_hu": {
         "title": "Configurar fuente",
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
         "data": {
           "calendar_title": "Título del calendario",
+          "district": "Distrito",
           "municipality": "Municipio",
           "street": "Calle"
         },
         "data_description": {
           "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
+          "district": "Tu distrito o zona del municipio.",
           "municipality": "El nombre de tu municipio, tal como aparece en el sitio web del proveedor.",
           "street": "El nombre de tu calle."
         }
@@ -19341,10 +19343,12 @@
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
         "data": {
           "calendar_title": "Título del calendario",
+          "district": "Distrito",
           "municipality": "Municipio",
           "street": "Calle"
         },
         "data_description": {
+          "district": "Tu distrito o zona del municipio.",
           "municipality": "El nombre de tu municipio, tal como aparece en el sitio web del proveedor.",
           "street": "El nombre de tu calle."
         }
@@ -19407,29 +19411,6 @@
           "street": "El nombre de tu calle."
         }
       },
-      "args_dunanett_hu": {
-        "title": "Configurar fuente",
-        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
-        "data": {
-          "calendar_title": "Título del calendario",
-          "municipality": "Municipio"
-        },
-        "data_description": {
-          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
-          "municipality": "El nombre de tu municipio, tal como aparece en el sitio web del proveedor."
-        }
-      },
-      "reconfigure_dunanett_hu": {
-        "title": "Reconfigurar fuente",
-        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
-        "data": {
-          "calendar_title": "Título del calendario",
-          "municipality": "Municipio"
-        },
-        "data_description": {
-          "municipality": "El nombre de tu municipio, tal como aparece en el sitio web del proveedor."
-        }
-      },
       "args_dkkozuzemi_hu": {
         "title": "Configurar fuente",
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
@@ -19455,6 +19436,29 @@
         "data_description": {
           "district": "Tu distrito o zona del municipio.",
           "street": "El nombre de tu calle."
+        }
+      },
+      "args_dunanett_hu": {
+        "title": "Configurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "municipality": "Municipio"
+        },
+        "data_description": {
+          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
+          "municipality": "El nombre de tu municipio, tal como aparece en el sitio web del proveedor."
+        }
+      },
+      "reconfigure_dunanett_hu": {
+        "title": "Reconfigurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "municipality": "Municipio"
+        },
+        "data_description": {
+          "municipality": "El nombre de tu municipio, tal como aparece en el sitio web del proveedor."
         }
       },
       "args_delkom_hu": {
@@ -19485,31 +19489,6 @@
         "data_description": {
           "district": "Tu distrito o zona del municipio.",
           "municipality": "El nombre de tu municipio, tal como aparece en el sitio web del proveedor.",
-          "street": "El nombre de tu calle."
-        }
-      },
-      "args_fkf_bo_hu": {
-        "title": "Configurar fuente",
-        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
-        "data": {
-          "calendar_title": "Título del calendario",
-          "ssl_verify": "Ssl Verify",
-          "street": "Calle"
-        },
-        "data_description": {
-          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
-          "street": "El nombre de tu calle."
-        }
-      },
-      "reconfigure_fkf_bo_hu": {
-        "title": "Reconfigurar fuente",
-        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
-        "data": {
-          "calendar_title": "Título del calendario",
-          "ssl_verify": "Ssl Verify",
-          "street": "Calle"
-        },
-        "data_description": {
           "street": "El nombre de tu calle."
         }
       },
@@ -19794,6 +19773,31 @@
         },
         "data_description": {
           "house_number": "El número de tu domicilio.",
+          "street": "El nombre de tu calle."
+        }
+      },
+      "args_fkf_bo_hu": {
+        "title": "Configurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "ssl_verify": "Ssl Verify",
+          "street": "Calle"
+        },
+        "data_description": {
+          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
+          "street": "El nombre de tu calle."
+        }
+      },
+      "reconfigure_fkf_bo_hu": {
+        "title": "Reconfigurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "ssl_verify": "Ssl Verify",
+          "street": "Calle"
+        },
+        "data_description": {
           "street": "El nombre de tu calle."
         }
       },
@@ -20259,41 +20263,6 @@
           "municipality": "El nombre de tu municipio, tal como aparece en el sitio web del proveedor."
         }
       },
-      "args_zkn_hu": {
-        "title": "Configurar fuente",
-        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
-        "data": {
-          "calendar_title": "Título del calendario",
-          "district": "Distrito",
-          "house_number": "Número",
-          "municipality": "Municipio",
-          "street": "Calle"
-        },
-        "data_description": {
-          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
-          "district": "Tu distrito o zona del municipio.",
-          "house_number": "El número de tu domicilio.",
-          "municipality": "El nombre de tu municipio, tal como aparece en el sitio web del proveedor.",
-          "street": "El nombre de tu calle."
-        }
-      },
-      "reconfigure_zkn_hu": {
-        "title": "Reconfigurar fuente",
-        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
-        "data": {
-          "calendar_title": "Título del calendario",
-          "district": "Distrito",
-          "house_number": "Número",
-          "municipality": "Municipio",
-          "street": "Calle"
-        },
-        "data_description": {
-          "district": "Tu distrito o zona del municipio.",
-          "house_number": "El número de tu domicilio.",
-          "municipality": "El nombre de tu municipio, tal como aparece en el sitio web del proveedor.",
-          "street": "El nombre de tu calle."
-        }
-      },
       "args_zalaispa_hu": {
         "title": "Configurar fuente",
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
@@ -20344,6 +20313,41 @@
           "street": "Calle"
         },
         "data_description": {
+          "municipality": "El nombre de tu municipio, tal como aparece en el sitio web del proveedor.",
+          "street": "El nombre de tu calle."
+        }
+      },
+      "args_zkn_hu": {
+        "title": "Configurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "district": "Distrito",
+          "house_number": "Número",
+          "municipality": "Municipio",
+          "street": "Calle"
+        },
+        "data_description": {
+          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
+          "district": "Tu distrito o zona del municipio.",
+          "house_number": "El número de tu domicilio.",
+          "municipality": "El nombre de tu municipio, tal como aparece en el sitio web del proveedor.",
+          "street": "El nombre de tu calle."
+        }
+      },
+      "reconfigure_zkn_hu": {
+        "title": "Reconfigurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "district": "Distrito",
+          "house_number": "Número",
+          "municipality": "Municipio",
+          "street": "Calle"
+        },
+        "data_description": {
+          "district": "Tu distrito o zona del municipio.",
+          "house_number": "El número de tu domicilio.",
           "municipality": "El nombre de tu municipio, tal como aparece en el sitio web del proveedor.",
           "street": "El nombre de tu calle."
         }
