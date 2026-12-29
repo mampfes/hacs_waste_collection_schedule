@@ -1,11 +1,13 @@
 """NHSZ Szolnok Közszolgáltató Nonprofit Kft. (Szolnok, Hungary).
 
 NHSZ Szolnok serves Szolnok and about 30 settlements around it in
-Jász-Nagykun-Szolnok and Pest county. The home page has a settlement selector
-(``<select class="selectCity">``); choosing a settlement posts its name back
-(``city_input``) and the page returned carries that settlement's menu, which
-links its calendars with the year in the link text: "Szelektív hulladékgyűjtés
-ütemterv 2027" (older ones per half-year: "ütemterv 2025 2. félév"). The
+Jász-Nagykun-Szolnok and Pest county and, from 2027, 75 around Balassagyarmat,
+Szécsény, Rétság and Szob (Nógrád and Pest county). The home page has a
+settlement selector (its names are in the script variable ``NHSZ_PICKER``);
+choosing a settlement posts its name back (``city_input``) and the page returned
+carries that settlement's menu, which links its calendars with the year in the
+link text: "Szelektív hulladékgyűjtés ütemterv 2027" (older ones per half-year:
+"ütemterv 2025 2. félév") or "Hulladéknaptár 2027". The
 selector is read first, so a misspelt settlement is answered with the list
 rather than with Szolnok's calendar, the site's default. Calendars are read
 from the current year on, so next year's is picked up as soon as it is linked.
@@ -14,15 +16,15 @@ The calendars are MOHU-template PDFs, read by
 :class:`~waste_collection_schedule.service.HuCalendarGrid.GridCalendarParser`.
 Some towns print one row per part of town or collection route and need the
 ``district`` parameter, the full row name as printed: Szolnok
-("Településrész"), Szajol, Martfű, Mezőtúr, Újszász, Rákóczifalva, Tószeg and
-Abony (the weekday row). In Mezőtúr the selective and the green-waste routes
+("Településrész"), Szajol, Martfű, Mezőtúr, Újszász, Rákóczifalva, Tószeg,
+Balassagyarmat ("Észak", "Dél") and Abony (the weekday row). In Mezőtúr the selective and the green-waste routes
 differ and both names are given, separated by ";".
 Most villages have no green-waste round, and Tiszabő no door-to-door selective
 collection either. Tószeg's green-waste dates are not returned (both rows are
 labelled as the first route).
 
 Where the calendar gives several mixed-waste weekdays and lists the streets of
-each (for example Kengyel, Farmos, Újszász, Rákóczifalva or Tószeg), the
+each (for example Kengyel, Farmos, Szécsény, Balassagyarmat or Nagymaros), the
 optional ``street`` parameter, the name as printed in that list, adds that
 street's mixed-waste dates. Where the town has district rows, ``district`` is
 needed as well.
@@ -43,6 +45,7 @@ of this site.
 from __future__ import annotations
 
 import datetime
+import json
 import re
 from typing import Any, ClassVar, final
 from urllib.parse import urljoin
@@ -59,19 +62,21 @@ _HOME_URL = "https://nhszszolnok.hu/"
 _SEARCH_URL = "https://nhszszolnok.hu/development/AJAX_szemet_query.php"
 _STREET_LISTS = r"AJAX_szemet_query"
 
-# "Szelektív hulladékgyűjtés ütemterv 2027", "... ütemterv 2025 2. félév".
-_CALENDAR_LINK = re.compile(r"ütemterv\s+(20\d\d)", re.IGNORECASE)
+# The selector's settlements: ``window.NHSZ_PICKER={"cities":[{"n":"Abony",...``.
+_SELECTOR = re.compile(r"NHSZ_PICKER\s*=\s*(?=\{)")
+
+# "Szelektív hulladékgyűjtés ütemterv 2027", "... ütemterv 2025 2. félév",
+# "Hulladéknaptár 2027".
+_CALENDAR_LINK = re.compile(r"(?:ütemterv|hulladéknaptár)\s+(20\d\d)", re.IGNORECASE)
 
 
 def _settlement(response: Any, *_keys: Any, **params: Any) -> str:
     """The settlement as the selector spells it (the value the site expects)."""
-    names = {
-        str(option["value"]): str(option["value"])
-        for option in parsers.HtmlParser("select.selectCity option[value]")(response)
-        if option["value"]
-    }
-    if not names:
+    match = _SELECTOR.search(response.text)
+    if not match:
         raise ValueError(f"no settlement selector on {response.url}")
+    cities = json.JSONDecoder().raw_decode(response.text, match.end())[0]["cities"]
+    names = {str(city["n"]): str(city["n"]) for city in cities}
     return lookups.resolve(
         names,
         params.get("municipality"),
@@ -119,8 +124,8 @@ class Source(BaseSource):
     TITLE = "NHSZ Szolnok Közszolgáltató Nonprofit Kft."
     DESCRIPTION = (
         "Source for NHSZ Szolnok Közszolgáltató Nonprofit Kft. waste calendars: "
-        "Szolnok and the settlements around it in Jász-Nagykun-Szolnok and "
-        "Pest county, Hungary."
+        "settlements around Szolnok and Balassagyarmat in Jász-Nagykun-Szolnok, "
+        "Nógrád and Pest county, Hungary."
     )
     URL = "https://nhszszolnok.hu"
     COUNTRY = "hu"
@@ -147,6 +152,13 @@ class Source(BaseSource):
             "district": "I. Gyűjtőjárat (utcajegyzék, a hátoldalon)",
             "street": "Alma út",
         },
+        "Szécsény Béke u.": {"municipality": "Szécsény", "street": "Béke u."},
+        "Balassagyarmat Észak, Hunyadi u. emeletes házak": {
+            "municipality": "Balassagyarmat",
+            "district": "Észak",
+            "street": "Hunyadi u. emeletes házak",
+        },
+        "Szanda": {"municipality": "Szanda"},
     }
 
     ERROR_TEST_CASES: ClassVar[dict] = {
@@ -175,11 +187,12 @@ class Source(BaseSource):
             "'II. Gyűjtőjárat (utcajegyzék, a hátoldalon); "
             "I. Zöldjárat (utcajegyzék, a hátoldalon)'. Rákóczifalva: e.g. "
             "'I. Gyűjtőjárat (utcajegyzék, a hátoldalon)'. Tószeg: e.g. "
-            "'I. Gyűjtőjárat (utcajegyzék a hátoldalon)'. Abony: the weekday "
+            "'I. Gyűjtőjárat (utcajegyzék a hátoldalon)'. Balassagyarmat: "
+            "'Észak' or 'Dél'. Abony: the weekday "
             "of your street, e.g. 'HÉTFŐ'. If the name is missing or wrong, "
             "the error lists the valid ones. Where the mixed waste day depends "
             "on the street, enter the street as printed in the calendar's "
-            "street list (e.g. 'Béke út' in Kengyel, 'Alma út' in "
+            "street list (e.g. 'Béke út' in Kengyel, 'Béke u.' in Szécsény, 'Alma út' in "
             "Rákóczifalva) to add the mixed waste dates; where the town has "
             "district rows, give 'District' too. Szolnok: enter 'Street' as the "
             "'Utcakereső' on the site prints it (e.g. 'Sándor utca'; an undated "
@@ -200,10 +213,11 @@ class Source(BaseSource):
             "Gyűjtőjárat (utcajegyzék, a hátoldalon); I. Zöldjárat (utcajegyzék, a "
             "hátoldalon)”. Rákóczifalva: például „I. Gyűjtőjárat (utcajegyzék, a "
             "hátoldalon)”. Tószeg: például „I. Gyűjtőjárat (utcajegyzék a "
-            "hátoldalon)”. Abony: az utcád napja, például „HÉTFŐ”. Ha a név hiányzik "
+            "hátoldalon)”. Balassagyarmat: „Észak” vagy „Dél”. Abony: az utcád napja, például „HÉTFŐ”. Ha a név hiányzik "
             "vagy hibás, a hibaüzenet felsorolja a jókat. Ahol a vegyes hulladék "
             "napja utcánként más, a dátumokhoz add meg az utcát is, úgy, ahogy a "
-            "naptár utcajegyzékében áll (például Kengyelen „Béke út”, Rákóczifalván "
+            "naptár utcajegyzékében áll (például Kengyelen „Béke út”, Szécsényben "
+            "„Béke u.”, Rákóczifalván "
             "„Alma út”); ha a településen körzetek is vannak, a „Körzet” is kell. "
             "Szolnokon az „Utca” mezőt úgy töltsd ki, ahogy az oldal „Utcakereső” "
             "része írja, például „Sándor utca” (ezen a listán nincs dátum). Tószegen "
