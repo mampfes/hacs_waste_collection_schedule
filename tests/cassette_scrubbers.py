@@ -1150,7 +1150,7 @@ def _hu_calendar(interactions: list[dict], args: dict[str, Any], today: str) -> 
 
     A PDF is mostly a photo background, logos and embedded fonts; a page is
     mostly inlined styles and scripts. The script that carries TAPPE's request
-    nonce stays.
+    nonce stays, and the one with the settlements of NHSZ Szolnok.
     """
     from io import BytesIO
 
@@ -1175,7 +1175,7 @@ def _hu_calendar(interactions: list[dict], args: dict[str, Any], today: str) -> 
         ):
             trimmed = re.sub(
                 rb"<script\b(?:(?!</script>).)*</script>",
-                lambda m: m[0] if b"ajaxurl" in m[0] else b"",
+                lambda m: m[0] if re.search(rb"ajaxurl|NHSZ_PICKER=", m[0]) else b"",
                 raw,
                 flags=re.I | re.S,
             )
