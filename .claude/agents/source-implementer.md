@@ -114,8 +114,8 @@ class Source(BaseSource):
 
 ### Next steps for the contributor
 1. Review `git diff`
-2. Commit on a feature branch based on `upstream/release/3.0.0`
-3. Push to your fork, open a PR against `mampfes/hacs_waste_collection_schedule:release/3.0.0`
+2. Commit on a feature branch based on `upstream/master`
+3. Push to your fork, open a PR against `mampfes/hacs_waste_collection_schedule:master`
 4. Title: `Add source: <Provider Name> (<module>)`
 ```
 

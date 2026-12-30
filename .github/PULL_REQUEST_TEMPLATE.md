@@ -3,7 +3,7 @@
 <!-- What does this PR do? -->
 
 > [!IMPORTANT]
-> **Target `release/3.0.0`, not `master`**, and base your branch on it. This includes fixes to existing sources. `master` (2.x) is frozen and only takes emergency fixes when the integration as a whole is broken, no matter which source is used (for example, it no longer loads after a Home Assistant update). A source that stops working is not an emergency.
+> **Target `master`** and base your branch on it. This includes fixes to existing sources. `release/2.x` (2.x) is frozen; `master` is 3.x. 2.x is no longer maintained, and PRs against `release/2.x` are not accepted.
 
 ## Type of change
 
@@ -15,7 +15,7 @@
 
 ## Checklist
 
-- [ ] This PR targets `release/3.0.0` (only exception: 2.x is broken as a whole, not just one source)
+- [ ] This PR targets `master`
 - [ ] `python -m pytest tests/test_source_components.py -q` passes
 - [ ] New sources use the `BaseSource` pipeline (new legacy-style sources are not accepted; fixes to existing legacy sources are fine)
 - [ ] `ruff check --fix` and `ruff format` run on changed source files
