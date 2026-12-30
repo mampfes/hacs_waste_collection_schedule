@@ -17,7 +17,12 @@ class Source(BaseSource):
     URL = "milton-keynes.gov.uk"
     COUNTRY = "uk"
     RAISE_ON_EMPTY = True
-    WASTE_TYPES: ClassVar[list] = [wt.GENERAL_WASTE, wt.ORGANIC, wt.RECYCLABLES]
+    WASTE_TYPES: ClassVar[list] = [
+        wt.GENERAL_WASTE,
+        wt.ORGANIC,
+        wt.RECYCLABLES,
+        wt.PAPER,
+    ]
 
     TEST_CASES: ClassVar[dict] = {
         "North Row, Central": {"uprn": 25032037},
@@ -41,19 +46,20 @@ class Source(BaseSource):
     retrieve = Cloud9Retriever("milton-keynes", uprn_field="uprn")
     parse = Cloud9Parser()
     # Container descriptions vary by property type: houses have bins, some
-    # properties have sacks, and flats have communal bins. Blue- and red-lid
-    # recycling are alternate weeks of the same recycling service, as with
-    # the previous source.
+    # properties have sacks, and flats have communal bins. Blue and red
+    # recycling are separate collections in alternate weeks: red lid bins
+    # and red sacks are for paper and cardboard; blue ones are for plastic,
+    # metal and glass. Communal recycling bins contain mixed recyclables.
     transform = RowTransformer(
         type_value_map={
             "Refuse Bins": wt.GENERAL_WASTE,
             "Communal Refuse Bins": wt.GENERAL_WASTE,
             "Black Refuse Sacks": wt.GENERAL_WASTE,
             "Blue Lid Recycling Bins": wt.RECYCLABLES,
-            "Red Lid Recycling Bins": wt.RECYCLABLES,
+            "Red Lid Recycling Bins": wt.PAPER,
             "Communal Recycling Bins": wt.RECYCLABLES,
             "Blue Recycling Sacks": wt.RECYCLABLES,
-            "Red Recycling Sacks": wt.RECYCLABLES,
+            "Red Recycling Sacks": wt.PAPER,
             "Food and Garden Waste Bins": wt.ORGANIC,
         },
         carry_raw_label=True,
