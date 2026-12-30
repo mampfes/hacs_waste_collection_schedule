@@ -40,11 +40,13 @@ waste_collection_schedule:
   sources:
     - name: mohu_bp_hu
       args:
-        district: 1114
-        street: Szent Gellért tér
-        house_number: 3
+        district: 1202
+        street: Bölön utca
+        house_number: 5
 ```
 
 ## How to get the source arguments
 
-Choose your district (its postcode, e.g. 1114), street and house number as the calendar at https://www.mohubudapest.hu/hulladeknaptar writes them. `verify` is no longer used.
+Choose your district (its postcode, e.g. 1114), street and house number as the calendar at https://mohu.hu/hu/hulladeknaptar writes them. `verify` is no longer used.
+
+Garden waste is given from 1 March to 11 December.

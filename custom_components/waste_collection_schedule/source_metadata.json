@@ -4527,8 +4527,8 @@
   "mohu_bp_hu": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/mohu_bp_hu.md",
     "howto": {
-      "en": "Choose your district (its postcode, e.g. 1114), street and house number as the calendar at https://www.mohubudapest.hu/hulladeknaptar writes them. `verify` is no longer used.",
-      "hu": "Add meg a kerületedet (az irányítószámával, például 1114), az utcát és a házszámot úgy, ahogy a https://www.mohubudapest.hu/hulladeknaptar oldalon lévő naptár írja. A `verify` beállítást a forrás már nem használja."
+      "en": "Choose your district (its postcode, e.g. 1114), street and house number as the calendar at https://mohu.hu/hu/hulladeknaptar writes them. `verify` is no longer used.\n\nGarden waste is given from 1 March to 11 December.",
+      "hu": "Add meg a kerületedet (az irányítószámával, például 1114), az utcát és a házszámot úgy, ahogy a https://mohu.hu/hu/hulladeknaptar oldalon lévő naptár írja. A `verify` beállítást a forrás már nem használja.\n\nA zöldhulladék dátumai március 1. és december 11. között szerepelnek."
     },
     "urls": {}
   },

@@ -59,7 +59,7 @@ class Source(BaseSource):
     # the real POST lookup, which needs that token as a form field.
     retrieve = AchieveFormsRetriever(
         hostname=HOSTNAME,
-        service_page="Check_your_household_bin_collection_days",
+        service_page="my_bin_collection_schedule",
         steps=[
             LookupStep(
                 TOKEN_LOOKUP_ID,

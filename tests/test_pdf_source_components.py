@@ -3927,6 +3927,58 @@ def test_a_missing_hungarian_district_suggests_complete_answers(rows, offered):
         assert grid.choose_districts(dated, answer)
 
 
+def test_mohu_budapest_leaves_out_a_date_off_the_weekday_it_names(caplog) -> None:
+    from waste_collection_schedule.service.MohuBpCalendar import _checked
+
+    def dates(*days: str) -> list[datetime.date]:
+        return [datetime.date.fromisoformat(f"2027-{day}") for day in days]
+
+    printed = dates("01-04", "01-18", "02-02", "02-16", "03-01", "03-15", "03-29")
+    assert _checked(printed, 0) == dates("01-04", "01-18", "03-01", "03-15", "03-29")
+    assert "2027-02-02, 2027-02-16" in caplog.text
+    # Without a weekday to check them against they are moved days.
+    assert _checked(printed, None) == printed
+    for wrong, weekday in (
+        (printed, 1),
+        (dates("01-04", "01-19", "02-03", "02-18"), 0),
+    ):
+        with pytest.raises(ValueError):
+            _checked(wrong, weekday)
+
+
+def test_mohu_budapest_lists_are_split_at_dashes_or_commas() -> None:
+    from waste_collection_schedule.service.MohuBpCalendar import _streets_of
+
+    assert _streets_of(
+        "Ady utca - Bajcsy- Zsilinszky utca - Fő utca (1 - 9.) - Hold köz"
+    ) == ["Ady utca", "Bajcsy-Zsilinszky utca", "Fő utca (1 - 9.)", "Hold köz"]
+    assert _streets_of("Acél, utca, Alsó - Duna köz, Ág utca,") == [
+        "Acél utca",
+        "Alsó - Duna köz",
+        "Ág utca",
+    ]
+
+
+@freeze_time("2026-12-29")
+def test_mohu_budapest_links_are_this_year_and_next_of_the_settlement() -> None:
+    from waste_collection_schedule.service.MohuBpCalendar import calendar_links
+
+    page = "".join(
+        f'<a href="/media/{name}.pdf">Hulladéknaptár</a>'
+        for name in (
+            "2027_Dömös_Hulladéknaptár2027",
+            "2117_Hulladéknaptár_2026_Isaszeg",
+            "2027_Hulladéknaptár_2026_Dömös_mod1218",
+            "Dömös_HulladéknaptárFIN_2025_II",
+        )
+    )
+    response = SimpleNamespace(text=page, content=page.encode(), url="")
+    assert calendar_links(response, municipality="domos") == [
+        "https://mohubudapest.hu/media/2027_Hulladéknaptár_2026_Dömös_mod1218.pdf",
+        "https://mohubudapest.hu/media/2027_Dömös_Hulladéknaptár2027.pdf",
+    ]
+
+
 def _stkh_lists(**streets: dict[str, set[str]]):
     from waste_collection_schedule.service import StkhCalendar as stkh
     from waste_collection_schedule.service.HuCalendarGrid import (
