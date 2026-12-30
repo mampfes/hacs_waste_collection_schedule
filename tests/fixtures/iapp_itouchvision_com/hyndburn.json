@@ -1,0 +1,31 @@
+{
+  "recorded_at": "2026-12-14",
+  "interactions": [
+    {
+      "key": "GET https://itouchvision.app/portal/itouchvision/kmbd/collectionDay ",
+      "method": "GET",
+      "url": "https://itouchvision.app/portal/itouchvision/kmbd/collectionDay",
+      "final_url": "https://itouchvision.app/portal/itouchvision/kmbd/collectionDay",
+      "body": "",
+      "status": 200,
+      "encoding": "UTF-8",
+      "headers": {
+        "date": "Mon, 14 Dec 2026 17:51:21 GMT",
+        "server": "Apache",
+        "vary": "Origin",
+        "access-control-allow-methods": "GET, POST, OPTIONS",
+        "access-control-allow-headers": "Content-Type, Authorization",
+        "access-control-allow-credentials": "true",
+        "strict-transport-security": "max-age=31536000;includeSubdomains",
+        "x-content-type-options": "nosniff",
+        "content-security-policy": "default-src 'self' blob: https://itouchvision.app https://iweb.itouchvision.com https://*.mycouncilservices.com https://itouch.vision https://fonts.googleapis.com https://fonts.gstatic.com https://itouchvision.freshdesk.com https://*.gov.uk https://*.co.uk https://*.ie; script-src 'self' 'unsafe-inline' 'unsafe-eval' data: https://itouchvision.app https://iweb.itouchvision.com https://itouch.vision https://unpkg.com https://cdn.jsdelivr.net https://*.googleapis.com https://*.amazonaws.com https://maps.google.com https://euc-widget.freshworks.com https://*.cloudflare.com https://*.gov.uk https://*.co.uk https://*.ie; style-src 'self' 'unsafe-inline' data: https://itouchvision.app https://iweb.itouchvision.com https://itouch.vision https://unpkg.com https://cdn.jsdelivr.net https://euc-widget.freshworks.com https://fonts.googleapis.com https://*.gov.uk https://*.co.uk https://*.ie; img-src 'self' data: blob: https://itouchvision.app https://iweb.itouchvision.com https://itouch.vision https://server.arcgisonline.com https://unpkg.com https://*.openstreetmap.org https://cdn.jsdelivr.net https://*.amazonaws.com https://*.googleapis.com https://maps.google.com https://*.gstatic.com https://*.ggpht.com https://datamap.gov.wales https://euc-widget.freshworks.com https://itouchvision.freshdesk.com https://*.gov.uk https://*.co.uk https://*.ie; connect-src 'self' https://itouchvision.app https://iweb.itouchvision.com https://itouch.vision https://unpkg.com https://*.what3words.com https://*.googleapis.com https://*.amazonaws.com https://euc-widget.freshworks.com https://itouchvision.freshdesk.com https://*.gov.uk https://*.co.uk https://*.ie; frame-ancestors 'self' https://itouchvision.app https://iweb.itouchvision.com https://itouch.vision https://*.google.com https://*.gov.uk https://*.co.uk https://*.ie;",
+        "content-type": "text/html; charset=UTF-8",
+        "x-oracle-dms-ecid": "4f1e851f-93f7-4e62-a666-096af38f0446-00e21ac8",
+        "x-oracle-dms-rid": "0",
+        "x-ords_debug": "false",
+        "etag": "\"VryGRZuhAyaopZbaGhcKo+OcB5ZBIcQshqPRGYvr6s2raA1OR3EFBV/EO1hIdzqhcNbZv55zuDVf1swY6jigAg==\""
+      },
+      "content_b64": "QTE4Rjg3NUNDQUJBODgxMUQ3NEE3ODFDNDBBREUwODY5RDM1MzE2NTFBRDhCMDE3NTAxMDRGQTU3RjA1NkYwNDE4RDZCQzJFQ0EyREEwOEZBNEE3NERBOEMzMEE0MjBFRTJDMUZCNzZDNEE1QUM3RjhEQUVDODZCNjQ3MkJDNkQ2MTkwMTQyQTBBMEUwRkM5MzQzRTdGQTk1QzlDNDRBQjg1NTA3OTk1RUI4RjAzMTExOTBERjRGQTRCMzZGQTYzNzU2RDQ4RkUyQkJGRjI0NEFGNEMzNEE0QTUyNEFEOTkwMUU2NTBGMTdBNjVGMkVEMDM0NzUxNjBBRURFODg2MTU5QzJFQ0I1NEQ3RUMwMTY4RTIwNTBEMjY4OEMzNTlDRkIwQTk0NDA4QkMyMzJEODBGRUVDQkMxN0E5MTZBOUUzMkYyQTZDRTQ1MTBERTkzNzgwMjMzMkZFODFBMTQ1QTBENUEzOTI4Njg0MkE2RUVGRUE3RDJBNzAwRTlEMzhDRTNDMTU5MUUzMzA2NDA2NTU2Qjk4QTc5N0RERDUwM0Y1Q0QzNEYxMkRBOUIyMDMzRTU4Q0ZDNkU0RThGODI3MEM0MkYwOTczOUIxRTk3MDM4MDNDOTcyMEFFRDQ1Q0UxNDMyQjM5ODAwNzkyMTc0RjkxQTZDQzM1OERCQTc4MDE5MzVDNDhDREE0Rjc5Nzc2RjIwNjhBMTcxM0VEMDEwQzdCQUE3QzExMTY2QkU0NUY5RTQwMTU0RDZFQjM4NDBCRjVGNUYyNzkwQjcyOUQxMERBQkFCNzQyQ0JDOEJGNEU4NkU4QTNFRUM2OUQxRjY5NDZGMENEODMxOTg4QjcxMEYxN0JDMzVFNTkzMzMyOTY3OEY5QjY0RDdBNkM0MDFCQkY1RTYyMkE0MjdCODhDQjcxNTBDMjVCRTM2QjJDOTQ1NjY3ODI3NkQ0OUYwMzZFRERFMUQwNTM4RDkyRkJFNEVFMTU0N0RCQ0IwMDY0RkMyQzU2MUI1QzdEQzhEOUM0RjI4QzUxNzVCMTRGQ0VFMjcyNTkwODMxNjczNjM4QTAzMzUyQzdGMDQ2MDMwMTM0NzY0MTY0MzkwMzVGODY5RkFFM0Q1QzBBQzc0QjgyMDc3RjVFMjZFNEE5QzQ0MzdDMkNBMDIyMTk2RDE1QTBEMzY3RjlDRjE2RTA4NzE0M0IxRTZGQzUzRUVEQUQ5RjRDMzI5NDBBRjczNzRCRDc5QUY0Q0UxQjA1RjI0NEI2MUQxMDkyMjNGMkRGNkZGOTg2QTg3NEJDQzc3RDEwQTUyOTA4MEZDN0MxRTgzNkUzOUYzMjE2MUYyNDNDM0ZFOTAxOEVEOUZCMTAyRTM4RUYwQTVDNEY2MjNGNEJEMzcyODMxNkQzNzZDQ0FBNTUwNDVBMzZDMjhDOEI1QjMyNUMyOTEyM0E2QkY0QjA4QjAzMDY1OTU0NjRGOTBCNzI3NTIyMUU4Nzk3MTI3NzMwOTJFREM0QkFBNkM3NjhCQ0Y0MDcxQ0FGNjZCODNENzA0QjREQzBFMkU5MDA5NjRFQ0RBQjM1N0NDNzlBRTQ5REQ4RDBBMUEwNjg2REUzMDkxNDBGRkVDMzUwODgwREFDQTZBQkI1RDEwQkY1RjA1RTdGREFCRDhCNEI0MkJCNjM2Q0NENUFBQTM0RkU1MERGQUM2MzdBRDA3QkEwMzdENjQ3NkVFRjc5RjU1NUE5QjI2QzE4MEYwMzVGQjBCNTI4QUIzNTE2NzI0N0ZCMkUyREE1NzFBMjMzM0IyREZCRjRBNjE0MTRGMEQxN0M0RkZDODUwMkVEODNCNTgwMTcyN0ZDNzQyRjM2OEQ3QzU0NTI2Q0RBQ0ZFNEY3RkY2NkU4OEI2MDkyMDY0NDQ2OTcyQ0VFMjNGMUY3MkVBNjgzODRFMDk3RUE5MjExREFBQkNDNjkwQUVFODJCRThEMzZGMUU1NUU0QTU4NTUxNDZBQjM4N0U5QjdCN0VCRTA0RkNBMzJCODRENjYwMzM4MTlBQUI4RjVCOEU0RkZCODUyQTFDREQ2NEJBNjI5MUU0MEY4MEE2NUUwQTEwNkQ0MUZEQUM2MjcxMTc4NDREM0I0MEEyNDU3OUIxMjlDQjk0ODk3RkNGRkRCOTNGQkNENDc3M0FFMjA4RkM1RTJCMUY1NUMyOERGQTM5RUNCQUY2QTU4NzhGMkIzQUI1NDM0QjcyMDg2MDM="
+    }
+  ]
+}

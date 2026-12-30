@@ -1,0 +1,39 @@
+{
+  "recorded_at": "2026-12-30",
+  "interactions": [
+    {
+      "key": "GET https://arhiv.snaga-mb.si/mso/tmRSkjpgG.php 4e383c4a0e",
+      "method": "GET",
+      "url": "https://arhiv.snaga-mb.si/mso/tmRSkjpgG.php",
+      "final_url": "https://arhiv.snaga-mb.si/mso/tmRSkjpgG.php?Naziv=Ruska+ulica&HS=24&IDo=0",
+      "body": "{\"params\":[[\"HS\",\"24\"],[\"IDo\",\"0\"],[\"Naziv\",\"Ruska ulica\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "date": "Wed, 30 Dec 2026 22:32:25 GMT",
+        "server": "Apache",
+        "x-powered-by": "PHP/8.5.14",
+        "transfer-encoding": "chunked",
+        "content-type": "application/json; charset=utf-8"
+      },
+      "content_b64": "W3siTGV0byI6MjAyNiwiSURvIjo3MCwiTkFaSVZPQkMiOiJNQVJJQk9SIiwiTkFfSU1FIjoiTUFSSUJPUiIsIlVMX0lNRSI6IlJVU0tBIFVMSUNBIiwiSFNEIjoiMjQiLCJPTSI6IjIwMzgyIiwiT01pIjoiIiwiRlJvIjoiRSJ9LHsiTGV0byI6MjAyNywiSURvIjo3MCwiTkFaSVZPQkMiOiJNQVJJQk9SIiwiTkFfSU1FIjoiTUFSSUJPUiIsIlVMX0lNRSI6IlJVU0tBIFVMSUNBIiwiSFNEIjoiMjQiLCJPTSI6IjIwMzgyIiwiT01pIjoiIiwiRlJvIjoiRSJ9XQ=="
+    },
+    {
+      "key": "GET https://arhiv.snaga-mb.si/mso/tmRSk.php 3d5167f1f6",
+      "method": "GET",
+      "url": "https://arhiv.snaga-mb.si/mso/tmRSk.php",
+      "final_url": "https://arhiv.snaga-mb.si/mso/tmRSk.php?sql=20382",
+      "body": "{\"params\":[[\"sql\",\"20382\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "date": "Wed, 30 Dec 2026 22:32:25 GMT",
+        "server": "Apache",
+        "x-powered-by": "PHP/8.5.14",
+        "transfer-encoding": "chunked",
+        "content-type": "application/json; charset=utf-8"
+      },
+      "content_b64": "W3siTGV0byI6MjAyNiwiTWVzZWMiOjEyLCJEYW4iOjMwLCJEVCI6IlNyZSIsIk9kcCI6IlUiLCJSZWQiOjAsIlZlemEiOiJLb2xlZGFyXzEzXzE5My5qcGciLCJJRG8iOjcwLCJ4eSI6IjQ2LjUzNDcwODY1Mzg3ODIwNSwxNS42NjgwODcxMjM5NDg4NjkifSx7IkxldG8iOjIwMjcsIk1lc2VjIjoxLCJEYW4iOjUsIkRUIjoiVG9yIiwiT2RwIjoiUCIsIlJlZCI6MCwiVmV6YSI6IktvbGVkYXJfMTNfMTk2LmpwZyIsIklEbyI6NzAsInh5IjoiNDYuNTM0NzA4NjUzODc4MjA1LDE1LjY2ODA4NzEyMzk0ODg2OSJ9LHsiTGV0byI6MjAyNywiTWVzZWMiOjEsIkRhbiI6NywiRFQiOiLEjGV0IiwiT2RwIjoiQiIsIlJlZCI6MCwiVmV6YSI6IktvbGVkYXJfMTNfMTk2LmpwZyIsIklEbyI6NzAsInh5IjoiNDYuNTM0NzA4NjUzODc4MjA1LDE1LjY2ODA4NzEyMzk0ODg2OSJ9LHsiTGV0byI6MjAyNywiTWVzZWMiOjEsIkRhbiI6MTMsIkRUIjoiU3JlIiwiT2RwIjoiT1UiLCJSZWQiOjAsIlZlemEiOiJLb2xlZGFyXzEzXzE5Ni5qcGciLCJJRG8iOjcwLCJ4eSI6IjQ2LjUzNDcwODY1Mzg3ODIwNSwxNS42NjgwODcxMjM5NDg4NjkifSx7IkxldG8iOjIwMjcsIk1lc2VjIjoxLCJEYW4iOjIxLCJEVCI6IsSMZXQiLCJPZHAiOiJCIiwiUmVkIjowLCJWZXphIjoiS29sZWRhcl8xM18xOTYuanBnIiwiSURvIjo3MCwieHkiOiI0Ni41MzQ3MDg2NTM4NzgyMDUsMTUuNjY4MDg3MTIzOTQ4ODY5In0seyJMZXRvIjoyMDI3LCJNZXNlYyI6MSwiRGFuIjoyNywiRFQiOiJTcmUiLCJPZHAiOiJVIiwiUmVkIjowLCJWZXphIjoiS29sZWRhcl8xM18xOTYuanBnIiwiSURvIjo3MCwieHkiOiI0Ni41MzQ3MDg2NTM4NzgyMDUsMTUuNjY4MDg3MTIzOTQ4ODY5In0seyJMZXRvIjoyMDI3LCJNZXNlYyI6MiwiRGFuIjoyLCJEVCI6IlRvciIsIk9kcCI6IlAiLCJSZWQiOjAsIlZlemEiOiJLb2xlZGFyXzEzXzE5Ni5qcGciLCJJRG8iOjcwLCJ4eSI6IjQ2LjUzNDcwODY1Mzg3ODIwNSwxNS42NjgwODcxMjM5NDg4NjkifSx7IkxldG8iOjIwMjcsIk1lc2VjIjoyLCJEYW4iOjMsIkRUIjoiU3JlIiwiT2RwIjoiTyIsIlJlZCI6MCwiVmV6YSI6IktvbGVkYXJfMTNfMTk2LmpwZyIsIklEbyI6NzAsInh5IjoiNDYuNTM0NzA4NjUzODc4MjA1LDE1LjY2ODA4NzEyMzk0ODg2OSJ9LHsiTGV0byI6MjAyNywiTWVzZWMiOjIsIkRhbiI6NCwiRFQiOiLEjGV0IiwiT2RwIjoiQiIsIlJlZCI6MCwiVmV6YSI6IktvbGVkYXJfMTNfMTk2LmpwZyIsIklEbyI6NzAsInh5IjoiNDYuNTM0NzA4NjUzODc4MjA1LDE1LjY2ODA4NzEyMzk0ODg2OSJ9LHsiTGV0byI6MjAyNywiTWVzZWMiOjIsIkRhbiI6MTAsIkRUIjoiU3JlIiwiT2RwIjoiVSIsIlJlZCI6MCwiVmV6YSI6IktvbGVkYXJfMTNfMTk2LmpwZyIsIklEbyI6NzAsInh5IjoiNDYuNTM0NzA4NjUzODc4MjA1LDE1LjY2ODA4NzEyMzk0ODg2OSJ9LHsiTGV0byI6MjAyNywiTWVzZWMiOjIsIkRhbiI6MTYsIkRUIjoiVG9yIiwiT2RwIjoiUyIsIlJlZCI6MCwiVmV6YSI6IktvbGVkYXJfMTNfMTk2LmpwZyIsIklEbyI6NzAsInh5IjoiNDYuNTM0NzA4NjUzODc4MjA1LDE1LjY2ODA4NzEyMzk0ODg2OSJ9LHsiTGV0byI6MjAyNywiTWVzZWMiOjIsIkRhbiI6MTgsIkRUIjoixIxldCIsIk9kcCI6IkIiLCJSZWQiOjAsIlZlemEiOiJLb2xlZGFyXzEzXzE5Ni5qcGciLCJJRG8iOjcwLCJ4eSI6IjQ2LjUzNDcwODY1Mzg3ODIwNSwxNS42NjgwODcxMjM5NDg4NjkifSx7IkxldG8iOjIwMjcsIk1lc2VjIjoyLCJEYW4iOjI0LCJEVCI6IlNyZSIsIk9kcCI6Ik9VIiwiUmVkIjowLCJWZXphIjoiS29sZWRhcl8xM18xOTYuanBnIiwiSURvIjo3MCwieHkiOiI0Ni41MzQ3MDg2NTM4NzgyMDUsMTUuNjY4MDg3MTIzOTQ4ODY5In0seyJMZXRvIjoyMDI3LCJNZXNlYyI6MywiRGFuIjoyLCJEVCI6IlRvciIsIk9kcCI6IlAiLCJSZWQiOjAsIlZlemEiOiJLb2xlZGFyXzEzXzE5Ni5qcGciLCJJRG8iOjcwLCJ4eSI6IjQ2LjUzNDcwODY1Mzg3ODIwNSwxNS42NjgwODcxMjM5NDg4NjkifSx7IkxldG8iOjIwMjcsIk1lc2VjIjozLCJEYW4iOjQsIkRUIjoixIxldCIsIk9kcCI6IkIiLCJSZWQiOjAsIlZlemEiOiJLb2xlZGFyXzEzXzE5Ni5qcGciLCJJRG8iOjcwLCJ4eSI6IjQ2LjUzNDcwODY1Mzg3ODIwNSwxNS42NjgwODcxMjM5NDg4NjkifSx7IkxldG8iOjIwMjcsIk1lc2VjIjozLCJEYW4iOjEwLCJEVCI6IlNyZSIsIk9kcCI6IlUiLCJSZWQiOjAsIlZlemEiOiJLb2xlZGFyXzEzXzE5Ni5qcGciLCJJRG8iOjcwLCJ4eSI6IjQ2LjUzNDcwODY1Mzg3ODIwNSwxNS42NjgwODcxMjM5NDg4NjkifSx7IkxldG8iOjIwMjcsIk1lc2VjIjozLCJEYW4iOjE3LCJEVCI6IlNyZSIsIk9kcCI6Ik8iLCJSZWQiOjAsIlZlemEiOiJLb2xlZGFyXzEzXzE5Ni5qcGciLCJJRG8iOjcwLCJ4eSI6IjQ2LjUzNDcwODY1Mzg3ODIwNSwxNS42NjgwODcxMjM5NDg4NjkifSx7IkxldG8iOjIwMjcsIk1lc2VjIjozLCJEYW4iOjE4LCJEVCI6IsSMZXQiLCJPZHAiOiJCIiwiUmVkIjowLCJWZXphIjoiS29sZWRhcl8xM18xOTYuanBnIiwiSURvIjo3MCwieHkiOiI0Ni41MzQ3MDg2NTM4NzgyMDUsMTUuNjY4MDg3MTIzOTQ4ODY5In0seyJMZXRvIjoyMDI3LCJNZXNlYyI6MywiRGFuIjoyNCwiRFQiOiJTcmUiLCJPZHAiOiJVIiwiUmVkIjowLCJWZXphIjoiS29sZWRhcl8xM18xOTYuanBnIiwiSURvIjo3MCwieHkiOiI0Ni41MzQ3MDg2NTM4NzgyMDUsMTUuNjY4MDg3MTIzOTQ4ODY5In0seyJMZXRvIjoyMDI3LCJNZXNlYyI6MywiRGFuIjozMCwiRFQiOiJUb3IiLCJPZHAiOiJQIiwiUmVkIjowLCJWZXphIjoiS29sZWRhcl8xM18xOTYuanBnIiwiSURvIjo3MCwieHkiOiI0Ni41MzQ3MDg2NTM4NzgyMDUsMTUuNjY4MDg3MTIzOTQ4ODY5In1d"
+    }
+  ]
+}

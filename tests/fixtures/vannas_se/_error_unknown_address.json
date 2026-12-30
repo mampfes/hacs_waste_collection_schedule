@@ -1,0 +1,34 @@
+{
+  "recorded_at": "2026-12-02",
+  "interactions": [
+    {
+      "key": "GET https://vannas.se/bygga-miljo-och-infrastruktur/avfall-och-atervinning/hemsortering/en--och-tvafamiljshus ",
+      "method": "GET",
+      "url": "https://vannas.se/bygga-miljo-och-infrastruktur/avfall-och-atervinning/hemsortering/en--och-tvafamiljshus",
+      "final_url": "https://vannas.se/bygga-miljo-och-infrastruktur/avfall-och-atervinning/hemsortering/en--och-tvafamiljshus",
+      "body": "",
+      "status": 200,
+      "encoding": "UTF-8",
+      "headers": {
+        "set-cookie": "JSESSIONID=4811657DABB92A6852C1D57516A81922; Path=/; Secure; HttpOnly; SameSite=None, SiteVisionLTM=!TlbJ71yHbMwAB/8J7uJ51WB0xOczHwXVKtljarazz/on4K/vrB74FqMTzZ73V9bU6bNVWjPn7xIY; path=/; Httponly; Secure; SameSite=None",
+        "referrer-policy": "no-referrer",
+        "x-frame-options": "SAMEORIGIN",
+        "p3p": "CP=\"This is not a P3P policy!\"",
+        "cache-control": "no-cache, no-store, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "Thu, 01 Jan 1970 00:00:00 GMT",
+        "link": "</2.21c8f118174d3dc1bc689b6/1796117741682/sitevision-responsive-grids.css>; rel=preload; as=style, </2.21c8f118174d3dc1bc689b6/auto/1796033719751/SiteVision.css>; rel=preload; as=style, </2.21c8f118174d3dc1bc689b6/0/5214/print/SiteVision.css>; rel=preload; as=style, </sitevision/system-resource/ffba5eef2f0a6f8003ed8ecbc99c7d230f5bd4adff15cc0c90bf150f893bc090/css/portlets.css>; rel=preload; as=style, </sitevision/system-resource/ffba5eef2f0a6f8003ed8ecbc99c7d230f5bd4adff15cc0c90bf150f893bc090/envision/envision.css>; rel=preload; as=style, </2.21c8f118174d3dc1bc689b6/91.21c8f118174d3dc1bc68b25/1796118015915/0/sv-template-asset.css>; rel=preload; as=style, </2.21c8f118174d3dc1bc689b6/1796117929559/sitevision-spacing.css>; rel=preload; as=style, </webapp-resource/4.7b0b1b7219cfccb61f5435/360.1a52891b1a0fb9ba2e32ac11/1791290535991/webapp-assets.css>; rel=preload; as=style, </webapp-resource/4.7b0b1b7219cfccb61f5435/360.63a3ca3817647f452192aed/1612344148327/webapp-assets.css>; rel=preload; as=style, </webapp-resource/4.7b0b1b7219cfccb61f5435/360.21c8f118174d3dc1bc69902/1601753444161/webapp-assets.css>; rel=preload; as=style, </webapp-resource/4.7b0b1b7219cfccb61f5435/360.7b0b1b7219cfccb61f557d/1776098492297/webapp-assets.css>; rel=preload; as=style",
+        "vary": "accept-encoding",
+        "content-encoding": "gzip",
+        "content-type": "text/html;charset=UTF-8",
+        "transfer-encoding": "chunked",
+        "date": "Wed, 02 Dec 2026 14:42:31 GMT"
+      },
+      "content_b64": "PGh0bWw+PGJvZHk+PHNjcmlwdD5BcHBSZWdpc3RyeS5yZWdpc3RlckluaXRpYWxTdGF0ZSgnMTIuNjY0MmFjZDIxYTBhZGI0MmQ1OWExMDMxJyx7ImhlYWRpbmciOiAiU8O2ayBww6UgZ2F0dWFkcmVzcyBvY2ggaHVzbnVtbWVyIiwgImluY3JlbWVudCI6IDQsICJzaG93U3Vic2NyaWJlIjogZmFsc2UsICJzaG93Q2FsZW5kYXJEb3dubG9hZCI6IG51bGwsICJhZGRyZXNzTGlzdCI6IHsiaGVhZGVycyI6IHsiQ29udGVudC1UeXBlIjogImFwcGxpY2F0aW9uL2pzb247IGNoYXJzZXQ9VVRGLTgifSwgImJvZHkiOiBbIlN0b3JnYXRhbiAyOSIsICJTdG9yZ2F0YW4gNCIsICJTdG9yZ2F0YW4gMzciLCAiU3RvcmdhdGFuIDM1IiwgIlN0b3JnYXRhbiAzMyIsICJCYXN0dW15cmVuIDIiLCAiQmVyZ2x1bmRhIDIiLCAiQmVyZ27DpHMgMTIiLCAiQmrDtnJubGFuZHNiw6RjayAxNCJdLCAic3RhdHVzTWVzc2FnZSI6ICJPSyIsICJzdGF0dXNDb2RlIjogMjAwfX0pOzwvc2NyaXB0PjwvYm9keT48L2h0bWw+"
+    }
+  ],
+  "expected_error": {
+    "type": "SourceArgumentNotFoundWithSuggestions",
+    "message": "We could not find values for the argument 'address' with the value 'Storgatan 99', you may want to use one of the following: ['Storgatan 29', 'Storgatan 4', 'Storgatan 37', 'Storgatan 35', 'Storgatan 33']"
+  }
+}

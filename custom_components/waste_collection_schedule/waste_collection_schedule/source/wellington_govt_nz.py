@@ -1,93 +1,159 @@
-import datetime
-import json
+"""Wellington City Council (wellington.govt.nz).
 
-import requests
-from waste_collection_schedule import Collection, Icons  # type: ignore[attr-defined]
+Composes: :class:`~waste_collection_schedule.retrievers.LookupChainRetriever`
+(a street-name-to-id lookup, then the ICS GET keyed on that id),
+:class:`~waste_collection_schedule.parsers.ArgumentGuard` (the council answers
+an unknown street id with an ordinary page rather than a feed) and
+:class:`~waste_collection_schedule.preprocessors.SplitLabels` (one ICS summary
+joins the day's rounds with "&"). ``classify()`` is used rather than a plain
+transformer only to attach the provider's per-round picture, which
+``ICSTransformer`` has no field for; the type resolution itself is still the
+shared transformer's.
+"""
+
+import datetime
+from typing import ClassVar, final
+
+from waste_collection_schedule import waste_types as wt
+from waste_collection_schedule.base_source import BaseSource
+from waste_collection_schedule.collection import Collection
+from waste_collection_schedule.config_params import alternatives, location_id, street
 from waste_collection_schedule.exceptions import (
     SourceArgAmbiguousWithSuggestions,
-    SourceArgumentException,
     SourceArgumentNotFound,
+    SourceArgumentNotFoundWithSuggestions,
 )
-from waste_collection_schedule.service.ICS import ICS
+from waste_collection_schedule.parsers import ArgumentGuard, IcsParser
+from waste_collection_schedule.preprocessors import SplitLabels
+from waste_collection_schedule.retrievers import Lookup, LookupChainRetriever
+from waste_collection_schedule.transformers import ICSTransformer
 
-TITLE = "Wellington City Council"
-DESCRIPTION = "Source for Wellington City Council."
-URL = "https://wellington.govt.nz"
-TEST_CASES = {
-    "Chelsea St": {"streetName": "Cheltenham Terrace"},  # Friday
-    # "Campbell St (ID Only)": {"streetId": "6515"},  # Wednesday
+_BASE_URL = "https://wellington.govt.nz"
+_STREET_LOOKUP_URL = f"{_BASE_URL}/handlers/RubbishCollectionStreetsHandler.ashx"
+_CALENDAR_URL = f"{_BASE_URL}/~/ical/"
+
+_HEADERS = {"User-Agent": "Mozilla/5.0 Gecko/20100101 Firefox/136.0"}
+
+_PICTURE_MAP = {
+    "Rubbish Collection": f"{_BASE_URL}/assets/images/rubbish-recycling/rubbish-bag.png",
+    "Glass crate": f"{_BASE_URL}/assets/images/rubbish-recycling/glass-crate.png",
+    "Wheelie bin or recycling bags": f"{_BASE_URL}/assets/images/rubbish-recycling/wheelie-bin.png",
 }
 
-
-ICON_MAP = {
-    "Rubbish Collection": Icons.GENERAL_WASTE,
-    "Glass crate": Icons.GLASS,
-    "Wheelie bin or recycling bags": Icons.RECYCLING,
-}
-
-PICTURE_MAP = {
-    "Rubbish Collection": "https://wellington.govt.nz/assets/images/rubbish-recycling/rubbish-bag.png",
-    "Glass crate": "https://wellington.govt.nz/assets/images/rubbish-recycling/glass-crate.png",
-    "Wheelie bin or recycling bags": "https://wellington.govt.nz/assets/images/rubbish-recycling/wheelie-bin.png",
-}
-
-HEADERS = {
-    "User-Agent": "Mozilla/5.0 Gecko/20100101 Firefox/136.0",
-}
+# The type resolver only, reused inside classify() so the picture attachment
+# below doesn't have to reimplement label -> WasteType resolution.
+_TYPE_TRANSFORM = ICSTransformer(
+    type_value_map={
+        "rubbish collection": wt.GENERAL_WASTE,
+        "glass crate": wt.GLASS,
+        "wheelie bin or recycling bags": wt.RECYCLABLES,
+    }
+)
 
 
-class Source:
-    def __init__(self, streetId=None, streetName=None):
-        self._streetId = streetId
-        self._streetName = streetName
-        self._ics = ICS()
+def _given_street_id(streetName=None, streetId=None, **_) -> "str | None":
+    """The street id the user supplied, when they gave no name to look up."""
+    return None if streetName else str(streetId)
 
-    def fetch(self):
-        # get token
-        if self._streetName:
-            url = "https://wellington.govt.nz/layouts/wcc/GeneralLayout.aspx/GetRubbishCollectionStreets"
-            data = {"partialStreetName": self._streetName}
-            r = requests.post(url, json=data, headers=HEADERS)
-            data = json.loads(r.text)
-            if len(data["d"]) == 0:
-                raise SourceArgumentNotFound("streetName", self._streetName)
-            if len(data["d"]) > 1:
-                print(data["d"])
-                raise SourceArgAmbiguousWithSuggestions(
-                    "streetName",
-                    self._streetName,
-                    [x["Value"].split(",")[0] for x in data["d"]],
-                )
-            self._streetId = data["d"][0].get("Key")
 
-        if not self._streetId:
-            raise Exception("No streetId or streetName supplied")
+def _search_term(streetName: str, **_) -> "dict[str, str]":
+    """The street name alone: the search finds nothing once a suburb follows."""
+    return {"term": streetName.split(",")[0].strip()}
 
-        url = "https://wellington.govt.nz/~/ical/"
-        params = {
-            "type": "recycling",
-            "streetId": self._streetId,
-            "forDate": datetime.date.today(),
-        }
-        r = requests.get(url, params=params, headers=HEADERS)
 
-        if not r.text.startswith("BEGIN:VCALENDAR"):
-            raise SourceArgumentException(
-                "streetId", f"{self._streetId} is not a valid streetID"
+def _pick_street(response, streetName: str, **_) -> str:
+    """The one street the partial-name search answered with.
+
+    The lookup is a partial-name search, so it answers with every street whose
+    name contains the term, labelled "<street>, <suburb>". A long street has one
+    entry per section ("The Terrace, Te Aro (odds 235-369, evens 254-376)"), so
+    the suggestions are the full labels, each of which can be entered as it is.
+    """
+    streets = {m["label"]: str(m["value"]) for m in response.json()}
+    if not streets:
+        raise SourceArgumentNotFound("streetName", streetName)
+
+    wanted = streetName.strip().casefold()
+    named = [s for s in streets if s.casefold() == wanted]
+    if not named and "," in wanted:
+        named = [s for s in streets if s.casefold().startswith(wanted)]
+        if not named:
+            raise SourceArgumentNotFoundWithSuggestions(
+                "streetName", streetName, list(streets)
             )
+    if not named:
+        named = [s for s in streets if s.split(",")[0].casefold() == wanted]
 
-        dates = self._ics.convert(r.text)
+    candidates = named or list(streets)
+    if len(candidates) > 1:
+        raise SourceArgAmbiguousWithSuggestions("streetName", streetName, candidates)
+    return streets[candidates[0]]
 
-        entries = []
-        for d in dates:
-            for wasteType in d[1].split("&"):
-                wasteType = wasteType.strip()
-                entries.append(
-                    Collection(
-                        d[0],
-                        wasteType,
-                        picture=PICTURE_MAP.get(wasteType),
-                        icon=ICON_MAP.get(wasteType),
-                    )
-                )
-        return entries
+
+@final
+class Source(BaseSource):
+    TITLE = "Wellington City Council"
+    DESCRIPTION = "Source for Wellington City Council."
+    URL = _BASE_URL
+    COUNTRY = "nz"
+    RAISE_ON_EMPTY = True
+
+    TEST_CASES: ClassVar[dict] = {
+        "Chelsea St": {"streetName": "Cheltenham Terrace"},  # Friday
+        "The Terrace (one section)": {
+            "streetName": "The Terrace, Te Aro (odds 235-369, evens 254-376)"
+        },
+        "Campbell St (ID Only)": {"streetId": "6515"},  # Wednesday
+    }
+
+    ERROR_TEST_CASES: ClassVar[dict] = {
+        "The Terrace (several sections)": {"streetName": "The Terrace"},
+        "Wrong suburb": {"streetName": "Cheltenham Terrace, Johnsonville"},
+    }
+
+    PARAMS = (
+        alternatives([location_id(field="streetId")], [street(field="streetName")]),
+    )
+
+    WASTE_TYPES: ClassVar[list] = [wt.GENERAL_WASTE, wt.GLASS, wt.RECYCLABLES]
+
+    retrieve = LookupChainRetriever(
+        steps=(
+            Lookup(
+                _STREET_LOOKUP_URL,
+                params=_search_term,
+                headers=_HEADERS,
+                given=_given_street_id,
+                pick=_pick_street,
+            ),
+        ),
+        url=_CALENDAR_URL,
+        params=lambda street_id, **_: {
+            "type": "recycling",
+            "streetId": street_id,
+            "forDate": datetime.date.today(),
+        },
+        headers=_HEADERS,
+    )
+
+    parse = ArgumentGuard(
+        IcsParser(),
+        argument="streetId",
+        contains="BEGIN:VCALENDAR",
+        hint="this is not a street id the council publishes a calendar for.",
+    )
+
+    # A day's rounds arrive as one summary, e.g. "Rubbish Collection & Glass
+    # crate". Split rather than title-case (ICS split_at), because the parts are
+    # looked up in _PICTURE_MAP exactly as the council spells them.
+    preprocess = SplitLabels(r"&")
+
+    def classify(self, record):
+        date, label = record
+        collection = _TYPE_TRANSFORM((date, label))
+        if collection is None:
+            return None
+        picture = _PICTURE_MAP.get(label)
+        if picture is not None and isinstance(collection, Collection):
+            collection.set_picture(picture)
+        return collection

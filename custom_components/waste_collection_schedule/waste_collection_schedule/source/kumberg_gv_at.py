@@ -1,55 +1,54 @@
-import re
+"""Kumberg (kumberg.gv.at).
 
-import requests
-from bs4 import BeautifulSoup
-from waste_collection_schedule import Collection, Icons  # type: ignore[attr-defined]
-from waste_collection_schedule.service.ICS import ICS
+Not a TwoStepRetriever shape: there is no user-supplied lookup key at all. The
+calendar index page lists a fixed, small set of per-waste-type ICS feed URLs
+(one per ``i.fa-calendar-plus`` icon whose link contains "abfalltyp"), and every
+feed is fetched and combined. ``service.ICS.IcsIndexRetriever`` covers that
+shape; the events page on the same site publishes its own ``?ical=download``
+links, which is why the href pattern narrows the selection to the waste ones.
 
-TITLE = "Kumberg"
-DESCRIPTION = "Source for Kumberg."
-URL = "https://www.kumberg.gv.at"
-TEST_CASES: dict[str, dict] = {"Whole Kumberg": {}}
+Two of the bins carry their drop-off window in the feed's SUMMARY ("Sperrmüll
+7.00 - 9.30 Uhr"); ``parsers.IcsParser``'s ``regex`` option trims it back to the
+bin name so the shared vocabulary can resolve it.
+"""
 
+from typing import ClassVar, final
 
-ICON_MAP = {
-    "Restmüll": Icons.GENERAL_WASTE,
-    "Bio": Icons.ORGANIC,
-    "Papier": Icons.PAPER,
-    "Gelber Sack": Icons.PLASTIC_PACKAGING,
-    "Sperrmüll": Icons.BULKY,
-}
-
+from waste_collection_schedule import parsers
+from waste_collection_schedule import waste_types as wt
+from waste_collection_schedule.base_source import BaseSource
+from waste_collection_schedule.service.ICS import IcsFeedsParser, IcsIndexRetriever
+from waste_collection_schedule.transformers import ICSTransformer
 
 API_URL = "https://www.kumberg.gv.at/kalender/"
 
+# Trims a time-range suffix like "7.00 - 9.30 Uhr" off a bin type label.
+_TIME_RANGE = r"(.*?)\s*\d{1,2}\.\d{2} - \d{1,2}\.\d{2} Uhr"
 
-class Source:
-    def __init__(self):
-        self._ics_urls = set[str]()
-        self._ics = ICS()
 
-    def _first_setup(self):
-        r = requests.get(API_URL)
-        soup = BeautifulSoup(r.text, "html.parser")
-        cal_icons = soup.select("i.fa-calendar-plus")
-        for icon in cal_icons:
-            if "abfalltyp" in icon.parent["href"]:
-                self._ics_urls.add(icon.parent["href"])
+@final
+class Source(BaseSource):
+    TITLE = "Kumberg"
+    DESCRIPTION = "Source for Kumberg."
+    URL = "https://www.kumberg.gv.at"
+    COUNTRY = "at"
 
-    def fetch(self) -> list[Collection]:
-        if not self._ics_urls:
-            self._first_setup()
+    TEST_CASES: ClassVar[dict] = {"Whole Kumberg": {}}
 
-        collections = []
-        for ics_url in self._ics_urls:
-            r = requests.get(ics_url)
-            for date_, bin_type in self._ics.convert(r.text):
-                # remove time like "7.00 - 9.30 Uhr" from bin_type
-                if re.search(r"\d{1,2}\.\d{2} - \d{1,2}\.\d{2} Uhr", bin_type):
-                    bin_type = re.sub(
-                        r"\d{1,2}\.\d{2} - \d{1,2}\.\d{2} Uhr", "", bin_type
-                    ).strip()
+    retrieve = IcsIndexRetriever(
+        index_url=API_URL,
+        link_selector="i.fa-calendar-plus",
+        pattern=r"abfalltyp",
+    )
 
-                icon = ICON_MAP.get(bin_type)
-                collections.append(Collection(date_, bin_type, icon))
-        return collections
+    parse = IcsFeedsParser(parsers.IcsParser(regex=_TIME_RANGE))
+
+    transform = ICSTransformer(
+        type_value_map={
+            "Restmüll": wt.GENERAL_WASTE,
+            "Bio": wt.ORGANIC,
+            "Papier": wt.PAPER,
+            "Gelber Sack": wt.RECYCLABLES,
+            "Sperrmüll": wt.BULKY_WASTE,
+        },
+    )

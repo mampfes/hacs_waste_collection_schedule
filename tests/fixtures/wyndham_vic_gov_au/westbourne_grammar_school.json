@@ -1,0 +1,45 @@
+{
+  "recorded_at": "2026-10-23",
+  "interactions": [
+    {
+      "key": "GET https://services3.arcgis.com/lfHi3I35DWultHqw/arcgis/rest/services/BinCollectionData/FeatureServer/0/query d10d71b889",
+      "method": "GET",
+      "url": "https://services3.arcgis.com/lfHi3I35DWultHqw/arcgis/rest/services/BinCollectionData/FeatureServer/0/query",
+      "final_url": "https://services3.arcgis.com/lfHi3I35DWultHqw/arcgis/rest/services/BinCollectionData/FeatureServer/0/query?outFields=EZI_ADD%2CDay%2CNewDay%2CWeek&returnGeometry=false&f=json&where=EZI_ADD+%3D+%27300+SAYERS+ROAD+TRUGANINA+3029%27&resultRecordCount=1",
+      "body": "{\"params\":[[\"f\",\"json\"],[\"outFields\",\"EZI_ADD,Day,NewDay,Week\"],[\"resultRecordCount\",\"1\"],[\"returnGeometry\",\"false\"],[\"where\",\"EZI_ADD = '300 SAYERS ROAD TRUGANINA 3029'\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "Date": "Fri, 23 Oct 2026 20:47:37 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Content-Length": "308",
+        "Connection": "keep-alive",
+        "Cache-Control": "public, max-age=30, s-maxage=30",
+        "Content-Encoding": "gzip",
+        "Last-Modified": "Fri, 23 Oct 2026 00:21:46 GMT",
+        "ETag": "sd11003_-1761341589",
+        "Vary": "X-Esri-Authorization",
+        "x-arcgis-upstream": "us1h03c00-services",
+        "Strict-Transport-Security": "max-age=63072000",
+        "X-ArcGIS-Trace-Id": "20261023T204720Z-174c86b4f67ppcpthC1CO18qts000000071g00000000btz2",
+        "x-esri-query-request-units": "3",
+        "x-esri-tiles-basic-query-mode": "true",
+        "x-esri-tiles-basic-query-type": "Basic",
+        "x-esri-org-request-units-per-min": "usage=6;max=6000",
+        "X-ArcGIS-Correlation-Id": "dca6a3ed82e422db",
+        "X-ArcGIS-Instance": "2hyjso3px00000A",
+        "Request-Context": "appId=cid-v1:76c62117-7333-4258-8b6f-ed44d6def619",
+        "Access-Control-Expose-Headers": "Request-Context",
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Esri-Authorization",
+        "Access-Control-Allow-Credentials": "true",
+        "x-azure-ref": "20261023T204737Z-174c86b4f677qbvbhC1CO1f8vw00000007b00000000066em",
+        "x-fd-int-roxy-purgeid": "0",
+        "X-Cache": "TCP_HIT",
+        "X-Cache-Info": "L1_T2",
+        "Accept-Ranges": "bytes"
+      },
+      "content_b64": "eyJvYmplY3RJZEZpZWxkTmFtZSI6Ik9iamVjdElkIiwidW5pcXVlSWRGaWVsZCI6eyJuYW1lIjoiT2JqZWN0SWQiLCJpc1N5c3RlbU1haW50YWluZWQiOnRydWV9LCJnbG9iYWxJZEZpZWxkTmFtZSI6IiIsImZpZWxkcyI6W3sibmFtZSI6IkVaSV9BREQiLCJ0eXBlIjoiZXNyaUZpZWxkVHlwZVN0cmluZyIsImFsaWFzIjoiRVpJX0FERCIsInNxbFR5cGUiOiJzcWxUeXBlTlZhcmNoYXIiLCJsZW5ndGgiOjQwMDAsImRvbWFpbiI6bnVsbCwiZGVmYXVsdFZhbHVlIjpudWxsfSx7Im5hbWUiOiJEYXkiLCJ0eXBlIjoiZXNyaUZpZWxkVHlwZVN0cmluZyIsImFsaWFzIjoiRGF5Iiwic3FsVHlwZSI6InNxbFR5cGVOVmFyY2hhciIsImxlbmd0aCI6NDAwMCwiZG9tYWluIjpudWxsLCJkZWZhdWx0VmFsdWUiOm51bGx9LHsibmFtZSI6Ik5ld0RheSIsInR5cGUiOiJlc3JpRmllbGRUeXBlU3RyaW5nIiwiYWxpYXMiOiJOZXdEYXkiLCJzcWxUeXBlIjoic3FsVHlwZU5WYXJjaGFyIiwibGVuZ3RoIjo0MDAwLCJkb21haW4iOm51bGwsImRlZmF1bHRWYWx1ZSI6bnVsbH0seyJuYW1lIjoiV2VlayIsInR5cGUiOiJlc3JpRmllbGRUeXBlSW50ZWdlciIsImFsaWFzIjoiV2VlayIsInNxbFR5cGUiOiJzcWxUeXBlSW50ZWdlciIsImRvbWFpbiI6bnVsbCwiZGVmYXVsdFZhbHVlIjpudWxsfV0sImZlYXR1cmVzIjpbeyJhdHRyaWJ1dGVzIjp7IkVaSV9BREQiOiIzMDAgU0FZRVJTIFJPQUQgVFJVR0FOSU5BIDMwMjkiLCJEYXkiOiJUdWVzZGF5IiwiTmV3RGF5IjpudWxsLCJXZWVrIjoxfX1dfQ=="
+    }
+  ]
+}

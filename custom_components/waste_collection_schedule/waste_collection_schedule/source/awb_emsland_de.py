@@ -1,180 +1,99 @@
-# Nearly direct copy of source awn_de
+"""Abfallwirtschaftsbetrieb Emsland (awb-emsland.de).
 
-from html.parser import HTMLParser
+Demonstrates: the Athos "WasteManagementServlet" wizard's plain German
+shape (one field-setting step, one container-selection step, one download
+step; see the ``awn_de`` docstring), applied to a near-identical deployment
+under a different host/path/``ApplicationName``.
+"""
 
-import requests
-from bs4 import BeautifulSoup
-from waste_collection_schedule import Collection, Icons  # type: ignore[attr-defined]
-from waste_collection_schedule.service.ICS import ICS
+from typing import ClassVar, final
 
-TITLE = "Abfallwirtschaftsbetrieb Emsland"
-DESCRIPTION = "Source for AWB Emsland."
-URL = "https://www.awb-emsland.de"
-TEST_CASES = {
-    "Andervenne Am Gallenberg": {
-        "city": "Andervenne",
-        "street": "Am Gallenberg",
-        "house_number": "1",
-    },
-    "Neubörger Aschendorfer Straße 1 A": {
-        "city": "Neubörger",
-        "street": "Aschendorfer Straße",
-        "house_number": 1,
-        "address_suffix": "A",
-    },
-    "Lähden Ahornweg 15": {
-        "city": "Lähden",
-        "street": "Ahornweg",
-        "house_number": 15,
-    },
-}
-SERVLET = "https://portal.awb-emsland.de/WasteManagementEmsland/WasteManagementServlet"
+from waste_collection_schedule import parsers
+from waste_collection_schedule import waste_types as wt
+from waste_collection_schedule.base_source import BaseSource
+from waste_collection_schedule.config_params import (
+    city,
+    house_number,
+    street,
+    text_field,
+)
+from waste_collection_schedule.retrievers import AthosWasteManagementRetriever
+from waste_collection_schedule.transformers import ICSTransformer
 
-ICON_MAP = {
-    "Restabfallbehaelter": Icons.GENERAL_WASTE,
-    "Papierbehaelter": Icons.PAPER,
-    "Wertstoffbehaelter": Icons.RECYCLING,
-    "Bioabfallbehaelter": Icons.BIO_KITCHEN,
-}
+_SERVLET = "https://portal.awb-emsland.de/WasteManagementEmsland/WasteManagementServlet"
 
 
-# Parser for HTML input (hidden) text
-class HiddenInputParser(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self._args = {}
+@final
+class Source(BaseSource):
+    TITLE = "Abfallwirtschaftsbetrieb Emsland"
+    DESCRIPTION = "Source for AWB Emsland."
+    URL = "https://www.awb-emsland.de"
+    COUNTRY = "de"
 
-    @property
-    def args(self):
-        return self._args
+    # A wrong street/house number yields an empty Athos schedule; surface it
+    # as an error instead of a silently empty calendar (#6943).
+    RAISE_ON_EMPTY = True
 
-    def handle_starttag(self, tag, attrs):
-        if tag == "input":
-            d = dict(attrs)
-            if str(d["type"]).lower() == "hidden":
-                self._args[d["name"]] = d["value"] if "value" in d else ""
-
-
-PARAM_TRANSLATIONS = {
-    "de": {
-        "city": "Ort",
-        "street": "Straße",
-        "house_number": "Hausnummer",
-        "address_suffix": "Hausnummerzusatz",
+    TEST_CASES: ClassVar[dict] = {
+        "Andervenne Am Gallenberg": {
+            "city": "Andervenne",
+            "street": "Am Gallenberg",
+            "house_number": "2",
+        },
+        "Neubörger Aschendorfer Straße 1 A": {
+            "city": "Neubörger",
+            "street": "Aschendorfer Straße",
+            "house_number": 1,
+            "address_suffix": "A",
+        },
+        "Lähden Ahornweg 15": {
+            "city": "Lähden",
+            "street": "Ahornweg",
+            "house_number": 15,
+        },
     }
-}
 
+    PARAMS = (
+        city(),
+        street(),
+        house_number(),
+        text_field("address_suffix", "Address suffix", default=""),
+    )
 
-class Source:
-    def __init__(
-        self, city: str, street: str, house_number: int, address_suffix: str = ""
-    ):
-        self._city = city
-        self._street = street
-        self._hnr = house_number
-        self._suffix = address_suffix
-        self._ics = ICS()
-
-    def get_zeitraum_values(self):
-        try:
-            session = requests.session()
-
-            response = session.get(
-                SERVLET,
-                params={"SubmitAction": "wasteDisposalServices"},
-            )
-            response.raise_for_status()
-
-            # Parse the HTML content
-            soup = BeautifulSoup(response.text, "html.parser")
-
-            # Find all input elements with the name "Zeitraum"
-            input_elements = soup.find_all("input", {"name": "Zeitraum"})
-
-            # Extract values
-            values = [
-                input_elem.get("value")
-                for input_elem in input_elements
-                if input_elem.get("value")
-            ]
-            return values
-
-        except requests.exceptions.RequestException:
-            return []
-
-    def fetch(self):
-        available_years = self.get_zeitraum_values()
-
-        if available_years:
-            values = []
-
-            for year in available_years:
-                result = self.fetch_year(year)
-                values.extend(result)
-
-            return values
-
-        return self.fetch_year()
-
-    def fetch_year(self, year=None):
-        session = requests.session()
-
-        r = session.get(
-            SERVLET,
-            params={"SubmitAction": "wasteDisposalServices", "InFrameMode": "TRUE"},
-        )
-        r.raise_for_status()
-        r.encoding = "utf-8"
-
-        parser = HiddenInputParser()
-        parser.feed(r.text)
-
-        args = parser.args
-        args["Ort"] = self._city
-        args["Strasse"] = self._street
-        args["Hausnummer"] = str(self._hnr)
-        args["Hausnummerzusatz"] = self._suffix
-        args["SubmitAction"] = "CITYCHANGED"
-
-        if year:
-            args["Zeitraum"] = year
-
-        r = session.post(
-            SERVLET,
-            data=args,
-        )
-        r.raise_for_status()
-
-        args["SubmitAction"] = "forward"
-        args["ContainerGewaehlt_1"] = "on"
-        args["ContainerGewaehlt_2"] = "on"
-        args["ContainerGewaehlt_3"] = "on"
-        args["ContainerGewaehlt_4"] = "on"
-        args["ContainerGewaehlt_5"] = "on"
-        args["ContainerGewaehlt_6"] = "on"
-        args["ContainerGewaehlt_7"] = "on"
-        args["ContainerGewaehlt_8"] = "on"
-        args["ContainerGewaehlt_9"] = "on"
-        args["ContainerGewaehlt_10"] = "on"
-        r = session.post(
-            SERVLET,
-            data=args,
-        )
-        r.raise_for_status()
-
-        args["ApplicationName"] = "com.athos.kd.emsland.AbfuhrTerminModel"
-        args["SubmitAction"] = "filedownload_ICAL"
-        r = session.post(
-            SERVLET,
-            data=args,
-        )
-        r.raise_for_status()
-
-        dates = self._ics.convert(r.text)
-
-        entries = []
-        for d in dates:
-            bin_type = d[1].strip()
-            entries.append(Collection(d[0], bin_type, icon=ICON_MAP.get(bin_type)))
-
-        return entries
+    retrieve = AthosWasteManagementRetriever(
+        url=_SERVLET,
+        initial_params={"SubmitAction": "wasteDisposalServices", "InFrameMode": "TRUE"},
+        iterate_field="Zeitraum",
+        steps=[
+            {
+                "submit_action": "CITYCHANGED",
+                "fields": lambda city, street, house_number, address_suffix="", **_: {
+                    "Ort": city,
+                    "Strasse": street,
+                    "Hausnummer": str(house_number),
+                    "Hausnummerzusatz": address_suffix,
+                },
+            },
+            {
+                "submit_action": "forward",
+                "fields": lambda **_: {
+                    f"ContainerGewaehlt_{i}": "on" for i in range(1, 11)
+                },
+            },
+            {
+                "submit_action": "filedownload_ICAL",
+                "fields": lambda **_: {
+                    "ApplicationName": "com.athos.kd.emsland.AbfuhrTerminModel",
+                },
+            },
+        ],
+    )
+    parse = parsers.EachResponse(parsers.IcsParser())
+    transform = ICSTransformer(
+        type_value_map={
+            "Restabfallbehaelter": wt.GENERAL_WASTE,
+            "Papierbehaelter": wt.PAPER,
+            "Wertstoffbehaelter": wt.RECYCLABLES,
+            "Bioabfallbehaelter": wt.ORGANIC,
+        }
+    )

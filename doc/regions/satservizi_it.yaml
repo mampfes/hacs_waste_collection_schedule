@@ -1,0 +1,204 @@
+---
+# Municipality registry for the satservizi_it source (SAT Servizi Ambientali
+# Territoriali, province of Savona).
+#
+# Build-time only: each entry becomes its own README / sources.json listing
+# with municipality (and collection area, where SAT splits the schedule)
+# pre-filled, via regions.from_yaml() in source/satservizi_it.py. The source
+# does not read this file at fetch time.
+#
+# Verified against the SAT connections API on 2026-12-17: these 58 of SAT's
+# 65 municipalities publish a dated calendar. Borghetto Santo Spirito,
+# Casanova Lerrone, Castelvecchio di Rocca Barbena, Massimino (rules with
+# no days, expired 2026-06-30), Piana Crixia, Tovo San Giacomo and
+# Villanova d'Albenga publish none yet, so they are not listed;
+# they will work through the plain municipality parameter if SAT publishes
+# their calendars under those names.
+- title: Alassio (UD Sopra Ferrovia Condomini)
+  municipality: Alassio
+  area: UD Sopra Ferrovia Condomini
+- title: Alassio (UD sopra Ferrovia porta a porta)
+  municipality: Alassio
+  area: UD sopra Ferrovia porta a porta
+- title: Alassio (UD sotto Ferrovia)
+  municipality: Alassio
+  area: UD sotto Ferrovia
+- title: Albenga (UD centro storico)
+  municipality: Albenga
+  area: UD centro storico
+- title: Albenga (UD porta a porta frazioni)
+  municipality: Albenga
+  area: UD porta a porta frazioni
+- title: Albisola Superiore (UD Resto territorio)
+  municipality: Albisola Superiore
+  area: UD Resto territorio
+- title: Albisola Superiore (UD Zona mare e Loc. Ellera)
+  municipality: Albisola Superiore
+  area: UD Zona mare e Loc. Ellera
+- title: Albissola Marina (UD Centro storico)
+  municipality: Albissola Marina
+  area: UD Centro storico
+- title: Albissola Marina (UD Esterne Centro storico)
+  municipality: Albissola Marina
+  area: UD Esterne Centro storico
+- title: Altare
+  municipality: Altare
+- title: Arnasco
+  municipality: Arnasco
+- title: Balestrino
+  municipality: Balestrino
+- title: Bardineto
+  municipality: Bardineto
+- title: Bergeggi
+  municipality: Bergeggi
+- title: Boissano
+  municipality: Boissano
+- title: Borgio Verezzi
+  municipality: Borgio Verezzi
+- title: Bormida
+  municipality: Bormida
+- title: Cairo Montenotte (UD Zona A)
+  municipality: Cairo Montenotte
+  area: UD Zona A
+- title: Cairo Montenotte (UD Zona B)
+  municipality: Cairo Montenotte
+  area: UD Zona B
+- title: Cairo Montenotte (UD centro storico)
+  municipality: Cairo Montenotte
+  area: UD centro storico
+- title: Calice Ligure
+  municipality: Calice Ligure
+- title: Calizzano
+  municipality: Calizzano
+- title: Carcare
+  municipality: Carcare
+- title: Castelbianco
+  municipality: Castelbianco
+- title: Celle Ligure (UD Centro storico)
+  municipality: Celle Ligure
+  area: UD Centro storico
+- title: Celle Ligure (UD condominiale e singole)
+  municipality: Celle Ligure
+  area: UD condominiale e singole
+- title: Cengio
+  municipality: Cengio
+- title: Ceriale (UD Zona A)
+  municipality: Ceriale
+  area: UD Zona A
+- title: Ceriale (UD Zona B)
+  municipality: Ceriale
+  area: UD Zona B
+- title: Cisano sul Neva
+  municipality: Cisano sul Neva
+- title: Cosseria
+  municipality: Cosseria
+- title: Dego
+  municipality: Dego
+- title: Erli
+  municipality: Erli
+- title: Finale Ligure (UD Condominiali)
+  municipality: Finale Ligure
+  area: UD Condominiali
+- title: Finale Ligure (UD con tessera elettronica)
+  municipality: Finale Ligure
+  area: UD con tessera elettronica
+- title: Finale Ligure (UD mastelli)
+  municipality: Finale Ligure
+  area: UD mastelli
+- title: Garlenda
+  municipality: Garlenda
+- title: Giustenice
+  municipality: Giustenice
+- title: Giusvalla
+  municipality: Giusvalla
+- title: Laigueglia (UD)
+  municipality: Laigueglia
+  area: UD
+- title: Laigueglia (UD Centro storico e via dei Pini)
+  municipality: Laigueglia
+  area: UD Centro storico e via dei Pini
+- title: Loano (UD Zona centro)
+  municipality: Loano
+  area: UD Zona centro
+- title: Loano (UD Zona esterna)
+  municipality: Loano
+  area: UD Zona esterna
+- title: Magliolo
+  municipality: Magliolo
+- title: Mallare
+  municipality: Mallare
+- title: Millesimo
+  municipality: Millesimo
+- title: Mioglia
+  municipality: Mioglia
+- title: Murialdo
+  municipality: Murialdo
+- title: Nasino
+  municipality: Nasino
+- title: Noli
+  municipality: Noli
+- title: Onzo
+  municipality: Onzo
+- title: Orco Feglino
+  municipality: Orco Feglino
+- title: Ortovero
+  municipality: Ortovero
+- title: Osiglia
+  municipality: Osiglia
+- title: Pallare
+  municipality: Pallare
+- title: Pietra Ligure (UD Levante Maremola)
+  municipality: Pietra Ligure
+  area: UD Levante Maremola
+- title: Pietra Ligure (UD Ponente Maremola)
+  municipality: Pietra Ligure
+  area: UD Ponente Maremola
+- title: Plodio
+  municipality: Plodio
+- title: Pontinvrea
+  municipality: Pontinvrea
+- title: Quiliano
+  municipality: Quiliano
+- title: Rialto
+  municipality: Rialto
+- title: Roccavignale
+  municipality: Roccavignale
+- title: Sassello (UD Porta a Porta)
+  municipality: Sassello
+  area: UD Porta a Porta
+- title: Sassello (UD raccolta di prossimità)
+  municipality: Sassello
+  area: UD raccolta di prossimità
+- title: Spotorno (UD Zona Centro storico e valle circonvallazione)
+  municipality: Spotorno
+  area: UD Zona Centro storico e valle circonvallazione
+- title: Spotorno (UD Zona a monte circonvallazione)
+  municipality: Spotorno
+  area: UD Zona a monte circonvallazione
+- title: Stella (UD Casette) # codespell:ignore casette
+  municipality: Stella
+  area: UD Casette # codespell:ignore casette
+- title: Stella (UD Mastello)
+  municipality: Stella
+  area: UD Mastello
+- title: Toirano
+  municipality: Toirano
+- title: Urbe (UD Casette) # codespell:ignore casette
+  municipality: Urbe
+  area: UD Casette # codespell:ignore casette
+- title: Urbe (UD Porta a Porta)
+  municipality: Urbe
+  area: UD Porta a Porta
+- title: Urbe (UD Vara)
+  municipality: Urbe
+  area: UD Vara
+- title: Vado Ligure
+  municipality: Vado Ligure
+- title: Varazze
+  municipality: Varazze
+- title: Vendone
+  municipality: Vendone
+- title: Vezzi Portio
+  municipality: Vezzi Portio
+- title: Zuccarello
+  municipality: Zuccarello

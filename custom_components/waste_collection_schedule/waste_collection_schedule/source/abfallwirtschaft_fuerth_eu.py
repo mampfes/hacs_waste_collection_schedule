@@ -1,52 +1,56 @@
-import requests
-from waste_collection_schedule import Collection, Icons
-from waste_collection_schedule.service.ICS import ICS
+"""Abfallwirtschaft Stadt Fürth.
 
-TITLE = "Abfallwirtschaft Stadt Fürth"
-DESCRIPTION = "Source for Stadt Fürth"
-URL = "https://abfallwirtschaft.fuerth.eu/"
-COUNTRY = "de"
-TEST_CASES = {
-    "Mühltalstrasse 4": {"id": 96983001},
-    "Carlo-Schmid-Strasse 27": {"id": 96975001},
-}
+Demonstrates: a static, param-built ICS GET, fully declarative. The provider
+puts one VEVENT per collection day and lists several bin types in a single
+summary separated by "/", which ``IcsParser``'s ``split_at`` handles.
 
-API_URL = "https://abfallwirtschaft.fuerth.eu/termine.php"
+The feed has historically emitted UID lines containing umlauts, which older
+icalendar releases refuse to parse. That is now repaired inside the shared
+converter (``service.ICS._ascii_fold_uids``), so every ICS provider is covered
+rather than this one alone.
+"""
 
-ICON_MAP = {
-    "Restabfall": Icons.GENERAL_WASTE,
-    "Bioabfall": Icons.BIO_KITCHEN,
-    "Biotonne": Icons.BIO_KITCHEN,
-    "Gelber Sack": Icons.PLASTIC_PACKAGING,
-    "Altpapier": Icons.PAPER,
-}
+from typing import ClassVar, final
+
+from waste_collection_schedule import parsers
+from waste_collection_schedule import waste_types as wt
+from waste_collection_schedule.base_source import BaseSource
+from waste_collection_schedule.config_params import location_id
+from waste_collection_schedule.retrievers import HttpGetRetriever
+from waste_collection_schedule.transformers import ICSTransformer
+
+_API_URL = "https://abfallwirtschaft.fuerth.eu/termine.php"
 
 
-class Source:
-    def __init__(self, id):
-        self._id = id
-        self._ics = ICS(split_at="/")
+@final
+class Source(BaseSource):
+    TITLE = "Abfallwirtschaft Stadt Fürth"
+    DESCRIPTION = "Source for Stadt Fürth."
+    URL = "https://abfallwirtschaft.fuerth.eu/"
+    COUNTRY = "de"
 
-    def fetch(self):
-        # fetch the ical
-        r = requests.get(f"{API_URL}?icalexport={self._id}")
-        r.raise_for_status()
+    TEST_CASES: ClassVar[dict] = {
+        "Mühltalstrasse 4": {"id": 96983001},
+        "Carlo-Schmid-Strasse 27": {"id": 96975001},
+    }
 
-        # replace non-ascii character in UID, otherwise ICS converter will fail
-        ics = ""
-        for line in r.text.splitlines():
-            if line.startswith("UID"):
-                line = line.replace("ä", "ae")
-                line = line.replace("ö", "oe")
-                line = line.replace("ü", "ue")
-            ics += line
-            ics += "\n"
+    PARAMS = (location_id(field="id"),)
 
-        dates = self._ics.convert(ics)
+    HOWTO: ClassVar[dict] = {
+        "en": (
+            "Look up your address on https://abfallwirtschaft.fuerth.eu/ and copy "
+            "the numeric id from the calendar export link it offers."
+        ),
+    }
 
-        entries = []
+    retrieve = HttpGetRetriever(url=lambda id, **_: f"{_API_URL}?icalexport={id}")
+    parse = parsers.IcsParser(split_at="/")
 
-        for d in dates:
-            entries.append(Collection(date=d[0], t=d[1], icon=ICON_MAP.get(d[1])))
-
-        return entries
+    transform = ICSTransformer(
+        type_value_map={
+            "Restabfall": wt.GENERAL_WASTE,
+            "Biotonne": wt.ORGANIC,
+            "Gelber Sack": wt.RECYCLABLES,
+            "Altpapier": wt.PAPER,
+        }
+    )

@@ -1,0 +1,55 @@
+{
+  "recorded_at": "2026-12-27",
+  "interactions": [
+    {
+      "key": "GET https://ead-elog-planung.clickbar.app/api/v1/waste-calendar/search f22d41e134",
+      "method": "GET",
+      "url": "https://ead-elog-planung.clickbar.app/api/v1/waste-calendar/search",
+      "final_url": "https://ead-elog-planung.clickbar.app/api/v1/waste-calendar/search?q=Stresemannstra%C3%9Fe+11a&limit=50",
+      "body": "{\"params\":[[\"limit\",\"50\"],[\"q\",\"Stresemannstra\u00dfe 11a\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "server": "nginx",
+        "content-type": "application/json",
+        "vary": "Accept-Encoding",
+        "cache-control": "no-cache, private",
+        "date": "Sun, 27 Dec 2026 22:13:51 GMT",
+        "x-ratelimit-limit": "120",
+        "x-ratelimit-remaining": "117",
+        "access-control-allow-origin": "*",
+        "access-control-expose-headers": "Retry-After, X-RateLimit-Limit, X-RateLimit-Remaining",
+        "x-frame-options": "SAMEORIGIN",
+        "x-xss-protection": "1; mode=block",
+        "x-content-type-options": "nosniff",
+        "content-encoding": "gzip"
+      },
+      "content_b64": "eyJkYXRhIjpbeyJpZCI6IldETy0yNTIyOSIsInN0cmVldCI6IlN0cmVzZW1hbm5zdHJhXHUwMGRmZSIsImhvdXNlX251bWJlciI6IjExQSIsInBvc3RhbF9jb2RlIjoiNjQyOTciLCJjaXR5IjoiRGFybXN0YWR0IiwiZGlzdHJpY3QiOiJFYmVyc3RhZHQiLCJsb2NhdGlvbiI6eyJ0eXBlIjoiUG9pbnQiLCJjb29yZGluYXRlcyI6WzguNjQzNzM2MzkzOTUzNTk2LDQ5LjgwNDA0NTA5MTEzMTI2XX19XX0="
+    },
+    {
+      "key": "GET https://ead-elog-planung.clickbar.app/api/v1/waste-calendar/waste-disposal-objects/WDO-25229/emptyings 66c1fd6a26",
+      "method": "GET",
+      "url": "https://ead-elog-planung.clickbar.app/api/v1/waste-calendar/waste-disposal-objects/WDO-25229/emptyings",
+      "final_url": "https://ead-elog-planung.clickbar.app/api/v1/waste-calendar/waste-disposal-objects/WDO-25229/emptyings?from=2026-01-01&to=2027-12-31",
+      "body": "{\"params\":[[\"from\",\"2026-01-01\"],[\"to\",\"2027-12-31\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "server": "nginx",
+        "content-type": "application/json",
+        "vary": "Accept-Encoding",
+        "cache-control": "no-cache, private",
+        "date": "Sun, 27 Dec 2026 22:13:51 GMT",
+        "x-ratelimit-limit": "120",
+        "x-ratelimit-remaining": "116",
+        "access-control-allow-origin": "*",
+        "access-control-expose-headers": "Retry-After, X-RateLimit-Limit, X-RateLimit-Remaining",
+        "x-frame-options": "SAMEORIGIN",
+        "x-xss-protection": "1; mode=block",
+        "x-content-type-options": "nosniff",
+        "content-encoding": "gzip"
+      },
+      "content_b64": "eyIyMDI2LTAxLTAzIjpbIlJNIl0sIjIwMjYtMDEtMDYiOlsiV0VUIl0sIjIwMjYtMDEtMDkiOlsiUk0iXSwiMjAyNi0wMS0xNiI6WyJSTSJdLCIyMDI2LTAxLTIwIjpbIldFVCJdLCIyMDI2LTAxLTIzIjpbIlJNIl0sIjIwMjYtMDEtMzAiOlsiUk0iXSwiMjAyNi0wMi0wMyI6WyJXRVQiXSwiMjAyNi0wMi0wNiI6WyJSTSJdLCIyMDI2LTAyLTEzIjpbIlJNIl0sIjIwMjYtMDItMTciOlsiV0VUIl0sIjIwMjYtMDItMjAiOlsiUk0iXSwiMjAyNi0wMi0yNyI6WyJSTSJdLCIyMDI2LTAzLTAzIjpbIldFVCJdLCIyMDI2LTAzLTA2IjpbIlJNIl0sIjIwMjYtMDMtMTMiOlsiUk0iXSwiMjAyNi0wMy0xNyI6WyJXRVQiXSwiMjAyNi0wMy0yMCI6WyJSTSJdLCIyMDI2LTAzLTI3IjpbIlJNIl0sIjIwMjYtMDMtMzAiOlsiV0VUIl0sIjIwMjYtMDQtMDIiOlsiUk0iXSwiMjAyNi0wNC0xMSI6WyJSTSJdLCIyMDI2LTA0LTE0IjpbIldFVCJdLCIyMDI2LTA0LTE3IjpbIlJNIl0sIjIwMjYtMDQtMjQiOlsiUk0iXSwiMjAyNi0wNC0yNyI6WyJXRVQiXSwiMjAyNi0wNC0zMCI6WyJSTSJdLCIyMDI2LTA1LTA4IjpbIlJNIl0sIjIwMjYtMDUtMTIiOlsiV0VUIl0sIjIwMjYtMDUtMTYiOlsiUk0iXSwiMjAyNi0wNS0yMiI6WyJSTSJdLCIyMDI2LTA1LTI3IjpbIldFVCJdLCIyMDI2LTA1LTMwIjpbIlJNIl0sIjIwMjYtMDYtMDYiOlsiUk0iXSwiMjAyNi0wNi0wOSI6WyJXRVQiXSwiMjAyNi0wNi0xMiI6WyJSTSJdLCIyMDI2LTA2LTE5IjpbIlJNIl0sIjIwMjYtMDYtMjMiOlsiV0VUIl0sIjIwMjYtMDYtMjYiOlsiUk0iXSwiMjAyNi0wNy0wMyI6WyJSTSJdLCIyMDI2LTA3LTA4IjpbIldFVCJdLCIyMDI2LTA3LTExIjpbIlJNIl0sIjIwMjYtMDctMTciOlsiUk0iXSwiMjAyNi0wNy0yMSI6WyJXRVQiXSwiMjAyNi0wNy0yNCI6WyJSTSJdLCIyMDI2LTA3LTMxIjpbIlJNIl0sIjIwMjYtMDgtMDQiOlsiV0VUIl0sIjIwMjYtMDgtMDciOlsiUk0iXSwiMjAyNi0wOC0xNCI6WyJSTSJdLCIyMDI2LTA4LTE4IjpbIldFVCJdLCIyMDI2LTA4LTIxIjpbIlJNIl0sIjIwMjYtMDgtMjgiOlsiUk0iXSwiMjAyNi0wOS0wMSI6WyJXRVQiXSwiMjAyNi0wOS0wNCI6WyJSTSJdLCIyMDI2LTA5LTExIjpbIlJNIl0sIjIwMjYtMDktMTUiOlsiV0VUIl0sIjIwMjYtMDktMTgiOlsiUk0iXSwiMjAyNi0wOS0yNSI6WyJSTSJdLCIyMDI2LTA5LTI5IjpbIldFVCJdLCIyMDI2LTEwLTAyIjpbIlJNIl0sIjIwMjYtMTAtMDkiOlsiUk0iXSwiMjAyNi0xMC0xMyI6WyJXRVQiXSwiMjAyNi0xMC0xNiI6WyJSTSJdLCIyMDI2LTEwLTIzIjpbIlJNIl0sIjIwMjYtMTAtMjciOlsiV0VUIl0sIjIwMjYtMTAtMzAiOlsiUk0iXSwiMjAyNi0xMS0wNiI6WyJSTSJdLCIyMDI2LTExLTEwIjpbIldFVCJdLCIyMDI2LTExLTEzIjpbIlJNIl0sIjIwMjYtMTEtMjAiOlsiUk0iXSwiMjAyNi0xMS0yNCI6WyJXRVQiXSwiMjAyNi0xMS0yNyI6WyJSTSJdLCIyMDI2LTEyLTA0IjpbIlJNIl0sIjIwMjYtMTItMDgiOlsiV0VUIl0sIjIwMjYtMTItMTEiOlsiUk0iXSwiMjAyNi0xMi0xOCI6WyJSTSJdLCIyMDI2LTEyLTIxIjpbIldFVCJdLCIyMDI2LTEyLTI0IjpbIlJNIl0sIjIwMjctMDEtMDIiOlsiUk0iXSwiMjAyNy0wMS0wNSI6WyJXRVQiXSwiMjAyNy0wMS0wOCI6WyJSTSJdLCIyMDI3LTAxLTE1IjpbIlJNIl0sIjIwMjctMDEtMTkiOlsiV0VUIl0sIjIwMjctMDEtMjIiOlsiUk0iXSwiMjAyNy0wMS0yOSI6WyJSTSJdLCIyMDI3LTAyLTAyIjpbIldFVCJdLCIyMDI3LTAyLTA1IjpbIlJNIl0sIjIwMjctMDItMTIiOlsiUk0iXSwiMjAyNy0wMi0xNiI6WyJXRVQiXSwiMjAyNy0wMi0xOSI6WyJSTSJdLCIyMDI3LTAyLTI2IjpbIlJNIl0sIjIwMjctMDMtMDIiOlsiV0VUIl0sIjIwMjctMDMtMDUiOlsiUk0iXSwiMjAyNy0wMy0xMiI6WyJSTSJdLCIyMDI3LTAzLTE2IjpbIldFVCJdLCIyMDI3LTAzLTE5IjpbIlJNIl0sIjIwMjctMDMtMjUiOlsiUk0iXSwiMjAyNy0wMy0zMSI6WyJXRVQiXSwiMjAyNy0wNC0wMyI6WyJSTSJdLCIyMDI3LTA0LTA5IjpbIlJNIl0sIjIwMjctMDQtMTMiOlsiV0VUIl0sIjIwMjctMDQtMTYiOlsiUk0iXSwiMjAyNy0wNC0yMyI6WyJSTSJdLCIyMDI3LTA0LTI3IjpbIldFVCJdLCIyMDI3LTA0LTMwIjpbIlJNIl0sIjIwMjctMDUtMDgiOlsiUk0iXSwiMjAyNy0wNS0xMSI6WyJXRVQiXSwiMjAyNy0wNS0xNCI6WyJSTSJdLCIyMDI3LTA1LTIyIjpbIlJNIl0sIjIwMjctMDUtMjUiOlsiV0VUIl0sIjIwMjctMDUtMjkiOlsiUk0iXSwiMjAyNy0wNi0wNCI6WyJSTSJdLCIyMDI3LTA2LTA4IjpbIldFVCJdLCIyMDI3LTA2LTExIjpbIlJNIl0sIjIwMjctMDYtMTgiOlsiUk0iXSwiMjAyNy0wNi0yMiI6WyJXRVQiXSwiMjAyNy0wNi0yNSI6WyJSTSJdLCIyMDI3LTA3LTAyIjpbIlJNIl0sIjIwMjctMDctMDciOlsiV0VUIl0sIjIwMjctMDctMTAiOlsiUk0iXSwiMjAyNy0wNy0xNiI6WyJSTSJdLCIyMDI3LTA3LTIwIjpbIldFVCJdLCIyMDI3LTA3LTIzIjpbIlJNIl0sIjIwMjctMDctMzAiOlsiUk0iXSwiMjAyNy0wOC0wMyI6WyJXRVQiXSwiMjAyNy0wOC0wNiI6WyJSTSJdLCIyMDI3LTA4LTEzIjpbIlJNIl0sIjIwMjctMDgtMTciOlsiV0VUIl0sIjIwMjctMDgtMjAiOlsiUk0iXSwiMjAyNy0wOC0yNyI6WyJSTSJdLCIyMDI3LTA4LTMxIjpbIldFVCJdLCIyMDI3LTA5LTAzIjpbIlJNIl0sIjIwMjctMDktMTAiOlsiUk0iXSwiMjAyNy0wOS0xNCI6WyJXRVQiXSwiMjAyNy0wOS0xNyI6WyJSTSJdLCIyMDI3LTA5LTI0IjpbIlJNIl0sIjIwMjctMDktMjgiOlsiV0VUIl0sIjIwMjctMTAtMDEiOlsiUk0iXSwiMjAyNy0xMC0wOCI6WyJSTSJdLCIyMDI3LTEwLTEyIjpbIldFVCJdLCIyMDI3LTEwLTE1IjpbIlJNIl0sIjIwMjctMTAtMjIiOlsiUk0iXSwiMjAyNy0xMC0yNiI6WyJXRVQiXSwiMjAyNy0xMC0yOSI6WyJSTSJdLCIyMDI3LTExLTA1IjpbIlJNIl0sIjIwMjctMTEtMDkiOlsiV0VUIl0sIjIwMjctMTEtMTIiOlsiUk0iXSwiMjAyNy0xMS0xOSI6WyJSTSJdLCIyMDI3LTExLTIzIjpbIldFVCJdLCIyMDI3LTExLTI2IjpbIlJNIl0sIjIwMjctMTItMDMiOlsiUk0iXSwiMjAyNy0xMi0wNyI6WyJXRVQiXSwiMjAyNy0xMi0xMCI6WyJSTSJdLCIyMDI3LTEyLTE3IjpbIlJNIl0sIjIwMjctMTItMjEiOlsiV0VUIl0sIjIwMjctMTItMjQiOlsiUk0iXSwiMjAyNy0xMi0zMSI6WyJSTSJdfQ=="
+    }
+  ]
+}

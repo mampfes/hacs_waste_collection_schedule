@@ -1,0 +1,38 @@
+{
+  "recorded_at": "2026-12-27",
+  "interactions": [
+    {
+      "key": "GET https://wellington.govt.nz/handlers/RubbishCollectionStreetsHandler.ashx 4449fe2d87",
+      "method": "GET",
+      "url": "https://wellington.govt.nz/handlers/RubbishCollectionStreetsHandler.ashx",
+      "final_url": "https://wellington.govt.nz/handlers/RubbishCollectionStreetsHandler.ashx?term=Cheltenham+Terrace",
+      "body": "{\"params\":[[\"term\",\"Cheltenham Terrace\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "date": "Sun, 27 Dec 2026 21:28:12 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "55",
+        "cache-control": "no-cache, no-store",
+        "pragma": "no-cache",
+        "expires": "-1",
+        "server": "Microsoft-IIS/10.0",
+        "access-control-allow-origin": "https://search.wellington.govt.nz",
+        "access-control-allow-methods": "GET,PUT,POST,OPTIONS",
+        "access-control-allow-headers": "Content-Type",
+        "x-frame-options": "SAMEORIGIN",
+        "content-security-policy": "frame-ancestors 'self'",
+        "x-xss-protection": "1; mode=block",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+        "feature-policy": "accelerometer 'none'; camera 'none'; geolocation 'none'; gyroscope 'none'; magnetometer 'none'; microphone 'none'; payment 'none'; usb 'none'"
+      },
+      "content_b64": "W3sibGFiZWwiOiJDaGVsdGVuaGFtIFRlcnJhY2UsIE5ld2xhbmRzIiwidmFsdWUiOjY1NzV9XQ=="
+    }
+  ],
+  "expected_error": {
+    "type": "SourceArgumentNotFoundWithSuggestions",
+    "message": "We could not find values for the argument 'streetName' with the value 'Cheltenham Terrace, Johnsonville', you may want to use one of the following: ['Cheltenham Terrace, Newlands']"
+  }
+}

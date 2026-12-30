@@ -1,0 +1,124 @@
+---
+# Municipality registry for the cogesa_it source (COGESA S.p.A.
+# eco-calendars, cogesambiente.it).
+#
+# Build-time only: each entry becomes its own README / sources.json
+# listing with the municipality (and Sulmona's collection zone)
+# pre-filled, via regions.from_yaml() in source/cogesa_it.py. The
+# source does not read this file at fetch time; the municipality ->
+# PDF file mapping lives in service/Cogesa.py.
+#
+# Verified against the live site on 2026-12-22: these 51
+# municipalities publish a dated 2026 PDF calendar there (the seven
+# Valle Subequana municipalities share one file; Sulmona is split
+# into Zona A / Zona B). COGESA shareholder municipalities served by
+# other operators (e.g. Pratola Peligna, Bussi sul Tirino, Fagnano
+# Alto, Villa Sant'Angelo) and municipalities with no calendar file
+# on the site (Cocullo, Scontrone, Pescocostanzo, and Anversa
+# degli Abruzzi, whose PDFs are scanned images) are not listed.
+- title: Acciano (AQ)
+  municipality: acciano
+- title: Ateleta (AQ)
+  municipality: ateleta
+- title: Barete (AQ)
+  municipality: barete
+- title: Barisciano (AQ)
+  municipality: barisciano
+- title: Barrea (AQ)
+  municipality: barrea
+- title: Bugnara (AQ)
+  municipality: bugnara
+- title: Calascio (AQ)
+  municipality: calascio
+- title: Campo di Giove (AQ)
+  municipality: campo-di-giove
+- title: Cansano (AQ)
+  municipality: cansano
+- title: Capestrano (AQ)
+  municipality: capestrano
+- title: Caporciano (AQ)
+  municipality: caporciano
+- title: Carapelle Calvisio (AQ)
+  municipality: carapelle-calvisio
+- title: Castel del Monte (AQ)
+  municipality: castel-del-monte
+- title: Castel di Ieri (AQ)
+  municipality: castel-di-ieri
+- title: Castel di Sangro (AQ)
+  municipality: castel-di-sangro
+- title: Castelvecchio Calvisio (AQ)
+  municipality: castelvecchio-calvisio
+- title: Castelvecchio Subequo (AQ)
+  municipality: castelvecchio-subequo
+- title: Castiglione a Casauria (PE)
+  municipality: castiglione-a-casauria
+- title: Civitella Alfedena (AQ)
+  municipality: civitella-alfedena
+- title: Collepietro (AQ)
+  municipality: collepietro
+- title: Corfinio (AQ)
+  municipality: corfinio
+- title: Fontecchio (AQ)
+  municipality: fontecchio
+- title: Fossa (AQ)
+  municipality: fossa
+- title: Gagliano Aterno (AQ)
+  municipality: gagliano-aterno
+- title: Goriano Sicoli (AQ)
+  municipality: goriano-sicoli
+- title: Introdacqua (AQ)
+  municipality: introdacqua
+- title: Molina Aterno (AQ)
+  municipality: molina-aterno
+- title: Navelli (AQ)
+  municipality: navelli
+- title: Ocre (AQ)
+  municipality: ocre
+- title: Ofena (AQ)
+  municipality: ofena
+- title: Opi (AQ)
+  municipality: opi
+- title: Pacentro (AQ)
+  municipality: pacentro
+- title: Pettorano sul Gizio (AQ)
+  municipality: pettorano-sul-gizio
+- title: Poggio Picenze (AQ)
+  municipality: poggio-picenze
+- title: Prata d'Ansidonia (AQ)
+  municipality: prata-dansidonia
+- title: Prezza (AQ)
+  municipality: prezza
+- title: Raiano (AQ)
+  municipality: raiano
+- title: Roccacasale (AQ)
+  municipality: roccacasale
+- title: San Benedetto in Perillis (AQ)
+  municipality: san-benedetto-in-perillis
+- title: San Demetrio ne' Vestini (AQ)
+  municipality: san-demetrio-ne-vestini
+- title: Sant'Eusanio Forconese (AQ)
+  municipality: santeusanio-forconese
+- title: Santo Stefano di Sessanio (AQ)
+  municipality: santo-stefano-di-sessanio
+- title: Scanno (AQ)
+  municipality: scanno
+- title: Secinaro (AQ)
+  municipality: secinaro
+- title: Sulmona (AQ) (Zona A)
+  municipality: sulmona
+  area: Zona A
+- title: Sulmona (AQ) (Zona B)
+  municipality: sulmona
+  area: Zona B
+- title: Tione degli Abruzzi (AQ)
+  municipality: tione-degli-abruzzi
+- title: Tornimparte (AQ)
+  municipality: tornimparte
+- title: Villa Santa Lucia degli Abruzzi (AQ)
+  municipality: villa-santa-lucia-degli-abruzzi
+- title: Villalago (AQ)
+  municipality: villalago
+- title: Villetta Barrea (AQ)
+  municipality: villetta-barrea
+- title: Vittorito (AQ)
+  municipality: vittorito

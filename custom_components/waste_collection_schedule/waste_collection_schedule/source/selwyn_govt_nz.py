@@ -1,85 +1,48 @@
 from datetime import date, timedelta
+from typing import Any, ClassVar, final
 
-import requests
-from waste_collection_schedule import (
-    Collection,  # type: ignore[attr-defined]
-    Icons,
+from waste_collection_schedule import recurrence
+from waste_collection_schedule import waste_types as wt
+from waste_collection_schedule.base_source import BaseSource
+from waste_collection_schedule.config_params import street_address
+from waste_collection_schedule.preprocessors import (
+    Compose,
+    Deduplicate,
+    RecurrenceExpander,
+    Schedule,
+    SelectExactMatch,
 )
-from waste_collection_schedule.exceptions import (
-    SourceArgAmbiguousWithSuggestions,
-    SourceArgumentNotFound,
-    SourceArgumentRequired,
+from waste_collection_schedule.service.ArcGis import (
+    ArcGisFeatureParser,
+    ArcGisFeatureRetriever,
 )
+from waste_collection_schedule.transformers import RowTransformer
 
-TITLE = "Selwyn District Council"
-DESCRIPTION = (
-    "Source for Selwyn District Council kerbside waste collection, New Zealand."
-)
-URL = "https://www.selwyn.govt.nz/"
-COUNTRY = "nz"
-TEST_CASES = {
-    # schedule 1 (Friday), with organics
-    "30 Tennyson Street Rolleston": {"address": "30 Tennyson Street Rolleston"},
-    # schedule 2 (Monday), with organics
-    "77 Gerald Street Lincoln": {"address": "77 Gerald Street Lincoln"},
-    # schedule 1 (Tuesday), with organics
-    "15 Meijer Drive Lincoln": {"address": "15 Meijer Drive Lincoln"},
-    # schedule 1 (Thursday), with organics
-    "22 Mclaughlins Road Darfield": {"address": "22 Mclaughlins Road Darfield"},
-    # schedule 2 (Monday), no organics service
-    "156 Leeston Road Springston": {"address": "156 Leeston Road Springston"},
-}
+# Selwyn's ArcGIS layer is queried with an address-prefix `where` clause, so a
+# short fragment can come back holding several distinct properties' rows.
+# ``SelectExactMatch`` keeps the rows of the one property the address names (and
+# asks the user to disambiguate when it names none of them), each remaining row
+# describes its own round's weekday and cadence, and ``Deduplicate`` collapses
+# the several red-bin charges a property is billed for into one rubbish round.
 
-HOW_TO_GET_ARGUMENTS_DESCRIPTION = {
-    "en": "Enter your address exactly as it appears in the address search on "
-    "Selwyn District Council's collection days and routes page, e.g. "
-    "'30 Tennyson Street Rolleston'."
-}
-
-PARAM_TRANSLATIONS = {
-    "en": {
-        "address": "Address",
-    }
-}
-
-PARAM_DESCRIPTIONS = {
-    "en": {
-        "address": "Street address within the Selwyn District, e.g. "
-        "'30 Tennyson Street Rolleston'.",
-    }
-}
-
-API_URL = (
+FEATURE_URL = (
     "https://gis.selwyn.govt.nz/arcgis/rest/services/SDC_Public/"
-    "Refuse_address/MapServer/0/query"
+    "Refuse_address/MapServer/0"
 )
 
-# Waste-type labels.
+# Waste-type keys emitted by _describe -> canonical WasteType.
 RUBBISH = "Rubbish"
 RECYCLING = "Recycling"
-ORGANIC = "Organics"
+ORGANICS = "Organics"
 
-ICON_MAP = {
-    RUBBISH: Icons.GENERAL_WASTE,
-    RECYCLING: Icons.RECYCLING,
-    ORGANIC: Icons.ORGANIC,
+_TYPE_MAP = {
+    RUBBISH: wt.GENERAL_WASTE,
+    RECYCLING: wt.RECYCLABLES,
+    ORGANICS: wt.ORGANIC,
 }
 
-# Number of weeks of collections to generate.
+# Number of weeks of collections to generate (matches the legacy default).
 WEEKS_AHEAD = 8
-
-# Cap the disambiguation suggestions: a prefix match can return many properties.
-MAX_SUGGESTIONS = 10
-
-WEEKDAYS = {
-    "monday": 0,
-    "tuesday": 1,
-    "wednesday": 2,
-    "thursday": 3,
-    "friday": 4,
-    "saturday": 5,
-    "sunday": 6,
-}
 
 # Reference date for the council's two-weekly recycling cycle: a "week 1" Sunday.
 # Matches the anchor used by the council's own collection-day look-up widget.
@@ -97,102 +60,89 @@ def _label_for_charge(charge_type: str) -> str:
     if charge == "recycling":
         return RECYCLING
     if charge == "organic":
-        return ORGANIC
+        return ORGANICS
     return RUBBISH
 
 
 def _recycling_week(d: date) -> int:
-    """Return the council's recycling-cycle week number (1 or 2) for a date.
-
-    Rubbish and organics are collected weekly; only recycling is fortnightly. A
-    property's recycling is collected in the weeks whose number equals its
-    ``COLLECTION_SCHEDULE``. The week number alternates every 7 days from
-    ``RECYCLING_ANCHOR`` -- the same calculation the council's website performs.
-    """
+    """Return the council's recycling-cycle week number (1 or 2) for a date."""
     return ((d - RECYCLING_ANCHOR).days // 7) % 2 + 1
 
 
-class Source:
-    def __init__(self, address: str):
-        self._address: str = address.strip()
+def _where(address: str, **_: Any) -> str:
+    escaped = address.lower().replace("'", "''")
+    return f"LOWER(Address_full) LIKE '{escaped}%'"
 
-    def fetch(self) -> list[Collection]:
-        if not self._address:
-            raise SourceArgumentRequired(
-                "address", "a street address within the Selwyn District is required"
-            )
 
-        # Case-insensitive prefix match on the full address. Escape single
-        # quotes for the ArcGIS SQL-style ``where`` clause.
-        escaped = self._address.lower().replace("'", "''")
-        params = {
-            "f": "json",
-            "where": f"LOWER(Address_full) LIKE '{escaped}%'",
-            "outFields": "ChargeType,COLLECTION_SCHEDULE,COLLECTION_DAY,Address_full",
-            "returnGeometry": "false",
-            # Cap the response: a short prefix can match many properties. We rely
-            # on the ambiguity error below to prompt the user for a longer prefix.
-            "resultRecordCount": 200,
-        }
+def _describe(attrs: dict, source):
+    """One charge row -> its round's weekday and cadence."""
+    # Bound the projection to the same fixed [today, today + WEEKS_AHEAD*7)
+    # window the legacy day-by-day loop used, rather than a fixed occurrence
+    # count, so a fortnightly recycling cadence and the weekly streams cover
+    # exactly the same span.
+    window_end = date.today() + timedelta(days=WEEKS_AHEAD * 7 - 1)
+    weekday = recurrence.weekday(attrs.get("COLLECTION_DAY") or "")
+    if weekday is None:
+        return
+    label = _label_for_charge(attrs.get("ChargeType", ""))
+    start = recurrence.next_weekday(weekday)
+    if label == RECYCLING:
+        # Only the recycling row carries a meaningful schedule ("1"/"2"): which
+        # half of the council's two-weekly cycle this property is collected in.
+        schedule = (attrs.get("COLLECTION_SCHEDULE") or "").strip()
+        if schedule not in ("1", "2"):
+            return
+        if _recycling_week(start) != int(schedule):
+            start += timedelta(weeks=1)
+        yield Schedule(label, start, recurrence.FORTNIGHTLY, until=window_end)
+    else:
+        yield Schedule(label, start, recurrence.WEEKLY, until=window_end)
 
-        r = requests.get(API_URL, params=params, timeout=30)
-        r.raise_for_status()
-        features = r.json().get("features", [])
-        if not features:
-            raise SourceArgumentNotFound("address", self._address)
 
-        # A short fragment can match several distinct properties. ArcGIS result
-        # ordering is not guaranteed, so don't silently pick one. If the user's
-        # input is itself an exact (case-insensitive) full address, use it even
-        # when other properties share it as a prefix; otherwise ask the user to
-        # disambiguate with the matching addresses.
-        matched = sorted({f["attributes"]["Address_full"] for f in features})
-        if len(matched) > 1:
-            exact = [a for a in matched if a.lower() == self._address.lower()]
-            if not exact:
-                raise SourceArgAmbiguousWithSuggestions(
-                    "address", self._address, matched[:MAX_SUGGESTIONS]
-                )
-            target = exact[0]
-        else:
-            target = matched[0]
-        features = [
-            f for f in features if f["attributes"].get("Address_full") == target
-        ]
+@final
+class Source(BaseSource):
+    TITLE = "Selwyn District Council"
+    DESCRIPTION = (
+        "Source for Selwyn District Council kerbside waste collection, New Zealand."
+    )
+    URL = "https://www.selwyn.govt.nz/"
+    COUNTRY = "nz"
+    RAISE_ON_EMPTY = True
 
-        # Collapse the feature rows into one entry per waste-type label. Each
-        # property has at most one rubbish, one recycling and one organics charge.
-        bins: dict[str, dict] = {}
-        for feature in features:
-            attrs = feature["attributes"]
-            day = (attrs.get("COLLECTION_DAY") or "").strip().lower()
-            if day not in WEEKDAYS:
-                continue
-            label = _label_for_charge(attrs.get("ChargeType", ""))
-            schedule = (attrs.get("COLLECTION_SCHEDULE") or "").strip()
-            info = bins.setdefault(label, {"weekday": WEEKDAYS[day], "schedule": ""})
-            # Only the recycling row carries a meaningful schedule ("1"/"2").
-            if schedule in ("1", "2"):
-                info["schedule"] = schedule
+    TEST_CASES: ClassVar[dict] = {
+        # schedule 1 (Friday), with organics
+        "30 Tennyson Street Rolleston": {"address": "30 Tennyson Street Rolleston"},
+        # schedule 2 (Monday), with organics
+        "77 Gerald Street Lincoln": {"address": "77 Gerald Street Lincoln"},
+        # schedule 1 (Tuesday), with organics
+        "15 Meijer Drive Lincoln": {"address": "15 Meijer Drive Lincoln"},
+        # schedule 1 (Thursday), with organics
+        "22 Mclaughlins Road Darfield": {"address": "22 Mclaughlins Road Darfield"},
+        # schedule 2 (Monday), no organics service
+        "156 Leeston Road Springston": {"address": "156 Leeston Road Springston"},
+    }
 
-        if not bins:
-            raise SourceArgumentNotFound("address", self._address)
+    PARAMS = (street_address(),)
 
-        today = date.today()
-        entries: list[Collection] = []
-        for offset in range(WEEKS_AHEAD * 7):
-            day = today + timedelta(days=offset)
-            for label, info in bins.items():
-                if day.weekday() != info["weekday"]:
-                    continue
-                # Rubbish and organics are weekly; recycling is fortnightly and
-                # only falls in the weeks matching the property's schedule.
-                if label == RECYCLING:
-                    schedule = info["schedule"]
-                    if schedule not in ("1", "2"):
-                        continue
-                    if _recycling_week(day) != int(schedule):
-                        continue
-                entries.append(Collection(day, label, ICON_MAP[label]))
+    HOWTO: ClassVar[dict] = {
+        "en": (
+            "Enter your address exactly as it appears in the address search on "
+            "Selwyn District Council's collection days and routes page, e.g. "
+            "'30 Tennyson Street Rolleston'."
+        ),
+    }
 
-        return entries
+    retrieve = ArcGisFeatureRetriever(
+        FEATURE_URL,
+        where=_where,
+        out_fields="ChargeType,COLLECTION_SCHEDULE,COLLECTION_DAY,Address_full",
+    )
+    parse = ArcGisFeatureParser(argument="address")
+    preprocess = Compose(
+        SelectExactMatch(
+            argument="address", key=lambda attrs: attrs.get("Address_full")
+        ),
+        RecurrenceExpander(_describe),
+        Deduplicate(),
+    )
+    transform = RowTransformer(type_value_map=_TYPE_MAP)

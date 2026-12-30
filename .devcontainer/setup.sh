@@ -12,8 +12,18 @@ python3 -m pip install --upgrade pip setuptools wheel
 echo "==> Installing project requirements (requirements.txt)"
 python3 -m pip install -r requirements.txt
 
-echo "==> Installing development tooling (pre-commit, pytest)"
-python3 -m pip install pre-commit pytest
+# freezegun is a hard import in tests/cassette.py, so the offline fixture tests
+# cannot even be collected without it. CI installs it explicitly rather than via
+# requirements.txt, so install it here too.
+echo "==> Installing development tooling (pre-commit, pytest, freezegun)"
+python3 -m pip install pre-commit pytest pytest-asyncio freezegun
+
+# The CI "minimum" lane pins the oldest supported Home Assistant. Install the
+# same pins here so this container reproduces that lane, and so the tests that
+# import homeassistant (test_config_flow.py, test_fetch_retry.py and friends)
+# can actually run locally instead of failing to collect.
+echo "==> Installing Home Assistant (CI minimum lane pins)"
+python3 -m pip install "homeassistant==2024.4.0" "josepy<2"
 
 # Standalone linters/formatters so they can be run directly from the terminal
 # (e.g. `ruff check .`, `bandit -c tests/bandit.yaml -r .`, `mypy ...`).

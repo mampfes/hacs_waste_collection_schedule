@@ -1,27 +1,27 @@
-from waste_collection_schedule import Collection, Icons  # type: ignore[attr-defined]
-from waste_collection_schedule.service.SiteparkIES import SiteparkIES, match_icon
+"""Landkreis Wittmund waste calendar (Sitepark IES platform).
 
-TITLE = "Landkreis Wittmund"
-DESCRIPTION = "Source for Landkreis Wittmund waste collection."
-URL = "https://www.landkreis-wittmund.de"
-COUNTRY = "de"
-TEST_CASES = {
-    "CityWithoutStreet": {
-        "ort": "Werdum",
-    },
-    "CityWithStreet": {
-        "ort": "Werdum",
-        "strasse": "alle Straßen",
-    },
-    # legacy parameter names must keep working
-    "Legacy city/street": {
-        "city": "Werdum",
-        "street": "alle Straßen",
-    },
-}
+Most Sitepark IES installations resolve a pois from a static, construction-time
+``refid`` (or none at all). Wittmund's instead requires a *dynamic*
+per-request refid, looked up from the live ``<select id="sf_locid">`` dropdown
+on the collection calendar page for the Ort the user entered, then used to
+resolve the street to a pois. The shared ``SiteparkIESRetriever`` covers that
+with ``refid_page_url``, so this source is a plain composition of shared steps.
+"""
 
-API_URL = "https://www.landkreis-wittmund.de/Leben-Wohnen/Wohnen/Abfall/Abfuhrkalender/"
-DOWNLOAD_PARAMS = {
+from typing import ClassVar, final
+
+from waste_collection_schedule import parsers
+from waste_collection_schedule import waste_types as wt
+from waste_collection_schedule.base_source import BaseSource
+from waste_collection_schedule.config_params import district, street
+from waste_collection_schedule.service.SiteparkIES import SiteparkIESRetriever
+from waste_collection_schedule.transformers import ICSTransformer
+
+_BASE_URL = "https://www.landkreis-wittmund.de"
+_API_URL = (
+    "https://www.landkreis-wittmund.de/Leben-Wohnen/Wohnen/Abfall/Abfuhrkalender/"
+)
+_DOWNLOAD_PARAMS = {
     "ArtID[0]": "3105.1",
     "ArtID[1]": "1.4",
     "ArtID[2]": "1.2",
@@ -31,34 +31,44 @@ DOWNLOAD_PARAMS = {
 }
 
 
-ICON_MAP = {
-    "Baum- und Strauchschnitt": Icons.GARDEN,
-    "Biotonne": Icons.BIO_KITCHEN,
-    "Papier": Icons.PAPER,
-    "Restabfall": Icons.GENERAL_WASTE,
-    "Wertstoff": Icons.RECYCLING,
-}
+@final
+class Source(BaseSource):
+    TITLE = "Landkreis Wittmund"
+    DESCRIPTION = "Source for Landkreis Wittmund waste collection."
+    URL = _BASE_URL
+    COUNTRY = "de"
+    WASTE_TYPES: ClassVar[list] = [
+        wt.GARDEN_WASTE,
+        wt.GENERAL_WASTE,
+        wt.ORGANIC,
+        wt.PAPER,
+        wt.RECYCLABLES,
+    ]
 
-PARAM_TRANSLATIONS = {
-    "de": {
-        "ort": "Ort",
-        "strasse": "Straße",
+    TEST_CASES: ClassVar[dict] = {
+        "CityWithoutStreet": {"ort": "Werdum"},
+        "CityWithStreet": {"ort": "Werdum", "strasse": "alle Straßen"},
     }
-}
 
+    PARAMS = (
+        district("ort"),
+        street("strasse", optional=True),
+    )
 
-class Source:
-    def __init__(self, ort=None, strasse=None, city=None, street=None):
-        # ``city`` / ``street`` are the legacy parameter names.
-        self._ort = ort or city
-        self._strasse = strasse or street
-        self._sitepark = SiteparkIES(URL, download_params=DOWNLOAD_PARAMS)
+    RAISE_ON_EMPTY = True
 
-    def fetch(self):
-        refid = self._sitepark.resolve_refid(self._ort, API_URL)
-        pois = self._sitepark.get_pois(strasse=self._strasse, refid=refid)
-        dates = self._sitepark.fetch_ics(pois)
-        return [
-            Collection(date, waste_type, match_icon(waste_type, ICON_MAP))
-            for date, waste_type in dates
-        ]
+    retrieve = SiteparkIESRetriever(
+        _BASE_URL,
+        refid_page_url=_API_URL,
+        download_params=_DOWNLOAD_PARAMS,
+    )
+    parse = parsers.IcsParser()
+    # "Baum- und Strauchschnitt", "Biotonne", "Papiertonne" and "Wertstofftonne"
+    # already auto-resolve against the shared vocabulary; "Restabfalltonne"
+    # doesn't match an alias exactly (the shared aliases use the bare
+    # "restabfall" form), so it needs an explicit map.
+    transform = ICSTransformer(
+        type_value_map={
+            "Restabfalltonne": wt.GENERAL_WASTE,
+        }
+    )

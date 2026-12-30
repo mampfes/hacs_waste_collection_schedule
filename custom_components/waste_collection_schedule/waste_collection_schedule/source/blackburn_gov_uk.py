@@ -1,56 +1,77 @@
-from datetime import date
+from typing import ClassVar, final
 
-import requests
-from bs4 import BeautifulSoup
-from waste_collection_schedule import Collection, Icons  # type: ignore[attr-defined]
-from waste_collection_schedule.exceptions import SourceArgumentNotFound
+from waste_collection_schedule import parsers
+from waste_collection_schedule import waste_types as wt
+from waste_collection_schedule.base_source import BaseSource
+from waste_collection_schedule.config_params import uprn
+from waste_collection_schedule.retrievers import HttpGetRetriever
+from waste_collection_schedule.transformers import ICSTransformer
 
-TITLE = "Blackburn with Darwen Borough Council"
-DESCRIPTION = "Source for the waste collection schedule on blackburn.gov.uk, Blackburn with Darwen Borough Council, UK."
-URL = "https://blackburn.gov.uk/waste-collection-schedule"
-TEST_CASES = {
-    "Test_001": {"uprn": "10091617919"},
-    "Test_002": {"uprn": "100010732130"},
-    "Test_003": {"uprn": 100010729702},
-    "Test_004": {"uprn": 100010751876},
-}
+# MyBins was retired in December 2026. The council now serves each property's
+# calendar as an iCalendar download from the waste collection page, with one
+# VEVENT series per bin, keyed by UPRN. The feed also carries a one-off
+# "Download your bin collection calendar" reminder, which is not a collection
+# and is dropped by the type map.
 
-ICON_MAP = {
-    "Burgundy": Icons.GENERAL_WASTE,
-    "Grey": Icons.RECYCLING,
-    "Blue": Icons.PAPER,
-}
-
-VIEW_URL = URL + "/view/{uprn}"
+_ICS_URL = "https://blackburn.gov.uk/waste-collection-schedule/download"
 
 
-class Source:
-    def __init__(self, uprn: str):
-        self._uprn = str(uprn)
+def _has_events(response, source) -> bool:
+    """True when the feed actually lists collections.
 
-    def fetch(self) -> list[Collection]:
-        r = requests.get(VIEW_URL.format(uprn=self._uprn), timeout=30)
-        r.raise_for_status()
+    An unknown UPRN answers 200 with a valid but empty VCALENDAR, so the status
+    code cannot tell a typo from a property with no rounds scheduled.
+    """
+    return "BEGIN:VEVENT" in response.text
 
-        soup = BeautifulSoup(r.text, "html.parser")
 
-        entries: list[Collection] = []
-        for day in soup.select("li.waste-collection__day"):
-            collection_date = day.select_one("time[datetime]")
-            colour = day.select_one(".waste-collection__day--colour-label")
-            if collection_date is None or colour is None:
-                continue
+@final
+class Source(BaseSource):
+    TITLE = "Blackburn with Darwen Borough Council"
+    DESCRIPTION = "Source for the waste collection calendar on blackburn.gov.uk, Blackburn with Darwen Borough Council, UK."
+    URL = "https://blackburn.gov.uk/waste-collection-schedule"
+    COUNTRY = "uk"
+    RAISE_ON_EMPTY = True
 
-            bin_type = f"{colour.get_text(strip=True).capitalize()} bin"
-            entries.append(
-                Collection(
-                    date=date.fromisoformat(collection_date["datetime"]),
-                    t=bin_type,
-                    icon=ICON_MAP.get(bin_type.split(" ")[0]),
-                )
-            )
+    WASTE_TYPES: ClassVar[list] = [
+        wt.GENERAL_WASTE,
+        wt.PAPER,
+        wt.RECYCLABLES,
+    ]
 
-        if not entries:
-            raise SourceArgumentNotFound("uprn", self._uprn)
+    TEST_CASES: ClassVar[dict] = {
+        "Test_001": {"uprn": "10091617919"},
+        "Test_002": {"uprn": "100010732130"},
+        "Test_003": {"uprn": 100010729702},
+        "Test_004": {"uprn": 100010751876},
+    }
 
-        return entries
+    ERROR_TEST_CASES: ClassVar[dict] = {
+        "Unknown UPRN": {"uprn": "999999999999"},
+    }
+
+    PARAMS = (uprn(),)
+
+    HOWTO: ClassVar[dict] = {
+        "en": (
+            "Look up your UPRN at https://www.findmyaddress.co.uk/, or search "
+            "your postcode on https://blackburn.gov.uk/waste-collection-schedule "
+            "and copy the number from the 'Add to iCalendar' link."
+        ),
+    }
+
+    retrieve = HttpGetRetriever(url=lambda uprn, **_: f"{_ICS_URL}/{uprn}")
+    parse = parsers.ArgumentGuard(
+        parsers.IcsParser(regex=r"^(\w+) bin\b", min_events=3),
+        argument="uprn",
+        matches=_has_events,
+        hint="check the UPRN in the calendar download link matches the address.",
+    )
+    transform = ICSTransformer(
+        type_value_map={
+            "Burgundy": wt.GENERAL_WASTE,
+            "Grey": wt.RECYCLABLES,
+            "Blue": wt.PAPER,
+            "Download your bin collection calendar": None,
+        }
+    )

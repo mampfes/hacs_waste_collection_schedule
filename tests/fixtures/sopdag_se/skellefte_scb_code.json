@@ -1,0 +1,63 @@
+{
+  "recorded_at": "2026-12-15",
+  "interactions": [
+    {
+      "key": "GET https://sopdag.se/api/v1/search 77551b6014",
+      "method": "GET",
+      "url": "https://sopdag.se/api/v1/search",
+      "final_url": "https://sopdag.se/api/v1/search?kommun=2482&q=Kanalgatan+7%2C+Skellefte%C3%A5",
+      "body": "{\"params\":[[\"kommun\",\"2482\"],[\"q\",\"Kanalgatan 7, Skellefte\u00e5\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "date": "Tue, 15 Dec 2026 12:45:53 GMT",
+        "content-type": "application/json",
+        "cache-control": "public, max-age=300",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "cross-origin-opener-policy": "same-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), interest-cohort=()",
+        "referrer-policy": "same-origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=KGh0CxfCL8Yy7LX7QVM%2FJyc1rCMFzK%2FqDhCMOtO7gKi1%2BbfImNAUa%2BxYEMg85UHThC2JLOY8ERWArRg4vxOddieL%2FB%2B0vxzKZ6uEo5HcU5CbqMUJ2ain%2B4V5vmQ%3D\"}]}",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "content-encoding": "zstd",
+        "server": "cloudflare",
+        "cf-ray": "a6a58c48f937042d-CPH",
+        "alt-svc": "h3=\":443\"; ma=86400"
+      },
+      "content_b64": "eyJoaXRzIjpbeyJzb3VyY2VJZCI6InNrZWxsZWZ0ZWEiLCJyZWYiOiJLYW5hbGdhdGFuIDcsIFNLRUxMRUZURcOFICgxMDAzNTQpIiwibGFiZWwiOiJLYW5hbGdhdGFuIDcsIFNrZWxsZWZ0ZcOlIiwic3RyZWV0IjoiS2FuYWxnYXRhbiA3IiwibG9jYWxpdHkiOiJTa2VsbGVmdGXDpSJ9XSwic3VwcG9ydGVkIjp0cnVlLCJwYXJ0aWFsIjpmYWxzZX0="
+    },
+    {
+      "key": "GET https://sopdag.se/api/v1/schedule 464e411f36",
+      "method": "GET",
+      "url": "https://sopdag.se/api/v1/schedule",
+      "final_url": "https://sopdag.se/api/v1/schedule?source=skelleftea&ref=Kanalgatan+7%2C+SKELLEFTE%C3%85+%28100354%29",
+      "body": "{\"params\":[[\"ref\",\"Kanalgatan 7, SKELLEFTE\u00c5 (100354)\"],[\"source\",\"skelleftea\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "date": "Tue, 15 Dec 2026 12:45:53 GMT",
+        "content-type": "application/json",
+        "cache-control": "private, max-age=600",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "cross-origin-opener-policy": "same-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), interest-cohort=()",
+        "referrer-policy": "same-origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=WB0hR8lvsJUwHNWV1tuco3KCnUdUJ6cGkxh%2B3VbxC6MSsLnrPzBocJ41n1rVnKiFeSVynpwTA8TIC%2FrvQPcWOvU17dem2Nw2c%2FmilE84X6exAR4eGlnWTgAruJE%3D\"}]}",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "content-encoding": "zstd",
+        "server": "cloudflare",
+        "cf-ray": "a6a58c492972042d-CPH",
+        "alt-svc": "h3=\":443\"; ma=86400"
+      },
+      "content_b64": "eyJzY2hlZHVsZSI6eyJzb3VyY2VJZCI6InNrZWxsZWZ0ZWEiLCJyZWYiOiJLYW5hbGdhdGFuIDcsIFNLRUxMRUZURcOFICgxMDAzNTQpIiwiYWRkcmVzcyI6IkthbmFsZ2F0YW4gNywgU2tlbGxlZnRlw6UiLCJjb250YWluZXJzIjpbeyJpZCI6IjEtTWF0YXZmYWxsIiwibGFiZWwiOiJNYXRhdmZhbGwiLCJmcmFjdGlvbnMiOlsibWF0Il0sInNpemVMaXRyZXMiOjE0MCwiZnJlcXVlbmN5VGV4dCI6IlRpc2RhZyB1ZGRhIHZlY2thIiwicGlja3Vwc1BlclllYXIiOjI2LCJwaWNrdXBzIjpbeyJkYXRlIjoiMjAyNi0xMi0xNSIsIm9yaWdpbiI6InNvdXJjZSJ9LHsiZGF0ZSI6IjIwMjYtMTItMjgiLCJvcmlnaW4iOiJzb3VyY2UiLCJtb3ZlZEZyb20iOiIyMDI2LTEyLTI5In0seyJkYXRlIjoiMjAyNy0wMS0xMiIsIm9yaWdpbiI6ImNvbXB1dGVkIn0seyJkYXRlIjoiMjAyNy0wMS0yNiIsIm9yaWdpbiI6ImNvbXB1dGVkIn0seyJkYXRlIjoiMjAyNy0wMi0wOSIsIm9yaWdpbiI6ImNvbXB1dGVkIn0seyJkYXRlIjoiMjAyNy0wMi0yMyIsIm9yaWdpbiI6ImNvbXB1dGVkIn0seyJkYXRlIjoiMjAyNy0wMy0wOSIsIm9yaWdpbiI6ImNvbXB1dGVkIn0seyJkYXRlIjoiMjAyNy0wMy0yMyIsIm9yaWdpbiI6ImNvbXB1dGVkIn0seyJkYXRlIjoiMjAyNy0wNC0wNiIsIm9yaWdpbiI6ImNvbXB1dGVkIn0seyJkYXRlIjoiMjAyNy0wNC0yMCIsIm9yaWdpbiI6ImNvbXB1dGVkIn0seyJkYXRlIjoiMjAyNy0wNS0wNCIsIm9yaWdpbiI6ImNvbXB1dGVkIn0seyJkYXRlIjoiMjAyNy0wNS0xOCIsIm9yaWdpbiI6ImNvbXB1dGVkIn0seyJkYXRlIjoiMjAyNy0wNi0wMSIsIm9yaWdpbiI6ImNvbXB1dGVkIn0seyJkYXRlIjoiMjAyNy0wNi0xNSIsIm9yaWdpbiI6ImNvbXB1dGVkIn0seyJkYXRlIjoiMjAyNy0wNi0yOSIsIm9yaWdpbiI6ImNvbXB1dGVkIn0seyJkYXRlIjoiMjAyNy0wNy0xMyIsIm9yaWdpbiI6ImNvbXB1dGVkIn0seyJkYXRlIjoiMjAyNy0wNy0yNyIsIm9yaWdpbiI6ImNvbXB1dGVkIn0seyJkYXRlIjoiMjAyNy0wOC0xMCIsIm9yaWdpbiI6ImNvbXB1dGVkIn0seyJkYXRlIjoiMjAyNy0wOC0yNCIsIm9yaWdpbiI6ImNvbXB1dGVkIn0seyJkYXRlIjoiMjAyNy0wOS0wNyIsIm9yaWdpbiI6ImNvbXB1dGVkIn0seyJkYXRlIjoiMjAyNy0wOS0yMSIsIm9yaWdpbiI6ImNvbXB1dGVkIn0seyJkYXRlIjoiMjAyNy0xMC0wNSIsIm9yaWdpbiI6ImNvbXB1dGVkIn0seyJkYXRlIjoiMjAyNy0xMC0xOSIsIm9yaWdpbiI6ImNvbXB1dGVkIn0seyJkYXRlIjoiMjAyNy0xMS0wMiIsIm9yaWdpbiI6ImNvbXB1dGVkIn0seyJkYXRlIjoiMjAyNy0xMS0xNiIsIm9yaWdpbiI6ImNvbXB1dGVkIn0seyJkYXRlIjoiMjAyNy0xMS0zMCIsIm9yaWdpbiI6ImNvbXB1dGVkIn1dfSx7ImlkIjoiMC1SZXN0YXZmYWxsIiwibGFiZWwiOiJSZXN0YXZmYWxsIiwiZnJhY3Rpb25zIjpbInJlc3QiXSwic2l6ZUxpdHJlcyI6NjYwLCJmcmVxdWVuY3lUZXh0IjoiTcOlbmRhZyB2YXJqZSB2ZWNrYSIsInBpY2t1cHNQZXJZZWFyIjo1MiwicGlja3VwcyI6W3siZGF0ZSI6IjIwMjYtMTItMjEiLCJvcmlnaW4iOiJzb3VyY2UifSx7ImRhdGUiOiIyMDI2LTEyLTI4Iiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTAxLTA0Iiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTAxLTExIiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTAxLTE4Iiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTAxLTI1Iiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTAyLTAxIiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTAyLTA4Iiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTAyLTE1Iiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTAyLTIyIiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTAzLTAxIiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTAzLTA4Iiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTAzLTE1Iiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTAzLTIyIiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTAzLTI5Iiwib3JpZ2luIjoiY29tcHV0ZWQiLCJob2xpZGF5IjoiQW5uYW5kYWcgcMOlc2sifSx7ImRhdGUiOiIyMDI3LTA0LTA1Iiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTA0LTEyIiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTA0LTE5Iiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTA0LTI2Iiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTA1LTAzIiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTA1LTEwIiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTA1LTE3Iiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTA1LTI0Iiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTA1LTMxIiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTA2LTA3Iiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTA2LTE0Iiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTA2LTIxIiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTA2LTI4Iiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTA3LTA1Iiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTA3LTEyIiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTA3LTE5Iiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTA3LTI2Iiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTA4LTAyIiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTA4LTA5Iiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTA4LTE2Iiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTA4LTIzIiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTA4LTMwIiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTA5LTA2Iiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTA5LTEzIiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTA5LTIwIiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTA5LTI3Iiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTEwLTA0Iiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTEwLTExIiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTEwLTE4Iiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTEwLTI1Iiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTExLTAxIiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTExLTA4Iiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTExLTE1Iiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTExLTIyIiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTExLTI5Iiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTEyLTA2Iiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTEyLTEzIiwib3JpZ2luIjoiY29tcHV0ZWQifSx7ImRhdGUiOiIyMDI3LTEyLTIwIiwib3JpZ2luIjoiY29tcHV0ZWQifV19XSwiZmV0Y2hlZEF0IjoiMjAyNi0xMi0xNVQxMjo0NTo1My45NjlaIn0sInNvdXJjZSI6eyJpZCI6InNrZWxsZWZ0ZWEiLCJuYW1lIjoiU2tlbGxlZnRlw6Uga29tbXVuIiwid2Vic2l0ZSI6Imh0dHBzOi8vc2tlbGxlZnRlYS5zZS9pbnZhbmFyZS9zdGFydHNpZGEvYnlnZ2EtYm8tb2NoLW1pbGpvL2F2ZmFsbC1vY2gtYXRlcnZpbm5pbmcvc29waGFtdG5pbmctLS1uYXItdG9tcy1zb3Bvcm5hIiwiaG9saWRheVBvbGljeSI6Im1vdmVzIiwid2VlazUzIjp7InJ1bGUiOiJzdGVwIiwidXJsIjoiaHR0cHM6Ly9za2VsbGVmdGVhLnNlL2ludmFuYXJlL3N0YXJ0c2lkYS9ieWdnYS1iby1vY2gtbWlsam8vYXZmYWxsLW9jaC1hdGVydmlubmluZy9zb3BoYW10bmluZy0tLW5hci10b21zLXNvcG9ybmEiLCJjaGVja2VkIjoiMjAyNi0xMi0wNyJ9fSwia29tbXVuIjoiMjQ4MiJ9"
+    }
+  ]
+}

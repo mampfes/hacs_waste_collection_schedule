@@ -1,147 +1,158 @@
+"""PreZero waste collection calendar network (abfallkalender.prezero.network).
+
+Composes: :class:`~waste_collection_schedule.retrievers.FanOutRetriever`. The
+address is resolved once in the retriever's ``prepare`` step (a POST that 302s
+to a URL carrying the street id, with an HTML meta-refresh fallback for
+deployments that redirect that way instead), and the calendar is then split
+across one ICS download per year, which is what the fan-out's targets are.
+Both years are always fetched and both must succeed, so this is a fan-out over
+a fixed target list rather than a
+:class:`~waste_collection_schedule.retrievers.YearlyRetriever`, whose second
+year is deliberately best-effort.
+"""
+
 import re
 from datetime import datetime
+from typing import ClassVar, final
 
-import requests
-from waste_collection_schedule import Collection, Icons  # type: ignore[attr-defined]
+from waste_collection_schedule import parsers, retrievers
+from waste_collection_schedule import waste_types as wt
+from waste_collection_schedule.base_source import BaseSource
+from waste_collection_schedule.config_params import house_number, street, text_field
 from waste_collection_schedule.exceptions import SourceArgumentNotFound
-from waste_collection_schedule.service.ICS import ICS
+from waste_collection_schedule.field_terms import CITY
+from waste_collection_schedule.regions import region
+from waste_collection_schedule.transformers import ICSTransformer
 
-TITLE = "PreZero"
-DESCRIPTION = "Source for PreZero waste collection calendar"
-URL = "https://abfallkalender.prezero.network"
-COUNTRY = "de"
-
-EXTRA_INFO = [
-    {
-        "title": "Bad Oeynhausen",
-        "url": "https://abfallkalender.prezero.network/bad-oeynhausen",
-        "default_params": {"city": "bad-oeynhausen"},
-    },
-]
-
-TEST_CASES = {
-    "Bad Oeynhausen Aalstraße": {
-        "street": "Aalstraße",
-        "house_number": "1",
-    },
-    "Bad Oeynhausen Ackerstraße": {
-        "street": "Ackerstraße",
-        "house_number": "2",
-    },
-}
-
-ICON_MAP = {
-    "Biotonne": Icons.BIO_KITCHEN,
-    "Gelbe Tonne": Icons.PLASTIC_PACKAGING,
-    "Restmülltonne": Icons.GENERAL_WASTE,
-    "Restmülltonne 4-wl.": Icons.GENERAL_WASTE,
-    "Papiertonne": Icons.PAPER,
-    "Schadstoffsammlung": Icons.HAZARDOUS,
-}
-
-PARAM_TRANSLATIONS = {
-    "de": {
-        "city": "Stadt",
-        "street": "Straße",
-        "house_number": "Hausnummer",
-    },
-    "en": {
-        "city": "City",
-        "street": "Street",
-        "house_number": "House Number",
-    },
-}
-
-PARAM_DESCRIPTIONS = {
-    "de": {
-        "city": "Stadt-Kennung (Standard und einzig unterstützter Wert: 'bad-oeynhausen')",
-        "street": "Straßenname (z.B. 'Aalstraße')",
-        "house_number": "Hausnummer (z.B. '1')",
-    },
-    "en": {
-        "city": "City identifier (default and only supported value: 'bad-oeynhausen')",
-        "street": "Street name (e.g. 'Aalstraße')",
-        "house_number": "House number (e.g. '1')",
-    },
-}
-
-HOW_TO_GET_ARGUMENTS_DESCRIPTION = {
-    "de": "Geben Sie Ihre Straße und Hausnummer ein. Diese Quelle unterstützt derzeit nur Bad Oeynhausen.",
-    "en": "Enter your street and house number. This source currently only supports Bad Oeynhausen.",
-}
+_BASE_URL = "https://abfallkalender.prezero.network"
+_REDIRECT_STATUSES = (301, 302, 303, 307, 308)
+_META_REFRESH_RE = re.compile(r'url=[\'"]?([^\'" >]+)')
+_STREET_ID_RE = re.compile(r"/calendar/(\d+)/")
 
 
-class Source:
-    def __init__(self, street: str, house_number: str, city: str = "bad-oeynhausen"):
-        self._city = city
-        self._street = street
-        self._house_number = house_number
-        self._ics = ICS()
+def _street_id_from_redirect(r, street: str, **_) -> str:
+    """The fan-out's prepare step: address -> the site's own street id.
 
-    def fetch(self) -> list[Collection]:
-        # Step 1: Submit form to get redirect with street_id
-        base_url = f"https://abfallkalender.prezero.network/{self._city}"
-        form_data = {"street": self._street, "houseNo": self._house_number}
+    The id is only ever handed back in the redirect target, so the redirect is
+    read rather than followed. A deployment that redirects with an HTML
+    meta-refresh instead of a ``Location`` header is read the same way.
+    """
+    street_name = street
 
-        # Submit form
-        r = requests.post(base_url, data=form_data, allow_redirects=False)
+    if r.status_code not in _REDIRECT_STATUSES:
+        raise SourceArgumentNotFound(
+            "street",
+            street_name,
+            "Street not found. Please verify the street name is correct and "
+            "matches exactly as shown on the PreZero website.",
+        )
 
-        # Check if redirect was returned
-        if r.status_code not in (301, 302, 303, 307, 308):
-            # If no redirect, the street or house number might be invalid
-            raise SourceArgumentNotFound(
-                "street",
-                self._street,
-                "Street not found. Please verify the street name is correct and matches exactly as shown on the PreZero website.",
-            )
+    location = r.headers.get("Location")
+    if not location and "http-equiv" in r.text and "refresh" in r.text.lower():
+        match = _META_REFRESH_RE.search(r.text)
+        if match:
+            location = match.group(1)
+    if not location:
+        raise SourceArgumentNotFound(
+            "street",
+            street_name,
+            "Could not determine calendar URL. Please verify your street and "
+            "house number.",
+        )
 
-        # Extract redirect location
-        location = r.headers.get("Location")
-        if not location:
-            # Check if there's a meta refresh redirect in the HTML
-            if "http-equiv" in r.text and "refresh" in r.text.lower():
-                # Parse meta refresh: <meta http-equiv="refresh" content="0;url='/path'" />
-                match = re.search(r'url=[\'"]?([^\'" >]+)', r.text)
-                if match:
-                    location = match.group(1)
+    match = _STREET_ID_RE.search(location)
+    if not match:
+        raise SourceArgumentNotFound(
+            "street",
+            street_name,
+            "Could not extract street ID from response. The street name "
+            "might be incorrect.",
+        )
+    return match.group(1)
 
-        if not location:
-            raise SourceArgumentNotFound(
-                "street",
-                self._street,
-                "Could not determine calendar URL. Please verify your street and house number.",
-            )
 
-        # Extract street_id from redirect URL
-        # Format: /city/calendar/{street_id}/{house_number}?...
-        match = re.search(r"/calendar/(\d+)/", location)
-        if not match:
-            raise SourceArgumentNotFound(
-                "street",
-                self._street,
-                "Could not extract street ID from response. The street name might be incorrect.",
-            )
+def _ical_urls(source, street_id: str) -> list[str]:
+    """One ICS download per calendar year the schedule can span."""
+    city = source.params["city"]
+    house_no = source.params["house_number"]
+    now = datetime.now()
+    return [
+        f"{_BASE_URL}/{city}/download/ical/{street_id}/{house_no}/{year}"
+        for year in (now.year, now.year + 1)
+    ]
 
-        street_id = match.group(1)
 
-        # Step 2: Fetch current and next year's data
-        now = datetime.now()
-        entries = []
+@final
+class Source(BaseSource):
+    TITLE = "PreZero"
+    DESCRIPTION = "Source for PreZero waste collection calendar"
+    URL = _BASE_URL
+    COUNTRY = "de"
 
-        for year in [now.year, now.year + 1]:
-            ical_url = f"https://abfallkalender.prezero.network/{self._city}/download/ical/{street_id}/{self._house_number}/{year}"
+    TEST_CASES: ClassVar[dict] = {
+        "Bad Oeynhausen Aalstraße": {
+            "street": "Aalstraße",
+            "house_number": "1",
+        },
+        "Bad Oeynhausen Ackerstraße": {
+            "street": "Ackerstraße",
+            "house_number": "2",
+        },
+    }
 
-            # Download iCal file
-            r = requests.post(ical_url)
-            r.raise_for_status()
+    REGIONS = (
+        region(
+            "Bad Oeynhausen",
+            url=f"{_BASE_URL}/bad-oeynhausen",
+            city="bad-oeynhausen",
+        ),
+    )
 
-            # Parse iCal
-            dates = self._ics.convert(r.text)
+    PARAMS = (
+        street(field="street"),
+        house_number(field="house_number"),
+        text_field("city", term=CITY, default="bad-oeynhausen"),
+    )
 
-            for d in dates:
-                waste_type = d[1]
-                entries.append(
-                    Collection(date=d[0], t=waste_type, icon=ICON_MAP.get(waste_type))
-                )
+    HOWTO: ClassVar[dict] = {
+        "de": (
+            "Geben Sie Ihre Straße und Hausnummer ein. Diese Quelle "
+            "unterstützt derzeit nur Bad Oeynhausen."
+        ),
+        "en": (
+            "Enter your street and house number. This source currently only "
+            "supports Bad Oeynhausen."
+        ),
+    }
 
-        return entries
+    retrieve = retrievers.FanOutRetriever(
+        prepare=retrievers.Lookup(
+            lambda city, **_: f"{_BASE_URL}/{city}",
+            method="POST",
+            data=lambda street, house_number, **_: {
+                "street": street,
+                "houseNo": house_number,
+            },
+            allow_redirects=False,
+            raise_for_status=False,
+            pick=_street_id_from_redirect,
+        ),
+        targets=_ical_urls,
+        # One year's calendar. The download is a POST, with no body.
+        fetch=retrievers.Request(lambda url, street_id, **_: url, method="POST"),
+    )
+    parse = parsers.EachResponse(parsers.IcsParser())
+
+    transform = ICSTransformer(
+        type_value_map={
+            "Biotonne": wt.ORGANIC,
+            "Gelbe Tonne": wt.RECYCLABLES,
+            "Restmülltonne": wt.GENERAL_WASTE,
+            "Restmülltonne 4-wl.": wt.GENERAL_WASTE,
+            "Papiertonne": wt.PAPER,
+            "Schadstoffsammlung": wt.HAZARDOUS,
+            "Biotonne-Reinigung": wt.OTHER,  # bin washing
+            "Biotonnenspülung": wt.OTHER,
+        },
+        carry_raw_label=True,
+    )

@@ -1,0 +1,32 @@
+{
+  "recorded_at": "2026-12-30",
+  "interactions": [
+    {
+      "key": "POST https://map.mohu.hu/api/WasteCalendar/GetWasteCollections 473c7fd29e",
+      "method": "POST",
+      "url": "https://map.mohu.hu/api/WasteCalendar/GetWasteCollections",
+      "final_url": "https://map.mohu.hu/api/WasteCalendar/GetWasteCollections",
+      "body": "{\"body\":{\"city\":\"Budapest\",\"fullYear\":true,\"houseNumber\":\"\",\"referenceDate\":\"2026-01-01\",\"streetName\":\"\",\"zipCode\":\"1114\"}}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "connection": "close, keep-alive",
+        "transfer-encoding": "chunked",
+        "content-encoding": "gzip",
+        "content-security-policy": "default-src 'self' https://maps.googleapis.com https://streetviewpixels-pa.googleapis.com https://lh3.ggpht.com https://khms1.googleapis.com https://khms0.googleapis.com;script-src 'self' 'unsafe-inline' 'unsafe-eval' https://maps.googleapis.com https://streetviewpixels-pa.googleapis.com https://lh3.ggpht.com https://khms1.googleapis.com https://khms0.googleapis.com;style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unicons.iconscout.com/release/v4.0.0/css/line.css;img-src 'self' data: https://maps.gstatic.com https://maps.googleapis.com https://streetviewpixels-pa.googleapis.com https://lh3.ggpht.com https://khms1.googleapis.com https://khms0.googleapis.com;font-src 'self' https://fonts.gstatic.com https://unicons.iconscout.com;connect-src 'self' https://maps.googleapis.com https://maps.gstatic.com https://streetviewpixels-pa.googleapis.com https://lh3.ggpht.com https://khms1.googleapis.com https://khms0.googleapis.com;frame-ancestors 'self' https://demo.hulladekgazdalkodas.artificialgroup.com https://mohu.hu https://repont.hu https://reponthu.kmak.cloud https://demo-mohu.kmak.cloud https://demo-repont.kmak.cloud",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Wed, 30 Dec 2026 06:38:30 GMT",
+        "request-context": "appId=cid-v1:9576ab66-c4d6-4d4c-b4e7-5bd5eca34be9",
+        "set-cookie": "ARRAffinity=21c6b51b5da5a95e0db010dc2335d3d16b8414101db4144d1da1513764f26036;Path=/;HttpOnly;Secure;Domain=mog-weup-ces-mma-app01.azurewebsites.net, ARRAffinitySameSite=21c6b51b5da5a95e0db010dc2335d3d16b8414101db4144d1da1513764f26036;Path=/;HttpOnly;SameSite=None;Secure;Domain=mog-weup-ces-mma-app01.azurewebsites.net",
+        "strict-transport-security": "max-age=2592000",
+        "vary": "Accept-Encoding",
+        "x-powered-by": "ASP.NET"
+      },
+      "content_b64": "eyJ2ZXJzaW9uSWQiOjksInZlcnNpb25Db2RlIjoidjIwMjYxMjI4LTQiLCJsYXN0TW9kaWZpZWQiOiIyMDI2LTEyLTI4VDE0OjMyOjQ4Ljk0MDI0MjkrMDA6MDAiLCJpc1Jlc3VsdCI6ZmFsc2UsImRyb3Bkb3duSXRlbXMiOlsiQmFydMOzayBCw6lsYSDDunQiLCJCb2Nza2FpIMO6dCIsIkJ1a2FyZXN0IHV0Y2EiLCJEYXlrYSBHw6Fib3IgdXRjYSIsIkVzesOpayB1dGNhIiwiRmFkcnVzeiB1dGNhIiwiRmVow6lydsOhcmkgw7p0IiwiRmVueXZlcyBzb3IiLCJIYW16c2Fiw6lnaSDDunQiLCJIaW1meSB1dGNhIiwiS2FuaXpzYWkgdXRjYSIsIkvDoXJvbGkgR8Ohc3DDoXIgdMOpciIsIktlbWVuZXMgdXRjYSIsIkvDtm55dmVzIEd5w7ZyZ3kgdXRjYSIsIktvc3p0b2zDoW55aSBEZXpzxZEgdMOpciIsIkzDqXDDqXMgdXRjYSIsIk1hZ3lhcmkgSXN0dsOhbiB1dGNhIiwiTcOpc3rDtmx5IHV0Y2EiLCJNw7NyaWN6IFpzaWdtb25kIGvDtnJ0w6lyIiwiT3JsYXkgdXRjYSIsIlLFkWYgdXRjYSIsIlJvenNuecOzIHTDqXIiLCJTemFib2xjc2thIE1paMOhbHkgdXRjYSIsIlN6ZW50IEdlbGzDqXJ0IHJha3BhcnQiLCJTemVudCBHZWxsw6lydCB0w6lyIiwiVGFzIHZlesOpciB1dGNhIiwiVWzDoXN6bMOzIHV0Y2EiLCJWw6Fzw6FyaGVseWkgUMOhbCB1dGNhIiwiVmlsbMOhbnlpIMO6dCJdLCJ3YXN0ZUNvbGxlY3Rpb24iOltdfQ=="
+    }
+  ],
+  "expected_error": {
+    "type": "SourceArgumentNotFoundWithSuggestions",
+    "message": "We could not find values for the argument 'street' with the value 'Nincsilyen utca', you may want to use one of the following: ['Bart\u00f3k B\u00e9la \u00fat', 'Bocskai \u00fat', 'Bukarest utca', 'Dayka G\u00e1bor utca', 'Esz\u00e9k utca', 'Fadrusz utca', 'Feh\u00e9rv\u00e1ri \u00fat', 'Fenyves sor', 'Hamzsab\u00e9gi \u00fat', 'Himfy utca', 'Kanizsai utca', 'Kemenes utca', 'Kosztol\u00e1nyi Dezs\u0151 t\u00e9r', 'K\u00e1roli G\u00e1sp\u00e1r t\u00e9r', 'K\u00f6nyves Gy\u00f6rgy utca', 'L\u00e9p\u00e9s utca', 'Magyari Istv\u00e1n utca', 'M\u00e9sz\u00f6ly utca', 'M\u00f3ricz Zsigmond k\u00f6rt\u00e9r', 'Orlay utca', 'Rozsny\u00f3 t\u00e9r', 'R\u0151f utca', 'Szabolcska Mih\u00e1ly utca', 'Szent Gell\u00e9rt rakpart', 'Szent Gell\u00e9rt t\u00e9r', 'Tas vez\u00e9r utca', 'Ul\u00e1szl\u00f3 utca', 'Vill\u00e1nyi \u00fat', 'V\u00e1s\u00e1rhelyi P\u00e1l utca']"
+  }
+}

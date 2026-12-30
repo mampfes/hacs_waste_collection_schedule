@@ -1,0 +1,70 @@
+{
+  "recorded_at": "2026-12-27",
+  "interactions": [
+    {
+      "key": "GET https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates bca8160c13",
+      "method": "GET",
+      "url": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates",
+      "final_url": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?SingleLine=2255+Tyler+Rd%2C+Hoover%2C+AL&outSR=%7B%22wkid%22%3A+4326%7D&maxLocations=1&f=json",
+      "body": "{\"params\":[[\"SingleLine\",\"2255 Tyler Rd, Hoover, AL\"],[\"f\",\"json\"],[\"maxLocations\",\"1\"],[\"outSR\",\"{\\\"wkid\\\": 4326}\"]]}",
+      "status": 200,
+      "encoding": "UTF-8",
+      "headers": {
+        "Date": "Sun, 27 Dec 2026 20:03:39 GMT",
+        "Content-Type": "application/json;charset=UTF-8",
+        "Content-Length": "219",
+        "Connection": "keep-alive",
+        "X-Content-Type-Options": "nosniff",
+        "Server": "ArcGIS Online",
+        "ETag": "\"f3d3577c\"",
+        "Content-Encoding": "gzip",
+        "Cache-Control": "max-age=300",
+        "X-Cached": "MISS",
+        "Vary": "Origin,Accept-Encoding",
+        "Strict-Transport-Security": "max-age=63072000"
+      },
+      "content_b64": "eyJzcGF0aWFsUmVmZXJlbmNlIjp7IndraWQiOjQzMjYsImxhdGVzdFdraWQiOjQzMjZ9LCJjYW5kaWRhdGVzIjpbeyJhZGRyZXNzIjoiMjI1NSBUeWxlciBSZCwgSG9vdmVyLCBBbGFiYW1hLCAzNTIyNiIsImxvY2F0aW9uIjp7IngiOi04Ni44MzcwMzYzMjQxMjMsInkiOjMzLjQxNzkxOTg2NjQ3fSwic2NvcmUiOjEwMCwiYXR0cmlidXRlcyI6e30sImV4dGVudCI6eyJ4bWluIjotODYuODM4MDM2MzI0MTIzLCJ5bWluIjozMy40MTY5MTk4NjY0NywieG1heCI6LTg2LjgzNjAzNjMyNDEyMywieW1heCI6MzMuNDE4OTE5ODY2NDd9fV19"
+    },
+    {
+      "key": "GET https://services8.arcgis.com/LmhR4UJYxC4YhccG/arcgis/rest/services/Hoover_Garbage_Pickup_WFL1/FeatureServer/2/query 1b8fd8bc20",
+      "method": "GET",
+      "url": "https://services8.arcgis.com/LmhR4UJYxC4YhccG/arcgis/rest/services/Hoover_Garbage_Pickup_WFL1/FeatureServer/2/query",
+      "final_url": "https://services8.arcgis.com/LmhR4UJYxC4YhccG/arcgis/rest/services/Hoover_Garbage_Pickup_WFL1/FeatureServer/2/query?outFields=Trashday&returnGeometry=false&f=json&geometry=%7B%22x%22%3A+-86.837036324123%2C+%22y%22%3A+33.41791986647%7D&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&inSR=4326",
+      "body": "{\"params\":[[\"f\",\"json\"],[\"geometry\",\"{\\\"x\\\": -86.837036324123, \\\"y\\\": 33.41791986647}\"],[\"geometryType\",\"esriGeometryPoint\"],[\"inSR\",\"4326\"],[\"outFields\",\"Trashday\"],[\"returnGeometry\",\"false\"],[\"spatialRel\",\"esriSpatialRelIntersects\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "Date": "Sun, 27 Dec 2026 20:03:39 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Content-Length": "282",
+        "Connection": "keep-alive",
+        "Cache-Control": "private, max-age=30, s-maxage=30",
+        "Content-Encoding": "gzip",
+        "Last-Modified": "Thu, 10 Dec 2026 23:29:11 GMT",
+        "ETag": "sd1697_1841221781",
+        "Vary": "X-Esri-Authorization",
+        "x-arcgis-upstream": "us1h08c00-services",
+        "Strict-Transport-Security": "max-age=63072000",
+        "X-ArcGIS-Trace-Id": "20261227T200339Z-17c976748d5twpwvhC1FRAbcm400000014700000000006fs",
+        "x-esri-query-request-units": "2",
+        "x-esri-query-supports-response-cache": "False",
+        "x-esri-tiles-basic-query-mode": "true",
+        "x-esri-tiles-basic-query-type": "Basic",
+        "x-esri-org-request-units-per-min": "usage=5;max=6000",
+        "x-esri-query-geometry-field-name": "Shape",
+        "X-ArcGIS-Correlation-Id": "1966d38f7f62172d",
+        "X-ArcGIS-Instance": "5nxvauy5s00000D",
+        "Request-Context": "appId=cid-v1:aee5d73c-efd8-4362-94ca-2a7baad8dc01",
+        "Access-Control-Expose-Headers": "Request-Context",
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Esri-Authorization",
+        "Access-Control-Allow-Credentials": "true",
+        "x-azure-ref": "20261227T200339Z-17c976748d5twpwvhC1FRAbcm400000014700000000006fs",
+        "x-fd-int-roxy-purgeid": "0",
+        "X-Cache": "PRIVATE_NOSTORE",
+        "Accept-Ranges": "bytes"
+      },
+      "content_b64": "eyJvYmplY3RJZEZpZWxkTmFtZSI6Ik9CSkVDVElEXzEiLCJ1bmlxdWVJZEZpZWxkIjp7Im5hbWUiOiJPQkpFQ1RJRF8xIiwiaXNTeXN0ZW1NYWludGFpbmVkIjp0cnVlfSwiZ2xvYmFsSWRGaWVsZE5hbWUiOiJHbG9iYWxJRCIsImdlb21ldHJ5VHlwZSI6ImVzcmlHZW9tZXRyeVBvbHlnb24iLCJzcGF0aWFsUmVmZXJlbmNlIjp7IndraWQiOjEwMjEwMCwibGF0ZXN0V2tpZCI6Mzg1N30sImZpZWxkcyI6W3sibmFtZSI6IlRyYXNoZGF5IiwidHlwZSI6ImVzcmlGaWVsZFR5cGVTdHJpbmciLCJhbGlhcyI6IlRyYXNoZGF5Iiwic3FsVHlwZSI6InNxbFR5cGVPdGhlciIsImxlbmd0aCI6NTAsImRvbWFpbiI6bnVsbCwiZGVmYXVsdFZhbHVlIjpudWxsfV0sImZlYXR1cmVzIjpbeyJhdHRyaWJ1dGVzIjp7IlRyYXNoZGF5IjoiVHVlc2RheSAvIEZyaWRheSJ9fV19"
+    }
+  ]
+}

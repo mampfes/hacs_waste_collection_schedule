@@ -13,6 +13,36 @@ There are several ways of contributing to this project, including:
 - Helping answer/fix any issues raised
 - Join in with the Home Assistant Community discussion
 
+## Setting Up Your Development Environment
+
+**Use the devcontainer.** Open the repository in VS Code and choose "Reopen in Container" (or use GitHub Codespaces). It provisions Python 3.12, the project requirements, Home Assistant, and the linters pinned to the exact versions CI uses.
+
+This matters more than it sounds. The checks are sensitive to the environment they run in: dependency and type-stub versions differ between operating systems and Python versions, so a local run outside the container can report different errors from CI, in both directions. The container also fixes tooling that does not work on Windows, and installs Home Assistant so the tests that import it can run at all.
+
+Before pushing, run the same checks CI runs:
+
+```bash
+pytest -m "not live"
+pre-commit run --all-files
+```
+
+`-m "not live"` matters. A plain `pytest` also collects the live-provider tests, which fetch real endpoints for hundreds of sources and take well over ten minutes. The gating CI job excludes them, because the offline cassettes under `tests/fixtures/` cover the same ground in seconds. Run `pytest -m live` deliberately when you want the real thing.
+
+`pre-commit run --all-files` is the important one. Running the linters directly (`ruff`, `mypy`, `pyright` and so on) uses whatever versions happen to be on your PATH, while the hooks are pinned. Use the hooks. `pyright` in particular resolves type stubs from the installed dependency set, so a bare run and the hook can disagree about which errors exist.
+
+The container reproduces the CI **minimum** lane, the oldest supported Home Assistant, which is the floor every change must clear. CI also runs a **current** lane on the latest Home Assistant, which can fail on newer transitive dependencies. Reproduce that one on demand:
+
+```bash
+.devcontainer/check-current.sh
+```
+
+If you cannot use the container, everything still works locally, but expect occasional differences from CI and lean on the PR checks.
+
+## Standalone use
+
+To install the core without Home Assistant or export a schedule to iCalendar,
+see [Using the sources without Home Assistant](doc/standalone.md).
+
 ## Adding New Service Providers
 
 ### Fork And Clone The Repository, And Checkout A New Branch
@@ -47,6 +77,11 @@ For more info on forking/cloning a repository, see GitHub's [fork-a-repo](https:
 
 ### The 2 Ways of adding support for a new Service Provider
 
+If you represent a municipality or waste provider and want to publish collection
+dates, start with [the guide to publishing collection schedules](doc/publishing_collection_schedules.md).
+It explains how to publish a public ICS feed that residents can subscribe to
+without a custom source module.
+
 There are 2 ways to add support for a new service provider:
 
 1. [Via the generic ICS source](doc/contributing_ics.md)
@@ -57,6 +92,17 @@ There are 2 ways to add support for a new service provider:
 
    This is the fallback if the preferred way via the generic ICS source doesn't work.
 
+   New dedicated sources should use the `BaseSource` pipeline. You subclass `BaseSource` and declare which standard, reusable steps to use (retrieve, parse, preprocess, transform) as class attributes; for most providers the only source-specific code is `__init__`. This removes most of the boilerplate (no hand-written `fetch()`, no per-source icon map, no manual date parsing) and reuses tested components. The older module-level `fetch()` style still works and powers most of the ~600 existing sources, so a bug fix to one of those does not need converting, but please prefer the pipeline for anything new. The [dedicated source guide](doc/contributing_source.md) is the full reference: the pipeline, the reusable retrievers / parsers / transformers, the canonical waste types, and the reusable service platforms (ArcGIS, RiSKommunal AT, AchieveForms / FirmstepSelfService, IntraMaps, Abfallnavi / regio iT, Sitepark IES, Pozi, WhatBinDay, Sepan, Junker app, A Region, Ecoharmonogram, Cloud9 apps, and the whole ICS platform) worth checking before you write any new code.
+
+### Requirements for pipeline sources
+
+A new or migrated source on the 3.0.0 pipeline must:
+
+1. **Ship a recorded cassette.** Run `python tests/record_fixtures.py <module>` once the source works live, and commit `tests/fixtures/<module>/*.json`. CI replays these offline, so it never depends on a council's website being up.
+2. **Compose shared components.** Build on the components in `waste_collection_schedule/service/`. Do not define a `Retriever`/`Parser` in your source module, do not override `retrieve`, `parse`, `preprocess` or `transform`, and do not call `source.session.get`/`post` from a module-level function handed to a component: that is a retriever whichever way it is spelled. If the platform is missing something your provider needs, add it to the shared component so every provider on that platform gets it.
+
+Both are checked by CI in `tests/test_new_architecture.py`. See `doc/contributing_source.md` for the detail.
+
 ### Example Implementations
 
 If you want to contribute a new source, these existing implementations can be used as practical examples:
@@ -64,6 +110,8 @@ If you want to contribute a new source, these existing implementations can be us
 - **HTML parsing (BeautifulSoup / bs4):** [`birmingham_gov_uk.py`](/custom_components/waste_collection_schedule/waste_collection_schedule/source/birmingham_gov_uk.py)
 - **ICS-based implementation:** [`stadtreinigung_hamburg.py`](/custom_components/waste_collection_schedule/waste_collection_schedule/source/stadtreinigung_hamburg.py)
 - **JSON/API implementation:** [`toronto_ca.py`](/custom_components/waste_collection_schedule/waste_collection_schedule/source/toronto_ca.py)
+
+For the full list of pipeline building blocks and worked pipeline examples, see the [dedicated source guide](doc/contributing_source.md).
 
 ### Using AI coding assistants
 

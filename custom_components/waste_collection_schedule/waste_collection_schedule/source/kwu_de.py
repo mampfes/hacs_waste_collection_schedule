@@ -1,155 +1,132 @@
-from datetime import date
+"""KWU Entsorgung Landkreis Oder-Spree (kwu-entsorgung.de).
 
-import requests
+A four-request HTML-dropdown cascade (city -> street -> object) ending in a
+scraped "ICal herunterladen" download link, whose href sometimes points at the
+provider's internal ``kwu.lokal`` hostname and must be rewritten to the public
+one before it can be fetched. The dropdowns are resolved once, then the
+shared ``YearlyRetriever`` submits the form for the current year and, in
+December, for the next one, scrapes each year's link and downloads its ICS.
+A year KWU has not published yet comes back as an empty calendar.
+"""
+
+from typing import ClassVar, final
+
 from bs4 import BeautifulSoup
-from waste_collection_schedule import Collection, Icons  # type: ignore[attr-defined]
-from waste_collection_schedule.exceptions import (
-    SourceArgumentNotFoundWithSuggestions,
-)
-from waste_collection_schedule.service.ICS import ICS
+from waste_collection_schedule import waste_types as wt
+from waste_collection_schedule.base_source import BaseSource
+from waste_collection_schedule.config_params import city, house_number, street
+from waste_collection_schedule.exceptions import SourceArgumentNotFoundWithSuggestions
+from waste_collection_schedule.parsers import EachResponse, IcsParser
+from waste_collection_schedule.retrievers import Chain, Lookup, Request, YearlyRetriever
+from waste_collection_schedule.transformers import ICSTransformer
 
-TITLE = "KWU Entsorgung Landkreis Oder-Spree"
-DESCRIPTION = "Source for KWU Entsorgung, Germany"
-URL = "https://www.kwu-entsorgung.de/"
-TEST_CASES = {
-    "Erkner": {"city": "Erkner", "street": "Heinrich-Heine-Straße", "number": "11"},
-    "Bad Saarow": {"city": "Bad Saarow", "street": "Ahornallee", "number": 1},
-    "Spreenhagen Feldweg 4": {"city": "Spreenhagen", "street": "Feldweg", "number": 4},
-}
-
-HEADERS = {"user-agent": "Mozilla/5.0 (xxxx Windows NT 10.0; Win64; x64)"}
-ICON_MAP = {
-    "Restabfall": Icons.GENERAL_WASTE,
-    "Gelber Sack": Icons.PLASTIC_PACKAGING,
-    "Papiertonne": Icons.PAPER,
-    "Biotonne": Icons.BIO_KITCHEN,
-}
+_HEADERS = {"user-agent": "Mozilla/5.0 (xxxx Windows NT 10.0; Win64; x64)"}
+_BASE_URL = "https://kalender.kwu-entsorgung.de"
 
 
-PARAM_TRANSLATIONS = {
-    "de": {
-        "city": "Ort",
-        "street": "Straße",
-        "number": "Hausnummer",
+def _find_option(options, value: str, field: str) -> str:
+    normalised = value.strip().lower()
+    labels = []
+    for option in options:
+        text = option.text.strip()
+        labels.append(text)
+        if text.lower() == normalised:
+            return option["value"]
+    raise SourceArgumentNotFoundWithSuggestions(field, value, labels)
+
+
+def _level(argument: str, **request) -> Lookup:
+    """One level of the dropdown cascade: GET it, pick the configured option."""
+    return Lookup(
+        headers=_HEADERS,
+        pick=lambda response, *keys, **params: _find_option(
+            BeautifulSoup(response.text, "html.parser").find_all("option"),
+            str(params[argument]),
+            argument,
+        ),
+        **request,
+    )
+
+
+def _ics_url(response, *keys, number, **_) -> str:
+    """Scrape the ICS download link off the submitted cascade's result page."""
+    ics_url = None
+    for link in BeautifulSoup(response.text, "html.parser").find_all("a"):
+        if "ICal herunterladen" in link.text:
+            ics_url = str(link["href"])
+            break
+    if ics_url is None:
+        raise SourceArgumentNotFoundWithSuggestions("number", str(number), [])
+
+    # The link is sometimes emitted with the provider's internal hostname.
+    if "kwu.lokal" in ics_url:
+        ics_url = ics_url.replace("http://kalender.kwu.lokal", _BASE_URL)
+    return ics_url
+
+
+@final
+class Source(BaseSource):
+    TITLE = "KWU Entsorgung Landkreis Oder-Spree"
+    DESCRIPTION = "Source for KWU Entsorgung, Germany"
+    URL = "https://www.kwu-entsorgung.de/"
+    COUNTRY = "de"
+    SOURCE_CODEOWNERS: ClassVar[list[str]] = ["@ifi1234"]
+    RAISE_ON_EMPTY = True
+    WASTE_TYPES: ClassVar[list] = [
+        wt.GENERAL_WASTE,
+        wt.ORGANIC,
+        wt.PAPER,
+        wt.RECYCLABLES,
+    ]
+
+    TEST_CASES: ClassVar[dict] = {
+        "Erkner": {"city": "Erkner", "street": "Heinrich-Heine-Straße", "number": "11"},
+        "Bad Saarow": {"city": "Bad Saarow", "street": "Ahornallee", "number": 1},
+        "Spreenhagen Feldweg 4": {
+            "city": "Spreenhagen",
+            "street": "Feldweg",
+            "number": 4,
+        },
     }
-}
 
+    PARAMS = (
+        city(field="city"),
+        street(field="street"),
+        house_number(field="number"),
+    )
 
-class Source:
-    def __init__(self, city, street, number):
-        self._city = city.strip().lower()
-        self._street = street.strip().lower()
-        self._number = str(number).lower().strip()
-        self._ics = ICS()
-
-    def fetch(self):
-        session = requests.Session()
-
-        r = requests.get(
-            "https://kalender.kwu-entsorgung.de", headers=HEADERS, verify=True
-        )
-
-        parsed_html = BeautifulSoup(r.text, "html.parser")
-        Orte = parsed_html.find_all("option")
-
-        OrtValue = None
-        for Ort in Orte:
-            if self._city == Ort.text.strip().lower():
-                OrtValue = Ort["value"]
-                break
-        if OrtValue is None:
-            raise SourceArgumentNotFoundWithSuggestions(
-                "city", self._city, [o.text.strip() for o in Orte]
-            )
-
-        r = requests.get(
-            "https://kalender.kwu-entsorgung.de/kal_str2ort.php",
-            params={"ort": OrtValue},
-            headers=HEADERS,
-            verify=True,
-        )
-
-        parsed_html = BeautifulSoup(r.text, "html.parser")
-        Strassen = parsed_html.find_all("option")
-
-        StrasseValue = None
-        for Strasse in Strassen:
-            if self._street == Strasse.text.strip().lower():
-                StrasseValue = Strasse["value"]
-                break
-        if StrasseValue is None:
-            raise SourceArgumentNotFoundWithSuggestions(
-                "street", self._street, [s.text.strip() for s in Strassen]
-            )
-
-        r = requests.get(
-            "https://kalender.kwu-entsorgung.de/kal_str2ort.php",
-            params={"ort": OrtValue, "strasse": StrasseValue},
-            headers=HEADERS,
-            verify=True,
-        )
-
-        parsed_html = BeautifulSoup(r.text, "html.parser")
-        objects = parsed_html.find_all("option")
-
-        ObjektValue = None
-        for obj in objects:
-            if self._number == obj.text.lower().strip():
-                ObjektValue = obj["value"]
-                break
-        if ObjektValue is None:
-            raise SourceArgumentNotFoundWithSuggestions(
-                "number", self._number, [o.text.strip() for o in objects]
-            )
-
-        r = requests.post(
-            "https://kalender.kwu-entsorgung.de/kal_uebersicht-2023.php",
-            data={
-                "ort": OrtValue,
-                "strasse": StrasseValue,
-                "objekt": ObjektValue,
-                "jahr": date.today().year,
-            },
-            headers=HEADERS,
-            verify=True,
-        )
-
-        parsed_html = BeautifulSoup(r.text, "html.parser")
-        Links = parsed_html.find_all("a")
-
-        for Link in Links:
-            if "ICal herunterladen" in Link.text:
-                ics_url = Link["href"]
-
-        if ics_url is None:
-            raise Exception("ics url not found")
-
-        if "kwu.lokal" in ics_url:
-            ics_url = ics_url.replace(
-                "http://kalender.kwu.lokal", "https://kalender.kwu-entsorgung.de"
-            )
-
-        # get ics file
-        r = session.get(ics_url, headers=HEADERS, verify=True)
-        r.raise_for_status()
-
-        # parse ics file
-        dates = self._ics.convert(r.text)
-
-        entries = []
-        # for d in dates:
-        #    entries.append(Collection(d[0], d[1]))
-        # return entries
-        for d in dates:
-            waste_type = d[1].strip()
-            next_pickup_date = d[0]
-
-            entries.append(
-                Collection(
-                    date=next_pickup_date,
-                    t=waste_type,
-                    icon=ICON_MAP.get(waste_type),
-                )
-            )
-
-        return entries
+    retrieve = YearlyRetriever(
+        prepare=Chain(
+            _level("city", url=_BASE_URL),
+            _level(
+                "street",
+                url=f"{_BASE_URL}/kal_str2ort.php",
+                params=lambda ort, **_: {"ort": ort},
+            ),
+            _level(
+                "number",
+                url=f"{_BASE_URL}/kal_str2ort.php",
+                params=lambda ort, strasse, **_: {"ort": ort, "strasse": strasse},
+            ),
+        ),
+        fetch=Request(
+            lambda year, ids, ics_url, **_: ics_url,
+            before=(
+                Lookup(
+                    f"{_BASE_URL}/kal_uebersicht-2023.php",
+                    method="POST",
+                    data=lambda year, ids, **_: {
+                        "ort": ids[0],
+                        "strasse": ids[1],
+                        "objekt": ids[2],  # codespell:ignore objekt
+                        "jahr": year,
+                    },
+                    headers=_HEADERS,
+                    pick=_ics_url,
+                ),
+            ),
+            headers=_HEADERS,
+        ),
+    )
+    parse = EachResponse(IcsParser(), skip_failures_from=1)
+    transform = ICSTransformer()

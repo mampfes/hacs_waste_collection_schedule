@@ -1,42 +1,44 @@
-from datetime import datetime
-from html.parser import HTMLParser
+"""RegioEntsorgung Städteregion Aachen (regioentsorgung.de).
 
-import requests
-from waste_collection_schedule import Collection  # type: ignore[attr-defined]
-from waste_collection_schedule.exceptions import (
-    SourceArgumentNotFound,
-    SourceArgumentNotFoundWithSuggestions,
+Demonstrates: an Athos "WasteManagementServlet" wizard that, unlike every other
+Athos deployment in this codebase (see AthosWasteManagementRetriever), does not
+accept known-good field values directly. Each step's own response carries a
+fresh ``<select>`` of the options valid *given the previous choices* (city ->
+its streets -> that street's house numbers), and the value actually submitted
+must be one of those.
+
+That "validate this step's field against the previous step's own response" hook
+is now ``IcsSessionRetriever``'s ``select`` step key, so the whole wizard is six
+step definitions and no source code: each of the first three names the
+``<select>`` to read and the config parameter to resolve against it, and the
+next step's ``data`` submits the provider's own spelling. The last step's
+response *is* the calendar download, which is what leaving ``feed_url`` unset
+says.
+
+The chain runs once per calendar year the schedule can span, so near year-end it
+runs twice (this year, then a best-effort next year), like the hand-written
+``retrieve`` did.
+"""
+
+from typing import ClassVar, final
+
+from waste_collection_schedule import parsers, tls
+from waste_collection_schedule import waste_types as wt
+from waste_collection_schedule.base_source import BaseSource
+from waste_collection_schedule.config_params import house_number, municipality, street
+from waste_collection_schedule.regions import region
+from waste_collection_schedule.service.ICS import IcsFeedsParser, IcsSessionRetriever
+from waste_collection_schedule.transformers import (
+    ICSTransformer,
+    german_bin_label_cleaner,
 )
-from waste_collection_schedule.service.ICS import ICS
 
-TITLE = "RegioEntsorgung Städteregion Aachen"
-DESCRIPTION = "RegioEntsorgung Städteregion Aachen"
-URL = "https://regioentsorgung.de"
-TEST_CASES = {
-    "Merzbrück": {"city": "Würselen", "street": "Merzbrück", "house_number": 200},
-    "Krefelder Straße": {
-        "city": "Würselen",
-        "street": "Krefelder Straße",
-        "house_number": 10,
-    },
-}
+_API_URL = "https://tonnen.regioentsorgung.de/WasteManagementRegioentsorgung/WasteManagementServlet"
+_HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 6.1; Win64; x64)"}
+_APP = "com.athos.kd.regioentsorgung"
 
-API_URL = "https://tonnen.regioentsorgung.de/WasteManagementRegioentsorgung/WasteManagementServlet"
-
-HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 6.1; Win64; x64)",
-}
-
-
-PARAM_TRANSLATIONS = {
-    "de": {
-        "city": "Ort",
-        "street": "Straße",
-        "house_number": "Hausnummer",
-    },
-}
-
-CITIES = [
+# The municipalities RegioEntsorgung serves: one structure, one listing each.
+_CITIES = (
     "Alsdorf",
     "Baesweiler",
     "Eschweiler",
@@ -54,195 +56,137 @@ CITIES = [
     "Stolberg",
     "Vettweiß",
     "Würselen",
-]
-
-EXTRA_INFO = [{"title": city, "default_params": {"city": city}} for city in CITIES]
+)
 
 
-class FormStateParser(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.select_options = {}
-        self._current_select = None
-        self._current_option_value = None
-        self._current_option_text = []
-
-    def _finalize_option(self):
-        if self._current_select is None or self._current_option_value is None:
-            return
-
-        text = " ".join(part.strip() for part in self._current_option_text).strip()
-        self.select_options[self._current_select].append(
-            (self._current_option_value or "", text)
-        )
-        self._current_option_value = None
-        self._current_option_text = []
-
-    def finalize(self):
-        self._finalize_option()
-
-    def handle_starttag(self, tag, attrs):
-        attributes = dict(attrs)
-        if tag == "select" and "name" in attributes:
-            self._finalize_option()
-            self._current_select = attributes["name"]
-            self.select_options.setdefault(self._current_select, [])
-        elif tag == "option" and self._current_select is not None:
-            self._finalize_option()
-            self._current_option_value = attributes.get("value", "")
-            self._current_option_text = []
-
-    def handle_data(self, data):
-        if self._current_option_value is not None:
-            self._current_option_text.append(data)
-
-    def handle_endtag(self, tag):
-        if tag == "option":
-            self._finalize_option()
-        elif tag == "select":
-            self._finalize_option()
-            self._current_select = None
-
-    def get_options(self, field_name):
-        return [
-            text or value
-            for value, text in self.select_options.get(field_name, [])
-            if (text or value)
-        ]
+def _city_changed(city: str, **_: object) -> "dict[str, str]":
+    return {
+        "ApplicationName": f"{_APP}.CheckAbfuhrtermineModel",
+        "SubmitAction": "CITYCHANGED",
+        "Ort": city,
+        "Strasse": "",
+        "Hausnummer": "",
+    }
 
 
-def parse_form_state(content):
-    parser = FormStateParser()
-    parser.feed(content)
-    parser.finalize()
-    parser.close()
-    return parser
+def _street_changed(city: str, street: str, **_: object) -> "dict[str, str]":
+    return {
+        "ApplicationName": f"{_APP}.CheckAbfuhrtermineModel",
+        "SubmitAction": "STREETCHANGED",
+        "Ort": city,
+        "Strasse": street,
+        "Hausnummer": "",
+    }
 
 
-def normalize_option_value(value):
-    return " ".join(str(value).split()).casefold()
+def _year_overview(
+    city: str, street: str, house_number: str, year: int, **_: object
+) -> "dict[str, str]":
+    return {
+        "ApplicationName": f"{_APP}.CheckAbfuhrtermineModel",
+        "SubmitAction": "forward",
+        "Ort": city,
+        "Strasse": street,
+        "Hausnummer": house_number,
+        "Zeitraum": f"Jahresübersicht {year}",
+    }
 
 
-def resolve_option(field_name, value, options):
-    if value in options:
-        return value
+def _confirm(**_: object) -> "dict[str, str]":
+    return {
+        "ApplicationName": f"{_APP}.AbfuhrTerminModel",
+        "SubmitAction": "forward",
+    }
 
-    normalized_options = {normalize_option_value(option): option for option in options}
-    normalized_value = normalize_option_value(value)
 
-    if normalized_value in normalized_options:
-        return normalized_options[normalized_value]
+def _download(**_: object) -> "dict[str, str]":
+    return {
+        "ApplicationName": f"{_APP}.AbfuhrTerminDownloadModel",
+        **{f"ContainerGewaehlt_{i}": "on" for i in range(1, 10)},
+        "ICalErinnerung": "keine Erinnerung",
+        "ICalZeit": "06:00 Uhr",
+        "SubmitAction": "filedownload_ICAL",
+    }
 
-    if options:
-        raise SourceArgumentNotFoundWithSuggestions(field_name, value, options)
-    raise SourceArgumentNotFound(
-        field_name,
-        value,
-        "please check the other address arguments and try again.",
+
+@final
+class Source(BaseSource):
+    TITLE = "RegioEntsorgung Städteregion Aachen"
+    DESCRIPTION = "RegioEntsorgung Städteregion Aachen"
+    URL = "https://regioentsorgung.de"
+    COUNTRY = "de"
+    RAISE_ON_EMPTY = True
+    # The 2-wheel and 4-wheel bins of one stream are often emptied on one day.
+    IGNORE_DUPLICATES_DEFAULT = True
+
+    TEST_CASES: ClassVar[dict] = {
+        "Merzbrück": {"city": "Würselen", "street": "Merzbrück", "house_number": 200},
+        "Krefelder Straße": {
+            "city": "Würselen",
+            "street": "Krefelder Straße",
+            "house_number": 10,
+        },
+        "Rathaus Alsdorf": {
+            "city": "Alsdorf",
+            "street": "Hubertusstraße",
+            "house_number": 17,
+        },
+    }
+
+    REGIONS = tuple(region(name, city=name) for name in _CITIES)
+
+    PARAMS = (
+        municipality(field="city"),
+        street(field="street"),
+        house_number(field="house_number"),
     )
 
+    retrieve = IcsSessionRetriever(
+        headers=_HEADERS,
+        # The host sends its leaf certificate without the intermediates.
+        verify=tls.AIA,
+        steps=[
+            # The first three steps each read the options their own response
+            # offers and resolve one address field against them, so the next
+            # step submits a value this servlet will accept.
+            {
+                "url": _API_URL,
+                "params": {"SubmitAction": "wasteDisposalServices"},
+                "encoding": "utf-8",
+                "select": {"Ort": "city"},
+            },
+            {
+                "url": _API_URL,
+                "method": "POST",
+                "data": _city_changed,
+                "encoding": "utf-8",
+                "select": {"Strasse": "street"},
+            },
+            {
+                "url": _API_URL,
+                "method": "POST",
+                "data": _street_changed,
+                "encoding": "utf-8",
+                "select": {"Hausnummer": "house_number"},
+            },
+            {"url": _API_URL, "method": "POST", "data": _year_overview},
+            {"url": _API_URL, "method": "POST", "data": _confirm},
+            # No feed_url: this step's own response is the ICS download.
+            {"url": _API_URL, "method": "POST", "data": _download},
+        ],
+    )
 
-class Source:
-    def __init__(self, city, street, house_number):
-        self.city = city
-        self.street = street
-        self.house_number = house_number
-        self._ics = ICS()
+    parse = IcsFeedsParser(parsers.IcsParser())
 
-    def fetch(self):
-        now = datetime.now()
-        year = now.year
-        entries = self.get_collection(year)
-        if now.month == 12:
-            entries += self.get_collection(year + 1)
-        return entries
-
-    def get_collection(self, year):
-        # Use a session to keep cookies
-        session = requests.Session()
-
-        payload = {
-            "SubmitAction": "wasteDisposalServices",
-        }
-        r = session.get(API_URL, headers=HEADERS, params=payload)
-        r.raise_for_status()
-        r.encoding = "utf-8"
-
-        form_state = parse_form_state(r.text)
-        city = resolve_option("city", self.city, form_state.get_options("Ort"))
-
-        payload = {
-            "ApplicationName": "com.athos.kd.regioentsorgung.CheckAbfuhrtermineModel",
-            "SubmitAction": "CITYCHANGED",
-            "Ort": city,
-            "Strasse": "",
-            "Hausnummer": "",
-        }
-        r = session.post(API_URL, headers=HEADERS, data=payload)
-        r.raise_for_status()
-        r.encoding = "utf-8"
-
-        form_state = parse_form_state(r.text)
-        street = resolve_option(
-            "street", self.street, form_state.get_options("Strasse")
-        )
-
-        payload = {
-            "ApplicationName": "com.athos.kd.regioentsorgung.CheckAbfuhrtermineModel",
-            "SubmitAction": "STREETCHANGED",
-            "Ort": city,
-            "Strasse": street,
-            "Hausnummer": "",
-        }
-        r = session.post(API_URL, headers=HEADERS, data=payload)
-        r.raise_for_status()
-        r.encoding = "utf-8"
-
-        form_state = parse_form_state(r.text)
-        house_number = resolve_option(
-            "house_number", str(self.house_number), form_state.get_options("Hausnummer")
-        )
-
-        payload = {
-            "ApplicationName": "com.athos.kd.regioentsorgung.CheckAbfuhrtermineModel",
-            "SubmitAction": "forward",
-            "Ort": city,
-            "Strasse": street,
-            "Hausnummer": house_number,
-            "Zeitraum": f"Jahresübersicht {year}",
-        }
-        r = session.post(API_URL, headers=HEADERS, data=payload)
-        r.raise_for_status()
-
-        payload = {
-            "ApplicationName": "com.athos.kd.regioentsorgung.AbfuhrTerminModel",
-            "SubmitAction": "forward",
-        }
-        r = session.post(API_URL, headers=HEADERS, data=payload)
-        r.raise_for_status()
-
-        payload = {
-            "ApplicationName": "com.athos.kd.regioentsorgung.AbfuhrTerminDownloadModel",
-            "ContainerGewaehlt_1": "on",
-            "ContainerGewaehlt_2": "on",
-            "ContainerGewaehlt_3": "on",
-            "ContainerGewaehlt_4": "on",
-            "ContainerGewaehlt_5": "on",
-            "ContainerGewaehlt_6": "on",
-            "ContainerGewaehlt_7": "on",
-            "ContainerGewaehlt_8": "on",
-            "ContainerGewaehlt_9": "on",
-            "ICalErinnerung": "keine Erinnerung",
-            "ICalZeit": "06:00 Uhr",
-            "SubmitAction": "filedownload_ICAL",
-        }
-        r = session.post(API_URL, headers=HEADERS, data=payload)
-        r.raise_for_status()
-
-        # Parse ics file
-        dates = self._ics.convert(r.text)
-
-        entries = []
-        for d in dates:
-            entries.append(Collection(d[0], d[1]))
-        return entries
+    # Confirmed by replaying the cassettes: there is no type_value_map, the
+    # shared vocabulary resolves the feed's German labels.
+    WASTE_TYPES: ClassVar[list] = [
+        wt.GARDEN_WASTE,
+        wt.GENERAL_WASTE,
+        wt.ORGANIC,
+        wt.PAPER,
+        wt.RECYCLABLES,
+    ]
+    # Bins come with their size and rhythm ("Restabfall 2-Rad Behaelter
+    # 02-woechentl."), and one address can have several variants of a stream.
+    transform = ICSTransformer(clean=german_bin_label_cleaner(), carry_raw_label=True)

@@ -15,8 +15,8 @@ howto:
   de: |
     - `mein-abfallkalender.online` nutzt eine Subdomain pro unterstützter Gemeinde/Stadt. Öffne die Subdomain deiner Region, z.B. <https://eppstein.mein-abfallkalender.online>. Wenn du die Subdomain deiner Region nicht kennst, kannst du die Referenzseite besuchen: <https://www.mein-abfallkalender.de/unsere_referenzen.html>.
     - Wähle deine Region (falls nötig).
-    - Klicke auf `Meine Termine anzeigen` [nicht für allen Regionen verfügbar nötig/verfügbar].
-    - Klicke auf `Termine (iCal / WebCal)` [nicht für allen Regionen verfügbar nötig/verfügbar].
+    - Klicke auf `Meine Termine anzeigen` [nicht in allen Regionen verfügbar].
+    - Klicke auf `Termine (iCal / WebCal)` [nicht in allen Regionen verfügbar].
     - Vergiss nicht, deine E-Mail zu registrieren, sonst erhältst du keinen gültigen Webcal-Link!
     - Klicke auf `Termine via iCal/WebCal nutzen`.
     - Kopiere den Webcal-Link unter `Online=Kalender "Google Kalender" (manuell)`.
@@ -28,7 +28,7 @@ test_cases:
   St. Ingbert, Ackergasse, St. Ingbert-Mitte:
     url: webcal://st-ingbert.mein-abfallkalender.online/ical.ics?sid=8109&cd=inline&ft=6&fu=webcal_other&fp=next_30&wids=157,155,156,154,158&uid=167241&pwid=b3e6c5c670&cid=25
 
-extra_info:
+regions:
   - title: Eppstein
     url: https://www.eppstein.de/
   - title: St. Ingbert
@@ -54,6 +54,8 @@ extra_info:
     url: https://www.dormagen.de/
   - title: Wetter
     url: https://www.stadtbetrieb-wetter.de
+  - title: Bad Nauheim
+    url: https://www.bad-nauheim.de/
   - title: Bad Soden a.Ts.
     url: https://www.bad-soden.de/
   - title: Bad Vilbel

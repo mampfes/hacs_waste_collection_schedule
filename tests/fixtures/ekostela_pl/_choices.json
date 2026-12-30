@@ -1,0 +1,16 @@
+{
+  "recorded_at": "2026-12-29",
+  "interactions": [],
+  "widget": "cascading_select",
+  "fields": [
+    "municipality",
+    "area",
+    "weekday"
+  ],
+  "context": {},
+  "expected": {
+    "municipality": "Cieszyn",
+    "area": "Rejon I",
+    "weekday": "Poniedzia\u0142ek"
+  }
+}

@@ -1,184 +1,109 @@
+"""Zweckverband Abfallwirtschaft Schwalm-Eder-Kreis (zva-sek.de).
+
+Demonstrates: a deployment of the shared "abfallkalender" vendor module
+(``service/Abfallkalender.py``), which frankenberg_de runs as well, serving
+several collection districts: the district is picked off the ``ak_bezirk``
+select on the provider's yearly calendar page (``BezirkSelect``), then
+``AbfallkalenderRetriever`` resolves the sub-district and (optional) street
+and POSTs the ids for one ICS per year, from November next year's too on a
+best-effort basis, which is exactly what this provider needs near year-end.
+"""
+
 import re
-from datetime import datetime
+from typing import ClassVar, final
 
-import requests
-from bs4 import BeautifulSoup
-from waste_collection_schedule import Collection  # type: ignore[attr-defined]
-from waste_collection_schedule.exceptions import (
-    SourceArgumentNotFoundWithSuggestions,
+from waste_collection_schedule import waste_types as wt
+from waste_collection_schedule.base_source import BaseSource
+from waste_collection_schedule.config_params import district, street, text_field
+from waste_collection_schedule.parsers import EachResponse, IcsParser
+from waste_collection_schedule.preprocessors import RowRelabel
+from waste_collection_schedule.service.Abfallkalender import (
+    AbfallkalenderRetriever,
+    BezirkSelect,
 )
-from waste_collection_schedule.service.ICS import ICS
+from waste_collection_schedule.transformers import ICSTransformer
 
-TITLE = "Zweckverband Abfallwirtschaft Schwalm-Eder-Kreis"
-DESCRIPTION = "Source for ZVA (Zweckverband Abfallwirtschaft Schwalm-Eder-Kreis)."
-URL = "https://www.zva-sek.de"
-TEST_CASES = {
-    "Fritzlar": {
-        "bezirk": "Fritzlar",
-        "ortsteil": "Fritzlar-kernstadt",
-        "strasse": "Ahornweg",
-    },
-    "Ottrau": {
-        "bezirk": "Ottrau",
-        "ortsteil": "immichenhain",
-        "strasse": "",
-    },
-    "Knüllwald": {
-        "bezirk": "Knüllwald",
-        "ortsteil": "Hergetsfeld",
-    },
-    "Felsberg": {
-        "bezirk": "Felsberg",
-        "ortsteil": "Felsberg",
-    },
-    "Guxhagen": {
-        "bezirk": "Guxhagen",
-        "ortsteil": "Guxhagen",
-    },
-}
-SERVLET = "https://www.zva-sek.de/module/abfallkalender/generate_ical.php"
-MAIN_URL = "https://www.zva-sek.de/online-dienste/abfallkalender-{year}/{file}"
-API_URL = "https://www.zva-sek.de/module/abfallkalender/{file}"
+_MODULE_URL = "https://www.zva-sek.de/module/abfallkalender"
+_PAGE_URL = "https://www.zva-sek.de/online-dienste/abfallkalender-{year}/abfallkalender-{year}.html"
+
+_SUFFIX_RE = re.compile(r"[ ]*am [0-9]+\.[0-9]+\.[0-9]+[ ]*")
 
 
-PARAM_TRANSLATIONS = {
-    "de": {
-        "bezirk": "Abfuhrbezirk",
-        "strasse": "Straße",
-        "ortsteil": "Ortsteil",
-    },
-    "en": {
-        "bezirk": "City district",
-        "strasse": "Street",
-        "ortsteil": "District",
-    },
-}
+@final
+class Source(BaseSource):
+    TITLE = "Zweckverband Abfallwirtschaft Schwalm-Eder-Kreis"
+    DESCRIPTION = "Source for ZVA (Zweckverband Abfallwirtschaft Schwalm-Eder-Kreis)."
+    URL = "https://www.zva-sek.de"
+    COUNTRY = "de"
+    RAISE_ON_EMPTY = True
+    WASTE_TYPES: ClassVar[list] = [
+        wt.GENERAL_WASTE,
+        wt.HAZARDOUS,
+        wt.ORGANIC,
+        wt.OTHER,
+        wt.PAPER,
+        wt.RECYCLABLES,
+    ]
 
+    TEST_CASES: ClassVar[dict] = {
+        "Fritzlar": {
+            "bezirk": "Fritzlar",
+            "ortsteil": "Fritzlar-kernstadt",
+            "strasse": "Ahornweg",
+        },
+        "Ottrau": {
+            "bezirk": "Ottrau",
+            "ortsteil": "immichenhain",
+            "strasse": "",
+        },
+        "Knüllwald": {
+            "bezirk": "Knüllwald",
+            "ortsteil": "Hergetsfeld",
+        },
+        "Felsberg": {
+            "bezirk": "Felsberg",
+            "ortsteil": "Felsberg",
+        },
+        "Guxhagen": {
+            "bezirk": "Guxhagen",
+            "ortsteil": "Guxhagen",
+        },
+    }
 
-class Source:
-    def __init__(self, bezirk: str, ortsteil: str, strasse: str | None = None):
-        self._bezirk = bezirk
-        self._ortsteil = ortsteil
-        self._street = strasse if strasse != "" else None
-        self._ics = ICS()
+    PARAMS = (
+        text_field("bezirk", "Collection district"),
+        district(field="ortsteil"),
+        street(field="strasse", optional=True),
+    )
 
-    def fetch(self):
-        session = requests.session()
-        year = datetime.now().year
+    # From November next year's calendar is fetched too, best-effort.
+    retrieve = AbfallkalenderRetriever(
+        _MODULE_URL,
+        bezirk=BezirkSelect(
+            lambda year: _PAGE_URL.format(year=year), argument="bezirk"
+        ),
+        district="ortsteil",
+        street="strasse",
+        form=lambda year: {"iCalEnde": 6, "iCalBeginn": 17},
+        year_as_text=True,
+        rollover_month=11,
+    )
 
-        bezirk_id = None
-        ortsteil_id = None
+    parse = EachResponse(IcsParser())
 
-        # get bezirke id
-        r = session.get(MAIN_URL.format(year=year, file=f"abfallkalender-{year}.html"))
-        if r.status_code == 404:  # try last year URL if this year is not available
-            r = session.get(
-                MAIN_URL.format(year=year, file=f"abfallkalender-{year - 1}.html")
-            )
-        r.raise_for_status()
+    # Every SUMMARY carries the collection date again, as " am 17.07.2026".
+    preprocess = RowRelabel(strip=_SUFFIX_RE.pattern)
 
-        soup = BeautifulSoup(r.text, features="html.parser")
-        for option in soup.find("select", {"name": "ak_bezirk"}).find_all("option"):
-            if option.text.lower() == self._bezirk.lower():
-                # removing solves problem with subsequen calls
-                # self._bezirk = option.get("value")
-                bezirk_id = option.get("value")
-                break
-
-        if not bezirk_id:
-            raise SourceArgumentNotFoundWithSuggestions(
-                "bezirk",
-                self._bezirk,
-                [
-                    option.text
-                    for option in soup.find("select", {"name": "ak_bezirk"}).find_all(
-                        "option"
-                    )
-                ],
-            )
-        # get ortsteil id
-        r = session.get(
-            API_URL.format(file="get_ortsteile.php"), params={"bez_id": bezirk_id}
-        )
-        r.raise_for_status()
-        last_orts_id = None
-        for part in r.text.split(";")[2:-1]:
-            # part is "f.ak_ortsteil.options[5].text = 'Alte Kasseler Straße'" or "ak_ortsteil.options[6].value = '2'"
-            if "length" in part:
-                continue
-            if part.split(" = ")[1][1:-1].lower() == self._ortsteil.lower():
-                ortsteil_id = last_orts_id
-                break
-            last_orts_id = part.split(" = ")[1][1:-1]
-
-        if not ortsteil_id:
-            raise SourceArgumentNotFoundWithSuggestions(
-                "ortsteil",
-                self._ortsteil,
-                [part.split(" = ")[1][1:-1] for part in r.text.split(";")[2:-1]],
-            )
-
-        street_id = None
-
-        # get street id if steet given
-        if self._street is not None:
-            r = session.get(
-                API_URL.format(file="get_strassen.php"),
-                params={"ot_id": ortsteil_id.split("-")[0]},
-            )
-            r.raise_for_status()
-            last_street_id = None
-            for part in r.text.split(";")[2:-1]:
-                # part is "f.ak_strasse.options[5].text = 'Alte Kasseler Straße'" or "ak_strasse.options[6].value = '2'"
-                if "length" in part:
-                    continue
-                if part.split(" = ")[1][1:-1].lower() == self._street.lower():
-                    street_id = last_street_id
-                    break
-                last_street_id = part.split(" = ")[1][1:-1]
-
-            if not street_id:
-                raise SourceArgumentNotFoundWithSuggestions(
-                    "street",
-                    self._street,
-                    [part.split(" = ")[1][1:-1] for part in r.text.split(";")[2:-1]],
-                )
-
-        entries = self.get_calendar_data(
-            year, bezirk_id, ortsteil_id, street_id, session
-        )
-        if datetime.now().month >= 11:
-            try:
-                entries += self.get_calendar_data(
-                    year + 1, bezirk_id, ortsteil_id, street_id, session
-                )
-            except Exception:
-                pass
-        return entries
-
-    def get_calendar_data(self, year, bezirk_id, ortsteil_id, street_id, session):
-        args = {
-            "year": str(year),
-            "ak_bezirk": bezirk_id,
-            "ak_ortsteil": ortsteil_id,
-            "alle_arten": "",
-            "iCalEnde": 6,
-            "iCalBeginn": 17,
-        }
-        if self._street is not None:
-            args["ak_strasse"] = street_id
-
-        r = session.post(
-            SERVLET,
-            data=args,
-        )
-
-        r.raise_for_status()
-        dates = self._ics.convert(r.text)
-
-        entries = []
-        for d in dates:
-            entries.append(
-                Collection(d[0], re.sub("[ ]*am [0-9]+.[0-9]+.[0-9]+[ ]*", "", d[1]))
-            )
-        return entries
+    transform = ICSTransformer(
+        type_value_map={
+            "gelbe(r) tonne/sack": wt.RECYCLABLES,
+            "restmüll (3-wöchentlich)": wt.GENERAL_WASTE,
+            "restmüll 1,1 m³ (wöchentlich)": wt.GENERAL_WASTE,
+            "restmüll 1,1 m³ (2-wöchentlich)": wt.GENERAL_WASTE,
+            "restmüll 1,1 m³ (3-wöchentlich)": wt.GENERAL_WASTE,
+            "restmüll 1,1 m³ (4-wöchentlich)": wt.GENERAL_WASTE,
+            "schadstoffsammlung (achtung: nur selbstanlieferung)": wt.HAZARDOUS,
+            "altreifen (achtung: nur selbstanlieferung)": wt.OTHER,
+        },
+        carry_raw_label=True,
+    )

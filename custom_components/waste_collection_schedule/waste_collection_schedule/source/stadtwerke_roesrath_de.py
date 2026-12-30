@@ -1,54 +1,75 @@
-import logging
-from datetime import datetime
+from typing import Any, ClassVar, final
 
-import requests
-from waste_collection_schedule import Collection, Icons  # type: ignore[attr-defined]
-from waste_collection_schedule.exceptions import SourceArgumentNotFound
+from bs4 import BeautifulSoup
+from waste_collection_schedule import date_parsers, lookups, parsers
+from waste_collection_schedule import waste_types as wt
+from waste_collection_schedule.base_source import BaseSource
+from waste_collection_schedule.config_params import street
+from waste_collection_schedule.retrievers import Lookup, LookupChainRetriever
+from waste_collection_schedule.transformers import JsonTransformer
 
-TITLE = "Stadtwerke Rösrath"
-DESCRIPTION = " Source for 'Stadtwerke Rösrath'."
-URL = "https://www.stadtwerke-roesrath.de/service/abfuhrkalender/"
-TEST_CASES = {"Ahornweg": {"street": "Ahornweg"}}
-
-_LOGGER = logging.getLogger(__name__)
-
-ICON_MAP = {
-    "Biotonne": Icons.BIO_KITCHEN,
-    "Restmülltonne": Icons.GENERAL_WASTE,
-    "Restmülltonne 60l": Icons.GENERAL_WASTE,
-    "Gelbe Tonne": Icons.PLASTIC_PACKAGING,
-    "Papiertonne": Icons.PAPER,
-}
+_CALENDAR_URL = "https://www.stadtwerke-roesrath.de/service/abfuhrkalender/"
 
 
-class Source:
-    def __init__(self, street):
-        self.street = street
+def _street_value(response: Any, *, street: str, **_: Any) -> str:
+    """The drop-down value of the street.
 
-    def fetch(self):
-        form = {
-            "street": self.street,
-        }
-        header = {
-            "referer": "https://www.stadtwerke-roesrath.de/service/abfuhrkalender/"
-        }
-        r = requests.post(
-            "https://www.stadtwerke-roesrath.de/wp-admin/admin-ajax.php?action=binalarm_filter",
-            data=form,
-            headers=header,
-        )
-        r.raise_for_status()
+    The calendar request returns the dates of all streets for any other text,
+    including the displayed name.
+    """
+    options = BeautifulSoup(response.text, "html.parser").select(
+        'select[name="street"] option[value]'
+    )
+    values = {o.get_text(strip=True): str(o["value"]) for o in options if o["value"]}
+    # The provider ignores the case of the value.
+    if street.lower() in values.values():
+        return street.lower()
+    return lookups.resolve(
+        values, street, argument="street", normalize=lookups.normalize_loose
+    )
 
-        data = r.json()
 
-        if len(data) == 0:
-            raise SourceArgumentNotFound("street", self.street)
+@final
+class Source(BaseSource):
+    TITLE = "Stadtwerke Rösrath"
+    DESCRIPTION = "Source for 'Stadtwerke Rösrath'."
+    URL = _CALENDAR_URL
+    COUNTRY = "de"
+    RAISE_ON_EMPTY = True
+    WASTE_TYPES: ClassVar[list] = [
+        wt.ORGANIC,
+        wt.RECYCLABLES,
+        wt.PAPER,
+        wt.GENERAL_WASTE,
+        wt.HAZARDOUS,
+    ]
 
-        entries = []
-        for item in data:
-            date = datetime.strptime(item["start"], "%Y-%m-%d").date()
-            typ = item["title"]
-            icon = ICON_MAP.get(typ)
-            entries.append(Collection(date, typ, icon))
+    TEST_CASES: ClassVar[dict] = {
+        "Ahornweg": {"street": "Ahornweg"},
+        "Arnold-Schönberg-Str.": {"street": "Arnold-Schönberg-Str."},
+    }
 
-        return entries
+    PARAMS = (street(),)
+
+    retrieve = LookupChainRetriever(
+        steps=(Lookup(_CALENDAR_URL, pick=_street_value),),
+        url="https://www.stadtwerke-roesrath.de/wp-admin/admin-ajax.php",
+        params=lambda *_, **__: {"action": "binalarm_filter"},
+        method="POST",
+        data=lambda street_value, **_: {"street": street_value},
+        headers={"referer": _CALENDAR_URL},
+    )
+    parse = parsers.JsonParser()
+    transform = JsonTransformer(
+        date_key="start",
+        type_key="title",
+        parse_date=date_parsers.for_format("%Y-%m-%d"),
+        type_value_map={
+            "Restmülltonne": wt.GENERAL_WASTE,
+            "Restmülltonne 60l": wt.GENERAL_WASTE,
+            "Biotonne": wt.ORGANIC,
+            "Gelbe Tonne": wt.RECYCLABLES,
+            "Papiertonne": wt.PAPER,
+            "Schadstoffmobil": wt.HAZARDOUS,
+        },
+    )

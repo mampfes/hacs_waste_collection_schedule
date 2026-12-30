@@ -5,130 +5,170 @@ import time
 import uuid
 from collections import Counter, OrderedDict
 from datetime import date, datetime
+from typing import TYPE_CHECKING
 from urllib.parse import unquote_plus
 
 import requests
 from bs4 import BeautifulSoup, Tag
 
-from waste_collection_schedule.exceptions import (
-    SourceArgumentNotFound,
-    SourceArgumentNotFoundWithSuggestions,
-    SourceArgumentRequiredWithSuggestions,
-)
+from ..parsers import Parser
+from ..retrievers import RetrieverFunc
 
+if TYPE_CHECKING:
+    from ..base_source import BaseSource
+
+# --------------------------------------------------------------------------- #
+# Pipeline components (BaseSource architecture)
+#
+# "Apps by Abfall+" is a live-discovery platform: there is no static registry of
+# regions. Each app walks a server-side wizard (init for a token, then a
+# Bundesland -> Landkreis -> Kommune -> (Bezirk) -> Straße -> (Hausnummer)
+# cascade), selects every waste type, validates, and finally downloads a
+# struktur.xml.zip holding the categories and pickup dates.
+#
+# That stateful acquisition belongs to the platform, so it lives here:
+#
+#     retrieve = AppAbfallplusRetriever()
+#     parse    = AppAbfallplusParser()
+#
+# AppAbfallplusRetriever runs the whole wizard on the shared session, stashes
+# the AppAbfallplusDe client on the source (the parser needs the subtitle hints
+# it gathered while walking), and returns the raw struktur response.
+# AppAbfallplusParser interprets that XML into (category, date) records; the
+# source then maps each German category name onto a canonical WasteType via the
+# shared multilingual vocabulary. ``discover_choices`` replays the same cascade
+# to enumerate one level's options for the config flow
+# (config_params.cascading_select).
+# --------------------------------------------------------------------------- #
+
+# Discovery seed: the AbfallPlus app ids known to use this platform. Used by the
+# offline ``generate_supported_services`` tooling, not at runtime.
 SUPPORTED_APPS = [
-    "de.albagroup.app",
-    "de.k4systems.abfallinfocw",
-    "de.k4systems.abfallinfoapp",
-    "de.k4systems.abfallappes",
-    "de.k4systems.egst",
-    "de.idcontor.abfallwbd",
-    "de.ucom.abfallavr",
-    "de.k4systems.abfallapprv",
-    "de.k4systems.avlserviceplus",
-    "de.k4systems.muellalarm",
-    "de.k4systems.abfallapploe",
-    # "de.k4systems.abfallappart",
-    "de.k4systems.abfallapp",
-    "de.k4systems.abfallappvorue",
-    "de.k4systems.abfallappfds",
-    "de.k4systems.abfallscout",
-    "de.k4systems.avea",
-    "de.k4systems.neustadtaisch",
-    "de.k4systems.abfalllkswp",
-    "de.k4systems.awbemsland",
-    "de.k4systems.abfallappclp",
-    "de.k4systems.abfallappnf",
-    "de.k4systems.abfallappog",
-    "de.k4systems.abfallappmol",
-    "de.k4systems.kufiapp",
-    "de.k4systems.abfalllkbz",
-    "de.k4systems.abfallappbb",
-    "de.k4systems.abfallappla",
-    "de.k4systems.abfallappwug",
-    "de.k4systems.abfallappik",
-    "de.k4systems.leipziglk",
-    "de.k4systems.abfallappbk",
-    "de.cmcitymedia.hokwaste",
-    "de.abfallwecker",
-    "de.k4systems.abfallappka",
-    "de.k4systems.lkgoettingen",
-    "de.k4systems.abfallappcux",
-    "de.k4systems.abfallslk",
-    "de.k4systems.abfallappzak",
-    "de.zawsr",
-    "de.k4systems.teamorange",
-    "de.k4systems.abfallappvivo",
-    "de.k4systems.lkgr",
-    "de.k4systems.zawdw",
-    "de.k4systems.abfallappgib",
-    "de.k4systems.wuerzburg",
-    "de.k4systems.abfallappgap",
-    "de.k4systems.bonnorange",
-    "de.gimik.apps.muellwecker_neuwied",
     "abfallH.ucom.de",
-    "de.k4systems.abfallappts",
-    "de.k4systems.awa",
-    "de.k4systems.abfallappfuerth",
-    "de.k4systems.abfallwelt",
-    "de.k4systems.lkemmendingen",
-    "de.k4systems.abfallkreisrt",
-    "de.abfallplus.tbrapp",
-    "de.k4systems.abfallappmetz",
-    "de.k4systems.abfallappmyk",
-    "de.k4systems.abfallappoal",
-    "de.k4systems.regioentsorgung",
-    "de.k4systems.abfalllkbt",
-    "de.k4systems.awvapp",
-    "de.k4systems.aevapp",
-    "de.k4systems.awbgp",
-    "de.k4systems.abfallhr",
-    "de.k4systems.abfallappbh",
-    "de.k4systems.awgbassum",
-    "de.data_at_work.aws",
-    "de.k4systems.hebhagen",
-    "de.k4systems.meinawblm",
-    "de.k4systems.abfallmsp",
-    "de.k4systems.asoapp",
-    "de.k4systems.awistasta",
-    "de.ucom.abfallebe",
-    "de.k4systems.abfallinfocw",
-    "de.k4systems.bawnapp",
-    "de.k4systems.abfallappol",
-    "de.k4systems.awbrastatt",
-    "de.k4systems.abfallappmil",
-    "de.k4systems.abfallsbk",
-    "de.k4systems.wabapp",
-    # "abfallMA.ucom.de", # does not exists anymore
-    "de.k4systems.llabfallapp",
-    "de.k4systems.lkruelzen",
-    "de.k4systems.abfallzak",
-    "de.k4systems.abfallappno",
-    "de.k4systems.udb",
-    "de.k4systems.abfallappsig",
-    "de.k4systems.asf",
-    "de.drekopf.abfallplaner",
-    "de.k4systems.unterallgaeu",
-    "de.k4systems.landshutlk",
-    "de.k4systems.zakb",
-    "de.k4systems.abfallinfoapp",
-    "de.k4systems.awrplus",
-    "de.k4systems.lkmabfallplus",
-    "de.k4systems.athosmobil",
-    "de.k4systems.willkommen",
-    "de.idcontor.abfalllu",
-    "de.ahrweiler.meinawb",
-    "de.edg.abfallapp",
-    "de.biberach.abfallapp",
+    "de.abfallplus.abfallappv",
     "de.abfallplus.abfallappver",
     "de.abfallplus.abfallappwt",
-    "de.remondis.rheinland",
-    "de.abfallplus.gfaabfallinfo",
     "de.abfallplus.abfalllkrw",
+    "de.abfallplus.bodenseekreis",
+    "de.abfallplus.gfaabfallinfo",
+    "de.abfallplus.sbazv",
+    "de.abfallplus.tbrapp",
+    "de.abfallwecker",
+    "de.ahrweiler.meinawb",
+    "de.albagroup.app",
+    "de.biberach.abfallapp",
+    "de.cmcitymedia.hokwaste",
     "de.cmcitymedia.shawaste",
+    "de.data_at_work.aws",
+    "de.drekopf.abfallplaner",
+    "de.edg.abfallapp",
+    "de.gimik.apps.muellwecker_neuwied",
+    "de.idcontor.abfalllu",
+    "de.idcontor.abfallwbd",
+    "de.k4systems.abfallapp",
+    "de.k4systems.abfallappbb",
+    "de.k4systems.abfallappbh",
+    "de.k4systems.abfallappbk",
+    "de.k4systems.abfallappclp",
+    "de.k4systems.abfallappcux",
+    "de.k4systems.abfallappes",
+    "de.k4systems.abfallappfds",
+    "de.k4systems.abfallappfuerth",
+    "de.k4systems.abfallappgap",
+    "de.k4systems.abfallappgib",
+    "de.k4systems.abfallappik",
+    "de.k4systems.abfallappka",
+    "de.k4systems.abfallappla",
+    "de.k4systems.abfallapploe",
+    "de.k4systems.abfallappmetz",
+    "de.k4systems.abfallappmil",
+    "de.k4systems.abfallappmol",
+    "de.k4systems.abfallappmyk",
+    "de.k4systems.abfallappnf",
+    "de.k4systems.abfallappno",
+    "de.k4systems.abfallappoal",
+    "de.k4systems.abfallappog",
+    "de.k4systems.abfallappol",
+    "de.k4systems.abfallapprv",
+    "de.k4systems.abfallappsig",
+    "de.k4systems.abfallappts",
+    "de.k4systems.abfallappvivo",
+    "de.k4systems.abfallappvorue",
+    "de.k4systems.abfallappwug",
+    "de.k4systems.abfallappzak",
+    "de.k4systems.abfallhr",
+    "de.k4systems.abfallinfoapp",
+    "de.k4systems.abfallinfocw",
+    "de.k4systems.abfallkreisrt",
+    "de.k4systems.abfalllkbt",
+    "de.k4systems.abfalllkbz",
+    "de.k4systems.abfalllkswp",
+    "de.k4systems.abfallmsp",
+    "de.k4systems.abfallsbk",
+    "de.k4systems.abfallscout",
+    "de.k4systems.abfallslk",
+    "de.k4systems.abfallwelt",
+    "de.k4systems.abfallzak",
+    "de.k4systems.aevapp",
+    "de.k4systems.asf",
+    "de.k4systems.asoapp",
+    "de.k4systems.athosmobil",
+    "de.k4systems.avea",
+    "de.k4systems.avlserviceplus",
+    "de.k4systems.awa",
+    "de.k4systems.awbemsland",
+    "de.k4systems.awbgp",
+    "de.k4systems.awbrastatt",
+    "de.k4systems.awgbassum",
+    "de.k4systems.awistasta",
+    "de.k4systems.awrplus",
+    "de.k4systems.awvapp",
+    "de.k4systems.bawnapp",
+    "de.k4systems.bonnorange",
+    "de.k4systems.egst",
+    "de.k4systems.hebhagen",
+    "de.k4systems.kufiapp",
+    "de.k4systems.landshutlk",
+    "de.k4systems.leipziglk",
+    "de.k4systems.lkemmendingen",
+    "de.k4systems.lkgoettingen",
+    "de.k4systems.lkgr",
+    "de.k4systems.lkmabfallplus",
+    "de.k4systems.lkruelzen",
+    "de.k4systems.llabfallapp",
+    "de.k4systems.meinawblm",
+    "de.k4systems.muellalarm",
+    "de.k4systems.neustadtaisch",
+    "de.k4systems.regioentsorgung",
+    "de.k4systems.teamorange",
+    "de.k4systems.udb",
+    "de.k4systems.unterallgaeu",
+    "de.k4systems.wabapp",
+    "de.k4systems.willkommen",
+    "de.k4systems.wuerzburg",
+    "de.k4systems.zakb",
+    "de.k4systems.zawdw",
+    "de.remondis.rheinland",
+    "de.ucom.abfallavr",
+    "de.ucom.abfallebe",
+    "de.zawsr",
 ]
 
+# The provider registry for the source's listings. Each app id maps to the
+# region name(s) it serves (collected offline by ``generate_supported_services``
+# and curated here). The source turns these into discoverable Region listings.
 SUPPORTED_SERVICES = {
+    "abfallH.ucom.de": ["Kreis Heilbronn"],
+    "de.abfallplus.abfallappv": ["Vogtlandkreis"],
+    "de.abfallplus.abfallappver": ["Kreis Verden"],
+    "de.abfallplus.abfallappwt": ["Kreis Waldshut"],
+    "de.abfallplus.abfalllkrw": ["Kreis Rottweil"],
+    "de.abfallplus.bodenseekreis": ["Bodenseekreis"],
+    "de.abfallplus.gfaabfallinfo": ["Kreis Lüneburg"],
+    "de.abfallplus.sbazv": ["Südbrandenburg"],
+    "de.abfallplus.tbrapp": ["Reutlingen"],
+    "de.abfallwecker": ["Tuttlingen", "Prignitz", "Osterode am Harz", "Nordsachsen"],
+    "de.ahrweiler.meinawb": ["Kreis Ahrweiler"],
     "de.albagroup.app": [
         "Berlin",
         "Braunschweig",
@@ -137,9 +177,48 @@ SUPPORTED_SERVICES = {
         "Ostprignitz-Ruppin",
         "Tübingen",
     ],
-    "de.k4systems.abfallinfocw": ["Kreis Calw"],
+    "de.biberach.abfallapp": ["Kreis Biberach"],
+    "de.cmcitymedia.hokwaste": ["Hohenlohekreis"],
+    "de.cmcitymedia.shawaste": ["Kreis Schwäbisch-Hall"],
+    "de.data_at_work.aws": ["Kreis Schaumburg"],
+    "de.drekopf.abfallplaner": ["Hamminkeln"],
+    "de.edg.abfallapp": ["Dortmund"],
+    "de.gimik.apps.muellwecker_neuwied": ["Kreis Neuwied"],
+    "de.idcontor.abfalllu": ["Ludwigshafen"],
+    "de.idcontor.abfallwbd": ["Duisburg"],
+    "de.k4systems.abfallapp": ["Kreis Augsburg"],
+    "de.k4systems.abfallappbb": ["Landkreis Böblingen"],
+    "de.k4systems.abfallappbh": ["Kreis Breisgau-Hochschwarzwald"],
+    "de.k4systems.abfallappbk": ["Bad Kissingen"],
+    "de.k4systems.abfallappclp": ["Kreis Cloppenburg"],
+    "de.k4systems.abfallappcux": ["Kreis Cuxhaven"],
+    "de.k4systems.abfallappes": ["Landkreis Esslingen"],
+    "de.k4systems.abfallappfds": ["Kreis Freudenstadt"],
+    "de.k4systems.abfallappfuerth": ["Kreis Fürth"],
+    "de.k4systems.abfallappgap": ["Kreis Garmisch-Partenkirchen"],
+    "de.k4systems.abfallappgib": ["Kreis Wesermarsch"],
+    "de.k4systems.abfallappik": ["Ilm-Kreis"],
+    "de.k4systems.abfallappka": ["Kreis Karlsruhe"],
+    "de.k4systems.abfallappla": ["Landshut"],
+    "de.k4systems.abfallapploe": ["Kreis Lörrach"],
+    "de.k4systems.abfallappmetz": ["Metzingen"],
+    "de.k4systems.abfallappmil": ["Kreis Miltenberg"],
+    "de.k4systems.abfallappmol": ["Kreis Märkisch-Oderland"],
+    "de.k4systems.abfallappmyk": ["Kreis Mayen-Koblenz"],
+    "de.k4systems.abfallappnf": ["Kreis Nordfriesland"],
+    "de.k4systems.abfallappno": ["Neckar-Odenwald-Kreis"],
+    "de.k4systems.abfallappoal": ["Kreis Ostallgäu"],
+    "de.k4systems.abfallappog": ["Ortenaukreis"],
+    "de.k4systems.abfallappol": ["Oldenburg"],
+    "de.k4systems.abfallapprv": ["Kreis Ravensburg"],
+    "de.k4systems.abfallappsig": ["Kreis Sigmaringen"],
+    "de.k4systems.abfallappts": ["Kreis Traunstein"],
+    "de.k4systems.abfallappvivo": ["Kreis Miesbach"],
+    "de.k4systems.abfallappvorue": ["Kreis Vorpommern-Rügen"],
+    "de.k4systems.abfallappwug": ["Kreis Weißenburg-Gunzenhausen"],
+    "de.k4systems.abfallappzak": ["ZAK Kempten"],
+    "de.k4systems.abfallhr": ["ALF Lahn-Fulda"],
     "de.k4systems.abfallinfoapp": [
-        "Kreis Euskirchen",
         "Bad Münstereifel",
         "Dahlem",
         "Hellenthal",
@@ -149,62 +228,97 @@ SUPPORTED_SERVICES = {
         "Weilerswist",
         "Zülpich",
     ],
-    "de.k4systems.abfallappes": ["Landkreis Esslingen"],
-    "de.k4systems.egst": ["Kreis Steinfurt"],
-    "de.idcontor.abfallwbd": ["Duisburg"],
-    "de.ucom.abfallavr": ["Rhein-Neckar-Kreis"],
-    "de.k4systems.abfallapprv": ["Kreis Ravensburg"],
-    "de.k4systems.avlserviceplus": ["Kreis Ludwigsburg"],
-    "de.k4systems.muellalarm": ["Schönmackers"],
-    "de.k4systems.abfallapploe": ["Kreis Lörrach"],
-    "de.k4systems.abfallapp": ["Kreis Augsburg"],
-    "de.k4systems.abfallappvorue": ["Kreis Vorpommern-Rügen"],
-    "de.k4systems.abfallappfds": ["Kreis Freudenstadt"],
-    "de.k4systems.abfallscout": ["Kreis Bad Kissingen"],
-    "de.k4systems.avea": ["Leverkusen"],
-    "de.k4systems.neustadtaisch": ["Kreis Neustadt/Aisch-Bad Windsheim"],
-    "de.k4systems.abfalllkswp": ["Kreis Südwestpfalz"],
-    "de.k4systems.awbemsland": ["Kreis Emsland"],
-    "de.k4systems.abfallappclp": ["Kreis Cloppenburg"],
-    "de.k4systems.abfallappnf": ["Kreis Nordfriesland"],
-    "de.k4systems.abfallappog": ["Ortenaukreis"],
-    "de.k4systems.abfallappmol": ["Kreis Märkisch-Oderland"],
-    "de.k4systems.kufiapp": ["Landkreis Wunsiedel im Fichtelgebirge"],
-    "de.k4systems.abfalllkbz": ["Kreis Bautzen"],
-    "de.k4systems.abfallappbb": ["Landkreis Böblingen"],
-    "de.k4systems.abfallappla": ["Landshut"],
-    "de.k4systems.abfallappwug": ["Kreis Weißenburg-Gunzenhausen"],
-    "de.k4systems.abfallappik": ["Ilm-Kreis"],
-    "de.k4systems.leipziglk": ["Landkreis Leipzig"],
-    "de.k4systems.abfallappbk": ["Bad Kissingen"],
-    "de.cmcitymedia.hokwaste": ["Hohenlohekreis"],
-    "de.abfallwecker": ["Tuttlingen", "Prignitz", "Osterode am Harz", "Nordsachsen"],
-    "de.k4systems.abfallappka": ["Kreis Karlsruhe"],
-    "de.k4systems.lkgoettingen": ["Kreis Göttingen"],
-    "de.k4systems.abfallappcux": ["Kreis Cuxhaven"],
-    "de.k4systems.abfallslk": ["Salzlandkreis"],
-    "de.k4systems.abfallappzak": ["ZAK Kempten"],
-    "de.zawsr": ["ZAW-SR"],
-    "de.k4systems.teamorange": ["Kreis Würzburg"],
-    "de.k4systems.abfallappvivo": ["Kreis Miesbach"],
-    "de.k4systems.lkgr": ["Landkreis Görlitz"],
-    "de.k4systems.zawdw": ["AWG Donau-Wald"],
-    "de.k4systems.abfallappgib": ["Kreis Wesermarsch"],
-    "de.k4systems.wuerzburg": ["Würzburg"],
-    "de.k4systems.abfallappgap": ["Kreis Garmisch-Partenkirchen"],
-    "de.k4systems.bonnorange": ["Bonn"],
-    "de.gimik.apps.muellwecker_neuwied": ["Kreis Neuwied"],
-    "abfallH.ucom.de": ["Kreis Heilbronn"],
-    "de.k4systems.abfallappts": ["Kreis Traunstein"],
-    "de.k4systems.awa": ["Augsburg"],
-    "de.k4systems.abfallappfuerth": ["Kreis Fürth"],
-    "de.k4systems.abfallwelt": ["Kreis Kitzingen"],
-    "de.k4systems.lkemmendingen": ["Kreis Emmendingen"],
+    "de.k4systems.abfallinfocw": ["Kreis Calw"],
     "de.k4systems.abfallkreisrt": ["Kreis Reutlingen"],
-    "de.abfallplus.tbrapp": ["Reutlingen"],
-    "de.k4systems.abfallappmetz": ["Metzingen"],
-    "de.k4systems.abfallappmyk": ["Kreis Mayen-Koblenz"],
-    "de.k4systems.abfallappoal": ["Kreis Ostallgäu"],
+    "de.k4systems.abfalllkbt": ["Kreis Bayreuth"],
+    "de.k4systems.abfalllkbz": ["Kreis Bautzen"],
+    "de.k4systems.abfalllkswp": ["Kreis Südwestpfalz"],
+    "de.k4systems.abfallmsp": ["Landkreis Main-Spessart"],
+    "de.k4systems.abfallsbk": ["Schwarzwald-Baar-Kreis"],
+    "de.k4systems.abfallscout": ["Kreis Bad Kissingen"],
+    "de.k4systems.abfallslk": ["Salzlandkreis"],
+    "de.k4systems.abfallwelt": ["Kreis Kitzingen"],
+    "de.k4systems.abfallzak": ["Zollernalbkreis"],
+    "de.k4systems.aevapp": ["Schwarze Elster"],
+    "de.k4systems.asf": ["Freiburg im Breisgau"],
+    "de.k4systems.asoapp": ["Kreis Osterholz"],
+    "de.k4systems.athosmobil": ["ATHOS GmbH"],
+    "de.k4systems.avea": ["Leverkusen"],
+    "de.k4systems.avlserviceplus": ["Kreis Ludwigsburg"],
+    "de.k4systems.awa": ["Augsburg"],
+    "de.k4systems.awbemsland": ["Kreis Emsland"],
+    "de.k4systems.awbgp": ["Kreis Göppingen"],
+    "de.k4systems.awbrastatt": ["Kreis Rastatt"],
+    "de.k4systems.awgbassum": ["Kreis Diepholz"],
+    "de.k4systems.awistasta": ["Kreis Starnberg"],
+    "de.k4systems.awrplus": ["Kreis Rotenburg (Wümme)"],
+    "de.k4systems.awvapp": ["Kreis Vechta"],
+    "de.k4systems.bawnapp": ["Kreis Nienburg / Weser"],
+    "de.k4systems.bonnorange": ["Bonn"],
+    "de.k4systems.egst": ["Kreis Steinfurt"],
+    "de.k4systems.hebhagen": ["Hagen"],
+    "de.k4systems.kufiapp": ["Landkreis Wunsiedel im Fichtelgebirge"],
+    "de.k4systems.landshutlk": ["Kreis Landshut"],
+    "de.k4systems.leipziglk": ["Landkreis Leipzig"],
+    "de.k4systems.lkemmendingen": ["Kreis Emmendingen"],
+    "de.k4systems.lkgoettingen": ["Kreis Göttingen"],
+    "de.k4systems.lkgr": ["Landkreis Görlitz"],
+    "de.k4systems.lkmabfallplus": ["München Landkreis"],
+    "de.k4systems.lkruelzen": ["Kreis Uelzen"],
+    "de.k4systems.llabfallapp": ["Kreis Landsberg am Lech"],
+    "de.k4systems.meinawblm": ["Kreis Limburg-Weilburg"],
+    "de.k4systems.muellalarm": [
+        "Aldenhoven",
+        "Alpen",
+        "Bad Münstereifel",
+        "Bedburg-Hau",
+        "Blankenheim",
+        "Brüggen",
+        "Dahlem",
+        "Emmerich am Rhein",
+        "Erkelenz",
+        "Euskirchen",
+        "Gangelt",
+        "Geldern",
+        "Goch",
+        "Grevenbroich",
+        "Heinsberg",
+        "Hellenthal",
+        "Hückelhoven",
+        "Issum",
+        "Jüchen",
+        "Kaarst",
+        "Kalkar",
+        "Kall",
+        "Kempen",
+        "Kerken",
+        "Kerpen",
+        "Kevelaer",
+        "Korschenbroich",
+        "Krefeld",
+        "Mechernich",
+        "Meerbusch",
+        "Merzenich",
+        "Nettersheim",
+        "Neukirchen-Vluyn",
+        "Rees",
+        "Rheurdt",
+        "Rommerskirchen",
+        "Schleiden",
+        "Selfkant",
+        "Sonsbeck",
+        "Straelen",
+        "Uedem",
+        "Viersen",
+        "Voerde",
+        "Weeze",
+        "Wegberg",
+        "Weilerswist",
+        "Xanten",
+        "Zülpich",
+        "Übach-Palenberg",
+    ],
+    "de.k4systems.neustadtaisch": ["Kreis Neustadt/Aisch-Bad Windsheim"],
     "de.k4systems.regioentsorgung": [
         "Alsdorf",
         "Baesweiler",
@@ -224,63 +338,77 @@ SUPPORTED_SERVICES = {
         "Vettweiß",
         "Würselen",
     ],
-    "de.k4systems.abfalllkbt": ["Kreis Bayreuth"],
-    "de.k4systems.awvapp": ["Kreis Vechta"],
-    "de.k4systems.aevapp": ["Schwarze Elster"],
-    "de.k4systems.awbgp": ["Kreis Göppingen"],
-    "de.k4systems.abfallhr": ["ALF Lahn-Fulda"],
-    "de.k4systems.abfallappbh": ["Kreis Breisgau-Hochschwarzwald"],
-    "de.k4systems.awgbassum": ["Kreis Diepholz"],
-    "de.data_at_work.aws": ["Kreis Schaumburg"],
-    "de.k4systems.hebhagen": ["Hagen"],
-    "de.k4systems.meinawblm": ["Kreis Limburg-Weilburg"],
-    "de.k4systems.abfallmsp": ["Landkreis Main-Spessart"],
-    "de.k4systems.asoapp": ["Kreis Osterholz"],
-    "de.k4systems.awistasta": ["Kreis Starnberg"],
-    "de.ucom.abfallebe": ["Essen"],
-    "de.k4systems.bawnapp": ["Kreis Nienburg / Weser"],
-    "de.k4systems.abfallappol": ["Oldenburg"],
-    "de.k4systems.awbrastatt": ["Kreis Rastatt"],
-    "de.k4systems.abfallappmil": ["Kreis Miltenberg"],
-    "de.k4systems.abfallsbk": ["Schwarzwald-Baar-Kreis"],
-    "de.k4systems.wabapp": ["Westerwaldkreis"],
-    "de.k4systems.llabfallapp": ["Kreis Landsberg am Lech"],
-    "de.k4systems.lkruelzen": ["Kreis Uelzen"],
-    "de.k4systems.abfallzak": ["Zollernalbkreis"],
-    "de.k4systems.abfallappno": ["Neckar-Odenwald-Kreis"],
+    "de.k4systems.teamorange": ["Kreis Würzburg"],
     "de.k4systems.udb": ["Burgenland (Landkreis)"],
-    "de.k4systems.abfallappsig": ["Kreis Sigmaringen"],
-    "de.k4systems.asf": ["Freiburg im Breisgau"],
-    "de.drekopf.abfallplaner": ["Drekopf"],
-    "de.k4systems.unterallgaeu": [
-        "Rottweil",
-        "Tuttlingen",
-        "Waldshut",
-        "Frankfurt (Oder)",
-        "Prignitz",
-    ],
-    "de.k4systems.landshutlk": ["Kreis Landshut"],
+    "de.k4systems.unterallgaeu": ["Kreis Unterallgäu"],
+    "de.k4systems.wabapp": ["Westerwaldkreis"],
+    # "de.k4systems.willkommen": [], # requires login so does not work anymore
+    "de.k4systems.wuerzburg": ["Würzburg"],
     "de.k4systems.zakb": ["Kreis Bergstraße"],
-    "de.k4systems.awrplus": ["Kreis Rotenburg (Wümme)"],
-    "de.k4systems.lkmabfallplus": ["München Landkreis"],
-    "de.k4systems.athosmobil": ["ATHOS GmbH"],
-    "de.k4systems.willkommen": [
-        "Rottweil",
-        "Tuttlingen",
-        "Waldshut",
-        "Frankfurt (Oder)",
-        "Prignitz",
+    "de.k4systems.zawdw": ["AWG Donau-Wald"],
+    "de.remondis.rheinland": [
+        "Albaching",
+        "Amerang",
+        "Attendorn",
+        "Babensham",
+        "Bad Aibling",
+        "Bad Feilnbach",
+        "Bergheim",
+        "Brannenburg",
+        "Bruckmühl",
+        "Drolshagen",
+        "Edling",
+        "Eiselfing",
+        "Erftstadt",
+        "Eslohe",
+        "Feldkirchen-Westerham",
+        "Finnentrop",
+        "Flintsbach",
+        "Frasdorf",
+        "Freudenberg",
+        "Griesstätt",
+        "Großkarolinenfeld",
+        "Halfing",
+        "Herscheid",
+        "Höslwang",
+        "Kiefersfelden",
+        "Kirchhundem",
+        "Kolbermoor",
+        "Kreuztal",
+        "Lennestadt",
+        "Neubeuern",
+        "Neuenrade",
+        "Nußdorf",
+        "Oberaudorf",
+        "Odenthal",
+        "Olpe",
+        "Pfaffing",
+        "Prutting",
+        "Pulheim",
+        "Ramerberg",
+        "Raubling",
+        "Riedering",
+        "Rohrdorf",
+        "Rosenheim",
+        "Rott",
+        "Samerberg",
+        "Schechen",
+        "Schmallenberg",
+        "Schonstett",
+        "Soyen",
+        "Stephanskirchen",
+        "Sundern",
+        "Söchtenau",
+        "Tuntenhausen",
+        "Vogtareuth",
+        "Wasserburg",
+        "Wenden",
+        "Wesseling",
+        "Wilnsdorf",
     ],
-    "de.idcontor.abfalllu": ["Ludwigshafen"],
-    "de.ahrweiler.meinawb": ["Kreis Ahrweiler"],
-    "de.edg.abfallapp": ["Entsorgung Dortmund GmbH (EDG)"],
-    "de.biberach.abfallapp": ["Kreis Biberach"],
-    "de.abfallplus.abfallappver": ["Kreis Verden"],
-    "de.abfallplus.abfallappwt": ["Kreis Waldshut"],
-    "de.remondis.rheinland": ["Remondis Rheinland"],
-    "de.abfallplus.gfaabfallinfo": ["Kreis Lüneburg"],
-    "de.abfallplus.abfalllkrw": ["Kreis Rottweil"],
-    "de.cmcitymedia.shawaste": ["Kreis Schwäbisch-Hall"],
+    "de.ucom.abfallavr": ["Rhein-Neckar-Kreis"],
+    "de.ucom.abfallebe": ["Essen"],
+    "de.zawsr": ["ZAW-SR"],
 }
 
 MAP_APP_USERAGENTS = {
@@ -376,7 +504,7 @@ MAP_APP_USERAGENTS = {
     "de.k4systems.regioentsorgung": "RE-entsorgt",
     "de.k4systems.teamorange": "team orange",
     "de.k4systems.udb": "Müllabfuhr",
-    "de.k4systems.unterallgaeu": "Unterallgäu",
+    "de.k4systems.unterallgaeu": "Unterallgaeu",
     "de.k4systems.wabapp": "WAB-App",
     "de.k4systems.willkommen": "Will Kommen",
     "de.k4systems.wuerzburg": "Stadtreiniger",
@@ -405,7 +533,7 @@ def get_extra_info():
 
 
 API_BASE = "https://app.abfallplus.de/{}"
-API_ASSISTANT = API_BASE.format("assistent/{}")  # ignore: E501
+API_ASSISTANT = API_BASE.format("assistent/{}")  # codespell:ignore assistent
 USER_AGENT = "Android / {} 8.1.1 (1915081010) / DM=unknown;DT=vbox86p;SN=Google;SV=8.1.0 (27);MF=unknown"
 USER_AGENT_ASSISTANT = "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36 Abfallwecker"
 ABFALLARTEN_H2_SKIP = ["Sondermüll", "Giftmobil"]
@@ -413,7 +541,7 @@ VERIFY_SSL = True
 
 
 def extract_onclicks(
-    data: BeautifulSoup | str | requests.Response, hnr=False
+    data: "BeautifulSoup | str | requests.Response", hnr=False
 ) -> list[list]:
     if isinstance(data, requests.Response):
         data = data.text
@@ -456,6 +584,15 @@ def compare(a, b, remove_space=False):
     return a.lower().strip() == b.lower().strip()
 
 
+def _new_client_id() -> str:
+    """A fresh client identity for one AbfallPlus wizard session.
+
+    Kept as its own seam so offline replay can hand back the recorded identity
+    without patching ``uuid.uuid4`` process-wide.
+    """
+    return str(uuid.uuid4())
+
+
 class AppAbfallplusDe:
     def __init__(
         self,
@@ -472,11 +609,15 @@ class AppAbfallplusDe:
         bezirk_id="",
         strasse_id=None,
         hnr_id=None,
-    ) -> None:
-        self._client = str(uuid.uuid4())
+        session=None,
+    ):
+        self._client = _new_client_id()
 
         self._app_id = app_id
-        self._session = requests.Session()
+        # Run on the shared source.session when one is provided (BaseSource
+        # pipeline); fall back to a private requests.Session for the offline
+        # discovery tooling at the bottom of this module.
+        self._session = session if session is not None else requests.Session()
         self._bundesland_search = bundesland
         self._landkreis_search = landkreis
         self._region_search = kommune
@@ -519,6 +660,8 @@ class AppAbfallplusDe:
             headers["Accept-Language"] = "de-DE,de;q=0.9"
 
         else:
+            # Send the app name (e.g. "MüllALARM") UTF-8 encoded; as a str,
+            # requests would send it Latin-1 encoded, which the API rejects.
             headers["User-Agent"] = USER_AGENT.format(
                 MAP_APP_USERAGENTS.get(self._app_id, "%")
             ).encode("utf-8")
@@ -557,7 +700,7 @@ class AppAbfallplusDe:
             )
         return r
 
-    def get_kom_or_lk_name(self) -> str | bool:
+    def get_kom_or_lk_name(self) -> "str | bool":
         """Get the landkreis or kommune name if the app is designed for a specific one."""
         if self._kommune_id and "|" in self._kommune_id:
             if self._kommune_id.split("|")[0] != "0":
@@ -580,17 +723,15 @@ class AppAbfallplusDe:
         # Some apps (e.g. de.k4systems.muellalarm) now show a privacy-consent page
         # before the location setup. Accept it and reload the login page.
         if 'name="f_datenschutz"' in r.text and 'name="f_id_landkreis"' not in r.text:
-            ds = re.search(r'awk-data-value="\|([0-9]+)"', r.text)
-            if ds:
+            if consent := re.search(r'awk-data-value="\|([0-9]+)"', r.text):
                 self._request(
-                    "login/", base=API_BASE, data={"f_datenschutz": ds.group(1)}
+                    "login/", base=API_BASE, data={"f_datenschutz": consent.group(1)}
                 ).raise_for_status()
                 r = self._request("login/", base=API_BASE, data=data)
                 r.raise_for_status()
         soup = BeautifulSoup(r.text, features="html.parser")
         if not (inputs := soup.find_all("input")):
             return None
-
         for input in inputs:
             if input.attrs["name"] == "f_id_bundesland":
                 self._bundesland_id = input.attrs["value"]
@@ -670,8 +811,6 @@ class AppAbfallplusDe:
             data["id_bundesland"] = self._bundesland_id
         if self._landkreis_id:
             data["id_landkreis"] = self._landkreis_id
-        # if self._kommune_id:
-        #     data["id_kommune"] = self._kommune_id
         r = self._request(region_key_name + "/", data=data)
         r.raise_for_status()
         regions = []
@@ -685,13 +824,13 @@ class AppAbfallplusDe:
                     "kommune_id": a[5].get("set_id_kommune"),
                 }
             )
-            # name = a.text.strip()
-            # id = a.attrs()["onclick"].split("'")[1]
         if region_key_name == "kommune" and regions == []:
             return self.get_kommunen("region")
         return regions
 
     def select_kommune(self, kommune=None):
+        from waste_collection_schedule.exceptions import SourceArgumentNotFound
+
         if kommune:
             self._region_search = kommune
 
@@ -745,6 +884,8 @@ class AppAbfallplusDe:
         return bezirke
 
     def select_bezirk(self, bezirk=None) -> bool:
+        from waste_collection_schedule.exceptions import SourceArgumentNotFound
+
         if bezirk:
             self._bezirk_search = bezirk
 
@@ -802,6 +943,11 @@ class AppAbfallplusDe:
         return streets
 
     def select_street(self, street=None):
+        from waste_collection_schedule.exceptions import (
+            SourceArgumentNotFoundWithSuggestions,
+            SourceArgumentRequiredWithSuggestions,
+        )
+
         if street:
             self._strasse_search = street
         streets = self.get_streets()
@@ -862,6 +1008,11 @@ class AppAbfallplusDe:
         return hnrs
 
     def select_hnr(self, hnr=None):
+        from waste_collection_schedule.exceptions import (
+            SourceArgumentNotFoundWithSuggestions,
+            SourceArgumentRequiredWithSuggestions,
+        )
+
         if hnr:
             self._hnr_search = hnr
         hnrs = self.get_hnrs()
@@ -930,7 +1081,7 @@ class AppAbfallplusDe:
         soup = BeautifulSoup(r.text, features="html.parser")
         self._f_id_abfallart = []
         for to_skip in ABFALLARTEN_H2_SKIP:
-            to_skip_element = soup.find("h2", text=to_skip)
+            to_skip_element = soup.find("h2", string=to_skip)
             div_to_skip = (
                 to_skip_element.find_parent("div") if to_skip_element else None
             )
@@ -978,7 +1129,6 @@ class AppAbfallplusDe:
 
     def validate(self):
         data = {
-            # "f_id_region": self._region_id if hasattr(self, "_region_id") else "",
             "f_id_bundesland": self._bundesland_id,
             "f_id_landkreis": self._landkreis_id,
             "f_id_kommune": self._kommune_id,
@@ -1001,18 +1151,19 @@ class AppAbfallplusDe:
         r = self._request("finish/", data=data)
         r.raise_for_status()
 
-    def get_collections(self) -> list[dict[str, date | str]]:
-        """Get collections for the selected address as a list of dicts.
+    def fetch_struktur(self) -> requests.Response:
+        """Download the struktur.xml.zip (raw, undecoded). Pure I/O.
 
-        Returns:
-            list[dict[str, date|str]]: all collection dates
+        Issues the version handshake the app makes before each download, then
+        returns the struktur response without interpreting it; that is the
+        parser's job.
         """
-        r = self._request(
+        self._request(
             "version.xml",
             base=API_BASE,
             data={"client": self._client, "app_id": self._app_id},
         )
-        r = self._request(
+        self._request(
             "version.xml",
             params={"renew": 1},
             base=API_BASE,
@@ -1024,77 +1175,15 @@ class AppAbfallplusDe:
             data={"client": self._client, "app_id": self._app_id},
         )
         r.raise_for_status()
+        return r
 
-        soup = BeautifulSoup(r.text, "xml")
-        soup_categories = soup.find("key", text="categories")
-        if not soup_categories:
-            raise Exception("No categories found.")
-        soup_array = soup_categories.find_next_sibling("array")
-        if not soup_array or not isinstance(soup_array, Tag):
-            raise Exception("No array found.")
+    def walk_to_struktur(self) -> requests.Response:
+        """Run the whole wizard and return the raw struktur response. Pure I/O.
 
-        # First pass: collect id, name, subtitle for all categories
-        raw_categories: list[tuple[str, str, str]] = []
-        for category in soup_array.find_all("dict"):
-            cat_id = category.find("key", text="id").find_next_sibling("string").text
-            name = (
-                category.find("key", text="name")
-                .find_next_sibling("string")
-                .text.replace("![CDATA[", "")
-                .replace("]]", "")
-                .strip()
-            )
-            subtitle_tag = category.find("key", text="subtitle")
-            subtitle = (
-                subtitle_tag.find_next_sibling("string")
-                .text.replace("![CDATA[", "")
-                .replace("]]", "")
-                .strip()
-                if subtitle_tag
-                else ""
-            )
-            raw_categories.append((cat_id, name, subtitle))
-
-        # Detect names that appear more than once (need subtitle to distinguish)
-        name_counts = Counter(name for _, name, _ in raw_categories)
-
-        categories = {}
-        for cat_id, name, subtitle in raw_categories:
-            if subtitle and (
-                any(s_id in cat_id for s_id in self._needs_subtitle)
-                or name_counts[name] > 1
-            ):
-                name += " - " + subtitle
-            categories[cat_id] = name
-
-        collections: list[dict] = []
-        for collection in (
-            soup.find("key", text="dates").find_next_sibling("array").find_all("dict")
-        ):
-            category = (
-                collection.find("key", text="category_id")
-                .find_next_sibling("string")
-                .text
-            )
-            category_name = categories[category]
-            pickup_date_str = (
-                collection.find("key", text="pickup_date")
-                .find_next_sibling("string")
-                .text
-            )
-            pickup_date = datetime.strptime(
-                pickup_date_str, "%Y-%m-%dT%H:%M:%S%z"
-            ).date()
-
-            collections.append({"category": category_name, "date": pickup_date})
-
-        return collections
-
-    def generate_calendar(self) -> list[dict[str, date | str]]:
-        """Run all necessary function and return the output of get_collections.
-
-        Returns:
-            list[dict[str, date|str]]: all collection dates
+        Walks the same cascade the legacy ``generate_calendar`` did (init,
+        Bundesland/Landkreis/Kommune/Bezirk/Straße/Hausnummer selection, waste
+        type selection, validate), leaving the gathered ``_needs_subtitle`` on
+        the instance for the parser, then downloads the struktur.
         """
         self.init_connection()
         if self._bundesland_search:
@@ -1112,10 +1201,89 @@ class AppAbfallplusDe:
                 self.select_hnr()
         self.select_all_waste_types()
         self.validate()
-        return self.get_collections()
+        return self.fetch_struktur()
 
-    def test(self):
-        print(self.generate_calendar())
+    @staticmethod
+    def parse_struktur(text: str, needs_subtitle: list[str]) -> list[dict]:
+        """Interpret the struktur XML into ``[{category, date}]`` records.
+
+        Pure parsing, no I/O: it reads the category list and the appointment
+        list out of the XML, disambiguating duplicate category names with their
+        subtitle when needed.
+        """
+        soup = BeautifulSoup(text, "xml")
+        soup_categories = soup.find("key", string="categories")
+        if not soup_categories:
+            raise Exception("No categories found.")
+        soup_array = soup_categories.find_next_sibling("array")
+        if not soup_array or not isinstance(soup_array, Tag):
+            raise Exception("No array found.")
+
+        # First pass: collect id, name, subtitle for all categories
+        raw_categories: list[tuple[str, str, str]] = []
+        for category in soup_array.find_all("dict"):
+            cat_id = category.find("key", string="id").find_next_sibling("string").text
+            name = (
+                category.find("key", string="name")
+                .find_next_sibling("string")
+                .text.replace("![CDATA[", "")
+                .replace("]]", "")
+                .strip()
+            )
+            subtitle_tag = category.find("key", string="subtitle")
+            subtitle = (
+                subtitle_tag.find_next_sibling("string")
+                .text.replace("![CDATA[", "")
+                .replace("]]", "")
+                .strip()
+                if subtitle_tag
+                else ""
+            )
+            raw_categories.append((cat_id, name, subtitle))
+
+        # Detect names that appear more than once (need subtitle to distinguish)
+        name_counts = Counter(name for _, name, _ in raw_categories)
+
+        categories = {}
+        for cat_id, name, subtitle in raw_categories:
+            if any(s_id in cat_id for s_id in needs_subtitle) or (
+                name_counts[name] > 1 and subtitle
+            ):
+                name += " - " + subtitle
+            categories[cat_id] = name
+
+        collections: list[dict] = []
+        for collection in (
+            soup.find("key", string="dates").find_next_sibling("array").find_all("dict")
+        ):
+            category = (
+                collection.find("key", string="category_id")
+                .find_next_sibling("string")
+                .text
+            )
+            category_name = categories[category]
+            pickup_date_str = (
+                collection.find("key", string="pickup_date")
+                .find_next_sibling("string")
+                .text
+            )
+            pickup_date = datetime.strptime(
+                pickup_date_str, "%Y-%m-%dT%H:%M:%S%z"
+            ).date()
+
+            collections.append({"category": category_name, "date": pickup_date})
+
+        return collections
+
+    def get_collections(self) -> "list[dict[str, date | str]]":
+        """Download and parse the struktur in one step (offline tooling)."""
+        r = self.fetch_struktur()
+        return self.parse_struktur(r.text, self._needs_subtitle)
+
+    def generate_calendar(self) -> "list[dict[str, date | str]]":
+        """Run the full wizard and return the parsed collections (offline tooling)."""
+        r = self.walk_to_struktur()
+        return self.parse_struktur(r.text, self._needs_subtitle)
 
     def get_suppoted_by_bl(self):
         supported = []
@@ -1148,29 +1316,153 @@ class AppAbfallplusDe:
             self._hnr = None
             self._hnr_id = None
 
-    def debug(self):
-        r = "AppAbfallplusDe("
-        r += f"""app_id={self._app_id},
-        hnr={self._hnr},
-        bundesland_id={self._bundesland_id},
-        landkreis_id={self._landkreis_id},
-        kommune_id={self._kommune_id},
-        bezirk_id={self._bezirk_id},
-        strasse_id={self._strasse_id}
-        -- SEARCH --
-        (
-            bundesland_search={self._bundesland_search},
-            landkreis_search={self._landkreis_search},
-            region_search={self._region_search},
-            strasse_search={self._strasse_search},
-            hnr_search={self._hnr_search},
-        )
-        """
-        return r + ")"
+
+# --------------------------------------------------------------------------- #
+# BaseSource pipeline components
+# --------------------------------------------------------------------------- #
+
+
+def _client_from_params(params: dict, session=None) -> AppAbfallplusDe:
+    """Build an AppAbfallplusDe client from a source's params.
+
+    ``hnr`` may arrive as an int (some TEST_CASES use it); coerce to str so the
+    name comparison the cascade does behaves the same as the legacy source.
+    """
+    hnr = params.get("hnr")
+    return AppAbfallplusDe(
+        app_id=params["app_id"],
+        kommune=params.get("city"),
+        strasse=params.get("strasse"),
+        hnr=str(hnr) if isinstance(hnr, int) else hnr,
+        bundesland=params.get("bundesland"),
+        landkreis=params.get("landkreis"),
+        bezirk=params.get("bezirk"),
+        session=session,
+    )
+
+
+class AppAbfallplusRetriever(RetrieverFunc):
+    """Walk the AbfallPlus app wizard and return the raw struktur response.
+
+    Reads ``app_id`` plus the cascade fields (``bundesland`` / ``landkreis`` /
+    ``city`` / ``bezirk`` / ``strasse`` / ``hnr``) from ``source.params``,
+    stashing the client on the source so the parser can read the subtitle hints
+    it gathered while walking.
+
+    The wizard drives a stateful, cookie-bearing POST flow built on a
+    ``requests.Session`` (prepared requests carrying the session cookies), which
+    the curl_cffi ``source.session`` does not expose, so the client keeps its own
+    ``requests.Session`` rather than the shared one. The endpoint is a plain API
+    (no Cloudflare), so browser impersonation is not needed here.
+    """
+
+    def __init__(self, *, app_id: str | None = None):
+        """Bind a provider's app ID, or read it from the source's parameters."""
+        self._app_id = app_id
+
+    def __call__(self, source: "BaseSource") -> requests.Response:
+        params = dict(source.params)
+        if self._app_id is not None:
+            params["app_id"] = self._app_id
+        client = _client_from_params(params)
+        response = client.walk_to_struktur()
+        # The parser needs the subtitle hints gathered during the walk.
+        source._appabfallplus_client = client  # type: ignore[attr-defined]
+        return response
+
+
+class AppAbfallplusParser(Parser["list[dict]"]):
+    """Interpret the struktur response into ``[{category, date}]`` records.
+
+    Reads the ``_needs_subtitle`` hints the retriever gathered (off the source)
+    so duplicate category names are disambiguated exactly as before. Falls back
+    to no hints when run standalone against a cached response.
+    """
+
+    def __call__(
+        self, response: requests.Response, source: "BaseSource | None" = None
+    ) -> "list[dict]":
+        client = getattr(source, "_appabfallplus_client", None)
+        needs_subtitle = client._needs_subtitle if client is not None else []
+        return AppAbfallplusDe.parse_struktur(response.text, needs_subtitle)
+
+
+def discover_choices(
+    app_id: str, field: str, selections: dict
+) -> list[tuple[str, str]]:
+    """Options for one cascade level given the levels chosen so far.
+
+    Implements the config_params.cascading_select contract for the source's
+    ``get_choices``. Replays the live Bundesland -> Landkreis -> Kommune ->
+    Bezirk -> Straße -> Hausnummer discovery and returns the options for
+    ``field`` as ``(name, name)`` pairs (the wizard stores names, not opaque
+    ids), or ``[]`` when that level does not apply for the current selections.
+    """
+    client = _client_from_params({"app_id": app_id, **selections})
+    try:
+        client.init_connection()
+        # Bundesland / Landkreis only appear for apps with no Kommune at the top
+        # level. Detect that the way the wizard does.
+        needs_bundesland = client.get_kommunen() == []
+
+        def names(items: list) -> list[tuple[str, str]]:
+            return [(i["name"], i["name"]) for i in items if i.get("name")]
+
+        if field == "bundesland":
+            return names(client.get_bundeslaender()) if needs_bundesland else []
+        if field == "landkreis":
+            if not needs_bundesland:
+                return []
+            if selections.get("bundesland"):
+                client.select_bundesland()
+            return names(client.get_landkreise())
+        if field == "city":
+            if needs_bundesland:
+                if selections.get("bundesland"):
+                    client.select_bundesland()
+                if selections.get("landkreis"):
+                    client.select_landkreis()
+            return names(client.get_kommunen())
+
+        # The remaining levels need the Kommune resolved first.
+        if needs_bundesland:
+            if selections.get("bundesland"):
+                client.select_bundesland()
+            if selections.get("landkreis"):
+                client.select_landkreis()
+        if selections.get("city"):
+            client.select_kommune()
+
+        if field == "bezirk":
+            return names(client.get_bezirke())
+
+        if selections.get("bezirk"):
+            client.select_bezirk()
+
+        if field == "strasse":
+            return names(client.get_streets())
+
+        if field == "hnr":
+            if selections.get("strasse"):
+                client.select_street()
+            return names(client.get_hnrs())
+    except requests.exceptions.HTTPError:
+        return []
+    except Exception:
+        return []
+    return []
 
 
 def generate_supported_services(suppoted_apps=SUPPORTED_APPS):
-    supported_services = {}
+    supported_services: dict = {}
+    SERVICE_PROVIDERS = {
+        "Regioentsorgung",
+        "Bad M",
+        "Mechernich und Kommunen",  # de.k4systems.abfallinfoapp
+        "Remondis",  # de.remondis.rheinland
+        "Drekopf",  # de.drekopf.abfallplaner
+        "Schönmackers",  # de.k4systems.muellalarm
+    }
     for index, app_id in enumerate(suppoted_apps):
         print(f"starting {index + 1}/{len(suppoted_apps)}: {app_id}")
         supported_services[app_id] = []
@@ -1178,7 +1470,7 @@ def generate_supported_services(suppoted_apps=SUPPORTED_APPS):
         try:
             app.init_connection()
             if name := app.get_kom_or_lk_name():
-                if name != "RE____Leer":
+                if name != "RE____Leer" and name not in SERVICE_PROVIDERS:
                     supported_services[app_id].append(name)
                     continue
             print(json.dumps(supported_services, indent=4, ensure_ascii=False))
@@ -1190,69 +1482,7 @@ def generate_supported_services(suppoted_apps=SUPPORTED_APPS):
                 supported_services[app_id].extend(app.get_suppoted_by_bl())
 
             print(json.dumps(supported_services, indent=4, ensure_ascii=False))
-        except requests.exceptions.HTTPError:
-            print(f"App {app_id} not supported or not working.")
+        except requests.exceptions.HTTPError as e:
+            print(f"App {app_id} not supported or not working. {e}")
             continue
     print("\n\n\nFINAL:" + json.dumps(supported_services, indent=4, ensure_ascii=False))
-
-
-def get_newly_supported_apps():
-    """Parse the Play Store page to get the app IDs of the newly supported apps."""
-    # DO NOT MOVE THIS IMPORT TO THE TOP IT MAY BREAK THE SCRIPT IF SELENIUM IS NOT INSTALLED
-    import time
-
-    from selenium import webdriver
-    from selenium.webdriver.firefox.options import Options
-    from selenium.webdriver.firefox.service import Service as FirefoxService
-    from webdriver_manager.firefox import GeckoDriverManager
-
-    base_url = "https://play.google.com/store/apps/developer?id=Abfall%2B"
-
-    # Setup Firefox options
-    options = Options()
-    options.add_argument("--headless")
-    options.add_argument("--no-sandbox")
-    options.add_argument("--disable-dev-shm-usage")
-
-    # Initialize the Firefox driver
-    driver = webdriver.Firefox(
-        service=FirefoxService(GeckoDriverManager().install()), options=options
-    )
-    driver.get(base_url)
-
-    app_ids = set()
-    last_height = driver.execute_script("return document.body.scrollHeight")
-
-    while True:
-        # Scroll down to the bottom
-        driver.execute_script("window.scrollTo(0, document.body.scrollHeight);")
-        time.sleep(2)  # Wait to load the page
-
-        # Extract app IDs
-        soup = BeautifulSoup(driver.page_source, "html.parser")
-        for link in soup.find_all("a"):
-            href = link.get("href")
-            if link and "/store/apps/details?id=" in href:
-                app_id = href.split("=")[-1]
-                app_ids.add(app_id)
-
-        # Calculate new scroll height and compare with last scroll height
-        new_height = driver.execute_script("return document.body.scrollHeight")
-        if new_height == last_height:
-            break
-        last_height = new_height
-
-    driver.quit()
-    # print changes
-    print(f"Added: {app_ids - set(SUPPORTED_APPS)}")
-
-
-if __name__ == "__main__":
-    # get_newly_supported_apps()
-    generate_supported_services()
-
-    # Check if the app is supported and works with user agent
-    # app = AppAbfallplusDe("de.biberach.abfallapp", "", "", "")
-    # app.init_connection()
-    # print(app.get_kom_or_lk_name())
-    # print(app.get_kommunen())

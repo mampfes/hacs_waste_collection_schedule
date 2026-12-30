@@ -1,0 +1,23 @@
+{
+  "recorded_at": "2026-12-27",
+  "interactions": [
+    {
+      "key": "POST https://www.hschmid24.de/BlaueTonne/php/ajax.php 35d9c99e97",
+      "method": "POST",
+      "url": "https://www.hschmid24.de/BlaueTonne/php/ajax.php",
+      "final_url": "https://www.hschmid24.de/BlaueTonne/php/ajax.php",
+      "body": "{\"body\":[[\"l\",\"3\"],[\"p1\",\"Buchloe\"],[\"p2\",\"Hausen\"],[\"p3\",\"Dorfstra\u00dfe\"]]}",
+      "status": 200,
+      "encoding": "UTF-8",
+      "headers": {
+        "date": "Sun, 27 Dec 2026 20:03:53 GMT",
+        "server": "Apache/2.4.72 (Unix)",
+        "x-powered-by": "PHP/8.4.29",
+        "vary": "User-Agent",
+        "content-type": "text/html; charset=UTF-8",
+        "content-length": "249"
+      },
+      "content_b64": "eyJzbCI6W10sInN0ciI6W10sImhvdXNlTnIiOltdLCJkIjoiRGllbnN0YWciLCJjYWwiOlsiMDAwMC0wMC0wMCIsIjIwMjctMDEtMTIiLCIyMDI3LTAyLTA5IiwiMjAyNy0wMy0wOSIsIjIwMjctMDQtMDYiLCIyMDI3LTA1LTA0IiwiMjAyNy0wNi0wMSIsIjIwMjctMDYtMjkiLCIyMDI3LTA3LTI3IiwiMjAyNy0wOC0yNCIsIjIwMjctMDktMjEiLCIyMDI3LTEwLTE5IiwiMjAyNy0xMS0xNiIsIjIwMjctMTItMTQiLCIwMDAwLTAwLTAwIl19"
+    }
+  ]
+}

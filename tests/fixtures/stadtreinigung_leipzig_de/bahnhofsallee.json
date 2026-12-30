@@ -1,0 +1,61 @@
+{
+  "recorded_at": "2026-11-10",
+  "interactions": [
+    {
+      "key": "GET https://stadtreinigung-leipzig.de/rest/odata/Streets d004c23a66",
+      "method": "GET",
+      "url": "https://stadtreinigung-leipzig.de/rest/odata/Streets",
+      "final_url": "https://stadtreinigung-leipzig.de/rest/odata/Streets?search=Bahnhofsallee",
+      "body": "{\"params\":[[\"search\",\"Bahnhofsallee\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+        "cache-control": "no-store, no-cache, must-revalidate",
+        "pragma": "no-cache",
+        "set-cookie": "PHPSESSID=b7d9c246e89e82f2d755df239b60983a; expires=Tue, 17 Nov 2026 13:20:41 GMT; Max-Age=604800; path=/; secure; HttpOnly",
+        "access-control-max-age": "1728000",
+        "vary": "User-Agent",
+        "x-frame-options": "sameorigin",
+        "x-xss-protection": "1; mode=block",
+        "x-permitted-cross-domain-policies": "none",
+        "x-content-type-options": "nosniff",
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "referrer-policy": "no-referrer",
+        "content-security-policy": "default-src *; script-src * 'unsafe-inline' 'unsafe-eval'; object-src data: 'unsafe-eval'; style-src * 'unsafe-inline'; img-src * data: blob:; media-src 'self'; frame-src *; font-src * 'self' data:; connect-src *; worker-src * blob:",
+        "content-type": "application/json",
+        "date": "Tue, 10 Nov 2026 13:20:41 GMT",
+        "server": "Apache"
+      },
+      "content_b64": "eyJyZXN1bHRzIjpbeyJuYW1lIjoiQmFobmhvZnNhbGxlZSIsInBvc3RhbGNvZGUiOiIwNDI4OCIsImRpc3RyaWN0IjoiTGllYmVydHdvbGt3aXR6IiwibnVtYmVycyI6W3sibnVtYmVyIjoiMSIsInBvc2l0aW9uX25vcyI6WyI2OTE4OSJdfSx7Im51bWJlciI6IjQiLCJwb3NpdGlvbl9ub3MiOlsiNjkxOTEiXX0seyJudW1iZXIiOiI1IiwicG9zaXRpb25fbm9zIjpbIjY5MTkyIl19LHsibnVtYmVyIjoiNyIsInBvc2l0aW9uX25vcyI6WyI2OTE5NCJdfSx7Im51bWJlciI6IjgiLCJwb3NpdGlvbl9ub3MiOlsiNjkxOTUiXX0seyJudW1iZXIiOiI5IiwicG9zaXRpb25fbm9zIjpbIjY5MTk2Il19LHsibnVtYmVyIjoiMTAiLCJwb3NpdGlvbl9ub3MiOlsiNjkxOTciXX0seyJudW1iZXIiOiIxMSIsInBvc2l0aW9uX25vcyI6WyI3MDA0NSIsIjcwODQ4Il19LHsibnVtYmVyIjoiMTIiLCJwb3NpdGlvbl9ub3MiOlsiNzA5NzMiXX0seyJudW1iZXIiOiIxMyIsInBvc2l0aW9uX25vcyI6WyI1NzI5MSIsIjY5MTk4IiwiNzA5MDEiXX0seyJudW1iZXIiOiIxNCIsInBvc2l0aW9uX25vcyI6WyI2OTE5OSJdfSx7Im51bWJlciI6IjE2IiwicG9zaXRpb25fbm9zIjpbIjY5MjAwIl19LHsibnVtYmVyIjoiMTgiLCJwb3NpdGlvbl9ub3MiOlsiNjkyMDIiXX1dfV0sInRvdGFsIjp7ImNvdW50IjoxLCJlcnJvcnMiOltdLCJvZmZsaW5lIjpmYWxzZSwibWFpbnRlbmFuY2VQcm90b2NvbCI6ZmFsc2V9fQ=="
+    },
+    {
+      "key": "GET https://stadtreinigung-leipzig.de/wir-kommen-zu-ihnen/abfallkalender/ical.ics 709ee359db",
+      "method": "GET",
+      "url": "https://stadtreinigung-leipzig.de/wir-kommen-zu-ihnen/abfallkalender/ical.ics",
+      "final_url": "https://stadtreinigung-leipzig.de/wir-kommen-zu-ihnen/abfallkalender/ical.ics?position_nos=69194&name=Bahnhofsallee+7&mode=download",
+      "body": "{\"params\":[[\"mode\",\"download\"],[\"name\",\"Bahnhofsallee 7\"],[\"position_nos\",\"69194\"]]}",
+      "status": 200,
+      "encoding": "UTF-8",
+      "headers": {
+        "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+        "cache-control": "no-store, no-cache, must-revalidate",
+        "pragma": "no-cache",
+        "set-cookie": "apbct_timestamp=1794316841; path=/, apbct_cookies_test=%7B%22cookies_names%22%3A%5B%22apbct_timestamp%22%5D%2C%22check_value%22%3A%223ca884e6fa08ea4c2dc6c99bfe24fa90%22%7D; path=/",
+        "access-control-max-age": "1728000",
+        "vary": "User-Agent",
+        "x-frame-options": "sameorigin",
+        "x-xss-protection": "1; mode=block",
+        "x-permitted-cross-domain-policies": "none",
+        "x-content-type-options": "nosniff",
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "referrer-policy": "no-referrer",
+        "content-security-policy": "default-src *; script-src * 'unsafe-inline' 'unsafe-eval'; object-src data: 'unsafe-eval'; style-src * 'unsafe-inline'; img-src * data: blob:; media-src 'self'; frame-src *; font-src * 'self' data:; connect-src *; worker-src * blob:",
+        "content-type": "text/calendar; charset=UTF-8",
+        "date": "Tue, 10 Nov 2026 13:20:41 GMT",
+        "server": "Apache"
+      },
+      "content_b64": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KUFJPRElEOi0vL1NhYnJlLy9TYWJyZSBWT2JqZWN0IDQuNS40Ly9FTg0KQ0FMU0NBTEU6R1JFR09SSUFODQpCRUdJTjpWRVZFTlQNClVJRDpzYWJyZS12b2JqZWN0LWY5MWE5ODhjLTBjZTMtNGRiNy1iYmRmLTRkNTViNmU3N2ZkYg0KRFRTVEFNUDoyMDI2MTEwOVQxNzQ2MzdaDQpTVU1NQVJZOkJpb3Rvbm5lIChBYmhvbHplaXQpDQpMT0NBVElPTjpCYWhuaG9mc2FsbGVlIDcNCkRUU1RBUlQ7VFpJRD1FdXJvcGUvQmVybGluOjIwMjYxMTEzVDA1MzAwMA0KRFRFTkQ7VFpJRD1FdXJvcGUvQmVybGluOjIwMjYxMTEzVDEzMzAwMA0KRU5EOlZFVkVOVA0KQkVHSU46VkVWRU5UDQpVSUQ6c2FicmUtdm9iamVjdC1iOWM0Y2U4Mi0xOTFhLTQzMmEtOWM2Yi1kOTgwZTI4NTE5Y2UNCkRUU1RBTVA6MjAyNjExMDlUMTc0NjM3Wg0KU1VNTUFSWTpCaW90b25uZSAoQWJob2x6ZWl0KQ0KTE9DQVRJT046QmFobmhvZnNhbGxlZSA3DQpEVFNUQVJUO1RaSUQ9RXVyb3BlL0JlcmxpbjoyMDI2MTEyN1QwNTMwMDANCkRURU5EO1RaSUQ9RXVyb3BlL0JlcmxpbjoyMDI2MTEyN1QxMzMwMDANCkVORDpWRVZFTlQNCkJFR0lOOlZFVkVOVA0KVUlEOnNhYnJlLXZvYmplY3QtNTIyMzYzZmYtMGRmMC00MTMwLTg0YzYtZjYzYjIzNmNhYzQxDQpEVFNUQU1QOjIwMjYxMTA5VDE3NDYzN1oNClNVTU1BUlk6QmlvdG9ubmUgKEFiaG9semVpdCkNCkxPQ0FUSU9OOkJhaG5ob2ZzYWxsZWUgNw0KRFRTVEFSVDtUWklEPUV1cm9wZS9CZXJsaW46MjAyNjEyMTFUMDUzMDAwDQpEVEVORDtUWklEPUV1cm9wZS9CZXJsaW46MjAyNjEyMTFUMTMzMDAwDQpFTkQ6VkVWRU5UDQpCRUdJTjpWRVZFTlQNClVJRDpzYWJyZS12b2JqZWN0LTdlNGYzNWU2LTkxMzMtNGU3Yi05NmZiLTBhMGViODEwYWM0Yg0KRFRTVEFNUDoyMDI2MTEwOVQxNzQ2MzdaDQpTVU1NQVJZOkJpb3Rvbm5lIChBYmhvbHplaXQpDQpMT0NBVElPTjpCYWhuaG9mc2FsbGVlIDcNCkRUU1RBUlQ7VFpJRD1FdXJvcGUvQmVybGluOjIwMjYxMjI0VDA1MzAwMA0KRFRFTkQ7VFpJRD1FdXJvcGUvQmVybGluOjIwMjYxMjI0VDEzMzAwMA0KRU5EOlZFVkVOVA0KQkVHSU46VkVWRU5UDQpVSUQ6c2FicmUtdm9iamVjdC02MTFhZTQ2Ni02ZmQyLTQ4NjMtOTU3Ni00MmQ0Njg0YjZjOWYNCkRUU1RBTVA6MjAyNjExMDlUMTc0NjM3Wg0KU1VNTUFSWTpHZWxiZSBUb25uZSAoQWJob2x6ZWl0KQ0KTE9DQVRJT046QmFobmhvZnNhbGxlZSA3DQpEVFNUQVJUO1RaSUQ9RXVyb3BlL0JlcmxpbjoyMDI2MTExNlQwNTMwMDANCkRURU5EO1RaSUQ9RXVyb3BlL0JlcmxpbjoyMDI2MTExNlQxMzMwMDANCkVORDpWRVZFTlQNCkJFR0lOOlZFVkVOVA0KVUlEOnNhYnJlLXZvYmplY3QtZWMwNTljYzctOGFiZi00YWZiLTlhMmItNWEyYjM1NTdjNGM4DQpEVFNUQU1QOjIwMjYxMTA5VDE3NDYzN1oNClNVTU1BUlk6R2VsYmUgVG9ubmUgKEFiaG9semVpdCkNCkxPQ0FUSU9OOkJhaG5ob2ZzYWxsZWUgNw0KRFRTVEFSVDtUWklEPUV1cm9wZS9CZXJsaW46MjAyNjExMzBUMDUzMDAwDQpEVEVORDtUWklEPUV1cm9wZS9CZXJsaW46MjAyNjExMzBUMTMzMDAwDQpFTkQ6VkVWRU5UDQpCRUdJTjpWRVZFTlQNClVJRDpzYWJyZS12b2JqZWN0LTQxMGZiNTI5LWE4NzUtNDBiNC04MjkyLWYwYjdjMWFmZDRhMg0KRFRTVEFNUDoyMDI2MTEwOVQxNzQ2MzdaDQpTVU1NQVJZOkdlbGJlIFRvbm5lIChBYmhvbHplaXQpDQpMT0NBVElPTjpCYWhuaG9mc2FsbGVlIDcNCkRUU1RBUlQ7VFpJRD1FdXJvcGUvQmVybGluOjIwMjYxMjE0VDA1MzAwMA0KRFRFTkQ7VFpJRD1FdXJvcGUvQmVybGluOjIwMjYxMjE0VDEzMzAwMA0KRU5EOlZFVkVOVA0KQkVHSU46VkVWRU5UDQpVSUQ6c2FicmUtdm9iamVjdC0zZDEyMDA2NS1jOTlkLTQ1YzAtYTU2Yy0xN2I5YjZlZWJmMDQNCkRUU1RBTVA6MjAyNjExMDlUMTc0NjM3Wg0KU1VNTUFSWTpHZWxiZSBUb25uZSAoQWJob2x6ZWl0KQ0KTE9DQVRJT046QmFobmhvZnNhbGxlZSA3DQpEVFNUQVJUO1RaSUQ9RXVyb3BlL0JlcmxpbjoyMDI2MTIyOFQwNTMwMDANCkRURU5EO1RaSUQ9RXVyb3BlL0JlcmxpbjoyMDI2MTIyOFQxMzMwMDANCkVORDpWRVZFTlQNCkJFR0lOOlZFVkVOVA0KVUlEOnNhYnJlLXZvYmplY3QtMmY2NTM3MWMtNDViNy00MTVhLTkyOGMtY2ExNTBmOWU0MTdhDQpEVFNUQU1QOjIwMjYxMTA5VDE3NDYzN1oNClNVTU1BUlk6QmxhdWUgVG9ubmUgKEFiaG9semVpdCkNCkxPQ0FUSU9OOkJhaG5ob2ZzYWxsZWUgNw0KRFRTVEFSVDtUWklEPUV1cm9wZS9CZXJsaW46MjAyNjExMDlUMDUzMDAwDQpEVEVORDtUWklEPUV1cm9wZS9CZXJsaW46MjAyNjExMDlUMTMzMDAwDQpFTkQ6VkVWRU5UDQpCRUdJTjpWRVZFTlQNClVJRDpzYWJyZS12b2JqZWN0LTczNjY3YzcwLTcxNjctNGMwMi1hMzcyLTFkYTgyZjE1NGZkYQ0KRFRTVEFNUDoyMDI2MTEwOVQxNzQ2MzdaDQpTVU1NQVJZOkJsYXVlIFRvbm5lIChBYmhvbHplaXQpDQpMT0NBVElPTjpCYWhuaG9mc2FsbGVlIDcNCkRUU1RBUlQ7VFpJRD1FdXJvcGUvQmVybGluOjIwMjYxMTIzVDA1MzAwMA0KRFRFTkQ7VFpJRD1FdXJvcGUvQmVybGluOjIwMjYxMTIzVDEzMzAwMA0KRU5EOlZFVkVOVA0KQkVHSU46VkVWRU5UDQpVSUQ6c2FicmUtdm9iamVjdC03ZWEzNGY5OS0wMjgwLTQ2YTktYTg2Ni1lZDdhNmU4NmRjOGUNCkRUU1RBTVA6MjAyNjExMDlUMTc0NjM3Wg0KU1VNTUFSWTpCbGF1ZSBUb25uZSAoQWJob2x6ZWl0KQ0KTE9DQVRJT046QmFobmhvZnNhbGxlZSA3DQpEVFNUQVJUO1RaSUQ9RXVyb3BlL0JlcmxpbjoyMDI2MTIwN1QwNTMwMDANCkRURU5EO1RaSUQ9RXVyb3BlL0JlcmxpbjoyMDI2MTIwN1QxMzMwMDANCkVORDpWRVZFTlQNCkJFR0lOOlZFVkVOVA0KVUlEOnNhYnJlLXZvYmplY3QtYzNkMTE0NWMtYThhNC00Y2JkLWE0N2YtY2I5NjExNTBiNjE2DQpEVFNUQU1QOjIwMjYxMTA5VDE3NDYzN1oNClNVTU1BUlk6QmxhdWUgVG9ubmUgKEFiaG9semVpdCkNCkxPQ0FUSU9OOkJhaG5ob2ZzYWxsZWUgNw0KRFRTVEFSVDtUWklEPUV1cm9wZS9CZXJsaW46MjAyNjEyMTlUMDUzMDAwDQpEVEVORDtUWklEPUV1cm9wZS9CZXJsaW46MjAyNjEyMTlUMTMzMDAwDQpFTkQ6VkVWRU5UDQpCRUdJTjpWRVZFTlQNClVJRDpzYWJyZS12b2JqZWN0LTAzOTY4NzIyLTk4OGUtNGFlOS05YzBkLTE3ODcwMWRjMmM2ZQ0KRFRTVEFNUDoyMDI2MTEwOVQxNzQ2MzdaDQpTVU1NQVJZOlJlc3RhYmZhbGx0b25uZSAoQWJob2x6ZWl0KQ0KTE9DQVRJT046QmFobmhvZnNhbGxlZSA3DQpEVFNUQVJUO1RaSUQ9RXVyb3BlL0JlcmxpbjoyMDI2MTExNlQwNTMwMDANCkRURU5EO1RaSUQ9RXVyb3BlL0JlcmxpbjoyMDI2MTExNlQxMzMwMDANCkVORDpWRVZFTlQNCkJFR0lOOlZFVkVOVA0KVUlEOnNhYnJlLXZvYmplY3QtZDA2Mjg3NjItYjY5MS00OTY0LWE2NzMtYzY5MzczMDVlZjA3DQpEVFNUQU1QOjIwMjYxMTA5VDE3NDYzN1oNClNVTU1BUlk6UmVzdGFiZmFsbHRvbm5lIChBYmhvbHplaXQpDQpMT0NBVElPTjpCYWhuaG9mc2FsbGVlIDcNCkRUU1RBUlQ7VFpJRD1FdXJvcGUvQmVybGluOjIwMjYxMTMwVDA1MzAwMA0KRFRFTkQ7VFpJRD1FdXJvcGUvQmVybGluOjIwMjYxMTMwVDEzMzAwMA0KRU5EOlZFVkVOVA0KQkVHSU46VkVWRU5UDQpVSUQ6c2FicmUtdm9iamVjdC1iZGRkYjc1Yy1jZTU3LTQwMDgtYWUwYS1hOTAxNTEyODIwOTINCkRUU1RBTVA6MjAyNjExMDlUMTc0NjM3Wg0KU1VNTUFSWTpSZXN0YWJmYWxsdG9ubmUgKEFiaG9semVpdCkNCkxPQ0FUSU9OOkJhaG5ob2ZzYWxsZWUgNw0KRFRTVEFSVDtUWklEPUV1cm9wZS9CZXJsaW46MjAyNjEyMTRUMDUzMDAwDQpEVEVORDtUWklEPUV1cm9wZS9CZXJsaW46MjAyNjEyMTRUMTMzMDAwDQpFTkQ6VkVWRU5UDQpCRUdJTjpWRVZFTlQNClVJRDpzYWJyZS12b2JqZWN0LTNlNzI0YjY5LTIwNzQtNGRmNC1iMGViLWE4NGVhYjI2ZGE1Zg0KRFRTVEFNUDoyMDI2MTEwOVQxNzQ2MzdaDQpTVU1NQVJZOlJlc3RhYmZhbGx0b25uZSAoQWJob2x6ZWl0KQ0KTE9DQVRJT046QmFobmhvZnNhbGxlZSA3DQpEVFNUQVJUO1RaSUQ9RXVyb3BlL0JlcmxpbjoyMDI2MTIyOFQwNTMwMDANCkRURU5EO1RaSUQ9RXVyb3BlL0JlcmxpbjoyMDI2MTIyOFQxMzMwMDANCkVORDpWRVZFTlQNCkVORDpWQ0FMRU5EQVINCg=="
+    }
+  ]
+}

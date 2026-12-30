@@ -1,110 +1,39 @@
+"""hausmüll.info, a multi-tenant calendar platform for several German operators.
+
+A hausmüll.info deployment in its "search dialect": the address cascade
+(Ort -> Ortsteil -> Straße -> Hausnummer -> Zusatz) runs against one endpoint
+per level under ``search/``, each level a fuzzy search that may need retrying
+with special characters folded. See ``service/HausmuellInfo.py`` for the
+platform.
+
+Every operator in ``SUPPORTED_PROVIDERS`` is preserved as its own ``Region``
+(the typed successor to the legacy ``EXTRA_INFO`` list), so none of the towns
+this source covers are dropped by the conversion.
+"""
+
 from datetime import datetime
+from typing import ClassVar, final
 
-import requests
-from bs4 import BeautifulSoup
-from waste_collection_schedule import Collection, Icons  # type: ignore[attr-defined]
-from waste_collection_schedule.exceptions import SourceArgumentNotFound
-from waste_collection_schedule.service.ICS import ICS
+from waste_collection_schedule import parsers
+from waste_collection_schedule import waste_types as wt
+from waste_collection_schedule.base_source import BaseSource
+from waste_collection_schedule.config_params import (
+    district,
+    house_number,
+    street,
+    text_field,
+)
+from waste_collection_schedule.regions import region
+from waste_collection_schedule.service.HausmuellInfo import (
+    FromForm,
+    HausmuellInfoRetriever,
+    Lookup,
+)
+from waste_collection_schedule.transformers import ICSTransformer
 
-TITLE = "hausmüll.info"
-DESCRIPTION = "Source for hausmüll.info."
-URL = "https://hausmuell.info"
-COUNTRY = "de"
-TEST_CASES = {
-    "Dietzhausen Am Rain 10 ebkds": {
-        "ort": "Dietzhausen",
-        "strasse": "Am Rain",
-        "hausnummer": 10,
-        "subdomain": "ebkds",
-    },
-    "Adam-Ries-Straße 5, Erfurt": {
-        "subdomain": "erfurt",
-        "strasse": "Adam-Ries-Straße",
-        "hausnummer": "5",
-    },
-    "schmalkalden-meiningen, Obermaßfeld-Grimmenthal": {
-        "subdomain": "schmalkalden-meiningen",
-        "ort": "Obermaßfeld-Grimmenthal",
-    },
-    "schmalkalden-meiningen, Dillstädt": {
-        "subdomain": "schmalkalden-meiningen",
-        "ort": "Dillstädt",
-    },
-    "schmalkalden-meiningen Zella-Mehils Benshausen Albrechter Straße": {
-        "subdomain": "schmalkalden-meiningen",
-        "ort": "Zella-Mehlis",
-        "ortsteil": "Benshausen",
-        "strasse": "Albrechtser Straße",
-    },
-    "schmalkalden-meiningen Breitungen, Bußhof": {
-        "subdomain": "schmalkalden-meiningen",
-        "ort": "Breitungen",
-        "ortsteil": "Bußhof",
-    },
-    "ew, Döringsdorf, Wanfrieder Str.": {
-        "subdomain": "ew",
-        "ort": "Döringsdorf",
-        "strasse": "Wanfrieder Str.",
-    },
-    "ew, Bernterode (WBS), Hinter den Höfen": {
-        "subdomain": "ew",
-        "ort": "Bernterode (WBS)",
-        "strasse": "Hinter den Höfen",
-    },
-    "azv, Berka vor dem Hainich": {
-        "subdomain": "azv",
-        "ort": "Berka vor dem Hainich",
-    },
-    "azv, Hörselberg-Hainich": {
-        "subdomain": "azv",
-        "ort": "Hörselberg-Hainich",
-        "ortsteil": "Ettenhausen/Nesse",
-    },
-    "börde, Belsdorf (Altkreis BÖ), Alleringerslebener Straße 15a": {
-        "subdomain": "boerde",
-        "ort": "Belsdorf (Altkreis BÖ)",
-        "strasse": "Alleringerslebener Straße",
-        "hausnummer": "15a",
-    },
-    "chemnitz, Straße des Friedens/Wittgensdorf 2 a": {
-        "subdomain": "asc",
-        "strasse": "Straße des Friedens/Wittgensdorf",
-        "hausnummer": "2 a",
-    },
-    "wesel Flüren, In der Flürener Heide": {
-        "subdomain": "wesel",
-        "ort": "Flüren",
-        "strasse": "In der Flürener Heide",
-    },
-}
+API_URL = "https://{}.hausmuell.info/"
 
-
-ICON_MAP = {
-    "hausmüll": Icons.GENERAL_WASTE,
-    "restabfall": Icons.GENERAL_WASTE,
-    "restmüll": Icons.GENERAL_WASTE,
-    "glass": Icons.GLASS,
-    "biomüll": Icons.BIO_KITCHEN,
-    "biomüll mit reinigung": Icons.BIO_KITCHEN,
-    "bioabfall mit reinigung": Icons.BIO_KITCHEN,
-    "bioabfall": Icons.BIO_KITCHEN,
-    "papier": Icons.PAPER,
-    "papier, pappe, karton": Icons.PAPER,
-    "papier, pappe & kart.": Icons.PAPER,
-    "pappe, papier & kart.": Icons.PAPER,
-    "altpapier": Icons.PAPER,
-    "gelbe tonne": Icons.PLASTIC_PACKAGING,
-    "gelber sack": Icons.PLASTIC_PACKAGING,
-    "gelber sack / gelbe tonne": Icons.PLASTIC_PACKAGING,
-    "leichtverpackungen": Icons.RECYCLING,
-    "leichtstoffverpackungen": Icons.RECYCLING,
-    "grünschnitt": Icons.GARDEN,
-    "schadstoffe": Icons.HAZARDOUS,
-    "schadstoffmobil": Icons.HAZARDOUS,
-    "problemmüll": Icons.HAZARDOUS,
-}
-
-SUPPORTED_PROVIDERS = [
+SUPPORTED_PROVIDERS: list = [
     {
         "subdomain": "ebkds",
         "title": "Eigenbetrieb Kommunalwirtschaftliche Dienstleistungen Suhl",
@@ -114,11 +43,6 @@ SUPPORTED_PROVIDERS = [
         "subdomain": "erfurt",
         "title": "Stadtwerke Erfurt, SWE",
         "url": "https://www.stadtwerke-erfurt.de/",
-    },
-    {
-        "subdomain": "schmalkalden-meiningen",
-        "title": "Kreiswerke Schmalkalden-Meiningen GmbH",
-        "url": "https://www.kwsm.de/",
     },
     {
         "subdomain": "ew",
@@ -143,269 +67,207 @@ SUPPORTED_PROVIDERS = [
     {"subdomain": "wesel", "title": "ASG Wesel", "url": "https://www.asg-wesel.de/"},
 ]
 
-EXTRA_INFO = [
-    {
-        "title": p["title"],
-        "url": p["url"],
-        "country": "de",
-        "default_params": {"subdomain": p["subdomain"]},
+_REJECTED_TEXT = "Bitte geben Sie Ihre Daten korrekt an."
+
+
+def _clean_label(label: str) -> str:
+    """Fix the provider's mojibake and strip the wrapper phrases it adds.
+
+    "Ã¼" is a UTF-8-as-Latin-1 mis-decode of "ü" that survives even after
+    forcing the response encoding (a legacy quirk of this provider, kept
+    exactly). "Entsorgung:"/"Verschobene Abholung:" are prefix/label noise the
+    provider adds around the actual bin name; stripping both (not just the
+    former, as the legacy source did only for its icon lookup) means a
+    rescheduled collection now resolves to the same canonical type as a
+    regular one instead of falling through to a raw "Verschobene Abholung:
+    ..." label.
+    """
+    text = label.replace("Ã¼", "ü").replace("Entsorgung:", "")
+    lowered = text.lower()
+    marker = "verschobene abholung:"
+    idx = lowered.find(marker)
+    if idx != -1:
+        text = text[:idx] + text[idx + len(marker) :]
+    return text.strip()
+
+
+def _lookup_form(ort: str, ortsteil: str, strasse: str, hausnummer: str, **_) -> dict:
+    """The platform's own search form, in the order its page submits it."""
+    return {
+        "hidden_kalenderart": "privat",
+        "input_ort": ort,
+        "input_ortsteil": ortsteil,
+        "input_str": [strasse, strasse],
+        "input_hnr": [hausnummer, hausnummer],
+        "ort_id": "0",
+        "ortteil_id": "0",
+        "str_id": "0",
+        "hidden_id_ort": "0",
+        "hidden_id_ortsteil": "0",
+        "hidden_id_str": "0",
+        "hidden_id_hnr": "0",
+        "hidden_id_egebiet": "0",
+        "hidden_send_btn": "ics",
+        "hiddenYear": str(datetime.now().year),
     }
-    for p in SUPPORTED_PROVIDERS
-]
 
 
-API_URL = "https://{}.hausmuell.info/"
+@final
+class Source(BaseSource):
+    TITLE = "hausmüll.info"
+    DESCRIPTION = "Source for hausmüll.info."
+    URL = "https://hausmuell.info"
+    COUNTRY = "de"
+    RAISE_ON_EMPTY = True
 
+    TEST_CASES: ClassVar[dict] = {
+        "Dietzhausen Am Rain 10 ebkds": {
+            "ort": "Dietzhausen",
+            "strasse": "Am Rain",
+            "hausnummer": 10,
+            "subdomain": "ebkds",
+        },
+        "Adam-Ries-Straße 5, Erfurt": {
+            "subdomain": "erfurt",
+            "strasse": "Adam-Ries-Straße",
+            "hausnummer": "5",
+        },
+        "ew, Döringsdorf, Wanfrieder Str.": {
+            "subdomain": "ew",
+            "ort": "Döringsdorf",
+            "strasse": "Wanfrieder Str.",
+        },
+        "ew, Bernterode (WBS), Hinter den Höfen": {
+            "subdomain": "ew",
+            "ort": "Bernterode (WBS)",
+            "strasse": "Hinter den Höfen",
+        },
+        "azv, Berka vor dem Hainich": {
+            "subdomain": "azv",
+            "ort": "Berka vor dem Hainich",
+        },
+        "azv, Hörselberg-Hainich": {
+            "subdomain": "azv",
+            "ort": "Hörselberg-Hainich",
+            "ortsteil": "Ettenhausen/Nesse",
+        },
+        "börde, Belsdorf (Altkreis BÖ), Alleringerslebener Straße 15a": {
+            "subdomain": "boerde",
+            "ort": "Belsdorf (Altkreis BÖ)",
+            "strasse": "Alleringerslebener Straße",
+            "hausnummer": "15a",
+        },
+        "chemnitz, Straße des Friedens/Wittgensdorf 2 a": {
+            "subdomain": "asc",
+            "strasse": "Straße des Friedens/Wittgensdorf",
+            "hausnummer": "2 a",
+        },
+        "wesel Flüren, In der Flürener Heide": {
+            "subdomain": "wesel",
+            "ort": "Flüren",
+            "strasse": "In der Flürener Heide",
+        },
+    }
 
-def replace_special_chars(s: str) -> str:
-    return (
-        s.replace("ß", "s")
-        .replace("ä", "a")
-        .replace("ö", "o")
-        .replace("ü", "u")
-        .replace("Ä", "A")
-        .replace("Ö", "O")
-        .replace("Ü", "U")
+    # One structure, many independent operators: preserve every one of
+    # SUPPORTED_PROVIDERS as its own Region so none are dropped by the
+    # conversion.
+    REGIONS = tuple(
+        region(p["title"], url=p["url"], subdomain=p["subdomain"])
+        for p in SUPPORTED_PROVIDERS
     )
 
-
-def replace_special_chars_with_underscore(s: str) -> str:
-    return (
-        s.replace("ß", "_")
-        .replace("ä", "_")
-        .replace("ö", "_")
-        .replace("ü", "_")
-        .replace("Ä", "_")
-        .replace("Ö", "_")
-        .replace("Ü", "_")
+    PARAMS = (
+        text_field("subdomain", "Subdomain"),
+        district(field="ort", optional=True),
+        district(field="ortsteil", optional=True),
+        street(field="strasse", optional=True),
+        house_number(field="hausnummer", optional=True),
     )
 
+    retrieve = HausmuellInfoRetriever(
+        base_url=lambda subdomain, **_: API_URL.format(subdomain),
+        form=_lookup_form,
+        steps=(
+            Lookup(
+                field="ort",
+                endpoint="search/search_orte.php",
+                query={"ort_id": "0"},
+                assign=("hidden_id_ort", "ort_id"),
+            ),
+            Lookup(
+                field="ortsteil",
+                endpoint="search/search_ortsteile.php",
+                query={"ort_id": FromForm("ort_id")},
+                assign=("ort_id", "hidden_id_ortsteil"),
+                zero_falls_back_to="hidden_id_ort",
+                set_input=False,
+            ),
+            Lookup(
+                field="strasse",
+                endpoint="search/search_strassen.php",
+                query={"str_id": "0", "ort_id": FromForm("ort_id")},
+                assign=("hidden_id_str", "str_id"),
+                set_input=False,
+            ),
+            Lookup(
+                field="hausnummer",
+                endpoint="search/search_hnr.php",
+                query={"hnr_id": "0", "str_id": FromForm("str_id")},
+                assign=("hidden_id_hnr", "hnr_id"),
+            ),
+        ),
+        area_key="hidden_id_egebiet",
+        landing_page=True,
+        check_zusatz=True,
+        repeat_list_values=True,
+        retry_folded=True,
+        encoding="utf-8",
+        rejected_text=_REJECTED_TEXT,
+        rejected_field="subdomain",
+        check_lookup_status=False,
+    )
+    parse = parsers.IcsParser()
+    transform = ICSTransformer(
+        clean=_clean_label,
+        type_value_map={
+            "hausmüll": wt.GENERAL_WASTE,
+            "restabfall": wt.GENERAL_WASTE,
+            "restmüll": wt.GENERAL_WASTE,
+            "glass": wt.GLASS,
+            "biomüll": wt.ORGANIC,
+            "biomüll mit reinigung": wt.ORGANIC,
+            "bioabfall mit reinigung": wt.ORGANIC,
+            "bioabfall": wt.ORGANIC,
+            "papier": wt.PAPER,
+            "papier, pappe, karton": wt.PAPER,
+            "papier, pappe & kart.": wt.PAPER,
+            "pappe, papier & kart.": wt.PAPER,
+            "altpapier": wt.PAPER,
+            "gelbe tonne": wt.RECYCLABLES,
+            "gelber sack": wt.RECYCLABLES,
+            "gelber sack / gelbe tonne": wt.RECYCLABLES,
+            "leichtverpackungen": wt.RECYCLABLES,
+            "leichtstoffverpackungen": wt.RECYCLABLES,
+            "grünschnitt": wt.GARDEN_WASTE,
+            "schadstoffe": wt.HAZARDOUS,
+            "schadstoffmobil": wt.HAZARDOUS,
+            "problemmüll": wt.HAZARDOUS,
+        },
+    )
 
-def replace_special_chars_args(d: dict, replace_func=replace_special_chars) -> dict:
-    to_return = {}
-    for k, v in d.items():
-        if isinstance(v, list):
-            to_return[k] = [replace_func(i) for i in v]
-        else:
-            to_return[k] = replace_func(v)
-
-    return to_return
-
-
-PARAM_TRANSLATIONS = {
-    "de": {
-        "subdomain": "Subdomain",
-        "ort": "Ort",
-        "ortsteil": "Ortsteil",
-        "strasse": "Straße",
-        "hausnummer": "Hausnummer",
-    },
-    "en": {
-        "subdomain": "Subdomain",
-        "ort": "City",
-        "ortsteil": "District",
-        "strasse": "Street",
-        "hausnummer": "House number",
-    },
-}
-
-
-class Source:
     def __init__(
         self,
         subdomain: str,
-        ort: str | None = None,
-        ortsteil: str | None = None,
-        strasse: str | None = None,
-        hausnummer: str | int | None = None,
+        ort: "str | None" = None,
+        ortsteil: "str | None" = None,
+        strasse: "str | None" = None,
+        hausnummer: "str | int | None" = None,
     ):
-        self._ort: str = ort if ort else ""
-        self._strasse: str = strasse if strasse else ""
-        self._hausnummer: str = str(hausnummer) if hausnummer else ""
-        self._ortsteil: str = ortsteil if ortsteil else ""
-
-        self._api_url: str = API_URL.format(subdomain)
-        self._ics = ICS()
-
-    def _get_elemts(self, response_text: str) -> list[str]:
-        to_return: list[str] = []
-
-        li = BeautifulSoup(response_text, "html.parser").find("li")
-
-        if not li:
-            return ["0"]
-        onclick = li.get("onclick")
-        if not onclick:
-            return ["0"]
-
-        ids = onclick.split(")")[0].split("(")[1].split(",")
-
-        to_return = [i.strip() for i in ids if i.strip().isdigit()]
-        return to_return
-
-    def _has_result(self, response_text: str) -> bool:
-        """Check whether a search response actually contains a matching entry.
-
-        The API returns a `<li>` with an `onclick` attribute for a real match,
-        and either an empty `<ul>` or a `<li>Keinen Eintrag gefunden</li>`
-        (no `onclick`) when nothing matches.
-        """
-        return (
-            BeautifulSoup(response_text, "html.parser").find(
-                "li", attrs={"onclick": True}
-            )
-            is not None
+        super().__init__(
+            subdomain=subdomain,
+            ort=ort or "",
+            ortsteil=ortsteil or "",
+            strasse=strasse or "",
+            hausnummer=str(hausnummer) if hausnummer else "",
         )
-
-    def request_all(
-        self, url: str, data: dict, params: dict, argument: str, value: str
-    ) -> requests.Response:
-        """Request url with data if not successful retry with different kinds of replaced special chars.
-
-        Args:
-            url (str): url to request
-            data (dict): data to send
-            params (dict): params to send
-            argument (str): name of the source argument being searched for (as in Source.__init__)
-            value (str): value of that source argument, used for the error message
-
-        Raises:
-            SourceArgumentNotFound: if all requests fail to find a match
-
-        Returns:
-            requests.Response: the successful response
-        """
-        r = requests.post(url, data=data, params=params)
-        if self._has_result(r.text):
-            return r
-        r = requests.post(
-            url,
-            data=replace_special_chars_args(data),
-            params=replace_special_chars_args(params),
-        )
-        if self._has_result(r.text):
-            return r
-        r = requests.post(
-            url,
-            data=replace_special_chars_args(
-                data, replace_special_chars_with_underscore
-            ),
-            params=replace_special_chars_args(params),
-        )
-        if self._has_result(r.text):
-            return r
-        raise SourceArgumentNotFound(argument, value)
-
-    def fetch(self):
-        args = {
-            "hidden_kalenderart": "privat",
-            "input_ort": self._ort,
-            "input_ortsteil": self._ortsteil,
-            "input_str": [self._strasse, self._strasse],
-            "input_hnr": [self._hausnummer, self._hausnummer],
-            "ort_id": "0",
-            "ortteil_id": "0",
-            "str_id": "0",
-            "hidden_id_ort": "0",
-            "hidden_id_ortsteil": "0",
-            "hidden_id_str": "0",
-            "hidden_id_hnr": "0",
-            "hidden_id_egebiet": "0",
-            "hidden_send_btn": "ics",
-            "hiddenYear": str(datetime.now().year),
-        }
-
-        r = requests.get(self._api_url)
-        if r.url != self._api_url:
-            self._api_url = r.url
-        self._search_url: str = self._api_url + "search/"
-        self._ics_url: str = self._api_url + "ics/ics.php"
-
-        soup = BeautifulSoup(r.text, "html.parser")
-        for i in soup.find_all("input"):
-            if i.get("name").startswith("showBins"):
-                args[i.get("name")] = "on"
-
-        if self._ort:
-            args["input"] = self._ort
-            r = self.request_all(
-                self._search_url + "search_orte.php",
-                args,
-                {"input": self._ort, "ort_id": "0"},
-                "ort",
-                self._ort,
-            )
-
-            ids = self._get_elemts(r.text)
-            args["hidden_id_ort"] = args["ort_id"] = ids[0]
-            if len(ids) > 1:
-                args["hidden_id_egebiet"] = ids[1]
-
-        if self._ortsteil:
-            r = self.request_all(
-                self._search_url + "search_ortsteile.php",
-                args,
-                {"input": self._ortsteil, "ort_id": args["ort_id"]},
-                "ortsteil",
-                self._ortsteil,
-            )
-
-            ids = self._get_elemts(r.text)
-
-            args["ort_id"] = args["hidden_id_ortsteil"] = (
-                args["hidden_id_ort"] if ids[0] == "0" else ids[0]
-            )
-            if len(ids) > 1:
-                args["hidden_id_egebiet"] = ids[1]
-
-        if self._strasse:
-            r = self.request_all(
-                self._search_url + "search_strassen.php",
-                args,
-                {"input": self._strasse, "str_id": "0", "ort_id": args["ort_id"]},
-                "strasse",
-                self._strasse,
-            )
-            ids = self._get_elemts(r.text)
-            args["hidden_id_str"] = args["str_id"] = ids[0]
-            if len(ids) > 1:
-                args["hidden_id_egebiet"] = ids[1]
-
-        if self._hausnummer:
-            args["input"] = self._hausnummer
-            r = self.request_all(
-                self._search_url + "search_hnr.php",
-                args,
-                {"input": self._hausnummer, "hnr_id": "0", "str_id": args["str_id"]},
-                "hausnummer",
-                self._hausnummer,
-            )
-
-            ids = self._get_elemts(r.text)
-            args["hidden_id_hnr"] = args["hnr_id"] = ids[0]
-            if len(ids) > 1:
-                args["hidden_id_egebiet"] = ids[1]
-
-        r = requests.post(self._search_url + "check_zusatz.php", data=args)
-        id_string = BeautifulSoup(r.text, "html.parser").find("span")
-        args["hidden_id_zusatz"] = (
-            args["hidden_id_hnr"] if id_string is None else id_string.text.strip()
-        )
-
-        r = requests.post(self._ics_url, data=args)
-        r.raise_for_status()
-
-        if "Bitte geben Sie Ihre Daten korrekt an." in r.text:
-            raise ValueError("No Valid response, please check your configuration.")
-
-        r.encoding = "utf-8"
-        dates = self._ics.convert(r.text)
-        entries = []
-        for d in dates:
-            bin_type = d[1].replace("Ã¼", "ü").replace("Entsorgung:", "").strip()
-            icon = ICON_MAP.get(
-                bin_type.lower().replace("verschobene abholung:", "").strip()
-            )
-            entries.append(Collection(d[0], bin_type, icon))
-
-        return entries

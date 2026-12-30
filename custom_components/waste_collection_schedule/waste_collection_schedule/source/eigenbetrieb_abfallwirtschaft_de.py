@@ -1,107 +1,76 @@
-import datetime
+"""Eigenbetrieb Abfallwirtschaft Landkreis Spree-Neiße (eigenbetrieb-abfallwirtschaft.de).
 
-import requests
-from bs4 import BeautifulSoup
-from waste_collection_schedule import Collection, Icons  # type: ignore[attr-defined]
-from waste_collection_schedule.service.ICS import ICS
+Demonstrates: a year-in-URL calendar page whose actual ICS download is behind a
+same-page form (an ``<input name="ics">`` marks the form to scrape and
+resubmit) rather than a direct link, plus best-effort fetching of next year's
+calendar near year-end (the provider often publishes it early; swallowed if not
+yet available). Both halves are shared components:
+``retrievers.submit_page_form`` replays the form, ``retrievers.YearlyRetriever``
+handles the per-year fetch and the December rollover, and
+``parsers.EachResponse`` folds the one-or-two ICS downloads into one record
+list. The legacy icon lookup tried the title's first word, falling back to the
+whole title for the one multi-word label ("Gelbe(r) Sack/Tonne"); that is
+``preprocessors.RowRelabel(vocabulary=...)`` ahead of a plain ICSTransformer
+using the same map.
+"""
 
-# URL, DESCRIPTION  and TITLE of the website
-TITLE = "Eigenbetrieb Abfallwirtschaft Landkreis Spree-Neiße"
-DESCRIPTION = "Source for Eigenbetrieb Abfallwirtschaft Landkreis Spree-Neiße."
-URL = "https://www.eigenbetrieb-abfallwirtschaft.de"
-COUNTRY = "de"
-TEST_CASES = {
-    "Forst (Lausitz), Rosenweg": {"city": "4", "street": "344"},
-    "Peitz, Am See": {"city": "8", "street": "1077"},
-    "Guben, Altsprucke": {"city": "5", "street": "410"},
-    "Spremberg, Gartenstrasse": {"city": 10, "street": 701},
+from typing import ClassVar, final
+
+from waste_collection_schedule import parsers, retrievers
+from waste_collection_schedule import waste_types as wt
+from waste_collection_schedule.base_source import BaseSource
+from waste_collection_schedule.config_params import city_id, location_id
+from waste_collection_schedule.preprocessors import RowRelabel
+from waste_collection_schedule.transformers import ICSTransformer
+
+_BASE_URL = "https://www.eigenbetrieb-abfallwirtschaft.de"
+
+_TYPE_VALUE_MAP = {
+    "Restmüll": wt.GENERAL_WASTE,
+    "Biotonne": wt.ORGANIC,
+    "Papiercontainer": wt.PAPER,
+    "Gelbe(r) Sack/Tonne": wt.RECYCLABLES,
 }
 
-ICON_MAP = {
-    "Restmüll": Icons.GENERAL_WASTE,
-    "Biotonne": Icons.BIO_KITCHEN,
-    "Papiercontainer": Icons.PAPER,
-    "Gelbe(r) Sack/Tonne": Icons.RECYCLING,
-}
-PARAM_TRANSLATIONS = {
-    "de": {
-        "city": "Ort",
-        "street": "Straße",
+
+def _calendar_for_year(source, year: int, _context):
+    """Download one year's ICS by resubmitting the year page's own form."""
+    city = source.params["city"]
+    street = source.params["street"]
+    return retrievers.submit_page_form(
+        source,
+        f"{_BASE_URL}/termine/abfuhrtermine/{year}/{city}/{street}.html",
+        marker="ics",
+        base_url=_BASE_URL,
+        encoding="utf-8",
+    )
+
+
+@final
+class Source(BaseSource):
+    TITLE = "Eigenbetrieb Abfallwirtschaft Landkreis Spree-Neiße"
+    DESCRIPTION = "Source for Eigenbetrieb Abfallwirtschaft Landkreis Spree-Neiße."
+    URL = _BASE_URL
+    COUNTRY = "de"
+    RAISE_ON_EMPTY = True
+
+    TEST_CASES: ClassVar[dict] = {
+        "Forst (Lausitz), Rosenweg": {"city": "4", "street": "344"},
+        "Peitz, Am See": {"city": "8", "street": "1077"},
+        "Guben, Altsprucke": {"city": "5", "street": "410"},
+        "Spremberg, Gartenstrasse": {"city": 10, "street": 701},
     }
-}
 
+    PARAMS = (
+        city_id(field="city"),
+        location_id(field="street"),
+    )
 
-class Source:
-    def __init__(self, city: str, street: str):
-        self._city: str = city
-        self._street: str = street
-        self._ics = ICS()
+    retrieve = retrievers.YearlyRetriever(fetch=_calendar_for_year)
+    parse = parsers.EachResponse(parsers.IcsParser())
+    # SUMMARY is the bin name plus trailing detail; narrow it back to the name.
+    preprocess = RowRelabel(vocabulary=_TYPE_VALUE_MAP)
+    transform = ICSTransformer(type_value_map=_TYPE_VALUE_MAP)
 
-    def fetch(self):
-        # get the current year
-        now = datetime.datetime.now()
-        year = now.year
-        # build the urls and fetch the data ...
-        # for this year ...
-        url_this_year = (
-            f"{URL}/termine/abfuhrtermine/{year}/{self._city}/{self._street}.html"
-        )
-        entries = self.get_data(url_this_year)
-        # and in december for the next year
-        if now.month == 12:
-            try:
-                url_next_year = f"{URL}/termine/abfuhrtermine/{year + 1}/{self._city}/{self._street}.html"
-                entries += self.get_data(url_next_year)
-            except Exception:
-                pass
-        return entries
-
-    def get_data(self, url):
-        # download the site
-        response = requests.get(url)
-
-        # check if the request was successful
-        if response.status_code != 200:
-            raise Exception(
-                f"Error loading page {URL}, status code {response.status_code}."
-            )
-        # parse the response
-        soup = BeautifulSoup(response.text, "html.parser")
-
-        # check for an input element named 'ics'
-        input_element = soup.find("input", {"name": "ics"})
-
-        # check if the input element was found
-        if not input_element:
-            raise Exception("Didn't find the input named ics.")
-        # try to find the parent form
-        form = input_element.find_parent("form")
-
-        # check if the parent form was found
-        if not form:
-            raise Exception("Didn't find the ics request formular.")
-
-        # extract the formular inputs
-        form_data = {}
-        for input_tag in form.find_all("input"):
-            name = input_tag.get("name")
-            value = input_tag.get("value", "")
-            form_data[name] = value
-
-        # extract the url (convert the relative url to a complete one)
-        action_url = URL + form.get("action")
-
-        # send the formular to fetch the ics file
-        response = requests.post(action_url, data=form_data)
-        response.raise_for_status()
-        response.encoding = "utf-8"
-        # process the response
-        dates = self._ics.convert(response.text)
-        entries = []
-        for d in dates:
-            icon = ICON_MAP.get(d[1].split(" ")[0])
-            if icon is None:
-                icon = ICON_MAP.get(d[1])
-            entries.append(Collection(d[0], d[1], icon=icon))
-
-        return entries
+    def __init__(self, city: "str | int", street: "str | int"):
+        super().__init__(city=str(city), street=str(street))

@@ -1,48 +1,70 @@
 import datetime
-import json
+from typing import ClassVar, final
 
-import requests
-from waste_collection_schedule import Collection  # type: ignore[attr-defined]
+from waste_collection_schedule import retrievers
+from waste_collection_schedule import waste_types as wt
+from waste_collection_schedule.base_source import BaseSource
+from waste_collection_schedule.config_params import text_field
+from waste_collection_schedule.parsers import JsonParser
+from waste_collection_schedule.transformers import JsonTransformer
 
-TITLE = "AWB Köln"
-DESCRIPTION = "Source for Abfallwirtschaftsbetriebe Köln waste collection."
-URL = "https://www.awbkoeln.de"
-TEST_CASES = {"Koeln": {"street_code": 2, "building_number": 50}}
-
-
-PARAM_TRANSLATIONS = {
-    "de": {
-        "street_code": "Straßencode",
-        "building_number": "Hausnummer",
-    }
+# The API labels each record with a bin colour-code ("grey", "blue") or
+# "wertstoff" rather than a German bin name, which the shared vocabulary does not
+# resolve, so map the codes explicitly.
+_TYPE_VALUE_MAP = {
+    "grey": wt.GENERAL_WASTE,
+    "blue": wt.PAPER,
+    "wertstoff": wt.RECYCLABLES,
+    "xmastree": wt.GARDEN_WASTE,
 }
 
+# Standalone JSON-API source. The calendar endpoint takes the street_code +
+# building_number plus a year/month window, computed live so the request always
+# covers the next 12 months. Each record carries the date split across year/
+# month/day integer fields and a German type label, so the transformer builds the
+# date and resolves the label onto a canonical WasteType.
 
-class Source:
-    def __init__(self, street_code, building_number):
-        self._street_code = street_code
-        self._building_number = building_number
+API_URL = "https://www.awbkoeln.de/api/calendar"
 
-    def fetch(self):
-        args = {
-            "street_code": self._street_code,
-            "building_number": self._building_number,
-        }
 
-        now = datetime.datetime.now()
-        args["start_year"] = now.year
-        args["start_month"] = now.month
-        args["end_year"] = now.year + 1
-        args["end_month"] = now.month
+def _calendar_params(street_code, building_number, **_):
+    now = datetime.datetime.now()
+    return {
+        "street_code": street_code,
+        "building_number": building_number,
+        "start_year": now.year,
+        "start_month": now.month,
+        "end_year": now.year + 1,
+        "end_month": now.month,
+    }
 
-        # get json file
-        r = requests.get("https://www.awbkoeln.de/api/calendar", params=args)
 
-        data = json.loads(r.text)
+@final
+class Source(BaseSource):
+    TITLE = "AWB Köln"
+    DESCRIPTION = "Source for Abfallwirtschaftsbetriebe Köln waste collection."
+    URL = "https://www.awbkoeln.de"
+    COUNTRY = "de"
+    WASTE_TYPES: ClassVar[list] = [
+        wt.GARDEN_WASTE,
+        wt.GENERAL_WASTE,
+        wt.PAPER,
+        wt.RECYCLABLES,
+    ]
 
-        entries = []
-        for d in data["data"]:
-            date = datetime.date(year=d["year"], month=d["month"], day=d["day"])
-            entries.append(Collection(date, d["type"]))
+    TEST_CASES: ClassVar[dict] = {"Koeln": {"street_code": 2, "building_number": 50}}
 
-        return entries
+    PARAMS = (
+        text_field("street_code", label="Straßencode"),
+        text_field("building_number", label="Hausnummer"),
+    )
+
+    retrieve = retrievers.HttpGetRetriever(url=API_URL, params=_calendar_params)
+    parse = JsonParser("data")
+    transform = JsonTransformer(
+        date_key=lambda r: datetime.date(
+            year=r["year"], month=r["month"], day=r["day"]
+        ),
+        type_key="type",
+        type_value_map=_TYPE_VALUE_MAP,
+    )

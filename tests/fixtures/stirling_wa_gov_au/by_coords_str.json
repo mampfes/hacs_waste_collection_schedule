@@ -1,0 +1,29 @@
+{
+  "recorded_at": "2026-12-27",
+  "interactions": [
+    {
+      "key": "GET https://www.stirling.wa.gov.au/bincollectioncheck/getresult ",
+      "method": "GET",
+      "url": "https://www.stirling.wa.gov.au/bincollectioncheck/getresult",
+      "final_url": "https://www.stirling.wa.gov.au/bincollectioncheck/getresult",
+      "body": "",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "date": "Sun, 27 Dec 2026 19:57:43 GMT",
+        "content-type": "text/plain; charset=utf-8",
+        "vary": "Accept-Encoding, Origin",
+        "x-sucuri-id": "18022",
+        "x-frame-options": "SAMEORIGIN",
+        "x-content-type-options": "nosniff",
+        "strict-transport-security": "max-age=31536000",
+        "content-security-policy": "upgrade-insecure-requests;",
+        "server": "Sucuri/Cloudproxy",
+        "x-sucuri-cache": "BYPASS",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "content-encoding": "br"
+      },
+      "content_b64": "W1t7Im5hbWUiOiJ0eXBlIiwiY2FwdGlvbiI6InR5cGUiLCJ2YWx1ZSI6IlJlZCJ9LHsibmFtZSI6ImRheSIsImNhcHRpb24iOiJkYXkiLCJ2YWx1ZSI6IldlZG5lc2RheSJ9LHsibmFtZSI6ImRhdGUiLCJjYXB0aW9uIjoiZGF0ZSIsInZhbHVlIjoiRGVjIDMwIDIwMjYgIn1dLFt7Im5hbWUiOiJ0eXBlIiwiY2FwdGlvbiI6InR5cGUiLCJ2YWx1ZSI6IlllbGxvdyJ9LHsibmFtZSI6ImRheSIsImNhcHRpb24iOiJkYXkiLCJ2YWx1ZSI6IldlZG5lc2RheSJ9LHsibmFtZSI6ImRhdGUiLCJjYXB0aW9uIjoiZGF0ZSIsInZhbHVlIjoiRGVjIDMwIDIwMjYgIn1dLFt7Im5hbWUiOiJ0eXBlIiwiY2FwdGlvbiI6InR5cGUiLCJ2YWx1ZSI6IkdyZWVuIn0seyJuYW1lIjoiZGF5IiwiY2FwdGlvbiI6ImRheSIsInZhbHVlIjoiV2VkbmVzZGF5In0seyJuYW1lIjoiZGF0ZSIsImNhcHRpb24iOiJkYXRlIiwidmFsdWUiOiJKYW4gIDYgMjAyNyAifV0sW3sibmFtZSI6InR5cGUiLCJjYXB0aW9uIjoidHlwZSIsInZhbHVlIjoiR3JlZW5WZXJnZSJ9LHsibmFtZSI6ImRheSIsImNhcHRpb24iOiJkYXkiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6ImRhdGUiLCJjYXB0aW9uIjoiZGF0ZSIsInZhbHVlIjoiMDQgSmFuIDIwMjcifV1d"
+    }
+  ]
+}

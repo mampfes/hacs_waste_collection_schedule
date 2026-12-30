@@ -1,270 +1,201 @@
-import requests
-from waste_collection_schedule import Collection  # type: ignore[attr-defined]
-from waste_collection_schedule.exceptions import SourceArgumentRequired
-from waste_collection_schedule.service.ICS import ICS
+"""C-Trace (c-trace.de), Germany: a multi-tenant ASP.NET calendar platform.
 
-TITLE = "C-Trace"
-DESCRIPTION = "Source for C-Trace.de."
-URL = "https://c-trace.de/"
+Demonstrates: a shared platform serving many independent operators
+(municipalities/Landkreise), each a "service" under its own path on one of a
+few subdomains. The platform itself (its operator registry and the cookieless
+ASP.NET session handshake that leads to the ICS feed) lives in
+``service/CTrace.py``, so this source is metadata plus a composition of shared
+steps.
+
+Every operator in ``SERVICE_MAP`` is preserved as its own ``Region`` (the
+typed successor to the legacy ``EXTRA_INFO`` callable), so none of the towns
+this source covers are dropped by the conversion.
+"""
+
+from typing import ClassVar, final
+
+from waste_collection_schedule import parsers
+from waste_collection_schedule import waste_types as wt
+from waste_collection_schedule.base_source import BaseSource
+from waste_collection_schedule.config_params import (
+    district,
+    house_number,
+    municipality,
+    street,
+    text_field,
+)
+from waste_collection_schedule.regions import region
+from waste_collection_schedule.service.CTrace import (
+    SERVICE_MAP,
+    CTraceCalendarRetriever,
+    resolve_service,
+)
+from waste_collection_schedule.transformers import (
+    ICSTransformer,
+    german_bin_label_cleaner,
+)
+
+_TYPE_VALUE_MAP: dict = {
+    "Papier / Gelber Sack": [wt.PAPER, wt.RECYCLABLES],  # Bremen
+    "Wertstofftonne / Gelber Container": wt.RECYCLABLES,
+    "Reststoff": wt.GENERAL_WASTE,  # Aurich
+    "Grünschnitt Straßensammlung": wt.GARDEN_WASTE,
+    "Sonderabfall, Stadtteile": wt.HAZARDOUS,
+    "Sonderabfall, Wertstoffhof": wt.HAZARDOUS,
+    # Public holidays, closing days, a flea market, a litter-picking campaign
+    # and a registration deadline are not collections.
+    "Anmeldefrist Grünschnittsammlung": None,
+    "Feiertag": None,
+    "Saubere Landschaft": None,
+    "Trödelmarkt": None,
+    "Wertstoffhof geschlossen": None,
+}
+
+# All waste-type ids: the provider returns every collection when none are
+# filtered out, matching the legacy default of "0|1|2|...|299".
+_ABFALL_ALL = "|".join(str(i) for i in range(300))
 
 
-def EXTRA_INFO():
-    return [
-        {"title": s["title"], "url": s["url"], "default_params": {"service": key}}
-        for key, s in SERVICE_MAP.items()
+@final
+class Source(BaseSource):
+    TITLE = "C-Trace"
+    DESCRIPTION = "Source for C-Trace.de."
+    URL = "https://c-trace.de/"
+    COUNTRY = "de"
+
+    WASTE_TYPES: ClassVar[list] = [
+        wt.GARDEN_WASTE,
+        wt.GENERAL_WASTE,
+        wt.HAZARDOUS,
+        wt.GLASS,
+        wt.ORGANIC,
+        wt.PAPER,
+        wt.RECYCLABLES,
     ]
 
-
-TEST_CASES = {
-    "Bremen": {"ort": "Bremen", "strasse": "Abbentorstraße", "hausnummer": 5},
-    "AugsburgLand": {
-        "ort": "Königsbrunn",
-        "strasse": "Marktplatz",
-        "hausnummer": 7,
-        "service": "augsburglandkreis",
-    },
-    "landau": {
-        "strasse": "Am Kindergarten",
-        "hausnummer": 1,
-        "service": "landau",
-    },
-    "WZV": {
-        "ort": "Bark",
-        "strasse": "Birkenweg",
-        "hausnummer": 1,
-        "service": "segebergwzv-abfallkalender",
-    },
-    "oberursel": {
-        "service": "oberursel",
-        "strasse": "Ahornweg",
-        "hausnummer": "8a",
-    },
-    "roth": {
-        "ort": "Georgensgmünd",
-        "strasse": "Mauk",
-        "hausnummer": 2,
-        "service": "roth",
-    },
-    "Groß-Gerau landkreis: Gernsheim (without ortsteil)": {
-        "ort": "Gernsheim am Rhein",
-        "strasse": "Alsbacher Straße",
-        "hausnummer": 4,
-        "service": "grossgeraulandkreis-abfallkalender",
-    },
-    "Groß-Gerau landkreis: Riedstadt (with ortsteil)": {
-        "ort": "Riedstadt",
-        "ortsteil": "Crumstadt",
-        "strasse": "Am Lohrrain",
-        "hausnummer": 3,
-        "service": "grossgeraulandkreis-abfallkalender",
-    },
-    "Aurich Kirchdorf": {
-        "ort": "Kirchdorf",
-        "gemeinde": "Aurich",
-        "strasse": "Am Reidigermeer",
-        "hausnummer": "2d/e",
-        "service": "aurich-abfallkalender",
-    },
-    "MainTauber 4-weekly": {
-        "ort": "Tauberbischofsheim",
-        "strasse": "Hauptstraße",
-        "hausnummer": 1,
-        "service": "maintauberkreis-abfallkalender",
-        "abfall": "0|1|2|5",
-    },
-}
-
-DEFAULT_SUBDOMAIN = "web"
-DEFAULT_ICAL_URL_FILE = "cal"
-
-# Do not support Ical Download:
-# lekarowarschau-abfallkalender
-# web.torgauoschatz2015
-
-
-SERVICE_MAP = {
-    "bremenabfallkalender": {
-        "title": "Bremer Stadtreinigung",
-        "url": "https://www.die-bremer-stadtreinigung.de/",
-    },
-    "augsburglandkreis": {
-        "title": "Abfallwirtschaftsbetrieb Landkreis Augsburg",
-        "url": "https://www.awb-landkreis-augsburg.de/",
-    },
-    "segebergwzv-abfallkalender": {
-        "title": "WZV Kreis Segeberg",
-        "url": "https://www.wzv.de/",
-    },
-    "maintauberkreis-abfallkalender": {
-        "title": "Landratsamt Main-Tauber-Kreis",
-        "url": "https://www.main-tauber-kreis.de/",
-    },
-    "dietzenbach": {
-        "title": "Kreisstadt Dietzenbach",
-        "url": "https://www.dietzenbach.de/",
-    },
-    "rheingauleerungen": {
-        "title": "Abfallwirtschaft Rheingau-Taunus-Kreis",
-        "url": "https://www.eaw-rheingau-taunus.de/",
-    },
-    "grossgeraulandkreis-abfallkalender": {
-        "title": "Abfallwirtschaftsverband Kreis Groß-Gerau",
-        "url": "https://www.awv-gg.de/",
-    },
-    "bayreuthstadt-abfallkalender": {
-        "title": "Stadt Bayreuth",
-        "url": "https://www.bayreuth.de/",
-    },
-    "arnsberg-abfallkalender": {
-        "title": "Stadt Arnsberg",
-        "url": "https://www.arnsberg.de/",
-    },
-    "landau": {
-        "title": "Entsorgungs- und Wirtschaftsbetrieb Landau in der Pfalz",
-        "url": "https://www.ew-landau.de/",
-        "subdomain": "apps",
-        "full_service_name": "web.landau",
-        "ical_url_file": "downloadcal",
-    },
-    "roth": {
-        "title": "Landkreis Roth",
-        "url": "https://www.landratsamt-roth.de/",
-        "subdomain": "apps",
-        "full_service_name": "web.roth",
-    },
-    "aurich-abfallkalender": {
-        "title": "Abfallwirtschaftsbetrieb Landkreis Aurich",
-        "url": "https://mkw-grossefehn.de/",
-        "subdomain": "apps",
-        "full_service_name": "web.aurich-abfallkalender",
-    },
-    "stwendel": {
-        "title": "Kreisstadt St. Wendel",
-        "url": "https://www.sankt-wendel.de/",
-        "subdomain": "apps",
-        "full_service_name": "web.stwendel",
-        "ical_url_file": "downloadcal",
-    },
-    #    "lekarowarschau-abfallkalender": {
-    #        "title": "Lekaro Warszawa",
-    #        "url": "https:lekaro.pl",
-    #        "subdomain": "apps",
-    #        "full_service_name": "web.lekarowarschau-abfallkalender",
-    #    },
-    "oberursel": {
-        "title": "Bau & Service Oberursel",
-        "url": "https://www.bso-oberursel.de/",
-        "subdomain": "apps",
-        "full_service_name": "web.oberursel",
-    },
-}
-
-BASE_URL = "https://{subdomain}.c-trace.de"
-
-
-PARAM_DESCRIPTIONS = {
-    "en": {
-        "abfall": "Pipe-separated waste type IDs to fetch (e.g. '0|1|2|5'). "
-        "Leave empty to fetch all types. Visit your provider's calendar page "
-        "to see which IDs correspond to which waste types.",
-    },
-}
-
-PARAM_TRANSLATIONS = {
-    "en": {
-        "strasse": "Street",
-        "hausnummer": "House number",
-        "gemeinde": "Municipality",
-        "ort": "District",
-        "ortsteil": "Subdistrict",
-        "service": "Operator",
-        "abfall": "Waste type IDs",
+    TEST_CASES: ClassVar[dict] = {
+        "Bremen": {"ort": "Bremen", "strasse": "Abbentorstraße", "hausnummer": 5},
+        "AugsburgLand": {
+            "ort": "Königsbrunn",
+            "strasse": "Marktplatz",
+            "hausnummer": 7,
+            "service": "augsburglandkreis",
+        },
+        "landau": {
+            "strasse": "Am Kindergarten",
+            "hausnummer": 1,
+            "service": "landau",
+        },
+        "WZV": {
+            "ort": "Bark",
+            "strasse": "Birkenweg",
+            "hausnummer": 1,
+            "service": "segebergwzv-abfallkalender",
+        },
+        "oberursel": {
+            "service": "oberursel",
+            "strasse": "Ahornweg",
+            "hausnummer": "8a",
+        },
+        "roth": {
+            "ort": "Georgensgmünd",
+            "strasse": "Mauk",
+            "hausnummer": 2,
+            "service": "roth",
+        },
+        "Groß-Gerau landkreis: Gernsheim (without ortsteil)": {
+            "ort": "Gernsheim am Rhein",
+            "strasse": "Alsbacher Straße",
+            "hausnummer": 4,
+            "service": "grossgeraulandkreis-abfallkalender",
+        },
+        "Groß-Gerau landkreis: Riedstadt (with ortsteil)": {
+            "ort": "Riedstadt",
+            "ortsteil": "Crumstadt",
+            "strasse": "Am Lohrrain",
+            "hausnummer": 3,
+            "service": "grossgeraulandkreis-abfallkalender",
+        },
+        "Aurich Kirchdorf": {
+            "ort": "Kirchdorf",
+            "gemeinde": "Aurich",
+            "strasse": "Am Reidigermeer",
+            "hausnummer": "2d/e",
+            "service": "aurich-abfallkalender",
+        },
+        "MainTauber 4-weekly": {
+            "ort": "Tauberbischofsheim",
+            "strasse": "Hauptstraße",
+            "hausnummer": 1,
+            "service": "maintauberkreis-abfallkalender",
+            "abfall": "0|1|2|5",
+        },
     }
-}
 
+    # One structure, many independent operators: preserve every one of
+    # SERVICE_MAP's towns as its own Region so none are dropped from the
+    # generated README / sources.json listings.
+    REGIONS = tuple(
+        region(entry["title"], url=entry["url"], service=key)
+        for key, entry in SERVICE_MAP.items()
+    )
 
-class Source:
+    PARAMS = (
+        street(field="strasse"),
+        house_number(field="hausnummer"),
+        municipality(field="gemeinde", optional=True),
+        district(field="ort", optional=True),
+        text_field("ortsteil", "Subdistrict", optional=True),
+        text_field("service", "Operator", optional=True),
+        text_field("abfall", "Waste type IDs", optional=True),
+    )
+
+    HOWTO: ClassVar[dict] = {
+        "en": (
+            "'service' selects your operator (e.g. 'landau', "
+            "'augsburglandkreis'); leave it empty only if 'ort' is 'Bremen'. "
+            "'abfall' is a pipe-separated list of waste-type ids (e.g. "
+            "'0|1|2|5') to restrict which types are fetched; leave it empty "
+            "to fetch all types. Visit your provider's calendar page to see "
+            "which ids correspond to which waste types."
+        ),
+    }
+
+    retrieve = CTraceCalendarRetriever()
+    parse = parsers.EachResponse(
+        parsers.IcsParser(regex=r"Abfuhr: (.*)"), skip_failures_from=1
+    )
+    transform = ICSTransformer(
+        type_value_map=_TYPE_VALUE_MAP,
+        clean=german_bin_label_cleaner(_TYPE_VALUE_MAP),
+        carry_raw_label=True,
+    )
+    # An address lists every rhythm and size of a bin, often on the same day.
+    IGNORE_DUPLICATES_DEFAULT = True
+
     def __init__(
         self,
-        strasse,
-        hausnummer,
-        gemeinde="",
-        ort="",
-        ortsteil="",
-        service=None,
-        abfall="",
+        strasse: str,
+        hausnummer: "str | int",
+        gemeinde: str = "",
+        ort: str = "",
+        ortsteil: str = "",
+        service: "str | None" = None,
+        abfall: str = "",
     ):
-        # Compatibility handling for Bremen which was the first supported
-        # district and didn't require to set a service name.
-        if service is None:
-            if ort == "Bremen":
-                service = "bremenabfallkalender"
-            else:
-                raise SourceArgumentRequired(
-                    "service", "service is required if ort is not Bremen"
-                )
-
-        subdomain = DEFAULT_SUBDOMAIN
-        ical_url_file = DEFAULT_ICAL_URL_FILE
-
-        if service in SERVICE_MAP:
-            if "subdomain" in SERVICE_MAP[service]:
-                subdomain = SERVICE_MAP[service]["subdomain"]
-            if "ical_url_file" in SERVICE_MAP[service]:
-                ical_url_file = SERVICE_MAP[service]["ical_url_file"]
-            if "full_service_name" in SERVICE_MAP[service]:
-                service = SERVICE_MAP[service]["full_service_name"]
-
-        self._service = service
-        self._ort = ort
+        service, subdomain, ical_url_file = resolve_service(ort, service)
         if not gemeinde:
             gemeinde = ort
-        self._gemeinde = gemeinde
-        self._ortsteil = ortsteil
-        self._strasse = strasse
-        self._hausnummer = hausnummer
-        self._base_url = BASE_URL.format(subdomain=subdomain)
-        self.ical_url_file = ical_url_file
-        self._ics = ICS(regex=r"Abfuhr: (.*)")
         if not abfall:
-            abfall = "|".join(str(i) for i in range(300))
-        self._abfall = abfall
-
-    def fetch(self):
-        session = requests.session()
-
-        # get session url
-        r = session.get(
-            f"{self._base_url}/{self._service}/Abfallkalender",
-            allow_redirects=False,
+            abfall = _ABFALL_ALL
+        super().__init__(
+            strasse=strasse,
+            hausnummer=hausnummer,
+            gemeinde=gemeinde,
+            ort=ort,
+            ortsteil=ortsteil,
+            service=service,
+            abfall=abfall,
+            subdomain=subdomain,
+            ical_url_file=ical_url_file,
         )
-
-        session_id = ""
-        if "location" in r.headers:
-            session_id = r.headers["location"].split("/")[
-                2
-            ]  # session_id like "(S(r3bme50igdgsp2lstgxxhvs2))"
-
-        args = {
-            "Ort": self._ort,
-            "Gemeinde": self._gemeinde,
-            "Strasse": self._strasse,
-            "Hausnr": self._hausnummer,
-            "Abfall": self._abfall,
-        }
-        if self._ortsteil:
-            args["Ortsteil"] = self._ortsteil
-        r = session.get(
-            f"{self._base_url}/{self._service}/{session_id}/abfallkalender/{self.ical_url_file}",
-            params=args,
-        )
-        r.raise_for_status()
-
-        # parse ics file
-        r.encoding = "utf-8-sig"
-        dates = self._ics.convert(r.text)
-
-        entries = []
-        for d in dates:
-            entries.append(Collection(d[0], d[1]))
-        return entries

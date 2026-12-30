@@ -1,0 +1,35 @@
+---
+name: Validate with HACS
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: 0 0 * * *
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      # The action downloads hacs.json from raw.githubusercontent.com and reports a
+      # failed download as an "invalid 'hacs.json' file". Retry once, so that only a
+      # failure that persists turns the check red.
+      - name: HACS validation
+        id: first_attempt
+        continue-on-error: true
+        uses: hacs/action@main
+        with:
+          category: integration
+      - name: Wait before retrying
+        if: steps.first_attempt.outcome == 'failure'
+        run: sleep 30
+      - name: HACS validation (retry)
+        if: steps.first_attempt.outcome == 'failure'
+        uses: hacs/action@main
+        with:
+          category: integration

@@ -1,0 +1,23 @@
+{
+  "recorded_at": "2026-12-27",
+  "interactions": [
+    {
+      "key": "GET https://apps.cloud9technologies.com/arun/citizenmobile/mobileapi/wastecollections/0100062180214 ",
+      "method": "GET",
+      "url": "https://apps.cloud9technologies.com/arun/citizenmobile/mobileapi/wastecollections/0100062180214",
+      "final_url": "https://apps.cloud9technologies.com/arun/citizenmobile/mobileapi/wastecollections/0100062180214",
+      "body": "",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "server": "awselb/2.0",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "1308",
+        "connection": "keep-alive",
+        "date": "Sun, 27 Dec 2026 20:03:26 GMT",
+        "etag": "W/\"51c-bBF9IpvSaImBC7rMwHSf/mA8nN8\""
+      },
+      "content_b64": "eyJ3YXN0ZUNvbGxlY3Rpb25EYXRlcyI6eyJ1cHJuIjoiMTAwMDYyMTgwMjE0IiwiY2FjaGVLZXkiOiIwLjEuMTg1LTE3OTgzNzE5NDk2MDAiLCJjb250YWluZXIxQ29sbGVjdGlvbkRldGFpbHMiOnsiY29udGFpbmVySUQiOjEsImNvbnRhaW5lckRlc2NyaXB0aW9uIjoiR2VuZXJhbCBXYXN0ZSBCaW5zIiwib3JkZXIiOjEsImNvbGxlY3Rpb25EYXRlIjoiMjAyNi0xMi0yOVQwMDowMDowMCIsImNvbGxlY3Rpb25XZWVrIjpudWxsLCJkYXRlQ2hhbmdlZCI6ZmFsc2UsImRhdGVDaGFuZ2VSZWFzb24iOiIiLCJpbWFnZSI6ImltYWdlcy93YXN0ZS1jb2xsZWN0aW9ucy9jb250YWluZXJzL2FydW4vcmVmdXNlLWJpbiIsImltYWdlVVJMIjoiaHR0cHM6Ly9zdGF0aWMuY2xvdWQ5dGVjaG5vbG9naWVzLmNvbS9hc3NldHMvaW1hZ2VzL3dhc3RlLWNvbGxlY3Rpb25zL2NvbnRhaW5lcnMvYXJ1bi9yZWZ1c2UtYmluQDN4LjY5YWVjYjkzN2ZlZC5wbmcifSwiY29udGFpbmVyMkNvbGxlY3Rpb25EZXRhaWxzIjp7ImNvbnRhaW5lcklEIjoyLCJjb250YWluZXJEZXNjcmlwdGlvbiI6IlJlY3ljbGluZyBCaW5zIiwib3JkZXIiOjIsImNvbGxlY3Rpb25EYXRlIjoiMjAyNy0wMS0wNVQwMDowMDowMCIsImNvbGxlY3Rpb25XZWVrIjpudWxsLCJkYXRlQ2hhbmdlZCI6ZmFsc2UsImRhdGVDaGFuZ2VSZWFzb24iOiIiLCJpbWFnZSI6ImltYWdlcy93YXN0ZS1jb2xsZWN0aW9ucy9jb250YWluZXJzL2FydW4vcmVjeWNsaW5nLWJpbiIsImltYWdlVVJMIjoiaHR0cHM6Ly9zdGF0aWMuY2xvdWQ5dGVjaG5vbG9naWVzLmNvbS9hc3NldHMvaW1hZ2VzL3dhc3RlLWNvbGxlY3Rpb25zL2NvbnRhaW5lcnMvYXJ1bi9yZWN5Y2xpbmctYmluQDN4LmM2NzA3NDQzMDg1Zi5wbmcifSwiY29udGFpbmVyM0NvbGxlY3Rpb25EZXRhaWxzIjpudWxsLCJjb250YWluZXI0Q29sbGVjdGlvbkRldGFpbHMiOnsiY29udGFpbmVySUQiOjQsImNvbnRhaW5lckRlc2NyaXB0aW9uIjoiRm9vZCBXYXN0ZSBCaW5zIiwib3JkZXIiOjMsImNvbGxlY3Rpb25EYXRlIjoiMjAyNi0xMi0yOVQwMDowMDowMCIsImNvbGxlY3Rpb25XZWVrIjpudWxsLCJkYXRlQ2hhbmdlZCI6ZmFsc2UsImRhdGVDaGFuZ2VSZWFzb24iOiIiLCJpbWFnZSI6ImltYWdlcy93YXN0ZS1jb2xsZWN0aW9ucy9jb250YWluZXJzL2FydW4vZm9vZC1jYWRkeSIsImltYWdlVVJMIjoiaHR0cHM6Ly9zdGF0aWMuY2xvdWQ5dGVjaG5vbG9naWVzLmNvbS9hc3NldHMvaW1hZ2VzL3dhc3RlLWNvbGxlY3Rpb25zL2NvbnRhaW5lcnMvYXJ1bi9mb29kLWNhZGR5QDN4LmUzNWUwYTQ2NzY0Zi5wbmcifX19"
+    }
+  ]
+}

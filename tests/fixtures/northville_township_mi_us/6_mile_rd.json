@@ -1,0 +1,45 @@
+{
+  "recorded_at": "2026-12-27",
+  "interactions": [
+    {
+      "key": "GET https://services.arcgis.com/eKu0BIfy09ymzWZF/arcgis/rest/services/Day_change_TrashCollection/FeatureServer/0/query 7db625829a",
+      "method": "GET",
+      "url": "https://services.arcgis.com/eKu0BIfy09ymzWZF/arcgis/rest/services/Day_change_TrashCollection/FeatureServer/0/query",
+      "final_url": "https://services.arcgis.com/eKu0BIfy09ymzWZF/arcgis/rest/services/Day_change_TrashCollection/FeatureServer/0/query?outFields=propstreetcombined%2CNew_Day&returnGeometry=false&f=json&where=propstreetcombined+LIKE+%2739715+6+MILE+RD%25%27",
+      "body": "{\"params\":[[\"f\",\"json\"],[\"outFields\",\"propstreetcombined,New_Day\"],[\"returnGeometry\",\"false\"],[\"where\",\"propstreetcombined LIKE '39715 6 MILE RD%'\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "Date": "Sun, 27 Dec 2026 20:03:50 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Content-Length": "319",
+        "Connection": "keep-alive",
+        "Cache-Control": "public, max-age=30, s-maxage=30",
+        "Content-Encoding": "gzip",
+        "Last-Modified": "Fri, 01 Mar 2019 22:45:48 GMT",
+        "ETag": "sd105_-1360071769",
+        "Vary": "X-Esri-Authorization",
+        "x-arcgis-upstream": "us1h00c00-services",
+        "Strict-Transport-Security": "max-age=63072000",
+        "X-ArcGIS-Trace-Id": "20261227T200350Z-17c976748d55sgbghC1FRAywr4000000150g000000003mws",
+        "x-esri-query-request-units": "2",
+        "x-esri-query-supports-response-cache": "False",
+        "x-esri-tiles-basic-query-mode": "true",
+        "x-esri-tiles-basic-query-type": "Basic",
+        "x-esri-org-request-units-per-min": "usage=4;max=6000",
+        "X-ArcGIS-Correlation-Id": "2eac64617d0a46cf",
+        "X-ArcGIS-Instance": "5yk64u4ec000011",
+        "Request-Context": "appId=cid-v1:6959d3e4-1b50-49aa-a614-ab11f59afd47",
+        "Access-Control-Expose-Headers": "Request-Context",
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Esri-Authorization",
+        "Access-Control-Allow-Credentials": "true",
+        "x-azure-ref": "20261227T200350Z-17c976748d55sgbghC1FRAywr4000000150g000000003mws",
+        "x-fd-int-roxy-purgeid": "0",
+        "X-Cache": "TCP_MISS",
+        "Accept-Ranges": "bytes"
+      },
+      "content_b64": "eyJvYmplY3RJZEZpZWxkTmFtZSI6Ik9CSkVDVElEXzEyXzEzIiwidW5pcXVlSWRGaWVsZCI6eyJuYW1lIjoiT0JKRUNUSURfMTJfMTMiLCJpc1N5c3RlbU1haW50YWluZWQiOnRydWV9LCJnbG9iYWxJZEZpZWxkTmFtZSI6IiIsImdlb21ldHJ5VHlwZSI6ImVzcmlHZW9tZXRyeVBvaW50Iiwic3BhdGlhbFJlZmVyZW5jZSI6eyJ3a2lkIjoyMjUzLCJsYXRlc3RXa2lkIjoyMjUzfSwiZmllbGRzIjpbeyJuYW1lIjoicHJvcHN0cmVldGNvbWJpbmVkIiwidHlwZSI6ImVzcmlGaWVsZFR5cGVTdHJpbmciLCJhbGlhcyI6InByb3BzdHJlZXRjb21iaW5lZCIsInNxbFR5cGUiOiJzcWxUeXBlT3RoZXIiLCJsZW5ndGgiOjgwMDAsImRvbWFpbiI6bnVsbCwiZGVmYXVsdFZhbHVlIjpudWxsfSx7Im5hbWUiOiJOZXdfRGF5IiwidHlwZSI6ImVzcmlGaWVsZFR5cGVTdHJpbmciLCJhbGlhcyI6Ik5ld19EYXkiLCJzcWxUeXBlIjoic3FsVHlwZU90aGVyIiwibGVuZ3RoIjo4MDAwLCJkb21haW4iOm51bGwsImRlZmF1bHRWYWx1ZSI6bnVsbH1dLCJmZWF0dXJlcyI6W3siYXR0cmlidXRlcyI6eyJwcm9wc3RyZWV0Y29tYmluZWQiOiIzOTcxNSA2IE1JTEUgUkQiLCJOZXdfRGF5IjoiVGh1cnNkYXkifX1dfQ=="
+    }
+  ]
+}

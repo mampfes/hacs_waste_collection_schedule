@@ -1,0 +1,31 @@
+{
+  "recorded_at": "2026-12-14",
+  "interactions": [
+    {
+      "key": "GET https://iweb.itouchvision.com/portal/itouchvision/kmbd/collectionDay ",
+      "method": "GET",
+      "url": "https://iweb.itouchvision.com/portal/itouchvision/kmbd/collectionDay",
+      "final_url": "https://iweb.itouchvision.com/portal/itouchvision/kmbd/collectionDay",
+      "body": "",
+      "status": 200,
+      "encoding": "UTF-8",
+      "headers": {
+        "vary": "Origin",
+        "access-control-allow-methods": "GET, POST, OPTIONS",
+        "access-control-allow-headers": "Content-Type, Authorization",
+        "access-control-allow-credentials": "true",
+        "content-security-policy": "default-src 'self' blob: https://iweb.itouchvision.com https://itouch.vision https://iportal.itouchvision.com https://mycouncillor.mycouncilservices.com  https://fonts.googleapis.com https://fonts.gstatic.com https://itouchvision.freshdesk.com https://*.gov.uk https://bournemouth-tc.gov.uk; script-src 'self' 'unsafe-inline' 'unsafe-eval' data: https://iweb.itouchvision.com https://itouch.vision https://*.googleapis.com https://unpkg.com/ https://cdn.jsdelivr.net https://*.amazonaws.com https://maps.google.com https://euc-widget.freshworks.com https://*.cloudflare.com https://*.gov.uk https://bournemouth-tc.gov.uk; style-src 'self' 'unsafe-inline' data: https://iweb.itouchvision.com https://itouch.vision https://unpkg.com/ https://cdn.jsdelivr.net https://euc-widget.freshworks.com https://fonts.googleapis.com https://*.gov.uk https://bournemouth-tc.gov.uk; img-src 'self' data: blob: cid: https://iweb.itouchvision.com https://itouch.vision https://outlook-1.cdn.office.net https://server.arcgisonline.com https://blackburn.statmap.co.uk https://cdn.jsdelivr.net https://*.openstreetmap.org https://unpkg.com https://*.amazonaws.com https://*.googleapis.com https://maps.google.com https://*.gstatic.com https://*.ggpht.com https://euc-widget.freshworks.com https://datamap.gov.wales https://itouchvision.freshdesk.com https://*.gov.uk https://bournemouth-tc.gov.uk; connect-src 'self' https://iweb.itouchvision.com https://itouch.vision https://unpkg.com https://cdn.jsdelivr.net https://*.amazonaws.com https://*.googleapis.com https://*.what3words.com https://euc-widget.freshworks.com https://itouchvision.freshdesk.com https://*.gov.uk https://bournemouth-tc.gov.uk; font-src 'self' data: https://fonts.gstatic.com; frame-ancestors 'self' blob: https://iweb.itouchvision.com https://itouch.vision https://*.google.com https://cdn.jsdelivr.net https://*.gov.uk https://bournemouth-tc.gov.uk;",
+        "strict-transport-security": "max-age=31536000;includeSubdomains",
+        "x-content-type-options": "nosniff",
+        "date": "Mon, 14 Dec 2026 17:51:28 GMT",
+        "content-type": "text/html; charset=UTF-8",
+        "x-oracle-dms-ecid": "bdaf4c5c-c561-4468-a169-46c017ecb806-001cc740",
+        "x-oracle-dms-rid": "0",
+        "x-ords_debug": "false",
+        "etag": "\"1SzZ4Kqh5/FP9BUzsVFvAVQKWc56DSF+WvFDylRp4cWWaOW2rwCIoN/O4eqXwuw4Dw7mSZNu1V3ol1/0qCdHOA==\"",
+        "server": "Apache"
+      },
+      "content_b64": "QTE4Rjg3NUNDQUJBODgxMUQ3NEE3ODFDNDBBREUwODY0RERGRUQ1MjM3RUJEN0YzRUZBNUEyMzBFODIxNTg4OTJGMDNFMzYzRTYwMDY2MjlCQ0M4MEUyNEVDNDY4RDdCNEQ5QkJGNEYzN0I3NzczQkE0MkRFQTA5RTkyMkIyOTJCRjAzQ0MzN0QyQjhFRUM5RjQ5QjdGNzA2RTRDNjI3MDlBMEQ4MjMwMTQxQzNGQjY0ODhGRkQxMzUzNjBERkIwMDJBQjNGODlBNkYyMTBBRTEyOEMxQTExODA1OTE4NkZDNjNCNTk0RjVGMTkzN0VBNDE5NjY1RDZBQTBBMEYwOEU0MUQ5OTREMTNFREEyRTM3RDZEQkJCNTJGMkQ0OTBDMjE5MDMwMjI4MUNCN0YzNDAxM0RCQ0ZGRjYxNzVCREE5RjI1RTgwNUI2Q0YxNDBFQkE0NDczRjFGMUU5NDQ0MUJCM0UxNDZBNTRCQkE2OTc5MDE3ODZERjVDMzVDQUVDQzY3ODhENzZGMjdCNjI1MDY5MTA4QzMzMUM3ODM5NDQyRkM5MDU4RTU1MjBENjlFQjQ0RUY3QzY0OEE5MzkyRTM2QjkxRUUxQUMyRUEzQjg4M0ZCOEFENTQ1NEY4MjIxNTU5OUIzM0ZEQjQyNzE3REEwQUM1QTM2QURFRjlGQkZDMDhFMThEQTY1QjZCRTk2RjYwRDhDMDg2NTUyMzMyNEM4MUJFQUU2QkFDQkU0NDVCOTcwNTE5MDM4NjdDMTM0MkZCQTQxREE4NjFCQzFDQTY5QTlBRjU1QzBGRDUzNDc3NDlCREYzQjFDMEY3RTdDQzZEQkFERUE3NDU0MTI2QzNDRkRFNERDOTM4N0NFMkU1NTY3MTVBMTZEODI5QzNFQzVDRTQ1NkMwOEIwQ0Y0RUE0M0YxQjE5RDk2QkM5RjU="
+    }
+  ]
+}

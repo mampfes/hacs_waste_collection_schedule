@@ -1,43 +1,31 @@
-from datetime import datetime, timedelta
+from typing import ClassVar, final
 
-from waste_collection_schedule import Collection, Icons  # type: ignore[attr-defined]
-from waste_collection_schedule.exceptions import SourceArgumentNotFound
+from waste_collection_schedule import recurrence
+from waste_collection_schedule import waste_types as wt
+from waste_collection_schedule.base_source import BaseSource
+from waste_collection_schedule.config_params import street_address
+from waste_collection_schedule.preprocessors import RecurrenceExpander, Schedule
 from waste_collection_schedule.service.ArcGis import (
-    ArcGisQueryError,
-    query_feature_layer,
+    ArcGisFeatureParser,
+    ArcGisFeatureRetriever,
 )
+from waste_collection_schedule.transformers import ICSTransformer
 
-TITLE = "Northville Township, MI"
-DESCRIPTION = "Source for Northville Township, MI waste collection."
-URL = "https://www.twp.northville.mi.us"
-COUNTRY = "us"
-
-TEST_CASES = {
-    "Northville Rd": {"address": "16795 Northville Rd"},
-    "6 Mile Rd": {"address": "39715 6 Mile Rd"},
-}
-
-ICON_MAP = {
-    "Garbage": Icons.GENERAL_WASTE,
-    "Recycling": Icons.RECYCLING,
-    "Compostables": Icons.ORGANIC,
-}
-
-PARAM_DESCRIPTIONS = {
-    "en": {
-        "address": "Street address (e.g. '16795 Northville Rd')",
-    },
-}
-
-PARAM_TRANSLATIONS = {
-    "en": {
-        "address": "Street Address",
-    },
-}
+# ArcGis attribute query (a LIKE clause on the street address — no geocode) ->
+# one feature carrying the service weekday (New_Day). Three weekly schedules
+# (garbage, recycling, compostables) are projected from that weekday. Acquisition
+# + parse are the shared ArcGis components; the only source-specific code is
+# _describe (read the weekday, fan out three weekly schedules).
 
 FEATURE_URL = "https://services.arcgis.com/eKu0BIfy09ymzWZF/arcgis/rest/services/Day_change_TrashCollection/FeatureServer/0"
 
-WEEKDAYS = {
+_TYPE_MAP = {
+    "Garbage": wt.GENERAL_WASTE,
+    "Recycling": wt.RECYCLABLES,
+    "Compostables": wt.ORGANIC,
+}
+
+_WEEKDAYS = {
     "Monday": 0,
     "Tuesday": 1,
     "Wednesday": 2,
@@ -45,46 +33,41 @@ WEEKDAYS = {
 }
 
 
-class Source:
-    def __init__(self, address: str):
-        self._address = address.strip()
+def _describe(attrs, source):
+    service_day = (attrs.get("New_Day") or "").strip()
+    if not service_day or service_day not in _WEEKDAYS:
+        return
 
-    def fetch(self) -> list[Collection]:
-        address_upper = self._address.upper()
+    start = recurrence.next_weekday(_WEEKDAYS[service_day])
+    for waste_type in _TYPE_MAP:
+        yield Schedule(waste_type, start, recurrence.WEEKLY, 26)
 
-        try:
-            features = query_feature_layer(
-                FEATURE_URL,
-                where=f"propstreetcombined LIKE '{address_upper}%'",
-                out_fields="propstreetcombined,New_Day",
-            )
-        except ArcGisQueryError as e:
-            raise SourceArgumentNotFound("address", self._address) from e
 
-        attrs = features[0]
-        service_day = (attrs.get("New_Day") or "").strip()
+@final
+class Source(BaseSource):
+    TITLE = "Northville Township, MI"
+    DESCRIPTION = "Source for Northville Township, MI waste collection."
+    URL = "https://www.twp.northville.mi.us"
+    COUNTRY = "us"
+    RAISE_ON_EMPTY = True
 
-        if not service_day or service_day not in WEEKDAYS:
-            raise SourceArgumentNotFound("address", self._address)
+    TEST_CASES: ClassVar[dict] = {
+        "Northville Rd": {"address": "16795 Northville Rd"},
+        "6 Mile Rd": {"address": "39715 6 Mile Rd"},
+    }
 
-        entries: list[Collection] = []
-        for waste_type in ICON_MAP:
-            entries.extend(self._weekly_dates(service_day, waste_type))
+    PARAMS = (street_address(),)
 
-        return entries
+    HOWTO: ClassVar[dict] = {
+        "en": "Enter your street address (e.g. '16795 Northville Rd').",
+    }
 
-    @staticmethod
-    def _weekly_dates(day_name: str, waste_type: str) -> list[Collection]:
-        weekday = WEEKDAYS[day_name]
-        today = datetime.now().date()
-        days_ahead = (weekday - today.weekday()) % 7
-        next_date = today + timedelta(days=days_ahead)
-        icon = ICON_MAP.get(waste_type)
-        return [
-            Collection(
-                date=next_date + timedelta(weeks=i),
-                t=waste_type,
-                icon=icon,
-            )
-            for i in range(26)
-        ]
+    retrieve = ArcGisFeatureRetriever(
+        FEATURE_URL,
+        where=lambda **p: f"propstreetcombined LIKE '{p['address'].strip().upper()}%'",
+        out_fields="propstreetcombined,New_Day",
+    )
+    parse = ArcGisFeatureParser()
+    preprocess = RecurrenceExpander(_describe)
+
+    transform = ICSTransformer(type_value_map=_TYPE_MAP)

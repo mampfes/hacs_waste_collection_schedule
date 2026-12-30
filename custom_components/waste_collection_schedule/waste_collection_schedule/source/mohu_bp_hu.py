@@ -1,194 +1,223 @@
+"""MOHU BUDAPEST Zrt.: the waste calendar of Budapest.
+
+The calendar at https://mohu.hu/hu/hulladeknaptar asks one JSON endpoint for
+everything: without a street it answers with the postal code's streets, without a
+house number with the street's numbers ("5.", "4/A", "13-15."), and with both with
+the collection days of a whole year. The days of the next year are asked for in
+December.
+
+The endpoint also lists 13 settlements around Budapest. They are left out: on
+2026-12-29 it had a collection of every waste type on every day of 2027 for eight
+of them, and none for the others.
+
+The endpoint prints the garden waste for every week of the year, though it is only
+collected in its season: in 2026 from 2 March to 11 December, says
+https://mohubudapest.hu/kerti-zoldhulladek-gyujtes.html. The dates outside 1 March
+to 11 December are left out.
+"""
+
 import datetime
-import json
+import re
+from typing import Any, ClassVar, final
 
-import requests
-import urllib3
-from bs4 import BeautifulSoup
-from waste_collection_schedule import Collection, Icons
-from waste_collection_schedule.exceptions import (
-    SourceArgumentNotFound,
-    SourceArgumentNotFoundWithSuggestions,
+from waste_collection_schedule import (
+    lookups,
+    parsers,
+    preprocessors,
+    retrievers,
 )
+from waste_collection_schedule import waste_types as wt
+from waste_collection_schedule.base_source import BaseSource
+from waste_collection_schedule.config_params import (
+    boolean,
+    house_number,
+    street,
+    text_field,
+)
+from waste_collection_schedule.exceptions import (
+    SourceArgumentNotFoundWithSuggestions,
+    SourceArgumentRequiredWithSuggestions,
+)
+from waste_collection_schedule.transformers import JsonTransformer
 
-urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
-
-TITLE = "MOHU Budapest"
-DESCRIPTION = "Source script for www.mohubudapest.hu"
-URL = "https://www.mohubudapest.hu"
-COUNTRY = "hu"
-TEST_CASES = {
-    "Test_1": {"district": 1011, "street": "Apród utca", "house_number": 10},
-    "Test_2": {"district": 1114, "street": "Szent Gellért tér", "house_number": 3},
-    "Test_3": {"district": 1202, "street": "Bölön utca", "house_number": 5},
-    "Test_4": {
-        "district": 1011,
-        "street": "Apród utca",
-        "house_number": 10,
-        "verify": False,
-    },
-    "Test_5": {
-        "district": 1114,
-        "street": "Szent Gellért tér",
-        "house_number": 3,
-        "verify": False,
-    },
-    "Test_6": {
-        "district": 1202,
-        "street": "Bölön utca",
-        "house_number": 5,
-        "verify": False,
-    },
-}
-
-API_URL = "https://mohubudapest.hu/hulladeknaptar"
-ICON_MAP = {
-    "COMMUNAL": Icons.GENERAL_WASTE,
-    "SELECTIVE": Icons.RECYCLING,
-    "GREEN": Icons.ORGANIC,
-}
+_API = "https://map.mohu.hu/api/WasteCalendar"
+_GARDEN = "Kerti zöld hulladék"
+_BY_ADDRESS = "the collection days differ by address"
 
 
-def _get_partial_html(data: dict, *keys: str) -> str:
-    """Return the first matching OctoberCMS partial HTML payload."""
-    for key in keys:
-        value = data.get(key)
-        if value is not None:
-            return value
-    raise KeyError(keys[0])
+def _payload(
+    district: Any, street: str = "", house_number: str = "", year: int | None = None
+) -> dict[str, Any]:
+    return {
+        "city": "Budapest",
+        "zipCode": str(district),
+        "streetName": street,
+        "houseNumber": house_number,
+        "referenceDate": f"{year or datetime.date.today().year}-01-01",
+        "fullYear": True,
+    }
 
 
-class Source:
-    def __init__(self, district, street, house_number, verify=True):
-        self._district = district
-        self._street = street[::-1].replace(" ", "---", 1)[::-1]
-        self._house_number = house_number
-        self._verify = verify
+def _street(
+    response: Any, *_keys: Any, district: Any, street: str | None = None, **_params: Any
+) -> str:
+    """The street as the calendar writes it."""
+    if response.status_code == 400:
+        raise SourceArgumentNotFoundWithSuggestions("district", district, [])
+    response.raise_for_status()
+    streets = response.json()["dropdownItems"]
+    if not street:
+        raise SourceArgumentRequiredWithSuggestions("street", _BY_ADDRESS, streets)
+    return lookups.resolve(
+        {name: name for name in streets},
+        street,
+        argument="street",
+        normalize=lookups.normalize_loose,
+    )
 
-    def fetch(self):
-        session = requests.Session()
 
-        r = session.post(
-            API_URL,
-            data={"district": self._district},
-            headers={
-                "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
-                "X-October-Request-Handler": "onSelectDistricts",
-                "X-October-Request-Partials": "ajax/publicPlaces",
-                "X-Requested-With": "XMLHttpRequest",
-            },
-            verify=self._verify,
+def _house_number(
+    response: Any,
+    _street_name: str,
+    *_keys: Any,
+    house_number: Any = None,
+    **_params: Any,
+) -> str:
+    """The entry a house number is in: "5." for 5, "13-15." for 14."""
+    answer = response.json()
+    if answer["isResult"]:
+        return ""  # one calendar for the whole street
+    entries = answer["dropdownItems"]
+    if house_number in (None, ""):
+        raise SourceArgumentRequiredWithSuggestions(
+            "house_number", _BY_ADDRESS, entries
         )
-        r.raise_for_status()
-        data = json.loads(r.text)
-        soup = BeautifulSoup(
-            _get_partial_html(data, ".publicPlaces", "ajax/publicPlaces"),
-            features="html.parser",
-        )
+    wanted = _plain(house_number)
+    for entry in entries:
+        if _plain(entry) == wanted:
+            return entry
+    if wanted.isdigit():
+        for entry in entries:
+            ends = re.fullmatch(r"(\d+)-(\d+)", _plain(entry))
+            if ends and int(ends[1]) <= int(wanted) <= int(ends[2]):
+                return entry
+    raise SourceArgumentNotFoundWithSuggestions("house_number", house_number, entries)
 
-        if soup.find("div", attrs={"class": "alert"}) is not None:
-            raise SourceArgumentNotFound("district", self._district)
 
-        available_streets = []
-        for opt in soup.find_all("option")[1:]:
-            available_streets.append(opt.decode_contents())
+def _plain(house_number: Any) -> str:
+    return re.sub(r"\s", "", str(house_number)).rstrip(".").casefold()
 
-        r = session.post(
-            API_URL,
-            data={"publicPlace": self._street},
-            headers={
-                "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
-                "X-October-Request-Handler": "onSavePublicPlace",
-                "X-October-Request-Partials": "ajax/houseNumbers",
-                "X-Requested-With": "XMLHttpRequest",
-            },
-            verify=self._verify,
-        )
-        try:
-            r.raise_for_status()
-        except requests.exceptions.HTTPError as e:
-            raise SourceArgumentNotFoundWithSuggestions(
-                "street", self._street, available_streets
-            ) from e
-        data = json.loads(r.text)
-        soup = BeautifulSoup(
-            _get_partial_html(data, ".houseNumbers", "ajax/houseNumbers"),
-            features="html.parser",
-        )
 
-        if (
-            soup.find("div", attrs={"class": "alert"}) is not None
-            or soup.find("option", string="Kérem, előbb válasszon közterületet")
-            is not None
-        ):
-            raise SourceArgumentNotFoundWithSuggestions(
-                "street", self._street, available_streets
-            )
+def _years(_source: BaseSource, _address: Any) -> list[int]:
+    today = datetime.date.today()
+    return [today.year, today.year + 1] if today.month == 12 else [today.year]
 
-        available_numbers = []
-        for opt in soup.find_all("option")[1:]:
-            available_numbers.append(opt.decode_contents())
 
-        r = session.post(
-            API_URL,
-            data={"houseNumber": self._house_number},
-            headers={
-                "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
-                "X-October-Request-Handler": "onSearch",
-                "X-October-Request-Partials": "ajax/calSearchResults",
-                "X-Requested-With": "XMLHttpRequest",
-            },
-            verify=self._verify,
-        )
-        r.raise_for_status()
-        data = json.loads(r.text)
-        soup = BeautifulSoup(
-            _get_partial_html(data, ".results", "ajax/calSearchResults"),
-            features="html.parser",
-        )
+def _in_season(record: dict[str, Any], _source: BaseSource | None) -> bool:
+    day = record["collectionDate"][5:10]
+    return record["wasteStream"] != _GARDEN or "03-01" <= day <= "12-11"
 
-        if soup.find("div", attrs={"class": "alert"}) is not None:
-            raise SourceArgumentNotFoundWithSuggestions(
-                "house_number", self._house_number, available_numbers
-            )
 
-        entries = []
-        communal_divs = soup.find_all("div", attrs={"class": "communal"})
+@final
+class Source(BaseSource):
+    TITLE = "MOHU BUDAPEST Zrt. (Budapest)"
+    DESCRIPTION = "Source script for www.mohubudapest.hu"
+    URL = "https://www.mohubudapest.hu"
+    COUNTRY = "hu"
+    RAISE_ON_EMPTY = True
+    WASTE_TYPES: ClassVar[list] = [
+        wt.GENERAL_WASTE,
+        wt.RECYCLABLES,
+        wt.GARDEN_WASTE,
+        wt.FOOD_WASTE,
+    ]
 
-        selective = soup.find_all("div", attrs={"class": "selective"})
-        communal = list(filter(lambda div: div.text == "Kommunális", communal_divs))
-        green = list(filter(lambda div: div.text == "Zöld", communal_divs))
+    TEST_CASES: ClassVar[dict] = {
+        "Test_3": {"district": 1202, "street": "Bölön utca", "house_number": 5},
+        "Test_2": {"district": 1114, "street": "Szent Gellért tér", "house_number": 3},
+        "Kosztolányi Dezső tér 4": {
+            "district": "1114",
+            "street": "Kosztolányi Dezső tér",
+            "house_number": "4.",
+        },
+        "Eszék utca 14": {
+            "district": "1114",
+            "street": "eszek utca",
+            "house_number": "14",
+        },
+    }
 
-        for element in communal:
-            entries.append(
-                Collection(
-                    date=datetime.datetime.strptime(
-                        element.parent.parent.findAll("td")[1].text, "%Y.%m.%d"
-                    ).date(),
-                    t="Communal",
-                    icon=ICON_MAP.get("COMMUNAL"),
-                )
-            )
+    ERROR_TEST_CASES: ClassVar[dict] = {
+        "Unknown street": {
+            "district": "1114",
+            "street": "Nincsilyen utca",
+            "house_number": "1",
+        },
+        "Unknown house number": {
+            "district": "1114",
+            "street": "Szent Gellért tér",
+            "house_number": "9999",
+        },
+    }
 
-        for element in selective:
-            entries.append(
-                Collection(
-                    date=datetime.datetime.strptime(
-                        element.parent.parent.findAll("td")[1].text, "%Y.%m.%d"
-                    ).date(),
-                    t="Selective",
-                    icon=ICON_MAP.get("SELECTIVE"),
-                )
-            )
+    PARAMS = (
+        text_field("district", "District (postcode)", coerce=str),
+        street(),
+        house_number(),
+        # Kept so configurations that set it keep loading; certificates are
+        # always verified now.
+        boolean("verify", default=True),
+    )
 
-        for element in green:
-            entries.append(
-                Collection(
-                    date=datetime.datetime.strptime(
-                        element.parent.parent.findAll("td")[1].text, "%Y.%m.%d"
-                    ).date(),
-                    t="Green",
-                    icon=ICON_MAP.get("GREEN"),
-                )
-            )
+    HOWTO: ClassVar[dict] = {
+        "en": (
+            "Choose your district (its postcode, e.g. 1114), street and house "
+            "number as the calendar at https://mohu.hu/hu/hulladeknaptar writes them. "
+            "`verify` is no longer used.\n\n"
+            "Garden waste is given from 1 March to 11 December."
+        ),
+        "hu": (
+            "Add meg a kerületedet (az irányítószámával, például 1114), az utcát és a "
+            "házszámot úgy, ahogy a https://mohu.hu/hu/hulladeknaptar oldalon lévő "
+            "naptár írja. A `verify` beállítást a forrás már nem használja.\n\n"
+            "A zöldhulladék dátumai március 1. és december 11. között szerepelnek."
+        ),
+    }
 
-        return entries
+    retrieve = retrievers.FanOutRetriever(
+        prepare=retrievers.Chain(
+            retrievers.Lookup(
+                f"{_API}/GetWasteCollections",
+                method="POST",
+                json=lambda district, **_: _payload(district),
+                raise_for_status=False,
+                pick=_street,
+            ),
+            retrievers.Lookup(
+                f"{_API}/GetWasteCollections",
+                method="POST",
+                json=lambda street_name, district, **_: _payload(district, street_name),
+                pick=_house_number,
+            ),
+        ),
+        targets=_years,
+        fetch=retrievers.Request(
+            f"{_API}/GetWasteCollections",
+            method="POST",
+            json=lambda year, address, district, **_: _payload(
+                district, *address, year=year
+            ),
+        ),
+    )
+    parse = parsers.EachResponse(parsers.JsonParser("wasteCollection"))
+    preprocess = preprocessors.RowFilter(_in_season)
+    transform = JsonTransformer(
+        date_key="collectionDate",
+        type_key="wasteStream",
+        type_value_map={
+            "Kommunális": wt.GENERAL_WASTE,
+            "Szelektív": wt.RECYCLABLES,
+            _GARDEN: wt.GARDEN_WASTE,
+            "Konyhai zöld- és élelmiszerhulladék": wt.FOOD_WASTE,
+        },
+    )

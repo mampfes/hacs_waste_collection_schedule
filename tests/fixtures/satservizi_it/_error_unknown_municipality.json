@@ -1,0 +1,39 @@
+{
+  "recorded_at": "2026-12-17",
+  "interactions": [
+    {
+      "key": "GET https://www.satservizi.org/wp-json/infofactory/v1/connections 9ed8832b21",
+      "method": "GET",
+      "url": "https://www.satservizi.org/wp-json/infofactory/v1/connections",
+      "final_url": "https://www.satservizi.org/wp-json/infofactory/v1/connections?location_id=Comune+Inesistente",
+      "body": "{\"params\":[[\"location_id\",\"Comune Inesistente\"]]}",
+      "status": 404,
+      "encoding": "UTF-8",
+      "headers": {
+        "server": "nginx",
+        "date": "Thu, 17 Dec 2026 20:48:18 GMT",
+        "content-type": "application/json; charset=UTF-8",
+        "content-encoding": "gzip",
+        "x-frame-options": "SAMEORIGIN",
+        "vary": "Accept-Encoding, Origin",
+        "set-cookie": "__wpdm_client=e3ebd83880738cbb3a5370a1e0a6f1dc; path=/; domain=www.satservizi.org; secure; HttpOnly",
+        "x-robots-tag": "noindex",
+        "link": "<https://www.satservizi.org/wp-json/>; rel=\"https://api.w.org/\"",
+        "x-content-type-options": "nosniff, nosniff",
+        "access-control-expose-headers": "X-WP-Total, X-WP-TotalPages, Link",
+        "access-control-allow-headers": "Authorization, X-WP-Nonce, Content-Disposition, Content-MD5, Content-Type, X-HTTP-Method-Override",
+        "allow": "GET",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "interest-cohort=()",
+        "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+        "transfer-encoding": "chunked"
+      },
+      "content_b64": "eyJjb2RlIjoibm9fY29ubmVjdGlvbnMiLCJtZXNzYWdlIjoiTm9uIGNpIHNvbm8gY29ubmVzc2lvbmkgZGlzcG9uaWJpbGkiLCJkYXRhIjp7InN0YXR1cyI6NDA0fX0="
+    }
+  ],
+  "expected_error": {
+    "type": "SourceArgumentNotFound",
+    "message": "We could not find values for the argument 'municipality' with the value 'Comune Inesistente', SAT has not published a collection calendar for this municipality yet, or the name does not match the one on satservizi.org."
+  }
+}

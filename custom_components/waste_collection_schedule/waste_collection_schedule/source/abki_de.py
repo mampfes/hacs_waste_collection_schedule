@@ -1,123 +1,145 @@
-import logging
-from datetime import datetime
+"""Abfallwirtschaftsbetrieb Kiel (ABK) (abki.de).
 
-import requests
-from waste_collection_schedule import Collection, Icons  # type: ignore[attr-defined]
+Composes: :class:`~waste_collection_schedule.retrievers.YearlyRetriever`. The
+address costs two requests to resolve (a street-name lookup, then a
+house-number lookup keyed off the resolved street id) and neither depends on
+the calendar year, so both sit in the retriever's ``prepare`` step and run once
+per fetch. Each year then costs two more requests: one that mints a
+downloadable ICS data token, and the calendar fetch that redeems it. That is
+the retriever's documented shape, and it keeps the provider's December quirk
+without any source-local control flow: the provider's own calendar also lists
+the first weeks of the following year once the current month reaches December,
+which is exactly ``rollover_month=12``'s best-effort second year.
+
+Each collection's label carries a bin-size suffix (e.g. "Restabfall 240 l")
+that the shared multilingual vocabulary does not recognise verbatim; ``clean``
+strips it so the remaining word ("Restabfall", "Papier", "Bioabfall") resolves
+against the standard German aliases. The combined "Gelbe Tonne / Gelber Sack"
+label has no size suffix and is not itself a listed alias, so it is mapped
+explicitly.
+"""
+
+import re
+from typing import ClassVar, final
+
+from waste_collection_schedule import parsers, retrievers
+from waste_collection_schedule import waste_types as wt
+from waste_collection_schedule.base_source import BaseSource
+from waste_collection_schedule.config_params import house_number, street
 from waste_collection_schedule.exceptions import SourceArgumentNotFound
-from waste_collection_schedule.service.ICS import ICS
+from waste_collection_schedule.transformers import ICSTransformer
 
-TITLE = "Abfallwirtschaftsbetrieb Kiel (ABK)"
-DESCRIPTION = "Source for Abfallwirtschaftsbetrieb Kiel (ABK)."
-URL = "https://abki.de/"
-TEST_CASES = {
-    "auguste-viktoria-straße, 14": {"street": "auguste-viktoria-straße", "number": 14},
-    "Achterwehrer Straße, 1 A": {"street": "Achterwehrer Straße", "number": "1 a"},
-    "Boltenhagener Straße, 4-8": {"street": "Boltenhagener Straße", "number": "4-8"},
-}
+_STREETS_URL = "https://abki.de/abki-services/strassennamen"
+_NUMBERS_URL = "https://abki.de/abki-services/streetnumber"
+_DATA_URL = "https://abki.de/abki-services/leerungen-data"
+_ICAL_URL = "https://abki.de/abki-services/abki-leerungen-ical"
+
+_SIZE_SUFFIX_RE = re.compile(r"\s*\d+\s*l\s*$", re.IGNORECASE)
 
 
-ICON_MAP = {
-    "Restabfall": Icons.GENERAL_WASTE,
-    "Glass": Icons.GLASS,
-    "Bioabfall": Icons.BIO_KITCHEN,
-    "Papier": Icons.PAPER,
-    "Gelbe": Icons.RECYCLING,
-}
+def _strip_size(label: str) -> str:
+    return _SIZE_SUFFIX_RE.sub("", label).strip()
 
 
-ICAL_URL = "https://abki.de/abki-services/abki-leerungen-ical"
-_LOGGER = logging.getLogger(__name__)
+def _normalize(value: str) -> str:
+    return value.lower().replace(" ", "").replace("-", "")
 
 
-class Source:
-    def __init__(self, street: str, number: str | int):
-        self._street: str = street
-        self._number: str = str(number)
-        self._ics = ICS()
+def _street_search(street: str, **_) -> dict:
+    return {
+        "filter[logic]": "and",
+        "filter[filters][0][value]": street,
+        "filter[filters][0][field]": "Strasse",
+        "filter[filters][0][operator]": "startswith",
+        "filter[filters][0][ignoreCase]": "true",
+    }
 
-    def fetch(self):
-        now = datetime.now()
-        session = requests.Session()
 
-        # get street id
-        params = f"filter[logic]=and&filter[filters][0][value]={self._street}&filter[filters][0][field]=Strasse&filter[filters][0][operator]=startswith&filter[filters][0][ignoreCase]=true"
-        r = session.get(
-            "https://abki.de/abki-services/strassennamen", params=params
-        )  # , params=params)
-        r.raise_for_status()
+def _pick_street(response, street: str, **_) -> str:
+    streets = response.json()
+    if not streets:
+        raise SourceArgumentNotFound("street", street)
+    return streets[0]["IDSTREET"]
 
-        streets = r.json()
-        if len(streets) > 1:
-            _LOGGER.warning(
-                "Multiple streets found please be more specific, using first one: "
-                + streets[0]["Strasse"]
-            )
-        if len(streets) < 1:
-            raise SourceArgumentNotFound("street", self._street)
 
-        street_id = streets[0]["IDSTREET"]
+def _pick_number(response, street_id: str, *, number, **_) -> tuple[str, str]:
+    """The house number's own id and the location (``IDSTANDORT``) it belongs to."""
+    target = _normalize(number)
+    for entry in response.json():
+        if _normalize(entry["NUMBER"]) == target:
+            return entry["id"], entry["IDSTANDORT"]
+    raise SourceArgumentNotFound("number", number)
 
-        # get number id
-        r = session.get(
-            "https://abki.de/abki-services/streetnumber", params={"IDSTREET": street_id}
-        )
-        r.raise_for_status()
-        numbers = r.json()
-        number_id, standort_id = None, None
-        for number in numbers:
-            if number["NUMBER"].lower().replace(" ", "").replace(
-                "-", ""
-            ) == self._number.lower().replace(" ", "").replace("-", ""):
-                number_id = number["id"]
-                standort_id = number["IDSTANDORT"]
-                break
 
-        if number_id is None:
-            raise SourceArgumentNotFound("number", self._number)
+def _token_params(year: int, context: tuple, *, street: str, **_) -> dict:
+    street_id, (number_id, standort_id) = context
+    return {
+        "Zeitraum": year,
+        "Strasse_input": street,
+        "Strasse": street_id,
+        "IDSTANDORT_input": 2,
+        "IDSTANDORT": standort_id,
+        "Hausnummernwahl": number_id,
+    }
 
-        # get ics file link
-        r = session.get(
-            "https://abki.de/abki-services/leerungen-data",
-            params={
-                "Zeitraum": now.year,
-                "Strasse_input": self._street,
-                "Strasse": street_id,
-                "IDSTANDORT_input": 2,
-                "IDSTANDORT": standort_id,
-                "Hausnummernwahl": number_id,
-            },
-        )
-        r.raise_for_status()
-        request_data = r.json()["dataFile"]
 
-        # get ICS file
-        r = session.get(ICAL_URL, params={"data": request_data})
+@final
+class Source(BaseSource):
+    TITLE = "Abfallwirtschaftsbetrieb Kiel (ABK)"
+    DESCRIPTION = "Source for Abfallwirtschaftsbetrieb Kiel (ABK)."
+    URL = "https://abki.de/"
+    COUNTRY = "de"
+    RAISE_ON_EMPTY = True
+    WASTE_TYPES: ClassVar[list] = [
+        wt.GENERAL_WASTE,
+        wt.ORGANIC,
+        wt.PAPER,
+        wt.RECYCLABLES,
+    ]
 
-        dates = self._ics.convert(r.text)
+    TEST_CASES: ClassVar[dict] = {
+        "auguste-viktoria-straße, 14": {
+            "street": "auguste-viktoria-straße",
+            "number": 14,
+        },
+        "Achterwehrer Straße, 1 A": {"street": "Achterwehrer Straße", "number": "1 a"},
+        "Boltenhagener Straße, 4-8": {
+            "street": "Boltenhagener Straße",
+            "number": "4-8",
+        },
+    }
 
-        # if december, also try to get next year
-        if now.month == 12:
-            try:
-                r = session.get(
-                    "https://abki.de/abki-services/leerungen-data",
-                    params={
-                        "Zeitraum": now.year + 1,
-                        "Strasse_input": self._street,
-                        "Strasse": street_id,
-                        "IDSTANDORT_input": 2,
-                        "IDSTANDORT": standort_id,
-                        "Hausnummernwahl": number_id,
-                    },
-                )
-                r.raise_for_status()
-                request_data = r.json()["dataFile"]
-                r = session.get(ICAL_URL, params={"data": request_data})
-                dates += self._ics.convert(r.text)
-            except Exception:
-                pass
+    PARAMS = (
+        street(field="street"),
+        house_number(field="number"),
+    )
 
-        entries = []
-        for d in dates:
-            entries.append(Collection(d[0], d[1], ICON_MAP.get(d[1].split(" ")[0])))
+    # The street and house number resolve once; each year then mints a
+    # download token and redeems it.
+    retrieve = retrievers.YearlyRetriever(
+        prepare=retrievers.Chain(
+            retrievers.Lookup(_STREETS_URL, params=_street_search, pick=_pick_street),
+            retrievers.Lookup(
+                _NUMBERS_URL,
+                params=lambda street_id, **_: {"IDSTREET": street_id},
+                pick=_pick_number,
+            ),
+        ),
+        fetch=retrievers.Request(
+            _ICAL_URL,
+            before=(
+                retrievers.Lookup(
+                    _DATA_URL,
+                    params=_token_params,
+                    pick=lambda response, *_, **__: response.json()["dataFile"],
+                ),
+            ),
+            params=lambda year, context, token, **_: {"data": token},
+        ),
+    )
+    parse = parsers.EachResponse(parsers.IcsParser())
 
-        return entries
+    transform = ICSTransformer(
+        clean=_strip_size,
+        type_value_map={"gelbe tonne / gelber sack": wt.RECYCLABLES},
+    )

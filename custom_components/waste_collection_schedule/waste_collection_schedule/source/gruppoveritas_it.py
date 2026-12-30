@@ -1,375 +1,247 @@
-import logging
+"""Gruppo Veritas, Italy.
+
+Demonstrates: the coordinate table-parser path on a two-months-per-page PDF
+calendar. Gruppo Veritas publishes a per-municipality calendar whose every page
+shows two months side by side, with each day cell holding waste-type badge
+codes and, occasionally, a "raccolta sospesa" (collection suspended) or
+"posticipata al ..." (postponed to ...) note. ``PdfTableParser`` returns each
+text run with its coordinates grouped into rows, and
+``preprocessors.PdfCalendarColumns`` bins those runs into the calendar's own
+shape: one column per month, each with its heading runs and its numbered day
+cells. All this source adds is what the printing *means*: the month and year in
+the heading, the badge codes, and the two note rules. ``ICSTransformer`` maps the
+badge codes onto canonical WasteTypes.
+"""
+
+import datetime
 import re
-from datetime import date
-from io import BytesIO
+from collections.abc import Iterable
+from typing import ClassVar, final
 
-import requests
-from pypdf import PdfReader
-from waste_collection_schedule import Collection, Icons
-from waste_collection_schedule.exceptions import SourceArgumentNotFound
-
-_LOGGER = logging.getLogger(__name__)
-
-TITLE = "Gruppo Veritas"
-DESCRIPTION = "Waste collection schedules published as PDF calendars by Gruppo Veritas (Jesolo and other municipalities)."
-URL = "https://www.gruppoveritas.it/"
-COUNTRY = "it"
+from waste_collection_schedule import regions
+from waste_collection_schedule import waste_types as wt
+from waste_collection_schedule.base_source import BaseSource
+from waste_collection_schedule.config_params import integer, text_field
+from waste_collection_schedule.parsers import PdfTableParser
+from waste_collection_schedule.preprocessors import (
+    Compose,
+    Deduplicate,
+    PdfCalendarColumns,
+    PdfColumn,
+    PdfDayCell,
+    RecurrenceExpander,
+    RowFilter,
+    Schedule,
+)
+from waste_collection_schedule.retrievers import HttpGetRetriever
+from waste_collection_schedule.transformers import ICSTransformer
 
 DEFAULT_PDF_URL = (
     "https://www.gruppoveritas.it/sites/default/files/documenti/calendari/"
     "jesolo_calendario_raccolta_differenziata_2026.pdf"
 )
 
-# Waste-type badge codes printed in the calendar legend.
-#
-# Known PDF rendering artefact: the VR (Verde/Ramaglie) badge may occasionally
-# be extracted as "VPL" when it appears inline as part of a postponement note
-# (e.g. "VPL RACCOLTA POSTICIPATA AL 5" instead of "VR RACCOLTA POSTICIPATA AL 5").
-# This is caused by identical glyph shapes in the embedded PDF font and cannot
-# be corrected in the parser; the affected postponed collection will be
-# attributed to Vetro/Plastica/Lattine rather than Verde/Ramaglie.
-CODE_MAP = {
-    "C": "Carta/Cartone",
-    "VPL": "Vetro/Plastica/Lattine",
-    "S": "Secco",
-    "UO": "Umido/Organico",
-    "VR": "Verde/Ramaglie",
+_MONTHS = {
+    "GENNAIO": 1,
+    "FEBBRAIO": 2,
+    "MARZO": 3,
+    "APRILE": 4,
+    "MAGGIO": 5,
+    "GIUGNO": 6,
+    "LUGLIO": 7,
+    "AGOSTO": 8,
+    "SETTEMBRE": 9,
+    "OTTOBRE": 10,
+    "NOVEMBRE": 11,
+    "DICEMBRE": 12,
 }
 
-PARAM_DESCRIPTIONS = {
-    "en": {
-        "pdf_url": "Direct URL to the PDF calendar published on the Gruppo Veritas website.",
-        "year": "Calendar year to extract (must match the year inside the PDF).",
-    },
-    "it": {
-        "pdf_url": "URL diretto del calendario PDF pubblicato sul sito di Gruppo Veritas.",
-        "year": "Anno del calendario da estrarre (deve corrispondere all'anno nel PDF).",
-    },
-}
-
-PARAM_TRANSLATIONS = {
-    "en": {
-        "pdf_url": "PDF Calendar URL",
-        "year": "Year",
-    },
-    "de": {
-        "pdf_url": "PDF-Kalender URL",
-        "year": "Jahr",
-    },
-    "it": {
-        "pdf_url": "URL Calendario PDF",
-        "year": "Anno",
-    },
-    "fr": {
-        "pdf_url": "URL du calendrier PDF",
-        "year": "Année",
-    },
-}
-
-ICON_MAP = {
-    "Carta/Cartone": Icons.PAPER,
-    "Vetro/Plastica/Lattine": Icons.GLASS,
-    "Secco": Icons.GENERAL_WASTE,
-    "Umido/Organico": Icons.ORGANIC,
-    "Verde/Ramaglie": Icons.GARDEN,
-}
-
-HOW_TO_GET_ARGUMENTS_DESCRIPTION = {
-    "en": (
-        "Open https://www.gruppoveritas.it, navigate to your municipality's waste "
-        "collection page, locate the PDF calendar download link, and paste its URL "
-        "into the pdf_url field."
-    ),
-    "it": (
-        "Apri https://www.gruppoveritas.it, vai alla pagina del tuo Comune, "
-        "trova il link al calendario PDF e incolla l'URL nel campo pdf_url."
-    ),
-}
-
-TEST_CASES = {
-    "Jesolo_2026": {
-        "pdf_url": DEFAULT_PDF_URL,
-        "year": 2026,
-    },
-}
-
-# ── Italian month names ───────────────────────────────────────────────────────
-
-_ITALIAN_MONTHS = {
-    "gennaio": 1,
-    "febbraio": 2,
-    "marzo": 3,
-    "aprile": 4,
-    "maggio": 5,
-    "giugno": 6,
-    "luglio": 7,
-    "agosto": 8,
-    "settembre": 9,
-    "ottobre": 10,
-    "novembre": 11,
-    "dicembre": 12,
-}
-
-# ── Regular expressions ───────────────────────────────────────────────────────
-
-_MONTH_NAME_RE = re.compile(
-    r"\b(" + "|".join(_ITALIAN_MONTHS.keys()) + r")\b",
-    re.IGNORECASE,
-)
-
-# Matches the start of a calendar day row: optional leading whitespace,
-# a 1-2 digit day number, then an Italian weekday abbreviation.
-# Everything after the weekday is captured as optional trailing text.
-_DAY_RE = re.compile(r"^\s*(\d{1,2})\s+(?:LUN|MAR|MER|GIO|VEN|SAB|DOM)(.*?)$")
-
-_CODES_RE = re.compile(r"\b(VPL|UO|VR|S|C)\b")
+# Waste-type badge codes printed in each day cell (see the calendar legend):
+#   C = Carta/Cartone, VPL = Vetro/Plastica/Lattine, S = Secco,
+#   UO = Umido/Organico, VR = Verde/Ramaglie.
+# The Riviera del Brenta colour-zone calendars split VPL into VL
+# (Vetro/Lattine) and P (Plastica) for January-February 2026 and merge
+# them into VPL from 1 March 2026, so VL and P are separate rounds there.
+_CODES_RE = re.compile(r"\b(VPL|VL|UO|VR|S|C|P)\b")
+# "RACCOLTA SOSPESA" (collection suspended): drop the day entirely.
 _SUSPEND_RE = re.compile(r"\bSOSPESA\b", re.IGNORECASE)
+# "POSTICIPATA AL 5" / "POSTICIPATA AL 4/01" (postponed): re-emit the day's
+# codes on the postponed date instead. A month earlier than the current one
+# means the following year (a December collection pushed into January).
 _POSTPONE_RE = re.compile(
-    r"\bPOSTICIPATA\s+AL\s+(\d{1,2})(?:/(\d{1,2}))?\b",
-    re.IGNORECASE,
+    r"\bPOSTICIPATA\s+AL\s+(\d{1,2})(?:/(\d{1,2}))?\b", re.IGNORECASE
 )
+# The two-digit year suffix printed in each month heading ("26" -> 2026). Each
+# page carries its own, so a trailing next-year preview (dated e.g. "27") is
+# detected here and dropped by the final year filter, exactly as the legacy
+# source did.
+_YEAR_RE = re.compile(r"^\s*(2[5-9])(\D|$)")
 
-# The calendar header prints a two-digit year suffix on a line that begins
-# with that suffix followed by whitespace
-# (e.g. "26   PORTA A PORTA" signals year 2026).
-_YEAR_TOKEN_RE = re.compile(r"^\s*(2[5-9])\s")
-
-# Column split character index for pypdf extraction_mode="layout" output.
-#
-# Each calendar page contains two months side-by-side. pypdf layout mode
-# reproduces the spatial arrangement so that both months appear on the same
-# line separated by whitespace. Empirically, position 133 cleanly separates
-# the left and right month columns across all calendar pages in this PDF family.
-_COL_SPLIT = 133
-
-# Lines whose stripped text contains any of these strings belong to the
-# footer/legend zone at the bottom of each page. Parsing of the current
-# pending day stops immediately when one is encountered, preventing legend
-# badge codes (C, VPL, S, UO, VR) from being attributed to the last day.
-_FOOTER_MARKERS = (
-    "CITTÀ DI JESOLO",
-    "LUN e SAB",
-    "CENTRO di RACCOLTA",
-    "VETRO",  # first word of the badge legend ("VETRO / PLASTICA / LATTINE …")
-)
-
-# A continuation line that contains ONLY one or more waste-type codes and
-# nothing else is a pypdf layout artefact: the code belonging to the NEXT
-# day's suspended/postponed note has been placed on a separate line before
-# that day's number. We skip such lines when the pending day already has at
-# least one code, so they are not incorrectly attributed to the previous day.
-#
-# Example (giugno, colonna destra):
-#   [row]  "1  LUN  VR"        <- pending = (1, ["VR"])
-#   [row]  "UO"                <- artefact: belongs to day 2's SOSPESA note
-#   [row]  "2  MAR  RACCOLTA SOSPESA"
-#
-# Without this guard, day 1 would get both VR and UO.
-_ONLY_CODES_RE = re.compile(r"^\s*(VPL|UO|VR|S|C)(\s+(VPL|UO|VR|S|C))*\s*$")
+# Each page holds two months side by side; runs left of this x split belong to
+# the first month, runs right of it to the second.
+_COL_SPLIT = 300.0
+# The x0 band the day-number run sits in, per column (the weekday abbreviation
+# and the badge codes sit further right and so are excluded as day anchors).
+_DAY_BAND = {0: (30.0, 66.0), 1: (340.0, 375.0)}
+# Heading runs (month name, decorative "20", year suffix, "PORTA A PORTA") sit
+# above the grid; the topmost day cell starts well below this baseline.
+_HEADER_Y = 845.0
 
 
-# ── PDF download ──────────────────────────────────────────────────────────────
+def _column_month(header: tuple[str, ...]) -> int | None:
+    """Read the month named in a column's heading."""
+    for word in header:
+        month = _MONTHS.get(word.strip().upper())
+        if month is not None:
+            return month
+    return None
 
 
-def _download_pdf(url: str) -> BytesIO:
-    r = requests.get(url, timeout=60)
-    r.raise_for_status()
-    return BytesIO(r.content)
+def _column_year(header: tuple[str, ...], fallback: int) -> int:
+    """Read the two-digit year suffix from a column's heading, else fall back."""
+    for word in header:
+        match = _YEAR_RE.match(word)
+        if match:
+            return 2000 + int(match.group(1))
+    return fallback
 
 
-# ── Per-column event parser ───────────────────────────────────────────────────
+def _cell_schedules(cell: PdfDayCell, month: int, year: int) -> Iterable[Schedule]:
+    """Resolve one day cell's badge codes and note into single-date schedules."""
+    codes = set(_CODES_RE.findall(cell.text))
 
-
-def _parse_column(col_lines, month, year):
-    """Parse one column of pypdf layout-mode lines into (date, waste_type) pairs.
-
-    Layout:
-    - A day starts with _DAY_RE (number + weekday abbreviation).
-    - Subsequent non-empty lines until the next day match are continuation
-      notes, e.g. "RACCOLTA SOSPESA" or "POSTICIPATA AL 28/12".
-    - A line containing ONLY waste-type codes (e.g. just "UO") while the
-      pending day already has codes is a layout artefact and is skipped.
-    """
-    groups = []
-    pending = None
-
-    for raw in col_lines:
-        stripped = raw.strip()
-        m = _DAY_RE.match(stripped)
-        if m:
-            if pending is not None:
-                groups.append(pending)
-            day_num = int(m.group(1))
-            trailing = m.group(2).strip()
-            pending = (day_num, [trailing] if trailing else [])
-        elif stripped and pending is not None:
-            if any(marker in stripped for marker in _FOOTER_MARKERS):
-                pending = None
-                break
-            # Skip orphaned code-only lines: a line containing nothing but
-            # waste-type codes (e.g. just "UO") is always a pypdf layout
-            # artefact where the code of the *next* day's SOSPESA/POSTICIPATA
-            # note has been placed on a separate line before that day's number.
-            # This applies regardless of whether the pending day already has
-            # codes, so we skip unconditionally.
-            if _ONLY_CODES_RE.match(stripped):
-                continue
-            pending[1].append(stripped)
-
-    if pending is not None:
-        groups.append(pending)
-
-    events = []
-    for day_num, notes in groups:
-        combined = " ".join(notes)
-        codes = list(set(_CODES_RE.findall(combined)))
-
-        pm = _POSTPONE_RE.search(combined)
-        if pm:
-            target_day = int(pm.group(1))
-            target_month_raw = pm.group(2)
-            target_month = int(target_month_raw) if target_month_raw else month
-            # If the explicit target month is earlier than current, it crosses
-            # into the next year (e.g. a December postponement to January).
-            target_year = (
-                year + 1 if target_month_raw and target_month < month else year
-            )
-            try:
-                dt = date(target_year, target_month, target_day)
-                for c in codes:
-                    events.append((dt, CODE_MAP.get(c, c)))
-            except ValueError:
-                _LOGGER.warning(
-                    "Invalid postponed date: day=%d month=%d year=%d",
-                    target_day,
-                    target_month,
-                    target_year,
-                )
-            continue
-
-        if _SUSPEND_RE.search(combined):
-            continue
-
+    postpone = _POSTPONE_RE.search(cell.text)
+    if postpone:
+        target_day = int(postpone.group(1))
+        raw_month = postpone.group(2)
+        target_month = int(raw_month) if raw_month else month
+        target_year = year + 1 if raw_month and target_month < month else year
         try:
-            dt = date(year, month, day_num)
+            date = datetime.date(target_year, target_month, target_day)
         except ValueError:
-            _LOGGER.debug(
-                "Skipping invalid date: day=%d month=%d year=%d",
-                day_num,
-                month,
-                year,
-            )
-            continue
+            return
+    elif _SUSPEND_RE.search(cell.text):
+        return
+    else:
+        try:
+            date = datetime.date(year, month, cell.day)
+        except ValueError:
+            return
 
-        for c in codes:
-            events.append((dt, CODE_MAP.get(c, c)))
-
-    return events
-
-
-# ── Page parser ───────────────────────────────────────────────────────────────
+    for code in codes:
+        yield Schedule(code, date)
 
 
-def _parse_page(page, fallback_year):
-    """Parse one PDF page into (date, waste_type) pairs.
+def _describe(column: PdfColumn, source) -> Iterable[Schedule]:
+    """Turn one month column into a single-date schedule per badge printed."""
+    month = _column_month(column.header)
+    if month is None:
+        return
+    year = _column_year(column.header, int(source.params["year"]))
+    for cell in column.cells:
+        yield from _cell_schedules(cell, month, year)
 
-    Each calendar page shows two months side-by-side. pypdf
-    ``extraction_mode="layout"`` reproduces the spatial arrangement so both
-    months appear on the same text lines separated by whitespace. Splitting
-    at ``_COL_SPLIT`` cleanly separates the two columns.
+
+def _requested_year(row: tuple[datetime.date, str], source) -> bool:
+    """Keep only the year the user asked for.
+
+    Drops a postponement pushed into the next year, and any trailing next-year
+    preview page the calendar carries.
     """
-    try:
-        txt = page.extract_text(extraction_mode="layout") or ""
-    except Exception:
-        txt = page.extract_text() or ""
+    return row[0].year == int(source.params["year"])
 
-    lines = txt.split("\n")
 
-    # Detect year from the large two-digit suffix in the page header
-    # (e.g. the line "26   PORTA A PORTA" signals year 2026).
-    year = fallback_year
-    for line in lines[:4]:
-        ym = _YEAR_TOKEN_RE.match(line)
-        if ym:
-            year = int("20" + ym.group(1))
-            break
-
-    # Detect left and right month names from the header area.
-    left_month = None
-    right_month = None
-    for line in lines[:10]:
-        left_part = line[:_COL_SPLIT]
-        right_part = line[_COL_SPLIT:] if len(line) > _COL_SPLIT else ""
-        if left_month is None:
-            ml = _MONTH_NAME_RE.search(left_part)
-            if ml:
-                left_month = _ITALIAN_MONTHS[ml.group(1).lower()]
-        if right_month is None:
-            mr = _MONTH_NAME_RE.search(right_part)
-            if mr:
-                right_month = _ITALIAN_MONTHS[mr.group(1).lower()]
-        if left_month and right_month:
-            break
-
-    if left_month is None:
-        return []  # Not a calendar page.
-
-    left_col = [line[:_COL_SPLIT] for line in lines]
-    right_col = [line[_COL_SPLIT:] if len(line) > _COL_SPLIT else "" for line in lines]
-
-    events = _parse_column(left_col, left_month, year)
-    if right_month:
-        events.extend(_parse_column(right_col, right_month, year))
-
-    _LOGGER.debug(
-        "Page parsed: months=(%s, %s) year=%d events=%d",
-        left_month,
-        right_month,
-        year,
-        len(events),
+@final
+class Source(BaseSource):
+    TITLE = "Gruppo Veritas"
+    DESCRIPTION = (
+        "Waste collection schedules published as PDF calendars by Gruppo "
+        "Veritas (Jesolo and other municipalities)."
     )
-    return events
+    URL = "https://www.gruppoveritas.it/"
+    COUNTRY = "it"
+    SOURCE_CODEOWNERS: ClassVar[list[str]] = ["@ElDany90"]
+    RAISE_ON_EMPTY = True
 
+    TEST_CASES: ClassVar[dict] = {
+        "Jesolo_2026": {
+            "pdf_url": DEFAULT_PDF_URL,
+            "year": 2026,
+        },
+        "Marcon_2026": {
+            "pdf_url": (
+                "https://www.gruppoveritas.it/sites/default/files/documenti/"
+                "calendari/marcon_calendario_raccolta_differenziata_2026.pdf"
+            ),
+            "year": 2026,
+        },
+        # Colour-zone calendar shared by the eleven Riviera del Brenta
+        # municipalities; exercises the VL/P badges of January-February.
+        "Riviera_del_Brenta_Zona_Gialla_2026": {
+            "pdf_url": (
+                "https://www.gruppoveritas.it/sites/default/files/documenti/"
+                "calendari/zona_gialla_calendario_raccolta_differenziata_2026.pdf"
+            ),
+            "year": 2026,
+        },
+    }
 
-# ── Top-level parser ──────────────────────────────────────────────────────────
+    # Curated listings with pdf_url pre-filled; see doc/regions/gruppoveritas_it.yaml
+    # for which municipalities/zones are included and why others are not.
+    REGIONS = regions.from_yaml("gruppoveritas_it", pdf_url="pdf_url")
 
+    PARAMS = (
+        text_field("pdf_url", "PDF Calendar URL", default=DEFAULT_PDF_URL),
+        integer("year", "Year", default=2026),
+    )
 
-def _parse_pdf(pdf_bytes: BytesIO, target_year: int) -> list:
-    reader = PdfReader(pdf_bytes)
-    all_events = []
+    HOWTO: ClassVar[dict] = {
+        "en": (
+            "Pick your municipality or colour zone from the listings to get "
+            "pdf_url pre-filled, or open https://www.gruppoveritas.it, navigate "
+            "to your municipality's waste collection page, locate the PDF "
+            "calendar download link, and paste its URL into the pdf_url field. "
+            "Calendars are published per year: update pdf_url and year when "
+            "the next year's calendar appears."
+        ),
+        "it": (
+            "Scegli il tuo Comune o la tua zona colore dall'elenco per avere "  # codespell:ignore
+            "pdf_url precompilato, oppure apri https://www.gruppoveritas.it, "  # codespell:ignore
+            "vai alla pagina del tuo Comune, trova il link al calendario PDF "  # codespell:ignore vai
+            "e incolla l'URL nel campo pdf_url. I calendari sono annuali: "  # codespell:ignore
+            "aggiorna pdf_url e year quando esce il calendario del nuovo anno."
+        ),
+    }
 
-    for page in reader.pages:
-        all_events.extend(_parse_page(page, target_year))
+    retrieve = HttpGetRetriever(url=lambda pdf_url, **_: pdf_url)
+    parse = PdfTableParser(min_words=200)
 
-    # Keep only events for the requested year (the PDF may include a partial
-    # preview of the following year starting from December).
-    all_events = [(dt, wt) for dt, wt in all_events if dt.year == target_year]
+    preprocess = Compose(
+        PdfCalendarColumns(
+            column_bounds=(_COL_SPLIT,),
+            day_bands=_DAY_BAND,
+            header_y=_HEADER_Y,
+        ),
+        RecurrenceExpander(_describe),
+        RowFilter(_requested_year),
+        Deduplicate(),
+    )
 
-    # Deduplicate and sort.
-    unique = {(dt, wt): (dt, wt) for dt, wt in all_events}
-    return sorted(unique.values(), key=lambda e: (e[0], e[1]))
+    # VPL is Vetro/Plastica/Lattine (glass, plastic and cans together); it is
+    # mapped to GLASS to match the legacy icon intent, even though it also
+    # covers plastic and metal packaging.
+    transform = ICSTransformer(
+        type_value_map={
+            "S": wt.GENERAL_WASTE,
+            "UO": wt.ORGANIC,
+            "VR": wt.GARDEN_WASTE,
+            "C": wt.PAPER,
+            "VPL": wt.GLASS,
+            # Separate January-February rounds on the colour-zone calendars.
+            "VL": wt.GLASS,
+            "P": wt.PLASTIC,
+        }
+    )
 
-
-# ── Source class ──────────────────────────────────────────────────────────────
-
-
-class Source:
-    def __init__(self, pdf_url: str = DEFAULT_PDF_URL, year: int = 2026):
-        if not pdf_url:
-            raise SourceArgumentNotFound("pdf_url", "pdf_url")
-        self._pdf_url = pdf_url
-        self._year = year
-
-    def fetch(self):
-        pdf_bytes = _download_pdf(self._pdf_url)
-        events = _parse_pdf(pdf_bytes, self._year)
-
-        if not events:
-            raise ValueError(
-                f"No collection events found for year {self._year} in the PDF at "
-                f"{self._pdf_url}. Check that pdf_url points to the correct calendar "
-                "and that year matches."
-            )
-
-        _LOGGER.debug("Fetched %d collection events for %d.", len(events), self._year)
-        return [Collection(date=dt, t=wt, icon=ICON_MAP.get(wt)) for dt, wt in events]
+    def __init__(self, pdf_url: str = DEFAULT_PDF_URL, year: int = 2026) -> None:
+        super().__init__(pdf_url=pdf_url, year=year)

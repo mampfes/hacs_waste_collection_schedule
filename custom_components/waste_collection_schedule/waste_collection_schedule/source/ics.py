@@ -1,19 +1,43 @@
-import datetime
-import logging
-import re
-from os import getcwd
+"""Generic ICS (iCalendar) source.
+
+The raw-passthrough ICS engine behind ~178 YAML providers (doc/ics/yaml/*.yaml,
+served through config_flow's ICS-YAML mechanism) and usable directly for any
+other provider that only publishes an .ics feed. Unlike every other pipeline
+source this one has no fixed vocabulary to map onto WasteTypes: the feed's own
+VEVENT summary becomes the collection title verbatim (the legacy
+``Collection(date, t=...)`` raw-string form), so ``classify()`` builds that
+directly instead of declaring a transformer.
+
+Demonstrates: ``config_params.integer``/``boolean``/``raw_object``, the three
+widget kinds added alongside this conversion so a source with genuinely
+arbitrary numeric/boolean/dict fields (``offset``, ``verify_ssl``, extra POST
+``params``, extra ``headers``) needs no config-flow UI compromise.
+"""
+
 from pathlib import Path
-from typing import Literal
+from typing import Any, ClassVar, final
 
-from curl_cffi import requests
 from waste_collection_schedule import Collection  # type: ignore[attr-defined]
-from waste_collection_schedule.exceptions import (
-    SourceArgumentException,
-    SourceArgumentExceptionMultiple,
-    SourceArgumentNotFoundWithSuggestions,
+from waste_collection_schedule.base_source import BaseSource
+from waste_collection_schedule.config_params import (
+    alternatives,
+    boolean,
+    dropdown,
+    integer,
+    raw_object,
+    text_field,
 )
-from waste_collection_schedule.service.ICS import ICS
+from waste_collection_schedule.regions import Region
+from waste_collection_schedule.service.ICS import (
+    IcsConfiguredParser,
+    IcsConfiguredRetriever,
+    IcsEvent,
+)
 
+# Kept as module-level constants (rather than moved onto the class) so that
+# test_source_components.py's "hasattr(module, name) counts even when falsy"
+# rule keeps accepting URL = None: this is a generic engine with no single
+# provider site, exactly as under the legacy module-level contract.
 TITLE = "ICS"
 DESCRIPTION = "Source for ICS based schedules."
 URL = None
@@ -106,179 +130,163 @@ TEST_CASES = {
 }
 
 
-HEADERS = {"user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
-_LOGGER = logging.getLogger(__name__)
+def _normalize_ics_codeowners(owners: Any) -> "list[str]":
+    """Normalise a YAML ``codeowners:`` value into a sorted list of @handles.
+
+    Mirrors update_docu_links.py's private ``_normalize_owners`` exactly, so
+    the ``.github/source_owners.json`` entries this produces (via REGIONS)
+    are unchanged from the ones the old ``browse_ics_yaml()`` listing path
+    produced. Duplicated rather than imported: this module is the standalone,
+    HA-runtime-importable core library and must not depend on the repo-root
+    maintainer script.
+    """
+    if not owners:
+        return []
+    if isinstance(owners, str):
+        owners = [owners]
+    result: list[str] = []
+    for entry in owners:
+        if not isinstance(entry, str) or not entry.strip():
+            continue
+        handle = entry.strip()
+        if not handle.startswith("@"):
+            handle = f"@{handle}"
+        result.append(handle)
+    return sorted(set(result))
 
 
-PARAM_TRANSLATIONS = {
-    "en": {
-        "version": "(Deprecated) Version, has no effect anymore",
-        "impersonate": "Browser to impersonate (e.g. 'chrome') to pass TLS-fingerprinting WAFs",
-    },
-    "de": {
-        "url": "URL",
-        "file": "Datei",
-        "offset": "Offset",
-        "params": "Parameter",
-        "year_field": "Jahresfeld",
-        "method": "Methode",
-        "regex": "Regulärer Ausdruck",
-        "title_template": "Titelvorlage",
-        "split_at": "Trennen bei",
-        "version": "(Veraltet) Version, hat keine Auswirkung mehr",
-        "verify_ssl": "SSL-Verifizierung aktivieren",
-        "headers": "Headers",
-        "impersonate": "Zu imitierender Browser (z.B. 'chrome'), um TLS-Fingerprinting-WAFs zu passieren",
-    },
-}
+def _load_ics_yaml_regions() -> "list[Region]":
+    """Build the Region listing for the ICS YAML providers (doc/ics/yaml/*.yaml).
+
+    Build-time only: called by update_docu_links.py (via the generic
+    REGIONS handling in get_source_by_file()) to generate the README /
+    sources.json / source_owners.json listings and the per-provider
+    doc/ics/<stem>.md pages. Never read at HA runtime -- a HACS install only
+    ships custom_components/, not the repo's doc/ tree -- hence the
+    directory-existence guard below returning [] rather than raising.
+
+    Mirrors, region for region, the listing expansion the now doc-generation-
+    only update_docu_links.py:browse_ics_yaml() used to perform directly: one
+    Region per YAML file, plus one additional Region per each of that file's
+    optional ``regions:`` entries, so folding this into ics.REGIONS changes
+    nothing about the generated output.
+    """
+    yaml_dir = Path(__file__).resolve().parents[4] / "doc" / "ics" / "yaml"
+    if not yaml_dir.is_dir():
+        return []
+
+    import yaml as _yaml
+
+    regions: list[Region] = []
+    for f in yaml_dir.glob("*.yaml"):
+        with open(f, encoding="utf-8") as stream:
+            data = _yaml.safe_load(stream)
+        regions.extend(_regions_from_definition(data, stem=f.stem))
+    return regions
 
 
-class Source:
-    def __init__(
-        self,
-        url: str | None = None,
-        file: str | None = None,
-        offset: int | None = None,
-        params: dict | None = None,
-        year_field: str | None = None,
-        method: Literal["POST", "GET"] = "GET",
-        regex: str | None = None,
-        title_template: str = "{{date.summary}}",
-        split_at: str | None = None,
-        version: int | None = None,
-        verify_ssl: bool = True,
-        headers: dict | None = None,
-        impersonate: str | None = None,
-    ):
-        if headers is None:
-            headers = {}
-        self._url = re.sub("^webcal", "https", url) if url else None
-        self._file = file
-        if bool(self._url is not None) == bool(self._file is not None):
-            raise SourceArgumentExceptionMultiple(
-                ("url", "file"), "Specify either url or file"
-            )
-        if version is not None:
-            _LOGGER.warning(
-                "The 'version' parameter is deprecated and has no effect anymore."
-            )
+def _regions_from_definition(data: dict, stem: str = "") -> "list[Region]":
+    """The Regions one ICS yaml definition covers: the file itself, then its own.
 
-        self._ics = ICS(
-            offset=offset,
-            split_at=split_at,
-            regex=regex,
-            title_template=title_template,
+    ``regions:`` lists the further providers a single definition covers, each
+    becoming its own discoverable listing pointing at this file's generated page.
+
+    That key was called ``extra_info:`` until 2026-08, which named it after the
+    deprecated Python ``EXTRA_INFO`` attribute it has nothing to do with: this key
+    has always fed ``ics.REGIONS``, the current path, while ``EXTRA_INFO`` is the
+    legacy form that ``regions.from_extra_info()`` adapts for legacy Python
+    sources. The old spelling is still read so an in-flight contribution keeps
+    working; ``regions:`` wins if somehow both are present.
+    """
+    howto_raw = data["howto"]
+    howto = {"en": howto_raw} if isinstance(howto_raw, str) else howto_raw
+
+    country = data.get("country", stem.split("_")[-1] if stem else None)
+    params = data.get("default_params", {})
+    doc_filename = f"/doc/ics/{stem}.md" if stem else None
+    source_owners = _normalize_ics_codeowners(data.get("codeowners", []))
+
+    out = [
+        Region(
+            title=data["title"],
+            params=params,
+            url=data["url"],
+            country=country,
+            doc_filename=doc_filename,
+            howto=howto,
+            source_owners=source_owners,
         )
-        self._params = params
-        self._year_field = year_field  # replace this field in params with current year
-        self._method = method  # The method to send the params
-        self._verify_ssl = verify_ssl
-        self._headers = HEADERS
-        self._headers.update(headers)
-        self._impersonate = impersonate
-
-    def fetch(self):
-        if self._url is not None:
-            if "{%Y}" in self._url or self._year_field is not None:
-                # url contains wildcard or params contains year field
-                now = datetime.datetime.now()
-
-                # replace year in url
-                url = self._url.replace("{%Y}", str(now.year))
-
-                # replace year in params
-                if self._year_field is not None:
-                    if self._params is None:
-                        raise SourceArgumentExceptionMultiple(
-                            ("params", "year_field"),
-                            "year_field specified without params",
-                        )
-                    self._params[self._year_field] = str(now.year)
-
-                entries = self.fetch_url(url, self._params)
-
-                if now.month == 12:
-                    # also get data for next year if we are already in december
-                    url = self._url.replace("{%Y}", str(now.year + 1))
-                    if self._year_field is not None:
-                        self._params[self._year_field] = str(now.year + 1)
-
-                    try:
-                        entries.extend(self.fetch_url(url, self._params))
-                    except Exception:
-                        # ignore if fetch for next year fails
-                        pass
-                return entries
-            return self.fetch_url(self._url, self._params)
-        if self._file is not None:
-            return self.fetch_file(self._file)
-
-    def fetch_url(self, url, params=None):
-        # curl_cffi stringifies list-valued params as Python repr instead of
-        # repeating the key like `requests` does; flatten to (key, value) pairs.
-        flat_params = (
-            [
-                (k, item)
-                for k, v in params.items()
-                for item in (v if isinstance(v, list) else [v])
-            ]
-            if params
-            else None
+    ]
+    for entry in data.get("regions", data.get("extra_info", [])):
+        out.append(
+            Region(
+                title=entry.get("title", data["title"]),
+                params=params,
+                url=entry.get("url", data["url"]),
+                country=entry.get("country", country),
+                doc_filename=doc_filename,
+                howto=howto,
+                source_owners=source_owners,
+            )
         )
+    return out
 
-        if self._method == "GET":
-            r = requests.get(
-                url,
-                params=flat_params,
-                headers=self._headers,
-                verify=self._verify_ssl,
-                impersonate=self._impersonate,
-            )
-        elif self._method == "POST":
-            r = requests.post(
-                url,
-                data=flat_params,
-                headers=self._headers,
-                verify=self._verify_ssl,
-                impersonate=self._impersonate,
-            )
-        else:
-            raise SourceArgumentNotFoundWithSuggestions(
-                "method",
-                self._method,
-                ["GET", "POST"],
-            )
 
-        r.raise_for_status()
+@final
+class Source(BaseSource):
+    TEST_CASES: ClassVar[dict] = TEST_CASES
 
-        if r.content.startswith(b"\xef\xbb\xbf"):
-            r.encoding = "UTF-8-SIG"
-        else:
-            r.encoding = "utf-8"
+    # Callable (rather than an inline list): the ~178 ICS YAML providers
+    # (doc/ics/yaml/*.yaml) are a large external registry, loaded lazily from
+    # those files at doc-generation time only. Never read at HA runtime.
+    REGIONS = _load_ics_yaml_regions
 
-        return self._convert(r.text)
+    PARAMS = (
+        alternatives(
+            [text_field("url", label="URL", optional=True)],
+            [text_field("file", label="File", optional=True)],
+        ),
+        text_field("year_field", label="Year field", optional=True),
+        dropdown("method", ["GET", "POST"], label="Method", optional=True),
+        text_field("regex", label="Regular expression", optional=True),
+        text_field(
+            "title_template", label="Title template", default="{{date.summary}}"
+        ),
+        text_field("split_at", label="Split at", optional=True),
+        text_field(
+            "impersonate",
+            label="Browser to impersonate (e.g. 'chrome') to pass TLS-fingerprinting WAFs",
+            optional=True,
+        ),
+        integer("offset", label="Offset"),
+        boolean("verify_ssl", label="Verify SSL", default=True),
+        raw_object("params", label="Parameters"),
+        raw_object("headers", label="Headers"),
+        # Deprecated, kept only so existing YAML configs (and this source's
+        # own "München" TEST_CASE) that still set it don't break: retrieve()
+        # logs a warning and otherwise ignores it. Declared as a real PARAM
+        # (rather than handled via a custom __init__) so this source keeps
+        # relying on BaseSource.__init__ -- overriding __init__ would make
+        # test_source_components.py fall back to introspecting the
+        # **kwargs-only signature instead of PARAMS for its mandatory-args
+        # check, which breaks for every source using this pattern.
+        integer(
+            "version",
+            label="(Deprecated) Version, has no effect anymore",
+            optional=True,
+        ),
+    )
 
-    def fetch_file(self, file: str):
-        try:
-            path = Path(file)
-            with path.open() as f:
-                text = f.read()
-        except FileNotFoundError as e:
-            _LOGGER.error(f"Working directory: '{getcwd()}'")
-            raise SourceArgumentException(
-                "file", f"File '{path.resolve()}' not found"
-            ) from e
-        return self._convert(text)
+    # The platform's own retriever and converter: every request and conversion
+    # detail comes from the PARAMS above rather than from this module, so the
+    # ~178 YAML providers folded in here reach them through service/ICS.py.
+    retrieve = IcsConfiguredRetriever()
+    parse = IcsConfiguredParser()
 
-    def _convert(self, data):
-        entries = []
-        for ev in self._ics.convert_events(data):
-            entries.append(
-                Collection(
-                    ev.date,
-                    ev.title,
-                    location=ev.location,
-                    description=ev.description,
-                )
-            )
-        return entries
+    def classify(self, record: IcsEvent) -> Collection:
+        return Collection(
+            date=record.date,
+            t=record.title,
+            location=record.location,
+            description=record.description,
+        )

@@ -1,0 +1,37 @@
+{
+  "recorded_at": "2026-12-15",
+  "interactions": [
+    {
+      "key": "GET https://sopdag.se/api/v1/search fa466bac03",
+      "method": "GET",
+      "url": "https://sopdag.se/api/v1/search",
+      "final_url": "https://sopdag.se/api/v1/search?kommun=1480&q=Storgatan+1",
+      "body": "{\"params\":[[\"kommun\",\"1480\"],[\"q\",\"Storgatan 1\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "date": "Tue, 15 Dec 2026 12:45:57 GMT",
+        "content-type": "application/json",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "cross-origin-opener-policy": "same-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), interest-cohort=()",
+        "referrer-policy": "same-origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=QIL3h%2BM7WhgS66GNNjrzt0PVq63gxTX04ChcZca7UnEztVjMdpaHveLpf0AERv5bad9HQRg8cAeQAzFCPRhtrrBFKqGWUyUCesOjWwmBYTFsDWcclQo%2BUm0FQoM%3D\"}]}",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "content-encoding": "zstd",
+        "server": "cloudflare",
+        "cf-ray": "a6a58c61ab08a5a4-CPH",
+        "alt-svc": "h3=\":443\"; ma=86400"
+      },
+      "content_b64": "eyJoaXRzIjpbXSwic3VwcG9ydGVkIjpmYWxzZX0="
+    }
+  ],
+  "expected_error": {
+    "type": "SourceArgumentNotFound",
+    "message": "We could not find values for the argument 'kommun' with the value 'G\u00f6teborg', Sopdag has no address search for this municipality, see https://sopdag.se for the ones it covers."
+  }
+}

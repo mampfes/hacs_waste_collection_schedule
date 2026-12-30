@@ -1,40 +1,48 @@
-from datetime import datetime
+from typing import ClassVar, final
 
-import requests
-from waste_collection_schedule import Collection, Icons
-
-TITLE = "Chiemgau Recycling - Landkreis Rosenheim"  # Title will show up in README.md and info.md
-DESCRIPTION = "Source script for paper waste collection in Landkreis Rosenheim area"  # Describe your source
-URL = "https://chiemgau-recycling.de"  # Insert url to service homepage. URL will show up in README.md and info.md
-COUNTRY = "de"
-TEST_CASES = {  # Insert arguments for test cases to be used by test_sources.py script
-    "Bruckmühl 1": {"district": "Bruckmühl 1"}
-}
-
-ICON_MAP = {
-    "Papier": Icons.PAPER,
-}
+from waste_collection_schedule import date_parsers, parsers, retrievers
+from waste_collection_schedule import waste_types as wt
+from waste_collection_schedule.base_source import BaseSource
+from waste_collection_schedule.config_params import district
+from waste_collection_schedule.transformers import JsonTransformer
 
 API_URL = "https://blauetonne.stkn.org/lk_rosenheim"
 
+# The API answers a bare list of dates; Chiemgau Recycling empties only the
+# paper bin ("blaue Tonne"). An unknown district is a 404, and the valid
+# districts are listed at API_URL/districts.
 
-class Source:
-    def __init__(self, district):
-        self.district = district
 
-    def fetch(self):
-        entries = []
+@final
+class Source(BaseSource):
+    TITLE = "Chiemgau Recycling - Landkreis Rosenheim"
+    DESCRIPTION = "Source script for paper waste collection in Landkreis Rosenheim area"
+    URL = "https://chiemgau-recycling.de"
+    COUNTRY = "de"
+    SOURCE_CODEOWNERS: ClassVar[list] = ["@cebor"]
+    RAISE_ON_EMPTY = True
+    WASTE_TYPES: ClassVar[list] = [wt.PAPER]
 
-        r = requests.get(f"{API_URL}", params={"district": self.district})
-        r.raise_for_status()
+    TEST_CASES: ClassVar[dict] = {"Bruckmühl 1": {"district": "Bruckmühl 1"}}
+    ERROR_TEST_CASES: ClassVar[dict] = {"Bruckmühl 9": {"district": "Bruckmühl 9"}}
 
-        for date in r.json():
-            entries.append(
-                Collection(
-                    date=datetime.fromisoformat(date).date(),  # Collection date
-                    t="Papier Tonne",  # Collection type
-                    icon=ICON_MAP.get("Papier"),  # Collection icon
-                )
-            )
+    PARAMS = (district(),)
 
-        return entries
+    retrieve = retrievers.HttpGetRetriever(
+        url=API_URL,
+        params=lambda district, **_: {"district": district},
+    )
+    parse = parsers.ArgumentGuard(
+        parsers.JsonParser(shape=list[str]),
+        argument="district",
+        matches=lambda response, _source: response.status_code != 404,
+        suggestions=retrievers.Suggestions(
+            f"{API_URL}/districts", pick=lambda response, **_: response.json()
+        ),
+    )
+    transform = JsonTransformer(
+        date_key=lambda record: str(record)[:10],
+        type_key=lambda _record: "Papiertonne",
+        parse_date=date_parsers.for_format("%Y-%m-%d"),
+        type_value_map={"Papiertonne": wt.PAPER},
+    )

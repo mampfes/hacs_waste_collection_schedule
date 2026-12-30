@@ -1,0 +1,48 @@
+{
+  "recorded_at": "2026-12-26",
+  "interactions": [
+    {
+      "key": "GET https://ulricehamn.avfallsapp.se/api/widget/nova/v1/next-pickup/search 92e36248cf",
+      "method": "GET",
+      "url": "https://ulricehamn.avfallsapp.se/api/widget/nova/v1/next-pickup/search",
+      "final_url": "https://ulricehamn.avfallsapp.se/api/widget/nova/v1/next-pickup/search?address=J%C3%A4rnv%C3%A4gstorget+1",
+      "body": "{\"params\":[[\"address\",\"J\u00e4rnv\u00e4gstorget 1\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "x-powered-by": "PHP/8.3.38",
+        "cache-control": "no-cache, private",
+        "content-type": "application/json",
+        "access-control-allow-origin": "*",
+        "content-length": "290",
+        "content-encoding": "br",
+        "vary": "Accept-Encoding",
+        "date": "Sat, 26 Dec 2026 12:07:06 GMT",
+        "server": "LiteSpeed",
+        "alt-svc": "h3=\":443\"; ma=2592000, h3-29=\":443\"; ma=2592000"
+      },
+      "content_b64": "eyJVbHJpY2VoYW1uIjpbeyJhZGRyZXNzIjoiSlx1MDBlNHJudlx1MDBlNGdzdG9yZ2V0IDEgIiwiemlwX2NpdHkiOiJVbHJpY2VoYW1uIiwicGxhbnRfbnVtYmVyIjoiZXlKcGRpSTZJbXRtYWtOdk1tUk9LMG8wYUV0bmVEUlhhMWhaYW1jOVBTSXNJblpoYkhWbElqb2lXblF2UXpjNWVuaFpiVEZSUVVaeFlsZFlNVWRwVVQwOUlpd2liV0ZqSWpvaVl6VmxOekJrT1Roak9UUmlOR0kyT0RSaVlXUmtOMlUxTVdNek1tWXlNRGN3WmpReE9UTTFNVGhpTTJGa01EWTVNREJpTmpreU56ZGlORGcwTm1NM1ppSXNJblJoWnlJNklpSjkiLCJ0eXBlIjoiU29waFx1MDBlNG10bmluZyIsImFkZHJlc3NUeXBlIjoibmV4dC1waWNrdXAifV19"
+    },
+    {
+      "key": "POST https://ulricehamn.avfallsapp.se/api/widget/nova/v1/next-pickup/address e070cc6ebb",
+      "method": "POST",
+      "url": "https://ulricehamn.avfallsapp.se/api/widget/nova/v1/next-pickup/address",
+      "final_url": "https://ulricehamn.avfallsapp.se/api/widget/nova/v1/next-pickup/address",
+      "body": "{\"body\":[[\"plant_id\",\"eyJpdiI6ImtmakNvMmROK0o0aEtneDRXa1hZamc9PSIsInZhbHVlIjoiWnQvQzc5enhZbTFRQUZxYldYMUdpUT09IiwibWFjIjoiYzVlNzBkOThjOTRiNGI2ODRiYWRkN2U1MWMzMmYyMDcwZjQxOTM1MThiM2FkMDY5MDBiNjkyNzdiNDg0NmM3ZiIsInRhZyI6IiJ9\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "x-powered-by": "PHP/8.3.38",
+        "cache-control": "no-cache, private",
+        "content-type": "application/json",
+        "access-control-allow-origin": "*",
+        "content-length": "330",
+        "content-encoding": "br",
+        "vary": "Accept-Encoding",
+        "date": "Sat, 26 Dec 2026 12:07:06 GMT",
+        "server": "LiteSpeed"
+      },
+      "content_b64": "eyJhZGRyZXNzIjoiSlx1MDBlNHJudlx1MDBlNGdzdG9yZ2V0IDEgIiwiY2l0eSI6IlVscmljZWhhbW4iLCJwbGFudF9pZCI6ImV5SnBkaUk2SWtWQlFqZzFRa05xYlVsaWNVZEJRbll5WXpoUFIxRTlQU0lzSW5aaGJIVmxJam9pU3k5NGNIbEhTMnRYVTBwTmRETk1iVEFyTVhKUlVUMDlJaXdpYldGaklqb2laV016TWpZeU5XUmtNelZpT1RWbFpXRXdZalJrTWpabE1tUmpNalprTURNM09UZGxOems1TlRnMVlXRmhOalV5TlRkaE9HSXdPVFkyTkdFek9UUXdPQ0lzSW5SaFp5STZJaUo5IiwiYmlucyI6W3sidHlwZSI6IlJlc3RhdmZhbGwiLCJwaWNrdXBfZGF0ZSI6IjIwMjYtMTItMzAiLCJmb3JtYXR0ZWQiOiIzMCBkZWNlbWJlciJ9LHsidHlwZSI6Ik1hdGF2ZmFsbCIsInBpY2t1cF9kYXRlIjoiMjAyNi0xMi0zMCIsImZvcm1hdHRlZCI6IjMwIGRlY2VtYmVyIn0seyJ0eXBlIjoiUmVzdGF2ZmFsbCIsInBpY2t1cF9kYXRlIjoiMjAyNi0xMi0zMCIsImZvcm1hdHRlZCI6IjMwIGRlY2VtYmVyIn1dfQ=="
+    }
+  ]
+}

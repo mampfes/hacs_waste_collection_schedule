@@ -1,0 +1,44 @@
+{
+  "recorded_at": "2026-12-23",
+  "interactions": [
+    {
+      "key": "GET https://www.alpineshire.vic.gov.au/views-autocomplete-filters/address_lookup/block_1/ezi_address/0 84e7488dd5",
+      "method": "GET",
+      "url": "https://www.alpineshire.vic.gov.au/views-autocomplete-filters/address_lookup/block_1/ezi_address/0",
+      "final_url": "https://www.alpineshire.vic.gov.au/views-autocomplete-filters/address_lookup/block_1/ezi_address/0?q=CHURCHILL+AVENUE+BRIGHT",
+      "body": "{\"params\":[[\"q\",\"CHURCHILL AVENUE BRIGHT\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "date": "Wed, 23 Dec 2026 00:31:12 GMT",
+        "content-type": "application/json",
+        "cache-control": "must-revalidate, no-cache, private",
+        "content-language": "en",
+        "expires": "Sun, 19 Nov 1978 05:00:00 GMT",
+        "strict-transport-security": "max-age=31536000",
+        "traceresponse": "00-18f3ba9fdb352a37c56cd8ab8fe94278-1233efc4364db0b2-01",
+        "x-content-type-options": "nosniff",
+        "x-debug-info": "eyJyZXRyaWVzIjowfQ==",
+        "x-drupal-cache": "UNCACHEABLE (no cacheability)",
+        "x-drupal-dynamic-cache": "UNCACHEABLE (no cacheability)",
+        "x-frame-options": "SAMEORIGIN",
+        "x-generator": "Drupal 10 (https://www.drupal.org)",
+        "x-platform-cluster": "xd7l4qmt5wcta-master-7rqtwti",
+        "x-platform-processor": "ovtohbvn53u37dvi6duikhbjsu",
+        "x-platform-router": "s5n2vrglnt7bvsrwwl4k53qn3a",
+        "cf-cache-status": "DYNAMIC",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=cVr4TgCPxyK%2Bi%2BVLukg5K7B0V0dYAAd4ppouKUCKmoLFckCCTrG3DGVXxLfUB523pd4WOzCPo7e55BfAe9IKnlDnWfVjqHTO1nwMbii7tPHc1AuBl2lGbBfw2%2FXyaFArwZhkFwDi4gMYR8Bdlw%3D%3D\"}]}",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "content-encoding": "zstd",
+        "server": "cloudflare",
+        "cf-ray": "a6e34313ec5e9968-SYD",
+        "alt-svc": "h3=\":443\"; ma=86400"
+      },
+      "content_b64": "W3sidmFsdWUiOiI3NSBDSFVSQ0hJTEwgQVZFTlVFIEJSSUdIVCAzNzQxIiwibGFiZWwiOiI3NSBDSFVSQ0hJTEwgQVZFTlVFIEJSSUdIVCAzNzQxIn0seyJ2YWx1ZSI6IjczIENIVVJDSElMTCBBVkVOVUUgQlJJR0hUIDM3NDEiLCJsYWJlbCI6IjczIENIVVJDSElMTCBBVkVOVUUgQlJJR0hUIDM3NDEifSx7InZhbHVlIjoiNzEgQ0hVUkNISUxMIEFWRU5VRSBCUklHSFQgMzc0MSIsImxhYmVsIjoiNzEgQ0hVUkNISUxMIEFWRU5VRSBCUklHSFQgMzc0MSJ9LHsidmFsdWUiOiI2OSBDSFVSQ0hJTEwgQVZFTlVFIEJSSUdIVCAzNzQxIiwibGFiZWwiOiI2OSBDSFVSQ0hJTEwgQVZFTlVFIEJSSUdIVCAzNzQxIn0seyJ2YWx1ZSI6IjY3IENIVVJDSElMTCBBVkVOVUUgQlJJR0hUIDM3NDEiLCJsYWJlbCI6IjY3IENIVVJDSElMTCBBVkVOVUUgQlJJR0hUIDM3NDEifSx7InZhbHVlIjoiNjUgQ0hVUkNISUxMIEFWRU5VRSBCUklHSFQgMzc0MSIsImxhYmVsIjoiNjUgQ0hVUkNISUxMIEFWRU5VRSBCUklHSFQgMzc0MSJ9XQ=="
+    }
+  ],
+  "expected_error": {
+    "type": "SourceArgumentNotFoundWithSuggestions",
+    "message": "We could not find values for the argument 'address' with the value 'CHURCHILL AVENUE BRIGHT', you may want to use one of the following: ['75 CHURCHILL AVENUE BRIGHT 3741', '73 CHURCHILL AVENUE BRIGHT 3741', '71 CHURCHILL AVENUE BRIGHT 3741', '69 CHURCHILL AVENUE BRIGHT 3741', '67 CHURCHILL AVENUE BRIGHT 3741', '65 CHURCHILL AVENUE BRIGHT 3741']"
+  }
+}

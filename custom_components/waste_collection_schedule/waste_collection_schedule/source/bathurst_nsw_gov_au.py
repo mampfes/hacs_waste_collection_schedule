@@ -1,153 +1,106 @@
 import re
-from datetime import datetime, timedelta
+from typing import ClassVar, final
 
-from dateutil.parser import parse as dateparse
-from dateutil.rrule import WEEKLY, rrule
-from waste_collection_schedule import Collection, Icons  # type: ignore[attr-defined]
-from waste_collection_schedule.exceptions import SourceArgumentNotFound
-from waste_collection_schedule.service.IntraMaps import (
-    IntraMapsSearchError,
-    MapsClient,
-    MapsClientConfig,
-    extract_panel_fields,
+from waste_collection_schedule import date_parsers, recurrence
+from waste_collection_schedule import waste_types as wt
+from waste_collection_schedule.base_source import BaseSource
+from waste_collection_schedule.config_params import (
+    street_address,
+    text_field,
 )
-
-TITLE = "Bathurst Regional Council"
-DESCRIPTION = "Source for Bathurst Regional Council (NSW) waste collection."
-URL = (
-    "https://www.bathurst.nsw.gov.au/Services/Waste-Recycling/Waste-Recycling-Calendar"
+from waste_collection_schedule.preprocessors import RecurrenceExpander, Schedule
+from waste_collection_schedule.service.Pozi import (
+    PoziAddressParser,
+    PoziAddressRetriever,
+    PoziDatasetProxyUrl,
 )
-COUNTRY = "au"
+from waste_collection_schedule.transformers import ICSTransformer
 
-SOURCE_CODEOWNERS = ["@Wolfieeewolf"]
+# The council moved its map from a self-hosted IntraMaps server to Pozi, which
+# holds one feature per property. Garbage and Organic are weekly (a bare weekday
+# name); Recycling is fortnightly with an explicit "next date". The only
+# source-specific code is _describe, which tells the fields apart. A property
+# without a service holds a "could not be found" text in every field.
 
-TEST_CASES = {
-    "Howick Street": {"address": "230 Howick St", "suburb": "Bathurst"},
-    "Keppel Street": {"address": "1 Keppel St", "suburb": "Bathurst"},
+DATASETS_API_URL = "https://bathurst.pozi.com/api/v1/public/maps/public/datasets"
+WFS_TYPENAME = "Waste_Collections"
+
+# Property field -> canonical waste type.
+_TYPE_MAP = {
+    "Garbage": wt.GENERAL_WASTE,
+    "Organic": wt.ORGANIC,
+    "Recycling": wt.RECYCLABLES,
 }
 
-ICON_MAP = {
-    "General Waste": Icons.GENERAL_WASTE,
-    "Recycling": Icons.RECYCLING,
-    "Organic": Icons.ORGANIC,
-}
+# Fields whose value is a bare weekday name (weekly); every other mapped
+# field is a fortnightly "next date".
+_WEEKLY_FIELDS = {"Garbage", "Organic"}
 
-HOW_TO_GET_ARGUMENTS_DESCRIPTION = {
-    "en": "Enter your street address and suburb "
-    "(e.g. address '230 Howick St', suburb 'Bathurst'). "
-    "Search at https://maps.bathurst.nsw.gov.au/IntraMaps23A/ApplicationEngine/frontend/mapbuilder/default.htm"
-    "?configId=00000000-0000-0000-0000-000000000000"
-    "&liteConfigId=24d1884e-fc58-45df-bca0-11bddc554781",
-}
-
-PARAM_DESCRIPTIONS = {
-    "en": {
-        "address": "Street address (e.g. '230 Howick St')",
-        "suburb": "Suburb (e.g. 'Bathurst')",
-    },
-}
-
-PARAM_TRANSLATIONS = {
-    "en": {
-        "address": "Street Address",
-        "suburb": "Suburb",
-    },
-}
-
-INTRAMAPS_CONFIG = MapsClientConfig(
-    base_url="https://maps.bathurst.nsw.gov.au",
-    instance="IntraMaps23A",
-    project="00000000-0000-0000-0000-000000000000",
-    lite_config_id="24d1884e-fc58-45df-bca0-11bddc554781",
-    module_id="aa22688c-60ba-4db6-8db1-60f89ba2c5ed",
-)
-
-WEEKDAYS = {
-    "monday": 0,
-    "tuesday": 1,
-    "wednesday": 2,
-    "thursday": 3,
-    "friday": 4,
-    "saturday": 5,
-    "sunday": 6,
-}
+# The Recycling value is free text such as "Thursday, 23 July 2026"; pull out
+# just the date rather than parsing the whole string, in case the provider
+# prefixes it with wording dateutil can't handle unaided (e.g. "next").
+_DATE_RE = re.compile(r"(\d{1,2}\s+[A-Za-z]+\s+\d{4})")
 
 
-class Source:
-    def __init__(self, address: str, suburb: str):
-        self._address = address.strip()
-        self._suburb = suburb.strip()
+def _describe(record, source):
+    for field in _TYPE_MAP:
+        text = str(record.get(field) or "").strip()
 
-    def fetch(self) -> list[Collection]:
-        try:
-            with MapsClient(INTRAMAPS_CONFIG) as client:
-                result = client.select_address(self._address, self._suburb)
-        except IntraMapsSearchError as e:
-            raise SourceArgumentNotFound("address", self._address) from e
+        if field in _WEEKLY_FIELDS:
+            weekday = recurrence.weekday(text)
+            if weekday is not None:
+                yield Schedule(
+                    field, recurrence.next_weekday(weekday), recurrence.WEEKLY, 26
+                )
+            continue
 
-        response = result["response"]
-        if not isinstance(response, dict):
-            raise SourceArgumentNotFound("address", self._address)
-
-        fields = extract_panel_fields(response)
-        if not fields:
-            raise SourceArgumentNotFound("address", self._address)
-
-        entries: list[Collection] = []
-
-        entries.extend(
-            self._weekly_dates(fields.get("Waste Collection Day", ""), "General Waste")
-        )
-        entries.extend(self._weekly_dates(fields.get("Organic", ""), "Organic"))
-        entries.extend(
-            self._fortnightly_dates(fields.get("Recycling", ""), "Recycling")
-        )
-
-        if not entries:
-            raise SourceArgumentNotFound("address", self._address)
-
-        return entries
-
-    @staticmethod
-    def _weekly_dates(
-        day_name: str, waste_type: str, count: int = 26
-    ) -> list[Collection]:
-        weekday = WEEKDAYS.get(day_name.strip().casefold())
-        if weekday is None:
-            return []
-
-        today = datetime.now().date()
-        days_ahead = (weekday - today.weekday()) % 7
-        next_date = today + timedelta(days=days_ahead)
-
-        icon = ICON_MAP.get(waste_type)
-        return [
-            Collection(date=next_date + timedelta(weeks=i), t=waste_type, icon=icon)
-            for i in range(count)
-        ]
-
-    @staticmethod
-    def _fortnightly_dates(
-        text: str, waste_type: str, count: int = 13
-    ) -> list[Collection]:
-        if not text:
-            return []
-
-        match = re.search(r"(\d{1,2}\s+\w+\s+\d{4})", text)
-        if not match:
-            return []
-
-        try:
-            next_date = dateparse(match.group(1), dayfirst=True).date()
-        except (TypeError, ValueError):
-            return []
-
-        icon = ICON_MAP.get(waste_type)
-        return [
-            Collection(
-                date=d.date(),
-                t=waste_type,
-                icon=icon,
+        match = _DATE_RE.search(text)
+        if match:
+            yield Schedule(
+                field, date_parsers.auto(match.group(1)), recurrence.FORTNIGHTLY, 13
             )
-            for d in rrule(WEEKLY, interval=2, dtstart=next_date, count=count)
-        ]
+
+
+@final
+class Source(BaseSource):
+    TITLE = "Bathurst Regional Council"
+    DESCRIPTION = "Source for Bathurst Regional Council (NSW) waste collection."
+    URL = (
+        "https://www.bathurst.nsw.gov.au/Services/Waste-Recycling/"
+        "Waste-Recycling-Calendar"
+    )
+    COUNTRY = "au"
+    RAISE_ON_EMPTY = True
+
+    SOURCE_CODEOWNERS: ClassVar[list[str]] = ["@Wolfieeewolf"]
+
+    TEST_CASES: ClassVar[dict] = {
+        "Howick Street": {"address": "230 Howick St", "suburb": "Bathurst"},
+        "Keppel Street": {"address": "1 Keppel St", "suburb": "Bathurst"},
+    }
+
+    ERROR_TEST_CASES: ClassVar[dict] = {
+        "No collection day": {"address": "5 Culnane Place", "suburb": "Kelso"},
+        "Unknown address": {"address": "999 Nowhere St", "suburb": "Bathurst"},
+    }
+
+    PARAMS = (
+        street_address(),
+        text_field("suburb", "Suburb"),
+    )
+
+    HOWTO: ClassVar[dict] = {
+        "en": (
+            "Enter your street address and suburb "
+            "(e.g. address '230 Howick St', suburb 'Bathurst'). "
+            "Look up your address at "
+            "https://www.bathurst.nsw.gov.au/Services/Waste-Recycling/"
+            "Waste-Recycling-Calendar"
+        ),
+    }
+
+    retrieve = PoziAddressRetriever(PoziDatasetProxyUrl(DATASETS_API_URL), WFS_TYPENAME)
+    parse = PoziAddressParser()
+    preprocess = RecurrenceExpander(_describe)
+
+    transform = ICSTransformer(type_value_map=_TYPE_MAP)

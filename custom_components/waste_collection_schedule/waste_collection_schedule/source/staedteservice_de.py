@@ -1,146 +1,168 @@
-import base64
-import datetime
-from typing import Literal
+"""Städteservice Raunheim Rüsselsheim (staedteservice.de).
 
-import requests
-from waste_collection_schedule import Collection, Icons  # type: ignore[attr-defined]
+Demonstrates: a JSON-wrapped-base64-ICS API. The calendar endpoint returns a
+JSON envelope whose payload is the ICS feed itself, base64-encoded, and
+(in December) must be requested twice, the current and following year, since
+the site starts publishing next year's calendar in December. That is
+``retrievers.YearlyRetriever``: ``prepare`` resolves the street once (skipped
+entirely when the user supplied the portal's own opaque ``street_number``
+instead of a ``street_name``), and ``fetch`` posts one year's request.
+
+Unpacking the envelope is ``IcsFeedsParser``'s ``unwrap``, so the feed reaches
+``parsers.IcsParser`` as ordinary iCalendar text.
+"""
+
+import base64
+import json
+from typing import ClassVar, final
+
+from waste_collection_schedule import parsers, retrievers
+from waste_collection_schedule import waste_types as wt
+from waste_collection_schedule.base_source import BaseSource
+from waste_collection_schedule.config_params import (
+    dropdown,
+    house_number,
+    street,
+    text_field,
+)
 from waste_collection_schedule.exceptions import (
     SourceArgumentExceptionMultiple,
     SourceArgumentNotFoundWithSuggestions,
 )
-from waste_collection_schedule.service.ICS import ICS
+from waste_collection_schedule.service.ICS import IcsFeedsParser
+from waste_collection_schedule.transformers import ICSTransformer
 
-TITLE = "Städteservice Raunheim Rüsselsheim"
-DESCRIPTION = "Städteservice Raunheim Rüsselsheim"
-URL = "https://www.staedteservice.de"
-TEST_CASES = {
-    "Rüsselsheim": {"city": "Rüsselsheim", "street_number": "411", "house_number": "3"},
-    "Raunheim": {
-        "city": "Raunheim",
-        "street_name": "wilhelm-Busch-Straße",
-        "house_number": 3,
-    },
-    "Raunheim Rober-Koch-Straße 10 /1": {
-        "city": "Raunheim",
-        "street_name": "Robert-Koch-Straße",
-        "house_number": "10 /1",
-    },
-}
+_API_URL = "https://portal.staedteservice.de/api/ZeigeAbfallkalender"
+_STREETS_URL = "https://portal.staedteservice.de/api/Strassen"
 
-API_URL = "https://portal.staedteservice.de/api/ZeigeAbfallkalender"
-
-CITY_CODE_MAP = {"Rüsselsheim": 1, "Raunheim": 2}
-CITIES = Literal["Rüsselsheim", "Raunheim"]
-
-ICON_MAP = {
-    "restmüll": Icons.GENERAL_WASTE,
-    "gelber sack": Icons.PLASTIC_PACKAGING,
-    "gelbe tonne": Icons.PLASTIC_PACKAGING,
-    "blaue tonne": Icons.RECYCLING,
-    "papier": Icons.PAPER,
-    "bio": Icons.ORGANIC,
-    "glas": Icons.GLASS,
-    "schadstoffmobil": Icons.HAZARDOUS,
-}
+_CITY_CODE_MAP = {"Rüsselsheim": 1, "Raunheim": 2}
 
 
-class Source:
-    def __init__(
-        self, city: CITIES, street_number=None, street_name=None, house_number=""
-    ):
-        self.city = str(city)
-        if city not in CITY_CODE_MAP:
-            raise SourceArgumentNotFoundWithSuggestions(
-                "city", city, CITY_CODE_MAP.keys()
-            )
-        self.city_code = CITY_CODE_MAP[city]
+def _pick_street(response, *, street_name: str, **_) -> str:
+    """The portal's opaque id for a street name in one of the two cities."""
+    streets = response.json()["d"]
+    for entry in streets:
+        if (
+            entry["Name"].replace(" ", "").lower()
+            == street_name.replace(" ", "").lower()
+        ):
+            return entry["StrassenId"]
+    raise SourceArgumentNotFoundWithSuggestions(
+        "street_name", street_name, [x["Name"] for x in streets]
+    )
 
-        if street_name is None and street_number is None:
-            raise SourceArgumentExceptionMultiple(
-                ("street_name", "street_number"),
-                "Either street_name or street_number must be set",
-            )
 
-        self.street_number = street_number
-        self.street_name = street_name
-        self.house_number = str(house_number)
+def _calendar_request(year: int, street_id: str, *, city: str, **params) -> dict:
+    """One year's calendar request; the response body is the JSON envelope."""
+    house_number_value = str(params.get("house_number") or "")
+    return {
+        "orteId": _CITY_CODE_MAP[city],
+        "strassenId": street_id,
+        "hausNr": f"'{house_number_value}'",
+        "dateiName": f"'Abfallkalender{year}.ics'",
+        "unixZeitOption": "-25200",
+        "fixedYear": str(year),
+    }
 
-        self._session = requests.Session()
-        self._ics = ICS()
 
-    def fetch(self) -> list:
-        if not self.street_number:
-            self.street_number = self.get_street(self.city_code)
+def _ics_from_envelope(body: str) -> str:
+    """The iCalendar document the JSON envelope carries, base64-encoded."""
+    encoded = json.loads(body)["d"]["ZeigeAbfallkalender"]["FileContents"]
+    return base64.b64decode(encoded).decode("utf-8")
 
-        currentDateTime = datetime.datetime.now()
-        year = currentDateTime.year
-        month = currentDateTime.month
 
-        dates = self.get_dates(year, month)
+@final
+class Source(BaseSource):
+    TITLE = "Städteservice Raunheim Rüsselsheim"
+    DESCRIPTION = "Städteservice Raunheim Rüsselsheim"
+    URL = "https://www.staedteservice.de"
+    COUNTRY = "de"
+    RAISE_ON_EMPTY = True
+    WASTE_TYPES: ClassVar[list] = [
+        wt.GARDEN_WASTE,
+        wt.GENERAL_WASTE,
+        wt.GLASS,
+        wt.HAZARDOUS,
+        wt.ORGANIC,
+        wt.PAPER,
+        wt.RECYCLABLES,
+    ]
 
-        entries = []
-        for d in dates:
-            name = d[1]
-            name = name.replace("Abfuhr: ", "")
-            entries.append(
-                Collection(d[0], name, ICON_MAP.get(name.lower(), "mdi:trash-can"))
-            )
+    TEST_CASES: ClassVar[dict] = {
+        "Rüsselsheim": {
+            "city": "Rüsselsheim",
+            "street_number": "411",
+            "house_number": "3",
+        },
+        "Raunheim": {
+            "city": "Raunheim",
+            "street_name": "wilhelm-Busch-Straße",
+            "house_number": 3,
+        },
+        "Raunheim Rober-Koch-Straße 10 /1": {
+            "city": "Raunheim",
+            "street_name": "Robert-Koch-Straße",
+            "house_number": "10 /1",
+        },
+    }
 
-        return entries
+    PARAMS = (
+        dropdown("city", options=list(_CITY_CODE_MAP), label="City"),
+        text_field("street_number", "Street ID", optional=True),
+        street(field="street_name", optional=True),
+        house_number(field="house_number", optional=True),
+    )
 
-    def get_street(self, city_id) -> int:
-        r = self._session.get(
-            "https://portal.staedteservice.de/api/Strassen",
-            params={"$filter": f"Ort/OrteId eq {city_id}"},
+    retrieve = retrievers.YearlyRetriever(
+        # The street id: the one given, or the one the street name resolves to.
+        prepare=retrievers.Lookup(
+            _STREETS_URL,
+            params=lambda city, **_: {
+                "$filter": f"Ort/OrteId eq {_CITY_CODE_MAP[city]}"
+            },
             headers={"Accept": "application/json, text/plain;q=0.5, */*;q=0.1"},
-        )
-        r.raise_for_status()
-
-        streets = r.json()["d"]
-        for street in streets:
-            if (
-                street["Name"].replace(" ", "").lower()
-                == self.street_name.replace(" ", "").lower()
-            ):
-                return street["StrassenId"]
-        raise SourceArgumentNotFoundWithSuggestions(
-            "street_name", self.street_name, [x["Name"] for x in streets]
-        )
-
-    def get_dates(self, year: int, month: int) -> list:
-        current_calendar = self.get_calendar_from_site(year)
-        dates = self._ics.convert(current_calendar)
-
-        # in december the calendar for the next year is available
-        if month == 12:
-            next_calendar = self.get_calendar_from_site(year + 1)
-            dates += self._ics.convert(next_calendar)
-        return dates
-
-    def get_calendar_from_site(self, year: int) -> str:
-        payload = {
-            "orteId": self.city_code,
-            "strassenId": self.street_number,
-            "hausNr": f"'{self.house_number}'",
-            "dateiName": f"'Abfallkalender{year}.ics'",
-            "unixZeitOption": "-25200",
-            "fixedYear": str(year),
-        }
-
-        r = self._session.post(
-            API_URL,
-            params=payload,
-            data=payload,
+            given=lambda street_number=None, **_: street_number or None,
+            pick=_pick_street,
+        ),
+        fetch=retrievers.Request(
+            _API_URL,
+            method="POST",
+            params=_calendar_request,
+            data=_calendar_request,
             headers={
                 "Accept": "application/json, text/plain;q=0.5, text/calendar",
                 "Content-Type": "application/x-www-form-urlencoded",
                 "User-Agent": "Mozilla/5.0 (HomeAssistant)",
             },
-            timeout=30,
+        ),
+    )
+
+    parse = IcsFeedsParser(
+        parsers.IcsParser(regex=r"Abfuhr: (.*)"),
+        unwrap=_ics_from_envelope,
+    )
+
+    transform = ICSTransformer(type_value_map={"blaue tonne": wt.RECYCLABLES})
+
+    def __init__(
+        self,
+        city: str,
+        street_number=None,
+        street_name=None,
+        house_number="",
+    ):
+        super().__init__(
+            city=city,
+            street_number=street_number,
+            street_name=street_name,
+            house_number=house_number,
         )
-
-        r.raise_for_status()
-
-        return base64.b64decode(
-            r.json()["d"]["ZeigeAbfallkalender"]["FileContents"]
-        ).decode("utf-8")
+        if city not in _CITY_CODE_MAP:
+            raise SourceArgumentNotFoundWithSuggestions(
+                "city", city, _CITY_CODE_MAP.keys()
+            )
+        if street_name is None and street_number is None:
+            raise SourceArgumentExceptionMultiple(
+                ("street_name", "street_number"),
+                "Either street_name or street_number must be set",
+            )

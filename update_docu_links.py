@@ -6,21 +6,21 @@ import inspect
 import json
 import re
 import site
-import sys
-from collections.abc import Callable
 from functools import cache
 from pathlib import Path
 from types import ModuleType
-from typing import Any, TypedDict, TypeVar
-
-if sys.version_info >= (3, 11):
-    from typing import NotRequired
-else:
-    from typing_extensions import NotRequired
+from typing import Any, NotRequired, TypedDict, TypeVar
 
 import yaml
 
 from default_translations import default_descriptions, default_translations
+from doc_generator import (
+    GENERATED_MD_HEADER,
+    GENERATED_SECTION_NOTICE,
+    _is_base_source,
+    render_source_doc,
+)
+from sensor_translations import apply_sensor_translations
 
 SECRET_FILENAME = "secrets.yaml"
 SECRET_REGEX = re.compile(r"!secret\s(\w+)")
@@ -37,23 +37,46 @@ BLACK_LIST = {
     "/doc/source/example.md",
 }
 
+# Every ICS YAML provider's SourceInfo carries a Region.doc_filename of this
+# form (see source/ics.py:_load_ics_yaml_regions), pointing at its own
+# generated doc/ics/<stem>.md rather than the generic doc/source/ics.md. Used
+# to recover the per-provider identity that a dedicated IcsSourceInfo/ics_stem
+# used to carry, now that the listing comes through the generic REGIONS path.
+ICS_DOC_PREFIX = "/doc/ics/"
+
 START_COUNTRY_SECTION = "<!--Begin of country section-->"
 END_COUNTRY_SECTION = "<!--End of country section-->"
 
 START_SERVICE_SECTION = "<!--Begin of service section-->"
 END_SERVICE_SECTION = "<!--End of service section-->"
 
-LANGUAGES = ["en", "de", "it", "fr", "nl"]
+LANGUAGES = [
+    "en",
+    "de",
+    "it",
+    "fr",
+    "nl",
+    "sl",
+    "da",
+    "fi",
+    "sv",
+    "nb",
+    "sk",
+    "hr",
+    "pl",
+    "es",
+    "eu",
+    "hu",
+]
 ARG_TRANSLATIONS_TO_KEEP = ["calendar_title"]
 ARG_DESCRIPTIONS_TO_KEEP = ["calendar_title"]
 ARG_GENERAL_KEYS_TO_KEEP = ["title", "description"]
 
-PACKAGE_DIR = (
-    Path(__file__).resolve().parents[0]
-    / "custom_components"
-    / "waste_collection_schedule"
-)
+PROJECT_ROOT = Path(__file__).resolve().parent
+PACKAGE_DIR = PROJECT_ROOT / "custom_components" / "waste_collection_schedule"
 SOURCE_DIR = PACKAGE_DIR / "waste_collection_schedule" / "source"
+DOC_DIR = PROJECT_ROOT / "doc"
+DOC_SOURCE_DIR = DOC_DIR / "source"
 DOC_URL_BASE = "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master"
 
 T = TypeVar("T")
@@ -304,56 +327,6 @@ class SourceInfo:
         return self._source_owners
 
 
-class IcsSourceInfo(SourceInfo):
-    def __init__(
-        self,
-        filename: str,
-        title: str,
-        url: str,
-        country: str,
-        limit_params: list[str],
-        extra_info_default_params: dict[str, Any] | None = None,
-        custom_howto: dict[str, str] | None = None,
-        source_owners: list | None = None,
-        ics_stem: str | None = None,
-    ):
-        if custom_howto is None:
-            custom_howto = {}
-        if extra_info_default_params is None:
-            extra_info_default_params = {}
-        _, ics_sources = get_source_by_file("ics")
-        ics_source = ics_sources[0]
-        params = set(ics_source.params) - set(limit_params)
-        translations = ics_source.custom_param_translation
-        descriptions = ics_source.custom_param_description
-        for translation in [*translations.values(), *descriptions.values()]:
-            for param in list(translation.keys()):
-                if param not in params:
-                    translation.pop(param)
-
-        super().__init__(
-            filename=filename,
-            module=None,
-            title=title,
-            url=url,
-            country=country,
-            params=list(params),
-            extra_info_default_params=extra_info_default_params,
-            custom_param_translation=translations,
-            custom_param_description=descriptions,
-            custom_howto=custom_howto,
-            source_owners=source_owners,
-        )
-        # ics_stem: the YAML file stem (e.g. "ab_peine_de") used as the key in
-        # source_owners.json so that the notify workflow can match what a bug reporter
-        # types in the "Source Name" field.
-        self._ics_stem = ics_stem
-
-    @property
-    def ics_stem(self) -> str | None:
-        return self._ics_stem
-
-
 class Section:
     def __init__(self, section):
         self._section = section
@@ -367,7 +340,9 @@ class Section:
         return f"<!--End of {self._section} section-->"
 
 
-class ExtraInfoDict(TypedDict):
+class IcsRegionDict(TypedDict):
+    """One further provider covered by an ICS yaml definition."""
+
     title: NotRequired[str]
     url: NotRequired[str]
     country: NotRequired[str]
@@ -382,7 +357,11 @@ class IcsSourceData(TypedDict):
     country: NotRequired[str]
     default_params: NotRequired[dict[str, Any]]
     test_cases: dict[str, dict[str, Any]]
-    extra_info: NotRequired[list[ExtraInfoDict]]
+    # The providers one definition covers, beyond the file's own title/url. Named
+    # ``extra_info`` until 2026-08, after the unrelated deprecated Python
+    # attribute; that spelling is still read by ics.py but should not be written.
+    regions: NotRequired[list[IcsRegionDict]]
+    extra_info: NotRequired[list[IcsRegionDict]]
     codeowners: NotRequired[list]
 
 
@@ -402,14 +381,21 @@ def update_edpevent_se(modules: dict[str, ModuleType]):
     for provider, data in sorted(services.items()):
         str += f"- `{provider}`: {data['title']}\n"
 
-    _patch_file("doc/source/edpevent_se.md", "service", str)
+    _patch_file(DOC_SOURCE_DIR / "edpevent_se.md", "service", str)
 
 
 def main() -> None:
     sources: list[SourceInfo] = []
 
     sources += browse_sources()
-    sources += browse_ics_yaml()
+    # The ICS YAML providers' listings now come from ics.REGIONS, folded into
+    # `sources` above via browse_sources() -> get_source_by_file("ics"). Only
+    # the per-provider doc/ics/<stem>.md pages (write_ics_yaml_docs) and the
+    # doc/source/ics.md service-table section (update_ics_md) still need a
+    # dedicated pass, driven off the very entries browse_sources() produced so
+    # the two stay in lockstep.
+    write_ics_yaml_docs()
+    update_ics_md([s for s in sources if s.filename.startswith(ICS_DOC_PREFIX)])
 
     # sort into countries
     country_code_map = make_country_code_map()
@@ -460,11 +446,13 @@ def browse_sources() -> list[SourceInfo]:
         sources += sources_out
 
     update_awido_de(modules)
-    update_ctrace_de(modules)
     update_citiesapps_com(modules)
-    update_app_abfallplus_de(modules)
-    update_abfallnavi_de(modules)
     update_edpevent_se(modules)
+    # c_trace_de, app_abfallplus_de and abfallnavi_de are now BaseSource
+    # pipeline sources: their provider lists come from REGIONS and their docs
+    # are auto-generated, so the old hand-maintained service-section patchers
+    # (which read the now-removed SERVICE_MAP/SUPPORTED_SERVICES/SERVICE_DOMAINS
+    # and wrote into deleted doc/source/*.md) were removed.
 
     return sources
 
@@ -474,20 +462,79 @@ def get_source_by_file(file: str) -> tuple[ModuleType, list[SourceInfo]]:
     # iterate through all *.py files in waste_collection_schedule/source
     module = importlib.import_module(f"waste_collection_schedule.source.{file}")
 
-    title = module.TITLE
-    url = module.URL
-    country = getattr(module, "COUNTRY", file.split("_")[-1])
+    # Read metadata from the Source class first, fall back to module level.
+    # New-style (BaseSource) sources keep their metadata on the class; legacy
+    # sources expose it at module level. Both are documented the same way so
+    # converted sources still appear in the README, sources.json and the
+    # generated source_owners.json codeowners mapping.
+    source_cls = module.Source
 
-    sig = inspect.signature(module.Source.__init__)
+    title = getattr(source_cls, "TITLE", None) or getattr(module, "TITLE", None)
+    url = getattr(source_cls, "URL", None) or getattr(module, "URL", None) or ""
+    country = (
+        getattr(source_cls, "COUNTRY", None)
+        or getattr(module, "COUNTRY", None)
+        or file.split("_")[-1]
+    )
+
+    sig = inspect.signature(source_cls.__init__)
     params = [param.name for param in sig.parameters.values()]
     if "self" in params:
         params.remove("self")
-    param_translations = getattr(module, "PARAM_TRANSLATIONS", {})
-    param_descriptions = getattr(module, "PARAM_DESCRIPTIONS", {})
-    howto = getattr(module, "HOW_TO_GET_ARGUMENTS_DESCRIPTION", {})
-    source_owners = getattr(module, "SOURCE_CODEOWNERS", [])
+    # A BaseSource that does not override __init__ inherits BaseSource's generic
+    # (self, **kwargs), so introspection yields ["kwargs"] rather than the real
+    # fields (e.g. the generic ics engine). For a pipeline source the
+    # authoritative param list is PARAMS, so use its field names instead, so the
+    # listing/translation keys match the source's actual parameters. Decide that
+    # on the base class, not on PARAMS truthiness: a zero-argument pipeline
+    # source declares PARAMS = (), and testing truthiness left it with the
+    # literal ["kwargs"], which is how a "Kwargs" label reached the generated
+    # translations for 20 sources (#7142). Its real param list is empty.
+    # Pipeline sources may override __init__ with the YAML argument names
+    # (e.g. ``lat, lon`` for ``coords()``), so the signature is not reliable
+    # either: always take the config-flow form keys from PARAMS. Otherwise a
+    # coords() source with its own __init__ keeps ``lat``/``lon`` here while
+    # its labels are keyed ``location``, and translation generation fails
+    # with KeyError (#8642).
+    if _is_base_source(source_cls):
+        params = _ui_param_names(source_cls.PARAMS)
+    # New-style (BaseSource) sources carry per-field labels/descriptions on
+    # their typed PARAMS instead of PARAM_TRANSLATIONS/PARAM_DESCRIPTIONS dicts.
+    # Both have the same {lang: {field: text}} shape, so derive the legacy form
+    # from PARAMS here; the rest of the translation generation is unchanged.
+    param_translations = (
+        getattr(source_cls, "PARAM_TRANSLATIONS", None)
+        or getattr(module, "PARAM_TRANSLATIONS", None)
+        or _params_labels(source_cls, "labels")
+    )
+    param_descriptions = (
+        getattr(source_cls, "PARAM_DESCRIPTIONS", None)
+        or getattr(module, "PARAM_DESCRIPTIONS", None)
+        or _params_labels(source_cls, "descriptions")
+    )
+    howto = (
+        getattr(source_cls, "HOWTO", None)
+        or getattr(source_cls, "HOW_TO_GET_ARGUMENTS_DESCRIPTION", None)
+        or getattr(module, "HOW_TO_GET_ARGUMENTS_DESCRIPTION", {})
+    )
+    # SOURCE_CODEOWNERS is one name for both styles: pipeline sources declare it
+    # on the Source class, legacy sources at module level. Read class first.
+    source_owners = getattr(source_cls, "SOURCE_CODEOWNERS", None) or getattr(
+        module, "SOURCE_CODEOWNERS", []
+    )
 
     filename = f"/doc/source/{file}.md"
+
+    # New-architecture (BaseSource) sources derive their doc/source/<id>.md from
+    # class metadata, so contributors no longer hand-write it. Legacy sources
+    # keep their hand-written file untouched. A generic engine's doc file
+    # (ics.md, static.md — see GENERICS/BLACK_LIST) stays hand-written even
+    # after a BaseSource conversion: it documents the shared engine, not one
+    # provider, and doc_generator.py has no way to render the per-provider
+    # ICS-YAML table or the "generic engine" framing that file needs.
+    if title is not None and _is_base_source(source_cls) and filename not in BLACK_LIST:
+        generate_base_source_doc(file, source_cls)
+
     sources = []
     if title is not None:
         sources.append(
@@ -505,38 +552,151 @@ def get_source_by_file(file: str) -> tuple[ModuleType, list[SourceInfo]]:
             )
         )
 
-    extra_info: list[ExtraInfoDict] | Callable[[], list[ExtraInfoDict]] = getattr(
-        module, "EXTRA_INFO", []
-    )
-    if callable(extra_info):
-        extra_info = extra_info()
-    for e in extra_info:
+    # A source is one structure covering one or more regions. The typed Region
+    # list (REGIONS) is the canonical structure; the deprecated EXTRA_INFO dict
+    # list is adapted into Regions at this boundary so the rest of the
+    # generation works in Region terms only.
+    from waste_collection_schedule.regions import from_extra_info
+
+    region_list = getattr(source_cls, "REGIONS", None)
+    if region_list:
+        region_list = list(region_list() if callable(region_list) else region_list)
+    else:
+        legacy = getattr(source_cls, "EXTRA_INFO", None)
+        if legacy is None:
+            legacy = getattr(module, "EXTRA_INFO", [])
+        region_list = from_extra_info(legacy)
+
+    for r in region_list:
         sources.append(
             SourceInfo(
-                filename=filename,
+                # A region may override the listing's doc link, howto and
+                # codeowners (e.g. the ICS YAML providers, each documented on
+                # its own generated doc/ics/<stem>.md page rather than the
+                # source's own doc/source/<id>.md).
+                filename=r.doc_filename or filename,
                 module=file,
-                title=e.get("title", title),
-                url=e.get("url", url),
-                country=e.get("country", country),
+                title=r.title or title or "",
+                url=r.url or url,
+                country=r.country or country,
                 params=params,
                 custom_param_translation=param_translations,
                 custom_param_description=param_descriptions,
-                extra_info_default_params=e.get("default_params", {}),
-                custom_howto=howto,
-                source_owners=source_owners,
+                extra_info_default_params=r.params,
+                custom_howto=r.howto or howto,
+                source_owners=r.source_owners or source_owners,
             )
         )
     return module, sources
 
 
-def browse_ics_yaml() -> list[SourceInfo]:
-    """Browse all .yaml files which are descriptions for the ICS source"""
-    doc_dir = Path(__file__).resolve().parents[0] / "doc"
+def _iter_leaf_params(params: Any) -> list[Any]:
+    """Flatten ``alternatives`` containers so every widget param is visited."""
+    leaves: list[Any] = []
+    for param in params:
+        if getattr(param, "widget", None) == "alternatives" and getattr(
+            param, "members", ()
+        ):
+            leaves.extend(_iter_leaf_params(param.members))
+        else:
+            leaves.append(param)
+    return leaves
+
+
+def _map_form_keys(params: Any) -> dict[tuple[str, str], str]:
+    """Match ``config_flow._map_field_bindings`` for ``map`` param form keys."""
+    leaves = _iter_leaf_params(params)
+    taken: set[str] = set()
+    map_params: list[Any] = []
+    for param in leaves:
+        if getattr(param, "widget", None) == "map" and len(param.fields) == 2:
+            map_params.append(param)
+        else:
+            taken.update(param.fields)
+    keys: dict[tuple[str, str], str] = {}
+    for param in map_params:
+        lat_field, lon_field = param.fields
+        form_key = "location" if "location" not in taken else f"{lat_field}_{lon_field}"
+        taken.add(form_key)
+        keys[(lat_field, lon_field)] = form_key
+    return keys
+
+
+def _ui_param_names(params: Any) -> list[str]:
+    """Return config-flow form field names for a pipeline source's PARAMS."""
+    map_keys = _map_form_keys(params)
+    names: list[str] = []
+    for param in _iter_leaf_params(params):
+        if getattr(param, "widget", None) == "map" and len(param.fields) == 2:
+            lat_field, lon_field = param.fields
+            names.append(map_keys[(lat_field, lon_field)])
+        else:
+            names.extend(param.fields)
+    return names
+
+
+def _params_labels(source_cls: Any, attr: str) -> dict[str, dict[str, str]]:
+    """Merge per-field ``labels`` or ``descriptions`` across a source's PARAMS.
+
+    Returns the ``{lang: {field: text}}`` mapping the translation generator
+    expects (the same shape legacy PARAM_TRANSLATIONS/PARAM_DESCRIPTIONS use),
+    so a new-style source's typed PARAMS drive the localised config-flow labels.
+    """
+    from waste_collection_schedule.field_terms import LOCATION
+
+    params = getattr(source_cls, "PARAMS", None)
+    if not params:
+        return {}
+    map_keys = _map_form_keys(params)
+    term_map = LOCATION.labels if attr == "labels" else LOCATION.descriptions
+    merged: dict[str, dict[str, str]] = {}
+    for param in _iter_leaf_params(params):
+        if getattr(param, "widget", None) == "map" and len(param.fields) == 2:
+            lat_field, lon_field = param.fields
+            form_key = map_keys[(lat_field, lon_field)]
+            for lang, text in term_map.items():
+                merged.setdefault(lang, {})[form_key] = text
+        else:
+            for lang, mapping in getattr(param, attr, {}).items():
+                merged.setdefault(lang, {}).update(mapping)
+    return merged
+
+
+def generate_base_source_doc(file: str, source_cls: Any) -> None:
+    """Write doc/source/<file>.md for a new-architecture (BaseSource) source.
+
+    The text is fully derived from the source class metadata via
+    render_source_doc(). Legacy (module-level) sources are not handled here;
+    they keep their hand-written doc file.
+
+    A doc that already carries a generated ``service`` section (patched later by
+    a per-source ``update_*`` function, e.g. edpevent_se) is hand-written around
+    that section and must not be overwritten, or the patch step cannot find it.
+    """
+    md = render_source_doc(file, source_cls)
+    out_path = DOC_SOURCE_DIR / f"{file}.md"
+    if out_path.exists() and Section("service").start in out_path.read_text(
+        encoding="utf-8"
+    ):
+        return
+    with open(out_path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(md)
+
+
+def write_ics_yaml_docs() -> None:
+    """Write doc/ics/<stem>.md for every ICS YAML provider (doc/ics/yaml/*.yaml).
+
+    Doc-generation only: the listing entries themselves (README / sources.json
+    / source_owners.json) now come from ics.REGIONS via browse_sources(), so
+    this function no longer builds or returns SourceInfo/IcsSourceInfo objects
+    -- it only renders each provider's own doc/ics/<stem>.md page, exactly as
+    the listing-producing browse_ics_yaml() used to alongside its listing work.
+    """
+    doc_dir = DOC_DIR
     yaml_dir = doc_dir / "ics" / "yaml"
     md_dir = doc_dir / "ics"
 
     files = yaml_dir.glob("*.yaml")
-    sources: list[SourceInfo] = []
     for f in files:
         with open(f, encoding="utf-8") as stream:
             # write markdown file
@@ -551,48 +711,6 @@ def browse_ics_yaml() -> list[SourceInfo]:
                 data["howto"] = {"en": howto}
 
             write_ics_md_file(filename, data)
-            howto = data.get("howto", {})
-            if isinstance(howto, str):
-                print(
-                    f"howto in {f} is a string, it should be a dictionary with language keys"
-                )
-                howto = {"en": howto}
-
-            country = data.get("country", f.stem.split("_")[-1])
-            # extract country code
-            ics_owners = _normalize_owners(data.get("codeowners", []))
-            sources.append(
-                IcsSourceInfo(
-                    filename=f"/doc/ics/{filename.name}",
-                    title=data["title"],
-                    url=data["url"],
-                    country=country,
-                    limit_params=[],
-                    extra_info_default_params=data.get("default_params", {}),
-                    custom_howto=howto,
-                    source_owners=ics_owners,
-                    ics_stem=f.stem,
-                )
-            )
-            if "extra_info" in data:
-                for e in data["extra_info"]:
-                    sources.append(
-                        IcsSourceInfo(
-                            filename=f"/doc/ics/{filename.name}",
-                            title=e.get("title", data["title"]),
-                            url=e.get("url", data["url"]),
-                            country=e.get("country", country),
-                            limit_params=[],
-                            extra_info_default_params=data.get("default_params", {}),
-                            custom_howto=howto,
-                            source_owners=ics_owners,
-                            ics_stem=f.stem,
-                        )
-                    )
-
-    update_ics_md(sources)
-
-    return sources
 
 
 def write_ics_md_file(filename: Path, data: IcsSourceData) -> None:
@@ -603,7 +721,7 @@ def write_ics_md_file(filename: Path, data: IcsSourceData) -> None:
         )
         return
 
-    md = f"# {data['title']}\n"
+    md = GENERATED_MD_HEADER + f"# {data['title']}\n"
     md += "\n"
     md += f"{data['title']} is supported by the generic [ICS](/doc/source/ics.md) source. For all available configuration options, please refer to the source description.\n"
     md += "\n"
@@ -624,7 +742,7 @@ def write_ics_md_file(filename: Path, data: IcsSourceData) -> None:
         md += "  sources:\n"
         md += "    - name: ics\n"
         md += "      args:\n"
-        md += multiline_indent(yaml.dump(tc).rstrip("\n"), 8) + "\n"
+        md += multiline_indent(yaml.dump(tc, allow_unicode=True).rstrip("\n"), 8) + "\n"
         md += "```\n"
         # md += "\n"
     with open(filename, "w", encoding="utf-8", newline="\n") as f:
@@ -657,7 +775,7 @@ def update_ics_md(sources: list[SourceInfo]):
 
         str += "\n"
 
-    _patch_file("doc/source/ics.md", "service", str)
+    _patch_file(DOC_SOURCE_DIR / "ics.md", "service", str)
 
 
 def multiline_indent(s, numspaces):
@@ -713,8 +831,12 @@ def update_sources_json(countries: dict[str, list[SourceInfo]]) -> None:
             # ICS providers are keyed by their YAML file stem (e.g. "ab_peine_de")
             # so the notify workflow can match what a bug reporter types in the
             # "Source Name" field (module == "ics" for all ICS providers).
-            if isinstance(e, IcsSourceInfo) and e.ics_stem is not None:
-                owner_key = e.ics_stem
+            # Derived from the doc filename (each ICS YAML region points at its
+            # own generated /doc/ics/<stem>.md via Region.doc_filename) rather
+            # than a dedicated class/attribute, since the listing itself is now
+            # just a SourceInfo produced through the generic REGIONS path.
+            if e.filename.startswith(ICS_DOC_PREFIX):
+                owner_key = e.filename.split("/")[-1].removesuffix(".md")
             else:
                 owner_key = module
             source_owners_by_module.setdefault(owner_key, [])
@@ -723,7 +845,7 @@ def update_sources_json(countries: dict[str, list[SourceInfo]]) -> None:
             )
 
     with open(
-        "custom_components/waste_collection_schedule/sources.json",
+        PACKAGE_DIR / "sources.json",
         "w",
         encoding="utf-8",
         newline="\n",
@@ -731,11 +853,11 @@ def update_sources_json(countries: dict[str, list[SourceInfo]]) -> None:
         f.write(json.dumps(output, indent=2))
 
     # Save metadata separately (for runtime use)
-    metadata_file = "custom_components/waste_collection_schedule/source_metadata.json"
+    metadata_file = PACKAGE_DIR / "source_metadata.json"
     with open(metadata_file, "w", encoding="utf-8", newline="\n") as f:
         json.dump(source_metadata_by_module, f, indent=2, ensure_ascii=False)
 
-    source_owner_file = ".github/source_owners.json"
+    source_owner_file = PROJECT_ROOT / ".github" / "source_owners.json"
     source_owner_output = {
         "default": [],
         "sources": {
@@ -775,7 +897,10 @@ def get_custom_translations(
             key=lambda e: (e.title.lower(), beautify_url(e.url), e.filename),
         ):
             module = e.module
-            if e.module is None:  # ICS source
+            if e.filename.startswith(ICS_DOC_PREFIX):  # ICS YAML provider
+                # Each provider gets its own config-flow args_/reconfigure_
+                # step (and howto) keyed off its doc filename's stem, exactly
+                # as when these came from a dedicated IcsSourceInfo.
                 module = "ics_" + e.filename.split("/")[-1].removesuffix(".md")
 
             source_doc_url[module] = DOC_URL_BASE + e.filename
@@ -820,18 +945,24 @@ def update_json(
     ) = get_custom_translations(countries)
 
     for lang in LANGUAGES:
-        tranlation_file = (
-            f"custom_components/waste_collection_schedule/translations/{lang}.json"
+        tranlation_file = PACKAGE_DIR / "translations" / f"{lang}.json"
+        # Hand-maintained seeds let new languages be added without committing
+        # generated provider translations. Prefer the seed on every run so
+        # later edits to its UI strings also reach the generated file.
+        seed_file = (
+            Path(__file__).resolve().parent / "translation_templates" / f"{lang}.json"
         )
-        if not Path(tranlation_file).exists():
-            print(f"Translation file {tranlation_file} not found")
+        input_file = seed_file if seed_file.exists() else tranlation_file
+        if not input_file.exists():
+            print(f"Translation file {input_file} not found")
             continue
 
         with open(
-            tranlation_file,
+            input_file,
             encoding="utf-8",
         ) as f:
             translations = json.load(f)
+        apply_sensor_translations(translations, lang)
 
         translation_for_all = {}
         description_for_all_args = {}
@@ -927,6 +1058,7 @@ def update_json(
                 translations["config"]["step"]["reconfigure"]["description"]
             )
 
+        tranlation_file.parent.mkdir(parents=True, exist_ok=True)
         with open(
             tranlation_file,
             "w",
@@ -997,7 +1129,11 @@ def update_readme_md(countries: dict[str, list[SourceInfo]]):
         str += "</details>\n"
         str += "\n"
 
-    _patch_file("README.md", "country", str)
+    _patch_file(
+        PROJECT_ROOT / "README.md",
+        "country",
+        GENERATED_SECTION_NOTICE + "\n" + str,
+    )
 
 
 def update_info_md(countries: dict[str, list[SourceInfo]]):
@@ -1016,7 +1152,7 @@ def update_info_md(countries: dict[str, list[SourceInfo]]):
         )
         str += " |\n"
 
-    _patch_file("info.md", "country", str)
+    _patch_file(PROJECT_ROOT / "info.md", "country", str)
 
 
 def update_awido_de(modules: dict[str, ModuleType]):
@@ -1030,23 +1166,7 @@ def update_awido_de(modules: dict[str, ModuleType]):
     for service in sorted(services, key=lambda s: s["service_id"]):
         str += f"- `{service['service_id']}`: {service['title']}\n"
 
-    _patch_file("doc/source/awido_de.md", "service", str)
-
-
-def update_ctrace_de(modules: dict[str, ModuleType]):
-    module = modules.get("c_trace_de")
-    if not module:
-        print("ctrace_de not found")
-        return
-    services = getattr(module, "SERVICE_MAP", {})
-
-    str = "|Municipality|service|\n|-|-|\n"
-    for service in sorted(
-        services.keys(), key=lambda service: services[service]["title"]
-    ):
-        str += f"| {services[service]['title']} | `{service}` |\n"
-
-    _patch_file("doc/source/c_trace_de.md", "service", str)
+    _patch_file(DOC_SOURCE_DIR / "awido_de.md", "service", str)
 
 
 def update_citiesapps_com(modules: dict[str, ModuleType]):
@@ -1060,36 +1180,7 @@ def update_citiesapps_com(modules: dict[str, ModuleType]):
     for service in sorted(services, key=lambda service: service["title"]):
         str += f"| {service['title']} | [{beautify_url(service['url'])}]({service['url']}) |\n"
 
-    _patch_file("doc/source/citiesapps_com.md", "service", str)
-
-
-def update_app_abfallplus_de(modules: dict[str, ModuleType]):
-    module = modules.get("app_abfallplus_de")
-    if not module:
-        print("app_abfallplus_de not found")
-        return
-    services = getattr(module, "SUPPORTED_SERVICES", {})
-
-    str = "|app_id|supported regions|\n|-|-|\n"
-    for app_id, region in services.items():
-        regions = ", ".join(region)
-        str += f"| {app_id} | {regions} |\n"
-
-    _patch_file("doc/source/app_abfallplus_de.md", "service", str)
-
-
-def update_abfallnavi_de(modules: dict[str, ModuleType]):
-    module = modules.get("abfallnavi_de")
-    if not module:
-        print("app_abfallplus_de not found")
-        return
-    services = getattr(module, "SERVICE_DOMAINS", {})
-
-    str = "|Region|service|\n|-|-|\n"
-    for region in services:
-        str += f"| {region['title']} | {region['service_id']} |\n"
-
-    _patch_file("doc/source/abfallnavi_de.md", "service", str)
+    _patch_file(DOC_SOURCE_DIR / "citiesapps_com.md", "service", str)
 
 
 def _patch_file(filename, section_id, str):
@@ -1130,6 +1221,10 @@ COUNTRYCODES = [
     {
         "code": "ca",
         "name": "Canada",
+    },
+    {
+        "code": "hr",
+        "name": "Croatia",
     },
     {
         "code": "cz",

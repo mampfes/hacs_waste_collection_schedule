@@ -1,0 +1,33 @@
+{
+  "recorded_at": "2026-11-03",
+  "interactions": [
+    {
+      "key": "GET https://www.tamax.net.pl/harmonogramy/slaskie/gmina-wlodowice/ ",
+      "method": "GET",
+      "url": "https://www.tamax.net.pl/harmonogramy/slaskie/gmina-wlodowice/",
+      "final_url": "https://www.tamax.net.pl/harmonogramy/slaskie/gmina-wlodowice/",
+      "body": "",
+      "status": 200,
+      "encoding": "UTF-8",
+      "headers": {
+        "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+        "cache-control": "no-store, no-cache, must-revalidate",
+        "pragma": "no-cache",
+        "content-type": "text/html; charset=UTF-8",
+        "link": "<https://www.tamax.net.pl/wp-json/>; rel=\"https://api.w.org/\", <https://www.tamax.net.pl/wp-json/wp/v2/pages/11164>; rel=\"alternate\"; title=\"JSON\"; type=\"application/json\", <https://www.tamax.net.pl/?p=11164>; rel=shortlink",
+        "vary": "Accept-Encoding",
+        "server": "LiteSpeed",
+        "alt-svc": "h3=\":443\"; ma=2592000, h3-29=\":443\"; ma=2592000, h3-Q050=\":443\"; ma=2592000, h3-Q046=\":443\"; ma=2592000, h3-Q043=\":443\"; ma=2592000, quic=\":443\"; ma=2592000; v=\"43,46\"",
+        "x-litespeed-cache": "hit",
+        "content-encoding": "gzip",
+        "content-length": "42448",
+        "date": "Mon, 02 Nov 2026 23:11:48 GMT"
+      },
+      "content_b64": "PGh0bWw+PGJvZHk+PGRpdiBhcmlhLWNvbnRyb2xzPSJlbGVtZW50b3ItdGFiLWNvbnRlbnQtMjA5MSIgYXJpYS1leHBhbmRlZD0iZmFsc2UiIGNsYXNzPSJlbGVtZW50b3ItdGFiLXRpdGxlIiBkYXRhLXRhYj0iMSIgaWQ9ImVsZW1lbnRvci10YWItdGl0bGUtMjA5MSIgcm9sZT0iYnV0dG9uIj4KPHNwYW4gYXJpYS1oaWRkZW49InRydWUiIGNsYXNzPSJlbGVtZW50b3ItdG9nZ2xlLWljb24gZWxlbWVudG9yLXRvZ2dsZS1pY29uLWxlZnQiPgo8c3BhbiBjbGFzcz0iZWxlbWVudG9yLXRvZ2dsZS1pY29uLWNsb3NlZCI+PGkgY2xhc3M9ImZhcyBmYS1jaGV2cm9uLWRvd24iPjwvaT48L3NwYW4+CjxzcGFuIGNsYXNzPSJlbGVtZW50b3ItdG9nZ2xlLWljb24tb3BlbmVkIj48aSBjbGFzcz0iZWxlbWVudG9yLXRvZ2dsZS1pY29uLW9wZW5lZCBmYXMgZmEtY2hldnJvbi11cCI+PC9pPjwvc3Bhbj4KPC9zcGFuPgo8YSBjbGFzcz0iZWxlbWVudG9yLXRvZ2dsZS10aXRsZSIgdGFiaW5kZXg9IjAiPkdtaW5hIFfFgm9kb3dpY2UgKG1pZXN6a2HFhGN5KTwvYT4KPC9kaXY+CjxkaXYgYXJpYS1sYWJlbGxlZGJ5PSJlbGVtZW50b3ItdGFiLXRpdGxlLTIwOTEiIGNsYXNzPSJlbGVtZW50b3ItdGFiLWNvbnRlbnQgZWxlbWVudG9yLWNsZWFyZml4IiBkYXRhLXRhYj0iMSIgaWQ9ImVsZW1lbnRvci10YWItY29udGVudC0yMDkxIiByb2xlPSJyZWdpb24iPjxwPjxzdHJvbmc+SGFybW9ub2dyYW0gMjAyNjogV8WCb2Rvd2ljZSAoYmV6IHVsLiBLb3BhbmlueSwgUsOzxbxhbmEgaSBMZXN6Y3p5bm93YSksIE1vcnNrbyDigJMgPGEgaHJlZj0iaHR0cHM6Ly93d3cudGFtYXgubmV0LnBsL3dwLWNvbnRlbnQvdXBsb2Fkcy8yMDI2LzAxLzIwMjYtV2xvZG93aWNlLU1vcnNrby5wZGYiPnBvYmllcnogcGxpayAocGRmLCAzOTBLQik8L2E+PC9zdHJvbmc+PC9wPjxwPjxzdHJvbmc+SGFybW9ub2dyYW0gMjAyNjogUnVkbmlraSAoYmV6IHVsLiBHw7NybmljemVqKSwgV8WCb2Rvd2ljZSAodWwuIEtvcGFuaW55IGkgUsOzxbxhbmEpIOKAkyA8YSBocmVmPSJodHRwczovL3d3dy50YW1heC5uZXQucGwvd3AtY29udGVudC91cGxvYWRzLzIwMjYvMDEvMjAyNi1SdWRuaWtpLWJlei11bGljeS1Hb3JuaWN6ZWotV2xvZG93aWNlLXVsaWNhLUtvcGFuaW55LWktUm96YW5hLnBkZiI+cG9iaWVyeiBwbGlrIChwZGYsIDM2N0tCKTwvYT48L3N0cm9uZz48L3A+PHA+PHN0cm9uZz5IYXJtb25vZ3JhbSAyMDI2OiBSdWRuaWtpICh1bC4gR8Ozcm5pY3phKSwgUGFya29zem93aWNlLCBTa2HFgmthLCBXxYJvZG93aWNlICh1bC4gTGVzemN6eW5vd2EpIOKAkyA8YSBocmVmPSJodHRwczovL3d3dy50YW1heC5uZXQucGwvd3AtY29udGVudC91cGxvYWRzLzIwMjYvMDEvMjAyNi1SdWRuaWtpLXVsLi1Hb3JuaWN6YS1QYXJrb3N6b3dpY2UtU2thbGthLVdsb2Rvd2ljZS11bC4tTGVzemN6eW5vd2EucGRmIj5wb2JpZXJ6IHBsaWsgKHBkZiwgMzkxS0IpPC9hPjwvc3Ryb25nPjwvcD48cD48c3Ryb25nPkhhcm1vbm9ncmFtIDIwMjY6IFJ6xJlka293aWNlLCBHw7NyYSBXxYJvZG93c2thIOKAkyA8YSBocmVmPSJodHRwczovL3d3dy50YW1heC5uZXQucGwvd3AtY29udGVudC91cGxvYWRzLzIwMjYvMDEvMjAyNi1SemVka293aWNlLUdvcmEtV2xvZG93c2thLnBkZiI+cG9iaWVyeiBwbGlrIChwZGYsIDM0NUtCKTwvYT48L3N0cm9uZz48L3A+PHA+PHN0cm9uZz5IYXJtb25vZ3JhbSAyMDI2OiBaZMOzdywgSHVjaXNrbyDigJMgPGEgaHJlZj0iaHR0cHM6Ly93d3cudGFtYXgubmV0LnBsL3dwLWNvbnRlbnQvdXBsb2Fkcy8yMDI2LzAxLzIwMjYtWmRvdy1IdWNpc2tvLnBkZiI+cG9iaWVyeiBwbGlrIChwZGYsIDM5MUtCKTwvYT48L3N0cm9uZz48L3A+PHA+PHN0cm9uZz5IYXJtb25vZ3JhbSAyMDI2IFRSVURORSBXSkFaRFkg4oCTIDxhIGhyZWY9Imh0dHBzOi8vd3d3LnRhbWF4Lm5ldC5wbC93cC1jb250ZW50L3VwbG9hZHMvMjAyNi8wMS8yMDI2LXRyYXNhLXRydWRuZS13amF6ZHkucGRmIj5wb2JpZXJ6IHBsaWsgKHBkZiwgMzQ0S0IpPC9hPjwvc3Ryb25nPjwvcD48cD48c3Ryb25nPkhhcm1vbm9ncmFtIDIwMjYgV1NQw5NMTk9UWSDigJMgPGEgaHJlZj0iaHR0cHM6Ly93d3cudGFtYXgubmV0LnBsL3dwLWNvbnRlbnQvdXBsb2Fkcy8yMDI2LzAxLzIwMjYtWmFidWRvd2Etd2llbG9yb2R6aW5uYS0zLnBkZiI+cG9iaWVyeiBwbGlrIChwZGYsIDM3NEtCKTwvYT48L3N0cm9uZz48L3A+PC9kaXY+PC9ib2R5PjwvaHRtbD4="
+    }
+  ],
+  "expected_error": {
+    "type": "SourceArgumentNotFoundWithSuggestions",
+    "message": "We could not find values for the argument 'area' with the value 'not a route', you may want to use one of the following: ['W\u0142odowice (bez ul. Kopaniny, R\u00f3\u017cana i Leszczynowa), Morsko', 'Rudniki (bez ul. G\u00f3rniczej), W\u0142odowice (ul. Kopaniny i R\u00f3\u017cana)', 'Rudniki (ul. G\u00f3rnicza), Parkoszowice, Ska\u0142ka, W\u0142odowice (ul. Leszczynowa)', 'Rz\u0119dkowice, G\u00f3ra W\u0142odowska', 'Zd\u00f3w, Hucisko', 'Trudne wjazdy']"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "recorded_at": "2026-12-14",
+  "interactions": [
+    {
+      "key": "POST https://olo-strapi.bratislava.sk/graphql 85f98a1433",
+      "method": "POST",
+      "url": "https://olo-strapi.bratislava.sk/graphql",
+      "final_url": "https://olo-strapi.bratislava.sk/graphql",
+      "body": "{\"body\":{\"operationName\":\"PickupDaysByRegistrationNumber\",\"query\":\"\\nquery PickupDaysByRegistrationNumber($registrationNumber: String!) {\\n  pickupDays(filters: {registrationNumber: {eq: $registrationNumber}}) {\\n    registrationNumber\\n    address\\n    frequency\\n    wasteType\\n    frequencySeason\\n  }\\n}\\n\",\"variables\":{\"registrationNumber\":\"1353013\"}}}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "date": "Mon, 14 Dec 2026 21:51:10 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "server": "cloudflare",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "content-security-policy": "connect-src 'self' https:;img-src 'self' data: blob: cdn-api.bratislava.sk olo.s3.bratislava.sk;media-src 'self' data: blob: cdn-api.bratislava.sk olo.s3.bratislava.sk;default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline'",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "vary": "Origin",
+        "access-control-allow-origin": "*",
+        "access-control-allow-credentials": "true",
+        "cache-control": "no-store",
+        "x-powered-by": "Strapi <strapi.io>",
+        "cf-cache-status": "DYNAMIC",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=57eOIvpHvhfArdWSL2yBaV8j3z2dP4YvFL8q3xz7pOknY1eFYa5hIUeg7wdgO9he1pGaJBhroPes08oKID%2BTolUAHob8PdtIgauQAX05vigErQgR1JCuLb48DqG6sBL3BEyPi8HyAI5L7z5bzCAVMpzEYkasdg%3D%3D\"}]}",
+        "content-encoding": "br",
+        "cf-ray": "a6a06da63f57bafc-IAD"
+      },
+      "content_b64": "eyJkYXRhIjp7InBpY2t1cERheXMiOlt7InJlZ2lzdHJhdGlvbk51bWJlciI6IjEzNTMwMTMiLCJhZGRyZXNzIjoiSmFzb3Zza8OhIDgiLCJmcmVxdWVuY3kiOiJbMywzXSIsIndhc3RlVHlwZSI6IlptaWXFoWFuw70gb2RwYWQiLCJmcmVxdWVuY3lTZWFzb24iOm51bGx9XX19Cg=="
+    }
+  ]
+}

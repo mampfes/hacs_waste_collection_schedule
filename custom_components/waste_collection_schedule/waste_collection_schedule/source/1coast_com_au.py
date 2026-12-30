@@ -1,189 +1,169 @@
-from datetime import date, datetime
+"""1Coast - Central Coast (1coast.com.au), Australia.
 
-import requests
-from bs4 import BeautifulSoup, Tag
-from waste_collection_schedule import Collection, Icons  # type: ignore[attr-defined]
+Composes: :class:`~waste_collection_schedule.retrievers.LookupChainRetriever`
+(resolve the address, then GET its collection page) as the ``prepare`` step of
+a :class:`~waste_collection_schedule.retrievers.FallbackRetriever`, read by
+:class:`~waste_collection_schedule.parsers.FirstNonEmptyBranch`.
+
+The collection page always carries a short "legend" preview (a handful of
+upcoming collections rendered as HTML, labelled by full bin name) and a link to
+a fuller ICS calendar, but the linked ICS file 404s in practice about as often
+as it works (the provider's own comment: "ics url is sometimes broken"). So the
+ICS is one branch and the preview already in hand is the other, reached with
+:func:`~waste_collection_schedule.retrievers.reuse_prepared` rather than a
+second request.
+
+Also fixes a latent bug surfaced by converting this source: the legacy
+``_set_address_id`` returned the sole candidate's id when the search found
+exactly one match, but that return value was discarded by its caller
+(``self._set_address_id()``), leaving the address unresolved and the next
+step crashing on an assertion. This version treats a single search result as
+the match directly, as the loop below it already does for an exact multi-
+candidate match.
+"""
+
+from typing import Any, ClassVar, final
+
+from waste_collection_schedule import date_parsers
+from waste_collection_schedule import waste_types as wt
+from waste_collection_schedule.base_source import BaseSource
+from waste_collection_schedule.config_params import street_address
 from waste_collection_schedule.exceptions import (
     SourceArgAmbiguousWithSuggestions,
     SourceArgumentNotFound,
 )
-from waste_collection_schedule.service.ICS import ICS
+from waste_collection_schedule.parsers import (
+    FirstNonEmptyBranch,
+    HtmlLabelledDates,
+    IcsParser,
+)
+from waste_collection_schedule.retrievers import (
+    Branch,
+    FallbackRetriever,
+    Lookup,
+    LookupChainRetriever,
+    follow_link,
+    reuse_prepared,
+)
+from waste_collection_schedule.transformers import ICSTransformer
 
-TITLE = "1Coast - Central Coast"
-DESCRIPTION = "Source for 1Coast - Central Coast."
-URL = "https://1coast.com.au/"
-TEST_CASES = {
-    "RHODIN DR, LONG JETTY, CENTRAL COAST 2261": {
-        "address": "9 RHODIN DR, LONG JETTY CENTRAL COAST 2261"
-    },
-    "GERMAINE AVE, BATEAU BAY, CENTRAL COAST 2261": {
-        "address": "12 GERMAINE AVE BATEAU BAY CENTRAL COAST 2261"
-    },
-    "56 EVERGLADES CR, WOY WOY. CENTRAL COAST 2256": {
-        "address": "56 EVERGLADES CR, WOY WOY. CENTRAL COAST 2256"
-    },
-}
-
-
-ICON_MAP = {
-    "Trash": Icons.GENERAL_WASTE,
-    "Glass": Icons.GLASS,
-    "Bio": Icons.ORGANIC,
-    "Paper": Icons.PAPER,
-    "Recycle": Icons.RECYCLING,
-    "240L Yellow Lid Recycle Bin": Icons.RECYCLING,
-    "140L Red Lid General Waste Bin": Icons.GENERAL_WASTE,
-    "240L Green Lid Garden Vegetation Bin": Icons.GARDEN,
-}
-
-
-SEARCH_URL = "https://1coast.com.au/ajax.php"
-COLLECTION_URL = (
+_SEARCH_URL = "https://1coast.com.au/ajax.php"
+_COLLECTION_URL = (
     "https://1coast.com.au/bin-collection/bin-collection-day-address-details"
 )
 
 
-class Source:
-    def __init__(self, address: str):
-        self._address: str = address
-        self._address_id: str | None = None
-        self._address_formatted: str | None = None
-        self._collection_params: dict[str, str] | None = None
-        self._ics = ICS()
+def _normalise(address: str) -> str:
+    return address.lower().replace(" ", "").replace(",", "").replace(".", "")
 
-    def _set_address_id(self) -> None:
-        r = requests.get(SEARCH_URL, params={"a": "search", "s": self._address})
-        r.raise_for_status()
-        data = r.json()
-        if len(data) == 0:
-            raise SourceArgumentNotFound("address", self._address)
-        if len(data) == 1:
-            return data[0]["id"]
 
-        address_names = []
-        for addr in data:
-            addr_name = " ".join(addr["name"])
-            address_names.append(addr_name)
-            if addr_name.lower().replace(" ", "").replace(",", "").replace(
-                ".", ""
-            ) == self._address.lower().replace(" ", "").replace(",", "").replace(
-                ".", ""
-            ):
-                self._address_id = addr["id"]
-                self._address_formatted = ",".join(addr["name"])
-                self._collection_params = addr["collection"]
-                return None
+def _pick_address(response, address: str, **_: Any) -> "tuple[str, str, dict]":
+    """Resolve an address to (address_id, formatted_address, collection_params)."""
+    data = response.json()
 
-        raise SourceArgAmbiguousWithSuggestions("address", self._address, address_names)
+    if not data:
+        raise SourceArgumentNotFound("address", address)
 
-    def fetch(self) -> list[Collection]:
-        fresh_id = False
-        if self._address_id is None:
-            self._set_address_id()
+    if len(data) == 1:
+        addr = data[0]
+        return addr["id"], ",".join(addr["name"]), addr["collection"]
 
-        try:
-            return self._get_collections()
-        except Exception as e:
-            if fresh_id:
-                raise e
-            self._set_address_id()
-            return self._get_collections()
+    address_names = []
+    for addr in data:
+        addr_name = " ".join(addr["name"])
+        address_names.append(addr_name)
+        if _normalise(addr_name) == _normalise(address):
+            return addr["id"], ",".join(addr["name"]), addr["collection"]
 
-    def _get_collections(self) -> list[Collection]:
-        assert self._address_id is not None
-        assert self._address_formatted is not None
-        assert self._collection_params is not None
+    raise SourceArgAmbiguousWithSuggestions("address", address, address_names)
 
-        args = {
-            "a": "unauth-address-search",
-            "address": self._address_id,
-            self._address_formatted: "",
-            "collection[frequency]": self._collection_params["frequency"],
-            "collection[day]": self._collection_params["day"],
+
+def _collection_page_params(resolved: tuple, **params: Any) -> dict:
+    """The collection page's query string.
+
+    The formatted address is sent as a bare *key* with an empty value, which is
+    the provider's own convention, not a mistake here.
+    """
+    address_id, address_formatted, collection = resolved
+    return {
+        "a": "unauth-address-search",
+        "address": address_id,
+        address_formatted: "",
+        "collection[frequency]": collection["frequency"],
+        "collection[day]": collection["day"],
+    }
+
+
+_collection_page = LookupChainRetriever(
+    steps=(
+        Lookup(
+            _SEARCH_URL,
+            params=lambda address, **_: {"a": "search", "s": address},
+            pick=_pick_address,
+        ),
+    ),
+    url=_COLLECTION_URL,
+    params=_collection_page_params,
+    raise_for_status=True,
+)
+
+
+@final
+class Source(BaseSource):
+    TITLE = "1Coast - Central Coast"
+    DESCRIPTION = "Source for 1Coast - Central Coast."
+    URL = "https://1coast.com.au/"
+    COUNTRY = "au"
+    RAISE_ON_EMPTY = True
+
+    TEST_CASES: ClassVar[dict] = {
+        "RHODIN DR, LONG JETTY, CENTRAL COAST 2261": {
+            "address": "9 RHODIN DR, LONG JETTY CENTRAL COAST 2261"
+        },
+        "GERMAINE AVE, BATEAU BAY, CENTRAL COAST 2261": {
+            "address": "12 GERMAINE AVE BATEAU BAY CENTRAL COAST 2261"
+        },
+        "56 EVERGLADES CR, WOY WOY. CENTRAL COAST 2256": {
+            "address": "56 EVERGLADES CR, WOY WOY. CENTRAL COAST 2256"
+        },
+    }
+
+    PARAMS = (street_address(),)
+
+    retrieve = FallbackRetriever(
+        Branch("ics", follow_link(r"ics$")),
+        Branch("page", reuse_prepared),
+        prepare=_collection_page,
+    )
+
+    parse = FirstNonEmptyBranch(
+        {
+            # The provider sometimes glues several VCALENDAR blocks into one
+            # response; concatenated reads all of them and drops the repeats
+            # across the seam.
+            "ics": IcsParser(concatenated=True),
+            # The legend preview: one card per round, each with its own name and
+            # its own "Next Collection" caption. The pattern drops the weekday
+            # the date is prefixed with ("Fri, 17-Jul-2026").
+            "page": HtmlLabelledDates(
+                "div.booking-list--collection-details",
+                label="span.booking-list--legend-wrapper",
+                date_after="Next Collection",
+                date_pattern=r", (.+)$",
+                parse_date=date_parsers.for_format("%d-%b-%Y"),
+            ),
         }
+    )
 
-        # get collections page
-        r = requests.get(COLLECTION_URL, params=args)
-        r.raise_for_status()
-        soup = BeautifulSoup(r.text, "html.parser")
-
-        collections = soup.find_all(
-            "div", {"class": "booking-list--collection-details"}
-        )
-
-        entries = []
-        for collection in collections:
-            # bin name
-            bin_name = collection.find("span", class_="booking-list--legend-wrapper")
-
-            if bin_name is None:
-                continue
-
-            bin_name = bin_name.get_text(strip=True)
-
-            if len(bin_name) == 0:
-                continue
-
-            # next collection date
-            next_collection = collection.find("span", string="Next Collection")
-
-            if next_collection is None:
-                continue
-
-            next_collection = next_collection.find_next_sibling("span").get_text(
-                strip=True
-            )
-
-            # remove the day of the week
-            collection_date = next_collection.split(", ", 1)[1]
-
-            entries.append(
-                Collection(
-                    date=datetime.strptime(collection_date, "%d-%b-%Y").date(),
-                    t=bin_name,
-                    icon=ICON_MAP.get(bin_name),
-                )
-            )
-
-        # look for link to ics file download option
-        def check_tag(tag):
-            return (
-                isinstance(tag, Tag)
-                and tag.name == "a"
-                and tag.attrs.get("href")
-                and tag.attrs["href"].endswith("ics")
-            )
-
-        ics_url = (
-            soup.find(
-                check_tag,
-            )
-            or {}
-        ).get("href")
-        if not ics_url:
-            raise Exception("Could not find ICS URL")
-
-        # try and get ics file
-        r = requests.get(ics_url)
-        if r.status_code != 404:  # ics url is sometimes broken
-            # extract more comprehensive schedule from ics file
-            collections = []
-            if r.text.count("BEGIN:VCALENDAR") == 1:
-                collections = self._ics.convert(r.text)
-            else:
-                for calendar in r.text.split("BEGIN:VCALENDAR")[1:]:
-                    collections += self._ics.convert("BEGIN:VCALENDAR" + calendar)
-            entries = []
-            added: set[tuple[date, str]] = set()
-            for date_, bin in collections:
-                if (date_, bin) in added:
-                    continue
-                added.add((date_, bin))
-                icon = ICON_MAP.get(bin.lower())
-                entries.append(Collection(date=date_, t=bin, icon=icon))
-
-        return entries
-
-
-# https://1coast.com.au/bin-collection/bin-collection-day-address-details/?a=unauth-address-search&address=711491&12,GERMAINE%20AVE,BATEAU%20BAY,CENTRAL%20COAST,2261=&collection%5Bfrequency%5D=W21&collection%5Bday%5D=FRI
-# https://1coast.com.au/bin-collection/bin-collection-day-address-details/?a=unauth-address-search&address=711491&12,GERMAINE%20AVE,BATEAU%20BAY,CENTRAL%20COAST,2261&collection[frequency]=W21&collection[day]=FRI
+    transform = ICSTransformer(
+        type_value_map={
+            "Trash": wt.GENERAL_WASTE,
+            "Glass": wt.GLASS,
+            "Bio": wt.ORGANIC,
+            "Paper": wt.PAPER,
+            "Recycle": wt.RECYCLABLES,
+            "240L Yellow Lid Recycle Bin": wt.RECYCLABLES,
+            "140L Red Lid General Waste Bin": wt.GENERAL_WASTE,
+            "240L Green Lid Garden Vegetation Bin": wt.GARDEN_WASTE,
+        }
+    )

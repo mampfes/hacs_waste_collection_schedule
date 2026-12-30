@@ -1,147 +1,143 @@
+"""Nem Affaldsservice (Københavns Kommune), Denmark.
+
+Composes: :class:`~waste_collection_schedule.retrievers.LookupChainRetriever`.
+Getting to the ICS feed needs, in order: an address autocomplete GET (to
+validate/normalise the address and offer suggestions on a mismatch), a plain
+GET of the homepage to scrape a CSRF (``__RequestVerificationToken``) value out
+of the HTML, a POST that submits the matched address together with that token
+and is redirected to a URL carrying the resolved ``customerId``, and finally
+the calendar GET itself. That is three lookups then the schedule request, which
+is exactly what a lookup chain is for: each level's answer is the next level's
+input, so they cannot be issued in parallel or folded into one.
+
+The third step reads its id off the *final* URL after the redirect. That only
+replays because the cassette records it; it did not before, which is what made
+this source look unreplayable (#7046).
+"""
+
 import re
+from typing import ClassVar, final
 from urllib.parse import parse_qs, urlparse
 
-import requests
-from waste_collection_schedule import Collection, Icons  # type: ignore[attr-defined]
+from waste_collection_schedule import parsers
+from waste_collection_schedule import waste_types as wt
+from waste_collection_schedule.base_source import BaseSource
+from waste_collection_schedule.config_params import street_address
 from waste_collection_schedule.exceptions import SourceArgumentNotFoundWithSuggestions
-from waste_collection_schedule.service.ICS import ICS
+from waste_collection_schedule.retrievers import Lookup, LookupChainRetriever
+from waste_collection_schedule.transformers import ICSTransformer
 
-TITLE = "Nem Affaldsservice (Københavns Kommune)"
-DESCRIPTION = "Source for Nem Affaldsservice, the waste collection schedule service of Københavns Kommune (City of Copenhagen), Denmark."
-URL = "https://nemaffaldsservice.kk.dk"
-COUNTRY = "dk"
-TEST_CASES = {
-    "Nørrebrogade 10": {"address": "Nørrebrogade 10"},
-    "Amagerbrogade 10": {"address": "Amagerbrogade 10"},
-    "Rådhuspladsen 1": {"address": "Rådhuspladsen 1"},
-}
+_BASE_URL = "https://nemaffaldsservice.kk.dk"
+_ADDRESS_LOOKUP_URL = f"{_BASE_URL}/WasteHome/AddressByTerm/"
+_CUSTOMER_LOOKUP_URL = f"{_BASE_URL}/WasteHome/SearchCustomerRelation"
+_CALENDAR_URL = f"{_BASE_URL}/Calendar/GetICaldendar"
 
-BASE_URL = "https://nemaffaldsservice.kk.dk"
-ADDRESS_LOOKUP_URL = f"{BASE_URL}/WasteHome/AddressByTerm/"
-CUSTOMER_LOOKUP_URL = f"{BASE_URL}/WasteHome/SearchCustomerRelation"
-CALENDAR_URL = f"{BASE_URL}/Calendar/GetICaldendar"
-
-HEADERS = {"User-Agent": "Mozilla/5.0"}
-
-TOKEN_RE = re.compile(
+_TOKEN_RE = re.compile(
     r'name="__RequestVerificationToken"\s+type="hidden"\s+value="([^"]+)"'
 )
 
-ICON_MAP = {
-    "Restaffald": Icons.GENERAL_WASTE,
-    "Madaffald": Icons.BIO_KITCHEN,
-    "Bioposer": Icons.BIO_KITCHEN,
-    "Papir": Icons.PAPER,
-    "Pap": Icons.PAPER,
-    "Glas": Icons.GLASS,
-    "Metal": Icons.METAL,
-    "Plast": Icons.PLASTIC_PACKAGING,
-    "Elektronik": Icons.ELECTRONICS,
-    "Farligt affald": Icons.HAZARDOUS,
-    "Tekstil": Icons.TEXTILE,
-    "Storskrald": Icons.BULKY,
-    "Haveaffald": Icons.GARDEN,
-}
 
-HOW_TO_GET_ARGUMENTS_DESCRIPTION = {
-    "en": (
-        "Enter your address exactly as it appears in Denmark, e.g. "
-        "'Nørrebrogade 10'. You can verify the spelling by typing your street "
-        "and house number into the search box on "
-        "https://nemaffaldsservice.kk.dk/ - if the site offers your address as "
-        "an autocomplete suggestion, that exact text is what should be used "
-        "here. If the address cannot be found, the resulting error message "
-        "will list similar addresses to help you find the correct spelling."
-    ),
-}
+def _pick_address(response, address: str, **_) -> str:
+    """The provider's own autocomplete label for the configured address."""
+    labels = []
+    for suggestion in response.json() or []:
+        if not suggestion.get("fullAdress"):
+            continue
+        label = suggestion.get("label", "")
+        labels.append(label)
+        if label.lower() == address.lower():
+            return label
 
-PARAM_DESCRIPTIONS = {
-    "en": {
-        "address": (
-            "Street name and house number, e.g. 'Nørrebrogade 10'. Must match "
-            "an address served by Københavns Kommune / Nem Affaldsservice."
-        ),
-    },
-}
-
-PARAM_TRANSLATIONS = {
-    "en": {
-        "address": "Address",
-    },
-}
+    raise SourceArgumentNotFoundWithSuggestions("address", address, labels)
 
 
-class Source:
-    def __init__(self, address: str):
-        self._address: str = address.strip()
+def _pick_token(response, *keys, address: str, **_) -> str:
+    """The CSRF token the search POST has to carry, off the homepage."""
+    token_match = _TOKEN_RE.search(response.text)
+    if token_match is None:
+        raise SourceArgumentNotFoundWithSuggestions("address", address, [])
+    return token_match.group(1)
 
-    def fetch(self) -> list[Collection]:
-        session = requests.Session()
-        session.headers.update(HEADERS)
 
-        customer_id = self._get_customer_id(session, self._address)
-
-        r = session.get(CALENDAR_URL, params={"customerId": customer_id})
-        r.raise_for_status()
-
-        ics = ICS()
-        entries = []
-        for ev in ics.convert_events(r.text):
-            entries.append(
-                Collection(
-                    ev.date,
-                    ev.title,
-                    icon=ICON_MAP.get(ev.title),
-                )
-            )
-        return entries
-
-    def _get_customer_id(self, session: requests.Session, address: str) -> str:
-        # Resolve/validate the address against the site's own autocomplete
-        # endpoint first, so we can offer useful suggestions on a typo/mismatch
-        # instead of silently searching for a wrong address.
-        suggestions_r = session.get(ADDRESS_LOOKUP_URL, params={"term": address})
-        suggestions_r.raise_for_status()
-        suggestions = suggestions_r.json() or []
-
-        matched_address = None
-        labels = []
-        for suggestion in suggestions:
-            if not suggestion.get("fullAdress"):
-                continue
-            label = suggestion.get("label", "")
-            labels.append(label)
-            if label.lower() == address.lower():
-                matched_address = label
-                break
-
-        if matched_address is None:
-            raise SourceArgumentNotFoundWithSuggestions("address", address, labels)
-
-        home_r = session.get(BASE_URL)
-        home_r.raise_for_status()
-        token_match = TOKEN_RE.search(home_r.text)
-        if token_match is None:
-            raise SourceArgumentNotFoundWithSuggestions(
-                "address",
-                address,
-                [],
-            )
-        token = token_match.group(1)
-
-        search_r = session.post(
-            CUSTOMER_LOOKUP_URL,
-            data={
-                "SearchTerm": matched_address,
-                "__RequestVerificationToken": token,
-            },
+def _pick_customer_id(response, matched_address, token, *, address: str, **_) -> str:
+    """The customer id the search redirected to, off the final URL."""
+    customer_id = parse_qs(urlparse(str(response.url)).query).get("customerId")
+    if not customer_id:
+        raise SourceArgumentNotFoundWithSuggestions(
+            "address", address, [matched_address]
         )
-        search_r.raise_for_status()
+    return customer_id[0]
 
-        customer_id = parse_qs(urlparse(search_r.url).query).get("customerId")
-        if not customer_id:
-            raise SourceArgumentNotFoundWithSuggestions(
-                "address", address, [matched_address]
-            )
 
-        return customer_id[0]
+@final
+class Source(BaseSource):
+    TITLE = "Nem Affaldsservice (Københavns Kommune)"
+    DESCRIPTION = (
+        "Source for Nem Affaldsservice, the waste collection schedule service "
+        "of Københavns Kommune (City of Copenhagen), Denmark."
+    )
+    URL = _BASE_URL
+    COUNTRY = "dk"
+
+    TEST_CASES: ClassVar[dict] = {
+        "Nørrebrogade 10": {"address": "Nørrebrogade 10"},
+        "Amagerbrogade 10": {"address": "Amagerbrogade 10"},
+        "Østerbrogade 100": {"address": "Østerbrogade 100"},
+    }
+
+    PARAMS = (street_address(),)
+
+    HOWTO: ClassVar[dict] = {
+        "en": (
+            "Enter your address exactly as it appears in Denmark, e.g. "
+            "'Nørrebrogade 10'. You can verify the spelling by typing your street "
+            "and house number into the search box on "
+            "https://nemaffaldsservice.kk.dk/ - if the site offers your address "
+            "as an autocomplete suggestion, that exact text is what should be "
+            "used here. If the address cannot be found, the resulting error "
+            "message will list similar addresses to help you find the correct "
+            "spelling."
+        ),
+    }
+
+    retrieve = LookupChainRetriever(
+        steps=(
+            Lookup(
+                _ADDRESS_LOOKUP_URL,
+                params=lambda address, **_: {"term": address},
+                pick=_pick_address,
+            ),
+            Lookup(_BASE_URL, pick=_pick_token),
+            Lookup(
+                _CUSTOMER_LOOKUP_URL,
+                method="POST",
+                data=lambda matched_address, token, **_: {
+                    "SearchTerm": matched_address,
+                    "__RequestVerificationToken": token,
+                },
+                pick=_pick_customer_id,
+            ),
+        ),
+        url=_CALENDAR_URL,
+        params=lambda *keys, **_: {"customerId": keys[-1]},
+    )
+
+    parse = parsers.IcsParser()
+
+    transform = ICSTransformer(
+        type_value_map={
+            "Restaffald": wt.GENERAL_WASTE,
+            "Madaffald": wt.ORGANIC,
+            "Bioposer": wt.ORGANIC,
+            "Papir": wt.PAPER,
+            "Pap": wt.PAPER,
+            "Glas": wt.GLASS,
+            "Metal": wt.METAL,
+            "Plast": wt.PLASTIC,
+            "Elektronik": wt.ELECTRONICS,
+            "Farligt affald": wt.HAZARDOUS,
+            "Tekstil": wt.TEXTILES,
+            "Storskrald": wt.BULKY_WASTE,
+            "Haveaffald": wt.GARDEN_WASTE,
+        },
+    )

@@ -1,98 +1,112 @@
+"""Eilenburg (Saxony, Germany).
+
+Demonstrates ``IcsIndexRetriever``'s labelled selection: there is one ICS feed
+per collection area, and the feeds are only discoverable by scraping the
+municipality's calendar page. Each download link is named by the ``.ics``
+filename quoted in its title attribute, and the ``areas`` argument picks which
+of those the user belongs to.
+"""
+
 import re
+from typing import ClassVar, final
 
-import requests
-from waste_collection_schedule import Collection  # type: ignore[attr-defined]
-from waste_collection_schedule.exceptions import (
-    SourceArgumentNotFoundWithSuggestions,
-)
-from waste_collection_schedule.service.ICS import ICS
+from waste_collection_schedule import parsers
+from waste_collection_schedule import waste_types as wt
+from waste_collection_schedule.base_source import BaseSource
+from waste_collection_schedule.config_params import text_field
+from waste_collection_schedule.service.ICS import IcsFeedsParser, IcsIndexRetriever
+from waste_collection_schedule.transformers import ICSTransformer
 
-TITLE = "Eilenburg"
-DESCRIPTION = "Source for waste collection in Eilenburg (Saxony, Germany)."
-URL = "https://www.eilenburg.de"
-COUNTRY = "de"
-TEST_CASES = {
-    "EB Berg + EB 1": {"areas": ["EB Berg", "EB 1"]},
-    "EB Stadt + EB 3": {"areas": ["EB Stadt", "EB 3"]},
-    "EB Ortsteile": {"areas": ["EB Ortsteile Dörfer"]},
+# The feed labels each pickup "<service> - EB <zone>", e.g.
+# "Restabfallentsorgung - EB Berg" or "Entsorgung gelber Sack - EB 1", which the
+# shared vocabulary does not match. Reduce the label to its core waste term for
+# the type_value_map.
+_TYPE_VALUE_MAP = {
+    "restabfall": wt.GENERAL_WASTE,
+    "gelber sack": wt.RECYCLABLES,
+    "papier": wt.PAPER,
+    "schadstoffmobil": wt.HAZARDOUS,
+    "weihnachtsbaum": wt.GARDEN_WASTE,
 }
 
-PARAM_TRANSLATIONS = {
-    "de": {
-        "areas": "Entsorgungsbezirke",
-    },
-    "en": {
-        "areas": "Collection areas",
-    },
-}
 
-PARAM_DESCRIPTIONS = {
-    "de": {
-        "areas": "Liste der Entsorgungsbezirke, z. B. ['EB Berg', 'EB 1']. Restmüll/Papier-Bezirke: EB Berg, EB Stadt, EB Ost, EB Ortsteile Dörfer. Gelber-Sack-Bezirke: EB 1 bis EB 5.",
-    },
-    "en": {
-        "areas": "List of collection areas, e.g. ['EB Berg', 'EB 1']. Residual/paper areas: EB Berg, EB Stadt, EB Ost, EB Ortsteile Dörfer. Yellow-bag areas: EB 1 to EB 5.",
-    },
-}
+def _clean(label: str) -> str:
+    text = label.lower()
+    if "restabfall" in text or "restmüll" in text:
+        return "restabfall"
+    if "gelber sack" in text or "gelbe" in text or "wertstoff" in text:
+        return "gelber sack"
+    if "papier" in text:
+        return "papier"
+    if "schadstoffmobil" in text:
+        return "schadstoffmobil"
+    if "weihnachtsbaum" in text:
+        return "weihnachtsbaum"
+    return label
 
-CALENDAR_PAGE_URL = (
+
+_CALENDAR_PAGE_URL = (
     "https://www.eilenburg.de/portal/seiten/abfallwirtschaft-900000136-27670.html"
 )
 
-ICS_LINK_PATTERN = re.compile(
-    r'data-extension="ICS"[^>]*href="(https://www\.eilenburg\.de/downloads/datei/[^"]+)"[^>]*title="[^"]*&quot;([^&]+\.ics)&quot;'
-)
-AREA_NAME_PATTERN = re.compile(r"- (EB .+?)\.ics$")
+# Each download link's title attribute quotes the file it serves, e.g.
+# '© Stadt Eilenburg. "Abfallkalender Remondis 2026 - EB Berg.ics" .'
+_ICS_FILENAME_PATTERN = re.compile(r'"([^"]+\.ics)"')
+_AREA_NAME_PATTERN = re.compile(r"- (EB .+?)\.ics$")
 
 
-class Source:
-    def __init__(self, areas: list[str]):
-        self._areas = areas
-        self._ics = ICS()
+def _area_name(anchor) -> str | None:
+    """The collection area a download link serves, read off its title."""
+    filename = _ICS_FILENAME_PATTERN.search(str(anchor.get("title") or ""))
+    if filename is None:
+        return None
+    area = _AREA_NAME_PATTERN.search(filename.group(1))
+    return area.group(1) if area else None
 
-    def fetch(self) -> list[Collection]:
-        # Fetch the waste calendar page
-        r = requests.get(
-            CALENDAR_PAGE_URL,
-            headers={"User-Agent": "Mozilla/5.0"},
-            timeout=30,
-        )
-        r.raise_for_status()
-        html = r.text
 
-        # Extract all ICS download links and their area names
-        available: dict[str, str] = {}
-        for ics_url, filename in ICS_LINK_PATTERN.findall(html):
-            m = AREA_NAME_PATTERN.search(filename)
-            if m:
-                area_name = m.group(1)
-                available[area_name] = ics_url
+@final
+class Source(BaseSource):
+    TITLE = "Eilenburg"
+    DESCRIPTION = "Source for waste collection in Eilenburg (Saxony, Germany)."
+    URL = "https://www.eilenburg.de"
+    COUNTRY = "de"
+    RAISE_ON_EMPTY = True
 
-        entries: list[Collection] = []
-        for area in self._areas:
-            # Case-insensitive match
-            matched_url = None
-            for available_area, ics_url in available.items():
-                if available_area.lower() == area.lower():
-                    matched_url = ics_url
-                    break
+    TEST_CASES: ClassVar[dict] = {
+        "EB Berg + EB 1": {"areas": ["EB Berg", "EB 1"]},
+        "EB Stadt + EB 3": {"areas": ["EB Stadt", "EB 3"]},
+        "EB Ortsteile": {"areas": ["EB Ortsteile Dörfer"]},
+    }
 
-            if matched_url is None:
-                raise SourceArgumentNotFoundWithSuggestions(
-                    "areas",
-                    area,
-                    list(available.keys()),
-                )
+    HOWTO: ClassVar[dict[str, str]] = {
+        "en": (
+            "List of collection areas, e.g. ['EB Berg', 'EB 1']. Residual/paper "
+            "areas: EB Berg, EB Stadt, EB Ost, EB Ortsteile Dörfer. Yellow-bag "
+            "areas: EB 1 to EB 5."
+        ),
+        "de": (
+            "Liste der Entsorgungsbezirke, z. B. ['EB Berg', 'EB 1']. "
+            "Restmüll/Papier-Bezirke: EB Berg, EB Stadt, EB Ost, EB Ortsteile "
+            "Dörfer. Gelber-Sack-Bezirke: EB 1 bis EB 5."
+        ),
+    }
 
-            ics_r = requests.get(
-                matched_url,
-                headers={"User-Agent": "Mozilla/5.0"},
-                timeout=30,
-            )
-            ics_r.raise_for_status()
-            ics_text = ics_r.text
+    PARAMS = (text_field("areas", "Collection areas"),)
 
-            for date, waste_type in self._ics.convert(ics_text):
-                entries.append(Collection(date, waste_type))
+    retrieve = IcsIndexRetriever(
+        index_url=_CALENDAR_PAGE_URL,
+        link_selector='a[data-extension="ICS"]',
+        pattern=r"/downloads/datei/",
+        label=_area_name,
+        argument="areas",
+        headers={"User-Agent": "Mozilla/5.0"},
+    )
 
-        return entries
+    parse = IcsFeedsParser(parsers.IcsParser())
+
+    transform = ICSTransformer(clean=_clean, type_value_map=_TYPE_VALUE_MAP)
+
+    def __init__(self, areas: list[str] | str):
+        if isinstance(areas, str):
+            areas = [a.strip() for a in areas.split(",") if a.strip()]
+        super().__init__(areas=areas)

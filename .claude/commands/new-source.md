@@ -1,22 +1,14 @@
 Guide a contributor through adding support for a new waste-collection provider, from "I want my council added" to "PR submitted to upstream".
 
-## Step 0 — Confirm role and gather basics
+## Step 0: gather basics
 
-If the user's role isn't already established this session, ask:
-
-> "Are you a contributor working on a Pull Request, or a maintainer with write access to the upstream repo?"
-
-If contributor (the expected case for `/new-source`), continue. If maintainer, suggest they may want to use the same command but note that the same workflow applies — maintainers just have additional review/merge tooling.
-
-Ask the user for, if not yet provided:
+The workflow is the same for contributors and maintainers. Ask for, if not yet provided:
 
 - The council/provider name and country.
 - A URL where a resident looks up their schedule.
-- One public, known-working example input (an address from the council's documentation, a civic landmark, etc.) — **never** the contributor's own address.
+- One public, known-working example input (an address from the council's documentation, a civic landmark, etc.), **never** the contributor's own address.
 
-> **Branch and PR target:** new Python sources must target `release/3.0.0` of `mampfes/hacs_waste_collection_schedule`. Base the feature branch on `release/3.0.0`; changing only the PR target does not convert a legacy implementation. New sources must use the `BaseSource` pipeline — follow the [release branch contribution guide](https://github.com/mampfes/hacs_waste_collection_schedule/blob/release/3.0.0/doc/contributing_source.md) and the `release/3.0.0` version of this command. Source fixes go to `release/3.0.0` too; `master` (2.x) is frozen and does not take source fixes.
-
-## Step 1 — Investigate
+## Step 1: investigate
 
 Spawn the `source-investigator` agent:
 
@@ -37,11 +29,15 @@ Present the recommendation to the user.
 
 If the recommendation is **"already supported via shared platform"**: explain how to add the location to the shared config (the recommendation will name the exact file). Either guide them through the one-line edit, or invoke `source-implementer` with the location-add task.
 
-If the recommendation is **"not feasible"** (login wall, no public feed, PDF-only with no resident-facing tooling): explain why, and suggest alternatives — encourage them to ask the provider for a public feed, or to attempt the PDF approach themselves with `pypdf` (see `mpo_krakow_pl.py`).
+If the source needs a login: it is only feasible if the account holder maintains it as a code owner or provides a test account (we never create accounts; BankID/MitID/2FA is not feasible). If the recommendation is **"not feasible"** (login wall without owner or test account, no public feed): explain why, and suggest alternatives: encourage them to ask the provider for a public feed, or look for a third-party aggregator. A **scanned/OCR-only or unstructured** PDF also lands here: defer it (leave the source request open under a status label) rather than hardcoding a schedule.
+
+A **PDF-only** provider is otherwise a normal new source, not a blocker: the pipeline has reusable PDF components (`PdfTextParser` for a text list, `PdfTableParser` for a columnar/grid calendar, `PdfImageCalendar` for a colour-coded raster calendar, and `PdfLinkRetriever` for a rotating per-year URL). Treat it as a new source and continue to Step 2. See `doc/contributing_source.md` "PDF sources".
 
 If the recommendation is **a new source**: confirm with the user that the approach (ICS YAML / Python source / etc.) matches their understanding. Then continue to Step 2.
 
-## Step 2 — Implement
+New Python sources are written on the `BaseSource` pipeline platform (declare retrieve, parse, preprocess and transform from reusable components; usually there is no source-specific code at all, and no `__init__`). The authoritative guide is `doc/contributing_source.md`, and `doc/new_source_template.py` is an annotated skeleton to copy from. The legacy module-level `fetch()` style is reserved for editing the roughly 600 existing legacy sources, not for new work.
+
+## Step 2: implement
 
 Spawn the `source-implementer` agent with the investigation report:
 
@@ -54,36 +50,42 @@ prompt: |
 
   <PASTE THE FULL INVESTIGATION REPORT>
 
-  Follow your standard step-by-step: write the source, write the doc page,
-  lint, run tests/test_source_components.py, run test_sources.py live.
-  Iterate until the test cases return non-empty collections.
+  Write a BaseSource pipeline source (see doc/contributing_source.md): declare
+  the retrieve / parse / preprocess / transform steps from reusable components,
+  shape the request on the retriever, no __init__, no ICON_MAP, no fetch().
+  Follow your standard step-by-step: write the source, lint, run
+  tests/test_source_components.py, run test_sources.py live. Iterate until the
+  test cases return non-empty collections.
 ```
 
 Present the implementation report.
 
-If `test_sources.py` returned errors, work through them with the user — the implementer's "Open questions" section often points at what to adjust.
+If `test_sources.py` returned errors, work through them with the user. The implementer's "Open questions" section often points at what to adjust.
 
-## Step 3 — Submit the PR
+## Step 3: submit the PR
 
 Before the contributor stages their files, remind them:
 
-> **Take ownership of your source.** Adding your GitHub handle to `SOURCE_CODEOWNERS` (for Python sources) or `codeowners:` (for ICS YAML) means you will be automatically notified and assigned when bug reports are filed for your source. This is how the project keeps sources healthy. It is optional but strongly encouraged.
+> **Take ownership of your source.** Adding your GitHub handle as a code owner means you will be automatically notified and assigned when bug reports are filed for your source. This is how the project keeps sources healthy. It is optional but strongly encouraged.
 >
-> Python source: add `SOURCE_CODEOWNERS = ["@your-github-handle"]` near the top of the `.py` file.
+> Pipeline (BaseSource) source: add `SOURCE_CODEOWNERS = ["@your-github-handle"]` as a class attribute.
+> Legacy module-level source: add `SOURCE_CODEOWNERS = ["@your-github-handle"]` near the top of the `.py` file.
 > ICS YAML: add a `codeowners:` key listing your handle.
 
 The contributor handles the git steps themselves (you can guide). Walk them through:
 
-1. **Check the diff is clean** — no generated files. Quick check:
+1. **Check the diff is clean** (no generated files). Quick check:
    ```bash
    git diff $(git merge-base upstream/release/3.0.0 HEAD)..HEAD --name-only
    ```
    Expected files:
    - `custom_components/waste_collection_schedule/waste_collection_schedule/source/<module>.py`
-   - `doc/source/<module>.md`
-   (Plus an `.i18n/` directory or YAML if the source needs custom translations.)
-   
-   If anything else appears (README.md, info.md, sources.json, translation JSONs, doc/ics/*.md), revert:
+   - `tests/fixtures/<module>/*.json` (one cassette per `TEST_CASES` entry)
+   - `doc/regions/<module>.yaml` if the source uses a registry
+
+   For a pipeline (BaseSource) source, `doc/source/<module>.md` is generated by CI from the class metadata, so it should NOT be in the diff. Only a legacy module-level source needs the doc page committed by hand.
+
+   If anything else appears (README.md, info.md, sources.json, translation JSONs, generated doc pages, doc/ics/*.md), revert:
    ```bash
    git checkout upstream/release/3.0.0 -- <file>
    ```
@@ -94,11 +96,12 @@ The contributor handles the git steps themselves (you can guide). Walk them thro
    git checkout -b feat/add-<module> upstream/release/3.0.0
    ```
 
-3. **Commit**:
+3. **Commit** the source and its cassettes:
    ```bash
-   git add custom_components/.../source/<module>.py doc/source/<module>.md
+   git add custom_components/.../source/<module>.py tests/fixtures/<module>/
    git commit -m "Add source: <Provider Name> (<module>)"
    ```
+   A legacy source also stages `doc/source/<module>.md`.
 
 4. **Push to the contributor's fork**:
    ```bash
@@ -115,10 +118,10 @@ The contributor handles the git steps themselves (you can guide). Walk them thro
 
 Remind the contributor:
 
-- Target branch must be `mampfes/hacs_waste_collection_schedule:release/3.0.0` (new sources go there). Not their fork's master.
-- Don't run `update_docu_links.py` — CI handles it post-merge.
+- Target branch is `mampfes/hacs_waste_collection_schedule:release/3.0.0` (all PRs go there during the 3.0.0 window). Never their fork's master.
+- Don't run `update_docu_links.py`. CI handles it post-merge.
 - A maintainer will review. They may push small fixes (style, doc tweaks) directly to the contributor's branch; that's normal.
 
-## Step 4 — Follow-up
+## Step 4: follow-up
 
 Once the PR is open, the conversation usually ends. If the maintainer requests changes via review, the contributor returns and can re-run `/new-source` (it picks up where they are) or directly use the `source-implementer` agent with the requested change.

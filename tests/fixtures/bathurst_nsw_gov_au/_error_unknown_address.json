@@ -1,0 +1,60 @@
+{
+  "recorded_at": "2026-12-27",
+  "interactions": [
+    {
+      "key": "GET https://bathurst.pozi.com/api/v1/public/maps/public/datasets ",
+      "method": "GET",
+      "url": "https://bathurst.pozi.com/api/v1/public/maps/public/datasets",
+      "final_url": "https://bathurst.pozi.com/api/v1/public/maps/public/datasets",
+      "body": "",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "content-type": "application/json",
+        "date": "Sun, 27 Dec 2026 21:16:01 GMT",
+        "content-encoding": "gzip",
+        "vary": "Accept-Encoding",
+        "x-event-id": "01a2b95c-4564-7f36-b24e-ce65e54c7026",
+        "x-envoy-upstream-service-time": "61",
+        "server": "envoy",
+        "x-cache": "Miss from cloudfront",
+        "via": "1.1 b3c718bd732e869df63aae65bf7d7aa4.cloudfront.net (CloudFront)",
+        "x-amz-cf-pop": "DUS51-P6",
+        "x-amz-cf-id": "hUEpsPvSkjylT-cLKMVmYynAYWN5OyebN8FYXJwzxmtEe1lFlu84vA=="
+      },
+      "content_b64": "eyJtYXBkYXRhc2V0cyI6W3siZ3JvdXBfbmFtZSI6IkNvdW5jaWwgRGF0YSIsImRhdGFzZXRzIjpbeyJpZCI6IjAxYTI3ODVkLWNhMzEtN2U0YS05NDQzLTVhNDRmNTU3ZjQ0ZiIsInRpdGxlIjoiUUdJUyBQcm9qZWN0IiwidHlwZSI6MSwidXJsIjoiaHR0cHM6Ly9iYXRodXJzdC5wb3ppLmNvbS9wcm94eS92MS9tYXBzL3B1YmxpYy9kYXRhc2V0cy8wMWEyNzg1ZC1jYTMxLTdlNGEtOTQ0My01YTQ0ZjU1N2Y0NGYiLCJzaG93X2xlZ2VuZCI6ZmFsc2UsImF0dHJpYnV0aW9ucyI6W119XX0seyJncm91cF9uYW1lIjoiSW1hZ2VyeSIsImRhdGFzZXRzIjpbeyJpZCI6IjAxOWZkNDVmLWI1NTEtN2YxZC1hYmQ3LWNjNTc2ZTA4ODU1OSIsInRpdGxlIjoiSEVSRSBTYXRlbGxpdGUiLCJ0eXBlIjo0LCJ1cmwiOiJodHRwczovL2JhdGh1cnN0LnBvemkuY29tL3Byb3h5L3YxL21hcHMvcHVibGljL2RhdGFzZXRzLzAxOWZkNDVmLWI1NTEtN2YxZC1hYmQ3LWNjNTc2ZTA4ODU1OS97en0ve3h9L3t5fSIsInNob3dfbGVnZW5kIjpmYWxzZSwiYXR0cmlidXRpb25zIjpbeyJpZCI6IjJhZThlNjcxLTBkM2YtNGE3NS1hYjI5LWM0MTQwZmFiOTFiYSIsInRleHQiOiLCqSBIRVJFIiwidXJsIjoiaHR0cHM6Ly9sZWdhbC5oZXJlLmNvbS9lbi1nYi90ZXJtcy9oZXJlLWVuZC11c2VyLXRlcm1zIn1dfV19LHsiZ3JvdXBfbmFtZSI6IkJhc2VtYXAiLCJkYXRhc2V0cyI6W3siaWQiOiIwMWEyODc5YS0zMWU0LTczYWEtYmU3Ny1lNGE4NTYwZjRmNjgiLCJ0aXRsZSI6Ik5TVyBUZXJyYWluIEJhc2VtYXAiLCJ0eXBlIjo1LCJ1cmwiOiJodHRwczovL3BvcnRhbC5zcGF0aWFsLm5zdy5nb3YuYXUvdmVjdG9ydGlsZXNlcnZpY2VzL3Jlc3Qvc2VydmljZXMvSG9zdGVkL05TV19CYXNlTWFwX1ZlY3RvclRpbGVfVGVycmFpbi9WZWN0b3JUaWxlU2VydmVyL3Jlc291cmNlcy9zdHlsZXMvcm9vdC5qc29uIiwic2hvd19sZWdlbmQiOmZhbHNlLCJhdHRyaWJ1dGlvbnMiOlt7ImlkIjoiNjhlMDdkMjQtOTI3ZS00M2JlLWJlMjctMTk5ODRhNzM5MjcwIiwidGV4dCI6IsKpIFNwYXRpYWwgU2VydmljZXMgTlNXIiwidXJsIjoiaHR0cHM6Ly93d3cuc3BhdGlhbC5uc3cuZ292LmF1LyJ9XX0seyJpZCI6IjAxOWZkNDVmLWI1NTItN2Q4Zi1hMmZjLTIyNjY3YWYzYzBiNCIsInRpdGxlIjoiSEVSRSBCYXNlbWFwIiwidHlwZSI6NCwidXJsIjoiaHR0cHM6Ly9iYXRodXJzdC5wb3ppLmNvbS9wcm94eS92MS9tYXBzL3B1YmxpYy9kYXRhc2V0cy8wMTlmZDQ1Zi1iNTUyLTdkOGYtYTJmYy0yMjY2N2FmM2MwYjQve3p9L3t4fS97eX0iLCJzaG93X2xlZ2VuZCI6ZmFsc2UsImF0dHJpYnV0aW9ucyI6W3siaWQiOiI2OWNmNGJmMS00OTlmLTQwZjctYjY5ZS01MGY1OTk1ZDEyYmMiLCJ0ZXh0IjoiwqkgSEVSRSIsInVybCI6Imh0dHBzOi8vbGVnYWwuaGVyZS5jb20vZW4tZ2IvdGVybXMvaGVyZS1lbmQtdXNlci10ZXJtcyJ9XX1dfV19Cg=="
+    },
+    {
+      "key": "GET https://bathurst.pozi.com/proxy/v1/maps/public/datasets/01a2785d-ca31-7e4a-9443-5a44f557f44f 03a2b6b17e",
+      "method": "GET",
+      "url": "https://bathurst.pozi.com/proxy/v1/maps/public/datasets/01a2785d-ca31-7e4a-9443-5a44f557f44f",
+      "final_url": "https://bathurst.pozi.com/proxy/v1/maps/public/datasets/01a2785d-ca31-7e4a-9443-5a44f557f44f?SERVICE=WFS&REQUEST=GetFeature&VERSION=1.1.0&TYPENAME=Waste_Collections&OUTPUTFORMAT=application%2Fjson&MAXFEATURES=50&FILTER=%3CFilter%3E%3CPropertyIsLike+wildCard%3D%22%25%22+singleChar%3D%22_%22+escapeChar%3D%22%21%22+matchCase%3D%22false%22%3E%3CPropertyName%3EAddress%3C%2FPropertyName%3E%3CLiteral%3E999+Nowhere+%25Bathurst%25%3C%2FLiteral%3E%3C%2FPropertyIsLike%3E%3C%2FFilter%3E",
+      "body": "{\"params\":[[\"FILTER\",\"<Filter><PropertyIsLike wildCard=\\\"%\\\" singleChar=\\\"_\\\" escapeChar=\\\"!\\\" matchCase=\\\"false\\\"><PropertyName>Address</PropertyName><Literal>999 Nowhere %Bathurst%</Literal></PropertyIsLike></Filter>\"],[\"MAXFEATURES\",\"50\"],[\"OUTPUTFORMAT\",\"application/json\"],[\"REQUEST\",\"GetFeature\"],[\"SERVICE\",\"WFS\"],[\"TYPENAME\",\"Waste_Collections\"],[\"VERSION\",\"1.1.0\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "content-type": "text/plain; charset=utf-8",
+        "content-length": "117",
+        "date": "Sun, 27 Dec 2026 21:16:03 GMT",
+        "server": "envoy",
+        "x-event-id": "01a2b95c-46b6-7447-a692-9b17bc48927e",
+        "x-envoy-upstream-service-time": "1334",
+        "x-cache": "Miss from cloudfront",
+        "via": "1.1 b3c718bd732e869df63aae65bf7d7aa4.cloudfront.net (CloudFront)",
+        "x-amz-cf-pop": "DUS51-P6",
+        "x-amz-cf-id": "l7sjUyN-VeSRJS2HcvI-k3pyloJA0RUDAMYEBawbGya1KI9_aHbCHA==",
+        "x-xss-protection": "1; mode=block",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff",
+        "strict-transport-security": "max-age=31536000",
+        "vary": "Origin"
+      },
+      "content_b64": "eyJ0eXBlIjogIkZlYXR1cmVDb2xsZWN0aW9uIiwKICJiYm94IjogWyAxNDkuMDk0ODg5MjYsIC0zNC4wMDI0NzA5MSwgMTQ5LjkzOTIxNzAzLCAtMzIuOTM5MDYyNzVdLAogImZlYXR1cmVzIjogWwogXQp9"
+    }
+  ],
+  "expected_error": {
+    "type": "SourceArgumentNotFound",
+    "message": "We could not find values for the argument 'address' with the value '999 Nowhere St', please check the spelling and try again."
+  }
+}

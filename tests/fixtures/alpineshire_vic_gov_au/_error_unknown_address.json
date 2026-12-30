@@ -1,0 +1,44 @@
+{
+  "recorded_at": "2026-12-23",
+  "interactions": [
+    {
+      "key": "GET https://www.alpineshire.vic.gov.au/views-autocomplete-filters/address_lookup/block_1/ezi_address/0 64a818843a",
+      "method": "GET",
+      "url": "https://www.alpineshire.vic.gov.au/views-autocomplete-filters/address_lookup/block_1/ezi_address/0",
+      "final_url": "https://www.alpineshire.vic.gov.au/views-autocomplete-filters/address_lookup/block_1/ezi_address/0?q=99999+NONEXISTENT+ROAD+BRIGHT+3741",
+      "body": "{\"params\":[[\"q\",\"99999 NONEXISTENT ROAD BRIGHT 3741\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "date": "Wed, 23 Dec 2026 00:31:11 GMT",
+        "content-type": "application/json",
+        "content-length": "2",
+        "cache-control": "must-revalidate, no-cache, private",
+        "content-language": "en",
+        "expires": "Sun, 19 Nov 1978 05:00:00 GMT",
+        "strict-transport-security": "max-age=31536000",
+        "traceresponse": "00-18f3ba9fcc4348852b8a8bfcbc16480f-e1db300d25fd4c15-01",
+        "x-content-type-options": "nosniff",
+        "x-debug-info": "eyJyZXRyaWVzIjowfQ==",
+        "x-drupal-cache": "UNCACHEABLE (no cacheability)",
+        "x-drupal-dynamic-cache": "UNCACHEABLE (no cacheability)",
+        "x-frame-options": "SAMEORIGIN",
+        "x-generator": "Drupal 10 (https://www.drupal.org)",
+        "x-platform-cluster": "xd7l4qmt5wcta-master-7rqtwti",
+        "x-platform-processor": "ovtohbvn53u37dvi6duikhbjsu",
+        "x-platform-router": "s5n2vrglnt7bvsrwwl4k53qn3a",
+        "cf-cache-status": "DYNAMIC",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=RvR7tXu1tSIQVxJ%2BEJMeaUVCflbrhpLujGb7%2BV%2BsehLJMil2285DsMFo%2B2Acqvw56kjnlJ%2BJ62Am1DEVgSZGF1hFuLJKd5du4Zfjfs68muWPkJnXk7fuKERPgdhSjKTWvMCYUiRX%2BiqPEjMEvQ%3D%3D\"}]}",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "server": "cloudflare",
+        "cf-ray": "a6e343125ef16df3-SYD",
+        "alt-svc": "h3=\":443\"; ma=86400"
+      },
+      "content_b64": "W10="
+    }
+  ],
+  "expected_error": {
+    "type": "SourceArgumentNotFound",
+    "message": "We could not find values for the argument 'address' with the value '99999 NONEXISTENT ROAD BRIGHT 3741', please check the spelling and try again."
+  }
+}

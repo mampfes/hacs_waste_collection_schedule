@@ -1,0 +1,47 @@
+{
+  "recorded_at": "2026-11-19",
+  "interactions": [
+    {
+      "key": "GET https://vannas.se/bygga-miljo-och-infrastruktur/avfall-och-atervinning/hemsortering/en--och-tvafamiljshus ",
+      "method": "GET",
+      "url": "https://vannas.se/bygga-miljo-och-infrastruktur/avfall-och-atervinning/hemsortering/en--och-tvafamiljshus",
+      "final_url": "https://vannas.se/bygga-miljo-och-infrastruktur/avfall-och-atervinning/hemsortering/en--och-tvafamiljshus",
+      "body": "",
+      "status": 200,
+      "encoding": "UTF-8",
+      "headers": {
+        "set-cookie": "JSESSIONID=45BBB9B6BE9A90F91A67F734EB6D8EB5; Path=/; Secure; HttpOnly; SameSite=None, SiteVisionLTM=!d7FLFRjilMzPZ80J7uJ51WB0xOczH1HGKiVzXv09p17W0S7S+bzJWSsYrKgZvL9npQ9x5YqcdEVC; path=/; Httponly; Secure; SameSite=None",
+        "referrer-policy": "no-referrer",
+        "x-frame-options": "SAMEORIGIN",
+        "p3p": "CP=\"This is not a P3P policy!\"",
+        "cache-control": "no-cache, no-store, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "Thu, 01 Jan 1970 00:00:00 GMT",
+        "link": "</2.21c8f118174d3dc1bc689b6/1794830001343/sitevision-responsive-grids.css>; rel=preload; as=style, </2.21c8f118174d3dc1bc689b6/auto/1795102686507/SiteVision.css>; rel=preload; as=style, </2.21c8f118174d3dc1bc689b6/957/2019/print/SiteVision.css>; rel=preload; as=style, </sitevision/system-resource/652fe9722f368fd201f7a48ef4296355c60f14254d3ea5a361ce9be06d31fa89/css/portlets.css>; rel=preload; as=style, </sitevision/system-resource/652fe9722f368fd201f7a48ef4296355c60f14254d3ea5a361ce9be06d31fa89/envision/envision.css>; rel=preload; as=style, </2.21c8f118174d3dc1bc689b6/91.21c8f118174d3dc1bc68b25/1794301124650/0/sv-template-asset.css>; rel=preload; as=style, </2.21c8f118174d3dc1bc689b6/1794301037142/sitevision-spacing.css>; rel=preload; as=style, </webapp-resource/4.7b0b1b7219cfccb61f5435/360.1a52891b1a0fb9ba2e32ac11/1791290535991/webapp-assets.css>; rel=preload; as=style, </webapp-resource/4.7b0b1b7219cfccb61f5435/360.63a3ca3817647f452192aed/1612344148327/webapp-assets.css>; rel=preload; as=style, </webapp-resource/4.7b0b1b7219cfccb61f5435/360.21c8f118174d3dc1bc69902/1601753444161/webapp-assets.css>; rel=preload; as=style, </webapp-resource/4.7b0b1b7219cfccb61f5435/360.7b0b1b7219cfccb61f557d/1776098492297/webapp-assets.css>; rel=preload; as=style",
+        "vary": "accept-encoding",
+        "content-encoding": "gzip",
+        "content-type": "text/html;charset=UTF-8",
+        "transfer-encoding": "chunked",
+        "date": "Thu, 19 Nov 2026 15:47:11 GMT"
+      },
+      "content_b64": "PGh0bWw+PGJvZHk+PHNjcmlwdD5BcHBSZWdpc3RyeS5yZWdpc3RlckluaXRpYWxTdGF0ZSgnMTIuNjY0MmFjZDIxYTBhZGI0MmQ1OWExMDMxJyx7ImhlYWRpbmciOiAiU8O2ayBww6UgZ2F0dWFkcmVzcyBvY2ggaHVzbnVtbWVyIiwgImluY3JlbWVudCI6IDQsICJzaG93U3Vic2NyaWJlIjogZmFsc2UsICJzaG93Q2FsZW5kYXJEb3dubG9hZCI6IG51bGwsICJhZGRyZXNzTGlzdCI6IHsiaGVhZGVycyI6IHsiQ29udGVudC1UeXBlIjogImFwcGxpY2F0aW9uL2pzb247IGNoYXJzZXQ9VVRGLTgifSwgImJvZHkiOiBbIlN0cmFuZGdhdGFuIDE3IEEiLCAiQmFzdHVteXJlbiAyIiwgIkJlcmdsdW5kYSAyIiwgIkJlcmduw6RzIDEyIiwgIkJqw7ZybmxhbmRzYsOkY2sgMTQiXSwgInN0YXR1c01lc3NhZ2UiOiAiT0siLCAic3RhdHVzQ29kZSI6IDIwMH19KTs8L3NjcmlwdD48L2JvZHk+PC9odG1sPg=="
+    },
+    {
+      "key": "GET https://vannas.se/appresource/4.7b0b1b7219cfccb61f5435/12.6642acd21a0adb42d59a1031/search f19171040b",
+      "method": "GET",
+      "url": "https://vannas.se/appresource/4.7b0b1b7219cfccb61f5435/12.6642acd21a0adb42d59a1031/search",
+      "final_url": "https://vannas.se/appresource/4.7b0b1b7219cfccb61f5435/12.6642acd21a0adb42d59a1031/search?address=Strandgatan+17+A",
+      "body": "{\"params\":[[\"address\",\"Strandgatan 17 A\"]]}",
+      "status": 200,
+      "encoding": "UTF-8",
+      "headers": {
+        "vary": "accept-encoding",
+        "content-encoding": "gzip",
+        "content-type": "application/json;charset=UTF-8",
+        "transfer-encoding": "chunked",
+        "date": "Thu, 19 Nov 2026 15:47:12 GMT"
+      },
+      "content_b64": "eyJoZWFkZXJzIjp7IkNvbnRlbnQtVHlwZSI6ImFwcGxpY2F0aW9uL2pzb247IGNoYXJzZXQ9VVRGLTgifSwiYm9keSI6eyJjb2xsZWN0aW9uU2NoZWR1bGVzIjpbeyJ3ZWVrIjoiNDciLCJ3ZWVrRGF5IjoiZnJlIiwiZGlzcGxheURhdGUiOiJmcmVkYWcgZGVuIDIwIG5vdmVtYmVyIiwiaXNvRGF0ZSI6IjIwMjYtMTEtMjBUMTE6MDA6MDAuMDAwWiIsImRheXNMZWZ0IjoxLCJkYXkiOiIyMCIsImZyYWN0aW9uIjpbIlJlc3RhdmZhbGwiLCJNYXRhdmZhbGwiXX0seyJ3ZWVrIjoiNDkiLCJ3ZWVrRGF5IjoiZnJlIiwiZGlzcGxheURhdGUiOiJmcmVkYWcgZGVuIDQgZGVjZW1iZXIiLCJpc29EYXRlIjoiMjAyNi0xMi0wNFQxMTowMDowMC4wMDBaIiwiZGF5c0xlZnQiOjE1LCJkYXkiOiI0IiwiZnJhY3Rpb24iOlsiTWF0YXZmYWxsIiwiUGFwcGVyc2bDtnJwYWNrbmluZ2FyIl19LHsid2VlayI6IjUxIiwid2Vla0RheSI6ImZyZSIsImRpc3BsYXlEYXRlIjoiZnJlZGFnIGRlbiAxOCBkZWNlbWJlciIsImlzb0RhdGUiOiIyMDI2LTEyLTE4VDExOjAwOjAwLjAwMFoiLCJkYXlzTGVmdCI6MjksImRheSI6IjE4IiwiZnJhY3Rpb24iOlsiUGxhc3Rmw7ZycGFja25pbmdhciIsIk1hdGF2ZmFsbCJdfV0sImFkZHJlc3MiOiJTdHJhbmRnYXRhbiAxNyBBIn0sInN0YXR1c01lc3NhZ2UiOiJPSyIsInN0YXR1c0NvZGUiOjIwMH0="
+    }
+  ]
+}

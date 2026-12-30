@@ -1,97 +1,86 @@
-# Credit where it's due:
-# This is predominantly a refactoring of the Bristol City Council script from the UKBinCollectionData repo
-# https://github.com/robbrad/UKBinCollectionData
+import re
+from typing import ClassVar, final
 
-from datetime import datetime
+from waste_collection_schedule import date_parsers, parsers, retrievers
+from waste_collection_schedule import waste_types as wt
+from waste_collection_schedule.base_source import BaseSource
+from waste_collection_schedule.config_params import uprn
+from waste_collection_schedule.transformers import RowTransformer
 
-import requests
-from waste_collection_schedule import Collection, Icons  # type: ignore[attr-defined]
-
-TITLE = "Bristol City Council"
-DESCRIPTION = "Source for bristol.gov.uk services for Bristol City Council, UK."
-URL = "https://bristol.gov.uk"
-
-TEST_CASES = {
-    "Test_001": {"uprn": "107652"},
-    "Test_002": {"uprn": "2987"},
-    "Test_003": {"uprn": 17929},
-}
-ICON_MAP = {
-    "90L BLUE SACK": Icons.RECYCLING,
-    "240L GARDEN WASTE BIN": Icons.GARDEN,
-    "180L GENERAL WASTE": Icons.GENERAL_WASTE,
-    "45L BLACK RECYCLING BOX": Icons.RECYCLING,
-    "23L FOOD WASTE BIN": Icons.BIO_KITCHEN,
-    "55L GREEN RECYCLING BOX": Icons.RECYCLING,
-    "140L FOOD WASTE BIN": Icons.BIO_KITCHEN,
-    "240L RECYCLING MIXED GLASS": Icons.GLASS,
-    "240L RECYCLING PAPER": Icons.PAPER,
-    "1100L GENERAL WASTE": Icons.GENERAL_WASTE,
-    "1100L RECYCLING CARD": Icons.PAPER,
-    "360L RECYCLING PLASTIC/CANS": Icons.PLASTIC_PACKAGING,
-}
-HEADERS = {
-    "Accept": "*/*",
-    "Accept-Language": "en-GB,en;q=0.9",
-    "Connection": "keep-alive",
-    "Ocp-Apim-Subscription-Key": "47ffd667d69c4a858f92fc38dc24b150",
-    "Ocp-Apim-Trace": "true",
-    "Origin": "https://bristolcouncil.powerappsportals.com",
-    "Referer": "https://bristolcouncil.powerappsportals.com/",
-    "Sec-Fetch-Dest": "empty",
-    "Sec-Fetch-Mode": "cors",
-    "Sec-Fetch-Site": "cross-site",
-    "Sec-GPC": "1",
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/105.0.0.0 Safari/537.36",
-}
+FINDER_URL = "https://waste.bristol.gov.uk/collection-day-finder"
 
 
-class Source:
-    def __init__(self, uprn):
-        self._uprn = str(uprn).zfill(12)
+@final
+class Source(BaseSource):
+    TITLE = "Bristol City Council"
+    DESCRIPTION = "Source for bristol.gov.uk services for Bristol City Council, UK."
+    URL = "https://bristol.gov.uk"
+    TEST_CASES: ClassVar[dict] = {
+        "Test_001": {"uprn": "107652"},
+        "Test_002": {"uprn": "2987"},
+        "Test_003": {"uprn": 17929},
+        "Communal bins": {"uprn": "309409"},
+    }
+    COUNTRY = "uk"
+    PARAMS = (uprn(),)
+    # An unknown UPRN is answered with the address search page again.
+    RAISE_ON_EMPTY = True
+    WASTE_TYPES: ClassVar[list] = [
+        wt.GENERAL_WASTE,
+        wt.RECYCLABLES,
+        wt.FOOD_WASTE,
+        wt.GARDEN_WASTE,
+        wt.GLASS,
+        wt.PAPER,
+        wt.PLASTIC,
+        wt.METAL,
+    ]
 
-    def fetch(self):
-        s = requests.Session()
-
-        # Initialise form
-        payload = {"servicetypeid": "7dce896c-b3ba-ea11-a812-000d3a7f1cdc"}
-        response = s.get(
-            "https://bristolcouncil.powerappsportals.com/completedynamicformunauth/",
-            headers=HEADERS,
-            params=payload,
-        )
-
-        # Set the search criteria
-        payload = {"Uprn": "UPRN" + self._uprn}
-        response = s.post(
-            "https://bcprdapidyna002.azure-api.net/bcprdfundyna001-llpg/DetailedLLPG",
-            headers=HEADERS,
-            json=payload,
-        )
-
-        # Retrieve the schedule
-        payload = {"uprn": self._uprn}
-        response = s.post(
-            "https://bcprdapidyna002.azure-api.net/bcprdfundyna001-alloy/NextCollectionDates",
-            headers=HEADERS,
-            json=payload,
-        )
-        data = response.json()["data"]
-
-        entries = []
-        for item in data:
-            for collection in item["collection"]:
-                for collection_date_key in ["nextCollectionDate", "lastCollectionDate"]:
-                    date_string = collection[collection_date_key].split("T")[0]
-                    entries.append(
-                        Collection(
-                            date=datetime.strptime(
-                                date_string,
-                                "%Y-%m-%d",
-                            ).date(),
-                            t=item["containerName"],
-                            icon=ICON_MAP.get(item["containerName"].upper()),
-                        )
-                    )
-
-        return entries
+    retrieve = retrievers.Request(
+        f"{FINDER_URL}/your-collections",
+        method="POST",
+        before=(
+            retrievers.Lookup(
+                FINDER_URL,
+                pick=lambda response, **_: retrievers.form_inputs(
+                    response.text, required=("_csrf",)
+                )["_csrf"],
+            ),
+        ),
+        # The empty postcode field must be present, or the request is rejected.
+        data=lambda csrf, uprn, **_: {
+            "_csrf": csrf,
+            "gazId": "UPRN" + str(uprn).zfill(12),
+            "postcode": "",
+        },
+        # Some addresses take close to a minute to answer.
+        timeout=90,
+    )
+    # Each container shows its last and next collection, without a year.
+    parse = parsers.HtmlLabelledDates(
+        "#containers > div",
+        label="h2",
+        date=":scope",
+        date_pattern=r"day (\d{1,2} [A-Z][a-z]+)",
+        all_dates=True,
+    )
+    transform = RowTransformer(
+        parse_date=date_parsers.nearest_year("%d %B"),
+        # Drop the container size: "Food waste bin (140 litres)".
+        clean=lambda label: re.sub(r"\s*\(\d+ litres\)", "", label),
+        type_value_map={
+            "black wheelie bin": wt.GENERAL_WASTE,
+            "general waste bin": wt.GENERAL_WASTE,
+            "black recycling box": wt.RECYCLABLES,
+            "green recycling box": wt.RECYCLABLES,
+            "blue recycling bag": wt.RECYCLABLES,
+            "red recycling bag": wt.RECYCLABLES,
+            "brown food waste bin": wt.FOOD_WASTE,
+            "food waste bin": wt.FOOD_WASTE,
+            "green garden waste bin": wt.GARDEN_WASTE,
+            "mixed glass recycling bin": wt.GLASS,
+            "paper recycling bin": wt.PAPER,
+            "cardboard recycling bin": wt.PAPER,
+            "cans, foil and plastic recycling bin": [wt.PLASTIC, wt.METAL],
+        },
+    )

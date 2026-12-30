@@ -1,0 +1,38 @@
+{
+  "recorded_at": "2026-12-15",
+  "interactions": [
+    {
+      "key": "GET https://sopdag.se/api/v1/search 68ce0c8640",
+      "method": "GET",
+      "url": "https://sopdag.se/api/v1/search",
+      "final_url": "https://sopdag.se/api/v1/search?kommun=0680&q=Storgatan+1",
+      "body": "{\"params\":[[\"kommun\",\"0680\"],[\"q\",\"Storgatan 1\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "date": "Tue, 15 Dec 2026 12:45:57 GMT",
+        "content-type": "application/json",
+        "cache-control": "public, max-age=300",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "cross-origin-opener-policy": "same-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), interest-cohort=()",
+        "referrer-policy": "same-origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=RqOD5BSzjz0iPBu4e9G6BV2uClmqDWCu8nMBQqtL6kftdcyptsSxtkpvU1Jqou8bQupBmSHebYvsr10qe3DU6UZj%2FYq6xu%2B6M%2BE4PiuwWx%2BWDgtb60gs3fnz1DU%3D\"}]}",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "content-encoding": "zstd",
+        "server": "cloudflare",
+        "cf-ray": "a6a58c6279e6dd0e-CPH",
+        "alt-svc": "h3=\":443\"; ma=86400"
+      },
+      "content_b64": "eyJoaXRzIjpbeyJzb3VyY2VJZCI6Imp1bmUiLCJyZWYiOiJTdG9yZ2F0YW4gMTAsIEh1c2t2YXJuYSAoMjI1MzcpIiwibGFiZWwiOiJTdG9yZ2F0YW4gMTAsIEh1c2t2YXJuYSIsInN0cmVldCI6IlN0b3JnYXRhbiAxMCIsImxvY2FsaXR5IjoiSHVza3Zhcm5hIn0seyJzb3VyY2VJZCI6Imp1bmUiLCJyZWYiOiJTdG9yZ2F0YW4gMTIsIEh1c2t2YXJuYSAoMTY5MTUpIiwibGFiZWwiOiJTdG9yZ2F0YW4gMTIsIEh1c2t2YXJuYSIsInN0cmVldCI6IlN0b3JnYXRhbiAxMiIsImxvY2FsaXR5IjoiSHVza3Zhcm5hIn0seyJzb3VyY2VJZCI6Imp1bmUiLCJyZWYiOiJTdG9yZ2F0YW4gMTQsIEh1c2t2YXJuYSAoMTY5MTQpIiwibGFiZWwiOiJTdG9yZ2F0YW4gMTQsIEh1c2t2YXJuYSIsInN0cmVldCI6IlN0b3JnYXRhbiAxNCIsImxvY2FsaXR5IjoiSHVza3Zhcm5hIn0seyJzb3VyY2VJZCI6Imp1bmUiLCJyZWYiOiJTdG9yZ2F0YW4gMTYsIEh1c2t2YXJuYSAoMTY5MTMpIiwibGFiZWwiOiJTdG9yZ2F0YW4gMTYsIEh1c2t2YXJuYSIsInN0cmVldCI6IlN0b3JnYXRhbiAxNiIsImxvY2FsaXR5IjoiSHVza3Zhcm5hIn0seyJzb3VyY2VJZCI6Imp1bmUiLCJyZWYiOiJTdG9yZ2F0YW4gMTcsIEh1c2t2YXJuYSAoMTY5MjgpIiwibGFiZWwiOiJTdG9yZ2F0YW4gMTcsIEh1c2t2YXJuYSIsInN0cmVldCI6IlN0b3JnYXRhbiAxNyIsImxvY2FsaXR5IjoiSHVza3Zhcm5hIn0seyJzb3VyY2VJZCI6Imp1bmUiLCJyZWYiOiJTdG9yZ2F0YW4gMTgsIEh1c2t2YXJuYSAoMTY5MTIpIiwibGFiZWwiOiJTdG9yZ2F0YW4gMTgsIEh1c2t2YXJuYSIsInN0cmVldCI6IlN0b3JnYXRhbiAxOCIsImxvY2FsaXR5IjoiSHVza3Zhcm5hIn0seyJzb3VyY2VJZCI6Imp1bmUiLCJyZWYiOiJTdG9yZ2F0YW4gMTksIEh1c2t2YXJuYSAoMTY5MjkpIiwibGFiZWwiOiJTdG9yZ2F0YW4gMTksIEh1c2t2YXJuYSIsInN0cmVldCI6IlN0b3JnYXRhbiAxOSIsImxvY2FsaXR5IjoiSHVza3Zhcm5hIn1dLCJzdXBwb3J0ZWQiOnRydWUsInBhcnRpYWwiOmZhbHNlfQ=="
+    }
+  ],
+  "expected_error": {
+    "type": "SourceArgumentNotFoundWithSuggestions",
+    "message": "We could not find values for the argument 'address' with the value 'Storgatan 1', you may want to use one of the following: ['Storgatan 10, Huskvarna', 'Storgatan 12, Huskvarna', 'Storgatan 14, Huskvarna', 'Storgatan 16, Huskvarna', 'Storgatan 17, Huskvarna', 'Storgatan 18, Huskvarna', 'Storgatan 19, Huskvarna']"
+  }
+}

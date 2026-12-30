@@ -1,57 +1,71 @@
-import requests
+"""Rapperswil (rapperswil-be.ch), Switzerland.
+
+Demonstrates: a parameter-less, single-municipality source built with
+``TwoStepRetriever`` -- the calendar page is scraped for its "icalTermine"
+download link, which is then fetched directly.
+
+The feed ships a malformed ``X-WR-TIMEZONE`` property line that used to abort
+the whole parse. That is now repaired inside the shared converter
+(``service.ICS._drop_malformed_content_lines``), so any provider with a broken
+property line is covered, not just this one.
+"""
+
+from typing import ClassVar, final
+
 from bs4 import BeautifulSoup
-from waste_collection_schedule import Collection, Icons
-from waste_collection_schedule.service.ICS import ICS
+from waste_collection_schedule import parsers
+from waste_collection_schedule import waste_types as wt
+from waste_collection_schedule.base_source import BaseSource
+from waste_collection_schedule.retrievers import TwoStepRetriever
+from waste_collection_schedule.transformers import ICSTransformer
 
-TITLE = "Rapperswil"
-DESCRIPTION = "Source for Rapperswil."
-URL = "https://www.rapperswil-be.ch/"
-TEST_CASES: dict[str, dict[str, str]] = {
-    "Rapperswil": {},
-}
-
-
-ICON_MAP = {
-    "Hauskehricht": Icons.GENERAL_WASTE,
-    "Grüngut": Icons.ORGANIC,
-    "Papier und Karton": Icons.PAPER,
-}
-
-BASE_URL = "https://www.rapperswil-be.ch"
-API_URL = f"{BASE_URL}/de/abfallwirtschaft/abfallkalender/"
+_BASE_URL = "https://www.rapperswil-be.ch"
+_API_URL = f"{_BASE_URL}/de/abfallwirtschaft/abfallkalender/"
 
 
-class Source:
-    def __init__(self):
-        self._ics = ICS()
+def _pick_ics_url(lookup, source) -> str:
+    soup = BeautifulSoup(lookup.text, "html.parser")
+    ical_div = soup.select_one("div#icalTermine")
+    if ical_div is None:
+        raise ValueError("No icalTermine found")
+    link = ical_div.select_one("a")
+    if link is None:
+        raise ValueError("No ical link found")
 
-    def fetch(self) -> list[Collection]:
-        # get json file
-        r = requests.get(API_URL)
-        r.raise_for_status()
-        soup = BeautifulSoup(r.text, "html.parser")
+    href = link["href"]
+    if not isinstance(href, str):
+        raise ValueError("No href found")
 
-        ical_div = soup.select_one("div#icalTermine")
-        if ical_div is None:
-            raise Exception("No icalTermine found")
-        ical_link_a = ical_div.select_one("a")
-        if ical_link_a is None:
-            raise Exception("No ical link found")
+    if href.startswith("/"):
+        return _BASE_URL + href
+    if not href.startswith("http"):
+        return _API_URL + href
+    return href
 
-        href = ical_link_a["href"]
-        if not isinstance(href, str):
-            raise Exception("No href found")
 
-        if href.startswith("/"):
-            href = BASE_URL + href
-        if not href.startswith("http"):
-            href = API_URL + href
+@final
+class Source(BaseSource):
+    TITLE = "Rapperswil"
+    DESCRIPTION = "Source for Rapperswil."
+    URL = "https://www.rapperswil-be.ch/"
+    COUNTRY = "ch"
 
-        r = requests.get(href)
+    TEST_CASES: ClassVar[dict] = {
+        "Rapperswil": {},
+    }
 
-        dates = self._ics.convert(r.text.replace("X-WR-TIMEZONE','EUROPE/BERLIN:", ""))
-        entries = []
-        for d in dates:
-            entries.append(Collection(d[0], d[1], ICON_MAP.get(d[1])))
+    retrieve = TwoStepRetriever(
+        lookup_url=_API_URL,
+        extract=_pick_ics_url,
+        schedule_url=lambda key, **_: key,
+    )
+    parse = parsers.IcsParser()
 
-        return entries
+    transform = ICSTransformer(
+        type_value_map={
+            "Hauskehricht": wt.GENERAL_WASTE,
+            "Grüngut": wt.ORGANIC,
+            "Papier und Karton": wt.PAPER,
+            "Weihnachtsbäume": wt.GARDEN_WASTE,
+        }
+    )

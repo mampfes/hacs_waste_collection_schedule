@@ -1,0 +1,36 @@
+{
+  "recorded_at": "2026-12-27",
+  "interactions": [
+    {
+      "key": "GET https://wellington.govt.nz/~/ical/ d3d83e9618",
+      "method": "GET",
+      "url": "https://wellington.govt.nz/~/ical/",
+      "final_url": "https://wellington.govt.nz/~/ical/?type=recycling&streetId=6515&forDate=2026-12-27",
+      "body": "{\"params\":[[\"forDate\",\"2026-12-27\"],[\"streetId\",\"6515\"],[\"type\",\"recycling\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "date": "Sun, 27 Dec 2026 21:28:10 GMT",
+        "content-type": "text/calendar",
+        "content-length": "657",
+        "cache-control": "private",
+        "content-encoding": "gzip",
+        "vary": "Accept-Encoding",
+        "server": "Microsoft-IIS/10.0",
+        "set-cookie": "ASP.NET_SessionId=r52jojqrqnysbtxqxf5luc1r; path=/; HttpOnly; SameSite=Lax",
+        "content-disposition": "attachment; filename=\"Rubbish and Recycling Calendar - Campbell Street.ics\"",
+        "access-control-allow-origin": "https://search.wellington.govt.nz",
+        "access-control-allow-methods": "GET,PUT,POST,OPTIONS",
+        "access-control-allow-headers": "Content-Type",
+        "x-frame-options": "SAMEORIGIN",
+        "content-security-policy": "frame-ancestors 'self'",
+        "x-xss-protection": "1; mode=block",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+        "feature-policy": "accelerometer 'none'; camera 'none'; geolocation 'none'; gyroscope 'none'; magnetometer 'none'; microphone 'none'; payment 'none'; usb 'none'"
+      },
+      "content_b64": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KUFJPRElEOi0vL2RkYXlzb2Z0d2FyZS5jb20vL05PTlNHTUwgRERheS5pQ2FsIDEuMC8vRU4NCkJFR0lOOlZFVkVOVA0KREVTQ1JJUFRJT046Q29sbGVjdGlvbiBpcyBmcm9tIDcuMDBhbS4gUHV0IG91dCB5b3VyIGdsYXNzIGNyYXRlIGZvciByZWN5Y2xpDQogbmcuDQpEVEVORDoyMDI2MTIzMFQwNzAwMDANCkRUU1RBTVA6MjAyNjEyMjdUMjEyODEwWg0KRFRTVEFSVDoyMDI2MTIzMFQwNzAwMDANCkxPQ0FUSU9OOkNhbXBiZWxsIFN0cmVldFwsIEthcm9yaQ0KUlJVTEU6RlJFUT1XRUVLTFk7SU5URVJWQUw9Mg0KU0VRVUVOQ0U6MA0KU1VNTUFSWTpHbGFzcyBjcmF0ZSAmIFJ1YmJpc2ggQ29sbGVjdGlvbg0KVUlEOjJmODAxOTc3LTNhYjUtNDk4OC1hZWU1LTZlNjg3YmJlYzJiYg0KQkVHSU46VkFMQVJNDQpBQ1RJT046RGlzcGxheQ0KREVTQ1JJUFRJT046UGxhY2UgeW91ciBydWJiaXNoIGFuZCByZWN5Y2xpbmcgb24gdGhlIGtlcmIgZm9yIGNvbGxlY3Rpb24NClRSSUdHRVI6LVBUMUgNCkVORDpWQUxBUk0NCkVORDpWRVZFTlQNCkJFR0lOOlZFVkVOVA0KREVTQ1JJUFRJT046Q29sbGVjdGlvbiBpcyBmcm9tIDcuMDBhbS4gUHV0IG91dCB5b3VyIHdoZWVsaWUgYmluIG9yIHJlY3ljbGluDQogZyBiYWdzIGZvciByZWN5Y2xpbmcuDQpEVEVORDoyMDI3MDEwNlQwNzAwMDANCkRUU1RBTVA6MjAyNjEyMjdUMjEyODEwWg0KRFRTVEFSVDoyMDI3MDEwNlQwNzAwMDANCkxPQ0FUSU9OOkNhbXBiZWxsIFN0cmVldFwsIEthcm9yaQ0KUlJVTEU6RlJFUT1XRUVLTFk7SU5URVJWQUw9Mg0KU0VRVUVOQ0U6MA0KU1VNTUFSWTpXaGVlbGllIGJpbiBvciByZWN5Y2xpbmcgYmFncyAmIFJ1YmJpc2ggQ29sbGVjdGlvbg0KVUlEOmJiYTc3OGRkLWYxMDktNGViZi1hZDE3LWNjOTQ5MTdlNzg5NQ0KQkVHSU46VkFMQVJNDQpBQ1RJT046RGlzcGxheQ0KREVTQ1JJUFRJT046UGxhY2UgeW91ciBydWJiaXNoIGFuZCByZWN5Y2xpbmcgb24gdGhlIGtlcmIgZm9yIGNvbGxlY3Rpb24NClRSSUdHRVI6LVBUMUgNCkVORDpWQUxBUk0NCkVORDpWRVZFTlQNCkVORDpWQ0FMRU5EQVINCg=="
+    }
+  ]
+}

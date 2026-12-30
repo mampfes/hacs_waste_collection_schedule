@@ -1,0 +1,39 @@
+{
+  "recorded_at": "2026-12-20",
+  "interactions": [
+    {
+      "key": "GET https://sopdag.se/api/v1/schedule 424ef6f8e6",
+      "method": "GET",
+      "url": "https://sopdag.se/api/v1/schedule",
+      "final_url": "https://sopdag.se/api/v1/schedule?source=falun&ref=Slaggatan+14%7CFALUN",
+      "body": "{\"params\":[[\"ref\",\"Slaggatan 14|FALUN\"],[\"source\",\"falun\"]]}",
+      "status": 404,
+      "encoding": "utf-8",
+      "headers": {
+        "date": "Sun, 20 Dec 2026 12:28:58 GMT",
+        "content-type": "application/json",
+        "cf-placement": "remote-ARN",
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "cross-origin-opener-policy": "same-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), interest-cohort=()",
+        "referrer-policy": "same-origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=dqAd%2BzjhvjVk6LJUdwU48xYrGM1fd2wrK1uBovfhXETmeE9vtRlRWvULhwAXObpCtqE6%2FAdO0oeAa%2FPfdlagiQ371tG9sFn7qxecKP%2Bg%2FDjuQgEvDXIVDrZn%2Fj0%3D\"}]}",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "content-encoding": "zstd",
+        "server": "cloudflare",
+        "cf-ray": "a6cea663efa2a0fc-CPH",
+        "alt-svc": "h3=\":443\"; ma=86400"
+      },
+      "content_b64": "eyJlcnJvciI6Im5vdF9mb3VuZCJ9"
+    }
+  ],
+  "expected_error": {
+    "type": "SourceArgumentNotFound",
+    "message": "We could not find values for the argument 'source_id' with the value 'falun', please check the source id on https://sopdag.se."
+  }
+}

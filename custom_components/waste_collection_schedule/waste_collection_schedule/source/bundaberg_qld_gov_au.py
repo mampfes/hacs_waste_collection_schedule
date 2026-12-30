@@ -1,115 +1,147 @@
-from datetime import date, timedelta
+import calendar
+import datetime
+from typing import ClassVar, final
 
-import requests
-from bs4 import BeautifulSoup
-from waste_collection_schedule import Collection, Icons  # type: ignore[attr-defined]
+from waste_collection_schedule import parsers, recurrence, retrievers
+from waste_collection_schedule import waste_types as wt
+from waste_collection_schedule.base_source import BaseSource
+from waste_collection_schedule.config_params import city, house_number, street
 from waste_collection_schedule.exceptions import SourceArgumentNotFoundWithSuggestions
+from waste_collection_schedule.preprocessors import (
+    Compose,
+    RecurrenceExpander,
+    Schedule,
+)
+from waste_collection_schedule.transformers import ICSTransformer
 
-TITLE = "Bundaberg Regional Council"
-DESCRIPTION = "Source for Bundaberg Regional Council, QLD, Australia."
-URL = "https://www.bundaberg.qld.gov.au"
-TEST_CASES = {
-    "10 Maynard Street Avenell Heights": {
-        "street_number": "10",
-        "street_name": "Maynard",
-        "suburb": "AVENELL HEIGHTS",
-    },
-    "1 Bourbong Street Bundaberg East": {
-        "street_number": "1",
-        "street_name": "Bourbong",
-        "suburb": "BUNDABERG EAST",
-    },
-}
+# The council's "Bin day finder" (linked from bundaberg.qld.gov.au) loads this
+# CSV of every property with its waste weekday and recycling weekday + week.
+DATA_URL = "https://d1lov8w2oe4z3m.cloudfront.net/bin-dates/data.csv"
 
-API_URL = "https://microapps.bundaberg.qld.gov.au/bin_dates/livesearch.php"
-# Guide date (Sunday) used to determine Week A vs B for fortnightly recycling
-GUIDE_DATE = date(2020, 10, 18)
-HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
+_ADDRESS = "joined_property_address"
+_WASTE_DAY = "Waste_Day"
+_RECYCLING_DAY = "Recycling_Day"
 
-ICON_MAP = {
-    "General Waste": Icons.GENERAL_WASTE,
-    "Recycling": Icons.RECYCLING,
-}
+# Guide date (Sunday) used to determine Week A vs B for fortnightly recycling;
+# the same REFERENCE_DATE the council's bin day finder uses (js/config.js).
+GUIDE_DATE = datetime.date(2020, 10, 18)
 
-# JavaScript Date.getDay() (0=Sun) → Python weekday() (0=Mon)
-_JS_TO_PY_WEEKDAY = {0: 6, 1: 0, 2: 1, 3: 2, 4: 3, 5: 4, 6: 5}
+_WEEKDAYS = {name.upper(): index for index, name in enumerate(calendar.day_name)}
 
 
-def _week_code(d: date) -> str:
+def _week_code(d: datetime.date) -> str:
     return "A" if ((d - GUIDE_DATE).days // 7) % 2 == 0 else "B"
 
 
-class Source:
-    def __init__(self, street_number: str, street_name: str, suburb: str = ""):
-        self._street_number = str(street_number)
-        self._street_name = street_name
-        self._suburb = suburb.upper()
+def _norm(value: str) -> str:
+    return " ".join(str(value).upper().split())
 
-    def fetch(self) -> list[Collection]:
-        query = f"{self._street_number} {self._street_name}"
 
-        r = requests.get(API_URL, params={"q": query}, headers=HEADERS)
-        r.raise_for_status()
+def _weekday(value: str) -> int:
+    """``Thursday``, ``Monday (Gin Gin only)`` or ``Thursday Week B`` -> 3."""
+    words = value.split()
+    if not words or words[0].upper() not in _WEEKDAYS:
+        raise ValueError(f"Unexpected collection day: {value!r}")
+    return _WEEKDAYS[words[0].upper()]
 
-        soup = BeautifulSoup(r.text, "html.parser")
-        divs = soup.find_all("div")
 
-        if not divs:
+def _pick_address(rows, source):
+    """The CSV row of the address (the first match when no suburb is given).
+
+    Addresses read ``10 Maynard ST AVENELL HEIGHTS``: number, street name,
+    abbreviated street type, suburb.
+    """
+    params = source.params
+    query = _norm(f"{params['street_number']} {params['street_name']}")
+    matches = [row for row in rows if _norm(row[_ADDRESS]).startswith(query + " ")]
+    if not matches:
+        street_name = f" {_norm(params['street_name'])} "
+        raise SourceArgumentNotFoundWithSuggestions(
+            "street_name",
+            query,
+            sorted(
+                {row[_ADDRESS] for row in rows if street_name in _norm(row[_ADDRESS])}
+            )[:50],
+        )
+    suburb = _norm(params.get("suburb") or "")
+    if suburb:
+        in_suburb = [
+            row for row in matches if _norm(row[_ADDRESS]).endswith(" " + suburb)
+        ]
+        if not in_suburb:
             raise SourceArgumentNotFoundWithSuggestions(
-                "street_number/street_name", query, []
+                "suburb", suburb, [row[_ADDRESS] for row in matches]
             )
+        matches = in_suburb
+    yield matches[0]
 
-        # Pick the best match: exact suburb match if provided, otherwise first result
-        match = None
-        if self._suburb:
-            for div in divs:
-                if self._suburb in div["id"].upper():
-                    match = div
-                    break
-            if match is None:
-                suggestions = [d.get_text(strip=True) for d in divs]
-                raise SourceArgumentNotFoundWithSuggestions(
-                    "suburb", self._suburb, suggestions
-                )
-        else:
-            match = divs[0]
 
-        parts = match["id"].split(",")
+def _describe(row, source):
+    recycling = row[_RECYCLING_DAY].strip()
+    rec_week = recycling[-1:].upper()
+    if rec_week not in ("A", "B"):
+        raise ValueError(f"Unexpected recycling day: {recycling!r}")
 
-        # Format: address,wasteDayCode,recDayCode,recWeekCode
-        #      or address,wasteDayCode,recDayCode,recWeekCode,newWaste,newRec,newRecWeek
-        # Post-2022 changeover: use new codes when present
-        if len(parts) >= 7:
-            waste_js = int(parts[4])
-            rec_js = int(parts[5])
-            rec_week = parts[6].strip()
-        elif len(parts) >= 4:
-            waste_js = int(parts[1])
-            rec_js = int(parts[2])
-            rec_week = parts[3].strip()
-        else:
-            raise ValueError(f"Unexpected response format: {match['id']}")
+    yield Schedule(
+        "General Waste",
+        recurrence.next_weekday(_weekday(row[_WASTE_DAY])),
+        recurrence.WEEKLY,
+        52,
+    )
 
-        waste_weekday = _JS_TO_PY_WEEKDAY[waste_js]
-        rec_weekday = _JS_TO_PY_WEEKDAY[rec_js]
+    start = recurrence.next_weekday(_weekday(recycling))
+    if _week_code(start) != rec_week:
+        start += recurrence.WEEKLY
+    yield Schedule("Recycling", start, recurrence.FORTNIGHTLY, 26)
 
-        today = date.today()
-        collections: list[Collection] = []
 
-        # General waste: weekly
-        d = today + timedelta(days=(waste_weekday - today.weekday()) % 7)
-        for _ in range(52):
-            collections.append(
-                Collection(d, "General Waste", ICON_MAP["General Waste"])
-            )
-            d += timedelta(weeks=1)
+@final
+class Source(BaseSource):
+    TITLE = "Bundaberg Regional Council"
+    DESCRIPTION = "Source for Bundaberg Regional Council, QLD, Australia."
+    URL = "https://www.bundaberg.qld.gov.au"
+    COUNTRY = "au"
+    RAISE_ON_EMPTY = True
 
-        # Recycling: fortnightly on rec_weekday in rec_week
-        d = today + timedelta(days=(rec_weekday - today.weekday()) % 7)
-        if _week_code(d) != rec_week:
-            d += timedelta(weeks=1)
-        for _ in range(26):
-            collections.append(Collection(d, "Recycling", ICON_MAP["Recycling"]))
-            d += timedelta(weeks=2)
+    WASTE_TYPES: ClassVar[list] = [wt.GENERAL_WASTE, wt.RECYCLABLES]
 
-        return collections
+    TEST_CASES: ClassVar[dict] = {
+        "10 Maynard Street Avenell Heights": {
+            "street_number": "10",
+            "street_name": "Maynard",
+            "suburb": "AVENELL HEIGHTS",
+        },
+        "1 Bourbong Street Bundaberg East": {
+            "street_number": "1",
+            "street_name": "Bourbong",
+            "suburb": "BUNDABERG EAST",
+        },
+    }
+
+    PARAMS = (
+        house_number("street_number"),
+        street("street_name"),
+        city("suburb", optional=True),
+    )
+
+    HOWTO: ClassVar[dict] = {
+        "en": (
+            "Enter the street number and street name (without the street type, "
+            "e.g. 'Maynard' for Maynard Street), and the suburb, e.g. "
+            "'AVENELL HEIGHTS'. Without a suburb the first matching address is "
+            "used. General waste is collected weekly and recycling fortnightly."
+        ),
+    }
+
+    retrieve = retrievers.Request(DATA_URL)
+
+    parse = parsers.CsvParser(require=[_ADDRESS, _WASTE_DAY, _RECYCLING_DAY])
+
+    preprocess = Compose(_pick_address, RecurrenceExpander(_describe))
+
+    transform = ICSTransformer(
+        type_value_map={
+            "General Waste": wt.GENERAL_WASTE,
+            "Recycling": wt.RECYCLABLES,
+        },
+    )

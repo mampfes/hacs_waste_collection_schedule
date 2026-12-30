@@ -1,0 +1,70 @@
+{
+  "recorded_at": "2026-12-27",
+  "interactions": [
+    {
+      "key": "GET https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates c8eea66288",
+      "method": "GET",
+      "url": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates",
+      "final_url": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?SingleLine=5+Pacific+Street%2C+Stockton+NSW+2295&outSR=%7B%22wkid%22%3A+4326%7D&maxLocations=1&f=json",
+      "body": "{\"params\":[[\"SingleLine\",\"5 Pacific Street, Stockton NSW 2295\"],[\"f\",\"json\"],[\"maxLocations\",\"1\"],[\"outSR\",\"{\\\"wkid\\\": 4326}\"]]}",
+      "status": 200,
+      "encoding": "UTF-8",
+      "headers": {
+        "Date": "Sun, 27 Dec 2026 19:57:28 GMT",
+        "Content-Type": "application/json;charset=UTF-8",
+        "Content-Length": "231",
+        "Connection": "keep-alive",
+        "X-Content-Type-Options": "nosniff",
+        "Server": "ArcGIS Online",
+        "ETag": "\"aa9c1d7a\"",
+        "Content-Encoding": "gzip",
+        "Cache-Control": "max-age=300",
+        "X-Cached": "MISS",
+        "Vary": "Origin,Accept-Encoding",
+        "Strict-Transport-Security": "max-age=63072000"
+      },
+      "content_b64": "eyJzcGF0aWFsUmVmZXJlbmNlIjp7IndraWQiOjQzMjYsImxhdGVzdFdraWQiOjQzMjZ9LCJjYW5kaWRhdGVzIjpbeyJhZGRyZXNzIjoiNSBQYWNpZmljIFN0cmVldCwgU3RvY2t0b24sIE5ld2Nhc3RsZSwgTmV3IFNvdXRoIFdhbGVzLCAyMjk1IiwibG9jYXRpb24iOnsieCI6MTUxLjc4Njc1NTgxMzE4NiwieSI6LTMyLjkxNjcxNTYyNjF9LCJzY29yZSI6MTAwLCJhdHRyaWJ1dGVzIjp7fSwiZXh0ZW50Ijp7InhtaW4iOjE1MS43ODU3NTU4MTMxODYsInltaW4iOi0zMi45MTc3MTU2MjYxLCJ4bWF4IjoxNTEuNzg3NzU1ODEzMTg2LCJ5bWF4IjotMzIuOTE1NzE1NjI2MX19XX0="
+    },
+    {
+      "key": "GET https://services-ap1.arcgis.com/CNeUPE1voVc22gNk/arcgis/rest/services/WasteCollectionDay/FeatureServer/0/query 52aa3bf72d",
+      "method": "GET",
+      "url": "https://services-ap1.arcgis.com/CNeUPE1voVc22gNk/arcgis/rest/services/WasteCollectionDay/FeatureServer/0/query",
+      "final_url": "https://services-ap1.arcgis.com/CNeUPE1voVc22gNk/arcgis/rest/services/WasteCollectionDay/FeatureServer/0/query?outFields=WeekNo%2CDay&returnGeometry=false&f=json&geometry=%7B%22x%22%3A+151.786755813186%2C+%22y%22%3A+-32.9167156261%7D&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&inSR=4326",
+      "body": "{\"params\":[[\"f\",\"json\"],[\"geometry\",\"{\\\"x\\\": 151.786755813186, \\\"y\\\": -32.9167156261}\"],[\"geometryType\",\"esriGeometryPoint\"],[\"inSR\",\"4326\"],[\"outFields\",\"WeekNo,Day\"],[\"returnGeometry\",\"false\"],[\"spatialRel\",\"esriSpatialRelIntersects\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "Date": "Sun, 27 Dec 2026 19:57:29 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Content-Length": "290",
+        "Connection": "keep-alive",
+        "Cache-Control": "private, max-age=30, s-maxage=30",
+        "Content-Encoding": "gzip",
+        "Last-Modified": "Mon, 14 Dec 2026 00:53:09 GMT",
+        "ETag": "sd38_-1756439796",
+        "Vary": "X-Esri-Authorization",
+        "x-arcgis-upstream": "ap1h00c00-services",
+        "Strict-Transport-Security": "max-age=63072000",
+        "X-ArcGIS-Trace-Id": "20261227T195729Z-16f5cfc79f524c5rhC1PER2zg8000000166g000000000wrc",
+        "x-esri-query-request-units": "2",
+        "x-esri-query-supports-response-cache": "False",
+        "x-esri-tiles-basic-query-mode": "true",
+        "x-esri-tiles-basic-query-type": "Basic",
+        "x-esri-org-request-units-per-min": "usage=4;max=6000",
+        "x-esri-query-geometry-field-name": "Shape",
+        "X-ArcGIS-Correlation-Id": "cd2bb68edcfbc9cd",
+        "X-ArcGIS-Instance": "bgoltp7zl000003",
+        "Request-Context": "appId=cid-v1:4a8d16e5-1b6c-4bd9-9c96-226ef71497e7",
+        "Access-Control-Expose-Headers": "Request-Context",
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Esri-Authorization",
+        "Access-Control-Allow-Credentials": "true",
+        "x-azure-ref": "20261227T195729Z-16f5cfc79f524c5rhC1PER2zg8000000166g000000000wrc",
+        "x-fd-int-roxy-purgeid": "0",
+        "X-Cache": "PRIVATE_NOSTORE",
+        "Accept-Ranges": "bytes"
+      },
+      "content_b64": "eyJvYmplY3RJZEZpZWxkTmFtZSI6Ik9CSkVDVElEIiwidW5pcXVlSWRGaWVsZCI6eyJuYW1lIjoiT0JKRUNUSUQiLCJpc1N5c3RlbU1haW50YWluZWQiOnRydWV9LCJnbG9iYWxJZEZpZWxkTmFtZSI6IiIsImdlb21ldHJ5VHlwZSI6ImVzcmlHZW9tZXRyeVBvbHlnb24iLCJzcGF0aWFsUmVmZXJlbmNlIjp7IndraWQiOjI4MzU2LCJsYXRlc3RXa2lkIjoyODM1Nn0sImZpZWxkcyI6W3sibmFtZSI6IldlZWtObyIsInR5cGUiOiJlc3JpRmllbGRUeXBlSW50ZWdlciIsImFsaWFzIjoiV2Vla05vIiwic3FsVHlwZSI6InNxbFR5cGVPdGhlciIsImRvbWFpbiI6bnVsbCwiZGVmYXVsdFZhbHVlIjpudWxsfSx7Im5hbWUiOiJEYXkiLCJ0eXBlIjoiZXNyaUZpZWxkVHlwZVN0cmluZyIsImFsaWFzIjoiRGF5Iiwic3FsVHlwZSI6InNxbFR5cGVPdGhlciIsImxlbmd0aCI6MTAsImRvbWFpbiI6bnVsbCwiZGVmYXVsdFZhbHVlIjpudWxsfV0sImZlYXR1cmVzIjpbeyJhdHRyaWJ1dGVzIjp7IldlZWtObyI6MiwiRGF5IjoiVHVlc2RheSJ9fV19"
+    }
+  ]
+}

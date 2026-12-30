@@ -1,0 +1,248 @@
+---
+# Municipality registry for the idealservice_it source (Idealservice
+# "Rifiuto Zero" public portal, serviziambientali.idealservice.it).
+#
+# Build-time only: each entry becomes its own README / sources.json listing
+# with municipality slug (and collection zone, where the portal splits
+# the calendar) pre-filled, via regions.from_yaml() in
+# source/idealservice_it.py. The source does not read this file at fetch
+# time.
+#
+# Verified against the portal on 2026-12-22, all 172 municipalities
+# listed there: these 60 publish a real dated calendar. The other 112
+# answer noActiveCalendars (72), only a placeholder "Base" tab (37,
+# including the 19 Genoa-province municipalities and Ne/Leivi), or only
+# street sweeping (3: Drena, Ledro, Nago-Torbole), so they are not
+# listed; they will work through the plain municipality parameter if
+# Idealservice publishes real calendars for them.
+- title: Acquapendente (VT)
+  municipality: acquapendente
+- title: Alonte (VI)
+  municipality: alonte
+- title: Arco (TN) (Utenze Domestiche Zona B)
+  municipality: arco
+  area: Utenze Domestiche Zona B
+- title: Arco (TN) (Utenze Domestiche Zona A)
+  municipality: arco
+  area: Utenze Domestiche Zona A
+- title: Arcugnano (VI) (Raccolta Zona A)
+  municipality: arcugnano
+  area: Raccolta Zona A
+- title: Arcugnano (VI) (Raccolta Zona B)
+  municipality: arcugnano
+  area: Raccolta Zona B
+- title: Arlena di Castro (VT)
+  municipality: arlena-di-castro
+- title: Arluno (MI) (Zona A)
+  municipality: arluno
+  area: Zona A
+- title: Arluno (MI) (Zona B)
+  municipality: arluno
+  area: Zona B
+- title: Asigliano Veneto (VI)
+  municipality: asigliano-veneto
+- title: Barbarano Romano (VT) (Calendario Raccolta - Urbano)
+  municipality: barbarano-romano
+  area: Calendario Raccolta - Urbano
+- title: Barbarano Romano (VT) (Calendario Raccolte - Campagne)
+  municipality: barbarano-romano
+  area: Calendario Raccolte - Campagne
+- title: Bernate Ticino (MI) (Calendario Zona A)
+  municipality: bernate-ticino
+  area: Calendario Zona A
+- title: Bernate Ticino (MI) (Calendario Zona B)
+  municipality: bernate-ticino
+  area: Calendario Zona B
+- title: Besate (MI)
+  municipality: besate
+- title: Bolsena (VT)
+  municipality: bolsena
+- title: Borgarello (PV)
+  municipality: borgarello
+- title: Bubbiano (MI)
+  municipality: bubbiano
+- title: Busto Garolfo (MI) (Calendario Zona A)
+  municipality: busto-garolfo
+  area: Calendario Zona A
+- title: Busto Garolfo (MI) (Calendario Zona B)
+  municipality: busto-garolfo
+  area: Calendario Zona B
+- title: Calvignasco (MI)
+  municipality: calvignasco
+- title: Canino (VT) (Calendario - Zona Vasta)
+  municipality: canino
+  area: Calendario - Zona Vasta
+- title: Canino (VT) (Calendario - Zona Urbana)
+  municipality: canino
+  area: Calendario - Zona Urbana
+- title: Capodimonte (VT) (Calendario Raccolte UND)
+  municipality: capodimonte
+  area: Calendario Raccolte UND
+- title: Capodimonte (VT) (Calendario Raccolte UD)
+  municipality: capodimonte
+  area: Calendario Raccolte UD
+- title: Casorate Primo (PV) (Calendario Raccolta Zona A)
+  municipality: casorate-primo
+  area: Calendario Raccolta Zona A
+- title: Casorate Primo (PV) (Calendario Raccolta Zona B)
+  municipality: casorate-primo
+  area: Calendario Raccolta Zona B
+- title: Cassinetta di Lugagnano (MI)
+  municipality: cassinetta-di-lugagnano
+- title: Celleno (VT)
+  municipality: celleno
+- title: Cellere (VT)
+  municipality: cellere
+- title: Cisliano (MI) (Calendario di Raccolta Zona A)
+  municipality: cisliano
+  area: Calendario di Raccolta Zona A
+- title: Cisliano (MI) (Calendario Raccolte Zona B)
+  municipality: cisliano
+  area: Calendario Raccolte Zona B
+- title: Corbetta (MI) (Zona A)
+  municipality: corbetta
+  area: Zona A
+- title: Corbetta (MI) (Zona B)
+  municipality: corbetta
+  area: Zona B
+- title: Cusago (MI) (Calendario di Raccolta Zona A)
+  municipality: cusago
+  area: Calendario di Raccolta Zona A
+- title: Cusago (MI) (Calendario Raccolta Zona B)
+  municipality: cusago
+  area: Calendario Raccolta Zona B
+- title: Dorgali (NU)
+  municipality: dorgali
+- title: Dro (TN) (Utenze Non Domestiche)
+  municipality: dro
+  area: Utenze Non Domestiche
+- title: Dro (TN) (Utenze Domestiche)
+  municipality: dro
+  area: Utenze Domestiche
+- title: Dro (TN) (UND - Grandi Produttori)
+  municipality: dro
+  area: UND - Grandi Produttori
+- title: Farnese (VT)
+  municipality: farnese
+- title: Gallese (VT)
+  municipality: gallese
+- title: Giussago (PV)
+  municipality: giussago
+- title: Gradoli (VT)
+  municipality: gradoli
+- title: Grotte di Castro (VT)
+  municipality: grotte-di-castro
+- title: Inveruno (MI) (Calendario Raccolta Zona A)
+  municipality: inveruno
+  area: Calendario Raccolta Zona A
+- title: Inveruno (MI) (Calendario Raccolta Zona B)
+  municipality: inveruno
+  area: Calendario Raccolta Zona B
+- title: Ischia di Castro (VT)
+  municipality: ischia-di-castro
+- title: Latera (VT)
+  municipality: latera
+- title: Lonigo (VI) (Raccolte Zona Blu)
+  municipality: lonigo
+  area: Raccolte Zona Blu
+- title: Lonigo (VI) (Raccolta Zona Gialla)
+  municipality: lonigo
+  area: Raccolta Zona Gialla
+- title: Lonigo (VI) (Raccolta Zona Rossa 1)
+  municipality: lonigo
+  area: Raccolta Zona Rossa 1
+- title: Lonigo (VI) (Raccolta Zona Rossa 2)
+  municipality: lonigo
+  area: Raccolta Zona Rossa 2
+- title: Lonigo (VI) (Raccolta Zona Verde)
+  municipality: lonigo
+  area: Raccolta Zona Verde
+- title: Lonigo (VI) (Raccolta Zona Arancio)
+  municipality: lonigo
+  area: Raccolta Zona Arancio
+- title: Lubriano (VT)
+  municipality: lubriano
+- title: Manziana (RM) (Raccolte ZONA A)
+  municipality: manziana
+  area: Raccolte ZONA A
+- title: Manziana (RM) (Raccolte ZONA B)
+  municipality: manziana
+  area: Raccolte ZONA B
+- title: Marta (VT)
+  municipality: marta
+- title: Mesero (MI) (Calendario Raccolta Zona A)
+  municipality: mesero
+  area: Calendario Raccolta Zona A
+- title: Mesero (MI) (Calendario Raccolta Zona B)
+  municipality: mesero
+  area: Calendario Raccolta Zona B
+- title: Morimondo (MI)
+  municipality: morimondo
+- title: Nosate (MI)
+  municipality: nosate
+- title: Onano (VT)
+  municipality: onano
+- title: Ozzero (MI)
+  municipality: ozzero
+- title: Piansano (VT)
+  municipality: piansano
+- title: Proceno (VT)
+  municipality: proceno
+- title: Riva del Garda (TN) (Utenze Domestiche zona A)
+  municipality: riva-del-garda
+  area: Utenze Domestiche zona A
+- title: Riva del Garda (TN) (Utenze Domestiche Zona B)
+  municipality: riva-del-garda
+  area: Utenze Domestiche Zona B
+- title: Riva del Garda (TN) (UD Campi, Pregasina e Deva)
+  municipality: riva-del-garda
+  area: UD Campi, Pregasina e Deva
+- title: San Lorenzo Nuovo (VT)
+  municipality: san-lorenzo-nuovo
+- title: Sannazzaro de' Burgondi (PV)
+  municipality: sannazzaro-de-burgondi
+- title: Tenno (TN)
+  municipality: tenno
+- title: Torre d'Isola (PV) (Calendario Raccolta Zona A)
+  municipality: torre-d-isola
+  area: Calendario Raccolta Zona A
+- title: Torre d'Isola (PV) (VERDE E SFALCI zona Rossa)
+  municipality: torre-d-isola
+  area: VERDE E SFALCI zona Rossa
+- title: Torre d'Isola (PV) (VERDE E SFALCI zona Gialla)
+  municipality: torre-d-isola
+  area: VERDE E SFALCI zona Gialla
+- title: Torre d'Isola (PV) (VERDE E SFALCI Zona Blu)
+  municipality: torre-d-isola
+  area: VERDE E SFALCI Zona Blu
+- title: Torre d'Isola (PV) (Calendario Raccolta Zona B)
+  municipality: torre-d-isola
+  area: Calendario Raccolta Zona B
+- title: Val Liona (VI)
+  municipality: val-liona
+- title: Valentano (VT)
+  municipality: valentano
+- title: Vallerano (VT)
+  municipality: vallerano
+- title: Vanzanghello (MI) (Calendario di Raccolta Zona A)
+  municipality: vanzanghello
+  area: Calendario di Raccolta Zona A
+- title: Vanzanghello (MI) (Calendario di Raccolta Zona B)
+  municipality: vanzanghello
+  area: Calendario di Raccolta Zona B
+- title: Vasanello (VT)
+  municipality: vasanello
+- title: Vignanello (VT)
+  municipality: vignanello
+- title: Villa San Giovanni in Tuscia (VT)
+  municipality: villa-san-giovanni-in-tuscia
+- title: Villaga (VI)
+  municipality: villaga
+- title: Vittuone (MI) (Calendario Raccolta Zona B)
+  municipality: vittuone
+  area: Calendario Raccolta Zona B
+- title: Vittuone (MI) (Calendario Raccolte Zona A)
+  municipality: vittuone
+  area: Calendario Raccolte Zona A
+- title: Zovencedo (VI)
+  municipality: zovencedo

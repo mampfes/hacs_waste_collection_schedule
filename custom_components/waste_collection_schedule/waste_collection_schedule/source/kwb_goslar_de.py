@@ -1,65 +1,83 @@
-from waste_collection_schedule import Collection, Icons
-from waste_collection_schedule.service.SiteparkIES import SiteparkIES, match_icon
+"""Kreiswirtschaftsbetriebe Goslar waste calendar (Sitepark IES platform).
 
-TITLE = "Kreiswirtschaftsbetriebe Goslar"
-DESCRIPTION = "Source for kwb-goslar.de waste collection."
-URL = "https://www.kwb-goslar.de"
-COUNTRY = "de"
-TEST_CASES = {
-    "Berliner Straße (Clausthal-Zellerfeld)": {"pois": "2523.602"},
-    "Braunschweiger Straße (Seesen)": {"pois": "2523.409"},
-    "Marktstraße (Seesen)": {"strasse": "Marktstraße", "ort": "Seesen"},
-}
+The shared ``SiteparkIESRetriever`` resolves the street/Ort to a pois and
+returns the raw ICS response; the shared ``IcsParser`` + ``ICSTransformer`` do
+the parsing and typing. This provider also accepts a direct ``pois`` id (e.g.
+printed on a household's collection card), which the retriever's ``pois``
+option takes straight to the download, so the source is a plain composition of
+shared steps.
+"""
 
-ICON_MAP = {
-    "Baum- und Strauchschnitt": Icons.ORGANIC,
-    "Biotonne": Icons.BIO_KITCHEN,
-    "Blaue Tonne": Icons.NEWSPAPER,
-    "Gelber Sack": Icons.PLASTIC_PACKAGING,
-    "Restmülltonne": Icons.GENERAL_WASTE,
-    "Weihnachtsbäume": Icons.CHRISTMAS_TREE,
-}
+from typing import ClassVar, final
 
+from waste_collection_schedule import parsers
+from waste_collection_schedule import waste_types as wt
+from waste_collection_schedule.base_source import BaseSource
+from waste_collection_schedule.config_params import (
+    alternatives,
+    district,
+    street,
+    text_field,
+)
+from waste_collection_schedule.service.SiteparkIES import SiteparkIESRetriever
+from waste_collection_schedule.transformers import ICSTransformer
 
-PARAM_TRANSLATIONS = {
-    "de": {
-        "strasse": "Straße",
-        "ort": "Ort",
-        "pois": "POIS",
-    },
-    "en": {
-        "strasse": "Street",
-        "ort": "Place",
-        "pois": "POIS",
-    },
-}
-
-PARAM_DESCRIPTIONS = {
-    "de": {
-        "strasse": "Straßenname (per Autocomplete aufgelöst).",
-        "ort": "Optionaler Ort/Ortsteil zur Eindeutigkeit (z.B. 'Seesen').",
-        "pois": "Direkte POIS-ID (Alternative zur Straßeneingabe).",
-    },
-    "en": {
-        "strasse": "Street name (resolved via autocomplete).",
-        "ort": "Optional place/district to disambiguate (e.g. 'Seesen').",
-        "pois": "Direct POIS id (alternative to entering a street).",
-    },
-}
+_BASE_URL = "https://www.kwb-goslar.de"
 
 
-class Source:
-    def __init__(self, strasse=None, ort=None, pois=None):
-        self._strasse = strasse
-        self._ort = ort
-        self._pois = pois
-        self._sitepark = SiteparkIES(URL)
+@final
+class Source(BaseSource):
+    TITLE = "Kreiswirtschaftsbetriebe Goslar"
+    DESCRIPTION = "Source for kwb-goslar.de waste collection."
+    URL = _BASE_URL
+    COUNTRY = "de"
+    WASTE_TYPES: ClassVar[list] = [
+        wt.ELECTRONICS,
+        wt.GARDEN_WASTE,
+        wt.GENERAL_WASTE,
+        wt.HAZARDOUS,
+        wt.ORGANIC,
+        wt.PAPER,
+        wt.RECYCLABLES,
+    ]
 
-    def fetch(self):
-        dates = self._sitepark.fetch(
-            strasse=self._strasse, ort=self._ort, pois=self._pois
-        )
-        return [
-            Collection(date=date, t=waste_type, icon=match_icon(waste_type, ICON_MAP))
-            for date, waste_type in dates
-        ]
+    TEST_CASES: ClassVar[dict] = {
+        "Berliner Straße (Clausthal-Zellerfeld)": {"pois": "2523.602"},
+        "Braunschweiger Straße (Seesen)": {"pois": "2523.409"},
+        "Marktstraße (Seesen)": {"strasse": "Marktstraße", "ort": "Seesen"},
+    }
+
+    PARAMS = (
+        alternatives(
+            [street("strasse")],
+            [text_field("pois", label="POIS")],
+        ),
+        district("ort", optional=True),
+    )
+
+    HOWTO: ClassVar[dict] = {
+        "en": (
+            "Enter your street (optionally with the place to disambiguate), "
+            "or a direct POIS id if you already have one."
+        ),
+        "de": (
+            "Geben Sie Ihre Straße ein (optional mit Ort zur Eindeutigkeit), "
+            "oder eine direkte POIS-ID, falls bereits bekannt."
+        ),
+    }
+
+    RAISE_ON_EMPTY = True
+
+    retrieve = SiteparkIESRetriever(_BASE_URL, pois="pois")
+    parse = parsers.IcsParser()
+    # "Baum- und Strauchschnitt", "Biotonne", "Blaue Tonne", "Gelbe Tonne" and
+    # "Restmülltonne" already auto-resolve against the shared vocabulary;
+    # "Mobile Elektroaltgerätesammlung" and "Mobile Schadstoffsammlung" don't
+    # match an alias exactly (the shared aliases don't carry the "Mobile ...
+    # -sammlung" wording), so each needs an explicit map.
+    transform = ICSTransformer(
+        type_value_map={
+            "Mobile Elektroaltgerätesammlung": wt.ELECTRONICS,
+            "Mobile Schadstoffsammlung": wt.HAZARDOUS,
+        }
+    )

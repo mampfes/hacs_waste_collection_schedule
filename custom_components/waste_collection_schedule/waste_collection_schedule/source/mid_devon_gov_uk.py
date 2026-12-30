@@ -1,53 +1,50 @@
-"""
-Mid Devon District Council - Collection Day Lookup.
+"""Mid Devon District Council - Collection Day Lookup.
 
-The council's Collection Day Lookup form fills one field per waste stream,
-each from its own runLookup id. Each lookup returns only the *next* collection
-for that stream, so all of them are queried and the results merged.
+Retrieves collection schedules from the council's Collection Day Lookup API.
+Gets a session via the standard AchieveForms handshake, then submits the UPRN
+to every runLookup behind the form's "Collection Details" page. The form fills
+one field per waste stream, each from its own lookup, and each lookup returns
+only the *next* collection of its stream (live-verified 2026-12: the
+recycling lookup alone, which is all this source used to query, yields food
+waste and recycling but never the residual or garden waste round). The
+``Combi*`` lookups serve properties on a combined round and come back empty
+for the rest. ``AchieveFormsRetriever(collect_all=True)`` runs them all and
+``AchieveFormsRowsParser`` merges their rows.
+
+Each row comes in one of two shapes: a "display" (date) + "CollectionItems"
+(one or more bin names, joined by "and") row, or a bare "display" +
+"CollectionDay" (a weekday name) row with no item breakdown. The two are a
+fallback chain over the same row, so AchieveFormsRowFieldsPreprocessor reads
+whichever the property has. Several lookups report the same visit (the food
+caddy rides along with garden waste and recycling), so identical
+(date, item) pairs are emitted once.
 """
 
 import re
-import time
-from datetime import datetime
+from typing import ClassVar, final
 
-import requests
-from waste_collection_schedule import Collection, Icons  # type: ignore[attr-defined]
-from waste_collection_schedule.exceptions import (
-    SourceArgumentException,
-    SourceArgumentNotFound,
+from waste_collection_schedule import date_parsers
+from waste_collection_schedule import waste_types as wt
+from waste_collection_schedule.base_source import BaseSource
+from waste_collection_schedule.config_params import boolean, uprn
+from waste_collection_schedule.preprocessors import Compose, RowFilter
+from waste_collection_schedule.service.AchieveForms import (
+    AchieveFormsRetriever,
+    AchieveFormsRowFieldsPreprocessor,
+    AchieveFormsRowsParser,
+    LookupStep,
+)
+from waste_collection_schedule.transformers import RowTransformer
+
+HOSTNAME = "my.middevon.gov.uk"
+FORM_PAGE_URL = (
+    "https://my.middevon.gov.uk/en/AchieveForms/"
+    "?form_uri=sandbox-publish://AF-Process-2289dd06-9a12-4202-ba09-857fe756f6bd/"
+    "AF-Stage-eb382015-001c-415d-beda-84f796dbb167/definition.json"
+    "&redirectlink=%2Fen&cancelRedirectLink=%2Fen&consentMessage=yes"
 )
 
-TITLE = "Mid Devon District Council"
-DESCRIPTION = "Source for waste collection services for Mid Devon District Council"
-URL = "https://www.middevon.gov.uk"
-
-TEST_CASES = {
-    "Bradninch": {"uprn": 100040359199},
-    "Bradninch - string": {"uprn": "100040359199"},
-    "Cullompton": {"uprn": 100040354099},
-    "Cullompton - no garden waste": {"uprn": 100040354099, "garden_waste": False},
-}
-
-PARAM_TRANSLATIONS = {
-    "en": {
-        "uprn": "UPRN",
-        "garden_waste": "Show garden waste",
-    }
-}
-
-PARAM_DESCRIPTIONS = {
-    "en": {
-        "uprn": "Unique Property Reference Number (required)",
-        "garden_waste": (
-            "Show chargeable garden waste collections. "
-            "Untick if you don't subscribe to the garden waste service."
-        ),
-    }
-}
-
-# runLookup ids used by the council's form, one per field on the
-# "Collection Details" page. The Combi* lookups return nothing for most
-# addresses but are included so properties that use them still work.
+# runLookup ids of the form's "Collection Details" fields, one per stream.
 LOOKUP_IDS = {
     "OrganicCollections": "641c7ae9b4c96",
     "ResidualCollections": "6423144f50ec0",
@@ -59,164 +56,91 @@ LOOKUP_IDS = {
     "combiFoodCollections": "645e14020c9cc",
 }
 
-ICON_MAP = {
-    "recycl": Icons.RECYCLING,
-    "garden": Icons.GARDEN,
-    "food": Icons.BIO_KITCHEN,
-    "caddy": Icons.BIO_KITCHEN,
-    "rubbish": Icons.GENERAL_WASTE,
-    "refuse": Icons.GENERAL_WASTE,
-    "residual": Icons.GENERAL_WASTE,
-    "sack": Icons.GENERAL_WASTE,
-    "domestic": Icons.GENERAL_WASTE,
-}
-DEFAULT_ICON = "mdi:trash-can"
-
-# Collection Day Lookup form (same as council's "Check collection dates" page)
-FORM_PAGE_URL = (
-    "https://my.middevon.gov.uk/en/AchieveForms/"
-    "?form_uri=sandbox-publish://AF-Process-2289dd06-9a12-4202-ba09-857fe756f6bd/"
-    "AF-Stage-eb382015-001c-415d-beda-84f796dbb167/definition.json"
-    "&redirectlink=%2Fen&cancelRedirectLink=%2Fen&consentMessage=yes"
-)
-AUTH_URL = (
-    "https://my.middevon.gov.uk/authapi/isauthenticated"
-    "?uri=https%253A%252F%252Fmy.middevon.gov.uk%252Fen%252FAchieveForms%252F"
-    "%253Fform_uri%253Dsandbox-publish%253A%252F%252FAF-Process-2289dd06-9a12-4202-ba09-857fe756f6bd%252F"
-    "AF-Stage-eb382015-001c-415d-beda-84f796dbb167%252Fdefinition.json"
-    "%2526redirectlink%253D%25252Fen%2526cancelRedirectLink%253D%25252Fen%2526consentMessage%253Dyes"
-    "&hostname=my.middevon.gov.uk&withCredentials=true"
-)
-RUN_LOOKUP_BASE = (
-    "https://my.middevon.gov.uk/apibroker/runLookup"
-    "?id={lookup_id}&repeat_against=&noRetry=false&getOnlyTokens=undefined"
-    "&log_id=&app_name=AF-Renderer::Self"
-)
-
-HEADERS = {
-    "User-Agent": (
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-        "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-    ),
-    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-    "Accept-Language": "en-GB,en;q=0.9",
-}
+# Live-observed CollectionItems value: "Blue Food Caddy and Black & Green
+# Recycling Boxes" -- items are joined by the WORD "and"; the "&" is part of
+# a single item's own name ("Black & Green Recycling Boxes"). The legacy
+# source's split regex (`\s+(?:and|&)\s+`) also split on that internal "&",
+# producing a spurious extra "Black" fragment; this only splits on "and".
+_ITEM_SPLIT_RE = re.compile(r"\s+and\s+", re.IGNORECASE)
 
 
-class Source:
-    def __init__(self, uprn: str | int, garden_waste: bool = True):
-        self._uprn = str(uprn).strip()
-        self._garden_waste = bool(garden_waste)
+def _form_values(ctx: dict, source: BaseSource) -> dict:
+    return {
+        "UPRN": {"name": "UPRN", "value": source.params["uprn"]},
+        "listAddress": {"name": "listAddress", "value": source.params["uprn"]},
+    }
 
-    def fetch(self) -> list[Collection]:
-        session = requests.Session()
-        session.headers.update(HEADERS)
 
-        session_id = self._get_auth_session(session)
+def _keep_garden_waste(record: tuple, source: "BaseSource | None") -> bool:
+    """Garden waste is a paid subscription; drop it when the user opted out."""
+    if source is None or source.params.get("garden_waste") is not False:
+        return True
+    return "garden" not in str(record[1]).lower()
 
-        entries: list[Collection] = []
-        seen: set = set()
-        for lookup_id in LOOKUP_IDS.values():
-            rows = self._fetch_lookup_rows(session, session_id, lookup_id)
-            for entry in self._parse_rows(rows):
-                key = (entry.date, entry.type)
-                if key in seen:
-                    continue
-                seen.add(key)
-                entries.append(entry)
 
-        if not self._garden_waste:
-            entries = [e for e in entries if "garden" not in e.type.lower()]
+@final
+class Source(BaseSource):
+    TITLE = "Mid Devon District Council"
+    DESCRIPTION = "Source for waste collection services for Mid Devon District Council"
+    URL = "https://www.middevon.gov.uk"
+    COUNTRY = "uk"
+    RAISE_ON_EMPTY = True
 
-        if not entries:
-            raise SourceArgumentNotFound(
-                "uprn",
-                self._uprn,
-                "no collection data returned for this address.",
-            )
-        return sorted(entries, key=lambda e: e.date)
+    WASTE_TYPES: ClassVar[list[wt.WasteType]] = [
+        wt.FOOD_WASTE,
+        wt.RECYCLABLES,
+        wt.GENERAL_WASTE,
+        wt.GARDEN_WASTE,
+    ]
 
-    def _get_auth_session(self, session: requests.Session) -> str:
-        """Establish session and return auth-session token."""
-        response = session.get(FORM_PAGE_URL, timeout=30)
-        response.raise_for_status()
+    TEST_CASES: ClassVar[dict] = {
+        "Bradninch": {"uprn": 100040359199},
+        "Bradninch - string": {"uprn": "100040359199"},
+        "Cullompton": {"uprn": 100040354099},
+        "Cullompton - no garden waste": {"uprn": 100040354099, "garden_waste": False},
+    }
 
-        sid = self._extract_auth_session_from_page(response.text)
-        if not sid:
-            auth = session.get(AUTH_URL, timeout=30)
-            auth.raise_for_status()
-            sid = auth.json().get("auth-session")
-        if not sid:
-            raise SourceArgumentException(
-                "uprn",
-                "Could not establish session with council form.",
-            )
-        return sid
+    PARAMS = (
+        uprn(),
+        # Same name and default as the 2.x source (#8300), so its configs carry over.
+        boolean("garden_waste", label="Show garden waste", default=True),
+    )
 
-    def _fetch_lookup_rows(
-        self, session: requests.Session, session_id: str, lookup_id: str
-    ) -> dict:
-        """Submit UPRN to one runLookup and return its rows_data (may be empty)."""
-        now = time.time_ns() // 1_000_000
-        lookup_url = (
-            RUN_LOOKUP_BASE.format(lookup_id=lookup_id) + f"&_={now}&sid={session_id}"
-        )
-        payload = {
-            "formValues": {
-                "Section 1": {
-                    "UPRN": {"name": "UPRN", "value": self._uprn},
-                    "listAddress": {"name": "listAddress", "value": self._uprn},
-                }
-            }
-        }
-        response = session.post(lookup_url, json=payload, timeout=30)
-        response.raise_for_status()
-
-        try:
-            data = response.json()
-        except ValueError as e:
-            raise SourceArgumentException(
-                "uprn",
-                f"Council lookup returned invalid response: {e}",
-            ) from e
-        return data.get("integration", {}).get("transformed", {}).get("rows_data") or {}
-
-    def _extract_auth_session_from_page(self, html: str) -> str | None:
-        """Extract auth-session from the form page script (FS.FormDefinition.data.session)."""
-        match = re.search(
-            r'["\']auth-session["\']\s*:\s*["\']([^"\']+)["\']',
-            html,
-        )
-        return match.group(1) if match else None
-
-    def _icon_for_type(self, waste_type: str) -> str:
-        waste_lower = waste_type.lower()
-        for keyword, icon in ICON_MAP.items():
-            if keyword in waste_lower:
-                return icon
-        return DEFAULT_ICON
-
-    def _parse_rows(self, rows: dict) -> list[Collection]:
-        """Parse rows like
-        {"CollectionDay": "Friday", "display": "04-Dec-26",
-         "CollectionItems": "Blue Food Caddy and Chargeable Garden Waste"}
-        into one Collection per item.
-        """
-        entries = []
-        for row in rows.values():
-            if not isinstance(row, dict) or not row.get("display"):
-                continue
-            try:
-                dt = datetime.strptime(row["display"], "%d-%b-%y").date()
-            except ValueError:
-                continue
-
-            items_str = row.get("CollectionItems") or ""
-            # Split on " and " only: "Black & Green Recycling Boxes" is one item.
-            for part in re.split(r"\s+and\s+", items_str, flags=re.I):
-                part = part.strip()
-                if part:
-                    entries.append(
-                        Collection(date=dt, t=part, icon=self._icon_for_type(part))
-                    )
-        return entries
+    retrieve = AchieveFormsRetriever(
+        hostname=HOSTNAME,
+        initial_url=FORM_PAGE_URL,
+        collect_all=True,
+        steps=[
+            LookupStep(lookup_id, form_values=_form_values)
+            for lookup_id in LOOKUP_IDS.values()
+        ],
+    )
+    parse = AchieveFormsRowsParser()
+    # CollectionItems, when present, names every bin collected that day; a row
+    # without it falls back to the collection day name.
+    preprocess = Compose(
+        AchieveFormsRowFieldsPreprocessor(
+            date_field="display",
+            label_fields=("CollectionItems", "CollectionDay"),
+            first_label_only=True,
+            split_labels=_ITEM_SPLIT_RE,
+            parse_date=date_parsers.for_format("%d-%b-%y"),
+            dedupe=True,
+        ),
+        RowFilter(_keep_garden_waste),
+    )
+    transform = RowTransformer(
+        type_value_map={
+            "blue food caddy": wt.FOOD_WASTE,
+            "black & green recycling boxes": wt.RECYCLABLES,
+            "black and green recycling boxes": wt.RECYCLABLES,
+            "green recycling box": wt.RECYCLABLES,
+            "black recycling box": wt.RECYCLABLES,
+            "garden waste": wt.GARDEN_WASTE,
+            "chargeable garden waste": wt.GARDEN_WASTE,
+            "domestic refuse": wt.GENERAL_WASTE,
+            "residual (black sack) waste": wt.GENERAL_WASTE,
+            "black bin": wt.GENERAL_WASTE,
+            "rubbish": wt.GENERAL_WASTE,
+        },
+    )

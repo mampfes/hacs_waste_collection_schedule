@@ -1,0 +1,53 @@
+{
+  "recorded_at": "2026-12-27",
+  "interactions": [
+    {
+      "key": "GET https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates d82e1a43f6",
+      "method": "GET",
+      "url": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates",
+      "final_url": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?SingleLine=100+Cedric+Street%2C+Stirling%2C+WA%2C+Australia&outSR=%7B%22wkid%22%3A+4326%7D&maxLocations=1&f=json",
+      "body": "{\"params\":[[\"SingleLine\",\"100 Cedric Street, Stirling, WA, Australia\"],[\"f\",\"json\"],[\"maxLocations\",\"1\"],[\"outSR\",\"{\\\"wkid\\\": 4326}\"]]}",
+      "status": 200,
+      "encoding": "UTF-8",
+      "headers": {
+        "Date": "Sun, 27 Dec 2026 19:57:36 GMT",
+        "Content-Type": "application/json;charset=UTF-8",
+        "Content-Length": "233",
+        "Connection": "keep-alive",
+        "X-Content-Type-Options": "nosniff",
+        "Server": "ArcGIS Online",
+        "ETag": "\"5e9633a5\"",
+        "Content-Encoding": "gzip",
+        "Cache-Control": "max-age=300",
+        "X-Cached": "MISS",
+        "Vary": "Origin,Accept-Encoding",
+        "Strict-Transport-Security": "max-age=63072000"
+      },
+      "content_b64": "eyJzcGF0aWFsUmVmZXJlbmNlIjp7IndraWQiOjQzMjYsImxhdGVzdFdraWQiOjQzMjZ9LCJjYW5kaWRhdGVzIjpbeyJhZGRyZXNzIjoiMTAwIENlZHJpYyBTdHJlZXQsIFN0aXJsaW5nLCBQZXJ0aCwgV2VzdGVybiBBdXN0cmFsaWEsIDYwMjEiLCJsb2NhdGlvbiI6eyJ4IjoxMTUuODEwMTA3MTU4NDA5LCJ5IjotMzEuODgyMzMwMzEwNDc2fSwic2NvcmUiOjEwMCwiYXR0cmlidXRlcyI6e30sImV4dGVudCI6eyJ4bWluIjoxMTUuODA5MTA3MTU4NDA5LCJ5bWluIjotMzEuODgzMzMwMzEwNDc2LCJ4bWF4IjoxMTUuODExMTA3MTU4NDA5LCJ5bWF4IjotMzEuODgxMzMwMzEwNDc2fX1dfQ=="
+    },
+    {
+      "key": "GET https://www.stirling.wa.gov.au/bincollectioncheck/getresult ",
+      "method": "GET",
+      "url": "https://www.stirling.wa.gov.au/bincollectioncheck/getresult",
+      "final_url": "https://www.stirling.wa.gov.au/bincollectioncheck/getresult",
+      "body": "",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "date": "Sun, 27 Dec 2026 19:57:39 GMT",
+        "content-type": "text/plain; charset=utf-8",
+        "vary": "Accept-Encoding, Origin",
+        "x-sucuri-id": "18022",
+        "x-frame-options": "SAMEORIGIN",
+        "x-content-type-options": "nosniff",
+        "strict-transport-security": "max-age=31536000",
+        "content-security-policy": "upgrade-insecure-requests;",
+        "server": "Sucuri/Cloudproxy",
+        "x-sucuri-cache": "BYPASS",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "content-encoding": "br"
+      },
+      "content_b64": "W1t7Im5hbWUiOiJ0eXBlIiwiY2FwdGlvbiI6InR5cGUiLCJ2YWx1ZSI6IlJlZCJ9LHsibmFtZSI6ImRheSIsImNhcHRpb24iOiJkYXkiLCJ2YWx1ZSI6IldlZG5lc2RheSJ9LHsibmFtZSI6ImRhdGUiLCJjYXB0aW9uIjoiZGF0ZSIsInZhbHVlIjoiRGVjIDMwIDIwMjYgIn1dLFt7Im5hbWUiOiJ0eXBlIiwiY2FwdGlvbiI6InR5cGUiLCJ2YWx1ZSI6IlllbGxvdyJ9LHsibmFtZSI6ImRheSIsImNhcHRpb24iOiJkYXkiLCJ2YWx1ZSI6IldlZG5lc2RheSJ9LHsibmFtZSI6ImRhdGUiLCJjYXB0aW9uIjoiZGF0ZSIsInZhbHVlIjoiRGVjIDMwIDIwMjYgIn1dLFt7Im5hbWUiOiJ0eXBlIiwiY2FwdGlvbiI6InR5cGUiLCJ2YWx1ZSI6IkdyZWVuIn0seyJuYW1lIjoiZGF5IiwiY2FwdGlvbiI6ImRheSIsInZhbHVlIjoiV2VkbmVzZGF5In0seyJuYW1lIjoiZGF0ZSIsImNhcHRpb24iOiJkYXRlIiwidmFsdWUiOiJKYW4gIDYgMjAyNyAifV0sW3sibmFtZSI6InR5cGUiLCJjYXB0aW9uIjoidHlwZSIsInZhbHVlIjoiR3JlZW5WZXJnZSJ9LHsibmFtZSI6ImRheSIsImNhcHRpb24iOiJkYXkiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6ImRhdGUiLCJjYXB0aW9uIjoiZGF0ZSIsInZhbHVlIjoiMDQgSmFuIDIwMjcifV1d"
+    }
+  ]
+}

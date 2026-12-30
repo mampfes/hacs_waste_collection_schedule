@@ -1,0 +1,81 @@
+{
+  "recorded_at": "2026-12-17",
+  "interactions": [
+    {
+      "key": "GET https://data.brisbane.qld.gov.au/api/explore/v2.1/catalog/datasets/waste-collection-days-collection-days/exports/json 17dfe34ee9",
+      "method": "GET",
+      "url": "https://data.brisbane.qld.gov.au/api/explore/v2.1/catalog/datasets/waste-collection-days-collection-days/exports/json",
+      "final_url": "https://data.brisbane.qld.gov.au/api/explore/v2.1/catalog/datasets/waste-collection-days-collection-days/exports/json?select=suburb&group_by=suburb",
+      "body": "{\"params\":[[\"group_by\",\"suburb\"],[\"select\",\"suburb\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "server": "openresty",
+        "date": "Thu, 17 Dec 2026 14:44:27 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "content-disposition": "attachment; filename=\"waste-collection-days-collection-days.json\"",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "x-ratelimit-remaining": "4921",
+        "x-ratelimit-limit": "5000",
+        "x-ratelimit-reset": "2026-12-18 00:00:00+00:00",
+        "vary": "Accept-Language, Cookie, Host",
+        "content-language": "en-gb",
+        "access-control-allow-origin": "*",
+        "access-control-allow-methods": "POST, GET, OPTIONS",
+        "access-control-max-age": "1000",
+        "access-control-allow-headers": "Authorization, X-Requested-With, Origin, ODS-API-Analytics-App, ODS-API-Analytics-Embed-Type, ODS-API-Analytics-Embed-Referrer, ODS-Widgets-Version, Accept",
+        "access-control-expose-headers": "ODS-Explore-API-Deprecation, Link, X-RateLimit-Remaining, X-RateLimit-Limit, X-RateLimit-Reset, X-RateLimit-dataset-Remaining, X-RateLimit-dataset-Limit, X-RateLimit-dataset-Reset",
+        "content-encoding": "gzip",
+        "strict-transport-security": "max-age=31536000;includeSubdomains",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "content-security-policy": "upgrade-insecure-requests;",
+        "x-ua-compatible": "IE=edge",
+        "permissions-policy": "midi=(),microphone=(),camera=(),magnetometer=(),gyroscope=(),fullscreen=(self),payment=()"
+      },
+      "content_b64": "W3sic3VidXJiIjogIkFDQUNJQSBSSURHRSJ9LHsic3VidXJiIjogIkFMQklPTiJ9LHsic3VidXJiIjogIkFMREVSTEVZIn0seyJzdWJ1cmIiOiAiQUxHRVNURVIifSx7InN1YnVyYiI6ICJBTk5FUkxFWSJ9LHsic3VidXJiIjogIkFOU1RFQUQifSx7InN1YnVyYiI6ICJBUkNIRVJGSUVMRCJ9LHsic3VidXJiIjogIkFTQ09UIn0seyJzdWJ1cmIiOiAiQVNIR1JPVkUifSx7InN1YnVyYiI6ICJBU1BMRVkifSx7InN1YnVyYiI6ICJBVUNIRU5GTE9XRVIifSx7InN1YnVyYiI6ICJCQUxEIEhJTExTIn0seyJzdWJ1cmIiOiAiQkFMTU9SQUwifSx7InN1YnVyYiI6ICJCQU5ZTyJ9LHsic3VidXJiIjogIkJBUkRPTiJ9LHsic3VidXJiIjogIkJFTExCT1dSSUUifSx7InN1YnVyYiI6ICJCRUxNT05UIn0seyJzdWJ1cmIiOiAiQk9PTkRBTEwifSx7InN1YnVyYiI6ICJCT1dFTiBISUxMUyJ9LHsic3VidXJiIjogIkJSQUNLRU4gUklER0UifSx7InN1YnVyYiI6ICJCUklER0VNQU4gRE9XTlMifSx7InN1YnVyYiI6ICJCUklHSFRPTiJ9LHsic3VidXJiIjogIkJSSVNCQU5FIEFJUlBPUlQifSx7InN1YnVyYiI6ICJCUklTQkFORSBDSVRZIn0seyJzdWJ1cmIiOiAiQlJPT0tGSUVMRCJ9LHsic3VidXJiIjogIkJVTElNQkEifSx7InN1YnVyYiI6ICJCVVJCQU5LIn0seyJzdWJ1cmIiOiAiQ0FMQU1WQUxFIn0seyJzdWJ1cmIiOiAiQ0FNUCBISUxMIn0seyJzdWJ1cmIiOiAiQ0FOTk9OIEhJTEwifSx7InN1YnVyYiI6ICJDQVJJTkEifSx7InN1YnVyYiI6ICJDQVJJTkEgSEVJR0hUUyJ9LHsic3VidXJiIjogIkNBUklOREFMRSJ9LHsic3VidXJiIjogIkNBUlNFTERJTkUifSx7InN1YnVyYiI6ICJDSEFORExFUiJ9LHsic3VidXJiIjogIkNIQVBFTCBISUxMIn0seyJzdWJ1cmIiOiAiQ0hFTE1FUiJ9LHsic3VidXJiIjogIkNIRVJNU0lERSJ9LHsic3VidXJiIjogIkNIRVJNU0lERSBXRVNUIn0seyJzdWJ1cmIiOiAiQ0hVV0FSIn0seyJzdWJ1cmIiOiAiQ0xBWUZJRUxEIn0seyJzdWJ1cmIiOiAiQ09PUEVSUyBQTEFJTlMifSx7InN1YnVyYiI6ICJDT09SUEFST08ifSx7InN1YnVyYiI6ICJDT1JJTkRBIn0seyJzdWJ1cmIiOiAiREFSUkEifSx7InN1YnVyYiI6ICJERUFHT04ifSx7InN1YnVyYiI6ICJET09MQU5ERUxMQSJ9LHsic3VidXJiIjogIkRSRVdWQUxFIn0seyJzdWJ1cmIiOiAiRFVSQUNLIn0seyJzdWJ1cmIiOiAiRFVUVE9OIFBBUksifSx7InN1YnVyYiI6ICJFQUdMRSBGQVJNIn0seyJzdWJ1cmIiOiAiRUFTVCBCUklTQkFORSJ9LHsic3VidXJiIjogIkVJR0hUIE1JTEUgUExBSU5TIn0seyJzdWJ1cmIiOiAiRUxMRU4gR1JPVkUifSx7InN1YnVyYiI6ICJFTk9HR0VSQSJ9LHsic3VidXJiIjogIkVOT0dHRVJBIFJFU0VSVk9JUiJ9LHsic3VidXJiIjogIkVWRVJUT04gUEFSSyJ9LHsic3VidXJiIjogIkZBSVJGSUVMRCJ9LHsic3VidXJiIjogIkZFUk5ZIEdST1ZFIn0seyJzdWJ1cmIiOiAiRklHIFRSRUUgUE9DS0VUIn0seyJzdWJ1cmIiOiAiRklUWkdJQkJPTiJ9LHsic3VidXJiIjogIkZPUkVTVCBMQUtFIn0seyJzdWJ1cmIiOiAiRk9SVElUVURFIFZBTExFWSJ9LHsic3VidXJiIjogIkdBWVRIT1JORSJ9LHsic3VidXJiIjogIkdFRUJVTkcifSx7InN1YnVyYiI6ICJHT1JET04gUEFSSyJ9LHsic3VidXJiIjogIkdSQUNFVklMTEUifSx7InN1YnVyYiI6ICJHUkFOR0UifSx7InN1YnVyYiI6ICJHUkVFTlNMT1BFUyJ9LHsic3VidXJiIjogIkdVTURBTEUifSx7InN1YnVyYiI6ICJIQU1JTFRPTiJ9LHsic3VidXJiIjogIkhBV1RIT1JORSJ9LHsic3VidXJiIjogIkhFQVRIV09PRCJ9LHsic3VidXJiIjogIkhFTU1BTlQifSx7InN1YnVyYiI6ICJIRU5EUkEifSx7InN1YnVyYiI6ICJIRVJTVE9OIn0seyJzdWJ1cmIiOiAiSElHSEdBVEUgSElMTCJ9LHsic3VidXJiIjogIkhPTExBTkQgUEFSSyJ9LHsic3VidXJiIjogIkhPTExBTkQgUEFSSyBXRVNUIn0seyJzdWJ1cmIiOiAiSU5BTEEifSx7InN1YnVyYiI6ICJJTkRPT1JPT1BJTExZIn0seyJzdWJ1cmIiOiAiSkFNQk9SRUUgSEVJR0hUUyJ9LHsic3VidXJiIjogIkpJTkRBTEVFIn0seyJzdWJ1cmIiOiAiS0FMSU5HQSJ9LHsic3VidXJiIjogIktBTkdBUk9PIFBPSU5UIn0seyJzdWJ1cmIiOiAiS0FSQU5BIERPV05TIn0seyJzdWJ1cmIiOiAiS0FSQVdBVEhBIn0seyJzdWJ1cmIiOiAiS0VEUk9OIn0seyJzdWJ1cmIiOiAiS0VMVklOIEdST1ZFIn0seyJzdWJ1cmIiOiAiS0VOTU9SRSJ9LHsic3VidXJiIjogIktFTk1PUkUgSElMTFMifSx7InN1YnVyYiI6ICJLRVBFUlJBIn0seyJzdWJ1cmIiOiAiS0hPTE8ifSx7InN1YnVyYiI6ICJLVVJBQlkifSx7InN1YnVyYiI6ICJMQUtFIE1BTkNIRVNURVIifSx7InN1YnVyYiI6ICJMQVJBUElOVEEifSx7InN1YnVyYiI6ICJMT1RBIn0seyJzdWJ1cmIiOiAiTFVUV1lDSEUifSx7InN1YnVyYiI6ICJMWVRUT04ifSx7InN1YnVyYiI6ICJNQUNHUkVHT1IifSx7InN1YnVyYiI6ICJNQUNLRU5aSUUifSx7InN1YnVyYiI6ICJNQU5MWSJ9LHsic3VidXJiIjogIk1BTkxZIFdFU1QifSx7InN1YnVyYiI6ICJNQU5TRklFTEQifSx7InN1YnVyYiI6ICJNQ0RPV0FMTCJ9LHsic3VidXJiIjogIk1JRERMRSBQQVJLIn0seyJzdWJ1cmIiOiAiTUlMVE9OIn0seyJzdWJ1cmIiOiAiTUlUQ0hFTFRPTiJ9LHsic3VidXJiIjogIk1PR0dJTEwifSx7InN1YnVyYiI6ICJNT09ST09LQSJ9LHsic3VidXJiIjogIk1PUk5JTkdTSURFIn0seyJzdWJ1cmIiOiAiTU9VTlQgQ09PVC1USEEifSx7InN1YnVyYiI6ICJNT1VOVCBDUk9TQlkifSx7InN1YnVyYiI6ICJNT1VOVCBHUkFWQVRUIn0seyJzdWJ1cmIiOiAiTU9VTlQgR1JBVkFUVCBFQVNUIn0seyJzdWJ1cmIiOiAiTU9VTlQgT01NQU5FWSJ9LHsic3VidXJiIjogIk1VUkFSUklFIn0seyJzdWJ1cmIiOiAiTkFUSEFOIn0seyJzdWJ1cmIiOiAiTkVXIEZBUk0ifSx7InN1YnVyYiI6ICJORVdNQVJLRVQifSx7InN1YnVyYiI6ICJORVdTVEVBRCJ9LHsic3VidXJiIjogIk5PUk1BTiBQQVJLIn0seyJzdWJ1cmIiOiAiTk9SVEhHQVRFIn0seyJzdWJ1cmIiOiAiTlVER0VFIn0seyJzdWJ1cmIiOiAiTlVER0VFIEJFQUNIIn0seyJzdWJ1cmIiOiAiTlVOREFIIn0seyJzdWJ1cmIiOiAiT1hMRVkifSx7InN1YnVyYiI6ICJQQURESU5HVE9OIn0seyJzdWJ1cmIiOiAiUEFMTEFSQSJ9LHsic3VidXJiIjogIlBBUktJTlNPTiJ9LHsic3VidXJiIjogIlBFVFJJRSBURVJSQUNFIn0seyJzdWJ1cmIiOiAiUElOSkFSUkEgSElMTFMifSx7InN1YnVyYiI6ICJQSU5LRU5CQSJ9LHsic3VidXJiIjogIlBPUlQgT0YgQlJJU0JBTkUifSx7InN1YnVyYiI6ICJQVUxMRU5WQUxFIn0seyJzdWJ1cmIiOiAiUkFOU09NRSJ9LHsic3VidXJiIjogIlJFRCBISUxMIn0seyJzdWJ1cmIiOiAiUklDSExBTkRTIn0seyJzdWJ1cmIiOiAiUklWRVJISUxMUyJ9LHsic3VidXJiIjogIlJPQkVSVFNPTiJ9LHsic3VidXJiIjogIlJPQ0hFREFMRSJ9LHsic3VidXJiIjogIlJPQ0tMRUEifSx7InN1YnVyYiI6ICJSVU5DT1JOIn0seyJzdWJ1cmIiOiAiU0FMSVNCVVJZIn0seyJzdWJ1cmIiOiAiU0FOREdBVEUifSx7InN1YnVyYiI6ICJTRVZFTiBISUxMUyJ9LHsic3VidXJiIjogIlNFVkVOVEVFTiBNSUxFIFJPQ0tTIn0seyJzdWJ1cmIiOiAiU0hFUldPT0QifSx7InN1YnVyYiI6ICJTSE9STkNMSUZGRSJ9LHsic3VidXJiIjogIlNJTk5BTU9OIFBBUksifSx7InN1YnVyYiI6ICJTT1VUSCBCUklTQkFORSJ9LHsic3VidXJiIjogIlNQUklORyBISUxMIn0seyJzdWJ1cmIiOiAiU1QgTFVDSUEifSx7InN1YnVyYiI6ICJTVEFGRk9SRCJ9LHsic3VidXJiIjogIlNUQUZGT1JEIEhFSUdIVFMifSx7InN1YnVyYiI6ICJTVE9ORVMgQ09STkVSIn0seyJzdWJ1cmIiOiAiU1RSRVRUT04ifSx7InN1YnVyYiI6ICJTVU1ORVIifSx7InN1YnVyYiI6ICJTVU5OWUJBTksifSx7InN1YnVyYiI6ICJTVU5OWUJBTksgSElMTFMifSx7InN1YnVyYiI6ICJUQUlHVU0ifSx7InN1YnVyYiI6ICJUQVJJTkdBIn0seyJzdWJ1cmIiOiAiVEFSUkFHSU5ESSJ9LHsic3VidXJiIjogIlRFTkVSSUZGRSJ9LHsic3VidXJiIjogIlRFTk5ZU09OIn0seyJzdWJ1cmIiOiAiVEhFIEdBUCJ9LHsic3VidXJiIjogIlRJTkdBTFBBIn0seyJzdWJ1cmIiOiAiVE9PV09ORyJ9LHsic3VidXJiIjogIlVQUEVSIEJST09LRklFTEQifSx7InN1YnVyYiI6ICJVUFBFUiBLRURST04ifSx7InN1YnVyYiI6ICJVUFBFUiBNT1VOVCBHUkFWQVRUIn0seyJzdWJ1cmIiOiAiVklSR0lOSUEifSx7InN1YnVyYiI6ICJXQUNPTCJ9LHsic3VidXJiIjogIldBS0VSTEVZIn0seyJzdWJ1cmIiOiAiV0FWRUxMIEhFSUdIVFMifSx7InN1YnVyYiI6ICJXRVNUIEVORCJ9LHsic3VidXJiIjogIldFU1RMQUtFIn0seyJzdWJ1cmIiOiAiV0lMTEFXT05HIn0seyJzdWJ1cmIiOiAiV0lMU1RPTiJ9LHsic3VidXJiIjogIldJTkRTT1IifSx7InN1YnVyYiI6ICJXSVNIQVJUIn0seyJzdWJ1cmIiOiAiV09PTExPT05HQUJCQSJ9LHsic3VidXJiIjogIldPT0xPT1dJTiJ9LHsic3VidXJiIjogIldZTk5VTSJ9LHsic3VidXJiIjogIldZTk5VTSBXRVNUIn0seyJzdWJ1cmIiOiAiWUVFUk9OR1BJTExZIn0seyJzdWJ1cmIiOiAiWUVST05HQSJ9LHsic3VidXJiIjogIlpJTExNRVJFIn1d"
+    },
+    {
+      "key": "GET https://data.brisbane.qld.gov.au/api/explore/v2.1/catalog/datasets/waste-collection-days-collection-days/exports/json 6bec319650",
+      "method": "GET",
+      "url": "https://data.brisbane.qld.gov.au/api/explore/v2.1/catalog/datasets/waste-collection-days-collection-days/exports/json",
+      "final_url": "https://data.brisbane.qld.gov.au/api/explore/v2.1/catalog/datasets/waste-collection-days-collection-days/exports/json?select=street_name&where=suburb%3D%22MILTON%22&group_by=street_name",
+      "body": "{\"params\":[[\"group_by\",\"street_name\"],[\"select\",\"street_name\"],[\"where\",\"suburb=\\\"MILTON\\\"\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "server": "openresty",
+        "date": "Thu, 17 Dec 2026 14:44:28 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "content-disposition": "attachment; filename=\"waste-collection-days-collection-days.json\"",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "x-ratelimit-remaining": "4920",
+        "x-ratelimit-limit": "5000",
+        "x-ratelimit-reset": "2026-12-18 00:00:00+00:00",
+        "vary": "Accept-Language, Cookie, Host",
+        "content-language": "en-gb",
+        "access-control-allow-origin": "*",
+        "access-control-allow-methods": "POST, GET, OPTIONS",
+        "access-control-max-age": "1000",
+        "access-control-allow-headers": "Authorization, X-Requested-With, Origin, ODS-API-Analytics-App, ODS-API-Analytics-Embed-Type, ODS-API-Analytics-Embed-Referrer, ODS-Widgets-Version, Accept",
+        "access-control-expose-headers": "ODS-Explore-API-Deprecation, Link, X-RateLimit-Remaining, X-RateLimit-Limit, X-RateLimit-Reset, X-RateLimit-dataset-Remaining, X-RateLimit-dataset-Limit, X-RateLimit-dataset-Reset",
+        "content-encoding": "gzip",
+        "strict-transport-security": "max-age=31536000;includeSubdomains",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "content-security-policy": "upgrade-insecure-requests;",
+        "x-ua-compatible": "IE=edge",
+        "permissions-policy": "midi=(),microphone=(),camera=(),magnetometer=(),gyroscope=(),fullscreen=(self),payment=()"
+      },
+      "content_b64": "W3sic3RyZWV0X25hbWUiOiAiQkFST09OQSBSRCJ9LHsic3RyZWV0X25hbWUiOiAiQkFZU1dBVEVSIFNUIn0seyJzdHJlZXRfbmFtZSI6ICJCRVJHSU4gU1QifSx7InN0cmVldF9uYW1lIjogIkJMQUNLIFNUIn0seyJzdHJlZXRfbmFtZSI6ICJCTEFYTEFORCBTVCJ9LHsic3RyZWV0X25hbWUiOiAiQk9PTUVSQU5HIFNUIn0seyJzdHJlZXRfbmFtZSI6ICJDQU1GT1JEIFNUIn0seyJzdHJlZXRfbmFtZSI6ICJDQVNUTEVNQUlORSBTVCJ9LHsic3RyZWV0X25hbWUiOiAiQ0FYVE9OIFNUIn0seyJzdHJlZXRfbmFtZSI6ICJDSElQUEVOREFMTCBTVCJ9LHsic3RyZWV0X25hbWUiOiAiQ09QRUxBTkQgU1QifSx7InN0cmVldF9uYW1lIjogIkNPUkRPVkEgU1QifSx7InN0cmVldF9uYW1lIjogIkNPUk9OQVRJT04gRFIifSx7InN0cmVldF9uYW1lIjogIkNSSUJCIFNUIn0seyJzdHJlZXRfbmFtZSI6ICJDUk9NQklFIFNUIn0seyJzdHJlZXRfbmFtZSI6ICJET1JTRVkgU1QifSx7InN0cmVldF9uYW1lIjogIkRPVUdMQVMgU1QifSx7InN0cmVldF9uYW1lIjogIkVBR0xFIFRDRSJ9LHsic3RyZWV0X25hbWUiOiAiRU1NQSBTVCJ9LHsic3RyZWV0X25hbWUiOiAiRklOQ0hMRVkgU1QifSx7InN0cmVldF9uYW1lIjogIkdBUkRORVIgQ0wifSx7InN0cmVldF9uYW1lIjogIkdPUkRPTiBTVCJ9LHsic3RyZWV0X25hbWUiOiAiR1JBSEFNIFNUIn0seyJzdHJlZXRfbmFtZSI6ICJIQUlHIFJEIn0seyJzdHJlZXRfbmFtZSI6ICJIQUxFIFNUIn0seyJzdHJlZXRfbmFtZSI6ICJIRVVTU0xFUiBUQ0UifSx7InN0cmVldF9uYW1lIjogIkhJR0ggU1QifSx7InN0cmVldF9uYW1lIjogIklTQUFDIFNUIn0seyJzdHJlZXRfbmFtZSI6ICJLSUxST0UgU1QifSx7InN0cmVldF9uYW1lIjogIkxBTkcgUERFIn0seyJzdHJlZXRfbmFtZSI6ICJMSVRUTEUgQ1JJQkIgU1QifSx7InN0cmVldF9uYW1lIjogIkxVQ1kgU1QifSx7InN0cmVldF9uYW1lIjogIk1BTk5JTkcgU1QifSx7InN0cmVldF9uYW1lIjogIk1BUklFIFNUIn0seyJzdHJlZXRfbmFtZSI6ICJNQVlORVZJRVcgU1QifSx7InN0cmVldF9uYW1lIjogIk1DRE9VR0FMTCBTVCJ9LHsic3RyZWV0X25hbWUiOiAiTUlMVE9OIFJEIn0seyJzdHJlZXRfbmFtZSI6ICJNT0ZGQVQgU1QifSx7InN0cmVldF9uYW1lIjogIk1PT1JFIFNUIn0seyJzdHJlZXRfbmFtZSI6ICJOQUlSTiBTVCJ9LHsic3RyZWV0X25hbWUiOiAiTkVSSURBIExBTkUifSx7InN0cmVldF9uYW1lIjogIlBBUksgUkQifSx7InN0cmVldF9uYW1lIjogIlBBUktWSUVXIFNUIn0seyJzdHJlZXRfbmFtZSI6ICJQQVRFTiBTVCJ9LHsic3RyZWV0X25hbWUiOiAiUEFUUklDSyBTVCJ9LHsic3RyZWV0X25hbWUiOiAiUkFJTFdBWSBUQ0UifSx7InN0cmVldF9uYW1lIjogIlJPWSBTVCJ9LHsic3RyZWV0X25hbWUiOiAiUk9ZQUwgU1QifSx7InN0cmVldF9uYW1lIjogIlNBQ0tWSUxMRSBTVCJ9LHsic3RyZWV0X25hbWUiOiAiU0hFRUhBTiBTVCJ9LHsic3RyZWV0X25hbWUiOiAiV0FMU0ggU1QifSx7InN0cmVldF9uYW1lIjogIldJR0hUIFNUIn0seyJzdHJlZXRfbmFtZSI6ICJZT1VORyBTVCJ9XQ=="
+    }
+  ],
+  "expected_error": {
+    "type": "SourceArgumentNotFoundWithSuggestions",
+    "message": "We could not find values for the argument 'street_name' with the value 'Parc Rd', you may want to use one of the following: ['BAROONA RD', 'BAYSWATER ST', 'BERGIN ST', 'BLACK ST', 'BLAXLAND ST', 'BOOMERANG ST', 'CAMFORD ST', 'CASTLEMAINE ST', 'CAXTON ST', 'CHIPPENDALL ST', 'COPELAND ST', 'CORDOVA ST', 'CORONATION DR', 'CRIBB ST', 'CROMBIE ST', 'DORSEY ST', 'DOUGLAS ST', 'EAGLE TCE', 'EMMA ST', 'FINCHLEY ST', 'GARDNER CL', 'GORDON ST', 'GRAHAM ST', 'HAIG RD', 'HALE ST', 'HEUSSLER TCE', 'HIGH ST', 'ISAAC ST', 'KILROE ST', 'LANG PDE', 'LITTLE CRIBB ST', 'LUCY ST', 'MANNING ST', 'MARIE ST', 'MAYNEVIEW ST', 'MCDOUGALL ST', 'MILTON RD', 'MOFFAT ST', 'MOORE ST', 'NAIRN ST', 'NERIDA LANE', 'PARK RD', 'PARKVIEW ST', 'PATEN ST', 'PATRICK ST', 'RAILWAY TCE', 'ROY ST', 'ROYAL ST', 'SACKVILLE ST', 'SHEEHAN ST', 'WALSH ST', 'WIGHT ST', 'YOUNG ST']"
+  }
+}

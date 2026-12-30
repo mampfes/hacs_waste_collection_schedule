@@ -1,97 +1,45 @@
-from __future__ import annotations
+from typing import ClassVar, final
 
-import logging
-from inspect import Parameter, Signature
-
-from waste_collection_schedule import Collection, Icons
-from waste_collection_schedule.exceptions import (
-    SourceArgumentExceptionMultiple,
-    SourceArgumentNotFound,
-)
+from waste_collection_schedule import preprocessors
+from waste_collection_schedule import waste_types as wt
+from waste_collection_schedule.base_source import BaseSource
+from waste_collection_schedule.config_params import municipality
+from waste_collection_schedule.service.MuellmaxDe import MuellmaxRetriever
 from waste_collection_schedule.source.muellmax_de import Source as MuellmaxSource
 
-_LOGGER = logging.getLogger(__name__)
-_DEPRECATION_WARNING_LOGGED = False
 
-TITLE = "KAW Mainz und Mainz-Bingen AöR (Deprecated)"
-DESCRIPTION = (
-    "Deprecated source for KAW Mainz und Mainz-Bingen AöR. "
-    "Please use Müllmax (muellmax_de) with service Mzb instead."
-)
-URL = "https://kaw-mainz-bingen.de/lk/abfuhrtermine"
-TEST_CASES = {
-    "Stadt Ingelheim Ingelheim Süd": {
-        "bezirk": "Stadt Ingelheim",
-        "ort": "Ingelheim Süd",
-    },
-    "Verbandsgemeinde Rhein-Selz, Mommenheim": {
-        "bezirk": "Verbandsgemeinde Rhein-Selz",
-        "ort": "mOmMenHeiM",
-    },
-    "Stadt Bingen, Bingen-Stadt": {
-        "bezirk": "Stadt Bingen",
-        "ort": "Bingen-Stadt",
-    },
-}
-
-# KAW moved the district calendar to Müllmax (service id "Mzb"), see
-# https://github.com/mampfes/hacs_waste_collection_schedule/issues/8400
-MUELLMAX_SERVICE = "Mzb"
-
-# matched as substrings of the Müllmax waste type names, e.g. "KAW Restabfall"
-ICON_MAP = {
-    "Restabfall": Icons.GENERAL_WASTE,
-    "Bioabfall": Icons.BIO_KITCHEN,
-    "Altpapier": Icons.PAPER,
-    "Gelbe": Icons.RECYCLING,
-    "Problemmüll": Icons.HAZARDOUS,
-}
-
-
-class Source:
-    def __init__(self, bezirk: str, ort: str, strasse: str | None = None):
-        global _DEPRECATION_WARNING_LOGGED
-
-        # bezirk and strasse are kept for compatibility with existing
-        # configurations. Müllmax selects the calendar by ort only.
-        self._bezirk: str = bezirk
-        self._ort: str = ort
-        self._strasse: str | None = strasse
-        if not _DEPRECATION_WARNING_LOGGED:
-            _LOGGER.warning(
-                "kaw_mainz_bingen_de is deprecated, please use muellmax_de "
-                "with service Mzb instead"
-            )
-            _DEPRECATION_WARNING_LOGGED = True
-
-    def fetch(self) -> list[Collection]:
-        source = MuellmaxSource(
-            service=MUELLMAX_SERVICE, mm_frm_ort_sel=self._ort.strip()
-        )
-        try:
-            entries = source.fetch()
-        except SourceArgumentExceptionMultiple as e:
-            # Müllmax resets to its start page for an ort it does not know
-            raise SourceArgumentNotFound("ort", self._ort) from e
-
-        for entry in entries:
-            icon = _icon(entry.type)
-            if icon is not None:
-                entry.set_icon(icon)
-        return entries
-
-
-def _icon(waste_type: str) -> str | None:
-    return next(
-        (icon for name, icon in ICON_MAP.items() if name in waste_type),
-        None,
-    )
-
-
-Source.__init__.__signature__ = Signature(
-    parameters=[
-        Parameter("self", Parameter.POSITIONAL_OR_KEYWORD),
-        Parameter("bezirk", Parameter.POSITIONAL_OR_KEYWORD, annotation=str),
-        Parameter("ort", Parameter.POSITIONAL_OR_KEYWORD, annotation=str),
+@final
+class Source(BaseSource):
+    TITLE = "KAW Mainz und Mainz-Bingen AöR (Deprecated)"
+    DESCRIPTION = "Deprecated source for KAW Mainz und Mainz-Bingen AöR. Please use Müllmax (muellmax_de) with service Mzb instead."
+    URL = "https://kaw-mainz-bingen.de/lk/abfuhrtermine"
+    COUNTRY = "de"
+    TEST_CASES: ClassVar[dict] = {
+        "Stadt Ingelheim Ingelheim Süd": {"ort": "Ingelheim Süd"},
+        "Verbandsgemeinde Rhein-Selz, Mommenheim": {"ort": "mOmMenHeiM"},
+        "Stadt Bingen, Bingen-Stadt": {"ort": "Bingen-Stadt"},
+    }
+    PARAMS = (municipality("ort"),)
+    # What KAW's Müllmax calendar yields, not all that muellmax_de's map can.
+    WASTE_TYPES: ClassVar[list] = [
+        wt.GENERAL_WASTE,
+        wt.ORGANIC,
+        wt.PAPER,
+        wt.RECYCLABLES,
+        wt.HAZARDOUS,
     ]
-)
+    # KAW moved the calendar of Landkreis Mainz-Bingen to Müllmax (service id
+    # "Mzb", #8400), which selects it by town alone. BaseSource still accepts the
+    # saved legacy `bezirk` and `strasse` kwargs, so existing configurations keep
+    # working; neither is offered as a UI field any more.
+    HOWTO: ClassVar[dict] = {
+        "en": "This source is deprecated: KAW moved the calendar of Landkreis Mainz-Bingen to Müllmax. Use muellmax_de with service Mzb and mm_frm_ort_sel set to your town as in the Ort list of https://www.muellmax.de/abfallkalender/mzb/res/MzbStart.php. Existing bezirk, ort and saved strasse arguments remain accepted; only ort is used. Sources set up in the UI are switched to muellmax_de automatically (same entities); YAML configurations have to be changed by hand."
+    }
+
+    retrieve = MuellmaxRetriever(service="Mzb", city="ort")
+    parse = MuellmaxSource.parse
+    preprocess = preprocessors.LogOnce(
+        "kaw_mainz_bingen_de is deprecated; use muellmax_de with service Mzb instead",
+        logger=__name__,
+    )
+    transform = MuellmaxSource.transform

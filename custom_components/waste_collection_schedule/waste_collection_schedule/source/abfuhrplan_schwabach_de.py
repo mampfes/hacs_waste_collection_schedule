@@ -1,118 +1,63 @@
-# This is highly based on the abfuhrplan_landkreis_neumarkt_de source but with only streets and no city.
+"""City of Schwabach, Germany (abfuhrplan-schwabach.de).
 
-import requests
-from bs4 import BeautifulSoup
-from waste_collection_schedule import Collection, Icons
-from waste_collection_schedule.exceptions import SourceArgumentNotFoundWithSuggestions
-from waste_collection_schedule.service.ICS import ICS
+A single-level (street only) deployment of the shared abfuhrplan-*.de
+platform, so the whole flow -- address path, 404 walk-up for suggestions and
+the ``/getical`` form POST -- is the shared ``AbfuhrplanRetriever``. This
+deployment also strips commas out of a street name, which the platform's
+``prepare_arg`` takes as ``remove``.
+"""
 
-TITLE = "Schwabach"
-DESCRIPTION = "Source for the city of Schwabach"
-URL = "https://www.abfuhrplan-schwabach.de/"
-TEST_CASES = {
-    "Am Alten Friedhof 3, 3a": {"street": "Am Alten Friedhof 3, 3a"},
-    "Äußere Rittersbacher Straße": {"street": "Äußere Rittersbacher Straße"},
-}
+from typing import ClassVar, final
 
+from waste_collection_schedule import waste_types as wt
+from waste_collection_schedule.base_source import BaseSource
+from waste_collection_schedule.config_params import street
+from waste_collection_schedule.parsers import IcsParser
+from waste_collection_schedule.service.AbfuhrplanDe import (
+    AbfuhrplanRetriever,
+    prepare_arg,
+)
+from waste_collection_schedule.transformers import ICSTransformer
 
-ICON_MAP = {
-    "Restmüll": Icons.GENERAL_WASTE,
-    "Restmüllcontainer": Icons.GENERAL_WASTE,
-    "Papiertonne": Icons.PAPER,
-    "Gelber Sack": Icons.PLASTIC_PACKAGING,
-    "Biotonne": Icons.BIO_KITCHEN,
-    "Biocontainer": Icons.BIO_KITCHEN,
-}
-
-
-BASE_API_URL = "https://www.abfuhrplan-schwabach.de/"
-DATA_ULR = BASE_API_URL + "{street}"
+# Trailing slash is part of the provider's own URL structure; the getical
+# endpoint below is requested with a doubled slash to match, matching the
+# legacy source's (accidental but working) request shape.
+_BASE_URL = "https://www.abfuhrplan-schwabach.de/"
 
 
 def _prepare_arg(arg: str) -> str:
-    return (
-        arg.lower()
-        .strip()
-        .replace(" ", "-")
-        .replace("(", "")
-        .replace(")", "")
-        .replace("ä", "ae")
-        .replace("ö", "oe")
-        .replace("ü", "ue")
-        .replace("ß", "ss")
-        .replace(",", "")
+    return prepare_arg(arg, remove="(),")
+
+
+@final
+class Source(BaseSource):
+    TITLE = "Schwabach"
+    DESCRIPTION = "Source for the city of Schwabach"
+    URL = _BASE_URL
+    COUNTRY = "de"
+    RAISE_ON_EMPTY = True
+
+    TEST_CASES: ClassVar[dict] = {
+        "Am Alten Friedhof 3, 3a": {"street": "Am Alten Friedhof 3, 3a"},
+        "Äußere Rittersbacher Straße": {"street": "Äußere Rittersbacher Straße"},
+    }
+
+    PARAMS = (street(field="street"),)
+
+    retrieve = AbfuhrplanRetriever(
+        base_url=_BASE_URL, fields=("street",), normalise=_prepare_arg
+    )
+    parse = IcsParser()
+    transform = ICSTransformer(
+        type_value_map={
+            "Restmüll": wt.GENERAL_WASTE,
+            "Restmüllcontainer": wt.GENERAL_WASTE,
+            "Papiertonne": wt.PAPER,
+            "Gelber Sack": wt.RECYCLABLES,
+            "Biotonne": wt.ORGANIC,
+            "Biocontainer": wt.ORGANIC,
+        }
     )
 
-
-class Source:
     def __init__(self, street: str):
-        self._street: str = _prepare_arg(street)
-        self._ics = ICS()
-
-    @staticmethod
-    def _get_all_elements(url: str) -> list[str]:
-        r = requests.get(url)
-        r.raise_for_status()
-
-        soup = BeautifulSoup(r.text, "html.parser")
-        items = soup.select("li.list-group-item")
-        elements = []
-        for item in items:
-            a = item.select_one("a")
-            if not a:
-                continue
-            href = a.get("href")
-            if not isinstance(href, str):
-                continue
-            href_name = href.split("/")[-1]
-            if href_name == _prepare_arg(item.text.lower().strip()):
-                elements.append(item.text.strip())
-            else:
-                elements.append(href_name)
-        return elements
-
-    @staticmethod
-    def _get_all_streets() -> list[str]:
-        return Source._get_all_elements(f"{BASE_API_URL}")
-
-    def fetch(self) -> list[Collection]:
-        url = DATA_ULR.format(street=self._street)
-
-        # get json file
-        r = requests.get(url)
-        if r.status_code == 404:
-            streets = Source._get_all_streets()
-            raise SourceArgumentNotFoundWithSuggestions("street", self._street, streets)
-
-        r.raise_for_status()
-
-        soup = BeautifulSoup(r.text, "html.parser")
-        form = soup.select_one('form[action="/getical"]')
-        if not form:
-            raise Exception("Form not found")
-
-        data: dict[str, str | int] = {}
-        for input in form.select("input") + form.select("button"):
-            name = input.get("name")
-            value = input.get("value")
-            if not isinstance(name, str):
-                continue
-            if not isinstance(value, str):
-                continue
-            data[name] = value
-
-        for selects in form.select("select"):
-            name = selects.get("name")
-            if not isinstance(name, str):
-                continue
-            data[name] = 0
-
-        r = requests.post(f"{BASE_API_URL}/getical", data=data)
-        r.raise_for_status()
-
-        entries = []
-        for date, bin_type in self._ics.convert(r.text):
-            icon = ICON_MAP.get(bin_type)  # Collection icon
-            entries.append(Collection(date=date, t=bin_type, icon=icon))
-
-        return entries
+        super().__init__(street=_prepare_arg(street))

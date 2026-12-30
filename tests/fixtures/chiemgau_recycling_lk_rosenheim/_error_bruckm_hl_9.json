@@ -1,0 +1,43 @@
+{
+  "recorded_at": "2026-12-11",
+  "interactions": [
+    {
+      "key": "GET https://blauetonne.stkn.org/lk_rosenheim 8f7b174c49",
+      "method": "GET",
+      "url": "https://blauetonne.stkn.org/lk_rosenheim",
+      "final_url": "https://blauetonne.stkn.org/lk_rosenheim?district=Bruckm%C3%BChl+9",
+      "body": "{\"params\":[[\"district\",\"Bruckm\u00fchl 9\"]]}",
+      "status": 404,
+      "encoding": "utf-8",
+      "headers": {
+        "server": "nginx",
+        "date": "Fri, 11 Dec 2026 09:34:19 GMT",
+        "content-type": "application/json",
+        "strict-transport-security": "max-age=63072000; includeSubDomains",
+        "content-encoding": "gzip"
+      },
+      "content_b64": "eyJkZXRhaWwiOiJEaXN0cmljdCBub3QgZm91bmQifQ=="
+    },
+    {
+      "key": "GET https://blauetonne.stkn.org/lk_rosenheim/districts ",
+      "method": "GET",
+      "url": "https://blauetonne.stkn.org/lk_rosenheim/districts",
+      "final_url": "https://blauetonne.stkn.org/lk_rosenheim/districts",
+      "body": "",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "server": "nginx",
+        "date": "Fri, 11 Dec 2026 09:34:19 GMT",
+        "content-type": "application/json",
+        "strict-transport-security": "max-age=63072000; includeSubDomains",
+        "content-encoding": "gzip"
+      },
+      "content_b64": "WyJBbGJhY2hpbmciLCJBbWVyYW5nIiwiQXNjaGF1IiwiQmFiZW5zaGFtIiwiQmFkIEFpYmxpbmciLCJCYWQgRW5kb3JmIiwiQmFkIEZlaWxuYmFjaCIsIkJlcm5hdSIsIkJyYW5uZW5idXJnIiwiQnJlaXRicnVubiIsIkJydWNrbcO8aGwgMSIsIkJydWNrbcO8aGwgMiIsIkVkbGluZyIsIkVnZ3N0w6R0dCIsIkVpc2VsZmluZyIsIkZlbGRraXJjaGVuIDEiLCJGZWxka2lyY2hlbiAyIiwiRmxpbnRzYmFjaCIsIkZyYXNkb3JmIiwiR3JpZXNzdMOkdHQiLCJHcm/Dn2thcm9saW5lbmZlbGQgMSIsIkdyb8Ofa2Fyb2xpbmVuZmVsZCAyIiwiR3N0YWR0IiwiSGFsZmluZyIsIkjDtnNsd2FuZyIsIktpZWZlcnNmZWxkZW4iLCJLb2xiZXJtb29yIiwiTmV1YmV1ZXJuIiwiTnXDn2RvcmYgYW0gSW5uIiwiT2JlcmF1ZG9yZiIsIlBmYWZmaW5nIiwiUHJpZW4gYS4gQ2hpZW1zZWUiLCJQcnV0dGluZyIsIlJhbWVyYmVyZyIsIlJhdWJsaW5nIDEiLCJSYXVibGluZyAyIiwiUmF1YmxpbmcgMyIsIlJpZWRlcmluZyIsIlJpbXN0aW5nIiwiUm9ocmRvcmYiLCJSb3R0IGFtIElubiIsIlNhbWVyYmVyZyIsIlNjaGVjaGVuIiwiU2Nob25zdGV0dCIsIlNveWVuIiwiU3RlcGhhbnNraXJjaGVuIDEiLCJTdGVwaGFuc2tpcmNoZW4gMiIsIlPDtmNodGVuYXUiLCJUdW50ZW5oYXVzZW4iLCJWb2d0YXJldXRoIl0="
+    }
+  ],
+  "expected_error": {
+    "type": "SourceArgumentNotFoundWithSuggestions",
+    "message": "We could not find values for the argument 'district' with the value 'Bruckm\u00fchl 9', you may want to use one of the following: ['Albaching', 'Amerang', 'Aschau', 'Babensham', 'Bad Aibling', 'Bad Endorf', 'Bad Feilnbach', 'Bernau', 'Brannenburg', 'Breitbrunn', 'Bruckm\u00fchl 1', 'Bruckm\u00fchl 2', 'Edling', 'Eggst\u00e4tt', 'Eiselfing', 'Feldkirchen 1', 'Feldkirchen 2', 'Flintsbach', 'Frasdorf', 'Griesst\u00e4tt', 'Gro\u00dfkarolinenfeld 1', 'Gro\u00dfkarolinenfeld 2', 'Gstadt', 'Halfing', 'H\u00f6slwang', 'Kiefersfelden', 'Kolbermoor', 'Neubeuern', 'Nu\u00dfdorf am Inn', 'Oberaudorf', 'Pfaffing', 'Prien a. Chiemsee', 'Prutting', 'Ramerberg', 'Raubling 1', 'Raubling 2', 'Raubling 3', 'Riedering', 'Rimsting', 'Rohrdorf', 'Rott am Inn', 'Samerberg', 'Schechen', 'Schonstett', 'Soyen', 'Stephanskirchen 1', 'Stephanskirchen 2', 'S\u00f6chtenau', 'Tuntenhausen', 'Vogtareuth']"
+  }
+}

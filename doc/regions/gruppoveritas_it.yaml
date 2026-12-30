@@ -1,0 +1,69 @@
+---
+# Curated Gruppo Veritas listings (Bacino Venezia, 45 municipalities).
+#
+# Each entry becomes its own README / sources.json listing with pdf_url
+# pre-filled, via regions.from_yaml() in source/gruppoveritas_it.py.
+# The source does not read this file at fetch time.
+#
+# Verified live on 2026-12-22 against the 2026 PDF calendars on
+# gruppoveritas.it: every listing below parses to a plausible single
+# calendar (103-404 collections across 2026). Calendars are annual, so
+# pdf_url and the year parameter need updating when Veritas publishes
+# the next year's PDFs.
+#
+# The eight colour zones are shared by the eleven Riviera del Brenta
+# municipalities (Campagna Lupia, Campolongo Maggiore, Camponogara,
+# Dolo, Fiesso d'Artico, Fosso, Mira, Pianiga, Salzano, Stra, Vigonovo),
+# which publish no per-municipality calendar; pick the zone printed on
+# your calendar. Their January-February VL/P badges are handled by the
+# source.
+#
+# Deliberately not listed: municipalities whose PDF layout the parser
+# does not read correctly yet (Martellago, Mirano, Noale, Santa Maria
+# di Sala, Scorze, Spinea and San Dona di Piave parse to almost
+# nothing), multi-zone PDFs that would merge several calendars into
+# one (Cavallino-Treporti, Cavarzere, Chioggia, Mogliano Veneto,
+# Musile di Piave), and municipalities with no calendar at the usual
+# URL (Caorle, Portogruaro, Venezia). They still work through the
+# plain pdf_url parameter if their layout matches, and can be listed
+# once verified.
+- title: Annone Veneto
+  pdf_url: https://www.gruppoveritas.it/sites/default/files/documenti/calendari/annone_veneto_calendario_raccolta_differenziata_2026.pdf
+- title: Cona
+  pdf_url: https://www.gruppoveritas.it/sites/default/files/documenti/calendari/cona_calendario_raccolta_differenziata_2026.pdf
+- title: Eraclea
+  pdf_url: https://www.gruppoveritas.it/sites/default/files/documenti/calendari/eraclea_calendario_raccolta_differenziata_2026.pdf
+- title: Fossalta di Piave
+  pdf_url: https://www.gruppoveritas.it/sites/default/files/documenti/calendari/fossalta_di_piave_calendario_raccolta_differenziata_2026.pdf
+- title: Jesolo
+  pdf_url: https://www.gruppoveritas.it/sites/default/files/documenti/calendari/jesolo_calendario_raccolta_differenziata_2026.pdf
+- title: Marcon
+  pdf_url: https://www.gruppoveritas.it/sites/default/files/documenti/calendari/marcon_calendario_raccolta_differenziata_2026.pdf
+- title: Meolo
+  pdf_url: https://www.gruppoveritas.it/sites/default/files/documenti/calendari/meolo_calendario_raccolta_differenziata_2026.pdf
+- title: Noale (Sandono)
+  pdf_url: https://www.gruppoveritas.it/sites/default/files/documenti/calendari/noale_sandono_calendario_raccolta_differenziata_2026.pdf
+- title: Noventa di Piave
+  pdf_url: https://www.gruppoveritas.it/sites/default/files/documenti/calendari/noventa_di_piave_calendario_raccolta_differenziata_2026.pdf
+- title: Quarto d'Altino
+  pdf_url: https://www.gruppoveritas.it/sites/default/files/documenti/calendari/quarto_daltino_calendario_raccolta_differenziata_2026.pdf
+- title: San Stino di Livenza
+  pdf_url: https://www.gruppoveritas.it/sites/default/files/documenti/calendari/san_stino_di_livenza_calendario_raccolta_differenziata_2026.pdf
+- title: Torre di Mosto
+  pdf_url: https://www.gruppoveritas.it/sites/default/files/documenti/calendari/torre_di_mosto_calendario_raccolta_differenziata_2026.pdf
+- title: Riviera del Brenta (Zona Gialla)
+  pdf_url: https://www.gruppoveritas.it/sites/default/files/documenti/calendari/zona_gialla_calendario_raccolta_differenziata_2026.pdf
+- title: Riviera del Brenta (Zona Grigia)
+  pdf_url: https://www.gruppoveritas.it/sites/default/files/documenti/calendari/zona_grigia_calendario_raccolta_differenziata_2026.pdf
+- title: Riviera del Brenta (Zona Rossa)
+  pdf_url: https://www.gruppoveritas.it/sites/default/files/documenti/calendari/zona_rossa_calendario_raccolta_differenziata_2026.pdf
+- title: Riviera del Brenta (Zona Verde)
+  pdf_url: https://www.gruppoveritas.it/sites/default/files/documenti/calendari/zona_verde_calendario_raccolta_differenziata_2026.pdf
+- title: Riviera del Brenta (Zona Arancione)
+  pdf_url: https://www.gruppoveritas.it/sites/default/files/documenti/calendari/zona_arancione_calendario_raccolta_differenziata_2026.pdf
+- title: Riviera del Brenta (Zona Azzurra)
+  pdf_url: https://www.gruppoveritas.it/sites/default/files/documenti/calendari/zona_azzurra_calendario_raccolta_differenziata_2026.pdf
+- title: Riviera del Brenta (Zona Bianca)
+  pdf_url: https://www.gruppoveritas.it/sites/default/files/documenti/calendari/zona_bianca_calendario_raccolta_differenziata_2026.pdf
+- title: Riviera del Brenta (Zona Fucsia)
+  pdf_url: https://www.gruppoveritas.it/sites/default/files/documenti/calendari/zona_fucsia_calendario_raccolta_differenziata_2026.pdf

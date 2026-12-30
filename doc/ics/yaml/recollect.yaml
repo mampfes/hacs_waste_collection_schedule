@@ -2,7 +2,7 @@
 title: ReCollect
 url: https://recollect.net/
 country: us
-extra_info:
+regions:
   - title: Ottawa, Canada
     url: https://ottawa.ca
     country: ca
@@ -38,9 +38,6 @@ extra_info:
     country: ca
   - title: RM of Morris, MB
     url: https://www.mwmenviro.ca/
-    country: ca
-  - title: City of Peterborough, ON
-    url: https://www.peterborough.ca/
     country: ca
   - title: City of Vancouver
     url: https://vancouver.ca
@@ -219,6 +216,7 @@ howto:
       https://recollect.a.ssl.fastly.net/api/places/BCCDF30E-578B-11E4-AD38-5839C200407A/services/208/events.en.ics?client_id=6FBD18FE-167B-11EC-992A-C843A7F05606
       ```
     - You can strip the client ID URL parameter to get the final URL: `https://recollect.a.ssl.fastly.net/api/places/BCCDF30E-578B-11E4-AD38-5839C200407A/services/208/events.en.ics`
+    - If the ICS link fails (for example `TooManyRedirects` / `curl: (47) Maximum (30) redirects followed`), use the [ReCollect](/doc/source/recollect_net.md) source instead, with the `place_id` and `service_id` from the same link.
 
     known to work with:
     |Region|Country|URL|
@@ -289,9 +287,6 @@ test_cases:
     url: webcal://recollect.a.ssl.fastly.net/api/places/F5A5C1D2-3D25-11EE-A377-8D1C706BDDF3/services/238/events.en.ics?client_id=7CCAFDAE-3D25-11EE-8AF8-9D1C706BDDF3
   Morris, MB, Canada:
     url: webcal://recollect.a.ssl.fastly.net/api/places/2DC90F42-E8AA-11EB-A726-598C8684B99B/services/397/events.en.ics
-    split_at: '\, (?:and )?|(?: and )'
-  Peterborough, ON, Canada:
-    url: webcal://recollect.a.ssl.fastly.net/api/places/C0A33242-3365-11EC-A104-84C872B788E8/services/345/events.en.ics?client_id=F81035CA-7177-11EE-A247-E8E188BA1CF3
     split_at: '\, (?:and )?|(?: and )'
   166 W 47th Ave, Vancouver:
     url: webcal://recollect.a.ssl.fastly.net/api/places/3734BF46-A9A1-11E2-8B00-43B94144C028/services/193/events.en.ics?client_id=8844492C-9457-11EE-90E3-08A383E66757

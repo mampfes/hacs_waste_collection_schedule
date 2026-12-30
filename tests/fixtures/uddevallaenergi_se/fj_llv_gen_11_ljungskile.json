@@ -1,0 +1,31 @@
+{
+  "recorded_at": "2026-12-28",
+  "interactions": [
+    {
+      "key": "GET https://sign.uddevallaenergi.se/sophamtning/adress.php a92ca621f2",
+      "method": "GET",
+      "url": "https://sign.uddevallaenergi.se/sophamtning/adress.php",
+      "final_url": "https://sign.uddevallaenergi.se/sophamtning/adress.php",
+      "body": "{\"params\":[[\"adress\",\"Fj\u00e4llv\u00e4gen 11\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "content-type": "application/json; charset=UTF-8"
+      },
+      "content_b64": "W3siYWRyZXNzIjogIkZqw6RsbHbDpGdlbiAxMSAiLCAicG9zdG9ydCI6ICJManVuZ3NraWxlICIsICJwb3N0bnIiOiAiNDU5MzEifV0="
+    },
+    {
+      "key": "GET https://sign.uddevallaenergi.se/sophamtning/bfus.php ccc7b17769",
+      "method": "GET",
+      "url": "https://sign.uddevallaenergi.se/sophamtning/bfus.php",
+      "final_url": "https://sign.uddevallaenergi.se/sophamtning/bfus.php",
+      "body": "{\"params\":[[\"adress\",\"Fj\u00e4llv\u00e4gen 11 \"],[\"postnummer\",\"45931\"],[\"stad\",\"Ljungskile \"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "content-type": "application/json; charset=UTF-8"
+      },
+      "content_b64": "eyJCRFQiOiBbeyJkYXRlIjogIjIwMjgtMDYtMjQiLCAibGFiZWwiOiAiS3VuZCBiZXN0w6RsbGVyIHNqw6RsdiwgYmVyw6RrbmF0IDIwMjgifSwgeyJkYXRlIjogIjIwMzAtMDYtMjQiLCAibGFiZWwiOiAiS3VuZCBiZXN0w6RsbGVyIHNqw6RsdiwgYmVyw6RrbmF0IDIwMzAifV0sICJTbHV0ZW4gdGFuayI6IFt7ImRhdGUiOiAiMjAyNy0wOS0xMSIsICJsYWJlbCI6ICJLdW5kIGJlc3TDpGxsZXIgc2rDpGx2LCBiZXLDpGtuYXQgMjAyNyJ9LCB7ImRhdGUiOiAiMjAyOC0wOS0xMSIsICJsYWJlbCI6ICJLdW5kIGJlc3TDpGxsZXIgc2rDpGx2LCBiZXLDpGtuYXQgMjAyOCJ9XSwgIjM3MCBsIGvDpHJsIDIiOiBbeyJkYXRlIjogIjIwMjctMDEtMjYiLCAibGFiZWwiOiAiMjAyNy0wMS0yNiJ9LCB7ImRhdGUiOiAiMjAyNy0wMi0yMyIsICJsYWJlbCI6ICIyMDI3LTAyLTIzIn1dLCAiMzcwIGwga8OkcmwgMSI6IFt7ImRhdGUiOiAiMjAyNy0wMS0wNSIsICJsYWJlbCI6ICIyMDI3LTAxLTA1In0sIHsiZGF0ZSI6ICIyMDI3LTAxLTE5IiwgImxhYmVsIjogIjIwMjctMDEtMTkifV19"
+    }
+  ]
+}

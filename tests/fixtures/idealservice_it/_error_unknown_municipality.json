@@ -1,0 +1,185 @@
+{
+  "recorded_at": "2026-12-22",
+  "interactions": [
+    {
+      "key": "GET https://serviziambientali.idealservice.it/comuni/comune-inesistente/calendario.data c7ebf93e51",
+      "method": "GET",
+      "url": "https://serviziambientali.idealservice.it/comuni/comune-inesistente/calendario.data",
+      "final_url": "https://serviziambientali.idealservice.it/comuni/comune-inesistente/calendario.data?settimana=2026-12-21&tipologiaUtenza=domestica",
+      "body": "{\"params\":[[\"settimana\",\"2026-12-21\"],[\"tipologiaUtenza\",\"domestica\"]]}",
+      "status": 404,
+      "encoding": "utf-8",
+      "headers": {
+        "content-security-policy": "frame-ancestors 'self'",
+        "content-type": "text/x-script",
+        "date": "Tue, 22 Dec 2026 01:10:13 GMT",
+        "permissions-policy": "microphone=()",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "x-powered-by": "LunaLabs - Houston, we have a response",
+        "x-remix-response": "yes",
+        "transfer-encoding": "chunked"
+      },
+      "content_b64": "W3siXzEiOjIsIl8zIjo0LCJfNSI6NiwiXzciOjh9LCJjb211bmUtbGF5b3V0Iix7Il81NyI6NjF9LCJyb3V0ZXMvcG9ydGFsZS1wdWJibGljby9jYWxlbmRhcmlvIix7Il81NyI6NTh9LCJyb290Iix7Il85Ijo1NH0sInBvcnRhbGUtcHViYmxpY28tbGF5b3V0Iix7Il85IjoxMH0sImRhdGEiLHsiXzExIjoxMiwiXzEzIjoxNCwiXzE1IjoxNn0sImhvbWVwYWdlU2V0dGluZ3MiLHsiXzE5IjoyMCwiXzIxIjoyMiwiXzIzIjoyNH0sImNpdHRhZGlub0VuYWJsZWQiLGZhbHNlLCJmZWF0dXJlRmxhZ3MiLHsiXzE3IjoxOH0sImZlYXR1cmUubmV3cy5lbmFibGVkIix0cnVlLCJoZXJvIix7Il8zOCI6NTEsIl81MiI6NTN9LCJudW1lcmkiLFszMiwzMywzNCwzNV0sImZvb3RlciIseyJfMjUiOjI2LCJfMjciOjI4LCJfMjkiOjE4LCJfMzAiOjE4LCJfMzEiOjE4fSwidGVsZWZvbm8iLCIrMzkgMDQzMiA2OTM1MTEiLCJlbWFpbCIsImluZm9AaWRlYWxzZXJ2aWNlLml0IiwiaGFzUHJpdmFjeVBvbGljeSIsImhhc1JlcG9ydFByaXZhY3lQb2xpY3kiLCJoYXNDb29raWVQb2xpY3kiLHsiXzM2Ijo0OCwiXzM4Ijo0OSwiXzQwIjo1MH0seyJfMzYiOjQ1LCJfMzgiOjQ2LCJfNDAiOjQ3fSx7Il8zNiI6NDIsIl8zOCI6NDMsIl80MCI6NDR9LHsiXzM2IjozNywiXzM4IjozOSwiXzQwIjo0MX0sImluZGV4IiwzLCJ0aXRvbG8iLCIyNTAiLCJkZXNjcml6aW9uZSIsIkkgY29tdW5pIGNoZSBzZXJ2aWFtbyBpbiB0dXR0byBpbCB0ZXJyaXRvcmlvIG5hemlvbmFsZSIsMiwiMi41TSIsIlRvbm5lbGxhdGUgZGkgcmlmaXV0aSBhbGwnYW5ubyBkZXN0aW5hdGkgYWwgcmVjdXBlcm8iLDEsIjc1JSIsImxhIG1lZGlhIGRpIHJhY2NvbHRhIGRpZmZlcmVuemlhdGEiLDAsIisxTSIsIklsIG51bWVybyBkaSBjaXR0YWRpbmkgc2Vydml0aSIsIk9nbmkgZ2lvcm5vLCBJZGVhbHNlcnZpY2UgZMOgIGZvcm1hIGFsbCdlY29ub21pYSBjaXJjb2xhcmUiLCJzb3R0b3RpdG9sbyIsIlNjb3ByaSB0dXR0ZSBsZSBpbmZvcm1hemlvbmkgdXRpbGkgcmlndWFyZGFudGkgaWwgc2Vydml6aW8gZGkgcmFjY29sdGEgZGlmZmVyZW56aWF0YSBuZWwgdHVvIENvbXVuZTogY2FsZW5kYXJpLCByZWdvbGUgZSBvcmFyaSBkaSByYWNjb2x0YSwgZG9jdW1lbnRpIGUgbW9kdWxpc3RpY2EsIG51bWVyaSB2ZXJkaSwgbm90aXppZSBlIG1vbHRvIGFsdHJvIGFuY29yYS4iLHsiXzU1Ijo1Nn0sImxuZyIsIml0IiwiZXJyb3IiLFsiU2FuaXRpemVkRXJyb3IiLDU5LDYwLC03XSwiRXJyb3IiLCJVbmV4cGVjdGVkIFNlcnZlciBFcnJvciIsWyJFcnJvclJlc3BvbnNlIiw2Miw2Myw2NF0sIk11bmljaXBhbGl0eSBub3QgZm91bmQiLDQwNCwiIl0K"
+    },
+    {
+      "key": "GET https://serviziambientali.idealservice.it/comuni/comune-inesistente/calendario.data 54ad89490e",
+      "method": "GET",
+      "url": "https://serviziambientali.idealservice.it/comuni/comune-inesistente/calendario.data",
+      "final_url": "https://serviziambientali.idealservice.it/comuni/comune-inesistente/calendario.data?settimana=2026-12-28&tipologiaUtenza=domestica",
+      "body": "{\"params\":[[\"settimana\",\"2026-12-28\"],[\"tipologiaUtenza\",\"domestica\"]]}",
+      "status": 404,
+      "encoding": "utf-8",
+      "headers": {
+        "content-security-policy": "frame-ancestors 'self'",
+        "content-type": "text/x-script",
+        "date": "Tue, 22 Dec 2026 01:10:13 GMT",
+        "permissions-policy": "microphone=()",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "x-powered-by": "LunaLabs - Houston, we have a response",
+        "x-remix-response": "yes",
+        "transfer-encoding": "chunked"
+      },
+      "content_b64": "W3siXzEiOjIsIl8zIjo0LCJfNSI6NiwiXzciOjh9LCJjb211bmUtbGF5b3V0Iix7Il81NyI6NjF9LCJyb3V0ZXMvcG9ydGFsZS1wdWJibGljby9jYWxlbmRhcmlvIix7Il81NyI6NTh9LCJyb290Iix7Il85Ijo1NH0sInBvcnRhbGUtcHViYmxpY28tbGF5b3V0Iix7Il85IjoxMH0sImRhdGEiLHsiXzExIjoxMiwiXzEzIjoxNCwiXzE1IjoxNn0sImhvbWVwYWdlU2V0dGluZ3MiLHsiXzE5IjoyMCwiXzIxIjoyMiwiXzIzIjoyNH0sImNpdHRhZGlub0VuYWJsZWQiLGZhbHNlLCJmZWF0dXJlRmxhZ3MiLHsiXzE3IjoxOH0sImZlYXR1cmUubmV3cy5lbmFibGVkIix0cnVlLCJoZXJvIix7Il8zOCI6NTEsIl81MiI6NTN9LCJudW1lcmkiLFszMiwzMywzNCwzNV0sImZvb3RlciIseyJfMjUiOjI2LCJfMjciOjI4LCJfMjkiOjE4LCJfMzAiOjE4LCJfMzEiOjE4fSwidGVsZWZvbm8iLCIrMzkgMDQzMiA2OTM1MTEiLCJlbWFpbCIsImluZm9AaWRlYWxzZXJ2aWNlLml0IiwiaGFzUHJpdmFjeVBvbGljeSIsImhhc1JlcG9ydFByaXZhY3lQb2xpY3kiLCJoYXNDb29raWVQb2xpY3kiLHsiXzM2Ijo0OCwiXzM4Ijo0OSwiXzQwIjo1MH0seyJfMzYiOjQ1LCJfMzgiOjQ2LCJfNDAiOjQ3fSx7Il8zNiI6NDIsIl8zOCI6NDMsIl80MCI6NDR9LHsiXzM2IjozNywiXzM4IjozOSwiXzQwIjo0MX0sImluZGV4IiwzLCJ0aXRvbG8iLCIyNTAiLCJkZXNjcml6aW9uZSIsIkkgY29tdW5pIGNoZSBzZXJ2aWFtbyBpbiB0dXR0byBpbCB0ZXJyaXRvcmlvIG5hemlvbmFsZSIsMiwiMi41TSIsIlRvbm5lbGxhdGUgZGkgcmlmaXV0aSBhbGwnYW5ubyBkZXN0aW5hdGkgYWwgcmVjdXBlcm8iLDEsIjc1JSIsImxhIG1lZGlhIGRpIHJhY2NvbHRhIGRpZmZlcmVuemlhdGEiLDAsIisxTSIsIklsIG51bWVybyBkaSBjaXR0YWRpbmkgc2Vydml0aSIsIk9nbmkgZ2lvcm5vLCBJZGVhbHNlcnZpY2UgZMOgIGZvcm1hIGFsbCdlY29ub21pYSBjaXJjb2xhcmUiLCJzb3R0b3RpdG9sbyIsIlNjb3ByaSB0dXR0ZSBsZSBpbmZvcm1hemlvbmkgdXRpbGkgcmlndWFyZGFudGkgaWwgc2Vydml6aW8gZGkgcmFjY29sdGEgZGlmZmVyZW56aWF0YSBuZWwgdHVvIENvbXVuZTogY2FsZW5kYXJpLCByZWdvbGUgZSBvcmFyaSBkaSByYWNjb2x0YSwgZG9jdW1lbnRpIGUgbW9kdWxpc3RpY2EsIG51bWVyaSB2ZXJkaSwgbm90aXppZSBlIG1vbHRvIGFsdHJvIGFuY29yYS4iLHsiXzU1Ijo1Nn0sImxuZyIsIml0IiwiZXJyb3IiLFsiU2FuaXRpemVkRXJyb3IiLDU5LDYwLC03XSwiRXJyb3IiLCJVbmV4cGVjdGVkIFNlcnZlciBFcnJvciIsWyJFcnJvclJlc3BvbnNlIiw2Miw2Myw2NF0sIk11bmljaXBhbGl0eSBub3QgZm91bmQiLDQwNCwiIl0K"
+    },
+    {
+      "key": "GET https://serviziambientali.idealservice.it/comuni/comune-inesistente/calendario.data 5d9044cb34",
+      "method": "GET",
+      "url": "https://serviziambientali.idealservice.it/comuni/comune-inesistente/calendario.data",
+      "final_url": "https://serviziambientali.idealservice.it/comuni/comune-inesistente/calendario.data?settimana=2027-01-04&tipologiaUtenza=domestica",
+      "body": "{\"params\":[[\"settimana\",\"2027-01-04\"],[\"tipologiaUtenza\",\"domestica\"]]}",
+      "status": 404,
+      "encoding": "utf-8",
+      "headers": {
+        "content-security-policy": "frame-ancestors 'self'",
+        "content-type": "text/x-script",
+        "date": "Tue, 22 Dec 2026 01:10:14 GMT",
+        "permissions-policy": "microphone=()",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "x-powered-by": "LunaLabs - Houston, we have a response",
+        "x-remix-response": "yes",
+        "transfer-encoding": "chunked"
+      },
+      "content_b64": "W3siXzEiOjIsIl8zIjo0LCJfNSI6NiwiXzciOjh9LCJjb211bmUtbGF5b3V0Iix7Il81NyI6NjF9LCJyb3V0ZXMvcG9ydGFsZS1wdWJibGljby9jYWxlbmRhcmlvIix7Il81NyI6NTh9LCJyb290Iix7Il85Ijo1NH0sInBvcnRhbGUtcHViYmxpY28tbGF5b3V0Iix7Il85IjoxMH0sImRhdGEiLHsiXzExIjoxMiwiXzEzIjoxNCwiXzE1IjoxNn0sImhvbWVwYWdlU2V0dGluZ3MiLHsiXzE5IjoyMCwiXzIxIjoyMiwiXzIzIjoyNH0sImNpdHRhZGlub0VuYWJsZWQiLGZhbHNlLCJmZWF0dXJlRmxhZ3MiLHsiXzE3IjoxOH0sImZlYXR1cmUubmV3cy5lbmFibGVkIix0cnVlLCJoZXJvIix7Il8zOCI6NTEsIl81MiI6NTN9LCJudW1lcmkiLFszMiwzMywzNCwzNV0sImZvb3RlciIseyJfMjUiOjI2LCJfMjciOjI4LCJfMjkiOjE4LCJfMzAiOjE4LCJfMzEiOjE4fSwidGVsZWZvbm8iLCIrMzkgMDQzMiA2OTM1MTEiLCJlbWFpbCIsImluZm9AaWRlYWxzZXJ2aWNlLml0IiwiaGFzUHJpdmFjeVBvbGljeSIsImhhc1JlcG9ydFByaXZhY3lQb2xpY3kiLCJoYXNDb29raWVQb2xpY3kiLHsiXzM2Ijo0OCwiXzM4Ijo0OSwiXzQwIjo1MH0seyJfMzYiOjQ1LCJfMzgiOjQ2LCJfNDAiOjQ3fSx7Il8zNiI6NDIsIl8zOCI6NDMsIl80MCI6NDR9LHsiXzM2IjozNywiXzM4IjozOSwiXzQwIjo0MX0sImluZGV4IiwzLCJ0aXRvbG8iLCIyNTAiLCJkZXNjcml6aW9uZSIsIkkgY29tdW5pIGNoZSBzZXJ2aWFtbyBpbiB0dXR0byBpbCB0ZXJyaXRvcmlvIG5hemlvbmFsZSIsMiwiMi41TSIsIlRvbm5lbGxhdGUgZGkgcmlmaXV0aSBhbGwnYW5ubyBkZXN0aW5hdGkgYWwgcmVjdXBlcm8iLDEsIjc1JSIsImxhIG1lZGlhIGRpIHJhY2NvbHRhIGRpZmZlcmVuemlhdGEiLDAsIisxTSIsIklsIG51bWVybyBkaSBjaXR0YWRpbmkgc2Vydml0aSIsIk9nbmkgZ2lvcm5vLCBJZGVhbHNlcnZpY2UgZMOgIGZvcm1hIGFsbCdlY29ub21pYSBjaXJjb2xhcmUiLCJzb3R0b3RpdG9sbyIsIlNjb3ByaSB0dXR0ZSBsZSBpbmZvcm1hemlvbmkgdXRpbGkgcmlndWFyZGFudGkgaWwgc2Vydml6aW8gZGkgcmFjY29sdGEgZGlmZmVyZW56aWF0YSBuZWwgdHVvIENvbXVuZTogY2FsZW5kYXJpLCByZWdvbGUgZSBvcmFyaSBkaSByYWNjb2x0YSwgZG9jdW1lbnRpIGUgbW9kdWxpc3RpY2EsIG51bWVyaSB2ZXJkaSwgbm90aXppZSBlIG1vbHRvIGFsdHJvIGFuY29yYS4iLHsiXzU1Ijo1Nn0sImxuZyIsIml0IiwiZXJyb3IiLFsiU2FuaXRpemVkRXJyb3IiLDU5LDYwLC03XSwiRXJyb3IiLCJVbmV4cGVjdGVkIFNlcnZlciBFcnJvciIsWyJFcnJvclJlc3BvbnNlIiw2Miw2Myw2NF0sIk11bmljaXBhbGl0eSBub3QgZm91bmQiLDQwNCwiIl0K"
+    },
+    {
+      "key": "GET https://serviziambientali.idealservice.it/comuni/comune-inesistente/calendario.data 830148be02",
+      "method": "GET",
+      "url": "https://serviziambientali.idealservice.it/comuni/comune-inesistente/calendario.data",
+      "final_url": "https://serviziambientali.idealservice.it/comuni/comune-inesistente/calendario.data?settimana=2027-01-11&tipologiaUtenza=domestica",
+      "body": "{\"params\":[[\"settimana\",\"2027-01-11\"],[\"tipologiaUtenza\",\"domestica\"]]}",
+      "status": 404,
+      "encoding": "utf-8",
+      "headers": {
+        "content-security-policy": "frame-ancestors 'self'",
+        "content-type": "text/x-script",
+        "date": "Tue, 22 Dec 2026 01:10:15 GMT",
+        "permissions-policy": "microphone=()",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "x-powered-by": "LunaLabs - Houston, we have a response",
+        "x-remix-response": "yes",
+        "transfer-encoding": "chunked"
+      },
+      "content_b64": "W3siXzEiOjIsIl8zIjo0LCJfNSI6NiwiXzciOjh9LCJjb211bmUtbGF5b3V0Iix7Il81NyI6NjF9LCJyb3V0ZXMvcG9ydGFsZS1wdWJibGljby9jYWxlbmRhcmlvIix7Il81NyI6NTh9LCJyb290Iix7Il85Ijo1NH0sInBvcnRhbGUtcHViYmxpY28tbGF5b3V0Iix7Il85IjoxMH0sImRhdGEiLHsiXzExIjoxMiwiXzEzIjoxNCwiXzE1IjoxNn0sImhvbWVwYWdlU2V0dGluZ3MiLHsiXzE5IjoyMCwiXzIxIjoyMiwiXzIzIjoyNH0sImNpdHRhZGlub0VuYWJsZWQiLGZhbHNlLCJmZWF0dXJlRmxhZ3MiLHsiXzE3IjoxOH0sImZlYXR1cmUubmV3cy5lbmFibGVkIix0cnVlLCJoZXJvIix7Il8zOCI6NTEsIl81MiI6NTN9LCJudW1lcmkiLFszMiwzMywzNCwzNV0sImZvb3RlciIseyJfMjUiOjI2LCJfMjciOjI4LCJfMjkiOjE4LCJfMzAiOjE4LCJfMzEiOjE4fSwidGVsZWZvbm8iLCIrMzkgMDQzMiA2OTM1MTEiLCJlbWFpbCIsImluZm9AaWRlYWxzZXJ2aWNlLml0IiwiaGFzUHJpdmFjeVBvbGljeSIsImhhc1JlcG9ydFByaXZhY3lQb2xpY3kiLCJoYXNDb29raWVQb2xpY3kiLHsiXzM2Ijo0OCwiXzM4Ijo0OSwiXzQwIjo1MH0seyJfMzYiOjQ1LCJfMzgiOjQ2LCJfNDAiOjQ3fSx7Il8zNiI6NDIsIl8zOCI6NDMsIl80MCI6NDR9LHsiXzM2IjozNywiXzM4IjozOSwiXzQwIjo0MX0sImluZGV4IiwzLCJ0aXRvbG8iLCIyNTAiLCJkZXNjcml6aW9uZSIsIkkgY29tdW5pIGNoZSBzZXJ2aWFtbyBpbiB0dXR0byBpbCB0ZXJyaXRvcmlvIG5hemlvbmFsZSIsMiwiMi41TSIsIlRvbm5lbGxhdGUgZGkgcmlmaXV0aSBhbGwnYW5ubyBkZXN0aW5hdGkgYWwgcmVjdXBlcm8iLDEsIjc1JSIsImxhIG1lZGlhIGRpIHJhY2NvbHRhIGRpZmZlcmVuemlhdGEiLDAsIisxTSIsIklsIG51bWVybyBkaSBjaXR0YWRpbmkgc2Vydml0aSIsIk9nbmkgZ2lvcm5vLCBJZGVhbHNlcnZpY2UgZMOgIGZvcm1hIGFsbCdlY29ub21pYSBjaXJjb2xhcmUiLCJzb3R0b3RpdG9sbyIsIlNjb3ByaSB0dXR0ZSBsZSBpbmZvcm1hemlvbmkgdXRpbGkgcmlndWFyZGFudGkgaWwgc2Vydml6aW8gZGkgcmFjY29sdGEgZGlmZmVyZW56aWF0YSBuZWwgdHVvIENvbXVuZTogY2FsZW5kYXJpLCByZWdvbGUgZSBvcmFyaSBkaSByYWNjb2x0YSwgZG9jdW1lbnRpIGUgbW9kdWxpc3RpY2EsIG51bWVyaSB2ZXJkaSwgbm90aXppZSBlIG1vbHRvIGFsdHJvIGFuY29yYS4iLHsiXzU1Ijo1Nn0sImxuZyIsIml0IiwiZXJyb3IiLFsiU2FuaXRpemVkRXJyb3IiLDU5LDYwLC03XSwiRXJyb3IiLCJVbmV4cGVjdGVkIFNlcnZlciBFcnJvciIsWyJFcnJvclJlc3BvbnNlIiw2Miw2Myw2NF0sIk11bmljaXBhbGl0eSBub3QgZm91bmQiLDQwNCwiIl0K"
+    },
+    {
+      "key": "GET https://serviziambientali.idealservice.it/comuni/comune-inesistente/calendario.data 1936c13365",
+      "method": "GET",
+      "url": "https://serviziambientali.idealservice.it/comuni/comune-inesistente/calendario.data",
+      "final_url": "https://serviziambientali.idealservice.it/comuni/comune-inesistente/calendario.data?settimana=2027-01-18&tipologiaUtenza=domestica",
+      "body": "{\"params\":[[\"settimana\",\"2027-01-18\"],[\"tipologiaUtenza\",\"domestica\"]]}",
+      "status": 404,
+      "encoding": "utf-8",
+      "headers": {
+        "content-security-policy": "frame-ancestors 'self'",
+        "content-type": "text/x-script",
+        "date": "Tue, 22 Dec 2026 01:10:15 GMT",
+        "permissions-policy": "microphone=()",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "x-powered-by": "LunaLabs - Houston, we have a response",
+        "x-remix-response": "yes",
+        "transfer-encoding": "chunked"
+      },
+      "content_b64": "W3siXzEiOjIsIl8zIjo0LCJfNSI6NiwiXzciOjh9LCJjb211bmUtbGF5b3V0Iix7Il81NyI6NjF9LCJyb3V0ZXMvcG9ydGFsZS1wdWJibGljby9jYWxlbmRhcmlvIix7Il81NyI6NTh9LCJyb290Iix7Il85Ijo1NH0sInBvcnRhbGUtcHViYmxpY28tbGF5b3V0Iix7Il85IjoxMH0sImRhdGEiLHsiXzExIjoxMiwiXzEzIjoxNCwiXzE1IjoxNn0sImhvbWVwYWdlU2V0dGluZ3MiLHsiXzE5IjoyMCwiXzIxIjoyMiwiXzIzIjoyNH0sImNpdHRhZGlub0VuYWJsZWQiLGZhbHNlLCJmZWF0dXJlRmxhZ3MiLHsiXzE3IjoxOH0sImZlYXR1cmUubmV3cy5lbmFibGVkIix0cnVlLCJoZXJvIix7Il8zOCI6NTEsIl81MiI6NTN9LCJudW1lcmkiLFszMiwzMywzNCwzNV0sImZvb3RlciIseyJfMjUiOjI2LCJfMjciOjI4LCJfMjkiOjE4LCJfMzAiOjE4LCJfMzEiOjE4fSwidGVsZWZvbm8iLCIrMzkgMDQzMiA2OTM1MTEiLCJlbWFpbCIsImluZm9AaWRlYWxzZXJ2aWNlLml0IiwiaGFzUHJpdmFjeVBvbGljeSIsImhhc1JlcG9ydFByaXZhY3lQb2xpY3kiLCJoYXNDb29raWVQb2xpY3kiLHsiXzM2Ijo0OCwiXzM4Ijo0OSwiXzQwIjo1MH0seyJfMzYiOjQ1LCJfMzgiOjQ2LCJfNDAiOjQ3fSx7Il8zNiI6NDIsIl8zOCI6NDMsIl80MCI6NDR9LHsiXzM2IjozNywiXzM4IjozOSwiXzQwIjo0MX0sImluZGV4IiwzLCJ0aXRvbG8iLCIyNTAiLCJkZXNjcml6aW9uZSIsIkkgY29tdW5pIGNoZSBzZXJ2aWFtbyBpbiB0dXR0byBpbCB0ZXJyaXRvcmlvIG5hemlvbmFsZSIsMiwiMi41TSIsIlRvbm5lbGxhdGUgZGkgcmlmaXV0aSBhbGwnYW5ubyBkZXN0aW5hdGkgYWwgcmVjdXBlcm8iLDEsIjc1JSIsImxhIG1lZGlhIGRpIHJhY2NvbHRhIGRpZmZlcmVuemlhdGEiLDAsIisxTSIsIklsIG51bWVybyBkaSBjaXR0YWRpbmkgc2Vydml0aSIsIk9nbmkgZ2lvcm5vLCBJZGVhbHNlcnZpY2UgZMOgIGZvcm1hIGFsbCdlY29ub21pYSBjaXJjb2xhcmUiLCJzb3R0b3RpdG9sbyIsIlNjb3ByaSB0dXR0ZSBsZSBpbmZvcm1hemlvbmkgdXRpbGkgcmlndWFyZGFudGkgaWwgc2Vydml6aW8gZGkgcmFjY29sdGEgZGlmZmVyZW56aWF0YSBuZWwgdHVvIENvbXVuZTogY2FsZW5kYXJpLCByZWdvbGUgZSBvcmFyaSBkaSByYWNjb2x0YSwgZG9jdW1lbnRpIGUgbW9kdWxpc3RpY2EsIG51bWVyaSB2ZXJkaSwgbm90aXppZSBlIG1vbHRvIGFsdHJvIGFuY29yYS4iLHsiXzU1Ijo1Nn0sImxuZyIsIml0IiwiZXJyb3IiLFsiU2FuaXRpemVkRXJyb3IiLDU5LDYwLC03XSwiRXJyb3IiLCJVbmV4cGVjdGVkIFNlcnZlciBFcnJvciIsWyJFcnJvclJlc3BvbnNlIiw2Miw2Myw2NF0sIk11bmljaXBhbGl0eSBub3QgZm91bmQiLDQwNCwiIl0K"
+    },
+    {
+      "key": "GET https://serviziambientali.idealservice.it/comuni/comune-inesistente/calendario.data 80640315c1",
+      "method": "GET",
+      "url": "https://serviziambientali.idealservice.it/comuni/comune-inesistente/calendario.data",
+      "final_url": "https://serviziambientali.idealservice.it/comuni/comune-inesistente/calendario.data?settimana=2027-01-25&tipologiaUtenza=domestica",
+      "body": "{\"params\":[[\"settimana\",\"2027-01-25\"],[\"tipologiaUtenza\",\"domestica\"]]}",
+      "status": 404,
+      "encoding": "utf-8",
+      "headers": {
+        "content-security-policy": "frame-ancestors 'self'",
+        "content-type": "text/x-script",
+        "date": "Tue, 22 Dec 2026 01:10:16 GMT",
+        "permissions-policy": "microphone=()",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "x-powered-by": "LunaLabs - Houston, we have a response",
+        "x-remix-response": "yes",
+        "transfer-encoding": "chunked"
+      },
+      "content_b64": "W3siXzEiOjIsIl8zIjo0LCJfNSI6NiwiXzciOjh9LCJjb211bmUtbGF5b3V0Iix7Il81NyI6NjF9LCJyb3V0ZXMvcG9ydGFsZS1wdWJibGljby9jYWxlbmRhcmlvIix7Il81NyI6NTh9LCJyb290Iix7Il85Ijo1NH0sInBvcnRhbGUtcHViYmxpY28tbGF5b3V0Iix7Il85IjoxMH0sImRhdGEiLHsiXzExIjoxMiwiXzEzIjoxNCwiXzE1IjoxNn0sImhvbWVwYWdlU2V0dGluZ3MiLHsiXzE5IjoyMCwiXzIxIjoyMiwiXzIzIjoyNH0sImNpdHRhZGlub0VuYWJsZWQiLGZhbHNlLCJmZWF0dXJlRmxhZ3MiLHsiXzE3IjoxOH0sImZlYXR1cmUubmV3cy5lbmFibGVkIix0cnVlLCJoZXJvIix7Il8zOCI6NTEsIl81MiI6NTN9LCJudW1lcmkiLFszMiwzMywzNCwzNV0sImZvb3RlciIseyJfMjUiOjI2LCJfMjciOjI4LCJfMjkiOjE4LCJfMzAiOjE4LCJfMzEiOjE4fSwidGVsZWZvbm8iLCIrMzkgMDQzMiA2OTM1MTEiLCJlbWFpbCIsImluZm9AaWRlYWxzZXJ2aWNlLml0IiwiaGFzUHJpdmFjeVBvbGljeSIsImhhc1JlcG9ydFByaXZhY3lQb2xpY3kiLCJoYXNDb29raWVQb2xpY3kiLHsiXzM2Ijo0OCwiXzM4Ijo0OSwiXzQwIjo1MH0seyJfMzYiOjQ1LCJfMzgiOjQ2LCJfNDAiOjQ3fSx7Il8zNiI6NDIsIl8zOCI6NDMsIl80MCI6NDR9LHsiXzM2IjozNywiXzM4IjozOSwiXzQwIjo0MX0sImluZGV4IiwzLCJ0aXRvbG8iLCIyNTAiLCJkZXNjcml6aW9uZSIsIkkgY29tdW5pIGNoZSBzZXJ2aWFtbyBpbiB0dXR0byBpbCB0ZXJyaXRvcmlvIG5hemlvbmFsZSIsMiwiMi41TSIsIlRvbm5lbGxhdGUgZGkgcmlmaXV0aSBhbGwnYW5ubyBkZXN0aW5hdGkgYWwgcmVjdXBlcm8iLDEsIjc1JSIsImxhIG1lZGlhIGRpIHJhY2NvbHRhIGRpZmZlcmVuemlhdGEiLDAsIisxTSIsIklsIG51bWVybyBkaSBjaXR0YWRpbmkgc2Vydml0aSIsIk9nbmkgZ2lvcm5vLCBJZGVhbHNlcnZpY2UgZMOgIGZvcm1hIGFsbCdlY29ub21pYSBjaXJjb2xhcmUiLCJzb3R0b3RpdG9sbyIsIlNjb3ByaSB0dXR0ZSBsZSBpbmZvcm1hemlvbmkgdXRpbGkgcmlndWFyZGFudGkgaWwgc2Vydml6aW8gZGkgcmFjY29sdGEgZGlmZmVyZW56aWF0YSBuZWwgdHVvIENvbXVuZTogY2FsZW5kYXJpLCByZWdvbGUgZSBvcmFyaSBkaSByYWNjb2x0YSwgZG9jdW1lbnRpIGUgbW9kdWxpc3RpY2EsIG51bWVyaSB2ZXJkaSwgbm90aXppZSBlIG1vbHRvIGFsdHJvIGFuY29yYS4iLHsiXzU1Ijo1Nn0sImxuZyIsIml0IiwiZXJyb3IiLFsiU2FuaXRpemVkRXJyb3IiLDU5LDYwLC03XSwiRXJyb3IiLCJVbmV4cGVjdGVkIFNlcnZlciBFcnJvciIsWyJFcnJvclJlc3BvbnNlIiw2Miw2Myw2NF0sIk11bmljaXBhbGl0eSBub3QgZm91bmQiLDQwNCwiIl0K"
+    },
+    {
+      "key": "GET https://serviziambientali.idealservice.it/comuni/comune-inesistente/calendario.data 3686bb4676",
+      "method": "GET",
+      "url": "https://serviziambientali.idealservice.it/comuni/comune-inesistente/calendario.data",
+      "final_url": "https://serviziambientali.idealservice.it/comuni/comune-inesistente/calendario.data?settimana=2027-02-01&tipologiaUtenza=domestica",
+      "body": "{\"params\":[[\"settimana\",\"2027-02-01\"],[\"tipologiaUtenza\",\"domestica\"]]}",
+      "status": 404,
+      "encoding": "utf-8",
+      "headers": {
+        "content-security-policy": "frame-ancestors 'self'",
+        "content-type": "text/x-script",
+        "date": "Tue, 22 Dec 2026 01:10:16 GMT",
+        "permissions-policy": "microphone=()",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "x-powered-by": "LunaLabs - Houston, we have a response",
+        "x-remix-response": "yes",
+        "transfer-encoding": "chunked"
+      },
+      "content_b64": "W3siXzEiOjIsIl8zIjo0LCJfNSI6NiwiXzciOjh9LCJjb211bmUtbGF5b3V0Iix7Il81NyI6NjF9LCJyb3V0ZXMvcG9ydGFsZS1wdWJibGljby9jYWxlbmRhcmlvIix7Il81NyI6NTh9LCJyb290Iix7Il85Ijo1NH0sInBvcnRhbGUtcHViYmxpY28tbGF5b3V0Iix7Il85IjoxMH0sImRhdGEiLHsiXzExIjoxMiwiXzEzIjoxNCwiXzE1IjoxNn0sImhvbWVwYWdlU2V0dGluZ3MiLHsiXzE5IjoyMCwiXzIxIjoyMiwiXzIzIjoyNH0sImNpdHRhZGlub0VuYWJsZWQiLGZhbHNlLCJmZWF0dXJlRmxhZ3MiLHsiXzE3IjoxOH0sImZlYXR1cmUubmV3cy5lbmFibGVkIix0cnVlLCJoZXJvIix7Il8zOCI6NTEsIl81MiI6NTN9LCJudW1lcmkiLFszMiwzMywzNCwzNV0sImZvb3RlciIseyJfMjUiOjI2LCJfMjciOjI4LCJfMjkiOjE4LCJfMzAiOjE4LCJfMzEiOjE4fSwidGVsZWZvbm8iLCIrMzkgMDQzMiA2OTM1MTEiLCJlbWFpbCIsImluZm9AaWRlYWxzZXJ2aWNlLml0IiwiaGFzUHJpdmFjeVBvbGljeSIsImhhc1JlcG9ydFByaXZhY3lQb2xpY3kiLCJoYXNDb29raWVQb2xpY3kiLHsiXzM2Ijo0OCwiXzM4Ijo0OSwiXzQwIjo1MH0seyJfMzYiOjQ1LCJfMzgiOjQ2LCJfNDAiOjQ3fSx7Il8zNiI6NDIsIl8zOCI6NDMsIl80MCI6NDR9LHsiXzM2IjozNywiXzM4IjozOSwiXzQwIjo0MX0sImluZGV4IiwzLCJ0aXRvbG8iLCIyNTAiLCJkZXNjcml6aW9uZSIsIkkgY29tdW5pIGNoZSBzZXJ2aWFtbyBpbiB0dXR0byBpbCB0ZXJyaXRvcmlvIG5hemlvbmFsZSIsMiwiMi41TSIsIlRvbm5lbGxhdGUgZGkgcmlmaXV0aSBhbGwnYW5ubyBkZXN0aW5hdGkgYWwgcmVjdXBlcm8iLDEsIjc1JSIsImxhIG1lZGlhIGRpIHJhY2NvbHRhIGRpZmZlcmVuemlhdGEiLDAsIisxTSIsIklsIG51bWVybyBkaSBjaXR0YWRpbmkgc2Vydml0aSIsIk9nbmkgZ2lvcm5vLCBJZGVhbHNlcnZpY2UgZMOgIGZvcm1hIGFsbCdlY29ub21pYSBjaXJjb2xhcmUiLCJzb3R0b3RpdG9sbyIsIlNjb3ByaSB0dXR0ZSBsZSBpbmZvcm1hemlvbmkgdXRpbGkgcmlndWFyZGFudGkgaWwgc2Vydml6aW8gZGkgcmFjY29sdGEgZGlmZmVyZW56aWF0YSBuZWwgdHVvIENvbXVuZTogY2FsZW5kYXJpLCByZWdvbGUgZSBvcmFyaSBkaSByYWNjb2x0YSwgZG9jdW1lbnRpIGUgbW9kdWxpc3RpY2EsIG51bWVyaSB2ZXJkaSwgbm90aXppZSBlIG1vbHRvIGFsdHJvIGFuY29yYS4iLHsiXzU1Ijo1Nn0sImxuZyIsIml0IiwiZXJyb3IiLFsiU2FuaXRpemVkRXJyb3IiLDU5LDYwLC03XSwiRXJyb3IiLCJVbmV4cGVjdGVkIFNlcnZlciBFcnJvciIsWyJFcnJvclJlc3BvbnNlIiw2Miw2Myw2NF0sIk11bmljaXBhbGl0eSBub3QgZm91bmQiLDQwNCwiIl0K"
+    },
+    {
+      "key": "GET https://serviziambientali.idealservice.it/comuni/comune-inesistente/calendario.data 3fa29ebbf3",
+      "method": "GET",
+      "url": "https://serviziambientali.idealservice.it/comuni/comune-inesistente/calendario.data",
+      "final_url": "https://serviziambientali.idealservice.it/comuni/comune-inesistente/calendario.data?settimana=2027-02-08&tipologiaUtenza=domestica",
+      "body": "{\"params\":[[\"settimana\",\"2027-02-08\"],[\"tipologiaUtenza\",\"domestica\"]]}",
+      "status": 404,
+      "encoding": "utf-8",
+      "headers": {
+        "content-security-policy": "frame-ancestors 'self'",
+        "content-type": "text/x-script",
+        "date": "Tue, 22 Dec 2026 01:10:17 GMT",
+        "permissions-policy": "microphone=()",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "x-powered-by": "LunaLabs - Houston, we have a response",
+        "x-remix-response": "yes",
+        "transfer-encoding": "chunked"
+      },
+      "content_b64": "W3siXzEiOjIsIl8zIjo0LCJfNSI6NiwiXzciOjh9LCJjb211bmUtbGF5b3V0Iix7Il81NyI6NjF9LCJyb3V0ZXMvcG9ydGFsZS1wdWJibGljby9jYWxlbmRhcmlvIix7Il81NyI6NTh9LCJyb290Iix7Il85Ijo1NH0sInBvcnRhbGUtcHViYmxpY28tbGF5b3V0Iix7Il85IjoxMH0sImRhdGEiLHsiXzExIjoxMiwiXzEzIjoxNCwiXzE1IjoxNn0sImhvbWVwYWdlU2V0dGluZ3MiLHsiXzE5IjoyMCwiXzIxIjoyMiwiXzIzIjoyNH0sImNpdHRhZGlub0VuYWJsZWQiLGZhbHNlLCJmZWF0dXJlRmxhZ3MiLHsiXzE3IjoxOH0sImZlYXR1cmUubmV3cy5lbmFibGVkIix0cnVlLCJoZXJvIix7Il8zOCI6NTEsIl81MiI6NTN9LCJudW1lcmkiLFszMiwzMywzNCwzNV0sImZvb3RlciIseyJfMjUiOjI2LCJfMjciOjI4LCJfMjkiOjE4LCJfMzAiOjE4LCJfMzEiOjE4fSwidGVsZWZvbm8iLCIrMzkgMDQzMiA2OTM1MTEiLCJlbWFpbCIsImluZm9AaWRlYWxzZXJ2aWNlLml0IiwiaGFzUHJpdmFjeVBvbGljeSIsImhhc1JlcG9ydFByaXZhY3lQb2xpY3kiLCJoYXNDb29raWVQb2xpY3kiLHsiXzM2Ijo0OCwiXzM4Ijo0OSwiXzQwIjo1MH0seyJfMzYiOjQ1LCJfMzgiOjQ2LCJfNDAiOjQ3fSx7Il8zNiI6NDIsIl8zOCI6NDMsIl80MCI6NDR9LHsiXzM2IjozNywiXzM4IjozOSwiXzQwIjo0MX0sImluZGV4IiwzLCJ0aXRvbG8iLCIyNTAiLCJkZXNjcml6aW9uZSIsIkkgY29tdW5pIGNoZSBzZXJ2aWFtbyBpbiB0dXR0byBpbCB0ZXJyaXRvcmlvIG5hemlvbmFsZSIsMiwiMi41TSIsIlRvbm5lbGxhdGUgZGkgcmlmaXV0aSBhbGwnYW5ubyBkZXN0aW5hdGkgYWwgcmVjdXBlcm8iLDEsIjc1JSIsImxhIG1lZGlhIGRpIHJhY2NvbHRhIGRpZmZlcmVuemlhdGEiLDAsIisxTSIsIklsIG51bWVybyBkaSBjaXR0YWRpbmkgc2Vydml0aSIsIk9nbmkgZ2lvcm5vLCBJZGVhbHNlcnZpY2UgZMOgIGZvcm1hIGFsbCdlY29ub21pYSBjaXJjb2xhcmUiLCJzb3R0b3RpdG9sbyIsIlNjb3ByaSB0dXR0ZSBsZSBpbmZvcm1hemlvbmkgdXRpbGkgcmlndWFyZGFudGkgaWwgc2Vydml6aW8gZGkgcmFjY29sdGEgZGlmZmVyZW56aWF0YSBuZWwgdHVvIENvbXVuZTogY2FsZW5kYXJpLCByZWdvbGUgZSBvcmFyaSBkaSByYWNjb2x0YSwgZG9jdW1lbnRpIGUgbW9kdWxpc3RpY2EsIG51bWVyaSB2ZXJkaSwgbm90aXppZSBlIG1vbHRvIGFsdHJvIGFuY29yYS4iLHsiXzU1Ijo1Nn0sImxuZyIsIml0IiwiZXJyb3IiLFsiU2FuaXRpemVkRXJyb3IiLDU5LDYwLC03XSwiRXJyb3IiLCJVbmV4cGVjdGVkIFNlcnZlciBFcnJvciIsWyJFcnJvclJlc3BvbnNlIiw2Miw2Myw2NF0sIk11bmljaXBhbGl0eSBub3QgZm91bmQiLDQwNCwiIl0K"
+    }
+  ],
+  "expected_error": {
+    "type": "SourceArgumentNotFound",
+    "message": "We could not find values for the argument 'municipality' with the value 'comune-inesistente', Idealservice has no active collection calendar for this municipality on serviziambientali.idealservice.it, or the name does not match the one on the portal."
+  }
+}

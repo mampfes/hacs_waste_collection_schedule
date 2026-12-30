@@ -1,66 +1,34 @@
-from datetime import datetime
-from typing import Literal
+"""Lobbe App (lobbe.app).
 
-import requests
-from waste_collection_schedule import Collection, Icons
-from waste_collection_schedule.exceptions import (
-    SourceArgumentNotFoundWithSuggestions,
+Demonstrates: a four-step ``IcsSessionRetriever`` chain. A three-level cascade
+(state -> city -> street, each an AJAX lookup keyed off the previous id) is
+followed by one more AJAX call that mints the ICS *download URL*, which the
+retriever's feed request then fetches. The chain runs once per calendar year
+the schedule can span, so the legacy source's December quirk (also fetch next
+year) and its ids-gone-stale retry both come from the retriever: next year is
+best-effort, and it re-resolves the ids rather than reusing this year's.
+"""
+
+from typing import ClassVar, final
+
+from waste_collection_schedule import parsers
+from waste_collection_schedule import waste_types as wt
+from waste_collection_schedule.base_source import BaseSource
+from waste_collection_schedule.config_params import (
+    city,
+    street,
+    text_field,
 )
-from waste_collection_schedule.service.ICS import ICS
+from waste_collection_schedule.exceptions import SourceArgumentNotFoundWithSuggestions
+from waste_collection_schedule.field_terms import STATE
+from waste_collection_schedule.regions import region
+from waste_collection_schedule.service.ICS import IcsFeedsParser, IcsSessionRetriever
+from waste_collection_schedule.transformers import ICSTransformer
 
-TITLE = "Lobbe App"
-DESCRIPTION = "Source for Lobbe App."
-URL = "https://lobbe.app/"
-TEST_CASES = {
-    "Hessen Diemelsee Am Breuschelt": {
-        "state": "Hessen",
-        "city": "Diemelsee",
-        "street": "Am Breuschelt",
-    },
-    "Nordrhein-Westfalen Meschede Alte Henne": {
-        "state": "Nordrhein-Westfalen",
-        "city": "Meschede",
-        "street": "Alte Henne",
-    },
-    "Nordrhein-Westfalen Willebadessen Ächternstraße": {
-        "state": "Nordrhein-Westfalen",
-        "city": "Willebadessen",
-        "street": "Ächternstraße",
-    },
-}
+_API_URL = "https://lobbe.app/wp-admin/admin-ajax.php"
+_TYPES = {"gelber", "biobfall", "restabfall", "altpapier", "additional_types"}
 
-
-ICON_MAP = {
-    "restabfall": Icons.GENERAL_WASTE,
-    "Glass": Icons.GLASS,
-    "bioabfall": Icons.BIO_KITCHEN,
-    "altpapier": Icons.PAPER,
-    "gelber": Icons.RECYCLING,
-    "elektroschrott": Icons.ELECTRONICS,
-}
-
-STATES = Literal["Hessen", "Nordrhein-Westfalen"]
-
-
-API_URL = "https://lobbe.app/wp-admin/admin-ajax.php"
-TYPES = {"gelber", "biobfall", "restabfall", "altpapier", "additional_types"}
-
-
-def make_comparable(s: str) -> str:
-    return (
-        s.lower()
-        .replace(" ", "")
-        .replace("-", "")
-        .replace("str.", "straße")
-        .replace("ß", "ss")
-        .replace(".", "")
-        .replace(",", "")
-    )
-
-
-COUNTRY = "de"
-
-PLACES = {
+_PLACES = {
     "Hessen": [
         "Allendorf",
         "Bad Arolsen",
@@ -125,140 +93,145 @@ PLACES = {
 }
 
 
-EXTRA_INFO = [
-    {
-        "title": city,
-        "default_params": {"state": state, "city": city},
-    }
-    for state, cities in PLACES.items()
-    for city in cities
-]
+def _make_comparable(s: str) -> str:
+    return (
+        s.lower()
+        .replace(" ", "")
+        .replace("-", "")
+        .replace("str.", "straße")
+        .replace("ß", "ss")
+        .replace(".", "")
+        .replace(",", "")
+    )
 
 
-class Source:
-    def __init__(self, state: STATES, city: str, street: str):
-        self._state: str = state
-        self._city: str = city
-        self._street: str = street
-        self._ics = ICS()
+def _pick_id(level: str, argument: str):
+    """An ``extract`` matching the user's value against one AJAX dropdown.
 
-        self._state_id: int | None = None
-        self._state_name: str | None = None
-        self._city_id: int | None = None
-        self._city_name: str | None = None
-        self._street_id: int | None = None
-        self._street_name: str | None = None
+    The site answers each lookup with ``[{"id": ..., "text": ...}, ...]``; the
+    id and the site's own spelling of the name are both bound into the chain's
+    context, because the calendar request wants the pair.
+    """
 
-    @staticmethod
-    def _get_id(
-        action: str,
-        compare_to: str,
-        param_name: str,
-        params: dict[str, str | int] | None = None,
-    ) -> tuple[int, str]:
-        if params is None:
-            params = {}
-        params = {"action": action, **params}
-        original_compare_to = compare_to
-        compare_to = make_comparable(compare_to)
-        r = requests.get(API_URL, params=params)
-        r.raise_for_status()
-        data = r.json()
-        for d in data:
-            if make_comparable(d["text"]) == compare_to:
-                return d["id"], d["text"]
-
+    def extract(response, context) -> dict:
+        options = response.json()
+        wanted = _make_comparable(context[argument])
+        for option in options:
+            if _make_comparable(option["text"]) == wanted:
+                return {f"{level}_id": option["id"], f"{level}_text": option["text"]}
         raise SourceArgumentNotFoundWithSuggestions(
-            param_name,
-            original_compare_to,
-            [d["text"] for d in data],
+            argument, context[argument], [option["text"] for option in options]
         )
 
-    def _get_ids(self) -> None:
-        self._state_id, self._state_name = self._get_id("state", self._state, "state")
-        self._city_id, self._city_name = self._get_id(
-            "place", self._city, "city", {"id": self._state_id}
-        )
-        self._street_id, self._street_name = self._get_id(
-            "street", self._street, "street", {"id": self._city_id}
-        )
-
-    def fetch(self) -> list[Collection]:
-        now = datetime.now()
-        entries = self._fetch_year(now.year)
-        if now.month != 12:
-            return entries
-        try:
-            return entries + self._fetch_year(now.year + 1)
-        except Exception:
-            return entries
-
-    def _fetch_year(self, year: int) -> list[Collection]:
-        fresh_id = False
-        if self._street_id is None:
-            self._get_ids()
-            fresh_id = True
-        try:
-            return self._get_collections(year)
-        except Exception:
-            if fresh_id:
-                raise
-            self._get_ids()
-            return self._get_collections(year)
-
-    def _get_collections(self, year: int) -> list[Collection]:
-        params = {
-            "year[id]": 1,
-            "year[text]": year,
-            "state[id]": self._state_id,
-            "state[text]": self._state_name,
-            "place[id]": self._city_id,
-            "place[text]": self._city_name,
-            "street[id]": self._street_id,
-            "street[text]": self._street_name,
-            **dict.fromkeys(TYPES, 1),
-            "hours": 18,
-            "minutes": 00,
-            "action": "create_ical",
-        }
-        r = requests.get(API_URL, params=params)
-        r.raise_for_status()
-
-        ics_url = r.json()["url"]
-
-        r = requests.get(ics_url)
-        r.raise_for_status()
-
-        dates = self._ics.convert(r.text)
-        entries = []
-        for d in dates:
-            entries.append(
-                Collection(d[0], d[1], ICON_MAP.get(d[1].split()[0].lower()))
-            )
-        return entries
+    return extract
 
 
-def _print_extra_info() -> None:
-    params = {
-        "action": "state",
+def _ical_request(
+    state_id,
+    state_text,
+    place_id,
+    place_text,
+    street_id,
+    street_text,
+    year,
+    **_,
+) -> dict:
+    """Query minting one year's ICS download URL for the resolved address."""
+    return {
+        "year[id]": 1,
+        "year[text]": year,
+        "state[id]": state_id,
+        "state[text]": state_text,
+        "place[id]": place_id,
+        "place[text]": place_text,
+        "street[id]": street_id,
+        "street[text]": street_text,
+        **dict.fromkeys(_TYPES, 1),
+        "hours": 18,
+        "minutes": 0,
+        "action": "create_ical",
     }
-    r = requests.get(API_URL, params=params)
-    r.raise_for_status()
-
-    places: dict[str, list[str]] = {}
-
-    for state in r.json():
-        params = {"action": "place", "id": state["id"]}
-        if state["text"] not in places:
-            places[state["text"]] = []
-
-        r = requests.get(API_URL, params=params)
-        r.raise_for_status()
-        for place in r.json():
-            places[state["text"]].append(place["text"])
-
-    print(places, len(places))
 
 
-if __name__ == "__main__":
-    _print_extra_info()
+def _extra_info():
+    return [
+        region(city, state=state, city=city)
+        for state, cities in _PLACES.items()
+        for city in cities
+    ]
+
+
+@final
+class Source(BaseSource):
+    TITLE = "Lobbe App"
+    DESCRIPTION = "Source for Lobbe App."
+    URL = "https://lobbe.app/"
+    COUNTRY = "de"
+
+    TEST_CASES: ClassVar[dict] = {
+        "Hessen Diemelsee Am Breuschelt": {
+            "state": "Hessen",
+            "city": "Diemelsee",
+            "street": "Am Breuschelt",
+        },
+        "Nordrhein-Westfalen Meschede Alte Henne": {
+            "state": "Nordrhein-Westfalen",
+            "city": "Meschede",
+            "street": "Alte Henne",
+        },
+        "Nordrhein-Westfalen Willebadessen Ächternstraße": {
+            "state": "Nordrhein-Westfalen",
+            "city": "Willebadessen",
+            "street": "Ächternstraße",
+        },
+    }
+
+    PARAMS = (
+        text_field("state", term=STATE),
+        city(),
+        street(),
+    )
+
+    REGIONS = _extra_info
+
+    RAISE_ON_EMPTY = True
+
+    retrieve = IcsSessionRetriever(
+        steps=[
+            {
+                "url": _API_URL,
+                "params": {"action": "state"},
+                "extract": _pick_id("state", "state"),
+            },
+            {
+                "url": _API_URL,
+                "params": lambda state_id, **_: {"action": "place", "id": state_id},
+                "extract": _pick_id("place", "city"),
+            },
+            {
+                "url": _API_URL,
+                "params": lambda place_id, **_: {"action": "street", "id": place_id},
+                "extract": _pick_id("street", "street"),
+            },
+            {
+                "url": _API_URL,
+                "params": _ical_request,
+                "extract": lambda response, _: {"ics_url": response.json()["url"]},
+            },
+        ],
+        feed_url=lambda ics_url, **_: ics_url,
+    )
+
+    parse = IcsFeedsParser(parsers.IcsParser())
+
+    transform = ICSTransformer(
+        type_value_map={
+            "Restabfall": wt.GENERAL_WASTE,
+            "Bioabfall": wt.ORGANIC,
+            "Altpapier": wt.PAPER,
+            "Gelber Sack / Wertstofftonne": wt.RECYCLABLES,
+            "Elektroschrott": wt.ELECTRONICS,
+            "Schadstoffsammlung": wt.HAZARDOUS,
+            "Altreifensammlung": wt.OTHER,
+        }
+    )

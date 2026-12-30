@@ -1,0 +1,65 @@
+{
+  "recorded_at": "2026-12-27",
+  "interactions": [
+    {
+      "key": "GET https://wellington.govt.nz/handlers/RubbishCollectionStreetsHandler.ashx 4449fe2d87",
+      "method": "GET",
+      "url": "https://wellington.govt.nz/handlers/RubbishCollectionStreetsHandler.ashx",
+      "final_url": "https://wellington.govt.nz/handlers/RubbishCollectionStreetsHandler.ashx?term=Cheltenham+Terrace",
+      "body": "{\"params\":[[\"term\",\"Cheltenham Terrace\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "date": "Sun, 27 Dec 2026 21:28:08 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "55",
+        "cache-control": "no-cache, no-store",
+        "pragma": "no-cache",
+        "expires": "-1",
+        "server": "Microsoft-IIS/10.0",
+        "access-control-allow-origin": "https://search.wellington.govt.nz",
+        "access-control-allow-methods": "GET,PUT,POST,OPTIONS",
+        "access-control-allow-headers": "Content-Type",
+        "x-frame-options": "SAMEORIGIN",
+        "content-security-policy": "frame-ancestors 'self'",
+        "x-xss-protection": "1; mode=block",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+        "feature-policy": "accelerometer 'none'; camera 'none'; geolocation 'none'; gyroscope 'none'; magnetometer 'none'; microphone 'none'; payment 'none'; usb 'none'"
+      },
+      "content_b64": "W3sibGFiZWwiOiJDaGVsdGVuaGFtIFRlcnJhY2UsIE5ld2xhbmRzIiwidmFsdWUiOjY1NzV9XQ=="
+    },
+    {
+      "key": "GET https://wellington.govt.nz/~/ical/ cf54d7aa4b",
+      "method": "GET",
+      "url": "https://wellington.govt.nz/~/ical/",
+      "final_url": "https://wellington.govt.nz/~/ical/?type=recycling&streetId=6575&forDate=2026-12-27",
+      "body": "{\"params\":[[\"forDate\",\"2026-12-27\"],[\"streetId\",\"6575\"],[\"type\",\"recycling\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "date": "Sun, 27 Dec 2026 21:28:08 GMT",
+        "content-type": "text/calendar",
+        "content-length": "660",
+        "cache-control": "private",
+        "content-encoding": "gzip",
+        "vary": "Accept-Encoding",
+        "server": "Microsoft-IIS/10.0",
+        "set-cookie": "ASP.NET_SessionId=2tci4akp51uu23iw2ozmimgq; path=/; HttpOnly; SameSite=Lax",
+        "content-disposition": "attachment; filename=\"Rubbish and Recycling Calendar - Cheltenham Terrace.ics\"",
+        "access-control-allow-origin": "https://search.wellington.govt.nz",
+        "access-control-allow-methods": "GET,PUT,POST,OPTIONS",
+        "access-control-allow-headers": "Content-Type",
+        "x-frame-options": "SAMEORIGIN",
+        "content-security-policy": "frame-ancestors 'self'",
+        "x-xss-protection": "1; mode=block",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+        "feature-policy": "accelerometer 'none'; camera 'none'; geolocation 'none'; gyroscope 'none'; magnetometer 'none'; microphone 'none'; payment 'none'; usb 'none'"
+      },
+      "content_b64": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KUFJPRElEOi0vL2RkYXlzb2Z0d2FyZS5jb20vL05PTlNHTUwgRERheS5pQ2FsIDEuMC8vRU4NCkJFR0lOOlZFVkVOVA0KREVTQ1JJUFRJT046Q29sbGVjdGlvbiBpcyBmcm9tIDcuMDBhbS4gUHV0IG91dCB5b3VyIGdsYXNzIGNyYXRlIGZvciByZWN5Y2xpDQogbmcuDQpEVEVORDoyMDI2MTIyOFQwNzAwMDANCkRUU1RBTVA6MjAyNjEyMjdUMjEyODA4Wg0KRFRTVEFSVDoyMDI2MTIyOFQwNzAwMDANCkxPQ0FUSU9OOkNoZWx0ZW5oYW0gVGVycmFjZVwsIE5ld2xhbmRzDQpSUlVMRTpGUkVRPVdFRUtMWTtJTlRFUlZBTD0yDQpTRVFVRU5DRTowDQpTVU1NQVJZOkdsYXNzIGNyYXRlICYgUnViYmlzaCBDb2xsZWN0aW9uDQpVSUQ6YmM3Y2NhMDctZmI4Ni00NzM4LWI2MjktYjcyYTAzZmQ4YTFjDQpCRUdJTjpWQUxBUk0NCkFDVElPTjpEaXNwbGF5DQpERVNDUklQVElPTjpQbGFjZSB5b3VyIHJ1YmJpc2ggYW5kIHJlY3ljbGluZyBvbiB0aGUga2VyYiBmb3IgY29sbGVjdGlvbg0KVFJJR0dFUjotUFQxSA0KRU5EOlZBTEFSTQ0KRU5EOlZFVkVOVA0KQkVHSU46VkVWRU5UDQpERVNDUklQVElPTjpDb2xsZWN0aW9uIGlzIGZyb20gNy4wMGFtLiBQdXQgb3V0IHlvdXIgd2hlZWxpZSBiaW4gb3IgcmVjeWNsaW4NCiBnIGJhZ3MgZm9yIHJlY3ljbGluZy4NCkRURU5EOjIwMjcwMTA0VDA3MDAwMA0KRFRTVEFNUDoyMDI2MTIyN1QyMTI4MDhaDQpEVFNUQVJUOjIwMjcwMTA0VDA3MDAwMA0KTE9DQVRJT046Q2hlbHRlbmhhbSBUZXJyYWNlXCwgTmV3bGFuZHMNClJSVUxFOkZSRVE9V0VFS0xZO0lOVEVSVkFMPTINClNFUVVFTkNFOjANClNVTU1BUlk6V2hlZWxpZSBiaW4gb3IgcmVjeWNsaW5nIGJhZ3MgJiBSdWJiaXNoIENvbGxlY3Rpb24NClVJRDo1NmUyMzczYy0zYjE2LTRhNmQtODYzYS1jNWI1MDA1MTNhODENCkJFR0lOOlZBTEFSTQ0KQUNUSU9OOkRpc3BsYXkNCkRFU0NSSVBUSU9OOlBsYWNlIHlvdXIgcnViYmlzaCBhbmQgcmVjeWNsaW5nIG9uIHRoZSBrZXJiIGZvciBjb2xsZWN0aW9uDQpUUklHR0VSOi1QVDFIDQpFTkQ6VkFMQVJNDQpFTkQ6VkVWRU5UDQpFTkQ6VkNBTEVOREFSDQo="
+    }
+  ]
+}

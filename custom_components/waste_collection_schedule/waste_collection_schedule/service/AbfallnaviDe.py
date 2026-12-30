@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
-from datetime import datetime
-from typing import ClassVar
+from datetime import date, datetime
+from typing import TYPE_CHECKING, Any, ClassVar
 
 import requests
 
@@ -9,164 +9,12 @@ from waste_collection_schedule.exceptions import (
     SourceArgumentNotFoundWithSuggestions,
     SourceArgumentRequiredWithSuggestions,
 )
+from waste_collection_schedule.parsers import Parser
+from waste_collection_schedule.retrievers import RetrieverFunc
 
-SERVICE_DOMAINS = [
-    {
-        "title": "Stadt Aachen",
-        "url": "https://www.aachen.de",
-        "service_id": "aachen",
-    },
-    {
-        "title": "Abfallwirtschaft Stadt Nürnberg",
-        "url": "https://www.nuernberg.de/",
-        "service_id": "nuernberg",
-    },
-    {
-        "title": "Abfallwirtschaftsbetrieb Bergisch Gladbach",
-        "url": "https://www.bergischgladbach.de/",
-        "service_id": "aw-bgl2",
-    },
-    {
-        "title": "AWA Entsorgungs GmbH",
-        "url": "https://www.awa-gmbh.de/",
-        "service_id": "zew2",
-    },
-    {
-        "title": "AWG Kreis Warendorf",
-        "url": "https://www.awg-waf.de/",
-        "service_id": "krwaf",
-    },
-    {
-        "title": "Bergischer Abfallwirtschaftverbund",
-        "url": "https://www.bavweb.de/",
-        "service_id": "bav",
-    },
-    {
-        "title": "Kreis Coesfeld",
-        "url": "https://wbc-coesfeld.de/",
-        "service_id": "coe",
-    },
-    {
-        "title": "Stadt Cottbus",
-        "url": "https://www.cottbus.de/",
-        "service_id": "cottbus",
-    },
-    {
-        "title": "Dinslaken",
-        "url": "https://www.dinslaken.de/",
-        "service_id": "din",
-    },
-    {
-        "title": "Stadt Dorsten",
-        "url": "https://www.ebd-dorsten.de/",
-        "service_id": "dorsten",
-    },
-    {
-        "title": "EGW Westmünsterland",
-        "url": "https://www.egw.de/",
-        "service_id": "wml2",
-    },
-    {
-        "title": "Kreis Gütersloh GEG",
-        "url": "https://www.geg-gt.de/",
-        "service_id": "krwaf",
-    },
-    {
-        "title": "Halver",
-        "url": "https://www.halver.de/",
-        "service_id": "hlv",
-    },
-    {
-        "title": "Kreis Heinsberg",
-        "url": "https://www.kreis-heinsberg.de/",
-        "service_id": "krhs",
-    },
-    {
-        "title": "Kronberg im Taunus",
-        "url": "https://www.kronberg.de/",
-        "service_id": "kronberg",
-    },
-    {
-        "title": "MHEG Mülheim an der Ruhr",
-        "url": "https://www.mheg.de/",
-        "service_id": "muelheim",
-    },
-    {
-        "title": "Stadt Norderstedt",
-        "url": "https://www.betriebsamt-norderstedt.de/",
-        "service_id": "nds",
-    },
-    {
-        "title": "Kreis Pinneberg",
-        "url": "https://www.kreis-pinneberg.de/",
-        "service_id": "pi",
-    },
-    {
-        "title": "Gemeinde Roetgen",
-        "url": "https://www.roetgen.de/",
-        "service_id": "roe",
-    },
-    {
-        "title": "Stadt Solingen",
-        "url": "https://www.solingen.de/",
-        "service_id": "solingen",
-    },
-    {
-        "title": "STL Lüdenscheid",
-        "url": "https://www.stl-luedenscheid.de/",
-        "service_id": "stl",
-    },
-    {
-        "title": "GWA - Kreis Unna mbH",
-        "url": "https://www.gwa-online.de/",
-        "service_id": "unna",
-    },
-    {
-        "title": "Kreis Viersen",
-        "url": "https://www.kreis-viersen.de/",
-        "service_id": "viersen",
-    },
-    {
-        "title": "WBO Wirtschaftsbetriebe Oberhausen",
-        "url": "https://www.wbo-online.de/",
-        "service_id": "oberhausen",
-    },
-    {
-        "title": "ZEW Zweckverband Entsorgungsregion West",
-        "url": "https://zew-entsorgung.de/",
-        "service_id": "zew2",
-    },
-    #    {
-    #        "title": "'Stadt Straelen",
-    #        "url": "https://www.straelen.de/",
-    #        "service_id": "straelen",
-    #    },
-    {
-        "title": "Stadt Cuxhaven",
-        "url": "https://www.cuxhaven.de/",
-        "service_id": "cux",
-    },
-    {
-        "title": "Stadt Frankenthal",
-        "url": "https://www.frankenthal.de/",
-        "service_id": "frankenthal",
-    },
-    {
-        "title": "Abfallwirtschaftsverband Lippe",
-        "url": "https://www.abfall-lippe.de/",
-        "service_id": "awvlippe",
-    },
-    {
-        "title": "Gemeinde Kranenburg",
-        "url": "https://www.kranenburg.de/",
-        "service_id": "kranenburg",
-    },
-    {
-        "title": "Stadt Porta Westfalica",
-        "url": "https://www.portawestfalica.de/",
-        "service_id": "portawestfalica",
-    },
-]
+if TYPE_CHECKING:
+    from waste_collection_schedule.base_source import BaseSource
+
 
 DEFAULT_TIMEOUT = 20
 
@@ -179,10 +27,27 @@ class AbfallnaviDe:
         "frankenthal",
         "awvlippe",
         "kranenburg",
+        "mannheim",
     }
 
-    def __init__(self, service_domain):
+    # The source's field names, used as the ``argument`` of the errors below so
+    # the config flow can put the message and suggestions on the right form
+    # field. Defaults are abfallnavi_de's; a source naming its fields
+    # differently passes its own through AbfallnaviRetriever.
+    DEFAULT_ARGUMENTS: ClassVar = {
+        "service": "service",
+        "city": "ort",
+        "street": "strasse",
+        "house_number": "hausnummer",
+    }
+
+    def __init__(self, service_domain, known_services=None, arguments=None):
         self._service_domain = service_domain
+        self._arguments = {**self.DEFAULT_ARGUMENTS, **(arguments or {})}
+        # Valid service ids for the 404 "did you mean" suggestion. Supplied by
+        # the retriever from the source's REGIONS, so the provider registry
+        # lives in the source and this service module holds no provider list.
+        self._known_services = known_services or []
         if service_domain in self.SHARED_DOMAIN_SERVICES:
             self._service_url = (
                 f"https://abfallapp.regioit.de/abfall-app-{service_domain}/rest"
@@ -216,9 +81,9 @@ class AbfallnaviDe:
         r.encoding = "utf-8"  # requests doesn't guess the encoding correctly
         if r.status_code == 404:
             raise SourceArgumentNotFoundWithSuggestions(
-                "service",
+                self._arguments["service"],
                 self._service_domain,
-                [s["service_id"] for s in SERVICE_DOMAINS],
+                self._known_services,
             )
         r.raise_for_status()
         return r
@@ -238,12 +103,12 @@ class AbfallnaviDe:
         if not city_id:
             # NOTE: the "argument" passed to SourceArgumentNotFoundWithSuggestions
             # must match the corresponding Source.__init__ keyword exactly
-            # ("ort"), not some other internal name ("city"). The config flow
+            # (e.g. "ort"), not some other internal name. The config flow
             # UI matches errors/suggestions back to the form field by this
             # name; a mismatch means the UI silently fails to show any error
             # or suggestion to the user (see issue #4426).
             raise SourceArgumentNotFoundWithSuggestions(
-                "ort", city, list(cities.values())
+                self._arguments["city"], city, list(cities.values())
             )
         return city_id
 
@@ -262,14 +127,22 @@ class AbfallnaviDe:
             return list(streets.keys())
         if street is None:
             # NOTE: the "argument" must match the Source.__init__ keyword
-            # exactly ("strasse"), see comment in get_city_id above.
+            # exactly, see comment in get_city_id above.
             raise SourceArgumentRequiredWithSuggestions(
-                "strasse", "street is required of this city", list(streets.values())
+                self._arguments["street"],
+                "street is required of this city",
+                list(streets.values()),
             )
         matches = [id for id, name in streets.items() if name == street]
         if len(matches) == 0:
+            matches = [
+                id
+                for id, name in streets.items()
+                if name.casefold() == street.casefold()
+            ]
+        if len(matches) == 0:
             raise SourceArgumentNotFoundWithSuggestions(
-                "strasse", street, list(streets.values())
+                self._arguments["street"], street, list(streets.values())
             )
         return matches
 
@@ -291,16 +164,18 @@ class AbfallnaviDe:
             return next(iter(house_numbers.keys()))
         if house_number is None:
             # NOTE: the "argument" must match the Source.__init__ keyword
-            # exactly ("hausnummer"), see comment in get_city_id above.
+            # exactly, see comment in get_city_id above.
             raise SourceArgumentRequiredWithSuggestions(
-                "hausnummer",
+                self._arguments["house_number"],
                 "house number is required for this street",
                 list(house_numbers.values()),
             )
         house_number_id = self._find_in_inverted_dict(house_numbers, house_number)
         if house_number_id is None:
             raise SourceArgumentNotFoundWithSuggestions(
-                "hausnummer", house_number, list(house_numbers.values())
+                self._arguments["house_number"],
+                house_number,
+                list(house_numbers.values()),
             )
 
         return house_number_id
@@ -309,46 +184,93 @@ class AbfallnaviDe:
         waste_types = self._fetch_json("fraktionen")
         return {waste_type["id"]: waste_type["name"] for waste_type in waste_types}
 
-    def _get_dates(self, target, id, waste_types=None):
-        # retrieve collections
-        args = []
+    def _find_in_inverted_dict(self, mydict, value):
+        """Look ``value`` up by name: an exact match first, then ignoring case."""
+        inverted_dict = {v: k for k, v in mydict.items()}
+        if value in inverted_dict:
+            return inverted_dict[value]
+        if not isinstance(value, str):
+            return None
+        folded = {str(v).casefold(): k for k, v in mydict.items()}
+        return folded.get(value.casefold())
 
-        if waste_types is None:
-            waste_types = self.get_waste_types()
 
-        for f in waste_types.keys():
-            args.append(("fraktion", f))
+# --------------------------------------------------------------------------- #
+# Pipeline components (BaseSource architecture)
+#
+# regio iT / Abfallnavi resolves a place across several requests (city -> id,
+# street -> id, house -> id) before fetching the date feed, and the date feed
+# only carries a ``fraktionId`` that has to be decoded against a separate
+# ``fraktionen`` reference list. The split:
+#
+#     retrieve = AbfallnaviRetriever(service="service", city="city", ...)
+#     parse    = AbfallnaviParser()
+#
+# AbfallnaviRetriever performs the multi-request acquisition and returns the two
+# *raw* payloads it gathered, bundled: the ``termine`` feed and the ``fraktionen``
+# reference map. AbfallnaviParser does no I/O — it cross-references the two into
+# ``(date, label)`` rows. Acquisition (many requests) and interpretation stay
+# separate; a plain ICSTransformer then maps each label onto a canonical type.
+# --------------------------------------------------------------------------- #
 
-        results = self._fetch_json(f"{target}/{id}/termine", params=args)
 
-        return [
-            [
-                datetime.strptime(r["datum"], "%Y-%m-%d").date(),
-                waste_types[r["bezirk"]["fraktionId"]],
-            ]
-            for r in results
-        ]
+class AbfallnaviRetriever(RetrieverFunc):
+    """Resolve the place and return the raw ``termine`` feed + ``fraktionen`` map.
 
-    def get_dates_by_street_id(self, street_id):
-        return self._get_dates("strassen", street_id, waste_types=None)
+    Args are the ``source.params`` field names holding the regio iT service id,
+    the city, the street and (optionally) the house number. A source bound to
+    one service (a provider's own app) pins it with ``service_id`` instead, and
+    then need not declare a service field at all.
+    """
 
-    def get_dates_by_house_number_id(self, house_number_id):
-        return self._get_dates("hausnummern", house_number_id, waste_types=None)
+    def __init__(
+        self,
+        service: str = "service",
+        city: str = "city",
+        street: str = "street",
+        house_number: str = "house_number",
+        *,
+        service_id: str | None = None,
+    ):
+        self.service = service
+        self.city = city
+        self.street = street
+        self.house_number = house_number
+        self.service_id = service_id
 
-    def get_dates(self, city, street, house_number=None):
-        """Get dates by strings only for convenience."""
-        # find city_id
-        city_id = self.get_city_id(city)
+    def __call__(self, source: "BaseSource") -> dict[str, Any]:
+        params = source.params
+        # Valid service ids come from the source's own REGIONS (the registry
+        # lives in the source); passed in so the client can suggest them on a
+        # bad service id without this module holding a provider list. Resolved
+        # via the class (REGIONS may be a staticmethod, a plain function, or a
+        # list) so instance access does not bind ``self``.
+        regions: Any = getattr(type(source), "REGIONS", [])
+        if callable(regions):
+            regions = regions()
+        known_services = [r.params.get(self.service) for r in regions]
+        client = AbfallnaviDe(
+            self.service_id or params[self.service],
+            known_services=known_services,
+            arguments={
+                "service": self.service,
+                "city": self.city,
+                "street": self.street,
+                "house_number": self.house_number,
+            },
+        )
 
-        # find street_id
-        street_ids = self.get_street_ids(city_id, street)
+        city_id = client.get_city_id(params.get(self.city))
+        street_ids = client.get_street_ids(city_id, params.get(self.street))
+        fraktionen = client.get_waste_types()
 
-        dates = []
-        not_found_errors = []
+        termine: list[dict] = []
+        not_found_errors: list[SourceArgumentNotFoundWithSuggestions] = []
         for street_id in street_ids:
-            # find house_number_id (which is optional: not all house number do have an id)
             try:
-                house_number_id = self.get_house_number_id(street_id, house_number)
+                house_number_id = client.get_house_number_id(
+                    street_id, params.get(self.house_number)
+                )
             except SourceArgumentNotFoundWithSuggestions as e:
                 # Some providers split a single street name into multiple
                 # entries covering different house-number ranges (e.g. by
@@ -362,44 +284,51 @@ class AbfallnaviDe:
                     not_found_errors.append(e)
                     continue
                 raise
+            if house_number_id is not None:
+                target, object_id = "hausnummern", house_number_id
             else:
-                # return dates for specific house number of street if house
-                # number doesn't have an own id
-                if house_number_id is not None:
-                    dates += self.get_dates_by_house_number_id(house_number_id)
-                else:
-                    dates += self.get_dates_by_street_id(street_id)
+                target, object_id = "strassen", street_id
+            args = [("fraktion", fraktion_id) for fraktion_id in fraktionen]
+            termine += client._fetch_json(f"{target}/{object_id}/termine", params=args)
 
-        if not dates and not_found_errors:
-            # none of the split street entries contained the requested
-            # house number: raise with the combined suggestions from all
-            # of them
+        if not termine and not_found_errors:
+            # None of the split street entries contained the requested house
+            # number: raise with the combined suggestions from all of them.
             suggestions: list = []
             for err in not_found_errors:
                 for s in err.suggestions:
                     if s not in suggestions:
                         suggestions.append(s)
             raise SourceArgumentNotFoundWithSuggestions(
-                "hausnummer", house_number, suggestions
+                self.house_number, params.get(self.house_number), suggestions
             )
 
-        return dates
-
-    def _find_in_inverted_dict(self, mydict, value):
-        inverted_dict = dict(map(reversed, mydict.items()))
-        return inverted_dict.get(value)
+        return {"termine": termine, "fraktionen": fraktionen}
 
 
-def main():
-    aachen = AbfallnaviDe("aachen")
-    print(aachen.get_dates("Aachen", "Abteiplatz", "7"))
+class AbfallnaviParser(Parser["list[tuple[date, str]]"]):
+    """Decode the raw ``termine`` feed into ``(date, label)`` rows.
 
-    lindlar = AbfallnaviDe("bav")
-    print(lindlar.get_dates("Lindlar", "Aggerweg"))
+    Cross-references each entry's ``fraktionId`` against the ``fraktionen``
+    reference map gathered by the retriever. Does no I/O, so it runs standalone
+    against a cached ``{"termine": ..., "fraktionen": ...}`` fixture.
+    """
 
-    roe = AbfallnaviDe("roe")
-    print(roe.get_dates("Roetgen", "Am Sportplatz", "2"))
+    def __call__(
+        self, raw: dict[str, Any], source: "BaseSource | None" = None
+    ) -> list[tuple[date, str]]:
+        from waste_collection_schedule import response_shape
 
-
-if __name__ == "__main__":
-    main()
+        response_shape.expect(
+            isinstance(raw, dict) and "termine" in raw and "fraktionen" in raw,
+            source_name=response_shape.source_name(source),
+            detail="Abfallnavi response missing 'termine'/'fraktionen'",
+            raw=raw,
+        )
+        fraktionen = raw["fraktionen"]
+        rows: list[tuple[date, str]] = []
+        for entry in raw["termine"]:
+            collection_date = datetime.strptime(entry["datum"], "%Y-%m-%d").date()
+            label = fraktionen.get(entry["bezirk"]["fraktionId"], "")
+            rows.append((collection_date, label))
+        return rows
