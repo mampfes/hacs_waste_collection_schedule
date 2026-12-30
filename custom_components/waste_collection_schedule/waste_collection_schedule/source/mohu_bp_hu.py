@@ -12,7 +12,8 @@ of them, and none for the others.
 
 The endpoint prints the garden waste for every week of the year, though it is only
 collected in its season: in 2026 from 2 March to 11 December, says
-https://mohubudapest.hu. The dates outside March to November are left out.
+https://mohubudapest.hu/kerti-zoldhulladek-gyujtes.html. The dates outside 1 March
+to 11 December are left out.
 """
 
 import datetime
@@ -113,8 +114,8 @@ def _years(_source: BaseSource, _address: Any) -> list[int]:
 
 
 def _in_season(record: dict[str, Any], _source: BaseSource | None) -> bool:
-    month = int(record["collectionDate"][5:7])
-    return record["wasteStream"] != _GARDEN or 3 <= month <= 11
+    day = record["collectionDate"][5:10]
+    return record["wasteStream"] != _GARDEN or "03-01" <= day <= "12-11"
 
 
 @final
@@ -173,13 +174,13 @@ class Source(BaseSource):
             "Choose your district (its postcode, e.g. 1114), street and house "
             "number as the calendar at https://mohu.hu/hu/hulladeknaptar writes them. "
             "`verify` is no longer used.\n\n"
-            "Garden waste is given from March to November."
+            "Garden waste is given from 1 March to 11 December."
         ),
         "hu": (
             "Add meg a kerületedet (az irányítószámával, például 1114), az utcát és a "
             "házszámot úgy, ahogy a https://mohu.hu/hu/hulladeknaptar oldalon lévő "
             "naptár írja. A `verify` beállítást a forrás már nem használja.\n\n"
-            "A zöldhulladék dátumai márciustól novemberig szerepelnek."
+            "A zöldhulladék dátumai március 1. és december 11. között szerepelnek."
         ),
     }
 
