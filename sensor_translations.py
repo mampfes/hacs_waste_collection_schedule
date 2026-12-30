@@ -241,17 +241,17 @@ CUSTOMIZE_UI_HINTS = {
 CUSTOM_TEMPLATE_HINTS = {
     "en": "While a custom state template is set, it replaces the state text and Language has no effect on that sensor.",
     "de": "Solange eine eigene Statusvorlage gesetzt ist, ersetzt sie den Statustext und Sprache wirkt bei diesem Sensor nicht.",
-    "fr": "Tant qu’un modèle d’état personnalisé est défini, il remplace le texte d’état et la langue n’a aucun effet sur ce capteur.",
+    "fr": "Tant qu’un modèle d’état personnalisé est défini, il remplace le texte d’état et la langue n’a aucun effet sur ce capteur.",  # codespell:ignore remplace
     "it": "Finché è impostato un modello di stato personalizzato, sostituisce il testo dello stato e la lingua non ha effetto su questo sensore.",
     "nl": "Zolang een eigen statussjabloon is ingesteld, vervangt dat de statustekst en heeft Taal geen effect op deze sensor.",
     "sl": "Dokler je nastavljena predloga stanja po meri, nadomesti besedilo stanja in jezik ne vpliva na ta senzor.",
     "da": "Så længe en brugerdefineret tilstandsskabelon er angivet, erstatter den statusteksten, og Sprog har ingen virkning på denne sensor.",
     "fi": "Niin kauan kuin mukautettu tilamalli on asetettu, se korvaa tilan tekstin eikä kielellä ole vaikutusta tähän anturiin.",
-    "sv": "Så länge en egen tillståndsmall är angiven ersätter den tillståndstexten och Språk har ingen effekt på den här sensorn.",
+    "sv": "Så länge en egen tillståndsmall är angiven ersätter den tillståndstexten och Språk har ingen effekt på den här sensorn.",  # codespell:ignore effekt
     "nb": "Så lenge en egendefinert tilstandsmal er angitt, erstatter den tilstandsteksten og Språk har ingen virkning på denne sensoren.",
     "sk": "Kým je nastavená vlastná šablóna stavu, nahrádza text stavu a jazyk na tento senzor nemá vplyv.",
-    "hr": "Dok je postavljen prilagođeni predložak stanja, zamjenjuje tekst stanja i jezik ne utječe na ovaj senzor.",
-    "pl": "Dopóki ustawiony jest własny szablon stanu, zastępuje on tekst stanu, a język nie ma wpływu na ten czujnik.",
+    "hr": "Dok je postavljen prilagođeni predložak stanja, zamjenjuje tekst stanja i jezik ne utječe na ovaj senzor.",  # codespell:ignore tekst
+    "pl": "Dopóki ustawiony jest własny szablon stanu, zastępuje on tekst stanu, a język nie ma wpływu na ten czujnik.",  # codespell:ignore tekst
     "es": "Mientras haya una plantilla de estado personalizada, sustituye al texto del estado y el idioma no afecta a este sensor.",
     "eu": "Egoera-txantiloi pertsonalizatua ezarrita dagoen bitartean, hark ordezten du egoeraren testua eta hizkuntzak ez du eraginik sentsore honetan.",
     "hu": "Amíg egyéni állapotsablon van beállítva, az helyettesíti az állapot szövegét, a nyelv pedig nem hat erre az érzékelőre.",
