@@ -38427,6 +38427,9 @@
           "action": "Ekintza",
           "types": "Hondakin motak",
           "kind": "Sentsore mota"
+        },
+        "data_description": {
+          "language": "Egoera-txantiloi pertsonalizatua ezarrita dagoen bitartean, hark ordezten du egoeraren testua eta hizkuntzak ez du eraginik sentsore honetan."
         }
       },
       "sensor_advanced": {
@@ -38436,6 +38439,9 @@
           "value_template": "Egoera-txantiloi pertsonalizatua",
           "date_template": "Data-txantiloi pertsonalizatua",
           "color": "Kolorea (#RRGGBB; hutsik = lehenetsia)"
+        },
+        "data_description": {
+          "value_template": "Egoera-txantiloi pertsonalizatua ezarrita dagoen bitartean, hark ordezten du egoeraren testua eta hizkuntzak ez du eraginik sentsore honetan."
         }
       }
     },

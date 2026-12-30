@@ -38420,6 +38420,9 @@
           "action": "Akcia",
           "types": "Druhy odpadu",
           "kind": "Typ senzora"
+        },
+        "data_description": {
+          "language": "Kým je nastavená vlastná šablóna stavu, nahrádza text stavu a jazyk na tento senzor nemá vplyv."
         }
       },
       "sensor_advanced": {
@@ -38429,6 +38432,9 @@
           "value_template": "Vlastná šablóna stavu",
           "date_template": "Vlastná šablóna dátumu",
           "color": "Farba (#RRGGBB; predvolená pri prázdnom poli)"
+        },
+        "data_description": {
+          "value_template": "Kým je nastavená vlastná šablóna stavu, nahrádza text stavu a jazyk na tento senzor nemá vplyv."
         }
       },
       "waste_types": {

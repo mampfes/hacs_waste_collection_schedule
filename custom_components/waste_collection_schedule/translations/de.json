@@ -38425,6 +38425,9 @@
           "action": "Aktion",
           "types": "Abfallarten",
           "kind": "Sensorart"
+        },
+        "data_description": {
+          "language": "Solange eine eigene Statusvorlage gesetzt ist, ersetzt sie den Statustext und Sprache wirkt bei diesem Sensor nicht."
         }
       },
       "sensor_advanced": {
@@ -38434,6 +38437,9 @@
           "value_template": "Eigene Statusvorlage",
           "date_template": "Eigene Datumsvorlage",
           "color": "Farbe (#RRGGBB; leer = Standard)"
+        },
+        "data_description": {
+          "value_template": "Solange eine eigene Statusvorlage gesetzt ist, ersetzt sie den Statustext und Sprache wirkt bei diesem Sensor nicht."
         }
       },
       "waste_types": {

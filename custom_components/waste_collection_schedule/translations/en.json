@@ -38508,6 +38508,9 @@
           "action": "Action",
           "types": "Waste types",
           "kind": "Sensor kind"
+        },
+        "data_description": {
+          "language": "While a custom state template is set, it replaces the state text and Language has no effect on that sensor."
         }
       },
       "sensor_advanced": {
@@ -38517,6 +38520,9 @@
           "value_template": "Custom state template",
           "date_template": "Custom date template",
           "color": "Color (#RRGGBB; empty = default)"
+        },
+        "data_description": {
+          "value_template": "While a custom state template is set, it replaces the state text and Language has no effect on that sensor."
         }
       },
       "waste_types": {

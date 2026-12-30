@@ -38420,6 +38420,9 @@
           "action": "Radnja",
           "types": "Vrste otpada",
           "kind": "Vrsta senzora"
+        },
+        "data_description": {
+          "language": "Dok je postavljen prilagođeni predložak stanja, zamjenjuje tekst stanja i jezik ne utječe na ovaj senzor."
         }
       },
       "sensor_advanced": {
@@ -38429,6 +38432,9 @@
           "value_template": "Prilagođeni predložak stanja",
           "date_template": "Prilagođeni predložak datuma",
           "color": "Boja (#RRGGBB; zadana ako je prazno)"
+        },
+        "data_description": {
+          "value_template": "Dok je postavljen prilagođeni predložak stanja, zamjenjuje tekst stanja i jezik ne utječe na ovaj senzor."
         }
       },
       "waste_types": {

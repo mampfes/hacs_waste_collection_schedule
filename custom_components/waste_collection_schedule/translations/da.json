@@ -38426,6 +38426,9 @@
           "action": "Handling",
           "types": "Affaldstyper",
           "kind": "Sensortype"
+        },
+        "data_description": {
+          "language": "Så længe en brugerdefineret tilstandsskabelon er angivet, erstatter den statusteksten, og Sprog har ingen virkning på denne sensor."
         }
       },
       "sensor_advanced": {
@@ -38435,6 +38438,9 @@
           "value_template": "Brugerdefineret tilstandsskabelon",
           "date_template": "Brugerdefineret datoskabelon",
           "color": "Farve (#RRGGBB; tom = standard)"
+        },
+        "data_description": {
+          "value_template": "Så længe en brugerdefineret tilstandsskabelon er angivet, erstatter den statusteksten, og Sprog har ingen virkning på denne sensor."
         }
       },
       "waste_types": {

@@ -38677,6 +38677,9 @@
           "action": "Action",
           "types": "Types de déchets",
           "kind": "Type de capteur"
+        },
+        "data_description": {
+          "language": "Tant qu’un modèle d’état personnalisé est défini, il remplace le texte d’état et la langue n’a aucun effet sur ce capteur."
         }
       },
       "sensor_advanced": {
@@ -38686,6 +38689,9 @@
           "value_template": "Modèle d’état personnalisé",
           "date_template": "Modèle de date personnalisé",
           "color": "Couleur (#RRGGBB ; vide = valeur par défaut)"
+        },
+        "data_description": {
+          "value_template": "Tant qu’un modèle d’état personnalisé est défini, il remplace le texte d’état et la langue n’a aucun effet sur ce capteur."
         }
       },
       "waste_types": {

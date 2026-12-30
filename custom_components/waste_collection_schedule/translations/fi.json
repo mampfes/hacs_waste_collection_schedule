@@ -38432,6 +38432,9 @@
           "action": "Toiminto",
           "types": "Jätelajit",
           "kind": "Anturin tyyppi"
+        },
+        "data_description": {
+          "language": "Niin kauan kuin mukautettu tilamalli on asetettu, se korvaa tilan tekstin eikä kielellä ole vaikutusta tähän anturiin."
         }
       },
       "sensor_advanced": {
@@ -38441,6 +38444,9 @@
           "value_template": "Mukautettu tilamalli",
           "date_template": "Mukautettu päivämäärämalli",
           "color": "Väri (#RRGGBB; tyhjä = oletus)"
+        },
+        "data_description": {
+          "value_template": "Niin kauan kuin mukautettu tilamalli on asetettu, se korvaa tilan tekstin eikä kielellä ole vaikutusta tähän anturiin."
         }
       }
     },

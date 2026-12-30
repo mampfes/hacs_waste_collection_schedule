@@ -38420,6 +38420,9 @@
           "action": "Akcja",
           "types": "Rodzaje odpadów",
           "kind": "Typ sensora"
+        },
+        "data_description": {
+          "language": "Dopóki ustawiony jest własny szablon stanu, zastępuje on tekst stanu, a język nie ma wpływu na ten czujnik."
         }
       },
       "sensor_advanced": {
@@ -38429,6 +38432,9 @@
           "value_template": "Własny szablon stanu",
           "date_template": "Własny szablon daty",
           "color": "Kolor (#RRGGBB; pusty = domyślny)"
+        },
+        "data_description": {
+          "value_template": "Dopóki ustawiony jest własny szablon stanu, zastępuje on tekst stanu, a język nie ma wpływu na ten czujnik."
         }
       },
       "waste_types": {

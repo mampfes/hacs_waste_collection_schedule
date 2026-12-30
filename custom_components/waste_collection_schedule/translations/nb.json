@@ -38433,6 +38433,9 @@
           "action": "Handling",
           "types": "Avfallstyper",
           "kind": "Sensortype"
+        },
+        "data_description": {
+          "language": "Så lenge en egendefinert tilstandsmal er angitt, erstatter den tilstandsteksten og Språk har ingen virkning på denne sensoren."
         }
       },
       "sensor_advanced": {
@@ -38442,6 +38445,9 @@
           "value_template": "Egendefinert tilstandsmal",
           "date_template": "Egendefinert datomal",
           "color": "Farge (#RRGGBB; tomt = standard)"
+        },
+        "data_description": {
+          "value_template": "Så lenge en egendefinert tilstandsmal er angitt, erstatter den tilstandsteksten og Språk har ingen virkning på denne sensoren."
         }
       }
     },

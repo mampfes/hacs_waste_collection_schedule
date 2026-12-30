@@ -38427,6 +38427,9 @@
           "action": "Acción",
           "types": "Tipos de residuo",
           "kind": "Tipo de sensor"
+        },
+        "data_description": {
+          "language": "Mientras haya una plantilla de estado personalizada, sustituye al texto del estado y el idioma no afecta a este sensor."
         }
       },
       "sensor_advanced": {
@@ -38436,6 +38439,9 @@
           "value_template": "Plantilla de estado personalizada",
           "date_template": "Plantilla de fecha personalizada",
           "color": "Color (#RRGGBB; vacío = predeterminado)"
+        },
+        "data_description": {
+          "value_template": "Mientras haya una plantilla de estado personalizada, sustituye al texto del estado y el idioma no afecta a este sensor."
         }
       }
     },

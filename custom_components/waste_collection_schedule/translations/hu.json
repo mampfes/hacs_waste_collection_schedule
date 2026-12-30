@@ -38433,6 +38433,9 @@
           "action": "Művelet",
           "types": "Hulladékfajták",
           "kind": "Érzékelő típusa"
+        },
+        "data_description": {
+          "language": "Amíg egyéni állapotsablon van beállítva, az helyettesíti az állapot szövegét, a nyelv pedig nem hat erre az érzékelőre."
         }
       },
       "sensor_advanced": {
@@ -38442,6 +38445,9 @@
           "value_template": "Egyéni állapotsablon",
           "date_template": "Egyéni dátumsablon",
           "color": "Szín (#RRGGBB; üres = alapértelmezett)"
+        },
+        "data_description": {
+          "value_template": "Amíg egyéni állapotsablon van beállítva, az helyettesíti az állapot szövegét, a nyelv pedig nem hat erre az érzékelőre."
         }
       }
     },

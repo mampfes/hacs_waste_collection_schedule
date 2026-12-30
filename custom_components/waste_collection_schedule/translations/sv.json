@@ -38433,6 +38433,9 @@
           "action": "Åtgärd",
           "types": "Avfallstyper",
           "kind": "Sensortyp"
+        },
+        "data_description": {
+          "language": "Så länge en egen tillståndsmall är angiven ersätter den tillståndstexten och Språk har ingen effekt på den här sensorn."
         }
       },
       "sensor_advanced": {
@@ -38442,6 +38445,9 @@
           "value_template": "Egen tillståndsmall",
           "date_template": "Egen datummall",
           "color": "Färg (#RRGGBB; tomt = standard)"
+        },
+        "data_description": {
+          "value_template": "Så länge en egen tillståndsmall är angiven ersätter den tillståndstexten och Språk har ingen effekt på den här sensorn."
         }
       }
     },

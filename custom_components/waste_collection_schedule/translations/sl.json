@@ -38424,6 +38424,9 @@
           "action": "Dejanje",
           "types": "Vrste odpadkov",
           "kind": "Vrsta senzorja"
+        },
+        "data_description": {
+          "language": "Dokler je nastavljena predloga stanja po meri, nadomesti besedilo stanja in jezik ne vpliva na ta senzor."
         }
       },
       "sensor_advanced": {
@@ -38433,6 +38436,9 @@
           "value_template": "Predloga stanja po meri",
           "date_template": "Predloga datuma po meri",
           "color": "Barva (#RRGGBB; prazno = privzeto)"
+        },
+        "data_description": {
+          "value_template": "Dokler je nastavljena predloga stanja po meri, nadomesti besedilo stanja in jezik ne vpliva na ta senzor."
         }
       },
       "waste_types": {

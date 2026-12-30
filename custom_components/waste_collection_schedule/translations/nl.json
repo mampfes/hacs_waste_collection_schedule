@@ -38426,6 +38426,9 @@
           "action": "Actie",
           "types": "Afvaltypen",
           "kind": "Sensortype"
+        },
+        "data_description": {
+          "language": "Zolang een eigen statussjabloon is ingesteld, vervangt dat de statustekst en heeft Taal geen effect op deze sensor."
         }
       },
       "sensor_advanced": {
@@ -38435,6 +38438,9 @@
           "value_template": "Eigen statussjabloon",
           "date_template": "Eigen datumsjabloon",
           "color": "Kleur (#RRGGBB; leeg = standaard)"
+        },
+        "data_description": {
+          "value_template": "Zolang een eigen statussjabloon is ingesteld, vervangt dat de statustekst en heeft Taal geen effect op deze sensor."
         }
       },
       "waste_types": {
