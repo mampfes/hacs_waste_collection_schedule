@@ -1,79 +1,152 @@
+"""STKH Sopron és Térsége Nonprofit Kft. (Sopron, Hungary).
+
+STKH serves Sopron and about 225 settlements in north-western Hungary.
+Each has a page under https://stkh.hu/hulladeknaptar/ with its calendars as PDFs:
+one a half-year or year, and in the towns one per waste type or a street list
+beside it. The settlements come from the site's own index (WordPress' REST
+interface, a hundred to a page), so nothing has to be updated here when a new
+calendar or settlement is added. Next year's calendars are read as soon as they
+are linked.
+
+:mod:`~waste_collection_schedule.service.StkhCalendar` describes the layouts.
+
+Only printed dates are given. Most calendars name nothing but a weekday for the mixed
+waste, so it is left out there.
+"""
+
 from typing import ClassVar, final
 
+from waste_collection_schedule import retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import text_field
-from waste_collection_schedule.parsers import PdfTextParser
-from waste_collection_schedule.preprocessors import TextGroupedDates
-from waste_collection_schedule.retrievers import HttpGetRetriever
+from waste_collection_schedule.config_params import (
+    district,
+    municipality,
+    street,
+    text_field,
+)
+from waste_collection_schedule.service import StkhCalendar as stkh
+from waste_collection_schedule.service.HuCalendarGrid import GREEN, MIXED, SELECTIVE
 from waste_collection_schedule.transformers import ICSTransformer
 
-# Demonstrates: a text-PDF calendar read by parsers.PdfTextParser and fanned out
-# by preprocessors.TextGroupedDates. STKH (Sopron és Térsége, Hungary) publishes
-# one PDF per municipality whose text layer is a tabular schedule: each waste-type
-# row lists full MM.DD. dates per month, and the calendar year is stated once in
-# the heading. The parser returns the page text unchanged, TextGroupedDates splits
-# it into one segment per waste-type label and pairs every date in that segment
-# with the label, and a plain ICSTransformer maps each Hungarian label onto a
-# canonical WasteType. Nothing here is source-specific but the labels and the two
-# patterns.
-#
-# The mixed/residual waste (vegyes) is a fixed weekly recurrence stated only in
-# prose ("Vegyes hulladékgyűjtési nap: kedd"), not as dated table rows, so it is
-# out of scope here; this source covers the two date-bearing rows (selective and
-# green waste) that the text layer pairs explicitly with dates.
+_INDEX_URL = "https://stkh.hu/wp-json/wp/v2/settlements"
+_PER_PAGE = 100
 
-# Hungarian table row labels, exactly as printed in the PDF text layer.
-_TYPE_VALUE_MAP = {
-    "szelektív": wt.RECYCLABLES,
-    "zöldhulladék": wt.GARDEN_WASTE,
-}
+
+def _index_page(number: int) -> retrievers.Lookup:
+    """One page of the settlement index; only asked for after a full one."""
+    return retrievers.Lookup(
+        _INDEX_URL,
+        params=lambda *_, **__: {
+            "per_page": _PER_PAGE,
+            "page": number,
+            "_fields": "title,link",
+        },
+        when=lambda *pages, url=None, **_: (
+            not url and (not pages or len(pages[-1] or ()) == _PER_PAGE)
+        ),
+        pick=stkh.settlements,
+    )
 
 
 @final
 class Source(BaseSource):
     TITLE = "STKH Sopron és Térsége Nonprofit Kft."
     DESCRIPTION = (
-        "Waste collection schedule for municipalities served by STKH "
-        "(Sopron és Térsége), Hungary, published as a per-municipality PDF."
+        "Source for STKH waste calendars: Sopron and about 225 settlements in "
+        "north-western Hungary."
     )
     URL = "https://www.stkh.hu"
     COUNTRY = "hu"
     SOURCE_CODEOWNERS: ClassVar[list] = ["@markvp"]
     RAISE_ON_EMPTY = True
 
+    WASTE_TYPES: ClassVar[list] = [wt.GENERAL_WASTE, wt.RECYCLABLES, wt.GARDEN_WASTE]
+
     TEST_CASES: ClassVar[dict] = {
+        "Újkér": {"municipality": "Újkér"},
         "Újkér 2027": {
             "url": "https://stkh.hu/wp-content/uploads/2026/12/9472_Ujker_Hulladeknaptar2027.pdf"
         },
+        "Répcelak": {"municipality": "repcelak"},
+        "Kőszeg Bem József u.": {"municipality": "Kőszeg", "street": "Bem József u."},
+        "Szentgotthárd Kossuth Lajos utca Z1": {
+            "municipality": "Szentgotthárd",
+            "street": "Kossuth Lajos utca",
+            "district": "Z1",
+        },
+        "Kapuvár Akácfa utca": {"municipality": "Kapuvár", "street": "Akácfa utca"},
     }
 
-    PARAMS = (text_field("url", "Calendar PDF URL"),)
+    ERROR_TEST_CASES: ClassVar[dict] = {
+        "Unknown settlement": {"municipality": "Szeged"},
+        "Unknown street": {"municipality": "Kőszeg", "street": "Nincsilyen utca"},
+    }
+
+    PARAMS = (
+        municipality(optional=True),
+        street(optional=True),
+        district(optional=True),
+        # The only parameter there was; still read where it is set.
+        text_field("url", "Calendar PDF URL", optional=True),
+    )
 
     HOWTO: ClassVar[dict] = {
         "en": (
-            "Find your municipality's waste calendar (hulladéknaptár) PDF on "
-            "https://stkh.hu/hulladeknaptar/, then enter the direct PDF link as the "
-            "'Calendar PDF URL' value. A new PDF is published each year, so the link "
-            "has to be updated every year."
+            "Enter your settlement as listed on https://stkh.hu/hulladeknaptar/ "
+            "(accents optional). New calendars are found by themselves.\n\n"
+            "In the towns enter your street too, as the calendar's street list writes "
+            "it: Bük, Celldömölk, Ják, Kapuvár, Körmend, Kőszeg, Sárvár, "
+            "Sopron, Szentgotthárd and Vép. If a waste type's list does not name your "
+            "street, that waste type has no dates.\n\n"
+            "'District' is only needed where a street is in several rounds: the round's "
+            "code ('V2' mixed, 'SZ1' selective, 'Z1' garden waste), several separated "
+            "by ';'. Leave it empty at first; the error message lists the codes.\n\n"
+            "Mixed waste is only included where the calendar prints its dates: Bük, "
+            "Celldömölk, Ják, Körmend, Kőszeg, Sárvár, Szentgotthárd and Vép. Elsewhere "
+            "the calendar names a weekday only; you can add it with the 'static' "
+            "source.\n\n"
+            "The link to the calendar PDF is not needed any more. A link set earlier is still "
+            "read, but only has the dates of its own year."
         ),
         "hu": (
-            "Keresd meg a településed hulladéknaptárát (PDF) a "
-            "https://stkh.hu/hulladeknaptar/ oldalon, majd a PDF közvetlen linkjét "
-            "másold be az „URL” mezőbe. A naptár évente új PDF-ben jelenik meg, ezért "
-            "a linket minden évben frissíteni kell."
+            "A települést úgy írd be, ahogy a https://stkh.hu/hulladeknaptar/ oldalon "
+            "szerepel (az ékezetek elhagyhatók). Az új naptárakat a forrás magától "
+            "megtalálja.\n\n"
+            "A városokban az utcát is add meg, úgy, ahogy a naptár utcalistája írja: "
+            "Bük, Celldömölk, Ják, Kapuvár, Körmend, Kőszeg, Sárvár, Sopron, "
+            "Szentgotthárd és Vép. Ha valamelyik hulladékfajta listájában nincs benne "
+            "az utcád, annak a hulladékfajtának nem lesznek dátumai.\n\n"
+            "A „Körzet” csak annál az utcánál kell, amelyik több körzetben is szerepel: "
+            "ilyenkor a körzet jelét írd be („V2” vegyes, „SZ1” szelektív, „Z1” "
+            "zöldhulladék), több esetén pontosvesszővel elválasztva. Először hagyd "
+            "üresen, a hibaüzenet felsorolja a lehetséges jeleket.\n\n"
+            "A vegyes hulladék csak ott szerepel, ahol a naptár a dátumait is kiírja: "
+            "Bük, Celldömölk, Ják, Körmend, Kőszeg, Sárvár, Szentgotthárd és Vép. "
+            "Máshol a naptár csak a hét napját írja, ott a „static” forrással veheted "
+            "fel.\n\n"
+            "A naptár PDF-jének linkjére már nincs szükség. A korábban beállított "
+            "link továbbra is működik, de csak a saját évének dátumai vannak benne."
         ),
     }
 
-    retrieve = HttpGetRetriever(url=lambda url: url)
-    parse = PdfTextParser(min_chars=200)
-
-    # A full MM.DD. date cell ("01.26."), and the calendar year printed once in
-    # the heading ("2026. évi hulladéknaptár").
-    preprocess = TextGroupedDates(
-        keys=_TYPE_VALUE_MAP,
-        date_pattern=r"\b(?P<month>\d{2})\.(?P<day>\d{2})\.",
-        year_pattern=r"(\d{4})\.\s*évi",
+    retrieve = retrievers.FanOutRetriever(
+        prepare=retrievers.Chain(
+            *(_index_page(number) for number in range(1, 5)),
+            retrievers.Lookup(
+                stkh.settlement_page,
+                when=lambda *_, url=None, **__: not url,
+                pick=stkh.calendar_links,
+            ),
+        ),
+        targets=lambda source, context: context[-1] or [source.params["url"]],
+        fetch=retrievers.Request(lambda link, context, **_: link),
     )
-
-    transform = ICSTransformer(type_value_map=_TYPE_VALUE_MAP)
+    parse = stkh.SettlementCalendarParser()
+    transform = ICSTransformer(
+        type_value_map={
+            MIXED: wt.GENERAL_WASTE,
+            SELECTIVE: wt.RECYCLABLES,
+            GREEN: wt.GARDEN_WASTE,
+        }
+    )
