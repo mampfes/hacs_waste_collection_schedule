@@ -469,7 +469,7 @@ most cases and is trivial when it does not.
 
 ## Pull requests
 
-- Base every PR on `release/3.0.0`, never `master`.
+- Base every PR on `master`.
 - Tag every PR with the **3.0.0 milestone**.
 - **Stack the next batch on the last one** rather than waiting for a merge. It
   is what lets each batch extend the components the previous batch added
@@ -479,7 +479,7 @@ most cases and is trivial when it does not.
   alarmed by it. Squashing puts one new commit upstream while the stacked
   branch still carries the originals: same tree, different SHAs, so git reports
   a conflict on every line. Fix it with
-  `git rebase --onto upstream/release/3.0.0 <old-base>`, which drops the
+  `git rebase --onto upstream/master <old-base>`, which drops the
   already-merged commits cleanly because the trees match. There is normally
   nothing to resolve by hand. Only a squash that included review edits will
   need real merging.
