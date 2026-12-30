@@ -19824,6 +19824,37 @@
           "street": "Názov vašej ulice."
         }
       },
+      "args_mohu_agglomeracio_hu": {
+        "title": "Konfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "district": "Okres",
+          "municipality": "Obec",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
+          "district": "Váš okres alebo časť obce.",
+          "municipality": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa.",
+          "street": "Názov vašej ulice."
+        }
+      },
+      "reconfigure_mohu_agglomeracio_hu": {
+        "title": "Znovu nakonfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "district": "Okres",
+          "municipality": "Obec",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "district": "Váš okres alebo časť obce.",
+          "municipality": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa.",
+          "street": "Názov vašej ulice."
+        }
+      },
       "args_mohumiskolc_hu": {
         "title": "Konfigurovať zdroj",
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
@@ -20031,10 +20062,16 @@
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
         "data": {
           "calendar_title": "Názov kalendára",
-          "url": "URL"
+          "district": "Okres",
+          "municipality": "Obec",
+          "street": "Ulica",
+          "url": "Url"
         },
         "data_description": {
-          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom."
+          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
+          "district": "Váš okres alebo časť obce.",
+          "municipality": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa.",
+          "street": "Názov vašej ulice."
         }
       },
       "reconfigure_stkh_hu": {
@@ -20042,9 +20079,16 @@
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
         "data": {
           "calendar_title": "Názov kalendára",
-          "url": "URL"
+          "district": "Okres",
+          "municipality": "Obec",
+          "street": "Ulica",
+          "url": "Url"
         },
-        "data_description": {}
+        "data_description": {
+          "district": "Váš okres alebo časť obce.",
+          "municipality": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa.",
+          "street": "Názov vašej ulice."
+        }
       },
       "args_szegedihulladek_hu": {
         "title": "Konfigurovať zdroj",
