@@ -13,6 +13,13 @@ from waste_collection_schedule.service.AchieveForms import (
 from waste_collection_schedule.transformers import RowTransformer
 
 _HOSTNAME = "eastherts-self.achieveservice.com"
+# The bin form's page, which embeds the ticket its lookup requires.
+_FORM_PAGE = (
+    f"https://{_HOSTNAME}/en/AchieveForms/?form_uri=sandbox-publish://"
+    "AF-Process-98782935-6101-4962-9a55-5923e76057b6/"
+    "AF-Stage-dcd0ec18-dfb4-496a-a266-bd8fadaa28a7/definition.json"
+    "&redirectlink=/en&cancelRedirectLink=/en&consentMessage=yes"
+)
 # "<Bin>NextDate" is "Wednesday 11th November" (no year): its next occurrence.
 _NEXT_DATE = date_parsers.without_ordinals(date_parsers.next_weekday("%A %d %B"))
 # "<Bin>LastDateRaw" is an ISO timestamp ("2026-11-04T06:00:00+00:00"); only its
@@ -51,7 +58,7 @@ class Source(BaseSource):
 
     retrieve = AchieveFormsRetriever(
         hostname=_HOSTNAME,
-        service_page="Bins___When_are_my_Bin_Collection_days",
+        initial_url=_FORM_PAGE,
         steps=[
             LookupStep(
                 "6accfd6441228",
