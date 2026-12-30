@@ -235,6 +235,28 @@ CUSTOMIZE_UI_HINTS = {
     ),
 }
 
+# Home Assistant renders data_description under its field. A custom state
+# template replaces the rendered state, so "State text" and "Language" have no
+# effect on that sensor while one is set; the form never said so (#8815).
+CUSTOM_TEMPLATE_HINTS = {
+    "en": "While a custom state template is set, it replaces the state text and Language has no effect on that sensor.",
+    "de": "Solange eine eigene Statusvorlage gesetzt ist, ersetzt sie den Statustext und Sprache wirkt bei diesem Sensor nicht.",
+    "fr": "Tant qu’un modèle d’état personnalisé est défini, il remplace le texte d’état et la langue n’a aucun effet sur ce capteur.",
+    "it": "Finché è impostato un modello di stato personalizzato, sostituisce il testo dello stato e la lingua non ha effetto su questo sensore.",
+    "nl": "Zolang een eigen statussjabloon is ingesteld, vervangt dat de statustekst en heeft Taal geen effect op deze sensor.",
+    "sl": "Dokler je nastavljena predloga stanja po meri, nadomesti besedilo stanja in jezik ne vpliva na ta senzor.",
+    "da": "Så længe en brugerdefineret tilstandsskabelon er angivet, erstatter den statusteksten, og Sprog har ingen virkning på denne sensor.",
+    "fi": "Niin kauan kuin mukautettu tilamalli on asetettu, se korvaa tilan tekstin eikä kielellä ole vaikutusta tähän anturiin.",
+    "sv": "Så länge en egen tillståndsmall är angiven ersätter den tillståndstexten och Språk har ingen effekt på den här sensorn.",
+    "nb": "Så lenge en egendefinert tilstandsmal er angitt, erstatter den tilstandsteksten og Språk har ingen virkning på denne sensoren.",
+    "sk": "Kým je nastavená vlastná šablóna stavu, nahrádza text stavu a jazyk na tento senzor nemá vplyv.",
+    "hr": "Dok je postavljen prilagođeni predložak stanja, zamjenjuje tekst stanja i jezik ne utječe na ovaj senzor.",
+    "pl": "Dopóki ustawiony jest własny szablon stanu, zastępuje on tekst stanu, a język nie ma wpływu na ten czujnik.",
+    "es": "Mientras haya una plantilla de estado personalizada, sustituye al texto del estado y el idioma no afecta a este sensor.",
+    "eu": "Egoera-txantiloi pertsonalizatua ezarrita dagoen bitartean, hark ordezten du egoeraren testua eta hizkuntzak ez du eraginik sentsore honetan.",
+    "hu": "Amíg egyéni állapotsablon van beállítva, az helyettesíti az állapot szövegét, a nyelv pedig nem hat erre az érzékelőre.",
+}
+
 
 def apply_customize_reset_translations(translations, language):
     """Keep reset and color controls shared across setup and options UI."""
@@ -895,3 +917,13 @@ def apply_sensor_translations(translations, language):
     errors = translations.setdefault("exceptions", {})
     for key in ("type_unavailable", "custom_template_required"):
         errors[key] = {"message": ui[key]}
+    # A custom state template replaces the rendered state, so "State text" and
+    # "Language" have no effect on that sensor while one is set. The form never
+    # said so (#8815, where the maintainer asked for the hint).
+    custom_template_hint = CUSTOM_TEMPLATE_HINTS.get(
+        language, CUSTOM_TEMPLATE_HINTS["en"]
+    )
+    options["edit_sensor"]["data_description"] = {"language": custom_template_hint}
+    options["sensor_advanced"]["data_description"] = {
+        "value_template": custom_template_hint
+    }
