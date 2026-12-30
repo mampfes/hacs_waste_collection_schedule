@@ -339,6 +339,12 @@ def recurring_from_anchor(
     advanced to the first occurrence on/after ``after``, then ``count`` dates
     ``step`` apart are returned.
     """
+    if step <= datetime.timedelta(0):
+        # A zero step never reaches ``after`` and a negative one walks away
+        # from it, so both spin here forever. Reject them like
+        # :func:`recurring_within` does.
+        raise ValueError("step must be positive")
+
     after = after or datetime.date.today()
     current = anchor
     while current < after:
