@@ -4173,6 +4173,8 @@ def test_bulky_days_are_read_from_their_own_section_only() -> None:
         (D(2027, 5, 4), BULKY, None, "2027. május 4-5."),
     ]
     assert bulky_days("Lomtalanítás időpontra\nHulladékudvar\n") == []
+
+
 def _bulky_page(year: int, *rows: tuple[str, str], status: int = 200):
     cells = "".join(f"<tr><td>{a}</td><td><p>{b}</p></td></tr>" for a, b in rows)
     return SimpleNamespace(
