@@ -38396,7 +38396,7 @@
       "invalid_weekdays": "Formato del giorno della settimana non valido. Si prega di fornire uno (MO, TU, WE, TH, FR, SA, SU) o un dizionario come MO: 1.",
       "invalid_source": "Non hai selezionato una fonte. Si prega di selezionare una fonte valida.",
       "fetch_error": "La fonte ha restituito una risposta non valida: \"{fetch_error_message}\". Si prega di controllare gli argomenti forniti e riprovare.",
-      "fetch_empty": "La fonte ha restituito una risposta vuota. Si prega di controllare gli argomenti forniti e riprovare.",
+      "fetch_empty": "Non sono state trovate date per le prossime raccolte. Controlla i dati inseriti. Se sono corretti, il gestore potrebbe non aver ancora pubblicato le prossime date. Succede spesso a cavallo tra un anno e l’altro.",
       "invalid_template": "Il modello non è valido. Si prega di controllare la sintassi e riprovare.",
       "skip_additional": "Non è possibile saltare il corrente e aggiungere sensori aggiuntivi allo stesso tempo.",
       "name_exists": "Il nome del sensore esiste già. Si prega di scegliere un nome diverso.",

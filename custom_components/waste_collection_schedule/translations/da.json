@@ -38397,7 +38397,7 @@
       "invalid_source": "Du har ikke valgt en kilde. Vælg venligst en gyldig kilde.",
       "fetch_error": "Kilden returnerede et ugyldigt svar: \"{fetch_error_message}\". Tjek venligst dine argumenter og prøv igen.",
       "invalid_arg": "Argumentet er ugyldigt: \"{invalid_arg_message}\"",
-      "fetch_empty": "Kilden returnerede et tomt svar. Tjek venligst dine argumenter og prøv igen.",
+      "fetch_empty": "Der blev ikke fundet nogen kommende afhentninger. Tjek de indtastede oplysninger. Hvis de er korrekte, har dit renovationsselskab måske endnu ikke offentliggjort de næste datoer. Det sker ofte omkring årsskiftet.",
       "invalid_template": "Skabelonen er ugyldig. Tjek venligst din syntax og prøv igen.",
       "skip_additional": "Du kan ikke springe den nuværende og tilføje flere sensorer på samme tid.",
       "name_exists": "Sensor navnet findes allerede. Vælg venligst et andet navn.",

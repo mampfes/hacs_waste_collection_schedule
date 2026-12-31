@@ -38391,6 +38391,7 @@
       }
     },
     "error": {
+      "fetch_empty": "Aucune collecte à venir n’a été trouvée. Vérifiez les informations saisies. Si elles sont correctes, le service de collecte n’a peut-être pas encore publié les prochaines dates. C’est fréquent en fin et en début d’année.",
       "invalid_sensor": "Vérifiez les paramètres du capteur, les modèles et la couleur #RRGGBB.",
       "invalid_waste_type_mode": "Choisissez un mode de type de déchet valide.",
       "waste_type_selection_conflict": "Modifiez la vue d’ensemble ou utilisez la sélection avancée, mais pas les deux à la fois."
