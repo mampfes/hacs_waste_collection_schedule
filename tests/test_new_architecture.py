@@ -1876,6 +1876,26 @@ class TestDeclaredRequests:
         assert request(source) is None
         source.session.get.assert_not_called()
 
+    def test_request_optional_gives_nothing_when_it_fails(self, caplog):
+        from curl_cffi.requests import RequestsError
+        from curl_cffi.requests.exceptions import HTTPError
+        from waste_collection_schedule import retrievers
+
+        source = self._source()
+        request = retrievers.Request(
+            lambda target, *_, **__: f"https://x/{target}",
+            optional=lambda target, *_, **__: target == "old",
+        )
+        source.session.get.return_value.raise_for_status.side_effect = HTTPError("404")
+        assert request(source, "old") is None
+        assert "Left out https://x/old: 404" in caplog.text
+        with pytest.raises(HTTPError):
+            request(source, "new")
+        source.session.get.side_effect = RequestsError("timed out")
+        assert request(source, "old") is None
+        with pytest.raises(RequestsError):
+            request(source, "new")
+
     def test_request_retry_if_asks_once_more(self):
         from waste_collection_schedule import retrievers
 

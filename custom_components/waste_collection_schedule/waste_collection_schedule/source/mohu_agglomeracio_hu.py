@@ -119,7 +119,10 @@ class Source(BaseSource):
     retrieve = retrievers.FanOutRetriever(
         prepare=retrievers.Lookup(mohu.settlement_page, pick=mohu.calendar_links),
         targets=lambda source, links: links,
-        fetch=retrievers.Request(lambda link, links, **_: link),
+        fetch=retrievers.Request(
+            lambda link, links, **_: link,
+            optional=lambda link, links, **_: mohu.has_only_old_lists(link),
+        ),
     )
     parse = mohu.CalendarParser()
     transform = ICSTransformer(

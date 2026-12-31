@@ -4029,6 +4029,57 @@ def test_mohu_budapest_a_name_that_fits_two_streets_is_not_paired() -> None:
     assert calendar.mixed_weekday("Bem József utca", None) is None
 
 
+def test_mohu_budapest_survives_without_the_old_street_lists(tmp_path: Path) -> None:
+    from waste_collection_schedule.source.mohu_agglomeracio_hu import Source
+
+    from tests.cassette import replaying
+
+    recorded = Path("tests/fixtures/mohu_agglomeracio_hu/budakal_sz.json")
+    cassette = json.loads(recorded.read_text(encoding="utf-8"))
+    [old] = [i for i in cassette["interactions"] if "_2025_II.pdf" in i["url"]]
+    old["status"] = 404
+    broken = tmp_path / "broken.json"
+    broken.write_text(json.dumps(cassette), encoding="utf-8")
+
+    def dates(path: Path) -> dict[str, set[datetime.date]]:
+        with replaying(str(path)):
+            found = Source(**Source.TEST_CASES["Budakalász"]).fetch()
+        types = {entry.type for entry in found}
+        return {t: {e.date for e in found if e.type == t} for t in types}
+
+    whole = dates(recorded)
+    assert whole.pop("General Waste")
+    assert dates(broken) == whole
+
+
+def test_mohu_budapest_sector_is_checked_in_the_latest_calendar_only(
+    monkeypatch,
+) -> None:
+    from waste_collection_schedule.service import MohuBpCalendar as mohu
+
+    def read(layout, year: int):
+        # The round moved from Monday to Tuesday.
+        day, monday = {2026: (0, D(2026, 5, 4)), 2027: (1, D(2027, 5, 3))}[year]
+        calendar = mohu.Calendar(mixed_days={day, 4})
+        calendar.rounds[""] = {(monday, mohu.SELECTIVE)}
+        return calendar
+
+    monkeypatch.setattr(mohu, "read_calendar", read)
+    monkeypatch.setattr(mohu.CalendarParser, "_layout", lambda self, item: [item])
+    pages = [SimpleNamespace(url=f"/2000_Naptár{year}.pdf") for year in (2026, 2027)]
+
+    def parsed(sector: str) -> list[datetime.date]:
+        params = {"street": "Fő utca", "district": None, "waste_sector": sector}
+        events = mohu.CalendarParser()(pages, SimpleNamespace(params=params))
+        assert sum(event.title == mohu.SELECTIVE for event in events) == 2
+        return [event.date for event in events if event.title == mohu.MIXED]
+
+    assert {date.year for date in parsed("Kedd")} == {2027}
+    assert {date.year for date in parsed("Péntek")} == {2026, 2027}
+    with pytest.raises(SourceArgumentNotFoundWithSuggestions):
+        parsed("Hétfő")
+
+
 def _mohu_words(*lines: tuple[float, list[tuple[float, str]]]):
     from waste_collection_schedule.parsers import PdfTextFragment
 

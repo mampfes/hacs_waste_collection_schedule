@@ -113,19 +113,29 @@ class Calendar:
     mixed_days: set[int] = field(default_factory=set)
 
     def mixed_weekday(
-        self, street: str | None, district: str | None, sector: str | None = None
+        self,
+        street: str | None,
+        district: str | None,
+        sector: str | None = None,
+        *,
+        strict: bool = True,
     ) -> int | None:
         """The mixed waste's weekday at one address, ``None`` where it is not clear.
 
-        A weekday chosen as the ``sector`` goes before the lists.
+        A weekday chosen as the ``sector`` goes before the lists. Without ``strict``
+        one the calendar does not name is passed over, as in :meth:`rows`.
         """
         if sector:
-            return lookups.resolve(
-                {WEEKDAYS[day]: day for day in sorted(self.mixed_days)},
-                sector,
-                argument="waste_sector",
-                normalize=lookups.normalize_loose,
-            )
+            try:
+                return lookups.resolve(
+                    {WEEKDAYS[day]: day for day in sorted(self.mixed_days)},
+                    sector,
+                    argument="waste_sector",
+                    normalize=lookups.normalize_loose,
+                )
+            except SourceArgumentNotFoundWithSuggestions:
+                if strict:
+                    raise
         if self.mixed is not None:
             return self.mixed
         if self.mixed_rounds:
@@ -790,7 +800,9 @@ class CalendarParser(Parser["list[IcsEvent]"]):
                 and calendar.mixed_days == old.mixed_days
             ):
                 calendar.mixed_streets = old.mixed_streets
-            weekday = calendar.mixed_weekday(*address, params.get("waste_sector"))
+            weekday = calendar.mixed_weekday(
+                *address, params.get("waste_sector"), strict=latest
+            )
             if weekday is not None:
                 events |= {(date, MIXED) for date in _every(weekday, year)}
         return [IcsEvent(date, kind) for date, kind in sorted(events)]
@@ -814,6 +826,11 @@ def year_of(url: str) -> int:
     if len(years) != 1:
         raise ValueError(f"no single year in {url}")
     return int(years.pop())
+
+
+def has_only_old_lists(url: str) -> bool:
+    """Whether a calendar is read for its lists only; the dates do without it."""
+    return year_of(url) == _OLD_LISTS
 
 
 def _file_name(url: str) -> str:
