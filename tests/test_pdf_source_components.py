@@ -4097,3 +4097,25 @@ def test_stkh_links_are_this_half_year_and_next_year_without_bulky_waste() -> No
         f"{base}/acsad-2026-felev-2.pdf",
         f"{base}/1_Acsad_Hulladeknaptar2027.pdf",
     ]
+
+
+def test_sidebar_line_ending_in_a_dash_is_not_part_of_a_district() -> None:
+    # Szeged 6728: "(Baktó–" / "Béketelep –" / "Kombinált köz)" beside the rows.
+    import cassette
+    from fixtures_support import fixture_path
+    from waste_collection_schedule.service.HuCalendarGrid import read_document
+
+    path = Path(fixture_path("szegedihulladek_hu", "Szeged 6728 Baktó"))
+    recorded = json.loads(path.read_text())["interactions"]
+    item = next(item for item in recorded if "/media/" in item["url"])
+    response = cassette.CassetteResponse(item)
+    layout = parsers.PdfWordLayoutParser(include_strokes=True)(response)[0]
+    document = read_document(layout, "")
+    assert document.unsupported is None
+    green = {g for _when, kind, g in document.rows if kind == "Zöldhulladék"}
+    assert green == {
+        "Baktó",
+        "Baktói kiskertek, Béketelep",
+        "Kombinált köz",
+        "Gyula telep, Bajai út",
+    }
