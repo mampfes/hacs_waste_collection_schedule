@@ -43791,9 +43791,9 @@
     },
     {
       "title": "Gmina G\u00f3rno",
-      "module": "ics",
+      "module": "gorno_pl",
       "default_params": {},
-      "id": "ics_gorno_pl"
+      "id": "gorno_pl"
     },
     {
       "title": "Gmina i Miasto Dzierzgo\u0144",
