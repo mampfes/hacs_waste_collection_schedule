@@ -38426,7 +38426,7 @@
       "invalid_source": "Je hebt geen bron geselecteerd. Selecteer een geldige bron.",
       "fetch_error": "De bron gaf een ongeldig antwoord: \"{fetch_error_message}\". Controleer de opgegeven argumenten en probeer het opnieuw.",
       "invalid_arg": "Argument is ongeldig: \"{invalid_arg_message}\"",
-      "fetch_empty": "De bron gaf een leeg antwoord. Controleer de opgegeven argumenten en probeer het opnieuw.",
+      "fetch_empty": "Er zijn geen komende ophaaldagen gevonden. Controleer de ingevulde gegevens. Als ze kloppen, heeft de afvalinzamelaar de volgende ophaaldagen mogelijk nog niet gepubliceerd. Dit komt vaak voor rond de jaarwisseling.",
       "invalid_template": "De template is ongeldig. Controleer de syntax en probeer het opnieuw.",
       "skip_additional": "Je kunt de huidige sensor niet overslaan en tegelijk extra sensoren toevoegen.",
       "name_exists": "De sensornaam bestaat al. Kies een andere naam.",
