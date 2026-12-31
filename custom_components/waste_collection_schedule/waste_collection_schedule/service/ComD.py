@@ -46,7 +46,7 @@ class ComdCategoryLookup:
 
     Args:
         municipality: the municipality's slug in the COM-D URL
-            (``sroda-slaska-gmina``).
+            (``sroda-slaska-2027r-gmina``).
         argument: the config param holding the locality slug.
     """
 
