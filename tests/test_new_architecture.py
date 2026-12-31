@@ -2858,6 +2858,16 @@ class TestRiSKommunalComponents:
         assert calls["n"] == 2
         assert [t for _, t in rows] == ["Restmüll", "Bioabfall"]
 
+    def test_reithia_at_cleaner_strips_waste_suffixes(self):
+        from waste_collection_schedule.source import reithia_at
+
+        assert reithia_at._clean_type("Restmüll 14tägig") == "Restmüll"
+        assert reithia_at._clean_type("Restmüll + Reither Kogel") == "Restmüll"
+        assert (
+            reithia_at._clean_type("Problemstoffsammlung am Recyclinghof")
+            == "Problemstoffsammlung"
+        )
+
     def test_parser_filters_by_zone_from_params(self):
         from waste_collection_schedule.service import RiSKommunalAT as R
 
