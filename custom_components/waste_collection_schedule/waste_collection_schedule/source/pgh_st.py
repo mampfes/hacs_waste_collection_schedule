@@ -16,6 +16,17 @@ from waste_collection_schedule.transformers import ICSTransformer
 _parse = date_parsers.for_format("%m-%d-%Y")
 
 
+def _date(value):
+    """A ``"1-6-2027"`` text, or ``None`` for one that is not a date.
+
+    In winter the yard waste field holds ``"Not yet scheduled"``.
+    """
+    try:
+        return _parse(value)
+    except ValueError:
+        return None
+
+
 def _url(house_number, street_name, zipcode, **_) -> str:
     street_name = quote(str(street_name).replace(".", "").strip())
     return f"https://pgh.st/locate/{house_number}/{street_name}/{zipcode}"
@@ -55,7 +66,7 @@ class Source(BaseSource):
                 "next_recycling_date": "Recycling",
                 "next_yard_date": "Yard Waste",
             },
-            parse_date=lambda value: _parse(value) if value else None,
+            parse_date=_date,
         ),
     )
     transform = ICSTransformer(
