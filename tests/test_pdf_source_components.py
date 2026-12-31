@@ -3038,6 +3038,64 @@ def test_marked_pdf_missing_unmarked_holiday_is_opt_in(allow_missing):
             _marked_parser()(response)
 
 
+def _delkom_urls(day: str, municipality: str) -> list[str]:
+    from waste_collection_schedule.source import delkom_hu
+
+    base = "https://delkom.hu/letoltes/hulladeknaptar"
+    links = (
+        f"<a href='{base}/Kisdobsza.pdf'>Kisdobsza</a>"
+        f"<a href='{base}-nov1/kisdobsza.pdf'>Kisdobsza – november 1-jétől</a>"
+        f"<a href='{base}/2027/Kisdobsza.pdf'>Kisdobsza &#8211; 2027</a>"
+        f"<a href='{base}/Kisdobsza-puszta.pdf'>Kisdobsza-puszta</a>"
+    )
+    page = SimpleNamespace(
+        url="https://delkom.hu/", json=lambda: [{"content": {"rendered": links}}]
+    )
+    with freeze_time(day):
+        urls = delkom_hu._calendars(page, municipality=municipality)
+    return [url.removeprefix(base) for url in urls]
+
+
+def test_delkom_reads_next_year_beside_this_year_and_then_alone() -> None:
+    notice = "-nov1/kisdobsza.pdf"
+    assert _delkom_urls("2026-12-31", "Kisdobsza") == [
+        "/Kisdobsza.pdf",
+        "/2027/Kisdobsza.pdf",
+        notice,
+    ]
+    assert _delkom_urls("2027-01-01", "kisdobsza") == ["/2027/Kisdobsza.pdf", notice]
+    assert _delkom_urls("2027-01-01", "Kisdobsza-puszta") == ["/Kisdobsza-puszta.pdf"]
+
+
+def test_pecs_star_marks_a_collection_point_and_not_a_part_of_the_street() -> None:
+    from waste_collection_schedule.parsers import PdfVector, PdfWordLayout
+    from waste_collection_schedule.service.HuCalendarGrid import _row_streets
+
+    rows = [
+        ("7628", ["KISKERTI DŰLŐ *", "(Gyűjtőpont: Pacca dűlő vége, konténer)"]),
+        ("7691", ["BOGÁNCS DŰLŐ *", "Szőlőhegy egy része konténeres /7 db 1100"]),
+        ("7635", ["ABALIGETI ÚT"]),
+    ]
+    lines, vectors = [], []
+    for index, (code, names) in enumerate(rows):
+        top = 500 - 40 * index
+        lines.append(parsers.PdfTextFragment(0, code, 45, top - 20))
+        lines.append(parsers.PdfTextFragment(0, "kedd, péntek", 300, top - 20))
+        lines += [
+            parsers.PdfTextFragment(0, name, 110, top - 12 - 10 * i)
+            for i, name in enumerate(names)
+        ]
+    for y in range(500, 370, -40):
+        vectors.append(PdfVector(0, 30, y, 800, y + 1, None, None))
+    found = _row_streets(PdfWordLayout(lines, [], vectors))
+    assert found is not None
+    assert [(entry.name, entry.partial) for entry in found] == [
+        ("KISKERTI DŰLŐ", False),
+        ("BOGÁNCS DŰLŐ", True),
+        ("ABALIGETI ÚT", False),
+    ]
+
+
 def test_marked_pdf_never_ignores_a_collection_marker_without_its_day_number():
     response = SimpleNamespace(content=_marked_calendar_pdf(omitted=(1, 26)))
     with pytest.raises(ValueError, match="Collection marker has no printed day"):
@@ -4099,59 +4157,64 @@ def test_stkh_links_are_this_half_year_and_next_year_without_bulky_waste() -> No
     ]
 
 
-def _delkom_urls(day: str, municipality: str) -> list[str]:
-    from waste_collection_schedule.source import delkom_hu
-
-    base = "https://delkom.hu/letoltes/hulladeknaptar"
-    links = (
-        f"<a href='{base}/Kisdobsza.pdf'>Kisdobsza</a>"
-        f"<a href='{base}-nov1/kisdobsza.pdf'>Kisdobsza – november 1-jétől</a>"
-        f"<a href='{base}/2027/Kisdobsza.pdf'>Kisdobsza &#8211; 2027</a>"
-        f"<a href='{base}/Kisdobsza-puszta.pdf'>Kisdobsza-puszta</a>"
+def _bulky_page(year: int, *rows: tuple[str, str], status: int = 200):
+    cells = "".join(f"<tr><td>{a}</td><td><p>{b}</p></td></tr>" for a, b in rows)
+    return SimpleNamespace(
+        status_code=status,
+        url="https://mohubudapest.hu/ii-keruleti-lomtalanitasi-korzetek.html",
+        text=f"<table><tr><td>Lomkikészítés napja {year} - II. kerület</td></tr>{cells}</table>",
+        raise_for_status=lambda: None,
     )
-    page = SimpleNamespace(
-        url="https://delkom.hu/", json=lambda: [{"content": {"rendered": links}}]
+
+
+def _bulky_days(page, sector=None):
+    from waste_collection_schedule.service.MohuBpBulky import BulkyDaysParser
+
+    source = SimpleNamespace(params={"bulky_sector": sector})
+    return [r["collectionDate"] for r in BulkyDaysParser()(page, source)]
+
+
+def test_budapest_bulky_waste_is_the_day_of_the_sector() -> None:
+    page = _bulky_page(
+        2027, ("3. körzet:", "augusztus 6., péntek"), ("4. körzet:", "május 13, szerda")
     )
-    with freeze_time(day):
-        urls = delkom_hu._calendars(page, municipality=municipality)
-    return [url.removeprefix(base) for url in urls]
+    assert _bulky_days(page, "3") == ["2027-08-06"]
+    assert _bulky_days(page, "04. körzet") == ["2027-05-13"]
+    assert _bulky_days(page) == []
+    with pytest.raises(SourceArgumentNotFoundWithSuggestions) as error:
+        _bulky_days(page, "12")
+    assert list(error.value.suggestions) == ["3", "4"]
 
 
-def test_delkom_reads_next_year_beside_this_year_and_then_alone() -> None:
-    notice = "-nov1/kisdobsza.pdf"
-    assert _delkom_urls("2026-12-31", "Kisdobsza") == [
-        "/Kisdobsza.pdf",
-        "/2027/Kisdobsza.pdf",
-        notice,
-    ]
-    assert _delkom_urls("2027-01-01", "kisdobsza") == ["/2027/Kisdobsza.pdf", notice]
-    assert _delkom_urls("2027-01-01", "Kisdobsza-puszta") == ["/Kisdobsza-puszta.pdf"]
+def test_budapest_bulky_waste_of_an_undivided_district_needs_no_sector() -> None:
+    page = _bulky_page(2027, ("V. kerület:", "február 26., péntek"))
+    assert _bulky_days(page) == _bulky_days(page, "1") == ["2027-02-26"]
 
 
-def test_pecs_star_marks_a_collection_point_and_not_a_part_of_the_street() -> None:
-    from waste_collection_schedule.parsers import PdfVector, PdfWordLayout
-    from waste_collection_schedule.service.HuCalendarGrid import _row_streets
+def test_budapest_weekly_collections_survive_without_a_bulky_waste_page() -> None:
+    assert _bulky_days(_bulky_page(2027), "3") == []
+    assert _bulky_days(_bulky_page(2027, status=404), "3") == []
+    partial = _bulky_page(
+        2027, ("1. körzet:", "május 13, csütörtök"), ("2. körzet:", "később")
+    )
+    assert _bulky_days(partial, "2") == []
 
-    rows = [
-        ("7628", ["KISKERTI DŰLŐ *", "(Gyűjtőpont: Pacca dűlő vége, konténer)"]),
-        ("7691", ["BOGÁNCS DŰLŐ *", "Szőlőhegy egy része konténeres /7 db 1100"]),
-        ("7635", ["ABALIGETI ÚT"]),
-    ]
-    lines, vectors = [], []
-    for index, (code, names) in enumerate(rows):
-        top = 500 - 40 * index
-        lines.append(parsers.PdfTextFragment(0, code, 45, top - 20))
-        lines.append(parsers.PdfTextFragment(0, "kedd, péntek", 300, top - 20))
-        lines += [
-            parsers.PdfTextFragment(0, name, 110, top - 12 - 10 * i)
-            for i, name in enumerate(names)
-        ]
-    for y in range(500, 370, -40):
-        vectors.append(PdfVector(0, 30, y, 800, y + 1, None, None))
-    found = _row_streets(PdfWordLayout(lines, [], vectors))
-    assert found is not None
-    assert [(entry.name, entry.partial) for entry in found] == [
-        ("KISKERTI DŰLŐ", False),
-        ("BOGÁNCS DŰLŐ", True),
-        ("ABALIGETI ÚT", False),
-    ]
+
+def test_budapest_bulky_waste_page_is_asked_only_where_it_can_answer() -> None:
+    from waste_collection_schedule.service import MohuBpBulky as bulky
+
+    assert bulky.page_url("1114").endswith("/xi-keruleti-lomtalanitasi-korzetek.html")
+    assert bulky.is_wanted(district="1114", bulky_sector="2")
+    assert not bulky.is_wanted(district="1114")
+    assert bulky.is_wanted(district="1052")
+    assert not bulky.is_wanted(district="1007", bulky_sector="2")
+    assert not bulky.is_wanted(district="2000", bulky_sector="2")
+
+
+def test_together_joins_the_responses_of_its_retrievers() -> None:
+    together = retrievers.Together(
+        lambda source: ["january", "february"],
+        lambda source: None,
+        lambda source: "bulky",
+    )
+    assert together(None) == ["january", "february", "bulky"]

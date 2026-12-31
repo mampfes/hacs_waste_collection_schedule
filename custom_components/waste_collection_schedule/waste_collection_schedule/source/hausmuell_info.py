@@ -64,7 +64,6 @@ SUPPORTED_PROVIDERS: list = [
         "title": "Chemnitz (ASR)",
         "url": "https://www.asr-chemnitz.de/",
     },
-    {"subdomain": "wesel", "title": "ASG Wesel", "url": "https://www.asg-wesel.de/"},
 ]
 
 _REJECTED_TEXT = "Bitte geben Sie Ihre Daten korrekt an."
@@ -161,11 +160,6 @@ class Source(BaseSource):
             "subdomain": "asc",
             "strasse": "Straße des Friedens/Wittgensdorf",
             "hausnummer": "2 a",
-        },
-        "wesel Flüren, In der Flürener Heide": {
-            "subdomain": "wesel",
-            "ort": "Flüren",
-            "strasse": "In der Flürener Heide",
         },
     }
 

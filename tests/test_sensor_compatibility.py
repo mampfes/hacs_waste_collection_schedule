@@ -59,8 +59,10 @@ async def test_raw_label_matching_canonical_id_keeps_calendar_and_detail_output(
         else attrs["types"] == ["paper"]
     )
     source.types = []
+    # An empty fetch is only accepted once the known collections have passed.
+    coordinator.shell._sensor_entries = []
     coordinator._last_fetch_date = None
-    await coordinator._fetch_now()
+    assert await coordinator._fetch_now()
     await ha.async_block_till_done()
     attrs = ha.states.get(eid).attributes
     assert (

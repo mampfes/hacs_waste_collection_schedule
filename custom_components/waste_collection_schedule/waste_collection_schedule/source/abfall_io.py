@@ -138,6 +138,9 @@ class Source(BaseSource):
             "Wertstoffhof Nord": None,
             "Wertstoffhof Süd": None,
             "Wertstoffhof West": None,
+            # A yearly litter-picking day (EGST Steinfurt): not a bin
+            # collection, but a date worth keeping under its own name.
+            "Müllaktionstag": wt.preserved("Müllaktionstag"),
         },
     )
 
