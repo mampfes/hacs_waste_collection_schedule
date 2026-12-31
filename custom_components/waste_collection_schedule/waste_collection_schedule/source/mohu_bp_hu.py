@@ -19,6 +19,7 @@ The bulky waste is not in that calendar. Its days are on a page per district, re
 :mod:`~waste_collection_schedule.service.MohuBpBulky` where the sector is known.
 """
 
+import dataclasses
 import datetime
 import re
 from typing import Any, ClassVar, final
@@ -49,6 +50,9 @@ from waste_collection_schedule.transformers import JsonTransformer
 _API = "https://map.mohu.hu/api/WasteCalendar"
 _GARDEN = "Kerti zöld hulladék"
 _BY_ADDRESS = "the collection days differ by address"
+# The standard help text ("only if different from the waste sector") does not apply:
+# there is no other sector here. The HOWTO explains the field.
+_BULKY_SECTOR = dataclasses.replace(field_terms.BULKY_ITEMS_SECTOR, descriptions={})
 
 
 def _payload(
@@ -188,7 +192,7 @@ class Source(BaseSource):
         text_field("district", "District (postcode)", coerce=str),
         street(),
         house_number(),
-        text_field("bulky_sector", term=field_terms.BULKY_ITEMS_SECTOR, optional=True),
+        text_field("bulky_sector", term=_BULKY_SECTOR, optional=True),
         # Kept so configurations that set it keep loading; certificates are
         # always verified now.
         boolean("verify", default=True),

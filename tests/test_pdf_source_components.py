@@ -4136,6 +4136,10 @@ def test_budapest_bulky_waste_of_an_undivided_district_needs_no_sector() -> None
 def test_budapest_weekly_collections_survive_without_a_bulky_waste_page() -> None:
     assert _bulky_days(_bulky_page(2027), "3") == []
     assert _bulky_days(_bulky_page(2027, status=404), "3") == []
+    partial = _bulky_page(
+        2027, ("1. körzet:", "május 13, csütörtök"), ("2. körzet:", "később")
+    )
+    assert _bulky_days(partial, "2") == []
 
 
 def test_budapest_bulky_waste_page_is_asked_only_where_it_can_answer() -> None:

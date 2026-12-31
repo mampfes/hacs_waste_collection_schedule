@@ -76,6 +76,7 @@ class BulkyDaysParser(Parser["list[dict[str, str]]"]):
         response.raise_for_status()
         year: int | None = None
         days: dict[str, datetime.date] = {}
+        undated: set[str] = set()
         for row in parsers.HtmlParser("tr")(response):
             cells = [
                 " ".join(cell.get_text(" ", strip=True).split())
@@ -91,6 +92,7 @@ class BulkyDaysParser(Parser["list[dict[str, str]]"]):
             day = _DAY.match(cells[1])  # ("május 13, szerda" is printed too)
             if not day:
                 _LOGGER.warning("Unreadable bulky waste day: %s", " ".join(cells))
+                undated.add(sector[1] if sector else "")
             else:
                 days[sector[1] if sector else ""] = datetime.date(
                     year, MONTHS[day[1].lower()], int(day[2])
@@ -103,6 +105,8 @@ class BulkyDaysParser(Parser["list[dict[str, str]]"]):
         if wanted in (None, ""):
             return []
         number = re.sub(r"\D", "", str(wanted)).lstrip("0")
+        if number in undated - set(days):
+            return []  # a sector of the district, only without a readable day
         if number not in days:
             raise SourceArgumentNotFoundWithSuggestions(
                 "bulky_sector", wanted, list(days)
