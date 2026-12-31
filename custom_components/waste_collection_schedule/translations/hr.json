@@ -25342,13 +25342,11 @@
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
         "data": {
           "calendar_title": "Naziv kalendara",
-          "building_number": "Kućni broj",
-          "street_name": "Ulica"
+          "address_query": "Address Query",
+          "street_address": "Street Address"
         },
         "data_description": {
-          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
-          "building_number": "Vaš kućni broj.",
-          "street_name": "Naziv vaše ulice."
+          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor."
         }
       },
       "reconfigure_mpo_krakow_pl": {
@@ -25356,13 +25354,10 @@
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
         "data": {
           "calendar_title": "Naziv kalendara",
-          "building_number": "Kućni broj",
-          "street_name": "Ulica"
+          "address_query": "Address Query",
+          "street_address": "Street Address"
         },
-        "data_description": {
-          "building_number": "Vaš kućni broj.",
-          "street_name": "Naziv vaše ulice."
-        }
+        "data_description": {}
       },
       "args_mpo_torun_pl": {
         "title": "Konfiguriraj izvor",

@@ -25342,13 +25342,11 @@
         "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernavn",
-          "building_number": "Husnummer",
-          "street_name": "Gate"
+          "address_query": "Address Query",
+          "street_address": "Street Address"
         },
         "data_description": {
-          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
-          "building_number": "Husnummeret ditt.",
-          "street_name": "Gatenavnet ditt."
+          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir."
         }
       },
       "reconfigure_mpo_krakow_pl": {
@@ -25356,13 +25354,10 @@
         "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernavn",
-          "building_number": "Husnummer",
-          "street_name": "Gate"
+          "address_query": "Address Query",
+          "street_address": "Street Address"
         },
-        "data_description": {
-          "building_number": "Husnummeret ditt.",
-          "street_name": "Gatenavnet ditt."
-        }
+        "data_description": {}
       },
       "args_mpo_torun_pl": {
         "title": "Konfigurer kilde",

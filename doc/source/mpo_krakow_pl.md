@@ -4,7 +4,7 @@
 
 Support for schedules provided by [MPO Kraków](https://harmonogram.mpo.krakow.pl/).
 
-Source script for MPO Kraków
+Waste collection schedules for Kraków, Poland.
 
 ## Configuration via configuration.yaml
 
@@ -13,17 +13,17 @@ waste_collection_schedule:
   sources:
     - name: mpo_krakow_pl
       args:
-        street_name: STREET_NAME
-        building_number: BUILDING_NUMBER
+        address_query: ADDRESS_QUERY
+        street_address: STREET_ADDRESS
 ```
 
 ### Configuration Variables
 
-**street_name**  
-*(string) (required)*
+**address_query**  
+*(string) (optional)*
 
-**building_number**  
-*(string) (required)*
+**street_address**  
+*(string) (optional)*
 
 ## Example
 
@@ -32,6 +32,22 @@ waste_collection_schedule:
   sources:
     - name: mpo_krakow_pl
       args:
-        street_name: Romanowicza
-        building_number: 1 DM
+        address_query: slowackiego
+        street_address: al. Juliusza Słowackiego 17 a
 ```
+
+## How to get the source arguments
+
+**In Home Assistant**
+
+In **Find your street**, type part of the street name (for example, `slowackiego`) and press **Enter**. Then choose your full address under **Select your address**. If it’s missing, add the building number and search again.
+
+**In YAML**
+
+Set `street_address` to the full address **exactly as shown on the MPO website**, including any spaces in the building number. For example:
+
+```yaml
+street_address: "al. Juliusza Słowackiego 17 a"
+```
+
+`address_query` is only used in the form. Existing YAML configurations with `street_name` and `building_number` still work.

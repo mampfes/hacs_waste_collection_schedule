@@ -25342,13 +25342,11 @@
         "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
         "data": {
           "calendar_title": "Titre du Calendrier",
-          "building_number": "Numéro",
-          "street_name": "Rue"
+          "address_query": "Address Query",
+          "street_address": "Adresse de rue"
         },
         "data_description": {
-          "calendar_title": "Un nom plus lisible ou convivial pour le calendrier des déchets. Si aucun n'est fourni, le nom renvoyé par la source sera utilisé.",
-          "building_number": "Votre numéro de rue.",
-          "street_name": "Le nom de votre rue."
+          "calendar_title": "Un nom plus lisible ou convivial pour le calendrier des déchets. Si aucun n'est fourni, le nom renvoyé par la source sera utilisé."
         }
       },
       "reconfigure_mpo_krakow_pl": {
@@ -25356,13 +25354,10 @@
         "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
         "data": {
           "calendar_title": "Titre du Calendrier",
-          "building_number": "Numéro",
-          "street_name": "Rue"
+          "address_query": "Address Query",
+          "street_address": "Adresse de rue"
         },
-        "data_description": {
-          "building_number": "Votre numéro de rue.",
-          "street_name": "Le nom de votre rue."
-        }
+        "data_description": {}
       },
       "args_mpo_torun_pl": {
         "title": "Configurer la Source",

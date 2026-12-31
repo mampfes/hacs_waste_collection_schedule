@@ -25347,13 +25347,11 @@
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi",
-          "building_number": "Talon numero",
-          "street_name": "Katu"
+          "address_query": "Address Query",
+          "street_address": "Street Address"
         },
         "data_description": {
-          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
-          "building_number": "Talon numero.",
-          "street_name": "Kadun nimi."
+          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä."
         }
       },
       "reconfigure_mpo_krakow_pl": {
@@ -25361,13 +25359,10 @@
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi",
-          "building_number": "Talon numero",
-          "street_name": "Katu"
+          "address_query": "Address Query",
+          "street_address": "Street Address"
         },
-        "data_description": {
-          "building_number": "Talon numero.",
-          "street_name": "Kadun nimi."
-        }
+        "data_description": {}
       },
       "args_mpo_torun_pl": {
         "title": "Määritä lähde",

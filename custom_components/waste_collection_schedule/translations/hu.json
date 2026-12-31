@@ -25342,13 +25342,11 @@
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
         "data": {
           "calendar_title": "Naptár neve",
-          "building_number": "Házszám",
-          "street_name": "Utca"
+          "address_query": "Address Query",
+          "street_address": "Utca és házszám"
         },
         "data_description": {
-          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
-          "building_number": "A házszámod.",
-          "street_name": "Az utca neve."
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva."
         }
       },
       "reconfigure_mpo_krakow_pl": {
@@ -25356,13 +25354,10 @@
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
         "data": {
           "calendar_title": "Naptár neve",
-          "building_number": "Házszám",
-          "street_name": "Utca"
+          "address_query": "Address Query",
+          "street_address": "Utca és házszám"
         },
-        "data_description": {
-          "building_number": "A házszámod.",
-          "street_name": "Az utca neve."
-        }
+        "data_description": {}
       },
       "args_mpo_torun_pl": {
         "title": "Forrás beállítása",

@@ -25393,13 +25393,13 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "building_number": "House Number",
-          "street_name": "Street"
+          "address_query": "Find your street",
+          "street_address": "Select your address"
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
-          "building_number": "Your house number.",
-          "street_name": "Your street name."
+          "address_query": "Select your find your street.",
+          "street_address": "Select your select your address (depends on Find your street)."
         }
       },
       "reconfigure_mpo_krakow_pl": {
@@ -25407,12 +25407,12 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "building_number": "House Number",
-          "street_name": "Street"
+          "address_query": "Find your street",
+          "street_address": "Select your address"
         },
         "data_description": {
-          "building_number": "Your house number.",
-          "street_name": "Your street name."
+          "address_query": "Select your find your street.",
+          "street_address": "Select your select your address (depends on Find your street)."
         }
       },
       "args_mpo_torun_pl": {

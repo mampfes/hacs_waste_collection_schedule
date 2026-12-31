@@ -5992,7 +5992,9 @@
   },
   "mpo_krakow_pl": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/mpo_krakow_pl.md",
-    "howto": {},
+    "howto": {
+      "en": "**In Home Assistant**\n\nIn **Find your street**, type part of the street name (for example, `slowackiego`) and press **Enter**. Then choose your full address under **Select your address**. If it’s missing, add the building number and search again.\n\n**In YAML**\n\nSet `street_address` to the full address **exactly as shown on the MPO website**, including any spaces in the building number. For example:\n\n```yaml\nstreet_address: \"al. Juliusza Słowackiego 17 a\"\n```\n\n`address_query` is only used in the form. Existing YAML configurations with `street_name` and `building_number` still work."
+    },
     "urls": {}
   },
   "mpo_torun_pl": {

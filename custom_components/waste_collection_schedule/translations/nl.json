@@ -25342,13 +25342,11 @@
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
         "data": {
           "calendar_title": "Kalendertitel",
-          "building_number": "Huisnummer",
-          "street_name": "Straat"
+          "address_query": "Address Query",
+          "street_address": "Straatadres"
         },
         "data_description": {
-          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
-          "building_number": "Uw huisnummer.",
-          "street_name": "Uw straatnaam."
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft."
         }
       },
       "reconfigure_mpo_krakow_pl": {
@@ -25356,13 +25354,10 @@
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
         "data": {
           "calendar_title": "Kalendertitel",
-          "building_number": "Huisnummer",
-          "street_name": "Straat"
+          "address_query": "Address Query",
+          "street_address": "Straatadres"
         },
-        "data_description": {
-          "building_number": "Uw huisnummer.",
-          "street_name": "Uw straatnaam."
-        }
+        "data_description": {}
       },
       "args_mpo_torun_pl": {
         "title": "Bron configureren",

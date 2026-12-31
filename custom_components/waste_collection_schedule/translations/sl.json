@@ -25340,13 +25340,11 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "building_number": "Hišna številka",
-          "street_name": "Ulica"
+          "address_query": "Address Query",
+          "street_address": "Ulični naslov"
         },
         "data_description": {
-          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
-          "building_number": "Vaša hišna številka.",
-          "street_name": "Ime vaše ulice."
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used."
         }
       },
       "reconfigure_mpo_krakow_pl": {
@@ -25354,13 +25352,10 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "building_number": "Hišna številka",
-          "street_name": "Ulica"
+          "address_query": "Address Query",
+          "street_address": "Ulični naslov"
         },
-        "data_description": {
-          "building_number": "Vaša hišna številka.",
-          "street_name": "Ime vaše ulice."
-        }
+        "data_description": {}
       },
       "args_mpo_torun_pl": {
         "title": "Configure Source",
