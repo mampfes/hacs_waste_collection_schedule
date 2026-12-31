@@ -281,7 +281,7 @@ class SouthKestevenRowClassifier(preprocessors.Preprocessor[Any, "tuple[date, st
     _KEYWORDS: ClassVar[tuple[tuple[str, str], ...]] = (
         ("refuse", "black"),
         ("recycling", "gray"),
-        ("paper", "gray"),
+        ("paper", "purple"),
         ("green", "green"),
         ("purple", "purple"),
     )

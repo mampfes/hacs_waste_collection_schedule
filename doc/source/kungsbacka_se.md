@@ -28,7 +28,7 @@ waste_collection_schedule:
   sources:
     - name: kungsbacka_se
       args:
-        street_address: Storgatan 1 Kungsbacka
+        street_address: Särö Lundaväg 14
 ```
 
 ## How to get the source arguments

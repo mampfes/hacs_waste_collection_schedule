@@ -5785,6 +5785,33 @@
           "strasse": "Az utca neve."
         }
       },
+      "args_reithia_at": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "hausnummer": "Házszám",
+          "strasse": "Utca"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "hausnummer": "A házszámod.",
+          "strasse": "Az utca neve."
+        }
+      },
+      "reconfigure_reithia_at": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "hausnummer": "Házszám",
+          "strasse": "Utca"
+        },
+        "data_description": {
+          "hausnummer": "A házszámod.",
+          "strasse": "Az utca neve."
+        }
+      },
       "args_rohrbach_lafnitz_at": {
         "title": "Forrás beállítása",
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
@@ -12151,6 +12178,33 @@
         },
         "data_description": {}
       },
+      "args_asg_wesel_de": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "house_number": "Házszám",
+          "street": "Utca"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "house_number": "A házszámod.",
+          "street": "Az utca neve."
+        }
+      },
+      "reconfigure_asg_wesel_de": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "house_number": "Házszám",
+          "street": "Utca"
+        },
+        "data_description": {
+          "house_number": "A házszámod.",
+          "street": "Az utca neve."
+        }
+      },
       "args_asr_chemnitz_de": {
         "title": "Forrás beállítása",
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
@@ -15305,6 +15359,29 @@
         "data_description": {
           "ort": "A körzeted vagy a településrész, ahol laksz.",
           "strasse": "Az utca neve."
+        }
+      },
+      "args_neunkirchen_de": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "street": "Utca"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "street": "Az utca neve."
+        }
+      },
+      "reconfigure_neunkirchen_de": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "street": "Utca"
+        },
+        "data_description": {
+          "street": "Az utca neve."
         }
       },
       "args_kwb_goslar_de": {
@@ -19773,6 +19850,7 @@
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
         "data": {
           "calendar_title": "Naptár neve",
+          "bulky_sector": "Lomtalanítás körzete",
           "district": "District",
           "house_number": "Házszám",
           "street": "Utca",
@@ -19789,6 +19867,7 @@
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
         "data": {
           "calendar_title": "Naptár neve",
+          "bulky_sector": "Lomtalanítás körzete",
           "district": "District",
           "house_number": "Házszám",
           "street": "Utca",
@@ -24412,49 +24491,28 @@
           "street": "Az utca neve."
         }
       },
-      "args_ics_gorno_pl": {
+      "args_gorno_pl": {
         "title": "Forrás beállítása",
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
         "data": {
           "calendar_title": "Naptár neve",
-          "file": "Fájl",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Módszer",
-          "offset": "Offset",
-          "params": "Paraméterek",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "URL",
-          "verify_ssl": "SSL-tanúsítvány ellenőrzése",
-          "version": "Verzió",
-          "year_field": "Year Field"
+          "village": "Falu"
         },
         "data_description": {
-          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva."
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "village": "A falu, ahol laksz."
         }
       },
-      "reconfigure_ics_gorno_pl": {
+      "reconfigure_gorno_pl": {
         "title": "Forrás újrakonfigurálása",
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
         "data": {
           "calendar_title": "Naptár neve",
-          "file": "Fájl",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Módszer",
-          "offset": "Offset",
-          "params": "Paraméterek",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "URL",
-          "verify_ssl": "SSL-tanúsítvány ellenőrzése",
-          "version": "Verzió",
-          "year_field": "Year Field"
+          "village": "Falu"
         },
-        "data_description": {}
+        "data_description": {
+          "village": "A falu, ahol laksz."
+        }
       },
       "args_tamax_imielno_pl": {
         "title": "Forrás beállítása",

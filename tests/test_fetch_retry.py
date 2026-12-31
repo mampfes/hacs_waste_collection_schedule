@@ -602,7 +602,10 @@ async def test_setup_retry_consumes_a_slow_success_without_upcoming_collections(
 
     entry, source = running_entry
     assert await ha.config_entries.async_unload(entry.entry_id)
-    ha.data[DOMAIN].pop(entry.entry_id)
+    # The fixture reuses one shell; a real setup starts with an empty one.
+    shell = ha.data[DOMAIN].pop(entry.entry_id).shell
+    shell._entries = []
+    shell._sensor_entries = []
     await wcs_coordinator.cache_store(ha, entry.entry_id).async_remove()
 
     release, calls = Event(), []
@@ -1147,7 +1150,6 @@ NEXT_YEAR = date(2027, 1, 7)
         pytest.param(
             True, [PAST, NEXT_YEAR], [PAST, NEXT_YEAR], id="only past dates this year"
         ),
-        pytest.param(True, [], [], id="empty fetch"),
     ],
 )
 def test_rest_of_the_current_year_is_kept_only_if_the_provider_dropped_it(
@@ -1164,6 +1166,96 @@ def test_rest_of_the_current_year_is_kept_only_if_the_provider_dropped_it(
             assert _dates(shell) == expected
     message = "kept 2 collections of the current year from the previous fetch"
     assert (message in caplog.text) is (TODAY in expected)
+
+
+@pytest.mark.parametrize("keep", [False, True])
+def test_empty_fetch_does_not_replace_upcoming_collections(caplog, keep) -> None:
+    source = _YearSource(PAST, TODAY, DEC_31, keep=keep)
+    shell = _year_shell(source)
+    with freeze_time(TODAY):
+        assert shell.fetch()
+        refreshed = shell.refreshtime
+        source.dates = ()
+        assert not shell.fetch()
+        assert _dates(shell) == [PAST, TODAY, DEC_31]
+        assert shell.refreshtime is refreshed
+        assert isinstance(shell.last_error, ValueError)
+        assert "Test returned no collections, keeping 2 upcoming" in caplog.text
+
+        source.dates = (NEXT_YEAR,)
+        assert shell.fetch()
+        assert shell.last_error is None
+
+
+def test_empty_fetch_is_accepted_without_upcoming_collections() -> None:
+    source = _YearSource()
+    shell = _year_shell(source)
+    with freeze_time(TODAY):
+        assert shell.fetch()  # e.g. a new entry outside the collection season
+        source.dates = (PAST, TODAY)
+        assert shell.fetch()
+    source.dates = ()
+    with freeze_time(DEC_31):
+        assert shell.fetch()
+        assert _dates(shell) == []
+        assert shell.last_error is None
+
+
+@pytest.mark.asyncio
+async def test_empty_fetch_keeps_the_cache_and_allows_a_same_day_retry(ha) -> None:
+    from sensor_fixtures import entry_for
+
+    from custom_components.waste_collection_schedule import wcs_coordinator
+
+    source = _YearSource(date(2099, 1, 1))
+    entry = entry_for(ha, {})
+
+    def coordinator():
+        return wcs_coordinator.WCSCoordinator(
+            ha, entry, _year_shell(source), ", ", "01:00", 1, 0, "10:00"
+        )
+
+    first, restarted = coordinator(), coordinator()
+    try:
+        assert await first._fetch_now()
+        first._last_fetch_date = yesterday = date.today() - timedelta(days=1)
+        source.dates = ()
+        assert not await first._fetch_now()
+        assert first._last_fetch_date == yesterday
+
+        assert await restarted.async_restore_cache()
+        assert not await restarted._fetch_now()
+        assert _dates(restarted.shell) == [date(2099, 1, 1)]
+
+        source.dates = (date(2099, 1, 2),)
+        assert await first._fetch_now()
+        assert _dates(first.shell) == [date(2099, 1, 2)]
+    finally:
+        await first.async_shutdown()
+        await restarted.async_shutdown()
+
+
+def test_yaml_api_fetches_again_on_the_day_of_an_empty_fetch() -> None:
+    from custom_components.waste_collection_schedule.waste_collection_api import (
+        WasteCollectionApi,
+    )
+
+    source = _YearSource(TODAY, DEC_31)
+    shell = _year_shell(source)
+    api = object.__new__(WasteCollectionApi)
+    api._source_shells = [shell]
+    api._last_fetch_date = None
+    api._fetch_interval_days = 1
+    api._update_sensors_callback = lambda *_: None
+    with freeze_time(TODAY):
+        api._fetch()
+    source.dates = ()
+    with freeze_time(TODAY + timedelta(days=1)):
+        api._fetch()
+        assert _dates(shell) == [TODAY, DEC_31]
+        source.dates = (DEC_31, NEXT_YEAR)
+        api._fetch()
+        assert _dates(shell) == [DEC_31, NEXT_YEAR]
 
 
 def test_kept_collections_expire_with_the_year() -> None:

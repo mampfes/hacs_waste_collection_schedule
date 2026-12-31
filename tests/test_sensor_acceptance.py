@@ -1215,6 +1215,8 @@ async def test_native_calendar_color_retained_during_empty_schedule(
         registry.async_update_entity_options(entity_id, "calendar", {"color": manual})
     before = options()[DOMAIN]["calendar_color"]
     colors.clear()
+    # An empty fetch is only accepted once the known collections have passed.
+    ha.data[DOMAIN][entry.entry_id].shell._sensor_entries = []
     refresh()
     assert options()["calendar"]["color"] == (manual or "#123456")
     assert options()[DOMAIN]["calendar_color"] == before
