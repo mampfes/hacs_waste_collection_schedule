@@ -12,6 +12,7 @@ from ..retrievers import RetrieverFunc
 
 if TYPE_CHECKING:
     from ..base_source import BaseSource
+    from .ICS import IcsEvent
 
 
 # --------------------------------------------------------------------------- #
@@ -215,8 +216,8 @@ class AbfallIoRetriever(RetrieverFunc):
         return exported
 
 
-class AbfallIoParser(Parser["list[tuple[datetime.date, str]]"]):
-    """Decode the export_ics response into ``(date, summary)`` rows.
+class AbfallIoParser(Parser["list[IcsEvent]"]):
+    """Decode the export_ics response into ``IcsEvent`` records.
 
     Strips the HTML warning lines some providers prepend (an extra special-waste
     radio list that isn't valid iCalendar), decodes UTF-8 explicitly (the stack
@@ -225,10 +226,11 @@ class AbfallIoParser(Parser["list[tuple[datetime.date, str]]"]):
 
     def __call__(
         self, response, source: "BaseSource | None" = None
-    ) -> "list[tuple[datetime.date, str]]":
+    ) -> "list[IcsEvent]":
         from waste_collection_schedule.service.ICS import ICS
 
         text = response.content.decode("utf-8", errors="replace")
         if "<b" in text:
             text = re.sub(r"<br.*|<b.*", "\r", text)
-        return ICS().convert(text)
+        # Some providers put the collection point in LOCATION/DESCRIPTION (#8926).
+        return ICS().convert_events(text)
