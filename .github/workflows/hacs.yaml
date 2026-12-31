@@ -15,7 +15,7 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       # The action downloads hacs.json from raw.githubusercontent.com and reports a
       # failed download as an "invalid 'hacs.json' file". Retry once, so that only a
       # failure that persists turns the check red.
