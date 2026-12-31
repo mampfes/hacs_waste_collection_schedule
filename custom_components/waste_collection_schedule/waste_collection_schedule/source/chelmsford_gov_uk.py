@@ -69,4 +69,6 @@ class Source(BaseSource):
         label_separator=r",",
         year_pattern=rf"(?m)^\s*(?:{_MONTHS})\s+(\d{{4}})\s*$",
     )
-    transform = ICSTransformer(type_value_map=_TYPE_MAP)
+    # Paper sack and card sack are separate alternate-week rounds that both map
+    # to PAPER, so keep the provider's label to tell them apart.
+    transform = ICSTransformer(type_value_map=_TYPE_MAP, carry_raw_label=True)
