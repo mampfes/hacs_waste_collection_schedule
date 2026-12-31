@@ -4161,6 +4161,37 @@ def test_script_street_list_marks_streets_with_two_days_as_parts() -> None:
     assert read_script_table(page(("Fő utca", [fri]), ("Kis utca", ["?"]))) is None
 
 
+def test_nhsztisza_announced_day_holds_only_while_the_list_is_old() -> None:
+    from waste_collection_schedule.service import HuCalendarGrid as grid
+
+    change = grid.DayChange(
+        datetime.date(2027, 1, 1), 1, 0, ("Barna", "Ipar", "Honvéd", "Útfél")
+    )
+
+    def listed(first: datetime.date, **streets: set[int]) -> dict[str, set[int]]:
+        entries = [
+            grid._Entry(name, frozenset(days), not days)
+            for name, days in streets.items()
+        ]
+        table = grid._TableList(entries, frozenset(), change=change)
+        changed = grid._changed_days(table, first).entries
+        return {e.name: set(e.days) for e in changed if not e.partial}
+
+    new_year = datetime.date(2027, 1, 1)
+    # The old day and no day give way, an unannounced street and another day
+    # stay, and a street the old list lacks is added.
+    assert listed(new_year, Barna={1}, Ipar=set(), Honvéd={3}, Fő={1}) == {
+        "Barna": {0},
+        "Ipar": {0},
+        "Honvéd": {3},
+        "Fő": {1},
+        "Útfél": {0},
+    }
+    # A corrected list: nothing is added either.
+    assert listed(new_year, Barna={0}, Ipar={0}) == {"Barna": {0}, "Ipar": {0}}
+    assert listed(datetime.date(2026, 1, 1), Barna={1}) == {"Barna": {1}}
+
+
 def test_bulky_days_are_read_from_their_own_section_only() -> None:
     from waste_collection_schedule.service.HuBulkyDays import BULKY, bulky_days
 

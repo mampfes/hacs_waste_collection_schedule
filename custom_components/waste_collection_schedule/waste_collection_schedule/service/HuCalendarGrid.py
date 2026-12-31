@@ -6154,6 +6154,53 @@ class _TableList(NamedTuple):
     zones: tuple[ZoneStreet, ...] = ()
     # What stands beside the table (on the other rounds).
     note: str = ""
+    # A change of day announced apart from the list (see ``DayChange``).
+    change: DayChange | None = None
+
+
+class DayChange(NamedTuple):
+    """Streets the provider announced to move to another mixed waste day.
+
+    For calendars from ``since`` on, while the street list still has the old
+    day. ``old`` and ``new`` are weekdays (Monday is 0), ``streets`` are
+    written as the list prints them.
+    """
+
+    since: datetime.date
+    old: int
+    new: int
+    streets: tuple[str, ...]
+
+
+def _changed_days(table: _TableList, first: datetime.date) -> _TableList:
+    """The list with the announced change, for a calendar starting ``first``.
+
+    A listed street takes the new day where the list has the old one or none
+    for it; any other day means the list is newer, and wins. A street the list
+    lacks is added only while the list still shows another on the old day.
+    """
+    change = table.change
+    if change is None or first < change.since:
+        return table
+    announced = {tuple(_words_of(name)): name for name in change.streets}
+    missing = dict(announced)
+    old, new = frozenset({change.old}), frozenset({change.new})
+    stale = False
+    entries = []
+    for entry in table.entries:
+        words = tuple(_words_of(entry.name))
+        if words in announced:
+            missing.pop(words, None)
+            stale |= entry.days == old
+            if not entry.days or entry.days == old:
+                # (A name under no weekday is read as unclear.)
+                entry = entry._replace(
+                    days=new, partial=entry.partial and bool(entry.days)
+                )
+        entries.append(entry)
+    if stale:
+        entries += [_Entry(name, new, False) for name in missing.values()]
+    return table._replace(entries=entries)
 
 
 def _table_entry(listing: Listing) -> _Entry:
@@ -7626,7 +7673,7 @@ def read_document(
         listed = None
         if table and not document.street_list:
             if not table.years or table.years == {document.year}:
-                listed = table
+                listed = _changed_days(table, document.first)
         document.rows += _read_street(
             listing, text, document, settlement, street, moves, back, house, listed
         )
@@ -8571,6 +8618,8 @@ class GridCalendarParser(Parser["list[IcsEvent]"]):
             set of weekdays.
         part: name of the optional source parameter naming the part of the
             town for ``mixed_days``; without it the first part's days are given.
+        day_changes: ``{settlement: DayChange}`` of the changes of day that
+            the ``street_lists`` do not show yet.
     """
 
     def __init__(
@@ -8586,6 +8635,7 @@ class GridCalendarParser(Parser["list[IcsEvent]"]):
         contract: str | None = None,
         mixed_days: Mapping[str, Mapping[str, AbstractSet[int]]] | None = None,
         part: str | None = None,
+        day_changes: Mapping[str, DayChange] | None = None,
     ) -> None:
         self.contract = contract
         self.part = part
@@ -8594,6 +8644,10 @@ class GridCalendarParser(Parser["list[IcsEvent]"]):
             for settlement, parts in (mixed_days or {}).items()
         }
         self.change_notices = change_notices
+        self.day_changes = {
+            _letters(settlement): change
+            for settlement, change in (day_changes or {}).items()
+        }
         self.municipality = municipality
         self.district = district
         self.street = street
@@ -8766,6 +8820,9 @@ class GridCalendarParser(Parser["list[IcsEvent]"]):
                 seasons = seasons or read_folded_tables(item, settlement)
         elif street:
             table = self._table(lists, settlement, source)
+            if table:
+                change = self.day_changes.get(_letters(settlement))
+                table = table._replace(change=change)
         for item in responses:
             try:
                 for layout in self.layout(item, source):
