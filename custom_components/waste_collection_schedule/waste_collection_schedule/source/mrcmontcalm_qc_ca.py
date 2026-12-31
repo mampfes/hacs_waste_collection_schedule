@@ -42,7 +42,9 @@ _INDEX_URL = (
 # "/storage/app/media/2026/GMR/Calendrier%20Collectes%202026_Saint-Jacques.pdf",
 # "/storage/app/media/GMR/calendrier-collectes-2027saint-roch-de-lachigan.pdf":
 # the year is always part of the file name.
-_PDF_PATTERN = r"(20\d{2})[^/]*\.pdf$"
+# The URL-encoded space in "%20Collectes%202026" runs the digits together as
+# "202026"; (?!\d) stops the leftmost match reading "2020" out of it.
+_PDF_PATTERN = r"(20\d{2})(?!\d)[^/]*\.pdf$"
 
 _MUNICIPALITIES = (
     "Saint-Calixte",
