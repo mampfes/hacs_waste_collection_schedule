@@ -10,6 +10,17 @@
 
 Waste collection schedules from service provider web sites are updated daily, derived from local ICS/iCal files, or generated from user-specified dates or regularly repeating date patterns. The Home Assistant built-in Calendar is automatically populated with schedules, and there is a high degree of flexibility in how information can be format and displayed in entity cards or pop-ups. The framework can easily be extended to support additional waste collection service providers, or other services which provide schedules.
 
+> [!IMPORTANT]
+> **Updating from 2.x to 3.0.0? This release contains breaking changes.**
+>
+> - **Waste types now have uniform names.** The name is no longer taken from your provider: "Black bin" or "Domestic refuse", for example, can become "General Waste". This is intended and not a bug. You can set your own name with `alias`.
+> - **Check your automations, templates, dashboards and filters** that use the old names. Some sources also need new settings.
+> - **Create a backup before updating.** 2.x cannot load the converted UI configuration.
+>
+> Please open an issue only if a collection is assigned to the **wrong waste type**, is missing or has the wrong date, not because a name differs from your provider's.
+>
+> See the [3.0.0 release notes](https://github.com/mampfes/hacs_waste_collection_schedule/releases/tag/v3.0.0) for details.
+
 # Supported Service Providers
 
 Waste collection schedules in the following formats and countries are supported. Click on the section heading to view details of individual service providers.
