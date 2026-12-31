@@ -3645,6 +3645,29 @@ class TestResponseShape:
         # An added key is not a breaking change, so validation passes.
         assert response_shape.validate(data, self._shape(), source_name="x") is data
 
+    def _union_shape(self):
+        from typing import TypedDict
+
+        class Item(TypedDict):
+            color: str | None
+
+        return list[Item]
+
+    def test_pep604_union_rejects_a_wrong_type(self):
+        from waste_collection_schedule import response_shape
+
+        # ``str | None`` is a types.UnionType, which used to skip the check.
+        with pytest.raises(response_shape.ResponseShapeError, match=r"\$\[1\]\.color"):
+            response_shape.validate(
+                [{"color": None}, {"color": 2}], self._union_shape()
+            )
+
+    def test_pep604_union_accepts_its_members(self):
+        from waste_collection_schedule import response_shape
+
+        data = [{"color": "green"}, {"color": None}]
+        assert response_shape.validate(data, self._union_shape()) is data
+
 
 class TestToolkitParsers:
     """Phase-2 parser/param additions: CSV, XML, api_key."""
