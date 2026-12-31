@@ -55,6 +55,10 @@ Zsibót-Becefa have no 2027 calendar of their own.
 Harkány prints its mixed-waste dates by season, all for the whole town. Mohács
 returns only what its calendar prints for the whole town.
 
+The bulky waste days printed beside the table are read by
+:class:`~waste_collection_schedule.service.HuBulkyDays.WithBulkyDays`. The towns that
+print them by street (Barcs, Komló, Siklós, ...) get none.
+
 1 January is left out when the calendar does not say what happens on that day.
 """
 
@@ -71,6 +75,7 @@ from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import district, municipality, street
 from waste_collection_schedule.exceptions import SourceArgumentNotFound
+from waste_collection_schedule.service import HuBulkyDays as bulky
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
@@ -181,7 +186,12 @@ class Source(BaseSource):
     RAISE_ON_EMPTY = True
     KEEP_CURRENT_YEAR = True
 
-    WASTE_TYPES: ClassVar[list] = [wt.GENERAL_WASTE, wt.RECYCLABLES, wt.GARDEN_WASTE]
+    WASTE_TYPES: ClassVar[list] = [
+        wt.GENERAL_WASTE,
+        wt.RECYCLABLES,
+        wt.GARDEN_WASTE,
+        wt.BULKY_WASTE,
+    ]
 
     TEST_CASES: ClassVar[dict] = {
         "Erdősmecske": {"municipality": "erdosmecske"},
@@ -225,8 +235,9 @@ class Source(BaseSource):
             "'Hosszúhetény') and Dióspuszta (municipality 'Somogyapáti') enter that "
             "name as 'District' for their own mixed-waste day. Leave 'District' empty "
             "elsewhere. Some Barcs streets (split by house numbers or "
-            "spelled two ways in the calendar) get only some waste types or none."
-            + PROVIDER_FINDER["en"]
+            "spelled two ways in the calendar) get only some waste types or none.\n\n"
+            "The bulky waste days printed in the calendar are returned too, except in "
+            "the towns where they differ by street." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a naptárának linkjén szerepel a "
@@ -243,7 +254,9 @@ class Source(BaseSource):
             "a „Körzet” mezőbe a saját vegyeshulladék-naphoz. Máshol a „Körzet” mezőt "
             "hagyd üresen. Néhány barcsi utcánál, amelyet a naptár házszám szerint megoszt "
             "vagy kétféleképpen ír, csak egyes hulladékfajtáknak van dátuma, vagy "
-            "egyiknek sincs." + PROVIDER_FINDER["hu"]
+            "egyiknek sincs.\n\n"
+            "A naptárba nyomtatott lomtalanítási napokat is megkapod, kivéve azokban a "
+            "városokban, ahol utcánként eltérnek." + PROVIDER_FINDER["hu"]
         ),
     }
 
@@ -268,13 +281,16 @@ class Source(BaseSource):
         fetch=retrievers.Request(lambda url, urls, **_: url),
     )
     # The outlying parts with only the weekly mixed-waste round print ~45 words.
-    parse = grid.GridCalendarParser(
-        street="street", min_words=30, mixed_days=_TWICE_A_WEEK, named_parts=True
+    parse = bulky.WithBulkyDays(
+        grid.GridCalendarParser(
+            street="street", min_words=30, mixed_days=_TWICE_A_WEEK, named_parts=True
+        )
     )
     transform = ICSTransformer(
         type_value_map={
             grid.MIXED: wt.GENERAL_WASTE,
             grid.SELECTIVE: wt.RECYCLABLES,
             grid.GREEN: wt.GARDEN_WASTE,
+            bulky.BULKY: wt.BULKY_WASTE,
         }
     )
