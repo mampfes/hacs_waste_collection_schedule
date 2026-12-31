@@ -19,6 +19,7 @@ flags a genuinely changed shape without being brittle about, say, an extra key.
 from __future__ import annotations
 
 import logging
+import types
 import typing
 from typing import Any, get_args, get_origin
 
@@ -100,8 +101,10 @@ def _check(data: Any, shape: Any, path: str) -> str | None:
 
     origin = get_origin(shape)
 
-    # Optional / unions: any member matching is a pass.
-    if origin is typing.Union:
+    # Optional / unions: any member matching is a pass. ``X | None`` written in
+    # the PEP 604 form is a types.UnionType, not a typing.Union, so both are
+    # handled here; missing the second used to skip the check entirely.
+    if origin is typing.Union or origin is types.UnionType:
         members = get_args(shape)
         if any(_check(data, m, path) is None for m in members):
             return None
