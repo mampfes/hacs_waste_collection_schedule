@@ -227,8 +227,8 @@ VILLAGE = _term(
     "Dorf",
     "Village",
     "Frazione",
-    "Dorp",
-    "Vas",
+    "Dorp",  # codespell:ignore dorp
+    "Vas",  # codespell:ignore vas
     "Landsby",
     "Kylä",
     "By",
@@ -244,8 +244,8 @@ VILLAGE = _term(
         "Das Dorf, in dem Sie wohnen.",
         "Le village où vous habitez.",
         "La frazione in cui abitate.",
-        "Het dorp waar u woont.",
-        "Vas, v kateri živite.",
+        "Het dorp waar u woont.",  # codespell:ignore dorp
+        "Vas, v kateri živite.",  # codespell:ignore vas
         "Den landsby, du bor i.",
         "Kylä, jossa asut.",
         "Byn du bor i.",
