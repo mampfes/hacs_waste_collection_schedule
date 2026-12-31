@@ -1753,7 +1753,7 @@ def test_hu_calendar_empty_rows_duplicates_and_year_boundaries(
 
 _DUNANETT_NEW_TOWNS = [
     ("perk_ta", "Perkáta", 3),
-    ("nagyvenyim", "Nagyvenyim", 0),
+    ("_html_2026", "Nagyvenyim", 0),
     ("dunaf_ldv_r", "Dunaföldvár", None),
 ]
 
@@ -1954,7 +1954,7 @@ def test_hu_html_calendar_rejects_incomplete_or_changed_rules(change: str) -> No
     from waste_collection_schedule.service import HuWasteCalendar as hu
     from waste_collection_schedule.source.dunanett_hu import Source
 
-    response = _dunanett_response("nagyvenyim")
+    response = _dunanett_response("_html_2026")
     soup = BeautifulSoup(response.text, "html.parser")
     if change == "heading":
         soup.h1.string = "Other title"
@@ -2119,7 +2119,7 @@ def test_hu_docx_calendar_rejects_malformed_documents(change: str) -> None:
 
 @pytest.mark.parametrize(
     "case,town,docx",
-    [("nagyvenyim", "Nagyvenyim", False), ("dunaf_ldv_r", "Dunaföldvár", True)],
+    [("_html_2026", "Nagyvenyim", False), ("dunaf_ldv_r", "Dunaföldvár", True)],
 )
 def test_hu_month_tables_only_label_trees_when_published(
     case: str, town: str, docx: bool
@@ -4097,3 +4097,21 @@ def test_stkh_links_are_this_half_year_and_next_year_without_bulky_waste() -> No
         f"{base}/acsad-2026-felev-2.pdf",
         f"{base}/1_Acsad_Hulladeknaptar2027.pdf",
     ]
+
+
+def test_dunanett_nagyvenyim_follows_the_2027_article_to_its_pdf() -> None:
+    import cassette
+    from waste_collection_schedule.source.dunanett_hu import Source
+
+    path = Path(__file__).parent / "fixtures/dunanett_hu/nagyvenyim.json"
+    with freeze_time("2026-12-31"), cassette.replaying(str(path)):
+        entries = Source(municipality="Nagyvenyim").fetch()
+    days: dict[str, list[datetime.date]] = {}
+    for entry in entries:
+        if entry.date.year == 2027:
+            days.setdefault(entry.type, []).append(entry.date)
+    assert {day.weekday() for day in days["General Waste"]} == {0}
+    assert len(days["General Waste"]) == 52
+    # As printed: "7,21 - - 28 26 23 21 18 15 27 24 -".
+    printed = "1-7 1-21 4-28 5-26 6-23 7-21 8-18 9-15 10-27 11-24".split()
+    assert [f"{d.month}-{d.day}" for d in sorted(days["Garden Waste"])] == printed

@@ -143,7 +143,11 @@ def _annual_targets(
             (node.text or "", (node.text or "").rsplit("/", 2)[-2])
             for node in root.findall("{*}url/{*}loc")
         ]
-        pattern = r"tajekoztato-a-hulladekszallitas-(20\d{2})-evi-rendjerol"
+        # The article of 2026 is itself the calendar, that of 2027 links the PDF.
+        pattern = (
+            r"(?:tajekoztato-a-hulladekszallitas-)?(20\d{2})-evi-"
+            r"(?:rendjerol|hulladeknaptar-nagyvenyim)"
+        )
     else:
         for card in parsers.HtmlParser(".list .item")(response):
             anchor, title = card.select_one("a[href]"), card.select_one(".name")
@@ -194,13 +198,37 @@ def _annual_targets(
     return [(calendars[year], year) for year in sorted(calendars)]
 
 
-def _document_url(response: Any, target: tuple[str, int], *_: Any, **__: Any) -> str:
-    """Resolve the yearless calendar document from its dated municipal article."""
+def _has_document(
+    target: tuple[str, int], *_: Any, municipality: str, **__: Any
+) -> bool:
+    """Whether the target is an article that links the calendar."""
+    return municipality == "Dunaföldvár" or target[0].rstrip("/").endswith(
+        "hulladeknaptar-nagyvenyim"
+    )
+
+
+def _document_url(
+    response: Any,
+    target: tuple[str, int],
+    *_: Any,
+    municipality: str = "Dunaföldvár",
+    **__: Any,
+) -> str:
+    """Resolve the calendar document from its dated municipal article."""
+    heading, link = (
+        (rf"szelektiv es zold hulladekgyujtes {target[1]}\. evben", "naptar")
+        if municipality == "Dunaföldvár"
+        else (
+            rf"{target[1]}\. evi hulladeknaptar-nagyvenyim",
+            rf"\d+_nagyvenyim_hulladeknaptar{target[1]}",
+        )
+    )
     headings = parsers.HtmlParser("h1")(response)
     response_shape.expect(
-        len(headings) == 1
-        and hu.fold(headings[0].get_text(" ", strip=True))
-        == f"szelektiv es zold hulladekgyujtes {target[1]}. evben",
+        any(
+            re.fullmatch(heading, hu.fold(h.get_text(" ", strip=True)))
+            for h in headings
+        ),
         source_name="dunanett_hu",
         detail="annual article heading disagrees with its index",
         raw=response.text[:500],
@@ -208,7 +236,7 @@ def _document_url(response: Any, target: tuple[str, int], *_: Any, **__: Any) ->
     urls = {
         urljoin(response.url, str(a["href"]))
         for a in parsers.HtmlParser("a[href]")(response)
-        if hu.fold(a.get_text(" ", strip=True)) == "naptar"
+        if re.fullmatch(link, hu.fold(a.get_text(" ", strip=True)))
         and urlsplit(str(a["href"])).path.lower().endswith((".docx", ".pdf"))
     }
     response_shape.expect(
@@ -350,7 +378,7 @@ class Source(BaseSource):
             before=(
                 retrievers.Lookup(
                     lambda target, response, **_: target[0],
-                    when=lambda *_, municipality, **__: municipality == "Dunaföldvár",
+                    when=_has_document,
                     pick=_document_url,
                     timeout=60,
                 ),
