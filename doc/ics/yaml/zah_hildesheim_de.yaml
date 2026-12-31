@@ -3,9 +3,15 @@ title: ZAH Hildesheim
 url: https://www.zah-hildesheim.de/
 howto:
   en: |
-    - Go to <https://www.zah-hildesheim.de/termine/> and select your location.
+    - Go to <https://www.zah-hildesheim.de/termine/> and select your location (municipality, district, street).
     - Right-click on `Export Kalender` and copy link address.
-    - Use this link as the `url` parameter.
+    - Use this link as the `url` parameter. The `streetID` at the end of the URL identifies your street.
+    - Note: The `{%Y}` placeholder is replaced with the current year. Around New Year the provider may only serve the upcoming year's calendar (e.g. 2027 while the current year is still 2026), so the feed can temporarily return no data. In that case either wait for the year to switch or temporarily pin the year in the URL (e.g. `year=2027`).
+  de: |
+    - Öffnen Sie <https://www.zah-hildesheim.de/termine/> und wählen Sie Ort, Ortsteil und Straße aus.
+    - Klicken Sie mit der rechten Maustaste auf `Export Kalender` und kopieren Sie die Linkadresse.
+    - Verwenden Sie diesen Link als `url`-Parameter. Die `streetID` am Ende der URL identifiziert Ihre Straße.
+    - Hinweis: Der Platzhalter `{%Y}` wird durch das aktuelle Jahr ersetzt. Rund um den Jahreswechsel stellt der Anbieter möglicherweise nur den Kalender des Folgejahres bereit (z. B. 2027, obwohl das aktuelle Jahr noch 2026 ist) – der Feed liefert dann vorübergehend keine Daten. Warten Sie in dem Fall auf den Jahreswechsel oder tragen Sie das Jahr vorübergehend fest in der URL ein (z. B. `year=2027`).
 default_params:
   regex: (.*)(?:\s\(verschoben\))
 test_cases:
