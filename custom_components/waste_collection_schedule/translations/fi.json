@@ -5785,6 +5785,33 @@
           "strasse": "Kadun nimi."
         }
       },
+      "args_reithia_at": {
+        "title": "Määritä lähde",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "hausnummer": "Talon numero",
+          "strasse": "Katu"
+        },
+        "data_description": {
+          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
+          "hausnummer": "Talon numero.",
+          "strasse": "Kadun nimi."
+        }
+      },
+      "reconfigure_reithia_at": {
+        "title": "Määritä lähde uudelleen",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "hausnummer": "Talon numero",
+          "strasse": "Katu"
+        },
+        "data_description": {
+          "hausnummer": "Talon numero.",
+          "strasse": "Kadun nimi."
+        }
+      },
       "args_rohrbach_lafnitz_at": {
         "title": "Määritä lähde",
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
@@ -12156,6 +12183,33 @@
         },
         "data_description": {}
       },
+      "args_asg_wesel_de": {
+        "title": "Määritä lähde",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "house_number": "Talon numero",
+          "street": "Katu"
+        },
+        "data_description": {
+          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
+          "house_number": "Talon numero.",
+          "street": "Kadun nimi."
+        }
+      },
+      "reconfigure_asg_wesel_de": {
+        "title": "Määritä lähde uudelleen",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "house_number": "Talon numero",
+          "street": "Katu"
+        },
+        "data_description": {
+          "house_number": "Talon numero.",
+          "street": "Kadun nimi."
+        }
+      },
       "args_asr_chemnitz_de": {
         "title": "Määritä lähde",
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
@@ -15310,6 +15364,29 @@
         "data_description": {
           "ort": "Kaupunginosasi tai kunnan osa.",
           "strasse": "Kadun nimi."
+        }
+      },
+      "args_neunkirchen_de": {
+        "title": "Määritä lähde",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "street": "Katu"
+        },
+        "data_description": {
+          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
+          "street": "Kadun nimi."
+        }
+      },
+      "reconfigure_neunkirchen_de": {
+        "title": "Määritä lähde uudelleen",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "street": "Katu"
+        },
+        "data_description": {
+          "street": "Kadun nimi."
         }
       },
       "args_kwb_goslar_de": {
@@ -19778,6 +19855,7 @@
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi",
+          "bulky_sector": "Suurjätealue",
           "district": "District",
           "house_number": "Talon numero",
           "street": "Katu",
@@ -19794,6 +19872,7 @@
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi",
+          "bulky_sector": "Suurjätealue",
           "district": "District",
           "house_number": "Talon numero",
           "street": "Katu",
@@ -24417,49 +24496,28 @@
           "street": "Kadun nimi."
         }
       },
-      "args_ics_gorno_pl": {
+      "args_gorno_pl": {
         "title": "Määritä lähde",
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi",
-          "file": "File",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Method",
-          "offset": "Offset",
-          "params": "Params",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "URL",
-          "verify_ssl": "Verify Ssl",
-          "version": "Version",
-          "year_field": "Year Field"
+          "village": "Kylä"
         },
         "data_description": {
-          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä."
+          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
+          "village": "Kylä, jossa asut."
         }
       },
-      "reconfigure_ics_gorno_pl": {
+      "reconfigure_gorno_pl": {
         "title": "Määritä lähde uudelleen",
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi",
-          "file": "File",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Method",
-          "offset": "Offset",
-          "params": "Params",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "URL",
-          "verify_ssl": "Verify Ssl",
-          "version": "Version",
-          "year_field": "Year Field"
+          "village": "Kylä"
         },
-        "data_description": {}
+        "data_description": {
+          "village": "Kylä, jossa asut."
+        }
       },
       "args_tamax_imielno_pl": {
         "title": "Määritä lähde",

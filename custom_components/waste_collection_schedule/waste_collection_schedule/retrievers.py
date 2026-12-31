@@ -731,6 +731,34 @@ class FanOutRetriever(_BaseRetriever):
         return fetched
 
 
+class Together(_BaseRetriever):
+    """Run several retrievers and return all their responses as one list.
+
+    For a provider that publishes a part of the schedule somewhere else, where
+    the requests differ in more than their target: a calendar API answering POSTs,
+    and a page with the bulky waste days. A retriever that returns ``None`` (a
+    :class:`Request` whose ``when`` is False) adds nothing. Pair it with
+    :class:`~waste_collection_schedule.parsers.RoutedResponses`::
+
+        retrieve = retrievers.Together(
+            retrievers.FanOutRetriever(targets=_years, fetch=...),
+            retrievers.Request(BULKY_URL, when=lambda bulky_sector=None, **_: ...),
+        )
+    """
+
+    def __init__(self, *retrievers: Callable[[BaseSource], Any]):
+        self.retrievers = retrievers
+
+    def __call__(self, source: BaseSource) -> list[Response]:
+        responses: list[Response] = []
+        for retriever in self.retrievers:
+            found = retriever(source)
+            if found is None:
+                continue
+            responses.extend(found if isinstance(found, list) else [found])
+        return responses
+
+
 class SelectRetriever(RetrieverFunc):
     """Select one configured retrieval flow from the source's parameters.
 

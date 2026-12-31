@@ -358,12 +358,26 @@ class SourceShell:
                 f"fetch failed for source {self._title}:\n{traceback.format_exc()}"
             )
             return False
-        self._last_error = None
         # Provider I/O stays outside the lock. Language binding, customization
         # and publication form one operation with respect to language changes.
         entries = list(entries)
         with self._entries_lock:
+            # Providers answer with an empty page during short outages. That
+            # contradicts dates they already published, so it counts as a failed
+            # fetch: the dates stay, and the next fetch is not skipped as done.
+            if not entries and (upcoming := self._count_upcoming()):
+                self._last_error = ValueError("No collections found.")
+                _LOGGER.warning(
+                    f"{self._title} returned no collections, keeping {upcoming} "
+                    "upcoming collections of the previous fetch"
+                )
+                return False
+            self._last_error = None
             return self._process_entries(entries)
+
+    def _count_upcoming(self) -> int:
+        today = datetime.date.today()
+        return sum(e.date >= today for e in self._sensor_entries)
 
     def _process_entries(self, entries: list[Collection]) -> bool:
         """Bind and publish a fetch while holding ``_entries_lock``."""

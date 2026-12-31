@@ -3629,6 +3629,24 @@ def test_marker_calendar_symbol_text_keeps_only_the_symbols_of_the_value(
     assert read(bezirk=bezirk) == [(D(2026, 1, day), "Bin") for day in days]
 
 
+def test_dunanett_nagyvenyim_follows_the_2027_article_to_its_pdf() -> None:
+    import cassette
+    from waste_collection_schedule.source.dunanett_hu import Source
+
+    path = Path(__file__).parent / "fixtures/dunanett_hu/nagyvenyim.json"
+    with freeze_time("2026-12-31"), cassette.replaying(str(path)):
+        entries = Source(municipality="Nagyvenyim").fetch()
+    days: dict[str, list[datetime.date]] = {}
+    for entry in entries:
+        if entry.date.year == 2027:
+            days.setdefault(entry.type, []).append(entry.date)
+    assert {day.weekday() for day in days["General Waste"]} == {0}
+    assert len(days["General Waste"]) == 52
+    # As printed: "7,21 - - 28 26 23 21 18 15 27 24 -".
+    printed = "1-7 1-21 4-28 5-26 6-23 7-21 8-18 9-15 10-27 11-24".split()
+    assert [f"{d.month}-{d.day}" for d in sorted(days["Garden Waste"])] == printed
+
+
 def test_marker_calendar_symbol_text_is_not_read_as_a_day_number(monkeypatch):
     # "12" inside the symbols would be a day number (and a district's own
     # number) if it were taken as an anchor beside day 5's symbols.
@@ -4099,19 +4117,64 @@ def test_stkh_links_are_this_half_year_and_next_year_without_bulky_waste() -> No
     ]
 
 
-def test_dunanett_nagyvenyim_follows_the_2027_article_to_its_pdf() -> None:
-    import cassette
-    from waste_collection_schedule.source.dunanett_hu import Source
+def _bulky_page(year: int, *rows: tuple[str, str], status: int = 200):
+    cells = "".join(f"<tr><td>{a}</td><td><p>{b}</p></td></tr>" for a, b in rows)
+    return SimpleNamespace(
+        status_code=status,
+        url="https://mohubudapest.hu/ii-keruleti-lomtalanitasi-korzetek.html",
+        text=f"<table><tr><td>Lomkikészítés napja {year} - II. kerület</td></tr>{cells}</table>",
+        raise_for_status=lambda: None,
+    )
 
-    path = Path(__file__).parent / "fixtures/dunanett_hu/nagyvenyim.json"
-    with freeze_time("2026-12-31"), cassette.replaying(str(path)):
-        entries = Source(municipality="Nagyvenyim").fetch()
-    days: dict[str, list[datetime.date]] = {}
-    for entry in entries:
-        if entry.date.year == 2027:
-            days.setdefault(entry.type, []).append(entry.date)
-    assert {day.weekday() for day in days["General Waste"]} == {0}
-    assert len(days["General Waste"]) == 52
-    # As printed: "7,21 - - 28 26 23 21 18 15 27 24 -".
-    printed = "1-7 1-21 4-28 5-26 6-23 7-21 8-18 9-15 10-27 11-24".split()
-    assert [f"{d.month}-{d.day}" for d in sorted(days["Garden Waste"])] == printed
+
+def _bulky_days(page, sector=None):
+    from waste_collection_schedule.service.MohuBpBulky import BulkyDaysParser
+
+    source = SimpleNamespace(params={"bulky_sector": sector})
+    return [r["collectionDate"] for r in BulkyDaysParser()(page, source)]
+
+
+def test_budapest_bulky_waste_is_the_day_of_the_sector() -> None:
+    page = _bulky_page(
+        2027, ("3. körzet:", "augusztus 6., péntek"), ("4. körzet:", "május 13, szerda")
+    )
+    assert _bulky_days(page, "3") == ["2027-08-06"]
+    assert _bulky_days(page, "04. körzet") == ["2027-05-13"]
+    assert _bulky_days(page) == []
+    with pytest.raises(SourceArgumentNotFoundWithSuggestions) as error:
+        _bulky_days(page, "12")
+    assert list(error.value.suggestions) == ["3", "4"]
+
+
+def test_budapest_bulky_waste_of_an_undivided_district_needs_no_sector() -> None:
+    page = _bulky_page(2027, ("V. kerület:", "február 26., péntek"))
+    assert _bulky_days(page) == _bulky_days(page, "1") == ["2027-02-26"]
+
+
+def test_budapest_weekly_collections_survive_without_a_bulky_waste_page() -> None:
+    assert _bulky_days(_bulky_page(2027), "3") == []
+    assert _bulky_days(_bulky_page(2027, status=404), "3") == []
+    partial = _bulky_page(
+        2027, ("1. körzet:", "május 13, csütörtök"), ("2. körzet:", "később")
+    )
+    assert _bulky_days(partial, "2") == []
+
+
+def test_budapest_bulky_waste_page_is_asked_only_where_it_can_answer() -> None:
+    from waste_collection_schedule.service import MohuBpBulky as bulky
+
+    assert bulky.page_url("1114").endswith("/xi-keruleti-lomtalanitasi-korzetek.html")
+    assert bulky.is_wanted(district="1114", bulky_sector="2")
+    assert not bulky.is_wanted(district="1114")
+    assert bulky.is_wanted(district="1052")
+    assert not bulky.is_wanted(district="1007", bulky_sector="2")
+    assert not bulky.is_wanted(district="2000", bulky_sector="2")
+
+
+def test_together_joins_the_responses_of_its_retrievers() -> None:
+    together = retrievers.Together(
+        lambda source: ["january", "february"],
+        lambda source: None,
+        lambda source: "bulky",
+    )
+    assert together(None) == ["january", "february", "bulky"]
