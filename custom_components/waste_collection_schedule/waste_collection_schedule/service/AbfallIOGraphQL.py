@@ -51,6 +51,10 @@ query Query($idHouseNumber: ID!, $wasteTypes: [ID], $dateMin: Date, $dateMax: Da
 _ORIGIN_BY_KEY = {
     # KELL Kommunalentsorgung Landkreis Leipzig GmbH
     "0d7a92192ba3ae914c028ac37d73e222": "https://kell-gmbh.de",
+    # Abfallwirtschaft Landkreis Böblingen
+    "76bdaac8568082d77e7a90cb41129f9b": "https://www.awb-bb.de",
+    # Landkreis Bayreuth
+    "41cec8bb0482f3002c699cc11a9ea678": "https://www.landkreis-bayreuth.de",
 }
 
 
@@ -255,7 +259,8 @@ class AbfallIoGraphQLRetriever(RetrieverFunc):
 class AbfallIoGraphQLParser(Parser["list[dict]"]):
     """Return ``data.appointments`` from the GraphQL response.
 
-    Raises ``ValueError`` if the response carries GraphQL ``errors``. Does no
+    Raises ``ValueError`` if the response carries GraphQL ``errors`` or no
+    ``data`` at all (e.g. the 401 sent for a missing Origin). Does no
     I/O, so it runs standalone against a cached response.
     """
 
@@ -263,4 +268,6 @@ class AbfallIoGraphQLParser(Parser["list[dict]"]):
         data = response.json()
         if "errors" in data:
             raise ValueError(f"GraphQL error: {data['errors']}")
-        return data.get("data", {}).get("appointments", [])
+        if "data" not in data:
+            raise ValueError(f"abfall.io rejected the query: {data}")
+        return data["data"].get("appointments", [])
