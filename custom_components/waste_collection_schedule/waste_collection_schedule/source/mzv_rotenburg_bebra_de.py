@@ -10,14 +10,14 @@ from waste_collection_schedule.config_params import (
     text_field,
 )
 
-WEBAPP_URL = "https://www.mzv-rotenburg-bebra.de//webapp.html"
+CALENDAR_PAGE_URL = "https://www.mzv-rotenburg-bebra.de/webkalender.php"
 
 # Demonstrates: parsers.ArgumentGuard + parsers.IcsEventsParser + the classify()
 # escape hatch.
 # Notable: the endpoint answers an unknown `ort` with an ordinary web page and
 # HTTP 200, so parsers.ArgumentGuard checks for the calendar marker first and
-# raises against the `city` argument (listing the valid names off the web-app
-# page) rather than reporting an empty calendar.
+# raises against the `city` argument (listing the valid names off the web
+# calendar page) rather than reporting an empty calendar.
 # Per-route filtering (yellow_route / paper_route) needs the ICS LOCATION /
 # DESCRIPTION fields, which the (date, summary) tuples from parsers.IcsParser
 # discard. parsers.IcsEventsParser exposes the full IcsEvent, and classify() does
@@ -27,12 +27,12 @@ WEBAPP_URL = "https://www.mzv-rotenburg-bebra.de//webapp.html"
 
 _CITY_HINT = (
     "make sure the city is spelled exactly like in the link of the website "
-    "https://www.mzv-rotenburg-bebra.de//webapp.html"
+    "https://www.mzv-rotenburg-bebra.de/webkalender.php"
 )
 
 
 def _linked_cities(response, **_) -> list[str]:
-    """The `ort` values linked from the provider's web-app page."""
+    """The `ort` values linked from the provider's web calendar page."""
     soup = BeautifulSoup(response.content, "html.parser")
     cities: list[str] = []
     for link in soup.find_all("a", href=True):
@@ -71,7 +71,7 @@ class Source(BaseSource):
     HOWTO: ClassVar[dict] = {
         "de": (
             "Der Ort muss genau wie im `ort`-URL-Parameter der Links auf "
-            "https://www.mzv-rotenburg-bebra.de//webapp.html geschrieben werden "
+            "https://www.mzv-rotenburg-bebra.de/webkalender.php geschrieben werden "
             "(z.B. `rote`, `bebra`). yellow_route / paper_route filtern nach "
             "Sammelroute, falls der Ort mehrere Routen hat."
         ),
@@ -94,7 +94,9 @@ class Source(BaseSource):
         argument="city",
         contains="BEGIN:VCALENDAR",
         suggestions=retrievers.Suggestions(
-            WEBAPP_URL, headers={"User-Agent": "Mozilla/5.0"}, pick=_linked_cities
+            CALENDAR_PAGE_URL,
+            headers={"User-Agent": "Mozilla/5.0"},
+            pick=_linked_cities,
         ),
         hint=_CITY_HINT,
     )
