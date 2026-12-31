@@ -31,15 +31,17 @@ class Source(BaseSource):
         "Abigél utca (no accents)": {"street": "abigel utca"},
     }
     HOWTO: ClassVar[dict] = {
-        "en": "Enter the street name exactly as it appears in the street search at https://www.aksd.hu/hulladeknaptar (e.g. `Kinizsi utca`). Upper/lower case and accents are ignored. This source is for Debrecen only: for the settlements around it choose 'A.K.S.D. Városgazd. Kft. (Debrecen környéke)'."
+        "en": "Enter the street name exactly as it appears in the street search at https://www.aksd.hu/hulladeknaptar (e.g. `Kinizsi utca`). Upper/lower case is ignored, and so are accents, except between two streets that differ only in them (e.g. `Sas utca` and `Sás utca`). Collections due on 1 January or 20 August are moved to the Saturday the A.K.S.D. holiday rules name. This source is for Debrecen only: for the settlements around it choose 'A.K.S.D. Városgazd. Kft. (Debrecen környéke)'."
         + PROVIDER_FINDER["en"],
-        "de": "Geben Sie den Straßennamen genau so ein, wie er in der Straßensuche auf https://www.aksd.hu/hulladeknaptar erscheint (z. B. `Kinizsi utca`). Groß-/Kleinschreibung und Akzente werden ignoriert."
+        "de": "Geben Sie den Straßennamen genau so ein, wie er in der Straßensuche auf https://www.aksd.hu/hulladeknaptar erscheint (z. B. `Kinizsi utca`). Groß-/Kleinschreibung wird ignoriert, Akzente ebenfalls, außer bei zwei Straßen, die sich nur darin unterscheiden (z. B. `Sas utca` und `Sás utca`)."
         + PROVIDER_FINDER["de"],
         "hu": (
             "Az utca nevét pontosan úgy írd be, ahogy a "
             "https://www.aksd.hu/hulladeknaptar oldal utcakeresőjében szerepel, "
-            "például „Kinizsi utca”. A kis- és nagybetű, illetve az ékezet nem "
-            "számít. Ez a forrás csak Debrecené: a környező településekhez válaszd ezt: "
+            "például „Kinizsi utca”. A kis- és nagybetű nem számít, az ékezet "
+            "sem, kivéve ha két utca csak ebben különbözik (például „Sas utca” és "
+            "„Sás utca”). A január 1-jére és augusztus 20-ára eső szállítás az "
+            "A.K.S.D. ünnepi rendje szerinti szombatra kerül át. Ez a forrás csak Debrecené: a környező településekhez válaszd ezt: "
             "„A.K.S.D. Városgazd. Kft. (Debrecen környéke)”." + PROVIDER_FINDER["hu"]
         ),
     }
