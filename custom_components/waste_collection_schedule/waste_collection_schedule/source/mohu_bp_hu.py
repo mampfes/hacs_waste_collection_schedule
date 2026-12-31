@@ -14,6 +14,9 @@ The endpoint prints the garden waste for every week of the year, though it is on
 collected in its season: in 2026 from 2 March to 11 December, says
 https://mohubudapest.hu/kerti-zoldhulladek-gyujtes.html. The dates outside 1 March
 to 11 December are left out.
+
+The bulky waste is not in that calendar. Its days are on a page per district, read by
+:mod:`~waste_collection_schedule.service.MohuBpBulky` where the sector is known.
 """
 
 import datetime
@@ -21,6 +24,7 @@ import re
 from typing import Any, ClassVar, final
 
 from waste_collection_schedule import (
+    field_terms,
     lookups,
     parsers,
     preprocessors,
@@ -38,6 +42,7 @@ from waste_collection_schedule.exceptions import (
     SourceArgumentNotFoundWithSuggestions,
     SourceArgumentRequiredWithSuggestions,
 )
+from waste_collection_schedule.service import MohuBpBulky as bulky
 from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import JsonTransformer
 
@@ -131,6 +136,7 @@ class Source(BaseSource):
         wt.RECYCLABLES,
         wt.GARDEN_WASTE,
         wt.FOOD_WASTE,
+        wt.BULKY_WASTE,
     ]
 
     TEST_CASES: ClassVar[dict] = {
@@ -146,6 +152,17 @@ class Source(BaseSource):
             "street": "eszek utca",
             "house_number": "14",
         },
+        "Bem József utca 2, bulky waste sector 10": {
+            "district": "1027",
+            "street": "Bem József utca",
+            "house_number": "2",
+            "bulky_sector": "10",
+        },
+        "Váci utca 10 (district without bulky waste sectors)": {
+            "district": "1052",
+            "street": "Váci utca",
+            "house_number": "10",
+        },
     }
 
     ERROR_TEST_CASES: ClassVar[dict] = {
@@ -159,12 +176,19 @@ class Source(BaseSource):
             "street": "Szent Gellért tér",
             "house_number": "9999",
         },
+        "Unknown bulky waste sector": {
+            "district": "1114",
+            "street": "Eszék utca",
+            "house_number": "14",
+            "bulky_sector": "99",
+        },
     }
 
     PARAMS = (
         text_field("district", "District (postcode)", coerce=str),
         street(),
         house_number(),
+        text_field("bulky_sector", term=field_terms.BULKY_ITEMS_SECTOR, optional=True),
         # Kept so configurations that set it keep loading; certificates are
         # always verified now.
         boolean("verify", default=True),
@@ -175,43 +199,68 @@ class Source(BaseSource):
             "Choose your district (its postcode, e.g. 1114), street and house "
             "number as the calendar at https://mohu.hu/hu/hulladeknaptar writes them. "
             "`verify` is no longer used.\n\n"
-            "Garden waste is given from 1 March to 11 December." + PROVIDER_FINDER["en"]
+            "Garden waste is given from 1 March to 11 December.\n\n"
+            "For the yearly bulky waste collection, enter the number of your sector "
+            "('körzet', e.g. 4). Choose your district on "
+            "https://mohubudapest.hu/lomtalanitas-budapesten.html and find your "
+            "address on its map. The sectors can change every year, so check the "
+            "number when a new year's days are announced. The date is the day to put "
+            "the waste out, after 18:00. Districts I and V have no sectors; leave the "
+            "field empty there." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "Add meg a kerületedet (az irányítószámával, például 1114), az utcát és a "
             "házszámot úgy, ahogy a https://mohu.hu/hu/hulladeknaptar oldalon lévő "
             "naptár írja. A `verify` beállítást a forrás már nem használja.\n\n"
-            "A zöldhulladék dátumai március 1. és december 11. között szerepelnek."
-            + PROVIDER_FINDER["hu"]
+            "A zöldhulladék dátumai március 1. és december 11. között szerepelnek.\n\n"
+            "Az évi lomtalanításhoz add meg a lomtalanítási körzeted számát, például 4. "
+            "A https://mohubudapest.hu/lomtalanitas-budapesten.html oldalon válaszd ki a "
+            "kerületedet, és keresd meg a címedet a térképén. A körzetek évente "
+            "változhatnak, ezért az új időpontok megjelenésekor nézd meg újra a számot. "
+            "A dátum a lom kirakásának napja, 18 óra után. Az I. és az V. kerületben "
+            "nincsenek körzetek, ott hagyd üresen a mezőt." + PROVIDER_FINDER["hu"]
         ),
     }
 
-    retrieve = retrievers.FanOutRetriever(
-        prepare=retrievers.Chain(
-            retrievers.Lookup(
-                f"{_API}/GetWasteCollections",
-                method="POST",
-                json=lambda district, **_: _payload(district),
-                raise_for_status=False,
-                pick=_street,
+    retrieve = retrievers.Together(
+        retrievers.FanOutRetriever(
+            prepare=retrievers.Chain(
+                retrievers.Lookup(
+                    f"{_API}/GetWasteCollections",
+                    method="POST",
+                    json=lambda district, **_: _payload(district),
+                    raise_for_status=False,
+                    pick=_street,
+                ),
+                retrievers.Lookup(
+                    f"{_API}/GetWasteCollections",
+                    method="POST",
+                    json=lambda street_name, district, **_: _payload(
+                        district, street_name
+                    ),
+                    pick=_house_number,
+                ),
             ),
-            retrievers.Lookup(
+            targets=_years,
+            fetch=retrievers.Request(
                 f"{_API}/GetWasteCollections",
                 method="POST",
-                json=lambda street_name, district, **_: _payload(district, street_name),
-                pick=_house_number,
+                json=lambda year, address, district, **_: _payload(
+                    district, *address, year=year
+                ),
             ),
         ),
-        targets=_years,
-        fetch=retrievers.Request(
-            f"{_API}/GetWasteCollections",
-            method="POST",
-            json=lambda year, address, district, **_: _payload(
-                district, *address, year=year
-            ),
+        retrievers.Request(
+            bulky.page_url, when=bulky.is_wanted, raise_for_status=False
         ),
     )
-    parse = parsers.EachResponse(parsers.JsonParser("wasteCollection"))
+    parse = parsers.RoutedResponses(
+        route=lambda response: "bulky" if "lomtalanitasi" in response.url else "days",
+        parsers={
+            "days": parsers.JsonParser("wasteCollection"),
+            "bulky": bulky.BulkyDaysParser(),
+        },
+    )
     preprocess = preprocessors.RowFilter(_in_season)
     transform = JsonTransformer(
         date_key="collectionDate",
@@ -221,5 +270,7 @@ class Source(BaseSource):
             "Szelektív": wt.RECYCLABLES,
             _GARDEN: wt.GARDEN_WASTE,
             "Konyhai zöld- és élelmiszerhulladék": wt.FOOD_WASTE,
+            bulky.BULKY: wt.BULKY_WASTE,
         },
+        description_key="description",
     )
