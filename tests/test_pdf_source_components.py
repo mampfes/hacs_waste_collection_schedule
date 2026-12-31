@@ -2398,6 +2398,107 @@ class TestPdfRoundMonthGrid:
             self.grid()([self.table(self.MONTHS, extra_words=impossible)])
 
 
+def _dtkh_layout(*texts, words=()):
+    """A calendar page from (x, y, text) lines and (x, y, text) words."""
+    fragment = parsers.PdfTextFragment
+    return parsers.PdfWordLayout(
+        [fragment(0, text, x, y) for x, y, text in texts],
+        [fragment(0, text, x, y) for x, y, text in words],
+        [],
+    )
+
+
+class TestDtkhNotes:
+    def test_general_days_below_the_label_and_by_area(self):
+        from waste_collection_schedule.source import dtkh_hu
+
+        below = _dtkh_layout(
+            (150, 143, "Vegyes hulladékgyűjtési nap:"),
+            (98, 129, "CSÜTÖRTÖK"),
+            (550, 143, "Kérjük, a hulladékokat"),
+        )
+        assert dtkh_hu._general_weekdays(below, {"city": "Decs"}) == {3}
+        areas = _dtkh_layout(
+            (150, 155, "Vegyes hulladékgyűjtési nap:"),
+            (137, 143, "Kiskunlacháza belterület -"),
+            (268, 143, "Szerda"),
+            (136, 131, "Kiskunlacháza kertváros - Hétfő"),
+        )
+        town = {"city": "Kiskunlacháza"}
+        assert dtkh_hu._general_weekdays(areas, town) == set()
+        assert dtkh_hu._general_weekdays(areas, {**town, "district": "kertváros"}) == {
+            0
+        }
+        rule = _dtkh_layout(
+            (150, 180, "Vegyes hulladékgyűjtési nap"),
+            (130, 168, "Belterület: Csütörtök"),
+            (150, 156, "Zákányszék külterület I. KEDD"),
+        )
+        town = {"city": "Zákányszék"}
+        assert dtkh_hu._general_weekdays(rule, town) == set()
+        assert dtkh_hu._general_weekdays(rule, {**town, "district": "belterület"}) == {
+            3
+        }
+
+    def test_general_day_that_changes_during_the_year(self):
+        from waste_collection_schedule.source import dtkh_hu
+
+        layout = _dtkh_layout(
+            (
+                100,
+                600,
+                "2027. évi február hónaptól a kommunális hulladékszállítás napja "
+                "keddi napról pénteki napra változik!",
+            )
+        )
+        dates = dtkh_hu._general_dates(layout, 2027, 4)
+        assert dates[3:5] == [datetime.date(2027, 1, 26), datetime.date(2027, 2, 5)]
+
+    def test_both_printed_tree_dates_and_the_listed_weekday(self):
+        from waste_collection_schedule.service.DtkhTownCalendar import tree_dates
+
+        def read(days, weekday=None):
+            line = f"Fenyőfa gyűjtés: {days}"
+            return [d.day for d in tree_dates(_dtkh_layout((100, 500, line)), weekday)]
+
+        assert read("2027. január 14. és 2027. január 28.") == [14, 28]
+        listed = "2027. január 11 és 12, 2027. január 25 és 26."
+        assert read(listed, 1) == [12, 26]
+        assert read(listed) == []
+        assert read("2027. január 4 - 8. és 2027. január 18 - 22.", 0) == []
+
+    def test_morahalom_gives_each_side_its_own_dates(self):
+        from waste_collection_schedule.service import DtkhTownCalendar as towns
+
+        months = (
+            "Január Február Március Április Május Június Július Augusztus "
+            "Szeptember Október November December"
+        ).split()
+        words = [(150 + 40 * n, 300, name) for n, name in enumerate(months)]
+        words += [(150, 280, "7"), (150, 265, "14"), (150, 250, "13")]
+        layout = _dtkh_layout(
+            (100, 600, "2027. évi hulladéknaptár - Mórahalom"),
+            (50, 280, "Szelektív - Észak"),
+            (50, 265, "Szelektív - Dél"),
+            (50, 250, "Zöldhulladék"),
+            (130, 200, "Északi oldal: HÉTFŐ"),
+            (130, 188, "Déli oldal: KEDD"),
+            words=words,
+        )
+
+        def read(district):
+            rows = towns.town_rows(layout, {"city": "Mórahalom", "district": district})
+            return {(kind, date.day) for date, kind in rows if date.month == 1}
+
+        assert read(None) == {(towns.GREEN, 13)}
+        north = read("Észak")
+        assert (towns.SELECTIVE, 7) in north and (towns.SELECTIVE, 14) not in north
+        assert (towns.MIXED, 4) in north
+        assert (towns.SELECTIVE, 14) in read("Kedd")
+        with pytest.raises(SourceArgumentNotFoundWithSuggestions):
+            read("Nyugat")
+
+
 class TestPdfMonthDayGrid:
     @staticmethod
     def layout(lines, words, page=0):
