@@ -4097,3 +4097,66 @@ def test_stkh_links_are_this_half_year_and_next_year_without_bulky_waste() -> No
         f"{base}/acsad-2026-felev-2.pdf",
         f"{base}/1_Acsad_Hulladeknaptar2027.pdf",
     ]
+
+
+def _bulky_page(year: int, *rows: tuple[str, str], status: int = 200):
+    cells = "".join(f"<tr><td>{a}</td><td><p>{b}</p></td></tr>" for a, b in rows)
+    return SimpleNamespace(
+        status_code=status,
+        url="https://mohubudapest.hu/ii-keruleti-lomtalanitasi-korzetek.html",
+        text=f"<table><tr><td>Lomkikészítés napja {year} - II. kerület</td></tr>{cells}</table>",
+        raise_for_status=lambda: None,
+    )
+
+
+def _bulky_days(page, sector=None):
+    from waste_collection_schedule.service.MohuBpBulky import BulkyDaysParser
+
+    source = SimpleNamespace(params={"bulky_sector": sector})
+    return [r["collectionDate"] for r in BulkyDaysParser()(page, source)]
+
+
+def test_budapest_bulky_waste_is_the_day_of_the_sector() -> None:
+    page = _bulky_page(
+        2027, ("3. körzet:", "augusztus 6., péntek"), ("4. körzet:", "május 13, szerda")
+    )
+    assert _bulky_days(page, "3") == ["2027-08-06"]
+    assert _bulky_days(page, "04. körzet") == ["2027-05-13"]
+    assert _bulky_days(page) == []
+    with pytest.raises(SourceArgumentNotFoundWithSuggestions) as error:
+        _bulky_days(page, "12")
+    assert list(error.value.suggestions) == ["3", "4"]
+
+
+def test_budapest_bulky_waste_of_an_undivided_district_needs_no_sector() -> None:
+    page = _bulky_page(2027, ("V. kerület:", "február 26., péntek"))
+    assert _bulky_days(page) == _bulky_days(page, "1") == ["2027-02-26"]
+
+
+def test_budapest_weekly_collections_survive_without_a_bulky_waste_page() -> None:
+    assert _bulky_days(_bulky_page(2027), "3") == []
+    assert _bulky_days(_bulky_page(2027, status=404), "3") == []
+    partial = _bulky_page(
+        2027, ("1. körzet:", "május 13, csütörtök"), ("2. körzet:", "később")
+    )
+    assert _bulky_days(partial, "2") == []
+
+
+def test_budapest_bulky_waste_page_is_asked_only_where_it_can_answer() -> None:
+    from waste_collection_schedule.service import MohuBpBulky as bulky
+
+    assert bulky.page_url("1114").endswith("/xi-keruleti-lomtalanitasi-korzetek.html")
+    assert bulky.is_wanted(district="1114", bulky_sector="2")
+    assert not bulky.is_wanted(district="1114")
+    assert bulky.is_wanted(district="1052")
+    assert not bulky.is_wanted(district="1007", bulky_sector="2")
+    assert not bulky.is_wanted(district="2000", bulky_sector="2")
+
+
+def test_together_joins_the_responses_of_its_retrievers() -> None:
+    together = retrievers.Together(
+        lambda source: ["january", "february"],
+        lambda source: None,
+        lambda source: "bulky",
+    )
+    assert together(None) == ["january", "february", "bulky"]
