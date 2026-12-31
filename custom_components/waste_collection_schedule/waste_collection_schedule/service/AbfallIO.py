@@ -12,6 +12,7 @@ from ..retrievers import RetrieverFunc
 
 if TYPE_CHECKING:
     from ..base_source import BaseSource
+    from .ICS import IcsEvent
 
 
 # --------------------------------------------------------------------------- #
@@ -29,9 +30,10 @@ if TYPE_CHECKING:
 #
 # AbfallIoRetriever runs the wizard on the shared session and returns the final
 # export_ics response; AbfallIoParser strips the HTML warning lines some
-# providers prepend, decodes UTF-8 explicitly, then hands the feed to the shared
-# ICS converter. ``list_choices`` replays the same wizard to enumerate one
-# cascade level's options for the config flow (config_params.cascading_select).
+# providers prepend, decodes UTF-8 explicitly, then hands the feed to
+# ICS.convert_events() so LOCATION and DESCRIPTION survive as IcsEvent fields.
+# ``list_choices`` replays the same wizard to enumerate one cascade level's
+# options for the config flow (config_params.cascading_select).
 # --------------------------------------------------------------------------- #
 
 MODUS_KEY = "d6c5855a62cf32a4dadbc2831f0f295f"
@@ -215,20 +217,22 @@ class AbfallIoRetriever(RetrieverFunc):
         return exported
 
 
-class AbfallIoParser(Parser["list[tuple[datetime.date, str]]"]):
-    """Decode the export_ics response into ``(date, summary)`` rows.
+class AbfallIoParser(Parser["list[IcsEvent]"]):
+    """Decode the export_ics response into ``IcsEvent`` records.
 
     Strips the HTML warning lines some providers prepend (an extra special-waste
     radio list that isn't valid iCalendar), decodes UTF-8 explicitly (the stack
-    can misdetect the charset), then hands the feed to the shared ICS converter.
+    can misdetect the charset), then hands the feed to ``ICS.convert_events()``.
+    The event records keep LOCATION and DESCRIPTION, which ``ICSTransformer``
+    copies onto the collection.
     """
 
     def __call__(
         self, response, source: "BaseSource | None" = None
-    ) -> "list[tuple[datetime.date, str]]":
+    ) -> "list[IcsEvent]":
         from waste_collection_schedule.service.ICS import ICS
 
         text = response.content.decode("utf-8", errors="replace")
         if "<b" in text:
             text = re.sub(r"<br.*|<b.*", "\r", text)
-        return ICS().convert(text)
+        return ICS().convert_events(text)
