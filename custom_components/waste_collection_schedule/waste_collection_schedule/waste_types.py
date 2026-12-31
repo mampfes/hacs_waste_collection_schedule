@@ -193,6 +193,8 @@ RECYCLABLES = WasteType(
             "gelbe tonne",
             "gelber sack/gelbe tonne",
             "gelber sack / gelbe tonne",
+            "gelbe tonne/gelber sack",
+            "gelbe tonne / gelber sack",
             "gelbe säcke",
             "gelbe saecke",
             "verpackungstonne",
