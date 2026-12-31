@@ -114,15 +114,15 @@ def ca_bundle(extra_pem: str) -> str:
 
     Written once per process to a temp file and reused.
     """
-    key = hashlib.sha256(extra_pem.encode("ascii")).hexdigest()
+    key = hashlib.sha256(extra_pem.encode("utf-8")).hexdigest()
     with _bundles_lock:
         path = _bundles.get(key)
         if path is not None and os.path.exists(path):
             return path
-        with open(certifi.where(), encoding="ascii") as f:
+        with open(certifi.where(), encoding="utf-8") as f:
             roots = f.read()
         fd, path = tempfile.mkstemp(prefix="wcs_ca_", suffix=".pem")
-        with os.fdopen(fd, "w", encoding="ascii") as f:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
             f.write(roots)
             f.write("\n")
             f.write(extra_pem)
@@ -317,7 +317,7 @@ def aia_bundle(host: str, port: int = 443) -> str:
 
         intermediates = _complete_chain(host, port)
         pem = "".join(
-            c.public_bytes(Encoding.PEM).decode("ascii") for c in intermediates
+            c.public_bytes(Encoding.PEM).decode("utf-8") for c in intermediates
         )
         path = ca_bundle(pem)
         _aia_bundles[key] = path

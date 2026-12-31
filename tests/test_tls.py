@@ -150,6 +150,16 @@ def _bundle_certs(path):
         return x509.load_pem_x509_certificates(f.read())
 
 
+def test_ca_bundle_accepts_non_ascii_comments(monkeypatch, tmp_path):
+    roots = tmp_path / "roots.pem"
+    roots.write_text("# Főtanúsítvány\n", encoding="utf-8")
+    monkeypatch.setattr(tls.certifi, "where", lambda: str(roots))
+    monkeypatch.setattr(tls, "_bundles", {})
+    path = tls.ca_bundle("# Müll\n")
+    with open(path, encoding="utf-8") as f:
+        assert f.read() == "# Főtanúsítvány\n\n# Müll\n"
+
+
 def test_aia_bundle_completes_and_validates_chain(pki, seams):
     path = tls.aia_bundle(HOST)
     assert seams.downloads == [AIA_URL]
