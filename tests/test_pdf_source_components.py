@@ -4097,3 +4097,40 @@ def test_stkh_links_are_this_half_year_and_next_year_without_bulky_waste() -> No
         f"{base}/acsad-2026-felev-2.pdf",
         f"{base}/1_Acsad_Hulladeknaptar2027.pdf",
     ]
+
+
+def test_street_spelled_differently_in_the_lists_of_one_calendar_is_one() -> None:
+    from waste_collection_schedule.service.HuCalendarGrid import _Entry, _spellings
+
+    def lists(**names: list[str]) -> dict[str, list[_Entry]]:
+        return {
+            kind: [_Entry(name, frozenset({0}), False) for name in listed]
+            for kind, listed in names.items()
+        }
+
+    ozd = lists(
+        mixed=["Mekcsey István út", "Gál völgye út", "Muskátli utca", "Nap utca"],
+        selective=["Mekcsey István út", "Muskátli út", "Nefelejcs utca"],
+        green=["Mekcsey út", "Gálvölgye út", "Muskátli utca", "Nefelejts utca"],
+    )
+    assert _spellings(ozd, "Mekcsey út") == {
+        "mixed": "Mekcsey István út",
+        "selective": "Mekcsey István út",
+    }
+    assert _spellings(ozd, "gal volgye ut") == {"green": "Gálvölgye út"}
+    assert _spellings(ozd, "Muskátli út") == {
+        "mixed": "Muskátli utca",
+        "green": "Muskátli utca",
+    }
+    assert _spellings(ozd, "Nefelejcs utca") == {"green": "Nefelejts utca"}
+    assert _spellings(ozd, "Nincsilyen utca") == {}
+    # One list prints both, or two names could be meant: they stay apart.
+    two = lists(mixed=["Géza út", "Géza utca"], green=["Géza utca"])
+    assert _spellings(two, "Géza út") == {}
+    both = lists(mixed=["Petőfi út"], green=["Petőfi Sándor út", "Petőfi utca"])
+    assert _spellings(both, "Petőfi út") == {}
+    # Other places of the name.
+    apart = lists(mixed=["Rózsadombi utca"], green=["Rózsadombi főút", "Rózsa tér"])
+    assert _spellings(apart, "Rózsadombi utca") == {}
+    stairs = lists(mixed=["Sziklástető 1"], green=["Sziklástető 2"])
+    assert _spellings(stairs, "Sziklástető 1") == {}
