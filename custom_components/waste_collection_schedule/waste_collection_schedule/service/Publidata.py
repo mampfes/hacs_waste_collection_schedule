@@ -63,6 +63,7 @@ TYPE_MAP = {
     "enc": wt.BULKY_WASTE,
     "dv": wt.GARDEN_WASTE,
     "bio": wt.ORGANIC,
+    "alim": wt.FOOD_WASTE,
     "verre": wt.GLASS,
     "sapin": wt.OTHER,
     "jrm": wt.PAPER,
@@ -258,17 +259,23 @@ def _rule(schedule: dict, now: datetime) -> rrule:
 
 
 def _listed_dates(text: str) -> list[datetime]:
-    """``2025 Jan 17,2026 Jan 16 06:00-23:59``: Publidata's malformed date list."""
+    """Publidata's malformed date lists, where a year may be left out after the
+    first date: ``2025 Jan 17,2026 Jan 16 06:00-23:59`` or
+    ``2026 Jan 19,Feb 16 06:00-22:00``.
+    """
+    item = r"(?:\d{4} )?[A-Za-z]{3} \d{1,2}"
     pattern = (
-        r"^(?:\d{4} [A-Za-z]{3} \d{1,2})(?:,\d{4} [A-Za-z]{3} \d{1,2})+"
-        r"(?: \d{2}:\d{2}-\d{2}:\d{2})?$"
+        rf"^\d{{4}} [A-Za-z]{{3}} \d{{1,2}}(?:,{item})+"
+        r"(?: \d{2}:\d{2}-\d{2}:\d{2}| off\b.*)?$"
     )
     if not text or not re.match(pattern, text.strip()):
         return []
-    return [
-        datetime.strptime(token + " +0000", "%Y %b %d %z")
-        for token in re.findall(r"\d{4} [A-Za-z]{3} \d{1,2}", text)
-    ]
+    dates: list[datetime] = []
+    year = ""
+    for given, day in re.findall(r"(?:(\d{4}) )?([A-Za-z]{3} \d{1,2})", text):
+        year = given or year
+        dates.append(datetime.strptime(f"{year} {day} +0000", "%Y %b %d %z"))
+    return dates
 
 
 _ADDS = ("regular", "exception")
