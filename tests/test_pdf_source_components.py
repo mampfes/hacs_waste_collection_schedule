@@ -4097,3 +4097,61 @@ def test_stkh_links_are_this_half_year_and_next_year_without_bulky_waste() -> No
         f"{base}/acsad-2026-felev-2.pdf",
         f"{base}/1_Acsad_Hulladeknaptar2027.pdf",
     ]
+
+
+def _delkom_urls(day: str, municipality: str) -> list[str]:
+    from waste_collection_schedule.source import delkom_hu
+
+    base = "https://delkom.hu/letoltes/hulladeknaptar"
+    links = (
+        f"<a href='{base}/Kisdobsza.pdf'>Kisdobsza</a>"
+        f"<a href='{base}-nov1/kisdobsza.pdf'>Kisdobsza – november 1-jétől</a>"
+        f"<a href='{base}/2027/Kisdobsza.pdf'>Kisdobsza &#8211; 2027</a>"
+        f"<a href='{base}/Kisdobsza-puszta.pdf'>Kisdobsza-puszta</a>"
+    )
+    page = SimpleNamespace(
+        url="https://delkom.hu/", json=lambda: [{"content": {"rendered": links}}]
+    )
+    with freeze_time(day):
+        urls = delkom_hu._calendars(page, municipality=municipality)
+    return [url.removeprefix(base) for url in urls]
+
+
+def test_delkom_reads_next_year_beside_this_year_and_then_alone() -> None:
+    notice = "-nov1/kisdobsza.pdf"
+    assert _delkom_urls("2026-12-31", "Kisdobsza") == [
+        "/Kisdobsza.pdf",
+        "/2027/Kisdobsza.pdf",
+        notice,
+    ]
+    assert _delkom_urls("2027-01-01", "kisdobsza") == ["/2027/Kisdobsza.pdf", notice]
+    assert _delkom_urls("2027-01-01", "Kisdobsza-puszta") == ["/Kisdobsza-puszta.pdf"]
+
+
+def test_pecs_star_marks_a_collection_point_and_not_a_part_of_the_street() -> None:
+    from waste_collection_schedule.parsers import PdfVector, PdfWordLayout
+    from waste_collection_schedule.service.HuCalendarGrid import _row_streets
+
+    rows = [
+        ("7628", ["KISKERTI DŰLŐ *", "(Gyűjtőpont: Pacca dűlő vége, konténer)"]),
+        ("7691", ["BOGÁNCS DŰLŐ *", "Szőlőhegy egy része konténeres /7 db 1100"]),
+        ("7635", ["ABALIGETI ÚT"]),
+    ]
+    lines, vectors = [], []
+    for index, (code, names) in enumerate(rows):
+        top = 500 - 40 * index
+        lines.append(parsers.PdfTextFragment(0, code, 45, top - 20))
+        lines.append(parsers.PdfTextFragment(0, "kedd, péntek", 300, top - 20))
+        lines += [
+            parsers.PdfTextFragment(0, name, 110, top - 12 - 10 * i)
+            for i, name in enumerate(names)
+        ]
+    for y in range(500, 370, -40):
+        vectors.append(PdfVector(0, 30, y, 800, y + 1, None, None))
+    found = _row_streets(PdfWordLayout(lines, [], vectors))
+    assert found is not None
+    assert [(entry.name, entry.partial) for entry in found] == [
+        ("KISKERTI DŰLŐ", False),
+        ("BOGÁNCS DŰLŐ", True),
+        ("ABALIGETI ÚT", False),
+    ]
