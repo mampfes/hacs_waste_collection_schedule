@@ -16,6 +16,7 @@ from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import district, municipality, street
 from waste_collection_schedule.service import MohuBpCalendar as mohu
+from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
 
 
@@ -74,6 +75,7 @@ class Source(BaseSource):
             "at first, and the error message lists the possible values.\n\n"
             "Mixed waste is not included, because the calendars print a weekday for it "
             "but no dates. You can add it with the 'static' source."
+            + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "Írd be a településedet: Budakalász, Csömör, Dömös, Dunabogdány, Fót, "
@@ -88,6 +90,7 @@ class Source(BaseSource):
             "Először hagyd üresen, a hibaüzenet felsorolja a lehetséges értékeket.\n\n"
             "A vegyes hulladék nincs benne, mert ahhoz a naptárak csak a hét napját "
             "írják, dátumokat nem. A „static” forrással veheted fel."
+            + PROVIDER_FINDER["hu"]
         ),
     }
 

@@ -61,6 +61,7 @@ from waste_collection_schedule.config_params import (
 from waste_collection_schedule.exceptions import SourceArgumentNotFoundWithSuggestions
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.service import HuStreetTable as tables
+from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
 
 _SELECTOR_URL = (
@@ -233,7 +234,7 @@ class Source(BaseSource):
             "'Utcajegyzék' linked on your settlement page (e.g. Abádszalók "
             "'Ady Endre') to get the mixed waste dates. The lists are undated "
             "documents of the provider. From 2027 Fegyvernek's Monday streets "
-            "are collected on Friday, as the calendar states."
+            "are collected on Friday, as the calendar states." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a https://www.nhsztisza.hu oldal "
@@ -256,7 +257,7 @@ class Source(BaseSource):
             "az „Utca” mezőt pontosan úgy töltsd ki, ahogy a településed oldalán lévő "
             "„Utcajegyzék” írja, például Abádszalókon „Ady Endre”. Ezeken a listákon "
             "nincs dátum. Fegyverneken a hétfői utcákból 2027-től pénteken "
-            "szállítanak, ahogy a naptár írja."
+            "szállítanak, ahogy a naptár írja." + PROVIDER_FINDER["hu"]
         ),
     }
 

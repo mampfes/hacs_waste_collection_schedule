@@ -48,6 +48,7 @@ from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import district, municipality, street
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
 
 _HOME_URL = "https://nhsztatabanya.hu/"
@@ -170,7 +171,7 @@ class Source(BaseSource):
             "Királyi város, Prímás sziget, Csutimonostor, Pilisszentlélek, "
             "Szentpál, Szentlázár, Kovácsi, Ripária, Csalamádé, Kenderes, "
             "Diósvölgy'. Where the previous year's calendar prints a name "
-            "differently, only the newest year is returned."
+            "differently, only the newest year is returned." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a https://nhsztatabanya.hu oldalon, az "
@@ -195,6 +196,7 @@ class Source(BaseSource):
             "sziget, Csutimonostor, Pilisszentlélek, Szentpál, Szentlázár, Kovácsi, "
             "Ripária, Csalamádé, Kenderes, Diósvölgy”. Ha az előző évi naptár másképp "
             "ír egy nevet, csak a legújabb év dátumai jelennek meg."
+            + PROVIDER_FINDER["hu"]
         ),
     }
 

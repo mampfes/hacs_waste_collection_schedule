@@ -37,6 +37,7 @@ from waste_collection_schedule.exceptions import (
     SourceArgumentNotFoundWithSuggestions,
 )
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
 
 _HOME_URL = "https://pelsokom.hu/"
@@ -200,7 +201,7 @@ class Source(BaseSource):
             "your area's table ('Balatonboglár' or 'Szőlőskislak', 'Balatonlelle' "
             "or 'Irmapuszta, Rádpuszta', 'Balatonfenyves' or 'Imremajor'), "
             "otherwise no mixed waste dates are given. Tab's mixed waste days are "
-            "not included."
+            "not included." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a https://pelsokom.hu oldalon a "
@@ -212,7 +213,7 @@ class Source(BaseSource):
             "vagy „Szőlőskislak”, „Balatonlelle” vagy „Irmapuszta, Rádpuszta”, "
             "„Balatonfenyves” vagy „Imremajor”), különben a vegyes hulladék dátumai "
             "nem jelennek meg. Tab vegyes hulladékos napjait a forrás nem "
-            "tartalmazza."
+            "tartalmazza." + PROVIDER_FINDER["hu"]
         ),
     }
 

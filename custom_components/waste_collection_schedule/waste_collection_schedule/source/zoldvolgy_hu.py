@@ -41,6 +41,7 @@ from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import district, municipality, street
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
 
 _CALENDARS_URL = "https://zoldvolgy.hu/hulladeknaptar/"
@@ -106,7 +107,7 @@ class Source(BaseSource):
             "only; some streets, mostly in Kazincbarcika, get nothing or only "
             "some types. Where the calendar prints the mixed-waste day per housing zone (e.g. Berente, "
             "Mucsony, Rudabánya), also enter the zone as printed; leave it empty "
-            "to be shown the zones on offer."
+            "to be shown the zones on offer." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a https://zoldvolgy.hu/hulladeknaptar/ "
@@ -120,7 +121,7 @@ class Source(BaseSource):
             "a naptár lakóövezetenként adja meg a vegyes hulladék napját (például "
             "Berente, Mucsony, Rudabánya), a „Körzet” mezőbe az övezetet is írd be, "
             "ahogy a naptárban áll; ha üresen hagyod, megkapod a választható "
-            "övezeteket."
+            "övezeteket." + PROVIDER_FINDER["hu"]
         ),
     }
 

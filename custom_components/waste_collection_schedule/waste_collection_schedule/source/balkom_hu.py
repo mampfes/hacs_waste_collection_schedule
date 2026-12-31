@@ -36,6 +36,7 @@ from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import district, municipality
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
 
 _INDEX_URL = "https://balkom.hu/hulladeknaptar-telepulesenkent/"
@@ -108,6 +109,7 @@ class Source(BaseSource):
             "or 'Fűzfőgyártelep'), Alsóörs ('Falu, Vadtelep' or 'Hegy') and "
             "Lovas ('Falu' or 'Hegy'); enter the full name. No mixed waste dates "
             "are returned for Fűzfőgyártelep and Balatonakarattya."
+            + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a https://balkom.hu oldal "
@@ -119,7 +121,7 @@ class Source(BaseSource):
             "oldalán vannak). Balatonfűzfő: „Fűzfőfürdő, Tobruk” vagy "
             "„Fűzfőgyártelep”. Alsóörs: „Falu, Vadtelep” vagy „Hegy”. Lovas: „Falu” "
             "vagy „Hegy”. Fűzfőgyártelepen és Balatonakarattyán a vegyes hulladék "
-            "dátumai nem jelennek meg."
+            "dátumai nem jelennek meg." + PROVIDER_FINDER["hu"]
         ),
     }
 

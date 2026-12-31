@@ -28,6 +28,7 @@ from waste_collection_schedule.exceptions import (
 )
 from waste_collection_schedule.service import DunakesziCalendar as dunakeszi
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
 
 _PAGE_URL = "https://www.dkkozuzemi.hu/szelektiv-es-zoldhulladek-korzetek"
@@ -124,7 +125,7 @@ class Source(BaseSource):
             "enter 'District', the name the page shows after you choose your "
             "street, e.g. 'Határ utcai körzet'. If it is missing, the error "
             "message lists the names. There are no dates for a new year until the "
-            "provider publishes its calendar."
+            "provider publishes its calendar." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "Az utcát úgy írd be, ahogy a "
@@ -137,7 +138,7 @@ class Source(BaseSource):
             "a névvel, amelyet az oldal az utca kiválasztása után kiír, például "
             "„Határ utcai körzet”. Ha hiányzik, a hibaüzenet felsorolja a neveket. "
             "Az új évre csak azután lesz dátum, hogy a szolgáltató közzéteszi a "
-            "naptárát."
+            "naptárát." + PROVIDER_FINDER["hu"]
         ),
     }
 

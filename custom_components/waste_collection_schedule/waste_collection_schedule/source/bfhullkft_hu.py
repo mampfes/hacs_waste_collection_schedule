@@ -41,6 +41,7 @@ from waste_collection_schedule.config_params import (
     street,
 )
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
 
 _CALENDARS_URL = "https://bfhullkft.hu/hulladekszallitasimenetrend/"
@@ -112,7 +113,7 @@ class Source(BaseSource):
             "who are served from 1 April to 30 September only, enter "
             "'nyaralótulajdonos' as 'District'; leave it empty (or 'állandó lakos') "
             "for a permanent resident. Holiday changes published only as images on "
-            "the provider's site are not applied."
+            "the provider's site are not applied." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a "
@@ -130,6 +131,7 @@ class Source(BaseSource):
             "30. között szállítanak, a „Körzet” mezőbe írd be: „nyaralótulajdonos”. "
             "Állandó lakosként hagyd üresen, vagy írd be: „állandó lakos”. A csak "
             "képként közzétett ünnepi változásokat a forrás nem veszi figyelembe."
+            + PROVIDER_FINDER["hu"]
         ),
     }
 

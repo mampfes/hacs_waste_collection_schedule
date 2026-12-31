@@ -55,6 +55,7 @@ from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import district, municipality, street
 from waste_collection_schedule.exceptions import SourceArgumentNotFound
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
 
 _POSTS_URL = "https://delkom.hu/wp-json/wp/v2/posts"
@@ -163,6 +164,7 @@ class Source(BaseSource):
             "enter 'District' with the full name, e.g. 'Páros péntek'; leave it "
             "empty elsewhere. Some Barcs streets (split by house numbers or "
             "spelled two ways in the calendar) get only some waste types or none."
+            + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a naptárának linkjén szerepel a "
@@ -176,7 +178,7 @@ class Source(BaseSource):
             "mezőbe a teljes nevet írd be, például „Páros péntek”; máshol hagyd "
             "üresen. Néhány barcsi utcánál, amelyet a naptár házszám szerint megoszt "
             "vagy kétféleképpen ír, csak egyes hulladékfajtáknak van dátuma, vagy "
-            "egyiknek sincs."
+            "egyiknek sincs." + PROVIDER_FINDER["hu"]
         ),
     }
 

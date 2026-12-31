@@ -32,6 +32,7 @@ from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import municipality, street
 from waste_collection_schedule.exceptions import SourceArgumentNotFoundWithSuggestions
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
 
 _HOME_URL = "https://www.inno-szolnok.hu/"
@@ -127,7 +128,7 @@ class Source(BaseSource):
             "e.g. 'Cibakháza'). Where the mixed-waste day depends on the street "
             "(Tiszaföldvár, Kunszentmárton), enter the street as printed in the "
             "calendar's street list (e.g. 'Lehel út') to add the mixed-waste "
-            "dates."
+            "dates." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a https://www.inno-szolnok.hu oldalon, az "
@@ -135,7 +136,7 @@ class Source(BaseSource):
             "például „Cibakháza”. Ahol a vegyes hulladék napja utcánként más "
             "(Tiszaföldvár, Kunszentmárton), add meg az utcát is, úgy, ahogy a naptár "
             "utcajegyzékében áll, például „Lehel út”. Ettől jelennek meg a vegyes "
-            "hulladék dátumai."
+            "hulladék dátumai." + PROVIDER_FINDER["hu"]
         ),
     }
 

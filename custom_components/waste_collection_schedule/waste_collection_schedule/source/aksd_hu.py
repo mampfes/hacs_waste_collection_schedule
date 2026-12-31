@@ -13,6 +13,7 @@ from waste_collection_schedule.service.AksdCalendar import (
     CalendarRetriever,
     in_season,
 )
+from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import RowTransformer
 
 
@@ -30,13 +31,15 @@ class Source(BaseSource):
         "Abigél utca (no accents)": {"street": "abigel utca"},
     }
     HOWTO: ClassVar[dict] = {
-        "en": "Enter the street name exactly as it appears in the street search at https://www.aksd.hu/hulladeknaptar (e.g. `Kinizsi utca`). Upper/lower case and accents are ignored.",
-        "de": "Geben Sie den Straßennamen genau so ein, wie er in der Straßensuche auf https://www.aksd.hu/hulladeknaptar erscheint (z. B. `Kinizsi utca`). Groß-/Kleinschreibung und Akzente werden ignoriert.",
+        "en": "Enter the street name exactly as it appears in the street search at https://www.aksd.hu/hulladeknaptar (e.g. `Kinizsi utca`). Upper/lower case and accents are ignored."
+        + PROVIDER_FINDER["en"],
+        "de": "Geben Sie den Straßennamen genau so ein, wie er in der Straßensuche auf https://www.aksd.hu/hulladeknaptar erscheint (z. B. `Kinizsi utca`). Groß-/Kleinschreibung und Akzente werden ignoriert."
+        + PROVIDER_FINDER["de"],
         "hu": (
             "Az utca nevét pontosan úgy írd be, ahogy a "
             "https://www.aksd.hu/hulladeknaptar oldal utcakeresőjében szerepel, "
             "például „Kinizsi utca”. A kis- és nagybetű, illetve az ékezet nem "
-            "számít."
+            "számít." + PROVIDER_FINDER["hu"]
         ),
     }
     PARAMS = (street(),)

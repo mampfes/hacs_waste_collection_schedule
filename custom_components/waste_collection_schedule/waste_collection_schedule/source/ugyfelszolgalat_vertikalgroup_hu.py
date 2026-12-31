@@ -33,6 +33,7 @@ from waste_collection_schedule.retrievers import (
     Response,
     detached_source,
 )
+from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import RowTransformer
 
 
@@ -201,6 +202,7 @@ class Source(BaseSource):
             "Törökbálint, Vác and Veresegyház), and the district (körzet) only for "
             "a street that is split between two, for example between houses "
             "(családi házas rész) and apartment buildings (társasházak)."
+            + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "Válaszd ki a településedet úgy, ahogy a "
@@ -208,7 +210,7 @@ class Source(BaseSource):
             "szerepel. Az utca csak ott kell, ahol a szállítás napja attól függ "
             "(Gödöllő, Őrbottyán, Törökbálint, Vác és Veresegyház). A körzet csak "
             "akkor kell, ha az utcád két körzet között oszlik meg, például családi "
-            "házas és társasházi részre."
+            "házas és társasházi részre." + PROVIDER_FINDER["hu"]
         ),
     }
 

@@ -27,6 +27,7 @@ from waste_collection_schedule.config_params import (
 )
 from waste_collection_schedule.service import StkhCalendar as stkh
 from waste_collection_schedule.service.HuCalendarGrid import GREEN, MIXED, SELECTIVE
+from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
 
 _INDEX_URL = "https://stkh.hu/wp-json/wp/v2/settlements"
@@ -107,7 +108,7 @@ class Source(BaseSource):
             "the calendar names a weekday only; you can add it with the 'static' "
             "source.\n\n"
             "The link to the calendar PDF is not needed any more. A link set earlier is still "
-            "read, but only has the dates of its own year."
+            "read, but only has the dates of its own year." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a https://stkh.hu/hulladeknaptar/ oldalon "
@@ -127,6 +128,7 @@ class Source(BaseSource):
             "fel.\n\n"
             "A naptár PDF-jének linkjére már nincs szükség. A korábban beállított "
             "link továbbra is működik, de csak a saját évének dátumai vannak benne."
+            + PROVIDER_FINDER["hu"]
         ),
     }
 

@@ -14,6 +14,7 @@ from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import municipality
 from waste_collection_schedule.exceptions import SourceArgumentNotFoundWithSuggestions
 from waste_collection_schedule.service import HuWasteCalendar as hu
+from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
 
 # Runtime lookup: these municipalities publish the machine-readable calendars.
@@ -288,6 +289,7 @@ class Source(BaseSource):
             "news and https://www.dunanett.hu/nonprofit/hireink/. Other Dunanett "
             "municipalities are not supported: current machine-readable annual "
             "calendars could not be verified, or the available calendars are image-only."
+            + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "Válassz egy települést: Pusztaszabolcs, Rácalmás, Perkáta, Nagyvenyim "
@@ -317,7 +319,7 @@ class Source(BaseSource):
             "ezeket a településed hírei között és a "
             "https://www.dunanett.hu/nonprofit/hireink/ oldalon találod. A Dunanett "
             "többi települését a forrás nem kezeli, mert nincs ellenőrizhető, géppel "
-            "olvasható idei naptáruk, vagy a naptáruk csak kép."
+            "olvasható idei naptáruk, vagy a naptáruk csak kép." + PROVIDER_FINDER["hu"]
         ),
     }
 

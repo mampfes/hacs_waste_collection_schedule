@@ -30,6 +30,7 @@ from waste_collection_schedule.exceptions import (
     SourceArgumentRequiredWithSuggestions,
 )
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
 
 _CALENDARS_URL = "https://www.kozszolg.hu/index.php/hulladekgyujtes-szallitas"
@@ -106,7 +107,7 @@ class Source(BaseSource):
             "'District': 'Borsosgyőr', 'Kéttornyúlak' or 'Tapolcafő'. The town "
             "of Pápa itself is not supported: its calendar on "
             "https://www.kozszolg.hu/index.php/hulladekgyujtes-szallitas prints "
-            "collection weeks, the day depending on the street."
+            "collection weeks, the day depending on the street." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "Írd be a települést: „Bakonykoppány”, „Bakonyszücs” vagy „Pápa” (az "
@@ -115,6 +116,7 @@ class Source(BaseSource):
             "városát a forrás nem kezeli: a "
             "https://www.kozszolg.hu/index.php/hulladekgyujtes-szallitas oldalon lévő "
             "naptára csak heteket ad meg, a nap pedig utcánként más."
+            + PROVIDER_FINDER["hu"]
         ),
     }
 

@@ -58,6 +58,7 @@ from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import district, municipality, street
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.service import HuStreetTable as tables
+from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
 
 _SETTLEMENTS_URL = "https://szelektivkft.hu/telepulesek"
@@ -186,6 +187,7 @@ class Source(BaseSource):
             "Jászapáti, Jászárokszállás, Jászkisér and Jászladány enter "
             "'Street' to add the mixed waste dates (in Jászapáti and "
             "Jászárokszállás also the green waste days of your route)."
+            + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a https://szelektivkft.hu/telepulesek "
@@ -209,7 +211,7 @@ class Source(BaseSource):
             "szerint alakulnak). Jászapátin, Jászárokszálláson, Jászkiséren és "
             "Jászladányban a vegyes hulladék dátumaihoz töltsd ki az „Utca” mezőt "
             "(Jászapátin és Jászárokszálláson a járatod zöldhulladékos napjai is így "
-            "jelennek meg)."
+            "jelennek meg)." + PROVIDER_FINDER["hu"]
         ),
     }
 

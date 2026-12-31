@@ -5,6 +5,7 @@ from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import city, house_number, street
 from waste_collection_schedule.retrievers import HttpGetRetriever
+from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import RowTransformer
 
 _TYPE_MAP = {
@@ -44,10 +45,12 @@ class Source(BaseSource):
     PARAMS = (city(), street(), house_number())
 
     HOWTO: ClassVar[dict] = {
-        "en": "Select the desired address on the https://www.gyhg.hu/hulladeknaptar#/ website. The town, street name, and house number must be entered in this integration in the exact same format as they appear there.",
+        "en": "Select the desired address on the https://www.gyhg.hu/hulladeknaptar#/ website. The town, street name, and house number must be entered in this integration in the exact same format as they appear there."
+        + PROVIDER_FINDER["en"],
         "hu": (
             "Keresd meg a címedet a https://www.gyhg.hu/hulladeknaptar#/ oldalon. A "
             "várost, az utcát és a házszámot pontosan úgy írd be, ahogy ott szerepel."
+            + PROVIDER_FINDER["hu"]
         ),
     }
 

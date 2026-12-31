@@ -38,6 +38,7 @@ from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import district, postcode
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
 
 _HOME_URL = "https://www.szegedihulladek.hu/"
@@ -115,7 +116,7 @@ class Source(BaseSource):
             "mixed waste area as 'Vegyes: <name>' where a garden waste area has "
             "the same name, e.g. 'Móraváros Moszkvai krt; Vegyes: Móraváros'. "
             "Some areas get no mixed or garden waste dates because the calendar's "
-            "days cannot be read for them."
+            "days cannot be read for them." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "Azt a négyjegyű irányítószámot írd be, amelyet a "
@@ -131,7 +132,7 @@ class Source(BaseSource):
             "írd oda, hogy „Vegyes:”, ha egy zöldhulladékos területnek is ugyanaz a "
             "neve, például „Móraváros Moszkvai krt; Vegyes: Móraváros”. Néhány "
             "területnél a vegyes vagy a zöldhulladék dátumai nem jelennek meg, mert a "
-            "napjaik nem olvashatók ki a naptárból."
+            "napjaik nem olvashatók ki a naptárból." + PROVIDER_FINDER["hu"]
         ),
     }
 

@@ -33,6 +33,7 @@ from waste_collection_schedule.config_params import municipality, street
 from waste_collection_schedule.exceptions import SourceArgumentNotFoundWithSuggestions
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.service import KaposvarTable as town
+from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
 
 _HOME_URL = "https://www.khg.hu/"
@@ -145,7 +146,7 @@ class Source(BaseSource):
             "the same menu, e.g. 'Ady Endre utca'. Where the list splits a street "
             "by house number, enter the whole name of your part, e.g. 'Benedek "
             "Elek utca 61-ig'. The error message lists the parts if you enter the "
-            "street alone."
+            "street alone." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a https://www.khg.hu oldalon a "
@@ -156,7 +157,7 @@ class Source(BaseSource):
             "szerepel, például „Ady Endre utca”. Ha a lista házszám szerint "
             "megosztja az utcát, a te részed teljes nevét írd be, például „Benedek "
             "Elek utca 61-ig”. Ha csak az utcát írod be, a hibaüzenet felsorolja a "
-            "részeit."
+            "részeit." + PROVIDER_FINDER["hu"]
         ),
     }
 

@@ -75,6 +75,7 @@ from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import district, municipality, street
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.service import HuStreetTable as tables
+from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
 
 _SITEMAP_URL = "https://ugyfelszolgalat-vertikalgroup.hu/sitemap.xml"
@@ -224,7 +225,7 @@ class Source(BaseSource):
             "út'). For Gödöllő, Vác, "
             "Veresegyház, Törökbálint, Őrbottyán and the villages around them "
             "the 'VERTIKAL Group' source knows the street-level "  # codespell:ignore vertikal
-            "schedule."
+            "schedule." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a "
@@ -248,7 +249,8 @@ class Source(BaseSource):
             "dátum). Nagymaroson ugyanígy, a település oldalán lévő „Utcalista” "
             "fájlok szerint, például „Váci út”. Gödöllő, Vác, Veresegyház, "
             "Törökbálint, Őrbottyán és a környező falvak utcánkénti napjait a "
-            "„VERTIKAL Group” nevű forrás ismeri."  # codespell:ignore vertikal
+            "„VERTIKAL Group” nevű forrás "  # codespell:ignore vertikal
+            "ismeri." + PROVIDER_FINDER["hu"]
         ),
     }
 

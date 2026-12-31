@@ -16,6 +16,7 @@ from waste_collection_schedule.exceptions import (
 )
 from waste_collection_schedule.response_shape import ResponseShapeError
 from waste_collection_schedule.service import HuWasteCalendar as hu
+from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
 
 _BASE_URL = "https://deponia.hu"
@@ -240,7 +241,7 @@ class Source(BaseSource):
             "Smaller settlements have a single calendar and do not need a street. "
             "No login is needed. Settlements that Collect Viridis Kft. has taken over "
             "(e.g. Biatorbágy, Etyek, Páty) have no calendar for 2027 there: use the "
-            "source 'Collect Viridis Kft.' instead."
+            "source 'Collect Viridis Kft.' instead." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "Nyisd meg a https://deponia.hu/telepuleskereso oldalt, és válaszd ki a "
@@ -250,6 +251,7 @@ class Source(BaseSource):
             "utca. Bejelentkezni nem kell. A Collect Viridis Kft.-hez átkerült "
             "településeknek (például Biatorbágy, Etyek, Páty) itt nincs 2027-es "
             "naptára, náluk a „Collect Viridis Kft.” forrást válaszd."
+            + PROVIDER_FINDER["hu"]
         ),
     }
 
