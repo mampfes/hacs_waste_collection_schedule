@@ -18818,6 +18818,12 @@
       "id": "gross_gerau_de"
     },
     {
+      "title": "Kreisstadt Neunkirchen (Saar)",
+      "module": "neunkirchen_de",
+      "default_params": {},
+      "id": "neunkirchen_de"
+    },
+    {
       "title": "Kreisstadt St. Wendel",
       "module": "c_trace_de",
       "default_params": {

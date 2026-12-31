@@ -3596,6 +3596,14 @@
     "howto": {},
     "urls": {}
   },
+  "neunkirchen_de": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/neunkirchen_de.md",
+    "howto": {
+      "de": "Gib deine Straße so an, wie sie im Straßenverzeichnis des Abfuhrkalenders (PDF) auf https://www.neunkirchen.de/abfuhrkalender steht. Ist eine Straße dort nach Hausnummern geteilt, gehören diese dazu, z. B. 'Kuchenbergstr. 1-201'.",
+      "en": "Enter your street as listed in the street directory of the calendar PDF on https://www.neunkirchen.de/abfuhrkalender. Where the directory splits a street by house numbers, include them, e.g. 'Kuchenbergstr. 1-201'."
+    },
+    "urls": {}
+  },
   "kwb_goslar_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/kwb_goslar_de.md",
     "howto": {

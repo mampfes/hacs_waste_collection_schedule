@@ -2601,6 +2601,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Kreisstadt Dietzenbach](/doc/source/c_trace_de.md) / dietzenbach.de
 - [Kreisstadt Friedberg](/doc/source/muellmax_de.md) / friedberg-hessen.de
 - [Kreisstadt Groß-Gerau](/doc/source/gross_gerau_de.md) / gross-gerau.de
+- [Kreisstadt Neunkirchen (Saar)](/doc/source/neunkirchen_de.md) / neunkirchen.de
 - [Kreisstadt St. Wendel](/doc/source/c_trace_de.md) / sankt-wendel.de
 - [Kreiswerke Schmalkalden-Meiningen GmbH](/doc/source/awido_de.md) / kwsm.de
 - [Kreiswirtschaftsbetriebe Goslar](/doc/source/kwb_goslar_de.md) / kwb-goslar.de

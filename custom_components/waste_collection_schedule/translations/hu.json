@@ -15361,6 +15361,29 @@
           "strasse": "Az utca neve."
         }
       },
+      "args_neunkirchen_de": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "street": "Utca"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "street": "Az utca neve."
+        }
+      },
+      "reconfigure_neunkirchen_de": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "street": "Utca"
+        },
+        "data_description": {
+          "street": "Az utca neve."
+        }
+      },
       "args_kwb_goslar_de": {
         "title": "Forrás beállítása",
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
