@@ -5785,6 +5785,33 @@
           "strasse": "Uw straatnaam."
         }
       },
+      "args_reithia_at": {
+        "title": "Bron configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "hausnummer": "Huisnummer",
+          "strasse": "Straat"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
+          "hausnummer": "Uw huisnummer.",
+          "strasse": "Uw straatnaam."
+        }
+      },
+      "reconfigure_reithia_at": {
+        "title": "Bron opnieuw configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "hausnummer": "Huisnummer",
+          "strasse": "Straat"
+        },
+        "data_description": {
+          "hausnummer": "Uw huisnummer.",
+          "strasse": "Uw straatnaam."
+        }
+      },
       "args_rohrbach_lafnitz_at": {
         "title": "Bron configureren",
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
@@ -12151,6 +12178,33 @@
         },
         "data_description": {}
       },
+      "args_asg_wesel_de": {
+        "title": "Bron configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "house_number": "Huisnummer",
+          "street": "Straat"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
+          "house_number": "Uw huisnummer.",
+          "street": "Uw straatnaam."
+        }
+      },
+      "reconfigure_asg_wesel_de": {
+        "title": "Bron opnieuw configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "house_number": "Huisnummer",
+          "street": "Straat"
+        },
+        "data_description": {
+          "house_number": "Uw huisnummer.",
+          "street": "Uw straatnaam."
+        }
+      },
       "args_asr_chemnitz_de": {
         "title": "Bron configureren",
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
@@ -15305,6 +15359,29 @@
         "data_description": {
           "ort": "Uw wijk of deel van de gemeente.",
           "strasse": "Uw straatnaam."
+        }
+      },
+      "args_neunkirchen_de": {
+        "title": "Bron configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "street": "Straat"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
+          "street": "Uw straatnaam."
+        }
+      },
+      "reconfigure_neunkirchen_de": {
+        "title": "Bron opnieuw configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "street": "Straat"
+        },
+        "data_description": {
+          "street": "Uw straatnaam."
         }
       },
       "args_kwb_goslar_de": {
@@ -19773,6 +19850,7 @@
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
         "data": {
           "calendar_title": "Kalendertitel",
+          "bulky_sector": "Grofvuilsector",
           "district": "District",
           "house_number": "Huisnummer",
           "street": "Straat",
@@ -19789,6 +19867,7 @@
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
         "data": {
           "calendar_title": "Kalendertitel",
+          "bulky_sector": "Grofvuilsector",
           "district": "District",
           "house_number": "Huisnummer",
           "street": "Straat",
@@ -24412,49 +24491,28 @@
           "street": "Uw straatnaam."
         }
       },
-      "args_ics_gorno_pl": {
+      "args_gorno_pl": {
         "title": "Bron configureren",
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
         "data": {
           "calendar_title": "Kalendertitel",
-          "file": "Bestandsnaam",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Methode",
-          "offset": "Offset",
-          "params": "Parameters",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "URL",
-          "verify_ssl": "SSL verifiëren",
-          "version": "Versie",
-          "year_field": "Year Field"
+          "village": "Dorp"
         },
         "data_description": {
-          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft."
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
+          "village": "Het dorp waar u woont."
         }
       },
-      "reconfigure_ics_gorno_pl": {
+      "reconfigure_gorno_pl": {
         "title": "Bron opnieuw configureren",
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
         "data": {
           "calendar_title": "Kalendertitel",
-          "file": "Bestandsnaam",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Methode",
-          "offset": "Offset",
-          "params": "Parameters",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "URL",
-          "verify_ssl": "SSL verifiëren",
-          "version": "Versie",
-          "year_field": "Year Field"
+          "village": "Dorp"
         },
-        "data_description": {}
+        "data_description": {
+          "village": "Het dorp waar u woont."
+        }
       },
       "args_tamax_imielno_pl": {
         "title": "Bron configureren",
@@ -38138,6 +38196,28 @@
         "data_description": {
           "street_address": "Uw volledige adres."
         }
+      },
+      "args_suburbanwastemn_com": {
+        "title": "Bron configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "recycling_week": "Recycling Week",
+          "service_day": "Service Day"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft."
+        }
+      },
+      "reconfigure_suburbanwastemn_com": {
+        "title": "Bron opnieuw configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "recycling_week": "Recycling Week",
+          "service_day": "Service Day"
+        },
+        "data_description": {}
       },
       "args_huntington_ny_us": {
         "title": "Bron configureren",

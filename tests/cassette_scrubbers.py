@@ -1264,7 +1264,34 @@ def _bfhullkft_hu(interactions: list[dict], args: dict[str, Any], today: str) ->
         )
 
 
+def _neunkirchen_de(interactions: list[dict], args: dict[str, Any], today: str) -> None:
+    """Drop the unused back page and the pictures of each calendar PDF."""
+    from io import BytesIO
+
+    from pypdf import PdfReader, PdfWriter
+    from pypdf.constants import ImageType
+
+    for interaction in interactions:
+        if not interaction["url"].lower().endswith(".pdf"):
+            continue
+        reader = PdfReader(BytesIO(base64.b64decode(interaction["content_b64"])))
+        writer = PdfWriter()
+        for page in reader.pages[:3]:
+            writer.add_page(page)
+        writer.remove_images(ImageType.XOBJECT_IMAGES | ImageType.INLINE_IMAGES)
+        for page in writer.pages:
+            for key in ("/PieceInfo", "/Thumb", "/Metadata"):
+                if key in page:
+                    del page[key]
+            page.compress_content_streams()
+        writer.compress_identical_objects()
+        output = BytesIO()
+        writer.write(output)
+        interaction["content_b64"] = base64.b64encode(output.getvalue()).decode("ascii")
+
+
 SCRUBBERS: dict[str, Scrubber] = {
+    "neunkirchen_de": _neunkirchen_de,
     "charlotte_nc_us": _charlotte_nc_us,
     "avarajkakft_hu": _hu_calendar,
     "balkom_hu": _hu_calendar,
@@ -1351,6 +1378,7 @@ SCRUBBERS: dict[str, Scrubber] = {
     "gelbe_tonne_muenchen_west_de": _gelbe_tonne_muenchen_west_de,
     "ca_pso_fr": _ca_pso_fr,
     "app_abfallplus_de": _app_abfallplus_de,
+    "suburbanwastemn_com": _gelbe_tonne_muenchen_west_de,
 }
 
 CHOICE_SCRUBBERS = {

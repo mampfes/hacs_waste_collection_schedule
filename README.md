@@ -709,7 +709,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Reichenau an der Rax](/doc/source/citiesapps_com.md) / reichenau.at
 - [Reichenfels](/doc/ics/muellapp_com.md) / muellapp.com
 - [Reinsberg](/doc/source/scheibbs_umweltverbaende_at.md) / scheibbs.umweltverbaende.at
-- [Reith im Alpbachtal](/doc/ics/muellapp_com.md) / muellapp.com
+- [Reith im Alpbachtal](/doc/source/reithia_at.md) / reithia.at
 - [Reißeck](/doc/ics/muellapp_com.md) / muellapp.com
 - [Rennweg am Katschberg](/doc/ics/muellapp_com.md) / muellapp.com
 - [Rettenegg](/doc/source/citiesapps_com.md) / rettenegg.at
@@ -1807,7 +1807,7 @@ If you already have enough information for your municipality/region, you are ver
 - [ART Trier](/doc/ics/art_trier_de.md) / art-trier.de
 - [Asche](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [ASG Nordsachsen](/doc/source/abfall_io_graphql.md) / asg-nordsachsen.de
-- [ASG Wesel](/doc/source/hausmuell_info.md) / asg-wesel.de
+- [ASG Wesel](/doc/source/asg_wesel_de.md) / asg-wesel.de
 - [ASO Abfall-Service Osterholz](/doc/source/abfall_io_graphql.md) / aso-ohz.de
 - [ASR Stadt Chemnitz](/doc/source/asr_chemnitz_de.md) / asr-chemnitz.de
 - [Asselfingen](/doc/source/buergerportal_de.md) / aw-adk.de
@@ -2601,6 +2601,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Kreisstadt Dietzenbach](/doc/source/c_trace_de.md) / dietzenbach.de
 - [Kreisstadt Friedberg](/doc/source/muellmax_de.md) / friedberg-hessen.de
 - [Kreisstadt Groß-Gerau](/doc/source/gross_gerau_de.md) / gross-gerau.de
+- [Kreisstadt Neunkirchen (Saar)](/doc/source/neunkirchen_de.md) / neunkirchen.de
 - [Kreisstadt St. Wendel](/doc/source/c_trace_de.md) / sankt-wendel.de
 - [Kreiswerke Schmalkalden-Meiningen GmbH](/doc/source/awido_de.md) / kwsm.de
 - [Kreiswirtschaftsbetriebe Goslar](/doc/source/kwb_goslar_de.md) / kwb-goslar.de
@@ -5874,7 +5875,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Gmina Grabów nad Prosną](/doc/source/sims_pl.md) / sisms.pl
 - [Gmina Grodków](/doc/source/sims_pl.md) / sisms.pl
 - [Gmina Grodzisk Mazowiecki](/doc/source/sims_pl.md) / sisms.pl
-- [Gmina Górno](/doc/ics/gorno_pl.md) / gorno.pl
+- [Gmina Górno](/doc/source/gorno_pl.md) / gorno.pl
 - [Gmina i Miasto Dzierzgoń](/doc/source/sims_pl.md) / sisms.pl
 - [Gmina i Miasto Nowe Skalmierzyce](/doc/source/sims_pl.md) / sisms.pl
 - [Gmina Imielno](/doc/source/tamax_imielno_pl.md) / tamax.net.pl
@@ -7089,6 +7090,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Sacramento County, CA](/doc/ics/recollect.md) / wmr.saccounty.gov
 - [Seattle Public Utilities](/doc/source/seattle_gov.md) / myutilities.seattle.gov
 - [South Holland, IL](/doc/source/mydisposal_com.md) / mydisposal.com/towns/south-holland
+- [Suburban Waste Services (MN)](/doc/source/suburbanwastemn_com.md) / suburbanwastemn.com
 - [Tacoma, Washington, USA](/doc/source/recyclecoach_com.md) / recyclecoach.com/cities/usa-wa-city-of-tacoma
 - [Tinley Park, IL](/doc/source/mydisposal_com.md) / mydisposal.com/towns/tinley-park
 - [Town of Huntington, NY](/doc/source/huntington_ny_us.md) / huntingtonny.gov/trash-recycling

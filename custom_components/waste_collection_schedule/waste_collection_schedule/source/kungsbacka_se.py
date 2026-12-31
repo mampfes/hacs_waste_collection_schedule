@@ -41,6 +41,7 @@ class Source(BaseSource):
     WASTE_TYPES: ClassVar[list] = [wt.GENERAL_WASTE]
 
     TEST_CASES: ClassVar[dict] = {
+        "Särö Lundaväg 14": {"street_address": "Särö Lundaväg 14"},
         "Storgatan 1 Kungsbacka": {"street_address": "Storgatan 1 Kungsbacka"},
     }
 
@@ -66,6 +67,9 @@ class Source(BaseSource):
         ),
         url=f"{_BASE_URL}/oversikt/flow/4587",
         method="POST",
+        # Without an explicit charset the provider decodes the form as
+        # ISO-8859-1 and garbles å, ä and ö.
+        headers={"Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"},
         data=lambda hit, **_: {
             "submitmode": "true",
             "q182296_searchservice": "ADDRESS",

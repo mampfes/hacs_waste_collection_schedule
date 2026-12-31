@@ -691,37 +691,14 @@ class RiSKommunalRetriever(RetrieverFunc):
         r = session.get(url, headers=HEADERS, timeout=self.timeout)
         r.raise_for_status()
         r.encoding = r.apparent_encoding or "utf-8"
-        html = r.text
-
-        street_map = RiSKommunalSource._parse_street_dropdown(html)
-        target = str(strasse or "").casefold().replace(" ", "")
-        street_id = next(
-            (
-                sid
-                for name, sid in street_map.items()
-                if name.casefold().replace(" ", "") == target
-            ),
-            None,
+        _street_id, _address_id, typids = address_selection(
+            r.text,
+            str(strasse or ""),
+            str(hausnummer or ""),
+            street_argument=self.strasse_param or "strasse",
+            house_argument=self.hausnummer_param or "hausnummer",
         )
-        if street_id is None:
-            raise SourceArgumentNotFoundWithSuggestions(
-                self.strasse_param or "strasse", strasse, sorted(street_map)
-            )
-
-        house = str(hausnummer or "").casefold()
-        labels: list[str] = []
-        for entry in RiSKommunalSource._parse_strassen_arr(html):
-            if entry[0] != street_id:
-                continue
-            for hnr in entry[1]:
-                label = str(hnr[1])
-                labels.append(label)
-                if label.casefold() == house:
-                    return hnr[2]
-            break
-        raise SourceArgumentNotFoundWithSuggestions(
-            self.hausnummer_param or "hausnummer", hausnummer, labels
-        )
+        return typids
 
 
 def address_selection(
