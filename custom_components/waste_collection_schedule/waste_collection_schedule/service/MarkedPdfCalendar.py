@@ -7,7 +7,7 @@ import re
 import statistics
 import unicodedata
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 from io import BytesIO
 from itertools import pairwise
 from typing import TYPE_CHECKING, Any
@@ -637,7 +637,8 @@ class MarkedPdfCalendarParser(Parser[list[dict[str, Any]]]):
                         day_rows = _rows(numbers)
                         printed_days = [int(w.text) for w in numbers if w.text != "X"]
                         first_weekday = (
-                            datetime.date(year, month, 1).weekday() + self.weekday_offset
+                            datetime.date(year, month, 1).weekday()
+                            + self.weekday_offset
                         ) % 7
                         read_days: set[int] = set()
                         row_offset = (
@@ -772,7 +773,11 @@ class MarkedPdfCalendarParser(Parser[list[dict[str, Any]]]):
                             day
                             for day in range(1, 32)
                             if _valid_weekday(
-                                year, month, day, len(self.weekdays), self.weekday_offset
+                                year,
+                                month,
+                                day,
+                                len(self.weekdays),
+                                self.weekday_offset,
                             )
                         }
                         missing = expected - read_days
@@ -784,8 +789,11 @@ class MarkedPdfCalendarParser(Parser[list[dict[str, Any]]]):
                                 if week == len(day_rows):
                                     continue
                                 x = centers[
-                                    (datetime.date(year, month, day).weekday()
-                                     + self.weekday_offset) % 7
+                                    (
+                                        datetime.date(year, month, day).weekday()
+                                        + self.weekday_offset
+                                    )
+                                    % 7
                                 ]
                                 y = statistics.mean(w.y for w in day_rows[week])
                                 if any(
@@ -859,6 +867,8 @@ def _valid_weekday(
     year: int, month: int, day: int, columns: int, weekday_offset: int = 0
 ) -> bool:
     try:
-        return (datetime.date(year, month, day).weekday() + weekday_offset) % 7 < columns
+        return (
+            datetime.date(year, month, day).weekday() + weekday_offset
+        ) % 7 < columns
     except ValueError:
         return False

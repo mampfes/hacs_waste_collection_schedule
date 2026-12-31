@@ -47,11 +47,13 @@ def resolve_separation_colors(content: bytes) -> bytes:
 
         try:
             data = page.get_contents().get_data().decode("latin-1")
-        except Exception:  # noqa: BLE001 - a page without a readable stream
+        except Exception:
             writer.add_page(page)
             continue
 
-        def replace(match: re.Match[str]) -> str:
+        def replace(
+            match: re.Match[str], lookup: dict[str, list[float]] = lookup
+        ) -> str:
             color = lookup.get("/" + match.group("name"))
             if color is None:
                 return match.group(0)
