@@ -31,7 +31,7 @@ class Source(BaseSource):
         "Abigél utca (no accents)": {"street": "abigel utca"},
     }
     HOWTO: ClassVar[dict] = {
-        "en": "Enter the street name exactly as it appears in the street search at https://www.aksd.hu/hulladeknaptar (e.g. `Kinizsi utca`). Upper/lower case and accents are ignored."
+        "en": "Enter the street name exactly as it appears in the street search at https://www.aksd.hu/hulladeknaptar (e.g. `Kinizsi utca`). Upper/lower case and accents are ignored. This source is for Debrecen only: for the settlements around it choose 'A.K.S.D. Városgazd. Kft. (Debrecen környéke)'."
         + PROVIDER_FINDER["en"],
         "de": "Geben Sie den Straßennamen genau so ein, wie er in der Straßensuche auf https://www.aksd.hu/hulladeknaptar erscheint (z. B. `Kinizsi utca`). Groß-/Kleinschreibung und Akzente werden ignoriert."
         + PROVIDER_FINDER["de"],
@@ -39,7 +39,8 @@ class Source(BaseSource):
             "Az utca nevét pontosan úgy írd be, ahogy a "
             "https://www.aksd.hu/hulladeknaptar oldal utcakeresőjében szerepel, "
             "például „Kinizsi utca”. A kis- és nagybetű, illetve az ékezet nem "
-            "számít." + PROVIDER_FINDER["hu"]
+            "számít. Ez a forrás csak Debrecené: a környező településekhez válaszd ezt: "
+            "„A.K.S.D. Városgazd. Kft. (Debrecen környéke)”." + PROVIDER_FINDER["hu"]
         ),
     }
     PARAMS = (street(),)
