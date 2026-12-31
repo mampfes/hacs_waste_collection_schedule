@@ -12,3 +12,8 @@ test_cases:
   Elze, Ortsteil Elze, Meisenweg:
     url: https://hildesheim.abfuhrkalender.de/ICalendar/Index.aspx?year={%Y}&streetID=5065
     regex: (.*)(?:\s\(verschoben\))
+  Bockenem, Ortsteil Bockenem, Ahornweg:
+    url: https://hildesheim.abfuhrkalender.de/ICalendar/Index.aspx?year={%Y}&streetID=35
+    regex: (.*)(?:\s\(verschoben\))
+codeowners:
+  - '@ErRoRDoX404'
