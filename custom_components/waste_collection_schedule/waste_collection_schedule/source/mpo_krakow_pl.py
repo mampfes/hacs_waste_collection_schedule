@@ -291,14 +291,18 @@ class Source(BaseSource):
             "with `street_name` and `building_number` still work."
         )
     }
-    # Keep the recorded fixture names; the suffixes are not part of the inputs.
+    # The fixture recorder uses the first case to exercise the address dropdown.
     TEST_CASES: ClassVar[dict[str, dict[str, str]]] = {
+        "Słowackiego 17a": {
+            "address_query": "slowackiego",
+            "street_address": "al. Juliusza Słowackiego 17 a",
+        },
+        "Słowackiego 17": {"street_address": "slowackiego 17"},
+        # Keep the recorded fixture names; the suffixes are not part of the inputs.
         "Romanowicza 1 DM": {"street_address": "Romanowicza 1"},
         "Na Wrzosach 43 DJ": {"street_address": "Na Wrzosach 43"},
         "Świtezianki 7 DB": {"street_address": "Świtezianki 7"},
         "Przewóz 40d DW": {"street_address": "Przewóz 40d"},
-        "Słowackiego 17": {"street_address": "slowackiego 17"},
-        "Słowackiego 17a": {"street_address": "al. Juliusza Słowackiego 17 a"},
     }
     WASTE_TYPES: ClassVar[list[wt.WasteType]] = list(
         {waste_type.id: waste_type for _, waste_type in _ROUNDS.values()}.values()
