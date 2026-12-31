@@ -5625,3 +5625,75 @@ def test_gyal_mixed_waste_is_weekly_on_the_weekday_of_the_round():
     # Without the note on that weekday only the printed dates are given.
     assert days("Bem J. u.", "Hétfő, Kedd", towns.MIXED) == []
     assert len(days("Bem J. u.", "Hétfő, Kedd", towns.SELECTIVE)) == 3
+def test_pecs_star_marks_a_collection_point_and_not_a_part_of_the_street() -> None:
+    from waste_collection_schedule.parsers import PdfVector, PdfWordLayout
+    from waste_collection_schedule.service.HuCalendarGrid import _row_streets
+
+    rows = [
+        ("7628", ["KISKERTI DŰLŐ *", "(Gyűjtőpont: Pacca dűlő vége, konténer)"]),
+        ("7691", ["BOGÁNCS DŰLŐ *", "Szőlőhegy egy része konténeres /7 db 1100"]),
+        ("7635", ["ABALIGETI ÚT"]),
+    ]
+    lines, vectors = [], []
+    for index, (code, names) in enumerate(rows):
+        top = 500 - 40 * index
+        lines.append(parsers.PdfTextFragment(0, code, 45, top - 20))
+        lines.append(parsers.PdfTextFragment(0, "kedd, péntek", 300, top - 20))
+        lines += [
+            parsers.PdfTextFragment(0, name, 110, top - 12 - 10 * i)
+            for i, name in enumerate(names)
+        ]
+    for y in range(500, 370, -40):
+        vectors.append(PdfVector(0, 30, y, 800, y + 1, None, None))
+    found = _row_streets(PdfWordLayout(lines, [], vectors))
+    assert found is not None
+    assert [(entry.name, entry.partial) for entry in found] == [
+        ("KISKERTI DŰLŐ", False),
+        ("BOGÁNCS DŰLŐ", True),
+        ("ABALIGETI ÚT", False),
+    ]
+
+
+def test_delkom_part_of_a_town_has_a_mixed_day_of_its_own() -> None:
+    from waste_collection_schedule.service.HuCalendarGrid import _own_part
+
+    text = (
+        "Vegyes hulladékgyűjtési nap:    CSÜTÖRTÖK\n"
+        "Vegyes hulladékgyűjtési nap KISÚJBÁNYA:    PÉNTEK\nKérjük"
+    )
+    town = "Vegyes hulladékgyűjtési nap:    CSÜTÖRTÖK\n\nKérjük"
+    assert _own_part(text, "") == (town, False)
+    assert _own_part(text, "Páros csütörtök") == (town, False)
+    assert _own_part(text, "kisujbanya") == (
+        town.replace("CSÜTÖRTÖK", "PÉNTEK"),
+        True,
+    )
+
+
+@pytest.mark.parametrize(
+    ("note", "known"),
+    [
+        ("HÉTFŐ, CSÜTÖRTÖK\nA szelektív-, zöld napokról tájékozódhat!\nKérjük", True),
+        ("HÉTFŐ ÉS CSÜTÖRTÖK\nKérjük, a hulladékokat", True),
+        ("Hétfő, Csütörtök", True),
+        ("HÉTFŐ, CSÜTÖRTÖK utcánként\nKérjük", False),
+        ("HÉTFŐ, PÉNTEK\nKérjük", False),
+    ],
+)
+def test_delkom_known_pair_needs_exactly_those_weekdays(note: str, known: bool) -> None:
+    from waste_collection_schedule.service.HuCalendarGrid import _prints_days
+
+    text = f"Vegyes hulladékgyűjtési nap: {note}"
+    layout = SimpleNamespace(lines=[SimpleNamespace(text=text)])
+    assert _prints_days(layout, {"Barcs": {0, 3}}) is known
+
+
+def test_delkom_reads_month_cells_run_together() -> None:
+    from waste_collection_schedule.service.HuCalendarGrid import _day_cells_of
+
+    heads = [(100.0, [60.0 * month for month in range(12)])]
+    word = parsers.PdfTextFragment(0, "2, 9, 16, 23, 30 6, 13, 20, 27", 150, 50)
+    assert [(month, part.text) for month, part, _ in _day_cells_of(word, heads)] == [
+        (3, "2, 9, 16, 23, 30"),
+        (4, "6, 13, 20, 27"),
+    ]
