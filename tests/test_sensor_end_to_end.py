@@ -634,6 +634,29 @@ async def test_excluded_type_is_absent_from_detail_type_lists(
 
 
 @pytest.mark.asyncio
+async def test_appointment_types_respect_leadtime(running_entry, ha):
+    entry, source = running_entry
+    paper = date.today() + timedelta(days=7)
+    glass = paper + timedelta(days=1)
+    source.fetch = lambda: [
+        Collection(date=paper, waste_type=PAPER),
+        Collection(date=glass, waste_type=GLASS),
+    ]
+    coordinator = ha.data[DOMAIN][entry.entry_id]
+    coordinator._last_fetch_date = None
+    await coordinator._fetch_now()
+    record = next(r for r in entry.options["sensors"] if r["origin"] == "custom")
+    await coordinator.sensor_manager.async_update(
+        record["id"],
+        {"types": [], "details_format": "appointment_types", "leadtime": 7},
+    )
+    await ha.async_block_till_done()
+    attrs = ha.states.get(sensor_id(ha, entry, record["id"])).attributes
+    assert attrs[PAPER.names["en"]] == paper.isoformat()
+    assert attrs[GLASS.names["en"]] == ""
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize("count", [None, 1])
 async def test_generic_pickup_index_skips_date_groups_before_flattening(
     running_entry, ha, count
