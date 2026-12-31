@@ -3959,6 +3959,138 @@ def test_mohu_budapest_lists_are_split_at_dashes_or_commas() -> None:
     ]
 
 
+def test_mohu_budapest_mixed_waste_day_of_a_street(caplog) -> None:
+    from waste_collection_schedule.service.MohuBpCalendar import Calendar
+
+    calendar = Calendar(
+        mixed_streets=[
+            ("Ág u.", 0),
+            ("Fő utca", 1),
+            ("Kossuth utca", 0),
+            ("Kossuth utca", 1),
+            ("Maros út (Ág utcáig)", 2),
+            ("Maros út (Ág utcától)", 3),
+        ]
+    )
+    assert calendar.mixed_weekday("Ág utca", None) == 0
+    # The selective waste's list splits the street, that of the mixed waste does not.
+    assert calendar.mixed_weekday("Fő utca (1-9. között)", None) == 1
+    assert calendar.mixed_weekday("Maros út (Ág utcáig)", None) == 2
+    assert not caplog.text
+    for street in ("Kossuth utca", "Maros út", "Maros út (vége)", "Nincs utca", None):
+        assert calendar.mixed_weekday(street, None) is None
+    calendar.mixed_days = {0, 1, 2, 3}
+    assert calendar.mixed_weekday("Kossuth utca", None) is None
+    assert "Kossuth utca under Hétfő, Kedd" in caplog.text
+    # Where the lists leave it open the weekday is chosen.
+    assert calendar.mixed_weekday("Kossuth utca", None, "kedd") == 1
+    with pytest.raises(SourceArgumentNotFoundWithSuggestions) as error:
+        calendar.mixed_weekday("Kossuth utca", None, "Péntek")
+    assert "Kedd" in error.value.suggestions
+
+
+@pytest.mark.parametrize(
+    ("selective", "mixed", "day"),
+    [
+        ("Klisovácz utca", "Klisovác u.", 1),
+        ("Toboz út", "Toboz u.", 1),
+        ("Csokonai Mihály utca", "Csokonai M. u.", 1),
+        ("Bem József utca", "Bem u.", 1),
+        ("Alsó vár utca", "Alsóvár u.", 1),
+        ("Püspök sor", "Püspöksor u.", 1),
+        ("Piapcs utca", "Pipacs u.", 1),
+        ("Szüret utca alsó része", "Szüret u.", 1),
+        ("Vár köz", "Vár u.", None),
+        ("Ábrány utca", "Bárány u.", None),
+        ("Moha utca", "Toba utca", None),
+        ("Radnóti Miklós utca", "Kós Miklós utca", None),
+    ],
+)
+def test_mohu_budapest_streets_spelled_differently_are_paired(
+    selective, mixed, day
+) -> None:
+    from waste_collection_schedule.service.MohuBpCalendar import Calendar
+
+    calendar = Calendar(streets=[(selective, "")], mixed_streets=[(mixed, 1)])
+    assert calendar.mixed_weekday(selective, None) == day
+    # Not where the other name is a street of its own, or fits two streets.
+    calendar.streets.append((mixed, ""))
+    if day is not None and "része" not in selective:
+        assert calendar.mixed_weekday(selective, None) is None
+
+
+def test_mohu_budapest_a_name_that_fits_two_streets_is_not_paired() -> None:
+    from waste_collection_schedule.service.MohuBpCalendar import Calendar
+
+    calendar = Calendar(
+        streets=[("Bem József utca", ""), ("Bem Apó utca", "")],
+        mixed_streets=[("Bem u.", 1)],
+    )
+    assert calendar.mixed_weekday("Bem József utca", None) is None
+
+
+def _mohu_words(*lines: tuple[float, list[tuple[float, str]]]):
+    from waste_collection_schedule.parsers import PdfTextFragment
+
+    return [
+        PdfTextFragment(text=text, x=x + 40 * i, y=y, page=0)
+        for y, texts in lines
+        for x, words in texts
+        for i, text in enumerate(words.split())
+    ]
+
+
+def test_mohu_budapest_mixed_waste_table_is_read_between_its_rules() -> None:
+    from waste_collection_schedule.parsers import PdfVector
+    from waste_collection_schedule.service.MohuBpCalendar import _mixed_cells
+
+    words = _mohu_words(
+        (110, [(20, "NAPJA"), (120, "UTCA")]),
+        (90, [(120, "Ág u. - Fő")]),
+        (80, [(20, "Hétfő"), (120, "u. - Zöld köz")]),
+        (60, [(20, "Kedd"), (120, "Alma u.")]),
+        (50, [(120, "- Zab u.")]),
+    )
+    rules = [PdfVector(0, 10, y, 700, y, None, None) for y in (40, 70, 100, 120)]
+    assert sorted(_mixed_cells(words, rules)) == [
+        ("Alma u.", 1),
+        ("Fő u.", 0),
+        ("Zab u.", 1),
+        ("Zöld köz", 0),
+        ("Ág u.", 0),
+    ]
+
+
+def test_mohu_budapest_mixed_waste_day_in_or_beside_a_list() -> None:
+    from waste_collection_schedule.service.MohuBpCalendar import _mixed_of
+
+    beside = [
+        _mohu_words((90, [(20, "Ady utca"), (500, "minden hét"), (620, "SZERDAI")])),
+        _mohu_words((80, [(20, "Fő utca"), (510, "KEDD")])),
+    ]
+    assert _mixed_of("FÓT II. körzet - kommunális hulladék Szerda", beside) == 2
+    assert _mixed_of("NAGYTARCSA II. körzet", beside) == 1
+    assert _mixed_of("NAGYTARCSA II. körzet", beside[1:]) is None
+
+
+@pytest.mark.parametrize(
+    ("days", "expected"),
+    [({0, 1}, {"I. körzet": 0, "II. körzet": 1}), ({0, 2}, {})],
+)
+def test_mohu_budapest_mixed_waste_lists_have_the_named_days(days, expected) -> None:
+    from waste_collection_schedule.service.MohuBpCalendar import Calendar, _check_mixed
+
+    calendar = Calendar(mixed_rounds={"I. körzet": 0, "II. körzet": 1})
+    calendar.rounds.update({"I. körzet": set(), "II. körzet": set()})
+    _check_mixed(calendar, days)
+    assert calendar.mixed_rounds == expected
+    town = Calendar()
+    _check_mixed(town, days)
+    assert town.mixed is None
+    _check_mixed(town, {3})
+    assert town.mixed == 3
+
+
 @freeze_time("2026-12-29")
 def test_mohu_budapest_links_are_this_year_and_next_of_the_settlement() -> None:
     from waste_collection_schedule.service.MohuBpCalendar import calendar_links
@@ -3970,12 +4102,20 @@ def test_mohu_budapest_links_are_this_year_and_next_of_the_settlement() -> None:
             "2117_Hulladéknaptár_2026_Isaszeg",
             "2027_Hulladéknaptár_2026_Dömös_mod1218",
             "Dömös_HulladéknaptárFIN_2025_II",
+            "2011_Budakalász_Hulladéknaptár2027",
+            "Budakalász_HulladéknaptárFIN_2025_II",
+            "Hulladéknaptár Budakalász 2025",
         )
     )
     response = SimpleNamespace(text=page, content=page.encode(), url="")
     assert calendar_links(response, municipality="domos") == [
         "https://mohubudapest.hu/media/2027_Hulladéknaptár_2026_Dömös_mod1218.pdf",
         "https://mohubudapest.hu/media/2027_Dömös_Hulladéknaptár2027.pdf",
+    ]
+    # Its calendar of 2025 is the last with the streets of the mixed waste.
+    assert calendar_links(response, municipality="Budakalász") == [
+        "https://mohubudapest.hu/media/Budakalász_HulladéknaptárFIN_2025_II.pdf",
+        "https://mohubudapest.hu/media/2011_Budakalász_Hulladéknaptár2027.pdf",
     ]
 
 
