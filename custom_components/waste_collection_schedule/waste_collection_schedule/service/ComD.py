@@ -8,10 +8,16 @@ and each category page draws a calendar whose collection days are
 (for example single-family and multi-family housing), each introduced by a
 "Częstotliwość" (frequency) line.
 
+Each schedule period is published under its own municipality slug, with the
+period sometimes embedded in it (``sroda-slaska``, ``sroda-slaska-gmina``,
+``sroda-slaska-2027r-gmina``). The index page ``/komunalne/harm`` lists the
+current ones, and the next period next to the running one around a changeover.
+
 * :class:`ComdCategoryLookup` is the ``prepare`` of a
-  :class:`~waste_collection_schedule.retrievers.FanOutRetriever`: it reads the
-  locality page and returns the category page URLs, blaming ``location`` (with
-  the municipality's valid localities) when the page does not exist.
+  :class:`~waste_collection_schedule.retrievers.FanOutRetriever`: it finds the
+  municipality's published slugs on the index page, reads the locality page of
+  each and returns the category page URLs, blaming ``location`` (with the
+  municipality's valid localities) when no published schedule has the locality.
 * :class:`ComdCategoryParser` reads one category page into
   ``(date, label)`` rows for an ``ICSTransformer``, optionally keeping only the
   calendar of one dwelling type.
@@ -20,6 +26,7 @@ and each category page draws a calendar whose collection days are
 from __future__ import annotations
 
 import datetime
+import re
 from typing import TYPE_CHECKING, Any
 from urllib.parse import urljoin
 
@@ -39,31 +46,73 @@ if TYPE_CHECKING:
     from waste_collection_schedule.parsers import Response
 
 BASE_URL = "https://www.com-d.pl"
+INDEX_URL = f"{BASE_URL}/komunalne/harm"
 
 
 class ComdCategoryLookup:
     """List the category page URLs of one locality.
 
     Args:
-        municipality: the municipality's slug in the COM-D URL
-            (``sroda-slaska-gmina``).
+        municipality: the municipality's name as it starts the COM-D slug
+            (``sroda-slaska``), without the period and the ``kind``.
+        kind: the slug's optional last token, ``gmina`` or ``miasto``.
         argument: the config param holding the locality slug.
     """
 
-    def __init__(self, municipality: str, *, argument: str = "location"):
+    def __init__(
+        self, municipality: str, *, kind: str = "gmina", argument: str = "location"
+    ):
         self.municipality = municipality
         self.argument = argument
-        self.base = f"{BASE_URL}/komunalne/harm/{municipality}"
+        # Only numeric period tokens may differ, so that a separate schedule
+        # such as "legnickie-pole-firmy-2027r-gmina" is not picked up.
+        self._slug = re.compile(
+            rf"/komunalne/harm/({re.escape(municipality)}(?:-\d+r?)*(?:-{re.escape(kind)})?)/?$"
+        )
 
     def __call__(self, source: BaseSource, keys: Sequence[Any] = ()) -> list[str]:
         location = source.params[self.argument]
-        response = source.session.get(f"{self.base}/{location}", timeout=30)
-        if response.status_code == 404:
+        slugs = self._published_slugs(source)
+        urls: list[str] = []
+        found = False
+        for slug in slugs:
+            response = source.session.get(f"{INDEX_URL}/{slug}/{location}", timeout=30)
+            if response.status_code == 404:
+                continue
+            response.raise_for_status()
+            found = True
+            urls.extend(self._category_urls(source, slug, response.text))
+        if not found:
             raise SourceArgumentNotFoundWithSuggestions(
-                self.argument, location, self._localities(source)
+                self.argument, location, self._localities(source, slugs)
             )
+        if not urls:
+            raise SourceArgumentNotFound(
+                self.argument, location, "no schedules are published for it"
+            )
+        return urls
+
+    def _published_slugs(self, source: BaseSource) -> list[str]:
+        response = source.session.get(INDEX_URL, timeout=30)
         response.raise_for_status()
         soup = BeautifulSoup(response.text, "html.parser")
+        slugs = sorted(
+            {
+                match.group(1)
+                for link in soup.find_all("a", href=True)
+                if (match := self._slug.search(str(link["href"])))
+            }
+        )
+        response_shape.expect(
+            bool(slugs),
+            source_name=response_shape.source_name(source),
+            detail=f"no schedule for {self.municipality} listed on {INDEX_URL}",
+            raw=response.text,
+        )
+        return slugs
+
+    def _category_urls(self, source: BaseSource, slug: str, html: str) -> list[str]:
+        soup = BeautifulSoup(html, "html.parser")
         table = next(
             (t for t in soup.find_all("table") if t.find("th", string="Frakcja")),
             None,
@@ -72,29 +121,28 @@ class ComdCategoryLookup:
             table is not None,
             source_name=response_shape.source_name(source),
             detail="schedule table (Frakcja) not found",
-            raw=response.text,
+            raw=html,
         )
         assert table is not None
-        hrefs = sorted(
-            {link["href"] for link in table.select(f'a[href*="/{self.municipality}/"]')}
-        )
-        if not hrefs:
-            raise SourceArgumentNotFound(
-                self.argument, location, "no schedules are published for it"
-            )
-        return [urljoin(BASE_URL, str(href)) for href in hrefs]
-
-    def _localities(self, source: BaseSource) -> list[str]:
-        response = source.session.get(self.base, timeout=30)
-        response.raise_for_status()
-        soup = BeautifulSoup(response.text, "html.parser")
         return sorted(
             {
-                str(link["href"]).rsplit("/", 1)[-1]
-                for link in soup.find_all("a", href=True)
-                if f"{self.municipality}/" in str(link["href"])
+                urljoin(BASE_URL, str(link["href"]))
+                for link in table.select(f'a[href*="/{slug}/"]')
             }
         )
+
+    def _localities(self, source: BaseSource, slugs: Sequence[str]) -> list[str]:
+        localities: set[str] = set()
+        for slug in slugs:
+            response = source.session.get(f"{INDEX_URL}/{slug}", timeout=30)
+            response.raise_for_status()
+            soup = BeautifulSoup(response.text, "html.parser")
+            localities.update(
+                str(link["href"]).rsplit("/", 1)[-1]
+                for link in soup.find_all("a", href=True)
+                if f"{slug}/" in str(link["href"])
+            )
+        return sorted(localities)
 
 
 class ComdCategoryParser(Parser["list[tuple[datetime.date, str]]"]):
