@@ -1,12 +1,13 @@
 """AWISTA LOGISTIK Stadt Remscheid (Monaloga online calendar).
 
-Three requests, as in the legacy source: the year form (answered with the street
-dropdown), then the chosen street's form, answered with a table of dated rows
-("Montag, 05. Oktober 2026").
+In December, the last pickup can leave the current year's table empty even
+when next year's dates are available. Follow the calendar's "ZURÜCK" link
+before each December lookup. Posting a different year alone still returns
+the year previously selected in the same session, even on the next poll.
 """
 
 import re
-from datetime import date, datetime
+from datetime import date
 from typing import ClassVar, final
 
 from bs4 import BeautifulSoup
@@ -16,7 +17,7 @@ from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import street, text_field
 from waste_collection_schedule.exceptions import SourceArgumentNotFoundWithSuggestions
 from waste_collection_schedule.field_terms import POSTCODE
-from waste_collection_schedule.parsers import HtmlParser
+from waste_collection_schedule.parsers import EachResponse, HtmlParser
 from waste_collection_schedule.transformers import HtmlTransformer
 
 API_URL = "https://www.monaloga.de/mportal/awista-logistik/stadt-remscheid/index.php"
@@ -34,7 +35,18 @@ def _form(year: int, **extra: str) -> dict:
     }
 
 
-def _street_value(response, street: str, plz=None, **_) -> str:
+def _check_year(response, year: int, *_keys, **_) -> None:
+    """Only request next year once it appears in the year selector."""
+    options = BeautifulSoup(response.text, "html.parser").select(
+        "select[name=year] option"
+    )
+    if not options and year == date.today().year:
+        return
+    if not any(option.get("value") == str(year) for option in options):
+        raise ValueError(f"No Remscheid collection calendar for {year}")
+
+
+def _street_value(response, *_keys, street: str, plz=None, **_) -> str:
     """The ``a_street`` form value of the first dropdown option that matches."""
     options = BeautifulSoup(response.text, "html.parser").select(
         "select[name=a_street] option"
@@ -101,23 +113,32 @@ class Source(BaseSource):
         ),
     }
 
-    retrieve = retrievers.LookupChainRetriever(
-        steps=(
-            retrievers.Lookup(
-                API_URL,
-                method="POST",
-                data=lambda **_: _form(datetime.now().year, form_ident="0"),
-                pick=_street_value,
+    retrieve = retrievers.YearlyRetriever(
+        fetch=retrievers.Request(
+            API_URL,
+            method="POST",
+            before=(
+                retrievers.Lookup(
+                    API_URL,
+                    params={"X09999": "1"},
+                    when=lambda *_args, **_: date.today().month == 12,
+                    pick=_check_year,
+                ),
+                retrievers.Lookup(
+                    API_URL,
+                    method="POST",
+                    data=lambda year, _context, _reset, **_: _form(
+                        year, form_ident="0"
+                    ),
+                    pick=_street_value,
+                ),
+            ),
+            data=lambda year, _context, _reset, street_value, **_: _form(
+                year, form_ident="1", a_street=street_value
             ),
         ),
-        url=API_URL,
-        method="POST",
-        data=lambda street_value, **_: _form(
-            datetime.now().year, form_ident="1", a_street=street_value
-        ),
-        raise_for_status=True,
     )
-    parse = HtmlParser("#tab1 table tr")
+    parse = EachResponse(HtmlParser("#tab1 table tr"))
     transform = HtmlTransformer(
         date_getter=_date,
         type_getter=lambda row: row.find_all("td")[-1].get_text().strip(),
