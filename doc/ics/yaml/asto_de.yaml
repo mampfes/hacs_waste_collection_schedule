@@ -9,7 +9,7 @@ howto:
     - Right-click -> copy link address on the `Jahreskalender (iCal)` button.
     - Paste the copied link into the `url` parameter.
     - You can remove the cHash part of the URL, it is not needed.
-    - It's recommended to replace the year in the URL with `{%Y}` so it will be automatically updated each year if the URL only changes the year.
+    - Replacing the year in the URL with `{%Y}` only helps when the rest of the URL stays the same. The `district` parameter (and `cHash`, if kept) may change between years; if the calendar becomes unavailable or returns no events for the new year, copy a fresh `Jahreskalender (iCal)` link from the website.
 
 test_cases:
   Marienheide Am Brandteich:
