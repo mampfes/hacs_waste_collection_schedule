@@ -1,3 +1,4 @@
+import datetime
 from typing import ClassVar, final
 from urllib.parse import quote
 
@@ -14,6 +15,16 @@ from waste_collection_schedule.retrievers import HttpGetRetriever
 from waste_collection_schedule.transformers import ICSTransformer
 
 _parse = date_parsers.for_format("%m-%d-%Y")
+
+
+def _parse_optional_date(value: object) -> datetime.date | None:
+    """Parse a MM-DD-YYYY date string, returning None for empty or placeholder values."""
+    if not value:
+        return None
+    try:
+        return _parse(str(value))
+    except ValueError:
+        return None
 
 
 def _url(house_number, street_name, zipcode, **_) -> str:
@@ -55,7 +66,7 @@ class Source(BaseSource):
                 "next_recycling_date": "Recycling",
                 "next_yard_date": "Yard Waste",
             },
-            parse_date=lambda value: _parse(value) if value else None,
+            parse_date=_parse_optional_date,
         ),
     )
     transform = ICSTransformer(
