@@ -4161,18 +4161,20 @@ def test_script_street_list_marks_streets_with_two_days_as_parts() -> None:
     assert read_script_table(page(("Fő utca", [fri]), ("Kis utca", ["?"]))) is None
 
 
+def _bulky_text(line: str, year: int = 2027) -> str:
+    return (
+        f"{year}. évi hulladéknaptár- Próba\n{year}. január 2.\nLomtalanítás\n{line}\n"
+        f"Hulladékudvarok\n{year}. június 1.\nZöldhulladék {year}.07.01.\n"
+    )
+
+
 def test_bulky_days_are_read_from_their_own_section_only() -> None:
     from waste_collection_schedule.service.HuBulkyDays import BULKY, bulky_days
 
-    text = (
-        "2027. január 2.\nLomtalanítás\n2027. március 20.\n2027. május 4-5.\n"
-        "Hulladékudvar\n2027. június 1.\n"
-    )
-    assert bulky_days(text) == [
+    assert bulky_days(_bulky_text("2027. március 20.\n2027. május 4-5.")) == [
         (D(2027, 3, 20), BULKY, None, None),
         (D(2027, 5, 4), BULKY, None, "2027. május 4-5."),
     ]
-    assert bulky_days("Lomtalanítás időpontra\nHulladékudvar\n") == []
 
 
 def _bulky_page(year: int, *rows: tuple[str, str], status: int = 200):
@@ -4236,3 +4238,146 @@ def test_together_joins_the_responses_of_its_retrievers() -> None:
         lambda source: "bulky",
     )
     assert together(None) == ["january", "february", "bulky"]
+
+
+@pytest.mark.parametrize(
+    "line, days",
+    [
+        ("Lomtalanítás 2027.05.18. napján történik.", [D(2027, 5, 18)]),
+        ("Lomtalanítás 2027.09.07 napján történik.", [D(2027, 9, 7)]),
+        ("Lomtalanítás 2027.03.11.. napján történik.", [D(2027, 3, 11)]),
+        ("Időpontja: 2027. március 10.", [D(2027, 3, 10)]),
+        (
+            "időpontja: 2027. március 6., szeptember 15., október 1.",
+            [D(2027, 3, 6), D(2027, 9, 15), D(2027, 10, 1)],
+        ),
+        ("időpontja: 2027. február 9.", [D(2027, 2, 9)]),
+        ("időpontja: 2027 február 18.", [D(2027, 2, 18)]),
+        ("időpontja: 2027. február. 17.", [D(2027, 2, 17)]),
+        ("időpontja:2027. február 23.", [D(2027, 2, 23)]),
+        ("Lomtalanítás: 2027. március 09-én .", [D(2027, 3, 9)]),
+        ("Lomtalanítás: 2027. április 06-án.", [D(2027, 4, 6)]),
+        ("Időpontja: 2027. május 31. Hétfő", [D(2027, 5, 31)]),
+        (
+            "Időpontja: 2027. június 1. (kedd) és 2027. június 3. (csütörtök)",
+            [D(2027, 6, 1), D(2027, 6, 3)],
+        ),
+        (
+            "Lomtalanítás: 2027. március 22-én és 25-én.",
+            [D(2027, 3, 22), D(2027, 3, 25)],
+        ),
+    ],
+)
+def test_bulky_days_in_every_printed_form(line, days) -> None:
+    from waste_collection_schedule.service.HuBulkyDays import bulky_days
+
+    assert [event.date for event in bulky_days(_bulky_text(line))] == days
+
+
+@pytest.mark.parametrize(
+    "line, day, description",
+    [
+        (
+            "Időpontja: 2027. november 9-10.",
+            D(2027, 11, 9),
+            "2027. november 9-10.",
+        ),
+        (
+            "Pontos időpontja: 2027. május 11-12. Az igénybevételhez előzetes\n"
+            "bejelentkezés szükséges.",
+            D(2027, 5, 11),
+            "2027. május 11-12; Előzetes bejelentkezés szükséges",
+        ),
+        (
+            "Lomtalanítás: 20027. március 22-én és 23-án. A lomtalanítási igényét",
+            D(2027, 3, 22),
+            "2027. március 22-én és 23-án; Előzetes bejelentkezés szükséges",
+        ),
+        (
+            "A lomtalanítás várható ideje: 2027.03.02.",
+            D(2027, 3, 2),
+            "Várható időpont",
+        ),
+    ],
+)
+def test_bulky_days_describe_rounds_and_conditions(line, day, description) -> None:
+    from waste_collection_schedule.service.HuBulkyDays import BULKY, bulky_days
+
+    assert bulky_days(_bulky_text(line)) == [(day, BULKY, None, description)]
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "A házhoz menő lomtalanítás március 1-től november 30-ig kérhető",
+        "A 2027. évi lomtalanítás időpontjai egyeztetés alatt állnak.",
+        "A lomtalanítási igényét jelezheti (Utcák szerinti felosztással 4 napon)",
+        "2027. március 16-án és 17-én. (Utcák szerinti felosztással)",
+        "időpontja: 2027. május 7-én megvalósult.",
+        "időpontja: 2027. április 5-6., 12-13. Az egyes utcákat érintő napokról",
+        "időpontja: 2027. június 7., 21., 30.",
+        "időpontja: családi 1: 2027.02.04; családi 2: 2027.02.05",
+        "időpontja: Társasház 1: 2027.02.02; Társasház 2: 2027.02.03",
+        "2027.09.14-2027.09.18. között az Önök hulladékszállítási napján",
+    ],
+)
+def test_bulky_days_expect_none_without_a_day_for_everyone(line) -> None:
+    from waste_collection_schedule.service.HuBulkyDays import bulky_days
+
+    assert bulky_days(_bulky_text(line)) is None
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        _bulky_text("Időpontra"),
+        _bulky_text("2028. március 2."),
+        _bulky_text("2027. február 30."),
+    ],
+)
+def test_bulky_days_that_should_be_there_but_cannot_be_read(text) -> None:
+    from waste_collection_schedule.service.HuBulkyDays import bulky_days
+
+    assert bulky_days(text) == []
+
+
+def test_bulky_days_without_a_title_have_the_printed_year() -> None:
+    from waste_collection_schedule.service.HuBulkyDays import bulky_days
+
+    text = "Lomtalanítás\n2027. március 20.\nHulladékudvar\n"
+    assert [event.date for event in bulky_days(text)] == [D(2027, 3, 20)]
+
+
+def test_bulky_days_are_not_the_last_day_to_register() -> None:
+    from waste_collection_schedule.service.HuBulkyDays import bulky_days
+
+    line = (
+        "időpontja: 2027. május 27., szeptember 16. Kizárólag előzetes bejelentés\n"
+        "alapján. Bejelentési határidő 2027. május 13., szeptember 2."
+    )
+    assert [(e.date, e.description) for e in bulky_days(_bulky_text(line))] == [
+        (D(2027, 5, 27), "Előzetes bejelentkezés szükséges"),
+        (D(2027, 9, 16), "Előzetes bejelentkezés szükséges"),
+    ]
+
+
+def test_bulky_days_of_a_second_calendar_are_not_the_towns() -> None:
+    from waste_collection_schedule.service.HuBulkyDays import bulky_days
+
+    by_street = _bulky_text("2027. április 5-6. Az egyes utcákat érintő napokról")
+    assert bulky_days(by_street + _bulky_text("2027. február 26.")) is None
+
+
+def test_bulky_days_of_another_part_of_the_settlement_are_left_out() -> None:
+    from waste_collection_schedule.service.HuBulkyDays import bulky_days
+
+    text = _bulky_text("Lomtalanítás: 2027. április 05-én (Badacsonyörs).")
+    assert bulky_days(text, "Badacsonytomaj") is None
+    assert [e.date for e in bulky_days(text, "badacsonyors")] == [D(2027, 4, 5)]
+    assert [e.date for e in bulky_days(text)] == [D(2027, 4, 5)]
+
+
+def test_bulky_days_need_a_calendar() -> None:
+    from waste_collection_schedule.service.HuBulkyDays import bulky_days
+
+    assert bulky_days("Fő utca péntek\n2027. március 20.\n") is None

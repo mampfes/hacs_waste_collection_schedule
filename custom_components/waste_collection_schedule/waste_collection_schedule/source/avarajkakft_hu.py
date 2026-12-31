@@ -20,6 +20,10 @@ undated list headed with a year. It lists family houses "(egyéni)" and blocks o
 flats "(társasházak)" and house ranges separately, so ``street`` must be the
 name exactly as printed, with that addition.
 
+The bulky waste days printed beside the table are read by
+:class:`~waste_collection_schedule.service.HuBulkyDays.WithBulkyDays`.
+Ajka prints none: there it is on request.
+
 1 January is left out when the calendar does not say what happens on that day.
 """
 
@@ -33,6 +37,7 @@ from waste_collection_schedule import lookups, parsers, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import district, municipality, street
+from waste_collection_schedule.service import HuBulkyDays as bulky
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
@@ -89,7 +94,12 @@ class Source(BaseSource):
     SOURCE_CODEOWNERS: ClassVar[list] = ["@adkulik"]
     RAISE_ON_EMPTY = True
 
-    WASTE_TYPES: ClassVar[list] = [wt.GENERAL_WASTE, wt.RECYCLABLES, wt.GARDEN_WASTE]
+    WASTE_TYPES: ClassVar[list] = [
+        wt.GENERAL_WASTE,
+        wt.RECYCLABLES,
+        wt.GARDEN_WASTE,
+        wt.BULKY_WASTE,
+    ]
 
     TEST_CASES: ClassVar[dict] = {
         "Adorjánháza": {"municipality": "Adorjánháza"},
@@ -127,7 +137,12 @@ class Source(BaseSource):
             "Ajka's mixed waste days enter 'Street' exactly as printed in the "
             "'Ajka - vegyes, háztartási hulladék' table (an undated list), "
             "including '(egyéni)', '(társasházak)' or a house range, e.g. "
-            "'Ady Endre utca' or 'Alkotmány utca (egyéni)'." + PROVIDER_FINDER["en"]
+            "'Ady Endre utca' or 'Alkotmány utca (egyéni)'."
+            "\n\n"
+            "The bulky waste day printed in the calendar is returned too. A round of "
+            "several days is given on its first day. In Devecser you must register "
+            "beforehand. In Ajka it is on request only, so there is no date."
+            + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a https://www.avarajkakft.hu oldalon a "
@@ -142,7 +157,12 @@ class Source(BaseSource):
             "„Ajka - vegyes, háztartási hulladék” táblázatban áll (ezen a listán "
             "nincs dátum), az „(egyéni)” vagy „(társasházak)” jelöléssel, illetve a "
             "házszámokkal együtt, például „Ady Endre utca” vagy „Alkotmány utca "
-            "(egyéni)”." + PROVIDER_FINDER["hu"]
+            "(egyéni)”."
+            "\n\n"
+            "A naptárba nyomtatott lomtalanítási napot is megkapod. A többnapos "
+            "lomtalanítás az első napján szerepel. Devecserben előre be kell "
+            "jelentkezni. Ajkán csak kérésre van, ezért nincs dátum."
+            + PROVIDER_FINDER["hu"]
         ),
     }
 
@@ -151,11 +171,14 @@ class Source(BaseSource):
         targets=lambda source, urls: urls,
         fetch=retrievers.Request(lambda url, urls, **_: url),
     )
-    parse = grid.GridCalendarParser(street="street", street_lists=_STREET_LISTS)
+    parse = bulky.WithBulkyDays(
+        grid.GridCalendarParser(street="street", street_lists=_STREET_LISTS)
+    )
     transform = ICSTransformer(
         type_value_map={
             grid.MIXED: wt.GENERAL_WASTE,
             grid.SELECTIVE: wt.RECYCLABLES,
             grid.GREEN: wt.GARDEN_WASTE,
+            bulky.BULKY: wt.BULKY_WASTE,
         }
     )

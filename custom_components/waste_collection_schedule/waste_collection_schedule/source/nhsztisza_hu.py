@@ -39,6 +39,9 @@ with its type also finds a listed name without one ("Ady Endre utca" the entry
 listed streets share the name, type it as printed.
 The lists are undated documents of the provider.
 
+The expected bulky waste day printed beside the table is read by
+:class:`~waste_collection_schedule.service.HuBulkyDays.WithBulkyDays`.
+
 1 January is left out when the calendar does not say what happens on that day.
 """
 
@@ -59,6 +62,7 @@ from waste_collection_schedule.config_params import (
     street,
 )
 from waste_collection_schedule.exceptions import SourceArgumentNotFoundWithSuggestions
+from waste_collection_schedule.service import HuBulkyDays as bulky
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.service import HuStreetTable as tables
 from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
@@ -167,7 +171,12 @@ class Source(BaseSource):
     SOURCE_CODEOWNERS: ClassVar[list] = ["@adkulik"]
     RAISE_ON_EMPTY = True
 
-    WASTE_TYPES: ClassVar[list] = [wt.GENERAL_WASTE, wt.RECYCLABLES, wt.GARDEN_WASTE]
+    WASTE_TYPES: ClassVar[list] = [
+        wt.GENERAL_WASTE,
+        wt.RECYCLABLES,
+        wt.GARDEN_WASTE,
+        wt.BULKY_WASTE,
+    ]
 
     TEST_CASES: ClassVar[dict] = {
         "Tiszaigar": {"municipality": "Tiszaigar"},
@@ -234,7 +243,10 @@ class Source(BaseSource):
             "'Utcajegyzék' linked on your settlement page (e.g. Abádszalók "
             "'Ady Endre') to get the mixed waste dates. The lists are undated "
             "documents of the provider. From 2027 Fegyvernek's Monday streets "
-            "are collected on Friday, as the calendar states." + PROVIDER_FINDER["en"]
+            "are collected on Friday, as the calendar states."
+            "\n\n"
+            "The bulky waste day printed in the calendar is returned too. The "
+            "provider prints it as the expected day." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a https://www.nhsztisza.hu oldal "
@@ -257,7 +269,10 @@ class Source(BaseSource):
             "az „Utca” mezőt pontosan úgy töltsd ki, ahogy a településed oldalán lévő "
             "„Utcajegyzék” írja, például Abádszalókon „Ady Endre”. Ezeken a listákon "
             "nincs dátum. Fegyverneken a hétfői utcákból 2027-től pénteken "
-            "szállítanak, ahogy a naptár írja." + PROVIDER_FINDER["hu"]
+            "szállítanak, ahogy a naptár írja."
+            "\n\n"
+            "A naptárba nyomtatott lomtalanítási napot is megkapod. A szolgáltató "
+            "ezt várható időpontként adja meg." + PROVIDER_FINDER["hu"]
         ),
     }
 
@@ -269,13 +284,18 @@ class Source(BaseSource):
         targets=lambda source, context: context[1],
         fetch=retrievers.Request(lambda url, context, **_: url),
     )
-    parse = grid.GridCalendarParser(
-        street="street", house_number="house_number", street_lists=tables.LIST_URL
+    parse = bulky.WithBulkyDays(
+        grid.GridCalendarParser(
+            street="street",
+            house_number="house_number",
+            street_lists=tables.LIST_URL,
+        )
     )
     transform = ICSTransformer(
         type_value_map={
             grid.MIXED: wt.GENERAL_WASTE,
             grid.SELECTIVE: wt.RECYCLABLES,
             grid.GREEN: wt.GARDEN_WASTE,
+            bulky.BULKY: wt.BULKY_WASTE,
         }
     )
