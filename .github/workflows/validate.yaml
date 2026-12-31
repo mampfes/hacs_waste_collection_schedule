@@ -27,9 +27,9 @@ jobs:
       matrix:
         python_version: ['3.12', '3.14']
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Set up Python ${{ matrix.python_version }}
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python_version }}
       - name: Build source distribution and wheel
@@ -46,17 +46,17 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Set up Python 3.12
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Set up uv
         # uv resolves and installs Home Assistant's dependency tree several
         # times faster than pip; its cache is keyed on requirements.txt.
-        uses: astral-sh/setup-uv@v10.3.0
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: true
           cache-dependency-glob: requirements.txt
@@ -71,7 +71,7 @@ jobs:
         run: uv pip install --system pre-commit -r requirements.txt "homeassistant==2024.4.0" "josepy<2"
       - name: Cache pre-commit hook environments
         if: github.event_name == 'pull_request'
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/pre-commit
           key: pre-commit-${{ runner.os }}-py3.12-${{ hashFiles('.pre-commit-config.yaml') }}
@@ -97,18 +97,18 @@ jobs:
             josepy_spec: josepy
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           # The merge commit and its parents, to see what the PR changes.
           fetch-depth: 2
       - name: Set up Python ${{ matrix.python_version }}
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python_version }}
       - name: Set up uv
         # uv resolves and installs Home Assistant's dependency tree several
         # times faster than pip. The cache suffix keeps the two lanes apart.
-        uses: astral-sh/setup-uv@v10.3.0
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: true
           cache-dependency-glob: requirements.txt
@@ -156,11 +156,11 @@ jobs:
     if: github.event_name == 'pull_request' && github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Fetch the PR base
-        # checkout@v5 on pull_request checks out the merge commit. fetch-depth
+        # checkout@v7 on pull_request checks out the merge commit. fetch-depth
         # 0 brings in the PR head as a parent; this extra fetch makes the base
         # sha available for fork PRs too. Compare against HEAD^2 (the PR head,
         # second parent of the merge commit) so we do not depend on head.sha
@@ -169,7 +169,7 @@ jobs:
         # post-merge docs regeneration) and flag those as PR edits.
         run: git fetch --no-tags origin ${{ github.event.pull_request.base.sha }}
       - name: Set up Python 3.12
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Reject edits to fully generated files
