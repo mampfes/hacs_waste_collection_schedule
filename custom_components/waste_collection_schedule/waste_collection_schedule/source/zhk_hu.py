@@ -1,9 +1,12 @@
 """Zempléni Z.H.K. Hulladékkezelési Közszolgáltató Nonprofit Kft. (Hungary).
 
-The home page has a drop-down of 137 settlements per year ("Hulladéknaptár
-kereső 2026:", "... 2027:"), whose options are the links of the calendar PDFs::
+The home page lists 137 settlements, each with its calendar PDFs of two years::
 
-    <option value='https://zhk.hu/wp-content/uploads/2027HULLNAP/2027_Mad_hulladeknaptar.pdf'>Mád</option>
+    <li><b>Mád</b><a href="https://zhk.hu/wp-content/uploads/2027HULLNAP/2027_Mad_hulladeknaptar.pdf">2027</a>
+    <a href="https://zhk.hu/wp-content/uploads/2026HULLNAP/M%C3%A1d.pdf">2026</a></li>
+
+It is a temporary page ("under development"), so the previous layout, a
+drop-down per year with the PDF links as option values, is still read too.
 
 The year is the folder's. Every year from the current one on is read, so next
 year's calendar is used as soon as it is there.
@@ -42,12 +45,13 @@ _CALENDAR = re.compile(r"/(20\d\d)HULLNAP/[^/]+\.pdf$", re.IGNORECASE)
 def _calendars(response: Any, *_keys: Any, **params: Any) -> list[str]:
     """The settlement's calendar of each year from this one on (else the newest)."""
     by_year: dict[int, dict[str, str]] = {}
-    for option in parsers.HtmlParser("option[value]")(response):
-        url = str(option["value"])
-        if match := _CALENDAR.search(url):
-            # (One name ends in a stray quotation mark.)
-            name = option.get_text(" ", strip=True).strip("\"'”„ ")
-            by_year.setdefault(int(match[1]), {})[name] = quote(url, safe=":/%")
+    for item in parsers.HtmlParser("li:has(> b), option[value]")(response):
+        # (A name in the old drop-down ended in a stray quotation mark.)
+        name = (item.find("b") or item).get_text(" ", strip=True).strip("\"'”„ ")
+        links = [a["href"] for a in item.find_all("a", href=True)]
+        for url in map(str, links or [item.get("value", "")]):
+            if match := _CALENDAR.search(url):
+                by_year.setdefault(int(match[1]), {})[name] = quote(url, safe=":/%")
     if not by_year:
         raise ValueError(f"no waste calendar listed on {response.url}")
     this_year = datetime.date.today().year
@@ -115,7 +119,7 @@ class Source(BaseSource):
 
     HOWTO: ClassVar[dict] = {
         "en": (
-            "Enter your settlement as listed under 'Hulladéknaptár kereső' on "
+            "Enter your settlement as listed under 'Hulladéknaptár' on "
             "https://zhk.hu (accents optional, e.g. 'Abaújalpár'). Leave 'Street' "
             "empty except in Encs, Sárospatak, Sátoraljaújhely, Szerencs, "
             "Taktaharkány, Tiszalúc and Tiszaújváros: there enter your street as "
@@ -125,7 +129,7 @@ class Source(BaseSource):
         ),
         "hu": (
             "A települést úgy írd be, ahogy a https://zhk.hu oldalon a "
-            "„Hulladéknaptár kereső” listájában szerepel (az ékezetek "
+            "„Hulladéknaptár” listájában szerepel (az ékezetek "
             "elhagyhatók), például „Abaújalpár”. Az „Utca” mezőt csak Encsen, "
             "Sárospatakon, Sátoraljaújhelyen, Szerencsen, Taktaharkányban, "
             "Tiszalúcon és Tiszaújvárosban töltsd ki, úgy, ahogy az utca a naptár "

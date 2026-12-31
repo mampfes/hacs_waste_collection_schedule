@@ -1634,6 +1634,28 @@ def test_dunanett_discovery_finds_racalmas_calendar_of_next_year() -> None:
     assert _calendar_urls(response, municipality="Rácalmás") == [f"{url}.pdf"]
 
 
+@pytest.mark.parametrize(
+    "page",
+    [
+        '<ul id="osszes"><li><b>Mád</b><a href="{0}">2027</a><a href="{1}">2026</a></li>'
+        '<li><b>Monok</b><a href="{2}">2027</a></li></ul>',
+        '<select><option value="{1}">Mád"</option></select>'
+        '<select><option value="{0}">Mád</option><option value="{2}">Monok</option></select>',
+    ],
+    ids=["list", "drop-down"],
+)
+@freeze_time("2026-12-31")
+def test_zhk_discovery_reads_both_page_layouts(page: str) -> None:
+    from waste_collection_schedule.source.zhk_hu import _calendars
+
+    urls = [
+        f"https://zhk.hu/{year}HULLNAP/{name}.pdf"
+        for year, name in ((2027, "Mad"), (2026, "Mad"), (2027, "Monok"))
+    ]
+    response = SimpleNamespace(text=page.format(*urls), url="https://zhk.hu/")
+    assert _calendars(response, municipality="mad") == [urls[1], urls[0]]
+
+
 @freeze_time("2027-01-01")
 def test_dunanett_discovery_never_reuses_an_expired_calendar() -> None:
     from waste_collection_schedule.source.dunanett_hu import _calendar_urls
