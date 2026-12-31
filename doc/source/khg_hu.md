@@ -38,3 +38,5 @@ waste_collection_schedule:
 ## How to get the source arguments
 
 Enter your settlement as listed under 'Hulladékszállítási naptár' > 'Kaposvár Régió' on https://www.khg.hu (accents optional, e.g. 'Hőgyész'), and leave 'Street' empty. For the town of Kaposvár enter 'Kaposvár' and also your street as listed under 'Kaposvár 2027' in the same menu, e.g. 'Ady Endre utca'. Where the list splits a street by house number, enter the whole name of your part, e.g. 'Benedek Elek utca 61-ig'. The error message lists the parts if you enter the street alone.
+
+Not sure that this is your provider? Look it up by your settlement: https://mohu.hu/hu/teruleti-szolgaltato-kereso

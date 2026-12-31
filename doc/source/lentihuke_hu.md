@@ -34,3 +34,5 @@ waste_collection_schedule:
 ## How to get the source arguments
 
 Enter your settlement as listed in the drop-down on https://www.lentihuke.hu/szallitasi_naptar/oldal/14_ (accents optional, e.g. 'Alsószenterzsébet'). The parts of Lenti are listed on their own: 'Lenti', 'Lentikápolna', 'Lentiszombathely', 'Bárszentmihályfa', 'Máhomfa', 'Mumor'.
+
+Not sure that this is your provider? Look it up by your settlement: https://mohu.hu/hu/teruleti-szolgaltato-kereso

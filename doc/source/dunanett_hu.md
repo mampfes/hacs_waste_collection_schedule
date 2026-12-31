@@ -38,3 +38,5 @@ Select one municipality: Pusztaszabolcs, Rácalmás, Perkáta, Nagyvenyim or Dun
 General waste, recycling and garden waste are included, except in Dunaföldvár: its document publishes only recycling and garden dates, so no general-waste schedule is returned there. Where the calendar restricts January collections to Christmas trees, those events use the Garden Waste category with a tree-only description: remove decorations and other waste; ordinary garden waste is not accepted. Bulky waste is by appointment and has no calendar dates. Permanent glass drop-off points are not dated collections.
 
 These are the annual planned dates. Ad-hoc weather cancellations or street-specific replacement notices are not included; check municipal news and https://www.dunanett.hu/nonprofit/hireink/. Other Dunanett municipalities are not supported: current machine-readable annual calendars could not be verified, or the available calendars are image-only.
+
+Not sure that this is your provider? Look it up by your settlement: https://mohu.hu/hu/teruleti-szolgaltato-kereso

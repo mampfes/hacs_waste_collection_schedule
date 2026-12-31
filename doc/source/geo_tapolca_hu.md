@@ -42,3 +42,5 @@ waste_collection_schedule:
 ## How to get the source arguments
 
 Enter your settlement as listed on https://geo-tapolca.hu/hulladeknaptarak (accents optional, e.g. 'Salföld'). For Badacsonytomaj and Tapolca you can put the postal code in front, as listed (e.g. '8261 Badacsonytomaj'). The mixed waste day of Tapolca and Sümeg depends on the street: enter 'Street' as printed on the back page of the calendar to get those dates (in Tapolca those of the small bins, not of the containers of blocks of flats). Households in Tapolca with their own small recycling bin can enter 'District' 'Kiskukás rendszer' to get its recyclables dates; the recycling islands have no printed days.
+
+Not sure that this is your provider? Look it up by your settlement: https://mohu.hu/hu/teruleti-szolgaltato-kereso

@@ -34,3 +34,5 @@ waste_collection_schedule:
 ## How to get the source arguments
 
 Open https://www.siokom.hu/jaratterv/ and copy the settlement or district name exactly as listed (e.g. 'Balatonvilágos', 'Siófok Cs-v', 'Zamárdi Kőhegy'). Use the short name, not the neighbourhood description under Siófok rows. There is no street selector.
+
+Not sure that this is your provider? Look it up by your settlement: https://mohu.hu/hu/teruleti-szolgaltato-kereso

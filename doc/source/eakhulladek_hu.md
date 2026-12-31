@@ -42,3 +42,5 @@ waste_collection_schedule:
 ## How to get the source arguments
 
 Enter your settlement as listed on https://www.eakhulladek.hu/ugyfelszolgalat/telepulesek (accents optional, e.g. 'Anarcs'). Where the collection days depend on the street (e.g. Nyíregyháza, Kisvárda, Tuzsér), also enter 'Street' as printed in the calendar's street list: it adds the mixed waste dates and in many towns the recyclables and garden waste dates. Where the list splits your street by house number or side, also enter 'House number' (e.g. Nyírbátor 'Széchenyi u.' 43).
+
+Not sure that this is your provider? Look it up by your settlement: https://mohu.hu/hu/teruleti-szolgaltato-kereso

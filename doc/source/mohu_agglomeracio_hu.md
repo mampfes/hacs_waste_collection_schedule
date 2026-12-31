@@ -46,3 +46,5 @@ Enter your settlement: Budakalász, Csömör, Dömös, Dunabogdány, Fót, Isasz
 In Budakalász, Csömör, Fót, Kistarcsa, Mogyoród, Nagytarcsa, Pécel, Pomáz and Szentendre enter your street too, as the calendar on https://mohubudapest.hu writes it. The district is only needed in Leányfalu and for a street that is in several districts; leave it empty at first, and the error message lists the possible values.
 
 Mixed waste is not included, because the calendars print a weekday for it but no dates. You can add it with the 'static' source.
+
+Not sure that this is your provider? Look it up by your settlement: https://mohu.hu/hu/teruleti-szolgaltato-kereso

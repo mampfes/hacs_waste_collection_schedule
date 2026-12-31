@@ -38,3 +38,5 @@ waste_collection_schedule:
 ## How to get the source arguments
 
 Enter your settlement: 'Szombathely', 'Táplánszentkereszt' or 'Vasszécseny' (accents optional). For Szombathely also enter your district in full in 'District', from '1. körzet' to '9. körzet'; the streets of each district are listed on the last pages of the Szombathely calendar linked on https://szova.hu. Mixed waste days are not returned for Szombathely.
+
+Not sure that this is your provider? Look it up by your settlement: https://mohu.hu/hu/teruleti-szolgaltato-kereso

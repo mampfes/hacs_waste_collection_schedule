@@ -42,3 +42,5 @@ waste_collection_schedule:
 ## How to get the source arguments
 
 Enter your settlement as listed on https://zoldvolgy.hu/hulladeknaptar/ (accents optional, e.g. 'Abaújlak'). Where the collection days depend on the street (e.g. Onga, Ózd, Putnok, Szikszó), also enter 'Street' as printed in the calendar's street list: it adds the mixed waste dates and in some towns the recyclables and garden waste dates. Edelény and Kazincbarcika need 'Street' and have dates from 2027 only; some streets, mostly in Kazincbarcika, get nothing or only some types. Where the calendar prints the mixed-waste day per housing zone (e.g. Berente, Mucsony, Rudabánya), also enter the zone as printed; leave it empty to be shown the zones on offer.
+
+Not sure that this is your provider? Look it up by your settlement: https://mohu.hu/hu/teruleti-szolgaltato-kereso

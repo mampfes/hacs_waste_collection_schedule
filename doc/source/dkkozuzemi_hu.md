@@ -38,3 +38,5 @@ waste_collection_schedule:
 ## How to get the source arguments
 
 Enter your street as listed in the drop-down on https://www.dkkozuzemi.hu/szelektiv-es-zoldhulladek-korzetek (accents optional, e.g. 'Ady Endre u.'). Where the list has an entry of its own for some house numbers or one side of the street, enter that one if it is yours (e.g. 'Tisza u. 31.-119.', 'Fő út páros oldal'). A few streets run through two districts (e.g. 'Rákóczi út'): for these also enter 'District', the name the page shows after you choose your street, e.g. 'Határ utcai körzet'. If it is missing, the error message lists the names. There are no dates for a new year until the provider publishes its calendar.
+
+Not sure that this is your provider? Look it up by your settlement: https://mohu.hu/hu/teruleti-szolgaltato-kereso

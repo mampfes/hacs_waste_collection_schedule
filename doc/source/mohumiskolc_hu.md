@@ -42,3 +42,5 @@ waste_collection_schedule:
 ## How to get the source arguments
 
 Enter your settlement as listed on the current year's 'hulladéknaptárak' page of https://mohumiskolc.hu (accents optional, e.g. 'Visonta'). Mátrafüred and Mátraháza have their own calendars: 'Gyöngyös-Mátrafüred', 'Gyöngyös-Mátraháza'. For the town of Gyöngyös enter 'District' as the calendar prints it: '1. körzet' to '5. körzet' (family houses, see the street list on page 1), 'Társashát I.' or 'Társasház II.' (blocks of flats). Add 'Street' as printed in the list of weekdays (e.g. 'Adácsi utca') for the mixed waste dates; streets listed there on several days, or with blocks of flats, get none. Leave 'District' empty elsewhere. In Abasár and Bélapátfalva the mixed waste day depends on the street: enter the street as printed in the calendar's street list (e.g. 'Aba tér') to add the mixed waste dates.
+
+Not sure that this is your provider? Look it up by your settlement: https://mohu.hu/hu/teruleti-szolgaltato-kereso

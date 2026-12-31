@@ -42,3 +42,5 @@ waste_collection_schedule:
 ## How to get the source arguments
 
 Choose your settlement as listed in the 'Hulladéknaptárak' menu of https://www.collectviridis.hu. The street is only needed in Budakeszi: without it only green waste is returned there. The district is only needed in Solymár, where the housing estate ('Lakótelep') has mixed waste collected on Fridays too. Bicske and Dorog return no mixed waste dates, because their calendar does not say whose each day is.
+
+Not sure that this is your provider? Look it up by your settlement: https://mohu.hu/hu/teruleti-szolgaltato-kereso

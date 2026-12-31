@@ -42,3 +42,5 @@ waste_collection_schedule:
 ## How to get the source arguments
 
 Enter your settlement as listed under the year's 'évi hulladéknaptár' heading on https://bfhullkft.hu/hulladekszallitasimenetrend/ (accents optional, e.g. 'Aszófő'). Where the mixed waste day depends on the street (e.g. Balatonfüred, Tihany, Révfülöp), add 'Street' as printed in the settlement's street table on that page (e.g. 'Árpád u.') to get the mixed waste dates, with the winter and summer days of that table. A street with an empty winter cell gets none. In Balatonszepezd, Révfülöp and Zánka, streets with a Friday collection get no mixed waste dates from 4 January 2027 to the end of 2027: the provider moves some of them to Thursday without naming which. Holiday-home owners, who are served from 1 April to 30 September only, enter 'nyaralótulajdonos' as 'District'; leave it empty (or 'állandó lakos') for a permanent resident. Holiday changes published only as images on the provider's site are not applied.
+
+Not sure that this is your provider? Look it up by your settlement: https://mohu.hu/hu/teruleti-szolgaltato-kereso

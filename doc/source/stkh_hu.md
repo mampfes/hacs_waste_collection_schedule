@@ -54,3 +54,5 @@ In the towns enter your street too, as the calendar's street list writes it: Bü
 Mixed waste is only included where the calendar prints its dates: Bük, Celldömölk, Ják, Körmend, Kőszeg, Sárvár, Szentgotthárd and Vép. Elsewhere the calendar names a weekday only; you can add it with the 'static' source.
 
 The link to the calendar PDF is not needed any more. A link set earlier is still read, but only has the dates of its own year.
+
+Not sure that this is your provider? Look it up by your settlement: https://mohu.hu/hu/teruleti-szolgaltato-kereso

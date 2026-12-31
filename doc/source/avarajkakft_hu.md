@@ -42,3 +42,5 @@ waste_collection_schedule:
 ## How to get the source arguments
 
 Enter your settlement as listed under 'Hulladéknaptárak' on https://www.avarajkakft.hu (accents optional, e.g. 'Adorjánháza'). Leave 'District' empty except in Ajka and Devecser, whose calendar lists the streets of each district on its second page. Enter both district names in full, as printed, separated by ';': in Ajka the selective ('SZ1' .. 'SZ4') and the green waste district ('Z1 és Z3' or 'Z2 és Z4'), e.g. 'SZ1; Z1 és Z3'; in Devecser the selective and the mixed waste district, e.g. 'SZ1; V1' or 'SZ2; V2'. For Ajka's mixed waste days enter 'Street' exactly as printed in the 'Ajka - vegyes, háztartási hulladék' table (an undated list), including '(egyéni)', '(társasházak)' or a house range, e.g. 'Ady Endre utca' or 'Alkotmány utca (egyéni)'.
+
+Not sure that this is your provider? Look it up by your settlement: https://mohu.hu/hu/teruleti-szolgaltato-kereso

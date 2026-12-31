@@ -38,3 +38,5 @@ waste_collection_schedule:
 ## How to get the source arguments
 
 Open https://deponia.hu/telepuleskereso and pick your settlement. If a street dropdown appears, copy the street name exactly as listed (including house-number ranges such as 'Ady Endre utca 1-20.'). Smaller settlements have a single calendar and do not need a street. No login is needed. Settlements that Collect Viridis Kft. has taken over (e.g. Biatorbágy, Etyek, Páty) have no calendar for 2027 there: use the source 'Collect Viridis Kft.' instead.
+
+Not sure that this is your provider? Look it up by your settlement: https://mohu.hu/hu/teruleti-szolgaltato-kereso

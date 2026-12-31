@@ -38,3 +38,5 @@ waste_collection_schedule:
 ## How to get the source arguments
 
 Enter your settlement: 'Bakonykoppány', 'Bakonyszücs' or 'Pápa' (accents optional). For Pápa also enter the outer district in 'District': 'Borsosgyőr', 'Kéttornyúlak' or 'Tapolcafő'. The town of Pápa itself is not supported: its calendar on https://www.kozszolg.hu/index.php/hulladekgyujtes-szallitas prints collection weeks, the day depending on the street.
+
+Not sure that this is your provider? Look it up by your settlement: https://mohu.hu/hu/teruleti-szolgaltato-kereso

@@ -38,3 +38,5 @@ waste_collection_schedule:
 ## How to get the source arguments
 
 Enter your settlement as listed under 'Hulladéknaptár kereső' on https://zhk.hu (accents optional, e.g. 'Abaújalpár'). Leave 'Street' empty except in Encs, Sárospatak, Sátoraljaújhely, Szerencs, Taktaharkány, Tiszalúc and Tiszaújváros: there enter your street as listed at the bottom of the calendar, e.g. 'Béke út'. If a street is listed on two days, add yours in brackets, e.g. 'Rákóczi utca (kedd)'; the error message lists the choices.
+
+Not sure that this is your provider? Look it up by your settlement: https://mohu.hu/hu/teruleti-szolgaltato-kereso

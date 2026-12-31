@@ -42,3 +42,5 @@ waste_collection_schedule:
 ## How to get the source arguments
 
 Choose your town as listed on https://ugyfelszolgalat-vertikalgroup.hu/hulladeknaptar. The street is only needed where the schedule depends on it (Gödöllő, Őrbottyán, Törökbálint, Vác and Veresegyház), and the district (körzet) only for a street that is split between two, for example between houses (családi házas rész) and apartment buildings (társasházak).
+
+Not sure that this is your provider? Look it up by your settlement: https://mohu.hu/hu/teruleti-szolgaltato-kereso

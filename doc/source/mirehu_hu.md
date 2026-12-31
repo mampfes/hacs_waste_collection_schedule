@@ -44,3 +44,5 @@ waste_collection_schedule:
 ## How to get the source arguments
 
 Look up your address on https://mirehu.bluespot.hu/waste_calendar and enter the settlement, the street (with its type, e.g. 'Akác utca') and the house number as offered there. Accents are optional for the settlement and the street; the house number must be one of the listed values (e.g. '12', '104-108', '135/1').
+
+Not sure that this is your provider? Look it up by your settlement: https://mohu.hu/hu/teruleti-szolgaltato-kereso

@@ -42,3 +42,5 @@ waste_collection_schedule:
 ## How to get the source arguments
 
 Enter your settlement as listed on https://kisalfoldikhk.hu/hulladeknaptarak/ (accents optional, e.g. 'Acsalag'). Leave 'District' empty: no calendar published now needs it. Mosonmagyaróvár is not supported: its calendar prints no dates. In Csorna, Levél and Rajka enter 'Street' as listed on the provider's 'utca bontásban' page of the town (an undated list) to add the mixed waste dates, e.g. Levél 'Akácos'. In Rajka this is required and only mixed waste is returned.
+
+Not sure that this is your provider? Look it up by your settlement: https://mohu.hu/hu/teruleti-szolgaltato-kereso

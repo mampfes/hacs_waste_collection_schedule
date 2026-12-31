@@ -38,3 +38,5 @@ waste_collection_schedule:
 ## How to get the source arguments
 
 Enter your settlement as named in the calendar list on https://vknk.hu/hulladeknaptar-szelektiv/ (accents optional, e.g. 'Olaszfalu'). For Várpalota also enter 'District' with the full name of your part of town ('Alsóváros városrész', 'Inota városrész', 'Kálvária városrész', 'Kismező városrész' or 'Loncsos városrész'); leave it empty elsewhere. No mixed waste dates are returned for Alsóváros and Pétfürdő, which have two mixed waste days.
+
+Not sure that this is your provider? Look it up by your settlement: https://mohu.hu/hu/teruleti-szolgaltato-kereso

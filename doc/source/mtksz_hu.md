@@ -38,3 +38,5 @@ waste_collection_schedule:
 ## How to get the source arguments
 
 Enter your settlement as listed under 'Gyűjtési naptárak' on https://mtksz.hu (accents optional, e.g. 'Kéthely'). Leave 'District' empty except in Marcali: there enter the mark of your mixed waste days, 'T' (blocks of flats, Monday and Friday), '1' (Tuesday), '2' (Wednesday) or '3' (Thursday).
+
+Not sure that this is your provider? Look it up by your settlement: https://mohu.hu/hu/teruleti-szolgaltato-kereso

@@ -46,3 +46,5 @@ Enter your settlement as listed at https://dtkh.hu/telepules, e.g. "Kiskunféleg
 In Dunapataj, Gyál, Kalocsa, Kiskunhalas, Mindszent and Paks only the dates printed in the calendar are given, so general waste is left out, in Kalocsa and Kiskunhalas the selective waste too. Enter as district the weekday of your green waste in Kalocsa and Kiskunhalas, of your selective waste in Mindszent and Paks, of both in Dunapataj; in Gyál enter your street.
 
 Not supported: Szeged (use the source of Szegedi Hulladékgazd. Nonprofit Kft.) and misprinted calendars (Sándorfalva and Újszentiván in 2026).
+
+Not sure that this is your provider? Look it up by your settlement: https://mohu.hu/hu/teruleti-szolgaltato-kereso

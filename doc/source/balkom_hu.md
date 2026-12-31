@@ -38,3 +38,5 @@ waste_collection_schedule:
 ## How to get the source arguments
 
 Enter your settlement as named in the 'Hulladéknaptár' menu on https://balkom.hu (accents optional, e.g. 'Balatonfűzfő'; for Alsóörs and Lovas the name without 'falu' / 'hegy'). 'District' is needed for Balatonalmádi ('I. körzet HÉTFŐ', 'II. körzet KEDD', 'III. körzet SZERDA' or 'IV. körzet PÉNTEK'; its streets are listed on the calendar's second page), Balatonfűzfő ('Fűzfőfürdő, Tobruk' or 'Fűzfőgyártelep'), Alsóörs ('Falu, Vadtelep' or 'Hegy') and Lovas ('Falu' or 'Hegy'); enter the full name. No mixed waste dates are returned for Fűzfőgyártelep and Balatonakarattya.
+
+Not sure that this is your provider? Look it up by your settlement: https://mohu.hu/hu/teruleti-szolgaltato-kereso

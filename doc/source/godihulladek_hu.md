@@ -38,3 +38,5 @@ waste_collection_schedule:
 ## How to get the source arguments
 
 Enter your street as in the PDF 'Hulladékszállítási napok utca szerinti besorolása' on https://godihulladek.hu/nyomtatvany/ (accents and case optional), e.g. 'Ady Endre utca'. Where the list splits a street by house number, enter the whole name of your part, e.g. 'Béke út 1-20. és 2-24.'; if you enter the street alone, the error message lists the parts. Also choose the size of your garden waste bin: the 240 litre one is emptied less often.
+
+Not sure that this is your provider? Look it up by your settlement: https://mohu.hu/hu/teruleti-szolgaltato-kereso

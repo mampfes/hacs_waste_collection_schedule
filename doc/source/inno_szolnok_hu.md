@@ -38,3 +38,5 @@ waste_collection_schedule:
 ## How to get the source arguments
 
 Enter your settlement as listed on the 'Hulladéknaptár' page of the current year on https://www.inno-szolnok.hu (accents optional, e.g. 'Cibakháza'). Where the mixed-waste day depends on the street (Tiszaföldvár, Kunszentmárton), enter the street as printed in the calendar's street list (e.g. 'Lehel út') to add the mixed-waste dates.
+
+Not sure that this is your provider? Look it up by your settlement: https://mohu.hu/hu/teruleti-szolgaltato-kereso

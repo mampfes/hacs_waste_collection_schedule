@@ -38,3 +38,5 @@ waste_collection_schedule:
 ## How to get the source arguments
 
 Enter your settlement as listed on https://www.zalaispa.hu/informaciok/telepulesi-hulladekok-szallitasi-rendje (accents optional, e.g. 'Alsóújlak'). Leave 'District' empty unless your town's calendar has several districts (Zalaszentgrót: 'I.' or 'II.', by the street list on the calendar). Hévíz, Balatongyörök and Vonyarcvashegy list mixed waste days by season; every weekday listed is included, also outside the service period that the last two print for holiday home owners (April to September). Keszthely publishes its schedule as rules with a street list and is not supported.
+
+Not sure that this is your provider? Look it up by your settlement: https://mohu.hu/hu/teruleti-szolgaltato-kereso
