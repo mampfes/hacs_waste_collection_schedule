@@ -128,12 +128,15 @@ class _CalendarClient:
             grn_bin_datetime = self.extract_date(data["GardenWaste"])
             grn_bin_dates = [grn_bin_datetime.date()] if grn_bin_datetime else []
             jnk_dates = [
-                datetime.strptime(data["JunkWhite1"], "%d-%b-%Y").date(),
-                datetime.strptime(data["JunkWhite2"], "%d-%b-%Y").date(),
+                datetime.strptime(value, "%d-%b-%Y").date()
+                for key, value in data.items()
+                if key.startswith("JunkWhite") and value
             ]
+
             grn_waste_dates = [
-                datetime.strptime(data["GreenWaste1"], "%d-%b-%Y").date(),
-                datetime.strptime(data["GreenWaste2"], "%d-%b-%Y").date(),
+                datetime.strptime(value, "%d-%b-%Y").date()
+                for key, value in data.items()
+                if key.startswith("GreenWaste") and value
             ]
             collections: list[Collections] = []
             collections.append({"type": "Rubbish", "dates": bin_dates})
