@@ -1,65 +1,47 @@
-from collections.abc import Iterable
-from datetime import datetime
-from typing import ClassVar, final
+from datetime import date, timedelta
+from typing import TYPE_CHECKING, ClassVar, final
 
-from waste_collection_schedule import recurrence
+from waste_collection_schedule import date_parsers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import postcode, uprn
-from waste_collection_schedule.preprocessors import (
-    Compose,
-    RecurrenceExpander,
-    Schedule,
-)
+from waste_collection_schedule.parsers import HtmlParser
 from waste_collection_schedule.service.AchieveForms import (
     AchieveFormsRetriever,
-    AchieveFormsRowsParser,
-    AchieveFormsRowsPreprocessor,
     LookupStep,
 )
-from waste_collection_schedule.transformers import RowTransformer
+from waste_collection_schedule.transformers import HtmlTransformer
+
+if TYPE_CHECKING:
+    from bs4 import Tag
 
 HOSTNAME = "contact.lincoln.gov.uk"
+PROCESS_ID = "d75f39bf-afe9-41b6-be0f-f8038f8e2f20"
+STAGE_ID = "15741955-491e-4cc5-97c2-82c09dfbc5c6"
 INITIAL_URL = (
-    "https://contact.lincoln.gov.uk/AchieveForms/?mode=fill&consentMessage=yes"
-    "&form_uri=sandbox-publish://AF-Process-503f9daf-4db9-4dd8-876a-6f2029f11196/"
-    "AF-Stage-a1c0af0f-fec1-4419-80c0-0dd4e1d965c9/definition.json&process=1"
-    "&process_uri=sandbox-processes://AF-Process-503f9daf-4db9-4dd8-876a-6f2029f11196"
-    "&process_id=AF-Process-503f9daf-4db9-4dd8-876a-6f2029f11196"
+    f"https://{HOSTNAME}/AchieveForms/?mode=fill&consentMessage=yes"
+    f"&form_uri=sandbox-publish://AF-Process-{PROCESS_ID}/"
+    f"AF-Stage-{STAGE_ID}/definition.json&process=1"
+    f"&process_uri=sandbox-processes://AF-Process-{PROCESS_ID}"
+    f"&process_id=AF-Process-{PROCESS_ID}"
 )
-LOOKUP_ID = "62aafd258f72c"
-
-# (date field, label, frequency field). A "fortnightly"/"weekly" frequency
-# projects the next date forward for a year; anything else (e.g. an
-# unsubscribed or as-required service) is reported once, matching the
-# original single lookup that only ever returned the *next* date per bin.
-BIN_FIELDS: tuple[tuple[str, str, str], ...] = (
-    ("refusenextdate", "Refuse", "refuse_freq"),
-    ("recyclenextdate", "Recycling", "recycle_freq"),
-    ("gardennextdate", "Garden", "garden_freq"),
-)
+LOOKUP_ID = "69372c3785443"
 
 
-def _property_row_key(source: "BaseSource | None") -> str:
-    """The row this property's schedule is under: the lookup keys by UPRN."""
-    return str(source.params["uprn"]) if source is not None else ""
+def _form_values(context: dict, source: "BaseSource") -> dict:
+    # The form itself asks for two weeks; the lookup answers any range.
+    today = date.today()
+    return {
+        "uprndisplay": {"value": source.params["uprn"]},
+        "fromdate": {"value": today.isoformat()},
+        "todate": {"value": (today + timedelta(days=365)).isoformat()},
+    }
 
 
-def _describe(row: dict, source: "BaseSource | None" = None) -> "Iterable[Schedule]":
-    """Turn the property's row into one recurring schedule per bin."""
-    for date_field, label, freq_field in BIN_FIELDS:
-        raw_date = row.get(date_field)
-        if not raw_date:
-            continue
-        start = datetime.strptime(raw_date, "%Y-%m-%d").date()
-        frequency = str(row.get(freq_field) or "").strip().lower()
-        if frequency == "fortnightly":
-            step, count = recurrence.FORTNIGHTLY, 27
-        elif frequency == "weekly":
-            step, count = recurrence.WEEKLY, 53
-        else:
-            step, count = recurrence.WEEKLY, 1
-        yield Schedule(label, start, step, count)
+def _bin_name(row: "Tag") -> str:
+    """The bin is named in the table row above its "Collection On" row."""
+    heading = row.find_previous_sibling("tr")
+    return heading.get_text(strip=True) if heading is not None else ""
 
 
 @final
@@ -69,6 +51,12 @@ class Source(BaseSource):
     URL = "https://www.lincoln.gov.uk/"
     COUNTRY = "uk"
     RAISE_ON_EMPTY = True
+    WASTE_TYPES: ClassVar[list] = [
+        wt.FOOD_WASTE,
+        wt.GARDEN_WASTE,
+        wt.GENERAL_WASTE,
+        wt.RECYCLABLES,
+    ]
 
     TEST_CASES: ClassVar[dict] = {
         "LN5 7SH 000235024846": {"postcode": "LN5 7SH", "uprn": "000235024846"},
@@ -76,42 +64,33 @@ class Source(BaseSource):
         "LN2 4EB 000235036597": {"postcode": " Ln 24 eB ", "uprn": 235036597},
     }
 
+    # The lookup needs only the UPRN; the postcode stays so that existing
+    # configurations keep loading.
     PARAMS = (postcode(), uprn())
 
     retrieve = AchieveFormsRetriever(
         hostname=HOSTNAME,
         initial_url=INITIAL_URL,
         auth_test_url=f"https://{HOSTNAME}/apibroker/domain/{HOSTNAME}",
-        # The landing page itself 403s a non-browser GET; authapi accepts the
-        # same URL as a literal `uri` value without fetching it first.
-        skip_landing_page=True,
-        steps=[
-            LookupStep(
-                LOOKUP_ID,
-                form_values=lambda ctx, source: {
-                    "chooseaddress": {"value": source.params["uprn"]},
-                    "postcode": {"value": source.params["postcode"]},
-                },
-            ),
-        ],
+        steps=[LookupStep(LOOKUP_ID, form_values=_form_values)],
     )
-    parse = AchieveFormsRowsParser()
-    # The lookup returns every property at the postcode, keyed by UPRN; only
-    # the chosen one is this schedule, and its row carries a next date plus a
-    # cadence per bin rather than explicit collection dates.
-    preprocess = Compose(
-        AchieveFormsRowsPreprocessor(row_key=_property_row_key),
-        RecurrenceExpander(_describe),
+    # The schedule is one HTML table: a row naming the bin, then a row reading
+    # "Collection On: Thursday 31 December 2026", for every collection.
+    parse = HtmlParser(
+        'tr:-soup-contains("Collection On:")',
+        from_json_key=("integration", "transformed", "rows_data", "0", "entries"),
     )
-    transform = RowTransformer(
+    transform = HtmlTransformer(
+        date_getter=lambda row: row.get_text(strip=True).rpartition(":")[2].strip(),
+        type_getter=_bin_name,
+        parse_date=date_parsers.for_format("%A %d %B %Y"),
         type_value_map={
-            "refuse": wt.GENERAL_WASTE,
-            "recycling": wt.RECYCLABLES,
-            "garden": wt.GARDEN_WASTE,
+            "Black (Refuse)": wt.GENERAL_WASTE,
+            "Brown (Recycling)": wt.RECYCLABLES,
+            "Green (Garden)": wt.GARDEN_WASTE,
+            "Orange (Food)": wt.FOOD_WASTE,
         },
     )
 
     def __init__(self, postcode: str, uprn: str | int):
-        normalised_postcode = postcode.replace(" ", "").upper()
-        normalised_postcode = normalised_postcode[:3] + " " + normalised_postcode[3:]
-        super().__init__(postcode=normalised_postcode, uprn=str(uprn).zfill(12))
+        super().__init__(postcode=postcode, uprn=str(uprn).zfill(12))
