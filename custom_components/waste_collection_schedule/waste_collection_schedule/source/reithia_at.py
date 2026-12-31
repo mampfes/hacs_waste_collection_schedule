@@ -35,6 +35,10 @@ class Source(BaseSource):
     URL = _BASE_URL
     COUNTRY = "at"
     RAISE_ON_EMPTY = True
+    # A few addresses (e.g. Reither Anger (Hygna) 41) are assigned both the
+    # municipality-wide and the district "Restmüll" calendars, which list the
+    # same dates and would otherwise show up as duplicate entries.
+    IGNORE_DUPLICATES_DEFAULT = True
     SOURCE_CODEOWNERS: ClassVar[list] = ["@reitermarkus"]
 
     TEST_CASES: ClassVar[dict] = {
