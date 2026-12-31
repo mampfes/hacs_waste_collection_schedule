@@ -27,7 +27,7 @@ class Source(BaseSource):
     WASTE_TYPES: ClassVar[list] = [
         wt.GENERAL_WASTE,
         wt.RECYCLABLES,
-        wt.ORGANIC,
+        wt.PAPER,
         wt.FOOD_WASTE,
         wt.GARDEN_WASTE,
     ]
@@ -53,11 +53,12 @@ class Source(BaseSource):
         date_getter=lambda row: _text(row, "td span").split(", ")[1],
         type_getter=lambda row: _text(row, "td"),
         parse_date=date_parsers.for_format("%d %B %Y"),
+        # Bin contents as listed on the council's "What goes in my bins?" page.
         type_value_map={
             "Grey bin": wt.GENERAL_WASTE,
-            "Blue bin": wt.RECYCLABLES,
-            "Green bin": wt.ORGANIC,
+            "Blue bin": wt.PAPER,  # paper and cardboard
+            "Green bin": wt.GARDEN_WASTE,
             "Food caddy": wt.FOOD_WASTE,
-            "Brown bin": wt.GARDEN_WASTE,
+            "Brown bin": wt.RECYCLABLES,  # plastic, glass and cans
         },
     )
