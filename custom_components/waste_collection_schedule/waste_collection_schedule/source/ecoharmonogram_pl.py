@@ -60,9 +60,11 @@ TYPE_VALUE_MAP = {
     "mycie pojemników zmieszane": wt.OTHER,
     "mpszok/ratowice, teren zrekultywowanego składowiska": wt.OTHER,
     "odzież i tekstylia": wt.TEXTILES,
+    "tekstylia i odzież": wt.TEXTILES,
     "zmieszane": wt.GENERAL_WASTE,
     "odpady zmieszane": wt.GENERAL_WASTE,
     "odpady komunalne zmieszane": wt.GENERAL_WASTE,
+    "odpady niesegregowane": wt.GENERAL_WASTE,
     "zmieszane odpady komunalne": wt.GENERAL_WASTE,
     "tylko odpady zmieszane": wt.GENERAL_WASTE,
     "niesegregowane (zmieszane) odpady komunalne": wt.GENERAL_WASTE,
@@ -87,6 +89,7 @@ TYPE_VALUE_MAP = {
     "plastik, metal": wt.RECYCLABLES,
     "odpady segregowane": wt.RECYCLABLES,
     "szkło, papier, tworzywa sztuczne, opakowania wielomateriałowe, metal": wt.RECYCLABLES,
+    "papier, tworzywa sztuczne, szkło": wt.RECYCLABLES,
     "odpady wielkogabarytowe": wt.BULKY_WASTE,
     # The provider's own spelling (missing an "a"); mapped verbatim since the
     # key must match the label it actually sends.
@@ -95,6 +98,7 @@ TYPE_VALUE_MAP = {
     "wielkogabaryty i zseie": wt.BULKY_WASTE,
     "gabaryty": wt.BULKY_WASTE,
     "choinki": wt.GARDEN_WASTE,
+    "choinki bożonarodzeniowe": wt.GARDEN_WASTE,
     # Ukrainian names, sent for language "uk".
     "термін платежу": None,
     "змішані відходи": wt.GENERAL_WASTE,
