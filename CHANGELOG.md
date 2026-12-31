@@ -4,6 +4,173 @@ All notable changes to this project will be documented in this file.
 
 Releases are listed in reverse chronological order.
 
+## [3.0.0] - 2026-12-31
+
+> ## Breaking changes: please read before updating
+>
+> **Waste types now have uniform names.** The name is no longer taken from the provider. Almost all sources report the same standard waste types, named in your Home Assistant system language (English if it is not supported). For example, `Restavfall`, `Domestic refuse` and `Black bin` can all become "General Waste" ("Restmüll" in German). **This is intended and not a bug.**
+>
+> **Create a Home Assistant backup before updating.** UI configurations are converted to a new format that 2.x cannot load, so you need the backup to go back.
+
+3.0.0 is the first stable release of the new major version. These notes list what changes compared with 2.37.2. The fixes of the 2.x releases up to 2.37.2 are included. For the detailed history, see the `3.0.0-alpha.1` to `3.0.0-beta.16` sections of the [CHANGELOG](https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/CHANGELOG.md).
+
+### What to check after updating
+
+1. **Automations, templates and scripts** that compare an exact waste-type name, for example in `value.types`, sensor states, sensor attributes or calendar event titles.
+2. **Dashboard cards** that select, style or filter waste types by name.
+3. **Sensor `types` / `exclude_types` filters.**
+4. **`customize` entries** (names, hidden types, icons, pictures, dedicated calendars).
+5. **Number of entries, icons and colours.** A combined round can now appear as one entry per waste type, and icons and colours follow the standard type unless you set your own.
+6. **Sources that need new settings** (see below).
+
+**How old names are matched.** Sensor filters and `customize` entries accept the waste type ID (for example `general_waste`), the displayed name, your alias, and, where the source keeps it, the provider's original label. So some old filters keep working. Do not rely on it: the original label can differ from the name 2.x showed, and some sources do not keep it. Matching is case-sensitive. Templates and automations that compare the displayed text get the new name. The waste type ID is the safest choice for filters, because it does not change with the language.
+
+**Using your own names.** There is no option that switches all names back to the provider's wording. You can rename a type with `alias`, in the waste-type customisation of the UI or in YAML:
+
+```yaml
+customize:
+  - type: general_waste
+    alias: Black bin
+```
+
+(The "Show Original Provider Label" option, offered by some sources, only affects the event description, not the name.)
+
+The `ics` and `static` sources, and a few sources not yet migrated, still show the names from your calendar, your configuration or the provider.
+
+**When to open an issue**
+
+- **Please do** if a collection is assigned to the **wrong waste type** (for example paper shown as glass), is **missing** or has the **wrong date**.
+- **Please do not** if a name merely differs from the one your provider uses.
+
+Include the integration version, the source name and the relevant logs, and remove addresses and other personal data.
+
+### Sources that need new settings
+
+Set these up again, or edit your YAML:
+
+| Source | Change |
+|---|---|
+| nuernberger_land_de | `city`, `street`, `house_number` replace `id` |
+| data_umweltprofis_at | `district`, `city`, `street`, `house_number` replace `url` / `xmlurl` |
+| nottingham_city_gov_uk | `address` replaces `uprn` |
+| coventry_gov_uk | `uprn` replaces `street` |
+| eastherts_gov_uk | only `uprn`; the address arguments are gone |
+| tewkesbury_gov_uk | only `uprn`; `postcode` is gone |
+| subiaco_wa_gov_au | `address` replaces `area` / `day_of_week` |
+| gastrikeatervinnare_se | `customer_number` and `password` of the provider's Mina sidor portal |
+| gemeinde24_at | `gemeinde` and `strasse` names; `gemeinde_id` / `street_id` no longer work |
+| renoweb_dk | `address` is required; `address_id` is gone |
+| gotland_se | `uprn` is now `building_id` |
+| midsussex_gov_uk | `house_number` is now `number` |
+| landkreis_wittmund_de, lk_mecklenburgische_seenplatte_de, ostprignitz_ruppin_de | the old `city` / `street` / `location` spellings are gone; use `ort` / `strasse` |
+| portsmouth_gov_uk | `postcode` is needed in addition to `uprn` |
+| zvo_com | `street` and `housenumber` are required |
+| ead_darmstadt_de | `house_number` is required; `street` is the street name without a number range |
+| berndorf_gv_at | `strasse` and `hausnummer` are required |
+| wm_com | `customer_id` is needed if an address has several usable accounts |
+| dardanup_wa_gov_au | `service_area` replaces `recycling_in_even_week`; required for streets in two areas |
+
+Some providers also changed their own names: check baden_umweltverbaende_at (Klausen-Leopoldsdorf, Leobersdorf, Pottenstein) and ismaning_de (renamed streets). gfa_lueneburg_de now rejects a misspelled city, street or house number instead of returning another address's calendar.
+
+**Arguments no longer used** (you can delete them): `_` (mamirolle_info), `verify` (cheshire_east_gov_uk), `uprn` (doncaster_gov_uk), `gelber_sack` (landkreis_helmstedt_de, use `gelbe_tonne` with the PreZero area number), `show_volume` (buergerportal_de), `predict` (sjshire_wa_gov_au), `english` (moje_odpady_pl) and the bin on/off switches of awn_de (hide types with `customize` instead).
+
+### Removed
+
+**Sources**
+
+- newcastle_gov_uk: use the ReCollect calendar via the `ics` source
+- merton_gov_uk: use the "London Borough of Merton (New)" calendar via the `ics` source
+- allerdale_gov_uk: use `cumberland_gov_uk`
+- dillingen_saar_de: use `muellmax_de` with `service: Evs`
+- lrasha_de: use `app_abfallplus_de`
+
+**Providers that moved to another source (set up again)**
+
+- ALBA Berlin and Landkreis Bayreuth, Ostallgäu, Sigmaringen, Traunstein, Limburg-Weilburg and Rottweil: from `abfall_io` to `abfall_io_graphql`
+- Landkreis Calw: from `abfall_io` to "AWG Calw" in `abfall_io_graphql`
+- Freudenstadt, Heilbronn, Kitzingen, Landsberg am Lech and Miesbach: removed from `abfall_io`; use `app_abfallplus_de`. Göttinger Entsorgungsbetriebe was removed without a replacement.
+- Kreiswerke Schmalkalden-Meiningen: from `hausmuell_info` to `awido_de`
+- Giussano: from `siunet_it` to `gelsiambiente_it`
+- hvcgroep_nl: the `reinis` service is gone; use the `ics` source with the link from https://reinis.nl/kalender
+- Peterborough, ON: from the `ics` source (ReCollect) to `recyclecoach_com`
+
+**`ics` presets replaced by dedicated sources**
+
+- abfallwirtschaft_sonneberg_de, openerz_metaodi_ch, gigu_de, laval_ca, abfall_hdh_de: add the source of the same name
+- Knittel Entsorgung: use `knittel_entsorgung_de` (the old feed has no dates after 2026)
+- Bodenseekreis and EKM Mittelsachsen: use `bodenseekreis_de` and `ekm_mittelsachsen_de`
+
+### Deprecated
+
+These still work and will be removed in the next major release:
+
+- `byron_nsw_gov_au`: use `recyclecoach_com` (`project_id: 592`, `district_id: BYSC`)
+- `east_ayrshire_gov_uk`: use `recollect_net`
+- `hygea_be`: use `recycleapp_be`
+- the `add_days_to` sensor option: `daysTo` is always available
+- the `waste_object_ids` argument of `grafikai_svara_lt`: ignored, use `containers`
+
+### Added
+
+**Features**
+
+- uniform, translated waste types, with UI languages added for Basque, Croatian, Danish, Finnish, Hungarian, Norwegian Bokmål, Polish, Slovak, Slovenian, Spanish and Swedish
+- bundled dashboard cards (Next collection, Schedule, Bins); automatic registration needs Home Assistant 2025.5 or newer, the visual editor 2026.6 or newer
+- reworked UI configuration: separate source settings, sensors and waste-type customisation; sensors keep their entity IDs and history when edited; optional device controls
+- a waste-type overview in setup and options, with per-type alias, icon, picture, colour and `day_offset`
+- colour synchronisation for dedicated calendars created in the UI (Home Assistant 2026.2 or newer)
+- the last schedule is cached across restarts and reloads, so it stays available when a provider is down
+- a repair issue when a source keeps failing
+- a map picker for coordinate-based sources
+
+**224 new source modules**
+
+- Australia (12): alpineshire_vic_gov_au, basscoast_vic_gov_au, marion_sa_gov_au, wodonga_vic_gov_au, isaac_qld_gov_au, latrobe_vic_gov_au, randwick_nsw_gov_au, tr_qld_gov_au, upperlachlan_nsw_gov_au, wagga_nsw_gov_au, wastetrack_net, waverley_nsw_gov_au
+- Austria (10): aurolzmuenster_at, ebbs_gv_at, flirsch_gv_at, gvatulln_at, kainbach_gv_at, kirchham_at, mauerkirchen_ooe_gv_at, nestelbach_graz_gv_at, gem_georgen_salzburg_at, stadt_kufstein_at
+- Belgium (1): tibi_be
+- Canada (6): laval_ca, mrcvr_ca, ovwrc_com, recollect_net, blainville_ca, chambly_ca
+- Croatia (1): makarski_komunalac_hr
+- Czech Republic (1): svozodpadu_eu
+- Denmark (2): forsyningen_dk, perfectwaste_dk
+- France (24): larochelle_fr, chartres_metropole_fr, circularcity_world, ca_pso_fr, cc_plainedelain_fr, kochersberg_fr, paysdecraon_fr, cc_paysdemormal_fr, cc_pays_sources_fr, cyclad_org, douaisis_agglo_com, gmvagglo_bzh, grandbelfort_fr, grandbourg_fr, grandlieu_fr, lorient_agglo_bzh, nice_cotedazur_fr, metropole_rennes_fr, select_om_com, sirtom_courville_fr, sivom_louhannais_fr, syvalorm_fr, valdegaronne_fr, valesdunes_fr
+- Germany (15): abfallwirtschaft_sonneberg_de, awb_neu_ulm_de, chiemgau_recycling_rosenheim, ekm_mittelsachsen_de, gelbe_tonne_muenchen_ost_de, gelbe_tonne_muenchen_west_de, gigu_de, knittel_entsorgung_de, stadt_bad_orb_de, abfall_hdh_de, suedwestpfalz_de, bodenseekreis_de, stadt_ansbach_de, bad_wildungen_de, waldeck_stadt_de
+- Hungary (37): aksd_hu, avarajkakft_hu, bfhullkft_hu, balkom_hu, collectviridis_hu, dtkh_hu, dkkozuzemi_hu, dunanett_hu, delkom_hu, geo_tapolca_hu, godihulladek_hu, inno_szolnok_hu, khg_hu, kisalfoldikhk_hu, kozszolg_hu, lentihuke_hu, mirehu_hu, mohu_agglomeracio_hu, mohumiskolc_hu, mtksz_hu, nhszszolnok_hu, nhsztatabanya_hu, nhsztisza_hu, pelsokom_hu, szegedihulladek_hu, szelektivkft_hu, szova_hu, tappe_hu, ugyfelszolgalat_vertikalgroup_hu, vertikalgroup_hu, viridis_pannonia_hu, vknk_hu, zalaispa_hu, zhk_hu, zkn_hu, zoldvolgy_hu, eakhulladek_hu
+- Ireland (1): raywhelan_ie
+- Italy (20): aimag_it, amaroma_it, cbbo_it, castelnovetto_pv_it, coabser_it, cogesa_it, comunesmart_it, consorziomedionovarese_it, contarina_it, econetsrl_eu, etraspa_it, gelsiambiente_it, gespaspa_it, idealservice_it, lozzolo_roasio_it, mantovaambiente_it, portapporta_it, satservizi_it, savnoservizi_it, selargiusostenibile_it
+- Japan (2): gomisuke_jp, city_osaka_lg_jp
+- Lithuania (3): nemenkom_lt, nkom_lt, sratc_lt
+- Netherlands (1): cleanprofs_nl
+- New Zealand (3): cdc_govt_nz, mpdc_govt_nz, pncc_govt_nz
+- Norway (1): hra_no
+- Poland (32): ekostela_pl, eko_region_pl, ekolandpolska_com_pl, segreguj_gliwice_eu, jaktorow_pl, kolbaskowo_pl, maslow_pl, nawojowa_pl, osielsko_pl, gmina_oswiecim_pl, paczkow_pl, pisz_pl, gmina_radlow_pl, elwozeco_pl, legionowo_pl, zywiec_pl, mpo_torun_pl, pgkkoszalin_pl, prowod_pl, res_remondis_pl, tamax_imielno_pl, tamax_janow_pl, tamax_koniusza_pl, tamax_ksiaz_wielki_pl, tamax_lelow_pl, tamax_bochnia_pl, tamax_net_pl, tamax_szczekociny_pl, tamax_sedziszow_pl, tamax_wlodowice_pl, tamax_wieliczka_pl, zgk_net_pl
+- Portugal (1): amarsul_pt
+- Slovenia (7): jkpg_si, komunala_slb_si, kostak_si, ksp_ljutomer_si, okp_si, saubermacher_komunala_si, cistomesto_si
+- Sweden (9): kretsloppsydost_se, krokom_se, ljusdalenergi_se, sopdag_se, stockholmvattenochavfall_se, trollhattanenergi_se, ueab_se, vakin_se, vannas_se
+- Switzerland (7): gaf_fricktal_ch, arlesheim_ch, gwpzh_ch, iweb_ch, openerz_metaodi_ch, staffelbach_ch, wetzikon_zh_ch
+- USA (17): anne_arundel_county_md_us, hohokus_nj_us, beachwood_oh_us, charlotte_nc_us, lawrence_ma_us, stpaul_gov, fort_lauderdale_fl_us, cityofhanahan_com, mydisposal_com, howard_county_md_us, lrsrecycles_com, lincoln_ca_us, mcwaste_com, miamidade_gov, nobleenviro_com, phoenix_gov, huntington_ny_us
+- United Kingdom (11): brighton_hove_gov_uk, causewaycoastandglens_gov_uk, edinburgh_gov_uk, leeds_gov_uk, merthyr_gov_uk, newrymournedown_org, ne_derbyshire_gov_uk, nuneatonandbedworth_gov_uk, rossendale_gov_uk, threerivers_gov_uk, trafford_gov_uk
+
+This count includes the former `ics` presets listed under "Removed". Many further municipalities were added to existing sources and shared platforms.
+
+### Fixed
+
+Fixes that 2.x does not have:
+
+- **Change of year (2027 calendars):** amberg_de, abfall_lro_de, awb_emsland_de, awb_oldenburg_de, awlneuss_de, barrie_ca, bochnia_gmina_pl, buende_de, c_trace_de (Augsburg), crawley_gov_uk, deponia_hu, eth_erd_hu, gfa_lueneburg_de, gmrmatawinie_qc_ca, hvcgroep_nl, ics, ismaning_de, kirchlengern_de, kositeast_sk, kvatg_ch, kwu_de, landkreis_helmstedt_de, landkreis_verden_de, mags_de, montreal_ca, moray_gov_uk, mrcjoliette_qc_ca, neu_ulm_de, nsr_se, phila_gov, plano_gov, real_luzern_ch, rv_de, scheibbs_umweltverbaende_at, snaga_mb_si, stadt_bamberg_de, stadtservice_bruehl_de, zva_wmk_de, zvo_com, and shared retrievers
+- **Providers that changed their website or API:** affaldonline_dk, ahk_heidekreis_de, awb_bad_kreuznach_de, bathurst_nsw_gov_au, bristol_gov_uk, bundaberg_qld_gov_au, fccenvironment_co_uk, flintshire_gov_uk, fredrikstad_no, gmina_sroda_slaska_pl, grafikai_svara_lt, havering_gov_uk, isontinambiente_it, laznebohdanec_cz, merri_bek_vic_gov_au, mohu_bp_hu (also adds food waste), montri_fr, mpo_krakow_pl, msva_se, oslokommune_no, sepan_remondis_pl, shawinigan_ca, sjshire_wa_gov_au, stadtreinigung_dresden_de, stavanger_no, stevenage_gov_uk, uddevallaenergi_se, wellington_govt_nz, westoxon_gov_uk, cotswold_gov_uk and Forest of Dean, whittlesea_vic_gov_au, wingecarribee_nsw_gov_au, eastcambs_gov_uk and other AchieveForms councils
+- **Wrong or missing collections:** baden_umweltverbaende_at, buergerportal_de (street names), cheshire_east_gov_uk (food waste caddy), feuerthalen_ch, gronau_de, lacity_gov (holiday delays), memotri_agglo_pau_fr, renoweb_dk (shared containers), republicservices_com (holiday weeks), toulouse_metropole_fr (fortnightly recycling one week off from 2027), and cancelled events in `ics` calendars
+- **Address lookup and error messages:** chiemgau_recycling_lk_rosenheim, erlangen_hoechstadt_de, muellmax_de, rfd_no, stadtwerke_roesrath_de, vattenmiljoresurs_se
+- **Concurrent entries:** umweltverbaende_at and baden_umweltverbaende_at could receive each other's calendar
+
+### Other
+
+- devices left behind by reconfiguring a source in 2.x can now be deleted, and reconfiguring no longer creates new ones
+- sensors left behind by earlier renames are listed under Repairs for you to remove
+- negative `leadtime` and pickup index values of UI sensors become zero with a warning; review those sensors
+- migrated UI entries do not add sensors for newly discovered waste types automatically; you can enable this under **Configure → Sensors**
+- HACS installs the release as a ZIP file; installing from a branch is no longer supported through HACS
+- almost all sources now run on a shared pipeline with recorded tests
+
 ## [3.0.0-beta.16] - 2026-12-26
 
 > **This beta is the release candidate for 3.0.0.** The final 3.0.0 is planned for **31 December 2026**. Please test this version now and report problems as [GitHub issues](https://github.com/mampfes/hacs_waste_collection_schedule/issues). Include the integration version, the source name and the relevant logs, and remove addresses and other personal data first.
