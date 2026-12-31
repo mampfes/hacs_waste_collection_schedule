@@ -1,23 +1,23 @@
 """Pipeline components for the PDF schedules EKO Sp. z o.o. publishes for Rybnik.
 
-Two layouts, one parser and one reader:
+Two layouts, both drawn with ruling lines and read as the grids of
+:mod:`...service.PdfRuledTable`:
 
-* a district PDF (residential or commercial): page 1 lists the zones (Rejon)
-  with their streets, the schedule page prints one block per zone (a row per
-  round, a column per month, the days of that month in each cell, ``-`` for a
-  season without collection) in the cover's order, and a footer pairs each zone
-  with its two bulky-waste dates. The footer's extraction order is unreliable,
-  so zone names and dates are grouped into runs and paired by position.
-* the city-wide multifamily PDF: a table drawn with ruling lines whose cells
-  hold weekday rules ("środa tydzień nieparzysty") rather than dates. The rules
-  are expanded over the year with the core recurrence helpers.
+* a district PDF (residential or commercial): one block per zone (Rejon), each
+  under its own header row, with a row per round, a column per month, the days
+  of that month in each cell (``-`` for a season without collection) and, for
+  residential properties, a last column with the bulky-waste dates. The zone
+  name and the bulky dates are merged cells spanning the block, so their lines
+  land in whichever rows they are printed next to.
+* the city-wide multifamily PDF: a table whose cells hold weekday rules ("środa
+  tydzień nieparzysty") rather than dates. The rules are expanded over the year
+  with the core recurrence helpers.
 
-:class:`RybnikPdfParser` returns both readings of the file (``pypdf`` text for
-the district layout, the ruled grids of :mod:`...service.PdfRuledTable` for the
-table) and :class:`RybnikScheduleReader` picks the one the configured property
-type needs, yielding ``(date, label)`` rows for an ``ICSTransformer``. The
-district registry (slug, zones, footer aliases) is passed in by the source: it
-is needed while fetching, so it cannot live in a build-time YAML.
+:class:`RybnikScheduleReader` reads the layout the configured property type
+needs, yielding ``(date, label)`` rows for an ``ICSTransformer``. The PDFs are
+linked from one page per year; :func:`schedule_link` picks the right one. The
+district registry (slug, zones, aliases) is passed in by the source: it is
+needed while fetching, so it cannot live in a build-time YAML.
 """
 
 from __future__ import annotations
@@ -29,7 +29,6 @@ from typing import TYPE_CHECKING, Any, NamedTuple
 from waste_collection_schedule import (
     date_parsers,
     lookups,
-    parsers,
     preprocessors,
     recurrence,
     response_shape,
@@ -39,9 +38,7 @@ from waste_collection_schedule.exceptions import (
     SourceArgumentNotFoundWithSuggestions,
     SourceArgumentRequired,
 )
-from waste_collection_schedule.parsers import Parser
 from waste_collection_schedule.service.PdfRuledTable import (
-    RuledTableParser,
     merge_split_rows,
 )
 
@@ -49,10 +46,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping
 
     from waste_collection_schedule.base_source import BaseSource
-    from waste_collection_schedule.parsers import Response
-
-# The winter-only ash round is printed with dashes and not surfaced.
-_NOT_SURFACED = frozenset({"POPIOŁY/ŻUŻEL"})
+    from waste_collection_schedule.service.PdfRuledTable import RuledTables
 
 _MULTIFAMILY_TYPES = (
     "ZMIESZANE",
@@ -73,105 +67,41 @@ _WEEKDAYS_PL = {
     "niedziela": 6,
 }
 
-_ROW_RE = re.compile(
-    r"(ZMIESZANE|SEGREGOWANE|BIODEGRADOWALNE|POPIOŁY/ŻUŻEL)"
-    r"((?:\s+(?:[\d;]+|-)){12})"
-)
-_DATE_RE = re.compile(r"(\d{2}\.\d{2}\.\d{4})")
+_ZONE_ROUNDS = ("ZMIESZANE", "SEGREGOWANE", "BIODEGRADOWALNE")
+# The winter-only ash round is part of a zone's table but not surfaced.
+_ASH_ROUND = "POPIOŁY/ŻUŻEL"
+_DATE_RE = re.compile(r"\d{2}\.\d{2}\.\d{4}")
 _YEAR_RE = re.compile(r"\b(?:na rok|w roku)\s+(20\d\d)")
 _parse_dmy = date_parsers.for_format("%d.%m.%Y")
 
 
-# --- residential / commercial text ----------------------------------------
+# --- the yearly index page ------------------------------------------------
 
 
-def _zone_regex(name: str) -> re.Pattern:
-    """A regex for a zone name allowing wrapped lines and dropped hyphen gaps."""
-    escaped = re.escape(name).replace(r"\-", r"-\s*")
-    escaped = re.sub(r"\\\ +", lambda _m: r"\s+", escaped)
-    return re.compile(r"(?<![A-Za-z])" + escaped + r"(?!\d)", re.IGNORECASE)
+def schedule_link(
+    links: Iterable[str], year: int, *, slug: str, commercial: bool
+) -> str | None:
+    """The link to one district's PDF for ``year``, or None when not listed.
 
-
-def _rejon_order(text: str, zones: list[str]) -> list[str]:
-    """The zones in the order the cover table prints them."""
-    start = text.find("Rejony")
-    haystack = text[start:] if start >= 0 else text
-    found = []
-    for zone in zones:
-        match = _zone_regex(zone).search(haystack)
-        if match:
-            found.append((match.start(), zone))
-    return [zone for _, zone in sorted(found)]
-
-
-def _blocks(text: str) -> list[list[tuple[str, list[str]]]]:
-    """Groups of round rows, one group per zone (each starts at ZMIESZANE)."""
-    rows = [
-        (m.group(1), m.group(2).split())
-        for m in _ROW_RE.finditer(text)
-        if len(m.group(2).split()) == 12
-    ]
-    starts = [i for i, (key, _) in enumerate(rows) if key == "ZMIESZANE"]
-    return [
-        rows[start : starts[i + 1] if i + 1 < len(starts) else len(rows)]
-        for i, start in enumerate(starts)
-    ]
-
-
-def _bulky_dates(
-    text: str, zones: list[str], aliases: dict[str, list[str]]
-) -> dict[str, list[str]]:
-    """Pair the footer's zone names with their two bulky-waste dates.
-
-    The footer's extraction order is unreliable, so consecutive zones and
-    consecutive dates are grouped into runs and each zones-run takes the dates
-    of the run before it (then after it), two per zone.
+    The folder and the file names change from year to year
+    ("zamieszkale2026_Ligota_2026.pdf", "Ligota-Ligocka_Kuznia_2027.pdf"); what
+    stays is the first district of the group, the "firmy" marker of the
+    commercial edition and the year at the end.
     """
-    last = text.rfind("BIODEGRADOWALNE")
-    if last < 0:
-        return {}
-    eol = text.find("\n", last)
-    flat = re.sub(r"\s+", " ", text[eol if eol >= 0 else last :]).strip()
-    tokens: list[tuple[str, str, int]] = [
-        ("date", m.group(1), m.start()) for m in _DATE_RE.finditer(flat)
-    ]
-    names = {zone: zone for zone in zones}
-    for zone in zones:
-        for alias in aliases.get(zone, []):
-            names[alias] = zone
-    seen: set[str] = set()
-    for alias in sorted(names, key=len, reverse=True):
-        zone = names[alias]
-        match = _zone_regex(alias).search(flat)
-        if zone not in seen and match:
-            tokens.append(("zone", zone, match.start()))
-            seen.add(zone)
-    tokens.sort(key=lambda t: t[2])
-    if not tokens:
-        return {}
+    first = re.split(r"[_-]", slug)[0]
+    pattern = re.compile(
+        rf"(?:(?:zamieszkale|firmy){year}_|Rybnik-)?{re.escape(first)}(?![a-z])"
+        rf".*_{year}\.pdf",
+        re.IGNORECASE,
+    )
+    for link in links:
+        name = link.rsplit("/", 1)[-1]
+        if pattern.fullmatch(name) and ("firmy" in name.lower()) == commercial:
+            return link
+    return None
 
-    runs: list[list[tuple[str, str, int]]] = [[tokens[0]]]
-    for token in tokens[1:]:
-        if token[0] == runs[-1][-1][0]:
-            runs[-1].append(token)
-        else:
-            runs.append([token])
-    pool = {i: [t[1] for t in r] for i, r in enumerate(runs) if r[0][0] == "date"}
 
-    result: dict[str, list[str]] = {}
-    for index, run in enumerate(runs):
-        if run[0][0] != "zone":
-            continue
-        remaining = run
-        for neighbour in (index - 1, index + 1):
-            dates = pool.get(neighbour, [])
-            pairs = min(len(dates) // 2, len(remaining))
-            for k in range(pairs):
-                result[remaining[k][1]] = [dates[2 * k], dates[2 * k + 1]]
-            if neighbour in pool:
-                pool[neighbour] = dates[pairs * 2 :]
-            remaining = remaining[pairs:]
-    return result
+# --- residential / commercial tables --------------------------------------
 
 
 def _year_of(text: str) -> int:
@@ -186,35 +116,84 @@ def _year_of(text: str) -> int:
     return int(match.group(1))
 
 
+class _Block(NamedTuple):
+    zone: str
+    rounds: dict[str, list[str]]
+    bulky: list[str]
+
+
+def _blocks(grids: list[list[list[str]]]) -> list[_Block]:
+    """One block per zone: the round rows below each "Rejon | Typ odpadu" header."""
+    blocks: list[_Block] = []
+    for grid in grids:
+        rows: list[list[str]] | None = None
+        groups: list[list[list[str]]] = []
+        for cols in grid:
+            if cols[0] == "Rejon":
+                rows = []
+                groups.append(rows)
+            elif rows is not None and cols[1] in (*_ZONE_ROUNDS, _ASH_ROUND):
+                rows.append(cols)
+        for group in groups:
+            blocks.append(
+                _Block(
+                    zone=" ".join(cols[0] for cols in group if cols[0]),
+                    rounds={
+                        cols[1]: cols[2:14] for cols in group if cols[1] in _ZONE_ROUNDS
+                    },
+                    bulky=[
+                        found
+                        for cols in group
+                        for cell in cols[14:]
+                        for found in _DATE_RE.findall(cell)
+                    ],
+                )
+            )
+    return blocks
+
+
 def zone_rows(
-    text: str, zones: list[str], aliases: dict[str, list[str]], sub_district: str
+    text: str,
+    grids: list[list[list[str]]],
+    zones: list[str],
+    aliases: dict[str, list[str]],
+    sub_district: str,
 ) -> list[tuple[date, str]]:
     """``(date, label)`` rows of the zones of a district PDF (all, or one)."""
     year = _year_of(text)
-    order = _rejon_order(text, zones) or list(zones)
-    bulky = _bulky_dates(text, zones, aliases)
+    blocks = _blocks(grids)
+    response_shape.expect(
+        bool(blocks) and all(len(b.rounds) == len(_ZONE_ROUNDS) for b in blocks),
+        source_name="rybnik_pl",
+        detail="no complete zone tables in the district PDF",
+        raw=text[:300],
+    )
+    names = {
+        lookups.normalize_loose(name): zone
+        for zone in zones
+        for name in (zone, *aliases.get(zone, []))
+    }
     wanted = lookups.normalize_loose(sub_district) if sub_district else ""
+    wanted = lookups.normalize_loose(names.get(wanted, wanted))
     rows: list[tuple[date, str]] = []
-    matched = False
-    for index, block in enumerate(_blocks(text)):
-        zone = order[index] if index < len(order) else f"Zone {index + 1}"
-        if wanted:
-            if lookups.normalize_loose(zone) != wanted:
-                continue
-            matched = True
-        for key, months in block:
-            if key in _NOT_SURFACED:
-                continue
+    printed: list[str] = []
+    for block in blocks:
+        zone = names.get(lookups.normalize_loose(block.zone), block.zone)
+        printed.append(zone)
+        if wanted and lookups.normalize_loose(zone) != wanted:
+            continue
+        for key, months in block.rounds.items():
             for month, cell in enumerate(months, start=1):
-                for day in cell.split(";"):
-                    if day.strip().isdigit():
-                        try:
-                            rows.append((date(year, month, int(day)), key))
-                        except ValueError:
-                            continue
-        rows.extend((_parse_dmy(d), "GABARYTY") for d in bulky.get(zone, []))
-    if wanted and not matched:
-        raise SourceArgumentNotFoundWithSuggestions("sub_district", sub_district, order)
+                for day in re.findall(r"\d+", cell):
+                    try:
+                        rows.append((date(year, month, int(day)), key))
+                    except ValueError:
+                        continue
+        rows.extend((_parse_dmy(d), "GABARYTY") for d in block.bulky)
+    if wanted and not rows:
+        raise SourceArgumentNotFoundWithSuggestions(
+            "sub_district", sub_district, printed
+        )
     return rows
 
 
@@ -351,34 +330,8 @@ def _schedules(record: tuple[int, dict[str, str]], _source: Any = None):
             )
 
 
-class RybnikDocument(NamedTuple):
-    """Both readings of one schedule PDF."""
-
-    text: str
-    grids: list[list[list[str]]]
-    table_text: str
-
-
-class RybnikPdfParser(Parser[RybnikDocument]):
-    """Read a Rybnik schedule PDF as ``pypdf`` text plus its ruled table grids."""
-
-    def __init__(self, *, min_chars: int = 200):
-        self._text = parsers.PdfTextParser(min_chars=min_chars)
-        self._table = RuledTableParser()
-
-    def __call__(
-        self, response: Response, source: BaseSource | None = None
-    ) -> RybnikDocument:
-        tables = self._table(response, source)
-        return RybnikDocument(
-            text=self._text(response, source),
-            grids=tables.grids,
-            table_text=tables.text,
-        )
-
-
 class RybnikScheduleReader:
-    """Turn a :class:`RybnikDocument` into ``(date, label)`` rows.
+    """Turn one schedule PDF's ruled tables into ``(date, label)`` rows.
 
     Args:
         districts: ``{district: {"zones": [...], "zone_aliases": {...}}}``.
@@ -394,7 +347,7 @@ class RybnikScheduleReader:
         self.multifamily_types = tuple(multifamily_types)
 
     def __call__(
-        self, document: RybnikDocument, source: BaseSource
+        self, document: RuledTables, source: BaseSource
     ) -> list[tuple[date, str]]:
         params = source.params
         if params["property_type"] == "multifamily":
@@ -402,13 +355,14 @@ class RybnikScheduleReader:
         cfg = lookups.resolve(self.districts, params["district"], argument="district")
         return zone_rows(
             document.text,
+            document.grids,
             cfg["zones"],
             cfg.get("zone_aliases", {}),
             (params["sub_district"] or "").strip(),
         )
 
     def _multifamily(
-        self, document: RybnikDocument, params: Mapping[str, Any]
+        self, document: RuledTables, params: Mapping[str, Any]
     ) -> list[tuple[date, str]]:
         street_name = (params["street"] or "").strip()
         area = (params["sub_district"] or "").strip()
@@ -425,8 +379,8 @@ class RybnikScheduleReader:
             bool(rows),
             source_name="rybnik_pl",
             detail="no rows in the multifamily table",
-            raw=document.table_text[:300],
+            raw=document.text[:300],
         )
         _, _, rules = select_row(rows, street_name, area)
-        year = _year_of(document.table_text)
+        year = _year_of(document.text)
         return list(preprocessors.RecurrenceExpander(_schedules)([(year, rules)]))

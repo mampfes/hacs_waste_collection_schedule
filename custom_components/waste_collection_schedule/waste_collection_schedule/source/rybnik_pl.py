@@ -1,21 +1,23 @@
 """Rybnik, Poland (EKO Sp. z o.o.).
 
-The city publishes its schedules as PDFs under a per-year folder:
+The city links its schedules, as PDFs, from one page per year:
 
 * residential and commercial properties: one PDF per district group. Page 1
   lists the zones (Rejon) of the group with their streets; the schedule page
   prints one block per zone (a row per round, a column per month, the days in
-  each cell) in the same order, and a footer with the bulky-waste dates.
+  each cell), with the bulky-waste dates in the last column.
 * multifamily housing: one city-wide PDF with a ruled table whose cells hold
   weekday rules ("środa tydzień nieparzysty"), expanded here over the year.
 
-The current year's PDF is tried first, then the previous year's.
+The folder and the file names change every year, so the PDF is looked up on that
+page. Next year's schedule is read too once it is out in December.
 """
 
-from datetime import date
+import re
 from typing import Any, ClassVar, final
+from urllib.parse import urljoin
 
-from waste_collection_schedule import lookups, retrievers
+from waste_collection_schedule import lookups, parsers, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import (
@@ -25,19 +27,24 @@ from waste_collection_schedule.config_params import (
     text_field,
 )
 from waste_collection_schedule.exceptions import SourceArgumentRequiredWithSuggestions
+from waste_collection_schedule.service.PdfRuledTable import RuledTableParser
 from waste_collection_schedule.service.RybnikSchedule import (
-    RybnikPdfParser,
     RybnikScheduleReader,
+    schedule_link,
 )
 from waste_collection_schedule.transformers import ICSTransformer
 
+_INDEX_URL = (
+    "https://www.rybnik.eu/dla-mieszkancow/odpady-komunalne/harmonogramy-odbioru-{year}"
+)
+# Where the 2026 files are; its commercial ones are not linked from the page.
 _BASE_URL = (
     "https://www.rybnik.eu/fileadmin/user_files/mieszkaj/samorzad/"
     "odpady_komunalne/Harmonogramy_{year}/"
 )
 
-# district -> slug in the PDF file name, the zones (Rejon) of its cover table in
-# the order of the schedule blocks, and aliases where the footer abbreviates one.
+# district -> slug in the PDF file name, its zones (Rejon) as the cover table names
+# them, and aliases where the schedule table prints a zone differently.
 DISTRICT_MAP: dict[str, dict] = {
     "Boguszowice Stare": {
         "slug": "Boguszowice_Stare",
@@ -94,6 +101,7 @@ DISTRICT_MAP: dict[str, dict] = {
     "Polnoc": {
         "slug": "Polnoc",
         "zones": [f"Rybnik-Północ {i}" for i in range(1, 6)],
+        "zone_aliases": {f"Rybnik-Północ {i}": [f"Północ {i}"] for i in range(1, 6)},
     },
     "Radziejow / Popielow": {
         "slug": "Radziejow__Popielow",
@@ -148,29 +156,32 @@ _TYPES = {
 # --- retrieval (pure request shaping) -------------------------------------
 
 
-def _candidate_years(**_: Any) -> list[int]:
-    today = date.today()
-    return [today.year, today.year - 1]
-
-
 def _pdf_url(
-    candidate: int, *, property_type: str, district: str | None, **_: Any
+    response: Any,
+    year: int,
+    *_: Any,
+    property_type: str,
+    district: str | None,
+    **__: Any,
 ) -> str:
-    base = _BASE_URL.format(year=candidate)
+    links = re.findall(r'href="([^"]+\.pdf)"', response.text, re.IGNORECASE)
+    base = _BASE_URL.format(year=year)
     if property_type == "multifamily":
-        return f"{base}Wielorodzinna_{candidate}.pdf"
+        name = f"Wielorodzinna_{year}.pdf"
+        found = next((link for link in links if link.endswith(f"/{name}")), None)
+        return urljoin(response.url, found) if found else f"{base}{name}"
     if not district:
         raise SourceArgumentRequiredWithSuggestions(
             "district", "district is required", list(DISTRICT_MAP)
         )
     slug = lookups.resolve(DISTRICT_MAP, district, argument="district")["slug"]
-    if property_type == "commercial":
-        return f"{base}Firmy{candidate}_{slug}_firmy_{candidate}.pdf"
-    return f"{base}zamieszkale{candidate}_{slug}_{candidate}.pdf"
-
-
-def _is_pdf(response: Any) -> bool:
-    return response.status_code == 200 and response.content[:4] == b"%PDF"
+    commercial = property_type == "commercial"
+    found = schedule_link(links, year, slug=slug, commercial=commercial)
+    if found:
+        return urljoin(response.url, found)
+    if commercial:
+        return f"{base}Firmy{year}_{slug}_firmy_{year}.pdf"
+    return f"{base}zamieszkale{year}_{slug}_{year}.pdf"
 
 
 @final
@@ -251,11 +262,19 @@ class Source(BaseSource):
         ),
     }
 
-    retrieve = retrievers.FirstMatchRetriever(
-        candidates=_candidate_years, url=_pdf_url, accept=_is_pdf
+    retrieve = retrievers.YearlyRetriever(
+        fetch=retrievers.Request(
+            lambda year, context, pdf_url, **_: pdf_url,
+            before=(
+                retrievers.Lookup(
+                    lambda year, *_, **__: _INDEX_URL.format(year=year), pick=_pdf_url
+                ),
+            ),
+        )
     )
 
-    parse = RybnikPdfParser()
-    preprocess = RybnikScheduleReader(DISTRICT_MAP)
+    parse = parsers.EachResponse(
+        RuledTableParser(min_cells=20), then=RybnikScheduleReader(DISTRICT_MAP)
+    )
 
     transform = ICSTransformer(type_value_map=_TYPES)
