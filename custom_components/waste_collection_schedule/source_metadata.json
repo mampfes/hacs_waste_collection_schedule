@@ -1450,6 +1450,14 @@
     },
     "urls": {}
   },
+  "reithia_at": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/reithia_at.md",
+    "howto": {
+      "de": "Gib Straße und Hausnummer so ein, wie sie im Müllkalender von Reith im Alpbachtal stehen.",
+      "en": "Enter your street and house number as they appear in the Reith im Alpbachtal waste calendar."
+    },
+    "urls": {}
+  },
   "rohrbach_lafnitz_at": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/rohrbach_lafnitz_at.md",
     "howto": {},

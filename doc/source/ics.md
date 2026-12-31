@@ -127,7 +127,6 @@ This source has been successfully tested with the following service providers:
 - [Rangersdorf](/doc/ics/muellapp_com.md) / muellapp.com
 - [Rauchenwarth](/doc/ics/muellapp_com.md) / muellapp.com
 - [Reichenfels](/doc/ics/muellapp_com.md) / muellapp.com
-- [Reith im Alpbachtal](/doc/ics/muellapp_com.md) / muellapp.com
 - [Reißeck](/doc/ics/muellapp_com.md) / muellapp.com
 - [Rennweg am Katschberg](/doc/ics/muellapp_com.md) / muellapp.com
 - [Sachsenburg](/doc/ics/muellapp_com.md) / muellapp.com

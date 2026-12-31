@@ -709,7 +709,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Reichenau an der Rax](/doc/source/citiesapps_com.md) / reichenau.at
 - [Reichenfels](/doc/ics/muellapp_com.md) / muellapp.com
 - [Reinsberg](/doc/source/scheibbs_umweltverbaende_at.md) / scheibbs.umweltverbaende.at
-- [Reith im Alpbachtal](/doc/ics/muellapp_com.md) / muellapp.com
+- [Reith im Alpbachtal](/doc/source/reithia_at.md) / reithia.at
 - [Reißeck](/doc/ics/muellapp_com.md) / muellapp.com
 - [Rennweg am Katschberg](/doc/ics/muellapp_com.md) / muellapp.com
 - [Rettenegg](/doc/source/citiesapps_com.md) / rettenegg.at

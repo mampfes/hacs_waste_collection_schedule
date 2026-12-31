@@ -5785,6 +5785,33 @@
           "strasse": "Kadun nimi."
         }
       },
+      "args_reithia_at": {
+        "title": "Määritä lähde",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "hausnummer": "Talon numero",
+          "strasse": "Katu"
+        },
+        "data_description": {
+          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
+          "hausnummer": "Talon numero.",
+          "strasse": "Kadun nimi."
+        }
+      },
+      "reconfigure_reithia_at": {
+        "title": "Määritä lähde uudelleen",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "hausnummer": "Talon numero",
+          "strasse": "Katu"
+        },
+        "data_description": {
+          "hausnummer": "Talon numero.",
+          "strasse": "Kadun nimi."
+        }
+      },
       "args_rohrbach_lafnitz_at": {
         "title": "Määritä lähde",
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",

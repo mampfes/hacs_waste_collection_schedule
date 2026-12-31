@@ -5785,6 +5785,33 @@
           "strasse": "Dit gadenavn"
         }
       },
+      "args_reithia_at": {
+        "title": "Konfigurer Kilde",
+        "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalender Titel",
+          "hausnummer": "Husnummer",
+          "strasse": "Gade"
+        },
+        "data_description": {
+          "calendar_title": "Et mere læsevenligt eller brugervenligt navn til affaldskalenderen. Hvis der ikke angives noget, bruges det navn, som kilden returnerer.",
+          "hausnummer": "Dit husnummer",
+          "strasse": "Dit gadenavn"
+        }
+      },
+      "reconfigure_reithia_at": {
+        "title": "Omkonfigurer Kilde",
+        "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalender Titel",
+          "hausnummer": "Husnummer",
+          "strasse": "Gade"
+        },
+        "data_description": {
+          "hausnummer": "Dit husnummer",
+          "strasse": "Dit gadenavn"
+        }
+      },
       "args_rohrbach_lafnitz_at": {
         "title": "Konfigurer Kilde",
         "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",

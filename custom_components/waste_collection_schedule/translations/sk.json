@@ -5785,6 +5785,33 @@
           "strasse": "Názov vašej ulice."
         }
       },
+      "args_reithia_at": {
+        "title": "Konfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "hausnummer": "Číslo domu",
+          "strasse": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
+          "hausnummer": "Vaše číslo domu.",
+          "strasse": "Názov vašej ulice."
+        }
+      },
+      "reconfigure_reithia_at": {
+        "title": "Znovu nakonfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "hausnummer": "Číslo domu",
+          "strasse": "Ulica"
+        },
+        "data_description": {
+          "hausnummer": "Vaše číslo domu.",
+          "strasse": "Názov vašej ulice."
+        }
+      },
       "args_rohrbach_lafnitz_at": {
         "title": "Konfigurovať zdroj",
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",

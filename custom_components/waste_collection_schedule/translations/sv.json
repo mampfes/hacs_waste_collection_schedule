@@ -5785,6 +5785,33 @@
           "strasse": "Ditt gatunamn."
         }
       },
+      "args_reithia_at": {
+        "title": "Konfigurera källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "hausnummer": "Husnummer",
+          "strasse": "Gata"
+        },
+        "data_description": {
+          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
+          "hausnummer": "Ditt husnummer.",
+          "strasse": "Ditt gatunamn."
+        }
+      },
+      "reconfigure_reithia_at": {
+        "title": "Konfigurera om källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "hausnummer": "Husnummer",
+          "strasse": "Gata"
+        },
+        "data_description": {
+          "hausnummer": "Ditt husnummer.",
+          "strasse": "Ditt gatunamn."
+        }
+      },
       "args_rohrbach_lafnitz_at": {
         "title": "Konfigurera källa",
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",

@@ -5785,6 +5785,33 @@
           "strasse": "El nombre de tu calle."
         }
       },
+      "args_reithia_at": {
+        "title": "Configurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "hausnummer": "Número",
+          "strasse": "Calle"
+        },
+        "data_description": {
+          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
+          "hausnummer": "El número de tu domicilio.",
+          "strasse": "El nombre de tu calle."
+        }
+      },
+      "reconfigure_reithia_at": {
+        "title": "Reconfigurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "hausnummer": "Número",
+          "strasse": "Calle"
+        },
+        "data_description": {
+          "hausnummer": "El número de tu domicilio.",
+          "strasse": "El nombre de tu calle."
+        }
+      },
       "args_rohrbach_lafnitz_at": {
         "title": "Configurar fuente",
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",

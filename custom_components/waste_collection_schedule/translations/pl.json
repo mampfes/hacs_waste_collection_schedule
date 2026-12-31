@@ -5785,6 +5785,33 @@
           "strasse": "Nazwa Twojej ulicy."
         }
       },
+      "args_reithia_at": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "hausnummer": "Numer domu",
+          "strasse": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "hausnummer": "Twój numer domu.",
+          "strasse": "Nazwa Twojej ulicy."
+        }
+      },
+      "reconfigure_reithia_at": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "hausnummer": "Numer domu",
+          "strasse": "Ulica"
+        },
+        "data_description": {
+          "hausnummer": "Twój numer domu.",
+          "strasse": "Nazwa Twojej ulicy."
+        }
+      },
       "args_rohrbach_lafnitz_at": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",

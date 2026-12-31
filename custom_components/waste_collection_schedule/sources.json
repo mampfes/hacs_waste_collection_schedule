@@ -4110,9 +4110,9 @@
     },
     {
       "title": "Reith im Alpbachtal",
-      "module": "ics",
+      "module": "reithia_at",
       "default_params": {},
-      "id": "ics_muellapp_com"
+      "id": "reithia_at"
     },
     {
       "title": "Rei\u00dfeck",

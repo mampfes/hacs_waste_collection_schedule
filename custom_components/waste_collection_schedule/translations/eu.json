@@ -5785,6 +5785,33 @@
           "strasse": "Zure kalearen izena."
         }
       },
+      "args_reithia_at": {
+        "title": "Konfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "hausnummer": "Etxe-zenbakia",
+          "strasse": "Kalea"
+        },
+        "data_description": {
+          "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
+          "hausnummer": "Zure etxearen zenbakia.",
+          "strasse": "Zure kalearen izena."
+        }
+      },
+      "reconfigure_reithia_at": {
+        "title": "Birkonfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "hausnummer": "Etxe-zenbakia",
+          "strasse": "Kalea"
+        },
+        "data_description": {
+          "hausnummer": "Zure etxearen zenbakia.",
+          "strasse": "Zure kalearen izena."
+        }
+      },
       "args_rohrbach_lafnitz_at": {
         "title": "Konfiguratu iturria",
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",

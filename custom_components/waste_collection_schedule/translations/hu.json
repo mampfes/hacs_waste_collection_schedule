@@ -5785,6 +5785,33 @@
           "strasse": "Az utca neve."
         }
       },
+      "args_reithia_at": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "hausnummer": "Házszám",
+          "strasse": "Utca"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "hausnummer": "A házszámod.",
+          "strasse": "Az utca neve."
+        }
+      },
+      "reconfigure_reithia_at": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "hausnummer": "Házszám",
+          "strasse": "Utca"
+        },
+        "data_description": {
+          "hausnummer": "A házszámod.",
+          "strasse": "Az utca neve."
+        }
+      },
       "args_rohrbach_lafnitz_at": {
         "title": "Forrás beállítása",
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
