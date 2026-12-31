@@ -2957,7 +2957,7 @@
   "ics_asto_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/ics/asto_de.md",
     "howto": {
-      "en": "- Go to <https://www.asto.de/> and navigate to the `Abfallkalender` page.\n- Click on `Digital / Mobil` in the left navigation sidebar, then select your region in the same sidebar.\n- Select your address.\n- Right-click -> copy link address on the `Jahreskalender (iCal)` button.\n- Paste the copied link into the `url` parameter.\n- You can remove the cHash part of the URL, it is not needed.\n- It's recommended to replace the year in the URL with `{%Y}` so it will be automatically updated each year if the URL only changes the year.\n"
+      "en": "- Go to <https://www.asto.de/> and navigate to the `Abfallkalender` page.\n- Click on `Digital / Mobil` in the left navigation sidebar, then select your region in the same sidebar.\n- Select your address.\n- Right-click -> copy link address on the `Jahreskalender (iCal)` button.\n- Paste the copied link into the `url` parameter.\n- You can remove the cHash part of the URL, it is not needed.\n- Replacing the year in the URL with `{%Y}` only helps when the rest of the URL stays the same. The `district` parameter (and `cHash`, if kept) may change between years; if the calendar becomes unavailable or returns no events for the new year, copy a fresh `Jahreskalender (iCal)` link from the website.\n"
     },
     "urls": {}
   },
@@ -5931,7 +5931,7 @@
   "gmina_sroda_slaska_pl": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/gmina_sroda_slaska_pl.md",
     "howto": {
-      "en": "Visit https://www.com-d.pl/komunalne/harm/sroda-slaska-gmina, select your locality or Środa Śląska district, and enter the final part of its URL as `location`. `property_type` is `all` (default), `single_family` or `multi_family`; select the dwelling type when the provider publishes separate schedules."
+      "en": "Visit https://www.com-d.pl/komunalne/harm, open the current Gmina Środa Śląska schedule, select your locality or Środa Śląska district, and enter the final part of its URL as `location`. `property_type` is `all` (default), `single_family` or `multi_family`; select the dwelling type when the provider publishes separate schedules."
     },
     "urls": {}
   },
