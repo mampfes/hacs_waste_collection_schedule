@@ -12,7 +12,7 @@ month names printed vertically, Sunday-first weekday headers, and a legend at
 the foot naming the colour of each stream. Collection days carry a coloured
 blob; the fills are spot colours (or plain RGB in the 2027 reissue), so
 ``resolve_spot_colors`` resolves them before the palette is matched. A handful
-of days print their numerals in a smaller face (the RDD leaflet days):
+of days print their numerals in a smaller face (two dates in one dark cell):
 ``day_font_size`` skips those numerals, ``stroke_colors={}`` ignores the hollow
 ring printed beside them, and ``allow_unmarked_missing_days`` accepts the gap.
 
