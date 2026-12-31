@@ -19310,6 +19310,33 @@
         },
         "data_description": {}
       },
+      "args_aksd_telepulesek_hu": {
+        "title": "Konfigurer kilde",
+        "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "municipality": "Kommune",
+          "street": "Gate"
+        },
+        "data_description": {
+          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
+          "municipality": "Navnet på kommunen din, slik det står på leverandørens nettside.",
+          "street": "Gatenavnet ditt."
+        }
+      },
+      "reconfigure_aksd_telepulesek_hu": {
+        "title": "Konfigurer kilde på nytt",
+        "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "municipality": "Kommune",
+          "street": "Gate"
+        },
+        "data_description": {
+          "municipality": "Navnet på kommunen din, slik det står på leverandørens nettside.",
+          "street": "Gatenavnet ditt."
+        }
+      },
       "args_aksd_hu": {
         "title": "Konfigurer kilde",
         "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",

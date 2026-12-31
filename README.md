@@ -3421,6 +3421,7 @@ If you already have enough information for your municipality/region, you are ver
 <details>
 <summary>Hungary</summary>
 
+- [A.K.S.D. Városgazd. Kft. (Debrecen környéke)](/doc/source/aksd_telepulesek_hu.md) / aksd.hu
 - [A.K.S.D. Városgazd. Kft. (Debrecen)](/doc/source/aksd_hu.md) / aksd.hu
 - [AVAR AJKA Nonprofit Kft.](/doc/source/avarajkakft_hu.md) / avarajkakft.hu
 - [Balatonfüredi Hulladékgazd. Nonprofit Kft.](/doc/source/bfhullkft_hu.md) / bfhullkft.hu

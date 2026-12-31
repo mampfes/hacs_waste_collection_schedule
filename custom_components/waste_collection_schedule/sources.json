@@ -25564,6 +25564,12 @@
   ],
   "Hungary": [
     {
+      "title": "A.K.S.D. V\u00e1rosgazd. Kft. (Debrecen k\u00f6rny\u00e9ke)",
+      "module": "aksd_telepulesek_hu",
+      "default_params": {},
+      "id": "aksd_telepulesek_hu"
+    },
+    {
       "title": "A.K.S.D. V\u00e1rosgazd. Kft. (Debrecen)",
       "module": "aksd_hu",
       "default_params": {},
