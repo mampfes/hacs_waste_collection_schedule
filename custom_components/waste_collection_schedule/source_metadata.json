@@ -3796,7 +3796,7 @@
   "mzv_rotenburg_bebra_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/mzv_rotenburg_bebra_de.md",
     "howto": {
-      "de": "Der Ort muss genau wie im `ort`-URL-Parameter der Links auf https://www.mzv-rotenburg-bebra.de//webapp.html geschrieben werden (z.B. `rote`, `bebra`). yellow_route / paper_route filtern nach Sammelroute, falls der Ort mehrere Routen hat."
+      "de": "Der Ort muss genau wie im `ort`-URL-Parameter der Links auf https://www.mzv-rotenburg-bebra.de/webkalender.php geschrieben werden (z.B. `rote`, `bebra`). yellow_route / paper_route filtern nach Sammelroute, falls der Ort mehrere Routen hat."
     },
     "urls": {}
   },
