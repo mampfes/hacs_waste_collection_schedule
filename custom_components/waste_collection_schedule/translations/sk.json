@@ -19800,6 +19800,7 @@
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
         "data": {
           "calendar_title": "Názov kalendára",
+          "bulky_sector": "Sektor objemného odpadu",
           "district": "District",
           "house_number": "Číslo domu",
           "street": "Ulica",
@@ -19816,6 +19817,7 @@
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
         "data": {
           "calendar_title": "Názov kalendára",
+          "bulky_sector": "Sektor objemného odpadu",
           "district": "District",
           "house_number": "Číslo domu",
           "street": "Ulica",

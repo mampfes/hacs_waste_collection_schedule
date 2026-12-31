@@ -19805,6 +19805,7 @@
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi",
+          "bulky_sector": "Suurjätealue",
           "district": "District",
           "house_number": "Talon numero",
           "street": "Katu",
@@ -19821,6 +19822,7 @@
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi",
+          "bulky_sector": "Suurjätealue",
           "district": "District",
           "house_number": "Talon numero",
           "street": "Katu",

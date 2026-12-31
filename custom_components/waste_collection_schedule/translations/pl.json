@@ -19800,6 +19800,7 @@
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
         "data": {
           "calendar_title": "Nazwa kalendarza",
+          "bulky_sector": "Sektor odpadów wielkogabarytowych",
           "district": "District",
           "house_number": "Numer domu",
           "street": "Ulica",
@@ -19816,6 +19817,7 @@
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
         "data": {
           "calendar_title": "Nazwa kalendarza",
+          "bulky_sector": "Sektor odpadów wielkogabarytowych",
           "district": "District",
           "house_number": "Numer domu",
           "street": "Ulica",

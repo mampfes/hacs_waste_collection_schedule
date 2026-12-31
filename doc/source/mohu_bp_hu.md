@@ -16,6 +16,7 @@ waste_collection_schedule:
         district: DISTRICT
         street: STREET
         house_number: HOUSE_NUMBER
+        bulky_sector: BULKY_SECTOR
         verify: VERIFY
 ```
 
@@ -29,6 +30,9 @@ waste_collection_schedule:
 
 **house_number**  
 *(string) (required)*
+
+**bulky_sector**  
+*(string) (optional)*
 
 **verify**  
 *(string) (optional)*
@@ -50,5 +54,7 @@ waste_collection_schedule:
 Choose your district (its postcode, e.g. 1114), street and house number as the calendar at https://mohu.hu/hu/hulladeknaptar writes them. `verify` is no longer used.
 
 Garden waste is given from 1 March to 11 December.
+
+For the yearly bulky waste collection, enter the number of your sector ('körzet', e.g. 4). Choose your district on https://mohubudapest.hu/lomtalanitas-budapesten.html and find your address on its map. The sectors can change every year, so check the number when a new year's days are announced. The date is the day to put the waste out, after 18:00. Districts I and V have no sectors; leave the field empty there.
 
 Not sure that this is your provider? Look it up by your settlement: https://mohu.hu/hu/teruleti-szolgaltato-kereso

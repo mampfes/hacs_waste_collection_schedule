@@ -19800,6 +19800,7 @@
         "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
         "data": {
           "calendar_title": "Nome Calendario",
+          "bulky_sector": "Settore rifiuti ingombranti",
           "district": "District",
           "house_number": "Numero civico",
           "street": "Via",
@@ -19816,6 +19817,7 @@
         "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Per maggiori informazioni: {docs_url}.",
         "data": {
           "calendar_title": "Nome Calendario",
+          "bulky_sector": "Settore rifiuti ingombranti",
           "district": "District",
           "house_number": "Numero civico",
           "street": "Via",

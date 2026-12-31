@@ -19800,6 +19800,7 @@
         "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernavn",
+          "bulky_sector": "Grovavfallssektor",
           "district": "District",
           "house_number": "Husnummer",
           "street": "Gate",
@@ -19816,6 +19817,7 @@
         "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernavn",
+          "bulky_sector": "Grovavfallssektor",
           "district": "District",
           "house_number": "Husnummer",
           "street": "Gate",

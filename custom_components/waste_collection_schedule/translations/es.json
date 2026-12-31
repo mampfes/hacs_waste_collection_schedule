@@ -19800,6 +19800,7 @@
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
         "data": {
           "calendar_title": "Título del calendario",
+          "bulky_sector": "Sector de residuos voluminosos",
           "district": "District",
           "house_number": "Número",
           "street": "Calle",
@@ -19816,6 +19817,7 @@
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
         "data": {
           "calendar_title": "Título del calendario",
+          "bulky_sector": "Sector de residuos voluminosos",
           "district": "District",
           "house_number": "Número",
           "street": "Calle",

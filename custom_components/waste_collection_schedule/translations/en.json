@@ -19821,6 +19821,7 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
+          "bulky_sector": "Bulky items sector",
           "district": "District (postcode)",
           "house_number": "House Number",
           "street": "Street",
@@ -19837,6 +19838,7 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
+          "bulky_sector": "Bulky items sector",
           "district": "District (postcode)",
           "house_number": "House Number",
           "street": "Street",

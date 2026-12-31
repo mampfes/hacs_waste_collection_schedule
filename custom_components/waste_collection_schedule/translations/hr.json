@@ -19800,6 +19800,7 @@
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
         "data": {
           "calendar_title": "Naziv kalendara",
+          "bulky_sector": "Sektor glomaznog otpada",
           "district": "District",
           "house_number": "Kućni broj",
           "street": "Ulica",
@@ -19816,6 +19817,7 @@
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
         "data": {
           "calendar_title": "Naziv kalendara",
+          "bulky_sector": "Sektor glomaznog otpada",
           "district": "District",
           "house_number": "Kućni broj",
           "street": "Ulica",

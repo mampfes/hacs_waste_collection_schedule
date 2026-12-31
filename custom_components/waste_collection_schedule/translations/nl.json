@@ -19800,6 +19800,7 @@
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
         "data": {
           "calendar_title": "Kalendertitel",
+          "bulky_sector": "Grofvuilsector",
           "district": "District",
           "house_number": "Huisnummer",
           "street": "Straat",
@@ -19816,6 +19817,7 @@
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
         "data": {
           "calendar_title": "Kalendertitel",
+          "bulky_sector": "Grofvuilsector",
           "district": "District",
           "house_number": "Huisnummer",
           "street": "Straat",

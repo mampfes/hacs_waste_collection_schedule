@@ -19800,6 +19800,7 @@
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernamn",
+          "bulky_sector": "Grovavfallssektor",
           "district": "District",
           "house_number": "Husnummer",
           "street": "Gata",
@@ -19816,6 +19817,7 @@
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernamn",
+          "bulky_sector": "Grovavfallssektor",
           "district": "District",
           "house_number": "Husnummer",
           "street": "Gata",

@@ -19798,6 +19798,7 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
+          "bulky_sector": "Sektor za kosovne odpadke",
           "district": "District",
           "house_number": "Hišna številka",
           "street": "Ulica",
@@ -19814,6 +19815,7 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
+          "bulky_sector": "Sektor za kosovne odpadke",
           "district": "District",
           "house_number": "Hišna številka",
           "street": "Ulica",

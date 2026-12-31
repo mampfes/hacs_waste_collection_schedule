@@ -19800,6 +19800,7 @@
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
         "data": {
           "calendar_title": "Egutegiaren izenburua",
+          "bulky_sector": "Hondakin handien sektorea",
           "district": "District",
           "house_number": "Etxe-zenbakia",
           "street": "Kalea",
@@ -19816,6 +19817,7 @@
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
         "data": {
           "calendar_title": "Egutegiaren izenburua",
+          "bulky_sector": "Hondakin handien sektorea",
           "district": "District",
           "house_number": "Etxe-zenbakia",
           "street": "Kalea",

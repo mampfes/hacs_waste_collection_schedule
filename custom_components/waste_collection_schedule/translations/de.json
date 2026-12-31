@@ -19800,6 +19800,7 @@
         "description": "Konfiguriere deinen Service Provider. {howto}Mehr details: {docs_url}",
         "data": {
           "calendar_title": "Kalender Titel",
+          "bulky_sector": "Sperrmüllsektor",
           "district": "District",
           "house_number": "Hausnummer",
           "street": "Straße",
@@ -19816,6 +19817,7 @@
         "description": "Konfiguriere deinen Service Provider. {howto}Mehr details: {docs_url}",
         "data": {
           "calendar_title": "Kalender Titel",
+          "bulky_sector": "Sperrmüllsektor",
           "district": "District",
           "house_number": "Hausnummer",
           "street": "Straße",

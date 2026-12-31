@@ -19800,6 +19800,7 @@
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
         "data": {
           "calendar_title": "Naptár neve",
+          "bulky_sector": "Lomtalanítás körzete",
           "district": "District",
           "house_number": "Házszám",
           "street": "Utca",
@@ -19816,6 +19817,7 @@
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
         "data": {
           "calendar_title": "Naptár neve",
+          "bulky_sector": "Lomtalanítás körzete",
           "district": "District",
           "house_number": "Házszám",
           "street": "Utca",
