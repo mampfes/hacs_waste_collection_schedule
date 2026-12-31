@@ -38420,7 +38420,7 @@
       "invalid_source": "Niste odabrali izvor. Odaberite valjani izvor.",
       "fetch_error": "Izvor je vratio nevažeći odgovor: „{fetch_error_message}“. Provjerite unesene argumente i pokušajte ponovno.",
       "invalid_arg": "Nevažeći argument: „{invalid_arg_message}“",
-      "fetch_empty": "Izvor je vratio prazan odgovor. Provjerite unesene argumente i pokušajte ponovno.",
+      "fetch_empty": "Nisu pronađeni nadolazeći termini odvoza. Provjerite unesene podatke. Ako su točni, pružatelj usluge možda još nije objavio sljedeće termine. To se često događa na prijelazu godine.",
       "invalid_template": "Predložak nije valjan. Provjerite sintaksu i pokušajte ponovno.",
       "skip_additional": "Ne možete istodobno preskočiti trenutačni senzor i dodati dodatne senzore.",
       "name_exists": "Naziv senzora već postoji. Odaberite drugi naziv.",

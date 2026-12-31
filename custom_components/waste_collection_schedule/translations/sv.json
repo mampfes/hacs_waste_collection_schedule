@@ -38426,7 +38426,7 @@
       "invalid_source": "Du har inte valt någon källa. Välj en giltig källa.",
       "fetch_error": "Källan gav ett ogiltigt svar: \"{fetch_error_message}\". Kontrollera argumenten och försök igen.",
       "invalid_arg": "Ogiltigt argument: \"{invalid_arg_message}\"",
-      "fetch_empty": "Källan gav ett tomt svar. Kontrollera argumenten och försök igen.",
+      "fetch_empty": "Inga kommande hämtningar hittades. Kontrollera uppgifterna du angett. Om de stämmer har avfallsbolaget kanske inte publicerat nästa hämtningsdatum än. Det är vanligt runt årsskiftet.",
       "invalid_template": "Mallen är ogiltig. Kontrollera syntaxen och försök igen.",
       "skip_additional": "Du kan inte hoppa över den här sensorn och samtidigt lägga till fler sensorer.",
       "name_exists": "Sensornamnet finns redan. Välj ett annat namn.",

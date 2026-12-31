@@ -38426,7 +38426,7 @@
       "invalid_source": "Du har ikke valgt noen kilde. Velg en gyldig kilde.",
       "fetch_error": "Kilden ga et ugyldig svar: \"{fetch_error_message}\". Kontroller argumentene og prøv igjen.",
       "invalid_arg": "Ugyldig argument: \"{invalid_arg_message}\"",
-      "fetch_empty": "Kilden ga et tomt svar. Kontroller argumentene og prøv igjen.",
+      "fetch_empty": "Fant ingen kommende hentedatoer. Kontroller opplysningene du har lagt inn. Hvis de stemmer, har renovasjonsselskapet kanskje ikke publisert de neste datoene ennå. Dette er vanlig rundt årsskiftet.",
       "invalid_template": "Malen er ugyldig. Kontroller syntaksen og prøv igjen.",
       "skip_additional": "Du kan ikke hoppe over denne sensoren og samtidig legge til flere sensorer.",
       "name_exists": "Sensornavnet finnes allerede. Velg et annet navn.",

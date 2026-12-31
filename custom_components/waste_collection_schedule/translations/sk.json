@@ -38420,7 +38420,7 @@
       "invalid_source": "Nevybrali ste zdroj. Vyberte platný zdroj.",
       "fetch_error": "Zdroj vrátil neplatnú odpoveď: „{fetch_error_message}“. Skontrolujte zadané argumenty a skúste to znova.",
       "invalid_arg": "Neplatný argument: „{invalid_arg_message}“",
-      "fetch_empty": "Zdroj vrátil prázdnu odpoveď. Skontrolujte zadané argumenty a skúste to znova.",
+      "fetch_empty": "Nenašli sa žiadne nadchádzajúce termíny zberu odpadu. Skontrolujte zadané údaje. Ak sú správne, poskytovateľ služby možno ešte nezverejnil ďalšie termíny. Na prelome rokov je to bežné.",
       "invalid_template": "Šablóna je neplatná. Skontrolujte syntax a skúste to znova.",
       "skip_additional": "Nie je možné súčasne preskočiť aktuálny senzor a pridať ďalšie senzory.",
       "name_exists": "Názov senzora už existuje. Vyberte iný názov.",

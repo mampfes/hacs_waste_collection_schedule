@@ -38426,7 +38426,7 @@
       "invalid_source": "Nem választottál forrást. Válassz egy érvényes forrást.",
       "fetch_error": "A forrás érvénytelen választ adott: \"{fetch_error_message}\". Ellenőrizd a megadott adatokat, és próbáld újra.",
       "invalid_arg": "Érvénytelen adat: \"{invalid_arg_message}\"",
-      "fetch_empty": "A forrás üres választ adott. Ellenőrizd a megadott adatokat, és próbáld újra.",
+      "fetch_empty": "Nem található közelgő hulladékszállítási időpont. Ellenőrizd a megadott adatokat. Ha helyesek, lehet, hogy a szolgáltató még nem tette közzé a következő időpontokat. Ez évváltáskor gyakori.",
       "invalid_template": "A sablon érvénytelen. Ellenőrizd a szintaxist, és próbáld újra.",
       "skip_additional": "Nem hagyhatod ki az aktuális érzékelőt, ha egyúttal továbbiakat is hozzáadsz.",
       "name_exists": "Már létezik ilyen nevű érzékelő. Válassz másik nevet.",
