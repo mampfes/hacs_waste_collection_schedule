@@ -43,5 +43,9 @@ waste_collection_schedule:
         city: Munster
         postcode: '29633'
         street: Wagnerstr.
-        house_number: 10-18
+        house_number: 10
 ```
+
+## How to get the source arguments
+
+Make sure that city, street and house number exactly match the entries offered by the form on https://www.ahk-heidekreis.de/fuer-privatkunden/abfuhrzeiten.html. The postcode is not used any more.

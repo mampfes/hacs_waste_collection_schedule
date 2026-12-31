@@ -25686,6 +25686,12 @@
       "id": "fkf_bo_hu"
     },
     {
+      "title": "MOHU BUDAPEST Zrt. (Szentendre, Pom\u00e1z, F\u00f3t, P\u00e9cel, ...)",
+      "module": "mohu_agglomeracio_hu",
+      "default_params": {},
+      "id": "mohu_agglomeracio_hu"
+    },
+    {
       "title": "MOHU Miskolc Kft.",
       "module": "mohumiskolc_hu",
       "default_params": {},

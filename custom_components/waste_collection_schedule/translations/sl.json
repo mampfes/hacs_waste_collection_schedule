@@ -19822,6 +19822,37 @@
           "street": "Ime vaše ulice."
         }
       },
+      "args_mohu_agglomeracio_hu": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "district": "Naselje",
+          "municipality": "Občina",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
+          "district": "Vaše naselje ali del občine.",
+          "municipality": "Ime vaše občine, kot je prikazano na spletni strani ponudnika.",
+          "street": "Ime vaše ulice."
+        }
+      },
+      "reconfigure_mohu_agglomeracio_hu": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "district": "Naselje",
+          "municipality": "Občina",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "district": "Vaše naselje ali del občine.",
+          "municipality": "Ime vaše občine, kot je prikazano na spletni strani ponudnika.",
+          "street": "Ime vaše ulice."
+        }
+      },
       "args_mohumiskolc_hu": {
         "title": "Configure Source",
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
@@ -20029,10 +20060,16 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "url": "URL"
+          "district": "Naselje",
+          "municipality": "Občina",
+          "street": "Ulica",
+          "url": "Url"
         },
         "data_description": {
-          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used."
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
+          "district": "Vaše naselje ali del občine.",
+          "municipality": "Ime vaše občine, kot je prikazano na spletni strani ponudnika.",
+          "street": "Ime vaše ulice."
         }
       },
       "reconfigure_stkh_hu": {
@@ -20040,9 +20077,16 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "url": "URL"
+          "district": "Naselje",
+          "municipality": "Občina",
+          "street": "Ulica",
+          "url": "Url"
         },
-        "data_description": {}
+        "data_description": {
+          "district": "Vaše naselje ali del občine.",
+          "municipality": "Ime vaše občine, kot je prikazano na spletni strani ponudnika.",
+          "street": "Ime vaše ulice."
+        }
       },
       "args_szegedihulladek_hu": {
         "title": "Configure Source",
@@ -38380,6 +38424,9 @@
           "action": "Dejanje",
           "types": "Vrste odpadkov",
           "kind": "Vrsta senzorja"
+        },
+        "data_description": {
+          "language": "Dokler je nastavljena predloga stanja po meri, nadomesti besedilo stanja in jezik ne vpliva na ta senzor."
         }
       },
       "sensor_advanced": {
@@ -38389,6 +38436,9 @@
           "value_template": "Predloga stanja po meri",
           "date_template": "Predloga datuma po meri",
           "color": "Barva (#RRGGBB; prazno = privzeto)"
+        },
+        "data_description": {
+          "value_template": "Dokler je nastavljena predloga stanja po meri, nadomesti besedilo stanja in jezik ne vpliva na ta senzor."
         }
       },
       "waste_types": {

@@ -518,6 +518,15 @@ def _event_start_date(e: Any) -> datetime.date | None:
     return start if isinstance(start, datetime.date) else None
 
 
+def _is_cancelled(e: Any) -> bool:
+    """Whether the feed marks this event, or this one occurrence, as cancelled.
+
+    A provider can cancel a collection by keeping the event and setting
+    STATUS:CANCELLED (RFC 5545, section 3.8.1.11) instead of removing it.
+    """
+    return (getattr(e, "status", None) or "").strip().upper() == "CANCELLED"
+
+
 class ICS:
     def __init__(
         self,
@@ -575,6 +584,9 @@ class ICS:
         entries: list[tuple[datetime.date, str]] = []
 
         for e in events:
+            if _is_cancelled(e):
+                continue
+
             # calculate date
             dtstart: datetime.date | None = _event_start_date(e)
 
@@ -639,6 +651,9 @@ class ICS:
         entries: list[IcsEvent] = []
 
         for e in events:
+            if _is_cancelled(e):
+                continue
+
             # calculate date
             dtstart: datetime.date | None = _event_start_date(e)
 

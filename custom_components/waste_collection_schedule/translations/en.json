@@ -19845,6 +19845,37 @@
           "street": "Your street name."
         }
       },
+      "args_mohu_agglomeracio_hu": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "district": "District",
+          "municipality": "Municipality",
+          "street": "Street"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
+          "district": "Your district or part of the municipality.",
+          "municipality": "The name of your municipality, as shown on the provider's website.",
+          "street": "Your street name."
+        }
+      },
+      "reconfigure_mohu_agglomeracio_hu": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "district": "District",
+          "municipality": "Municipality",
+          "street": "Street"
+        },
+        "data_description": {
+          "district": "Your district or part of the municipality.",
+          "municipality": "The name of your municipality, as shown on the provider's website.",
+          "street": "Your street name."
+        }
+      },
       "args_mohumiskolc_hu": {
         "title": "Configure Source",
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
@@ -20052,10 +20083,16 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
+          "district": "District",
+          "municipality": "Municipality",
+          "street": "Street",
           "url": "Calendar PDF URL"
         },
         "data_description": {
-          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used."
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
+          "district": "Your district or part of the municipality.",
+          "municipality": "The name of your municipality, as shown on the provider's website.",
+          "street": "Your street name."
         }
       },
       "reconfigure_stkh_hu": {
@@ -20063,9 +20100,16 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
+          "district": "District",
+          "municipality": "Municipality",
+          "street": "Street",
           "url": "Calendar PDF URL"
         },
-        "data_description": {}
+        "data_description": {
+          "district": "Your district or part of the municipality.",
+          "municipality": "The name of your municipality, as shown on the provider's website.",
+          "street": "Your street name."
+        }
       },
       "args_szegedihulladek_hu": {
         "title": "Configure Source",
@@ -38464,6 +38508,9 @@
           "action": "Action",
           "types": "Waste types",
           "kind": "Sensor kind"
+        },
+        "data_description": {
+          "language": "While a custom state template is set, it replaces the state text and Language has no effect on that sensor."
         }
       },
       "sensor_advanced": {
@@ -38473,6 +38520,9 @@
           "value_template": "Custom state template",
           "date_template": "Custom date template",
           "color": "Color (#RRGGBB; empty = default)"
+        },
+        "data_description": {
+          "value_template": "While a custom state template is set, it replaces the state text and Language has no effect on that sensor."
         }
       },
       "waste_types": {

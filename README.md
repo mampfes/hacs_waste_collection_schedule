@@ -3430,6 +3430,7 @@ If you already have enough information for your municipality/region, you are ver
 - [MiReHu Miskolci Nonprofit Kft.](/doc/source/mirehu_hu.md) / mirehu.hu
 - [MOHU BUDAPEST Zrt. (Budapest)](/doc/source/mohu_bp_hu.md) / mohubudapest.hu
 - [MOHU BUDAPEST Zrt. (Budaörs)](/doc/source/fkf_bo_hu.md) / fkf.hu
+- [MOHU BUDAPEST Zrt. (Szentendre, Pomáz, Fót, Pécel, ...)](/doc/source/mohu_agglomeracio_hu.md) / mohubudapest.hu
 - [MOHU Miskolc Kft.](/doc/source/mohumiskolc_hu.md) / mohumiskolc.hu
 - [MTKSZ Marcali és Térsége Nonprofit Kft.](/doc/source/mtksz_hu.md) / mtksz.hu
 - [NHSZ Szolnok Nonprofit Kft.](/doc/source/nhszszolnok_hu.md) / nhszszolnok.hu

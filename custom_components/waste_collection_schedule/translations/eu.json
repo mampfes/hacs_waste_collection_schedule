@@ -19824,6 +19824,37 @@
           "street": "Zure kalearen izena."
         }
       },
+      "args_mohu_agglomeracio_hu": {
+        "title": "Konfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "district": "Barrutia",
+          "municipality": "Udalerria",
+          "street": "Kalea"
+        },
+        "data_description": {
+          "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
+          "district": "Zure barrutia edo udalerriko eremua.",
+          "municipality": "Zure udalerriaren izena, hornitzailearen webgunean agertzen den bezala.",
+          "street": "Zure kalearen izena."
+        }
+      },
+      "reconfigure_mohu_agglomeracio_hu": {
+        "title": "Birkonfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "district": "Barrutia",
+          "municipality": "Udalerria",
+          "street": "Kalea"
+        },
+        "data_description": {
+          "district": "Zure barrutia edo udalerriko eremua.",
+          "municipality": "Zure udalerriaren izena, hornitzailearen webgunean agertzen den bezala.",
+          "street": "Zure kalearen izena."
+        }
+      },
       "args_mohumiskolc_hu": {
         "title": "Konfiguratu iturria",
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
@@ -20031,10 +20062,16 @@
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
         "data": {
           "calendar_title": "Egutegiaren izenburua",
-          "url": "URLa"
+          "district": "Barrutia",
+          "municipality": "Udalerria",
+          "street": "Kalea",
+          "url": "Url"
         },
         "data_description": {
-          "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da."
+          "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
+          "district": "Zure barrutia edo udalerriko eremua.",
+          "municipality": "Zure udalerriaren izena, hornitzailearen webgunean agertzen den bezala.",
+          "street": "Zure kalearen izena."
         }
       },
       "reconfigure_stkh_hu": {
@@ -20042,9 +20079,16 @@
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
         "data": {
           "calendar_title": "Egutegiaren izenburua",
-          "url": "URLa"
+          "district": "Barrutia",
+          "municipality": "Udalerria",
+          "street": "Kalea",
+          "url": "Url"
         },
-        "data_description": {}
+        "data_description": {
+          "district": "Zure barrutia edo udalerriko eremua.",
+          "municipality": "Zure udalerriaren izena, hornitzailearen webgunean agertzen den bezala.",
+          "street": "Zure kalearen izena."
+        }
       },
       "args_szegedihulladek_hu": {
         "title": "Konfiguratu iturria",
@@ -38383,6 +38427,9 @@
           "action": "Ekintza",
           "types": "Hondakin motak",
           "kind": "Sentsore mota"
+        },
+        "data_description": {
+          "language": "Egoera-txantiloi pertsonalizatua ezarrita dagoen bitartean, hark ordezten du egoeraren testua eta hizkuntzak ez du eraginik sentsore honetan."
         }
       },
       "sensor_advanced": {
@@ -38392,6 +38439,9 @@
           "value_template": "Egoera-txantiloi pertsonalizatua",
           "date_template": "Data-txantiloi pertsonalizatua",
           "color": "Kolorea (#RRGGBB; hutsik = lehenetsia)"
+        },
+        "data_description": {
+          "value_template": "Egoera-txantiloi pertsonalizatua ezarrita dagoen bitartean, hark ordezten du egoeraren testua eta hizkuntzak ez du eraginik sentsore honetan."
         }
       }
     },

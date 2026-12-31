@@ -3925,3 +3925,175 @@ def test_a_missing_hungarian_district_suggests_complete_answers(rows, offered):
     assert list(error.value.suggestions) == offered
     for answer in offered:
         assert grid.choose_districts(dated, answer)
+
+
+def test_mohu_budapest_leaves_out_a_date_off_the_weekday_it_names(caplog) -> None:
+    from waste_collection_schedule.service.MohuBpCalendar import _checked
+
+    def dates(*days: str) -> list[datetime.date]:
+        return [datetime.date.fromisoformat(f"2027-{day}") for day in days]
+
+    printed = dates("01-04", "01-18", "02-02", "02-16", "03-01", "03-15", "03-29")
+    assert _checked(printed, 0) == dates("01-04", "01-18", "03-01", "03-15", "03-29")
+    assert "2027-02-02, 2027-02-16" in caplog.text
+    # Without a weekday to check them against they are moved days.
+    assert _checked(printed, None) == printed
+    for wrong, weekday in (
+        (printed, 1),
+        (dates("01-04", "01-19", "02-03", "02-18"), 0),
+    ):
+        with pytest.raises(ValueError):
+            _checked(wrong, weekday)
+
+
+def test_mohu_budapest_lists_are_split_at_dashes_or_commas() -> None:
+    from waste_collection_schedule.service.MohuBpCalendar import _streets_of
+
+    assert _streets_of(
+        "Ady utca - Bajcsy- Zsilinszky utca - Fő utca (1 - 9.) - Hold köz"
+    ) == ["Ady utca", "Bajcsy-Zsilinszky utca", "Fő utca (1 - 9.)", "Hold köz"]
+    assert _streets_of("Acél, utca, Alsó - Duna köz, Ág utca,") == [
+        "Acél utca",
+        "Alsó - Duna köz",
+        "Ág utca",
+    ]
+
+
+@freeze_time("2026-12-29")
+def test_mohu_budapest_links_are_this_year_and_next_of_the_settlement() -> None:
+    from waste_collection_schedule.service.MohuBpCalendar import calendar_links
+
+    page = "".join(
+        f'<a href="/media/{name}.pdf">Hulladéknaptár</a>'
+        for name in (
+            "2027_Dömös_Hulladéknaptár2027",
+            "2117_Hulladéknaptár_2026_Isaszeg",
+            "2027_Hulladéknaptár_2026_Dömös_mod1218",
+            "Dömös_HulladéknaptárFIN_2025_II",
+        )
+    )
+    response = SimpleNamespace(text=page, content=page.encode(), url="")
+    assert calendar_links(response, municipality="domos") == [
+        "https://mohubudapest.hu/media/2027_Hulladéknaptár_2026_Dömös_mod1218.pdf",
+        "https://mohubudapest.hu/media/2027_Dömös_Hulladéknaptár2027.pdf",
+    ]
+
+
+def _stkh_lists(**streets: dict[str, set[str]]):
+    from waste_collection_schedule.service import StkhCalendar as stkh
+    from waste_collection_schedule.service.HuCalendarGrid import (
+        GREEN,
+        MIXED,
+        SELECTIVE,
+    )
+
+    kinds = {"mixed": MIXED, "selective": SELECTIVE, "green": GREEN}
+    lists = {kinds[kind]: by_name for kind, by_name in streets.items()}
+    rows = [
+        (D(2027, 1, 4), kind, name)
+        for kind, by_name in lists.items()
+        for name in sorted(set().union(*by_name.values()))
+    ]
+    return stkh.Calendar(rows, lists)
+
+
+def test_stkh_streets_are_paired_across_lists_that_spell_them_differently() -> None:
+    from waste_collection_schedule.service.StkhCalendar import listed_streets
+
+    calendar = _stkh_lists(
+        mixed={
+            "Alpár Ignác utca": {"kedd"},
+            "Agyag út": {"kedd"},
+            "Bem utca": {"szerda"},
+            "Batthyány tér": {"péntek"},
+            "Bécsi út": {"péntek"},
+            "Arany János utca": {"kedd"},
+        },
+        green={
+            "Alpár I. u.": {"Z1"},
+            "Agyag u.": {"Z2"},
+            "Bem József utca": {"Z3"},
+            "Batthyány u.": {"Z4"},
+            "Bécsi domb": {"Z4"},
+            "Arany J. u.(5-25)": {"Z5"},
+            "Arany J. u.(1-4)": {"Z6"},
+        },
+    )
+    found = {s.name: s.rounds for s in listed_streets(calendar)}
+    assert found["Alpár Ignác utca"] == {"Vegyes": {"kedd"}, "Zöldhulladék": {"Z1"}}
+    assert found["Agyag út"] == {"Vegyes": {"kedd"}, "Zöldhulladék": {"Z2"}}
+    assert found["Bem József utca"] == {"Vegyes": {"szerda"}, "Zöldhulladék": {"Z3"}}
+    # A square is not the street of that name.
+    assert found["Batthyány tér"] == {"Vegyes": {"péntek"}}
+    assert found["Batthyány u."] == {"Zöldhulladék": {"Z4"}}
+    assert found["Bécsi út"] == {"Vegyes": {"péntek"}}
+    # A part of a street has the whole street's mixed day; the whole, every round.
+    assert found["Arany J. u.(5-25)"] == {"Vegyes": {"kedd"}, "Zöldhulladék": {"Z5"}}
+    assert found["Arany János utca"]["Zöldhulladék"] == {"Z5", "Z6"}
+
+
+def test_stkh_loose_pairs_must_be_the_only_ones() -> None:
+    from waste_collection_schedule.service.StkhCalendar import listed_streets
+
+    calendar = _stkh_lists(
+        mixed={"Petőfi utca": {"kedd"}, "Petőfi út": {"szerda"}},
+        green={"Petőfi Sándor utca": {"Z1"}},
+    )
+    assert all(len(s.rounds) == 1 for s in listed_streets(calendar))
+
+
+def test_stkh_asks_only_for_what_the_street_leaves_open() -> None:
+    from waste_collection_schedule.exceptions import (
+        SourceArgumentNotFoundWithSuggestions,
+        SourceArgumentRequiredWithSuggestions,
+    )
+    from waste_collection_schedule.service.StkhCalendar import _chosen_rounds
+
+    calendar = _stkh_lists(
+        mixed={"Fő u.": {"V1", "V2"}, "Ady u.": {"V1"}, "Új u.": {"V2"}},
+        selective={"Fő u.": {"SZ1"}, "Ady u.": {"SZ2"}},
+    )
+    with pytest.raises(SourceArgumentRequiredWithSuggestions) as missing:
+        _chosen_rounds(calendar, None, None, strict=True)
+    assert missing.value.argument == "street"
+    with pytest.raises(SourceArgumentNotFoundWithSuggestions):
+        _chosen_rounds(calendar, "Nincsilyen u.", None, strict=True)
+    with pytest.raises(SourceArgumentRequiredWithSuggestions) as part:
+        _chosen_rounds(calendar, "Fő u.", None, strict=True)
+    assert (part.value.argument, part.value.suggestions) == ("district", ["V1", "V2"])
+    assert _chosen_rounds(calendar, "FŐ U", "v2", strict=True) == {
+        "Vegyes": "V2",
+        "Szelektív": "SZ1",
+    }
+    # Missing from the selective list: no dates of it, not somebody else's.
+    assert _chosen_rounds(calendar, "Új u.", None, strict=True) == {"Vegyes": "V2"}
+    with pytest.raises(SourceArgumentNotFoundWithSuggestions):
+        _chosen_rounds(calendar, "Fő u.", "V9", strict=True)
+    # An ending year's calendar never stops the fetch.
+    assert _chosen_rounds(calendar, "Nincsilyen u.", "V9", strict=False) == {}
+
+
+@freeze_time("2026-12-29")
+def test_stkh_links_are_this_half_year_and_next_year_without_bulky_waste() -> None:
+    from waste_collection_schedule.service.StkhCalendar import calendar_links
+
+    base = "https://stkh.hu/wp-content/uploads"
+    links = {
+        "Hulladéknaptár – Acsád, 2026. I. Félév": f"{base}/acsad-2026-felev-1.pdf",
+        "Hulladéknaptár – Acsád, 2026. II. Félév": f"{base}/acsad-2026-felev-2.pdf",
+        "Acsád – Hulladéknaptár 2027": f"{base}/1_Acsad_Hulladeknaptar2027.pdf",
+        "Lomtalanítási Tájékoztató – Acsád, 2027": f"{base}/lomtalanitas-2027.pdf",
+        "Acsád körzetbeosztás": f"{base}/korzet.pdf",
+    }
+    page = SimpleNamespace(
+        url="https://stkh.hu/hulladeknaptar/acsad/",
+        text="".join(
+            f'<a data-caption="{caption}" href="{url}">x</a>'
+            for caption, url in links.items()
+        ),
+    )
+    page.content = page.text.encode()
+    assert calendar_links(page) == [
+        f"{base}/acsad-2026-felev-2.pdf",
+        f"{base}/1_Acsad_Hulladeknaptar2027.pdf",
+    ]

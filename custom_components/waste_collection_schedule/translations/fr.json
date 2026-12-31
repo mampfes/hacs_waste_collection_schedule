@@ -19824,6 +19824,37 @@
           "street": "Le nom de votre rue."
         }
       },
+      "args_mohu_agglomeracio_hu": {
+        "title": "Configurer la Source",
+        "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
+        "data": {
+          "calendar_title": "Titre du Calendrier",
+          "district": "Quartier",
+          "municipality": "Commune",
+          "street": "Rue"
+        },
+        "data_description": {
+          "calendar_title": "Un nom plus lisible ou convivial pour le calendrier des déchets. Si aucun n'est fourni, le nom renvoyé par la source sera utilisé.",
+          "district": "Votre quartier ou partie de la commune.",
+          "municipality": "Le nom de votre commune, tel qu'il apparaît sur le site du fournisseur.",
+          "street": "Le nom de votre rue."
+        }
+      },
+      "reconfigure_mohu_agglomeracio_hu": {
+        "title": "Reconfigurer la Source",
+        "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
+        "data": {
+          "calendar_title": "Titre du Calendrier",
+          "district": "Quartier",
+          "municipality": "Commune",
+          "street": "Rue"
+        },
+        "data_description": {
+          "district": "Votre quartier ou partie de la commune.",
+          "municipality": "Le nom de votre commune, tel qu'il apparaît sur le site du fournisseur.",
+          "street": "Le nom de votre rue."
+        }
+      },
       "args_mohumiskolc_hu": {
         "title": "Configurer la Source",
         "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
@@ -20031,10 +20062,16 @@
         "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
         "data": {
           "calendar_title": "Titre du Calendrier",
-          "url": "URL"
+          "district": "Quartier",
+          "municipality": "Commune",
+          "street": "Rue",
+          "url": "Url"
         },
         "data_description": {
-          "calendar_title": "Un nom plus lisible ou convivial pour le calendrier des déchets. Si aucun n'est fourni, le nom renvoyé par la source sera utilisé."
+          "calendar_title": "Un nom plus lisible ou convivial pour le calendrier des déchets. Si aucun n'est fourni, le nom renvoyé par la source sera utilisé.",
+          "district": "Votre quartier ou partie de la commune.",
+          "municipality": "Le nom de votre commune, tel qu'il apparaît sur le site du fournisseur.",
+          "street": "Le nom de votre rue."
         }
       },
       "reconfigure_stkh_hu": {
@@ -20042,9 +20079,16 @@
         "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
         "data": {
           "calendar_title": "Titre du Calendrier",
-          "url": "URL"
+          "district": "Quartier",
+          "municipality": "Commune",
+          "street": "Rue",
+          "url": "Url"
         },
-        "data_description": {}
+        "data_description": {
+          "district": "Votre quartier ou partie de la commune.",
+          "municipality": "Le nom de votre commune, tel qu'il apparaît sur le site du fournisseur.",
+          "street": "Le nom de votre rue."
+        }
       },
       "args_szegedihulladek_hu": {
         "title": "Configurer la Source",
@@ -38633,6 +38677,9 @@
           "action": "Action",
           "types": "Types de déchets",
           "kind": "Type de capteur"
+        },
+        "data_description": {
+          "language": "Tant qu’un modèle d’état personnalisé est défini, il remplace le texte d’état et la langue n’a aucun effet sur ce capteur."
         }
       },
       "sensor_advanced": {
@@ -38642,6 +38689,9 @@
           "value_template": "Modèle d’état personnalisé",
           "date_template": "Modèle de date personnalisé",
           "color": "Couleur (#RRGGBB ; vide = valeur par défaut)"
+        },
+        "data_description": {
+          "value_template": "Tant qu’un modèle d’état personnalisé est défini, il remplace le texte d’état et la langue n’a aucun effet sur ce capteur."
         }
       },
       "waste_types": {

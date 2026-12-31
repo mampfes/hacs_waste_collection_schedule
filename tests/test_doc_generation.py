@@ -212,6 +212,69 @@ def test_customize_reset_labels_survive_generation():
         assert translated["options"]["step"]["sensor_advanced"]["data"]["color"]
 
 
+@pytest.mark.parametrize(
+    "language",
+    [
+        "en",
+        "de",
+        "fr",
+        "it",
+        "nl",
+        "sl",
+        "da",
+        "fi",
+        "sv",
+        "nb",
+        "sk",
+        "hr",
+        "pl",
+        "es",
+        "eu",
+        "hu",
+    ],
+)
+def test_sensor_form_explains_that_a_custom_template_wins(language):
+    """A custom state template replaces the state text, so the form says so (#8815)."""
+    from sensor_translations import CUSTOM_TEMPLATE_HINTS
+
+    translated = {"config": {"step": {}}, "options": {"step": {}}}
+    apply_sensor_translations(translated, language)
+    hint = CUSTOM_TEMPLATE_HINTS[language]
+    assert hint.strip()
+    # The language field is where a user wonders why the setting does nothing.
+    assert translated["options"]["step"]["edit_sensor"]["data_description"] == {
+        "language": hint
+    }
+    # The same hint sits on the template field that overrides it.
+    advanced = translated["options"]["step"]["sensor_advanced"]
+    assert advanced["data_description"] == {"value_template": hint}
+    # The generated files carry the hint in every shipped language.
+    for _ in range(2):
+        apply_sensor_translations(translated, language)
+        assert translated["options"]["step"]["edit_sensor"]["data_description"] == {
+            "language": hint
+        }
+        assert translated["options"]["step"]["sensor_advanced"]["data_description"] == {
+            "value_template": hint
+        }
+
+
+def test_custom_template_hints_cover_every_shipped_language():
+    """A new UI language must not fall back to English for this hint."""
+    import pathlib
+
+    from sensor_translations import CUSTOM_TEMPLATE_HINTS
+
+    root = pathlib.Path(__file__).resolve().parent.parent
+    shipped = {
+        path.stem
+        for path in (
+            root / "custom_components/waste_collection_schedule/translations"
+        ).glob("*.json")
+    }
+    assert shipped == set(CUSTOM_TEMPLATE_HINTS)
+
+
 def test_customize_reset_labels_match_form_fields():
     """Use actual form labels and remove the obsolete setup step."""
     translated = {

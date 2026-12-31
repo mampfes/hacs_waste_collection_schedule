@@ -19824,6 +19824,37 @@
           "street": "Dit gadenavn"
         }
       },
+      "args_mohu_agglomeracio_hu": {
+        "title": "Konfigurer Kilde",
+        "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalender Titel",
+          "district": "Distrikt",
+          "municipality": "Kommune",
+          "street": "Gade"
+        },
+        "data_description": {
+          "calendar_title": "Et mere læsevenligt eller brugervenligt navn til affaldskalenderen. Hvis der ikke angives noget, bruges det navn, som kilden returnerer.",
+          "district": "Dit distrikt eller del af kommunen",
+          "municipality": "Navnet på din kommune, som vist på din leverandørs hjemmeside.",
+          "street": "Dit gadenavn"
+        }
+      },
+      "reconfigure_mohu_agglomeracio_hu": {
+        "title": "Omkonfigurer Kilde",
+        "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalender Titel",
+          "district": "Distrikt",
+          "municipality": "Kommune",
+          "street": "Gade"
+        },
+        "data_description": {
+          "district": "Dit distrikt eller del af kommunen",
+          "municipality": "Navnet på din kommune, som vist på din leverandørs hjemmeside.",
+          "street": "Dit gadenavn"
+        }
+      },
       "args_mohumiskolc_hu": {
         "title": "Konfigurer Kilde",
         "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
@@ -20031,10 +20062,16 @@
         "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
         "data": {
           "calendar_title": "Kalender Titel",
+          "district": "Distrikt",
+          "municipality": "Kommune",
+          "street": "Gade",
           "url": "Url"
         },
         "data_description": {
-          "calendar_title": "Et mere læsevenligt eller brugervenligt navn til affaldskalenderen. Hvis der ikke angives noget, bruges det navn, som kilden returnerer."
+          "calendar_title": "Et mere læsevenligt eller brugervenligt navn til affaldskalenderen. Hvis der ikke angives noget, bruges det navn, som kilden returnerer.",
+          "district": "Dit distrikt eller del af kommunen",
+          "municipality": "Navnet på din kommune, som vist på din leverandørs hjemmeside.",
+          "street": "Dit gadenavn"
         }
       },
       "reconfigure_stkh_hu": {
@@ -20042,9 +20079,16 @@
         "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
         "data": {
           "calendar_title": "Kalender Titel",
+          "district": "Distrikt",
+          "municipality": "Kommune",
+          "street": "Gade",
           "url": "Url"
         },
-        "data_description": {}
+        "data_description": {
+          "district": "Dit distrikt eller del af kommunen",
+          "municipality": "Navnet på din kommune, som vist på din leverandørs hjemmeside.",
+          "street": "Dit gadenavn"
+        }
       },
       "args_szegedihulladek_hu": {
         "title": "Konfigurer Kilde",
@@ -38382,6 +38426,9 @@
           "action": "Handling",
           "types": "Affaldstyper",
           "kind": "Sensortype"
+        },
+        "data_description": {
+          "language": "Så længe en brugerdefineret tilstandsskabelon er angivet, erstatter den statusteksten, og Sprog har ingen virkning på denne sensor."
         }
       },
       "sensor_advanced": {
@@ -38391,6 +38438,9 @@
           "value_template": "Brugerdefineret tilstandsskabelon",
           "date_template": "Brugerdefineret datoskabelon",
           "color": "Farve (#RRGGBB; tom = standard)"
+        },
+        "data_description": {
+          "value_template": "Så længe en brugerdefineret tilstandsskabelon er angivet, erstatter den statusteksten, og Sprog har ingen virkning på denne sensor."
         }
       },
       "waste_types": {

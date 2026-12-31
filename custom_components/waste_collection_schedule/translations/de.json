@@ -19824,6 +19824,37 @@
           "street": "Ihr Straßenname."
         }
       },
+      "args_mohu_agglomeracio_hu": {
+        "title": "Quelle konfigurieren",
+        "description": "Konfiguriere deinen Service Provider. {howto}Mehr details: {docs_url}",
+        "data": {
+          "calendar_title": "Kalender Titel",
+          "district": "Ortsteil",
+          "municipality": "Gemeinde",
+          "street": "Straße"
+        },
+        "data_description": {
+          "calendar_title": "Ein lesbarerer oder benutzerfreundlicherer Name für den Müllkalender. Wenn nichts angegeben wird, wird der Name der Quelle verwendet.",
+          "district": "Ihr Ortsteil oder Stadtteil.",
+          "municipality": "Der Name Ihrer Gemeinde, wie auf der Website des Anbieters angezeigt.",
+          "street": "Ihr Straßenname."
+        }
+      },
+      "reconfigure_mohu_agglomeracio_hu": {
+        "title": "Quelle Neu Konfigurieren",
+        "description": "Konfiguriere deinen Service Provider. {howto}Mehr details: {docs_url}",
+        "data": {
+          "calendar_title": "Kalender Titel",
+          "district": "Ortsteil",
+          "municipality": "Gemeinde",
+          "street": "Straße"
+        },
+        "data_description": {
+          "district": "Ihr Ortsteil oder Stadtteil.",
+          "municipality": "Der Name Ihrer Gemeinde, wie auf der Website des Anbieters angezeigt.",
+          "street": "Ihr Straßenname."
+        }
+      },
       "args_mohumiskolc_hu": {
         "title": "Quelle konfigurieren",
         "description": "Konfiguriere deinen Service Provider. {howto}Mehr details: {docs_url}",
@@ -20031,10 +20062,16 @@
         "description": "Konfiguriere deinen Service Provider. {howto}Mehr details: {docs_url}",
         "data": {
           "calendar_title": "Kalender Titel",
-          "url": "URL"
+          "district": "Ortsteil",
+          "municipality": "Gemeinde",
+          "street": "Straße",
+          "url": "Url"
         },
         "data_description": {
-          "calendar_title": "Ein lesbarerer oder benutzerfreundlicherer Name für den Müllkalender. Wenn nichts angegeben wird, wird der Name der Quelle verwendet."
+          "calendar_title": "Ein lesbarerer oder benutzerfreundlicherer Name für den Müllkalender. Wenn nichts angegeben wird, wird der Name der Quelle verwendet.",
+          "district": "Ihr Ortsteil oder Stadtteil.",
+          "municipality": "Der Name Ihrer Gemeinde, wie auf der Website des Anbieters angezeigt.",
+          "street": "Ihr Straßenname."
         }
       },
       "reconfigure_stkh_hu": {
@@ -20042,9 +20079,16 @@
         "description": "Konfiguriere deinen Service Provider. {howto}Mehr details: {docs_url}",
         "data": {
           "calendar_title": "Kalender Titel",
-          "url": "URL"
+          "district": "Ortsteil",
+          "municipality": "Gemeinde",
+          "street": "Straße",
+          "url": "Url"
         },
-        "data_description": {}
+        "data_description": {
+          "district": "Ihr Ortsteil oder Stadtteil.",
+          "municipality": "Der Name Ihrer Gemeinde, wie auf der Website des Anbieters angezeigt.",
+          "street": "Ihr Straßenname."
+        }
       },
       "args_szegedihulladek_hu": {
         "title": "Quelle konfigurieren",
@@ -38381,6 +38425,9 @@
           "action": "Aktion",
           "types": "Abfallarten",
           "kind": "Sensorart"
+        },
+        "data_description": {
+          "language": "Solange eine eigene Statusvorlage gesetzt ist, ersetzt sie den Statustext und Sprache wirkt bei diesem Sensor nicht."
         }
       },
       "sensor_advanced": {
@@ -38390,6 +38437,9 @@
           "value_template": "Eigene Statusvorlage",
           "date_template": "Eigene Datumsvorlage",
           "color": "Farbe (#RRGGBB; leer = Standard)"
+        },
+        "data_description": {
+          "value_template": "Solange eine eigene Statusvorlage gesetzt ist, ersetzt sie den Statustext und Sprache wirkt bei diesem Sensor nicht."
         }
       },
       "waste_types": {

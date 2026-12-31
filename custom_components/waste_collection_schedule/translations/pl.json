@@ -19824,6 +19824,37 @@
           "street": "Nazwa Twojej ulicy."
         }
       },
+      "args_mohu_agglomeracio_hu": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "district": "Dzielnica",
+          "municipality": "Gmina",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "district": "Twoja dzielnica lub część gminy.",
+          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
+          "street": "Nazwa Twojej ulicy."
+        }
+      },
+      "reconfigure_mohu_agglomeracio_hu": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "district": "Dzielnica",
+          "municipality": "Gmina",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "district": "Twoja dzielnica lub część gminy.",
+          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
+          "street": "Nazwa Twojej ulicy."
+        }
+      },
       "args_mohumiskolc_hu": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
@@ -20031,10 +20062,16 @@
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
         "data": {
           "calendar_title": "Nazwa kalendarza",
-          "url": "URL"
+          "district": "Dzielnica",
+          "municipality": "Gmina",
+          "street": "Ulica",
+          "url": "Url"
         },
         "data_description": {
-          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło."
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "district": "Twoja dzielnica lub część gminy.",
+          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
+          "street": "Nazwa Twojej ulicy."
         }
       },
       "reconfigure_stkh_hu": {
@@ -20042,9 +20079,16 @@
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
         "data": {
           "calendar_title": "Nazwa kalendarza",
-          "url": "URL"
+          "district": "Dzielnica",
+          "municipality": "Gmina",
+          "street": "Ulica",
+          "url": "Url"
         },
-        "data_description": {}
+        "data_description": {
+          "district": "Twoja dzielnica lub część gminy.",
+          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
+          "street": "Nazwa Twojej ulicy."
+        }
       },
       "args_szegedihulladek_hu": {
         "title": "Konfiguruj źródło",
@@ -38376,6 +38420,9 @@
           "action": "Akcja",
           "types": "Rodzaje odpadów",
           "kind": "Typ sensora"
+        },
+        "data_description": {
+          "language": "Dopóki ustawiony jest własny szablon stanu, zastępuje on tekst stanu, a język nie ma wpływu na ten czujnik."
         }
       },
       "sensor_advanced": {
@@ -38385,6 +38432,9 @@
           "value_template": "Własny szablon stanu",
           "date_template": "Własny szablon daty",
           "color": "Kolor (#RRGGBB; pusty = domyślny)"
+        },
+        "data_description": {
+          "value_template": "Dopóki ustawiony jest własny szablon stanu, zastępuje on tekst stanu, a język nie ma wpływu na ten czujnik."
         }
       },
       "waste_types": {

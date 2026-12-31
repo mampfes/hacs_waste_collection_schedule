@@ -1,5 +1,6 @@
 from typing import ClassVar, final
 
+from waste_collection_schedule import preprocessors
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import house_number, street
@@ -14,14 +15,16 @@ _BASE_URL = "https://arhiv.snaga-mb.si/mso"
 def _address_ids(response, **_) -> list[str]:
     """The ids of every address entry matching the street and house number.
 
-    An unknown address is answered with a literal ``null`` body.
+    The provider lists an address once per published calendar year, so around
+    the turn of the year the same id comes back twice. An unknown address is
+    answered with a literal ``null`` body.
     """
     entries = response.json()
     if not entries:
         raise SourceArgumentExceptionMultiple(
             ["street", "house_number"], "Invalid address"
         )
-    return [entry["OM"] for entry in entries]
+    return list(dict.fromkeys(entry["OM"] for entry in entries))
 
 
 def _iso_date(item) -> str:
@@ -41,6 +44,7 @@ class Source(BaseSource):
         wt.ORGANIC,
         wt.RECYCLABLES,
         wt.PAPER,
+        wt.GLASS,
     ]
 
     TEST_CASES: ClassVar[dict] = {
@@ -60,11 +64,21 @@ class Source(BaseSource):
             pick=_address_ids,
         ),
         targets=lambda source, ids: ids,
+        # The schedule endpoint answers a literal ``null`` to a request arriving
+        # within a few seconds of the previous one, so wait and ask again.
         fetch=Request(
-            f"{_BASE_URL}/tmRSk.php", params=lambda id, ids, **_: {"sql": id}
+            f"{_BASE_URL}/tmRSk.php",
+            params=lambda id, ids, **_: {"sql": id},
+            retry_if=lambda response: response.text.strip() == "null",
+            retries=3,
+            retry_delay=5,
         ),
     )
-    parse = EachResponse(JsonParser())
+    parse = EachResponse(JsonParser(shape=list[dict]))
+    # A shared collection day is one record with several letters ("OU").
+    preprocess = preprocessors.ExplodeList(
+        lambda record, source: list(record["Odp"]), into="Odp"
+    )
     transform = JsonTransformer(
         date_key=_iso_date,
         type_key="Odp",

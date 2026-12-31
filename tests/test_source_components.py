@@ -4286,3 +4286,39 @@ def test_tommekalender_parser_explains_underground_containers() -> None:
 
     with pytest.raises(SourceArgumentExceptionMultiple, match="underground"):
         TommekalenderParser()(response)
+
+
+def test_recurring_from_anchor_advances_the_anchor_to_after() -> None:
+    from waste_collection_schedule import recurrence
+
+    dates = recurrence.recurring_from_anchor(
+        date(2026, 1, 1), timedelta(days=14), 3, after=date(2026, 12, 30)
+    )
+
+    assert dates == [date(2026, 12, 31), date(2027, 1, 14), date(2027, 1, 28)]
+
+
+def test_recurring_from_anchor_keeps_an_anchor_already_past_after() -> None:
+    from waste_collection_schedule import recurrence
+
+    dates = recurrence.recurring_from_anchor(
+        date(2026, 6, 1), timedelta(weeks=1), 2, after=date(2026, 1, 1)
+    )
+
+    assert dates == [date(2026, 6, 1), date(2026, 6, 8)]
+
+
+@pytest.mark.parametrize(
+    "step", [timedelta(0), timedelta(days=-14)], ids=["zero", "negative"]
+)
+def test_recurring_from_anchor_rejects_a_step_that_never_advances(
+    step: timedelta,
+) -> None:
+    """A zero step used to loop forever and a negative one raised
+    OverflowError after walking the date range backwards."""
+    from waste_collection_schedule import recurrence
+
+    with pytest.raises(ValueError, match="step must be positive"):
+        recurrence.recurring_from_anchor(
+            date(2026, 1, 1), step, 3, after=date(2026, 6, 1)
+        )

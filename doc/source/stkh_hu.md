@@ -4,7 +4,7 @@
 
 Support for schedules provided by [STKH Sopron és Térsége Nonprofit Kft.](https://www.stkh.hu).
 
-Waste collection schedule for municipalities served by STKH (Sopron és Térsége), Hungary, published as a per-municipality PDF.
+Source for STKH waste calendars: Sopron and about 225 settlements in north-western Hungary.
 
 ## Configuration via configuration.yaml
 
@@ -13,13 +13,25 @@ waste_collection_schedule:
   sources:
     - name: stkh_hu
       args:
+        municipality: MUNICIPALITY
+        street: STREET
+        district: DISTRICT
         url: URL
 ```
 
 ### Configuration Variables
 
+**municipality**  
+*(string) (optional)*
+
+**street**  
+*(string) (optional)*
+
+**district**  
+*(string) (optional)*
+
 **url**  
-*(string) (required)*
+*(string) (optional)*
 
 ## Example
 
@@ -28,9 +40,17 @@ waste_collection_schedule:
   sources:
     - name: stkh_hu
       args:
-        url: https://stkh.hu/wp-content/uploads/2026/12/9472_Ujker_Hulladeknaptar2027.pdf
+        municipality: Újkér
 ```
 
 ## How to get the source arguments
 
-Find your municipality's waste calendar (hulladéknaptár) PDF on https://stkh.hu/hulladeknaptar/, then enter the direct PDF link as the 'Calendar PDF URL' value. A new PDF is published each year, so the link has to be updated every year.
+Enter your settlement as listed on https://stkh.hu/hulladeknaptar/ (accents optional). New calendars are found by themselves.
+
+In the towns enter your street too, as the calendar's street list writes it: Bük, Celldömölk, Ják, Kapuvár, Körmend, Kőszeg, Sárvár, Sopron, Szentgotthárd and Vép. If a waste type's list does not name your street, that waste type has no dates.
+
+'District' is only needed where a street is in several rounds: the round's code ('V2' mixed, 'SZ1' selective, 'Z1' garden waste), several separated by ';'. Leave it empty at first; the error message lists the codes.
+
+Mixed waste is only included where the calendar prints its dates: Bük, Celldömölk, Ják, Körmend, Kőszeg, Sárvár, Szentgotthárd and Vép. Elsewhere the calendar names a weekday only; you can add it with the 'static' source.
+
+The link to the calendar PDF is not needed any more. A link set earlier is still read, but only has the dates of its own year.

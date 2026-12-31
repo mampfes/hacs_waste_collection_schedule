@@ -19824,6 +19824,37 @@
           "street": "Ditt gatunamn."
         }
       },
+      "args_mohu_agglomeracio_hu": {
+        "title": "Konfigurera källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "district": "Distrikt",
+          "municipality": "Kommun",
+          "street": "Gata"
+        },
+        "data_description": {
+          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
+          "district": "Ditt distrikt eller del av kommunen.",
+          "municipality": "Namnet på din kommun, som det visas på leverantörens webbplats.",
+          "street": "Ditt gatunamn."
+        }
+      },
+      "reconfigure_mohu_agglomeracio_hu": {
+        "title": "Konfigurera om källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "district": "Distrikt",
+          "municipality": "Kommun",
+          "street": "Gata"
+        },
+        "data_description": {
+          "district": "Ditt distrikt eller del av kommunen.",
+          "municipality": "Namnet på din kommun, som det visas på leverantörens webbplats.",
+          "street": "Ditt gatunamn."
+        }
+      },
       "args_mohumiskolc_hu": {
         "title": "Konfigurera källa",
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
@@ -20031,10 +20062,16 @@
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernamn",
-          "url": "URL"
+          "district": "Distrikt",
+          "municipality": "Kommun",
+          "street": "Gata",
+          "url": "Url"
         },
         "data_description": {
-          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger."
+          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
+          "district": "Ditt distrikt eller del av kommunen.",
+          "municipality": "Namnet på din kommun, som det visas på leverantörens webbplats.",
+          "street": "Ditt gatunamn."
         }
       },
       "reconfigure_stkh_hu": {
@@ -20042,9 +20079,16 @@
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernamn",
-          "url": "URL"
+          "district": "Distrikt",
+          "municipality": "Kommun",
+          "street": "Gata",
+          "url": "Url"
         },
-        "data_description": {}
+        "data_description": {
+          "district": "Ditt distrikt eller del av kommunen.",
+          "municipality": "Namnet på din kommun, som det visas på leverantörens webbplats.",
+          "street": "Ditt gatunamn."
+        }
       },
       "args_szegedihulladek_hu": {
         "title": "Konfigurera källa",
@@ -38389,6 +38433,9 @@
           "action": "Åtgärd",
           "types": "Avfallstyper",
           "kind": "Sensortyp"
+        },
+        "data_description": {
+          "language": "Så länge en egen tillståndsmall är angiven ersätter den tillståndstexten och Språk har ingen effekt på den här sensorn."
         }
       },
       "sensor_advanced": {
@@ -38398,6 +38445,9 @@
           "value_template": "Egen tillståndsmall",
           "date_template": "Egen datummall",
           "color": "Färg (#RRGGBB; tomt = standard)"
+        },
+        "data_description": {
+          "value_template": "Så länge en egen tillståndsmall är angiven ersätter den tillståndstexten och Språk har ingen effekt på den här sensorn."
         }
       }
     },

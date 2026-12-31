@@ -1,0 +1,8 @@
+{
+  "recorded_at": "2026-12-30",
+  "interactions": [],
+  "expected_error": {
+    "type": "SourceArgumentNotFoundWithSuggestions",
+    "message": "We could not find values for the argument 'municipality' with the value 'Szeged', you may want to use one of the following: ['Budakal\u00e1sz', 'Cs\u00f6m\u00f6r', 'Dunabogd\u00e1ny', 'D\u00f6m\u00f6s', 'F\u00f3t', 'Isaszeg', 'Kerepes', 'Kisoroszi', 'Kistarcsa', 'Le\u00e1nyfalu', 'Mogyor\u00f3d', 'Nagytarcsa', 'Pilisszentl\u00e1szl\u00f3', 'Pom\u00e1z', 'Pusztaz\u00e1mor', 'P\u00e9cel', 'P\u00f3csmegyer', 'Szentendre', 'Szigetmonostor', 'Tahit\u00f3tfalu', 'Visegr\u00e1d']"
+  }
+}

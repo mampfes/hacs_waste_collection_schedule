@@ -16,9 +16,11 @@ downloads the box's newest "Hulladéknaptár <year>". The shared
 or area; this module only picks the block and adds the weekly general waste.
 
 Kecskemét has a table of its districts instead, read by
-``service.KecskemetCalendar``. A town whose calendar cannot be read for sure is
-reported as not supported: Szeged links a calendar per postcode, and Mindszent,
-Kalocsa and Kiskunhalas print several weekdays into one table.
+``service.KecskemetCalendar``. ``service.DtkhTownCalendar`` reads the towns that
+print several weekdays into one table; it gives their printed dates only, without
+the general waste. A town whose calendar cannot be read for sure is reported as not
+supported: Szeged links a calendar per postcode and has a source of its own
+(``szegedihulladek_hu``).
 """
 
 import datetime
@@ -44,9 +46,9 @@ from waste_collection_schedule.exceptions import (
 from waste_collection_schedule.parsers import (
     PdfTextFragment,
     PdfWordLayout,
-    PdfWordLayoutParser,
 )
 from waste_collection_schedule.preprocessors import GridBlock, PdfRoundMonthGrid
+from waste_collection_schedule.service import DtkhTownCalendar as towns
 from waste_collection_schedule.service import KecskemetCalendar as kecskemet
 from waste_collection_schedule.transformers import ICSTransformer
 
@@ -373,9 +375,16 @@ def _weekly(year: int, weekday: int) -> list[datetime.date]:
 
 
 def _rows(
-    layouts: list[PdfWordLayout], source: BaseSource | None = None
+    layouts: list[Any], source: BaseSource | None = None
 ) -> Iterator[tuple[datetime.date, str]]:
     params = source.params if source else {}
+    try:
+        town = towns.town_rows(layouts[0], params)
+    except ValueError as error:
+        raise _not_supported(params) from error
+    if town is not None:
+        yield from town
+        return
     if lookups.normalize_loose(params.get("city") or "") == _KECSKEMET:
         yield from kecskemet.read_kecskemet(layouts[0].words, params.get("district"))
         return
@@ -385,7 +394,7 @@ def _rows(
     block = _select(blocks, params)
     layout = layouts[0]
     # One round of one block runs on one weekday. Rows of several weekdays
-    # read into one block (Mindszent prints its weekdays inside the table)
+    # read into one block (a town that prints its weekdays inside the table)
     # would give the household another weekday's dates.
     for label in (SELECTIVE, PAPER, GREEN):
         days = Counter(date.weekday() for date, row in block.rows if row == label)
@@ -479,6 +488,12 @@ class Source(BaseSource):
             "city": "kecskemet",
             "district": "Társasházi Belváros",
         },
+        "Dunapataj Szelid": {"city": "Dunapataj", "district": "Szelid, hétfő"},
+        "Gyal": {"city": "Gyál", "street": "Ady E. u."},
+        "Kalocsa": {"city": "Kalocsa", "district": "Kedd"},
+        "Kiskunhalas": {"city": "Kiskunhalas", "district": "Péntek"},
+        "Mindszent": {"city": "Mindszent", "district": "Csütörtök"},
+        "Paks": {"city": "Paks", "district": "Hétfő"},
     }
 
     ERROR_TEST_CASES: ClassVar[dict] = {
@@ -513,10 +528,16 @@ class Source(BaseSource):
             'for a block of flats "Társasházi Belváros". The calendar does not say '
             "when your general waste is collected: add the weekday in brackets, "
             'e.g. "Petőfiváros (szerda)", or several, "(hétfő, csütörtök)"; '
-            "without it general waste is left out. Not supported: "
-            "calendars with another layout (Szeged, Kalocsa, Kiskunhalas, "
-            "Mindszent) or with a misprinted one (Dunapataj, Sándorfalva, "
-            "Újszentiván), and Gyál, whose calendar is not a PDF."
+            "without it general waste is left out.\n\n"
+            "In Dunapataj, Gyál, Kalocsa, Kiskunhalas, Mindszent and Paks only the "
+            "dates printed in the calendar are given, so general waste is left out, "
+            "in Kalocsa and Kiskunhalas the selective waste too. Enter as district "
+            "the weekday of your green waste in Kalocsa and Kiskunhalas, of your "
+            "selective waste in Mindszent and Paks, of both in Dunapataj; in Gyál "
+            "enter your street.\n\n"
+            "Not supported: Szeged (use the source of Szegedi "
+            "Hulladékgazd. Nonprofit Kft.) and misprinted calendars (Sándorfalva and "
+            "Újszentiván in 2026)."
         ),
         "hu": (
             "A települést úgy írd be, ahogy a https://dtkh.hu/telepules oldalon "
@@ -535,10 +556,16 @@ class Source(BaseSource):
             "például „Petőfiváros”, társasháznál „Társasházi Belváros”. A naptár nem "
             "írja, hogy nálad melyik nap viszik a vegyes hulladékot, ezért tedd mögé "
             "zárójelben a napot, például „Petőfiváros (szerda)”, vagy ha több van, "
-            "„(hétfő, csütörtök)”. Enélkül a vegyes hulladék kimarad. A forrás nem "
-            "kezeli azokat a naptárakat, amelyek más felépítésűek ("
-            "Szeged, Kalocsa, Kiskunhalas, Mindszent), vagy hibásan van nyomtatva ("
-            "Dunapataj, Sándorfalva, Újszentiván), és Gyált sem, mert annak a naptára nem PDF."
+            "„(hétfő, csütörtök)”. Enélkül a vegyes hulladék kimarad.\n\n"
+            "Dunapatajon, Gyálon, Kalocsán, Kiskunhalason, Mindszenten és Pakson csak "
+            "a naptárban kiírt dátumok szerepelnek, ezért a vegyes hulladék kimarad, "
+            "Kalocsán és Kiskunhalason a szelektív is. A „Körzet” mezőbe azt a napot "
+            "írd, amikor Kalocsán és Kiskunhalason a zöldhulladékot, Mindszenten és "
+            "Pakson a szelektívet, Dunapatajon mindkettőt viszik nálad. Gyálon az "
+            "utcádat add meg.\n\n"
+            "A forrás nem kezeli Szegedet (ahhoz a Szegedi Hulladékgazd. Nonprofit "
+            "Kft. forrását használd) és a hibásan nyomtatott naptárakat (2026-ban "
+            "Sándorfalva és Újszentiván)."
         ),
     }
 
@@ -557,7 +584,7 @@ class Source(BaseSource):
             ),
         ),
     )
-    parse = PdfWordLayoutParser(min_words=100)
+    parse = towns.LayoutParser(min_words=100)
     preprocess = staticmethod(_rows)
     transform = ICSTransformer(
         type_value_map={
