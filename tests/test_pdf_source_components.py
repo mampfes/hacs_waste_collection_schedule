@@ -3818,6 +3818,43 @@ def test_artwork_is_removed_around_the_text_only(content, stripped):
     assert _without_artwork(content) == (content if stripped is None else stripped)
 
 
+def test_street_spelled_differently_in_the_lists_of_one_calendar_is_one() -> None:
+    from waste_collection_schedule.service.HuCalendarGrid import _Entry, _spellings
+
+    def lists(**names: list[str]) -> dict[str, list[_Entry]]:
+        return {
+            kind: [_Entry(name, frozenset({0}), False) for name in listed]
+            for kind, listed in names.items()
+        }
+
+    ozd = lists(
+        mixed=["Mekcsey István út", "Gál völgye út", "Muskátli utca", "Nap utca"],
+        selective=["Mekcsey István út", "Muskátli út", "Nefelejcs utca"],
+        green=["Mekcsey út", "Gálvölgye út", "Muskátli utca", "Nefelejts utca"],
+    )
+    assert _spellings(ozd, "Mekcsey út") == {
+        "mixed": "Mekcsey István út",
+        "selective": "Mekcsey István út",
+    }
+    assert _spellings(ozd, "gal volgye ut") == {"green": "Gálvölgye út"}
+    assert _spellings(ozd, "Muskátli út") == {
+        "mixed": "Muskátli utca",
+        "green": "Muskátli utca",
+    }
+    assert _spellings(ozd, "Nefelejcs utca") == {"green": "Nefelejts utca"}
+    assert _spellings(ozd, "Nincsilyen utca") == {}
+    # One list prints both, or two names could be meant: they stay apart.
+    two = lists(mixed=["Géza út", "Géza utca"], green=["Géza utca"])
+    assert _spellings(two, "Géza út") == {}
+    both = lists(mixed=["Petőfi út"], green=["Petőfi Sándor út", "Petőfi utca"])
+    assert _spellings(both, "Petőfi út") == {}
+    # Other places of the name.
+    apart = lists(mixed=["Rózsadombi utca"], green=["Rózsadombi főút", "Rózsa tér"])
+    assert _spellings(apart, "Rózsadombi utca") == {}
+    stairs = lists(mixed=["Sziklástető 1"], green=["Sziklástető 2"])
+    assert _spellings(stairs, "Sziklástető 1") == {}
+
+
 def test_text_pages_read_like_pypdfs():
     from io import BytesIO
 
@@ -4099,38 +4136,64 @@ def test_stkh_links_are_this_half_year_and_next_year_without_bulky_waste() -> No
     ]
 
 
-def test_street_spelled_differently_in_the_lists_of_one_calendar_is_one() -> None:
-    from waste_collection_schedule.service.HuCalendarGrid import _Entry, _spellings
-
-    def lists(**names: list[str]) -> dict[str, list[_Entry]]:
-        return {
-            kind: [_Entry(name, frozenset({0}), False) for name in listed]
-            for kind, listed in names.items()
-        }
-
-    ozd = lists(
-        mixed=["Mekcsey István út", "Gál völgye út", "Muskátli utca", "Nap utca"],
-        selective=["Mekcsey István út", "Muskátli út", "Nefelejcs utca"],
-        green=["Mekcsey út", "Gálvölgye út", "Muskátli utca", "Nefelejts utca"],
+def _bulky_page(year: int, *rows: tuple[str, str], status: int = 200):
+    cells = "".join(f"<tr><td>{a}</td><td><p>{b}</p></td></tr>" for a, b in rows)
+    return SimpleNamespace(
+        status_code=status,
+        url="https://mohubudapest.hu/ii-keruleti-lomtalanitasi-korzetek.html",
+        text=f"<table><tr><td>Lomkikészítés napja {year} - II. kerület</td></tr>{cells}</table>",
+        raise_for_status=lambda: None,
     )
-    assert _spellings(ozd, "Mekcsey út") == {
-        "mixed": "Mekcsey István út",
-        "selective": "Mekcsey István út",
-    }
-    assert _spellings(ozd, "gal volgye ut") == {"green": "Gálvölgye út"}
-    assert _spellings(ozd, "Muskátli út") == {
-        "mixed": "Muskátli utca",
-        "green": "Muskátli utca",
-    }
-    assert _spellings(ozd, "Nefelejcs utca") == {"green": "Nefelejts utca"}
-    assert _spellings(ozd, "Nincsilyen utca") == {}
-    # One list prints both, or two names could be meant: they stay apart.
-    two = lists(mixed=["Géza út", "Géza utca"], green=["Géza utca"])
-    assert _spellings(two, "Géza út") == {}
-    both = lists(mixed=["Petőfi út"], green=["Petőfi Sándor út", "Petőfi utca"])
-    assert _spellings(both, "Petőfi út") == {}
-    # Other places of the name.
-    apart = lists(mixed=["Rózsadombi utca"], green=["Rózsadombi főút", "Rózsa tér"])
-    assert _spellings(apart, "Rózsadombi utca") == {}
-    stairs = lists(mixed=["Sziklástető 1"], green=["Sziklástető 2"])
-    assert _spellings(stairs, "Sziklástető 1") == {}
+
+
+def _bulky_days(page, sector=None):
+    from waste_collection_schedule.service.MohuBpBulky import BulkyDaysParser
+
+    source = SimpleNamespace(params={"bulky_sector": sector})
+    return [r["collectionDate"] for r in BulkyDaysParser()(page, source)]
+
+
+def test_budapest_bulky_waste_is_the_day_of_the_sector() -> None:
+    page = _bulky_page(
+        2027, ("3. körzet:", "augusztus 6., péntek"), ("4. körzet:", "május 13, szerda")
+    )
+    assert _bulky_days(page, "3") == ["2027-08-06"]
+    assert _bulky_days(page, "04. körzet") == ["2027-05-13"]
+    assert _bulky_days(page) == []
+    with pytest.raises(SourceArgumentNotFoundWithSuggestions) as error:
+        _bulky_days(page, "12")
+    assert list(error.value.suggestions) == ["3", "4"]
+
+
+def test_budapest_bulky_waste_of_an_undivided_district_needs_no_sector() -> None:
+    page = _bulky_page(2027, ("V. kerület:", "február 26., péntek"))
+    assert _bulky_days(page) == _bulky_days(page, "1") == ["2027-02-26"]
+
+
+def test_budapest_weekly_collections_survive_without_a_bulky_waste_page() -> None:
+    assert _bulky_days(_bulky_page(2027), "3") == []
+    assert _bulky_days(_bulky_page(2027, status=404), "3") == []
+    partial = _bulky_page(
+        2027, ("1. körzet:", "május 13, csütörtök"), ("2. körzet:", "később")
+    )
+    assert _bulky_days(partial, "2") == []
+
+
+def test_budapest_bulky_waste_page_is_asked_only_where_it_can_answer() -> None:
+    from waste_collection_schedule.service import MohuBpBulky as bulky
+
+    assert bulky.page_url("1114").endswith("/xi-keruleti-lomtalanitasi-korzetek.html")
+    assert bulky.is_wanted(district="1114", bulky_sector="2")
+    assert not bulky.is_wanted(district="1114")
+    assert bulky.is_wanted(district="1052")
+    assert not bulky.is_wanted(district="1007", bulky_sector="2")
+    assert not bulky.is_wanted(district="2000", bulky_sector="2")
+
+
+def test_together_joins_the_responses_of_its_retrievers() -> None:
+    together = retrievers.Together(
+        lambda source: ["january", "february"],
+        lambda source: None,
+        lambda source: "bulky",
+    )
+    assert together(None) == ["january", "february", "bulky"]

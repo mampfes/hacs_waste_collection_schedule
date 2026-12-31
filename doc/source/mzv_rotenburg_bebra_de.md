@@ -41,4 +41,4 @@ waste_collection_schedule:
 
 ## How to get the source arguments
 
-Der Ort muss genau wie im `ort`-URL-Parameter der Links auf https://www.mzv-rotenburg-bebra.de//webapp.html geschrieben werden (z.B. `rote`, `bebra`). yellow_route / paper_route filtern nach Sammelroute, falls der Ort mehrere Routen hat.
+Der Ort muss genau wie im `ort`-URL-Parameter der Links auf https://www.mzv-rotenburg-bebra.de/webkalender.php geschrieben werden (z.B. `rote`, `bebra`). yellow_route / paper_route filtern nach Sammelroute, falls der Ort mehrere Routen hat.

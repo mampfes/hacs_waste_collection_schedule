@@ -1450,6 +1450,14 @@
     },
     "urls": {}
   },
+  "reithia_at": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/reithia_at.md",
+    "howto": {
+      "de": "Gib Straße und Hausnummer so ein, wie sie im Müllkalender von Reith im Alpbachtal stehen.",
+      "en": "Enter your street and house number as they appear in the Reith im Alpbachtal waste calendar."
+    },
+    "urls": {}
+  },
   "rohrbach_lafnitz_at": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/rohrbach_lafnitz_at.md",
     "howto": {},
@@ -2933,6 +2941,14 @@
     },
     "urls": {}
   },
+  "asg_wesel_de": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/asg_wesel_de.md",
+    "howto": {
+      "de": "Geben Sie Straße und Hausnummer so ein, wie sie in der Stadt-App Wesel (https://app.wesel.de) aufgeführt sind.",
+      "en": "Enter your street and house number as listed in the Stadt Wesel app (https://app.wesel.de)."
+    },
+    "urls": {}
+  },
   "asr_chemnitz_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/asr_chemnitz_de.md",
     "howto": {},
@@ -3580,6 +3596,14 @@
     "howto": {},
     "urls": {}
   },
+  "neunkirchen_de": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/neunkirchen_de.md",
+    "howto": {
+      "de": "Gib deine Straße so an, wie sie im Straßenverzeichnis des Abfuhrkalenders (PDF) auf https://www.neunkirchen.de/abfuhrkalender steht. Ist eine Straße dort nach Hausnummern geteilt, gehören diese dazu, z. B. 'Kuchenbergstr. 1-201'.",
+      "en": "Enter your street as listed in the street directory of the calendar PDF on https://www.neunkirchen.de/abfuhrkalender. Where the directory splits a street by house numbers, include them, e.g. 'Kuchenbergstr. 1-201'."
+    },
+    "urls": {}
+  },
   "kwb_goslar_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/kwb_goslar_de.md",
     "howto": {
@@ -3796,7 +3820,7 @@
   "mzv_rotenburg_bebra_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/mzv_rotenburg_bebra_de.md",
     "howto": {
-      "de": "Der Ort muss genau wie im `ort`-URL-Parameter der Links auf https://www.mzv-rotenburg-bebra.de//webapp.html geschrieben werden (z.B. `rote`, `bebra`). yellow_route / paper_route filtern nach Sammelroute, falls der Ort mehrere Routen hat."
+      "de": "Der Ort muss genau wie im `ort`-URL-Parameter der Links auf https://www.mzv-rotenburg-bebra.de/webkalender.php geschrieben werden (z.B. `rote`, `bebra`). yellow_route / paper_route filtern nach Sammelroute, falls der Ort mehrere Routen hat."
     },
     "urls": {}
   },
@@ -4530,8 +4554,8 @@
   "mohu_bp_hu": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/mohu_bp_hu.md",
     "howto": {
-      "en": "Choose your district (its postcode, e.g. 1114), street and house number as the calendar at https://mohu.hu/hu/hulladeknaptar writes them. `verify` is no longer used.\n\nGarden waste is given from 1 March to 11 December.\n\nNot sure that this is your provider? Look it up by your settlement: https://mohu.hu/hu/teruleti-szolgaltato-kereso",
-      "hu": "Add meg a kerületedet (az irányítószámával, például 1114), az utcát és a házszámot úgy, ahogy a https://mohu.hu/hu/hulladeknaptar oldalon lévő naptár írja. A `verify` beállítást a forrás már nem használja.\n\nA zöldhulladék dátumai március 1. és december 11. között szerepelnek.\n\nNem vagy biztos benne, hogy ez a szolgáltatód? Keresd meg a településed alapján: https://mohu.hu/hu/teruleti-szolgaltato-kereso"
+      "en": "Choose your district (its postcode, e.g. 1114), street and house number as the calendar at https://mohu.hu/hu/hulladeknaptar writes them. `verify` is no longer used.\n\nGarden waste is given from 1 March to 11 December.\n\nFor the yearly bulky waste collection, enter the number of your sector ('körzet', e.g. 4). Choose your district on https://mohubudapest.hu/lomtalanitas-budapesten.html and find your address on its map. The sectors can change every year, so check the number when a new year's days are announced. The date is the day to put the waste out, after 18:00. Districts I and V have no sectors; leave the field empty there.\n\nNot sure that this is your provider? Look it up by your settlement: https://mohu.hu/hu/teruleti-szolgaltato-kereso",
+      "hu": "Add meg a kerületedet (az irányítószámával, például 1114), az utcát és a házszámot úgy, ahogy a https://mohu.hu/hu/hulladeknaptar oldalon lévő naptár írja. A `verify` beállítást a forrás már nem használja.\n\nA zöldhulladék dátumai március 1. és december 11. között szerepelnek.\n\nAz évi lomtalanításhoz add meg a lomtalanítási körzeted számát, például 4. A https://mohubudapest.hu/lomtalanitas-budapesten.html oldalon válaszd ki a kerületedet, és keresd meg a címedet a térképén. A körzetek évente változhatnak, ezért az új időpontok megjelenésekor nézd meg újra a számot. A dátum a lom kirakásának napja, 18 óra után. Az I. és az V. kerületben nincsenek körzetek, ott hagyd üresen a mezőt.\n\nNem vagy biztos benne, hogy ez a szolgáltatód? Keresd meg a településed alapján: https://mohu.hu/hu/teruleti-szolgaltato-kereso"
     },
     "urls": {}
   },
@@ -5737,10 +5761,11 @@
     },
     "urls": {}
   },
-  "ics_gorno_pl": {
-    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/ics/gorno_pl.md",
+  "gorno_pl": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/gorno_pl.md",
     "howto": {
-      "en": "Schedules are published by the municipality only as a PDF\n(<https://www.gorno.pl>, section \"Gospodarka odpadami komunalnymi\"), so the dates are\ntranscribed into community-maintained ICS files (one per collection area, covering\nall published years) in <https://github.com/adamszalapski/gorno-waste-ics>.\nPick the file for your village from the table and use its URL as the `url` parameter:\n`https://raw.githubusercontent.com/adamszalapski/gorno-waste-ics/main/ics/<file>`\n\n| Area | File |\n|-|-|\n| Cedzyna | `cedzyna.ics` |\n| Radlin | `radlin.ics` |\n| Leszczyny, Górno Osiedle | `leszczyny-gorno-osiedle.ics` |\n| Górno, Górno Parcele | `gorno-gorno-parcele.ics` |\n| Bęczków, Podmąchocice | `beczkow-podmachocice.ics` |\n| Krajno I, Krajno II, Krajno Parcele | `krajno.ics` |\n| Skorzeszyce, Krajno Zagórze | `skorzeszyce-krajno-zagorze.ics` |\n| Wola Jachowa, Górno Zawada | `wola-jachowa-gorno-zawada.ics` |\n| Cedzyna 44A, 44B, 44C | `cedzyna-44.ics` |\n"
+      "en": "Select your village. The dates are transcribed from the schedule the municipality publishes on https://www.gorno.pl; if they differ, the municipality's schedule is authoritative.",
+      "pl": "Wybierz swoją miejscowość z listy. Terminy są przepisane z harmonogramu, który gmina publikuje na https://www.gorno.pl; w razie różnic obowiązuje harmonogram gminy."
     },
     "urls": {}
   },
