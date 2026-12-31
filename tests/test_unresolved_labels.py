@@ -162,3 +162,17 @@ def test_the_unresolved_label_backlog_is_not_stale():
         f"{stale} no longer occur. Delete them from LABELS_AWAITING_VOCABULARY "
         "so the register reflects what is actually outstanding."
     )
+
+
+@pytest.mark.parametrize(
+    "label",
+    [
+        "Gelbe Tonne/Gelber Sack",
+        "Gelbe Tonne / Gelber Sack",
+    ],
+)
+def test_recyclables_resolves_gelbe_tonne_gelber_sack(label: str) -> None:
+    """Resolve reversed 'Gelbe Tonne/Gelber Sack' variants to RECYCLABLES."""
+    from waste_collection_schedule import waste_types as wt
+
+    assert wt.resolve(label) is wt.RECYCLABLES
