@@ -6,9 +6,10 @@ ZAH Hildesheim is supported by the generic [ICS](/doc/source/ics.md) source. For
 
 ## How to get the configuration arguments
 
-- Go to <https://www.zah-hildesheim.de/termine/> and select your location.
+- Go to <https://www.zah-hildesheim.de/termine/> and select your location (municipality, district, street).
 - Right-click on `Export Kalender` and copy link address.
-- Use this link as the `url` parameter.
+- Use this link as the `url` parameter. The `streetID` at the end of the URL identifies your street.
+- Note: The `{%Y}` placeholder is replaced with the current year. Around New Year the provider may only serve the upcoming year's calendar (e.g. 2027 while the current year is still 2026), so the feed can temporarily return no data. In that case either wait for the year to switch or temporarily pin the year in the URL (e.g. `year=2027`).
 
 ## Examples
 
@@ -21,4 +22,14 @@ waste_collection_schedule:
       args:
         regex: (.*)(?:\s\(verschoben\))
         url: https://hildesheim.abfuhrkalender.de/ICalendar/Index.aspx?year={%Y}&streetID=5065
+```
+### Bockenem, Ortsteil Bockenem, Ahornweg
+
+```yaml
+waste_collection_schedule:
+  sources:
+    - name: ics
+      args:
+        regex: (.*)(?:\s\(verschoben\))
+        url: https://hildesheim.abfuhrkalender.de/ICalendar/Index.aspx?year={%Y}&streetID=35
 ```
