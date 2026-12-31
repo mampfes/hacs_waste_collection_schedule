@@ -13,6 +13,7 @@ body:
         1. Open the **Calendar** tab in Home Assistant — do your collection events appear there?
         2. If yes, the source is working. The issue is in your sensor configuration.
         3. Make sure your sensor `type` values match the calendar event names **exactly** (case-sensitive).
+        4. Does your provider list collection dates **from today onwards**? The integration does not show past dates. If no new dates are published yet (common around the turn of the year), sensors show "unknown" and setup reports an empty response. The dates appear automatically once the provider publishes them.
 
         **If the calendar is empty or the source itself is erroring, please use the [Source Defect](https://github.com/mampfes/hacs_waste_collection_schedule/issues/new?template=SOURCE-DEFECT.yml) template instead.**
   - type: dropdown
@@ -63,6 +64,8 @@ body:
       label: Checklist
       options:
         - label: I have checked the Calendar tab to see if events appear
+          required: true
+        - label: I opened the provider's website or calendar link today and it shows collection dates from today onwards
           required: true
         - label: I have verified that my sensor `type` values match the calendar event names exactly
           required: true
