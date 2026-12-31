@@ -132,6 +132,7 @@ from waste_collection_schedule.service.HuStreetTable import (
     read_script_table,
     read_search_table,
     read_sheet_table,
+    read_weekday_list,
     read_zone_list,
 )
 from waste_collection_schedule.service.ICS import IcsEvent
@@ -6216,6 +6217,15 @@ _PRINTED_DAYS = re.compile(
 )
 
 
+# SZOVA: "Vegyes hulladékgyűjtés hétfő- kedd-szerda-csütörtök-péntek - napok
+# utcánkénti besorolása https://szova.hu/": all the days the streets are spread
+# over, not one street's.
+_BY_STREET_LIST = re.compile(
+    r"vegyes\s+hulladékgyűjtés[\s\w,–-]{0,80}napok\s+utcánkénti\s+besorolása",
+    re.IGNORECASE,
+)
+
+
 def _refers_to_plan(text: str) -> bool:
     """A mixed line that names no weekday, only a route plan published apart.
 
@@ -6225,6 +6235,8 @@ def _refers_to_plan(text: str) -> bool:
     """
     match = _MIXED_DAY.search(text)
     note = _MIXED_DAY_END.split(match[1], maxsplit=1)[0] if match else ""
+    if _BY_STREET_LIST.search(text):
+        return True
     return bool(re.search("járatterv|utcaszintű", note)) and not _weekdays_in(note)
 
 
@@ -8694,7 +8706,11 @@ class GridCalendarParser(Parser["list[IcsEvent]"]):
                         columns = read_column_table(layout)
                         rows = None
                         if not columns:
-                            rows = read_row_table(layout) or read_mark_table(layout)
+                            rows = (
+                                read_row_table(layout)
+                                or read_mark_table(layout)
+                                or read_weekday_list(layout)
+                            )
                         read = columns or rows or read_day_table(layout)
                         stated = bool(columns or rows)
                         reads.append((read, lines, stated, bool(columns)))
