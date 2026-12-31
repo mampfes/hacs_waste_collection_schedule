@@ -697,6 +697,52 @@ class TestDateParsers:
         parser = next_weekday("%d %B", on_or_after=datetime.date(2026, 7, 1))
         assert parser("10 January") == datetime.date(2027, 1, 10)
 
+    @pytest.mark.parametrize(
+        "on_or_after",
+        [
+            datetime.date(2028, 2, 20),
+            datetime.date(2028, 2, 29),
+            datetime.date(2027, 12, 1),  # rolls into the leap year
+            datetime.date(2028, 3, 1),  # just past, and 2029 has no 29 February
+        ],
+    )
+    def test_next_weekday_day_month_leap_day(self, on_or_after):
+        from waste_collection_schedule.date_parsers import next_weekday
+
+        parser = next_weekday("%A %d %B", on_or_after=on_or_after)
+        assert parser("Tuesday 29 February") == datetime.date(2028, 2, 29)
+
+    @pytest.mark.parametrize(
+        ("on_or_after", "text", "expected"),
+        [
+            # Common year
+            ((2026, 2, 28), "28 February", (2026, 2, 28)),
+            ((2026, 3, 1), "28 February", (2027, 2, 28)),
+            ((2026, 2, 28), "1 March", (2026, 3, 1)),
+            ((2026, 12, 31), "31 December", (2026, 12, 31)),
+            ((2026, 12, 31), "1 January", (2027, 1, 1)),
+            # Leap year
+            ((2028, 2, 29), "28 February", (2029, 2, 28)),
+            ((2028, 2, 29), "1 March", (2028, 3, 1)),
+            ((2028, 1, 1), "31 December", (2028, 12, 31)),
+            ((2028, 1, 1), "1 January", (2028, 1, 1)),
+        ],
+    )
+    def test_next_weekday_day_month_boundaries(self, on_or_after, text, expected):
+        from waste_collection_schedule.date_parsers import next_weekday
+
+        parser = next_weekday("%d %B", on_or_after=datetime.date(*on_or_after))
+        assert parser(text) == datetime.date(*expected)
+
+    @pytest.mark.parametrize("text", ["29 February", "2026-07-10"])
+    def test_next_weekday_day_month_unparsable_raises(self, text):
+        from waste_collection_schedule.date_parsers import next_weekday
+
+        # Neither 2026 nor 2027 is a leap year.
+        parser = next_weekday("%d %B", on_or_after=datetime.date(2026, 7, 1))
+        with pytest.raises(ValueError, match="does not match"):
+            parser(text)
+
     def test_next_weekday_rejects_fmt_with_year(self):
         from waste_collection_schedule.date_parsers import next_weekday
 

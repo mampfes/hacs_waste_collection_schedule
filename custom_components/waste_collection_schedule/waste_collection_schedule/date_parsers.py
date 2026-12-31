@@ -125,17 +125,21 @@ class DateParserNextWeekday(DateParser):
                 raise ValueError(f"Unrecognised weekday name: {date_str!r}")
             return recurrence.next_weekday(weekday, on_or_after=base)
 
-        parsed = datetime.datetime.strptime(date_str, self.fmt)
+        past = None
         for year in (base.year, base.year + 1):
             try:
-                candidate = parsed.replace(year=year).date()
+                candidate = datetime.datetime.strptime(
+                    f"{date_str} {year}", f"{self.fmt} %Y"
+                ).date()
             except ValueError:
                 continue  # e.g. 29 February in a non-leap year
             if candidate >= base:
                 return candidate
-        # Shouldn't normally be reached (next year's candidate is always >=
-        # base), but fall back to this year's date rather than raising.
-        return parsed.replace(year=base.year).date()
+            past = candidate
+        if past is None:
+            raise ValueError(f"{date_str!r} does not match {self.fmt!r}")
+        # Only 29 February gets here, once it has passed: next year has none.
+        return past
 
 
 class DateParserInCurrentYear(DateParser):
