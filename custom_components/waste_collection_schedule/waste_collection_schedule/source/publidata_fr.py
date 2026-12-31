@@ -33,6 +33,7 @@ class Source(BaseSource):
         wt.GLASS,
         wt.PAPER,
         wt.ORGANIC,
+        wt.FOOD_WASTE,
     ]
 
     REGIONS = (
@@ -194,6 +195,11 @@ class Source(BaseSource):
         "SIAVED, Verchain-Maugré": {
             "address": "2 place du 8 mai",
             "insee_code": "59610",
+            "instance_id": 1067,
+        },
+        "SIAVED, Valenciennes (food waste)": {
+            "address": "rue Jean Jaurès",
+            "insee_code": "59606",
             "instance_id": 1067,
         },
         "Sud Sainte Baume, Saint-Cyr-sur-Mer": {
