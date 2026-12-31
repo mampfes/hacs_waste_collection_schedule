@@ -119,10 +119,10 @@ def ca_bundle(extra_pem: str) -> str:
         path = _bundles.get(key)
         if path is not None and os.path.exists(path):
             return path
-        with open(certifi.where(), encoding="ascii") as f:
+        with open(certifi.where(), encoding="utf-8") as f:
             roots = f.read()
         fd, path = tempfile.mkstemp(prefix="wcs_ca_", suffix=".pem")
-        with os.fdopen(fd, "w", encoding="ascii") as f:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
             f.write(roots)
             f.write("\n")
             f.write(extra_pem)
