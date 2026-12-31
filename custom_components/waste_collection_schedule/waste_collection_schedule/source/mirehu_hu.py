@@ -26,6 +26,7 @@ from waste_collection_schedule.exceptions import (
     SourceArgAmbiguousWithSuggestions,
     SourceArgumentNotFoundWithSuggestions,
 )
+from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import RowTransformer
 
 _API = "https://mirehu.bluespot.hu/api"
@@ -148,7 +149,7 @@ class Source(BaseSource):
             "enter the settlement, the street (with its type, e.g. 'Akác utca') "
             "and the house number as offered there. Accents are optional for the "
             "settlement and the street; the house number must be one of the listed "
-            "values (e.g. '12', '104-108', '135/1')."
+            "values (e.g. '12', '104-108', '135/1')." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "Keresd meg a címedet a https://mirehu.bluespot.hu/waste_calendar "
@@ -156,6 +157,7 @@ class Source(BaseSource):
             "„Akác utca”) és a házszámot úgy, ahogy ott felkínálja. A településnél és "
             "az utcánál az ékezetek elhagyhatók. A házszám csak a listában szereplő "
             "értékek egyike lehet, például „12”, „104-108” vagy „135/1”."
+            + PROVIDER_FINDER["hu"]
         ),
     }
 

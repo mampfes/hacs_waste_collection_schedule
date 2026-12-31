@@ -36,6 +36,7 @@ from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import district, municipality, street
 from waste_collection_schedule.exceptions import SourceArgumentException
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
 
 _CALENDARS_URL = "https://kisalfoldikhk.hu/hulladeknaptarak/"
@@ -138,7 +139,7 @@ class Source(BaseSource):
             "Csorna, Levél and Rajka enter 'Street' as listed on the provider's "
             "'utca bontásban' page of the town (an undated list) to add the mixed "
             "waste dates, e.g. Levél 'Akácos'. In Rajka this is required and only "
-            "mixed waste is returned."
+            "mixed waste is returned." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a "
@@ -149,7 +150,7 @@ class Source(BaseSource):
             "a vegyes hulladék dátumaihoz töltsd ki az „Utca” mezőt is, úgy, ahogy a "
             "szolgáltató „utca bontásban” oldalán áll (ezen a listán nincs dátum), "
             "például Levélen „Akácos”. Rajkán ez kötelező, és ott csak a vegyes "
-            "hulladék dátumai jelennek meg."
+            "hulladék dátumai jelennek meg." + PROVIDER_FINDER["hu"]
         ),
     }
 

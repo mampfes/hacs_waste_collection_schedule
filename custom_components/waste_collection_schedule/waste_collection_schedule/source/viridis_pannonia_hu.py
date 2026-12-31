@@ -36,6 +36,7 @@ from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import district, municipality
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
 
 _CALENDARS_URL = "https://www.nfv-pannonia.hu/aktualis/hulladekszallitasi-naptarak/"
@@ -90,6 +91,7 @@ class Source(BaseSource):
             "városrész; Déli városrész' or 'Déli és Északi városrész; Északi "
             "városrész', the second name giving your mixed waste day). "
             "Nagykanizsa has a street-dependent schedule and is not supported."
+            + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a "
@@ -101,6 +103,7 @@ class Source(BaseSource):
             "városrész; Déli városrész” vagy „Déli és Északi városrész; Északi "
             "városrész”; a második név adja meg a vegyes hulladék napját. "
             "Nagykanizsát a forrás nem kezeli, mert ott utcánként más a rend."
+            + PROVIDER_FINDER["hu"]
         ),
     }
 

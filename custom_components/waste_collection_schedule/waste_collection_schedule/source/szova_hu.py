@@ -26,6 +26,7 @@ from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import district, municipality
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
 
 _CALENDARS_URL = (
@@ -85,7 +86,7 @@ class Source(BaseSource):
             "district in full in 'District', from '1. körzet' to '9. körzet'; "
             "the streets of each district are listed on the last pages of the "
             "Szombathely calendar linked on https://szova.hu. Mixed waste "
-            "days are not returned for Szombathely."
+            "days are not returned for Szombathely." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "Írd be a települést: „Szombathely”, „Táplánszentkereszt” vagy "
@@ -93,7 +94,7 @@ class Source(BaseSource):
             "mezőbe a körzeted teljes nevét is írd be, „1. körzet” és „9. körzet” "
             "között. A körzetek utcáit a https://szova.hu oldalon lévő szombathelyi "
             "naptár utolsó oldalai sorolják fel. Szombathelynél a vegyes hulladék "
-            "dátumai nem jelennek meg."
+            "dátumai nem jelennek meg." + PROVIDER_FINDER["hu"]
         ),
     }
 

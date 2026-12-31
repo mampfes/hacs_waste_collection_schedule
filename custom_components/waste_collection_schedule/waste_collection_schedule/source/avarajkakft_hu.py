@@ -34,6 +34,7 @@ from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import district, municipality, street
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
 
 _CALENDARS_URL = (
@@ -126,7 +127,7 @@ class Source(BaseSource):
             "Ajka's mixed waste days enter 'Street' exactly as printed in the "
             "'Ajka - vegyes, háztartási hulladék' table (an undated list), "
             "including '(egyéni)', '(társasházak)' or a house range, e.g. "
-            "'Ady Endre utca' or 'Alkotmány utca (egyéni)'."
+            "'Ady Endre utca' or 'Alkotmány utca (egyéni)'." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a https://www.avarajkakft.hu oldalon a "
@@ -141,7 +142,7 @@ class Source(BaseSource):
             "„Ajka - vegyes, háztartási hulladék” táblázatban áll (ezen a listán "
             "nincs dátum), az „(egyéni)” vagy „(társasházak)” jelöléssel, illetve a "
             "házszámokkal együtt, például „Ady Endre utca” vagy „Alkotmány utca "
-            "(egyéni)”."
+            "(egyéni)”." + PROVIDER_FINDER["hu"]
         ),
     }
 

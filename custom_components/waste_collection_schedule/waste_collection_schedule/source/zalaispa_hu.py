@@ -36,6 +36,7 @@ from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import district, municipality
 from waste_collection_schedule.exceptions import SourceArgumentException
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
 
 _CALENDARS_URL = (
@@ -125,7 +126,7 @@ class Source(BaseSource):
             "is included, also outside the service period that the last two "
             "print for holiday home owners (April to September). Keszthely "
             "publishes its schedule as rules with a street list and is not "
-            "supported."
+            "supported." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a "
@@ -138,6 +139,7 @@ class Source(BaseSource):
             "azon az időszakon kívül is, amelyet az utóbbi kettő a "
             "nyaralótulajdonosoknak ad meg (áprilistól szeptemberig). Keszthelyt a "
             "forrás nem kezeli, mert ott a rend szabályokból és utcajegyzékből áll."
+            + PROVIDER_FINDER["hu"]
         ),
     }
 

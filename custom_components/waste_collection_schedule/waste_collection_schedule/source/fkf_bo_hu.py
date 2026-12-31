@@ -4,6 +4,7 @@ from waste_collection_schedule import date_parsers, parsers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import boolean, street
+from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.service.OctoberCms import handler
 from waste_collection_schedule.transformers import RowTransformer
 
@@ -43,13 +44,13 @@ class Source(BaseSource):
         "en": (
             "Enter the street as the calendar's street list at "
             "https://www.mohubudapest.hu/hulladeknaptar-budaors writes it. "
-            "`ssl_verify` is no longer used."
+            "`ssl_verify` is no longer used." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "Az utcát úgy írd be, ahogy a "
             "https://www.mohubudapest.hu/hulladeknaptar-budaors oldalon lévő naptár "
             "utcalistájában szerepel. Az `ssl_verify` beállítást a forrás már nem "
-            "használja."
+            "használja." + PROVIDER_FINDER["hu"]
         ),
     }
 

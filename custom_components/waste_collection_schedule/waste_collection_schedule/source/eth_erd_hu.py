@@ -7,6 +7,7 @@ from waste_collection_schedule.service.EthErdCalendar import (
     CalendarParser,
     CalendarRetriever,
 )
+from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import JsonTransformer
 
 
@@ -36,6 +37,7 @@ class Source(BaseSource):
             "number, enter the full name with the numbers (e.g. 'Áfonya utca (1-15, "
             "2-24)'). If the street is not found, the error message lists the valid "
             "names. The calendars are at https://eth-erd.hu/hulladeknaptar/."
+            + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "Írd be a várost vagy települést (Érd, Diósd, Ráckeresztúr, Sóskút vagy "
@@ -44,7 +46,7 @@ class Source(BaseSource):
             "házszám szerint megosztja az utcát, a teljes nevet írd be a számokkal "
             "együtt, például „Áfonya utca (1-15, 2-24)”. Ha az utca nem található, a "
             "hibaüzenet felsorolja a jó neveket. A naptárak itt vannak: "
-            "https://eth-erd.hu/hulladeknaptar/."
+            "https://eth-erd.hu/hulladeknaptar/." + PROVIDER_FINDER["hu"]
         ),
     }
 

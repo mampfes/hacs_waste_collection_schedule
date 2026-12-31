@@ -31,6 +31,7 @@ from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import municipality
 from waste_collection_schedule.service import LentiCalendar as lenti
+from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
 
 _PAGE_URL = "https://www.lentihuke.hu/szallitasi_naptar/oldal/14_"
@@ -98,7 +99,7 @@ class Source(BaseSource):
             "https://www.lentihuke.hu/szallitasi_naptar/oldal/14_ (accents "
             "optional, e.g. 'Alsószenterzsébet'). The parts of Lenti are listed "
             "on their own: 'Lenti', 'Lentikápolna', 'Lentiszombathely', "
-            "'Bárszentmihályfa', 'Máhomfa', 'Mumor'."
+            "'Bárszentmihályfa', 'Máhomfa', 'Mumor'." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a "
@@ -106,7 +107,7 @@ class Source(BaseSource):
             "listájában szerepel (az ékezetek elhagyhatók), például "
             "„Alsószenterzsébet”. Lenti részei külön szerepelnek a listában: „Lenti”, "
             "„Lentikápolna”, „Lentiszombathely”, „Bárszentmihályfa”, „Máhomfa”, "
-            "„Mumor”."
+            "„Mumor”." + PROVIDER_FINDER["hu"]
         ),
     }
 

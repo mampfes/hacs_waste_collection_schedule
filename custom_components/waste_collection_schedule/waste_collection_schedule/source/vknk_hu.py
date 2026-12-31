@@ -27,6 +27,7 @@ from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import district, municipality
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
 
 _CALENDARS_URL = "https://vknk.hu/hulladeknaptar-szelektiv/"
@@ -92,6 +93,7 @@ class Source(BaseSource):
             "'Kálvária városrész', 'Kismező városrész' or 'Loncsos városrész'); "
             "leave it empty elsewhere. No mixed waste dates are returned for "
             "Alsóváros and Pétfürdő, which have two mixed waste days."
+            + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a "
@@ -101,7 +103,7 @@ class Source(BaseSource):
             "városrész”, „Inota városrész”, „Kálvária városrész”, „Kismező városrész” "
             "vagy „Loncsos városrész”. Máshol hagyd üresen. Alsóvárosban és Pétfürdőn "
             "a vegyes hulladék dátumai nem jelennek meg, mert ott két vegyes "
-            "hulladékos nap van."
+            "hulladékos nap van." + PROVIDER_FINDER["hu"]
         ),
     }
 

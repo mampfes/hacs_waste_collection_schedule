@@ -28,6 +28,7 @@ from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import dropdown, street
 from waste_collection_schedule.field_terms import GREEN_BIN_VOLUME
 from waste_collection_schedule.service import GodCalendar as god
+from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
 
 _CALENDAR = re.compile(r"naptar[^/]*?(20\d\d)[^/]*\.pdf$", re.IGNORECASE)
@@ -113,7 +114,7 @@ class Source(BaseSource):
             "house number, enter the whole name of your part, e.g. 'Béke út 1-20. és "
             "2-24.'; if you enter the street alone, the error message lists the "
             "parts. Also choose the size of your garden waste bin: the 240 litre one "
-            "is emptied less often."
+            "is emptied less often." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "Az utcát úgy írd be, ahogy a https://godihulladek.hu/nyomtatvany/ "
@@ -123,6 +124,7 @@ class Source(BaseSource):
             "részed teljes nevét írd be, például „Béke út 1-20. és 2-24.”. Ha csak az "
             "utcát írod be, a hibaüzenet felsorolja a részeit. Válaszd ki a "
             "zöldhulladékos kukád méretét is: a 240 litereset ritkábban ürítik."
+            + PROVIDER_FINDER["hu"]
         ),
     }
 

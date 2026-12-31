@@ -12,6 +12,7 @@ from waste_collection_schedule.exceptions import (
     SourceArgumentNotFoundWithSuggestions,
 )
 from waste_collection_schedule.service import HuWasteCalendar as hu
+from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
 
 _BASE_URL = "https://www.siokom.hu"
@@ -153,14 +154,14 @@ class Source(BaseSource):
             "district name exactly as listed (e.g. 'Balatonvilágos', "
             "'Siófok Cs-v', 'Zamárdi Kőhegy'). Use the short name, not the "
             "neighbourhood description under Siófok rows. There is no street "
-            "selector."
+            "selector." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "Nyisd meg a https://www.siokom.hu/jaratterv/ oldalt, és a település vagy "
             "a körzet nevét pontosan úgy másold át, ahogy ott szerepel, például "
             "„Balatonvilágos”, „Siófok Cs-v” vagy „Zamárdi Kőhegy”. A rövid nevet írd "
             "be, ne a siófoki sorok alatti leírást a városrészekről. Utcát nem kell "
-            "megadnod."
+            "megadnod." + PROVIDER_FINDER["hu"]
         ),
     }
 

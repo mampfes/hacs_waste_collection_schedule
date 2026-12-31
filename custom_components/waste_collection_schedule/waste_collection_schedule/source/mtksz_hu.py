@@ -34,6 +34,7 @@ from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import district, municipality
 from waste_collection_schedule.service import HuDayGrid as grid
+from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
 
 _HOME_URL = "https://mtksz.hu/"
@@ -123,14 +124,14 @@ class Source(BaseSource):
             "https://mtksz.hu (accents optional, e.g. 'Kéthely'). Leave 'District' "
             "empty except in Marcali: there enter the mark of your mixed waste days, "
             "'T' (blocks of flats, Monday and Friday), '1' (Tuesday), '2' "
-            "(Wednesday) or '3' (Thursday)."
+            "(Wednesday) or '3' (Thursday)." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a https://mtksz.hu oldalon a „Gyűjtési "
             "naptárak” alatt szerepel (az ékezetek elhagyhatók), például „Kéthely”. "
             "A „Körzet” mezőt csak Marcaliban töltsd ki, a vegyes hulladék napjának "
             "jelével: „T” (társasház, hétfő és péntek), „1” (kedd), „2” (szerda) "
-            "vagy „3” (csütörtök)."
+            "vagy „3” (csütörtök)." + PROVIDER_FINDER["hu"]
         ),
     }
 

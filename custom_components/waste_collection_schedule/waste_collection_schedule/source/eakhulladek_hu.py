@@ -42,6 +42,7 @@ from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import house_number, municipality, street
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
 
 _SETTLEMENTS_URL = "https://www.eakhulladek.hu/ugyfelszolgalat/telepulesek"
@@ -127,7 +128,7 @@ class Source(BaseSource):
             "printed in the calendar's street list: it adds the mixed waste dates "
             "and in many towns the recyclables and garden waste dates. Where the "
             "list splits your street by house number or side, also enter 'House "
-            "number' (e.g. Nyírbátor 'Széchenyi u.' 43)."
+            "number' (e.g. Nyírbátor 'Széchenyi u.' 43)." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a "
@@ -138,7 +139,7 @@ class Source(BaseSource):
             "megjelennek a vegyes hulladék dátumai, sok településen pedig a szelektív "
             "és a zöldhulladék dátumai is. Ha a jegyzék házszám vagy oldal szerint "
             "megosztja az utcádat, a „Házszám” mezőt is töltsd ki (például Nyírbátor, "
-            "„Széchenyi u.”, 43)."
+            "„Széchenyi u.”, 43)." + PROVIDER_FINDER["hu"]
         ),
     }
 

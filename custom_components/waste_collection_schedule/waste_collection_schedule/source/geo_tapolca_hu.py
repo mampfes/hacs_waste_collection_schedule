@@ -39,6 +39,7 @@ from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import district, municipality, street
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
 
 _CALENDARS_URL = "https://geo-tapolca.hu/hulladeknaptarak"
@@ -111,6 +112,7 @@ class Source(BaseSource):
             "blocks of flats). Households in Tapolca with their own small "
             "recycling bin can enter 'District' 'Kiskukás rendszer' to get its "
             "recyclables dates; the recycling islands have no printed days."
+            + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a https://geo-tapolca.hu/hulladeknaptarak "
@@ -122,6 +124,7 @@ class Source(BaseSource):
             "napjai, nem a társasházi konténereké). Ha Tapolcán saját kis szelektív "
             "kukád van, írd a „Körzet” mezőbe: „Kiskukás rendszer”, és megkapod a "
             "szelektív dátumait. A szelektív szigetekhez a naptár nem ad meg napokat."
+            + PROVIDER_FINDER["hu"]
         ),
     }
 

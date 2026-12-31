@@ -47,6 +47,7 @@ from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import district, municipality, street
 from waste_collection_schedule.exceptions import SourceArgumentNotFoundWithSuggestions
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
 
 _HOME_URL = "https://mohumiskolc.hu/"
@@ -159,7 +160,7 @@ class Source(BaseSource):
             "In Abasár and Bélapátfalva the "
             "mixed waste day depends on the street: enter the street as printed "
             "in the calendar's street list (e.g. 'Aba tér') to add the mixed "
-            "waste dates."
+            "waste dates." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a https://mohumiskolc.hu oldalon, az idei "
@@ -175,7 +176,7 @@ class Source(BaseSource):
             "bennük, nem kapnak vegyes dátumot. Máshol hagyd üresen a „Körzet” mezőt. "
             "Abasáron és Bélapátfalván a vegyes hulladék napja utcánként más: a "
             "dátumokhoz add meg az utcát úgy, ahogy a naptár utcajegyzékében áll, "
-            "például „Aba tér”."
+            "például „Aba tér”." + PROVIDER_FINDER["hu"]
         ),
     }
 

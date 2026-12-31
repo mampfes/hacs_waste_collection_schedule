@@ -55,6 +55,7 @@ from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import district, municipality, street
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
 
 _HOME_URL = "https://nhszszolnok.hu/"
@@ -197,7 +198,7 @@ class Source(BaseSource):
             "district rows, give 'District' too. Szolnok: enter 'Street' as the "
             "'Utcakereső' on the site prints it (e.g. 'Sándor utca'; an undated "
             "list). Tószeg's green waste dates "
-            "are not returned."
+            "are not returned." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a https://nhszszolnok.hu oldal "
@@ -221,7 +222,7 @@ class Source(BaseSource):
             "„Alma út”); ha a településen körzetek is vannak, a „Körzet” is kell. "
             "Szolnokon az „Utca” mezőt úgy töltsd ki, ahogy az oldal „Utcakereső” "
             "része írja, például „Sándor utca” (ezen a listán nincs dátum). Tószegen "
-            "a zöldhulladék dátumai nem jelennek meg."
+            "a zöldhulladék dátumai nem jelennek meg." + PROVIDER_FINDER["hu"]
         ),
     }
 

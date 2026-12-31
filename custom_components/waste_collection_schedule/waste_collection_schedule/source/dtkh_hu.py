@@ -50,6 +50,7 @@ from waste_collection_schedule.parsers import (
 from waste_collection_schedule.preprocessors import GridBlock, PdfRoundMonthGrid
 from waste_collection_schedule.service import DtkhTownCalendar as towns
 from waste_collection_schedule.service import KecskemetCalendar as kecskemet
+from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
 
 GENERAL = "Vegyes hulladék"
@@ -537,7 +538,7 @@ class Source(BaseSource):
             "enter your street.\n\n"
             "Not supported: Szeged (use the source of Szegedi "
             "Hulladékgazd. Nonprofit Kft.) and misprinted calendars (Sándorfalva and "
-            "Újszentiván in 2026)."
+            "Újszentiván in 2026)." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a https://dtkh.hu/telepules oldalon "
@@ -565,7 +566,7 @@ class Source(BaseSource):
             "utcádat add meg.\n\n"
             "A forrás nem kezeli Szegedet (ahhoz a Szegedi Hulladékgazd. Nonprofit "
             "Kft. forrását használd) és a hibásan nyomtatott naptárakat (2026-ban "
-            "Sándorfalva és Újszentiván)."
+            "Sándorfalva és Újszentiván)." + PROVIDER_FINDER["hu"]
         ),
     }
 

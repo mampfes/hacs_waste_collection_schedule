@@ -38,6 +38,7 @@ from waste_collection_schedule.exceptions import (
     SourceArgumentNotFoundWithSuggestions,
     SourceArgumentRequiredWithSuggestions,
 )
+from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import JsonTransformer
 
 _API = "https://map.mohu.hu/api/WasteCalendar"
@@ -174,13 +175,14 @@ class Source(BaseSource):
             "Choose your district (its postcode, e.g. 1114), street and house "
             "number as the calendar at https://mohu.hu/hu/hulladeknaptar writes them. "
             "`verify` is no longer used.\n\n"
-            "Garden waste is given from 1 March to 11 December."
+            "Garden waste is given from 1 March to 11 December." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "Add meg a kerületedet (az irányítószámával, például 1114), az utcát és a "
             "házszámot úgy, ahogy a https://mohu.hu/hu/hulladeknaptar oldalon lévő "
             "naptár írja. A `verify` beállítást a forrás már nem használja.\n\n"
             "A zöldhulladék dátumai március 1. és december 11. között szerepelnek."
+            + PROVIDER_FINDER["hu"]
         ),
     }
 

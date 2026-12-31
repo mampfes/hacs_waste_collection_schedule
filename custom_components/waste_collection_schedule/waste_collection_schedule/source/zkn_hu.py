@@ -49,6 +49,7 @@ from waste_collection_schedule.config_params import (
 )
 from waste_collection_schedule.exceptions import SourceArgumentException
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
 
 _CALENDARS_URL = "https://www.zkn.hu/index.php/tevekenysegek/hulladeknaptarak"
@@ -144,7 +145,7 @@ class Source(BaseSource):
             "mixed waste dates and, for most streets, the recyclables and garden "
             "waste dates. The list gives the days of family houses; "
             "blocks of flats are collected more often and are not covered. For Lenti "
-            "use the Lenti Hulladékkezelő Kft. source."
+            "use the Lenti Hulladékkezelő Kft. source." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a "
@@ -163,7 +164,7 @@ class Source(BaseSource):
             "a legtöbb utcánál pedig a szelektív és a zöldhulladék dátumai is. A "
             "jegyzék a családi házak napjait tartalmazza; a társasházaktól gyakrabban "
             "szállítanak, ezeket a forrás nem kezeli. Lentihez a Lenti Hulladékkezelő "
-            "Kft. forrását válaszd."
+            "Kft. forrását válaszd." + PROVIDER_FINDER["hu"]
         ),
     }
 

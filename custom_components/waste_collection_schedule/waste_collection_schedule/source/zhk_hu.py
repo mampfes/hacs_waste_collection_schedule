@@ -33,6 +33,7 @@ from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import municipality, street
 from waste_collection_schedule.exceptions import SourceArgumentNotFoundWithSuggestions
 from waste_collection_schedule.service import HuDayGrid as grid
+from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
 
 _CALENDAR = re.compile(r"/(20\d\d)HULLNAP/[^/]+\.pdf$", re.IGNORECASE)
@@ -120,7 +121,7 @@ class Source(BaseSource):
             "Taktaharkány, Tiszalúc and Tiszaújváros: there enter your street as "
             "listed at the bottom of the calendar, e.g. 'Béke út'. If a street is "
             "listed on two days, add yours in brackets, e.g. 'Rákóczi utca "
-            "(kedd)'; the error message lists the choices."
+            "(kedd)'; the error message lists the choices." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a https://zhk.hu oldalon a "
@@ -130,7 +131,7 @@ class Source(BaseSource):
             "Tiszalúcon és Tiszaújvárosban töltsd ki, úgy, ahogy az utca a naptár "
             "alján szerepel, például „Béke út”. Ha az utca két napnál is szerepel, "
             "írd mögé zárójelben a tiédet, például „Rákóczi utca (kedd)”; a "
-            "választható napokat a hibaüzenet felsorolja."
+            "választható napokat a hibaüzenet felsorolja." + PROVIDER_FINDER["hu"]
         ),
     }
 

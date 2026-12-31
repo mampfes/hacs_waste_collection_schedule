@@ -104,6 +104,7 @@ from waste_collection_schedule.service.HuChangeNotice import (
     LinkListRetriever,
     marked_params,
 )
+from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
 
 _HOME_URL = "https://tappe.hu/"
@@ -329,7 +330,7 @@ class Source(BaseSource):
             "whose new days a notice does not tell clearly has no dates for the "
             "rest of that year. In Békésszentandrás use the district number "
             "that applies from 2 November 2026 ('K2' Tuesday, 'K3' Wednesday; "
-            "'K1' is the holiday-home area)."
+            "'K1' is the holiday-home area)." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a "
@@ -356,7 +357,7 @@ class Source(BaseSource):
             "forrás figyelembe veszi; ha egy értesítésből nem derül ki egyértelműen "
             "egy hulladékfajta új napja, annak az év hátralévő részében nincs dátuma. "
             "Békésszentandráson a 2026. november 2-tól érvényes körzetszámot írd be "
-            "(„K2” kedd, „K3” szerda, „K1” az üdülőövezet)."
+            "(„K2” kedd, „K3” szerda, „K1” az üdülőövezet)." + PROVIDER_FINDER["hu"]
         ),
     }
 

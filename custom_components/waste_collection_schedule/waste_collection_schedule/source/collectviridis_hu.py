@@ -39,6 +39,7 @@ from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import cascading_select
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
 
 _HOME_URL = "https://home.collectviridis.hu/"
@@ -124,6 +125,7 @@ class Source(BaseSource):
             "needed in Solymár, where the housing estate ('Lakótelep') has mixed "
             "waste collected on Fridays too. Bicske and Dorog return no mixed waste "
             "dates, because their calendar does not say whose each day is."
+            + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "Válaszd ki a településedet úgy, ahogy a https://www.collectviridis.hu "
@@ -132,7 +134,7 @@ class Source(BaseSource):
             "városrész csak Solymáron kell, mert a lakótelepről pénteken is "
             "elviszik a vegyes hulladékot. Bicskén és Dorogon a vegyes hulladék "
             "dátumai nem jelennek meg, mert a naptár nem mondja meg, melyik nap "
-            "kié."
+            "kié." + PROVIDER_FINDER["hu"]
         ),
     }
 
