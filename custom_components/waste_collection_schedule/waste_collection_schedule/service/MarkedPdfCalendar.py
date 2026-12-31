@@ -786,8 +786,6 @@ class MarkedPdfCalendarParser(Parser[list[dict[str, Any]]]):
                                 week = (day + first_weekday - 1) // 7 - row_offset
                                 if week < 0 or week > len(day_rows):
                                     raise ValueError("Missing calendar week")
-                                if week == len(day_rows):
-                                    continue
                                 x = centers[
                                     (
                                         datetime.date(year, month, day).weekday()
@@ -795,7 +793,16 @@ class MarkedPdfCalendarParser(Parser[list[dict[str, Any]]]):
                                     )
                                     % 7
                                 ]
-                                y = statistics.mean(w.y for w in day_rows[week])
+                                if week < len(day_rows):
+                                    y = statistics.mean(w.y for w in day_rows[week])
+                                elif day_rows:
+                                    # one week past the last readable row: its
+                                    # numerals are too small to read, so step one
+                                    # row pitch down and still report a marker there
+                                    last = statistics.mean(w.y for w in day_rows[-1])
+                                    y = last - cell_height
+                                else:
+                                    raise ValueError("Missing calendar week")
                                 if any(
                                     1 < shape.width < cell_width * 1.6
                                     and 1 < shape.height < cell_width * 1.6

@@ -98,7 +98,8 @@ class Source(BaseSource):
             "gestion-des-matieres-residuelles: Saint-Calixte, Saint-Esprit, "
             "Saint-Jacques, Saint-Roch-de-l'Achigan or Saint-Roch-Ouest. The "
             "calendar also prints the household hazardous waste (RDD) drop-off "
-            "days."
+            "days. Those are drop-off points, often in another municipality, "
+            "not curbside pick-ups."
         ),
         "fr": (
             "Choisissez votre municipalité telle qu'elle figure sous "
@@ -106,8 +107,9 @@ class Source(BaseSource):
             "https://www.mrcmontcalm.com/services/environnement/"
             "gestion-des-matieres-residuelles : Saint-Calixte, Saint-Esprit, "
             "Saint-Jacques, Saint-Roch-de-l'Achigan ou Saint-Roch-Ouest. Le "
-            "calendrier indique aussi les journées de collecte des résidus "
-            "domestiques dangereux (RDD)."
+            "calendrier indique aussi les journées de dépôt des résidus "
+            "domestiques dangereux (RDD) : des points de dépôt, parfois dans une "
+            "autre municipalité, et non une collecte en bordure de rue."
         ),
     }
 
