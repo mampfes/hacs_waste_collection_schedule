@@ -59,7 +59,7 @@ body:
       options:
         - label: I have tested with the latest release (or the latest beta) via HACS → 3-dot menu → Redownload
           required: true
-        - label: I opened the provider's website today, looked up my address there, and it showed my collection dates (not just that the page loads)
+        - label: I opened the provider's website today, looked up my address there, and it showed collection dates from today onwards (not just past dates)
           required: true
         - label: I have tested with the example parameters from the documentation
           required: false
