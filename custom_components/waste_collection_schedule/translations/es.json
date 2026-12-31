@@ -38133,6 +38133,28 @@
           "street_address": "Tu dirección completa."
         }
       },
+      "args_suburbanwastemn_com": {
+        "title": "Configurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "recycling_week": "Recycling Week",
+          "service_day": "Service Day"
+        },
+        "data_description": {
+          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente."
+        }
+      },
+      "reconfigure_suburbanwastemn_com": {
+        "title": "Reconfigurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "recycling_week": "Recycling Week",
+          "service_day": "Service Day"
+        },
+        "data_description": {}
+      },
       "args_huntington_ny_us": {
         "title": "Configurar fuente",
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",

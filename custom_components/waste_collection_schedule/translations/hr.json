@@ -38133,6 +38133,28 @@
           "street_address": "Vaša potpuna adresa."
         }
       },
+      "args_suburbanwastemn_com": {
+        "title": "Konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "recycling_week": "Recycling Week",
+          "service_day": "Service Day"
+        },
+        "data_description": {
+          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor."
+        }
+      },
+      "reconfigure_suburbanwastemn_com": {
+        "title": "Ponovno konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "recycling_week": "Recycling Week",
+          "service_day": "Service Day"
+        },
+        "data_description": {}
+      },
       "args_huntington_ny_us": {
         "title": "Konfiguriraj izvor",
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",

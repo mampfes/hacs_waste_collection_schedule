@@ -38133,6 +38133,28 @@
           "street_address": "Vaša úplná adresa."
         }
       },
+      "args_suburbanwastemn_com": {
+        "title": "Konfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "recycling_week": "Recycling Week",
+          "service_day": "Service Day"
+        },
+        "data_description": {
+          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom."
+        }
+      },
+      "reconfigure_suburbanwastemn_com": {
+        "title": "Znovu nakonfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "recycling_week": "Recycling Week",
+          "service_day": "Service Day"
+        },
+        "data_description": {}
+      },
       "args_huntington_ny_us": {
         "title": "Konfigurovať zdroj",
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",

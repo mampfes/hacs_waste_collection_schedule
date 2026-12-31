@@ -52075,6 +52075,12 @@
       "id": "mydisposal_com"
     },
     {
+      "title": "Suburban Waste Services (MN)",
+      "module": "suburbanwastemn_com",
+      "default_params": {},
+      "id": "suburbanwastemn_com"
+    },
+    {
       "title": "Tacoma, Washington, USA",
       "module": "recyclecoach_com",
       "default_params": {

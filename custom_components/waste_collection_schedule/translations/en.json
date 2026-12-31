@@ -38226,6 +38226,28 @@
           "street_address": "Your full address."
         }
       },
+      "args_suburbanwastemn_com": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "recycling_week": "Recycling week",
+          "service_day": "Service day"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used."
+        }
+      },
+      "reconfigure_suburbanwastemn_com": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "recycling_week": "Recycling week",
+          "service_day": "Service day"
+        },
+        "data_description": {}
+      },
       "args_huntington_ny_us": {
         "title": "Configure Source",
         "description": "Configure your service provider. {howto}More details: {docs_url}.",

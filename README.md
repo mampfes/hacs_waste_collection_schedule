@@ -7089,6 +7089,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Sacramento County, CA](/doc/ics/recollect.md) / wmr.saccounty.gov
 - [Seattle Public Utilities](/doc/source/seattle_gov.md) / myutilities.seattle.gov
 - [South Holland, IL](/doc/source/mydisposal_com.md) / mydisposal.com/towns/south-holland
+- [Suburban Waste Services (MN)](/doc/source/suburbanwastemn_com.md) / suburbanwastemn.com
 - [Tacoma, Washington, USA](/doc/source/recyclecoach_com.md) / recyclecoach.com/cities/usa-wa-city-of-tacoma
 - [Tinley Park, IL](/doc/source/mydisposal_com.md) / mydisposal.com/towns/tinley-park
 - [Town of Huntington, NY](/doc/source/huntington_ny_us.md) / huntingtonny.gov/trash-recycling

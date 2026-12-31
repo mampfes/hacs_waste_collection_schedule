@@ -9778,6 +9778,13 @@
     },
     "urls": {}
   },
+  "suburbanwastemn_com": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/suburbanwastemn_com.md",
+    "howto": {
+      "en": "Select your weekly service day and, if Suburban Waste collects your recycling, your recycling week (Maroon or Gray, as on the recycling calendar on suburbanwastemn.com). Leave the recycling week empty if your city uses another recycling hauler. Yard waste is not included."
+    },
+    "urls": {}
+  },
   "huntington_ny_us": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/huntington_ny_us.md",
     "howto": {
