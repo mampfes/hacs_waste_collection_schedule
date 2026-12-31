@@ -4322,3 +4322,34 @@ def test_recurring_from_anchor_rejects_a_step_that_never_advances(
         recurrence.recurring_from_anchor(
             date(2026, 1, 1), step, 3, after=date(2026, 6, 1)
         )
+
+
+@pytest.mark.parametrize(
+    ("year", "updated", "expected"),
+    [
+        (2027, "17-12-2026 12:54", [date(2027, 1, 15), date(2027, 12, 3)]),
+        (2026, "09-11-2026 14:47", [date(2026, 1, 15), date(2026, 12, 3)]),
+        # an unpublished year is answered with the schedule of 2023
+        (2028, "05-12-2023 12:03", None),
+    ],
+)
+def test_sita_schedule_rejects_the_old_schedule_of_an_unpublished_year(
+    year, updated, expected
+):
+    from types import SimpleNamespace
+
+    from waste_collection_schedule.service.SitaSchedule import SitaScheduleParser
+
+    response = SimpleNamespace(
+        url=f"https://example.org/index.php?view=daty&rok={year}",  # codespell:ignore daty
+        text=(
+            'eval({"dane": [{"data_m": "01","data_d": "15","rodzaj": "mix"},'
+            '{"data_m": "12","data_d": "3","rodzaj": "mix"},],'
+            f'"data_akt": "{updated}"}})'
+        ),
+    )
+    if expected is None:
+        with pytest.raises(ValueError, match="2028 schedule is not published"):
+            SitaScheduleParser()(response)
+    else:
+        assert [row["date"] for row in SitaScheduleParser()(response)] == expected
