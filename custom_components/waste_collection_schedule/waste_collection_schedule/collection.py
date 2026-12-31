@@ -613,3 +613,20 @@ class CollectionGroup:
 
 
 CollectionBase = Collection
+
+
+import sys as _sys  # noqa: E402
+
+if __name__ == "waste_collection_schedule.collection":
+    _sys.modules.setdefault(
+        "custom_components.waste_collection_schedule.waste_collection_schedule.collection",
+        _sys.modules[__name__],
+    )
+elif (
+    __name__
+    == "custom_components.waste_collection_schedule.waste_collection_schedule.collection"
+):
+    _sys.modules.setdefault(
+        "waste_collection_schedule.collection",
+        _sys.modules[__name__],
+    )
