@@ -117,8 +117,8 @@ class Source(BaseSource):
 
     TEST_CASES: ClassVar[dict] = {
         "Hosszúpályi": {"municipality": "Hosszúpályi"},
-        "Létavértes, Ady Endre utca": {
-            "municipality": "Létavértes",
+        "Létavértes 4281, Ady Endre utca": {
+            "municipality": "Létavértes 4281",
             "street": "Ady Endre utca",
         },
         "Nyírábrány, Ady Endre utca (moved Fridays)": {

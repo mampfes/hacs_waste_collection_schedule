@@ -6184,7 +6184,8 @@ def _table_list(
     title, listings = read
     # ("Tiszafüred" also serves as the page of its outlying parts, whose
     # streets it does not say it lists.)
-    if _letters(title) != _letters(settlement):
+    # ("Létavértes 4281": the calendar of one postal code of the town.)
+    if _letters(title) != _letters(re.sub(r"\s+\d{4}\s*$", "", settlement)):
         return None
     years = frozenset(int(y) for y in re.findall(r"\b20\d\d\b", text))
     return _TableList(

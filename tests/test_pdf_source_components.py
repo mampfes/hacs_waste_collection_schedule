@@ -4126,7 +4126,7 @@ def test_aksd_move_broken_over_two_lines_is_applied() -> None:
 
 
 def test_aksd_mixed_day_of_the_street_and_three_day_windows() -> None:
-    days = _aksd_days("Létavértes, Ady Endre utca")
+    days = _aksd_days("Létavértes 4281, Ady Endre utca")
     assert {day.weekday() for day in days["General Waste"]} == {1}
     # "Csak fenyő: 6-8., 12., 20-22., 26." and "Lomtalanítás 2027. május 4-5."
     january = {day.day for day in days["Garden Waste"] if day.month == 1}
