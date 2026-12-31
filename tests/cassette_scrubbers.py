@@ -511,7 +511,11 @@ def _aksd_hu(interactions: list[dict], args: dict[str, Any], today: str) -> None
 def _aksd_telepulesek_hu(
     interactions: list[dict], args: dict[str, Any], today: str
 ) -> None:
-    """Keep the calendar links and the street finder's town and streets."""
+    """Keep the calendar links and the street finder's town and streets.
+
+    The session cookie holds the IP address of the recording machine.
+    """
+    _without_response_cookies(interactions, args, today)
     kept = {
         "/dokumentumtar": r"<a\b[^>]*hulladeknaptar[^>]*\.pdf[^>]*>.*?</a>",
         "/hulladeknaptar": r'<div class="city">.*?</div>'
