@@ -15,7 +15,8 @@ NHSZ Tatabánya's ruled "street | weekday" PDFs, whose rows often name a part of
 a street, block of flats or a house range: all of those are marked as parts.
 :func:`read_search_table` reads NHSZ Szolnok's street finder, one initial
 letter at a time. :func:`read_column_table` reads Ajka's table of columns and
-:func:`read_mark_table` Dorog's table of day marks. :func:`read_sheet_table`
+:func:`read_mark_table` Dorog's table of day marks. :func:`read_script_table`
+reads the list in A.K.S.D.'s calendar page. :func:`read_sheet_table`
 reads REGIO-KOM's spreadsheet of mixed waste routes, one sheet per settlement
 (an .xlsx is a zip of XML files, read with the standard library).
 """
@@ -23,6 +24,7 @@ reads REGIO-KOM's spreadsheet of mixed waste routes, one sheet per settlement
 from __future__ import annotations
 
 import io
+import json
 import re
 import unicodedata
 import zipfile
@@ -620,6 +622,32 @@ def read_search_table(response: Any) -> tuple[str, list[Listing]] | None:
     if len(titles) != 1 or not listings:
         return None
     return titles[0], listings
+
+
+_SCRIPT_STREETS = re.compile(r"const wasteCalendarStreets = (\[.*?\]);\s*\n")
+
+
+def read_script_table(response: Any) -> tuple[str, list[Listing]] | None:
+    """(settlement, listings) of A.K.S.D.'s calendar page, from its script.
+
+    The page is the one of the postal code chosen before. A street with two
+    weekdays ("Csütörtök", "Szerda") is split between them in a way the page does
+    not say, so it is marked as a part.
+    """
+    streets = _SCRIPT_STREETS.search(response.text)
+    towns = {_cell(city) for city in parsers.HtmlParser("div.city")(response)}
+    if not streets or len(towns) != 1:
+        return None
+    listings = []
+    for street in json.loads(streets[1]):
+        days = [day.strip().casefold() for day in street["options"]["black"]]
+        if not days or any(day not in _DAYS for day in days):
+            return None
+        found = frozenset(_DAYS.index(day) for day in days)
+        listings.append(
+            Listing(street["label"], min(found), None, len(found) > 1, found)
+        )
+    return (towns.pop(), listings) if listings else None
 
 
 # Ajka: "Ajka város ... Hulladéknaptár 2027", then pairs of columns headed

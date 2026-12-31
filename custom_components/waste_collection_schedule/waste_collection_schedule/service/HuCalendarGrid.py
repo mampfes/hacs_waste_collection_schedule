@@ -129,6 +129,7 @@ from waste_collection_schedule.service.HuStreetTable import (
     read_part_tables,
     read_route_page,
     read_row_table,
+    read_script_table,
     read_search_table,
     read_sheet_table,
     read_zone_list,
@@ -286,8 +287,9 @@ _MOVE = re.compile(
     rf"(?P<new>{_DATE})\s*,?\s*(?P<day>{_WEEKDAY})(?:ra|re)\b",
     re.IGNORECASE,
 )
+# ("2027.08.20-" / "ról 2027.08.21-re" over two lines.)
 _FROM_TO = re.compile(
-    rf"(?P<old>{_DATE})\s?-r[óő]l\s+(?P<new>{_DATE})\s?-r[ea]\b", re.IGNORECASE
+    rf"(?P<old>{_DATE})\s?-\s?r[óő]l\s+(?P<new>{_DATE})\s?-r[ea]\b", re.IGNORECASE
 )
 # A day announced as moved whose new day the pattern above did not find.
 _MOVE_START = re.compile(
@@ -1363,15 +1365,18 @@ def _clean(text: str) -> str:
     return re.sub(r"(?<=[\d.])\s*[!*]+", " ", _CELL_NOTE.sub(" ", text))
 
 
-def _day_numbers(text: str) -> list[int] | None:
+def _day_numbers(text: str, trees: bool = False) -> list[int] | None:
     """The day numbers in a cell's text; ``None`` for a range of days.
 
     "09-10" is a two-day window: the bin goes out on the first day. "30-" /
     "-01" is such a window running into the next month. "5-9" (a week in
-    which the day depends on the street) is not a collection day.
+    which the day depends on the street) is not a collection day, but the
+    Christmas trees (``trees``) of a window of three days are out by its
+    first day too: "CSAK FENYŐ: 6-8., 12.".
     """
+    longest = 2 if trees else 1
     for first, last in re.findall(r"(\d{1,2})\s*[-–]\s*(\d{1,2})", text):
-        if int(last) != int(first) + 1:
+        if not 1 <= int(last) - int(first) <= longest:
             return None
     text = re.sub(r"(\d{1,2})\s*[-–]\s*\d{1,2}", r"\1", text)
     text = re.sub(r"(?<![\d.])[-–]\s*\d{1,2}", " ", text)
@@ -1394,17 +1399,17 @@ def _cell_days(lines: Sequence[str], trees: bool = False) -> list[int] | None:
     "2.5.9.12.16.1" / "9.23.26" is 2, 5, 9, 12, 16, 19, 23, 26. The lines are
     joined without a space when only that gives ascending days.
     """
-    days = _day_numbers(" ".join(lines))
+    days = _day_numbers(" ".join(lines), trees)
     if _ascending(days):
         return days
     glued = lines[0] if lines else ""
     for line in lines[1:]:
         joint = glued[-1:].isdigit() and (line[:1].isdigit() or line[:1] == ".")
         glued += line if joint else " " + line
-    days = _day_numbers(glued)
+    days = _day_numbers(glued, trees)
     if _ascending(days):
         return days
-    days = _day_numbers(" ".join(lines))
+    days = _day_numbers(" ".join(lines), trees)
     if trees and days and all(1 <= day <= 31 for day in days):
         runs = sum(a >= b for a, b in pairwise(days))
         return sorted(set(days)) if runs == 1 else None
@@ -6179,7 +6184,8 @@ def _table_list(
     title, listings = read
     # ("Tiszafüred" also serves as the page of its outlying parts, whose
     # streets it does not say it lists.)
-    if _letters(title) != _letters(settlement):
+    # ("Létavértes 4281": the calendar of one postal code of the town.)
+    if _letters(title) != _letters(re.sub(r"\s+\d{4}\s*$", "", settlement)):
         return None
     years = frozenset(int(y) for y in re.findall(r"\b20\d\d\b", text))
     return _TableList(
@@ -6198,6 +6204,12 @@ _PRINTED_DAYS = re.compile(
     r"\s*[;,]?\s*(?:\([^()]*\)\s*)?"
     # Dorog: "... honlapon található településfelosztási lista szerint".
     r"(?:honlapon található (?:településfelosztási )?lista szerint\s*)?"
+    # A.K.S.D.: whose they are is in its street finder; moves and a remark follow.
+    r"(?:A pontos körzetbeosztást (?:\(ürítési napot\) )?a www\.aksd\.hu/"
+    r"hulladeknaptar oldalon találja\.\s*"
+    r"(?:A 20\d\d-[aáeéoö]s körzetbeosztás \(ürítési nap\) azonos a "
+    r"20\d\d-[abekn]{2,3} érvényessel!\s*)?"
+    r"(?:Áthelyezett gyűjtési nap(?:ok)?: [^;•]*?-r[ae]\.\s*)?)?"
     # (A holiday move printed after the days; the notices are read apart.)
     r"(?:A \d\d\.\d\d\..*áthelyezésre kerül \d\d\.\d\d-r[ae]!\s*)?",
     re.IGNORECASE,
@@ -8687,7 +8699,11 @@ class GridCalendarParser(Parser["list[IcsEvent]"]):
                         stated = bool(columns or rows)
                         reads.append((read, lines, stated, bool(columns)))
                 else:
-                    page = read_html_table(item) or read_search_table(item)
+                    page = (
+                        read_html_table(item)
+                        or read_search_table(item)
+                        or read_script_table(item)
+                    )
                     reads = [(page, [], False, False)]
                 for read, lines, stated, exact in reads:
                     table = _table_list(

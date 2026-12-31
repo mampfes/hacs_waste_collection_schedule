@@ -4099,6 +4099,82 @@ def test_stkh_links_are_this_half_year_and_next_year_without_bulky_waste() -> No
     ]
 
 
+def _aksd_days(case: str) -> dict[str, set[datetime.date]]:
+    import cassette
+    from fixtures_support import fixture_path
+    from waste_collection_schedule.source.aksd_telepulesek_hu import Source
+
+    with (
+        freeze_time("2026-12-31"),
+        cassette.replaying(str(fixture_path("aksd_telepulesek_hu", case))),
+    ):
+        found = Source(**Source.TEST_CASES[case]).fetch()
+    days: dict[str, set[datetime.date]] = {}
+    for item in found:
+        if item.date.year == 2027:
+            days.setdefault(item.type, set()).add(item.date)
+    return days
+
+
+def test_aksd_move_broken_over_two_lines_is_applied() -> None:
+    # "2027.01.01-ről 2027.01.02-re és 2027.08.20-" / "ról 2027.08.21-re."
+    for case in ("Hosszúpályi", "Nyírábrány, Ady Endre utca (moved Fridays)"):
+        mixed = _aksd_days(case)["General Waste"]
+        assert {D(2027, 1, 2), D(2027, 1, 8), D(2027, 8, 21)} <= mixed
+        assert not {D(2027, 1, 1), D(2027, 8, 20)} & mixed
+        assert len(mixed) == 53
+
+
+def test_aksd_mixed_day_of_the_street_and_three_day_windows() -> None:
+    days = _aksd_days("Létavértes 4281, Ady Endre utca")
+    assert {day.weekday() for day in days["General Waste"]} == {1}
+    # "Csak fenyő: 6-8., 12., 20-22., 26." and "Lomtalanítás 2027. május 4-5."
+    january = {day.day for day in days["Garden Waste"] if day.month == 1}
+    assert january == {6, 12, 20, 26}
+    assert days["Bulky Waste"] == {D(2027, 5, 4), D(2027, 10, 26)}
+    # Without a street only the rounds that are the same for everybody.
+    assert "General Waste" not in _aksd_days("Nyíradony 4252, without street")
+
+
+def test_script_street_list_marks_streets_with_two_days_as_parts() -> None:
+    from waste_collection_schedule.service.HuStreetTable import (
+        Listing,
+        read_script_table,
+    )
+
+    def page(*streets: tuple[str, list[str]]) -> SimpleNamespace:
+        rows = [{"label": n, "options": {"black": days}} for n, days in streets]
+        return SimpleNamespace(
+            text='<div class="city">Ebes</div><script>\n'
+            f"const wasteCalendarStreets = {json.dumps(rows)};\n</script>"
+        )
+
+    fri, thu = "Péntek", "Csütörtök"
+    assert read_script_table(page(("Fő utca", [fri]), ("Kis utca", [thu, fri]))) == (
+        "Ebes",
+        [
+            Listing("Fő utca", 4, None, False, frozenset({4})),
+            Listing("Kis utca", 3, None, True, frozenset({3, 4})),
+        ],
+    )
+    # All or nothing.
+    assert read_script_table(page(("Fő utca", [fri]), ("Kis utca", ["?"]))) is None
+
+
+def test_bulky_days_are_read_from_their_own_section_only() -> None:
+    from waste_collection_schedule.service.HuBulkyDays import BULKY, bulky_days
+
+    text = (
+        "2027. január 2.\nLomtalanítás\n2027. március 20.\n2027. május 4-5.\n"
+        "Hulladékudvar\n2027. június 1.\n"
+    )
+    assert bulky_days(text) == [
+        (D(2027, 3, 20), BULKY, None, None),
+        (D(2027, 5, 4), BULKY, None, "2027. május 4-5."),
+    ]
+    assert bulky_days("Lomtalanítás időpontra\nHulladékudvar\n") == []
+
+
 def _bulky_page(year: int, *rows: tuple[str, str], status: int = 200):
     cells = "".join(f"<tr><td>{a}</td><td><p>{b}</p></td></tr>" for a, b in rows)
     return SimpleNamespace(

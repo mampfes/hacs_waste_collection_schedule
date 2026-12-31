@@ -508,6 +508,28 @@ def _aksd_hu(interactions: list[dict], args: dict[str, Any], today: str) -> None
             interaction["content_b64"] = base64.b64encode(text.encode()).decode()
 
 
+def _aksd_telepulesek_hu(
+    interactions: list[dict], args: dict[str, Any], today: str
+) -> None:
+    """Keep the calendar links and the street finder's town and streets.
+
+    The session cookie holds the IP address of the recording machine.
+    """
+    _without_response_cookies(interactions, args, today)
+    kept = {
+        "/dokumentumtar": r"<a\b[^>]*hulladeknaptar[^>]*\.pdf[^>]*>.*?</a>",
+        "/hulladeknaptar": r'<div class="city">.*?</div>'
+        r"|<script>\s*const emptyWaste.*?</script>",
+    }
+    for interaction in interactions:
+        for path, pattern in kept.items():
+            if interaction["url"].endswith(path):
+                text = base64.b64decode(interaction["content_b64"]).decode("utf-8")
+                parts = [m[0] for m in re.finditer(pattern, text, re.S)]
+                text = "\n".join(parts) + "\n"
+                interaction["content_b64"] = base64.b64encode(text.encode()).decode()
+
+
 def _vattenmiljoresurs_se(
     interactions: list[dict], args: dict[str, Any], today: str
 ) -> None:
@@ -1335,6 +1357,7 @@ SCRUBBERS: dict[str, Scrubber] = {
     "segreguj_gliwice_eu": _segreguj_gliwice_eu,
     "eth_erd_hu": _eth_erd_hu,
     "aksd_hu": _aksd_hu,
+    "aksd_telepulesek_hu": _aksd_telepulesek_hu,
     "vattenmiljoresurs_se": _vattenmiljoresurs_se,
     "data_montpellier3m_fr": _data_montpellier3m_fr,
     "bundaberg_qld_gov_au": _bundaberg_qld_gov_au,
