@@ -12178,6 +12178,33 @@
         },
         "data_description": {}
       },
+      "args_asg_wesel_de": {
+        "title": "Configurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "house_number": "Número",
+          "street": "Calle"
+        },
+        "data_description": {
+          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
+          "house_number": "El número de tu domicilio.",
+          "street": "El nombre de tu calle."
+        }
+      },
+      "reconfigure_asg_wesel_de": {
+        "title": "Reconfigurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "house_number": "Número",
+          "street": "Calle"
+        },
+        "data_description": {
+          "house_number": "El número de tu domicilio.",
+          "street": "El nombre de tu calle."
+        }
+      },
       "args_asr_chemnitz_de": {
         "title": "Configurar fuente",
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",

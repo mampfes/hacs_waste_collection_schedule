@@ -12009,11 +12009,9 @@
     },
     {
       "title": "ASG Wesel",
-      "module": "hausmuell_info",
-      "default_params": {
-        "subdomain": "wesel"
-      },
-      "id": "hausmuell_info"
+      "module": "asg_wesel_de",
+      "default_params": {},
+      "id": "asg_wesel_de"
     },
     {
       "title": "ASO Abfall-Service Osterholz",
