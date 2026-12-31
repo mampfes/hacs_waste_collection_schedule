@@ -59,7 +59,7 @@ def _normalize_address(value: str) -> str:
         value.strip().casefold(),
     )
     value = " ".join(value.split())
-    return re.sub(r"(\d)\s+([a-z])$", r"\1\2", value)
+    return re.sub(r"(\d)\s+([a-z])(?=$|/)", r"\1\2", value)
 
 
 def _without_diacritics(address: str) -> str:
@@ -188,7 +188,9 @@ def _choice_addresses(responses: list[Response]) -> list[str]:
 def _pick_property(response: Response, street_address: str, **_) -> _Property:
     expected = _normalize_address(street_address)
     expected_plain = _without_diacritics(expected)
+    street_plain, _, number = expected_plain.rpartition(" ")
     exact, plain_exact, shortened, plain_shortened = {}, {}, {}, {}
+    partial = {}
     suggestions = set()
     for item in _search_properties(response):
         address = item["full_address"]
@@ -204,8 +206,11 @@ def _pick_property(response: Response, street_address: str, **_) -> _Property:
             shortened[property_id] = item
         elif plain.endswith(f" {expected_plain}"):
             plain_shortened[property_id] = item
+        elif street_plain and street_plain in plain and plain.endswith(f" {number}"):
+            # Existing configurations may hold only part of the street name.
+            partial[property_id] = item
 
-    matches = exact or plain_exact or shortened or plain_shortened
+    matches = exact or plain_exact or shortened or plain_shortened or partial
     if not matches:
         raise SourceArgumentNotFoundWithSuggestions(
             "street_address", street_address, sorted(suggestions)
@@ -323,10 +328,8 @@ class Source(BaseSource):
                 raise SourceArgumentRequired(
                     "street_address", "Enter a complete address."
                 )
-            # Keep the building number and its optional letter; ignore any
-            # trailing property-type suffix from the old configuration.
-            if match := re.fullmatch(r"(\d+(?:\s*[A-Za-z])?)(?:\s+.+)?", number):
-                number = match[1]
+            # Ignore the trailing property type of the old configuration ("1 DM").
+            number = re.sub(r"\s+[A-Za-z]{2,}$", "", number)
             street_address = f"{street_name.strip()} {number}"
         if not street_address:
             raise SourceArgumentRequired(
