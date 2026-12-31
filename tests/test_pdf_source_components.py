@@ -2187,6 +2187,22 @@ def test_dunanett_new_towns_http_errors_propagate(
         Source(municipality=town).fetch()
 
 
+def test_gyor_mixed_key_is_general_waste_once_a_day() -> None:
+    from waste_collection_schedule.source.gyhg_hu import Source
+
+    source = Source(city="Test", street="Test utca", house_number=1)
+    rows = [
+        ("2027-01-07", "leftover"),
+        ("2027-01-07", "mixed"),
+        ("2027-01-14", "mixed"),
+    ]
+    got = [source.transform(row) for row in source.preprocess(rows, source)]
+    assert [(c.date, c.type) for c in got] == [
+        (D(2027, 1, 7), "General Waste"),
+        (D(2027, 1, 14), "General Waste"),
+    ]
+
+
 @pytest.mark.parametrize("interstitials", [0, 1, 3, 4])
 def test_ekoland_asks_again_after_the_one_moment_interstitial(
     monkeypatch, interstitials

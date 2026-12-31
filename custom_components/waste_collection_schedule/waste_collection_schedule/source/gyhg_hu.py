@@ -4,12 +4,15 @@ from waste_collection_schedule import date_parsers, parsers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import city, house_number, street
+from waste_collection_schedule.preprocessors import Deduplicate
 from waste_collection_schedule.retrievers import HttpGetRetriever
 from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import RowTransformer
 
 _TYPE_MAP = {
     "leftover": wt.GENERAL_WASTE,
+    # "Vegyes": the only general waste round of some addresses.
+    "mixed": wt.GENERAL_WASTE,
     "recycle": wt.RECYCLABLES,
     "bio": wt.ORGANIC,
 }
@@ -34,6 +37,11 @@ class Source(BaseSource):
             "city": "Mosonszentmiklós-Mosonújhely",
             "street": "Radnóti Miklós utca",
             "house_number": 25,
+        },
+        "Mixed round only": {
+            "city": "Pér",
+            "street": "Petőfi Sándor utca",
+            "house_number": 1,
         },
         "Test_3": {
             "city": "Veszprémvarsány",
@@ -63,6 +71,10 @@ class Source(BaseSource):
         },
     )
     parse = parsers.KeyedDateListsParser("data", fields=_TYPE_MAP)
+    # "mixed" and "leftover" are one waste type: once per day.
+    preprocess = Deduplicate(
+        key=lambda row: (row[0], "leftover" if row[1] == "mixed" else row[1])
+    )
     transform = RowTransformer(
         parse_date=date_parsers.for_format("%Y-%m-%d"),
         type_value_map=_TYPE_MAP,
