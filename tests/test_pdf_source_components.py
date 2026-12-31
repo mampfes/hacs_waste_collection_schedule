@@ -1751,6 +1751,127 @@ def test_hu_calendar_empty_rows_duplicates_and_year_boundaries(
         assert weekly[-1] == D(2027, 12, 30)
 
 
+_HU_MONTH_HEADER = "".join(
+    name.ljust(14)
+    for name in (
+        "Január Február Március Április Május Június Július Augusztus "
+        "Szeptember Október November December"
+    ).split()
+)
+
+
+def _hu_table_line(label: str, cells: dict[int, str]) -> str:
+    """A layout-text line with each cell under the header of its month."""
+    line = label.ljust(24)
+    for month, cell in sorted(cells.items()):
+        line = line.ljust(24 + (month - 1) * 14) + cell
+    return line
+
+
+def _hu_calendar(monkeypatch: pytest.MonkeyPatch, lines: list[str], text: str) -> None:
+    table = [" " * 24 + _HU_MONTH_HEADER, *lines]
+    layout = "\n".join(["2027. évi hulladéknaptár- Tamási", *table])
+    monkeypatch.setattr(
+        "pypdf.PdfReader",
+        lambda _: SimpleNamespace(
+            pages=[SimpleNamespace(extract_text=lambda **kw: layout if kw else text)]
+        ),
+    )
+
+
+@pytest.mark.parametrize(
+    ("cells", "rows", "expected"),
+    [
+        # A two-line cell ends in a comma; the next cell starts two spaces on.
+        (
+            "PLAIN_CELLS",
+            [
+                _hu_table_line("szelektív", {6: "16, 23,", 7: "7, 14,"}).replace(
+                    "23,       ", "23,  "
+                ),
+                _hu_table_line("Balatonvilágos", {6: "30", 7: "28"}),
+            ],
+            ["06-16", "06-23", "06-30", "07-07", "07-14", "07-28"],
+        ),
+        # A comma with nothing below it must not reach into the next cell.
+        (
+            "PLAIN_CELLS",
+            [_hu_table_line("szelektív", {6: "3, 17,", 7: "1, 15, 29"})],
+            ["06-03", "06-17", "07-01", "07-15", "07-29"],
+        ),
+        # A space after each comma of a dotted list keeps it one cell.
+        (
+            "DOTTED_CELLS",
+            [_hu_table_line("szelektív", {3: "2., 16., 30.", 4: "13., 27."})],
+            ["03-02", "03-16", "03-30", "04-13", "04-27"],
+        ),
+    ],
+    ids=["wrapped_cells", "trailing_comma", "spaced_dotted_list"],
+)
+def test_hu_calendar_reads_every_day_of_a_cell_under_its_month(
+    monkeypatch: pytest.MonkeyPatch, cells: str, rows: list[str], expected: list[str]
+) -> None:
+    from waste_collection_schedule.service import HuWasteCalendar as hu
+
+    _hu_calendar(monkeypatch, rows, "")
+    parser = hu.CalendarParser(
+        types={"szelektív": "szelektív"}, cells=getattr(hu, cells)
+    )
+    dated = parser(SimpleNamespace(content=b"", url="https://example.test/a.pdf"))
+    assert [f"{when:%m-%d}" for when, _ in dated] == expected
+
+
+@pytest.mark.parametrize(
+    ("area", "weekday", "green"),
+    [
+        ("Tamási DNY-ÉNY", 0, [D(2027, 1, 8), D(2027, 1, 22)]),
+        ("tamasi dk - ek", 1, [D(2027, 1, 8), D(2027, 1, 22)]),
+        ("Tamási-Fornád", 4, [D(2027, 1, 12), D(2027, 1, 19)]),
+    ],
+)
+def test_siokom_tamasi_district_gets_its_own_rows_and_weekday(
+    monkeypatch: pytest.MonkeyPatch, area: str, weekday: int, green: list[datetime.date]
+) -> None:
+    from waste_collection_schedule.source.siokom_hu import Source
+
+    _hu_calendar(
+        monkeypatch,
+        [
+            _hu_table_line("szelektív", {1: "6, 20"}),
+            "Tamási",
+            _hu_table_line("zöldhulladék", {1: "8, 22"}),
+            _hu_table_line("Tamási-    szelektív", {1: "6, 20"}),
+            _hu_table_line("Fornád     zöldhulladék", {1: "12, 19"}),
+        ],
+        "Vegyes hulladékgyűjtési nap:\nTamási DNY-ÉNY terület: HÉTFŐ\n"
+        "Tamási DK- ÉK terület: KEDD\nTamási-Fornád:  PÉNTEK\n",
+    )
+    dated = Source.parse(
+        SimpleNamespace(content=b"", url="https://example.test/tamasi.pdf"),
+        Source(area=area),
+    )
+    assert [when for when, label in dated if label == "zöldhulladék"] == green
+    assert {when.weekday() for when, label in dated if label == "vegyes"} == {weekday}
+
+
+def test_siokom_lists_bulleted_settlements_by_their_captioned_link() -> None:
+    from waste_collection_schedule.source.siokom_hu import _calendars
+
+    folder = "/files/images/Járatnaptárak 2027"
+    html = (
+        f'<ul><li><a href="{folder}/balatonoszod.pdf"></a>'
+        f'<a href="{folder}/ozora.pdf">Ozora</a></li>'
+        f'<li><a href="{folder}/tamasi.pdf">Tamási</a></li></ul>'
+    )
+    found = {label: url.rsplit("/", 1)[-1] for label, url in _calendars(html)}
+    assert found == {
+        "Ozora": "ozora.pdf",
+        "Tamási DNY-ÉNY": "tamasi.pdf",
+        "Tamási DK-ÉK": "tamasi.pdf",
+        "Tamási-Fornád": "tamasi.pdf",
+    }
+
+
 _DUNANETT_NEW_TOWNS = [
     ("perk_ta", "Perkáta", 3),
     ("nagyvenyim", "Nagyvenyim", 0),
