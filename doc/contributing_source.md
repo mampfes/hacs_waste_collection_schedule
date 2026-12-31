@@ -673,6 +673,7 @@ Filtering by waste type or time period is a framework feature, not a source feat
 A source must not silently return an empty list when the input did not resolve:
 
 - For address or lookup sources, set `RAISE_ON_EMPTY = True`. If the pipeline produces no collections, `fetch()` raises and names the first `PARAMS` field, so the UI shows a clear error.
+- An empty result never replaces collections that are still upcoming. `SourceShell` treats it as a failed fetch, keeps the previous dates and logs a warning, for every source. It is accepted once the last known collection has passed.
 - Where you raise explicitly, prefer the predefined exceptions from `waste_collection_schedule.exceptions` over a generic `Exception`. The UI surfaces them with helpful context.
 
 | Exception | Use when |
