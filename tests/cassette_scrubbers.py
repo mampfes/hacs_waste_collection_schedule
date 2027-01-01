@@ -1213,6 +1213,12 @@ def _hu_calendar(interactions: list[dict], args: dict[str, Any], today: str) -> 
         interaction["content_b64"] = base64.b64encode(trimmed).decode("ascii")
 
 
+def _kozszolg_hu(interactions: list[dict], args: dict[str, Any], today: str) -> None:
+    """Remove session cookies before trimming the calendar documents."""
+    _without_response_cookies(interactions, args, today)
+    _hu_calendar(interactions, args, today)
+
+
 def _dtkh_hu(interactions: list[dict], args: dict[str, Any], today: str) -> None:
     """Like the others, and only the slides' text of Gyál's presentation."""
     from io import BytesIO
@@ -1306,7 +1312,7 @@ SCRUBBERS: dict[str, Scrubber] = {
     "inno_szolnok_hu": _hu_calendar,
     "khg_hu": _hu_calendar,
     "kisalfoldikhk_hu": _hu_calendar,
-    "kozszolg_hu": _hu_calendar,
+    "kozszolg_hu": _kozszolg_hu,
     "mohu_agglomeracio_hu": _hu_calendar,
     "mohumiskolc_hu": _hu_calendar,
     "stkh_hu": _hu_calendar,

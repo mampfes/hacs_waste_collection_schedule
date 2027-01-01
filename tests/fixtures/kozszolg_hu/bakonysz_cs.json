@@ -22,7 +22,6 @@
         "referrer-policy": "strict-origin-when-cross-origin",
         "server": "Apache",
         "server-timing": "0Load;dur=7.057905;desc=\"Load\", 2Initialise;dur=3.101826;desc=\"Initialise\", 3Route;dur=2.819061;desc=\"Route\", 11RenderComponentcomcontent;dur=94.038010;desc=\"RenderComponent com_content\", 12Dispatch;dur=0.338078;desc=\"Dispatch\", 13Render;dur=25.312901;desc=\"Render\", Modules;dur=0;desc=\"Modules\", Access;dur=2.9346942901611;desc=\"Access\"",
-        "set-cookie": "b6025f078bc560c5783e06f4bb4c5339=6e6f224edf1e50b04c111e951eb9ec9c; path=/; HttpOnly",
         "vary": "User-Agent",
         "x-frame-options": "SAMEORIGIN"
       },
