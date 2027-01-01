@@ -25,7 +25,7 @@
         "cf-ray": "a72ad0c4acf04214-CPH",
         "alt-svc": "h3=\":443\"; ma=86400"
       },
-      "content_b64": "eyJpZCI6IlVISnZjR1Z5ZEhsVmMyVnlWSGx3WlRvM05ERTFNek09IiwidXNlcm5hbWUiOiJicEYyZTM0ZjNtb09Id0tHZWl4bmFzalU0RnpySFZiTzFIQnJSSmtRY0VvMFdtY2V4OHR6bE5rT3pPMWNzSlJwSm1BU0lpQ05YU0x1SnNsWjg0c1YxcUE1ZXVpNzFJaEp6d1RkNzZsc2VlaXZSUkxxbmRhVGFaVWdncjF0Snh4OHpiWUcyS3FHTHBnb2FQMzBnYUVwOHd1VzlablVJc1BzYXpLWWh2VHhIVU5xWWpiakV1bk9TRVlpaXlkSzVoNFFlbElVQXBOeUVIWEZkOW4yazIzbUprcXhVRmUxR1B1VzhUQ1ZHRmZiUndsME92RXk4ajJrdUl6dWVZUnhaeVYiLCJ0b2tlbiI6Ijc5OGY3ZWUzLTg5ODItNDljYy05NzViLTA4ODliZGQ0YmQ1MyIsImxhbmd1YWdlIjoiREEiLCJwaG9uZV9udW1iZXIiOm51bGwsImVtYWlsIjpudWxsLCJuYW1lIjpudWxsLCJhbm9ueW1vdXMiOnRydWUsImNvbnNlbnRfcmVxdWlyZWQiOmZhbHNlLCJjb25zZW50IjpudWxsLCJjb25zZW50X2FjY2VwdGVkX2F0IjpudWxsfQ=="
+      "content_b64": "eyJ0b2tlbiI6IlJFREFDVEVEIn0="
     },
     {
       "key": "GET https://platform-api.wastehero.io/api-crm-portal/v1/property/ 05e51ed900",
