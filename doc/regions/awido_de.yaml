@@ -122,6 +122,10 @@
 - title: Landkreis Aschaffenburg
   url: https://www.landkreis-aschaffenburg.de/
   customer: lra-ab
+- title: Stadtwerke Aschaffenburg
+  url: https://www.stwab.de/Abfall-Stadtreinigung/Muellabfuhr/
+  customer: stwab
+  city: Aschaffenburg
 - title: Landkreis Mühldorf a. Inn
   url: https://www.lra-mue.de/
   customer: lra-mue
