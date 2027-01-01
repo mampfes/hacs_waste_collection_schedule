@@ -21,6 +21,11 @@ from waste_collection_schedule.transformers import ICSTransformer  # isort:skip
 DAY = datetime.date(2026, 7, 10)
 LOCATION = "Aalen, Oesterleinstraße 19"
 DESCRIPTION = "Schadstoffmobil, 10:00, Standort: Aalen, Oesterleinstraße 19"
+ESCAPED_LOCATION = r"Aalen\, Knöcklingstraße 22"
+PLAIN_LOCATION = "Aalen, Knöcklingstraße 22"
+ESCAPED_DESCRIPTION = r"Schadstoffmobil\, 9-11 Uhr"
+PLAIN_DESCRIPTION = "Schadstoffmobil, 9-11 Uhr"
+SCHADSTOFF_TIME = "09:00-11:00"
 
 
 def _feed(
@@ -49,6 +54,50 @@ def _feed(
 
 def _response(body: bytes) -> SimpleNamespace:
     return SimpleNamespace(content=body, text=body.decode("utf-8", errors="replace"))
+
+
+def _vevent(
+    *,
+    uid: str,
+    summary: str,
+    location: str | None = None,
+    description: str | None = None,
+) -> list[str]:
+    lines = [
+        "BEGIN:VEVENT",
+        f"UID:{uid}",
+        f"DTSTART;VALUE=DATE:{DAY:%Y%m%d}",
+        f"SUMMARY:{summary}",
+    ]
+    if location is not None:
+        lines.append(f"LOCATION:{location}")
+    if description is not None:
+        lines.append(f"DESCRIPTION:{description}")
+    lines.append("END:VEVENT")
+    return lines
+
+
+def _calendar(*events: list[str]) -> bytes:
+    lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//wcs-test//EN",
+    ]
+    for event in events:
+        lines.extend(event)
+    lines.extend(["END:VCALENDAR", ""])
+    return "\r\n".join(lines).encode("utf-8")
+
+
+def _parsed_by_title(body: bytes) -> dict[str, IcsEvent]:
+    events = AbfallIoParser()(_response(body))
+    return {event.title: event for event in events}
+
+
+def _collection(event: IcsEvent):
+    collection = Source.transform(event)
+    assert collection is not None
+    return collection
 
 
 @freeze_time("2026-07-01")
@@ -106,3 +155,103 @@ def test_tuple_transformer_path_still_drops_metadata() -> None:
     assert collection is not None
     assert collection.location is None
     assert collection.description is None
+
+
+@freeze_time("2026-07-01")
+def test_same_day_location_only_unescapes_comma_and_leaves_siblings_empty() -> None:
+    """Restmüll without metadata next to Schadstoffmobil that only has LOCATION."""
+    body = _calendar(
+        _vevent(uid="rest", summary="Restmüll"),
+        _vevent(
+            uid="schadstoff",
+            summary="Schadstoffmobil",
+            location=ESCAPED_LOCATION,
+        ),
+    )
+    parsed = _parsed_by_title(body)
+    schadstoff = parsed["Schadstoffmobil"]
+    restmuell = parsed["Restmüll"]
+    schadstoff_collection = _collection(schadstoff)
+    restmuell_collection = _collection(restmuell)
+
+    assert set(parsed) == {"Restmüll", "Schadstoffmobil"}
+    assert schadstoff.date == DAY
+    assert restmuell.date == DAY
+    assert schadstoff.location == PLAIN_LOCATION
+    assert schadstoff.description is None
+    assert restmuell.location is None
+    assert restmuell.description is None
+    assert schadstoff_collection.location == PLAIN_LOCATION
+    assert schadstoff_collection.description is None
+    assert restmuell_collection.location is None
+    assert restmuell_collection.description is None
+
+
+@freeze_time("2026-07-01")
+def test_same_day_location_and_description_unescape_commas() -> None:
+    """Schadstoffmobil keeps LOCATION and DESCRIPTION; Restmüll stays empty."""
+    body = _calendar(
+        _vevent(uid="rest", summary="Restmüll"),
+        _vevent(
+            uid="schadstoff",
+            summary="Schadstoffmobil",
+            location=ESCAPED_LOCATION,
+            description=ESCAPED_DESCRIPTION,
+        ),
+    )
+    parsed = _parsed_by_title(body)
+    schadstoff = parsed["Schadstoffmobil"]
+    restmuell = parsed["Restmüll"]
+    schadstoff_collection = _collection(schadstoff)
+    restmuell_collection = _collection(restmuell)
+
+    assert set(parsed) == {"Restmüll", "Schadstoffmobil"}
+    assert schadstoff.date == DAY
+    assert restmuell.date == DAY
+    assert schadstoff.location == PLAIN_LOCATION
+    assert schadstoff.description == PLAIN_DESCRIPTION
+    assert restmuell.location is None
+    assert restmuell.description is None
+    assert schadstoff_collection.location == PLAIN_LOCATION
+    assert schadstoff_collection.description == PLAIN_DESCRIPTION
+    assert restmuell_collection.location is None
+    assert restmuell_collection.description is None
+
+
+@freeze_time("2026-07-01")
+def test_same_day_three_events_keep_schadstoff_metadata_isolated() -> None:
+    """Restmüll and Gelber Sack share the day; only Schadstoffmobil has metadata."""
+    body = _calendar(
+        _vevent(uid="rest", summary="Restmüll"),
+        _vevent(uid="gelb", summary="Gelber Sack"),
+        _vevent(
+            uid="schadstoff",
+            summary="Schadstoffmobil",
+            location=ESCAPED_LOCATION,
+            description=SCHADSTOFF_TIME,
+        ),
+    )
+    parsed = _parsed_by_title(body)
+    schadstoff = parsed["Schadstoffmobil"]
+    restmuell = parsed["Restmüll"]
+    gelber_sack = parsed["Gelber Sack"]
+    schadstoff_collection = _collection(schadstoff)
+    restmuell_collection = _collection(restmuell)
+    gelber_sack_collection = _collection(gelber_sack)
+
+    assert set(parsed) == {"Restmüll", "Gelber Sack", "Schadstoffmobil"}
+    assert schadstoff.date == DAY
+    assert restmuell.date == DAY
+    assert gelber_sack.date == DAY
+    assert schadstoff.location == PLAIN_LOCATION
+    assert schadstoff.description == SCHADSTOFF_TIME
+    assert restmuell.location is None
+    assert restmuell.description is None
+    assert gelber_sack.location is None
+    assert gelber_sack.description is None
+    assert schadstoff_collection.location == PLAIN_LOCATION
+    assert schadstoff_collection.description == SCHADSTOFF_TIME
+    assert restmuell_collection.location is None
+    assert restmuell_collection.description is None
+    assert gelber_sack_collection.location is None
+    assert gelber_sack_collection.description is None
