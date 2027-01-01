@@ -4581,6 +4581,116 @@ def test_a_missing_hungarian_district_suggests_complete_answers(rows, offered):
         assert grid.choose_districts(dated, answer)
 
 
+def test_a_hungarian_district_under_two_names_is_chosen_as_one() -> None:
+    from waste_collection_schedule.exceptions import (
+        SourceArgumentRequiredWithSuggestions,
+    )
+    from waste_collection_schedule.service import HuCalendarGrid as grid
+
+    # Sárhida's narrow streets: "szűk utcák" in the table, another form below it.
+    rows = [
+        (D(2027, 1, 4), grid.SELECTIVE, "Sárhida"),
+        (D(2027, 1, 5), grid.SELECTIVE, "szűk utcák"),
+        (D(2027, 1, 6), grid.MIXED, "Normál utcákban"),
+        (D(2027, 1, 7), grid.MIXED, "Szűk utcákban"),
+    ]
+    right = ["Sárhida; Normál utcákban", "szűk utcák; Szűk utcákban"]
+    with pytest.raises(SourceArgumentRequiredWithSuggestions) as missing:
+        grid.choose_districts(rows, None)
+    assert sorted(missing.value.suggestions) == right
+    for answer in right:
+        assert len(grid.choose_districts(rows, answer)) == 2
+    for wrong in ("Sárhida; Szűk utcákban", "szűk utcák; Normál utcákban"):
+        with pytest.raises(SourceArgumentRequiredWithSuggestions):
+            grid.choose_districts(rows, wrong)
+
+
+@pytest.mark.parametrize("prefix", ["Vasvár", ""])
+def test_a_hungarian_row_naming_the_settlement_alone_is_everybodys(prefix):
+    from waste_collection_schedule.parsers import PdfTextFragment, PdfWordLayout
+    from waste_collection_schedule.service import HuCalendarGrid as grid
+
+    def word(x: float, y: float, text: str) -> PdfTextFragment:
+        return PdfTextFragment(page=0, text=text, x=x, y=y)
+
+    months = (
+        "Január Február Március Április Május Június Július Augusztus "
+        "Szeptember Október November December"
+    ).split()
+    words = [word(70, 213, "Település"), word(135, 220, "Hulladék")]
+    words.append(word(135, 207, "típusa"))
+    words += [word(200 + 50 * i, 213, month) for i, month in enumerate(months)]
+    # A table of bare lines: no cell or ruled line bounds a row.
+    for y, names, kind in (
+        (190, [(196, prefix), (182, "KELET")], "Szelektív"),
+        (165, [(171, prefix), (157, "NYUGAT")], "Szelektív"),
+        (139, [(139, "Vasvár")], "Zöldhulladék"),
+    ):
+        words += [word(70, at, name) for at, name in names if name]
+        words.append(word(135, y, kind))
+        words += [word(200 + 50 * i, y, "11") for i in range(12)]
+    title = word(60, 300, "2027. évi hulladéknaptár – Vasvár")
+    document = grid.read_document(
+        PdfWordLayout(lines=[title, *words], words=words, vectors=[]), "Vasvár"
+    )
+    if prefix:
+        assert document.unsupported is None
+        green = [g for _when, kind, g in document.rows if kind == grid.GREEN]
+        assert green == [""] * 12
+    else:
+        # "KELET" alone: the row may hold a part of a name, so it stays unclear.
+        assert document.unsupported
+
+
+def _zkn_fetch(failing: str, municipality: str = "Alibánfa") -> list[str]:
+    """What the merged retriever fetches with one site (or file) not answering."""
+    from waste_collection_schedule.source.zkn_hu import Source
+
+    zkn = '<a href="/images/telepules26/alibanfa.pdf">ALIBÁNFA</a>'
+    zalaispa = (
+        "<table><tr><td><a href='x'>Alibánfa hulladékszállítási naptár 2027</a></td>"
+        "<td><a href='/alibanfa_2027.pdf'>PDF</a></td></tr></table>"
+    )
+
+    def get(url: str, **_: object) -> SimpleNamespace:
+        if failing and failing in url:
+            raise ConnectionError(url)
+        page = zkn if "hulladeknaptarak" in url else zalaispa
+        body = b"%PDF" if url.endswith(".pdf") else page.encode()
+        return SimpleNamespace(
+            url=url, content=body, text=page, raise_for_status=lambda: None
+        )
+
+    source = SimpleNamespace(
+        params={"municipality": municipality}, session=SimpleNamespace(get=get)
+    )
+    return [response.url for response in Source.retrieve(source)]
+
+
+@freeze_time("2026-12-31")
+def test_zkn_reads_both_sites_and_survives_either() -> None:
+    old = "https://www.zkn.hu/images/telepules26/alibanfa.pdf"
+    new = "https://www.zalaispa.hu/alibanfa_2027.pdf"
+    assert _zkn_fetch("") == [old, new]
+    for failing in ("zkn.hu/index.php", "telepules26"):
+        assert _zkn_fetch(failing) == [new]
+    for failing in ("zalaispa.hu/informaciok", "alibanfa_2027"):
+        assert _zkn_fetch(failing) == [old]
+    with pytest.raises(ConnectionError):
+        _zkn_fetch(".")
+    # A name missing from what could be read may be on the other list.
+    with pytest.raises(ConnectionError):
+        _zkn_fetch("zkn.hu/index.php", "Lenti")
+
+
+@freeze_time("2027-01-02")
+def test_zkn_does_not_fall_back_to_past_calendars_when_a_site_fails() -> None:
+    assert _zkn_fetch("") == ["https://www.zalaispa.hu/alibanfa_2027.pdf"]
+    # Only zkn.hu's calendar of 2026 is left: outdated, so the fetch fails.
+    with pytest.raises(ConnectionError):
+        _zkn_fetch("zalaispa.hu/informaciok")
+
+
 def test_mohu_budapest_leaves_out_a_date_off_the_weekday_it_names(caplog) -> None:
     from waste_collection_schedule.service.MohuBpCalendar import _checked
 

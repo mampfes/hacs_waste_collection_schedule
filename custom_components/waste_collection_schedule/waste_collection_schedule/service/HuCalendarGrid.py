@@ -999,6 +999,21 @@ def _rows(
     return rows
 
 
+def _names_the_whole(row: _Row, rows: Sequence[_Row], settlement: str) -> bool:
+    """Whether a row prints the settlement alone, beside its districts' rows.
+
+    Vasvár's one green row under "Vasvár KELET" and "Vasvár NYUGAT": this says
+    whose it is also where the table's lines do not bound the row.
+    """
+    name = _letters(settlement)
+    districts = [_letters(other.printed) for other in rows if other.group]
+    return (
+        _letters(row.printed) == name
+        and bool(districts)
+        and all(d != name and d.startswith(name) for d in districts)
+    )
+
+
 def _name_whole_settlement(
     rows: Sequence[_Row],
     parts: Sequence[Sequence[PdfTextFragment]],
@@ -3042,7 +3057,9 @@ def _read_table(
     # row is everybody's.
     for waste_type, same in districts.items():
         row = same[0]
-        if len(same) > 1 or row.group or not row.bounded:
+        if len(same) > 1 or row.group:
+            continue
+        if not (row.bounded or _names_the_whole(row, rows, document.name)):
             continue
         if row.printed and _letters(row.printed) not in settlement:
             continue
@@ -8268,7 +8285,32 @@ def choose_districts(
                     sorted(groups),
                 )
         chosen.add((kind, matched[0]))
+    _check_same_places(chosen, districts, argument)
     return [row for row in rows if not row[2] or (row[1], row[2]) in chosen]
+
+
+def _check_same_places(
+    chosen: AbstractSet[tuple[str, str]],
+    districts: Mapping[str, AbstractSet[str]],
+    argument: str,
+) -> None:
+    """One place named by two types' districts is chosen for both or neither.
+
+    Sárhida's selective "szűk utcák" are the mixed round's "Szűk utcákban":
+    "Sárhida; Szűk utcákban" would be nobody's calendar.
+    """
+    for _kind, name in chosen:
+        forms = {_key(name) + ending for ending in ("ban", "ben")}
+        forms |= {_key(name)[:-3]} if _key(name).endswith(("ban", "ben")) else set()
+        for other, groups in districts.items():
+            same = {group for group in groups if _key(group) in forms}
+            if same and not any(k == other and n in same for k, n in chosen):
+                raise SourceArgumentRequiredWithSuggestions(
+                    argument,
+                    f"{name!r} is also a {other} district under another name: "
+                    "give both names of one place",
+                    sorted(same),
+                )
 
 
 # More answers than this are no help in a list.
