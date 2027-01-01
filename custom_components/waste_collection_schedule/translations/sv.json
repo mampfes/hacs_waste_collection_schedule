@@ -20802,12 +20802,16 @@
         "data": {
           "calendar_title": "Kalendernamn",
           "district": "Distrikt",
-          "municipality": "Kommun"
+          "house_number": "Husnummer",
+          "municipality": "Kommun",
+          "street": "Gata"
         },
         "data_description": {
           "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
           "district": "Ditt distrikt eller del av kommunen.",
-          "municipality": "Namnet på din kommun, som det visas på leverantörens webbplats."
+          "house_number": "Ditt husnummer.",
+          "municipality": "Namnet på din kommun, som det visas på leverantörens webbplats.",
+          "street": "Ditt gatunamn."
         }
       },
       "reconfigure_zalaispa_hu": {
@@ -20816,11 +20820,15 @@
         "data": {
           "calendar_title": "Kalendernamn",
           "district": "Distrikt",
-          "municipality": "Kommun"
+          "house_number": "Husnummer",
+          "municipality": "Kommun",
+          "street": "Gata"
         },
         "data_description": {
           "district": "Ditt distrikt eller del av kommunen.",
-          "municipality": "Namnet på din kommun, som det visas på leverantörens webbplats."
+          "house_number": "Ditt husnummer.",
+          "municipality": "Namnet på din kommun, som det visas på leverantörens webbplats.",
+          "street": "Ditt gatunamn."
         }
       },
       "args_zhk_hu": {

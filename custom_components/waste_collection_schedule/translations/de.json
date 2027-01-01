@@ -20802,12 +20802,16 @@
         "data": {
           "calendar_title": "Kalender Titel",
           "district": "Ortsteil",
-          "municipality": "Gemeinde"
+          "house_number": "Hausnummer",
+          "municipality": "Gemeinde",
+          "street": "Straße"
         },
         "data_description": {
           "calendar_title": "Ein lesbarerer oder benutzerfreundlicherer Name für den Müllkalender. Wenn nichts angegeben wird, wird der Name der Quelle verwendet.",
           "district": "Ihr Ortsteil oder Stadtteil.",
-          "municipality": "Der Name Ihrer Gemeinde, wie auf der Website des Anbieters angezeigt."
+          "house_number": "Ihre Hausnummer.",
+          "municipality": "Der Name Ihrer Gemeinde, wie auf der Website des Anbieters angezeigt.",
+          "street": "Ihr Straßenname."
         }
       },
       "reconfigure_zalaispa_hu": {
@@ -20816,11 +20820,15 @@
         "data": {
           "calendar_title": "Kalender Titel",
           "district": "Ortsteil",
-          "municipality": "Gemeinde"
+          "house_number": "Hausnummer",
+          "municipality": "Gemeinde",
+          "street": "Straße"
         },
         "data_description": {
           "district": "Ihr Ortsteil oder Stadtteil.",
-          "municipality": "Der Name Ihrer Gemeinde, wie auf der Website des Anbieters angezeigt."
+          "house_number": "Ihre Hausnummer.",
+          "municipality": "Der Name Ihrer Gemeinde, wie auf der Website des Anbieters angezeigt.",
+          "street": "Ihr Straßenname."
         }
       },
       "args_zhk_hu": {

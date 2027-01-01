@@ -20802,12 +20802,16 @@
         "data": {
           "calendar_title": "Nazwa kalendarza",
           "district": "Dzielnica",
-          "municipality": "Gmina"
+          "house_number": "Numer domu",
+          "municipality": "Gmina",
+          "street": "Ulica"
         },
         "data_description": {
           "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
           "district": "Twoja dzielnica lub część gminy.",
-          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy."
+          "house_number": "Twój numer domu.",
+          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
+          "street": "Nazwa Twojej ulicy."
         }
       },
       "reconfigure_zalaispa_hu": {
@@ -20816,11 +20820,15 @@
         "data": {
           "calendar_title": "Nazwa kalendarza",
           "district": "Dzielnica",
-          "municipality": "Gmina"
+          "house_number": "Numer domu",
+          "municipality": "Gmina",
+          "street": "Ulica"
         },
         "data_description": {
           "district": "Twoja dzielnica lub część gminy.",
-          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy."
+          "house_number": "Twój numer domu.",
+          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
+          "street": "Nazwa Twojej ulicy."
         }
       },
       "args_zhk_hu": {

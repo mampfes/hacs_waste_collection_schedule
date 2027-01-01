@@ -20802,12 +20802,16 @@
         "data": {
           "calendar_title": "Naziv kalendara",
           "district": "Četvrt",
-          "municipality": "Općina"
+          "house_number": "Kućni broj",
+          "municipality": "Općina",
+          "street": "Ulica"
         },
         "data_description": {
           "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
           "district": "Vaša četvrt ili dio općine.",
-          "municipality": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge."
+          "house_number": "Vaš kućni broj.",
+          "municipality": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge.",
+          "street": "Naziv vaše ulice."
         }
       },
       "reconfigure_zalaispa_hu": {
@@ -20816,11 +20820,15 @@
         "data": {
           "calendar_title": "Naziv kalendara",
           "district": "Četvrt",
-          "municipality": "Općina"
+          "house_number": "Kućni broj",
+          "municipality": "Općina",
+          "street": "Ulica"
         },
         "data_description": {
           "district": "Vaša četvrt ili dio općine.",
-          "municipality": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge."
+          "house_number": "Vaš kućni broj.",
+          "municipality": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge.",
+          "street": "Naziv vaše ulice."
         }
       },
       "args_zhk_hu": {

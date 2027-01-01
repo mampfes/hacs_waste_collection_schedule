@@ -20802,12 +20802,16 @@
         "data": {
           "calendar_title": "Názov kalendára",
           "district": "Okres",
-          "municipality": "Obec"
+          "house_number": "Číslo domu",
+          "municipality": "Obec",
+          "street": "Ulica"
         },
         "data_description": {
           "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
           "district": "Váš okres alebo časť obce.",
-          "municipality": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa."
+          "house_number": "Vaše číslo domu.",
+          "municipality": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa.",
+          "street": "Názov vašej ulice."
         }
       },
       "reconfigure_zalaispa_hu": {
@@ -20816,11 +20820,15 @@
         "data": {
           "calendar_title": "Názov kalendára",
           "district": "Okres",
-          "municipality": "Obec"
+          "house_number": "Číslo domu",
+          "municipality": "Obec",
+          "street": "Ulica"
         },
         "data_description": {
           "district": "Váš okres alebo časť obce.",
-          "municipality": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa."
+          "house_number": "Vaše číslo domu.",
+          "municipality": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa.",
+          "street": "Názov vašej ulice."
         }
       },
       "args_zhk_hu": {

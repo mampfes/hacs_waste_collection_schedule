@@ -20802,12 +20802,16 @@
         "data": {
           "calendar_title": "Egutegiaren izenburua",
           "district": "Barrutia",
-          "municipality": "Udalerria"
+          "house_number": "Etxe-zenbakia",
+          "municipality": "Udalerria",
+          "street": "Kalea"
         },
         "data_description": {
           "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
           "district": "Zure barrutia edo udalerriko eremua.",
-          "municipality": "Zure udalerriaren izena, hornitzailearen webgunean agertzen den bezala."
+          "house_number": "Zure etxearen zenbakia.",
+          "municipality": "Zure udalerriaren izena, hornitzailearen webgunean agertzen den bezala.",
+          "street": "Zure kalearen izena."
         }
       },
       "reconfigure_zalaispa_hu": {
@@ -20816,11 +20820,15 @@
         "data": {
           "calendar_title": "Egutegiaren izenburua",
           "district": "Barrutia",
-          "municipality": "Udalerria"
+          "house_number": "Etxe-zenbakia",
+          "municipality": "Udalerria",
+          "street": "Kalea"
         },
         "data_description": {
           "district": "Zure barrutia edo udalerriko eremua.",
-          "municipality": "Zure udalerriaren izena, hornitzailearen webgunean agertzen den bezala."
+          "house_number": "Zure etxearen zenbakia.",
+          "municipality": "Zure udalerriaren izena, hornitzailearen webgunean agertzen den bezala.",
+          "street": "Zure kalearen izena."
         }
       },
       "args_zhk_hu": {
