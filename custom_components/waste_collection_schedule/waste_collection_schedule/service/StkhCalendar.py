@@ -32,6 +32,7 @@ import logging
 import re
 import unicodedata
 import weakref
+from calendar import monthrange
 from collections import Counter
 from collections.abc import Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass, field
@@ -462,8 +463,10 @@ def _names(words: Words) -> Iterator[tuple[float, str]]:
         yield height, name.removesuffix("nincs szerződés").strip()
 
 
-def _read_mixed_list(layout: PdfWordLayout, year: int, month: int) -> Calendar:
-    """The weekday of each street's mixed waste.
+def _read_mixed_list(
+    layout: PdfWordLayout, year: int, month: int, last: int
+) -> Calendar:
+    """The weekday of each street's mixed waste, from one month to another.
 
     The first column of days is the one for everybody; those to its right are
     the further days of customers emptied two or three times a week.
@@ -487,7 +490,8 @@ def _read_mixed_list(layout: PdfWordLayout, year: int, month: int) -> Calendar:
             }
             if found:
                 streets.setdefault(name, set()).update(found)
-    period = (datetime.date(year, month, 1), datetime.date(year, 12, 31))
+    end = datetime.date(year, last, monthrange(year, last)[1])
+    period = (datetime.date(year, month, 1), end)
     return Calendar(weekly={period: Weekly(streets=streets)})
 
 
@@ -714,15 +718,17 @@ def _numbers_end(numbers: Words) -> float:
     return min(w.y for w in numbers) - 30
 
 
-def read_calendar(layout: PdfWordLayout, year: int, month: int = 1) -> Calendar:
+def read_calendar(
+    layout: PdfWordLayout, year: int, month: int = 1, last: int = 12
+) -> Calendar:
     """One PDF of a settlement, of the given year.
 
-    ``month`` is the first one a street list without dates applies to.
+    ``month`` and ``last`` are the months a street list without dates is for.
     """
     words = [w for w in layout.words if w.page == 0]
     text = " ".join(_text(line) for line in _lines(words))
     if re.search(r"\(kommunális\) hulladékgyűjtési napok", text):
-        return _read_mixed_list(layout, year, month)
+        return _read_mixed_list(layout, year, month, last)
     if re.search(r"\(szelektív\) hulladékgyűjtési napok", text):
         return _read_round_list(layout, year, SELECTIVE)
     if re.search(r"gyűjtési napok \d{4}", text) and "karácsonyfa" in text.lower():
@@ -826,8 +832,10 @@ class SettlementCalendarParser(Parser["list[IcsEvent]"]):
                 raise ValueError(f"no year in {response.url}")
             read: Calendar | ValueError
             try:
-                second_half = re.search(r"felev-2|II\. ?félév", f"{name} {top}")
-                read = read_calendar(layout, period[0], 7 if second_half else 1)
+                months = (1, period[1])
+                if re.search(r"felev-2|II\. ?félév", f"{name} {top}"):
+                    months = (7, 12)
+                read = read_calendar(layout, period[0], *months)
             except ValueError as error:
                 read = error
             self._read[response] = (period[0], read)

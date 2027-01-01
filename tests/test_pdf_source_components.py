@@ -4188,6 +4188,11 @@ def test_stkh_mixed_list_reads_the_first_column_of_days() -> None:
         "Gazda": set(),
         "Nincs u.": set(),
     }
+    # The two lists of a year divided in half each keep to their own months.
+    first = read_calendar(PdfWordLayout([], words, []), 2027, 1, 6)
+    second = read_calendar(PdfWordLayout([], words, []), 2027, 7)
+    halves = [sorted(_weekly_dates(half, "Fő tér")) for half in (first, second)]
+    assert (halves[0][-1], halves[1][0]) == (D(2027, 6, 24), D(2027, 7, 1))
 
 
 def test_stkh_dated_mixed_waste_is_never_filled_in_by_weekday() -> None:
