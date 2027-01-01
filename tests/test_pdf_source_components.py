@@ -3484,6 +3484,28 @@ def test_eko_region_outlined_table_keeps_ash_and_seasonal_collection_changes():
     assert (D(2026, 11, 9), "Zmieszane odpady komunalne") not in rows
 
 
+def test_sidebar_line_ending_in_a_dash_is_not_part_of_a_district() -> None:
+    # Szeged 6728: "(Baktó–" / "Béketelep –" / "Kombinált köz)" beside the rows.
+    import cassette
+    from fixtures_support import fixture_path
+    from waste_collection_schedule.service.HuCalendarGrid import read_document
+
+    path = Path(fixture_path("szegedihulladek_hu", "Szeged 6728 Baktó"))
+    recorded = json.loads(path.read_text())["interactions"]
+    item = next(item for item in recorded if "/media/" in item["url"])
+    response = cassette.CassetteResponse(item)
+    layout = parsers.PdfWordLayoutParser(include_strokes=True)(response)[0]
+    document = read_document(layout, "")
+    assert document.unsupported is None
+    green = {g for _when, kind, g in document.rows if kind == "Zöldhulladék"}
+    assert green == {
+        "Baktó",
+        "Baktói kiskertek, Béketelep",
+        "Kombinált köz",
+        "Gyula telep, Bajai út",
+    }
+
+
 def test_eko_region_unknown_outlined_glyphs_fail_instead_of_dropping_days(monkeypatch):
     from waste_collection_schedule.service import EkoRegionCalendar
 

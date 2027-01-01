@@ -925,6 +925,12 @@ def _rows(
             or not any(abs(cell.x1 - x0) < 3 for x0 in edges)
         ):
             continue
+        # (Nor does the dash that ends a line of such a sidebar: Szeged's
+        # "(Baktó–" / "Béketelep –" / "Kombinált köz)".)
+        if not _letters(word.text) and any(
+            abs(o.y - word.y) < 2 and left - 40 < o.x < left for o in label_area
+        ):
+            continue
         if cell is not None and (
             len(rows) > 1 and all(cell.y0 - 1 <= r.label.y <= cell.y1 + 1 for r in rows)
         ):

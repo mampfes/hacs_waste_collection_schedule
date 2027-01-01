@@ -93,6 +93,7 @@ class Source(BaseSource):
         "Tápé": {"postcode": "6753", "district": "Tápé, Tápéi kiskertek"},
         "Csengele belterület": {"postcode": "6765", "district": "belterület"},
         "Szeged 6721": {"postcode": "6721"},
+        "Szeged 6728 Baktó": {"postcode": "6728", "district": "Baktó"},
     }
 
     ERROR_TEST_CASES: ClassVar[dict] = {
