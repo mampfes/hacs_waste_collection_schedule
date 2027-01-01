@@ -57,7 +57,7 @@ returns only what its calendar prints for the whole town.
 
 The bulky waste days printed beside the table are read by
 :class:`~waste_collection_schedule.service.HuBulkyDays.WithBulkyDays`. The towns that
-print them by street (Barcs, Komló, Siklós, ...) get none.
+print them by street (Barcs, Komló, Pécs, Siklós, ...) need the ``street`` for them.
 
 1 January is left out when the calendar does not say what happens on that day.
 """
@@ -199,6 +199,7 @@ class Source(BaseSource):
         "Kisdobsza (change notice)": {"municipality": "Kisdobsza"},
         "Abaliget": {"municipality": "Abaliget"},
         "Pécs street": {"municipality": "Pécs", "street": "Kiskerti dűlő"},
+        "Harkány street": {"municipality": "Harkány", "street": "Ady Endre u."},
         "Pécs street with recyclables": {
             "municipality": "Pécs",
             "street": "Abaligeti út",
@@ -236,8 +237,10 @@ class Source(BaseSource):
             "name as 'District' for their own mixed-waste day. Leave 'District' empty "
             "elsewhere. Some Barcs streets (split by house numbers or "
             "spelled two ways in the calendar) get only some waste types or none.\n\n"
-            "The bulky waste days printed in the calendar are returned too, except in "
-            "the towns where they differ by street." + PROVIDER_FINDER["en"]
+            "The bulky waste days printed in the calendar are returned too. Where they "
+            "differ by street (all the towns above except Bóly and Orfű, and Harkány, "
+            "Hosszúhetény, Kozármisleny, Mágocs, Mohács and Pécsvárad), enter 'Street'; "
+            "a street with two different days gets none." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a naptárának linkjén szerepel a "
@@ -255,8 +258,11 @@ class Source(BaseSource):
             "hagyd üresen. Néhány barcsi utcánál, amelyet a naptár házszám szerint megoszt "
             "vagy kétféleképpen ír, csak egyes hulladékfajtáknak van dátuma, vagy "
             "egyiknek sincs.\n\n"
-            "A naptárba nyomtatott lomtalanítási napokat is megkapod, kivéve azokban a "
-            "városokban, ahol utcánként eltérnek." + PROVIDER_FINDER["hu"]
+            "A naptárba nyomtatott lomtalanítási napokat is megkapod. Ahol ezek utcánként "
+            "eltérnek (a fenti városok Bóly és Orfű kivételével, valamint Harkány, "
+            "Hosszúhetény, Kozármisleny, Mágocs, Mohács és Pécsvárad), az „Utca” mezőt "
+            "is töltsd ki; ha egy utcának két különböző napja van, nem kap dátumot."
+            + PROVIDER_FINDER["hu"]
         ),
     }
 

@@ -154,6 +154,7 @@ _LOGGER = logging.getLogger(__name__)
 MIXED = "Vegyes"
 SELECTIVE = "Szelektív"
 GREEN = "Zöldhulladék"
+BULKY = "Lomtalanítás"
 GLASS = "Üveg"
 
 # The year in the PDF heading: "2026. évi hulladéknaptár", "2025. 1. féléves",
@@ -2181,8 +2182,26 @@ def _table_rounds(
     return found
 
 
+_SHORT_DATE = re.compile(r"([^\W\d]+)\. (\d{1,2})\.")
+
+
+def _short_dates(text: str, year: int) -> frozenset[datetime.date]:
+    """ "márc. 10.; szept. 01.": all the dates, or none where one is not read."""
+    found = set()
+    for part in filter(None, re.split(r"\s*;\s*", text)):
+        match = _SHORT_DATE.fullmatch(part)
+        month = match and recurrence.month(match[1], "hu", abbreviated=True)
+        if not match or month is None:
+            return frozenset()
+        try:
+            found.add(datetime.date(year, month, int(match[2])))
+        except ValueError:
+            return frozenset()
+    return frozenset(found)
+
+
 def _row_rounds(layout: PdfWordLayout, year: int) -> _StreetRounds:
-    """Pécs's selective column, a rule per street.
+    """Pécs's selective column, a rule per street, and its dated bulky waste.
 
     The green column names no season (the round pauses in winter): not read.
     """
@@ -2190,8 +2209,19 @@ def _row_rounds(layout: PdfWordLayout, year: int) -> _StreetRounds:
     bands: list[tuple[int, float, float, _Entry]] = []
     if not heads or _row_streets(layout, bands) is None:
         return {}
+    bulky_heads = {w.page: w.x for w in layout.lines if w.text.strip() == "LOM"}
     found = []
+    bulky = []
     for page, high, low, entry in bands:
+        if page in bulky_heads:
+            dates_said = " ".join(
+                w.text.strip()
+                for w in layout.lines
+                if w.page == page
+                and low < w.y < high
+                and abs(w.x - bulky_heads[page]) < 35
+            )
+            bulky.append(_dated(entry, _short_dates(dates_said, year)))
         at = [w.x for w in heads if w.page == page]
         said = " ".join(
             w.text.strip()
@@ -2212,7 +2242,7 @@ def _row_rounds(layout: PdfWordLayout, year: int) -> _StreetRounds:
             else []
         )
         found.append(_dated(entry, set(dates)))
-    return {SELECTIVE: found}
+    return {SELECTIVE: found, BULKY: bulky}
 
 
 class _WeeklyRow(NamedTuple):
@@ -2583,6 +2613,114 @@ def _zone_round(layout: PdfWordLayout, year: int) -> list[_Entry]:
         found = _list_entries(streets, days) or []
         return [entry._replace(dates=dates) for entry in found]
     return []
+
+
+_DAY_RUN = re.compile(
+    rf"(?:(?P<name>{_MONTH_NAMES})|(?P<number>\d\d)\.(?=\d\d\.))?\s*"
+    r"(?P<day>\d{1,2})(?:\s*[-–]\s*(?P<to>\d{1,2}))?\.",
+    re.IGNORECASE,
+)
+
+
+def _day_runs(text: str, year: int) -> list[list[datetime.date]]:
+    """ "2027. május 31., június 1-3.": each day or run of days; [] if unclear."""
+    text = re.sub(r"\([^()]*\)", "", text)
+    text, titled = re.subn(rf"^\s*{year}\.\s?(?=\D|\d\d\.\d\d\.)", ".", text)
+    if not titled:
+        text = f".{text}"
+    found: list[list[datetime.date]] = []
+    month = None
+    end = 1
+    for match in _DAY_RUN.finditer(text):
+        if re.sub(rf"{_WEEKDAY}|[\s,.]", "", text[end : match.start()]):
+            return []
+        end = match.end()
+        if match["name"]:
+            month = recurrence.month(match["name"], "hu")
+        elif match["number"]:
+            month = int(match["number"])
+        if month is None:
+            return []
+        try:
+            first = datetime.date(year, month, int(match["day"]))
+            last = datetime.date(year, month, int(match["to"] or match["day"]))
+        except ValueError:
+            return []
+        if last < first:
+            return []
+        found.append(
+            [first + datetime.timedelta(n) for n in range((last - first).days + 1)]
+        )
+    if re.sub(rf"{_WEEKDAY}|[\s,.]", "", text[end:]):
+        return []
+    return found
+
+
+def _streets_below(
+    lines: Sequence[PdfTextFragment], left: float, right: float, top: float
+) -> list[str]:
+    """The paragraph in a column below ``top``, up to the next wider gap."""
+    rows: list[tuple[float, list[PdfTextFragment]]] = []
+    for word in sorted(
+        (w for w in lines if left < w.x < right and w.y < top and w.text.strip()),
+        key=lambda w: -w.y,
+    ):
+        if rows and rows[-1][0] - word.y < 3:
+            rows[-1][1].append(word)
+        elif (rows[-1][0] if rows else top) - word.y > (14 if rows else 32):
+            break
+        else:
+            rows.append((word.y, [word]))
+    return [
+        " ".join(w.text.strip() for w in sorted(row, key=lambda w: w.x))
+        for _y, row in rows
+    ]
+
+
+def _bulky_streets(layout: PdfWordLayout, text: str, year: int) -> list[_Entry]:
+    """Dél-Kom's bulky waste by street: a dated head, its streets below.
+
+    The heads stand in boxes side by side or below each other under "LOMHULLADÉK",
+    or beside "lomhulladék" in the table of a district. Nothing is given unless they
+    have exactly the days that the calendar's "Lomtalanítás" section names.
+    """
+    section = re.search(
+        r"A lomtalanítás időpontja: (20\d\d\..*?)(?=\s(?:Az egyes|Kizárólag|Hulladékud))",
+        re.sub(r"\s+", " ", text),
+    )
+    if not section:
+        return []
+    named = {day for run in _day_runs(section[1], year) for day in run}
+    found: list[_Entry] = []
+    seen: set[datetime.date] = set()
+    for page in sorted({line.page for line in layout.lines}):
+        here = [line for line in layout.lines if line.page == page]
+        title = [w.y for w in here if w.text.strip().startswith("LOMHULLADÉK")]
+        row = [w for w in here if w.text.strip() == "lomhulladék"]
+        heads = [
+            (w, 0.0, 10000.0, w.y - 3)
+            for label in row
+            for w in here
+            if w is not label and abs(w.y - label.y) < 3 and w.x > label.x
+        ]
+        for box in layout.vectors:
+            if not title or box.page != page or not 8 < box.y1 - box.y0 < 45:
+                continue
+            heads += [
+                (w, box.x0, box.x1, box.y0)
+                for w in here
+                if box.y0 < w.y < box.y1 and box.x0 < w.x < box.x1 and w.y < title[0]
+            ]
+        for head, left, right, top in heads:
+            runs = _day_runs(head.text, year)
+            if not runs:
+                continue
+            entries = _list_entries(_streets_below(here, left, right, top), frozenset())
+            if not entries:
+                return []
+            seen |= {day for run in runs for day in run}
+            found += [_dated(entry, {run[0] for run in runs}) for entry in entries]
+    return found if named and seen == named else []
 
 
 def _delkom_rounds(
@@ -2977,21 +3115,24 @@ def _read_street_rounds(
     number: int | None = None,
     spelled: Mapping[str, str] | None = None,
 ) -> list[tuple[datetime.date, str, str]]:
-    """One street's selective and green days, for types the table did not give."""
+    """One street's own days, for the types the table did not give."""
     have = {kind for _when, kind, _group in document.rows}
     rows = []
-    for kind, entries in _street_rounds(layout, text, document, moves).items():
+    rounds = _street_rounds(layout, text, document, moves)
+    if BULKY not in rounds:
+        rounds = {**rounds, BULKY: _bulky_streets(layout, text, document.year)}
+    for kind, entries in rounds.items():
         if kind in have or not entries:
             continue
         name = (spelled or {}).get(kind, street)
         listed, _name, entry, needs = _lookup_street(entries, name, number)
         # (A district's mixed list may leave out whole zones: a street that
         # is not on it keeps its other types rather than raising.)
-        if kind == MIXED and not listed:
+        if kind in (MIXED, BULKY) and not listed:
             continue
         document.streets = sorted({*document.streets, *_streets_of(entries)})
         document.listed |= listed
-        document.needs_number |= needs
+        document.needs_number |= needs and kind != BULKY
         if entry and entry.dates:
             rows += [(when, kind, "") for when in sorted(entry.dates)]
     return rows

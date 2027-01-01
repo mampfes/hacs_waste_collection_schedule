@@ -5625,6 +5625,8 @@ def test_gyal_mixed_waste_is_weekly_on_the_weekday_of_the_round():
     # Without the note on that weekday only the printed dates are given.
     assert days("Bem J. u.", "Hétfő, Kedd", towns.MIXED) == []
     assert len(days("Bem J. u.", "Hétfő, Kedd", towns.SELECTIVE)) == 3
+
+
 def test_pecs_star_marks_a_collection_point_and_not_a_part_of_the_street() -> None:
     from waste_collection_schedule.parsers import PdfVector, PdfWordLayout
     from waste_collection_schedule.service.HuCalendarGrid import _row_streets
@@ -5697,3 +5699,81 @@ def test_delkom_reads_month_cells_run_together() -> None:
         (3, "2, 9, 16, 23, 30"),
         (4, "6, 13, 20, 27"),
     ]
+
+
+def test_pecs_bulky_waste_is_read_from_the_streets_row() -> None:
+    from waste_collection_schedule.service.HuCalendarGrid import _short_dates
+
+    assert _short_dates("márc. 10.; szept. 01.", 2027) == {
+        D(2027, 3, 10),
+        D(2027, 9, 1),
+    }
+    assert _short_dates("", 2027) == frozenset()
+    # All or nothing.
+    assert _short_dates("márc. 10.; igény szerint", 2027) == frozenset()
+    assert _short_dates("febr. 30.", 2027) == frozenset()
+
+
+def _bulky_boxes(section: str) -> Any:
+    fragment = parsers.PdfTextFragment
+    black = (0.0, 0.0, 0.0)
+    return parsers.PdfWordLayout(
+        [
+            fragment(0, text, x, y)
+            for x, y, text in (
+                (400, 400, f"A lomtalanítás időpontja: {section}"),
+                (400, 390, "Hulladékudvarok"),
+                (420, 200, "LOMHULLADÉK"),
+                (240, 180, "Május 11. (kedd)"),
+                (600, 180, "Május 12-13."),
+                (240, 160, "Béke u., Ady"),
+                (600, 160, "Deák u., Fő u."),
+                (240, 149, "Endre u."),
+                (240, 110, "Hulladék"),
+            )
+        ],
+        [],
+        [
+            parsers.PdfVector(0, 50, 170, 420, 190, None, black),
+            parsers.PdfVector(0, 420, 170, 790, 190, None, black),
+        ],
+    )
+
+
+def test_delkom_bulky_waste_by_street_needs_every_day_of_the_section() -> None:
+    from waste_collection_schedule.service.HuCalendarGrid import _bulky_streets
+
+    def read(section: str) -> dict[str, set[datetime.date]]:
+        layout = _bulky_boxes(section)
+        text = "\n".join(line.text for line in layout.lines)
+        return {e.name: set(e.dates) for e in _bulky_streets(layout, text, 2027)}
+
+    first, second = {D(2027, 5, 11)}, {D(2027, 5, 12)}
+    assert read("2027. május 11-13. Az egyes utcákat") == {
+        "Béke u.": first,
+        "Ady Endre u.": first,
+        "Deák u.": second,
+        "Fő u.": second,
+    }
+    assert read("2027. május 11-14. Az egyes utcákat") == {}
+
+
+@pytest.mark.parametrize(
+    "text, days",
+    [
+        ("2027. május 31., június 1-3.", [[31], [1, 2, 3]]),
+        ("Április 23., Augusztus 13.", [[23], [13]]),
+        ("2027. április 23., május 7., 14., 21.", [[23], [7], [14], [21]]),
+        ("2027.06.07. hétfő", [[7]]),
+        ("Július 5. hétfő, Október 20. szerda", [[5], [20]]),
+        ("Május 27., szeptember 16. (1. körzet)", [[27], [16]]),
+        ("Május 27. vagy egyeztetés szerint", []),
+        ("2026. május 27.", []),
+        ("június 31.", []),
+        ("27.", []),
+    ],
+)
+def test_day_runs(text, days) -> None:
+    from waste_collection_schedule.service.HuCalendarGrid import _day_runs
+
+    assert [[day.day for day in run] for run in _day_runs(text, 2027)] == days
