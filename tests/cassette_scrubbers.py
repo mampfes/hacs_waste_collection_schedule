@@ -1445,6 +1445,7 @@ SCRUBBERS: dict[str, Scrubber] = {
     "gelbe_tonne_muenchen_west_de": _gelbe_tonne_muenchen_west_de,
     "ca_pso_fr": _ca_pso_fr,
     "hvcgroep_nl": _hvcgroep_nl,
+    "abfall_io_graphql": _without_response_cookies,
     "app_abfallplus_de": _app_abfallplus_de,
     "suburbanwastemn_com": _gelbe_tonne_muenchen_west_de,
     "zgkim_golina_pl": _gelbe_tonne_muenchen_west_de,
