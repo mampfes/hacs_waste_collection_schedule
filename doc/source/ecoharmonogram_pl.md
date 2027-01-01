@@ -88,4 +88,4 @@ waste_collection_schedule:
 
 ## How to get the source arguments
 
-Fill in Town, Street, House number and District and press confirm. If any other field is required, the error will list the available options as suggestions. If your Town is not found, you might need to provide the App argument (see the linked documentation below for a list of towns with their corresponding App argument). For Legnica, select the Legnica provider or set App to legnica.
+Fill in Town, Street, House number and District and press confirm. If any other field is required, the error will list the available options as suggestions. Where a street has separate single-family and multi-family schedules, set Additional Sides Matcher to 'Zabudowa jednorodzinna' or 'Zabudowa wielorodzinna'. If your Town is not found, you might need to provide the App argument (see the linked documentation below for a list of towns with their corresponding App argument). For Legnica, select the Legnica provider or set App to legnica.
