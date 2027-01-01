@@ -74,6 +74,7 @@ class RiSKommunalSource:
         self,
         zone: str | None = None,
         zones: Iterable[str] | None = None,
+        strip_parens: bool = True,
     ):
         self._zone = str(zone).strip() if zone is not None else None
         # Every zone this install publishes, when the source knows them. The
@@ -84,6 +85,7 @@ class RiSKommunalSource:
         # So "no zone chosen" must mean "all the zones this source declares",
         # not "every row on the page", or the non-waste calendars come too.
         self._zones = {z.strip() for z in zones} if zones else None
+        self._strip_parens = strip_parens
 
     # ------------------------------------------------------------------ #
     # HTML calendar parsing
@@ -135,7 +137,11 @@ class RiSKommunalSource:
                 if anchor
                 else tds[1].get_text(" ", strip=True)
             )
-            waste_type = re.sub(r"\s*\(.*\)\s*$", "", raw).strip()
+            waste_type = (
+                re.sub(r"\s*\(.*\)\s*$", "", raw).strip()
+                if self._strip_parens
+                else raw.strip()
+            )
             if not waste_type:
                 continue
 
@@ -601,6 +607,11 @@ class RiSKommunalParser(Parser[Iterator["tuple[date, str]"]]):
             need this client-side cut so results match the legacy
             ``LOOKAHEAD_DAYS`` sources exactly. ``None`` (the default)
             preserves the current behaviour exactly.
+        strip_parens: If ``True`` (the default), strip trailing parenthesised
+            text from table-row labels (matching legacy behaviour). Set to
+            ``False`` when the parenthesised suffix distinguishes distinct
+            waste series (e.g. ``Restmüll (120 bis 240 l)`` vs
+            ``Restmüll (770 bis 1100 l)`` in Purkersdorf).
     """
 
     def __init__(
@@ -609,11 +620,13 @@ class RiSKommunalParser(Parser[Iterator["tuple[date, str]"]]):
         zones: Iterable[str] | None = None,
         paginate_list: bool = False,
         lookahead_days: int | None = None,
+        strip_parens: bool = True,
     ):
         self.zone_param = zone_param
         self.zones = list(zones) if zones else None
         self.paginate_list = paginate_list
         self.lookahead_days = lookahead_days
+        self.strip_parens = strip_parens
 
     def __call__(
         self, pages: Iterable[str], source: BaseSource | None = None
@@ -621,7 +634,9 @@ class RiSKommunalParser(Parser[Iterator["tuple[date, str]"]]):
         zone = None
         if source is not None and self.zone_param:
             zone = source.params.get(self.zone_param)
-        extractor = RiSKommunalSource(zone=zone, zones=self.zones)
+        extractor = RiSKommunalSource(
+            zone=zone, zones=self.zones, strip_parens=self.strip_parens
+        )
         end_date = (
             date.today() + timedelta(days=self.lookahead_days)
             if self.lookahead_days is not None

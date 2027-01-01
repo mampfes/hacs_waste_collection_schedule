@@ -2637,6 +2637,14 @@
       "id": "gvatulln_at"
     },
     {
+      "title": "GVA Tulln",
+      "module": "umweltverbaende_at",
+      "default_params": {
+        "district": "tulln"
+      },
+      "id": "umweltverbaende_at"
+    },
+    {
       "title": "GVA Waidhofen/Thaya",
       "module": "umweltverbaende_at",
       "default_params": {
@@ -2665,6 +2673,14 @@
       "module": "scheibbs_umweltverbaende_at",
       "default_params": {},
       "id": "scheibbs_umweltverbaende_at"
+    },
+    {
+      "title": "GVU Scheibbs",
+      "module": "umweltverbaende_at",
+      "default_params": {
+        "district": "scheibbs"
+      },
+      "id": "umweltverbaende_at"
     },
     {
       "title": "GVU St. P\u00f6lten",
@@ -4595,6 +4611,12 @@
       "module": "klosterneuburg_at",
       "default_params": {},
       "id": "klosterneuburg_at"
+    },
+    {
+      "title": "Stadtgemeinde Purkersdorf",
+      "module": "purkersdorf_gv_at",
+      "default_params": {},
+      "id": "purkersdorf_gv_at"
     },
     {
       "title": "Stadtgemeinde Traiskirchen",
@@ -22256,9 +22278,11 @@
       "id": "rh_entsorgung_de"
     },
     {
-      "title": "Rhein-Lahn Kreis",
+      "title": "Rhein-Lahn-Kreis",
       "module": "ics",
-      "default_params": {},
+      "default_params": {
+        "regex": "^(.+?) \\(.+\\)$"
+      },
       "id": "ics_rhein_lahn_kreis_abfallwirtschaft_de"
     },
     {
@@ -45334,6 +45358,12 @@
       "module": "zgk_net_pl",
       "default_params": {},
       "id": "zgk_net_pl"
+    },
+    {
+      "title": "ZGKiM w Golinie",
+      "module": "zgkim_golina_pl",
+      "default_params": {},
+      "id": "zgkim_golina_pl"
     },
     {
       "title": "ZGPD-7",

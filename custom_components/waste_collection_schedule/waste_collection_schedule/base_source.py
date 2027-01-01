@@ -265,6 +265,11 @@ class BaseSource(ABC, Generic[ParserType, TransformerType]):
             self._session = _cffi_requests.Session(**options)
         return self._session
 
+    @property
+    def logger(self) -> logging.Logger:
+        """Get logger as if the source module had called logging.getLogger(__name__)."""
+        return logging.getLogger(self.__class__.__module__)
+
     # --- Pipeline orchestration ---
 
     def fetch(self) -> list[Collection]:

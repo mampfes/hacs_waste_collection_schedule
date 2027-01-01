@@ -1422,6 +1422,7 @@ SCRUBBERS: dict[str, Scrubber] = {
     "shropshire_gov_uk": _shropshire_gov_uk,
     "a_region_ch": _citymobile,
     "anne_arundel_county_md_us": _without_response_cookies,
+    "monaloga_de": _without_response_cookies,
     "koeniz_ch": _citymobile,
     "winterthur_ch": _citymobile,
     "zab_ch": _citymobile,
@@ -1477,6 +1478,7 @@ SCRUBBERS: dict[str, Scrubber] = {
     "hvcgroep_nl": _hvcgroep_nl,
     "app_abfallplus_de": _app_abfallplus_de,
     "suburbanwastemn_com": _gelbe_tonne_muenchen_west_de,
+    "zgkim_golina_pl": _gelbe_tonne_muenchen_west_de,
 }
 
 CHOICE_SCRUBBERS = {

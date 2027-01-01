@@ -34,12 +34,18 @@ _VARIANT = re.compile(
 _TYPE_MAP = {
     "asz": wt.OTHER,  # recycling centre opening hours
     "asche": wt.OTHER,
+    "str": wt.GARDEN_WASTE,  # Strauchschnitt
     "christbaumabholung": wt.GARDEN_WASTE,
     "restmuell": wt.GENERAL_WASTE,
     "gelber sack/tonne": wt.RECYCLABLES,
+    "verp": wt.RECYCLABLES,
     "gt": wt.RECYCLABLES,
     "pap": wt.PAPER,
+    "p4": wt.PAPER,  # PAP-Zusatztermine für Registrierte
+    "pro": wt.HAZARDOUS,  # Problemstoffe
+    "sperr": wt.BULKY_WASTE,
     "rm": wt.GENERAL_WASTE,
+    "r2": wt.GENERAL_WASTE,  # RM-Zusatztermine für Registrierte
 }
 
 
@@ -77,7 +83,7 @@ class Source(BaseSource):
             "district": "baden",
             "municipal": "Hernstein",
             "calendar": "ICS Hernstein",
-        },
+        },  # Does ICS parsing, not API
         "Baden - Berndorf Abfuhrbereich II": {
             "district": "baden",
             "municipal": "Berndorf",
@@ -100,6 +106,7 @@ class Source(BaseSource):
         "Hollabrunn - Zellerndorf": {
             "district": "hollabrunn",
             "municipal": "Zellerndorf",
+            "town": "Zellerndorf",
         },  # regression test for #4909: a zone with a fraktion but no "dates"
         "Horn": {"district": "horn", "municipal": "Japons", "town": "Japons"},
         "Korneuburg": {
@@ -129,6 +136,7 @@ class Source(BaseSource):
         "St. Pölten": {"district": "stpoeltenland", "municipal": "Pyhra"},
         "Waidhofen/Thaya": {"district": "waidhofen", "municipal": "Kautzen"},
         "Zwettl": {"district": "zwettl", "municipal": "Martinsberg"},
+        "Scheibbs - Gresten": {"district": "scheibbs", "municipal": "Gresten"},
     }
 
     HOWTO: ClassVar[dict] = {
@@ -143,8 +151,8 @@ class Source(BaseSource):
             "from the waste type and `calendar_splitter` separates several types "
             "listed in one line. New site: `town`, `plz`, `street`, `hnr` and "
             "`addition` are rarely needed, set them only when you get an error "
-            "without them; the error lists the valid values. Scheibbs publishes "
-            "PDF files only and Stadt Krems has its own ICS source."
+            "without them; the error lists the valid values. "
+            "Stadt Krems has its own ICS source."
         ),
         "de": (
             "Wählen Sie Ihren Verband (die Subdomain seiner `umweltverbaende.at`-"
@@ -158,8 +166,8 @@ class Source(BaseSource):
             "`calendar_splitter` trennt mehrere Abfallarten einer Zeile. Neue "
             "Seite: `town`, `plz`, `street`, `hnr` und `addition` sind selten "
             "nötig, nur angeben, wenn ohne sie ein Fehler auftritt; die "
-            "Fehlermeldung nennt die gültigen Werte. Scheibbs veröffentlicht nur "
-            "PDF-Dateien und die Stadt Krems hat eine eigene ICS-Quelle."
+            "Fehlermeldung nennt die gültigen Werte. "
+            "Die Stadt Krems hat eine eigene ICS-Quelle."
         ),
     }
 
@@ -183,6 +191,7 @@ class Source(BaseSource):
         wt.RECYCLABLES,
         wt.BULKY_WASTE,
         wt.GARDEN_WASTE,
+        wt.HAZARDOUS,
         wt.OTHER,
     ]
 

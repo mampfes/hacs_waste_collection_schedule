@@ -2234,6 +2234,33 @@ def test_opencities_parser_does_not_double_count_nested_article_in_result_div() 
     assert len(records) == 1
 
 
+def test_pgh_st_skips_unscheduled_yard_waste() -> None:
+    """A 'Not yet scheduled' field must be skipped without dropping valid pickups."""
+    import json
+    from types import SimpleNamespace
+
+    from waste_collection_schedule import waste_types as wt
+
+    source_module = _get_module("pgh_st")
+    payload = [
+        {
+            "next_pickup_date": "01-15-2026",
+            "next_recycling_date": "01-22-2026",
+            "next_yard_date": "Not yet scheduled",
+        }
+    ]
+    source = source_module.Source(house_number=800, street_name="Negley", zipcode=15232)
+    source.retrieve = lambda _source: SimpleNamespace(
+        json=lambda: payload, text=json.dumps(payload)
+    )
+    entries = source.fetch()
+
+    assert [(e.date, e.waste_type) for e in entries] == [
+        (date(2026, 1, 15), wt.GENERAL_WASTE),
+        (date(2026, 1, 22), wt.RECYCLABLES),
+    ]
+
+
 def test_opencities_parser_skips_entries_missing_next_service_date() -> None:
     records = _oc_parse(
         '<article><h3>General Waste</h3><div class="next-service"></div></article>'
@@ -4329,3 +4356,28 @@ def test_recurring_from_anchor_rejects_a_step_that_never_advances(
         recurrence.recurring_from_anchor(
             date(2026, 1, 1), step, 3, after=date(2026, 6, 1)
         )
+
+
+def test_app_abfallplus_de_initializes_hnrs_when_no_streets_found() -> None:
+    """AppAbfallplusDe must not raise AttributeError for _hnrs if select_street skips."""
+    from waste_collection_schedule.service.AppAbfallplusDe import AppAbfallplusDe
+
+    class EmptyStreetApp(AppAbfallplusDe):
+        def init_connection(self):
+            return None
+
+        def get_streets(self, search=None):
+            return []
+
+        def select_all_waste_types(self):
+            return None
+
+        def validate(self):
+            return None
+
+        def fetch_struktur(self):
+            return []
+
+    app = EmptyStreetApp("de.k4systems.abfallinfoapp")
+    assert app.get_hrn_needed() is False
+    assert app.walk_to_struktur() == []
