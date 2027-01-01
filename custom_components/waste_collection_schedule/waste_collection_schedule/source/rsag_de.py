@@ -2,7 +2,7 @@
 
 A JSON id cascade feeding an ICS download: the city id narrows the street
 list, the street id addresses the calendar, and the calendar path also carries
-every waste-type id and the months wanted. Each level needs the one above it,
+the selected waste-type ids and the months wanted. Each level needs the one above it,
 so the shared ``LookupChainRetriever`` runs the lookups in order and builds
 the download URL from them, with the indices of the months that have a
 calendar from ``activemonths``. Each lookup is a declared
@@ -19,13 +19,22 @@ from typing import ClassVar, final
 
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import city, street
-from waste_collection_schedule.exceptions import SourceArgumentNotFoundWithSuggestions
+from waste_collection_schedule.config_params import ConfigParam, city, street
+from waste_collection_schedule.exceptions import (
+    SourceArgumentNotFound,
+    SourceArgumentNotFoundWithSuggestions,
+)
 from waste_collection_schedule.parsers import IcsParser
-from waste_collection_schedule.retrievers import Lookup, LookupChainRetriever
+from waste_collection_schedule.retrievers import (
+    Lookup,
+    LookupChainRetriever,
+    Request,
+    detached_source,
+)
 from waste_collection_schedule.transformers import ICSTransformer
 
 _API_BASE = "https://www.rsag.de/api"
+_WASTE_TYPES = Request(f"{_API_BASE}/wastetype/all")
 
 
 def _normalise(s: str) -> str:
@@ -64,13 +73,47 @@ def _pick_id(entries: list[dict], wanted: str, id_key: str, argument: str) -> in
     raise SourceArgumentNotFoundWithSuggestions(argument, wanted, names)
 
 
-def _all_waste_type_ids(response, *keys, **params) -> str:
-    """Every waste-type id, comma-joined for the calendar path.
+def _waste_types(response) -> list[tuple[str, str, bool]]:
+    """Return original names, selector values and initial check states."""
+    rows = response.json()
+    if not isinstance(rows, list) or not rows:
+        raise ValueError("RSAG returned no waste types")
+    choices = []
+    seen = set()
+    for row in rows:
+        if not isinstance(row, dict):
+            raise ValueError("Invalid RSAG waste type")
+        name = row.get("name")
+        value = str(row.get("wastetype_id"))
+        default = row.get("selected_default", False)
+        if (
+            not isinstance(name, str)
+            or not name.strip()
+            or not value.isascii()
+            or not value.isdecimal()
+            or value in seen
+            or not isinstance(default, bool)
+        ):
+            raise ValueError("Invalid RSAG waste type")
+        seen.add(value)
+        choices.append((name, value, default))
+    return choices
 
-    Not a lookup against a user argument: the download URL has to name the
-    types wanted, and the source asks for all of them.
-    """
-    return ",".join(str(entry["wastetype_id"]) for entry in response.json())
+
+def _selected_ids(response, *keys, waste_type_ids=None, **params) -> str:
+    available = {value for _, value, _ in _waste_types(response)}
+    # Older entries and YAML without a selection requested every container.
+    if waste_type_ids is None:
+        selected = available
+    else:
+        selected = {str(value) for value in waste_type_ids}
+        if missing := selected - available:
+            raise SourceArgumentNotFound(
+                "waste_type_ids",
+                sorted(missing),
+                "check https://www.rsag.de/api/wastetype/all for current IDs.",
+            )
+    return ",".join(sorted(selected, key=int))
 
 
 def _month_indices(response, *keys, **params) -> str:
@@ -112,19 +155,88 @@ class Source(BaseSource):
         "en": (
             "Visit https://www.rsag.de/abfallkalender/abfuhrtermine and select "
             "your city and street. Use the exact city and street names shown "
-            "in the form."
+            "in the form. Enable collection event customization to choose "
+            "containers and collection frequencies. Quick setup uses RSAG’s "
+            "defaults. Use Reconfigure to change your selection."
         ),
         "de": (
             "Besuchen Sie https://www.rsag.de/abfallkalender/abfuhrtermine und "
             "wählen Sie Ihren Ort und Ihre Straße. Verwenden Sie die genauen "
-            "Namen wie in der Auswahlliste."
+            "Namen wie in der Auswahlliste. Aktivieren Sie im nächsten Schritt "
+            "„Mülltyp Anpassungsmenü Anzeigen“, um Behälter und Abfuhrrhythmus auszuwählen. "
+            "Andernfalls gilt die Vorauswahl der RSAG. "
+            "Bestehende Einträge ohne Auswahl berücksichtigen alle Behälter. "
+            "Über „Neu konfigurieren“ können Sie die Auswahl ändern."
         ),
     }
+
+    DOC_NOTES = """
+## Choosing containers in YAML
+
+Find your containers, collection frequencies and special collections in
+[RSAG’s waste type list](https://www.rsag.de/api/wastetype/all). Match each
+`name` to its `wastetype_id` and add those IDs to `waste_type_ids` under `args`.
+Use at least one ID. Numbers and quoted IDs are both accepted.
+
+Home Assistant’s quick setup uses the entries marked `selected_default`.
+If none are marked, you must choose at least one. Existing entries and YAML
+configurations without `waste_type_ids` keep all collections, including communal
+containers. This can add dates for bins you do not use.
+
+Container selection determines which dates RSAG sends. Sensor filters apply
+afterwards, when different bins and frequencies already share categories
+such as `Papier`.
+
+### Residential bins
+
+```yaml
+waste_collection_schedule:
+  sources:
+    - name: rsag_de
+      args:
+        city: Königswinter
+        street: Winzerstraße
+        waste_type_ids: [1, 6, 7]
+```
+
+### Communal containers
+
+```yaml
+waste_collection_schedule:
+  sources:
+    - name: rsag_de
+      args:
+        city: Siegburg
+        street: Annostraße
+        waste_type_ids: [10, 12, 16]
+```
+"""
 
     PARAMS = (
         city(field="city"),
         street(field="street"),
+        ConfigParam(
+            fields={"waste_type_ids": "Container types and collection frequencies"},
+            widget="multi_select",
+            required=False,
+            labels={
+                "en": {"waste_type_ids": "Container types and collection frequencies"},
+                "de": {"waste_type_ids": "Behälter und Abfuhrrhythmus"},
+            },
+            descriptions={
+                "en": {
+                    "waste_type_ids": "Select at least one available RSAG container or special collection. Check the collection frequency."
+                },
+                "de": {
+                    "waste_type_ids": "Wählen Sie mindestens einen verfügbaren RSAG-Behälter oder eine Sonderabfuhr aus. Achten Sie auf den Abfuhrrhythmus."
+                },
+            },
+        ),
     )
+
+    @staticmethod
+    def get_multi_choices(field: str) -> list[tuple[str, str, bool]]:
+        return _waste_types(_WASTE_TYPES(detached_source()))
 
     retrieve = LookupChainRetriever(
         steps=(
@@ -140,12 +252,11 @@ class Source(BaseSource):
                     response.json(), street, "street_id", "street"
                 ),
             ),
-            Lookup(f"{_API_BASE}/wastetype/all", pick=_all_waste_type_ids),
+            Lookup(_WASTE_TYPES, pick=_selected_ids),
             Lookup(f"{_API_BASE}/pickup/activemonths", pick=_month_indices),
         ),
-        url=lambda city_id, street_id, waste_type_ids, month_indices, **_: (
-            f"{_API_BASE}/pickup/filter/{street_id}/{waste_type_ids}"
-            f"/{month_indices}/ics"
+        url=lambda city_id, street_id, selected_ids, month_indices, **_: (
+            f"{_API_BASE}/pickup/filter/{street_id}/{selected_ids}/{month_indices}/ics"
         ),
         raise_for_status=True,
     )

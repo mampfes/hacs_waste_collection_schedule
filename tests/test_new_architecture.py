@@ -4121,6 +4121,123 @@ class TestToolkitParsers:
         ]
 
 
+class TestRsagSelection:
+    @pytest.mark.parametrize(
+        "case", ["Königswinter, Winzerstraße", "Siegburg, Annostraße"]
+    )
+    @pytest.mark.parametrize(
+        ("args", "ids"),
+        [
+            ({"waste_type_ids": [1, 6, 7]}, "1,6,7"),
+            ({"waste_type_ids": ["7", 6, "1", "6"]}, "1,6,7"),
+            ({"waste_type_ids": [16, 12]}, "12,16"),
+            ({"waste_type_ids": [13, 12]}, "12,13"),
+            ({}, None),
+        ],
+    )
+    def test_calendar(self, case, args, ids):
+        import cassette
+        from fixtures_support import fixture_path
+        from waste_collection_schedule import waste_types as wt
+        from waste_collection_schedule.source.rsag_de import Source
+
+        path = fixture_path("rsag_de", case)
+        with open(path, encoding="utf-8") as file:
+            expected = [entry["url"] for entry in json.load(file)["interactions"]]
+        if ids:
+            prefix, _, months, suffix = expected[-1].rsplit("/", 3)
+            expected[-1] = f"{prefix}/{ids}/{months}/{suffix}"
+        source = Source(**Source.TEST_CASES[case], **args)
+        replay_get = source.session.get
+        labels = {}
+        urls = []
+
+        def get(url, **kwargs):
+            urls.append(url)
+            if not url.endswith("/ics") or not ids:
+                response = replay_get(url, **kwargs)
+                if url.endswith("/wastetype/all"):
+                    labels.update(
+                        {row["wastetype_id"]: row["name"] for row in response.json()}
+                    )
+                return response
+            # Only the filtered calendar is absent from the recordings.
+            # Give each container a distinct offset from the frozen replay clock.
+            events = []
+            for value in map(int, url.split("/")[-3].split(",")):
+                day = datetime.date.today() + datetime.timedelta(days=value)
+                events.append(
+                    f"BEGIN:VEVENT\nUID:{value}\nDTSTART;VALUE=DATE:{day:%Y%m%d}\nSUMMARY:{labels[value]}\nEND:VEVENT"
+                )
+            response = MagicMock()
+            response.text = "\n".join(
+                ["BEGIN:VCALENDAR", "VERSION:2.0", *events, "END:VCALENDAR"]
+            )
+            return response
+
+        with (
+            cassette.replaying(path),
+            patch.object(source.session, "get", side_effect=get),
+        ):
+            today = datetime.date.today()
+            result = source.fetch()
+        assert urls == expected
+        assert result
+        if not ids:
+            return
+        types = {
+            1: wt.GENERAL_WASTE,
+            6: wt.PAPER,
+            7: wt.RECYCLABLES,
+            12: wt.PAPER,
+            13: wt.PAPER,
+            16: wt.RECYCLABLES,
+        }
+        assert {(c.date, c.waste_type.id) for c in result} == {
+            (today + datetime.timedelta(days=k), types[k].id)
+            for k in map(int, ids.split(","))
+        }
+
+    @pytest.mark.parametrize("selection", [[], "", None, "1"])
+    def test_empty_or_non_list(self, selection):
+        from waste_collection_schedule.exceptions import SourceArgumentRequired
+        from waste_collection_schedule.source.rsag_de import Source
+
+        with pytest.raises(SourceArgumentRequired):
+            Source(
+                **Source.TEST_CASES["Siegburg, Annostraße"], waste_type_ids=selection
+            )
+
+    @pytest.mark.parametrize("selection", [["x"], [1, 12], [True]])
+    def test_invalid_selection(self, selection):
+        from waste_collection_schedule.exceptions import SourceArgumentNotFound
+        from waste_collection_schedule.source.rsag_de import _selected_ids
+
+        response = MagicMock()
+        response.json.return_value = [{"name": "Bin", "wastetype_id": 1}]
+        with pytest.raises(SourceArgumentNotFound):
+            _selected_ids(response, waste_type_ids=selection)
+
+    @pytest.mark.parametrize(
+        "rows",
+        [
+            None,
+            {},
+            [],
+            [None],
+            [{}],
+            [{"name": "Bin", "wastetype_id": 1, "selected_default": "false"}],
+        ],
+    )
+    def test_bad_catalogue(self, rows):
+        from waste_collection_schedule.source.rsag_de import _waste_types
+
+        response = MagicMock()
+        response.json.return_value = rows
+        with pytest.raises(ValueError):
+            _waste_types(response)
+
+
 class TestLookups:
     """Normalised name lookup with suggestions-on-miss (Gap 5)."""
 

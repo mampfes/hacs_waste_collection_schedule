@@ -410,6 +410,29 @@ def test_render_howto_section_presence(source_id, expects_howto):
             assert "## How to get the source arguments" not in doc
 
 
+def test_rsag_yaml_examples_stay_out_of_setup():
+    source = _load_source("rsag_de")
+    for text in source.HOWTO.values():
+        assert "waste_type_ids" not in text
+        assert "```yaml" not in text
+    doc = render_source_doc("rsag_de", source)
+    notes = doc.split("## Choosing containers in YAML", 1)[1]
+    assert "https://www.rsag.de/api/wastetype/all" in notes
+    examples = [
+        yaml.safe_load(block.split("```", 1)[0])["waste_collection_schedule"][
+            "sources"
+        ][0]
+        for block in notes.split("```yaml")[1:]
+    ]
+    assert [example["args"]["waste_type_ids"] for example in examples] == [
+        [1, 6, 7],
+        [10, 12, 16],
+    ]
+    for example in examples:
+        address = {key: example["args"][key] for key in ("city", "street")}
+        assert address in source.TEST_CASES.values()
+
+
 def test_render_required_param_marked_required():
     """A required param renders as ``(required)``; the bold field name appears."""
     source_cls = _load_source("kwinana_wa_gov_au")

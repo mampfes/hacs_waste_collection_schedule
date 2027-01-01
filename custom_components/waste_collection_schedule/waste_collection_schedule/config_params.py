@@ -57,6 +57,7 @@ class ConfigParam:
     # The widget type the config flow should render. One of: "text", "select",
     # "map", "location", "uprn_lookup", "postcode", "address", "dependent_select",
     # "cascading_select", "alternatives", "integer" (NumberSelector, box mode),
+    # "multi_select" (get_multi_choices returns label, value, default triples),
     # "boolean" (BooleanSelector), "object" (ObjectSelector, arbitrary
     # dict/YAML). This is the discriminator the config-flow schema builder
     # switches on to pick a selector; add new widget kinds additively (never
@@ -191,6 +192,14 @@ def apply_defaults(params: Sequence[ConfigParam], values: dict) -> dict:
     """
     prepared = dict(values)
     for param in params:
+        # A missing optional list can mean "all" for older configurations.
+        # Do not let an explicit empty selection turn into that default.
+        if param.widget == "multi_select":
+            for name in param.fields:
+                if name in values and (
+                    not isinstance(values[name], list) or not values[name]
+                ):
+                    raise SourceArgumentRequired(name, "select at least one option.")
         for field_name, default in param.defaults.items():
             if prepared.get(field_name) in (None, ""):
                 prepared[field_name] = default

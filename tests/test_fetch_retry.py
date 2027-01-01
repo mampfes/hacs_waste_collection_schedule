@@ -282,7 +282,10 @@ async def test_cache_restores_entries_only_for_the_same_source_and_options(ha):
             return [*bins, Collection(date=date(2099, 1, 8), t="Glass")]
 
     entry = entry_for(ha, {})
-    data = {"name": "test", "args": {"street": "a", "password": "hunter2"}}
+    data = {
+        "name": "test",
+        "args": {"street": "a", "password": "hunter2", "waste_type_ids": ["6"]},
+    }
     ha.config_entries.async_update_entry(entry, data=data)
     source = _Source()
 
@@ -336,6 +339,12 @@ async def test_cache_restores_entries_only_for_the_same_source_and_options(ha):
     assert key(customize=dict(reversed(rules.items()))) != forward
     key()
     assert await coordinator().async_restore_cache()
+
+    ha.config_entries.async_update_entry(
+        entry, data={**data, "args": {**data["args"], "waste_type_ids": ["12"]}}
+    )
+    assert not await coordinator().async_restore_cache()
+    ha.config_entries.async_update_entry(entry, data=data)
 
     # a fetch that outlives a reconfigure keeps the key it was started with
     running = coordinator()
