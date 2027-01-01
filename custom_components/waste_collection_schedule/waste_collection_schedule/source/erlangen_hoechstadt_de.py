@@ -28,6 +28,10 @@ class Source(BaseSource):
         "Brand": {"city": "Eckental", "street": "Eckenhaid, Amselweg"},
         "Ortsteile": {"city": "Wachenroth", "street": "Ort inkl. aller Ortsteile"},
         "Legacy uppercase": {"city": "HEMHOFEN", "street": "HEMHOFEN"},
+        "Full street label": {
+            "city": "Baiersdorf",
+            "street": "Baiersdorf, Ort (Baiersdorf)",
+        },
     }
 
     PARAMS = (city(), street())
