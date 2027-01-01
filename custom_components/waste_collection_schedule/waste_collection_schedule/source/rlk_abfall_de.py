@@ -119,8 +119,20 @@ class Source(BaseSource):
         wt.RECYCLABLES,
     ]
     HOWTO: ClassVar[dict] = {
-        "de": "Wähle deinen Ort und, falls abgefragt, deine Straße. Der Abfuhrbezirk wird automatisch ermittelt. Termine für das Schadstoffmobil findest du auf der Website des Kreises.",
-        "en": "Choose your town and, if prompted, your street. The collection district is determined automatically. Check the district website for mobile hazardous waste collection dates.",
+        "de": (
+            "Wähle deinen Ort und, falls nötig, deine Straße. Der Abfuhrbezirk wird automatisch ermittelt. "
+            "Die Termine für das Schadstoffmobil stehen auf der Website des Kreises.\n\n"
+            "Nur für bestehende ICS-Einträge: Ersetze die alte URL durch die Abo-Adresse unter "
+            "„Kalender abonnieren“ auf https://rlk-abfall.de/ und setze "
+            r"`regex` auf `^(.+?) \(.+\)$`, um den Ortszusatz zu entfernen."
+        ),
+        "en": (
+            "Choose your town and, if prompted, your street. The collection district is determined automatically. "
+            "The district lists mobile hazardous waste collection dates under Schadstoffmobil.\n\n"
+            "For existing ICS entries only, replace the old URL with the subscription link under "
+            "Kalender abonnieren at https://rlk-abfall.de/ and set "
+            r"`regex` to `^(.+?) \(.+\)$` to remove the location suffix."
+        ),
     }
     TEST_CASES: ClassVar[dict] = {
         "Aull": {"municipality": "Aull"},

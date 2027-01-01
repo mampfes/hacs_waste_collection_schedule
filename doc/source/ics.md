@@ -703,6 +703,35 @@ Fallback behavior remains unchanged:
 
 ***
 
+### Rhein-Lahn-Kreis
+
+For a new setup, choose **Rhein-Lahn-Kreis Abfallwirtschaft** under Germany.
+Select your town and, when prompted, your street. The source finds the calendar
+and identifies the waste types automatically.
+
+If you already use the generic `ics` source, you can keep your entry and its
+sensors. The old `abfuhr_export.php` links return HTML. To update the entry:
+
+1. Open [rlk-abfall.de](https://rlk-abfall.de/) and select your town and, if prompted, your street or collection district.
+2. Choose **Kalender abonnieren** and copy the HTTPS link under **Abo-Adresse für andere Kalender**.
+3. Replace the entire `url` with that link. It needs no year placeholder.
+4. Set `regex` to `^(.+?) \(.+\)$` to remove the location suffix from event names and keep existing waste type filters working.
+
+For example, the manual subscription for Aull is:
+
+```yaml
+waste_collection_schedule:
+  sources:
+    - name: ics
+      args:
+        url: https://rlk-abfall.de/kalender/aull.ics
+        regex: '^(.+?) \(.+\)$'
+```
+
+The district publishes mobile hazardous waste collection dates under **Schadstoffmobil** on its website.
+
+***
+
 ### Local file
 
 ```yaml
