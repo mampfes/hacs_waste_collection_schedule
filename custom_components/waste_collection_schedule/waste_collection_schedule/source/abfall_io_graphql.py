@@ -185,6 +185,10 @@ class Source(BaseSource):
             "key": "d844c959fa3b5e77aaefe2fd14686546",
             "idHouseNumber": 111056,
         },
+        "Remodis Rheinland, Wilnsdorf, Niederdielfen, Ahornstraße": {
+            "key": "1f4b995923bf4672893a59abbdd84b16",
+            "idHouseNumber": 4115,
+        },
     }
 
     # The config flow walks city -> (district) -> (street) -> (house number)
