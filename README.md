@@ -7584,6 +7584,13 @@ If you already have enough information for your municipality/region, you are ver
 </details>
 
 <details>
+<summary>Taiwan</summary>
+
+- [New Taipei City (新北市)](/doc/source/city_newtaipei_tw.md) / epd.ntpc.gov.tw
+- [Taipei City (臺北市)](/doc/source/city_taipei_tw.md) / dep.gov.taipei
+</details>
+
+<details>
 <summary>United Kingdom</summary>
 
 - [Aberdeen City Council](/doc/source/aberdeencity_gov_uk.md) / aberdeencity.gov.uk

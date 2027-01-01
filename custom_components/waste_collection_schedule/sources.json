@@ -56827,6 +56827,20 @@
       "id": "openerz_metaodi_ch"
     }
   ],
+  "Taiwan": [
+    {
+      "title": "New Taipei City (\u65b0\u5317\u5e02)",
+      "module": "city_newtaipei_tw",
+      "default_params": {},
+      "id": "city_newtaipei_tw"
+    },
+    {
+      "title": "Taipei City (\u81fa\u5317\u5e02)",
+      "module": "city_taipei_tw",
+      "default_params": {},
+      "id": "city_taipei_tw"
+    }
+  ],
   "United Kingdom": [
     {
       "title": "Aberdeen City Council",

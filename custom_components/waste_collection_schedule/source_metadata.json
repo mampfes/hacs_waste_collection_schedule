@@ -6999,6 +6999,20 @@
     "howto": {},
     "urls": {}
   },
+  "city_newtaipei_tw": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/city_newtaipei_tw.md",
+    "howto": {
+      "en": "Pick your district and enter the stop where you bring your waste, as it is written on https://crd-rubbish.epd.ntpc.gov.tw. With only a street you get the stops in that street. No trucks run on the first three days of Chinese New Year."
+    },
+    "urls": {}
+  },
+  "city_taipei_tw": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/city_taipei_tw.md",
+    "howto": {
+      "en": "Pick your district and enter the stop where you bring your waste, as it is written on https://data.taipei (臺北市垃圾車點位路線資訊). With only a street you get the stops in that street. No trucks run on the first three days of Chinese New Year."
+    },
+    "urls": {}
+  },
   "aberdeencity_gov_uk": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/aberdeencity_gov_uk.md",
     "howto": {},

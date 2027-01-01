@@ -4831,6 +4831,20 @@
           "strasse": "Gatenavnet ditt."
         }
       },
+      "cascade_confirm_gemeinde24_at": {
+        "title": "Konfigurer kilde",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "gemeinde": "Kommune",
+          "strasse": "Gate"
+        },
+        "data_description": {
+          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
+          "gemeinde": "Navnet på kommunen din, slik det står på leverandørens nettside.",
+          "strasse": "Gatenavnet ditt."
+        }
+      },
       "args_ics_geminfo_app": {
         "title": "Konfigurer kilde",
         "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
@@ -5078,6 +5092,27 @@
           "wasteTypes": "Avfallstyper"
         },
         "data_description": {
+          "idCity": "Byen eller tettstedet ditt.",
+          "idDistrict": "Bydelen eller delen av kommunen du bor i.",
+          "idHouseNumber": "Husnummeret ditt.",
+          "idStreet": "Gatenavnet ditt.",
+          "wasteTypes": "Valgfritt filter: avfallstypene som skal tas med."
+        }
+      },
+      "cascade_confirm_abfall_io_graphql": {
+        "title": "Konfigurer kilde",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "idCity": "Sted",
+          "idDistrict": "Område",
+          "idHouseNumber": "Husnummer",
+          "idStreet": "Gate",
+          "key": "API-nøkkel",
+          "wasteTypes": "Avfallstyper"
+        },
+        "data_description": {
+          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
           "idCity": "Byen eller tettstedet ditt.",
           "idDistrict": "Bydelen eller delen av kommunen du bor i.",
           "idHouseNumber": "Husnummeret ditt.",
@@ -7694,6 +7729,17 @@
         },
         "data_description": {}
       },
+      "cascade_confirm_svozodpadu_eu": {
+        "title": "Konfigurer kilde",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "city_id": "Steds-ID"
+        },
+        "data_description": {
+          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir."
+        }
+      },
       "args_ics_svoz_litovle_cz": {
         "title": "Konfigurer kilde",
         "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
@@ -8003,6 +8049,25 @@
           "values": "Husnummer"
         },
         "data_description": {
+          "city": "Byen eller tettstedet ditt.",
+          "municipality": "Navnet på kommunen din, slik det står på leverandørens nettside.",
+          "street": "Gatenavnet ditt.",
+          "values": "Husnummeret ditt."
+        }
+      },
+      "cascade_confirm_affaldonline_dk": {
+        "title": "Konfigurer kilde",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "city": "Sted",
+          "municipality": "Kommune",
+          "split_bins": "Split Bins",
+          "street": "Gate",
+          "values": "Husnummer"
+        },
+        "data_description": {
+          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
           "city": "Byen eller tettstedet ditt.",
           "municipality": "Navnet på kommunen din, slik det står på leverandørens nettside.",
           "street": "Gatenavnet ditt.",
@@ -10052,6 +10117,27 @@
           "f_id_strasse_hnr": "Husnummeret ditt."
         }
       },
+      "cascade_confirm_abfall_io": {
+        "title": "Konfigurer kilde",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "f_abfallarten": "Avfallstyper",
+          "f_id_bezirk": "Område",
+          "f_id_kommune": "Kommune",
+          "f_id_strasse": "Gate",
+          "f_id_strasse_hnr": "Husnummer",
+          "key": "API-nøkkel"
+        },
+        "data_description": {
+          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
+          "f_abfallarten": "Valgfritt filter: avfallstypene som skal tas med.",
+          "f_id_bezirk": "Bydelen eller delen av kommunen du bor i.",
+          "f_id_kommune": "Navnet på kommunen din, slik det står på leverandørens nettside.",
+          "f_id_strasse": "Gatenavnet ditt.",
+          "f_id_strasse_hnr": "Husnummeret ditt."
+        }
+      },
       "args_abfall_havelland_de": {
         "title": "Konfigurer kilde",
         "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
@@ -10670,6 +10756,22 @@
           "level_3": "Gatenavnet ditt."
         }
       },
+      "cascade_confirm_aw_harburg_de": {
+        "title": "Konfigurer kilde",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "level_1": "Kommune",
+          "level_2": "Område",
+          "level_3": "Gate"
+        },
+        "data_description": {
+          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
+          "level_1": "Navnet på kommunen din, slik det står på leverandørens nettside.",
+          "level_2": "Bydelen eller delen av kommunen du bor i.",
+          "level_3": "Gatenavnet ditt."
+        }
+      },
       "args_ics_awhas_de": {
         "title": "Konfigurer kilde",
         "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
@@ -11037,6 +11139,22 @@
           "strasse": "Gate"
         },
         "data_description": {
+          "ort": "Navnet på kommunen din, slik det står på leverandørens nettside.",
+          "stadtteil": "Bydelen eller delen av kommunen du bor i.",
+          "strasse": "Gatenavnet ditt."
+        }
+      },
+      "cascade_confirm_abfallwirtschaft_sonneberg_de": {
+        "title": "Konfigurer kilde",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "ort": "Kommune",
+          "stadtteil": "Område",
+          "strasse": "Gate"
+        },
+        "data_description": {
+          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
           "ort": "Navnet på kommunen din, slik det står på leverandørens nettside.",
           "stadtteil": "Bydelen eller delen av kommunen du bor i.",
           "strasse": "Gatenavnet ditt."
@@ -11642,6 +11760,24 @@
           "strasse": "Gatenavnet ditt."
         }
       },
+      "cascade_confirm_ahe_de": {
+        "title": "Konfigurer kilde",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "bezirk": "Område",
+          "city": "Kommune",
+          "hnr": "Husnummer",
+          "strasse": "Gate"
+        },
+        "data_description": {
+          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
+          "bezirk": "Bydelen eller delen av kommunen du bor i.",
+          "city": "Navnet på kommunen din, slik det står på leverandørens nettside.",
+          "hnr": "Husnummeret ditt.",
+          "strasse": "Gatenavnet ditt."
+        }
+      },
       "args_ahk_heidekreis_de": {
         "title": "Konfigurer kilde",
         "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
@@ -11816,6 +11952,27 @@
           "strasse": "Gatenavnet ditt."
         }
       },
+      "cascade_confirm_app_abfallplus_de": {
+        "title": "Konfigurer kilde",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "app_id": "App Id",
+          "bezirk": "Område",
+          "bundesland": "Delstat",
+          "city": "Kommune",
+          "hnr": "Husnummer",
+          "landkreis": "Fylke",
+          "strasse": "Gate"
+        },
+        "data_description": {
+          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
+          "bezirk": "Bydelen eller delen av kommunen du bor i.",
+          "city": "Navnet på kommunen din, slik det står på leverandørens nettside.",
+          "hnr": "Husnummeret ditt.",
+          "strasse": "Gatenavnet ditt."
+        }
+      },
       "args_buergerportal_de": {
         "title": "Konfigurer kilde",
         "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
@@ -11947,6 +12104,21 @@
           "tour": "Tour"
         },
         "data_description": {
+          "gebiet": "Bydelen eller delen av kommunen du bor i.",
+          "gemeinde": "Navnet på kommunen din, slik det står på leverandørens nettside."
+        }
+      },
+      "cascade_confirm_knittel_entsorgung_de": {
+        "title": "Konfigurer kilde",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "gebiet": "Område",
+          "gemeinde": "Kommune",
+          "tour": "Tour"
+        },
+        "data_description": {
+          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
           "gebiet": "Bydelen eller delen av kommunen du bor i.",
           "gemeinde": "Navnet på kommunen din, slik det står på leverandørens nettside."
         }
@@ -13511,6 +13683,20 @@
           "district": "Bydelen eller delen av kommunen du bor i."
         }
       },
+      "cascade_confirm_cmcitymedia_de": {
+        "title": "Konfigurer kilde",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "district": "Område",
+          "hpid": "Hpid",
+          "realmid": "Realmid"
+        },
+        "data_description": {
+          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
+          "district": "Bydelen eller delen av kommunen du bor i."
+        }
+      },
       "args_ceb_coburg_de": {
         "title": "Konfigurer kilde",
         "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
@@ -13881,6 +14067,20 @@
           "street": "Gate"
         },
         "data_description": {
+          "city": "Byen eller tettstedet ditt.",
+          "street": "Gatenavnet ditt."
+        }
+      },
+      "cascade_confirm_ekm_mittelsachsen_de": {
+        "title": "Konfigurer kilde",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "city": "Sted",
+          "street": "Gate"
+        },
+        "data_description": {
+          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
           "city": "Byen eller tettstedet ditt.",
           "street": "Gatenavnet ditt."
         }
@@ -14473,6 +14673,20 @@
           "street": "Gate"
         },
         "data_description": {
+          "district": "Bydelen eller delen av kommunen du bor i.",
+          "street": "Gatenavnet ditt."
+        }
+      },
+      "cascade_confirm_gelbe_tonne_muenchen_west_de": {
+        "title": "Konfigurer kilde",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "district": "Område",
+          "street": "Gate"
+        },
+        "data_description": {
+          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
           "district": "Bydelen eller delen av kommunen du bor i.",
           "street": "Gatenavnet ditt."
         }
@@ -16668,6 +16882,20 @@
           "strasse": "Gatenavnet ditt."
         }
       },
+      "cascade_confirm_abfall_neunkirchen_siegerland_de": {
+        "title": "Konfigurer kilde",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "ort": "Område",
+          "strasse": "Gate"
+        },
+        "data_description": {
+          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
+          "ort": "Bydelen eller delen av kommunen du bor i.",
+          "strasse": "Gatenavnet ditt."
+        }
+      },
       "args_ics_awu_oberhavel_de": {
         "title": "Konfigurer kilde",
         "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
@@ -17495,6 +17723,24 @@
           "f_id_strasse_hnr": "Husnummeret ditt."
         }
       },
+      "cascade_confirm_stadt_kerpen_de": {
+        "title": "Konfigurer kilde",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "f_abfallarten": "Avfallstyper",
+          "f_id_bezirk": "Område",
+          "f_id_strasse": "Gate",
+          "f_id_strasse_hnr": "Husnummer"
+        },
+        "data_description": {
+          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
+          "f_abfallarten": "Valgfritt filter: avfallstypene som skal tas med.",
+          "f_id_bezirk": "Bydelen eller delen av kommunen du bor i.",
+          "f_id_strasse": "Gatenavnet ditt.",
+          "f_id_strasse_hnr": "Husnummeret ditt."
+        }
+      },
       "args_ics_koblenz_de": {
         "title": "Konfigurer kilde",
         "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
@@ -17802,6 +18048,20 @@
           "strasse": "Gate"
         },
         "data_description": {
+          "ortsteil": "Bydelen eller delen av kommunen du bor i.",
+          "strasse": "Gatenavnet ditt."
+        }
+      },
+      "cascade_confirm_waldeck_stadt_de": {
+        "title": "Konfigurer kilde",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "ortsteil": "Område",
+          "strasse": "Gate"
+        },
+        "data_description": {
+          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
           "ortsteil": "Bydelen eller delen av kommunen du bor i.",
           "strasse": "Gatenavnet ditt."
         }
@@ -19503,6 +19763,22 @@
           "street": "Gatenavnet ditt."
         }
       },
+      "cascade_confirm_collectviridis_hu": {
+        "title": "Konfigurer kilde",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "district": "Område",
+          "municipality": "Kommune",
+          "street": "Gate"
+        },
+        "data_description": {
+          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
+          "district": "Bydelen eller delen av kommunen du bor i.",
+          "municipality": "Navnet på kommunen din, slik det står på leverandørens nettside.",
+          "street": "Gatenavnet ditt."
+        }
+      },
       "args_deponia_hu": {
         "title": "Konfigurer kilde",
         "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
@@ -20369,6 +20645,22 @@
           "street": "Gate"
         },
         "data_description": {
+          "district": "Bydelen eller delen av kommunen du bor i.",
+          "municipality": "Navnet på kommunen din, slik det står på leverandørens nettside.",
+          "street": "Gatenavnet ditt."
+        }
+      },
+      "cascade_confirm_ugyfelszolgalat_vertikalgroup_hu": {
+        "title": "Konfigurer kilde",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "district": "Område",
+          "municipality": "Kommune",
+          "street": "Gate"
+        },
+        "data_description": {
+          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
           "district": "Bydelen eller delen av kommunen du bor i.",
           "municipality": "Navnet på kommunen din, slik det står på leverandørens nettside.",
           "street": "Gatenavnet ditt."
@@ -21378,6 +21670,22 @@
           "street": "Gatenavnet ditt."
         }
       },
+      "cascade_confirm_etraspa_it": {
+        "title": "Konfigurer kilde",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "house_number": "Husnummer",
+          "municipality": "Kommune",
+          "street": "Gate"
+        },
+        "data_description": {
+          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
+          "house_number": "Husnummeret ditt.",
+          "municipality": "Navnet på kommunen din, slik det står på leverandørens nettside.",
+          "street": "Gatenavnet ditt."
+        }
+      },
       "args_castelnovetto_pv_it": {
         "title": "Konfigurer kilde",
         "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
@@ -21871,6 +22179,18 @@
         },
         "data_description": {}
       },
+      "cascade_confirm_gomisuke_jp": {
+        "title": "Konfigurer kilde",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "app_id": "App Id",
+          "area": "Area"
+        },
+        "data_description": {
+          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir."
+        }
+      },
       "args_city_oita_jp": {
         "title": "Konfigurer kilde",
         "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
@@ -22312,6 +22632,22 @@
           "rue": "Gate"
         },
         "data_description": {
+          "commune": "Navnet på kommunen din, slik det står på leverandørens nettside.",
+          "localite": "Bydelen eller delen av kommunen du bor i.",
+          "rue": "Gatenavnet ditt."
+        }
+      },
+      "cascade_confirm_luxembourg_lu": {
+        "title": "Konfigurer kilde",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "commune": "Kommune",
+          "localite": "Område",
+          "rue": "Gate"
+        },
+        "data_description": {
+          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
           "commune": "Navnet på kommunen din, slik det står på leverandørens nettside.",
           "localite": "Bydelen eller delen av kommunen du bor i.",
           "rue": "Gatenavnet ditt."
@@ -24527,6 +24863,19 @@
         },
         "data_description": {}
       },
+      "cascade_confirm_ekostela_pl": {
+        "title": "Konfigurer kilde",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "area": "Area",
+          "municipality": "Kommune",
+          "weekday": "Weekday"
+        },
+        "data_description": {
+          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir."
+        }
+      },
       "args_eko_tom_pl": {
         "title": "Konfigurer kilde",
         "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
@@ -25413,6 +25762,22 @@
           "street": "Gatenavnet ditt."
         }
       },
+      "cascade_confirm_kiedysmieci_info": {
+        "title": "Konfigurer kilde",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "district": "District",
+          "municipality": "Kommune",
+          "street": "Gate",
+          "voivodeship": "Voivodeship"
+        },
+        "data_description": {
+          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
+          "municipality": "Navnet på kommunen din, slik det står på leverandørens nettside.",
+          "street": "Gatenavnet ditt."
+        }
+      },
       "args_zys_harmonogram_pl": {
         "title": "Konfigurer kilde",
         "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
@@ -26181,6 +26546,22 @@
           "settlement": "Område"
         },
         "data_description": {
+          "municipality": "Navnet på kommunen din, slik det står på leverandørens nettside.",
+          "settlement": "Bydelen eller delen av kommunen du bor i."
+        }
+      },
+      "cascade_confirm_jkpg_si": {
+        "title": "Konfigurer kilde",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "exclude": "Exclude",
+          "include": "Include",
+          "municipality": "Kommune",
+          "settlement": "Område"
+        },
+        "data_description": {
+          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
           "municipality": "Navnet på kommunen din, slik det står på leverandørens nettside.",
           "settlement": "Bydelen eller delen av kommunen du bor i."
         }
@@ -27566,6 +27947,20 @@
           "street": "Gatenavnet ditt."
         }
       },
+      "cascade_confirm_stockholmvattenochavfall_se": {
+        "title": "Konfigurer kilde",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "address": "Adresse",
+          "street": "Gate"
+        },
+        "data_description": {
+          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
+          "address": "Hele adressen din.",
+          "street": "Gatenavnet ditt."
+        }
+      },
       "args_sysav_se": {
         "title": "Konfigurer kilde",
         "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
@@ -27976,6 +28371,20 @@
           "zip": "Postnummer"
         },
         "data_description": {
+          "zip": "Postnummeret ditt."
+        }
+      },
+      "cascade_confirm_openerz_metaodi_ch": {
+        "title": "Konfigurer kilde",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "area": "Area",
+          "region": "Region",
+          "zip": "Postnummer"
+        },
+        "data_description": {
+          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
           "zip": "Postnummeret ditt."
         }
       },
@@ -28936,6 +29345,50 @@
         "data_description": {
           "street": "Gatenavnet ditt."
         }
+      },
+      "args_city_newtaipei_tw": {
+        "title": "Konfigurer kilde",
+        "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "district": "Område",
+          "stop": "Stop"
+        },
+        "data_description": {
+          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir."
+        }
+      },
+      "reconfigure_city_newtaipei_tw": {
+        "title": "Konfigurer kilde på nytt",
+        "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "district": "Område",
+          "stop": "Stop"
+        },
+        "data_description": {}
+      },
+      "args_city_taipei_tw": {
+        "title": "Konfigurer kilde",
+        "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "district": "Område",
+          "stop": "Stop"
+        },
+        "data_description": {
+          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir."
+        }
+      },
+      "reconfigure_city_taipei_tw": {
+        "title": "Konfigurer kilde på nytt",
+        "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "district": "Område",
+          "stop": "Stop"
+        },
+        "data_description": {}
       },
       "args_aberdeencity_gov_uk": {
         "title": "Konfigurer kilde",
@@ -36247,6 +36700,20 @@
           "uprn": "Hele adressen din."
         }
       },
+      "cascade_confirm_threerivers_gov_uk": {
+        "title": "Konfigurer kilde",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "postcode": "Postnummer",
+          "uprn": "Adresse"
+        },
+        "data_description": {
+          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
+          "postcode": "Postnummeret ditt.",
+          "uprn": "Hele adressen din."
+        }
+      },
       "args_thurrock_gov_uk": {
         "title": "Konfigurer kilde",
         "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
@@ -37454,6 +37921,19 @@
           "street_qualifier": "Street Qualifier"
         },
         "data_description": {
+          "street_base": "Gatenavnet ditt."
+        }
+      },
+      "cascade_confirm_beachwood_oh_us": {
+        "title": "Konfigurer kilde",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "street_base": "Gate",
+          "street_qualifier": "Street Qualifier"
+        },
+        "data_description": {
+          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
           "street_base": "Gatenavnet ditt."
         }
       },

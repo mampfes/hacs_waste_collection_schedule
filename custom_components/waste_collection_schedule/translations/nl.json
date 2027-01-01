@@ -4831,6 +4831,20 @@
           "strasse": "Uw straatnaam."
         }
       },
+      "cascade_confirm_gemeinde24_at": {
+        "title": "Configure Source",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "gemeinde": "Gemeente",
+          "strasse": "Straat"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
+          "gemeinde": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder.",
+          "strasse": "Uw straatnaam."
+        }
+      },
       "args_ics_geminfo_app": {
         "title": "Bron configureren",
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
@@ -5078,6 +5092,27 @@
           "wasteTypes": "Afvalsoorten"
         },
         "data_description": {
+          "idCity": "Uw stad of dorp.",
+          "idDistrict": "Uw wijk of deel van de gemeente.",
+          "idHouseNumber": "Uw huisnummer.",
+          "idStreet": "Uw straatnaam.",
+          "wasteTypes": "Optioneel filter: de op te nemen afvalsoorten."
+        }
+      },
+      "cascade_confirm_abfall_io_graphql": {
+        "title": "Configure Source",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "idCity": "Plaats",
+          "idDistrict": "Wijk",
+          "idHouseNumber": "Huisnummer",
+          "idStreet": "Straat",
+          "key": "API-sleutel",
+          "wasteTypes": "Afvalsoorten"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
           "idCity": "Uw stad of dorp.",
           "idDistrict": "Uw wijk of deel van de gemeente.",
           "idHouseNumber": "Uw huisnummer.",
@@ -7694,6 +7729,17 @@
         },
         "data_description": {}
       },
+      "cascade_confirm_svozodpadu_eu": {
+        "title": "Configure Source",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "city_id": "Plaats-ID"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft."
+        }
+      },
       "args_ics_svoz_litovle_cz": {
         "title": "Bron configureren",
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
@@ -8003,6 +8049,25 @@
           "values": "Huisnummer"
         },
         "data_description": {
+          "city": "Uw stad of dorp.",
+          "municipality": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder.",
+          "street": "Uw straatnaam.",
+          "values": "Uw huisnummer."
+        }
+      },
+      "cascade_confirm_affaldonline_dk": {
+        "title": "Configure Source",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "city": "Plaats",
+          "municipality": "Gemeente",
+          "split_bins": "Split Bins",
+          "street": "Straat",
+          "values": "Huisnummer"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
           "city": "Uw stad of dorp.",
           "municipality": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder.",
           "street": "Uw straatnaam.",
@@ -10052,6 +10117,27 @@
           "f_id_strasse_hnr": "Uw huisnummer."
         }
       },
+      "cascade_confirm_abfall_io": {
+        "title": "Configure Source",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "f_abfallarten": "Afvalsoorten",
+          "f_id_bezirk": "Wijk",
+          "f_id_kommune": "Gemeente",
+          "f_id_strasse": "Straat",
+          "f_id_strasse_hnr": "Huisnummer",
+          "key": "API-sleutel"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
+          "f_abfallarten": "Optioneel filter: de op te nemen afvalsoorten.",
+          "f_id_bezirk": "Uw wijk of deel van de gemeente.",
+          "f_id_kommune": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder.",
+          "f_id_strasse": "Uw straatnaam.",
+          "f_id_strasse_hnr": "Uw huisnummer."
+        }
+      },
       "args_abfall_havelland_de": {
         "title": "Bron configureren",
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
@@ -10670,6 +10756,22 @@
           "level_3": "Uw straatnaam."
         }
       },
+      "cascade_confirm_aw_harburg_de": {
+        "title": "Configure Source",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "level_1": "Gemeente",
+          "level_2": "Wijk",
+          "level_3": "Straat"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
+          "level_1": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder.",
+          "level_2": "Uw wijk of deel van de gemeente.",
+          "level_3": "Uw straatnaam."
+        }
+      },
       "args_ics_awhas_de": {
         "title": "Bron configureren",
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
@@ -11037,6 +11139,22 @@
           "strasse": "Straat"
         },
         "data_description": {
+          "ort": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder.",
+          "stadtteil": "Uw wijk of deel van de gemeente.",
+          "strasse": "Uw straatnaam."
+        }
+      },
+      "cascade_confirm_abfallwirtschaft_sonneberg_de": {
+        "title": "Configure Source",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "ort": "Gemeente",
+          "stadtteil": "Wijk",
+          "strasse": "Straat"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
           "ort": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder.",
           "stadtteil": "Uw wijk of deel van de gemeente.",
           "strasse": "Uw straatnaam."
@@ -11642,6 +11760,24 @@
           "strasse": "Uw straatnaam."
         }
       },
+      "cascade_confirm_ahe_de": {
+        "title": "Configure Source",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "bezirk": "Wijk",
+          "city": "Gemeente",
+          "hnr": "Huisnummer",
+          "strasse": "Straat"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
+          "bezirk": "Uw wijk of deel van de gemeente.",
+          "city": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder.",
+          "hnr": "Uw huisnummer.",
+          "strasse": "Uw straatnaam."
+        }
+      },
       "args_ahk_heidekreis_de": {
         "title": "Bron configureren",
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
@@ -11816,6 +11952,27 @@
           "strasse": "Uw straatnaam."
         }
       },
+      "cascade_confirm_app_abfallplus_de": {
+        "title": "Configure Source",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "app_id": "App Id",
+          "bezirk": "Wijk",
+          "bundesland": "Deelstaat",
+          "city": "Gemeente",
+          "hnr": "Huisnummer",
+          "landkreis": "Landkreis",
+          "strasse": "Straat"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
+          "bezirk": "Uw wijk of deel van de gemeente.",
+          "city": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder.",
+          "hnr": "Uw huisnummer.",
+          "strasse": "Uw straatnaam."
+        }
+      },
       "args_buergerportal_de": {
         "title": "Bron configureren",
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
@@ -11947,6 +12104,21 @@
           "tour": "Tour"
         },
         "data_description": {
+          "gebiet": "Uw wijk of deel van de gemeente.",
+          "gemeinde": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder."
+        }
+      },
+      "cascade_confirm_knittel_entsorgung_de": {
+        "title": "Configure Source",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "gebiet": "Wijk",
+          "gemeinde": "Gemeente",
+          "tour": "Tour"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
           "gebiet": "Uw wijk of deel van de gemeente.",
           "gemeinde": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder."
         }
@@ -13511,6 +13683,20 @@
           "district": "Uw wijk of deel van de gemeente."
         }
       },
+      "cascade_confirm_cmcitymedia_de": {
+        "title": "Configure Source",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "district": "Wijk",
+          "hpid": "Hpid",
+          "realmid": "Realmid"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
+          "district": "Uw wijk of deel van de gemeente."
+        }
+      },
       "args_ceb_coburg_de": {
         "title": "Bron configureren",
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
@@ -13881,6 +14067,20 @@
           "street": "Straat"
         },
         "data_description": {
+          "city": "Uw stad of dorp.",
+          "street": "Uw straatnaam."
+        }
+      },
+      "cascade_confirm_ekm_mittelsachsen_de": {
+        "title": "Configure Source",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "city": "Plaats",
+          "street": "Straat"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
           "city": "Uw stad of dorp.",
           "street": "Uw straatnaam."
         }
@@ -14473,6 +14673,20 @@
           "street": "Straat"
         },
         "data_description": {
+          "district": "Uw wijk of deel van de gemeente.",
+          "street": "Uw straatnaam."
+        }
+      },
+      "cascade_confirm_gelbe_tonne_muenchen_west_de": {
+        "title": "Configure Source",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "district": "Wijk",
+          "street": "Straat"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
           "district": "Uw wijk of deel van de gemeente.",
           "street": "Uw straatnaam."
         }
@@ -16668,6 +16882,20 @@
           "strasse": "Uw straatnaam."
         }
       },
+      "cascade_confirm_abfall_neunkirchen_siegerland_de": {
+        "title": "Configure Source",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "ort": "Wijk",
+          "strasse": "Straat"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
+          "ort": "Uw wijk of deel van de gemeente.",
+          "strasse": "Uw straatnaam."
+        }
+      },
       "args_ics_awu_oberhavel_de": {
         "title": "Bron configureren",
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
@@ -17495,6 +17723,24 @@
           "f_id_strasse_hnr": "Uw huisnummer."
         }
       },
+      "cascade_confirm_stadt_kerpen_de": {
+        "title": "Configure Source",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "f_abfallarten": "Afvalsoorten",
+          "f_id_bezirk": "Wijk",
+          "f_id_strasse": "Straat",
+          "f_id_strasse_hnr": "Huisnummer"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
+          "f_abfallarten": "Optioneel filter: de op te nemen afvalsoorten.",
+          "f_id_bezirk": "Uw wijk of deel van de gemeente.",
+          "f_id_strasse": "Uw straatnaam.",
+          "f_id_strasse_hnr": "Uw huisnummer."
+        }
+      },
       "args_ics_koblenz_de": {
         "title": "Bron configureren",
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
@@ -17802,6 +18048,20 @@
           "strasse": "Straat"
         },
         "data_description": {
+          "ortsteil": "Uw wijk of deel van de gemeente.",
+          "strasse": "Uw straatnaam."
+        }
+      },
+      "cascade_confirm_waldeck_stadt_de": {
+        "title": "Configure Source",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "ortsteil": "Wijk",
+          "strasse": "Straat"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
           "ortsteil": "Uw wijk of deel van de gemeente.",
           "strasse": "Uw straatnaam."
         }
@@ -19503,6 +19763,22 @@
           "street": "Uw straatnaam."
         }
       },
+      "cascade_confirm_collectviridis_hu": {
+        "title": "Configure Source",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "district": "Wijk",
+          "municipality": "Gemeente",
+          "street": "Straat"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
+          "district": "Uw wijk of deel van de gemeente.",
+          "municipality": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder.",
+          "street": "Uw straatnaam."
+        }
+      },
       "args_deponia_hu": {
         "title": "Bron configureren",
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
@@ -20369,6 +20645,22 @@
           "street": "Straat"
         },
         "data_description": {
+          "district": "Uw wijk of deel van de gemeente.",
+          "municipality": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder.",
+          "street": "Uw straatnaam."
+        }
+      },
+      "cascade_confirm_ugyfelszolgalat_vertikalgroup_hu": {
+        "title": "Configure Source",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "district": "Wijk",
+          "municipality": "Gemeente",
+          "street": "Straat"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
           "district": "Uw wijk of deel van de gemeente.",
           "municipality": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder.",
           "street": "Uw straatnaam."
@@ -21378,6 +21670,22 @@
           "street": "Uw straatnaam."
         }
       },
+      "cascade_confirm_etraspa_it": {
+        "title": "Configure Source",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "house_number": "Huisnummer",
+          "municipality": "Gemeente",
+          "street": "Straat"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
+          "house_number": "Uw huisnummer.",
+          "municipality": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder.",
+          "street": "Uw straatnaam."
+        }
+      },
       "args_castelnovetto_pv_it": {
         "title": "Bron configureren",
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
@@ -21871,6 +22179,18 @@
         },
         "data_description": {}
       },
+      "cascade_confirm_gomisuke_jp": {
+        "title": "Configure Source",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "app_id": "App Id",
+          "area": "Gebied"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft."
+        }
+      },
       "args_city_oita_jp": {
         "title": "Bron configureren",
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
@@ -22312,6 +22632,22 @@
           "rue": "Straat"
         },
         "data_description": {
+          "commune": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder.",
+          "localite": "Uw wijk of deel van de gemeente.",
+          "rue": "Uw straatnaam."
+        }
+      },
+      "cascade_confirm_luxembourg_lu": {
+        "title": "Configure Source",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "commune": "Gemeente",
+          "localite": "Wijk",
+          "rue": "Straat"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
           "commune": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder.",
           "localite": "Uw wijk of deel van de gemeente.",
           "rue": "Uw straatnaam."
@@ -24527,6 +24863,19 @@
         },
         "data_description": {}
       },
+      "cascade_confirm_ekostela_pl": {
+        "title": "Configure Source",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "area": "Gebied",
+          "municipality": "Gemeente",
+          "weekday": "Weekday"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft."
+        }
+      },
       "args_eko_tom_pl": {
         "title": "Bron configureren",
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
@@ -25413,6 +25762,22 @@
           "street": "Uw straatnaam."
         }
       },
+      "cascade_confirm_kiedysmieci_info": {
+        "title": "Configure Source",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "district": "District",
+          "municipality": "Gemeente",
+          "street": "Straat",
+          "voivodeship": "Voivodeship"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
+          "municipality": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder.",
+          "street": "Uw straatnaam."
+        }
+      },
       "args_zys_harmonogram_pl": {
         "title": "Bron configureren",
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
@@ -26181,6 +26546,22 @@
           "settlement": "Wijk"
         },
         "data_description": {
+          "municipality": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder.",
+          "settlement": "Uw wijk of deel van de gemeente."
+        }
+      },
+      "cascade_confirm_jkpg_si": {
+        "title": "Configure Source",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "exclude": "Exclude",
+          "include": "Include",
+          "municipality": "Gemeente",
+          "settlement": "Wijk"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
           "municipality": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder.",
           "settlement": "Uw wijk of deel van de gemeente."
         }
@@ -27566,6 +27947,20 @@
           "street": "Uw straatnaam."
         }
       },
+      "cascade_confirm_stockholmvattenochavfall_se": {
+        "title": "Configure Source",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "address": "Adres",
+          "street": "Straat"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
+          "address": "Uw volledige adres.",
+          "street": "Uw straatnaam."
+        }
+      },
       "args_sysav_se": {
         "title": "Bron configureren",
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
@@ -27976,6 +28371,20 @@
           "zip": "Postcode"
         },
         "data_description": {
+          "zip": "Uw postcode."
+        }
+      },
+      "cascade_confirm_openerz_metaodi_ch": {
+        "title": "Configure Source",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "area": "Area",
+          "region": "Regio",
+          "zip": "Postcode"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
           "zip": "Uw postcode."
         }
       },
@@ -28936,6 +29345,50 @@
         "data_description": {
           "street": "Uw straatnaam."
         }
+      },
+      "args_city_newtaipei_tw": {
+        "title": "Bron configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "district": "Wijk",
+          "stop": "Stop"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft."
+        }
+      },
+      "reconfigure_city_newtaipei_tw": {
+        "title": "Bron opnieuw configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "district": "Wijk",
+          "stop": "Stop"
+        },
+        "data_description": {}
+      },
+      "args_city_taipei_tw": {
+        "title": "Bron configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "district": "Wijk",
+          "stop": "Stop"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft."
+        }
+      },
+      "reconfigure_city_taipei_tw": {
+        "title": "Bron opnieuw configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "district": "Wijk",
+          "stop": "Stop"
+        },
+        "data_description": {}
       },
       "args_aberdeencity_gov_uk": {
         "title": "Bron configureren",
@@ -36247,6 +36700,20 @@
           "uprn": "Uw volledige adres."
         }
       },
+      "cascade_confirm_threerivers_gov_uk": {
+        "title": "Configure Source",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "postcode": "Postcode",
+          "uprn": "Adres"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
+          "postcode": "Uw postcode.",
+          "uprn": "Uw volledige adres."
+        }
+      },
       "args_thurrock_gov_uk": {
         "title": "Bron configureren",
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
@@ -37454,6 +37921,19 @@
           "street_qualifier": "Street Qualifier"
         },
         "data_description": {
+          "street_base": "Uw straatnaam."
+        }
+      },
+      "cascade_confirm_beachwood_oh_us": {
+        "title": "Configure Source",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "street_base": "Straat",
+          "street_qualifier": "Street Qualifier"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
           "street_base": "Uw straatnaam."
         }
       },
