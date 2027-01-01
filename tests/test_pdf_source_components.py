@@ -4757,6 +4757,42 @@ def test_mohu_budapest_leaves_out_a_date_off_the_weekday_it_names(caplog) -> Non
             _checked(wrong, weekday)
 
 
+def test_szova_weekday_list_reads_a_line_per_street() -> None:
+    from waste_collection_schedule.service import HuStreetTable as tables
+
+    lines = [
+        "Utcanév Fő Nap (kommunális)",
+        "Acél utca Csütörtök",
+        "Hadnagy utca 62-68 Szerda",
+        "Király utca 66- tól és 87- től szerda",
+        "Vermes dűlő csütörtök útviszonyok figyelembe vételével",
+        "Heti 2 ürítésre szerződött ügyfeleknek:",
+        "Kedd főnap esetén a plusznap: péntek",
+    ]
+    words = [
+        parsers.PdfTextFragment(0, word, 10.0 * x, 500.0 - 12 * y)
+        for y, line in enumerate(lines)
+        for x, word in enumerate(line.split())
+    ]
+    title, listings = tables.read_weekday_list(parsers.PdfWordLayout([], words, []))
+    assert title == "Szombathely"
+    assert [(x.name, x.weekday, x.numbers) for x in listings] == [
+        ("Acél utca", 3, None),
+        ("Hadnagy utca", 2, "62-68"),
+        ("Király utca", 2, "66-tól végig és 87-től végig"),
+        ("Vermes dűlő", 3, None),
+    ]
+
+
+def test_szova_calendar_points_to_the_list_by_street() -> None:
+    from waste_collection_schedule.service.HuCalendarGrid import _refers_to_plan
+
+    assert _refers_to_plan(
+        "Vegyes\nhulladékgyűjtés\nhétfő- kedd-szerda-csütörtök-péntek - napok "
+        "utcánkénti besorolása https://szova.hu/"
+    )
+
+
 def test_mohu_budapest_lists_are_split_at_dashes_or_commas() -> None:
     from waste_collection_schedule.service.MohuBpCalendar import _streets_of
 

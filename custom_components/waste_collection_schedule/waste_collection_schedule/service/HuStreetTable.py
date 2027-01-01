@@ -19,6 +19,7 @@ letter at a time. :func:`read_column_table` reads Ajka's table of columns and
 reads the list in A.K.S.D.'s calendar page. :func:`read_sheet_table`
 reads REGIO-KOM's spreadsheet of mixed waste routes, one sheet per settlement
 (an .xlsx is a zip of XML files, read with the standard library).
+:func:`read_weekday_list` reads SZOVA's unruled list of Szombathely.
 """
 
 from __future__ import annotations
@@ -532,6 +533,52 @@ def read_row_table(layout: PdfWordLayout) -> tuple[str, list[Listing]] | None:
                 return None
             listings.append(listing)
     return (title, _unsure_spellings(listings)) if listings else None
+
+
+# SZOVA's unruled list of Szombathely: a line per street, "Acél utca Csütörtök".
+_WEEKDAY_LIST_HEAD = "utcanév fő nap (kommunális)"
+# What may follow the day without changing it.
+_WEEKDAY_LIST_REMARK = re.compile(
+    r"|\(gyűjtőpont [^()]*\)|útviszonyok figyelembe vételével", re.IGNORECASE
+)
+# "Kőszegi út (11-es huszár út folytatása.)": where the street runs.
+_CONTINUES = re.compile(r"\s*\([^()]*folytatása\.?\)", re.IGNORECASE)
+# "66- tól és 87- től": from there to the end of the street ("66-tól végig").
+_ONWARDS = re.compile(r"(?<=\d)\s*-\s*(t[óő]l)\b(?!\s+végig)", re.IGNORECASE)
+
+
+def read_weekday_list(layout: PdfWordLayout) -> tuple[str, list[Listing]] | None:
+    """("Szombathely", listings) of SZOVA's "street  weekday" list.
+
+    The list does not name its town: its heading is SZOVA's own. The list ends
+    where the notes on more than one collection a week ("Heti 2 ...") begin.
+    """
+    lines: dict[tuple[int, int], list[PdfTextFragment]] = {}
+    for word in layout.words:
+        lines.setdefault((word.page, -round(word.y)), []).append(word)
+    texts = [_text(lines[key]) for key in sorted(lines)]
+    if not texts or texts[0].casefold() != _WEEKDAY_LIST_HEAD:
+        return None
+    listings: list[Listing] = []
+    for text in texts[1:]:
+        if text.startswith("Heti "):
+            break
+        words = text.split()
+        at = next((i for i, w in enumerate(words) if i and w.casefold() in _DAYS), 0)
+        if not at:
+            return None
+        remark = " ".join(words[at + 1 :])
+        day = _DAYS.index(words[at].casefold())
+        name = _CONTINUES.sub("", " ".join(words[:at]))
+        found = _listings(
+            _ONWARDS.sub(r"-\1 végig", name),
+            day if _WEEKDAY_LIST_REMARK.fullmatch(remark) else None,
+            "",
+        )
+        if found is None:
+            return None
+        listings += found
+    return ("Szombathely", listings) if listings else None
 
 
 def _spelled(name: str) -> tuple[str, str]:
