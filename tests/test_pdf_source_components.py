@@ -4319,6 +4319,7 @@ def test_bulky_days_describe_rounds_and_conditions(line, day, description) -> No
         "időpontja: családi 1: 2027.02.04; családi 2: 2027.02.05",
         "időpontja: Társasház 1: 2027.02.02; Társasház 2: 2027.02.03",
         "2027.09.14-2027.09.18. között az Önök hulladékszállítási napján",
+        "2027.08. hetében (2027.02.16-02.19) az Önök hulladékszállítási napjával",
     ],
 )
 def test_bulky_days_expect_none_without_a_day_for_everyone(line) -> None:

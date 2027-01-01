@@ -42,7 +42,7 @@ _NO_COMMON_DAY = re.compile(
     r"|felosztás|egyes\s+utcákat"  # by street
     r"|\d\.,\s*\d{1,2}\.(?!\s*\d)"  # "június 7., 21., 30.": by street
     r"|(?:családi|Társasház)\s+\d+\s*:"  # by district
-    r"|között",  # within a period, on the household's own collection day
+    r"|között|hetében",  # within a period, on the household's own collection day
     re.IGNORECASE,
 )
 _DATE = re.compile(
