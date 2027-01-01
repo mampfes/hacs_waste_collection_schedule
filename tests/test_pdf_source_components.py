@@ -2599,6 +2599,70 @@ class TestDtkhNotes:
             3
         }
 
+    @pytest.mark.parametrize(
+        "city, district, days",
+        [
+            ("Ruzsa", "külterület", [15, 29]),
+            ("Ruzsa", "Külterület", [15, 29]),
+            ("Forráskút", "külterület", [27]),
+            ("Bordány", "Mező dűlő", [6]),
+            ("Bordány", "Béke dűlő", [7]),
+            ("Bordány", "külterület", []),
+            ("Ásotthalom", "III.-IV. körzet", [11, 25]),
+            ("Ásotthalom", "külterület: III.-IV. körzet", [11, 25]),
+            ("Ruzsa", None, []),
+        ],
+    )
+    def test_general_days_of_an_area_with_a_rule(self, city, district, days):
+        from waste_collection_schedule.source import dtkh_hu
+
+        label = "Vegyes hulladékgyűjtési nap külterület:"
+        notes = {
+            "Ruzsa": [f"{label} PÁROS HÉT PÉNTEK"],
+            "Forráskút": [f"{label} MINDEN HÓNAP UTOLSÓ SZERDA"],
+            "Bordány": [
+                label,
+                "• Minden hónap első szerda: Bordány dűlő, Mező dűlő",
+                "• Minden hónap első csütörtök: Kiskertek, Béke dűlő",
+            ],
+            "Ásotthalom": [
+                "Vegyes hulladékgyűjtési nap",
+                "Ásotthalom külterület: III.-IV. körzet páros hét hétfő",
+            ],
+        }
+        layout = _dtkh_layout(
+            *((180, 160 - 12 * n, text) for n, text in enumerate(notes[city]))
+        )
+        dates = dtkh_hu._general_rule_dates(
+            layout, 2027, {"city": city, "district": district}
+        )
+        assert [d.day for d in dates if d.month == 1] == days
+
+    def test_general_days_added_to_the_district(self):
+        from waste_collection_schedule.source import dtkh_hu
+
+        def split(city, district):
+            params, days = dtkh_hu._split_general_days(
+                {"city": city, "district": district}
+            )
+            return params["district"], days
+
+        assert split("Paks", "Hétfő (péntek)") == ("Hétfő", {4})
+        assert split("Paks", "Hétfő") == ("Hétfő", set())
+        assert split("Szekszárd", "(hétfő, csütörtök)") == (None, {0, 3})
+        assert split("Tass", "Üdülő (Duna-part)") == ("Üdülő (Duna-part)", set())
+        assert split("Vecsés", "Kék körzet (kedd)") == ("Kék körzet (kedd)", set())
+
+        layout = _dtkh_layout(
+            (150, 180, "Vegyes hulladékgyűjtési nap:"),
+            (130, 168, "HÉTFŐ, KEDD, PÉNTEK"),
+        )
+        town = {"city": "Paks", "district": "Hétfő (szerda)"}
+        dtkh_hu._check_general_days(layout, {4}, town)
+        with pytest.raises(SourceArgumentNotFoundWithSuggestions) as error:
+            dtkh_hu._check_general_days(layout, {2}, town)
+        assert "Hétfő (péntek)" in str(error.value)
+
     def test_general_day_that_changes_during_the_year(self):
         from waste_collection_schedule.source import dtkh_hu
 
