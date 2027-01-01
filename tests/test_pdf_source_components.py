@@ -3778,6 +3778,36 @@ def test_marker_calendar_symbol_text_cannot_be_used_with_cell_placement():
     MarkerCalendarParser([], placement="below", symbol_text="bezirk")
 
 
+def test_deponia_reads_the_later_street_entry_before_the_old_one() -> None:
+    from waste_collection_schedule.source.deponia_hu import (
+        _Form,
+        _later_entry,
+        _pdf_urls,
+    )
+
+    state = _Form(
+        {},
+        {},
+        "1",
+        "b",
+        streets=(
+            ("1", "Ady utca"),
+            ("2", "Ady utca 2027-től"),
+            ("3", "Bem utca"),
+            ("4", "Bem József utca 2027-től"),
+        ),
+    )
+    assert _later_entry(state, "Ady utca") == "2"
+    assert _later_entry(state, "Ady utca 2027-től") == ""
+    assert _later_entry(state, "Bem utca") == ""
+    chosen = state._replace(links=("old2026.pdf",))
+    with freeze_time("2026-12-31"):
+        assert _pdf_urls(
+            SimpleNamespace(params={}),
+            (None, state, chosen, ["new2027.pdf"], None),
+        ) == ["old2026.pdf", "new2027.pdf"]
+
+
 def _layout_items(pages):
     """Every item of a pdfminer layout with what the parsers read from it."""
 
