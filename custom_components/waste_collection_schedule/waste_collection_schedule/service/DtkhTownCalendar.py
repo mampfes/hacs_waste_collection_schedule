@@ -20,9 +20,9 @@ calendar is not on the usual template:
 
 A round is its weekday (``district``), in Gyál the one its street list names
 (``street``). Only the printed dates are read, except for the weekly mixed waste
-of Gyál, Mórahalom and Vecsés. The other calendars name nothing but a weekday for it,
-and Kalocsa and Kiskunhalas a rule for the selective waste ("Páros heteken ...");
-neither is given. Vecsés' green waste goes by the side of the railway, which no
+of Gyál, Mórahalom and Vecsés. The other calendars name only the town's weekdays for
+it, so the source asks the household for its own; the rule of Kalocsa and Kiskunhalas
+for the selective waste ("Páros heteken ...") is not given. Vecsés' green waste goes by the side of the railway, which no
 input says, so it is left out.
 
 ``tree_dates`` reads the printed Christmas-tree days for the source as well.
