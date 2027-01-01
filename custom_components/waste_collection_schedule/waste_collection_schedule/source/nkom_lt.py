@@ -28,7 +28,10 @@ def _schedule_kind(href: str) -> str | None:
     path = unquote(urlparse(href).path)
     if not path.lower().endswith(".pdf"):
         return None
-    filename = lookups.normalize_loose(path)
+    return _title_kind(lookups.normalize_loose(path))
+
+
+def _title_kind(filename: str) -> str | None:
     if "grafikas" not in filename:
         return None
     if "pakuociu" in filename:
@@ -51,9 +54,30 @@ def _schedule_links(response, **_params) -> Sequence[str]:
     for anchor in soup.find_all("a", href=True):
         href = urljoin(URL, str(anchor["href"]))
         kind = _schedule_kind(href)
+        period = _schedule_period(href)
+        # Current downloads use arbitrary filenames. The period is in the
+        # paragraph above the PDF list, sometimes split across inline tags.
+        if href.lower().endswith(".pdf") and period == (0, 0):
+            heading = anchor.find_previous(
+                lambda tag: (
+                    tag.name == "p"
+                    and "grafikas" in tag.get_text().lower()
+                    and not tag.find("a")
+                )
+            )
+            if heading:
+                title = lookups.normalize_loose(heading.get_text(" ", strip=True))
+                match = re.search(
+                    r"(20\d{2}).*?(kovo|birzelio|rugsejo|gruodzio)", title
+                )
+                if match:
+                    kind = _title_kind(title)
+                    quarter = ("kovo", "birzelio", "rugsejo", "gruodzio").index(
+                        match[2]
+                    ) + 1
+                    period = (int(match[1]), quarter * 3)
         if kind is None:
             continue
-        period = _schedule_period(href)
         if kind not in schedules or period > schedules[kind][0]:
             schedules[kind] = (period, href)
 
@@ -107,6 +131,36 @@ _MONTH_GRID = preprocessors.PdfMonthDayGrid(
 )
 
 
+def _parse_pages(layouts, source=None):
+    # NKOM prints the month headings only on the first page.
+    from waste_collection_schedule import recurrence
+
+    expanded = []
+    for layout in layouts:
+        headers = [w for w in layout.words if recurrence.month(w.text, locale="lt")]
+        headers = [
+            w
+            for w in headers
+            if sum(t.page == w.page and abs(t.y - w.y) < 2 for t in headers) in (3, 6)
+        ]
+        pages = {
+            w.page
+            for w in layout.words
+            if re.fullmatch(r"\d{1,2},?", w.text)
+            and any(abs(w.x - h.x) < 35 for h in headers)
+        } - {w.page for w in headers}
+        copies = [
+            w._replace(
+                page=page, y=max(t.y for t in layout.words if t.page == page) + 60
+            )
+            for page in pages
+            for w in headers
+            if w.page == 0
+        ]
+        expanded.append(layout._replace(words=layout.words + copies))
+    return _MONTH_GRID(expanded, source)
+
+
 @final
 class Source(BaseSource):
     TITLE = TITLE
@@ -135,7 +189,7 @@ class Source(BaseSource):
     )
     parse = parsers.EachResponse(
         parsers.PdfWordLayoutParser(),
-        then=_MONTH_GRID,
+        then=_parse_pages,
     )
     preprocess = staticmethod(_select_locality)
     transform = JsonTransformer(
