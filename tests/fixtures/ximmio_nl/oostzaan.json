@@ -1,0 +1,47 @@
+{
+  "recorded_at": "2026-12-30",
+  "interactions": [
+    {
+      "key": "POST https://wasteprod2api.ximmio.com/api/FetchAdress 64782dfb95",
+      "method": "POST",
+      "url": "https://wasteprod2api.ximmio.com/api/FetchAdress",
+      "final_url": "https://wasteprod2api.ximmio.com/api/FetchAdress",
+      "body": "{\"body\":[[\"companyCode\",\"6eb81e8f-ca5a-4bad-af0a-667650325511\"],[\"houseNumber\",\"1\"],[\"postCode\",\"1511EX\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "cache-control": "no-cache",
+        "pragma": "no-cache",
+        "content-type": "application/json; charset=utf-8",
+        "expires": "-1",
+        "server": "Microsoft-IIS/10.0",
+        "x-aspnet-version": "4.0.30319",
+        "x-powered-by": "ASP.NET",
+        "date": "Wed, 30 Dec 2026 14:45:04 GMT",
+        "content-length": "1074"
+      },
+      "content_b64": "eyJ1c2VyTWVzc2FnZSI6eyJ0eXBlIjpudWxsLCJtZXNzYWdlQ29kZSI6MCwiZGVzY3JpcHRpb24iOm51bGx9LCJFeHRyYU9wdGlvbiI6eyIkdHlwZSI6IlN5c3RlbS5EeW5hbWljLkV4cGFuZG9PYmplY3QsIFN5c3RlbS5Db3JlIn0sImRhdGFMaXN0IjpbeyJJRCI6OTYwNDM5LCJVbmlxdWVJZCI6IjA0MzEwMTAwMDAwMDAwOTciLCJTdHJlZXQiOiJBbmVtb29uc3RyYWF0IiwiSG91c2VOdW1iZXIiOiIxIiwiSG91c2VMZXR0ZXIiOiIiLCJIb3VzZU51bWJlckluZGljYXRpb24iOiIiLCJIb3VzZU51bWJlckFkZGl0aW9uIjoiIiwiWmlwQ29kZSI6IjE1MTFFWCIsIkNpdHkiOiJPb3N0emFhbiIsIkNvbW11bml0eSI6Ik9vc3R6YWFuIiwiQ29tbXVuaXR5SUQiOjAsIkFkZHJlc3NUeXBlIjpudWxsLCJGbG9vciI6bnVsbCwiQWRkcmVzc1VuaXF1ZUlkIjowLCJBZGRyZXNzVW5pcXVlIjpudWxsLCJDb21tZXJjaWFsTnVtYmVyIjpudWxsLCJMb2NhdGlvbk5hbWUiOm51bGwsIkxhdGl0dWRlIjoiNTIuNDQwOTM4MzEzOTgzMyIsIkxvbmdpdHVkZSI6IjQuODc5MTA0ODM0Njg4NTc5IiwiUmVsYXRpdmVOYW1lIjpudWxsLCJBZGRyZXNzUHJvcCI6bnVsbCwiUG9zdENvZGUiOm51bGwsIlBsYWF0c25hYW0iOm51bGwsInVzZUV4YWN0QWRkcmVzcyI6ZmFsc2UsIk9ubHlBY3RpdmVBZGRyZXNzZXMiOmZhbHNlLCJCdWlsZGluZ0NhdGVnb3J5IjpudWxsLCJBZGRyZXNzRGV0YWlsIjpudWxsLCJSZWdpc3RyYXRpb25NZXRob2RzSnNvbiI6bnVsbCwiRmVhdHVyZUZsYWdKc29uIjpudWxsLCJFeHRlcm5hbElEIjpudWxsLCJCQUdJRCI6IjA0MzEyMDAwMDAwMDAxMDUiLCJDYW5SZXF1ZXN0QnVsa0xpdHRlciI6dHJ1ZSwiQnVsa0xpdHRlckJsb2NrUmVhc29uIjpudWxsLCJSZXNpZGVudFJlcXVlc3RBY2Nlc3MiOm51bGx9XSwiaW50RGF0YUxpc3QiOm51bGwsImRhdGEiOm51bGwsInN0YXR1cyI6dHJ1ZSwibWVzc2FnZUNvZGUiOjEwNywicGRmUmVzcG9uc2UiOm51bGwsInRva2VuIjpudWxsLCJJRCI6bnVsbCwiaW52YWxpZFBhcmFtZXRlcnMiOm51bGwsInRvdGFsIjowLCJtZXNzYWdlVG9TdHJpbmciOm51bGx9"
+    },
+    {
+      "key": "POST https://wasteprod2api.ximmio.com/api/GetCalendar 0a69dc7fd8",
+      "method": "POST",
+      "url": "https://wasteprod2api.ximmio.com/api/GetCalendar",
+      "final_url": "https://wasteprod2api.ximmio.com/api/GetCalendar",
+      "body": "{\"body\":[[\"community\",\"Oostzaan\"],[\"companyCode\",\"6eb81e8f-ca5a-4bad-af0a-667650325511\"],[\"endDate\",\"2027-12-30\"],[\"startDate\",\"2026-12-30\"],[\"uniqueAddressID\",\"0431010000000097\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "cache-control": "no-cache",
+        "pragma": "no-cache",
+        "content-type": "application/json; charset=utf-8",
+        "expires": "-1",
+        "server": "Microsoft-IIS/10.0",
+        "x-aspnet-version": "4.0.30319",
+        "x-powered-by": "ASP.NET",
+        "date": "Wed, 30 Dec 2026 14:45:04 GMT",
+        "content-length": "3028"
+      },
+      "content_b64": "eyJ1c2VyTWVzc2FnZSI6eyJ0eXBlIjpudWxsLCJtZXNzYWdlQ29kZSI6MCwiZGVzY3JpcHRpb24iOm51bGx9LCJFeHRyYU9wdGlvbiI6eyIkdHlwZSI6IlN5c3RlbS5EeW5hbWljLkV4cGFuZG9PYmplY3QsIFN5c3RlbS5Db3JlIn0sImRhdGFMaXN0IjpbeyJwaWNrdXBEYXRlcyI6WyIyMDI3LTAxLTAyVDAwOjAwOjAwIiwiMjAyNy0wMS0xNlQwMDowMDowMCIsIjIwMjctMDItMDZUMDA6MDA6MDAiLCIyMDI3LTAyLTIwVDAwOjAwOjAwIiwiMjAyNy0wMy0wNlQwMDowMDowMCIsIjIwMjctMDMtMjBUMDA6MDA6MDAiLCIyMDI3LTA0LTAzVDAwOjAwOjAwIiwiMjAyNy0wNC0xN1QwMDowMDowMCIsIjIwMjctMDUtMDFUMDA6MDA6MDAiLCIyMDI3LTA1LTE1VDAwOjAwOjAwIiwiMjAyNy0wNi0wNVQwMDowMDowMCIsIjIwMjctMDYtMTlUMDA6MDA6MDAiLCIyMDI3LTA3LTAzVDAwOjAwOjAwIiwiMjAyNy0wNy0xN1QwMDowMDowMCIsIjIwMjctMDgtMDdUMDA6MDA6MDAiLCIyMDI3LTA4LTIxVDAwOjAwOjAwIiwiMjAyNy0wOS0wNFQwMDowMDowMCIsIjIwMjctMDktMThUMDA6MDA6MDAiLCIyMDI3LTEwLTAyVDAwOjAwOjAwIiwiMjAyNy0xMC0xNlQwMDowMDowMCIsIjIwMjctMTEtMDZUMDA6MDA6MDAiLCIyMDI3LTExLTIwVDAwOjAwOjAwIiwiMjAyNy0xMi0wNFQwMDowMDowMCIsIjIwMjctMTItMThUMDA6MDA6MDAiXSwicGlja3VwVHlwZSI6MiwiX3BpY2t1cFR5cGUiOjIsIl9waWNrdXBUeXBlVGV4dCI6IlBBUEVSIiwiZGVzY3JpcHRpb24iOiJOdWxsIn0seyJwaWNrdXBEYXRlcyI6WyIyMDI3LTAxLTA0VDAwOjAwOjAwIiwiMjAyNy0wMS0xOFQwMDowMDowMCIsIjIwMjctMDItMDFUMDA6MDA6MDAiLCIyMDI3LTAyLTE1VDAwOjAwOjAwIiwiMjAyNy0wMy0wMVQwMDowMDowMCIsIjIwMjctMDMtMTVUMDA6MDA6MDAiLCIyMDI3LTAzLTMwVDAwOjAwOjAwIiwiMjAyNy0wNC0xMlQwMDowMDowMCIsIjIwMjctMDQtMjRUMDA6MDA6MDAiLCIyMDI3LTA1LTEwVDAwOjAwOjAwIiwiMjAyNy0wNS0yNFQwMDowMDowMCIsIjIwMjctMDYtMDdUMDA6MDA6MDAiLCIyMDI3LTA2LTIxVDAwOjAwOjAwIiwiMjAyNy0wNy0wNVQwMDowMDowMCIsIjIwMjctMDctMTlUMDA6MDA6MDAiLCIyMDI3LTA4LTAyVDAwOjAwOjAwIiwiMjAyNy0wOC0xNlQwMDowMDowMCIsIjIwMjctMDgtMzBUMDA6MDA6MDAiLCIyMDI3LTA5LTEzVDAwOjAwOjAwIiwiMjAyNy0wOS0yN1QwMDowMDowMCIsIjIwMjctMTAtMTFUMDA6MDA6MDAiLCIyMDI3LTEwLTI1VDAwOjAwOjAwIiwiMjAyNy0xMS0wOFQwMDowMDowMCIsIjIwMjctMTEtMjJUMDA6MDA6MDAiLCIyMDI3LTEyLTA2VDAwOjAwOjAwIiwiMjAyNy0xMi0yMFQwMDowMDowMCJdLCJwaWNrdXBUeXBlIjowLCJfcGlja3VwVHlwZSI6MCwiX3BpY2t1cFR5cGVUZXh0IjoiR1JFWSIsImRlc2NyaXB0aW9uIjoiTnVsbCJ9LHsicGlja3VwRGF0ZXMiOlsiMjAyNy0wMS0wNVQwMDowMDowMCIsIjIwMjctMDItMDJUMDA6MDA6MDAiLCIyMDI3LTAzLTAyVDAwOjAwOjAwIiwiMjAyNy0wMy0yM1QwMDowMDowMCIsIjIwMjctMDQtMjBUMDA6MDA6MDAiLCIyMDI3LTA1LTI1VDAwOjAwOjAwIiwiMjAyNy0wNi0yMlQwMDowMDowMCIsIjIwMjctMDctMjBUMDA6MDA6MDAiLCIyMDI3LTA4LTE3VDAwOjAwOjAwIiwiMjAyNy0wOS0xNFQwMDowMDowMCIsIjIwMjctMTAtMTJUMDA6MDA6MDAiLCIyMDI3LTExLTA5VDAwOjAwOjAwIiwiMjAyNy0xMi0wN1QwMDowMDowMCJdLCJwaWNrdXBUeXBlIjoxMCwiX3BpY2t1cFR5cGUiOjEwLCJfcGlja3VwVHlwZVRleHQiOiJQQUNLQUdFUyIsImRlc2NyaXB0aW9uIjoiTnVsbCJ9LHsicGlja3VwRGF0ZXMiOlsiMjAyNy0wMS0xNVQwMDowMDowMCIsIjIwMjctMDEtMjlUMDA6MDA6MDAiLCIyMDI3LTAyLTEyVDAwOjAwOjAwIiwiMjAyNy0wMi0yNlQwMDowMDowMCIsIjIwMjctMDMtMDVUMDA6MDA6MDAiLCIyMDI3LTAzLTEyVDAwOjAwOjAwIiwiMjAyNy0wMy0xOVQwMDowMDowMCIsIjIwMjctMDMtMjZUMDA6MDA6MDAiLCIyMDI3LTA0LTAyVDAwOjAwOjAwIiwiMjAyNy0wNC0wOVQwMDowMDowMCIsIjIwMjctMDQtMTZUMDA6MDA6MDAiLCIyMDI3LTA0LTIzVDAwOjAwOjAwIiwiMjAyNy0wNC0zMFQwMDowMDowMCIsIjIwMjctMDUtMDdUMDA6MDA6MDAiLCIyMDI3LTA1LTE0VDAwOjAwOjAwIiwiMjAyNy0wNS0yMVQwMDowMDowMCIsIjIwMjctMDUtMjhUMDA6MDA6MDAiLCIyMDI3LTA2LTA0VDAwOjAwOjAwIiwiMjAyNy0wNi0xMVQwMDowMDowMCIsIjIwMjctMDYtMThUMDA6MDA6MDAiLCIyMDI3LTA2LTI1VDAwOjAwOjAwIiwiMjAyNy0wNy0wMlQwMDowMDowMCIsIjIwMjctMDctMDlUMDA6MDA6MDAiLCIyMDI3LTA3LTE2VDAwOjAwOjAwIiwiMjAyNy0wNy0yM1QwMDowMDowMCIsIjIwMjctMDctMzBUMDA6MDA6MDAiLCIyMDI3LTA4LTA2VDAwOjAwOjAwIiwiMjAyNy0wOC0xM1QwMDowMDowMCIsIjIwMjctMDgtMjBUMDA6MDA6MDAiLCIyMDI3LTA4LTI3VDAwOjAwOjAwIiwiMjAyNy0wOS0wM1QwMDowMDowMCIsIjIwMjctMDktMTBUMDA6MDA6MDAiLCIyMDI3LTA5LTE3VDAwOjAwOjAwIiwiMjAyNy0wOS0yNFQwMDowMDowMCIsIjIwMjctMTAtMDFUMDA6MDA6MDAiLCIyMDI3LTEwLTA4VDAwOjAwOjAwIiwiMjAyNy0xMC0xNVQwMDowMDowMCIsIjIwMjctMTAtMjJUMDA6MDA6MDAiLCIyMDI3LTEwLTI5VDAwOjAwOjAwIiwiMjAyNy0xMS0xMlQwMDowMDowMCIsIjIwMjctMTEtMjZUMDA6MDA6MDAiLCIyMDI3LTEyLTAzVDAwOjAwOjAwIiwiMjAyNy0xMi0xN1QwMDowMDowMCJdLCJwaWNrdXBUeXBlIjoxLCJfcGlja3VwVHlwZSI6MSwiX3BpY2t1cFR5cGVUZXh0IjoiR1JFRU4iLCJkZXNjcmlwdGlvbiI6Ik51bGwifV0sImludERhdGFMaXN0IjpudWxsLCJkYXRhIjpudWxsLCJzdGF0dXMiOnRydWUsIm1lc3NhZ2VDb2RlIjoxMDcsInBkZlJlc3BvbnNlIjpudWxsLCJ0b2tlbiI6bnVsbCwiSUQiOm51bGwsImludmFsaWRQYXJhbWV0ZXJzIjpudWxsLCJ0b3RhbCI6MCwibWVzc2FnZVRvU3RyaW5nIjpudWxsfQ=="
+    }
+  ]
+}
