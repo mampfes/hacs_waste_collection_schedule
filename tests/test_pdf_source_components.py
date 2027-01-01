@@ -3107,6 +3107,7 @@ def _marked_calendar_pdf(
     row_band=False,
     heading_year=False,
     stray_number=False,
+    tiny_last_week=False,
 ):
     """A complete printed calendar; January 26 has fill and stroke markers."""
     import calendar
@@ -3132,8 +3133,10 @@ def _marked_calendar_pdf(
         )
         commands = []
 
-        def text(value, x, y, color="0 0 0", output_commands=commands):
-            output_commands.append(f"BT /F1 9 Tf {color} rg {x} {y} Td ({value}) Tj ET")
+        def text(value, x, y, color="0 0 0", size=9, output_commands=commands):
+            output_commands.append(
+                f"BT /F1 {size} Tf {color} rg {x} {y} Td ({value}) Tj ET"
+            )
 
         if year_label:
             text(f"YEAR {year}", 20, 760)
@@ -3142,7 +3145,8 @@ def _marked_calendar_pdf(
             commands.append("BT /F1 8 Tf 1 1 1 rg 20 610 Td (22) Tj ET")
         for column, label in enumerate(_MARKED_WEEKDAYS[:columns]):
             text(label, 20 + 20 * column, 680)
-        for week, days in enumerate(calendar.monthcalendar(year, month)):
+        weeks = calendar.monthcalendar(year, month)
+        for week, days in enumerate(weeks):
             for column, day in enumerate(days[:columns]):
                 if not day:
                     continue
@@ -3161,7 +3165,8 @@ def _marked_calendar_pdf(
                     value = 32 if (month, day) == bad_day else day
                     if duplicate_days:
                         value = duplicate_days.get((month, day), value)
-                    text(value, x, y, "1 1 1" if marked else "0 0 0")
+                    tiny = tiny_last_week and week == len(weeks) - 1
+                    text(value, x, y, "1 1 1" if marked else "0 0 0", 8 if tiny else 9)
         stream = DecodedStreamObject()
         stream.set_data("\n".join(commands).encode("ascii"))
         page[NameObject("/Contents")] = writer._add_object(stream)
@@ -3229,6 +3234,244 @@ def test_marked_pdf_requires_a_published_year():
         _marked_parser()(
             SimpleNamespace(content=_marked_calendar_pdf(year_label=False))
         )
+
+
+def test_marked_pdf_skips_small_last_week_numerals_when_the_cell_is_unmarked():
+    response = SimpleNamespace(
+        content=_marked_calendar_pdf(tiny_last_week=True, marked_day=(1, 13))
+    )
+    rows = _marked_parser(allow_unmarked_missing_days=True, day_font_size=(9, 14))(
+        response
+    )
+    assert [(r["date"], r["type"]) for r in rows] == [
+        (D(2026, 1, 13), "general"),
+        (D(2026, 1, 13), "organic"),
+    ]
+
+
+def test_marked_pdf_still_reports_a_marker_in_a_week_without_readable_numerals():
+    response = SimpleNamespace(content=_marked_calendar_pdf(tiny_last_week=True))
+    with pytest.raises(ValueError, match="Collection marker has no printed day"):
+        _marked_parser(allow_unmarked_missing_days=True, day_font_size=(9, 14))(
+            response
+        )
+
+
+def _sunday_first_calendar_pdf(year=2026, marked=(1, 5)):
+    """A complete calendar whose weekday columns start on Sunday."""
+    import calendar
+    from io import BytesIO
+
+    from pypdf import PdfWriter
+    from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
+
+    writer = PdfWriter()
+    font = writer._add_object(
+        DictionaryObject(
+            {
+                NameObject("/Type"): NameObject("/Font"),
+                NameObject("/Subtype"): NameObject("/Type1"),
+                NameObject("/BaseFont"): NameObject("/Helvetica"),
+            }
+        )
+    )
+    for month, name in enumerate(_MARKED_MONTHS, 1):
+        page = writer.add_blank_page(width=220, height=800)
+        page[NameObject("/Resources")] = DictionaryObject(
+            {NameObject("/Font"): DictionaryObject({NameObject("/F1"): font})}
+        )
+        commands = []
+
+        def text(value, x, y, color="0 0 0", output_commands=commands):
+            output_commands.append(f"BT /F1 9 Tf {color} rg {x} {y} Td ({value}) Tj ET")
+
+        text(f"YEAR {year}", 20, 760)
+        text(name, 20, 700)
+        for column, label in enumerate(("Su", "Mo", "Tu", "We", "Th", "Fr", "Sa")):
+            text(label, 20 + 20 * column, 680)
+        for week, days in enumerate(
+            calendar.Calendar(6).monthdayscalendar(year, month)
+        ):
+            for column, day in enumerate(days):
+                if not day:
+                    continue
+                x, y = 20 + 20 * column, 660 - 20 * week
+                marked_here = (month, day) == marked
+                if marked_here:
+                    commands.append(f"q 0 0 0 rg {x - 2} {y - 4} 16 14 re f Q")
+                    commands.append(f"q 1 0 0 RG 2 w {x - 2} {y - 4} 16 14 re S Q")
+                text(day, x, y, "1 1 1" if marked_here else "0 0 0")
+        stream = DecodedStreamObject()
+        stream.set_data("\n".join(commands).encode("ascii"))
+        page[NameObject("/Contents")] = writer._add_object(stream)
+    output = BytesIO()
+    writer.write(output)
+    return output.getvalue()
+
+
+def test_marked_pdf_reads_a_sunday_first_grid_when_the_offset_is_set():
+    from waste_collection_schedule.service.MarkedPdfCalendar import (
+        MarkedPdfCalendarParser,
+    )
+
+    parser = MarkedPdfCalendarParser(
+        months=_MARKED_MONTHS,
+        weekdays=("Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"),
+        year_pattern=r"YEAR (20\d{2})",
+        alignment="left",
+        weekday_offset=1,
+        colors={
+            "general": ((0, 0, 0),),
+            "organic": ((1, 0, 0),),
+        },
+    )
+    response = SimpleNamespace(content=_sunday_first_calendar_pdf())
+    rows = parser(response)
+    assert [(r["date"], r["type"]) for r in rows] == [
+        (D(2026, 1, 5), "general"),
+        (D(2026, 1, 5), "organic"),
+    ]
+
+
+def _separation_pdf(alternate, c0, c1, exponent, commands):
+    from io import BytesIO
+
+    from pypdf import PdfWriter
+    from pypdf.generic import (
+        ArrayObject,
+        DecodedStreamObject,
+        DictionaryObject,
+        FloatObject,
+        NameObject,
+        NumberObject,
+    )
+
+    writer = PdfWriter()
+    page = writer.add_blank_page(width=200, height=200)
+    function = DictionaryObject(
+        {
+            NameObject("/FunctionType"): NumberObject(2),
+            NameObject("/Domain"): ArrayObject([NumberObject(0), NumberObject(1)]),
+            NameObject("/C0"): ArrayObject([FloatObject(v) for v in c0]),
+            NameObject("/C1"): ArrayObject([FloatObject(v) for v in c1]),
+            NameObject("/N"): FloatObject(exponent),
+        }
+    )
+    page[NameObject("/Resources")] = DictionaryObject(
+        {
+            NameObject("/ColorSpace"): DictionaryObject(
+                {
+                    NameObject("/CS0"): ArrayObject(
+                        [
+                            NameObject("/Separation"),
+                            NameObject("/Spot"),
+                            NameObject(alternate),
+                            function,
+                        ]
+                    )
+                }
+            )
+        }
+    )
+    stream = DecodedStreamObject()
+    stream.set_data(commands.encode("ascii"))
+    page[NameObject("/Contents")] = writer._add_object(stream)
+    output = BytesIO()
+    writer.write(output)
+    return output.getvalue()
+
+
+def _content_operators(data):
+    from io import BytesIO
+
+    from pypdf import PdfReader
+
+    page = PdfReader(BytesIO(data)).pages[0]
+    return [
+        (list(operands), operator)
+        for operands, operator in page.get_contents().operations
+    ]
+
+
+def test_separation_colors_leave_a_non_cmyk_alternate_untouched():
+    from waste_collection_schedule.service.SeparationColors import (
+        resolve_separation_colors,
+    )
+
+    data = _separation_pdf("/DeviceRGB", [0.0] * 3, [1.0, 0.0, 0.0], 1, "/CS0 cs 1 scn")
+    assert resolve_separation_colors(data) == data
+
+
+def test_separation_colors_apply_the_tint_function_c0_and_exponent():
+    from waste_collection_schedule.service.SeparationColors import (
+        resolve_separation_colors,
+    )
+
+    data = _separation_pdf(
+        "/DeviceCMYK", [0.1, 0.2, 0.3, 0.4], [0.5, 0.6, 0.7, 0.8], 2, "/CS0 cs 0.5 scn"
+    )
+    operators = _content_operators(resolve_separation_colors(data))
+    cmyk = [operands for operands, operator in operators if operator == b"k"]
+    assert len(cmyk) == 1
+    assert [float(v) for v in cmyk[0]] == pytest.approx([0.2, 0.3, 0.4, 0.5])
+
+
+def test_separation_colors_rewrite_every_tint_of_the_same_colour_space():
+    from waste_collection_schedule.service.SeparationColors import (
+        resolve_separation_colors,
+    )
+
+    data = _separation_pdf(
+        "/DeviceCMYK", [0.0] * 4, [1.0, 0.5, 0.0, 0.25], 1, "/CS0 cs 1 scn 0.5 scn"
+    )
+    operators = _content_operators(resolve_separation_colors(data))
+    assert not [operator for _, operator in operators if operator == b"scn"]
+    cmyk = [
+        [float(v) for v in operands]
+        for operands, operator in operators
+        if operator == b"k"
+    ]
+    assert cmyk == [
+        pytest.approx([1.0, 0.5, 0.0, 0.25]),
+        pytest.approx([0.5, 0.25, 0.0, 0.125]),
+    ]
+
+
+def test_separation_colors_stop_rewriting_tints_after_a_gray_or_rgb_fill():
+    from waste_collection_schedule.service.SeparationColors import (
+        resolve_separation_colors,
+    )
+
+    data = _separation_pdf(
+        "/DeviceCMYK",
+        [0.0] * 4,
+        [1.0, 0.0, 0.0, 0.0],
+        1,
+        "/CS0 cs 1 scn 0 g 0.5 sc 0 0 1 rg 0.25 scn /CS0 CS 1 SCN 0 G 0.5 SC",
+    )
+
+    def operands_of(operands):
+        try:
+            return [float(v) for v in operands]
+        except (TypeError, ValueError):
+            return [str(v) for v in operands]
+
+    pairs = [
+        (operands_of(operands), operator)
+        for operands, operator in _content_operators(resolve_separation_colors(data))
+    ]
+    assert pairs == [
+        (["/CS0"], b"cs"),
+        ([1.0, 0.0, 0.0, 0.0], b"k"),
+        ([0.0], b"g"),
+        ([0.5], b"sc"),
+        ([0.0, 0.0, 1.0], b"rg"),
+        ([0.25], b"scn"),
+        (["/CS0"], b"CS"),
+        ([1.0, 0.0, 0.0, 0.0], b"K"),
+        ([0.0], b"G"),
+        ([0.5], b"SC"),
+    ]
 
 
 def _recorded_pdf_response(module, case):
