@@ -17071,49 +17071,46 @@
         },
         "data_description": {}
       },
-      "args_ics_rhein_lahn_kreis_abfallwirtschaft_de": {
+      "args_rlk_abfall_de": {
         "title": "Konfigurovať zdroj",
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
         "data": {
           "calendar_title": "Názov kalendára",
-          "file": "File",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Method",
-          "offset": "Offset",
-          "params": "Params",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "URL",
-          "verify_ssl": "Verify Ssl",
-          "version": "Version",
-          "year_field": "Year Field"
+          "municipality": "Obec",
+          "street": "Ulica"
         },
         "data_description": {
-          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom."
+          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
+          "municipality": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa.",
+          "street": "Názov vašej ulice."
         }
       },
-      "reconfigure_ics_rhein_lahn_kreis_abfallwirtschaft_de": {
+      "reconfigure_rlk_abfall_de": {
         "title": "Znovu nakonfigurovať zdroj",
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
         "data": {
           "calendar_title": "Názov kalendára",
-          "file": "File",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Method",
-          "offset": "Offset",
-          "params": "Params",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "URL",
-          "verify_ssl": "Verify Ssl",
-          "version": "Version",
-          "year_field": "Year Field"
+          "municipality": "Obec",
+          "street": "Ulica"
         },
-        "data_description": {}
+        "data_description": {
+          "municipality": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa.",
+          "street": "Názov vašej ulice."
+        }
+      },
+      "cascade_confirm_rlk_abfall_de": {
+        "title": "Konfigurovať zdroj",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "municipality": "Obec",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
+          "municipality": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa.",
+          "street": "Názov vašej ulice."
+        }
       },
       "args_rsag_de": {
         "title": "Konfigurovať zdroj",

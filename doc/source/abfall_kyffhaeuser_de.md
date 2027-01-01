@@ -33,4 +33,4 @@ waste_collection_schedule:
 
 ## How to get the source arguments
 
-Visit https://abfall-kyffhaeuser.de/kalender/, open the 'Ort' filter and use the exact place name shown there as the 'city' argument. Larger towns (Bad Frankenhausen, Sondershausen, Artern) are split into several collection tours ('Tour 1', 'Tour 2', ...) - check your bin / waste collection notice or ask the Kyffhäuserkreis waste department which tour serves your street. If you enter an unknown or ambiguous name, the resulting error message will list the valid place names.
+Visit https://abfall-kyffhaeuser.de/abfuhrkalender/, search for your place and use the name shown there as the 'city' argument. Larger towns (Artern, Bad Frankenhausen, Sondershausen) are split into several collection tours, e.g. 'Sondershausen Tour 3' - check your waste collection notice or ask the Kyffhäuserkreis waste department which tour serves your street. If a name exists more than once or is unknown, the error message lists the values you can use, e.g. 'Ortsteile SDH – Oberspier'.

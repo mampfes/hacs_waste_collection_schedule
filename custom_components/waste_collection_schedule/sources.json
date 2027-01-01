@@ -22644,12 +22644,10 @@
       "id": "rh_entsorgung_de"
     },
     {
-      "title": "Rhein-Lahn-Kreis",
-      "module": "ics",
-      "default_params": {
-        "regex": "^(.+?) \\(.+\\)$"
-      },
-      "id": "ics_rhein_lahn_kreis_abfallwirtschaft_de"
+      "title": "Rhein-Lahn-Kreis Abfallwirtschaft",
+      "module": "rlk_abfall_de",
+      "default_params": {},
+      "id": "rlk_abfall_de"
     },
     {
       "title": "Rhein-Neckar-Kreis",
@@ -24018,9 +24016,12 @@
     },
     {
       "title": "Stadtwerke Aschaffenburg",
-      "module": "ics",
-      "default_params": {},
-      "id": "ics_gipsprojekt_de"
+      "module": "awido_de",
+      "default_params": {
+        "city": "Aschaffenburg",
+        "customer": "stwab"
+      },
+      "id": "awido_de"
     },
     {
       "title": "Stadtwerke Bergheim",

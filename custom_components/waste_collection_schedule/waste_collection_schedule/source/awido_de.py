@@ -34,6 +34,8 @@ _TYPE_VALUE_MAP: dict = {
     "Schadstoffannahme stationär": None,
     "Schadstoffsammlung AWZ": None,
     # Community events some clients keep in the same calendar.
+    "Aktion Saubere Landschaft": None,  # codespell:ignore aktion
+    "Bücherflohmarkt": None,
     "Flohmarkt": None,
     "Kinderflohmarkt": None,
     "Modeflohmarkt": None,
@@ -139,6 +141,12 @@ class Source(BaseSource):
             "customer": "kwsm",
             "city": "Meiningen",
             "street": "Schulgasse",
+        },
+        "Stadtwerke Aschaffenburg, Schillerstraße": {
+            "customer": "stwab",
+            "city": "Aschaffenburg",
+            "street": "Schillerstraße",
+            "housenumber": "restliche Hausnummern",
         },
     }
 

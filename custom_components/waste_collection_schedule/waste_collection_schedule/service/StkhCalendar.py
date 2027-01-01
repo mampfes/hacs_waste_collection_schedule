@@ -11,8 +11,12 @@ A settlement's page links one or more PDFs per year, in three layouts:
 * **Street lists** (Sopron, Kapuvár): a list per waste type, naming each street's
   round and that round's dates.
 
-Only printed dates are read. The mixed waste has them in the grids alone; the other
-calendars name nothing but its weekday, so it is left out there.
+The mixed waste has dates in the grids alone. Elsewhere only its weekday is
+printed, in a note under a village's table or in a street list of the mixed waste,
+and that day is taken as every week of the calendar, holidays included: the
+provider says the days do not change on public holidays
+(https://stkh.hu/szolgaltatasaink/kommunalis-hulladekgyujtes/), and its dated town
+calendars collect on 1 January too. The other waste types have printed dates only.
 
 Everything is brought to one shape, :class:`Calendar`: dated rows with the
 round they belong to, and the rounds of each street. A street in two rounds (by
@@ -28,6 +32,7 @@ import logging
 import re
 import unicodedata
 import weakref
+from calendar import monthrange
 from collections import Counter
 from collections.abc import Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass, field
@@ -78,14 +83,27 @@ _FOOT = re.compile(
     r"Kérjük|Részletesebb|Szolgáltató|A társasházak|A több ürítésre|Karácsonyfa|"
     r"Zsákos|STKH|Vegyes|Kommunáli|Zöldhulladék|Annak ellenére|A hagyományos"
 )
-_NOTE = re.compile(
-    r"Vegyes hulladékgyűjtési nap(?:ok)?\s*:\s*(.*?)(?=Szolgáltató|$)", re.DOTALL
+_NOTE = re.compile(r"Vegyes hulladékgyűjtési nap(?:ok)?\s*:\s*(.*)")
+# A day in a street list of the mixed waste ("Csütörötk" is a misprint of Kapuvár's).
+_LIST_DAY = re.compile(
+    r"(?:hétfő|kedd|szerda|csütörtök|csütörök|csütörötk|péntek|szombat),?",
+    re.IGNORECASE,
 )
 _OTHER_STREETS = re.compile(
     rf"({_WEEKDAY})\s*,\s*(?:de\s+)?az alábbi utcákat\s+({_WEEKDAY})(?:en|i napon)?"
     r"\s*gyűjtjük\s*:\s*(.*)",
     re.IGNORECASE | re.DOTALL,
 )
+
+
+@dataclass
+class Weekly:
+    """What one period says of the mixed waste's weekday, without dates."""
+
+    # The day of every street not named below.
+    days: set[str] = field(default_factory=set)
+    # {street as printed: its days}
+    streets: dict[str, set[str]] = field(default_factory=dict)
 
 
 @dataclass
@@ -96,9 +114,18 @@ class Calendar:
     rows: list[Row] = field(default_factory=list)
     # {waste type: {street as printed: its rounds}}
     streets: dict[str, dict[str, set[str]]] = field(default_factory=dict)
+    # {(first day, last day): the mixed waste's weekday in that time}
+    weekly: dict[tuple[datetime.date, datetime.date], Weekly] = field(
+        default_factory=dict
+    )
 
     def add(self, other: Calendar) -> None:
         self.rows.extend(other.rows)
+        for period, said in other.weekly.items():
+            mine = self.weekly.setdefault(period, Weekly())
+            mine.days |= said.days
+            for name, days in said.streets.items():
+                mine.streets.setdefault(name, set()).update(days)
         for kind, streets in other.streets.items():
             for name, rounds in streets.items():
                 self.streets.setdefault(kind, {}).setdefault(name, set()).update(rounds)
@@ -387,6 +414,134 @@ def _read_table(words: Words, year: int) -> Calendar:
     return calendar
 
 
+def _read_note(lines: Words) -> Weekly | None:
+    """The mixed waste's weekday in the note under a village's table.
+
+    ``lines`` are the page's text lines, which keep the note apart from the text
+    beside it. A day of its own for some streets is read too. A note that leaves
+    the day to a street list ("körzetbeosztás szerint szerda vagy ...") gives
+    nothing.
+    """
+    head = next((w for w in lines if w.text.startswith("Vegyes hulladékgyűj")), None)
+    if head is None:
+        return None
+    foot = max(
+        (w.y for w in lines if w.text.startswith("Szolgáltató") and w.y < head.y),
+        default=0,
+    )
+    beside = min((w.x for w in lines if w.text.startswith("Kérjük")), default=1e6)
+    body = sorted(
+        (w for w in lines if foot + 3 < w.y <= head.y and w.x < beside - 100),
+        key=lambda w: -w.y,
+    )
+    note = _NOTE.search(" ".join(_text(body).split()))
+    if note is None:
+        return None
+    if re.fullmatch(_WEEKDAY, note[1], re.IGNORECASE):
+        return Weekly({_WEEKDAYS[_weekday(note[1])]})
+    if other := _OTHER_STREETS.fullmatch(note[1]):
+        day = _WEEKDAYS[_weekday(other[2])]
+        return Weekly(
+            {_WEEKDAYS[_weekday(other[1])]},
+            {street: {day} for street in _entries(other[3])},
+        )
+    return None
+
+
+def _names(words: Words) -> Iterator[tuple[float, str]]:
+    """The names of a street list's rows: (the middle of the row, name)."""
+    rows: list[list[list[PdfTextFragment]]] = []
+    for line in _lines(words):
+        # A wrapped name's lines stand closer (13.6) than two rows do (14.9).
+        if rows and rows[-1][-1][0].y - line[0].y < 14.3:
+            rows[-1].append(line)
+        else:
+            rows.append([line])
+    for row in rows:
+        name = " ".join(_text(line) for line in row)
+        height = sum(line[0].y for line in row) / len(row)
+        yield height, name.removesuffix("nincs szerződés").strip()
+
+
+def _read_mixed_list(
+    layout: PdfWordLayout, year: int, month: int, last: int
+) -> Calendar:
+    """The weekday of each street's mixed waste, from one month to another.
+
+    The first column of days is the one for everybody; those to its right are
+    the further days of customers emptied two or three times a week.
+    """
+    streets: dict[str, set[str]] = {}
+    for page in sorted({w.page for w in layout.words}):
+        words = [w for w in layout.words if w.page == page]
+        head = min((w.y for w in words if w.text.upper() == "NAPJA"), default=None)
+        if head is None:
+            continue
+        foot = max((w.y for w in words if w.text == "Szolgáltató"), default=0)
+        body = [w for w in words if foot + 3 < w.y < head - 5]
+        days = [w for w in body if _LIST_DAY.fullmatch(w.text)]
+        if not days:
+            continue
+        left = min(w.x for w in days)
+        first = [w for w in days if w.x < left + 60]
+        for height, name in _names([w for w in body if w.x < left - 10]):
+            found = {
+                _WEEKDAYS[_weekday(w.text)] for w in first if abs(w.y - height) <= 8
+            }
+            if found:
+                streets.setdefault(name, set()).update(found)
+    end = datetime.date(year, last, monthrange(year, last)[1])
+    period = (datetime.date(year, month, 1), end)
+    return Calendar(weekly={period: Weekly(streets=streets)})
+
+
+def _mixed_days(calendar: Calendar, said: Weekly, street: str) -> set[str] | None:
+    """The days the mixed waste's list gives the street, ``None`` if not named.
+
+    It is paired with the dated lists as they are with each other: a spelling of
+    its own, or a part of a street the list names whole.
+    """
+    lists = Calendar(streets={**calendar.streets, MIXED: said.streets})
+    found = _find(listed_streets(lists), street)
+    return found.rounds.get(MIXED) if found else None
+
+
+def _weekly_dates(calendar: Calendar, street: str | None) -> set[datetime.date]:
+    """The mixed waste days of a year that prints its weekday only.
+
+    Nothing where it depends on the street and none is given, or where the
+    street has, or may have, more than one day.
+    """
+    # A grid dates the mixed waste itself (and Körmend has a list beside it).
+    if MIXED in calendar.streets or any(kind == MIXED for _, kind, _ in calendar.rows):
+        return set()
+    dates: set[datetime.date] = set()
+    for (first, last), said in calendar.weekly.items():
+        days = said.days
+        if said.streets:
+            if not street:
+                continue
+            if named := _mixed_days(calendar, said, street):
+                days = named
+            elif any(
+                _loosely_alike(_street(name).words, _street(street).words)
+                for name in said.streets
+            ):
+                continue  # perhaps one of them: not known
+        if len(days) != 1:
+            continue
+        weekday = _weekday(next(iter(days)))
+        dates.update(
+            recurrence.recurring_within(
+                recurrence.next_weekday(weekday, on_or_after=first),
+                recurrence.WEEKLY,
+                not_before=first,
+                until=last,
+            )
+        )
+    return dates
+
+
 def _read_grid(layout: PdfWordLayout, year: int) -> Calendar:
     """A line per day of the month, the rounds as codes beside the day."""
     calendar = Calendar()
@@ -563,12 +718,17 @@ def _numbers_end(numbers: Words) -> float:
     return min(w.y for w in numbers) - 30
 
 
-def read_calendar(layout: PdfWordLayout, year: int) -> Calendar:
-    """One PDF of a settlement, of the given year."""
+def read_calendar(
+    layout: PdfWordLayout, year: int, month: int = 1, last: int = 12
+) -> Calendar:
+    """One PDF of a settlement, of the given year.
+
+    ``month`` and ``last`` are the months a street list without dates is for.
+    """
     words = [w for w in layout.words if w.page == 0]
     text = " ".join(_text(line) for line in _lines(words))
     if re.search(r"\(kommunális\) hulladékgyűjtési napok", text):
-        return Calendar()  # each street's weekday of the mixed waste, no dates
+        return _read_mixed_list(layout, year, month, last)
     if re.search(r"\(szelektív\) hulladékgyűjtési napok", text):
         return _read_round_list(layout, year, SELECTIVE)
     if re.search(r"gyűjtési napok \d{4}", text) and "karácsonyfa" in text.lower():
@@ -577,7 +737,17 @@ def read_calendar(layout: PdfWordLayout, year: int) -> Calendar:
         return _read_grid(layout, year)
     if not any(_DATE.fullmatch(w.text) for w in words):
         return _read_undated_list(layout)
-    return _read_table(words, year)
+    calendar = _read_table(words, year)
+    if said := _read_note([line for line in layout.lines if line.page == 0]):
+        months = _month_columns(words)
+        last = max(months)
+        end = datetime.date(year + last // 12, last % 12 + 1, 1)
+        period = (
+            datetime.date(year, min(months), 1),
+            end - datetime.timedelta(days=1),
+        )
+        calendar.weekly[period] = said
+    return calendar
 
 
 # --- the settlement's calendars ------------------------------------------------
@@ -637,7 +807,7 @@ def _period(text: str) -> tuple[int, int] | None:
 
 
 class SettlementCalendarParser(Parser["list[IcsEvent]"]):
-    """The dated entries of a settlement's calendars at the configured address.
+    """The collections of a settlement's calendars at the configured address.
 
     Reads the source's ``street`` and ``district`` params; see
     :func:`_chosen_rounds` for what they select.
@@ -662,7 +832,10 @@ class SettlementCalendarParser(Parser["list[IcsEvent]"]):
                 raise ValueError(f"no year in {response.url}")
             read: Calendar | ValueError
             try:
-                read = read_calendar(layout, period[0])
+                months = (1, period[1])
+                if re.search(r"felev-2|II\. ?félév", f"{name} {top}"):
+                    months = (7, 12)
+                read = read_calendar(layout, period[0], *months)
             except ValueError as error:
                 read = error
             self._read[response] = (period[0], read)
@@ -687,13 +860,24 @@ class SettlementCalendarParser(Parser["list[IcsEvent]"]):
                     "Left out an STKH calendar of %s, %s: %s", year, url, read
                 )
         events: set[tuple[datetime.date, str]] = set()
+        street = params.get("street")
         for year, calendar in sorted(years.items()):
+            # A street that only the mixed waste's list names is no mistake.
+            mixed_only = (
+                street
+                and not _find(listed_streets(calendar), street)
+                and any(
+                    len(_mixed_days(calendar, said, street) or ()) == 1
+                    for said in calendar.weekly.values()
+                )
+            )
             rounds = _chosen_rounds(
                 calendar,
-                params.get("street"),
+                street,
                 params.get("district"),
-                strict=year == latest,
+                strict=year == latest and not mixed_only,
             )
+            events.update((date, MIXED) for date in _weekly_dates(calendar, street))
             events.update(
                 (date, kind)
                 for date, kind, name in calendar.rows

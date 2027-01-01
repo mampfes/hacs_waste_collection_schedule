@@ -3063,7 +3063,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Reutlingen](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Rhein-Hunsrück (Jumomind)](/doc/source/jumomind_de.md) / rh-entsorgung.de
 - [Rhein-Hunsrück Entsorgung (RHE)](/doc/source/rh_entsorgung_de.md) / rh-entsorgung.de
-- [Rhein-Lahn-Kreis](/doc/ics/rhein_lahn_kreis_abfallwirtschaft_de.md) / rlk-abfall.de
+- [Rhein-Lahn-Kreis Abfallwirtschaft](/doc/source/rlk_abfall_de.md) / rlk-abfall.de
 - [Rhein-Neckar-Kreis](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Rhein-Pfalz-Kreis](/doc/ics/abfall_app_net.md) / rhein-pfalz-kreis.de
 - [Rheurdt](/doc/source/app_abfallplus_de.md) / abfallplus.de
@@ -3235,7 +3235,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Stadtreinigung Leipzig](/doc/ics/stadtreinigung_leipzig_de.md) / stadtreinigung-leipzig.de
 - [Stadtreinigung Leipzig](/doc/source/stadtreinigung_leipzig_de.md) / stadtreinigung-leipzig.de
 - [StadtService Brühl](/doc/source/stadtservice_bruehl_de.md) / stadtservice-bruehl.de
-- [Stadtwerke Aschaffenburg](/doc/ics/gipsprojekt_de.md) / stwab.de/Abfall-Stadtreinigung/Muellabfuhr/Abfuhrtermine-und-Bezirk
+- [Stadtwerke Aschaffenburg](/doc/source/awido_de.md) / stwab.de/Abfall-Stadtreinigung/Muellabfuhr
 - [Stadtwerke Bergheim](/doc/ics/swbm_de.md) / swbm.de
 - [Stadtwerke Erfurt, SWE](/doc/source/hausmuell_info.md) / stadtwerke-erfurt.de
 - [Stadtwerke Hürth](/doc/ics/stadtwerke_huerth_de.md) / stadtwerke-huerth.de

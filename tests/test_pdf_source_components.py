@@ -5190,6 +5190,137 @@ def test_stkh_asks_only_for_what_the_street_leaves_open() -> None:
     assert _chosen_rounds(calendar, "Nincsilyen u.", "V9", strict=False) == {}
 
 
+def _stkh_words(*items: tuple[str, float, float]) -> list:
+    from waste_collection_schedule.parsers import PdfTextFragment
+
+    return [PdfTextFragment(0, text, x, y) for text, x, y in items]
+
+
+def _stkh_village(note: list[str]):
+    """A table calendar of July to December with a note under it."""
+    from waste_collection_schedule.parsers import PdfWordLayout
+    from waste_collection_schedule.service.StkhCalendar import read_calendar
+
+    words = _stkh_words(
+        ("Július", 300, 220),
+        ("December", 700, 220),
+        ("szelektív", 80, 180),
+        ("07.15.", 300, 180),
+    )
+    # The note's lines, and the text beside them.
+    lines = _stkh_words(
+        *((text, 250, 118 - 12 * i) for i, text in enumerate(note)),
+        ("Kérjük, a hulladékokat", 650, 119),
+        ("se a gyalogos, se a jármű", 650, 106),
+        ("Szolgáltató elérhetősége:", 160, 60),
+    )
+    return read_calendar(PdfWordLayout(lines, words, []), 2027)
+
+
+def test_stkh_village_note_gives_the_weekday_over_the_months_of_the_table() -> None:
+    from waste_collection_schedule.service.StkhCalendar import _weekly_dates
+
+    calendar = _stkh_village(["Vegyes hulladékgyűjtési nap: péntek"])
+    days = sorted(_weekly_dates(calendar, None))
+    assert (days[0], days[-1], len(days)) == (D(2027, 7, 2), D(2027, 12, 31), 27)
+
+
+@pytest.mark.parametrize(
+    ("street", "weekday"),
+    [
+        ("Fő utca", 3),
+        ("Mise u.", 4),
+        ("Mázsaház sor", 4),
+        # It may be "Kisboz utca" or another one.
+        ("Kisboz út", None),
+        (None, None),
+    ],
+)
+def test_stkh_village_note_with_streets_of_another_day(street, weekday) -> None:
+    from waste_collection_schedule.service.StkhCalendar import _weekly_dates
+
+    calendar = _stkh_village(
+        [
+            "Vegyes hulladékgyűjtési nap: CSÜTÖRTÖK, de az alábbi utcákat",
+            "pénteki napon gyűjtjük:",
+            "Kisboz utca, Mázsaház sor, Mise utca",
+        ]
+    )
+    days = _weekly_dates(calendar, street)
+    assert {day.weekday() for day in days} == ({weekday} if weekday else set())
+
+
+def test_stkh_note_that_leaves_the_day_to_a_street_list_gives_none() -> None:
+    calendar = _stkh_village(
+        ["Vegyes hulladékgyűjtési nap: körzetbeosztás szerint hétfő,", "vagy kedd"]
+    )
+    assert not calendar.weekly
+
+
+def test_stkh_mixed_list_reads_the_first_column_of_days() -> None:
+    from waste_collection_schedule.parsers import PdfWordLayout
+    from waste_collection_schedule.service.StkhCalendar import (
+        _weekly_dates,
+        read_calendar,
+    )
+
+    words = _stkh_words(
+        ("Vegyes", 150, 750),
+        ("(kommunális)", 220, 750),
+        ("hulladékgyűjtési", 310, 750),
+        ("napok", 380, 750),
+        ("NAPJA", 230, 690),
+        # One street a row, the further days of the big customers to the right.
+        ("Belső", 80, 660),
+        ("utca", 115, 660),
+        ("Kedd", 198, 660),
+        ("Péntek", 310, 660),
+        # A day wrapped around its name, and a name wrapped around its day.
+        ("Csütörtök", 209, 651),
+        ("Fő", 80, 644),
+        ("tér", 100, 644),
+        ("Dr.", 80, 621),
+        ("Lumniczer", 120, 621),
+        ("Csütörötk", 198, 614),
+        ("utca", 80, 607),
+        ("Gazda", 80, 591),
+        ("nincs", 198, 591),
+        ("Szolgáltató", 130, 60),
+    )
+    calendar = read_calendar(PdfWordLayout([], words, []), 2027)
+    days = {
+        street: {day.weekday() for day in _weekly_dates(calendar, street)}
+        for street in (
+            "Belső utca",
+            "Fő tér",
+            "Dr. Lumniczer utca",
+            "Gazda",
+            "Nincs u.",
+        )
+    }
+    assert days == {
+        "Belső utca": {1},
+        "Fő tér": {3},
+        "Dr. Lumniczer utca": {3},
+        "Gazda": set(),
+        "Nincs u.": set(),
+    }
+    # The two lists of a year divided in half each keep to their own months.
+    first = read_calendar(PdfWordLayout([], words, []), 2027, 1, 6)
+    second = read_calendar(PdfWordLayout([], words, []), 2027, 7)
+    halves = [sorted(_weekly_dates(half, "Fő tér")) for half in (first, second)]
+    assert (halves[0][-1], halves[1][0]) == (D(2027, 6, 24), D(2027, 7, 1))
+
+
+def test_stkh_dated_mixed_waste_is_never_filled_in_by_weekday() -> None:
+    from waste_collection_schedule.service import StkhCalendar as stkh
+
+    calendar = _stkh_lists(mixed={"Fő u.": {"V1"}})
+    period = (D(2027, 1, 1), D(2027, 12, 31))
+    calendar.weekly[period] = stkh.Weekly(streets={"Fő u.": {"kedd"}})
+    assert stkh._weekly_dates(calendar, "Fő u.") == set()
+
+
 @freeze_time("2026-12-29")
 def test_stkh_links_are_this_half_year_and_next_year_without_bulky_waste() -> None:
     from waste_collection_schedule.service.StkhCalendar import calendar_links
