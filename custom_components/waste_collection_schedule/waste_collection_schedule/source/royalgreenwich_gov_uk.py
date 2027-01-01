@@ -29,6 +29,12 @@ class Source(BaseSource):
         "en": 'Using a browser, go to [royalgreenwich.gov.uk](https://www.royalgreenwich.gov.uk/info/200171/recycling_and_rubbish/100/find_your_bin_collection_day). Find the collection day and the first bold text in the message below the search bar (right after "At" and before ":") is your address, use it as-is.'
     }
     COUNTRY = "uk"
+    WASTE_TYPES: ClassVar[list] = [
+        wt.RECYCLABLES,
+        wt.FOOD_WASTE,
+        wt.GARDEN_WASTE,
+        wt.GENERAL_WASTE,
+    ]
     PARAMS = (
         text_field("post_code", term=POSTCODE, optional=True),
         house_number("house", optional=True),
@@ -42,7 +48,7 @@ class Source(BaseSource):
         type_key="type",
         type_value_map={
             "recycling": wt.RECYCLABLES,
-            "garden": wt.GARDEN_WASTE,
-            "food": wt.FOOD_WASTE,
+            "food and garden": [wt.FOOD_WASTE, wt.GARDEN_WASTE],
+            "general": wt.GENERAL_WASTE,
         },
     )
