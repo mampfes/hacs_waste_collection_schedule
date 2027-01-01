@@ -244,8 +244,8 @@
   region: buehler
 - title: Bülach
   region: buelach
-- title: Bulle
-  region: bulle
+- title: Bulle # codespell:ignore bulle
+  region: bulle # codespell:ignore bulle
 - title: Bünzen
   region: buenzen
 - title: Buochs
@@ -300,7 +300,7 @@
   region: coldrerio
 - title: Collombey-Muraz
   region: collombey-muraz
-- title: Conters im Prättigau
+- title: Conters im Prättigau # codespell:ignore conters
   region: conters-im-praettigau
 - title: Corcelles (BE)
   region: corcelles-be
@@ -442,7 +442,7 @@
   region: eichberg
 - title: Einsiedeln
   region: einsiedeln
-- title: Ellikon an der Thur
+- title: Ellikon an der Thur # codespell:ignore thur
   region: ellikon-an-der-thur
 - title: Elsau
   region: elsau
@@ -1032,8 +1032,8 @@
   region: moosseedorf
 - title: Morbio Inferiore
   region: morbio-inferiore
-- title: Morges
-  region: morges
+- title: Morges # codespell:ignore morges
+  region: morges # codespell:ignore morges
 - title: Möriken-Wildegg
   region: moeriken-wildegg
 - title: Morlon
@@ -1640,7 +1640,7 @@
   region: teufen
 - title: Thal
   region: thal
-- title: Thalheim an der Thur
+- title: Thalheim an der Thur # codespell:ignore thur
   region: thalheim-an-der-thur
 - title: Thalwil
   region: thalwil
