@@ -15,6 +15,7 @@ CONFIG_MINOR_VERSION: Final = 1
 # Config var names
 CONF_SOURCES: Final = "sources"
 
+CONF_COUNTRY_OR_GENERIC: Final = "country_or_generic"
 CONF_COUNTRY_NAME: Final = "country"
 
 CONF_SOURCE_NAME: Final = "name"
