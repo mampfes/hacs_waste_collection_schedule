@@ -1,6 +1,13 @@
+import datetime
 from typing import ClassVar, final
 
-from waste_collection_schedule import date_parsers, parsers, preprocessors, retrievers
+from waste_collection_schedule import (
+    date_parsers,
+    parsers,
+    preprocessors,
+    recurrence,
+    retrievers,
+)
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import street_address
@@ -37,20 +44,55 @@ def _is_waf_challenge(response):
     return "json" not in response.headers.get("Content-Type", "")
 
 
+def _weekly_rounds(bins, moved):
+    """Next date of each weekly round the API has stopped dating.
+
+    The council no longer keeps the planned dates of weekly rounds (the organics
+    bin) up to date, so every one is flagged ``out_of_date``. The property's
+    route still names the day it is collected, which is all a weekly round
+    needs.
+    """
+    weekly, current = set(), set()
+    for collection in bins["collections"]:
+        if str(collection.get("out_of_date")).lower() == "false":
+            current.add(collection["material"])
+        elif collection.get("pick_up_group") == "Weekly":
+            weekly.add(collection["material"])
+
+    today = datetime.date.today()
+    rows = []
+    for route in bins["routes"]:
+        day = recurrence.weekday(route["day_of_week"], "en")
+        if route["material"] not in weekly - current or day is None:
+            continue
+        # Start six days back: a holiday override can move last week's
+        # collection to today or later.
+        planned = recurrence.next_weekday(
+            day, on_or_after=today - datetime.timedelta(days=6)
+        )
+        while (date := moved.get(planned.isoformat(), planned.isoformat())) < (
+            today.isoformat()
+        ):
+            planned += recurrence.WEEKLY
+        rows.append({"date": date, "material": route["material"]})
+    return rows
+
+
 def _collections(record, _source):
     """The property's current rounds, moved by the council's holiday overrides.
 
     The API keeps every round it ever planned and flags the superseded ones
-    with ``out_of_date``: only the current ones are published. A round whose
-    only date is stale is dropped rather than rolled forward, since its next
-    date is not known.
+    with ``out_of_date``: only the current ones are published, plus the weekly
+    rounds it no longer dates (see ``_weekly_rounds``). Any other round whose
+    only date is stale is dropped, since its next date is not known.
     """
     moved = {
         override["OriginalDate"]: override["NewDate"]
         for override in record["overrides"] or []
     }
-    rows = []
-    for collection in record["property"]["bins"]["collections"]:
+    bins = record["property"]["bins"]
+    rows = _weekly_rounds(bins, moved)
+    for collection in bins["collections"]:
         if str(collection.get("out_of_date")).lower() != "false":
             continue
         if collection.get("pick_up_group") in _NOT_COLLECTED:
@@ -77,8 +119,9 @@ class Source(BaseSource):
     HOWTO: ClassVar[dict] = {
         "en": (
             "Enter your street address as the council's bin-day lookup on "
-            "https://ccc.govt.nz finds it, e.g. 53 Hereford Street. Only the dates the council currently "
-            "plans are shown; a round the council has no current date for is left out. "
+            "https://ccc.govt.nz finds it, e.g. 53 Hereford Street. The dates the council currently "
+            "plans are shown; a weekly round it gives no current date for is shown on the property's "
+            "collection day. "
             "Since the v3 pipeline migration, waste types use canonical, localised "
             "names. Update filters, automations and customisations using the old labels."
         ),
