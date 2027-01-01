@@ -12,12 +12,14 @@ howto:
     - Click `Exportieren iCal` and copy the link shown in the dialog.
     - Use this link as the `url` parameter.
     - The link contains IDs that change when EAW publishes a new tour plan (usually once a year). The feed then only shows the entry "Es sind neue Abfuhrtermine verfügbar!". Generate a new link and update the `url` when that happens.
+    - To avoid that, use the `GeMoS WasteBox` source (`wastebox_gemos_de`) instead: it looks the ids up by town or street name and keeps working across years.
   de: |
     - Öffnen Sie den EAW-Tourenplan unter <https://eaw.wastebox.gemos-management.de/Gemos/WasteBox/Frontend/TourSchedule/> (auch eingebettet unter <https://www.abfallwirtschaft-msh.de/index.php/eaw-services-hm/eaw-tup-web-hm>).
     - Wählen Sie Ihren Ort (`Ort/Ortsteil`) und, falls abgefragt, Ihre Straße. Passen Sie bei Bedarf die Sammelsysteme und den Restabfall-Rhythmus an.
     - Klicken Sie auf `Exportieren iCal` und kopieren Sie den angezeigten Link.
     - Verwenden Sie diesen Link als `url`-Parameter.
     - Der Link enthält IDs, die sich ändern, wenn die EAW einen neuen Tourenplan veröffentlicht (in der Regel einmal im Jahr). Der Kalender zeigt dann nur noch den Eintrag "Es sind neue Abfuhrtermine verfügbar!". Erzeugen Sie in diesem Fall einen neuen Link und ersetzen Sie die `url`.
+    - Um das zu vermeiden, nutzen Sie stattdessen die Quelle `GeMoS WasteBox` (`wastebox_gemos_de`): Sie sucht die IDs anhand von Ort bzw. Straße selbst und funktioniert über den Jahreswechsel hinweg.
 test_cases:
   Helbra:
     url: https://eaw.wastebox.gemos-management.de/Gemos/WasteBox/Frontend/TourSchedule/Raw/Name/2026/List/330396/1498,1499,1500,1501,1502,1503,1504,1505,1506/194/Print/ics/Default/Abfuhrtermine.ics

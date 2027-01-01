@@ -7,6 +7,7 @@ howto:
     - Click on `Exportieren iCal` to get a webcal link below `URL in Kalender-App einbinden`.
     - Use this link as the `url` parameter.
     - Replace the Year in the URL with `{%Y}`
+    - The ids in this link change with every tour plan. The `GeMoS WasteBox` source (`wastebox_gemos_de`) looks them up by town or street name and keeps working across years.
 test_cases:
   Altbensdorf:
     url: https://apm.wastebox.gemos-management.de/Gemos/WasteBox/Frontend/TourSchedule/Raw/Name/{%Y}/List/155643/1427,1429,1431,1433,1434,1435,1436,1437/180/Print/ics/Default/Abfuhrtermine.ics
