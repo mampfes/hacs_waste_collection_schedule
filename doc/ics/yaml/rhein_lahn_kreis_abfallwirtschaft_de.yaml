@@ -13,7 +13,7 @@ howto:
     - Wähle `Kalender abonnieren` und kopiere den HTTPS-Link unter `Abo-Adresse für andere Kalender` in das Feld `url`.
     - Falls du `abfuhr_export.php` verwendet hast, ersetze die gesamte URL. Das Abo benötigt keinen Platzhalter für das Jahr.
     - Setze `regex` auf `^(.+?) \(.+\)$`, damit der Ortszusatz entfällt und Filter für die Abfallarten weiterhin greifen.
-    - Die Termine für Problemabfälle findest du auf der Website separat unter `Schadstoffmobil`.
+    - Die Termine für Problemabfälle findest du auf der Website unter `Schadstoffmobil`.
 default_params:
   regex: '^(.+?) \(.+\)$'
 test_cases:
