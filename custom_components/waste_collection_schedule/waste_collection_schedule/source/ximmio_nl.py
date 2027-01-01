@@ -89,6 +89,12 @@ SERVICES = {
         "13a2cad9-36d0-4b01-b877-efcb421a864d",
         PROD2_API,
     ),
+    "peelenmaas": (
+        "Gemeente Peel en Maas",
+        "https://www.peelenmaas.nl/",
+        "22e3d4f1-b3dd-47f3-82e2-bc0de6dd7607",
+        DEFAULT_API,
+    ),
     "twentemilieu": (
         "Twente Milieu",
         "https://www.twentemilieu.nl/",
@@ -166,6 +172,11 @@ class Source(BaseSource):
             "post_code": "3441AX",
             "house_number": 1,
         },
+        "Peel en Maas": {
+            "company": "peelenmaas",
+            "post_code": "5991GT",
+            "house_number": 1,
+        },
     }
 
     PARAMS = (
@@ -182,10 +193,14 @@ class Source(BaseSource):
 
     WASTE_TYPES: ClassVar[list] = [
         wt.BULKY_WASTE,
+        wt.GARDEN_WASTE,
         wt.GENERAL_WASTE,
+        wt.HAZARDOUS,
+        wt.METAL,
         wt.ORGANIC,
         wt.PAPER,
         wt.RECYCLABLES,
+        wt.TEXTILES,
     ]
 
     retrieve = retrievers.Request(
@@ -225,7 +240,11 @@ class Source(BaseSource):
             "BULKYRESTWASTE": wt.BULKY_WASTE,
             "GREEN": wt.ORGANIC,
             "GREY": wt.GENERAL_WASTE,
+            "KCA": wt.HAZARDOUS,
+            "METAL": wt.METAL,
             "PACKAGES": wt.RECYCLABLES,
             "PAPER": wt.PAPER,
+            "TEXTILE": wt.TEXTILES,
+            "TREE": wt.GARDEN_WASTE,
         },
     )

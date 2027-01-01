@@ -59,11 +59,6 @@ class Source(BaseSource):
             "house_number": "87",
             "service": "denhaag",
         },
-        "Peel en Maas": {
-            "postal_code": "5991GT",
-            "house_number": "1",
-            "service": "peelenmaas",
-        },
         "Sliedrecht": {
             "postal_code": "3361AK",
             "house_number": "397",
@@ -109,8 +104,8 @@ class Source(BaseSource):
     }
     COUNTRY = "nl"
     HOWTO: ClassVar[dict] = {
-        "en": "Reinis is no longer available here: its old address API was shut down. Use the generic `ics` source with the per-address subscription link from https://reinis.nl/kalender (`Abonneer op de ophaalkalender`) instead.",
-        "nl": "Reinis is hier niet meer beschikbaar: de oude adres-API is uitgeschakeld. Gebruik in plaats daarvan de generieke `ics`-bron met de abonnementslink per adres van https://reinis.nl/kalender (`Abonneer op de ophaalkalender`).",  # codespell:ignore adres
+        "en": "Reinis is no longer available here: its old address API was shut down. Use the generic `ics` source with the per-address subscription link from https://reinis.nl/kalender (`Abonneer op de ophaalkalender`) instead. Peel en Maas moved to the `ximmio_nl` source.",
+        "nl": "Reinis is hier niet meer beschikbaar: de oude adres-API is uitgeschakeld. Gebruik in plaats daarvan de generieke `ics`-bron met de abonnementslink per adres van https://reinis.nl/kalender (`Abonneer op de ophaalkalender`). Peel en Maas staat nu bij de bron `ximmio_nl`.",  # codespell:ignore adres
     }
     REGIONS = (
         Region(
@@ -173,11 +168,6 @@ class Source(BaseSource):
             title="Gemeente Middelburg + Vlissingen",
             params={"service": "middelburgvlissingen"},
             url="https://middelburgvlissingen.nl",
-        ),
-        Region(
-            title="Gemeente Peel en Maas",
-            params={"service": "peelenmaas"},
-            url="https://peelenmaas.nl",
         ),
         Region(
             title="PreZero", params={"service": "prezero"}, url="https://prezero.nl"
