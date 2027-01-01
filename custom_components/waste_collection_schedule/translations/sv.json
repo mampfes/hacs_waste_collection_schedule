@@ -24568,15 +24568,11 @@
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernamn",
-          "bnumber": "Bnumber",
-          "gnumber": "Gnumber",
-          "id": "Id",
-          "municipality": "Kommun",
-          "snumber": "Snumber"
+          "address": "Adress"
         },
         "data_description": {
           "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
-          "municipality": "Namnet på din kommun, som det visas på leverantörens webbplats."
+          "address": "Din fullständiga adress."
         }
       },
       "reconfigure_sandnes_no": {
@@ -24584,14 +24580,10 @@
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernamn",
-          "bnumber": "Bnumber",
-          "gnumber": "Gnumber",
-          "id": "Id",
-          "municipality": "Kommun",
-          "snumber": "Snumber"
+          "address": "Adress"
         },
         "data_description": {
-          "municipality": "Namnet på din kommun, som det visas på leverantörens webbplats."
+          "address": "Din fullständiga adress."
         }
       },
       "args_stavanger_no": {
@@ -24599,15 +24591,11 @@
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernamn",
-          "bnumber": "Bnumber",
-          "gnumber": "Gnumber",
-          "id": "Id",
-          "municipality": "Kommun",
-          "snumber": "Snumber"
+          "address": "Adress"
         },
         "data_description": {
           "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
-          "municipality": "Namnet på din kommun, som det visas på leverantörens webbplats."
+          "address": "Din fullständiga adress."
         }
       },
       "reconfigure_stavanger_no": {
@@ -24615,14 +24603,10 @@
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernamn",
-          "bnumber": "Bnumber",
-          "gnumber": "Gnumber",
-          "id": "Id",
-          "municipality": "Kommun",
-          "snumber": "Snumber"
+          "address": "Adress"
         },
         "data_description": {
-          "municipality": "Namnet på din kommun, som det visas på leverantörens webbplats."
+          "address": "Din fullständiga adress."
         }
       },
       "args_sumavfall_no": {

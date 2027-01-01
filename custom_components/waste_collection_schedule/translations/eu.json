@@ -24568,15 +24568,11 @@
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
         "data": {
           "calendar_title": "Egutegiaren izenburua",
-          "bnumber": "Bnumber",
-          "gnumber": "Gnumber",
-          "id": "Id",
-          "municipality": "Udalerria",
-          "snumber": "Snumber"
+          "address": "Helbidea"
         },
         "data_description": {
           "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
-          "municipality": "Zure udalerriaren izena, hornitzailearen webgunean agertzen den bezala."
+          "address": "Zure helbide osoa."
         }
       },
       "reconfigure_sandnes_no": {
@@ -24584,14 +24580,10 @@
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
         "data": {
           "calendar_title": "Egutegiaren izenburua",
-          "bnumber": "Bnumber",
-          "gnumber": "Gnumber",
-          "id": "Id",
-          "municipality": "Udalerria",
-          "snumber": "Snumber"
+          "address": "Helbidea"
         },
         "data_description": {
-          "municipality": "Zure udalerriaren izena, hornitzailearen webgunean agertzen den bezala."
+          "address": "Zure helbide osoa."
         }
       },
       "args_stavanger_no": {
@@ -24599,15 +24591,11 @@
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
         "data": {
           "calendar_title": "Egutegiaren izenburua",
-          "bnumber": "Bnumber",
-          "gnumber": "Gnumber",
-          "id": "Id",
-          "municipality": "Udalerria",
-          "snumber": "Snumber"
+          "address": "Helbidea"
         },
         "data_description": {
           "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
-          "municipality": "Zure udalerriaren izena, hornitzailearen webgunean agertzen den bezala."
+          "address": "Zure helbide osoa."
         }
       },
       "reconfigure_stavanger_no": {
@@ -24615,14 +24603,10 @@
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
         "data": {
           "calendar_title": "Egutegiaren izenburua",
-          "bnumber": "Bnumber",
-          "gnumber": "Gnumber",
-          "id": "Id",
-          "municipality": "Udalerria",
-          "snumber": "Snumber"
+          "address": "Helbidea"
         },
         "data_description": {
-          "municipality": "Zure udalerriaren izena, hornitzailearen webgunean agertzen den bezala."
+          "address": "Zure helbide osoa."
         }
       },
       "args_sumavfall_no": {

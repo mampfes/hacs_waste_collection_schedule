@@ -24573,15 +24573,11 @@
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi",
-          "bnumber": "Bnumber",
-          "gnumber": "Gnumber",
-          "id": "Id",
-          "municipality": "Kunta",
-          "snumber": "Snumber"
+          "address": "Osoite"
         },
         "data_description": {
           "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
-          "municipality": "Kuntasi nimi palveluntarjoajan verkkosivuston mukaisesti."
+          "address": "Koko osoitteesi."
         }
       },
       "reconfigure_sandnes_no": {
@@ -24589,14 +24585,10 @@
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi",
-          "bnumber": "Bnumber",
-          "gnumber": "Gnumber",
-          "id": "Id",
-          "municipality": "Kunta",
-          "snumber": "Snumber"
+          "address": "Osoite"
         },
         "data_description": {
-          "municipality": "Kuntasi nimi palveluntarjoajan verkkosivuston mukaisesti."
+          "address": "Koko osoitteesi."
         }
       },
       "args_stavanger_no": {
@@ -24604,15 +24596,11 @@
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi",
-          "bnumber": "Bnumber",
-          "gnumber": "Gnumber",
-          "id": "Id",
-          "municipality": "Kunta",
-          "snumber": "Snumber"
+          "address": "Osoite"
         },
         "data_description": {
           "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
-          "municipality": "Kuntasi nimi palveluntarjoajan verkkosivuston mukaisesti."
+          "address": "Koko osoitteesi."
         }
       },
       "reconfigure_stavanger_no": {
@@ -24620,14 +24608,10 @@
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
         "data": {
           "calendar_title": "Kalenterin nimi",
-          "bnumber": "Bnumber",
-          "gnumber": "Gnumber",
-          "id": "Id",
-          "municipality": "Kunta",
-          "snumber": "Snumber"
+          "address": "Osoite"
         },
         "data_description": {
-          "municipality": "Kuntasi nimi palveluntarjoajan verkkosivuston mukaisesti."
+          "address": "Koko osoitteesi."
         }
       },
       "args_sumavfall_no": {

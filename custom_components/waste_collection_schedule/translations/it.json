@@ -24568,15 +24568,11 @@
         "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
         "data": {
           "calendar_title": "Nome Calendario",
-          "bnumber": "Bnumber",
-          "gnumber": "Gnumber",
-          "id": "Id",
-          "municipality": "Comune",
-          "snumber": "Snumber"
+          "address": "Indirizzo"
         },
         "data_description": {
           "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
-          "municipality": "Il nome del vostro comune, come indicato sul sito del fornitore."
+          "address": "Il vostro indirizzo completo."
         }
       },
       "reconfigure_sandnes_no": {
@@ -24584,14 +24580,10 @@
         "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Per maggiori informazioni: {docs_url}.",
         "data": {
           "calendar_title": "Nome Calendario",
-          "bnumber": "Bnumber",
-          "gnumber": "Gnumber",
-          "id": "Id",
-          "municipality": "Comune",
-          "snumber": "Snumber"
+          "address": "Indirizzo"
         },
         "data_description": {
-          "municipality": "Il nome del vostro comune, come indicato sul sito del fornitore."
+          "address": "Il vostro indirizzo completo."
         }
       },
       "args_stavanger_no": {
@@ -24599,15 +24591,11 @@
         "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
         "data": {
           "calendar_title": "Nome Calendario",
-          "bnumber": "Bnumber",
-          "gnumber": "Gnumber",
-          "id": "Id",
-          "municipality": "Comune",
-          "snumber": "Snumber"
+          "address": "Indirizzo"
         },
         "data_description": {
           "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
-          "municipality": "Il nome del vostro comune, come indicato sul sito del fornitore."
+          "address": "Il vostro indirizzo completo."
         }
       },
       "reconfigure_stavanger_no": {
@@ -24615,14 +24603,10 @@
         "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Per maggiori informazioni: {docs_url}.",
         "data": {
           "calendar_title": "Nome Calendario",
-          "bnumber": "Bnumber",
-          "gnumber": "Gnumber",
-          "id": "Id",
-          "municipality": "Comune",
-          "snumber": "Snumber"
+          "address": "Indirizzo"
         },
         "data_description": {
-          "municipality": "Il nome del vostro comune, come indicato sul sito del fornitore."
+          "address": "Il vostro indirizzo completo."
         }
       },
       "args_sumavfall_no": {

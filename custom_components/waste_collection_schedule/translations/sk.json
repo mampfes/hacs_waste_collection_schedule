@@ -24568,15 +24568,11 @@
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
         "data": {
           "calendar_title": "Názov kalendára",
-          "bnumber": "Bnumber",
-          "gnumber": "Gnumber",
-          "id": "Id",
-          "municipality": "Obec",
-          "snumber": "Snumber"
+          "address": "Adresa"
         },
         "data_description": {
           "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
-          "municipality": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa."
+          "address": "Vaša úplná adresa."
         }
       },
       "reconfigure_sandnes_no": {
@@ -24584,14 +24580,10 @@
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
         "data": {
           "calendar_title": "Názov kalendára",
-          "bnumber": "Bnumber",
-          "gnumber": "Gnumber",
-          "id": "Id",
-          "municipality": "Obec",
-          "snumber": "Snumber"
+          "address": "Adresa"
         },
         "data_description": {
-          "municipality": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa."
+          "address": "Vaša úplná adresa."
         }
       },
       "args_stavanger_no": {
@@ -24599,15 +24591,11 @@
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
         "data": {
           "calendar_title": "Názov kalendára",
-          "bnumber": "Bnumber",
-          "gnumber": "Gnumber",
-          "id": "Id",
-          "municipality": "Obec",
-          "snumber": "Snumber"
+          "address": "Adresa"
         },
         "data_description": {
           "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
-          "municipality": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa."
+          "address": "Vaša úplná adresa."
         }
       },
       "reconfigure_stavanger_no": {
@@ -24615,14 +24603,10 @@
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
         "data": {
           "calendar_title": "Názov kalendára",
-          "bnumber": "Bnumber",
-          "gnumber": "Gnumber",
-          "id": "Id",
-          "municipality": "Obec",
-          "snumber": "Snumber"
+          "address": "Adresa"
         },
         "data_description": {
-          "municipality": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa."
+          "address": "Vaša úplná adresa."
         }
       },
       "args_sumavfall_no": {

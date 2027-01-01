@@ -24568,15 +24568,11 @@
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
         "data": {
           "calendar_title": "Naptár neve",
-          "bnumber": "Bnumber",
-          "gnumber": "Gnumber",
-          "id": "Id",
-          "municipality": "Település",
-          "snumber": "Snumber"
+          "address": "Cím"
         },
         "data_description": {
           "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
-          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel."
+          "address": "A teljes címed."
         }
       },
       "reconfigure_sandnes_no": {
@@ -24584,14 +24580,10 @@
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
         "data": {
           "calendar_title": "Naptár neve",
-          "bnumber": "Bnumber",
-          "gnumber": "Gnumber",
-          "id": "Id",
-          "municipality": "Település",
-          "snumber": "Snumber"
+          "address": "Cím"
         },
         "data_description": {
-          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel."
+          "address": "A teljes címed."
         }
       },
       "args_stavanger_no": {
@@ -24599,15 +24591,11 @@
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
         "data": {
           "calendar_title": "Naptár neve",
-          "bnumber": "Bnumber",
-          "gnumber": "Gnumber",
-          "id": "Id",
-          "municipality": "Település",
-          "snumber": "Snumber"
+          "address": "Cím"
         },
         "data_description": {
           "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
-          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel."
+          "address": "A teljes címed."
         }
       },
       "reconfigure_stavanger_no": {
@@ -24615,14 +24603,10 @@
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
         "data": {
           "calendar_title": "Naptár neve",
-          "bnumber": "Bnumber",
-          "gnumber": "Gnumber",
-          "id": "Id",
-          "municipality": "Település",
-          "snumber": "Snumber"
+          "address": "Cím"
         },
         "data_description": {
-          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel."
+          "address": "A teljes címed."
         }
       },
       "args_sumavfall_no": {

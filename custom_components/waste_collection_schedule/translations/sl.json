@@ -24566,15 +24566,11 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "bnumber": "Bnumber",
-          "gnumber": "Gnumber",
-          "id": "Id",
-          "municipality": "Občina",
-          "snumber": "Snumber"
+          "address": "Naslov"
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
-          "municipality": "Ime vaše občine, kot je prikazano na spletni strani ponudnika."
+          "address": "Vaš celoten naslov."
         }
       },
       "reconfigure_sandnes_no": {
@@ -24582,14 +24578,10 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "bnumber": "Bnumber",
-          "gnumber": "Gnumber",
-          "id": "Id",
-          "municipality": "Občina",
-          "snumber": "Snumber"
+          "address": "Naslov"
         },
         "data_description": {
-          "municipality": "Ime vaše občine, kot je prikazano na spletni strani ponudnika."
+          "address": "Vaš celoten naslov."
         }
       },
       "args_stavanger_no": {
@@ -24597,15 +24589,11 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "bnumber": "Bnumber",
-          "gnumber": "Gnumber",
-          "id": "Id",
-          "municipality": "Občina",
-          "snumber": "Snumber"
+          "address": "Naslov"
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
-          "municipality": "Ime vaše občine, kot je prikazano na spletni strani ponudnika."
+          "address": "Vaš celoten naslov."
         }
       },
       "reconfigure_stavanger_no": {
@@ -24613,14 +24601,10 @@
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
         "data": {
           "calendar_title": "Calendar Title",
-          "bnumber": "Bnumber",
-          "gnumber": "Gnumber",
-          "id": "Id",
-          "municipality": "Občina",
-          "snumber": "Snumber"
+          "address": "Naslov"
         },
         "data_description": {
-          "municipality": "Ime vaše občine, kot je prikazano na spletni strani ponudnika."
+          "address": "Vaš celoten naslov."
         }
       },
       "args_sumavfall_no": {

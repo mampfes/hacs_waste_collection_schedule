@@ -24568,15 +24568,11 @@
         "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
         "data": {
           "calendar_title": "Titre du Calendrier",
-          "bnumber": "Bnumber",
-          "gnumber": "Gnumber",
-          "id": "Id",
-          "municipality": "Commune",
-          "snumber": "Snumber"
+          "address": "Adresse"
         },
         "data_description": {
           "calendar_title": "Un nom plus lisible ou convivial pour le calendrier des déchets. Si aucun n'est fourni, le nom renvoyé par la source sera utilisé.",
-          "municipality": "Le nom de votre commune, tel qu'il apparaît sur le site du fournisseur."
+          "address": "Votre adresse complète."
         }
       },
       "reconfigure_sandnes_no": {
@@ -24584,14 +24580,10 @@
         "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
         "data": {
           "calendar_title": "Titre du Calendrier",
-          "bnumber": "Bnumber",
-          "gnumber": "Gnumber",
-          "id": "Id",
-          "municipality": "Commune",
-          "snumber": "Snumber"
+          "address": "Adresse"
         },
         "data_description": {
-          "municipality": "Le nom de votre commune, tel qu'il apparaît sur le site du fournisseur."
+          "address": "Votre adresse complète."
         }
       },
       "args_stavanger_no": {
@@ -24599,15 +24591,11 @@
         "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
         "data": {
           "calendar_title": "Titre du Calendrier",
-          "bnumber": "Bnumber",
-          "gnumber": "Gnumber",
-          "id": "Id",
-          "municipality": "Commune",
-          "snumber": "Snumber"
+          "address": "Adresse"
         },
         "data_description": {
           "calendar_title": "Un nom plus lisible ou convivial pour le calendrier des déchets. Si aucun n'est fourni, le nom renvoyé par la source sera utilisé.",
-          "municipality": "Le nom de votre commune, tel qu'il apparaît sur le site du fournisseur."
+          "address": "Votre adresse complète."
         }
       },
       "reconfigure_stavanger_no": {
@@ -24615,14 +24603,10 @@
         "description": "Configurez votre fournisseur de services. {howto}Plus de détails : {docs_url}.",
         "data": {
           "calendar_title": "Titre du Calendrier",
-          "bnumber": "Bnumber",
-          "gnumber": "Gnumber",
-          "id": "Id",
-          "municipality": "Commune",
-          "snumber": "Snumber"
+          "address": "Adresse"
         },
         "data_description": {
-          "municipality": "Le nom de votre commune, tel qu'il apparaît sur le site du fournisseur."
+          "address": "Votre adresse complète."
         }
       },
       "args_sumavfall_no": {

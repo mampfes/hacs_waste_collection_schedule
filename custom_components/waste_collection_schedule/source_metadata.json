@@ -5733,12 +5733,18 @@
   },
   "sandnes_no": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/sandnes_no.md",
-    "howto": {},
+    "howto": {
+      "en": "Enter your street and house number, for example `Langgata 102 D`. Existing configurations with `id` still work.",
+      "nb": "Skriv inn gateadressen din, for eksempel `Langgata 102 D`. Eksisterende oppsett med `id` virker fortsatt."
+    },
     "urls": {}
   },
   "stavanger_no": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/stavanger_no.md",
-    "howto": {},
+    "howto": {
+      "en": "Enter your street and house number, for example `Hafrsfjordgata 40`. Existing configurations with `gnumber`, `bnumber` and `snumber` still work.",
+      "nb": "Skriv inn gateadressen din, for eksempel `Hafrsfjordgata 40`. Eksisterende oppsett med `gnumber`, `bnumber` og `snumber` virker fortsatt."
+    },
     "urls": {}
   },
   "sumavfall_no": {
