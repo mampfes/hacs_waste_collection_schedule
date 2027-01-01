@@ -93,7 +93,9 @@ class MergedCalendarsRetriever(retrievers.RetrieverFunc):
         failure: Exception | None = None
         for index, read in self.sites:
             try:
-                listed = read(source.session.get(index, timeout=30))
+                page = source.session.get(index, timeout=30)
+                page.raise_for_status()
+                listed = read(page)
             except Exception as error:
                 _LOGGER.warning("No calendar list from %s: %s", index, error)
                 failure = error
