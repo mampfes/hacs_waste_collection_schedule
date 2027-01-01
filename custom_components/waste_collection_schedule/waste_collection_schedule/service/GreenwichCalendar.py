@@ -90,9 +90,10 @@ class _CalendarClient:
         if first_row is None:
             raise ValueError("Could not find black top bin collection table row")
         first_week_dates_range_str = first_row.find_all("td")[week_column_index].text
-        first_week_date = parser.parse(
-            first_week_dates_range_str.split(" to ")[0]
-        ).date()
+        # The start of the range may lack a year (Week B: "Monday 5 January to
+        # Friday 9 January 2026"), so take it from the end of the range.
+        start_str, _, end_str = first_week_dates_range_str.partition(" to ")
+        first_week_date = _parse_date_near(start_str, parser.parse(end_str).date())
         first_week_collection_date = first_week_date + datetime.timedelta(
             this_week_collection_date.isoweekday() - 1
         )
@@ -173,7 +174,6 @@ class _CalendarClient:
         this_week_collection_date = today + datetime.timedelta(
             (collection_day_index - today.isoweekday()) % 7
         )
-        next_food_collection_date = black_top_date
         weeks_to_generate = 10
 
         def _upcoming_dates(
@@ -193,15 +193,17 @@ class _CalendarClient:
         recycling_dates = _upcoming_dates(
             this_week_collection_date, weeks_to_generate, 1
         )
-        food_dates = _upcoming_dates(
-            next_food_collection_date, int(weeks_to_generate / 2), 2
-        )
+        general_dates = _upcoming_dates(black_top_date, int(weeks_to_generate / 2), 2)
         recycling_collections = [
             {"date": d, "type": "recycling"} for d in recycling_dates
         ]
-        garden_collections = [{"date": d, "type": "garden"} for d in recycling_dates]
-        food_collections = [{"date": d, "type": "food"} for d in food_dates]
-        return recycling_collections + garden_collections + food_collections
+        # Green top bin: food and garden waste, weekly. Black top bin: general
+        # waste, fortnightly.
+        green_collections = [
+            {"date": d, "type": "food and garden"} for d in recycling_dates
+        ]
+        general_collections = [{"date": d, "type": "general"} for d in general_dates]
+        return recycling_collections + green_collections + general_collections
 
 
 class CalendarRetriever(RetrieverFunc):
