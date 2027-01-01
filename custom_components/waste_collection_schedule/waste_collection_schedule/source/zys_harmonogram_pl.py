@@ -1,5 +1,3 @@
-import datetime
-import logging
 from typing import ClassVar, final
 
 from waste_collection_schedule import waste_types as wt
@@ -10,27 +8,16 @@ from waste_collection_schedule.config_params import (
     street,
     text_field,
 )
-from waste_collection_schedule.exceptions import (
-    SourceArgumentNotFound,
-    SourceArgumentNotFoundWithSuggestions,
-)
-from waste_collection_schedule.parsers import HtmlMonthRows
-from waste_collection_schedule.retrievers import Lookup, LookupChainRetriever
+from waste_collection_schedule.service.Sepan import SepanReportParser, SepanRetriever
 from waste_collection_schedule.transformers import ICSTransformer
 
-# Composes: LookupChainRetriever (city -> street -> number -> report
-# descriptor, the last step handing back the rendered table's address) and
-# parsers.HtmlMonthRows (the provider, PUK ZYS on the smok.net.pl platform,
-# publishes the year as one table: a Polish month name plus year down the first
-# column, one waste-type column per fraction listing that month's day numbers).
+# PUK ZYS runs the shared SEPAN/ICHI System platform (service/Sepan.py) with one
+# folder per commune. The folder is no longer suffixed with the year: `/years`
+# lists the published years and each report needs the address's token.
+_API_URL = "https://zys-harmonogram.smok.net.pl/{commune}"
 
-_LOGGER = logging.getLogger(__name__)
-
-# The platform serves per-commune data; the year segment is the schedule year.
-_API_URL = "https://zys-harmonogram.smok.net.pl/{commune}/{year}"
-
-# The Polish column headers map onto canonical waste types. The provider's
-# fractions are: mixed municipal waste, paper, metals & plastics, glass, bio.
+# The Polish column headers map onto canonical waste types. Any other column
+# (Kostrzyn's "Choinki", the Christmas tree round) keeps the provider's name.
 _TYPE_MAP = {
     "zmieszane odpady komunalne": wt.GENERAL_WASTE,
     "papier": wt.PAPER,
@@ -38,57 +25,6 @@ _TYPE_MAP = {
     "szkło": wt.GLASS,
     "bioodpady": wt.ORGANIC,
 }
-
-
-# The provider matches on exact case, so each argument is folded the way its
-# level publishes it: communes lowercase in the path, everything else compared
-# uppercase against the lookup's own values.
-def _base(commune_name: str) -> str:
-    return _API_URL.format(
-        commune=str(commune_name).strip().lower(),
-        year=datetime.date.today().year,
-    )
-
-
-def _match_id(items: list, wanted: str) -> "str | None":
-    for item in items:
-        if str(item.get("value", "")).upper() == wanted:
-            return str(item["id"])
-    return None
-
-
-def _level(argument: str, path) -> Lookup:
-    """One level of the address cascade: list its entries, pick the configured one.
-
-    ``path`` is ``callable(*ids resolved so far) -> str`` under the commune's base.
-    """
-
-    def pick(response, *keys, **params) -> str:
-        items = response.json()
-        wanted = str(params[argument]).strip().upper()
-        found = _match_id(items, wanted)
-        if found is None:
-            raise SourceArgumentNotFoundWithSuggestions(
-                argument, wanted, [str(i.get("value")) for i in items]
-            )
-        return found
-
-    return Lookup(
-        lambda *keys, commune_name, **_: f"{_base(commune_name)}/{path(*keys)}",
-        pick=pick,
-    )
-
-
-def _report_url(response, *keys, street_number, **_) -> str:
-    """The report descriptor names where the table is rendered."""
-    report = response.json()
-    if report.get("status") != "success":
-        raise SourceArgumentNotFound(
-            "street_number",
-            street_number,
-            "the provider could not generate a schedule for this address.",
-        )
-    return report["filePath"]
 
 
 @final
@@ -99,6 +35,13 @@ class Source(BaseSource):
     COUNTRY = "pl"
     SOURCE_CODEOWNERS: ClassVar[list] = ["@markvp"]
     RAISE_ON_EMPTY = True
+    WASTE_TYPES: ClassVar[list] = [
+        wt.GENERAL_WASTE,
+        wt.PAPER,
+        wt.RECYCLABLES,
+        wt.GLASS,
+        wt.ORGANIC,
+    ]
 
     TEST_CASES: ClassVar[dict] = {
         "Street Name": {
@@ -106,6 +49,12 @@ class Source(BaseSource):
             "street_name": "Komorniki",
             "street_number": "93/2",
             "commune_name": "Kleszczewo",
+        },
+        "Kostrzyn commune": {
+            "city": "Antonin",
+            "street_name": "Antonin",
+            "street_number": "1",
+            "commune_name": "Kostrzyn",
         },
     }
 
@@ -124,39 +73,14 @@ class Source(BaseSource):
         ),
     }
 
-    retrieve = LookupChainRetriever(
-        steps=(
-            _level("city", lambda: "addresses/cities"),
-            _level("street_name", lambda city_id: f"addresses/streets/{city_id}"),
-            _level(
-                "street_number",
-                lambda city_id, street_id: f"addresses/numbers/{city_id}/{street_id}",
-            ),
-            Lookup(
-                lambda *keys, commune_name, **_: f"{_base(commune_name)}/reports",
-                params=lambda *keys, **_: {"type": "html", "id": keys[-1]},
-                pick=_report_url,
-            ),
-        ),
-        # The last step already resolved where the table is rendered.
-        url=lambda *keys, **_: keys[-1],
-        encoding="utf-8",
+    retrieve = SepanRetriever(
+        base_urls=[_API_URL],
+        city="city",
+        street="street_name",
+        number="street_number",
+        commune="commune_name",
     )
 
-    parse = HtmlMonthRows(require=("miesiąc", "zmieszane odpady komunalne"))
+    parse = SepanReportParser()
 
     transform = ICSTransformer(type_value_map=_TYPE_MAP)
-
-    def __init__(
-        self, city: str, street_name: str, street_number: str, commune_name: str
-    ):
-        super().__init__(
-            city=city,
-            street_name=street_name,
-            street_number=street_number,
-            commune_name=commune_name,
-        )
-        self._city = city.strip().upper()
-        self._street_name = street_name.strip().upper()
-        self._street_number = street_number.strip().upper()
-        self._commune_name = commune_name.strip().lower()

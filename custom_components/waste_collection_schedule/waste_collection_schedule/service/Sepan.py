@@ -20,8 +20,7 @@ if TYPE_CHECKING:
 
 # Shared retriever/parser for the "SEPAN" (aka "ICHI System") waste-schedule
 # platform, used (via different deployments/base URLs) by sepan_remondis_pl.py,
-# alba_com_pl.py and ichisystem_eu.py. zys_harmonogram_pl.py runs on the same
-# platform but has its own, independently-migrated pipeline source. All four
+# alba_com_pl.py, ichisystem_eu.py and zys_harmonogram_pl.py. All four
 # expose the identical address-resolution API; see issue #6749 for the
 # consolidation rationale and issue #6763 for the /years+token report flow.
 
@@ -89,6 +88,10 @@ class SepanRetriever(RetrieverFunc):
     ``city``/``street``/``number`` are the ``source.params`` field names
     holding the address to resolve.
 
+    ``commune`` optionally names a further param for a deployment serving one
+    folder per commune: its value, lowercased, fills ``{commune}`` in each of
+    ``base_urls``.
+
     When ``use_years`` is True (deployments exposing a `/years` endpoint, see
     issue #6763), every available report year is fetched and returned;
     otherwise (or when the deployment has no `/years` endpoint) a single,
@@ -102,12 +105,14 @@ class SepanRetriever(RetrieverFunc):
         street: str = "street",
         number: str = "number",
         use_years: bool = True,
+        commune: "str | None" = None,
     ):
         self.base_urls = base_urls
         self.city = city
         self.street = street
         self.number = number
         self.use_years = use_years
+        self.commune = commune
 
     def __call__(self, source: "BaseSource") -> dict[str, Any]:
         params = source.params
@@ -115,6 +120,9 @@ class SepanRetriever(RetrieverFunc):
         street = params.get(self.street) or ""
         number = params.get(self.number) or ""
         base_urls = self.base_urls() if callable(self.base_urls) else self.base_urls
+        if self.commune:
+            commune = str(params.get(self.commune) or "").strip().lower()
+            base_urls = [url.format(commune=commune) for url in base_urls]
 
         base_url, address_id, number_match = self._resolve_address(
             source, base_urls, city, street, number
@@ -162,7 +170,7 @@ class SepanRetriever(RetrieverFunc):
     ) -> "tuple[str, str, dict | None]":
         city_n = normalize_pl(city)
         street_n = normalize_pl(street)
-        number_n = str(number).strip()
+        number_n = str(number).strip().upper()
 
         cities = source.session.get(f"{base_url}/addresses/cities").json()
         city_suggestions = [c["value"] for c in cities]
@@ -203,7 +211,8 @@ class SepanRetriever(RetrieverFunc):
                 self.number, "Select your house number.", number_suggestions
             )
         number_match = next(
-            (n for n in numbers if str(n["value"]).strip() == number_n), None
+            (n for n in numbers if str(n["value"]).strip().upper() == number_n),
+            None,
         )
         if not number_match:
             raise SourceArgumentNotFoundWithSuggestions(
