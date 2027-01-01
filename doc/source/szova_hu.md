@@ -15,6 +15,8 @@ waste_collection_schedule:
       args:
         municipality: MUNICIPALITY
         district: DISTRICT
+        street: STREET
+        house_number: HOUSE_NUMBER
 ```
 
 ### Configuration Variables
@@ -23,6 +25,12 @@ waste_collection_schedule:
 *(string) (required)*
 
 **district**  
+*(string) (optional)*
+
+**street**  
+*(string) (optional)*
+
+**house_number**  
 *(string) (optional)*
 
 ## Example
@@ -37,6 +45,6 @@ waste_collection_schedule:
 
 ## How to get the source arguments
 
-Enter your settlement: 'Szombathely', 'Táplánszentkereszt' or 'Vasszécseny' (accents optional). For Szombathely also enter your district in full in 'District', from '1. körzet' to '9. körzet'; the streets of each district are listed on the last pages of the Szombathely calendar linked on https://szova.hu. Mixed waste days are not returned for Szombathely.
+Enter your settlement: 'Szombathely', 'Táplánszentkereszt' or 'Vasszécseny' (accents optional). For Szombathely also enter your district in full in 'District', from '1. körzet' to '9. körzet'; the streets of each district are listed on the last pages of the Szombathely calendar linked on https://szova.hu. For the mixed waste days of Szombathely also enter your street in 'Street' (e.g. 'Acél utca'), and your number in 'House number' where the street is split by it; without a street only recycling and garden waste are returned. Extra days of contracts with two or three collections a week are not included.
 
 Not sure that this is your provider? Look it up by your settlement: https://mohu.hu/hu/teruleti-szolgaltato-kereso

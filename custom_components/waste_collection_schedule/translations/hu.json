@@ -20604,12 +20604,16 @@
         "data": {
           "calendar_title": "Naptár neve",
           "district": "Körzet",
-          "municipality": "Település"
+          "house_number": "Házszám",
+          "municipality": "Település",
+          "street": "Utca"
         },
         "data_description": {
           "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
           "district": "A körzeted vagy a településrész, ahol laksz.",
-          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel."
+          "house_number": "A házszámod.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "street": "Az utca neve."
         }
       },
       "reconfigure_szova_hu": {
@@ -20618,11 +20622,15 @@
         "data": {
           "calendar_title": "Naptár neve",
           "district": "Körzet",
-          "municipality": "Település"
+          "house_number": "Házszám",
+          "municipality": "Település",
+          "street": "Utca"
         },
         "data_description": {
           "district": "A körzeted vagy a településrész, ahol laksz.",
-          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel."
+          "house_number": "A házszámod.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "street": "Az utca neve."
         }
       },
       "args_tappe_hu": {

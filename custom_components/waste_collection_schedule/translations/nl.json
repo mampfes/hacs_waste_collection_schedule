@@ -20604,12 +20604,16 @@
         "data": {
           "calendar_title": "Kalendertitel",
           "district": "Wijk",
-          "municipality": "Gemeente"
+          "house_number": "Huisnummer",
+          "municipality": "Gemeente",
+          "street": "Straat"
         },
         "data_description": {
           "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
           "district": "Uw wijk of deel van de gemeente.",
-          "municipality": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder."
+          "house_number": "Uw huisnummer.",
+          "municipality": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder.",
+          "street": "Uw straatnaam."
         }
       },
       "reconfigure_szova_hu": {
@@ -20618,11 +20622,15 @@
         "data": {
           "calendar_title": "Kalendertitel",
           "district": "Wijk",
-          "municipality": "Gemeente"
+          "house_number": "Huisnummer",
+          "municipality": "Gemeente",
+          "street": "Straat"
         },
         "data_description": {
           "district": "Uw wijk of deel van de gemeente.",
-          "municipality": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder."
+          "house_number": "Uw huisnummer.",
+          "municipality": "De naam van uw gemeente, zoals weergegeven op de website van de aanbieder.",
+          "street": "Uw straatnaam."
         }
       },
       "args_tappe_hu": {

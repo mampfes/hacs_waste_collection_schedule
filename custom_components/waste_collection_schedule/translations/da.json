@@ -20604,12 +20604,16 @@
         "data": {
           "calendar_title": "Kalender Titel",
           "district": "Distrikt",
-          "municipality": "Kommune"
+          "house_number": "Husnummer",
+          "municipality": "Kommune",
+          "street": "Gade"
         },
         "data_description": {
           "calendar_title": "Et mere læsevenligt eller brugervenligt navn til affaldskalenderen. Hvis der ikke angives noget, bruges det navn, som kilden returnerer.",
           "district": "Dit distrikt eller del af kommunen",
-          "municipality": "Navnet på din kommune, som vist på din leverandørs hjemmeside."
+          "house_number": "Dit husnummer",
+          "municipality": "Navnet på din kommune, som vist på din leverandørs hjemmeside.",
+          "street": "Dit gadenavn"
         }
       },
       "reconfigure_szova_hu": {
@@ -20618,11 +20622,15 @@
         "data": {
           "calendar_title": "Kalender Titel",
           "district": "Distrikt",
-          "municipality": "Kommune"
+          "house_number": "Husnummer",
+          "municipality": "Kommune",
+          "street": "Gade"
         },
         "data_description": {
           "district": "Dit distrikt eller del af kommunen",
-          "municipality": "Navnet på din kommune, som vist på din leverandørs hjemmeside."
+          "house_number": "Dit husnummer",
+          "municipality": "Navnet på din kommune, som vist på din leverandørs hjemmeside.",
+          "street": "Dit gadenavn"
         }
       },
       "args_tappe_hu": {

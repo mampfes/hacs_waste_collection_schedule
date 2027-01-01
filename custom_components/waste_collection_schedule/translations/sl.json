@@ -20602,12 +20602,16 @@
         "data": {
           "calendar_title": "Calendar Title",
           "district": "Naselje",
-          "municipality": "Občina"
+          "house_number": "Hišna številka",
+          "municipality": "Občina",
+          "street": "Ulica"
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
           "district": "Vaše naselje ali del občine.",
-          "municipality": "Ime vaše občine, kot je prikazano na spletni strani ponudnika."
+          "house_number": "Vaša hišna številka.",
+          "municipality": "Ime vaše občine, kot je prikazano na spletni strani ponudnika.",
+          "street": "Ime vaše ulice."
         }
       },
       "reconfigure_szova_hu": {
@@ -20616,11 +20620,15 @@
         "data": {
           "calendar_title": "Calendar Title",
           "district": "Naselje",
-          "municipality": "Občina"
+          "house_number": "Hišna številka",
+          "municipality": "Občina",
+          "street": "Ulica"
         },
         "data_description": {
           "district": "Vaše naselje ali del občine.",
-          "municipality": "Ime vaše občine, kot je prikazano na spletni strani ponudnika."
+          "house_number": "Vaša hišna številka.",
+          "municipality": "Ime vaše občine, kot je prikazano na spletni strani ponudnika.",
+          "street": "Ime vaše ulice."
         }
       },
       "args_tappe_hu": {

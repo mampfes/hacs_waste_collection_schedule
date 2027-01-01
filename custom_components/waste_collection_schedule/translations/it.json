@@ -20604,12 +20604,16 @@
         "data": {
           "calendar_title": "Nome Calendario",
           "district": "Quartiere",
-          "municipality": "Comune"
+          "house_number": "Numero civico",
+          "municipality": "Comune",
+          "street": "Via"
         },
         "data_description": {
           "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
           "district": "Il vostro quartiere o parte del comune.",
-          "municipality": "Il nome del vostro comune, come indicato sul sito del fornitore."
+          "house_number": "Il vostro numero civico.",
+          "municipality": "Il nome del vostro comune, come indicato sul sito del fornitore.",
+          "street": "Il nome della vostra via."
         }
       },
       "reconfigure_szova_hu": {
@@ -20618,11 +20622,15 @@
         "data": {
           "calendar_title": "Nome Calendario",
           "district": "Quartiere",
-          "municipality": "Comune"
+          "house_number": "Numero civico",
+          "municipality": "Comune",
+          "street": "Via"
         },
         "data_description": {
           "district": "Il vostro quartiere o parte del comune.",
-          "municipality": "Il nome del vostro comune, come indicato sul sito del fornitore."
+          "house_number": "Il vostro numero civico.",
+          "municipality": "Il nome del vostro comune, come indicato sul sito del fornitore.",
+          "street": "Il nome della vostra via."
         }
       },
       "args_tappe_hu": {
