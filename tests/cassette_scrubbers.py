@@ -1446,6 +1446,7 @@ SCRUBBERS: dict[str, Scrubber] = {
     "hvcgroep_nl": _hvcgroep_nl,
     "app_abfallplus_de": _app_abfallplus_de,
     "suburbanwastemn_com": _gelbe_tonne_muenchen_west_de,
+    "zgkim_golina_pl": _gelbe_tonne_muenchen_west_de,
 }
 
 CHOICE_SCRUBBERS = {
