@@ -820,7 +820,7 @@ def _fetch_url(
 def _fetch_file(file: str) -> str:
     try:
         path = Path(file)
-        with path.open() as f:
+        with path.open(encoding="utf-8-sig") as f:
             return f.read()
     except FileNotFoundError as e:
         _LOGGER.error(f"Working directory: '{getcwd()}'")
