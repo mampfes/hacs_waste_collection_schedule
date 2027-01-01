@@ -39,4 +39,6 @@ waste_collection_schedule:
 
 Enter your settlement as listed under 'Hulladékszállítási naptár' > 'Kaposvár Régió' on https://www.khg.hu (accents optional, e.g. 'Hőgyész'), and leave 'Street' empty. For the town of Kaposvár enter 'Kaposvár' and also your street as listed under 'Kaposvár 2027' in the same menu, e.g. 'Ady Endre utca'. Where the list splits a street by house number, enter the whole name of your part, e.g. 'Benedek Elek utca 61-ig'. The error message lists the parts if you enter the street alone.
 
+The bulky waste day printed in the settlement's calendar is returned too. There is none for the town of Kaposvár.
+
 Not sure that this is your provider? Look it up by your settlement: https://mohu.hu/hu/teruleti-szolgaltato-kereso
