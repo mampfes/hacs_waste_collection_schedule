@@ -438,6 +438,13 @@ def _valorlux_lu(interactions: list[dict], args: dict[str, Any], today: str) -> 
             _set_json(interaction, {"cities": {commune: cities[commune]}})
 
 
+def _provas_dk(interactions: list[dict], args: dict[str, Any], today: str) -> None:
+    """Keep only a dummy token for replay of the anonymous WasteHero login."""
+    for interaction in interactions:
+        if interaction["url"].endswith("/login") and "token" in _json(interaction):
+            _set_json(interaction, {"token": "REDACTED"})
+
+
 def _potsdam_de(interactions: list[dict], args: dict[str, Any], today: str) -> None:
     """Keep only the configured street of the 17 MB all-streets page data."""
 
@@ -1362,6 +1369,7 @@ SCRUBBERS: dict[str, Scrubber] = {
     "data_montpellier3m_fr": _data_montpellier3m_fr,
     "bundaberg_qld_gov_au": _bundaberg_qld_gov_au,
     "potsdam_de": _potsdam_de,
+    "provas_dk": _provas_dk,
     "valorlux_lu": _valorlux_lu,
     "smiecioplan_pl": _smiecioplan_pl,
     "afvalstoffendienst_nl": _afvalstoffendienst_nl,
