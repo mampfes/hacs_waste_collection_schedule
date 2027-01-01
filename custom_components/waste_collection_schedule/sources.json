@@ -24018,9 +24018,12 @@
     },
     {
       "title": "Stadtwerke Aschaffenburg",
-      "module": "ics",
-      "default_params": {},
-      "id": "ics_gipsprojekt_de"
+      "module": "awido_de",
+      "default_params": {
+        "city": "Aschaffenburg",
+        "customer": "stwab"
+      },
+      "id": "awido_de"
     },
     {
       "title": "Stadtwerke Bergheim",
