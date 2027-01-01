@@ -20277,7 +20277,8 @@
           "calendar_title": "Calendar Title",
           "district": "Naselje",
           "municipality": "Občina",
-          "street": "Ulica"
+          "street": "Ulica",
+          "waste_sector": "Sektor za odpadke"
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
@@ -20293,7 +20294,8 @@
           "calendar_title": "Calendar Title",
           "district": "Naselje",
           "municipality": "Občina",
-          "street": "Ulica"
+          "street": "Ulica",
+          "waste_sector": "Sektor za odpadke"
         },
         "data_description": {
           "district": "Vaše naselje ali del občine.",

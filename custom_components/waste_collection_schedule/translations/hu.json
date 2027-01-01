@@ -20279,7 +20279,8 @@
           "calendar_title": "Naptár neve",
           "district": "Körzet",
           "municipality": "Település",
-          "street": "Utca"
+          "street": "Utca",
+          "waste_sector": "Vegyes hulladék körzete"
         },
         "data_description": {
           "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
@@ -20295,7 +20296,8 @@
           "calendar_title": "Naptár neve",
           "district": "Körzet",
           "municipality": "Település",
-          "street": "Utca"
+          "street": "Utca",
+          "waste_sector": "Vegyes hulladék körzete"
         },
         "data_description": {
           "district": "A körzeted vagy a településrész, ahol laksz.",

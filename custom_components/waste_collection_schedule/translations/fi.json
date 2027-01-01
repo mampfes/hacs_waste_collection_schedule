@@ -20284,7 +20284,8 @@
           "calendar_title": "Kalenterin nimi",
           "district": "Kaupunginosa",
           "municipality": "Kunta",
-          "street": "Katu"
+          "street": "Katu",
+          "waste_sector": "Sekajätealue"
         },
         "data_description": {
           "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
@@ -20300,7 +20301,8 @@
           "calendar_title": "Kalenterin nimi",
           "district": "Kaupunginosa",
           "municipality": "Kunta",
-          "street": "Katu"
+          "street": "Katu",
+          "waste_sector": "Sekajätealue"
         },
         "data_description": {
           "district": "Kaupunginosasi tai kunnan osa.",

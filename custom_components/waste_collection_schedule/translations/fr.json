@@ -20279,7 +20279,8 @@
           "calendar_title": "Titre du Calendrier",
           "district": "Quartier",
           "municipality": "Commune",
-          "street": "Rue"
+          "street": "Rue",
+          "waste_sector": "Secteur ordure ménagère"
         },
         "data_description": {
           "calendar_title": "Un nom plus lisible ou convivial pour le calendrier des déchets. Si aucun n'est fourni, le nom renvoyé par la source sera utilisé.",
@@ -20295,7 +20296,8 @@
           "calendar_title": "Titre du Calendrier",
           "district": "Quartier",
           "municipality": "Commune",
-          "street": "Rue"
+          "street": "Rue",
+          "waste_sector": "Secteur ordure ménagère"
         },
         "data_description": {
           "district": "Votre quartier ou partie de la commune.",

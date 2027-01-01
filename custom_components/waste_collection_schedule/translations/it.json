@@ -20279,7 +20279,8 @@
           "calendar_title": "Nome Calendario",
           "district": "Quartiere",
           "municipality": "Comune",
-          "street": "Via"
+          "street": "Via",
+          "waste_sector": "Settore rifiuti"
         },
         "data_description": {
           "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
@@ -20295,7 +20296,8 @@
           "calendar_title": "Nome Calendario",
           "district": "Quartiere",
           "municipality": "Comune",
-          "street": "Via"
+          "street": "Via",
+          "waste_sector": "Settore rifiuti"
         },
         "data_description": {
           "district": "Il vostro quartiere o parte del comune.",

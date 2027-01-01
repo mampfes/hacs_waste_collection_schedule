@@ -20279,7 +20279,8 @@
           "calendar_title": "Kalendernavn",
           "district": "Område",
           "municipality": "Kommune",
-          "street": "Gate"
+          "street": "Gate",
+          "waste_sector": "Avfallssektor"
         },
         "data_description": {
           "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
@@ -20295,7 +20296,8 @@
           "calendar_title": "Kalendernavn",
           "district": "Område",
           "municipality": "Kommune",
-          "street": "Gate"
+          "street": "Gate",
+          "waste_sector": "Avfallssektor"
         },
         "data_description": {
           "district": "Bydelen eller delen av kommunen du bor i.",

@@ -20279,7 +20279,8 @@
           "calendar_title": "Kalender Titel",
           "district": "Ortsteil",
           "municipality": "Gemeinde",
-          "street": "Straße"
+          "street": "Straße",
+          "waste_sector": "Abfallsektor"
         },
         "data_description": {
           "calendar_title": "Ein lesbarerer oder benutzerfreundlicherer Name für den Müllkalender. Wenn nichts angegeben wird, wird der Name der Quelle verwendet.",
@@ -20295,7 +20296,8 @@
           "calendar_title": "Kalender Titel",
           "district": "Ortsteil",
           "municipality": "Gemeinde",
-          "street": "Straße"
+          "street": "Straße",
+          "waste_sector": "Abfallsektor"
         },
         "data_description": {
           "district": "Ihr Ortsteil oder Stadtteil.",

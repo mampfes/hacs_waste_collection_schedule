@@ -20279,7 +20279,8 @@
           "calendar_title": "Kalendertitel",
           "district": "Wijk",
           "municipality": "Gemeente",
-          "street": "Straat"
+          "street": "Straat",
+          "waste_sector": "Afvalsector"
         },
         "data_description": {
           "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
@@ -20295,7 +20296,8 @@
           "calendar_title": "Kalendertitel",
           "district": "Wijk",
           "municipality": "Gemeente",
-          "street": "Straat"
+          "street": "Straat",
+          "waste_sector": "Afvalsector"
         },
         "data_description": {
           "district": "Uw wijk of deel van de gemeente.",

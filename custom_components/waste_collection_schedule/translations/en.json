@@ -20300,7 +20300,8 @@
           "calendar_title": "Calendar Title",
           "district": "District",
           "municipality": "Municipality",
-          "street": "Street"
+          "street": "Street",
+          "waste_sector": "Waste sector"
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
@@ -20316,7 +20317,8 @@
           "calendar_title": "Calendar Title",
           "district": "District",
           "municipality": "Municipality",
-          "street": "Street"
+          "street": "Street",
+          "waste_sector": "Waste sector"
         },
         "data_description": {
           "district": "Your district or part of the municipality.",
