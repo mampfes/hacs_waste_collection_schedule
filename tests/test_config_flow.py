@@ -1155,6 +1155,7 @@ def test_the_wizard_walks_a_recorded_cascade_one_level_per_view() -> None:
         "aw_harburg_de",
         "beachwood_oh_us",
         "luxembourg_lu",
+        "rlk_abfall_de",
     ):
         asked, form, meta = _walk_real_cascade(module_name)
 

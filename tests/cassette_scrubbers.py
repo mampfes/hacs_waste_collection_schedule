@@ -1351,7 +1351,38 @@ def _neunkirchen_de(interactions: list[dict], args: dict[str, Any], today: str) 
         interaction["content_b64"] = base64.b64encode(output.getvalue()).decode("ascii")
 
 
+def _rlk_abfall_de(interactions: list[dict], args: dict[str, Any], today: str) -> None:
+    """Keep the linked script and its address index, dropping unrelated site data.
+
+    The script embeds all schedules, the fee calculator and images. Collection
+    dates are read from the separate ICS response, which stays intact.
+    """
+    for item in interactions:
+        text = base64.b64decode(item["content_b64"]).decode("utf-8")
+        script = re.search(
+            r'<script [^>]*id="rlk-abfall-daten-js"[^>]*></script>', text
+        )
+        if script:
+            text = script[0]
+        elif "window.__RLK_DATA__ =" in text:
+            prefix = "window.__RLK_DATA__ = "
+            data, _ = json.JSONDecoder().raw_decode(text.split(prefix, 1)[1])
+            index = {
+                "orte": {town: {} for town in data["orte"]},
+                "streets": data["streets"],
+            }
+            text = (
+                prefix
+                + json.dumps(index, ensure_ascii=False, separators=(",", ":"))
+                + ";"
+            )
+        else:
+            continue
+        item["content_b64"] = base64.b64encode(text.encode()).decode("ascii")
+
+
 SCRUBBERS: dict[str, Scrubber] = {
+    "rlk_abfall_de": _rlk_abfall_de,
     "neunkirchen_de": _neunkirchen_de,
     "charlotte_nc_us": _charlotte_nc_us,
     "avarajkakft_hu": _hu_calendar,
@@ -1449,6 +1480,7 @@ SCRUBBERS: dict[str, Scrubber] = {
 }
 
 CHOICE_SCRUBBERS = {
+    "rlk_abfall_de": _rlk_abfall_de,
     "luxembourg_lu": _luxembourg_lu_choices,
     "gelbe_tonne_muenchen_west_de": _gelbe_tonne_muenchen_west_de,
 }
