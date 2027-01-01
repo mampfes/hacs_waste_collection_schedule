@@ -1,20 +1,18 @@
-import datetime
 from typing import ClassVar, final
 
 from waste_collection_schedule import parsers, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import district
-from waste_collection_schedule.service.KopavogurCalendar import ROUNDS, CalendarParser
+from waste_collection_schedule.service.KopavogurCalendar import (
+    CalendarParser,
+    calendar_links,
+)
 from waste_collection_schedule.transformers import ICSTransformer
 
-_PDF_URL = "https://eldri.kopavogur.is/static/files/Sorphirda/sorphirdudagatal-{year}-{round}.pdf"
-
-
-def _calendar_urls(_source, _context) -> list[str]:
-    """One calendar PDF per round for the current year."""
-    year = datetime.date.today().year
-    return [_PDF_URL.format(year=year, round=name) for name in ROUNDS]
+_WASTE_PAGE_URL = (
+    "https://www.kopavogur.is/thjonusta/umhverfi-og-samgongur/sorp-og-endurvinnsla"
+)
 
 
 @final
@@ -47,8 +45,9 @@ class Source(BaseSource):
     }
 
     retrieve = retrievers.FanOutRetriever(
-        targets=_calendar_urls,
-        fetch=retrievers.Request(lambda url, _context, **_: url, timeout=30),
+        prepare=retrievers.Lookup(_WASTE_PAGE_URL, pick=calendar_links, timeout=30),
+        targets=lambda _source, urls: urls,
+        fetch=retrievers.Request(lambda url, _urls, **_: url, timeout=30),
     )
     parse = parsers.EachResponse(CalendarParser())
     transform = ICSTransformer(
