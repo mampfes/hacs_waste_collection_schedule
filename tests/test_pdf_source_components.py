@@ -4029,7 +4029,14 @@ def test_mohu_budapest_a_name_that_fits_two_streets_is_not_paired() -> None:
     assert calendar.mixed_weekday("Bem József utca", None) is None
 
 
-def test_mohu_budapest_survives_without_the_old_street_lists(tmp_path: Path) -> None:
+@pytest.mark.parametrize(
+    "answer",
+    [{"status": 404}, {"content_b64": "PGh0bWw+PC9odG1sPg=="}],
+    ids=["not found", "not a PDF"],
+)
+def test_mohu_budapest_survives_without_the_old_street_lists(
+    tmp_path: Path, answer: dict
+) -> None:
     from waste_collection_schedule.source.mohu_agglomeracio_hu import Source
 
     from tests.cassette import replaying
@@ -4037,7 +4044,7 @@ def test_mohu_budapest_survives_without_the_old_street_lists(tmp_path: Path) -> 
     recorded = Path("tests/fixtures/mohu_agglomeracio_hu/budakal_sz.json")
     cassette = json.loads(recorded.read_text(encoding="utf-8"))
     [old] = [i for i in cassette["interactions"] if "_2025_II.pdf" in i["url"]]
-    old["status"] = 404
+    old.update(answer)
     broken = tmp_path / "broken.json"
     broken.write_text(json.dumps(cassette), encoding="utf-8")
 

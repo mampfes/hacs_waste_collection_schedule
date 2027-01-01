@@ -45,6 +45,7 @@ from waste_collection_schedule.parsers import (
     PdfVector,
     PdfWordLayout,
 )
+from waste_collection_schedule.response_shape import ResponseShapeError
 from waste_collection_schedule.transformers import IcsEvent
 
 if TYPE_CHECKING:
@@ -810,9 +811,11 @@ class CalendarParser(Parser["list[IcsEvent]"]):
     def _old_lists(self, response: Any) -> Calendar | None:
         if response is None:
             return None
+        from pdfminer.pdfparser import PDFSyntaxError
+
         try:
             return read_old_lists(self._layout(response)[0])
-        except ValueError as error:
+        except (ValueError, PDFSyntaxError, ResponseShapeError) as error:
             _LOGGER.warning("Left out the street lists of %s: %s", _OLD_LISTS, error)
             return None
 
