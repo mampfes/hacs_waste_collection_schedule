@@ -925,6 +925,12 @@ def _rows(
             or not any(abs(cell.x1 - x0) < 3 for x0 in edges)
         ):
             continue
+        # (Nor does the dash that ends a line of such a sidebar: Szeged's
+        # "(Baktó–" / "Béketelep –" / "Kombinált köz)".)
+        if not _letters(word.text) and any(
+            abs(o.y - word.y) < 2 and left - 40 < o.x < left for o in label_area
+        ):
+            continue
         if cell is not None and (
             len(rows) > 1 and all(cell.y0 - 1 <= r.label.y <= cell.y1 + 1 for r in rows)
         ):
@@ -991,6 +997,21 @@ def _rows(
         if _loose(lower.label.text).startswith("fenyo") and upper.waste_type == GREEN:
             lower.labelled, lower.group, lower.extra = upper.labelled, upper.group, True
     return rows
+
+
+def _names_the_whole(row: _Row, rows: Sequence[_Row], settlement: str) -> bool:
+    """Whether a row prints the settlement alone, beside its districts' rows.
+
+    Vasvár's one green row under "Vasvár KELET" and "Vasvár NYUGAT": this says
+    whose it is also where the table's lines do not bound the row.
+    """
+    name = _letters(settlement)
+    districts = [_letters(other.printed) for other in rows if other.group]
+    return (
+        _letters(row.printed) == name
+        and bool(districts)
+        and all(d != name and d.startswith(name) for d in districts)
+    )
 
 
 def _name_whole_settlement(
@@ -2861,6 +2882,7 @@ def _read_street_rounds(
     street: str,
     moves: Sequence[_Move],
     number: int | None = None,
+    spelled: Mapping[str, str] | None = None,
 ) -> list[tuple[datetime.date, str, str]]:
     """One street's selective and green days, for types the table did not give."""
     have = {kind for _when, kind, _group in document.rows}
@@ -2869,7 +2891,8 @@ def _read_street_rounds(
         if kind in have or not entries:
             continue
         document.streets = sorted({*document.streets, *_streets_of(entries)})
-        listed, _name, entry, needs = _lookup_street(entries, street, number)
+        name = (spelled or {}).get(kind, street)
+        listed, _name, entry, needs = _lookup_street(entries, name, number)
         document.listed |= listed
         document.needs_number |= needs
         if entry and entry.dates:
@@ -3036,7 +3059,9 @@ def _read_table(
     # row is everybody's.
     for waste_type, same in districts.items():
         row = same[0]
-        if len(same) > 1 or row.group or not row.bounded:
+        if len(same) > 1 or row.group:
+            continue
+        if not (row.bounded or _names_the_whole(row, rows, document.name)):
             continue
         if row.printed and _letters(row.printed) not in settlement:
             continue
@@ -4780,7 +4805,10 @@ def _row_streets(
             name = _join_lines([w.text for w in names])
             # (A short street name runs into its postal codes.)
             name = re.sub(r"^7\d{3}(?:,\s*7\d{3})*\s+", "", name)
-            partial = bool(sides) or "*" in name
+            # "KISKERTI DŰLŐ * (Gyűjtőpont: ...)" is a whole street, "BOGÁNCS
+            # DŰLŐ * Szőlőhegy egy része ..." a part of one.
+            name, star, note = name.partition("*")
+            partial = bool(sides) or (bool(star) and not re.match(r"\s*\(?Gyűjt", note))
             # "... páros oldal": only one side.
             name, cut = re.subn(r"\s+(?:páros|páratlan)(?:\s+oldal)?\b.*$", "", name)
             partial = partial or bool(cut)
@@ -4788,7 +4816,7 @@ def _row_streets(
             if name.count("(") != name.count(")"):
                 name, partial = name.split("(")[0], True
             entry = _entry(
-                name.replace("*", ""),
+                name,
                 frozenset(
                     _weekday_of(d)
                     for d in re.findall(_DAY_NAME, days[0].text, re.IGNORECASE)
@@ -6136,6 +6164,64 @@ def _lookup_street(
             moves=(*sorted(agreed, key=str), *((old, None) for old, _ in disputed))
         )
     return True, name, found, False
+
+
+def _spelled_alike(one: Sequence[str], other: Sequence[str]) -> bool:
+    """Whether two lists can mean one street by these names.
+
+    "Muskátli utca" and "Muskátli út", "Gál völgye út" and "Gálvölgye út",
+    "Mekcsey István út" and "Mekcsey út", "Nefelejcs utca" and "Nefelejts utca".
+    """
+    if [w for w in one if w.isdigit()] != [w for w in other if w.isdigit()]:
+        return False
+    (first, kind), (second, other_kind) = _name_of(one), _name_of(other)
+    if not first or not second:
+        return False
+    if kind != other_kind and not {kind, other_kind} <= {None, "utca", "ut"}:
+        return False
+    # ("Rózsadombi főút" is not "Rózsadombi utca".)
+    if ("fout" in one) != ("fout" in other):
+        return False
+    joined, other_joined = "".join(first), "".join(second)
+    if joined == other_joined:
+        return True
+    if min(len(joined), len(other_joined)) > 6 and _one_letter_off(
+        joined, other_joined
+    ):
+        return True
+    # (The given name left out.)
+    short, long = sorted((first, second), key=len)
+    return len(short) < len(long) and long[: len(short)] == short
+
+
+def _spellings(lists: Mapping[str, Sequence[_Entry]], street: str) -> dict[str, str]:
+    """{waste type: the name its list has for ``street``}, where it is another.
+
+    A name counts as the street's only if no list prints both, so they are not
+    two streets, and if it is the only such name of its list. An entry for a part
+    of a street ("Kandó Kálmán út egy része") never stands for the whole.
+    """
+    wanted = tuple(_words_of(street))
+    names = {
+        kind: {tuple(_words_of(e.name)): e.name for e in entries}
+        for kind, entries in lists.items()
+    }
+    beside = {name for listed in names.values() if wanted in listed for name in listed}
+    if not beside:
+        return {}
+    found = {}
+    for kind, listed in names.items():
+        alike = [
+            printed
+            for name, printed in listed.items()
+            if name not in beside and _spelled_alike(wanted, name)
+        ]
+        # (Split by house numbers, the street is listed under its own name.)
+        own = {tuple(_words_of(e.plain or e.name)) for e in lists[kind]}
+        parts = {e.name for e in lists[kind] if e.partial}
+        if wanted not in own and len(alike) == 1 and alike[0] not in parts:
+            found[kind] = alike[0]
+    return found
 
 
 class _TableList(NamedTuple):
@@ -7620,6 +7706,10 @@ def read_document(
         table = own or None
     elif table:
         note = table.note
+    spelled: dict[str, str] = {}
+    if street and _PLAN_HEADING.search(text):
+        lists = _plan_rounds(text, document.pooled, moves)
+        spelled = _spellings({MIXED: _street_entries(listing) or [], **lists}, street)
     if by_street and street:
         # A list of its own only serves a calendar that has none, and only for
         # its year.
@@ -7628,7 +7718,15 @@ def read_document(
             if not table.years or table.years == {document.year}:
                 listed = table
         document.rows += _read_street(
-            listing, text, document, settlement, street, moves, back, house, listed
+            listing,
+            text,
+            document,
+            settlement,
+            spelled.get(MIXED, street),
+            moves,
+            back,
+            house,
+            listed,
         )
     document.headed = bool(_headed_streets(layout, document.rows))
     if street and zone_lists is not None:
@@ -7639,7 +7737,7 @@ def read_document(
         document.town_wide = False
     elif street:
         document.rows += _read_street_rounds(
-            layout, text, document, street, moves, house
+            layout, text, document, street, moves, house, spelled
         )
         _street_district(layout, document, street, house)
         if table and table.zones:
@@ -8259,7 +8357,32 @@ def choose_districts(
                     sorted(groups),
                 )
         chosen.add((kind, matched[0]))
+    _check_same_places(chosen, districts, argument)
     return [row for row in rows if not row[2] or (row[1], row[2]) in chosen]
+
+
+def _check_same_places(
+    chosen: AbstractSet[tuple[str, str]],
+    districts: Mapping[str, AbstractSet[str]],
+    argument: str,
+) -> None:
+    """One place named by two types' districts is chosen for both or neither.
+
+    Sárhida's selective "szűk utcák" are the mixed round's "Szűk utcákban":
+    "Sárhida; Szűk utcákban" would be nobody's calendar.
+    """
+    for _kind, name in chosen:
+        forms = {_key(name) + ending for ending in ("ban", "ben")}
+        forms |= {_key(name)[:-3]} if _key(name).endswith(("ban", "ben")) else set()
+        for other, groups in districts.items():
+            same = {group for group in groups if _key(group) in forms}
+            if same and not any(k == other and n in same for k, n in chosen):
+                raise SourceArgumentRequiredWithSuggestions(
+                    argument,
+                    f"{name!r} is also a {other} district under another name: "
+                    "give both names of one place",
+                    sorted(same),
+                )
 
 
 # More answers than this are no help in a list.

@@ -1,0 +1,37 @@
+{
+  "recorded_at": "2027-01-01",
+  "interactions": [
+    {
+      "key": "GET https://data.ntpc.gov.tw/api/datasets/edc3ad26-8ae7-4916-a00b-bc6048d19bf8/csv/file ",
+      "method": "GET",
+      "url": "https://data.ntpc.gov.tw/api/datasets/edc3ad26-8ae7-4916-a00b-bc6048d19bf8/csv/file",
+      "final_url": "https://data.ntpc.gov.tw/api/datasets/edc3ad26-8ae7-4916-a00b-bc6048d19bf8/csv/file",
+      "body": "",
+      "status": 200,
+      "encoding": "UTF-8",
+      "headers": {
+        "date": "Fri, 01 Jan 2027 08:06:00 GMT",
+        "x-frame-options": "SAMEORIGIN",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=()",
+        "cross-origin-resource-policy": "same-origin",
+        "cross-origin-opener-policy": "same-origin",
+        "content-security-policy": "default-src 'self' data: www.google-analytics.com www.google.com use.fontawesome.com; script-src 'self' 'unsafe-inline' www.google.com www.googletagmanager.com www.google-analytics.com www.gstatic.com www.recaptcha.net; style-src 'self' 'unsafe-inline' www.google.com www.gstatic.com use.fontawesome.com fonts.googleapis.com; worker-src 'self' data: blob:; frame-src 'self' map.ntpc.gov.tw www.google.com www.recaptcha.net; font-src 'self' data: fonts.gstatic.com; img-src 'self' data: blob: validator.swagger.io; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'",
+        "strict-transport-security": "max-age=63072000; includeSubdomains; preload",
+        "access-control-allow-origin": "https://data.ntpc.gov.tw",
+        "access-control-allow-methods": "GET, POST, OPTIONS",
+        "access-control-allow-headers": "Authorization, Content-Type",
+        "access-control-allow-credentials": "true",
+        "content-disposition": "attachment; filename=\"%E6%96%B0%E5%8C%97%E5%B8%82%E5%9E%83%E5%9C%BE%E8%BB%8A%E8%B7%AF%E7%B7%9A.csv\";filename*=UTF-8''%E6%96%B0%E5%8C%97%E5%B8%82%E5%9E%83%E5%9C%BE%E8%BB%8A%E8%B7%AF%E7%B7%9A.csv",
+        "cache-control": "no-cache, no-store, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "content-type": "text/csv;charset=UTF-8",
+        "set-cookie": "TS01232bc6=012479d1bf5d67feffcce841238e4d0d003f296082199628170388dd83e8bcb45a9f6cd701d72f687bf34522887b928a24f0bd362d; Path=/; Domain=.data.ntpc.gov.tw",
+        "transfer-encoding": "chunked"
+      },
+      "content_b64": "Y2l0eSxsaW5laWQsbGluZW5hbWUscmFuayxuYW1lLHZpbGxhZ2UsbG9uZ2l0dWRlLGxhdGl0dWRlLHRpbWUsbWVtbyxnYXJiYWdlc3VuZGF5LGdhcmJhZ2Vtb25kYXksZ2FyYmFnZXR1ZXNkYXksZ2FyYmFnZXdlZG5lc2RheSxnYXJiYWdldGh1cnNkYXksZ2FyYmFnZWZyaWRheSxnYXJiYWdlc2F0dXJkYXkscmVjeWNsaW5nc3VuZGF5LHJlY3ljbGluZ21vbmRheSxyZWN5Y2xpbmd0dWVzZGF5LHJlY3ljbGluZ3dlZG5lc2RheSxyZWN5Y2xpbmd0aHVyc2RheSxyZWN5Y2xpbmdmcmlkYXkscmVjeWNsaW5nc2F0dXJkYXksZm9vZHNjcmFwc3N1bmRheSxmb29kc2NyYXBzbW9uZGF5LGZvb2RzY3JhcHN0dWVzZGF5LGZvb2RzY3JhcHN3ZWRuZXNkYXksZm9vZHNjcmFwc3RodXJzZGF5LGZvb2RzY3JhcHNmcmlkYXksZm9vZHNjcmFwc3NhdHVyZGF5CuS4reWSjOWNgCwyMzUwMjEs6Lev57eaMjHkuIvljYgo5LqM5LqU5YWtKSwyLOawkeWuieihlzQy5be3LOWYieaWsOmHjCwxMjEuNDc5OTgxLDI1LjAwMDUzNCwxMzoyOCwsLCxZLCwsWSxZLCwsWSwsLFksWSwsLFksLCxZLFkK5Lit5ZKM5Y2ALDIzNTAyMSzot6/nt5oyMeS4i+WNiCjkuozkupTlha0pLDMs5rCR5a6J6KGXNDLlt7flj6MzNuiZnyzlmInmlrDph4wsMTIxLjQ3OTA5NSwyNS4wMDExODcsMTM6MjksLCwsWSwsLFksWSwsLFksLCxZLFksLCxZLCwsWSxZCuS4reWSjOWNgCwyMzUwMjEs6Lev57eaMjHkuIvljYgo5LqM5LqU5YWtKSw2LOawkeWuieihlzI15be35Y+jLOWYieaWsOmHjCwxMjEuNDgwMjg2LDI1LjAwMDUzMCwxMzozNCwsLCxZLCwsWSxZLCwsWSwsLFksWSwsLFksLCxZLFkK5Lit5ZKM5Y2ALDIzNTAyMSzot6/nt5oyMeS4i+WNiCjkuozkupTlha0pLDcs5rCR5a6J6KGXMjXlt7cyNeiZnyzlmInmlrDph4wsMTIxLjQ4MDYyNSwyNC45OTk3NDIsMTM6MzUsLCwsWSwsLFksWSwsLFksLCxZLFksLCxZLCwsWSxZCuS4reWSjOWNgCwyMzUwMjEs6Lev57eaMjHkuIvljYgo5LqM5LqU5YWtKSwxMCzmsJHlronooZc1NeW3t+WPoyzlmInnqZfph4wsMTIxLjQ3OTAxMCwyNC45OTk4MTQsMTM6NDAsLCwsWSwsLFksWSwsLFksLCxZLFksLCxZLCwsWSxZCuS4reWSjOWNgCwyMzUwMjEs6Lev57eaMjHkuIvljYgo5LqM5LqU5YWtKSwxMSzmsJHlronooZc2NeW3t+WPoyzlmInnqZfph4wsMTIxLjQ3ODY2OCwyNC45OTk3MjgsMTM6NDIsLCwsWSwsLFksWSwsLFksLCxZLFksLCxZLCwsWSxZCuS4reWSjOWNgCwyMzUwMjUs6Lev57eaMjXkuIvljYgsMjQs5rCR5a6J6KGXMuW3tyzlmInmlrDph4wsMTIxLjQ4MDkxNSwyNS4wMDEwMTksMTQ6MjEsLCxZLFksLFksWSxZLCxZLFksLFksWSxZLCxZLFksLFksWSxZCuS4reWSjOWNgCwyMzUwNTcs6Lev57eaNTfmmZrkuIosMizmsJHlronooZc0MuW3tyzlmInmlrDph4wsMTIxLjQ3OTk4MSwyNS4wMDA1MzQsMTg6MjEsLCxZLFksLFksWSxZLCxZLFksLFksWSxZLCxZLFksLFksWSxZCuS4reWSjOWNgCwyMzUwNTcs6Lev57eaNTfmmZrkuIosMyzmsJHlronooZc0MuW3t+WPozM26JmfLOWYieaWsOmHjCwxMjEuNDc5MDk1LDI1LjAwMTE4NywxODoyMiwsLFksWSwsWSxZLFksLFksWSwsWSxZLFksLFksWSwsWSxZLFkK5Lit5ZKM5Y2ALDIzNTA1Nyzot6/nt5o1N+aZmuS4iiw2LOawkeWuieihlzIy5be35Y+jLOWYieaWsOmHjCwxMjEuNDgwNDY1LDI1LjAwMDY3MSwxODoyOCwsLFksWSwsWSxZLFksLFksWSwsWSxZLFksLFksWSwsWSxZLFkK5Lit5ZKM5Y2ALDIzNTA1Nyzot6/nt5o1N+aZmuS4iiw3LOawkeWuieihlzIy5be3MjXomZ8s5ZiJ5paw6YeMLDEyMS40Nzk1NzIsMjUuMDAxNDI1LDE4OjMwLCwsWSxZLCxZLFksWSwsWSxZLCxZLFksWSwsWSxZLCxZLFksWQrkuK3lkozljYAsMjM1MDU3LOi3r+e3mjU35pma5LiKLDgs5rCR5a6J6KGXMjXlt7flj6Ms5rCR5a6J6YeMLDEyMS40ODAyODYsMjUuMDAwNTMwLDE4OjMyLCwsWSxZLCxZLFksWSwsWSxZLCxZLFksWSwsWSxZLCxZLFksWQrkuK3lkozljYAsMjM1MDU3LOi3r+e3mjU35pma5LiKLDks5rCR5a6J6KGXMjXlt7cyNeiZnyzmsJHlronph4wsMTIxLjQ4MDYyNSwyNC45OTk3NDIsMTg6MzMsLCxZLFksLFksWSxZLCxZLFksLFksWSxZLCxZLFksLFksWSxZCuS4reWSjOWNgCwyMzUwNTcs6Lev57eaNTfmmZrkuIosMTIs5rCR5a6J6KGXNTXlt7flj6Ms5ZiJ56mX6YeMLDEyMS40NzkwMTAsMjQuOTk5ODE0LDE4OjM4LCwsWSxZLCxZLFksWSwsWSxZLCxZLFksWSwsWSxZLCxZLFksWQrkuK3lkozljYAsMjM1MDU3LOi3r+e3mjU35pma5LiKLDEzLOawkeWuieihlzY15be35Y+jLOWYieepl+mHjCwxMjEuNDc4NjY4LDI0Ljk5OTcyOCwxODo0MCwsLFksWSwsWSxZLFksLFksWSwsWSxZLFksLFksWSwsWSxZLFkK5Lit5ZKM5Y2ALDIzNTA2MSzot6/nt5o2MeaZmuS4iiwyNizmsJHlronooZcy5be3LOWYieaWsOmHjCwxMjEuNDgwOTE1LDI1LjAwMTAxOSwxOToyOSwsLFksWSwsWSxZLFksLFksWSwsWSxZLFksLFksWSwsWSxZLFkK5Lit5ZKM5Y2ALDIzNTA3NSzot6/nt5oyMeS4i+WNiCjkuIDjgIHlm5spLDIs5rCR5a6J6KGXNDLlt7cs5ZiJ5paw6YeMLDEyMS40Nzk5ODEsMjUuMDAwNTM0LDEzOjIzLCwsWSwsLFksLCwsWSwsLFksLCwsWSwsLFksLArkuK3lkozljYAsMjM1MDc1LOi3r+e3mjIx5LiL5Y2IKOS4gOOAgeWbmyksMyzmsJHlronooZc0MuW3t+WPozM26JmfLOWYieaWsOmHjCwxMjEuNDc5MDk1LDI1LjAwMTE4NywxMzoyNCwsLFksLCxZLCwsLFksLCxZLCwsLFksLCxZLCwK5Lit5ZKM5Y2ALDIzNTA3NSzot6/nt5oyMeS4i+WNiCjkuIDjgIHlm5spLDYs5rCR5a6J6KGXMjLlt7flj6Ms5ZiJ5paw6YeMLDEyMS40ODA0NjUsMjUuMDAwNjcxLDEzOjMwLCwsWSwsLFksLCwsWSwsLFksLCwsWSwsLFksLArkuK3lkozljYAsMjM1MDc1LOi3r+e3mjIx5LiL5Y2IKOS4gOOAgeWbmyksNyzmsJHlronooZcyMuW3tzI16JmfLOWYieaWsOmHjCwxMjEuNDc5NTcyLDI1LjAwMTQyNSwxMzozMiwsLFksLCxZLCwsLFksLCxZLCwsLFksLCxZLCwK5Lit5ZKM5Y2ALDIzNTA3NSzot6/nt5oyMeS4i+WNiCjkuIDjgIHlm5spLDgs5rCR5a6J6KGXMjXlt7flj6Ms5rCR5a6J6YeMLDEyMS40ODAyODYsMjUuMDAwNTMwLDEzOjM0LCwsWSwsLFksLCwsWSwsLFksLCwsWSwsLFksLArkuK3lkozljYAsMjM1MDc1LOi3r+e3mjIx5LiL5Y2IKOS4gOOAgeWbmyksOSzmsJHlronooZcyNeW3tzI16JmfLOawkeWuiemHjCwxMjEuNDgwNjI1LDI0Ljk5OTc0MiwxMzozNSwsLFksLCxZLCwsLFksLCxZLCwsLFksLCxZLCwK5Lit5ZKM5Y2ALDIzNTA3NSzot6/nt5oyMeS4i+WNiCjkuIDjgIHlm5spLDEyLOawkeWuieihlzU15be35Y+jLOawkeWuiemHjCwxMjEuNDc5MDEwLDI0Ljk5OTgxNCwxMzo0MCwsLFksLCxZLCwsLFksLCxZLCwsLFksLCxZLCwK5Lit5ZKM5Y2ALDIzNTA3NSzot6/nt5oyMeS4i+WNiCjkuIDjgIHlm5spLDEzLOawkeWuieihlzY15be35Y+jLOawkeWuiemHjCwxMjEuNDc4NjY4LDI0Ljk5OTcyOCwxMzo0MiwsLFksLCxZLCwsLFksLCxZLCwsLFksLCxZLCwK"
+    }
+  ]
+}

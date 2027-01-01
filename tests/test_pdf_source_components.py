@@ -1634,6 +1634,28 @@ def test_dunanett_discovery_finds_racalmas_calendar_of_next_year() -> None:
     assert _calendar_urls(response, municipality="Rácalmás") == [f"{url}.pdf"]
 
 
+@pytest.mark.parametrize(
+    "page",
+    [
+        '<ul id="osszes"><li><b>Mád</b><a href="{0}">2027</a><a href="{1}">2026</a></li>'
+        '<li><b>Monok</b><a href="{2}">2027</a></li></ul>',
+        '<select><option value="{1}">Mád"</option></select>'
+        '<select><option value="{0}">Mád</option><option value="{2}">Monok</option></select>',
+    ],
+    ids=["list", "drop-down"],
+)
+@freeze_time("2026-12-31")
+def test_zhk_discovery_reads_both_page_layouts(page: str) -> None:
+    from waste_collection_schedule.source.zhk_hu import _calendars
+
+    urls = [
+        f"https://zhk.hu/{year}HULLNAP/{name}.pdf"
+        for year, name in ((2027, "Mad"), (2026, "Mad"), (2027, "Monok"))
+    ]
+    response = SimpleNamespace(text=page.format(*urls), url="https://zhk.hu/")
+    assert _calendars(response, municipality="mad") == [urls[1], urls[0]]
+
+
 @freeze_time("2027-01-01")
 def test_dunanett_discovery_never_reuses_an_expired_calendar() -> None:
     from waste_collection_schedule.source.dunanett_hu import _calendar_urls
@@ -1751,9 +1773,130 @@ def test_hu_calendar_empty_rows_duplicates_and_year_boundaries(
         assert weekly[-1] == D(2027, 12, 30)
 
 
+_HU_MONTH_HEADER = "".join(
+    name.ljust(14)
+    for name in (
+        "Január Február Március Április Május Június Július Augusztus "
+        "Szeptember Október November December"
+    ).split()
+)
+
+
+def _hu_table_line(label: str, cells: dict[int, str]) -> str:
+    """A layout-text line with each cell under the header of its month."""
+    line = label.ljust(24)
+    for month, cell in sorted(cells.items()):
+        line = line.ljust(24 + (month - 1) * 14) + cell
+    return line
+
+
+def _hu_calendar(monkeypatch: pytest.MonkeyPatch, lines: list[str], text: str) -> None:
+    table = [" " * 24 + _HU_MONTH_HEADER, *lines]
+    layout = "\n".join(["2027. évi hulladéknaptár- Tamási", *table])
+    monkeypatch.setattr(
+        "pypdf.PdfReader",
+        lambda _: SimpleNamespace(
+            pages=[SimpleNamespace(extract_text=lambda **kw: layout if kw else text)]
+        ),
+    )
+
+
+@pytest.mark.parametrize(
+    ("cells", "rows", "expected"),
+    [
+        # A two-line cell ends in a comma; the next cell starts two spaces on.
+        (
+            "PLAIN_CELLS",
+            [
+                _hu_table_line("szelektív", {6: "16, 23,", 7: "7, 14,"}).replace(
+                    "23,       ", "23,  "
+                ),
+                _hu_table_line("Balatonvilágos", {6: "30", 7: "28"}),
+            ],
+            ["06-16", "06-23", "06-30", "07-07", "07-14", "07-28"],
+        ),
+        # A comma with nothing below it must not reach into the next cell.
+        (
+            "PLAIN_CELLS",
+            [_hu_table_line("szelektív", {6: "3, 17,", 7: "1, 15, 29"})],
+            ["06-03", "06-17", "07-01", "07-15", "07-29"],
+        ),
+        # A space after each comma of a dotted list keeps it one cell.
+        (
+            "DOTTED_CELLS",
+            [_hu_table_line("szelektív", {3: "2., 16., 30.", 4: "13., 27."})],
+            ["03-02", "03-16", "03-30", "04-13", "04-27"],
+        ),
+    ],
+    ids=["wrapped_cells", "trailing_comma", "spaced_dotted_list"],
+)
+def test_hu_calendar_reads_every_day_of_a_cell_under_its_month(
+    monkeypatch: pytest.MonkeyPatch, cells: str, rows: list[str], expected: list[str]
+) -> None:
+    from waste_collection_schedule.service import HuWasteCalendar as hu
+
+    _hu_calendar(monkeypatch, rows, "")
+    parser = hu.CalendarParser(
+        types={"szelektív": "szelektív"}, cells=getattr(hu, cells)
+    )
+    dated = parser(SimpleNamespace(content=b"", url="https://example.test/a.pdf"))
+    assert [f"{when:%m-%d}" for when, _ in dated] == expected
+
+
+@pytest.mark.parametrize(
+    ("area", "weekday", "green"),
+    [
+        ("Tamási DNY-ÉNY", 0, [D(2027, 1, 8), D(2027, 1, 22)]),
+        ("tamasi dk - ek", 1, [D(2027, 1, 8), D(2027, 1, 22)]),
+        ("Tamási-Fornád", 4, [D(2027, 1, 12), D(2027, 1, 19)]),
+    ],
+)
+def test_siokom_tamasi_district_gets_its_own_rows_and_weekday(
+    monkeypatch: pytest.MonkeyPatch, area: str, weekday: int, green: list[datetime.date]
+) -> None:
+    from waste_collection_schedule.source.siokom_hu import Source
+
+    _hu_calendar(
+        monkeypatch,
+        [
+            _hu_table_line("szelektív", {1: "6, 20"}),
+            "Tamási",
+            _hu_table_line("zöldhulladék", {1: "8, 22"}),
+            _hu_table_line("Tamási-    szelektív", {1: "6, 20"}),
+            _hu_table_line("Fornád     zöldhulladék", {1: "12, 19"}),
+        ],
+        "Vegyes hulladékgyűjtési nap:\nTamási DNY-ÉNY terület: HÉTFŐ\n"
+        "Tamási DK- ÉK terület: KEDD\nTamási-Fornád:  PÉNTEK\n",
+    )
+    dated = Source.parse(
+        SimpleNamespace(content=b"", url="https://example.test/tamasi.pdf"),
+        Source(area=area),
+    )
+    assert [when for when, label in dated if label == "zöldhulladék"] == green
+    assert {when.weekday() for when, label in dated if label == "vegyes"} == {weekday}
+
+
+def test_siokom_lists_bulleted_settlements_by_their_captioned_link() -> None:
+    from waste_collection_schedule.source.siokom_hu import _calendars
+
+    folder = "/files/images/Járatnaptárak 2027"
+    html = (
+        f'<ul><li><a href="{folder}/balatonoszod.pdf"></a>'
+        f'<a href="{folder}/ozora.pdf">Ozora</a></li>'
+        f'<li><a href="{folder}/tamasi.pdf">Tamási</a></li></ul>'
+    )
+    found = {label: url.rsplit("/", 1)[-1] for label, url in _calendars(html)}
+    assert found == {
+        "Ozora": "ozora.pdf",
+        "Tamási DNY-ÉNY": "tamasi.pdf",
+        "Tamási DK-ÉK": "tamasi.pdf",
+        "Tamási-Fornád": "tamasi.pdf",
+    }
+
+
 _DUNANETT_NEW_TOWNS = [
     ("perk_ta", "Perkáta", 3),
-    ("nagyvenyim", "Nagyvenyim", 0),
+    ("_html_2026", "Nagyvenyim", 0),
     ("dunaf_ldv_r", "Dunaföldvár", None),
 ]
 
@@ -1954,7 +2097,7 @@ def test_hu_html_calendar_rejects_incomplete_or_changed_rules(change: str) -> No
     from waste_collection_schedule.service import HuWasteCalendar as hu
     from waste_collection_schedule.source.dunanett_hu import Source
 
-    response = _dunanett_response("nagyvenyim")
+    response = _dunanett_response("_html_2026")
     soup = BeautifulSoup(response.text, "html.parser")
     if change == "heading":
         soup.h1.string = "Other title"
@@ -2119,7 +2262,7 @@ def test_hu_docx_calendar_rejects_malformed_documents(change: str) -> None:
 
 @pytest.mark.parametrize(
     "case,town,docx",
-    [("nagyvenyim", "Nagyvenyim", False), ("dunaf_ldv_r", "Dunaföldvár", True)],
+    [("_html_2026", "Nagyvenyim", False), ("dunaf_ldv_r", "Dunaföldvár", True)],
 )
 def test_hu_month_tables_only_label_trees_when_published(
     case: str, town: str, docx: bool
@@ -2185,6 +2328,22 @@ def test_dunanett_new_towns_http_errors_propagate(
     path.write_text(json.dumps(recording), encoding="utf-8")
     with cassette.replaying(str(path)), pytest.raises(OSError, match="503"):
         Source(municipality=town).fetch()
+
+
+def test_gyor_mixed_key_is_general_waste_once_a_day() -> None:
+    from waste_collection_schedule.source.gyhg_hu import Source
+
+    source = Source(city="Test", street="Test utca", house_number=1)
+    rows = [
+        ("2027-01-07", "leftover"),
+        ("2027-01-07", "mixed"),
+        ("2027-01-14", "mixed"),
+    ]
+    got = [source.transform(row) for row in source.preprocess(rows, source)]
+    assert [(c.date, c.type) for c in got] == [
+        (D(2027, 1, 7), "General Waste"),
+        (D(2027, 1, 14), "General Waste"),
+    ]
 
 
 @pytest.mark.parametrize("interstitials", [0, 1, 3, 4])
@@ -2398,6 +2557,107 @@ class TestPdfRoundMonthGrid:
             self.grid()([self.table(self.MONTHS, extra_words=impossible)])
 
 
+def _dtkh_layout(*texts, words=()):
+    """A calendar page from (x, y, text) lines and (x, y, text) words."""
+    fragment = parsers.PdfTextFragment
+    return parsers.PdfWordLayout(
+        [fragment(0, text, x, y) for x, y, text in texts],
+        [fragment(0, text, x, y) for x, y, text in words],
+        [],
+    )
+
+
+class TestDtkhNotes:
+    def test_general_days_below_the_label_and_by_area(self):
+        from waste_collection_schedule.source import dtkh_hu
+
+        below = _dtkh_layout(
+            (150, 143, "Vegyes hulladékgyűjtési nap:"),
+            (98, 129, "CSÜTÖRTÖK"),
+            (550, 143, "Kérjük, a hulladékokat"),
+        )
+        assert dtkh_hu._general_weekdays(below, {"city": "Decs"}) == {3}
+        areas = _dtkh_layout(
+            (150, 155, "Vegyes hulladékgyűjtési nap:"),
+            (137, 143, "Kiskunlacháza belterület -"),
+            (268, 143, "Szerda"),
+            (136, 131, "Kiskunlacháza kertváros - Hétfő"),
+        )
+        town = {"city": "Kiskunlacháza"}
+        assert dtkh_hu._general_weekdays(areas, town) == set()
+        assert dtkh_hu._general_weekdays(areas, {**town, "district": "kertváros"}) == {
+            0
+        }
+        rule = _dtkh_layout(
+            (150, 180, "Vegyes hulladékgyűjtési nap"),
+            (130, 168, "Belterület: Csütörtök"),
+            (150, 156, "Zákányszék külterület I. KEDD"),
+        )
+        town = {"city": "Zákányszék"}
+        assert dtkh_hu._general_weekdays(rule, town) == set()
+        assert dtkh_hu._general_weekdays(rule, {**town, "district": "belterület"}) == {
+            3
+        }
+
+    def test_general_day_that_changes_during_the_year(self):
+        from waste_collection_schedule.source import dtkh_hu
+
+        layout = _dtkh_layout(
+            (
+                100,
+                600,
+                "2027. évi február hónaptól a kommunális hulladékszállítás napja "
+                "keddi napról pénteki napra változik!",
+            )
+        )
+        dates = dtkh_hu._general_dates(layout, 2027, 4)
+        assert dates[3:5] == [datetime.date(2027, 1, 26), datetime.date(2027, 2, 5)]
+
+    def test_both_printed_tree_dates_and_the_listed_weekday(self):
+        from waste_collection_schedule.service.DtkhTownCalendar import tree_dates
+
+        def read(days, weekday=None):
+            line = f"Fenyőfa gyűjtés: {days}"
+            return [d.day for d in tree_dates(_dtkh_layout((100, 500, line)), weekday)]
+
+        assert read("2027. január 14. és 2027. január 28.") == [14, 28]
+        listed = "2027. január 11 és 12, 2027. január 25 és 26."
+        assert read(listed, 1) == [12, 26]
+        assert read(listed) == []
+        assert read("2027. január 4 - 8. és 2027. január 18 - 22.", 0) == []
+
+    def test_morahalom_gives_each_side_its_own_dates(self):
+        from waste_collection_schedule.service import DtkhTownCalendar as towns
+
+        months = (
+            "Január Február Március Április Május Június Július Augusztus "
+            "Szeptember Október November December"
+        ).split()
+        words = [(150 + 40 * n, 300, name) for n, name in enumerate(months)]
+        words += [(150, 280, "7"), (150, 265, "14"), (150, 250, "13")]
+        layout = _dtkh_layout(
+            (100, 600, "2027. évi hulladéknaptár - Mórahalom"),
+            (50, 280, "Szelektív - Észak"),
+            (50, 265, "Szelektív - Dél"),
+            (50, 250, "Zöldhulladék"),
+            (130, 200, "Északi oldal: HÉTFŐ"),
+            (130, 188, "Déli oldal: KEDD"),
+            words=words,
+        )
+
+        def read(district):
+            rows = towns.town_rows(layout, {"city": "Mórahalom", "district": district})
+            return {(kind, date.day) for date, kind in rows if date.month == 1}
+
+        assert read(None) == {(towns.GREEN, 13)}
+        north = read("Észak")
+        assert (towns.SELECTIVE, 7) in north and (towns.SELECTIVE, 14) not in north
+        assert (towns.MIXED, 4) in north
+        assert (towns.SELECTIVE, 14) in read("Kedd")
+        with pytest.raises(SourceArgumentNotFoundWithSuggestions):
+            read("Nyugat")
+
+
 class TestPdfMonthDayGrid:
     @staticmethod
     def layout(lines, words, page=0):
@@ -2562,6 +2822,21 @@ def test_marker_calendar_read_headings_off_numbers_columns_in_order(monkeypatch)
 
     rows = MarkerCalendarParser(markers, read_headings=False, min_markers=3)(response)
     assert rows == [(datetime.date(2026, month, 1), "Dot") for month in (1, 2, 3)]
+
+
+def test_kozszolg_tries_next_years_file_name_and_keeps_only_a_pdf() -> None:
+    from waste_collection_schedule.source.kozszolg_hu import _guessed, _if_published
+
+    shown = ["https://example.org/8500_Papa_Hulladeknaptar2026v2.pdf"]
+    wanted = "https://example.org/8500_Papa_Hulladeknaptar2027.pdf"
+    with freeze_time("2026-12-31"):
+        assert _guessed(shown, 0) is None
+        assert _guessed(shown, 1) == wanted
+        pick = _if_published(1).pick
+        assert pick(SimpleNamespace(content=b"%PDF-1.7"), shown) == wanted
+        assert pick(SimpleNamespace(content=b"<html>404</html>"), shown) is None
+    with freeze_time("2027-01-02"):
+        assert _guessed(shown, 0) == wanted
 
 
 def test_marker_calendar_continuations_and_text_annotations(monkeypatch):
@@ -2933,6 +3208,7 @@ def _marked_calendar_pdf(
     row_band=False,
     heading_year=False,
     stray_number=False,
+    tiny_last_week=False,
 ):
     """A complete printed calendar; January 26 has fill and stroke markers."""
     import calendar
@@ -2958,8 +3234,10 @@ def _marked_calendar_pdf(
         )
         commands = []
 
-        def text(value, x, y, color="0 0 0", output_commands=commands):
-            output_commands.append(f"BT /F1 9 Tf {color} rg {x} {y} Td ({value}) Tj ET")
+        def text(value, x, y, color="0 0 0", size=9, output_commands=commands):
+            output_commands.append(
+                f"BT /F1 {size} Tf {color} rg {x} {y} Td ({value}) Tj ET"
+            )
 
         if year_label:
             text(f"YEAR {year}", 20, 760)
@@ -2968,7 +3246,8 @@ def _marked_calendar_pdf(
             commands.append("BT /F1 8 Tf 1 1 1 rg 20 610 Td (22) Tj ET")
         for column, label in enumerate(_MARKED_WEEKDAYS[:columns]):
             text(label, 20 + 20 * column, 680)
-        for week, days in enumerate(calendar.monthcalendar(year, month)):
+        weeks = calendar.monthcalendar(year, month)
+        for week, days in enumerate(weeks):
             for column, day in enumerate(days[:columns]):
                 if not day:
                     continue
@@ -2987,7 +3266,8 @@ def _marked_calendar_pdf(
                     value = 32 if (month, day) == bad_day else day
                     if duplicate_days:
                         value = duplicate_days.get((month, day), value)
-                    text(value, x, y, "1 1 1" if marked else "0 0 0")
+                    tiny = tiny_last_week and week == len(weeks) - 1
+                    text(value, x, y, "1 1 1" if marked else "0 0 0", 8 if tiny else 9)
         stream = DecodedStreamObject()
         stream.set_data("\n".join(commands).encode("ascii"))
         page[NameObject("/Contents")] = writer._add_object(stream)
@@ -3038,6 +3318,72 @@ def test_marked_pdf_missing_unmarked_holiday_is_opt_in(allow_missing):
             _marked_parser()(response)
 
 
+def _delkom_urls(day: str, municipality: str) -> list[str]:
+    from waste_collection_schedule.source import delkom_hu
+
+    base = "https://delkom.hu/letoltes/hulladeknaptar"
+    links = (
+        f"<a href='{base}/Kisdobsza.pdf'>Kisdobsza</a>"
+        f"<a href='{base}-nov1/kisdobsza.pdf'>Kisdobsza – november 1-jétől</a>"
+        f"<a href='{base}/2027/Kisdobsza.pdf'>Kisdobsza &#8211; 2027</a>"
+        f"<a href='{base}/Kisdobsza-puszta.pdf'>Kisdobsza-puszta</a>"
+        f"<a href='{base}/Szigetvar,Zsibot.pdf'>Szigetvár,Zsibót</a>"
+        f"<a href='{base}/2027/Szigetvar_Zsibot.pdf'>Szigetvár, Zsibót &#8211; 2027</a>"
+    )
+    page = SimpleNamespace(
+        url="https://delkom.hu/", json=lambda: [{"content": {"rendered": links}}]
+    )
+    with freeze_time(day):
+        urls = delkom_hu._calendars(page, municipality=municipality)
+    return [url.removeprefix(base) for url in urls]
+
+
+def test_delkom_reads_next_year_beside_this_year_and_then_alone() -> None:
+    notice = "-nov1/kisdobsza.pdf"
+    assert _delkom_urls("2026-12-31", "Kisdobsza") == [
+        "/Kisdobsza.pdf",
+        "/2027/Kisdobsza.pdf",
+        notice,
+    ]
+    assert _delkom_urls("2027-01-01", "kisdobsza") == ["/2027/Kisdobsza.pdf", notice]
+    assert _delkom_urls("2027-01-01", "Kisdobsza-puszta") == ["/Kisdobsza-puszta.pdf"]
+
+
+def test_delkom_joins_the_years_of_a_name_punctuated_differently() -> None:
+    both = ["/Szigetvar,Zsibot.pdf", "/2027/Szigetvar_Zsibot.pdf"]
+    assert _delkom_urls("2026-12-31", "Szigetvár, Zsibót") == both
+    assert _delkom_urls("2027-01-01", "Szigetvár,Zsibót") == both[1:]
+
+
+def test_pecs_star_marks_a_collection_point_and_not_a_part_of_the_street() -> None:
+    from waste_collection_schedule.parsers import PdfVector, PdfWordLayout
+    from waste_collection_schedule.service.HuCalendarGrid import _row_streets
+
+    rows = [
+        ("7628", ["KISKERTI DŰLŐ *", "(Gyűjtőpont: Pacca dűlő vége, konténer)"]),
+        ("7691", ["BOGÁNCS DŰLŐ *", "Szőlőhegy egy része konténeres /7 db 1100"]),
+        ("7635", ["ABALIGETI ÚT"]),
+    ]
+    lines, vectors = [], []
+    for index, (code, names) in enumerate(rows):
+        top = 500 - 40 * index
+        lines.append(parsers.PdfTextFragment(0, code, 45, top - 20))
+        lines.append(parsers.PdfTextFragment(0, "kedd, péntek", 300, top - 20))
+        lines += [
+            parsers.PdfTextFragment(0, name, 110, top - 12 - 10 * i)
+            for i, name in enumerate(names)
+        ]
+    for y in range(500, 370, -40):
+        vectors.append(PdfVector(0, 30, y, 800, y + 1, None, None))
+    found = _row_streets(PdfWordLayout(lines, [], vectors))
+    assert found is not None
+    assert [(entry.name, entry.partial) for entry in found] == [
+        ("KISKERTI DŰLŐ", False),
+        ("BOGÁNCS DŰLŐ", True),
+        ("ABALIGETI ÚT", False),
+    ]
+
+
 def test_marked_pdf_never_ignores_a_collection_marker_without_its_day_number():
     response = SimpleNamespace(content=_marked_calendar_pdf(omitted=(1, 26)))
     with pytest.raises(ValueError, match="Collection marker has no printed day"):
@@ -3055,6 +3401,244 @@ def test_marked_pdf_requires_a_published_year():
         _marked_parser()(
             SimpleNamespace(content=_marked_calendar_pdf(year_label=False))
         )
+
+
+def test_marked_pdf_skips_small_last_week_numerals_when_the_cell_is_unmarked():
+    response = SimpleNamespace(
+        content=_marked_calendar_pdf(tiny_last_week=True, marked_day=(1, 13))
+    )
+    rows = _marked_parser(allow_unmarked_missing_days=True, day_font_size=(9, 14))(
+        response
+    )
+    assert [(r["date"], r["type"]) for r in rows] == [
+        (D(2026, 1, 13), "general"),
+        (D(2026, 1, 13), "organic"),
+    ]
+
+
+def test_marked_pdf_still_reports_a_marker_in_a_week_without_readable_numerals():
+    response = SimpleNamespace(content=_marked_calendar_pdf(tiny_last_week=True))
+    with pytest.raises(ValueError, match="Collection marker has no printed day"):
+        _marked_parser(allow_unmarked_missing_days=True, day_font_size=(9, 14))(
+            response
+        )
+
+
+def _sunday_first_calendar_pdf(year=2026, marked=(1, 5)):
+    """A complete calendar whose weekday columns start on Sunday."""
+    import calendar
+    from io import BytesIO
+
+    from pypdf import PdfWriter
+    from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
+
+    writer = PdfWriter()
+    font = writer._add_object(
+        DictionaryObject(
+            {
+                NameObject("/Type"): NameObject("/Font"),
+                NameObject("/Subtype"): NameObject("/Type1"),
+                NameObject("/BaseFont"): NameObject("/Helvetica"),
+            }
+        )
+    )
+    for month, name in enumerate(_MARKED_MONTHS, 1):
+        page = writer.add_blank_page(width=220, height=800)
+        page[NameObject("/Resources")] = DictionaryObject(
+            {NameObject("/Font"): DictionaryObject({NameObject("/F1"): font})}
+        )
+        commands = []
+
+        def text(value, x, y, color="0 0 0", output_commands=commands):
+            output_commands.append(f"BT /F1 9 Tf {color} rg {x} {y} Td ({value}) Tj ET")
+
+        text(f"YEAR {year}", 20, 760)
+        text(name, 20, 700)
+        for column, label in enumerate(("Su", "Mo", "Tu", "We", "Th", "Fr", "Sa")):
+            text(label, 20 + 20 * column, 680)
+        for week, days in enumerate(
+            calendar.Calendar(6).monthdayscalendar(year, month)
+        ):
+            for column, day in enumerate(days):
+                if not day:
+                    continue
+                x, y = 20 + 20 * column, 660 - 20 * week
+                marked_here = (month, day) == marked
+                if marked_here:
+                    commands.append(f"q 0 0 0 rg {x - 2} {y - 4} 16 14 re f Q")
+                    commands.append(f"q 1 0 0 RG 2 w {x - 2} {y - 4} 16 14 re S Q")
+                text(day, x, y, "1 1 1" if marked_here else "0 0 0")
+        stream = DecodedStreamObject()
+        stream.set_data("\n".join(commands).encode("ascii"))
+        page[NameObject("/Contents")] = writer._add_object(stream)
+    output = BytesIO()
+    writer.write(output)
+    return output.getvalue()
+
+
+def test_marked_pdf_reads_a_sunday_first_grid_when_the_offset_is_set():
+    from waste_collection_schedule.service.MarkedPdfCalendar import (
+        MarkedPdfCalendarParser,
+    )
+
+    parser = MarkedPdfCalendarParser(
+        months=_MARKED_MONTHS,
+        weekdays=("Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"),
+        year_pattern=r"YEAR (20\d{2})",
+        alignment="left",
+        weekday_offset=1,
+        colors={
+            "general": ((0, 0, 0),),
+            "organic": ((1, 0, 0),),
+        },
+    )
+    response = SimpleNamespace(content=_sunday_first_calendar_pdf())
+    rows = parser(response)
+    assert [(r["date"], r["type"]) for r in rows] == [
+        (D(2026, 1, 5), "general"),
+        (D(2026, 1, 5), "organic"),
+    ]
+
+
+def _separation_pdf(alternate, c0, c1, exponent, commands):
+    from io import BytesIO
+
+    from pypdf import PdfWriter
+    from pypdf.generic import (
+        ArrayObject,
+        DecodedStreamObject,
+        DictionaryObject,
+        FloatObject,
+        NameObject,
+        NumberObject,
+    )
+
+    writer = PdfWriter()
+    page = writer.add_blank_page(width=200, height=200)
+    function = DictionaryObject(
+        {
+            NameObject("/FunctionType"): NumberObject(2),
+            NameObject("/Domain"): ArrayObject([NumberObject(0), NumberObject(1)]),
+            NameObject("/C0"): ArrayObject([FloatObject(v) for v in c0]),
+            NameObject("/C1"): ArrayObject([FloatObject(v) for v in c1]),
+            NameObject("/N"): FloatObject(exponent),
+        }
+    )
+    page[NameObject("/Resources")] = DictionaryObject(
+        {
+            NameObject("/ColorSpace"): DictionaryObject(
+                {
+                    NameObject("/CS0"): ArrayObject(
+                        [
+                            NameObject("/Separation"),
+                            NameObject("/Spot"),
+                            NameObject(alternate),
+                            function,
+                        ]
+                    )
+                }
+            )
+        }
+    )
+    stream = DecodedStreamObject()
+    stream.set_data(commands.encode("ascii"))
+    page[NameObject("/Contents")] = writer._add_object(stream)
+    output = BytesIO()
+    writer.write(output)
+    return output.getvalue()
+
+
+def _content_operators(data):
+    from io import BytesIO
+
+    from pypdf import PdfReader
+
+    page = PdfReader(BytesIO(data)).pages[0]
+    return [
+        (list(operands), operator)
+        for operands, operator in page.get_contents().operations
+    ]
+
+
+def test_separation_colors_leave_a_non_cmyk_alternate_untouched():
+    from waste_collection_schedule.service.SeparationColors import (
+        resolve_separation_colors,
+    )
+
+    data = _separation_pdf("/DeviceRGB", [0.0] * 3, [1.0, 0.0, 0.0], 1, "/CS0 cs 1 scn")
+    assert resolve_separation_colors(data) == data
+
+
+def test_separation_colors_apply_the_tint_function_c0_and_exponent():
+    from waste_collection_schedule.service.SeparationColors import (
+        resolve_separation_colors,
+    )
+
+    data = _separation_pdf(
+        "/DeviceCMYK", [0.1, 0.2, 0.3, 0.4], [0.5, 0.6, 0.7, 0.8], 2, "/CS0 cs 0.5 scn"
+    )
+    operators = _content_operators(resolve_separation_colors(data))
+    cmyk = [operands for operands, operator in operators if operator == b"k"]
+    assert len(cmyk) == 1
+    assert [float(v) for v in cmyk[0]] == pytest.approx([0.2, 0.3, 0.4, 0.5])
+
+
+def test_separation_colors_rewrite_every_tint_of_the_same_colour_space():
+    from waste_collection_schedule.service.SeparationColors import (
+        resolve_separation_colors,
+    )
+
+    data = _separation_pdf(
+        "/DeviceCMYK", [0.0] * 4, [1.0, 0.5, 0.0, 0.25], 1, "/CS0 cs 1 scn 0.5 scn"
+    )
+    operators = _content_operators(resolve_separation_colors(data))
+    assert not [operator for _, operator in operators if operator == b"scn"]
+    cmyk = [
+        [float(v) for v in operands]
+        for operands, operator in operators
+        if operator == b"k"
+    ]
+    assert cmyk == [
+        pytest.approx([1.0, 0.5, 0.0, 0.25]),
+        pytest.approx([0.5, 0.25, 0.0, 0.125]),
+    ]
+
+
+def test_separation_colors_stop_rewriting_tints_after_a_gray_or_rgb_fill():
+    from waste_collection_schedule.service.SeparationColors import (
+        resolve_separation_colors,
+    )
+
+    data = _separation_pdf(
+        "/DeviceCMYK",
+        [0.0] * 4,
+        [1.0, 0.0, 0.0, 0.0],
+        1,
+        "/CS0 cs 1 scn 0 g 0.5 sc 0 0 1 rg 0.25 scn /CS0 CS 1 SCN 0 G 0.5 SC",
+    )
+
+    def operands_of(operands):
+        try:
+            return [float(v) for v in operands]
+        except (TypeError, ValueError):
+            return [str(v) for v in operands]
+
+    pairs = [
+        (operands_of(operands), operator)
+        for operands, operator in _content_operators(resolve_separation_colors(data))
+    ]
+    assert pairs == [
+        (["/CS0"], b"cs"),
+        ([1.0, 0.0, 0.0, 0.0], b"k"),
+        ([0.0], b"g"),
+        ([0.5], b"sc"),
+        ([0.0, 0.0, 1.0], b"rg"),
+        ([0.25], b"scn"),
+        (["/CS0"], b"CS"),
+        ([1.0, 0.0, 0.0, 0.0], b"K"),
+        ([0.0], b"G"),
+        ([0.5], b"SC"),
+    ]
 
 
 def _recorded_pdf_response(module, case):
@@ -3446,6 +4030,28 @@ def test_eko_region_outlined_table_keeps_ash_and_seasonal_collection_changes():
     assert (D(2026, 11, 9), "Zmieszane odpady komunalne") not in rows
 
 
+def test_sidebar_line_ending_in_a_dash_is_not_part_of_a_district() -> None:
+    # Szeged 6728: "(Baktó–" / "Béketelep –" / "Kombinált köz)" beside the rows.
+    import cassette
+    from fixtures_support import fixture_path
+    from waste_collection_schedule.service.HuCalendarGrid import read_document
+
+    path = Path(fixture_path("szegedihulladek_hu", "Szeged 6728 Baktó"))
+    recorded = json.loads(path.read_text())["interactions"]
+    item = next(item for item in recorded if "/media/" in item["url"])
+    response = cassette.CassetteResponse(item)
+    layout = parsers.PdfWordLayoutParser(include_strokes=True)(response)[0]
+    document = read_document(layout, "")
+    assert document.unsupported is None
+    green = {g for _when, kind, g in document.rows if kind == "Zöldhulladék"}
+    assert green == {
+        "Baktó",
+        "Baktói kiskertek, Béketelep",
+        "Kombinált köz",
+        "Gyula telep, Bajai út",
+    }
+
+
 def test_eko_region_unknown_outlined_glyphs_fail_instead_of_dropping_days(monkeypatch):
     from waste_collection_schedule.service import EkoRegionCalendar
 
@@ -3629,6 +4235,24 @@ def test_marker_calendar_symbol_text_keeps_only_the_symbols_of_the_value(
     assert read(bezirk=bezirk) == [(D(2026, 1, day), "Bin") for day in days]
 
 
+def test_dunanett_nagyvenyim_follows_the_2027_article_to_its_pdf() -> None:
+    import cassette
+    from waste_collection_schedule.source.dunanett_hu import Source
+
+    path = Path(__file__).parent / "fixtures/dunanett_hu/nagyvenyim.json"
+    with freeze_time("2026-12-31"), cassette.replaying(str(path)):
+        entries = Source(municipality="Nagyvenyim").fetch()
+    days: dict[str, list[datetime.date]] = {}
+    for entry in entries:
+        if entry.date.year == 2027:
+            days.setdefault(entry.type, []).append(entry.date)
+    assert {day.weekday() for day in days["General Waste"]} == {0}
+    assert len(days["General Waste"]) == 52
+    # As printed: "7,21 - - 28 26 23 21 18 15 27 24 -".
+    printed = "1-7 1-21 4-28 5-26 6-23 7-21 8-18 9-15 10-27 11-24".split()
+    assert [f"{d.month}-{d.day}" for d in sorted(days["Garden Waste"])] == printed
+
+
 def test_marker_calendar_symbol_text_is_not_read_as_a_day_number(monkeypatch):
     # "12" inside the symbols would be a day number (and a district's own
     # number) if it were taken as an anchor beside day 5's symbols.
@@ -3698,6 +4322,36 @@ def test_marker_calendar_symbol_text_cannot_be_used_with_cell_placement():
     with pytest.raises(ValueError, match="symbol_text"):
         MarkerCalendarParser([], placement="cell", symbol_text="bezirk")
     MarkerCalendarParser([], placement="below", symbol_text="bezirk")
+
+
+def test_deponia_reads_the_later_street_entry_before_the_old_one() -> None:
+    from waste_collection_schedule.source.deponia_hu import (
+        _Form,
+        _later_entry,
+        _pdf_urls,
+    )
+
+    state = _Form(
+        {},
+        {},
+        "1",
+        "b",
+        streets=(
+            ("1", "Ady utca"),
+            ("2", "Ady utca 2027-től"),
+            ("3", "Bem utca"),
+            ("4", "Bem József utca 2027-től"),
+        ),
+    )
+    assert _later_entry(state, "Ady utca") == "2"
+    assert _later_entry(state, "Ady utca 2027-től") == ""
+    assert _later_entry(state, "Bem utca") == ""
+    chosen = state._replace(links=("old2026.pdf",))
+    with freeze_time("2026-12-31"):
+        assert _pdf_urls(
+            SimpleNamespace(params={}),
+            (None, state, chosen, ["new2027.pdf"], None),
+        ) == ["old2026.pdf", "new2027.pdf"]
 
 
 def _layout_items(pages):
@@ -3818,6 +4472,53 @@ def test_artwork_is_removed_around_the_text_only(content, stripped):
     assert _without_artwork(content) == (content if stripped is None else stripped)
 
 
+def test_street_spelled_differently_in_the_lists_of_one_calendar_is_one() -> None:
+    from waste_collection_schedule.service.HuCalendarGrid import _Entry, _spellings
+
+    def lists(**names: list[str]) -> dict[str, list[_Entry]]:
+        return {
+            kind: [_Entry(name, frozenset({0}), False) for name in listed]
+            for kind, listed in names.items()
+        }
+
+    ozd = lists(
+        mixed=["Mekcsey István út", "Gál völgye út", "Muskátli utca", "Nap utca"],
+        selective=["Mekcsey István út", "Muskátli út", "Nefelejcs utca"],
+        green=["Mekcsey út", "Gálvölgye út", "Muskátli utca", "Nefelejts utca"],
+    )
+    assert _spellings(ozd, "Mekcsey út") == {
+        "mixed": "Mekcsey István út",
+        "selective": "Mekcsey István út",
+    }
+    assert _spellings(ozd, "gal volgye ut") == {"green": "Gálvölgye út"}
+    assert _spellings(ozd, "Muskátli út") == {
+        "mixed": "Muskátli utca",
+        "green": "Muskátli utca",
+    }
+    assert _spellings(ozd, "Nefelejcs utca") == {"green": "Nefelejts utca"}
+    assert _spellings(ozd, "Nincsilyen utca") == {}
+    # One list prints both, or two names could be meant: they stay apart.
+    two = lists(mixed=["Géza út", "Géza utca"], green=["Géza utca"])
+    assert _spellings(two, "Géza út") == {}
+    both = lists(mixed=["Petőfi út"], green=["Petőfi Sándor út", "Petőfi utca"])
+    assert _spellings(both, "Petőfi út") == {}
+    # Other places of the name.
+    apart = lists(mixed=["Rózsadombi utca"], green=["Rózsadombi főút", "Rózsa tér"])
+    assert _spellings(apart, "Rózsadombi utca") == {}
+    stairs = lists(mixed=["Sziklástető 1"], green=["Sziklástető 2"])
+    assert _spellings(stairs, "Sziklástető 1") == {}
+    # A part's day is not the whole street's.
+    part = lists(mixed=[], green=["Kandó Kálmán utca"])
+    part["mixed"] = [_Entry("Kandó Kálmán út egy része", frozenset({0}), True)]
+    assert _spellings(part, "Kandó Kálmán utca") == {}
+    # Split by house numbers, the street is listed: no other name stands for it.
+    split = lists(mixed=["Petőfi Sándor utca"], green=["Petőfi utca"])
+    split["mixed"].append(
+        _Entry("Petőfi utca 1-20", frozenset({1}), True, plain="Petőfi utca")
+    )
+    assert _spellings(split, "Petőfi utca") == {}
+
+
 def test_text_pages_read_like_pypdfs():
     from io import BytesIO
 
@@ -3927,6 +4628,116 @@ def test_a_missing_hungarian_district_suggests_complete_answers(rows, offered):
         assert grid.choose_districts(dated, answer)
 
 
+def test_a_hungarian_district_under_two_names_is_chosen_as_one() -> None:
+    from waste_collection_schedule.exceptions import (
+        SourceArgumentRequiredWithSuggestions,
+    )
+    from waste_collection_schedule.service import HuCalendarGrid as grid
+
+    # Sárhida's narrow streets: "szűk utcák" in the table, another form below it.
+    rows = [
+        (D(2027, 1, 4), grid.SELECTIVE, "Sárhida"),
+        (D(2027, 1, 5), grid.SELECTIVE, "szűk utcák"),
+        (D(2027, 1, 6), grid.MIXED, "Normál utcákban"),
+        (D(2027, 1, 7), grid.MIXED, "Szűk utcákban"),
+    ]
+    right = ["Sárhida; Normál utcákban", "szűk utcák; Szűk utcákban"]
+    with pytest.raises(SourceArgumentRequiredWithSuggestions) as missing:
+        grid.choose_districts(rows, None)
+    assert sorted(missing.value.suggestions) == right
+    for answer in right:
+        assert len(grid.choose_districts(rows, answer)) == 2
+    for wrong in ("Sárhida; Szűk utcákban", "szűk utcák; Normál utcákban"):
+        with pytest.raises(SourceArgumentRequiredWithSuggestions):
+            grid.choose_districts(rows, wrong)
+
+
+@pytest.mark.parametrize("prefix", ["Vasvár", ""])
+def test_a_hungarian_row_naming_the_settlement_alone_is_everybodys(prefix):
+    from waste_collection_schedule.parsers import PdfTextFragment, PdfWordLayout
+    from waste_collection_schedule.service import HuCalendarGrid as grid
+
+    def word(x: float, y: float, text: str) -> PdfTextFragment:
+        return PdfTextFragment(page=0, text=text, x=x, y=y)
+
+    months = (
+        "Január Február Március Április Május Június Július Augusztus "
+        "Szeptember Október November December"
+    ).split()
+    words = [word(70, 213, "Település"), word(135, 220, "Hulladék")]
+    words.append(word(135, 207, "típusa"))
+    words += [word(200 + 50 * i, 213, month) for i, month in enumerate(months)]
+    # A table of bare lines: no cell or ruled line bounds a row.
+    for y, names, kind in (
+        (190, [(196, prefix), (182, "KELET")], "Szelektív"),
+        (165, [(171, prefix), (157, "NYUGAT")], "Szelektív"),
+        (139, [(139, "Vasvár")], "Zöldhulladék"),
+    ):
+        words += [word(70, at, name) for at, name in names if name]
+        words.append(word(135, y, kind))
+        words += [word(200 + 50 * i, y, "11") for i in range(12)]
+    title = word(60, 300, "2027. évi hulladéknaptár – Vasvár")
+    document = grid.read_document(
+        PdfWordLayout(lines=[title, *words], words=words, vectors=[]), "Vasvár"
+    )
+    if prefix:
+        assert document.unsupported is None
+        green = [g for _when, kind, g in document.rows if kind == grid.GREEN]
+        assert green == [""] * 12
+    else:
+        # "KELET" alone: the row may hold a part of a name, so it stays unclear.
+        assert document.unsupported
+
+
+def _zkn_fetch(failing: str, municipality: str = "Alibánfa") -> list[str]:
+    """What the merged retriever fetches with one site (or file) not answering."""
+    from waste_collection_schedule.source.zkn_hu import Source
+
+    zkn = '<a href="/images/telepules26/alibanfa.pdf">ALIBÁNFA</a>'
+    zalaispa = (
+        "<table><tr><td><a href='x'>Alibánfa hulladékszállítási naptár 2027</a></td>"
+        "<td><a href='/alibanfa_2027.pdf'>PDF</a></td></tr></table>"
+    )
+
+    def get(url: str, **_: object) -> SimpleNamespace:
+        if failing and failing in url:
+            raise ConnectionError(url)
+        page = zkn if "hulladeknaptarak" in url else zalaispa
+        body = b"%PDF" if url.endswith(".pdf") else page.encode()
+        return SimpleNamespace(
+            url=url, content=body, text=page, raise_for_status=lambda: None
+        )
+
+    source = SimpleNamespace(
+        params={"municipality": municipality}, session=SimpleNamespace(get=get)
+    )
+    return [response.url for response in Source.retrieve(source)]
+
+
+@freeze_time("2026-12-31")
+def test_zkn_reads_both_sites_and_survives_either() -> None:
+    old = "https://www.zkn.hu/images/telepules26/alibanfa.pdf"
+    new = "https://www.zalaispa.hu/alibanfa_2027.pdf"
+    assert _zkn_fetch("") == [old, new]
+    for failing in ("zkn.hu/index.php", "telepules26"):
+        assert _zkn_fetch(failing) == [new]
+    for failing in ("zalaispa.hu/informaciok", "alibanfa_2027"):
+        assert _zkn_fetch(failing) == [old]
+    with pytest.raises(ConnectionError):
+        _zkn_fetch(".")
+    # A name missing from what could be read may be on the other list.
+    with pytest.raises(ConnectionError):
+        _zkn_fetch("zkn.hu/index.php", "Lenti")
+
+
+@freeze_time("2027-01-02")
+def test_zkn_does_not_fall_back_to_past_calendars_when_a_site_fails() -> None:
+    assert _zkn_fetch("") == ["https://www.zalaispa.hu/alibanfa_2027.pdf"]
+    # Only zkn.hu's calendar of 2026 is left: outdated, so the fetch fails.
+    with pytest.raises(ConnectionError):
+        _zkn_fetch("zalaispa.hu/informaciok")
+
+
 def test_mohu_budapest_leaves_out_a_date_off_the_weekday_it_names(caplog) -> None:
     from waste_collection_schedule.service.MohuBpCalendar import _checked
 
@@ -3959,6 +4770,196 @@ def test_mohu_budapest_lists_are_split_at_dashes_or_commas() -> None:
     ]
 
 
+def test_mohu_budapest_mixed_waste_day_of_a_street(caplog) -> None:
+    from waste_collection_schedule.service.MohuBpCalendar import Calendar
+
+    calendar = Calendar(
+        mixed_streets=[
+            ("Ág u.", 0),
+            ("Fő utca", 1),
+            ("Kossuth utca", 0),
+            ("Kossuth utca", 1),
+            ("Maros út (Ág utcáig)", 2),
+            ("Maros út (Ág utcától)", 3),
+        ]
+    )
+    assert calendar.mixed_weekday("Ág utca", None) == 0
+    # The selective waste's list splits the street, that of the mixed waste does not.
+    assert calendar.mixed_weekday("Fő utca (1-9. között)", None) == 1
+    assert calendar.mixed_weekday("Maros út (Ág utcáig)", None) == 2
+    assert not caplog.text
+    for street in ("Kossuth utca", "Maros út", "Maros út (vége)", "Nincs utca", None):
+        assert calendar.mixed_weekday(street, None) is None
+    calendar.mixed_days = {0, 1, 2, 3}
+    assert calendar.mixed_weekday("Kossuth utca", None) is None
+    assert "Kossuth utca under Hétfő, Kedd" in caplog.text
+    # Where the lists leave it open the weekday is chosen.
+    assert calendar.mixed_weekday("Kossuth utca", None, "kedd") == 1
+    with pytest.raises(SourceArgumentNotFoundWithSuggestions) as error:
+        calendar.mixed_weekday("Kossuth utca", None, "Péntek")
+    assert "Kedd" in error.value.suggestions
+
+
+@pytest.mark.parametrize(
+    ("selective", "mixed", "day"),
+    [
+        ("Klisovácz utca", "Klisovác u.", 1),
+        ("Toboz út", "Toboz u.", 1),
+        ("Csokonai Mihály utca", "Csokonai M. u.", 1),
+        ("Bem József utca", "Bem u.", 1),
+        ("Alsó vár utca", "Alsóvár u.", 1),
+        ("Püspök sor", "Püspöksor u.", 1),
+        ("Piapcs utca", "Pipacs u.", 1),
+        ("Szüret utca alsó része", "Szüret u.", 1),
+        ("Vár köz", "Vár u.", None),
+        ("Ábrány utca", "Bárány u.", None),
+        ("Moha utca", "Toba utca", None),
+        ("Radnóti Miklós utca", "Kós Miklós utca", None),
+    ],
+)
+def test_mohu_budapest_streets_spelled_differently_are_paired(
+    selective, mixed, day
+) -> None:
+    from waste_collection_schedule.service.MohuBpCalendar import Calendar
+
+    calendar = Calendar(streets=[(selective, "")], mixed_streets=[(mixed, 1)])
+    assert calendar.mixed_weekday(selective, None) == day
+    # Not where the other name is a street of its own, or fits two streets.
+    calendar.streets.append((mixed, ""))
+    if day is not None and "része" not in selective:
+        assert calendar.mixed_weekday(selective, None) is None
+
+
+def test_mohu_budapest_a_name_that_fits_two_streets_is_not_paired() -> None:
+    from waste_collection_schedule.service.MohuBpCalendar import Calendar
+
+    calendar = Calendar(
+        streets=[("Bem József utca", ""), ("Bem Apó utca", "")],
+        mixed_streets=[("Bem u.", 1)],
+    )
+    assert calendar.mixed_weekday("Bem József utca", None) is None
+
+
+@pytest.mark.parametrize(
+    "answer",
+    [{"status": 404}, {"content_b64": "PGh0bWw+PC9odG1sPg=="}],
+    ids=["not found", "not a PDF"],
+)
+def test_mohu_budapest_survives_without_the_old_street_lists(
+    tmp_path: Path, answer: dict
+) -> None:
+    from waste_collection_schedule.source.mohu_agglomeracio_hu import Source
+
+    from tests.cassette import replaying
+
+    recorded = Path("tests/fixtures/mohu_agglomeracio_hu/budakal_sz.json")
+    cassette = json.loads(recorded.read_text(encoding="utf-8"))
+    [old] = [i for i in cassette["interactions"] if "_2025_II.pdf" in i["url"]]
+    old.update(answer)
+    broken = tmp_path / "broken.json"
+    broken.write_text(json.dumps(cassette), encoding="utf-8")
+
+    def dates(path: Path) -> dict[str, set[datetime.date]]:
+        with replaying(str(path)):
+            found = Source(**Source.TEST_CASES["Budakalász"]).fetch()
+        types = {entry.type for entry in found}
+        return {t: {e.date for e in found if e.type == t} for t in types}
+
+    whole = dates(recorded)
+    assert whole.pop("General Waste")
+    assert dates(broken) == whole
+
+
+def test_mohu_budapest_sector_is_checked_in_the_latest_calendar_only(
+    monkeypatch,
+) -> None:
+    from waste_collection_schedule.service import MohuBpCalendar as mohu
+
+    def read(layout, year: int):
+        # The round moved from Monday to Tuesday.
+        day, monday = {2026: (0, D(2026, 5, 4)), 2027: (1, D(2027, 5, 3))}[year]
+        calendar = mohu.Calendar(mixed_days={day, 4})
+        calendar.rounds[""] = {(monday, mohu.SELECTIVE)}
+        return calendar
+
+    monkeypatch.setattr(mohu, "read_calendar", read)
+    monkeypatch.setattr(mohu.CalendarParser, "_layout", lambda self, item: [item])
+    pages = [SimpleNamespace(url=f"/2000_Naptár{year}.pdf") for year in (2026, 2027)]
+
+    def parsed(sector: str) -> list[datetime.date]:
+        params = {"street": "Fő utca", "district": None, "waste_sector": sector}
+        events = mohu.CalendarParser()(pages, SimpleNamespace(params=params))
+        assert sum(event.title == mohu.SELECTIVE for event in events) == 2
+        return [event.date for event in events if event.title == mohu.MIXED]
+
+    assert {date.year for date in parsed("Kedd")} == {2027}
+    assert {date.year for date in parsed("Péntek")} == {2026, 2027}
+    with pytest.raises(SourceArgumentNotFoundWithSuggestions):
+        parsed("Hétfő")
+
+
+def _mohu_words(*lines: tuple[float, list[tuple[float, str]]]):
+    from waste_collection_schedule.parsers import PdfTextFragment
+
+    return [
+        PdfTextFragment(text=text, x=x + 40 * i, y=y, page=0)
+        for y, texts in lines
+        for x, words in texts
+        for i, text in enumerate(words.split())
+    ]
+
+
+def test_mohu_budapest_mixed_waste_table_is_read_between_its_rules() -> None:
+    from waste_collection_schedule.parsers import PdfVector
+    from waste_collection_schedule.service.MohuBpCalendar import _mixed_cells
+
+    words = _mohu_words(
+        (110, [(20, "NAPJA"), (120, "UTCA")]),
+        (90, [(120, "Ág u. - Fő")]),
+        (80, [(20, "Hétfő"), (120, "u. - Zöld köz")]),
+        (60, [(20, "Kedd"), (120, "Alma u.")]),
+        (50, [(120, "- Zab u.")]),
+    )
+    rules = [PdfVector(0, 10, y, 700, y, None, None) for y in (40, 70, 100, 120)]
+    assert sorted(_mixed_cells(words, rules)) == [
+        ("Alma u.", 1),
+        ("Fő u.", 0),
+        ("Zab u.", 1),
+        ("Zöld köz", 0),
+        ("Ág u.", 0),
+    ]
+
+
+def test_mohu_budapest_mixed_waste_day_in_or_beside_a_list() -> None:
+    from waste_collection_schedule.service.MohuBpCalendar import _mixed_of
+
+    beside = [
+        _mohu_words((90, [(20, "Ady utca"), (500, "minden hét"), (620, "SZERDAI")])),
+        _mohu_words((80, [(20, "Fő utca"), (510, "KEDD")])),
+    ]
+    assert _mixed_of("FÓT II. körzet - kommunális hulladék Szerda", beside) == 2
+    assert _mixed_of("NAGYTARCSA II. körzet", beside) == 1
+    assert _mixed_of("NAGYTARCSA II. körzet", beside[1:]) is None
+
+
+@pytest.mark.parametrize(
+    ("days", "expected"),
+    [({0, 1}, {"I. körzet": 0, "II. körzet": 1}), ({0, 2}, {})],
+)
+def test_mohu_budapest_mixed_waste_lists_have_the_named_days(days, expected) -> None:
+    from waste_collection_schedule.service.MohuBpCalendar import Calendar, _check_mixed
+
+    calendar = Calendar(mixed_rounds={"I. körzet": 0, "II. körzet": 1})
+    calendar.rounds.update({"I. körzet": set(), "II. körzet": set()})
+    _check_mixed(calendar, days)
+    assert calendar.mixed_rounds == expected
+    town = Calendar()
+    _check_mixed(town, days)
+    assert town.mixed is None
+    _check_mixed(town, {3})
+    assert town.mixed == 3
+
+
 @freeze_time("2026-12-29")
 def test_mohu_budapest_links_are_this_year_and_next_of_the_settlement() -> None:
     from waste_collection_schedule.service.MohuBpCalendar import calendar_links
@@ -3970,12 +4971,20 @@ def test_mohu_budapest_links_are_this_year_and_next_of_the_settlement() -> None:
             "2117_Hulladéknaptár_2026_Isaszeg",
             "2027_Hulladéknaptár_2026_Dömös_mod1218",
             "Dömös_HulladéknaptárFIN_2025_II",
+            "2011_Budakalász_Hulladéknaptár2027",
+            "Budakalász_HulladéknaptárFIN_2025_II",
+            "Hulladéknaptár Budakalász 2025",
         )
     )
     response = SimpleNamespace(text=page, content=page.encode(), url="")
     assert calendar_links(response, municipality="domos") == [
         "https://mohubudapest.hu/media/2027_Hulladéknaptár_2026_Dömös_mod1218.pdf",
         "https://mohubudapest.hu/media/2027_Dömös_Hulladéknaptár2027.pdf",
+    ]
+    # Its calendar of 2025 is the last with the streets of the mixed waste.
+    assert calendar_links(response, municipality="Budakalász") == [
+        "https://mohubudapest.hu/media/Budakalász_HulladéknaptárFIN_2025_II.pdf",
+        "https://mohubudapest.hu/media/2011_Budakalász_Hulladéknaptár2027.pdf",
     ]
 
 
@@ -3995,6 +5004,14 @@ def _stkh_lists(**streets: dict[str, set[str]]):
         for name in sorted(set().union(*by_name.values()))
     ]
     return stkh.Calendar(rows, lists)
+
+
+def test_dtkh_vecses_suspended_day_moves_within_its_year() -> None:
+    from waste_collection_schedule.service.DtkhTownCalendar import _next_working_days
+
+    fridays = [D(2027, 1, 1), D(2027, 1, 8), D(2027, 12, 31)]
+    suspended = {D(2027, 1, 1), D(2027, 12, 31)}
+    assert _next_working_days(fridays, suspended) == [D(2027, 1, 4), D(2027, 1, 8)]
 
 
 def test_stkh_streets_are_paired_across_lists_that_spell_them_differently() -> None:
@@ -4097,6 +5114,42 @@ def test_stkh_links_are_this_half_year_and_next_year_without_bulky_waste() -> No
         f"{base}/acsad-2026-felev-2.pdf",
         f"{base}/1_Acsad_Hulladeknaptar2027.pdf",
     ]
+
+
+def _aksd_debrecen(street: str) -> set:
+    from waste_collection_schedule.source.aksd_hu import Source
+
+    streets = [
+        {"label": "Sas utca", "options": {"black": ["Hétfő"]}},
+        {"label": "Sás utca", "options": {"black": ["Péntek"]}},
+    ]
+    response = SimpleNamespace(
+        text="const wasteCalendarStreets = " + json.dumps(streets) + ";\n",
+        holiday_page="<p>mely alól a január 1., illetve Debrecenben az augusztus "
+        "20. is kivételt képez. Az ezen napokon elmaradó szállítást a "
+        "legközelebbi szombati napon pótoljuk (hétfő, kedd: megelőző szombat / "
+        "szerda, csütörtök, péntek: soron következő szombat).</p>",
+    )
+    source = Source(street=street)
+    rows = source.preprocess(source.parse(response, source), source)
+    return {day for day, _kind in rows}
+
+
+def test_aksd_takes_the_street_with_the_same_accents() -> None:
+    with freeze_time("2027-02-01"):
+        assert D(2027, 2, 5) in _aksd_debrecen("Sás utca")
+        assert D(2027, 2, 1) in _aksd_debrecen("sas utca")
+
+
+def test_aksd_makes_up_the_two_holidays_on_saturday() -> None:
+    with freeze_time("2027-01-02"):
+        days = _aksd_debrecen("Sás utca")
+        # 1 January is past, its Saturday is today.
+        assert D(2027, 1, 2) in days
+        assert D(2027, 8, 21) in days and D(2027, 8, 20) not in days
+    with freeze_time("2029-08-01"):
+        # A Monday holiday is made up the Saturday before.
+        assert D(2029, 8, 18) in _aksd_debrecen("Sas utca")
 
 
 def _aksd_days(case: str) -> dict[str, set[datetime.date]]:
@@ -4382,3 +5435,62 @@ def test_bulky_days_need_a_calendar() -> None:
     from waste_collection_schedule.service.HuBulkyDays import bulky_days
 
     assert bulky_days("Fő utca péntek\n2027. március 20.\n") is None
+
+
+def _gyal_slides(mixed_days: str) -> bytes:
+    """Two rounds in the layout of Gyál's presentation."""
+    a = 'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"'
+
+    def paragraph(text: str) -> str:
+        return f"<a:p><a:r><a:t>{text}</a:t></a:r></a:p>"
+
+    def table(rows: list[list[str]]) -> str:
+        return (
+            "<a:tbl>"
+            + "".join(
+                "<a:tr>"
+                + "".join(f"<a:tc>{paragraph(cell)}</a:tc>" for cell in row)
+                + "</a:tr>"
+                for row in rows
+            )
+            + "</a:tbl>"
+        )
+
+    slide = (
+        f"<root {a}>"
+        + paragraph("2027. évi hulladéknaptár - Gyál")
+        + paragraph(f"Vegyes hulladékgyűjtési nap: {mixed_days}")
+        + table([["Péntek I: Bacsó B. u."], ["Péntek II: Bem J. u."]])
+        + table(
+            [
+                ["Péntek I.:", "szelektív", "8.;22", *[""] * 11],
+                ["Péntek II.:", "szelektív", "01.,15.,29", *[""] * 11],
+            ]
+        )
+        + "</root>"
+    )
+    content = BytesIO()
+    with ZipFile(content, "w") as archive:
+        archive.writestr("ppt/slides/slide1.xml", slide)
+    return content.getvalue()
+
+
+def test_gyal_mixed_waste_is_weekly_on_the_weekday_of_the_round():
+    from waste_collection_schedule.service import DtkhTownCalendar as towns
+
+    def days(street: str, mixed_days: str, kind: str) -> list[datetime.date]:
+        rows = towns.town_rows(
+            _gyal_slides(mixed_days), {"city": "Gyál", "street": street}
+        )
+        assert rows is not None
+        return [date for date, type_ in rows if type_ == kind]
+
+    every_day = "Hétfő, Kedd, Szerda, \t\tCsütörtök, Péntek"
+    first = days("Bacsó B. u.", every_day, towns.MIXED)
+    # 1 January only where the calendar prints a collection on it.
+    assert first[0] == datetime.date(2027, 1, 8) and len(first) == 52
+    second = days("Bem J. u.", every_day, towns.MIXED)
+    assert second[0] == datetime.date(2027, 1, 1) and len(second) == 53
+    # Without the note on that weekday only the printed dates are given.
+    assert days("Bem J. u.", "Hétfő, Kedd", towns.MIXED) == []
+    assert len(days("Bem J. u.", "Hétfő, Kedd", towns.SELECTIVE)) == 3

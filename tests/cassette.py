@@ -55,6 +55,7 @@ from uuid import UUID
 import curl_cffi.requests as _cffi
 import requests
 import requests.sessions as _requests_sessions
+from curl_cffi.requests.exceptions import HTTPError
 from freezegun import freeze_time
 
 # How many requests each replayed cassette served off the loose method+url
@@ -274,7 +275,9 @@ class CassetteResponse:
 
     def raise_for_status(self) -> None:
         if self.status_code >= 400:
-            raise OSError(f"cassette response status {self.status_code}")
+            raise HTTPError(
+                f"cassette response status {self.status_code}", response=self
+            )
 
 
 def _requests_response(interaction: dict) -> requests.Response:

@@ -1,9 +1,9 @@
 """ZALAISPA Regionális Hulladékgazdálkodási és Környezetvédelmi Nonprofit Zrt. (western Hungary: Zala county and nearby).
 
-The collection schedule page lists every settlement in one table: the first
-cell names the calendar ("Alsóújlak hulladékszállítási naptár 2026"), the
-second links its PDF. The settlement and the year are read from that name; the
-PDF file names follow no fixed pattern, so the link in the row is used. Next
+The collection schedule page lists every settlement in one table
+(:mod:`~waste_collection_schedule.service.ZalaispaCalendars`). The settlement
+and the year are read from the calendar's name; the PDF file names follow no
+fixed pattern, so the link in the row is used. Next
 year's rows are picked up as soon as they are listed.
 
 The calendars are MOHU-template PDFs, read by
@@ -17,6 +17,11 @@ as a collection day (the PDFs print no further explanation). The last two also
 print a service period for holiday home owners (1 April to 30 September),
 which is not applied.
 
+The former ZKN settlements (see ``zkn_hu``) are listed too. Some of them need
+``district`` (Bocfölde, Csatár, Sárhida, Vasvár). Zalaegerszeg's days depend on
+the street, so ``street`` is required there; in Vasvár ``street`` (with
+``house_number`` where the two sides differ) adds the mixed waste dates.
+
 Keszthely's calendar describes the rounds in words ("páratlan hét csütörtök")
 with a street list instead of a month table. It is rejected with an argument
 error.
@@ -26,32 +31,29 @@ error.
 
 from __future__ import annotations
 
-import re
 from typing import Any, ClassVar, final
-from urllib.parse import urljoin
 
-from waste_collection_schedule import lookups, parsers, retrievers
+from waste_collection_schedule import lookups, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import district, municipality
+from waste_collection_schedule.config_params import (
+    district,
+    house_number,
+    municipality,
+    street,
+)
 from waste_collection_schedule.exceptions import SourceArgumentException
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.service import ZalaispaCalendars as zalaispa
 from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
 
-_CALENDARS_URL = (
-    "https://www.zalaispa.hu/informaciok/telepulesi-hulladekok-szallitasi-rendje"
-)
-# "Alsóújlak hulladékszállítási naptár 2026"
-_CALENDAR_NAME = re.compile(
-    r"^(.+?)\s+hulladékszállítási\s+naptár\s+(20\d\d)\b", re.IGNORECASE
-)
 # Calendars without a month table: rules in words and a street list.
 _RULE_TEXTS = {"keszthely"}
 
 
 def _calendars(response: Any, *_keys: Any, **params: Any) -> list[str]:
-    """The settlement's calendar PDFs: one table row per settlement and year."""
+    """The settlement's calendar PDFs from this year on."""
     wanted = params.get("municipality")
     if lookups.normalize_loose(wanted) in _RULE_TEXTS:
         raise SourceArgumentException(
@@ -59,31 +61,8 @@ def _calendars(response: Any, *_keys: Any, **params: Any) -> list[str]:
             f"The calendar of {wanted} gives the collection days as rules by "
             "street instead of a month table; it is not supported.",
         )
-    found: dict[str, dict[int, str]] = {}
-    for row in parsers.HtmlParser("table tr")(response):
-        anchors = row.select("a[href]")
-        name = next(
-            (
-                match
-                for anchor in anchors
-                if (match := _CALENDAR_NAME.search(anchor.get_text(" ", strip=True)))
-            ),
-            None,
-        )
-        pdf = next(
-            (
-                str(anchor["href"])
-                for anchor in anchors
-                if str(anchor["href"]).lower().split("?")[0].endswith(".pdf")
-            ),
-            None,
-        )
-        if name and pdf:
-            url = urljoin(str(response.url), pdf)
-            found.setdefault(name[1].strip(), {}).setdefault(int(name[2]), url)
-    if not found:
-        raise ValueError(f"no waste calendar linked on {response.url}")
-    return grid.current_calendars(found, wanted)
+    zalaispa.require_street(params)
+    return grid.current_calendars(zalaispa.listed_calendars(response), wanted)
 
 
 @final
@@ -106,14 +85,24 @@ class Source(BaseSource):
         "Döbröce": {"municipality": "dobroce"},
         "Hévíz": {"municipality": "Hévíz"},
         "Zalaszentgrót II.": {"municipality": "Zalaszentgrót", "district": "II."},
+        "Zalaegerszeg Ady Endre utca": {
+            "municipality": "Zalaegerszeg",
+            "street": "Ady Endre utca",
+        },
     }
 
     ERROR_TEST_CASES: ClassVar[dict] = {
         "Zalaszentgrót without district": {"municipality": "Zalaszentgrót"},
         "Keszthely (rules, no table)": {"municipality": "Keszthely"},
+        "Zalaegerszeg without street": {"municipality": "Zalaegerszeg"},
     }
 
-    PARAMS = (municipality(), district(optional=True))
+    PARAMS = (
+        municipality(),
+        district(optional=True),
+        street(optional=True),
+        house_number(optional=True),
+    )
 
     HOWTO: ClassVar[dict] = {
         "en": (
@@ -121,7 +110,14 @@ class Source(BaseSource):
             "https://www.zalaispa.hu/informaciok/telepulesi-hulladekok-szallitasi-rendje "
             "(accents optional, e.g. 'Alsóújlak'). Leave 'District' empty unless "
             "your town's calendar has several districts (Zalaszentgrót: 'I.' or "
-            "'II.', by the street list on the calendar). Hévíz, Balatongyörök and "
+            "'II.', by the street list on the calendar; Bocfölde and Csatár: 'Normál "
+            "utcákban' or 'Szűk utcákban'; Sárhida: 'Sárhida; Normál utcákban' or "
+            "'szűk utcák; Szűk utcákban'; Vasvár: 'KELET' or 'NYUGAT'). For "
+            "Zalaegerszeg enter 'Street' as printed in the calendar's street list "
+            "(e.g. 'Ady Endre utca'); this gives the days of family houses, not of "
+            "blocks of flats. In Vasvár 'Street' can replace 'District' and adds the "
+            "mixed waste dates of family houses; add 'House number' where the two "
+            "sides of the street differ. Hévíz, Balatongyörök and "
             "Vonyarcvashegy list mixed waste days by season; every weekday listed "
             "is included, also outside the service period that the last two "
             "print for holiday home owners (April to September). Keszthely "
@@ -134,7 +130,14 @@ class Source(BaseSource):
             "oldalon szerepel (az ékezetek elhagyhatók), például „Alsóújlak”. A "
             "„Körzet” mezőt csak akkor töltsd ki, ha a településed naptárában több "
             "körzet van (Zalaszentgrót: „I.” vagy „II.”, a naptárban lévő utcajegyzék "
-            "szerint). Hévíz, Balatongyörök és Vonyarcvashegy évszakonként adja meg a "
+            "szerint; Bocfölde és Csatár: „Normál utcákban” vagy „Szűk utcákban”; "
+            "Sárhida: „Sárhida; Normál utcákban” vagy „szűk utcák; Szűk utcákban”; "
+            "Vasvár: „KELET” vagy „NYUGAT”). Zalaegerszegen az „Utca” mezőt úgy töltsd "
+            "ki, ahogy a naptár utcajegyzékében áll, például „Ady Endre utca”: ez a "
+            "családi házak napjait adja, a társasházakét nem. Vasváron az „Utca” a "
+            "körzet helyett is megadható, és a családi házak vegyes hulladékának "
+            "dátumait is hozza; ha az utca két oldala eltér, a „Házszám” mezőt is "
+            "töltsd ki. Hévíz, Balatongyörök és Vonyarcvashegy évszakonként adja meg a "
             "vegyes hulladék napjait. A forrás minden felsorolt napot megjelenít, "
             "azon az időszakon kívül is, amelyet az utóbbi kettő a "
             "nyaralótulajdonosoknak ad meg (áprilistól szeptemberig). Keszthelyt a "
@@ -144,11 +147,11 @@ class Source(BaseSource):
     }
 
     retrieve = retrievers.FanOutRetriever(
-        prepare=retrievers.Lookup(_CALENDARS_URL, pick=_calendars),
+        prepare=retrievers.Lookup(zalaispa.CALENDARS_URL, pick=_calendars),
         targets=lambda source, urls: urls,
         fetch=retrievers.Request(lambda url, urls, **_: url),
     )
-    parse = grid.GridCalendarParser()
+    parse = grid.GridCalendarParser(street="street", house_number="house_number")
     transform = ICSTransformer(
         type_value_map={
             grid.MIXED: wt.GENERAL_WASTE,

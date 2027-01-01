@@ -4831,6 +4831,20 @@
           "strasse": "Az utca neve."
         }
       },
+      "cascade_confirm_gemeinde24_at": {
+        "title": "Forrás beállítása",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "gemeinde": "Település",
+          "strasse": "Utca"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "gemeinde": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "strasse": "Az utca neve."
+        }
+      },
       "args_ics_geminfo_app": {
         "title": "Forrás beállítása",
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
@@ -5078,6 +5092,27 @@
           "wasteTypes": "Hulladékfajták"
         },
         "data_description": {
+          "idCity": "A városod vagy településed.",
+          "idDistrict": "A körzeted vagy a településrész, ahol laksz.",
+          "idHouseNumber": "A házszámod.",
+          "idStreet": "Az utca neve.",
+          "wasteTypes": "Nem kötelező szűrő: a megjelenítendő hulladékfajták."
+        }
+      },
+      "cascade_confirm_abfall_io_graphql": {
+        "title": "Forrás beállítása",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "idCity": "Város",
+          "idDistrict": "Körzet",
+          "idHouseNumber": "Házszám",
+          "idStreet": "Utca",
+          "key": "API-kulcs",
+          "wasteTypes": "Hulladékfajták"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
           "idCity": "A városod vagy településed.",
           "idDistrict": "A körzeted vagy a településrész, ahol laksz.",
           "idHouseNumber": "A házszámod.",
@@ -6047,6 +6082,26 @@
           "house_number": "A házszámod.",
           "street": "Az utca neve."
         }
+      },
+      "args_purkersdorf_gv_at": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "restmuell": "Restmuell"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva."
+        }
+      },
+      "reconfigure_purkersdorf_gv_at": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "restmuell": "Restmuell"
+        },
+        "data_description": {}
       },
       "args_ics_traiskirchen_gv_at": {
         "title": "Forrás beállítása",
@@ -7069,6 +7124,29 @@
           "municipalite": "A település neve, ahogyan a szolgáltató weboldalán szerepel."
         }
       },
+      "args_mrcmontcalm_qc_ca": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "municipality": "Település"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel."
+        }
+      },
+      "reconfigure_mrcmontcalm_qc_ca": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "municipality": "Település"
+        },
+        "data_description": {
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel."
+        }
+      },
       "args_info_collectes_ca": {
         "title": "Forrás beállítása",
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
@@ -7694,6 +7772,17 @@
         },
         "data_description": {}
       },
+      "cascade_confirm_svozodpadu_eu": {
+        "title": "Forrás beállítása",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "city_id": "Városazonosító"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva."
+        }
+      },
       "args_ics_svoz_litovle_cz": {
         "title": "Forrás beállítása",
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
@@ -8009,6 +8098,25 @@
           "values": "A házszámod."
         }
       },
+      "cascade_confirm_affaldonline_dk": {
+        "title": "Forrás beállítása",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "city": "Város",
+          "municipality": "Település",
+          "split_bins": "Split Bins",
+          "street": "Utca",
+          "values": "Házszám"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "city": "A városod vagy településed.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "street": "Az utca neve.",
+          "values": "A házszámod."
+        }
+      },
       "args_perfectwaste_dk": {
         "title": "Forrás beállítása",
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
@@ -8227,6 +8335,29 @@
           "year_field": "Year Field"
         },
         "data_description": {}
+      },
+      "args_provas_dk": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "address": "Cím"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "address": "A teljes címed."
+        }
+      },
+      "reconfigure_provas_dk": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "address": "Cím"
+        },
+        "data_description": {
+          "address": "A teljes címed."
+        }
       },
       "args_renodjurs_dk": {
         "title": "Forrás beállítása",
@@ -10029,6 +10160,27 @@
           "f_id_strasse_hnr": "A házszámod."
         }
       },
+      "cascade_confirm_abfall_io": {
+        "title": "Forrás beállítása",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "f_abfallarten": "Hulladékfajták",
+          "f_id_bezirk": "Körzet",
+          "f_id_kommune": "Település",
+          "f_id_strasse": "Utca",
+          "f_id_strasse_hnr": "Házszám",
+          "key": "API-kulcs"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "f_abfallarten": "Nem kötelező szűrő: a megjelenítendő hulladékfajták.",
+          "f_id_bezirk": "A körzeted vagy a településrész, ahol laksz.",
+          "f_id_kommune": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "f_id_strasse": "Az utca neve.",
+          "f_id_strasse_hnr": "A házszámod."
+        }
+      },
       "args_abfall_havelland_de": {
         "title": "Forrás beállítása",
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
@@ -10647,6 +10799,22 @@
           "level_3": "Az utca neve."
         }
       },
+      "cascade_confirm_aw_harburg_de": {
+        "title": "Forrás beállítása",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "level_1": "Település",
+          "level_2": "Körzet",
+          "level_3": "Utca"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "level_1": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "level_2": "A körzeted vagy a településrész, ahol laksz.",
+          "level_3": "Az utca neve."
+        }
+      },
       "args_ics_awhas_de": {
         "title": "Forrás beállítása",
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
@@ -11014,6 +11182,22 @@
           "strasse": "Utca"
         },
         "data_description": {
+          "ort": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "stadtteil": "A körzeted vagy a településrész, ahol laksz.",
+          "strasse": "Az utca neve."
+        }
+      },
+      "cascade_confirm_abfallwirtschaft_sonneberg_de": {
+        "title": "Forrás beállítása",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "ort": "Település",
+          "stadtteil": "Körzet",
+          "strasse": "Utca"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
           "ort": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
           "stadtteil": "A körzeted vagy a településrész, ahol laksz.",
           "strasse": "Az utca neve."
@@ -11619,6 +11803,24 @@
           "strasse": "Az utca neve."
         }
       },
+      "cascade_confirm_ahe_de": {
+        "title": "Forrás beállítása",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "bezirk": "Körzet",
+          "city": "Település",
+          "hnr": "Házszám",
+          "strasse": "Utca"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "bezirk": "A körzeted vagy a településrész, ahol laksz.",
+          "city": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "hnr": "A házszámod.",
+          "strasse": "Az utca neve."
+        }
+      },
       "args_ahk_heidekreis_de": {
         "title": "Forrás beállítása",
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
@@ -11793,6 +11995,27 @@
           "strasse": "Az utca neve."
         }
       },
+      "cascade_confirm_app_abfallplus_de": {
+        "title": "Forrás beállítása",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "app_id": "App Id",
+          "bezirk": "Körzet",
+          "bundesland": "Tartomány",
+          "city": "Település",
+          "hnr": "Házszám",
+          "landkreis": "Megye",
+          "strasse": "Utca"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "bezirk": "A körzeted vagy a településrész, ahol laksz.",
+          "city": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "hnr": "A házszámod.",
+          "strasse": "Az utca neve."
+        }
+      },
       "args_buergerportal_de": {
         "title": "Forrás beállítása",
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
@@ -11924,6 +12147,21 @@
           "tour": "Tour"
         },
         "data_description": {
+          "gebiet": "A körzeted vagy a településrész, ahol laksz.",
+          "gemeinde": "A település neve, ahogyan a szolgáltató weboldalán szerepel."
+        }
+      },
+      "cascade_confirm_knittel_entsorgung_de": {
+        "title": "Forrás beállítása",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "gebiet": "Körzet",
+          "gemeinde": "Település",
+          "tour": "Tour"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
           "gebiet": "A körzeted vagy a településrész, ahol laksz.",
           "gemeinde": "A település neve, ahogyan a szolgáltató weboldalán szerepel."
         }
@@ -13488,6 +13726,20 @@
           "district": "A körzeted vagy a településrész, ahol laksz."
         }
       },
+      "cascade_confirm_cmcitymedia_de": {
+        "title": "Forrás beállítása",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "hpid": "Hpid",
+          "realmid": "Realmid"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "district": "A körzeted vagy a településrész, ahol laksz."
+        }
+      },
       "args_ceb_coburg_de": {
         "title": "Forrás beállítása",
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
@@ -13858,6 +14110,20 @@
           "street": "Utca"
         },
         "data_description": {
+          "city": "A városod vagy településed.",
+          "street": "Az utca neve."
+        }
+      },
+      "cascade_confirm_ekm_mittelsachsen_de": {
+        "title": "Forrás beállítása",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "city": "Város",
+          "street": "Utca"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
           "city": "A városod vagy településed.",
           "street": "Az utca neve."
         }
@@ -14450,6 +14716,20 @@
           "street": "Utca"
         },
         "data_description": {
+          "district": "A körzeted vagy a településrész, ahol laksz.",
+          "street": "Az utca neve."
+        }
+      },
+      "cascade_confirm_gelbe_tonne_muenchen_west_de": {
+        "title": "Forrás beállítása",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "street": "Utca"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
           "district": "A körzeted vagy a településrész, ahol laksz.",
           "street": "Az utca neve."
         }
@@ -16645,6 +16925,20 @@
           "strasse": "Az utca neve."
         }
       },
+      "cascade_confirm_abfall_neunkirchen_siegerland_de": {
+        "title": "Forrás beállítása",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "ort": "Körzet",
+          "strasse": "Utca"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "ort": "A körzeted vagy a településrész, ahol laksz.",
+          "strasse": "Az utca neve."
+        }
+      },
       "args_ics_awu_oberhavel_de": {
         "title": "Forrás beállítása",
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
@@ -17472,6 +17766,24 @@
           "f_id_strasse_hnr": "A házszámod."
         }
       },
+      "cascade_confirm_stadt_kerpen_de": {
+        "title": "Forrás beállítása",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "f_abfallarten": "Hulladékfajták",
+          "f_id_bezirk": "Körzet",
+          "f_id_strasse": "Utca",
+          "f_id_strasse_hnr": "Házszám"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "f_abfallarten": "Nem kötelező szűrő: a megjelenítendő hulladékfajták.",
+          "f_id_bezirk": "A körzeted vagy a településrész, ahol laksz.",
+          "f_id_strasse": "Az utca neve.",
+          "f_id_strasse_hnr": "A házszámod."
+        }
+      },
       "args_ics_koblenz_de": {
         "title": "Forrás beállítása",
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
@@ -17779,6 +18091,20 @@
           "strasse": "Utca"
         },
         "data_description": {
+          "ortsteil": "A körzeted vagy a településrész, ahol laksz.",
+          "strasse": "Az utca neve."
+        }
+      },
+      "cascade_confirm_waldeck_stadt_de": {
+        "title": "Forrás beállítása",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "ortsteil": "Körzet",
+          "strasse": "Utca"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
           "ortsteil": "A körzeted vagy a településrész, ahol laksz.",
           "strasse": "Az utca neve."
         }
@@ -19480,6 +19806,22 @@
           "street": "Az utca neve."
         }
       },
+      "cascade_confirm_collectviridis_hu": {
+        "title": "Forrás beállítása",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "municipality": "Település",
+          "street": "Utca"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "district": "A körzeted vagy a településrész, ahol laksz.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "street": "Az utca neve."
+        }
+      },
       "args_deponia_hu": {
         "title": "Forrás beállítása",
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
@@ -19937,7 +20279,8 @@
           "calendar_title": "Naptár neve",
           "district": "Körzet",
           "municipality": "Település",
-          "street": "Utca"
+          "street": "Utca",
+          "waste_sector": "Vegyes hulladék körzete"
         },
         "data_description": {
           "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
@@ -19953,7 +20296,8 @@
           "calendar_title": "Naptár neve",
           "district": "Körzet",
           "municipality": "Település",
-          "street": "Utca"
+          "street": "Utca",
+          "waste_sector": "Vegyes hulladék körzete"
         },
         "data_description": {
           "district": "A körzeted vagy a településrész, ahol laksz.",
@@ -20351,6 +20695,22 @@
           "street": "Az utca neve."
         }
       },
+      "cascade_confirm_ugyfelszolgalat_vertikalgroup_hu": {
+        "title": "Forrás beállítása",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "municipality": "Település",
+          "street": "Utca"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "district": "A körzeted vagy a településrész, ahol laksz.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "street": "Az utca neve."
+        }
+      },
       "args_vertikalgroup_hu": {
         "title": "Forrás beállítása",
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
@@ -20442,12 +20802,16 @@
         "data": {
           "calendar_title": "Naptár neve",
           "district": "Körzet",
-          "municipality": "Település"
+          "house_number": "Házszám",
+          "municipality": "Település",
+          "street": "Utca"
         },
         "data_description": {
           "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
           "district": "A körzeted vagy a településrész, ahol laksz.",
-          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel."
+          "house_number": "A házszámod.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "street": "Az utca neve."
         }
       },
       "reconfigure_zalaispa_hu": {
@@ -20456,11 +20820,15 @@
         "data": {
           "calendar_title": "Naptár neve",
           "district": "Körzet",
-          "municipality": "Település"
+          "house_number": "Házszám",
+          "municipality": "Település",
+          "street": "Utca"
         },
         "data_description": {
           "district": "A körzeted vagy a településrész, ahol laksz.",
-          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel."
+          "house_number": "A házszámod.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "street": "Az utca neve."
         }
       },
       "args_zhk_hu": {
@@ -21355,6 +21723,22 @@
           "street": "Az utca neve."
         }
       },
+      "cascade_confirm_etraspa_it": {
+        "title": "Forrás beállítása",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "house_number": "Házszám",
+          "municipality": "Település",
+          "street": "Utca"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "house_number": "A házszámod.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "street": "Az utca neve."
+        }
+      },
       "args_castelnovetto_pv_it": {
         "title": "Forrás beállítása",
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
@@ -21806,6 +22190,26 @@
         },
         "data_description": {}
       },
+      "args_city_bunkyo_lg_jp": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "area": "Terület"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva."
+        }
+      },
+      "reconfigure_city_bunkyo_lg_jp": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "area": "Terület"
+        },
+        "data_description": {}
+      },
       "args_gomisuke_jp": {
         "title": "Forrás beállítása",
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
@@ -21825,6 +22229,38 @@
           "calendar_title": "Naptár neve",
           "app_id": "App Id",
           "area": "Terület"
+        },
+        "data_description": {}
+      },
+      "cascade_confirm_gomisuke_jp": {
+        "title": "Forrás beállítása",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "app_id": "App Id",
+          "area": "Terület"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva."
+        }
+      },
+      "args_city_oita_jp": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "calendar": "Naptár"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva."
+        }
+      },
+      "reconfigure_city_oita_jp": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "calendar": "Naptár"
         },
         "data_description": {}
       },
@@ -21849,6 +22285,88 @@
           "address": "Cím",
           "area": "Terület",
           "ward": "Ward"
+        },
+        "data_description": {}
+      },
+      "args_town_sango_jp": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva."
+        }
+      },
+      "reconfigure_town_sango_jp": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet"
+        },
+        "data_description": {}
+      },
+      "args_city_sapporo_jp": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "calendar": "Naptár",
+          "ward": "Ward"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva."
+        }
+      },
+      "reconfigure_city_sapporo_jp": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "calendar": "Naptár",
+          "ward": "Ward"
+        },
+        "data_description": {}
+      },
+      "args_city_shinagawa_tokyo_jp": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "area": "Terület"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva."
+        }
+      },
+      "reconfigure_city_shinagawa_tokyo_jp": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "area": "Terület"
+        },
+        "data_description": {}
+      },
+      "args_city_tamba_jp": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "area": "Terület"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva."
+        }
+      },
+      "reconfigure_city_tamba_jp": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "area": "Terület"
         },
         "data_description": {}
       },
@@ -22172,6 +22690,22 @@
           "rue": "Az utca neve."
         }
       },
+      "cascade_confirm_luxembourg_lu": {
+        "title": "Forrás beállítása",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "commune": "Település",
+          "localite": "Körzet",
+          "rue": "Utca"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "commune": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "localite": "A körzeted vagy a településrész, ahol laksz.",
+          "rue": "Az utca neve."
+        }
+      },
       "args_ics_bettembourg_lu": {
         "title": "Forrás beállítása",
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
@@ -22413,35 +22947,6 @@
           "postcode": "Az irányítószámod."
         }
       },
-      "args_afvalstoffendienst_nl": {
-        "title": "Forrás beállítása",
-        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
-        "data": {
-          "calendar_title": "Naptár neve",
-          "addition": "Addition",
-          "house_number": "Házszám",
-          "postcode": "Irányítószám"
-        },
-        "data_description": {
-          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
-          "house_number": "A házszámod.",
-          "postcode": "Az irányítószámod."
-        }
-      },
-      "reconfigure_afvalstoffendienst_nl": {
-        "title": "Forrás újrakonfigurálása",
-        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
-        "data": {
-          "calendar_title": "Naptár neve",
-          "addition": "Addition",
-          "house_number": "Házszám",
-          "postcode": "Irányítószám"
-        },
-        "data_description": {
-          "house_number": "A házszámod.",
-          "postcode": "Az irányítószámod."
-        }
-      },
       "args_hvcgroep_nl": {
         "title": "Forrás beállítása",
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
@@ -22473,6 +22978,64 @@
         "data_description": {
           "house_number": "A házszámod.",
           "postal_code": "Az irányítószámod."
+        }
+      },
+      "args_afvalinfolijn_nl": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "house_number": "Házszám",
+          "postcode": "Irányítószám",
+          "suffix": "Suffix"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "house_number": "A házszámod.",
+          "postcode": "Az irányítószámod."
+        }
+      },
+      "reconfigure_afvalinfolijn_nl": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "house_number": "Házszám",
+          "postcode": "Irányítószám",
+          "suffix": "Suffix"
+        },
+        "data_description": {
+          "house_number": "A házszámod.",
+          "postcode": "Az irányítószámod."
+        }
+      },
+      "args_afvalstoffendienst_nl": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "addition": "Addition",
+          "house_number": "Házszám",
+          "postcode": "Irányítószám"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "house_number": "A házszámod.",
+          "postcode": "Az irányítószámod."
+        }
+      },
+      "reconfigure_afvalstoffendienst_nl": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "addition": "Addition",
+          "house_number": "Házszám",
+          "postcode": "Irányítószám"
+        },
+        "data_description": {
+          "house_number": "A házszámod.",
+          "postcode": "Az irányítószámod."
         }
       },
       "args_burgerportaal_nl": {
@@ -22678,6 +23241,35 @@
           "year_field": "Year Field"
         },
         "data_description": {}
+      },
+      "args_klikogroep_nl": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "house_number": "Házszám",
+          "municipality": "Municipality",
+          "postcode": "Irányítószám"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "house_number": "A házszámod.",
+          "postcode": "Az irányítószámod."
+        }
+      },
+      "reconfigure_klikogroep_nl": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "house_number": "Házszám",
+          "municipality": "Municipality",
+          "postcode": "Irányítószám"
+        },
+        "data_description": {
+          "house_number": "A házszámod.",
+          "postcode": "Az irányítószámod."
+        }
       },
       "args_ics_afvalkalender_venray_nl": {
         "title": "Forrás beállítása",
@@ -24324,6 +24916,19 @@
         },
         "data_description": {}
       },
+      "cascade_confirm_ekostela_pl": {
+        "title": "Forrás beállítása",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "area": "Terület",
+          "municipality": "Település",
+          "weekday": "Weekday"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva."
+        }
+      },
       "args_eko_tom_pl": {
         "title": "Forrás beállítása",
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
@@ -25210,6 +25815,22 @@
           "street": "Az utca neve."
         }
       },
+      "cascade_confirm_kiedysmieci_info": {
+        "title": "Forrás beállítása",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "District",
+          "municipality": "Település",
+          "street": "Utca",
+          "voivodeship": "Voivodeship"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "street": "Az utca neve."
+        }
+      },
       "args_zys_harmonogram_pl": {
         "title": "Forrás beállítása",
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
@@ -25738,6 +26359,29 @@
           "address": "A teljes címed."
         }
       },
+      "args_zgkim_golina_pl": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "district": "A körzeted vagy a településrész, ahol laksz."
+        }
+      },
+      "reconfigure_zgkim_golina_pl": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet"
+        },
+        "data_description": {
+          "district": "A körzeted vagy a településrész, ahol laksz."
+        }
+      },
       "args_lodz_pl": {
         "title": "Forrás beállítása",
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
@@ -25978,6 +26622,22 @@
           "settlement": "Körzet"
         },
         "data_description": {
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "settlement": "A körzeted vagy a településrész, ahol laksz."
+        }
+      },
+      "cascade_confirm_jkpg_si": {
+        "title": "Forrás beállítása",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "exclude": "Exclude",
+          "include": "Include",
+          "municipality": "Település",
+          "settlement": "Körzet"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
           "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
           "settlement": "A körzeted vagy a településrész, ahol laksz."
         }
@@ -27363,6 +28023,20 @@
           "street": "Az utca neve."
         }
       },
+      "cascade_confirm_stockholmvattenochavfall_se": {
+        "title": "Forrás beállítása",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "address": "Cím",
+          "street": "Utca"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "address": "A teljes címed.",
+          "street": "Az utca neve."
+        }
+      },
       "args_sysav_se": {
         "title": "Forrás beállítása",
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
@@ -27749,6 +28423,47 @@
           "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel."
         }
       },
+      "args_openerz_metaodi_ch": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "area": "Area",
+          "region": "Régió",
+          "zip": "Irányítószám"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "zip": "Az irányítószámod."
+        }
+      },
+      "reconfigure_openerz_metaodi_ch": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "area": "Area",
+          "region": "Régió",
+          "zip": "Irányítószám"
+        },
+        "data_description": {
+          "zip": "Az irányítószámod."
+        }
+      },
+      "cascade_confirm_openerz_metaodi_ch": {
+        "title": "Forrás beállítása",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "area": "Area",
+          "region": "Régió",
+          "zip": "Irányítószám"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "zip": "Az irányítószámod."
+        }
+      },
       "args_zab_ch": {
         "title": "Forrás beállítása",
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
@@ -27795,33 +28510,6 @@
           "zone": "Zóna"
         },
         "data_description": {}
-      },
-      "args_openerz_metaodi_ch": {
-        "title": "Forrás beállítása",
-        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
-        "data": {
-          "calendar_title": "Naptár neve",
-          "area": "Area",
-          "region": "Régió",
-          "zip": "Irányítószám"
-        },
-        "data_description": {
-          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
-          "zip": "Az irányítószámod."
-        }
-      },
-      "reconfigure_openerz_metaodi_ch": {
-        "title": "Forrás újrakonfigurálása",
-        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
-        "data": {
-          "calendar_title": "Naptár neve",
-          "area": "Area",
-          "region": "Régió",
-          "zip": "Irányítószám"
-        },
-        "data_description": {
-          "zip": "Az irányítószámod."
-        }
       },
       "args_kvatg_ch": {
         "title": "Forrás beállítása",
@@ -28733,6 +29421,50 @@
         "data_description": {
           "street": "Az utca neve."
         }
+      },
+      "args_city_newtaipei_tw": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "stop": "Stop"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva."
+        }
+      },
+      "reconfigure_city_newtaipei_tw": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "stop": "Stop"
+        },
+        "data_description": {}
+      },
+      "args_city_taipei_tw": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "stop": "Stop"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva."
+        }
+      },
+      "reconfigure_city_taipei_tw": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet",
+          "stop": "Stop"
+        },
+        "data_description": {}
       },
       "args_aberdeencity_gov_uk": {
         "title": "Forrás beállítása",
@@ -36044,6 +36776,20 @@
           "uprn": "A teljes címed."
         }
       },
+      "cascade_confirm_threerivers_gov_uk": {
+        "title": "Forrás beállítása",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "postcode": "Irányítószám",
+          "uprn": "Cím"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "postcode": "Az irányítószámod.",
+          "uprn": "A teljes címed."
+        }
+      },
       "args_thurrock_gov_uk": {
         "title": "Forrás beállítása",
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
@@ -37254,6 +38000,19 @@
           "street_base": "Az utca neve."
         }
       },
+      "cascade_confirm_beachwood_oh_us": {
+        "title": "Forrás beállítása",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "street_base": "Utca",
+          "street_qualifier": "Street Qualifier"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "street_base": "Az utca neve."
+        }
+      },
       "args_charlotte_nc_us": {
         "title": "Forrás beállítása",
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
@@ -38426,7 +39185,7 @@
       "invalid_source": "Nem választottál forrást. Válassz egy érvényes forrást.",
       "fetch_error": "A forrás érvénytelen választ adott: \"{fetch_error_message}\". Ellenőrizd a megadott adatokat, és próbáld újra.",
       "invalid_arg": "Érvénytelen adat: \"{invalid_arg_message}\"",
-      "fetch_empty": "A forrás üres választ adott. Ellenőrizd a megadott adatokat, és próbáld újra.",
+      "fetch_empty": "Nem található közelgő hulladékszállítási időpont. Ellenőrizd a megadott adatokat. Ha helyesek, lehet, hogy a szolgáltató még nem tette közzé a következő időpontokat. Ez évváltáskor gyakori.",
       "invalid_template": "A sablon érvénytelen. Ellenőrizd a szintaxist, és próbáld újra.",
       "skip_additional": "Nem hagyhatod ki az aktuális érzékelőt, ha egyúttal továbbiakat is hozzáadsz.",
       "name_exists": "Már létezik ilyen nevű érzékelő. Válassz másik nevet.",

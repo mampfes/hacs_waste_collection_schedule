@@ -252,6 +252,9 @@ class MarkedPdfCalendarParser(Parser[list[dict[str, Any]]]):
         legend_split_x: float | None = None,
         legend_street_x: tuple[float, float] | None = None,
         legend_swatch_x: tuple[float, float] = (-25.0, -2.0),
+        weekday_offset: int = 0,
+        vertical_month_headings: bool = False,
+        resolve_spot_colors: bool = False,
     ):
         self.months = {_normal(name): i + 1 for i, name in enumerate(months)}
         self.month_heading_pattern = (
@@ -288,6 +291,9 @@ class MarkedPdfCalendarParser(Parser[list[dict[str, Any]]]):
         self.legend_split_x = legend_split_x
         self.legend_street_x = legend_street_x
         self.legend_swatch_x = tuple(legend_swatch_x)
+        self.weekday_offset = weekday_offset
+        self.vertical_month_headings = vertical_month_headings
+        self.resolve_spot_colors = resolve_spot_colors
 
     def _keys(
         self, color: Any, palette: Mapping[str, Sequence[tuple[float, ...]]]
@@ -395,16 +401,88 @@ class MarkedPdfCalendarParser(Parser[list[dict[str, Any]]]):
                 clusters[index].append(heading)
         return clusters
 
+    def _vertical_headings(self, lines: Sequence[Any]) -> list[_Word]:
+        """Read month names printed vertically, one character per text line.
+
+        A rotated month name arrives as one single-character line per letter,
+        all at (nearly) the same x. The characters are grouped by column and
+        split at the gaps between two names. Each word is placed just above the
+        weekday header of its grid, so the grid search below finds the header
+        the same way it does below a horizontal heading.
+        """
+        headers: list[tuple[float, float]] = []
+        for line in lines:
+            words = list(_words(line))
+            if tuple(_normal(word.text) for word in words) == self.weekdays:
+                headers.append((line.x0, statistics.mean(word.y for word in words)))
+        if not headers:
+            return []
+
+        chars: list[tuple[float, float, float, float, str]] = []
+        for line in lines:
+            text = _normal(line.get_text())
+            if len(text) == 1 and text.isalpha():
+                chars.append((line.x0, line.y0, line.x1, line.y1, text))
+        chars.sort(key=lambda char: (round(char[0], 1), char[1]))
+        columns: list[list[tuple[float, float, float, float, str]]] = []
+        for char in chars:
+            if columns and abs(char[0] - columns[-1][0][0]) <= 3:
+                columns[-1].append(char)
+            else:
+                columns.append([char])
+
+        found: list[_Word] = []
+        for column in columns:
+            name: list[tuple[float, float, float, float, str]] = []
+            for char in column:
+                if name and char[1] - name[-1][1] > 20:
+                    found.extend(self._vertical_heading(name, headers))
+                    name = []
+                name.append(char)
+            found.extend(self._vertical_heading(name, headers))
+        return found
+
+    def _vertical_heading(
+        self,
+        chars: Sequence[tuple[float, float, float, float, str]],
+        headers: Sequence[tuple[float, float]],
+    ) -> list[_Word]:
+        if not chars:
+            return []
+        text = "".join(char[4] for char in sorted(chars, key=lambda c: c[1]))
+        month = self.months.get(text)
+        if month is None:
+            return []
+        x0 = min(char[0] for char in chars)
+        x1 = max(char[2] for char in chars)
+        top = max(char[3] for char in chars)
+        bottom = min(char[1] for char in chars)
+        near = [
+            y
+            for (header_x, y) in headers
+            if 0 < header_x - x1 < 60 and bottom - 40 < y < top + 60
+        ]
+        if not near:
+            return []
+        y = min(near) + 1
+        return [_Word(str(month), x0, y, x1, y, None)]
+
     def __call__(
         self, response: Any, source: BaseSource | None = None
     ) -> list[dict[str, Any]]:
         from pdfminer.layout import LTCurve, LTTextLine
 
         from waste_collection_schedule.service.PdfPages import extract_pages
+        from waste_collection_schedule.service.SeparationColors import (
+            resolve_separation_colors,
+        )
 
+        content = response.content
+        if self.resolve_spot_colors:
+            content = resolve_separation_colors(content)
         pages = []
         heading_years: set[int] = set()
-        for page in extract_pages(BytesIO(response.content), page_numbers=self.pages):
+        for page in extract_pages(BytesIO(content), page_numbers=self.pages):
             objects = list(_walk(page))
             lines = [obj for obj in objects if isinstance(obj, LTTextLine)]
             shapes = [
@@ -439,6 +517,8 @@ class MarkedPdfCalendarParser(Parser[list[dict[str, Any]]]):
                             str(heading_month), line.x0, line.y0, line.x1, line.y1, None
                         )
                     )
+            if self.vertical_month_headings:
+                headings.extend(self._vertical_headings(lines))
             legends = self._legend_entries(lines, shapes)
             pages.append((words, headings, shapes, legends))
         text = "\n".join(" ".join(w.text for w in words) for words, _, _, _ in pages)
@@ -556,7 +636,10 @@ class MarkedPdfCalendarParser(Parser[list[dict[str, Any]]]):
                         ]
                         day_rows = _rows(numbers)
                         printed_days = [int(w.text) for w in numbers if w.text != "X"]
-                        first_weekday = datetime.date(year, month, 1).weekday()
+                        first_weekday = (
+                            datetime.date(year, month, 1).weekday()
+                            + self.weekday_offset
+                        ) % 7
                         read_days: set[int] = set()
                         row_offset = (
                             1
@@ -689,16 +772,37 @@ class MarkedPdfCalendarParser(Parser[list[dict[str, Any]]]):
                         expected = {
                             day
                             for day in range(1, 32)
-                            if _valid_weekday(year, month, day, len(self.weekdays))
+                            if _valid_weekday(
+                                year,
+                                month,
+                                day,
+                                len(self.weekdays),
+                                self.weekday_offset,
+                            )
                         }
                         missing = expected - read_days
                         if missing and self.allow_unmarked_missing_days:
                             for day in missing:
                                 week = (day + first_weekday - 1) // 7 - row_offset
-                                if not 0 <= week < len(day_rows):
+                                if week < 0 or week > len(day_rows):
                                     raise ValueError("Missing calendar week")
-                                x = centers[datetime.date(year, month, day).weekday()]
-                                y = statistics.mean(w.y for w in day_rows[week])
+                                x = centers[
+                                    (
+                                        datetime.date(year, month, day).weekday()
+                                        + self.weekday_offset
+                                    )
+                                    % 7
+                                ]
+                                if week < len(day_rows):
+                                    y = statistics.mean(w.y for w in day_rows[week])
+                                elif day_rows:
+                                    # one week past the last readable row: its
+                                    # numerals are too small to read, so step one
+                                    # row pitch down and still report a marker there
+                                    last = statistics.mean(w.y for w in day_rows[-1])
+                                    y = last - cell_height
+                                else:
+                                    raise ValueError("Missing calendar week")
                                 if any(
                                     1 < shape.width < cell_width * 1.6
                                     and 1 < shape.height < cell_width * 1.6
@@ -766,8 +870,12 @@ class MarkedPdfCalendarParser(Parser[list[dict[str, Any]]]):
         return [results[key] for key in sorted(results)]
 
 
-def _valid_weekday(year: int, month: int, day: int, columns: int) -> bool:
+def _valid_weekday(
+    year: int, month: int, day: int, columns: int, weekday_offset: int = 0
+) -> bool:
     try:
-        return datetime.date(year, month, day).weekday() < columns
+        return (
+            datetime.date(year, month, day).weekday() + weekday_offset
+        ) % 7 < columns
     except ValueError:
         return False

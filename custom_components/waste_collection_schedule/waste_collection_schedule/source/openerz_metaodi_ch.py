@@ -1,7 +1,7 @@
 """OpenERZ collection calendars (Switzerland).
 
 The public OpenERZ API (https://openerz.metaodi.ch) publishes iCal feeds for
-Zürich and partner municipalities. Regions and collection areas are listed by
+about 1000 municipalities. Regions and collection areas are listed by
 ``/api/parameter/regions`` and ``/api/parameter/areas``; a postcode is required
 for some regions (e.g. Zürich) and unused for others (e.g. Basel, St. Gallen).
 
@@ -21,11 +21,10 @@ import re
 from typing import ClassVar, final
 
 from curl_cffi import requests as curl_requests
-from waste_collection_schedule import field_terms, parsers
+from waste_collection_schedule import field_terms, parsers, regions
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import cascading_select, text_field
-from waste_collection_schedule.regions import region
 from waste_collection_schedule.service.ICS import IcsFeedsParser, IcsSessionRetriever
 from waste_collection_schedule.transformers import ICSTransformer
 
@@ -98,7 +97,7 @@ class Source(BaseSource):
     TITLE = "OpenERZ"
     DESCRIPTION = (
         "Source for collection calendars published through the OpenERZ API "
-        "(Zürich and partner municipalities)."
+        "(Zürich and about 950 other municipalities)."
     )
     URL = _BASE_URL
     COUNTRY = "ch"
@@ -108,9 +107,7 @@ class Source(BaseSource):
     # collect both on the same day.
     IGNORE_DUPLICATES_DEFAULT = True
 
-    REGIONS = tuple(
-        region(label, region=slug) for slug, label in _REGION_LABELS.items()
-    )
+    REGIONS = regions.from_yaml("openerz_metaodi_ch", region="region")
 
     WASTE_TYPES: ClassVar[list] = [
         wt.GENERAL_WASTE,
@@ -133,6 +130,8 @@ class Source(BaseSource):
         "St. Gallen area A": {"region": "stgallen", "area": "A"},
         "Bassersdorf": {"region": "bassersdorf"},
         "Uster area 1": {"region": "uster", "area": "1"},
+        "Lausanne zone 1": {"region": "lausanne", "area": "zone 1"},
+        "Chur Alexanderstrasse": {"region": "chur", "area": "Alexanderstrasse"},
     }
 
     ERROR_TEST_CASES: ClassVar[dict] = {

@@ -28,6 +28,14 @@ _AJAX_HEADERS = {
     "Referer": _SEARCH_URL,
 }
 
+# A street of which the dropdown lists a second entry for the calendars from a
+# year on ("Ady Endre utca 2027-től" beside "Ady Endre utca").
+_FROM_YEAR = re.compile(r"\s+20\d\d-t[őó]l\s*$")
+
+# Settlements whose calendar of one year is linked under another settlement only:
+# the 2027 calendar of Kápolnásnyék is headed "Kápolnásnyék (Pettend)".
+_LISTED_UNDER = {"Pettend": ("Kápolnásnyék", 2027)}
+
 _TYPE_VALUE_MAP = {
     "szelektív": wt.RECYCLABLES,
     "zöldhulladék": wt.GARDEN_WASTE,
@@ -45,6 +53,9 @@ class _Form(NamedTuple):
     build_id: str
     streets: tuple[tuple[str, str], ...] = ()
     links: tuple[str, ...] = ()
+    # The other settlement this one's calendar of a year is listed under.
+    host_id: str = ""
+    host_year: int = 0
 
 
 def _match(argument: str, needle: str | None, options: list[tuple[str, str]]) -> str:
@@ -88,11 +99,15 @@ def _form(response: Any, *_keys: Any, city: str, **_params: Any) -> _Form:
         for option in select.find_all("option")
         if option.get("value")
     ]
+    city_id = _match("city", city, cities)
+    host, host_year = _LISTED_UNDER.get(dict(cities)[city_id], ("", 0))
     return _Form(
         fields=fields,
         ajax_state=json.loads(settings.group(1))["ajaxPageState"],
-        city_id=_match("city", city, cities),
+        city_id=city_id,
         build_id=fields["form_build_id"],
+        host_id=next((value for value, label in cities if label == host), ""),
+        host_year=host_year,
     )
 
 
@@ -131,9 +146,8 @@ def _calendar_links(commands: list[dict[str, Any]]) -> list[str]:
     return links
 
 
-def _after_city(response: Any, form: _Form, **_params: Any) -> _Form:
-    """The street list (large towns) or the calendar links (small ones)."""
-    commands = response.json()
+def _updated(commands: list[dict[str, Any]], form: _Form) -> _Form:
+    """The form state the next AJAX request has to send."""
     build_id, ajax_state = form.build_id, form.ajax_state
     for command in commands:
         if command.get("command") == "update_build_id":
@@ -142,6 +156,12 @@ def _after_city(response: Any, form: _Form, **_params: Any) -> _Form:
             ajax_state = (command.get("settings") or {}).get(
                 "ajaxPageState", ajax_state
             )
+    return form._replace(build_id=build_id, ajax_state=ajax_state)
+
+
+def _after_city(response: Any, form: _Form, **_params: Any) -> _Form:
+    """The street list (large towns) or the calendar links (small ones)."""
+    commands = response.json()
     streets = []
     for soup in _inserted(commands):
         select = soup.find("select", {"name": "utca"})
@@ -151,9 +171,7 @@ def _after_city(response: Any, form: _Form, **_params: Any) -> _Form:
                 for option in select.find_all("option")
                 if option.get("value")
             )
-    return form._replace(
-        build_id=build_id,
-        ajax_state=ajax_state,
+    return _updated(commands, form)._replace(
         streets=tuple(streets),
         links=tuple(_calendar_links(commands)),
     )
@@ -161,14 +179,40 @@ def _after_city(response: Any, form: _Form, **_params: Any) -> _Form:
 
 def _street_value(
     response: Any, form: _Form, state: _Form, *, street: str | None = None, **_: Any
-) -> list[str]:
+) -> _Form:
     """The calendar links of the chosen street."""
-    links = _calendar_links(response.json())
+    commands = response.json()
+    links = _calendar_links(commands)
     if not links:
         raise SourceArgumentNotFoundWithSuggestions(
             "street", street or "", [label for _, label in state.streets]
         )
-    return links
+    return _updated(commands, state)._replace(links=tuple(links))
+
+
+def _later_entry(state: _Form, street: str | None) -> str:
+    """The value of the chosen street's "… 2027-től" entry, "" if it has none."""
+    if not state.streets:
+        return ""
+    chosen = _match("street", street, list(state.streets))
+    name = hu.fold(dict(state.streets)[chosen])
+    for value, label in state.streets:
+        if _FROM_YEAR.search(label) and hu.fold(_FROM_YEAR.sub("", label)) == name:
+            return value
+    return ""
+
+
+def _later_links(response: Any, *_keys: Any, **_params: Any) -> list[str]:
+    return _calendar_links(response.json())
+
+
+def _host_links(response: Any, form: _Form, *_keys: Any, **_params: Any) -> list[str]:
+    """The other settlement's calendar, of the one year it stands for both."""
+    return [
+        link
+        for link in _calendar_links(response.json())
+        if _calendar_year(link) == form.host_year
+    ]
 
 
 def _calendar_year(link: str) -> int | None:
@@ -180,13 +224,18 @@ def _calendar_year(link: str) -> int | None:
     return int(years[-1]) if years else None
 
 
-def _pdf_urls(source: BaseSource, keys: tuple[Any, _Form, list[str] | None]) -> list:
+def _pdf_urls(source: BaseSource, keys: tuple[Any, ...]) -> list:
     """The calendars from this year on: the street's if one was chosen, else the city's.
 
     Next year's calendar is linked beside this year's in December.
     """
-    _form_state, state, street_links = keys
-    links = street_links or list(state.links)
+    _form_state, state, chosen, later_links, host_links = keys
+    # First link of a year wins: the later entry's, then the settlement's own.
+    links = [
+        *(later_links or []),
+        *(chosen or state).links,
+        *(host_links or []),
+    ]
     if not links:
         raise SourceArgumentNotFoundWithSuggestions("city", source.params["city"], [])
     by_year: dict[int, str] = {}
@@ -229,6 +278,11 @@ class Source(BaseSource):
         "Etyek (city calendar, holiday move)": {"city": "Etyek"},
         "Székesfehérvár Fő utca": {"city": "Székesfehérvár", "street": "Fő utca"},
         "Velence Adria körút": {"city": "Velence", "street": "Adria körút"},
+        "Street with a 2027 entry": {
+            "city": "Szentkirályszabadja",
+            "street": "Ady Endre utca",
+        },
+        "Pettend (listed under Kápolnásnyék)": {"city": "Pettend"},
     }
 
     PARAMS = (city("city"), street("street", optional=True))
@@ -281,6 +335,33 @@ class Source(BaseSource):
                     },
                 ),
                 pick=_street_value,
+            ),
+            retrievers.Lookup(
+                _AJAX_URL,
+                method="POST",
+                headers=_AJAX_HEADERS,
+                when=lambda form, state, *_, **params: bool(
+                    _later_entry(state, params.get("street"))
+                ),
+                data=lambda form, state, chosen, **params: _ajax_data(
+                    chosen,
+                    "utca",
+                    {
+                        "telepules": form.city_id,
+                        "utca": _later_entry(state, params.get("street")),
+                    },
+                ),
+                pick=_later_links,
+            ),
+            retrievers.Lookup(
+                _AJAX_URL,
+                method="POST",
+                headers=_AJAX_HEADERS,
+                when=lambda form, *_, **__: bool(form.host_id),
+                data=lambda form, state, *_, **__: _ajax_data(
+                    state, "telepules", {"telepules": form.host_id}
+                ),
+                pick=_host_links,
             ),
         ),
         targets=_pdf_urls,

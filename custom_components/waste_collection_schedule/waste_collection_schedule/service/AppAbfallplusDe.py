@@ -626,6 +626,7 @@ class AppAbfallplusDe:
         self._bezirk_search = bezirk
 
         self._hnr = hnr_id
+        self._hnrs: bool = False
         self._bundesland_id = bundesland_id
         self._landkreis_id = landkreis_id
         self._kommune_id = kommune_id

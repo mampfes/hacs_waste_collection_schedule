@@ -4,7 +4,14 @@ import json
 import logging
 import re
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, Literal, TypedDict, get_args
+from typing import (
+    TYPE_CHECKING,
+    Any,
+    Literal,
+    NotRequired,
+    TypedDict,
+    get_args,
+)
 
 from waste_collection_schedule import response_shape
 from waste_collection_schedule.exceptions import (
@@ -151,6 +158,8 @@ class ScheduleResponse(TypedDict):
     groupname: str
     search: Search
     footer: str
+    # Set by the retriever when the user picked this report by housing type.
+    housing_type: NotRequired[str]
 
 
 # --------------------------------------------------------------------------- #
@@ -334,6 +343,23 @@ def _filter_streets_by_house_number(
             return range_match
 
     return streets
+
+
+# Some towns (e.g. Zabrze) bundle single-family and multi-family housing as two
+# ids of one street, with identical ``sides``. The only thing telling them apart
+# is the housing letter starting the schedule's ``name``, e.g.
+# "Hjb_1;Hjp_15;..." (jednorodzinna) vs "Hwb_1;Hwmb_15;..." (wielorodzinna).
+_HOUSING_TYPE_RE = re.compile(r"^H([jw])")
+_HOUSING_TYPE_LABELS = {
+    "j": "Zabudowa jednorodzinna",
+    "w": "Zabudowa wielorodzinna",
+}
+
+
+def _housing_type(report: "ScheduleResponse") -> str:
+    """Return the housing type encoded in a schedule's name, or ""."""
+    match = _HOUSING_TYPE_RE.match(str(report.get("name") or ""))
+    return _HOUSING_TYPE_LABELS[match.group(1)] if match else ""
 
 
 class EcoharmonogramRetriever(RetrieverFunc):
@@ -623,14 +649,50 @@ class EcoharmonogramRetriever(RetrieverFunc):
 
         reports: list[ScheduleResponse] = []
         for street in streets_list:
-            for street_id in street["id"].split(","):
-                reports.append(client.fetch_schedules(sp, street_id))
+            fetched = [
+                client.fetch_schedules(sp, street_id)
+                for street_id in street["id"].split(",")
+            ]
+            reports.extend(self._select_housing_type(fetched, matcher_input))
             if matcher_input == "":
                 # No sides matcher: only the first street's schedule(s) are
                 # used, matching the pre-refactor behaviour (avoids mixing in
                 # other candidate streets left over in the same group).
                 return reports
         return reports
+
+    def _select_housing_type(
+        self, fetched: "list[ScheduleResponse]", matcher_input: str
+    ) -> "list[ScheduleResponse]":
+        """Make the user choose when one street's ids differ by housing type.
+
+        Ids that ``sides`` can tell apart are left to the sides matcher, and ids
+        of a single (or no known) housing type belong to one calendar.
+        """
+        labels = [_housing_type(report) for report in fetched]
+        offered = sorted(set(labels) - {""})
+        sides = {
+            str(report.get("street", {}).get("sides") or "").casefold()
+            for report in fetched
+        }
+        if len(sides) > 1 or len(offered) < 2:
+            return fetched
+
+        if matcher_input == "":
+            raise SourceArgumentRequiredWithSuggestions(
+                self.additional_sides_matcher, matcher_input, offered
+            )
+        wanted = matcher_input.strip().casefold()
+        selected: list[ScheduleResponse] = [
+            {**report, "housing_type": label}
+            for report, label in zip(fetched, labels, strict=True)
+            if label.casefold() == wanted
+        ]
+        if not selected:
+            raise SourceArgumentNotFoundWithSuggestions(
+                self.additional_sides_matcher, matcher_input, offered
+            )
+        return selected
 
 
 class EcoharmonogramRecord(TypedDict):
@@ -665,12 +727,17 @@ class EcoharmonogramParser(Parser["list[EcoharmonogramRecord]"]):
             raw=raw,
         )
 
-        matcher = str(raw.get("additional_sides_matcher") or "").lower()
+        matcher = str(raw.get("additional_sides_matcher") or "").strip().lower()
         entries: list[EcoharmonogramRecord] = []
         seen: set[tuple[datetime.date, str]] = set()
 
+        # A report picked by housing type is matched on that, not on ``sides``.
         offered = [
-            str(report.get("street", {}).get("sides") or "")
+            str(
+                report.get("housing_type")
+                or report.get("street", {}).get("sides")
+                or ""
+            )
             for report in raw["reports"]
         ]
         if offered and not any(matcher in sides.lower() for sides in offered):

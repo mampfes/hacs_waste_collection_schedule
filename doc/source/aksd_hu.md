@@ -33,6 +33,6 @@ waste_collection_schedule:
 
 ## How to get the source arguments
 
-Enter the street name exactly as it appears in the street search at https://www.aksd.hu/hulladeknaptar (e.g. `Kinizsi utca`). Upper/lower case and accents are ignored. This source is for Debrecen only: for the settlements around it choose 'A.K.S.D. Városgazd. Kft. (Debrecen környéke)'.
+Enter the street name exactly as it appears in the street search at https://www.aksd.hu/hulladeknaptar (e.g. `Kinizsi utca`). Upper/lower case is ignored, and so are accents, except between two streets that differ only in them (e.g. `Sas utca` and `Sás utca`). Collections due on 1 January or 20 August are moved to the Saturday the A.K.S.D. holiday rules name. This source is for Debrecen only: for the settlements around it choose 'A.K.S.D. Városgazd. Kft. (Debrecen környéke)'.
 
 Not sure that this is your provider? Look it up by your settlement: https://mohu.hu/hu/teruleti-szolgaltato-kereso

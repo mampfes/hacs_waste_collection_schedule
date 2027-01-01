@@ -5,6 +5,7 @@ import json
 import os
 import re
 import sys
+import threading
 import types
 
 # Ensure the inner library package is importable.
@@ -147,6 +148,22 @@ def test_toulouse_initial_form_uses_a_map_point_and_garden_plan_dropdown():
         "street_name": "Rue de la Paix",
         "garden_waste_plan": "free",
     }
+
+
+def test_labeled_dropdown_stores_only_declared_values() -> None:
+    schema = _build_schema_from_params(
+        [dropdown("provider", [("Example Council", "abc")])],
+        pre_filled={},
+        args_input=None,
+        include_title=False,
+    )
+    _, selector = _marker_and_validator(schema, "provider")
+    assert isinstance(selector, SelectSelector)
+    assert selector.config["options"] == [{"label": "Example Council", "value": "abc"}]
+    assert not selector.config["custom_value"]
+    assert schema({"provider": "abc"}) == {"provider": "abc"}
+    with pytest.raises(vol.Invalid):
+        schema({"provider": "Example Council"})
 
 
 def test_integer_selector_coerces_submitted_value() -> None:
@@ -494,6 +511,34 @@ async def test_an_error_for_a_field_not_on_the_form_is_shown_above_it(
     assert "'Alland'" in message
 
 
+@pytest.mark.asyncio
+async def test_a_provider_of_a_shared_source_opens_without_a_blocking_import(
+    ha, monkeypatch
+) -> None:
+    # Its id (ics_*) names no module, so an import of it is never cached and
+    # searches the disk again each time the form is shown (#9018).
+    (provider,) = [
+        source for source in _SOURCES["Germany"] if source["id"] == "ics_abfall_eglz_de"
+    ]
+    event_loop_thread = threading.get_ident()
+    blocking = []
+    import_module = importlib.import_module
+
+    def record(name, package=None):
+        if threading.get_ident() == event_loop_thread and name not in sys.modules:
+            blocking.append(name)
+        return import_module(name, package)
+
+    monkeypatch.setattr(importlib, "import_module", record)
+    form = await _open_setup_form(ha, "Germany", provider["title"])
+
+    assert form["step_id"] == "args_ics_abfall_eglz_de"
+    assert form["description_placeholders"]["docs_url"].endswith(
+        "/doc/ics/abfall_eglz_de.md"
+    )
+    assert not [name for name in blocking if ".source." in name]
+
+
 def test_pipeline_sources_supply_the_url_placeholders_their_form_uses() -> None:
     # The generated translations rewrite a URL in a PARAMS description (e.g.
     # field_terms' UPRN help) to a {url_*} placeholder. Home Assistant's
@@ -586,7 +631,11 @@ def test_provider_picker_submits_the_displayed_name() -> None:
         (
             "Switzerland",
             "Köniz",
-            {"Köniz (koeniz_ch)", "Köniz (koeniz_ch: Köniz)"},
+            {
+                "Köniz (koeniz_ch)",
+                "Köniz (koeniz_ch: Köniz)",
+                "Köniz (openerz_metaodi_ch)",
+            },
         ),
     ],
 )
@@ -855,7 +904,11 @@ def test_a_cascade_asks_for_one_level_per_view() -> None:
     # entry is about to be created from. That view has its own step, whose
     # description is the address and nothing else — no "configure your service
     # provider" blurb, no source HOWTO, both already answered by the cascade.
-    assert form.get("step_id") == "cascade_confirm"
+    assert form.get("step_id") == f"cascade_confirm_{flow._id}"
+    assert (
+        getattr(flow, f"async_step_{form['step_id']}")
+        == flow.async_step_cascade_confirm
+    )
     placeholders = form.get("description_placeholders")
     assert placeholders is not None
     assert list(placeholders) == ["cascade_summary"]
@@ -871,8 +924,7 @@ def test_a_cascade_asks_for_one_level_per_view() -> None:
 
 
 def test_the_confirmation_step_is_translated() -> None:
-    # It is a fixed step id, so it needs a hand-maintained entry in every
-    # shipped language or the view renders with raw keys.
+    # The generator uses this shared title and summary for every cascade.
     import json
     from pathlib import Path
 
@@ -1013,7 +1065,7 @@ def _settled_cascade(name: str):
     asyncio.run(flow.async_step_args({"one": "A"}))
     asyncio.run(flow.async_step_args({"two": "B"}))
     form = asyncio.run(flow.async_step_args({"three": "C"}))
-    assert form.get("step_id") == "cascade_confirm"
+    assert form.get("step_id") == f"cascade_confirm_{flow._id}"
 
     return flow, shown
 
@@ -1070,7 +1122,7 @@ def test_an_error_elsewhere_keeps_the_closing_view() -> None:
 
     form = asyncio.run(flow.async_step_args({CONF_SOURCE_CALENDAR_TITLE: "Bins"}))
 
-    assert form.get("step_id") == "cascade_confirm"
+    assert form.get("step_id") == f"cascade_confirm_{flow._id}"
     assert _shown_fields(form) == [CONF_SOURCE_CALENDAR_TITLE]
     assert form.get("errors") == {"base": "fetch_error"}
 
@@ -1140,7 +1192,7 @@ def test_the_wizard_walks_a_recorded_cascade_one_level_per_view() -> None:
         assert asked == [f for f in meta["fields"] if f in meta["expected"]], (
             module_name
         )
-        assert form.get("step_id") == "cascade_confirm", module_name
+        assert form.get("step_id") == f"cascade_confirm_{module_name}", module_name
         assert _shown_fields(form) == [CONF_SOURCE_CALENDAR_TITLE], module_name
 
 
@@ -1155,7 +1207,7 @@ def test_a_cascade_keyed_on_a_non_level_param_still_walks() -> None:
     # f_id_kommune is absent because this recorded service fixes its kommune and
     # returns [] for that level, which the cascade contract says to skip.
     assert asked == ["f_id_bezirk", "f_id_strasse", "f_id_strasse_hnr"]
-    assert form.get("step_id") == "cascade_confirm"
+    assert form.get("step_id") == "cascade_confirm_abfall_io"
 
     # ...and without the key, every level returns [] - which is what the wizard
     # did with it before, and is why it has to be passed through.
@@ -1186,7 +1238,7 @@ def test_a_skipped_level_is_not_offered_on_the_closing_form() -> None:
     assert _shown_fields(form) == ["three"]
     form = asyncio.run(flow.async_step_args({"three": "C"}))
 
-    assert form.get("step_id") == "cascade_confirm"
+    assert form.get("step_id") == f"cascade_confirm_{flow._id}"
     assert _shown_fields(form) == [CONF_SOURCE_CALENDAR_TITLE]
     assert "two" in flow._cascade_omitted()
     # ...and it contributes nothing to the entry, rather than an empty string.
@@ -1272,53 +1324,6 @@ def test_the_summary_shows_labels_not_stored_values() -> None:
         "two": "two-id-42",
         "three": "three-id-42",
     }
-
-
-def test_the_closing_step_labels_every_field_it_can_show() -> None:
-    # cascade_confirm is a fixed step id, so its labels are hand-maintained
-    # while args_<id> is generated. Any non-cascade param of a cascading source
-    # can appear on that form (stadt_kerpen_de's waste-type selection is the
-    # case that shows it), and an unlabelled field renders as its raw name.
-    # Computed from the sources so a new cascading source cannot quietly add a
-    # param that loses its label.
-    import json
-    from pathlib import Path
-
-    from waste_collection_schedule.source import __path__ as source_path
-
-    extras = {CONF_SOURCE_CALENDAR_TITLE}
-    for module_path in sorted(Path(source_path[0]).glob("*.py")):
-        if module_path.stem.startswith("_"):
-            continue
-        try:
-            module = importlib.import_module(
-                f"waste_collection_schedule.source.{module_path.stem}"
-            )
-        except Exception:
-            continue
-        params = getattr(getattr(module, "Source", None), "PARAMS", None)
-        if not params or not any(p.widget == "cascading_select" for p in params):
-            continue
-        extras.update(
-            field
-            for param in params
-            if param.widget != "cascading_select"
-            for field in param.fields
-        )
-
-    base = Path(__file__).resolve().parent.parent / (
-        "custom_components/waste_collection_schedule/translations"
-    )
-    for lang in ("en", "de", "fr", "it", "nl", "sl", "da"):
-        labels = json.loads((base / f"{lang}.json").read_text(encoding="utf-8"))
-        labels = labels["config"]["step"]["cascade_confirm"]["data"]
-        missing = sorted(extras - set(labels))
-        assert not missing, (
-            f"{lang}.json: cascade_confirm.data has no label for {missing}. "
-            "The closing view can show these, and an unlabelled field renders "
-            "as its raw field name. Add them by hand - the args_* sections are "
-            "generated, this one is not."
-        )
 
 
 def _flow_type_schema_and_choice(submitted: dict | None):

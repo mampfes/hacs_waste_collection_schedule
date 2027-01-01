@@ -1,5 +1,5 @@
 {
-  "recorded_at": "2026-12-25",
+  "recorded_at": "2026-12-31",
   "interactions": [
     {
       "key": "GET https://delkom.hu/wp-json/wp/v2/posts baa2d4e79e",
@@ -11,15 +11,15 @@
       "encoding": "UTF-8",
       "headers": {
         "connection": "close",
-        "content-length": "270",
+        "content-length": "294",
         "access-control-allow-headers": "Authorization, X-WP-Nonce, Content-Disposition, Content-MD5, Content-Type",
         "access-control-expose-headers": "X-WP-Total, X-WP-TotalPages, Link",
         "allow": "GET",
         "cache-control": "max-age=0",
         "content-encoding": "gzip",
         "content-type": "application/json; charset=UTF-8",
-        "date": "Fri, 25 Dec 2026 17:17:07 GMT",
-        "expires": "Fri, 25 Dec 2026 17:17:07 GMT",
+        "date": "Thu, 31 Dec 2026 11:04:00 GMT",
+        "expires": "Thu, 31 Dec 2026 11:04:00 GMT",
         "link": "<https://delkom.hu/wp-json/>; rel=\"https://api.w.org/\"",
         "server": "Apache",
         "vary": "Origin,Accept-Encoding",
@@ -28,7 +28,7 @@
         "x-wp-total": "1",
         "x-wp-totalpages": "1"
       },
-      "content_b64": "W3sidGl0bGUiOnsicmVuZGVyZWQiOiJTb21vZ3loYXR2YW4ifSwiY29udGVudCI6eyJyZW5kZXJlZCI6IjxwPlx1MDBjOXZlcyBodWxsYWRcdTAwZTlrc3pcdTAwZTFsbFx1MDBlZHRcdTAwZTFzaSBuYXB0XHUwMGUxcjo8YnIgXC8+PHN0cm9uZz48YSBjbGFzcz0nZGVsa29tLWxpbmsgZGVsa29tLXBkZicgaHJlZj0naHR0cHM6XC9cL2RlbGtvbS5odVwvbGV0b2x0ZXNcL2h1bGxhZGVrbmFwdGFyXC9Tb21vZ3loYXR2YW4ucGRmJz5Tb21vZ3loYXR2YW48XC9hPjxcL3N0cm9uZz48XC9wPlxuPHA+PHN0cm9uZz48YSBjbGFzcz1cImRlbGtvbS1saW5rIGRlbGtvbS1wZGZcIiBocmVmPVwiaHR0cHM6XC9cL2RlbGtvbS5odVwvbGV0b2x0ZXNcL2h1bGxhZGVrbmFwdGFyLW5vdjFcL3NvbW9neWhhdHZhbi5wZGZcIj5Tb21vZ3loYXR2YW4gXHUyMDEzIG5vdmVtYmVyIDEtalx1MDBlOXRcdTAxNTFsPFwvYT48XC9zdHJvbmc+PFwvcD5cbiIsInByb3RlY3RlZCI6ZmFsc2V9fV0="
+      "content_b64": "W3sidGl0bGUiOnsicmVuZGVyZWQiOiJTb21vZ3loYXR2YW4ifSwiY29udGVudCI6eyJyZW5kZXJlZCI6IjxwPlx1MDBjOXZlcyBodWxsYWRcdTAwZTlrc3pcdTAwZTFsbFx1MDBlZHRcdTAwZTFzaSBuYXB0XHUwMGUxcjo8YnIgXC8+PHN0cm9uZz48YSBjbGFzcz0nZGVsa29tLWxpbmsgZGVsa29tLXBkZicgaHJlZj0naHR0cHM6XC9cL2RlbGtvbS5odVwvbGV0b2x0ZXNcL2h1bGxhZGVrbmFwdGFyXC9Tb21vZ3loYXR2YW4ucGRmJz5Tb21vZ3loYXR2YW48XC9hPjxcL3N0cm9uZz48XC9wPlxuPHA+PHN0cm9uZz48YSBjbGFzcz1cImRlbGtvbS1saW5rIGRlbGtvbS1wZGZcIiBocmVmPVwiaHR0cHM6XC9cL2RlbGtvbS5odVwvbGV0b2x0ZXNcL2h1bGxhZGVrbmFwdGFyLW5vdjFcL3NvbW9neWhhdHZhbi5wZGZcIj5Tb21vZ3loYXR2YW4gXHUyMDEzIG5vdmVtYmVyIDEtalx1MDBlOXRcdTAxNTFsPFwvYT48XC9zdHJvbmc+PFwvcD5cbjxwPjxzdHJvbmc+PGEgY2xhc3M9XCJkZWxrb20tbGluayBkZWxrb20tcGRmXCIgaHJlZj1cImh0dHBzOlwvXC9kZWxrb20uaHVcL2xldG9sdGVzXC9odWxsYWRla25hcHRhclwvMjAyN1wvU29tb2d5aGF0dmFuLnBkZlwiPlNvbW9neWhhdHZhbiAmIzgyMTE7IDIwMjc8XC9hPjxcL3N0cm9uZz48XC9wPlxuIiwicHJvdGVjdGVkIjpmYWxzZX19XQ=="
     }
   ],
   "expected_error": {

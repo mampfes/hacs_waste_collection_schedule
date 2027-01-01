@@ -1,0 +1,37 @@
+{
+  "recorded_at": "2027-01-01",
+  "interactions": [
+    {
+      "key": "GET https://data.ntpc.gov.tw/api/datasets/edc3ad26-8ae7-4916-a00b-bc6048d19bf8/csv/file ",
+      "method": "GET",
+      "url": "https://data.ntpc.gov.tw/api/datasets/edc3ad26-8ae7-4916-a00b-bc6048d19bf8/csv/file",
+      "final_url": "https://data.ntpc.gov.tw/api/datasets/edc3ad26-8ae7-4916-a00b-bc6048d19bf8/csv/file",
+      "body": "",
+      "status": 200,
+      "encoding": "UTF-8",
+      "headers": {
+        "date": "Fri, 01 Jan 2027 08:06:13 GMT",
+        "x-frame-options": "SAMEORIGIN",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=()",
+        "cross-origin-resource-policy": "same-origin",
+        "cross-origin-opener-policy": "same-origin",
+        "content-security-policy": "default-src 'self' data: www.google-analytics.com www.google.com use.fontawesome.com; script-src 'self' 'unsafe-inline' www.google.com www.googletagmanager.com www.google-analytics.com www.gstatic.com www.recaptcha.net; style-src 'self' 'unsafe-inline' www.google.com www.gstatic.com use.fontawesome.com fonts.googleapis.com; worker-src 'self' data: blob:; frame-src 'self' map.ntpc.gov.tw www.google.com www.recaptcha.net; font-src 'self' data: fonts.gstatic.com; img-src 'self' data: blob: validator.swagger.io; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'",
+        "strict-transport-security": "max-age=63072000; includeSubdomains; preload",
+        "access-control-allow-origin": "https://data.ntpc.gov.tw",
+        "access-control-allow-methods": "GET, POST, OPTIONS",
+        "access-control-allow-headers": "Authorization, Content-Type",
+        "access-control-allow-credentials": "true",
+        "content-disposition": "attachment; filename=\"%E6%96%B0%E5%8C%97%E5%B8%82%E5%9E%83%E5%9C%BE%E8%BB%8A%E8%B7%AF%E7%B7%9A.csv\";filename*=UTF-8''%E6%96%B0%E5%8C%97%E5%B8%82%E5%9E%83%E5%9C%BE%E8%BB%8A%E8%B7%AF%E7%B7%9A.csv",
+        "cache-control": "no-cache, no-store, must-revalidate",
+        "pragma": "no-cache",
+        "expires": "0",
+        "content-type": "text/csv;charset=UTF-8",
+        "set-cookie": "TS01232bc6=012479d1bfc0c8fa7b0945d2308a76bcbcbff605225fdcfbaea973f301cf819ccad3d3c0c55902e0e22383ac16d487e1cf3b59928c; Path=/; Domain=.data.ntpc.gov.tw",
+        "transfer-encoding": "chunked"
+      },
+      "content_b64": "Y2l0eSxsaW5laWQsbGluZW5hbWUscmFuayxuYW1lLHZpbGxhZ2UsbG9uZ2l0dWRlLGxhdGl0dWRlLHRpbWUsbWVtbyxnYXJiYWdlc3VuZGF5LGdhcmJhZ2Vtb25kYXksZ2FyYmFnZXR1ZXNkYXksZ2FyYmFnZXdlZG5lc2RheSxnYXJiYWdldGh1cnNkYXksZ2FyYmFnZWZyaWRheSxnYXJiYWdlc2F0dXJkYXkscmVjeWNsaW5nc3VuZGF5LHJlY3ljbGluZ21vbmRheSxyZWN5Y2xpbmd0dWVzZGF5LHJlY3ljbGluZ3dlZG5lc2RheSxyZWN5Y2xpbmd0aHVyc2RheSxyZWN5Y2xpbmdmcmlkYXkscmVjeWNsaW5nc2F0dXJkYXksZm9vZHNjcmFwc3N1bmRheSxmb29kc2NyYXBzbW9uZGF5LGZvb2RzY3JhcHN0dWVzZGF5LGZvb2RzY3JhcHN3ZWRuZXNkYXksZm9vZHNjcmFwc3RodXJzZGF5LGZvb2RzY3JhcHNmcmlkYXksZm9vZHNjcmFwc3NhdHVyZGF5CuiQrOmHjOWNgCwyMDcwMDEsQei3r+e3muS4i+WNiCwxLOeNhemgrei3rzE1LTHomZ8o5rW35behKSzokKzph4zph4wsMTIxLjY5NDUyODYsMjUuMTc5NTA0MDYsMTI6NDAsLCxZLFksLFksWSxZLCxZLCwsWSwsLCxZLFksLFksWSxZCuiQrOmHjOWNgCwyMDcwMDQsROi3r+e3muaZmuS4iiwyNyznjYXpoK3ot68y6Jmf5be35Y+jLOiQrOmHjOmHjCwxMjEuNjkyODM5NiwyNS4xNzkzNDg2LDE4OjM4LCwsLFksLFksWSxZLCxZLFksLFksWSxZLCxZLFksLFksWSxZCuiQrOmHjOWNgCwyMDcwMDQsROi3r+e3muaZmuS4iiwyOCznjYXpoK3ot68xMC0x6Jmf5be35Y+jLOiQrOmHjOmHjCwxMjEuNjkyNTQzLDI1LjE3OTIzNywxODo0MCwsLFksWSwsWSxZLFksLCxZLCxZLFksWSwsWSxZLCxZLFksWQrokKzph4zljYAsMjA3MDA0LETot6/nt5rmmZrkuIosMjks542F6aCt6LevM+iZnyjlnJ/lnLDlhazlu58pLOiQrOmHjOmHjCwxMjEuNjkxODQxLDI1LjE3ODAwNywxODo0MiwsLFksWSwsWSxZLFksLFksWSwsWSxZLFksLFksWSwsWSxZLFkK"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import re
 from typing import ClassVar, final
 
 from waste_collection_schedule import preprocessors
@@ -10,6 +11,24 @@ from waste_collection_schedule.service.HvcCalendar import (
     CalendarRetriever,
 )
 from waste_collection_schedule.transformers import JsonTransformer
+
+# In Noardeast-Fryslân and Dantumadiel the name of the club or school that
+# collects the paper comes after this.
+_PAPER = re.compile(
+    r"Oud papier (huis aan huis inzameling|brengcontainer)\b.*", re.IGNORECASE
+)
+
+
+def _without_club(records, source=None) -> list[dict]:
+    return [
+        {
+            **row,
+            "type": _PAPER.sub(
+                lambda match: f"Oud papier {match[1].lower()}", row["type"]
+            ),
+        }
+        for row in records
+    ]
 
 
 @final
@@ -40,11 +59,6 @@ class Source(BaseSource):
             "house_number": "87",
             "service": "denhaag",
         },
-        "Peel en Maas": {
-            "postal_code": "5991GT",
-            "house_number": "1",
-            "service": "peelenmaas",
-        },
         "Sliedrecht": {
             "postal_code": "3361AK",
             "house_number": "397",
@@ -61,6 +75,26 @@ class Source(BaseSource):
             "house_number": "1",
             "service": "hvcgroep",
         },
+        "Afval3xBeter": {
+            "postal_code": "4873NP",
+            "house_number": "1",
+            "service": "afval3xbeter",
+        },
+        "De Fryske Marren": {
+            "postal_code": "8531DH",
+            "house_number": "1",
+            "service": "defryskemarren",
+        },
+        "Geertruidenberg": {
+            "postal_code": "4942ED",
+            "house_number": "1",
+            "service": "geertruidenberg",
+        },
+        "Ôffalkalinder": {
+            "postal_code": "9104GB",
+            "house_number": "2",
+            "service": "offalkalinder",
+        },
         "RWM": {"postal_code": "6151AC", "house_number": "6", "service": "rwm"},
         "ZRD": {"postal_code": "4691DH", "house_number": "4", "service": "zrd"},
         "Hoorn": {"postal_code": "1628XA", "house_number": "1", "service": "hvcgroep"},
@@ -70,10 +104,15 @@ class Source(BaseSource):
     }
     COUNTRY = "nl"
     HOWTO: ClassVar[dict] = {
-        "en": "Reinis is no longer available here: its old address API was shut down. Use the generic `ics` source with the per-address subscription link from https://reinis.nl/kalender (`Abonneer op de ophaalkalender`) instead.",
-        "nl": "Reinis is hier niet meer beschikbaar: de oude adres-API is uitgeschakeld. Gebruik in plaats daarvan de generieke `ics`-bron met de abonnementslink per adres van https://reinis.nl/kalender (`Abonneer op de ophaalkalender`).",  # codespell:ignore adres
+        "en": "Reinis is no longer available here: its old address API was shut down. Use the generic `ics` source with the per-address subscription link from https://reinis.nl/kalender (`Abonneer op de ophaalkalender`) instead. Peel en Maas moved to the `ximmio_nl` source.",
+        "nl": "Reinis is hier niet meer beschikbaar: de oude adres-API is uitgeschakeld. Gebruik in plaats daarvan de generieke `ics`-bron met de abonnementslink per adres van https://reinis.nl/kalender (`Abonneer op de ophaalkalender`). Peel en Maas staat nu bij de bron `ximmio_nl`.",  # codespell:ignore adres
     }
     REGIONS = (
+        Region(
+            title="Afval3xBeter (Etten-Leur)",
+            params={"service": "afval3xbeter"},
+            url="https://afval3xbeter.nl",
+        ),
         Region(
             title="Alpen an den Rijn",
             params={"service": "alphenaandenrijn"},
@@ -89,6 +128,11 @@ class Source(BaseSource):
         ),
         Region(title="Dar", params={"service": "dar"}, url="https://dar.nl"),
         Region(
+            title="Gemeente De Fryske Marren",
+            params={"service": "defryskemarren"},
+            url="https://defryskemarren.nl",
+        ),
+        Region(
             title="Den Haag", params={"service": "denhaag"}, url="https://denhaag.nl"
         ),
         Region(title="GAD", params={"service": "gad"}, url="https://gad.nl"),
@@ -96,6 +140,21 @@ class Source(BaseSource):
             title="Gemeente Berkelland",
             params={"service": "gemeenteberkelland"},
             url="https://gemeenteberkelland.nl",
+        ),
+        Region(
+            title="Gemeente Geertruidenberg",
+            params={"service": "geertruidenberg"},
+            url="https://geertruidenberg.nl",
+        ),
+        Region(
+            title="Gemeente Dantumadiel",
+            params={"service": "offalkalinder"},
+            url="https://www.dantumadiel.frl",
+        ),
+        Region(
+            title="Gemeente Noardeast-Fryslân",
+            params={"service": "offalkalinder"},
+            url="https://www.noardeast-fryslan.nl",
         ),
         Region(
             title="HVC Groep", params={"service": "hvcgroep"}, url="https://hvcgroep.nl"
@@ -109,11 +168,6 @@ class Source(BaseSource):
             title="Gemeente Middelburg + Vlissingen",
             params={"service": "middelburgvlissingen"},
             url="https://middelburgvlissingen.nl",
-        ),
-        Region(
-            title="Gemeente Peel en Maas",
-            params={"service": "peelenmaas"},
-            url="https://peelenmaas.nl",
         ),
         Region(
             title="PreZero", params={"service": "prezero"}, url="https://prezero.nl"
@@ -190,7 +244,10 @@ class Source(BaseSource):
     retrieve = CalendarRetriever()
     parse = CalendarParser()
     # Each year's calendar also lists a few days of the years next to it.
-    preprocess = preprocessors.Deduplicate(key=lambda row: (row["date"], row["type"]))
+    preprocess = preprocessors.Compose(
+        _without_club,
+        preprocessors.Deduplicate(key=lambda row: (row["date"], row["type"])),
+    )
     transform = JsonTransformer(
         date_key="date",
         type_key="type",
@@ -202,20 +259,30 @@ class Source(BaseSource):
             "Gft en etensresten": wt.ORGANIC,
             "Gfte": wt.ORGANIC,
             "Groente, Fruit en Tuinafval + etensresten": wt.ORGANIC,
+            "Groente, Fruit en Tuinafval en etensresten": wt.ORGANIC,
+            "Groente-, Fruit- en Tuinafval + etensresten": wt.ORGANIC,
             "gft & etensresten": wt.ORGANIC,
             "Grof tuinafval": wt.GARDEN_WASTE,
+            "Groene container / Biobak": wt.ORGANIC,
+            "Grijze container / Sortibak": wt.GENERAL_WASTE,
             "Kerstbomen": wt.GARDEN_WASTE,
+            "Kerstbomeninzameling": wt.GARDEN_WASTE,
             "Kerstbomen zelf wegbrengen": None,
             "Langer plezier van karton en papier!": wt.PAPER,
             "Oud Papier en Karton": wt.PAPER,
+            "Oud papier brengcontainer": None,
+            "Oud papier huis aan huis inzameling": wt.PAPER,
             "Papier door Stichting Willie Zurrik om 18.00 uur": wt.PAPER,
             "Inzameling plastic, blik en drankenkartons": wt.RECYCLABLES,
             "PMD (plastic, metalen verpakkingen, drinkpakken)": wt.RECYCLABLES,
+            "Plastic, Metaal en Drankkartons": wt.RECYCLABLES,
             "Plastic, Metalen en Drankkartons": wt.RECYCLABLES,
             "Plastic, blik & drankkartons": wt.RECYCLABLES,
             "plastic, blik & drinkpakken": wt.RECYCLABLES,
             "Plastic, blik, drinkpakken & papier (duobak)": [wt.RECYCLABLES, wt.PAPER],
+            "Mobiele milieustraat": wt.OTHER,
             "Recyclewagen": wt.OTHER,
+            "Repair Café": None,
             "Rest+pmd: samen in een kliko": [wt.GENERAL_WASTE, wt.RECYCLABLES],
         },
     )

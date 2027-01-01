@@ -5,24 +5,33 @@ one a year. Next year's calendar is read as soon as it is linked, together with
 this year's. :mod:`~waste_collection_schedule.service.MohuBpCalendar` describes the
 layouts. Budapest itself has a source of its own (``mohu_bp_hu``).
 
-Only the printed dates are given: those of the selective and the green waste. The
-calendars name nothing but a weekday for the mixed waste.
+The dates of the selective and the green waste are printed; the mixed waste is
+collected every week on the weekday the calendar names for the address.
 """
 
+import dataclasses
 from typing import ClassVar, final
 
-from waste_collection_schedule import retrievers
+from waste_collection_schedule import field_terms, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import district, municipality, street
+from waste_collection_schedule.config_params import (
+    district,
+    dropdown,
+    municipality,
+    street,
+)
 from waste_collection_schedule.service import MohuBpCalendar as mohu
 from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
 
+# The standard help text ("the default sector") does not apply: the HOWTO explains it.
+_SECTOR = dataclasses.replace(field_terms.WASTE_SECTOR, descriptions={})
+
 
 @final
 class Source(BaseSource):
-    TITLE = "MOHU BUDAPEST Zrt. (Szentendre, Pomáz, Fót, Pécel, ...)"
+    TITLE = "MOHU BUDAPEST Zrt. (Szentendre, Csömör, Fót, Pécel, ...)"
     DESCRIPTION = (
         "Source for MOHU BUDAPEST waste calendars: 21 settlements around Budapest."
     )
@@ -31,7 +40,7 @@ class Source(BaseSource):
     SOURCE_CODEOWNERS: ClassVar[list] = ["@adkulik"]
     RAISE_ON_EMPTY = True
 
-    WASTE_TYPES: ClassVar[list] = [wt.RECYCLABLES, wt.GARDEN_WASTE]
+    WASTE_TYPES: ClassVar[list] = [wt.GENERAL_WASTE, wt.RECYCLABLES, wt.GARDEN_WASTE]
 
     TEST_CASES: ClassVar[dict] = {
         "Visegrád": {"municipality": "visegrad"},
@@ -46,6 +55,11 @@ class Source(BaseSource):
             "district": "III. körzet",
         },
         "Budakalász": {"municipality": "Budakalász", "street": "Arany János utca"},
+        "Szentendre street under two weekdays": {
+            "municipality": "Szentendre",
+            "street": "Hajnal utca",
+            "waste_sector": "Hétfő",
+        },
         "Mogyoród": {"municipality": "Mogyoród", "street": "Ady Endre utca"},
         "Fót": {"municipality": "Fót", "street": "Dózsa György utca"},
     }
@@ -59,7 +73,12 @@ class Source(BaseSource):
         },
     }
 
-    PARAMS = (municipality(), street(optional=True), district(optional=True))
+    PARAMS = (
+        municipality(),
+        street(optional=True),
+        district(optional=True),
+        dropdown("waste_sector", list(mohu.WEEKDAYS), label=_SECTOR, optional=True),
+    )
 
     HOWTO: ClassVar[dict] = {
         "en": (
@@ -73,9 +92,11 @@ class Source(BaseSource):
             "https://mohubudapest.hu writes it. The district is only needed in "
             "Leányfalu and for a street that is in several districts; leave it empty "
             "at first, and the error message lists the possible values.\n\n"
-            "Mixed waste is not included, because the calendars print a weekday for it "
-            "but no dates. You can add it with the 'static' source."
-            + PROVIDER_FINDER["en"]
+            "The mixed waste's weekday is found from your street. Some streets, mostly "
+            "in Pomáz and Szentendre, are missing from the provider's list or stand "
+            "under two weekdays. If your calendar has no mixed waste, choose its "
+            "weekday as the waste sector (Hétfő is Monday, Kedd Tuesday, Szerda "
+            "Wednesday, Csütörtök Thursday, Péntek Friday)." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "Írd be a településedet: Budakalász, Csömör, Dömös, Dunabogdány, Fót, "
@@ -88,20 +109,25 @@ class Source(BaseSource):
             "https://mohubudapest.hu oldalon lévő naptár írja. A körzet csak "
             "Leányfalun kell, és annál az utcánál, amelyik több körzetben is szerepel. "
             "Először hagyd üresen, a hibaüzenet felsorolja a lehetséges értékeket.\n\n"
-            "A vegyes hulladék nincs benne, mert ahhoz a naptárak csak a hét napját "
-            "írják, dátumokat nem. A „static” forrással veheted fel."
-            + PROVIDER_FINDER["hu"]
+            "A vegyes hulladék napját a forrás az utcádból találja meg. Néhány utca, "
+            "főleg Pomázon és Szentendrén, nincs benne a szolgáltató listájában, vagy "
+            "két naphoz is be van írva. Ha a naptáradból hiányzik a vegyes, válaszd ki "
+            "a napját a vegyes hulladék körzeténél." + PROVIDER_FINDER["hu"]
         ),
     }
 
     retrieve = retrievers.FanOutRetriever(
         prepare=retrievers.Lookup(mohu.settlement_page, pick=mohu.calendar_links),
         targets=lambda source, links: links,
-        fetch=retrievers.Request(lambda link, links, **_: link),
+        fetch=retrievers.Request(
+            lambda link, links, **_: link,
+            optional=lambda link, links, **_: mohu.has_only_old_lists(link),
+        ),
     )
     parse = mohu.CalendarParser()
     transform = ICSTransformer(
         type_value_map={
+            mohu.MIXED: wt.GENERAL_WASTE,
             mohu.SELECTIVE: wt.RECYCLABLES,
             mohu.GREEN: wt.GARDEN_WASTE,
         }

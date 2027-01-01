@@ -1,0 +1,30 @@
+{
+  "recorded_at": "2027-01-01",
+  "interactions": [
+    {
+      "key": "GET https://data.taipei/api/dataset/6bb3304b-4f46-4bb0-8cd1-60c66dcd1cae/resource/a6e90031-7ec4-4089-afb5-361a4efe7202/download ",
+      "method": "GET",
+      "url": "https://data.taipei/api/dataset/6bb3304b-4f46-4bb0-8cd1-60c66dcd1cae/resource/a6e90031-7ec4-4089-afb5-361a4efe7202/download",
+      "final_url": "https://data.taipei/api/dataset/6bb3304b-4f46-4bb0-8cd1-60c66dcd1cae/resource/a6e90031-7ec4-4089-afb5-361a4efe7202/download",
+      "body": "",
+      "status": 200,
+      "encoding": "UTF-8",
+      "headers": {
+        "date": "Fri, 01 Jan 2027 08:05:55 GMT",
+        "server": "Apache",
+        "strict-transport-security": "max-age=63072000; includeSubdomains; preload",
+        "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+        "cache-control": "no-store, no-cache, must-revalidate",
+        "pragma": "no-cache",
+        "content-length": "556613",
+        "content-disposition": "attachment; filename=\"%E2%97%8F%E5%9E%83%E5%9C%BE%E8%BB%8A%E6%B8%85%E9%81%8B%E9%BB%9E%E4%BD%8D%E8%B3%87%E8%A8%8A.csv\";filename*=UTF-8''%E2%97%8F%E5%9E%83%E5%9C%BE%E8%BB%8A%E6%B8%85%E9%81%8B%E9%BB%9E%E4%BD%8D%E8%B3%87%E8%A8%8A.csv",
+        "content-type": "text/csv;charset=UTF-8",
+        "set-cookie": "FRONT_PHPSESSID=rra3ri2akb6d5ea0ls1o328ujv; path=/; secure; HttpOnly; SameSite=Lax",
+        "x-frame-options": "SAMEORIGIN",
+        "x-xss-protection": "1; mode=block",
+        "x-content-type-options": "nosniff"
+      },
+      "content_b64": "6KGM5pS/5Y2ALOmHjOWIpSzliIbpmoos5bGA57eoLOi7iuiZnyzot6/nt5os6LuK5qyhLOaKtemBlOaZgumWkyzpm6LplovmmYLplpMs5Zyw6bueLOe2k+W6piznt6/luqYK5paH5bGx5Y2ALOiQrOiIiOmHjCzmnKjmn7XliIbpmoosMTA5LUdBMDYsS0VHLTE1Mzgs5pyo5p+1LTMs56ysMui7iiwxOTQ2LDE5NTAs6Ie65YyX5biC5paH5bGx5Y2A6JCs5aO96LevMuiZn+WJjSwxMjEuNTc1NzgsMjQuOTg3NzYK5paH5bGx5Y2ALOaMh+WNl+mHjCzmnKjmn7XliIbpmoosMTA5LUdBMDYsS0VHLTE1Mzgs5pyo5p+1LTMs56ysMui7iiwxOTU1LDIwMDAs6Ie65YyX5biC5paH5bGx5Y2A6JCs5aO96LevNjXomZ/ml4HvvIjmjIfljZflrq7vvIksMTIxLjU4ODQ1LDI0Ljk4Mzk4CuaWh+WxseWNgCzmlL/lpKfph4ws5pyo5p+15YiG6ZqKLDEwOS1HQTA2LEtFRy0xNTM4LOacqOaftS0zLOesrDLou4osMjAwMiwyMDAzLOiHuuWMl+W4guaWh+WxseWNgOiQrOWjvei3rzc15be3MeiZn+aUv+Wkp+W+oeiKseWckuWJjSwxMjEuNTg3MzgsMjQuOTg1OArmloflsbHljYAs5pS/5aSn6YeMLOacqOafteWIhumaiiwxMDktR0EwNixLRUctMTUzOCzmnKjmn7UtMyznrKwy6LuKLDIwMDQsMjAwOCzoh7rljJfluILmloflsbHljYDokKzlo73ot682MeW3tzHomZ/ml4Eo57ag6YeO5bGx6I6K5YmNKSwxMjEuNTg4MjMsMjQuOTg2OTMK5paH5bGx5Y2ALOaUv+Wkp+mHjCzmnKjmn7XliIbpmoosMTA5LUdBMDYsS0VHLTE1Mzgs5pyo5p+1LTMs56ysMui7iiwyMDEwLDIwMTMs6Ie65YyX5biC5paH5bGx5Y2A6JCs5aO96LevNDPomZ/liY0sMTIxLjU3Nzg3LDI0Ljk4ODkyCuaWh+WxseWNgCzmlL/lpKfph4ws5pyo5p+15YiG6ZqKLDExMS1HMjIsS0VQLTM2MTcs5pyo5p+1LTEs56ysMei7iiwxNDQ0LDE0NDUs6Ie65YyX5biC5paH5bGx5Y2A6JCs5aO96LevNjHlt7c2NuiZnyjpgLHkuIDjgIHpgLHkupTmlLbpgYspKSwxMjEuNTkwMTIsMjQuOTg2MzYK5paH5bGx5Y2ALOaUv+Wkp+mHjCzmnKjmn7XliIbpmoosMTExLUcyMixLRVAtMzYxNyzmnKjmn7UtMSznrKwx6LuKLDE0NDYsMTQ0Nyzoh7rljJfluILmloflsbHljYDokKzlo73ot682MeW3tzU26JmfKOmAseS4gOOAgemAseS6lOaUtumBiyksMTIxLjU5MDEyLDI0Ljk4NjM2CuaWh+WxseWNgCzmlL/lpKfph4ws5pyo5p+15YiG6ZqKLDExMS1HMjIsS0VQLTM2MTcs5pyo5p+1LTEs56ysMei7iiwxNDQ4LDE0NDks6Ie65YyX5biC5paH5bGx5Y2A6JCs5aO96LevNjHlt7c0NuiZnyjpgLHkuIDjgIHpgLHkupTmlLbpgYspLDEyMS41ODk3NywyNC45ODY3MQrmloflsbHljYAs5pS/5aSn6YeMLOacqOafteWIhumaiiwxMTEtRzIyLEtFUC0zNjE3LOacqOaftS0xLOesrDHou4osMTQ1MCwxNDUxLOiHuuWMl+W4guaWh+WxseWNgOiQrOWjvei3rzYx5be3MznomZ8o6YCx5LiA44CB6YCx5LqU5pS26YGLKSwxMjEuNTg5ODQsMjQuOTg2NTYK5paH5bGx5Y2ALOaUv+Wkp+mHjCzmnKjmn7XliIbpmoosMTExLUcyMixLRVAtMzYxNyzmnKjmn7UtMSznrKwx6LuKLDE0NTAsMTQ1MSzoh7rljJfluILmloflsbHljYDokKzlo73ot682MeW3tzM36JmfKOmAseS4gOOAgemAseS6lOaUtumBiyksMTIxLjU4OTc4LDI0Ljk4NjgxCuaWh+WxseWNgCzmlL/lpKfph4ws5pyo5p+15YiG6ZqKLDExMS1HMjIsS0VQLTM2MTcs5pyo5p+1LTEs56ysMei7iiwxNDUyLDE0NTMs6Ie65YyX5biC5paH5bGx5Y2A6JCs5aO96LevNjHlt7c0MOiZnyjpgLHkuIDjgIHpgLHkupTmlLbpgYspLDEyMS41ODk2MywyNC45ODY4NgrmloflsbHljYAs5pS/5aSn6YeMLOacqOafteWIhumaiiwxMTEtRzIyLEtFUC0zNjE3LOacqOaftS0xLOesrDHou4osMTQ1MiwxNDUzLOiHuuWMl+W4guaWh+WxseWNgOiQrOWjvei3rzYx5be3NDLomZ8o6YCx5LiA44CB6YCx5LqU5pS26YGLKSwxMjEuNTkwMDgsMjQuOTg2MjkK5paH5bGx5Y2ALOaUv+Wkp+mHjCzmnKjmn7XliIbpmoosMTExLUcyMixLRVAtMzYxNyzmnKjmn7UtMSznrKwx6LuKLDE0NTQsMTQ1NSzoh7rljJfluILmloflsbHljYDokKzlo73ot682MeW3tzM26JmfKOmAseS4gOOAgemAseS6lOaUtumBiyksMTIxLjU4OTc4LDI0Ljk4NjgxCuaWh+WxseWNgCzmlL/lpKfph4ws5pyo5p+15YiG6ZqKLDExMS1HMjIsS0VQLTM2MTcs5pyo5p+1LTEs56ysMei7iiwxNDU2LDE0NTcs6Ie65YyX5biC5paH5bGx5Y2A6JCs5aO96LevNjHlt7czNOiZnyjpgLHkuIDjgIHpgLHkupTmlLbpgYspLDEyMS41ODk0MiwyNC45ODY3MgrmloflsbHljYAs5pS/5aSn6YeMLOacqOafteWIhumaiiwxMTEtRzIyLEtFUC0zNjE3LOacqOaftS0xLOesrDHou4osMTQ1NiwxNDU3LOiHuuWMl+W4guaWh+WxseWNgOiQrOWjvei3rzcx6JmfKOmAseS6jOOAgemAseWFreaUtumBiyksMTIxLjU4NTQyLDI0Ljk4MTY0CuaWh+WxseWNgCzmlL/lpKfph4ws5pyo5p+15YiG6ZqKLDExMS1HMjIsS0VQLTM2MTcs5pyo5p+1LTEs56ysMei7iiwxNDU2LDE0NTcs6Ie65YyX5biC5paH5bGx5Y2A6JCs5aO96LevNjHlt7czMOiZnyjpgLHkuIDjgIHpgLHkupTmlLbpgYspLDEyMS41ODk1MSwyNC45ODY2NArmloflsbHljYAs5pS/5aSn6YeMLOacqOafteWIhumaiiwxMTEtRzIyLEtFUC0zNjE3LOacqOaftS0xLOesrDHou4osMTQ1NywxNDU4LOiHuuWMl+W4guaWh+WxseWNgOiQrOWjvei3rzYx5be3MjbomZ8o6YCx5LiA44CB6YCx5LqU5pS26YGLKSwxMjEuNTg5MzcsMjQuOTg2NDkK5paH5bGx5Y2ALOaUv+Wkp+mHjCzmnKjmn7XliIbpmoosMTExLUcyMixLRVAtMzYxNyzmnKjmn7UtMSznrKwx6LuKLDE0NTcsMTQ1OCzoh7rljJfluILmloflsbHljYDokKzlo73ot682MeW3tzE56JmfKOmAseS4gOOAgemAseS6lOaUtumBiyksMTIxLjU4OTM0LDI0Ljk4NjQ5CuaWh+WxseWNgCzmlL/lpKfph4ws5pyo5p+15YiG6ZqKLDExMS1HMjIsS0VQLTM2MTcs5pyo5p+1LTEs56ysMei7iiwxNDU4LDE0NTks6Ie65YyX5biC5paH5bGx5Y2A6JCs5aO96LevNjHlt7cxNuiZnyjpgLHkuIDjgIHpgLHkupTmlLbpgYspLDEyMS41ODkwNywyNC45ODYzNQrmloflsbHljYAs5pS/5aSn6YeMLOacqOafteWIhumaiiwxMTEtRzIyLEtFUC0zNjE3LOacqOaftS0xLOesrDHou4osMTQ1OCwxNDU5LOiHuuWMl+W4guaWh+WxseWNgOiQrOWjvei3rzY56JmfKOmAseS6jOOAgemAseWFreaUtumBiyksMTIxLjU4OTM0LDI0Ljk4MzAyCg=="
+    }
+  ]
+}

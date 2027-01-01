@@ -14,7 +14,8 @@ hulladékgyűjtési nap: KEDD,PÉNTEK"), optionally restricted to date ranges
 labels are the Hungarian words printed in the PDF (plus :data:`GENERAL` and
 :data:`BULKY` for the two rounds that are not table rows), which the source's
 ``ICSTransformer`` maps onto waste types. The month of a day cell is the month
-header nearest to it in the layout text. A PDF without a year, without the
+header nearest to it in the layout text. A cell too long for one line ends
+in a comma and continues on the line below its row. A PDF without a year, without the
 month header or without any date fails loudly instead of returning nothing.
 
 ``MonthTableCalendarParser`` reads the corresponding HTML/DOCX/PDF month-and-day
@@ -82,14 +83,17 @@ _YEAR_RE = re.compile(r"(20\d{2})\.\s*évi\s+hulladéknaptár", re.IGNORECASE)
 _JANUARY_TREES_RE = re.compile(
     r"a januari zoldhulladekgyujtes soran kizarolag[^.]*fenyofakat szallitjuk el",
 )
-#: Day-list notations of a month cell: "14,28" / "1,8,15,22, 29" (Siókom).
-PLAIN_CELLS = r"-|\d{1,2}(?:[.,]\s*\d{1,2}){1,6}\.?|\d{1,2}\.?"
-#: and "3.,17.,31." / "14. 28" (Depónia).
+#: Day-list notations of a month cell: "14,28" / "1,8,15,22, 29" (Siókom). A
+#: wider gap after a comma is the border to the next cell, not part of the list.
+PLAIN_CELLS = r"-|\d{1,2}(?:[.,]\s{0,2}\d{1,2})+\.?|\d{1,2}\.?"
+#: and "3.,17.,31." / "2., 16., 30." / "14. 28" (Depónia).
 DOTTED_CELLS = (
-    r"-|\d{1,2}(?:\.,\d{1,2}){1,3}\.?|\d{1,2}[.,]\s{1,2}\d{1,2}"
+    r"-|\d{1,2}(?:\.,\s?\d{1,2})+\.?|\d{1,2}[.,]\s{1,2}\d{1,2}"
     r"|\d{1,2}\.\d{1,2}\.?|\d{1,2}\.?"
 )
 _DAY_RE = re.compile(r"\d{1,2}")
+#: The second line of a two-line cell: days only, after at most a row name.
+_WRAPPED_RE = re.compile(r"^[^\d]*\s{3,}\d[\d\s.,]*$")
 
 _RANGE_NC = r"\d{1,2}\.\d{1,2}\s*-\s*\d{1,2}\.\d{1,2}"
 _WD_NC = "|".join(WEEKDAYS)
@@ -113,6 +117,12 @@ _ISO_POSTPONE_RE = re.compile(
 _HU_POSTPONE_RE = re.compile(
     r"áthelyezés:\s*(\w+)\s+(\d{1,2})\.\s*gyűjtés\s*(\w+)\s+(\d{1,2})",
     re.IGNORECASE,
+)
+_WD_LIST = rf"(?:{_WD_NC})(?:\s*(?:,|és)\s*(?:{_WD_NC}))*"
+#: "Tamási DK- ÉK terület: KEDD", one line per district of a settlement.
+_DISTRICT_RULE_RE = re.compile(
+    rf"^[ \t]*([^:\n]+?)(?:[ \t]+terület)?[ \t]*:[ \t]*({_WD_LIST})[ \t]*$",
+    re.IGNORECASE | re.MULTILINE,
 )
 _BULKY_ISO_RE = re.compile(
     r"Lomtalanítás\s*:?\s*(20\d{2})\.(\d{1,2})\.(\d{1,2})", re.IGNORECASE
@@ -141,6 +151,28 @@ def month_columns(line: str) -> list[tuple[int, int]] | None:
     return cols if len(cols) == 12 else None
 
 
+def _day_runs(text: str, cells: re.Pattern[str]) -> list[tuple[int, list[int], bool]]:
+    """``(position, days, continued)`` of every dated cell in ``text``.
+
+    Days ascend within a cell, so a fall marks the next cell even where the
+    layout text left no wider gap. A cell is continued when a comma trails it.
+    """
+    runs: list[tuple[int, list[int], bool]] = []
+    for cell in cells.finditer(text):
+        days: list[int] = []
+        start = end = cell.start()
+        for item in _DAY_RE.finditer(text, cell.start(), cell.end()):
+            day = int(item.group())
+            if days and day <= days[-1]:
+                runs.append((start, days, "," in text[end : item.start()]))
+                start, days = item.start(), []
+            days.append(day)
+            end = item.end()
+        if days:
+            runs.append((start, days, text[end:].lstrip(".").startswith(",")))
+    return runs
+
+
 def table_row_dates(
     line: str,
     year: int,
@@ -152,12 +184,14 @@ def table_row_dates(
     max_length: int | None = None,
     strict: bool = False,
     source_name: str = "source",
+    wrapped: str = "",
 ) -> list[tuple[date, str]]:
     """The dated cells of one table row, labelled with the row's waste type.
 
     ``types`` maps the (lowercase) row label printed in the PDF to the label to
     emit. Lines of running text that merely mention a type are ignored: they
     match ``skip``, exceed ``max_length`` or carry no day after the label.
+    ``wrapped`` is the line holding the rest of the row's two-line cells.
     """
     if skip.search(line) or (max_length is not None and len(line) > max_length):
         return []
@@ -185,13 +219,19 @@ def table_row_dates(
         return []
     label = types[match.group(1).lower()]
     entries: list[tuple[date, str]] = []
-    for cell in cells.finditer(after):
-        token = cell.group()
-        if token in ("-", "–", "—") or not _DAY_RE.search(token):
-            continue
-        position = label_end + cell.start()
+    runs = _day_runs(after, cells)
+    continued = [(label_end + start, days) for start, days, more in runs if more]
+    for position, rest, _ in _day_runs(wrapped, cells):
+        if not continued:
+            break
+        cell = min(continued, key=lambda item: abs(item[0] - position))
+        if rest[0] > cell[1][-1]:
+            cell[1].extend(rest)
+            continued.remove(cell)
+    for start, days, _ in runs:
+        position = label_end + start
         month = min(columns, key=lambda col: abs(col[0] - position))[1]
-        for day in (int(item) for item in _DAY_RE.findall(token)):
+        for day in days:
             try:
                 entries.append((date(year, month, day), label))
             except ValueError:
@@ -222,6 +262,13 @@ def dates_in_range(start: date, end: date, weekdays: Iterable[int]) -> list[date
         for offset in range((end - start).days + 1)
         if (start + timedelta(days=offset)).weekday() in wanted
     ]
+
+
+def district_rules(text: str) -> dict[str, list[int]]:
+    """The weekdays of each district named in the general-waste text, by name."""
+    return {
+        fold(name): weekdays_in(days) for name, days in _DISTRICT_RULE_RE.findall(text)
+    }
 
 
 def general_waste_dates(text: str, year: int) -> list[date]:
@@ -351,6 +398,11 @@ class CalendarParser(Parser["list[tuple[date, str]]"]):
         january_trees: relabel January garden dates as :data:`CHRISTMAS_TREES`
             only when the PDF explicitly restricts them to undecorated trees.
             Map that label to garden waste and carry its restriction metadata.
+        district: for a calendar shared by several districts, a callable
+            receiving the source parameters and returning the district's name
+            as printed before its weekday (``None``: not such a calendar). The
+            table then has one unnamed block of rows and one block named after
+            a district with rows of its own.
     """
 
     def __init__(
@@ -366,6 +418,7 @@ class CalendarParser(Parser["list[tuple[date, str]]"]):
         expected_municipality: str | Callable[..., str] | None = None,
         year_from_url: bool | Callable[..., bool] = False,
         january_trees: bool = False,
+        district: Callable[..., str | None] | None = None,
     ) -> None:
         self.types = {key.lower(): value for key, value in types.items()}
         self.skip = re.compile(skip, re.IGNORECASE)
@@ -377,6 +430,7 @@ class CalendarParser(Parser["list[tuple[date, str]]"]):
         self.expected_municipality = expected_municipality
         self.year_from_url = year_from_url
         self.january_trees = january_trees
+        self.district = district
 
     def __call__(
         self, response: Any, source: BaseSource | None = None
@@ -449,10 +503,18 @@ class CalendarParser(Parser["list[tuple[date, str]]"]):
             raw=combined[:500],
         )
 
+        district = (
+            self.district(**(source.params if source else {}))
+            if self.district
+            else None
+        )
         dated: list[tuple[date, str]] = []
+        # (name printed before the type, dates) of every dated table row
+        rows: list[tuple[str, list[tuple[date, str]]]] = []
         seen_types: set[str] = set()
         in_table = not self.strict
-        for line in layouts[table_page].splitlines():
+        lines = [line for line in layouts[table_page].splitlines() if line.strip()]
+        for line, below in zip(lines, [*lines[1:], ""], strict=True):
             if self.strict:
                 if month_columns(line):
                     in_table = True
@@ -461,19 +523,26 @@ class CalendarParser(Parser["list[tuple[date, str]]"]):
                     break
                 if not in_table:
                     continue
-            dated.extend(
-                table_row_dates(
-                    line,
-                    year,
-                    columns,  # type: ignore[arg-type]
-                    self.types,
-                    skip=self.skip,
-                    cells=self.cells,
-                    max_length=self.max_row_length,
-                    strict=self.strict,
-                    source_name=name,
-                )
+            wrapped = _WRAPPED_RE.match(below) and not any(
+                label in below.lower() for label in self.types
             )
+            row = table_row_dates(
+                line,
+                year,
+                columns,  # type: ignore[arg-type]
+                self.types,
+                skip=self.skip,
+                cells=self.cells,
+                max_length=self.max_row_length,
+                strict=self.strict,
+                source_name=name,
+                wrapped=below if wrapped else "",
+            )
+            dated.extend(row)
+            if row:
+                pattern = "|".join(re.escape(label) for label in self.types)
+                prefix = re.split(pattern, line, maxsplit=1, flags=re.IGNORECASE)[0]
+                rows.append((prefix.strip(), row))
             if self.strict and not self.skip.search(line):
                 seen_types.update(
                     label
@@ -481,9 +550,28 @@ class CalendarParser(Parser["list[tuple[date, str]]"]):
                     if re.search(rf"\b{re.escape(label)}\b", line, re.IGNORECASE)
                 )
 
-        weekly = general_waste_dates(plains[table_page], year) or general_waste_dates(
-            layouts[table_page], year
-        )
+        if district is None:
+            weekly = general_waste_dates(
+                plains[table_page], year
+            ) or general_waste_dates(layouts[table_page], year)
+        else:
+            rules = district_rules(plains[table_page])
+            own = fold(" ".join(prefix for prefix, _ in rows))
+            named = [row for prefix, row in rows if prefix]
+            unnamed = [row for prefix, row in rows if not prefix]
+            response_shape.expect(
+                fold(district) in rules
+                and own in rules
+                and len(named) == len(unnamed) == len(self.types),
+                source_name=name,
+                detail=f"cannot tell the rows and weekday of {district} apart",
+                raw=layouts[table_page],
+            )
+            mine = named if fold(district) == own else unnamed
+            dated = [entry for row in mine for entry in row]
+            weekly = dates_in_range(
+                date(year, 1, 1), date(year, 12, 31), rules[fold(district)]
+            )
         if self.strict:
             response_shape.expect(
                 bool(weekly) and set(self.types) <= seen_types,

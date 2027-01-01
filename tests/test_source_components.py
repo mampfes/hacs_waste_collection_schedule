@@ -25,6 +25,13 @@ SOURCES_TO_EXCLUDE = ["__init__.py", "example.py"]
 SOURCES_EXCLUDE_TEST_CASE_CHECK = ["multiple"]
 
 
+def test_taiwan_trucks_skip_only_the_first_three_days_of_chinese_new_year():
+    from waste_collection_schedule.service.TaiwanGarbageTruck import _new_year
+
+    # February 9 and 10 are substitute holidays for the weekend in 2027.
+    assert _new_year([2027]) == {date(2027, 2, day) for day in (6, 7, 8)}
+
+
 def test_awlneuss_maps_colour_objects_across_the_new_year():
     import cassette
     from fixtures_support import fixture_path
@@ -2227,6 +2234,33 @@ def test_opencities_parser_does_not_double_count_nested_article_in_result_div() 
     assert len(records) == 1
 
 
+def test_pgh_st_skips_unscheduled_yard_waste() -> None:
+    """A 'Not yet scheduled' field must be skipped without dropping valid pickups."""
+    import json
+    from types import SimpleNamespace
+
+    from waste_collection_schedule import waste_types as wt
+
+    source_module = _get_module("pgh_st")
+    payload = [
+        {
+            "next_pickup_date": "01-15-2026",
+            "next_recycling_date": "01-22-2026",
+            "next_yard_date": "Not yet scheduled",
+        }
+    ]
+    source = source_module.Source(house_number=800, street_name="Negley", zipcode=15232)
+    source.retrieve = lambda _source: SimpleNamespace(
+        json=lambda: payload, text=json.dumps(payload)
+    )
+    entries = source.fetch()
+
+    assert [(e.date, e.waste_type) for e in entries] == [
+        (date(2026, 1, 15), wt.GENERAL_WASTE),
+        (date(2026, 1, 22), wt.RECYCLABLES),
+    ]
+
+
 def test_opencities_parser_skips_entries_missing_next_service_date() -> None:
     records = _oc_parse(
         '<article><h3>General Waste</h3><div class="next-service"></div></article>'
@@ -2259,6 +2293,37 @@ def test_opencities_parser_drops_excluded_type_prefixes() -> None:
     )
 
     assert [r["type"] for r in records] == ["General Waste"]
+
+
+@pytest.mark.parametrize(
+    ("year", "updated", "expected"),
+    [
+        (2027, "17-12-2026 12:54", [date(2027, 1, 15), date(2027, 12, 3)]),
+        (2026, "09-11-2026 14:47", [date(2026, 1, 15), date(2026, 12, 3)]),
+        # an unpublished year is answered with the schedule of 2023
+        (2028, "05-12-2023 12:03", None),
+    ],
+)
+def test_sita_schedule_rejects_the_old_schedule_of_an_unpublished_year(
+    year, updated, expected
+):
+    from types import SimpleNamespace
+
+    from waste_collection_schedule.service.SitaSchedule import SitaScheduleParser
+
+    response = SimpleNamespace(
+        url=f"https://example.org/index.php?view=daty&rok={year}",  # codespell:ignore daty
+        text=(
+            'eval({"dane": [{"data_m": "01","data_d": "15","rodzaj": "mix"},'
+            '{"data_m": "12","data_d": "3","rodzaj": "mix"},],'
+            f'"data_akt": "{updated}"}})'
+        ),
+    )
+    if expected is None:
+        with pytest.raises(ValueError, match="2028 schedule is not published"):
+            SitaScheduleParser()(response)
+    else:
+        assert [row["date"] for row in SitaScheduleParser()(response)] == expected
 
 
 def test_opencities_parser_reads_a_custom_date_format() -> None:
@@ -4322,3 +4387,28 @@ def test_recurring_from_anchor_rejects_a_step_that_never_advances(
         recurrence.recurring_from_anchor(
             date(2026, 1, 1), step, 3, after=date(2026, 6, 1)
         )
+
+
+def test_app_abfallplus_de_initializes_hnrs_when_no_streets_found() -> None:
+    """AppAbfallplusDe must not raise AttributeError for _hnrs if select_street skips."""
+    from waste_collection_schedule.service.AppAbfallplusDe import AppAbfallplusDe
+
+    class EmptyStreetApp(AppAbfallplusDe):
+        def init_connection(self):
+            return None
+
+        def get_streets(self, search=None):
+            return []
+
+        def select_all_waste_types(self):
+            return None
+
+        def validate(self):
+            return None
+
+        def fetch_struktur(self):
+            return []
+
+    app = EmptyStreetApp("de.k4systems.abfallinfoapp")
+    assert app.get_hrn_needed() is False
+    assert app.walk_to_struktur() == []

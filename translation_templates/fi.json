@@ -150,7 +150,7 @@
       "invalid_source": "Et valinnut lähdettä. Valitse kelvollinen lähde.",
       "fetch_error": "Lähde palautti virheellisen vastauksen: \"{fetch_error_message}\". Tarkista parametrit ja yritä uudelleen.",
       "invalid_arg": "Virheellinen parametri: \"{invalid_arg_message}\"",
-      "fetch_empty": "Lähde palautti tyhjän vastauksen. Tarkista parametrit ja yritä uudelleen.",
+      "fetch_empty": "Tulevia tyhjennyksiä ei löytynyt. Tarkista antamasi tiedot. Jos ne ovat oikein, jätehuoltoyhtiö ei ehkä ole vielä julkaissut seuraavia tyhjennyspäiviä. Tämä on yleistä vuodenvaihteessa.",
       "invalid_template": "Malli on virheellinen. Tarkista syntaksi ja yritä uudelleen.",
       "skip_additional": "Et voi ohittaa nykyistä anturia ja lisätä muita antureita samanaikaisesti.",
       "name_exists": "Anturin nimi on jo käytössä. Valitse toinen nimi.",
