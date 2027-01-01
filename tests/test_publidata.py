@@ -69,3 +69,8 @@ def test_closure_ranges():
         date(2026, 8, 4),
         date(2026, 8, 11),
     ]
+
+
+def test_descending_day_range_is_skipped():
+    schedule = {"schedule_type": "regular", "opening_hours": "2026 Apr 28-03"}
+    assert list(collection_dates([schedule])) == []

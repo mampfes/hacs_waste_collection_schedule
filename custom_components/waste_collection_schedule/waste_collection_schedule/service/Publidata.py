@@ -181,7 +181,10 @@ def _part(part: str) -> dict:
         days: list[int] = []
         for item in part.split(","):
             first, _, last = item.partition("-")
-            days.extend(range(int(first), int(last or first) + 1))
+            span = range(int(first), int(last or first) + 1)
+            if not span:  # rrule would read an empty list as every day
+                raise ValueError(f"Invalid day range: {item}")
+            days.extend(span)
         return {"bymonthday": days}
     if re.match(r"^(\d{2}:\d{2})|(24/7)", part):
         return {}  # the time of day is not used
