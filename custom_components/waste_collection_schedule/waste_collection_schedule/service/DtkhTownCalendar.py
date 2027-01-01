@@ -9,7 +9,10 @@ calendar is not on the usual template:
   the same for the whole town.
 * Dunapataj: a table per weekday, one more for Szelid, below a wrapped heading.
 * Gyál: a presentation (PPTX) with a table of ten rounds ("Hétfő I.") and the
-  streets of each.
+  streets of each. The list is headed "Gyál hulladékgyűjtés napja", and the weekday
+  of a round is its mixed waste day too: "Vegyes hulladékgyűjtési nap" names the same
+  five days, the collector's guide says mixed waste is collected every week, and its
+  own street list (FCC, 2021) has every street on the weekday it has here.
 * Mórahalom: the selective and the mixed waste differ between the north and the
   south side, the green waste does not.
 * Vecsés: the selective waste by four colour districts; the mixed waste on a
@@ -17,7 +20,7 @@ calendar is not on the usual template:
 
 A round is its weekday (``district``), in Gyál the one its street list names
 (``street``). Only the printed dates are read, except for the weekly mixed waste
-of Mórahalom and Vecsés. The other calendars name nothing but a weekday for it,
+of Gyál, Mórahalom and Vecsés. The other calendars name nothing but a weekday for it,
 and Kalocsa and Kiskunhalas a rule for the selective waste ("Páros heteken ...");
 neither is given. Vecsés' green waste goes by the side of the railway, which no
 input says, so it is left out.
@@ -57,6 +60,7 @@ if TYPE_CHECKING:
 
 _WEEKDAYS = ("hétfő", "kedd", "szerda", "csütörtök", "péntek")
 _ROWS = {"szelektiv": SELECTIVE, "zold": GREEN, "fenyo": TREE}
+_MIXED_DAYS = re.compile(r"Vegyes hulladékgyűjtési nap:([^\n]*)", re.IGNORECASE)
 _YEAR = re.compile(r"(20\d\d)\. évi hulladéknaptár")
 
 Rows = list[tuple[datetime.date, str]]
@@ -287,6 +291,19 @@ def _gyal(content: bytes) -> TownCalendar:
         rows += [(date, kind) for date in dates]
     if not calendar.rounds or {r for _s, r in calendar.streets} != set(calendar.rounds):
         raise ValueError("the rounds and their streets do not add up")
+    note = _MIXED_DAYS.search(text)
+    mixed_days = set(re.findall(r"\w+", note[1].lower())) if note else set()
+    for round_, rows in calendar.rounds.items():
+        weekday = round_.split()[0].lower()
+        if weekday not in mixed_days:
+            continue
+        printed = {date for date, _kind in rows}
+        rows += [
+            (date, MIXED)
+            for date in _every_week(year, _WEEKDAYS.index(weekday))
+            # Nothing says what happens on a 1 January without another round.
+            if date != datetime.date(year, 1, 1) or date in printed
+        ]
     return calendar
 
 

@@ -4345,3 +4345,62 @@ def test_together_joins_the_responses_of_its_retrievers() -> None:
         lambda source: "bulky",
     )
     assert together(None) == ["january", "february", "bulky"]
+
+
+def _gyal_slides(mixed_days: str) -> bytes:
+    """Two rounds in the layout of Gyál's presentation."""
+    a = 'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"'
+
+    def paragraph(text: str) -> str:
+        return f"<a:p><a:r><a:t>{text}</a:t></a:r></a:p>"
+
+    def table(rows: list[list[str]]) -> str:
+        return (
+            "<a:tbl>"
+            + "".join(
+                "<a:tr>"
+                + "".join(f"<a:tc>{paragraph(cell)}</a:tc>" for cell in row)
+                + "</a:tr>"
+                for row in rows
+            )
+            + "</a:tbl>"
+        )
+
+    slide = (
+        f"<root {a}>"
+        + paragraph("2027. évi hulladéknaptár - Gyál")
+        + paragraph(f"Vegyes hulladékgyűjtési nap: {mixed_days}")
+        + table([["Péntek I: Bacsó B. u."], ["Péntek II: Bem J. u."]])
+        + table(
+            [
+                ["Péntek I.:", "szelektív", "8.;22", *[""] * 11],
+                ["Péntek II.:", "szelektív", "01.,15.,29", *[""] * 11],
+            ]
+        )
+        + "</root>"
+    )
+    content = BytesIO()
+    with ZipFile(content, "w") as archive:
+        archive.writestr("ppt/slides/slide1.xml", slide)
+    return content.getvalue()
+
+
+def test_gyal_mixed_waste_is_weekly_on_the_weekday_of_the_round():
+    from waste_collection_schedule.service import DtkhTownCalendar as towns
+
+    def days(street: str, mixed_days: str, kind: str) -> list[datetime.date]:
+        rows = towns.town_rows(
+            _gyal_slides(mixed_days), {"city": "Gyál", "street": street}
+        )
+        assert rows is not None
+        return [date for date, type_ in rows if type_ == kind]
+
+    every_day = "Hétfő, Kedd, Szerda, \t\tCsütörtök, Péntek"
+    first = days("Bacsó B. u.", every_day, towns.MIXED)
+    # 1 January only where the calendar prints a collection on it.
+    assert first[0] == datetime.date(2027, 1, 8) and len(first) == 52
+    second = days("Bem J. u.", every_day, towns.MIXED)
+    assert second[0] == datetime.date(2027, 1, 1) and len(second) == 53
+    # Without the note on that weekday only the printed dates are given.
+    assert days("Bem J. u.", "Hétfő, Kedd", towns.MIXED) == []
+    assert len(days("Bem J. u.", "Hétfő, Kedd", towns.SELECTIVE)) == 3

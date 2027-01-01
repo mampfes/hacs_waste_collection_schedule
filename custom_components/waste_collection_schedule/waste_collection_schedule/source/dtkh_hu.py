@@ -619,7 +619,7 @@ class Source(BaseSource):
             "when your general waste is collected: add the weekday in brackets, "
             'e.g. "Petőfiváros (szerda)", or several, "(hétfő, csütörtök)"; '
             "without it general waste is left out.\n\n"
-            "In Dunapataj, Gyál, Kalocsa, Kiskunhalas, Mindszent and Paks only the "
+            "In Dunapataj, Kalocsa, Kiskunhalas, Mindszent and Paks only the "
             "dates printed in the calendar are given, so general waste is left out, "
             "in Kalocsa and Kiskunhalas the selective waste too. Enter as district "
             "the weekday of your green waste in Kalocsa and Kiskunhalas, of your "
@@ -655,7 +655,7 @@ class Source(BaseSource):
             "írja, hogy nálad melyik nap viszik a vegyes hulladékot, ezért tedd mögé "
             "zárójelben a napot, például „Petőfiváros (szerda)”, vagy ha több van, "
             "„(hétfő, csütörtök)”. Enélkül a vegyes hulladék kimarad.\n\n"
-            "Dunapatajon, Gyálon, Kalocsán, Kiskunhalason, Mindszenten és Pakson csak "
+            "Dunapatajon, Kalocsán, Kiskunhalason, Mindszenten és Pakson csak "
             "a naptárban kiírt dátumok szerepelnek, ezért a vegyes hulladék kimarad, "
             "Kalocsán és Kiskunhalason a szelektív is. A „Körzet” mezőbe azt a napot "
             "írd, amikor Kalocsán és Kiskunhalason a zöldhulladékot, Mindszenten és "
