@@ -122,6 +122,16 @@ def _gelbe_tonne_muenchen_west_de(
         interaction["content_b64"] = base64.b64encode(output.getvalue()).decode("ascii")
 
 
+def _hvcgroep_nl(interactions: list[dict], args: dict[str, Any], today: str) -> None:
+    """Leave the sorting guide (long HTML texts) out of the list of waste types."""
+    for interaction in interactions:
+        if interaction["url"].endswith("/afvalstromen"):
+            _set_json(
+                interaction,
+                [{"id": w["id"], "title": w["title"]} for w in _json(interaction)],
+            )
+
+
 def _ca_pso_fr(interactions: list[dict], args: dict[str, Any], today: str) -> None:
     """Keep both calendar pages without the pictures and the editor's own data.
 
@@ -1385,6 +1395,7 @@ SCRUBBERS: dict[str, Scrubber] = {
     "vannas_se": _vannas_se,
     "gelbe_tonne_muenchen_west_de": _gelbe_tonne_muenchen_west_de,
     "ca_pso_fr": _ca_pso_fr,
+    "hvcgroep_nl": _hvcgroep_nl,
     "app_abfallplus_de": _app_abfallplus_de,
     "suburbanwastemn_com": _gelbe_tonne_muenchen_west_de,
 }

@@ -77,6 +77,12 @@ SERVICES = {
         "252d30d0-2e74-469c-8f1e-c0e2e434eb58",
         PROD2_API,
     ),
+    "oostzaan": (
+        "Gemeente Oostzaan",
+        "https://www.oostzaan.nl/",
+        "6eb81e8f-ca5a-4bad-af0a-667650325511",
+        PROD2_API,
+    ),
     "rad": (
         "RAD BV",
         "https://www.radbv.nl",
@@ -154,6 +160,7 @@ class Source(BaseSource):
             "house_number": 650,
         },
         "Almere": {"company": "almere", "post_code": "1356AA", "house_number": 1},
+        "Oostzaan": {"company": "oostzaan", "post_code": "1511EX", "house_number": 1},
         "Woerden": {
             "company": "woerdenoudewater",
             "post_code": "3441AX",

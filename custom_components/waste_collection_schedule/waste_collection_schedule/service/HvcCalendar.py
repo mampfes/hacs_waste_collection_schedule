@@ -27,6 +27,11 @@ def EXTRA_INFO():
 _LOGGER = logging.getLogger(__name__)
 SERVICE_MAP = [
     {
+        "title": "Afval3xBeter (Etten-Leur)",
+        "api_url": "https://afval3xbeter.nl",
+        "icons": {},
+    },
+    {
         "title": "Alpen an den Rijn",
         "api_url": "https://afvalkalender.alphenaandenrijn.nl",
         "icons": {},
@@ -39,6 +44,11 @@ SERVICE_MAP = [
     {"title": "Cyclus NV", "api_url": "https://cyclusnv.nl", "icons": {}},
     {"title": "Dar", "api_url": "https://afvalkalender.dar.nl", "icons": {}},
     {
+        "title": "Gemeente De Fryske Marren",
+        "api_url": "https://afvalkalender.defryskemarren.nl",
+        "icons": {},
+    },
+    {
         "title": "Den Haag",
         "api_url": "https://huisvuilkalender.denhaag.nl",
         "icons": {},
@@ -47,6 +57,16 @@ SERVICE_MAP = [
     {
         "title": "Gemeente Berkelland",
         "api_url": "https://afvalkalender.gemeenteberkelland.nl",
+        "icons": {},
+    },
+    {
+        "title": "Gemeente Geertruidenberg",
+        "api_url": "https://afval.geertruidenberg.nl",
+        "icons": {},
+    },
+    {
+        "title": "Ôffalkalinder (Noardeast-Fryslân, Dantumadiel)",
+        "api_url": "https://offalkalinder.nl",
         "icons": {},
     },
     {
