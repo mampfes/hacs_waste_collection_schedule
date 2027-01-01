@@ -18,6 +18,9 @@ these calendars have two such tables, chosen with the ``district`` parameter:
 mixed waste round, so the parser and the retrieve branch depend on whether a
 district was entered. Tab's "KEDD, PÉNTEK" (no date ranges) is not read.
 
+The bulky waste day comes from the provider's one list for all settlements, by
+:mod:`~waste_collection_schedule.service.PelsoBulky`.
+
 1 January is left out when the calendar does not say what happens on that day.
 """
 
@@ -37,6 +40,8 @@ from waste_collection_schedule.exceptions import (
     SourceArgumentNotFoundWithSuggestions,
 )
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.service import PelsoBulky as bulky
+from waste_collection_schedule.service.HuBulkyDays import BULKY
 from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
 
@@ -164,6 +169,9 @@ _CALENDARS = retrievers.FanOutRetriever(
 )
 
 
+_RETRIEVE = retrievers.Together(_CALENDARS, bulky.LIST)
+
+
 @final
 class Source(BaseSource):
     TITLE = "PELSO-KOM Nonprofit Kft."
@@ -177,7 +185,12 @@ class Source(BaseSource):
     SOURCE_CODEOWNERS: ClassVar[list] = ["@adkulik"]
     RAISE_ON_EMPTY = True
 
-    WASTE_TYPES: ClassVar[list] = [wt.GENERAL_WASTE, wt.RECYCLABLES, wt.GARDEN_WASTE]
+    WASTE_TYPES: ClassVar[list] = [
+        wt.GENERAL_WASTE,
+        wt.RECYCLABLES,
+        wt.GARDEN_WASTE,
+        wt.BULKY_WASTE,
+    ]
 
     TEST_CASES: ClassVar[dict] = {
         "Andocs": {"municipality": "Andocs"},
@@ -201,7 +214,9 @@ class Source(BaseSource):
             "your area's table ('Balatonboglár' or 'Szőlőskislak', 'Balatonlelle' "
             "or 'Irmapuszta, Rádpuszta', 'Balatonfenyves' or 'Imremajor'), "
             "otherwise no mixed waste dates are given. Tab's mixed waste days are "
-            "not included." + PROVIDER_FINDER["en"]
+            "not included. The bulky waste day of the provider's list is returned too; "
+            "where it differs by district, only for 'Imremajor' and 'Szőlőskislak'."
+            + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a https://pelsokom.hu oldalon a "
@@ -213,20 +228,22 @@ class Source(BaseSource):
             "vagy „Szőlőskislak”, „Balatonlelle” vagy „Irmapuszta, Rádpuszta”, "
             "„Balatonfenyves” vagy „Imremajor”), különben a vegyes hulladék dátumai "
             "nem jelennek meg. Tab vegyes hulladékos napjait a forrás nem "
-            "tartalmazza." + PROVIDER_FINDER["hu"]
+            "tartalmazza. A szolgáltató listájában szereplő lomtalanítási napot is "
+            "megkapod; ahol körzetenként eltér, ott csak az „Imremajor” és a "
+            "„Szőlőskislak” körzetnél." + PROVIDER_FINDER["hu"]
         ),
     }
 
     # One download, read with or without a zone: without one the parser must
     # not ask for it, the main town being read today without any.
     retrieve = retrievers.FallbackRetriever(
-        retrievers.Branch("zone", _CALENDARS, when=_has_district),
-        retrievers.Branch("town", _CALENDARS, when=_no_district),
+        retrievers.Branch("zone", _RETRIEVE, when=_has_district),
+        retrievers.Branch("town", _RETRIEVE, when=_no_district),
     )
     parse = parsers.FirstNonEmptyBranch(
         {
-            "zone": grid.GridCalendarParser(),
-            "town": grid.GridCalendarParser(district=None),
+            "zone": bulky.WithBulkyList(grid.GridCalendarParser()),
+            "town": bulky.WithBulkyList(grid.GridCalendarParser(district=None)),
         }
     )
     transform = ICSTransformer(
@@ -234,5 +251,6 @@ class Source(BaseSource):
             grid.MIXED: wt.GENERAL_WASTE,
             grid.SELECTIVE: wt.RECYCLABLES,
             grid.GREEN: wt.GARDEN_WASTE,
+            BULKY: wt.BULKY_WASTE,
         }
     )
