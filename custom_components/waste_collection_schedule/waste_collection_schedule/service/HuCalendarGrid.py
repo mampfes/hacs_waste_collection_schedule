@@ -6167,7 +6167,8 @@ def _spellings(lists: Mapping[str, Sequence[_Entry]], street: str) -> dict[str, 
     """{waste type: the name its list has for ``street``}, where it is another.
 
     A name counts as the street's only if no list prints both, so they are not
-    two streets, and if it is the only such name of its list.
+    two streets, and if it is the only such name of its list. An entry for a part
+    of a street ("Kandó Kálmán út egy része") never stands for the whole.
     """
     wanted = tuple(_words_of(street))
     names = {
@@ -6184,7 +6185,10 @@ def _spellings(lists: Mapping[str, Sequence[_Entry]], street: str) -> dict[str, 
             for name, printed in listed.items()
             if name not in beside and _spelled_alike(wanted, name)
         ]
-        if wanted not in listed and len(alike) == 1:
+        # (Split by house numbers, the street is listed under its own name.)
+        own = {tuple(_words_of(e.plain or e.name)) for e in lists[kind]}
+        parts = {e.name for e in lists[kind] if e.partial}
+        if wanted not in own and len(alike) == 1 and alike[0] not in parts:
             found[kind] = alike[0]
     return found
 

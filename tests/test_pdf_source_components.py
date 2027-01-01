@@ -3853,6 +3853,16 @@ def test_street_spelled_differently_in_the_lists_of_one_calendar_is_one() -> Non
     assert _spellings(apart, "Rózsadombi utca") == {}
     stairs = lists(mixed=["Sziklástető 1"], green=["Sziklástető 2"])
     assert _spellings(stairs, "Sziklástető 1") == {}
+    # A part's day is not the whole street's.
+    part = lists(mixed=[], green=["Kandó Kálmán utca"])
+    part["mixed"] = [_Entry("Kandó Kálmán út egy része", frozenset({0}), True)]
+    assert _spellings(part, "Kandó Kálmán utca") == {}
+    # Split by house numbers, the street is listed: no other name stands for it.
+    split = lists(mixed=["Petőfi Sándor utca"], green=["Petőfi utca"])
+    split["mixed"].append(
+        _Entry("Petőfi utca 1-20", frozenset({1}), True, plain="Petőfi utca")
+    )
+    assert _spellings(split, "Petőfi utca") == {}
 
 
 def test_text_pages_read_like_pypdfs():
