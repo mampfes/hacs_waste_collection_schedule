@@ -13,11 +13,15 @@ each, chosen with the ``district`` parameter. The calendar of the town itself
 prints the weeks of the collections ("5-9, 19-23"), the day depending on the
 street; it is rejected rather than returned.
 
+The page can still show last year's files after the new ones are uploaded, so
+the file name of this and of next year is tried too.
+
 1 January is left out when the calendar does not say what happens on that day.
 """
 
 from __future__ import annotations
 
+import datetime
 import re
 from typing import Any, ClassVar, final
 from urllib.parse import urljoin
@@ -73,6 +77,31 @@ def _calendars(response: Any, *_keys: Any, **params: Any) -> list[str]:
     return grid.current_calendars(districts, params["district"], argument="district")
 
 
+def _guessed(urls: list[str], offset: int) -> str | None:
+    """The newest shown calendar's file name ``offset`` years after this one.
+
+    ``None`` unless that year is after the newest shown. A suffix after the
+    year ("v2") belongs to the old upload and is dropped.
+    """
+    named = _FILE_NAME.search(urls[-1])
+    year = datetime.date.today().year + offset
+    if not named or year <= int(named[3]):
+        return None
+    return f"{urls[-1][: named.start(3)]}{year}.pdf"
+
+
+def _if_published(offset: int) -> retrievers.Lookup:
+    """Probe a guessed file name: its URL if the server has a PDF there."""
+    return retrievers.Lookup(
+        lambda urls, *_, **__: _guessed(urls, offset),
+        when=lambda urls, *_, **__: _guessed(urls, offset) is not None,
+        raise_for_status=False,
+        pick=lambda response, urls, *_, **__: (
+            _guessed(urls, offset) if parsers.is_pdf(response) else None
+        ),
+    )
+
+
 @final
 class Source(BaseSource):
     TITLE = "KÖZSZOLG Pápai Nonprofit Kft."
@@ -121,9 +150,13 @@ class Source(BaseSource):
     }
 
     retrieve = retrievers.FanOutRetriever(
-        prepare=retrievers.Lookup(_CALENDARS_URL, pick=_calendars),
-        targets=lambda source, urls: urls,
-        fetch=retrievers.Request(lambda url, urls, **_: url),
+        prepare=retrievers.Chain(
+            retrievers.Lookup(_CALENDARS_URL, pick=_calendars),
+            _if_published(0),
+            _if_published(1),
+        ),
+        targets=lambda source, found: [*found[0], *filter(None, found[1:])],
+        fetch=retrievers.Request(lambda url, found, **_: url),
     )
     parse = grid.GridCalendarParser(district=None)
     transform = ICSTransformer(

@@ -2602,6 +2602,21 @@ def test_marker_calendar_read_headings_off_numbers_columns_in_order(monkeypatch)
     assert rows == [(datetime.date(2026, month, 1), "Dot") for month in (1, 2, 3)]
 
 
+def test_kozszolg_tries_next_years_file_name_and_keeps_only_a_pdf() -> None:
+    from waste_collection_schedule.source.kozszolg_hu import _guessed, _if_published
+
+    shown = ["https://example.org/8500_Papa_Hulladeknaptar2026v2.pdf"]
+    wanted = "https://example.org/8500_Papa_Hulladeknaptar2027.pdf"
+    with freeze_time("2026-12-31"):
+        assert _guessed(shown, 0) is None
+        assert _guessed(shown, 1) == wanted
+        pick = _if_published(1).pick
+        assert pick(SimpleNamespace(content=b"%PDF-1.7"), shown) == wanted
+        assert pick(SimpleNamespace(content=b"<html>404</html>"), shown) is None
+    with freeze_time("2027-01-02"):
+        assert _guessed(shown, 0) == wanted
+
+
 def test_marker_calendar_continuations_and_text_annotations(monkeypatch):
     from waste_collection_schedule.parsers import PdfTextFragment, PdfWordLayout
     from waste_collection_schedule.service import PdfMarkerCalendar
