@@ -4786,7 +4786,10 @@ def _row_streets(
             name = _join_lines([w.text for w in names])
             # (A short street name runs into its postal codes.)
             name = re.sub(r"^7\d{3}(?:,\s*7\d{3})*\s+", "", name)
-            partial = bool(sides) or "*" in name
+            # "KISKERTI DŰLŐ * (Gyűjtőpont: ...)" is a whole street, "BOGÁNCS
+            # DŰLŐ * Szőlőhegy egy része ..." a part of one.
+            name, star, note = name.partition("*")
+            partial = bool(sides) or (bool(star) and not re.match(r"\s*\(?Gyűjt", note))
             # "... páros oldal": only one side.
             name, cut = re.subn(r"\s+(?:páros|páratlan)(?:\s+oldal)?\b.*$", "", name)
             partial = partial or bool(cut)
@@ -4794,7 +4797,7 @@ def _row_streets(
             if name.count("(") != name.count(")"):
                 name, partial = name.split("(")[0], True
             entry = _entry(
-                name.replace("*", ""),
+                name,
                 frozenset(
                     _weekday_of(d)
                     for d in re.findall(_DAY_NAME, days[0].text, re.IGNORECASE)
