@@ -3968,7 +3968,7 @@ def test_szova_weekday_list_reads_a_line_per_street() -> None:
     assert [(x.name, x.weekday, x.numbers) for x in listings] == [
         ("Acél utca", 3, None),
         ("Hadnagy utca", 2, "62-68"),
-        ("Király utca", 2, "66- tól és 87- től"),
+        ("Király utca", 2, "66-tól végig és 87-től végig"),
         ("Vermes dűlő", 3, None),
     ]
 

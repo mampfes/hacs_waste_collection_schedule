@@ -543,6 +543,8 @@ _WEEKDAY_LIST_REMARK = re.compile(
 )
 # "Kőszegi út (11-es huszár út folytatása.)": where the street runs.
 _CONTINUES = re.compile(r"\s*\([^()]*folytatása\.?\)", re.IGNORECASE)
+# "66- tól és 87- től": from there to the end of the street ("66-tól végig").
+_ONWARDS = re.compile(r"(?<=\d)\s*-\s*(t[óő]l)\b(?!\s+végig)", re.IGNORECASE)
 
 
 def read_weekday_list(layout: PdfWordLayout) -> tuple[str, list[Listing]] | None:
@@ -567,8 +569,9 @@ def read_weekday_list(layout: PdfWordLayout) -> tuple[str, list[Listing]] | None
             return None
         remark = " ".join(words[at + 1 :])
         day = _DAYS.index(words[at].casefold())
+        name = _CONTINUES.sub("", " ".join(words[:at]))
         found = _listings(
-            _CONTINUES.sub("", " ".join(words[:at])),
+            _ONWARDS.sub(r"-\1 végig", name),
             day if _WEEKDAY_LIST_REMARK.fullmatch(remark) else None,
             "",
         )
