@@ -175,36 +175,32 @@ class _CalendarClient:
         )
         next_food_collection_date = black_top_date
         weeks_to_generate = 10
+
+        def _upcoming_dates(
+            start: datetime.date, count: int, step_weeks: int
+        ) -> list[datetime.date]:
+            # Check the preceding cycle too so a collection whose usual day has
+            # passed but whose bank-holiday replacement is still >= today is kept.
+            dates = [
+                self._correct_collection_date(
+                    start + datetime.timedelta(weeks=i * step_weeks),
+                    bank_holiday_overrides,
+                )
+                for i in range(-1, count)
+            ]
+            return [d for d in dates if d >= today]
+
+        recycling_dates = _upcoming_dates(
+            this_week_collection_date, weeks_to_generate, 1
+        )
+        food_dates = _upcoming_dates(
+            next_food_collection_date, int(weeks_to_generate / 2), 2
+        )
         recycling_collections = [
-            {
-                "date": self._correct_collection_date(
-                    this_week_collection_date + datetime.timedelta(weeks=i),
-                    bank_holiday_overrides,
-                ),
-                "type": "recycling",
-            }
-            for i in range(weeks_to_generate)
+            {"date": d, "type": "recycling"} for d in recycling_dates
         ]
-        garden_collections = [
-            {
-                "date": self._correct_collection_date(
-                    this_week_collection_date + datetime.timedelta(weeks=i),
-                    bank_holiday_overrides,
-                ),
-                "type": "garden",
-            }
-            for i in range(weeks_to_generate)
-        ]
-        food_collections = [
-            {
-                "date": self._correct_collection_date(
-                    next_food_collection_date + datetime.timedelta(weeks=i * 2),
-                    bank_holiday_overrides,
-                ),
-                "type": "food",
-            }
-            for i in range(int(weeks_to_generate / 2))
-        ]
+        garden_collections = [{"date": d, "type": "garden"} for d in recycling_dates]
+        food_collections = [{"date": d, "type": "food"} for d in food_dates]
         return recycling_collections + garden_collections + food_collections
 
 

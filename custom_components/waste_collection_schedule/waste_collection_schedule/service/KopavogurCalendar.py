@@ -7,11 +7,13 @@ cells wide marks two consecutive days). The colour-to-district mapping is
 printed in a legend at the foot of the page.
 
 :class:`CalendarParser` reads such a PDF and emits ``(date, label)`` records for
-the configured district. The year is not printed on the page; it is part of the
-PDF's file name (``sorphirdudagatal-2026-almennt...``), which is also what names
-the round, so both come from the response URL. Every decoded cell is checked
-against the calendar (the day must exist in that month and fall on the weekday
-column the rectangle sits in) so a changed layout fails loudly.
+the configured district. The year and the round are read from the PDF's file name
+(``sorphirdudagatal-2027-almennt-og-matraleifar.pdf``), so both come from the
+response URL. The rest of the name changes from year to year, so only the start of
+the round's name is matched, both there and by :func:`calendar_links`, which finds
+the PDFs on the waste page. Every decoded cell is checked against the calendar (the
+day must exist in that month and fall on the weekday column the rectangle sits in)
+so a changed layout fails loudly.
 
 The label is a plain string; the source's transformer maps it to a canonical
 ``WasteType``.
@@ -23,7 +25,7 @@ import re
 from datetime import date
 from typing import TYPE_CHECKING, Any
 
-from waste_collection_schedule import response_shape
+from waste_collection_schedule import response_shape, retrievers
 from waste_collection_schedule.exceptions import (
     SourceArgumentNotFoundWithSuggestions,
     SourceArgumentRequired,
@@ -53,16 +55,25 @@ _DISTRICT_COLOURS = (
 _BAR_GRAY = 0.949  # fill of the weekday header bar above each mini calendar
 _COLOUR_TOLERANCE = 0.01
 
-#: Round names as they appear in the PDF file name, and the label emitted.
+#: How each round's PDF file name goes on after the year, and the label emitted.
 ROUNDS = {
     "almennt": "Almennt sorp og matarleifar",
-    "pappi-plast": "Pappi/pappír og plast",
+    "papp": "Pappi/pappír og plast",
 }
 
 _URL_RE = re.compile(
-    r"sorphirdudagatal-(\d{4})-([a-z-]+?)(?:-\d+)?\.pdf", re.IGNORECASE
+    rf"sorphirdudagatal-(\d{{4}})-({'|'.join(ROUNDS)})[^/]*\.pdf", re.IGNORECASE
+)
+_ROUND_LINKS = tuple(
+    retrievers.yearly_links(rf"sorphirdudagatal-(\d{{4}})-{name}[^/]*\.pdf")
+    for name in ROUNDS
 )
 _DAY_RE = re.compile(r"^\d{1,2}$")
+
+
+def calendar_links(response: Any, *_keys: Any, **_params: Any) -> list[str]:
+    """Every round's calendar PDFs linked on the waste page, from this year on."""
+    return [url for links in _ROUND_LINKS for url in links(response)]
 
 
 def resolve_district(value: Any) -> int:
@@ -109,7 +120,7 @@ class CalendarParser(Parser["list[tuple[date, str]]"]):
 
         match = _URL_RE.search(str(getattr(response, "url", "")))
         response_shape.expect(
-            match is not None and match.group(2).lower() in ROUNDS,
+            match is not None,
             source_name=name,
             detail=f"cannot tell the round and year from the PDF URL {response.url}",
         )

@@ -1634,6 +1634,28 @@ def test_dunanett_discovery_finds_racalmas_calendar_of_next_year() -> None:
     assert _calendar_urls(response, municipality="Rácalmás") == [f"{url}.pdf"]
 
 
+@pytest.mark.parametrize(
+    "page",
+    [
+        '<ul id="osszes"><li><b>Mád</b><a href="{0}">2027</a><a href="{1}">2026</a></li>'
+        '<li><b>Monok</b><a href="{2}">2027</a></li></ul>',
+        '<select><option value="{1}">Mád"</option></select>'
+        '<select><option value="{0}">Mád</option><option value="{2}">Monok</option></select>',
+    ],
+    ids=["list", "drop-down"],
+)
+@freeze_time("2026-12-31")
+def test_zhk_discovery_reads_both_page_layouts(page: str) -> None:
+    from waste_collection_schedule.source.zhk_hu import _calendars
+
+    urls = [
+        f"https://zhk.hu/{year}HULLNAP/{name}.pdf"
+        for year, name in ((2027, "Mad"), (2026, "Mad"), (2027, "Monok"))
+    ]
+    response = SimpleNamespace(text=page.format(*urls), url="https://zhk.hu/")
+    assert _calendars(response, municipality="mad") == [urls[1], urls[0]]
+
+
 @freeze_time("2027-01-01")
 def test_dunanett_discovery_never_reuses_an_expired_calendar() -> None:
     from waste_collection_schedule.source.dunanett_hu import _calendar_urls
@@ -1753,7 +1775,7 @@ def test_hu_calendar_empty_rows_duplicates_and_year_boundaries(
 
 _DUNANETT_NEW_TOWNS = [
     ("perk_ta", "Perkáta", 3),
-    ("nagyvenyim", "Nagyvenyim", 0),
+    ("_html_2026", "Nagyvenyim", 0),
     ("dunaf_ldv_r", "Dunaföldvár", None),
 ]
 
@@ -1954,7 +1976,7 @@ def test_hu_html_calendar_rejects_incomplete_or_changed_rules(change: str) -> No
     from waste_collection_schedule.service import HuWasteCalendar as hu
     from waste_collection_schedule.source.dunanett_hu import Source
 
-    response = _dunanett_response("nagyvenyim")
+    response = _dunanett_response("_html_2026")
     soup = BeautifulSoup(response.text, "html.parser")
     if change == "heading":
         soup.h1.string = "Other title"
@@ -2119,7 +2141,7 @@ def test_hu_docx_calendar_rejects_malformed_documents(change: str) -> None:
 
 @pytest.mark.parametrize(
     "case,town,docx",
-    [("nagyvenyim", "Nagyvenyim", False), ("dunaf_ldv_r", "Dunaföldvár", True)],
+    [("_html_2026", "Nagyvenyim", False), ("dunaf_ldv_r", "Dunaföldvár", True)],
 )
 def test_hu_month_tables_only_label_trees_when_published(
     case: str, town: str, docx: bool
@@ -2185,6 +2207,22 @@ def test_dunanett_new_towns_http_errors_propagate(
     path.write_text(json.dumps(recording), encoding="utf-8")
     with cassette.replaying(str(path)), pytest.raises(OSError, match="503"):
         Source(municipality=town).fetch()
+
+
+def test_gyor_mixed_key_is_general_waste_once_a_day() -> None:
+    from waste_collection_schedule.source.gyhg_hu import Source
+
+    source = Source(city="Test", street="Test utca", house_number=1)
+    rows = [
+        ("2027-01-07", "leftover"),
+        ("2027-01-07", "mixed"),
+        ("2027-01-14", "mixed"),
+    ]
+    got = [source.transform(row) for row in source.preprocess(rows, source)]
+    assert [(c.date, c.type) for c in got] == [
+        (D(2027, 1, 7), "General Waste"),
+        (D(2027, 1, 14), "General Waste"),
+    ]
 
 
 @pytest.mark.parametrize("interstitials", [0, 1, 3, 4])
@@ -3627,6 +3665,24 @@ def test_marker_calendar_symbol_text_keeps_only_the_symbols_of_the_value(
         monkeypatch, {5: ["1", "7"], 12: ["7"], 19: ["1"]}
     )
     assert read(bezirk=bezirk) == [(D(2026, 1, day), "Bin") for day in days]
+
+
+def test_dunanett_nagyvenyim_follows_the_2027_article_to_its_pdf() -> None:
+    import cassette
+    from waste_collection_schedule.source.dunanett_hu import Source
+
+    path = Path(__file__).parent / "fixtures/dunanett_hu/nagyvenyim.json"
+    with freeze_time("2026-12-31"), cassette.replaying(str(path)):
+        entries = Source(municipality="Nagyvenyim").fetch()
+    days: dict[str, list[datetime.date]] = {}
+    for entry in entries:
+        if entry.date.year == 2027:
+            days.setdefault(entry.type, []).append(entry.date)
+    assert {day.weekday() for day in days["General Waste"]} == {0}
+    assert len(days["General Waste"]) == 52
+    # As printed: "7,21 - - 28 26 23 21 18 15 27 24 -".
+    printed = "1-7 1-21 4-28 5-26 6-23 7-21 8-18 9-15 10-27 11-24".split()
+    assert [f"{d.month}-{d.day}" for d in sorted(days["Garden Waste"])] == printed
 
 
 def test_marker_calendar_symbol_text_is_not_read_as_a_day_number(monkeypatch):

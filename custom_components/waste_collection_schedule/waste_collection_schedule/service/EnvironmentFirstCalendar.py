@@ -74,12 +74,13 @@ class _CalendarClient:
         soup = BeautifulSoup(responseContent, "html.parser")
         x = soup.find_all("p")
         for i in x[1:-1]:
-            if " day " in i.text:
+            label, _, day = i.text.partition(":")
+            if " day " in label and day.strip():
                 for round_type in TYPE_LABELS:
-                    if round_type in i.text.upper():
+                    if round_type in label.upper():
                         entries.append(
                             {
-                                "date": parse(str.split(i.text, ":")[1]).date(),
+                                "date": parse(day).date(),
                                 "type": round_type,
                             }
                         )
