@@ -82,6 +82,7 @@ class Source(BaseSource):
     # resolves each provider's German labels through the shared vocabulary.
     WASTE_TYPES: ClassVar[list] = [
         wt.BULKY_WASTE,
+        wt.ELECTRONICS,
         wt.GARDEN_WASTE,
         wt.GENERAL_WASTE,
         wt.GLASS,
@@ -185,7 +186,7 @@ class Source(BaseSource):
             "key": "d844c959fa3b5e77aaefe2fd14686546",
             "idHouseNumber": 111056,
         },
-        "Remodis Rheinland, Wilnsdorf, Niederdielfen, Ahornstraße": {
+        "REMONDIS Rheinland, Wilnsdorf, Niederdielfen, Ahornstraße": {
             "key": "1f4b995923bf4672893a59abbdd84b16",
             "idHouseNumber": 4115,
         },
