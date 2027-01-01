@@ -4222,6 +4222,42 @@ def test_stkh_links_are_this_half_year_and_next_year_without_bulky_waste() -> No
     ]
 
 
+def _aksd_debrecen(street: str) -> set:
+    from waste_collection_schedule.source.aksd_hu import Source
+
+    streets = [
+        {"label": "Sas utca", "options": {"black": ["Hétfő"]}},
+        {"label": "Sás utca", "options": {"black": ["Péntek"]}},
+    ]
+    response = SimpleNamespace(
+        text="const wasteCalendarStreets = " + json.dumps(streets) + ";\n",
+        holiday_page="<p>mely alól a január 1., illetve Debrecenben az augusztus "
+        "20. is kivételt képez. Az ezen napokon elmaradó szállítást a "
+        "legközelebbi szombati napon pótoljuk (hétfő, kedd: megelőző szombat / "
+        "szerda, csütörtök, péntek: soron következő szombat).</p>",
+    )
+    source = Source(street=street)
+    rows = source.preprocess(source.parse(response, source), source)
+    return {day for day, _kind in rows}
+
+
+def test_aksd_takes_the_street_with_the_same_accents() -> None:
+    with freeze_time("2027-02-01"):
+        assert D(2027, 2, 5) in _aksd_debrecen("Sás utca")
+        assert D(2027, 2, 1) in _aksd_debrecen("sas utca")
+
+
+def test_aksd_makes_up_the_two_holidays_on_saturday() -> None:
+    with freeze_time("2027-01-02"):
+        days = _aksd_debrecen("Sás utca")
+        # 1 January is past, its Saturday is today.
+        assert D(2027, 1, 2) in days
+        assert D(2027, 8, 21) in days and D(2027, 8, 20) not in days
+    with freeze_time("2029-08-01"):
+        # A Monday holiday is made up the Saturday before.
+        assert D(2029, 8, 18) in _aksd_debrecen("Sas utca")
+
+
 def _aksd_days(case: str) -> dict[str, set[datetime.date]]:
     import cassette
     from fixtures_support import fixture_path
