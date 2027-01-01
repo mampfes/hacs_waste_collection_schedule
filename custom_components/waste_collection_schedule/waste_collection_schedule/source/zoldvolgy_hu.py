@@ -16,6 +16,8 @@ printed in the calendar's street list) adds them:
   gain mixed waste and recyclables;
 * Gesztely has only recyclables without it, and gains mixed waste and, on some
   streets, garden waste;
+* where the lists of one calendar spell a street differently (Ózd: "Mekcsey István
+  út" and "Mekcsey út"), either name gives all its types;
 * elsewhere (e.g. Hernádkak, Szendrő, Szikszó) it adds the mixed waste dates.
 
 Edelény and Kazincbarcika need the street too and have dates from 2027 only:
@@ -91,6 +93,10 @@ class Source(BaseSource):
             "street": "Jókai Mór utca",
         },
         "Onga street": {"municipality": "Onga", "street": "Hernád utca"},
+        "Ózd street spelled in two ways": {
+            "municipality": "Ózd",
+            "street": "Mekcsey út",
+        },
         "Edelény street": {"municipality": "Edelény", "street": "Ady Endre út"},
     }
 

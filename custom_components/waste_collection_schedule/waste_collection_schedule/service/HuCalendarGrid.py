@@ -2882,6 +2882,7 @@ def _read_street_rounds(
     street: str,
     moves: Sequence[_Move],
     number: int | None = None,
+    spelled: Mapping[str, str] | None = None,
 ) -> list[tuple[datetime.date, str, str]]:
     """One street's selective and green days, for types the table did not give."""
     have = {kind for _when, kind, _group in document.rows}
@@ -2890,7 +2891,8 @@ def _read_street_rounds(
         if kind in have or not entries:
             continue
         document.streets = sorted({*document.streets, *_streets_of(entries)})
-        listed, _name, entry, needs = _lookup_street(entries, street, number)
+        name = (spelled or {}).get(kind, street)
+        listed, _name, entry, needs = _lookup_street(entries, name, number)
         document.listed |= listed
         document.needs_number |= needs
         if entry and entry.dates:
@@ -6164,6 +6166,64 @@ def _lookup_street(
     return True, name, found, False
 
 
+def _spelled_alike(one: Sequence[str], other: Sequence[str]) -> bool:
+    """Whether two lists can mean one street by these names.
+
+    "Muskátli utca" and "Muskátli út", "Gál völgye út" and "Gálvölgye út",
+    "Mekcsey István út" and "Mekcsey út", "Nefelejcs utca" and "Nefelejts utca".
+    """
+    if [w for w in one if w.isdigit()] != [w for w in other if w.isdigit()]:
+        return False
+    (first, kind), (second, other_kind) = _name_of(one), _name_of(other)
+    if not first or not second:
+        return False
+    if kind != other_kind and not {kind, other_kind} <= {None, "utca", "ut"}:
+        return False
+    # ("Rózsadombi főút" is not "Rózsadombi utca".)
+    if ("fout" in one) != ("fout" in other):
+        return False
+    joined, other_joined = "".join(first), "".join(second)
+    if joined == other_joined:
+        return True
+    if min(len(joined), len(other_joined)) > 6 and _one_letter_off(
+        joined, other_joined
+    ):
+        return True
+    # (The given name left out.)
+    short, long = sorted((first, second), key=len)
+    return len(short) < len(long) and long[: len(short)] == short
+
+
+def _spellings(lists: Mapping[str, Sequence[_Entry]], street: str) -> dict[str, str]:
+    """{waste type: the name its list has for ``street``}, where it is another.
+
+    A name counts as the street's only if no list prints both, so they are not
+    two streets, and if it is the only such name of its list. An entry for a part
+    of a street ("Kandó Kálmán út egy része") never stands for the whole.
+    """
+    wanted = tuple(_words_of(street))
+    names = {
+        kind: {tuple(_words_of(e.name)): e.name for e in entries}
+        for kind, entries in lists.items()
+    }
+    beside = {name for listed in names.values() if wanted in listed for name in listed}
+    if not beside:
+        return {}
+    found = {}
+    for kind, listed in names.items():
+        alike = [
+            printed
+            for name, printed in listed.items()
+            if name not in beside and _spelled_alike(wanted, name)
+        ]
+        # (Split by house numbers, the street is listed under its own name.)
+        own = {tuple(_words_of(e.plain or e.name)) for e in lists[kind]}
+        parts = {e.name for e in lists[kind] if e.partial}
+        if wanted not in own and len(alike) == 1 and alike[0] not in parts:
+            found[kind] = alike[0]
+    return found
+
+
 class _TableList(NamedTuple):
     """A street list published apart from the calendar, for one settlement."""
 
@@ -7646,6 +7706,10 @@ def read_document(
         table = own or None
     elif table:
         note = table.note
+    spelled: dict[str, str] = {}
+    if street and _PLAN_HEADING.search(text):
+        lists = _plan_rounds(text, document.pooled, moves)
+        spelled = _spellings({MIXED: _street_entries(listing) or [], **lists}, street)
     if by_street and street:
         # A list of its own only serves a calendar that has none, and only for
         # its year.
@@ -7654,7 +7718,15 @@ def read_document(
             if not table.years or table.years == {document.year}:
                 listed = table
         document.rows += _read_street(
-            listing, text, document, settlement, street, moves, back, house, listed
+            listing,
+            text,
+            document,
+            settlement,
+            spelled.get(MIXED, street),
+            moves,
+            back,
+            house,
+            listed,
         )
     document.headed = bool(_headed_streets(layout, document.rows))
     if street and zone_lists is not None:
@@ -7665,7 +7737,7 @@ def read_document(
         document.town_wide = False
     elif street:
         document.rows += _read_street_rounds(
-            layout, text, document, street, moves, house
+            layout, text, document, street, moves, house, spelled
         )
         _street_district(layout, document, street, house)
         if table and table.zones:

@@ -4472,6 +4472,53 @@ def test_artwork_is_removed_around_the_text_only(content, stripped):
     assert _without_artwork(content) == (content if stripped is None else stripped)
 
 
+def test_street_spelled_differently_in_the_lists_of_one_calendar_is_one() -> None:
+    from waste_collection_schedule.service.HuCalendarGrid import _Entry, _spellings
+
+    def lists(**names: list[str]) -> dict[str, list[_Entry]]:
+        return {
+            kind: [_Entry(name, frozenset({0}), False) for name in listed]
+            for kind, listed in names.items()
+        }
+
+    ozd = lists(
+        mixed=["Mekcsey István út", "Gál völgye út", "Muskátli utca", "Nap utca"],
+        selective=["Mekcsey István út", "Muskátli út", "Nefelejcs utca"],
+        green=["Mekcsey út", "Gálvölgye út", "Muskátli utca", "Nefelejts utca"],
+    )
+    assert _spellings(ozd, "Mekcsey út") == {
+        "mixed": "Mekcsey István út",
+        "selective": "Mekcsey István út",
+    }
+    assert _spellings(ozd, "gal volgye ut") == {"green": "Gálvölgye út"}
+    assert _spellings(ozd, "Muskátli út") == {
+        "mixed": "Muskátli utca",
+        "green": "Muskátli utca",
+    }
+    assert _spellings(ozd, "Nefelejcs utca") == {"green": "Nefelejts utca"}
+    assert _spellings(ozd, "Nincsilyen utca") == {}
+    # One list prints both, or two names could be meant: they stay apart.
+    two = lists(mixed=["Géza út", "Géza utca"], green=["Géza utca"])
+    assert _spellings(two, "Géza út") == {}
+    both = lists(mixed=["Petőfi út"], green=["Petőfi Sándor út", "Petőfi utca"])
+    assert _spellings(both, "Petőfi út") == {}
+    # Other places of the name.
+    apart = lists(mixed=["Rózsadombi utca"], green=["Rózsadombi főút", "Rózsa tér"])
+    assert _spellings(apart, "Rózsadombi utca") == {}
+    stairs = lists(mixed=["Sziklástető 1"], green=["Sziklástető 2"])
+    assert _spellings(stairs, "Sziklástető 1") == {}
+    # A part's day is not the whole street's.
+    part = lists(mixed=[], green=["Kandó Kálmán utca"])
+    part["mixed"] = [_Entry("Kandó Kálmán út egy része", frozenset({0}), True)]
+    assert _spellings(part, "Kandó Kálmán utca") == {}
+    # Split by house numbers, the street is listed: no other name stands for it.
+    split = lists(mixed=["Petőfi Sándor utca"], green=["Petőfi utca"])
+    split["mixed"].append(
+        _Entry("Petőfi utca 1-20", frozenset({1}), True, plain="Petőfi utca")
+    )
+    assert _spellings(split, "Petőfi utca") == {}
+
+
 def test_text_pages_read_like_pypdfs():
     from io import BytesIO
 
