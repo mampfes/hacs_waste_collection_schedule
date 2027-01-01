@@ -15,15 +15,3 @@ from .source_shell import (  # noqa: F401
     default_ignore_duplicates,
     source_supports_show_original_label,
 )
-
-import sys as _sys
-
-if __name__ == "waste_collection_schedule":
-    _sys.modules.setdefault(
-        "custom_components.waste_collection_schedule.waste_collection_schedule",
-        _sys.modules[__name__],
-    )
-elif (
-    __name__ == "custom_components.waste_collection_schedule.waste_collection_schedule"
-):
-    _sys.modules.setdefault("waste_collection_schedule", _sys.modules[__name__])

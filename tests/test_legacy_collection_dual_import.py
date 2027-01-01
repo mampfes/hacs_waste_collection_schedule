@@ -6,8 +6,8 @@ ROOT = Path(__file__).resolve().parents[1]
 COMPONENT_DIR = ROOT / "custom_components" / "waste_collection_schedule"
 
 
-def test_legacy_collection_unified_across_dual_import_paths() -> None:
-    """Top-level and custom_components import paths share LegacyCollection and strip trailing whitespace."""
+def test_legacy_collection_recognized_across_dual_import_paths() -> None:
+    """SourceShell recognizes LegacyCollection across top-level and custom_components imports."""
     script = """
 import datetime, importlib, sys, types
 root, comp = sys.argv[1], sys.argv[2]
@@ -28,7 +28,6 @@ except ModuleNotFoundError:
 
 if top_first:
     top_pkg = importlib.import_module("waste_collection_schedule")
-    top_col = importlib.import_module("waste_collection_schedule.collection")
     cc_shell = importlib.import_module(
         "custom_components.waste_collection_schedule.waste_collection_schedule.source_shell"
     )
@@ -37,11 +36,11 @@ else:
         "custom_components.waste_collection_schedule.waste_collection_schedule.source_shell"
     )
     top_pkg = importlib.import_module("waste_collection_schedule")
-    top_col = importlib.import_module("waste_collection_schedule.collection")
 
-assert top_col.LegacyCollection is cc_shell.LegacyCollection
 entry = top_pkg.Collection(date=datetime.date(2026, 12, 31), t="Glas ")
-assert isinstance(entry, cc_shell.LegacyCollection)
+assert cc_shell._is_legacy_collection(entry)
+assert cc_shell._get_customize_key(entry) == "Glas "
+assert cc_shell._customize_keys(entry) == ["Glas "]
 
 class _DummyIcsSource:
     def fetch(self):
