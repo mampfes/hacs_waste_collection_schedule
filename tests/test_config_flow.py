@@ -5,6 +5,7 @@ import json
 import os
 import re
 import sys
+import threading
 import types
 
 # Ensure the inner library package is importable.
@@ -508,6 +509,34 @@ async def test_an_error_for_a_field_not_on_the_form_is_shown_above_it(
     message = form["description_placeholders"]["invalid_arg_message"]
     assert "'Allan'" in message
     assert "'Alland'" in message
+
+
+@pytest.mark.asyncio
+async def test_a_provider_of_a_shared_source_opens_without_a_blocking_import(
+    ha, monkeypatch
+) -> None:
+    # Its id (ics_*) names no module, so an import of it is never cached and
+    # searches the disk again each time the form is shown (#9018).
+    (provider,) = [
+        source for source in _SOURCES["Germany"] if source["id"] == "ics_abfall_eglz_de"
+    ]
+    event_loop_thread = threading.get_ident()
+    blocking = []
+    import_module = importlib.import_module
+
+    def record(name, package=None):
+        if threading.get_ident() == event_loop_thread and name not in sys.modules:
+            blocking.append(name)
+        return import_module(name, package)
+
+    monkeypatch.setattr(importlib, "import_module", record)
+    form = await _open_setup_form(ha, "Germany", provider["title"])
+
+    assert form["step_id"] == "args_ics_abfall_eglz_de"
+    assert form["description_placeholders"]["docs_url"].endswith(
+        "/doc/ics/abfall_eglz_de.md"
+    )
+    assert not [name for name in blocking if ".source." in name]
 
 
 def test_pipeline_sources_supply_the_url_placeholders_their_form_uses() -> None:
