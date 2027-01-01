@@ -11402,6 +11402,14 @@
       "id": "app_abfallplus_de"
     },
     {
+      "title": "Albaching (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
+    },
+    {
       "title": "Albrechtshausen",
       "module": "nerdbridge_de",
       "default_params": {
@@ -11793,6 +11801,14 @@
       "id": "app_abfallplus_de"
     },
     {
+      "title": "Amerang (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
+    },
+    {
       "title": "Amstetten",
       "module": "buergerportal_de",
       "default_params": {
@@ -12095,6 +12111,14 @@
       "id": "ics_abfuhrtermine_info"
     },
     {
+      "title": "Attendorn (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
+    },
+    {
       "title": "Auderath (Auderath)",
       "module": "buergerportal_de",
       "default_params": {
@@ -12335,6 +12359,14 @@
       "id": "app_abfallplus_de"
     },
     {
+      "title": "Babensham (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
+    },
+    {
       "title": "Bad Aibling",
       "module": "app_abfallplus_de",
       "default_params": {
@@ -12342,6 +12374,14 @@
         "city": "Bad Aibling"
       },
       "id": "app_abfallplus_de"
+    },
+    {
+      "title": "Bad Aibling (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
     },
     {
       "title": "Bad Arolsen",
@@ -12504,6 +12544,14 @@
         "city": "Bad Feilnbach"
       },
       "id": "app_abfallplus_de"
+    },
+    {
+      "title": "Bad Feilnbach (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
     },
     {
       "title": "Bad Gandersheim",
@@ -12953,6 +13001,14 @@
         "city": "Bergheim"
       },
       "id": "app_abfallplus_de"
+    },
+    {
+      "title": "Bergheim (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
     },
     {
       "title": "Bergh\u00fclen",
@@ -13597,6 +13653,14 @@
       "id": "app_abfallplus_de"
     },
     {
+      "title": "Brannenburg (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
+    },
+    {
       "title": "Braunschweig",
       "module": "app_abfallplus_de",
       "default_params": {
@@ -13911,6 +13975,14 @@
         "city": "Bruckm\u00fchl"
       },
       "id": "app_abfallplus_de"
+    },
+    {
+      "title": "Bruckm\u00fchl (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
     },
     {
       "title": "Brunsen",
@@ -14714,6 +14786,14 @@
       "id": "ics_abfuhrtermine_info"
     },
     {
+      "title": "Drolshagen (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
+    },
+    {
       "title": "Dr\u00fcber",
       "module": "nerdbridge_de",
       "default_params": {
@@ -14927,6 +15007,14 @@
         "city": "Edling"
       },
       "id": "app_abfallplus_de"
+    },
+    {
+      "title": "Edling (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
     },
     {
       "title": "Egelsbach",
@@ -15354,6 +15442,14 @@
       "id": "app_abfallplus_de"
     },
     {
+      "title": "Eiselfing (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
+    },
+    {
       "title": "Eisingen",
       "module": "heimat_info_de",
       "default_params": {
@@ -15717,6 +15813,14 @@
       "id": "ics_abfallkalender_erftstadt_de"
     },
     {
+      "title": "Erftstadt (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
+    },
+    {
       "title": "Erichsburg",
       "module": "nerdbridge_de",
       "default_params": {
@@ -15850,6 +15954,14 @@
       "id": "lobbe_app"
     },
     {
+      "title": "Eslohe (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
+    },
+    {
       "title": "Espol",
       "module": "nerdbridge_de",
       "default_params": {
@@ -15953,6 +16065,14 @@
       "id": "app_abfallplus_de"
     },
     {
+      "title": "Feldkirchen-Westerham (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
+    },
+    {
       "title": "FES Frankfurter Entsorgungs- und Service GmbH",
       "module": "ics",
       "default_params": {
@@ -15986,6 +16106,14 @@
       "id": "ics_abfuhrtermine_info"
     },
     {
+      "title": "Finnentrop (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
+    },
+    {
       "title": "Flensburg (MyMuell App)",
       "module": "jumomind_de",
       "default_params": {
@@ -16001,6 +16129,14 @@
         "city": "Flintsbach"
       },
       "id": "app_abfallplus_de"
+    },
+    {
+      "title": "Flintsbach (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
     },
     {
       "title": "Fl\u00f6rsheim Am Main",
@@ -16065,6 +16201,14 @@
       "id": "app_abfallplus_de"
     },
     {
+      "title": "Frasdorf (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
+    },
+    {
       "title": "Frauenberg",
       "module": "123abfallkalender_de",
       "default_params": {
@@ -16106,6 +16250,14 @@
         "city": "Freudenberg"
       },
       "id": "app_abfallplus_de"
+    },
+    {
+      "title": "Freudenberg (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
     },
     {
       "title": "Friedrichsdorf",
@@ -16762,6 +16914,14 @@
       "id": "app_abfallplus_de"
     },
     {
+      "title": "Griesst\u00e4tt (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
+    },
+    {
       "title": "Gronau",
       "module": "gronau_de",
       "default_params": {},
@@ -16783,6 +16943,14 @@
         "city": "Gro\u00dfkarolinenfeld"
       },
       "id": "app_abfallplus_de"
+    },
+    {
+      "title": "Gro\u00dfkarolinenfeld (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
     },
     {
       "title": "Gro\u00dfkrotzenburg (MyMuell App)",
@@ -16896,6 +17064,14 @@
         "city": "Halfing"
       },
       "id": "app_abfallplus_de"
+    },
+    {
+      "title": "Halfing (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
     },
     {
       "title": "Hallenberg",
@@ -17205,6 +17381,14 @@
       "id": "app_abfallplus_de"
     },
     {
+      "title": "Herscheid (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
+    },
+    {
       "title": "Herten (durth-roos.de)",
       "module": "ics",
       "default_params": {},
@@ -17454,6 +17638,14 @@
         "city": "H\u00f6slwang"
       },
       "id": "app_abfallplus_de"
+    },
+    {
+      "title": "H\u00f6slwang (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
     },
     {
       "title": "H\u00f6xter",
@@ -18039,6 +18231,14 @@
       "id": "app_abfallplus_de"
     },
     {
+      "title": "Kiefersfelden (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
+    },
+    {
       "title": "Kierspe",
       "module": "lobbe_app",
       "default_params": {
@@ -18077,6 +18277,14 @@
         "city": "Kirchhundem"
       },
       "id": "app_abfallplus_de"
+    },
+    {
+      "title": "Kirchhundem (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
     },
     {
       "title": "Kirchseeon",
@@ -18195,6 +18403,14 @@
         "city": "Kolbermoor"
       },
       "id": "app_abfallplus_de"
+    },
+    {
+      "title": "Kolbermoor (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
     },
     {
       "title": "Kommunalservice Landkreis B\u00f6rde A\u00f6R",
@@ -18887,6 +19103,14 @@
       "module": "ics",
       "default_params": {},
       "id": "ics_abfuhrtermine_info"
+    },
+    {
+      "title": "Kreuztal (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
     },
     {
       "title": "Krimmensen",
@@ -20060,6 +20284,14 @@
       "id": "ics_abfuhrtermine_info"
     },
     {
+      "title": "Lennestadt (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
+    },
+    {
       "title": "Leverkusen",
       "module": "app_abfallplus_de",
       "default_params": {
@@ -21212,6 +21444,14 @@
       "id": "knittel_entsorgung_de"
     },
     {
+      "title": "Netphen (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
+    },
+    {
       "title": "Nettersheim",
       "module": "app_abfallplus_de",
       "default_params": {
@@ -21250,6 +21490,14 @@
       "id": "app_abfallplus_de"
     },
     {
+      "title": "Neubeuern (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
+    },
+    {
       "title": "Neuenrade",
       "module": "app_abfallplus_de",
       "default_params": {
@@ -21263,6 +21511,14 @@
       "module": "ics",
       "default_params": {},
       "id": "ics_neuenrade_de"
+    },
+    {
+      "title": "Neuenrade (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
     },
     {
       "title": "Neuhof (Neuhof)",
@@ -21443,6 +21699,14 @@
       "id": "app_abfallplus_de"
     },
     {
+      "title": "Nu\u00dfdorf (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
+    },
+    {
       "title": "N\u00f6rten-Hardenberg",
       "module": "nerdbridge_de",
       "default_params": {
@@ -21475,6 +21739,14 @@
         "city": "Oberaudorf"
       },
       "id": "app_abfallplus_de"
+    },
+    {
+      "title": "Oberaudorf (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
     },
     {
       "title": "Oberdischingen",
@@ -21771,6 +22043,14 @@
       "id": "ics_abfuhrtermine_info"
     },
     {
+      "title": "Olpe (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
+    },
+    {
       "title": "Olsberg",
       "module": "lobbe_app",
       "default_params": {
@@ -21964,6 +22244,14 @@
       "id": "app_abfallplus_de"
     },
     {
+      "title": "Pfaffing (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
+    },
+    {
       "title": "Pirmasens",
       "module": "ics",
       "default_params": {},
@@ -22078,6 +22366,14 @@
       "id": "app_abfallplus_de"
     },
     {
+      "title": "Prutting (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
+    },
+    {
       "title": "Pulheim",
       "module": "app_abfallplus_de",
       "default_params": {
@@ -22085,6 +22381,14 @@
         "city": "Pulheim"
       },
       "id": "app_abfallplus_de"
+    },
+    {
+      "title": "Pulheim (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
     },
     {
       "title": "Pullach im Isartal",
@@ -22132,6 +22436,14 @@
       "id": "app_abfallplus_de"
     },
     {
+      "title": "Ramerberg (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
+    },
+    {
       "title": "Rammingen",
       "module": "buergerportal_de",
       "default_params": {
@@ -22148,6 +22460,14 @@
         "city": "Raubling"
       },
       "id": "app_abfallplus_de"
+    },
+    {
+      "title": "Raubling (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
     },
     {
       "title": "Rauischholzhausen",
@@ -22319,6 +22639,14 @@
       "id": "app_abfallplus_de"
     },
     {
+      "title": "Riedering (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
+    },
+    {
       "title": "Rimmerode",
       "module": "nerdbridge_de",
       "default_params": {
@@ -22416,6 +22744,14 @@
       "id": "app_abfallplus_de"
     },
     {
+      "title": "Rohrdorf (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
+    },
+    {
       "title": "Rommerskirchen",
       "module": "app_abfallplus_de",
       "default_params": {
@@ -22440,6 +22776,14 @@
         "city": "Rosenheim"
       },
       "id": "app_abfallplus_de"
+    },
+    {
+      "title": "Rosenheim (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
     },
     {
       "title": "Rosenpl\u00e4nter",
@@ -22474,6 +22818,14 @@
         "city": "Rott"
       },
       "id": "app_abfallplus_de"
+    },
+    {
+      "title": "Rott (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
     },
     {
       "title": "Rottenacker",
@@ -22590,6 +22942,14 @@
       "id": "app_abfallplus_de"
     },
     {
+      "title": "Samerberg (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
+    },
+    {
       "title": "Sankt Aldegund",
       "module": "buergerportal_de",
       "default_params": {
@@ -22643,6 +23003,14 @@
         "city": "Schechen"
       },
       "id": "app_abfallplus_de"
+    },
+    {
+      "title": "Schechen (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
     },
     {
       "title": "Schelklingen",
@@ -22813,6 +23181,14 @@
       "id": "app_abfallplus_de"
     },
     {
+      "title": "Schmallenberg (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
+    },
+    {
       "title": "Schmitt",
       "module": "buergerportal_de",
       "default_params": {
@@ -22900,6 +23276,14 @@
         "city": "Schonstett"
       },
       "id": "app_abfallplus_de"
+    },
+    {
+      "title": "Schonstett (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
     },
     {
       "title": "Schwabach",
@@ -23137,6 +23521,14 @@
         "city": "Soyen"
       },
       "id": "app_abfallplus_de"
+    },
+    {
+      "title": "Soyen (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
     },
     {
       "title": "St Ingbert",
@@ -23787,6 +24179,14 @@
       "id": "app_abfallplus_de"
     },
     {
+      "title": "Stephanskirchen (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
+    },
+    {
       "title": "STL L\u00fcdenscheid",
       "module": "abfallnavi_de",
       "default_params": {
@@ -23906,6 +24306,14 @@
       "id": "lobbe_app"
     },
     {
+      "title": "Sundern (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
+    },
+    {
       "title": "Suterode",
       "module": "nerdbridge_de",
       "default_params": {
@@ -23929,6 +24337,14 @@
         "city": "S\u00f6chtenau"
       },
       "id": "app_abfallplus_de"
+    },
+    {
+      "title": "S\u00f6chtenau (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
     },
     {
       "title": "S\u00fcdbrandenburg",
@@ -24072,6 +24488,14 @@
         "city": "Tuntenhausen"
       },
       "id": "app_abfallplus_de"
+    },
+    {
+      "title": "Tuntenhausen (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
     },
     {
       "title": "Tuttlingen",
@@ -24495,6 +24919,14 @@
       "id": "app_abfallplus_de"
     },
     {
+      "title": "Vogtareuth (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
+    },
+    {
       "title": "Vogtlandkreis",
       "module": "app_abfallplus_de",
       "default_params": {
@@ -24642,6 +25074,14 @@
       "module": "ics",
       "default_params": {},
       "id": "ics_mein_abfallkalender_online"
+    },
+    {
+      "title": "Wasserburg (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
     },
     {
       "title": "WBL L\u00fcnen",
@@ -24792,6 +25232,14 @@
       "id": "ics_abfuhrtermine_info"
     },
     {
+      "title": "Wenden (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
+    },
+    {
       "title": "Wenzen",
       "module": "nerdbridge_de",
       "default_params": {
@@ -24830,6 +25278,14 @@
         "city": "Wesseling"
       },
       "id": "app_abfallplus_de"
+    },
+    {
+      "title": "Wesseling (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
     },
     {
       "title": "Westerheim",
@@ -25110,6 +25566,14 @@
         "verify_ssl": false
       },
       "id": "ics_wilnsdorf_de"
+    },
+    {
+      "title": "Wilnsdorf (REMONDIS)",
+      "module": "abfall_io_graphql",
+      "default_params": {
+        "key": "1f4b995923bf4672893a59abbdd84b16"
+      },
+      "id": "abfall_io_graphql"
     },
     {
       "title": "Winterberg",

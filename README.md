@@ -1739,6 +1739,7 @@ If you already have enough information for your municipality/region, you are ver
 - [ALBA Berlin](/doc/source/abfall_io_graphql.md) / berlin.alba.info
 - [ALBA Braunschweig](/doc/ics/alba_bs_de.md) / alba-bs.de
 - [Albaching](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Albaching (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Albrechtshausen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Aldenhoven](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Alf](/doc/source/buergerportal_de.md) / cochem-zell-online.de
@@ -1784,6 +1785,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Amelith](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Amelsen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Amerang](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Amerang (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Amstetten](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Amstetten (Bräunisheim)](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Amstetten (Hofstett-Emerbuch)](/doc/source/buergerportal_de.md) / aw-adk.de
@@ -1819,6 +1821,7 @@ If you already have enough information for your municipality/region, you are ver
 - [ATHOS GmbH](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Attendorn](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Attendorn](/doc/ics/abfuhrtermine_info.md) / attendorn.de
+- [Attendorn (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Auderath (Auderath)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Augsburg](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Aurich (MKW)](/doc/source/jumomind_de.md) / mkw-grossefehn.de
@@ -1853,7 +1856,9 @@ If you already have enough information for your municipality/region, you are ver
 - [AZV Stadt und Landkreis Hof](/doc/ics/azv_hof_de.md) / azv-hof.de
 - [Aßling](/doc/source/awido_de.md) / lra-ebe.de
 - [Babensham](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Babensham (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Bad Aibling](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Bad Aibling (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Bad Arolsen](/doc/source/lobbe_app.md) / lobbe.app
 - [Bad Arolsen (MyMuell App)](/doc/source/jumomind_de.md) / mymuell.de
 - [Bad Berleburg](/doc/source/lobbe_app.md) / lobbe.app
@@ -1871,6 +1876,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Bad Endbach (Schlierbach)](/doc/source/buergerportal_de.md) / mzv-biedenkopf.de
 - [Bad Endbach (Wommelshausen)](/doc/source/buergerportal_de.md) / mzv-biedenkopf.de
 - [Bad Feilnbach](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Bad Feilnbach (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Bad Gandersheim](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Bad Homburg vdH](/doc/source/jumomind_de.md) / bad-homburg.de
 - [Bad Kissingen](/doc/source/app_abfallplus_de.md) / abfallplus.de
@@ -1922,6 +1928,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Beltershausen](/doc/source/123abfallkalender_de.md) / 123abfallkalender.de/abfallkalender/rpecasvg-ebsdorfergrund/1-beltershausen
 - [Bentierode](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Bergheim](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Bergheim (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Berghülen](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Berghülen (Bühlenhausen)](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Berghülen (Treffensbuch)](/doc/source/buergerportal_de.md) / aw-adk.de
@@ -1993,6 +2000,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Brakel](/doc/source/lobbe_app.md) / lobbe.app
 - [Brandenburg an der Havel](/doc/ics/brandenburg_an_der_havel.md) / stadt-brandenburg.de
 - [Brannenburg](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Brannenburg (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Braunschweig](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Breckerfeld](/doc/source/lobbe_app.md) / lobbe.app
 - [Breidenbach](/doc/source/buergerportal_de.md) / mzv-biedenkopf.de
@@ -2027,6 +2035,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Bruchhof](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Bruck](/doc/source/awido_de.md) / lra-ebe.de
 - [Bruckmühl](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Bruckmühl (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Brunsen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Brunstein](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Bruttig-Fankel](/doc/source/buergerportal_de.md) / cochem-zell-online.de
@@ -2119,6 +2128,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Dreihausen](/doc/source/123abfallkalender_de.md) / 123abfallkalender.de/abfallkalender/rpecasvg-ebsdorfergrund/2-dreihausen
 - [Drolshagen](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Drolshagen](/doc/ics/abfuhrtermine_info.md) / drolshagen.de
+- [Drolshagen (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Drüber](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Duisburg](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Dögerode](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
@@ -2145,6 +2155,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Ediger-Eller (Ediger)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Ediger-Eller (Eller)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Edling](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Edling (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Egelsbach](/doc/ics/mein_abfallkalender_online.md) / egelsbach.de
 - [Egmating](/doc/source/awido_de.md) / lra-ebe.de
 - [EGN Abfallkalender](/doc/source/egn_abfallkalender_de.md) / egn-abfallkalender.de
@@ -2191,6 +2202,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Einbeck (Bezirk 1)](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Einbeck (Bezirk 2)](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Eiselfing](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Eiselfing (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Eisingen](/doc/source/heimat_info_de.md) / heimat-info.de/gemeinden/eisingen/abfallkalender
 - [EKM Mittelsachsen](/doc/source/ekm_mittelsachsen_de.md) / ekm-mittelsachsen.de/service-dienstleistungen/entsorgungstermine-abfallkalender
 - [Elchingen](/doc/source/knittel_entsorgung_de.md) / shop.knittel-entsorgung.de
@@ -2234,6 +2246,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Erbach (Wernau)](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Erftstadt](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Erftstadt (inoffical)](/doc/ics/abfallkalender_erftstadt_de.md) / abfallkalender-erftstadt.de
+- [Erftstadt (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Erichsburg](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Erkelenz](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Erlangen](/doc/ics/mein_abfallkalender_online.md) / erlangen.de
@@ -2251,6 +2264,7 @@ If you already have enough information for your municipality/region, you are ver
 - [ESG Soest - Entsorgungswirtschaft Soest GmbH](/doc/ics/esg_soest_de.md) / esg-soest.de
 - [Eslohe](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Eslohe](/doc/source/lobbe_app.md) / lobbe.app
+- [Eslohe (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Espol](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Essen](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Eulgem](/doc/source/buergerportal_de.md) / cochem-zell-online.de
@@ -2263,12 +2277,15 @@ If you already have enough information for your municipality/region, you are ver
 - [Faid (Faid)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Feichten a. d. Alz](/doc/source/heimat_info_de.md) / heimat-info.de/gemeinden/feichten-alz/abfallkalender
 - [Feldkirchen-Westerham](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Feldkirchen-Westerham (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [FES Frankfurter Entsorgungs- und Service GmbH](/doc/ics/fes_frankfurt_de.md) / frankfurtplus.de
 - [Filz (Filz)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Finnentrop](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Finnentrop](/doc/ics/abfuhrtermine_info.md) / finnentrop.info
+- [Finnentrop (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Flensburg (MyMuell App)](/doc/source/jumomind_de.md) / mymuell.de
 - [Flintsbach](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Flintsbach (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Flörsheim Am Main](/doc/ics/floersheim_umweltkalender_de.md) / floersheim-umweltkalender.de
 - [Forst (Eifel)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Forst (Eifel) (Forst (Eifel))](/doc/source/buergerportal_de.md) / cochem-zell-online.de
@@ -2276,11 +2293,13 @@ If you already have enough information for your municipality/region, you are ver
 - [Forstinning](/doc/source/awido_de.md) / lra-ebe.de
 - [Frankenau](/doc/source/lobbe_app.md) / lobbe.app
 - [Frasdorf](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Frasdorf (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Frauenberg](/doc/source/123abfallkalender_de.md) / 123abfallkalender.de/abfallkalender/rpecasvg-ebsdorfergrund/4-frauenberg
 - [Frauenneuharting](/doc/source/awido_de.md) / lra-ebe.de
 - [Fredelsloh](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Freiburg im Breisgau](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Freudenberg](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Freudenberg (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Friedrichsdorf](/doc/ics/mein_abfallkalender_online.md) / friedrichsdorf.de
 - [Fronhausen](/doc/source/buergerportal_de.md) / mzv-biedenkopf.de
 - [Fronhausen (Bellnhausen)](/doc/source/buergerportal_de.md) / mzv-biedenkopf.de
@@ -2359,9 +2378,11 @@ If you already have enough information for your municipality/region, you are ver
 - [Griesingen](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Griesingen](/doc/source/knittel_entsorgung_de.md) / shop.knittel-entsorgung.de
 - [Griesstätt](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Griesstätt (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Gronau](/doc/source/gronau_de.md) / abfallkalender.regioit.de/kalender-wml
 - [Großenrode](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Großkarolinenfeld](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Großkarolinenfeld (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Großkrotzenburg (MyMuell App)](/doc/source/jumomind_de.md) / mymuell.de
 - [Grundsheim](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Grundsheim](/doc/source/knittel_entsorgung_de.md) / shop.knittel-entsorgung.de
@@ -2376,6 +2397,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Haieshausen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Hainburg (MyMuell App)](/doc/source/jumomind_de.md) / mymuell.de
 - [Halfing](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Halfing (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Hallenberg](/doc/source/lobbe_app.md) / lobbe.app
 - [Hallensen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Hallesche Wasser und Stadtwirtschaft GmbH](/doc/ics/hws_halle_de.md) / hws-halle.de
@@ -2413,6 +2435,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Heroldstatt (Ennabeuren)](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Heroldstatt (Sontheim)](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Herscheid](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Herscheid (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Herten (durth-roos.de)](/doc/ics/herten_de.md) / herten.de
 - [Herzogenrath](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Herzogenrath](/doc/source/regioentsorgung_de.md) / regioentsorgung.de
@@ -2445,6 +2468,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Höchst](/doc/source/reso_gmbh_de.md) / reso-gmbh.de
 - [Höckelheim](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Höslwang](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Höslwang (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Höxter](/doc/source/jumomind_de.md) / abfallservice.kreis-hoexter.de
 - [Hückelhoven](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Hürtgenwald](/doc/source/heimat_info_de.md) / heimat-info.de/gemeinden/hurtgenwald/abfallkalender
@@ -2513,11 +2537,13 @@ If you already have enough information for your municipality/region, you are ver
 - [Kerpen](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Kevelaer](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Kiefersfelden](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Kiefersfelden (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Kierspe](/doc/source/lobbe_app.md) / lobbe.app
 - [Kirchberg](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Kirchdorf (MyMuell App)](/doc/source/jumomind_de.md) / mymuell.de
 - [Kirchhain](/doc/ics/abfall_export_vcal.md) / kirchhain.de
 - [Kirchhundem](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Kirchhundem (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Kirchseeon](/doc/source/awido_de.md) / lra-ebe.de
 - [Kirchweidach](/doc/source/heimat_info_de.md) / heimat-info.de/gemeinden/kirchweidach/abfallkalender
 - [Kleve](/doc/source/buergerportal_de.md) / buerger-app-klevestadt.azurewebsites.net/calendar
@@ -2531,6 +2557,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Knittel Entsorgung](/doc/source/knittel_entsorgung_de.md) / shop.knittel-entsorgung.de
 - [Kohnsen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Kolbermoor](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Kolbermoor (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Kommunalservice Landkreis Börde AöR](/doc/source/ks_boerde_de.md) / ks-boerde.de
 - [Konstanz](/doc/source/muellmann_app_de.md) / konstanz.muellmann-app.de
 - [Korbach](/doc/source/lobbe_app.md) / lobbe.app
@@ -2611,6 +2638,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Kreiswirtschaftsbetriebe Goslar](/doc/source/kwb_goslar_de.md) / kwb-goslar.de
 - [Kreuztal](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Kreuztal](/doc/ics/abfuhrtermine_info.md) / kreuztal.de
+- [Kreuztal (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Krimmensen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Kronberg im Taunus](/doc/source/abfallnavi_de.md) / kronberg.de
 - [Kupferberg](/doc/source/heimat_info_de.md) / heimat-info.de/gemeinden/kupferberg/abfallkalender
@@ -2757,6 +2785,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Leipheim](/doc/source/knittel_entsorgung_de.md) / shop.knittel-entsorgung.de
 - [Lennestadt](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Lennestadt](/doc/ics/abfuhrtermine_info.md) / lennestadt.de
+- [Lennestadt (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Leverkusen](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Levershausen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Lichtenau](/doc/source/lobbe_app.md) / lobbe.app
@@ -2890,13 +2919,16 @@ If you already have enough information for your municipality/region, you are ver
 - [Nerenstetten](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Nerenstetten (Wettingen)](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Nersingen](/doc/source/knittel_entsorgung_de.md) / shop.knittel-entsorgung.de
+- [Netphen (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Nettersheim](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Neu-Anspach](/doc/ics/mein_abfallkalender_online.md) / neu-anspach.de
 - [Neu-Ulm](/doc/source/neu_ulm_de.md) / nu.neu-ulm.de/buerger-service/leben-in-neu-ulm/abfall-sauberkeit/abfallkalender
 - [Neu-Ulm](/doc/source/knittel_entsorgung_de.md) / shop.knittel-entsorgung.de
 - [Neubeuern](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Neubeuern (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Neuenrade](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Neuenrade](/doc/ics/neuenrade_de.md) / neuenrade.de
+- [Neuenrade (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Neuhof (Neuhof)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Neukirchen-Vluyn](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Neumünster (MyMuell App)](/doc/source/jumomind_de.md) / mymuell.de
@@ -2918,10 +2950,12 @@ If you already have enough information for your municipality/region, you are ver
 - [Northeim (Bezirk 1)](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Northeim (Bezirk 2)](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Nußdorf](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Nußdorf (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Nörten-Hardenberg](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Nörvenich](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Nörvenich](/doc/source/regioentsorgung_de.md) / regioentsorgung.de
 - [Oberaudorf](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Oberaudorf (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Oberdischingen](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Oberdischingen](/doc/source/knittel_entsorgung_de.md) / shop.knittel-entsorgung.de
 - [Oberhavel](/doc/source/app_abfallplus_de.md) / abfallplus.de
@@ -2956,6 +2990,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Oldershausen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Olpe](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Olpe](/doc/ics/abfuhrtermine_info.md) / olpe.de
+- [Olpe (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Olsberg](/doc/source/lobbe_app.md) / lobbe.app
 - [Olxheim](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Opperhausen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
@@ -2979,6 +3014,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Pfaffenhofen](/doc/source/knittel_entsorgung_de.md) / shop.knittel-entsorgung.de
 - [Pfaffenhofen a. d. Roth](/doc/source/awb_neu_ulm_de.md) / awb-neu-ulm.de
 - [Pfaffing](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Pfaffing (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Pirmasens](/doc/ics/mein_abfallkalender_online.md) / pirmasens.de
 - [Planegg](/doc/ics/mein_abfallkalender_online.md) / planegg.de
 - [Plettenberg](/doc/source/lobbe_app.md) / lobbe.app
@@ -2993,14 +3029,18 @@ If you already have enough information for your municipality/region, you are ver
 - [PreZero](/doc/source/abfallkalender_prezero_network.md) / abfallkalender.prezero.network
 - [Prignitz](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Prutting](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Prutting (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Pulheim](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Pulheim (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Pullach im Isartal](/doc/source/awido_de.md) / pullach.de
 - [Pöring (Zorneding)](/doc/source/awido_de.md) / lra-ebe.de
 - [Pünderich (Pünderich)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Radolfzell am Bodensee](/doc/source/muellmann_app_de.md) / radolfzell.muellmann-app.de
 - [Ramerberg](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Ramerberg (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Rammingen](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Raubling](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Raubling (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Rauischholzhausen](/doc/source/123abfallkalender_de.md) / 123abfallkalender.de/abfallkalender/rpecasvg-ebsdorfergrund/10-rauischholzhausen
 - [Rechtenstein](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Rechtenstein](/doc/source/knittel_entsorgung_de.md) / shop.knittel-entsorgung.de
@@ -3022,6 +3062,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Rhein-Pfalz-Kreis](/doc/ics/abfall_app_net.md) / rhein-pfalz-kreis.de
 - [Rheurdt](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Riedering](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Riedering (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Rimmerode](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Rittierode](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Rodenbach](/doc/ics/mein_abfallkalender_online.md) / rodenbach.de
@@ -3034,13 +3075,16 @@ If you already have enough information for your municipality/region, you are ver
 - [Roggenburg](/doc/source/heimat_info_de.md) / heimat-info.de/gemeinden/roggenburg/abfallkalender
 - [Roggenburg](/doc/source/knittel_entsorgung_de.md) / shop.knittel-entsorgung.de
 - [Rohrdorf](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Rohrdorf (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Rommerskirchen](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Rosbach Vor Der Höhe](/doc/source/jumomind_de.md) / rosbach-hessen.de
 - [Rosenheim](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Rosenheim (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Rosenplänter](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Rosenthal](/doc/source/lobbe_app.md) / lobbe.app
 - [Rotenkirchen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Rott](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Rott (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Rottenacker](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Rottenacker](/doc/source/knittel_entsorgung_de.md) / shop.knittel-entsorgung.de
 - [Rottenacker (Neudorf)](/doc/source/buergerportal_de.md) / aw-adk.de
@@ -3055,12 +3099,14 @@ If you already have enough information for your municipality/region, you are ver
 - [Salzgitter (MyMuell App)](/doc/source/jumomind_de.md) / mymuell.de
 - [Salzlandkreis](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Samerberg](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Samerberg (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Sankt Aldegund](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Sankt Aldegund (Sankt Aldegund)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Schachtenbeck](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Schalksmühle](/doc/source/lobbe_app.md) / lobbe.app
 - [Schauren (Schauren)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Schechen](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Schechen (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Schelklingen](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Schelklingen](/doc/source/knittel_entsorgung_de.md) / shop.knittel-entsorgung.de
 - [Schelklingen (Gundershofen - Springen)](/doc/source/buergerportal_de.md) / aw-adk.de
@@ -3079,6 +3125,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Schleiden](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Schleswig-Flensburg (ASF)](/doc/ics/asf_online_de.md) / asf-online.de
 - [Schmallenberg](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Schmallenberg (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Schmitt](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Schmitt (Schmitt)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Schmitten im Taunus (MyMuell App)](/doc/source/jumomind_de.md) / mymuell.de
@@ -3089,6 +3136,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Schnürpflingen (Beuren)](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Schoningen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Schonstett](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Schonstett (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Schwabach](/doc/source/abfuhrplan_schwabach_de.md) / abfuhrplan-schwabach.de
 - [Schwalbach am Taunus](/doc/ics/schwalbach_am_taunus_de.md) / schwalbach.de
 - [Schwarze Elster](/doc/source/app_abfallplus_de.md) / abfallplus.de
@@ -3118,6 +3166,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Sonsbeck](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Sosberg (Sosberg)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Soyen](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Soyen (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [St Ingbert](/doc/ics/mein_abfallkalender_online.md) / st-ingbert.de
 - [St. Ingbert](/doc/ics/mein_abfallkalender_online.md) / st-ingbert.de
 - [Stadt Aachen](/doc/source/abfallnavi_de.md) / aachen.de
@@ -3204,6 +3253,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Steinheim](/doc/source/lobbe_app.md) / lobbe.app
 - [Steinhöring](/doc/source/awido_de.md) / lra-ebe.de
 - [Stephanskirchen](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Stephanskirchen (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [STL Lüdenscheid](/doc/source/abfallnavi_de.md) / stl-luedenscheid.de
 - [Stockach](/doc/source/muellmann_app_de.md) / stockach.muellmann-app.de
 - [Stolberg](/doc/source/app_abfallplus_de.md) / abfallplus.de
@@ -3219,9 +3269,11 @@ If you already have enough information for your municipality/region, you are ver
 - [Sulzbach](/doc/ics/mein_abfallkalender_online.md) / sulzbach-taunus.de
 - [Sundern](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Sundern](/doc/source/lobbe_app.md) / lobbe.app
+- [Sundern (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Suterode](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [SWK Herford](/doc/ics/swk_herford_de.md) / swk.herford.de
 - [Söchtenau](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Söchtenau (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Südbrandenburg](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Südbrandenburgischer Abfallzweckverband](/doc/ics/sbazv_de.md) / sbazv.de/entsorgungstermine/restmuell-papier-gelbesaecke-laubsaecke-weihnachtsbaeume
 - [Sülbeck](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
@@ -3240,6 +3292,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Treis-Karden (Treis)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Trögen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Tuntenhausen](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Tuntenhausen (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Tuttlingen](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Twistetal](/doc/source/lobbe_app.md) / lobbe.app
 - [Tönnieshof](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
@@ -3289,6 +3342,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Voerde](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Vogelbeck](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Vogtareuth](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Vogtareuth (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Vogtlandkreis](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Voldagsen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Volkmarsen (MyMuell App)](/doc/source/jumomind_de.md) / mymuell.de
@@ -3307,6 +3361,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Warstein](/doc/source/lobbe_app.md) / lobbe.app
 - [Wasserburg](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Wasserburg](/doc/ics/mein_abfallkalender_online.md) / wasserburg.de
+- [Wasserburg (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [WBL Lünen](/doc/ics/wbl_luenen_de.md) / wbl.de
 - [WBO Wirtschaftsbetriebe Oberhausen](/doc/source/abfallnavi_de.md) / wbo-online.de
 - [Weddehagen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
@@ -3325,11 +3380,13 @@ If you already have enough information for your municipality/region, you are ver
 - [Wellersen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Wenden](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Wenden](/doc/ics/abfuhrtermine_info.md) / gemeinde-wenden.de
+- [Wenden (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Wenzen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Werdohl](/doc/source/lobbe_app.md) / lobbe.app
 - [Wermelskirchen](/doc/source/wermelskirchen_de.md) / bavweb.de/Bergischer-Abfallwirtschaftsverband/Abfuhrkalender-Service/Wermelskirchen
 - [Wermertshausen](/doc/source/123abfallkalender_de.md) / 123abfallkalender.de/abfallkalender/rpecasvg-ebsdorfergrund/12-wermertshausen
 - [Wesseling](/doc/source/app_abfallplus_de.md) / abfallplus.de
+- [Wesseling (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Westerheim](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Westerheim (Heuberg)](/doc/source/buergerportal_de.md) / aw-adk.de
 - [Westerhof](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
@@ -3361,6 +3418,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Willingen](/doc/source/lobbe_app.md) / lobbe.app
 - [Wilnsdorf](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Wilnsdorf](/doc/ics/wilnsdorf_de.md) / wilnsdorf.de
+- [Wilnsdorf (REMONDIS)](/doc/source/abfall_io_graphql.md) / remondis-entsorgung.de
 - [Winterberg](/doc/source/lobbe_app.md) / lobbe.app
 - [Wirfus (Wirfus)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Wirtschaftsbetriebe Duisburg (WBD)](/doc/source/abfall_io_graphql.md) / wb-duisburg.de
