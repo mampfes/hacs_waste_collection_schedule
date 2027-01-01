@@ -265,9 +265,20 @@ def _round_labels(record, source) -> list[str]:
 @final
 class Source(BaseSource):
     TITLE = "MPO Kraków"
-    DESCRIPTION = "Waste collection schedules for Kraków, Poland."
+    DESCRIPTION = (
+        "Waste collection schedules for Kraków, Poland.\n\n"
+        "**YAML setup.** Set `street_address` to the full address as shown on the "
+        "MPO website, including any spaces in the building number. For example:\n\n"
+        '```yaml\nargs:\n  street_address: "al. Juliusza Słowackiego 17 a"\n```\n\n'
+        "You can omit `address_query` from YAML. It is only used to populate the "
+        "address list in Home Assistant.\n\n"
+        "**Existing YAML configurations.** The legacy `street_name` and "
+        "`building_number` fields still work. For new configurations, use "
+        "`street_address` instead."
+    )
     URL = _URL
     COUNTRY = "pl"
+    SOURCE_CODEOWNERS: ClassVar[list[str]] = ["@dawidborek"]
     RAISE_ON_EMPTY = True
 
     PARAMS = (
@@ -279,22 +290,41 @@ class Source(BaseSource):
                 child_label="Select your address",
             ),
             required=False,
+            labels={
+                "en": {
+                    "address_query": "Find your street",
+                    "street_address": "Select your address",
+                },
+                "pl": {
+                    "address_query": "Wyszukaj ulicę",
+                    "street_address": "Wybierz adres",  # codespell:ignore adres
+                },
+            },
+            descriptions={
+                "en": {
+                    "address_query": "Enter part of your street name.",
+                    "street_address": "Select your full address from the list.",
+                },
+                "pl": {
+                    "address_query": "Wpisz fragment nazwy ulicy.",
+                    "street_address": "Wybierz pełny adres z listy.",  # codespell:ignore adres
+                },
+            },
         ),
     )
     HOWTO: ClassVar[dict[str, str]] = {
         "en": (
-            "**In Home Assistant**\n\n"
-            "In **Find your street**, type part of the street name (for example, "
-            "`slowackiego`) and press **Enter**. Then choose your full address under "
-            "**Select your address**. If it’s missing, add the building number and "
-            "search again.\n\n"
-            "**In YAML**\n\n"
-            "Set `street_address` to the full address **exactly as shown on the "
-            "MPO website**, including any spaces in the building number. For example:\n\n"
-            '```yaml\nstreet_address: "al. Juliusza Słowackiego 17 a"\n```\n\n'
-            "`address_query` is only used in the form. Existing YAML configurations "
-            "with `street_name` and `building_number` still work."
-        )
+            "\n\nIn **Find your street**, type part of the street name (for example, "
+            "`Slowackiego`) and press **Enter**. Then choose your full address under "
+            "**Select your address**.\n\n"
+            "If your address is missing, add the building number and search again."
+        ),
+        "pl": (
+            "\n\nW polu **Wyszukaj ulicę** wpisz fragment nazwy ulicy (np. "
+            "`Slowackiego`) i naciśnij **Enter**. Następnie wybierz pełny adres "  # codespell:ignore adres
+            "w polu **Wybierz adres**.\n\n"  # codespell:ignore adres
+            "Jeśli nie ma go na liście, dopisz numer budynku i wyszukaj ponownie."
+        ),
     }
     # The fixture recorder uses the first case to exercise the address dropdown.
     TEST_CASES: ClassVar[dict[str, dict[str, str]]] = {
