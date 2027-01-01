@@ -2637,6 +2637,14 @@
       "id": "gvatulln_at"
     },
     {
+      "title": "GVA Tulln",
+      "module": "umweltverbaende_at",
+      "default_params": {
+        "district": "tulln"
+      },
+      "id": "umweltverbaende_at"
+    },
+    {
       "title": "GVA Waidhofen/Thaya",
       "module": "umweltverbaende_at",
       "default_params": {
@@ -2665,6 +2673,14 @@
       "module": "scheibbs_umweltverbaende_at",
       "default_params": {},
       "id": "scheibbs_umweltverbaende_at"
+    },
+    {
+      "title": "GVU Scheibbs",
+      "module": "umweltverbaende_at",
+      "default_params": {
+        "district": "scheibbs"
+      },
+      "id": "umweltverbaende_at"
     },
     {
       "title": "GVU St. P\u00f6lten",
