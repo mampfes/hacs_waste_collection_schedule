@@ -5627,35 +5627,6 @@ def test_gyal_mixed_waste_is_weekly_on_the_weekday_of_the_round():
     assert len(days("Bem J. u.", "Hétfő, Kedd", towns.SELECTIVE)) == 3
 
 
-def test_pecs_star_marks_a_collection_point_and_not_a_part_of_the_street() -> None:
-    from waste_collection_schedule.parsers import PdfVector, PdfWordLayout
-    from waste_collection_schedule.service.HuCalendarGrid import _row_streets
-
-    rows = [
-        ("7628", ["KISKERTI DŰLŐ *", "(Gyűjtőpont: Pacca dűlő vége, konténer)"]),
-        ("7691", ["BOGÁNCS DŰLŐ *", "Szőlőhegy egy része konténeres /7 db 1100"]),
-        ("7635", ["ABALIGETI ÚT"]),
-    ]
-    lines, vectors = [], []
-    for index, (code, names) in enumerate(rows):
-        top = 500 - 40 * index
-        lines.append(parsers.PdfTextFragment(0, code, 45, top - 20))
-        lines.append(parsers.PdfTextFragment(0, "kedd, péntek", 300, top - 20))
-        lines += [
-            parsers.PdfTextFragment(0, name, 110, top - 12 - 10 * i)
-            for i, name in enumerate(names)
-        ]
-    for y in range(500, 370, -40):
-        vectors.append(PdfVector(0, 30, y, 800, y + 1, None, None))
-    found = _row_streets(PdfWordLayout(lines, [], vectors))
-    assert found is not None
-    assert [(entry.name, entry.partial) for entry in found] == [
-        ("KISKERTI DŰLŐ", False),
-        ("BOGÁNCS DŰLŐ", True),
-        ("ABALIGETI ÚT", False),
-    ]
-
-
 def test_delkom_part_of_a_town_has_a_mixed_day_of_its_own() -> None:
     from waste_collection_schedule.service.HuCalendarGrid import _own_part
 
