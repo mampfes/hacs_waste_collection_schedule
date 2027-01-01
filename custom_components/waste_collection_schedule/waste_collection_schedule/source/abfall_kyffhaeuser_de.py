@@ -1,11 +1,65 @@
+import re
 from typing import ClassVar, final
 
-from waste_collection_schedule import parsers
+from waste_collection_schedule import parsers, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import city
-from waste_collection_schedule.service.TribeEvents import TribeEventsRetriever
-from waste_collection_schedule.transformers import JsonTransformer
+from waste_collection_schedule.exceptions import SourceArgumentNotFoundWithSuggestions
+from waste_collection_schedule.transformers import ICSTransformer
+
+_BASE_URL = "https://abfall-kyffhaeuser.de"
+_UMLAUTS = str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "ß": "ss"})
+# The calendar widget carries every collection area in its data-config attribute.
+_ROUTES = parsers.AttributeJsonParser("[data-config]", "data-config", "routes")
+
+
+def _normalize(value: str) -> str:
+    """Compare place names regardless of case, umlauts, dashes and spacing."""
+    return re.sub(r"[^a-z0-9]", "", value.lower().translate(_UMLAUTS))
+
+
+def _full_label(route: dict) -> str:
+    return f"{route['label']} {route.get('description') or ''}".strip()
+
+
+def _route_slug(response, *, city: str) -> str:
+    """Pick the collection area matching the configured place name.
+
+    A place matches by its name ("Greußen"), its label with the municipality
+    ("Greußen – Greußen") or its slug. A trailing remark in brackets, as the old
+    site carried in some names, is dropped when the full value matches nothing.
+    """
+    routes = _ROUTES(response)
+    for wanted in (city, city.split("(")[0]):
+        target = _normalize(wanted)
+        matches = [
+            route
+            for route in routes
+            if target
+            in {
+                _normalize(value)
+                for value in (
+                    route["slug"],
+                    route["name"],
+                    route["label"],
+                    _full_label(route),
+                )
+            }
+        ]
+        if matches:
+            break
+    if len(matches) == 1:
+        return matches[0]["slug"]
+
+    # Several places of that name, or none: offer the labels, which are unique.
+    target = _normalize(city.split("(")[0])
+    candidates = matches or [
+        route for route in routes if target in _normalize(route["label"])
+    ]
+    raise SourceArgumentNotFoundWithSuggestions(
+        "city", city, sorted(_full_label(route) for route in candidates or routes)
+    )
 
 
 @final
@@ -16,7 +70,7 @@ class Source(BaseSource):
         "schedules for towns and villages within the Kyffhäuserkreis district, "
         "Thuringia, Germany."
     )
-    URL = "https://abfall-kyffhaeuser.de"
+    URL = _BASE_URL
     COUNTRY = "de"
     RAISE_ON_EMPTY = True
 
@@ -24,29 +78,32 @@ class Source(BaseSource):
         "Ebeleben (single schedule)": {"city": "Ebeleben"},
         "Bad Frankenhausen - Tour 1": {"city": "Bad Frankenhausen - Tour 1"},
         "Sondershausen - Tour 3": {"city": "Sondershausen - Tour 3"},
+        "Greußen": {"city": "Greußen"},
     }
 
     PARAMS = (city(),)
 
     HOWTO: ClassVar[dict] = {
         "en": (
-            "Visit https://abfall-kyffhaeuser.de/kalender/, open the 'Ort' filter "
-            "and use the exact place name shown there as the 'city' argument. Larger "
-            "towns (Bad Frankenhausen, Sondershausen, Artern) are split into several "
-            "collection tours ('Tour 1', 'Tour 2', ...) - check your bin / waste "
-            "collection notice or ask the Kyffhäuserkreis waste department which "
-            "tour serves your street. If you enter an unknown or ambiguous name, "
-            "the resulting error message will list the valid place names."
+            "Visit https://abfall-kyffhaeuser.de/abfuhrkalender/, search for your "
+            "place and use the name shown there as the 'city' argument. Larger "
+            "towns (Artern, Bad Frankenhausen, Sondershausen) are split into "
+            "several collection tours, e.g. 'Sondershausen Tour 3' - check your "
+            "waste collection notice or ask the Kyffhäuserkreis waste department "
+            "which tour serves your street. If a name exists more than once or "
+            "is unknown, the error message lists the values you can use, e.g. "
+            "'Ortsteile SDH – Oberspier'."
         ),
         "de": (
-            "Besuchen Sie https://abfall-kyffhaeuser.de/kalender/, öffnen Sie den "
-            "Filter 'Ort' und verwenden Sie den dort angezeigten Namen exakt als "
-            "'city'-Parameter. Größere Orte (Bad Frankenhausen, Sondershausen, "
-            "Artern) sind in mehrere Abfuhrtouren ('Tour 1', 'Tour 2', ...) "
-            "aufgeteilt - bitte prüfen Sie Ihren Abfuhrkalender/-bescheid oder "
-            "fragen Sie bei der Abfallwirtschaft Kyffhäuserkreis nach, welche Tour "
-            "für Ihre Straße zuständig ist. Bei unbekannten oder mehrdeutigen "
-            "Namen listet die Fehlermeldung alle gültigen Ortsnamen auf."
+            "Besuchen Sie https://abfall-kyffhaeuser.de/abfuhrkalender/, suchen Sie "
+            "Ihren Ort und verwenden Sie den dort angezeigten Namen als "
+            "'city'-Parameter. Größere Orte (Artern, Bad Frankenhausen, "
+            "Sondershausen) sind in mehrere Abfuhrtouren aufgeteilt, z. B. "
+            "'Sondershausen Tour 3' - bitte prüfen Sie Ihren "
+            "Abfuhrkalender/-bescheid oder fragen Sie bei der Abfallwirtschaft "
+            "Kyffhäuserkreis nach, welche Tour für Ihre Straße zuständig ist. Bei "
+            "mehrfach vorkommenden oder unbekannten Namen listet die Fehlermeldung "
+            "die möglichen Werte auf, z. B. 'Ortsteile SDH – Oberspier'."
         ),
     }
 
@@ -57,15 +114,18 @@ class Source(BaseSource):
         wt.RECYCLABLES,
     ]
 
-    retrieve = TribeEventsRetriever(base_url="https://abfall-kyffhaeuser.de")
-    parse = parsers.EachResponse(parsers.JsonParser("events"))
-    transform = JsonTransformer(
-        date_key="start_date",
-        type_key="title",
+    retrieve = retrievers.LookupChainRetriever(
+        steps=(retrievers.Lookup(f"{_BASE_URL}/abfuhrkalender/", pick=_route_slug),),
+        url=f"{_BASE_URL}/",
+        params=lambda route, **_: {"abfallkalender_ics": route},
+        raise_for_status=True,
+    )
+    parse = parsers.IcsParser()
+    transform = ICSTransformer(
         type_value_map={
-            "Restabfall": wt.GENERAL_WASTE,
+            "Restmüll": wt.GENERAL_WASTE,
             "Biotonne": wt.ORGANIC,
-            "Papiertonne": wt.PAPER,
+            "Blaue Tonne": wt.PAPER,
             "Gelbe Tonne": wt.RECYCLABLES,
             "Gelber RC": wt.RECYCLABLES,
         },
