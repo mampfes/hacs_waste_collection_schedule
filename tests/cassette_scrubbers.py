@@ -1439,6 +1439,7 @@ SCRUBBERS: dict[str, Scrubber] = {
     "city_newtaipei_tw": _taiwan_stops,
     "city_taipei_tw": _taiwan_stops,
     "chesterfield_gov_uk": _chesterfield_gov_uk,
+    "prezero_bielsko_pl": _without_response_cookies,
     "airdrie_ca": _airdrie_ca,
     "tkeliai_lt": _tkeliai_lt,
     "vannas_se": _vannas_se,

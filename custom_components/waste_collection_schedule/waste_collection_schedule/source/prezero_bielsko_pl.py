@@ -1,4 +1,3 @@
-import datetime
 from typing import ClassVar, final
 
 from waste_collection_schedule import waste_types as wt
@@ -8,8 +7,9 @@ from waste_collection_schedule.exceptions import (
     SourceArgumentNotFound,
     SourceArgumentNotFoundWithSuggestions,
 )
-from waste_collection_schedule.parsers import EvalJsonParser, eval_json
-from waste_collection_schedule.retrievers import Lookup, LookupChainRetriever
+from waste_collection_schedule.parsers import EachResponse, eval_json
+from waste_collection_schedule.retrievers import Lookup, Request, YearlyRetriever
+from waste_collection_schedule.service.SitaSchedule import SitaScheduleParser
 from waste_collection_schedule.transformers import JsonTransformer
 
 _API_URL = "https://prezero-bielsko.pl/harmonogramy/index.php"
@@ -21,13 +21,13 @@ _HEADERS = {
 }
 
 
-def _form(view: str, q: str, **fields: str) -> dict[str, str]:
+def _form(year: int, view: str, q: str, **fields: str) -> dict[str, str]:
     return {
         "option": "com_sita",
         "view": view,
         "q": q,
         **fields,
-        "rok": str(datetime.date.today().year),
+        "rok": str(year),
     }
 
 
@@ -55,12 +55,6 @@ def _symbol(response, *keys, house_number, **_) -> str:
     if not rows:
         raise SourceArgumentNotFound("house_number", house_number)
     return rows[0]["symbol"]
-
-
-def _date(record) -> datetime.date:
-    return datetime.date(
-        datetime.date.today().year, int(record["data_m"]), int(record["data_d"])
-    )
 
 
 @final
@@ -101,45 +95,48 @@ class Source(BaseSource):
         ),
     }
 
-    retrieve = LookupChainRetriever(
-        steps=(
-            Lookup(
-                _API_URL,
-                method="POST",
-                headers=_HEADERS,
-                data=lambda **_: _form("ulice", _CITY),
-                pick=_street,
+    # The address is resolved per year: the provider renames streets and changes
+    # its ids between two years' schedules.
+    retrieve = YearlyRetriever(
+        fetch=Request(
+            _API_URL,
+            params=lambda year, _context, matched_street, number, symbol, **_: _form(
+                year,
+                "daty",  # codespell:ignore daty
+                symbol,
             ),
-            Lookup(
-                _API_URL,
-                method="POST",
-                headers=_HEADERS,
-                data=lambda matched_street, **_: _form(
-                    "numery", _CITY, ulica=matched_street
+            before=(
+                Lookup(
+                    _API_URL,
+                    method="POST",
+                    headers=_HEADERS,
+                    data=lambda year, _context, **_: _form(year, "ulice", _CITY),
+                    pick=_street,
                 ),
-                pick=_house_number,
-            ),
-            Lookup(
-                _API_URL,
-                method="POST",
-                headers=_HEADERS,
-                data=lambda matched_street, number, **_: _form(
-                    "typy", _CITY, ulica=matched_street, numer=number
+                Lookup(
+                    _API_URL,
+                    method="POST",
+                    headers=_HEADERS,
+                    data=lambda year, _context, matched_street, **_: _form(
+                        year, "numery", _CITY, ulica=matched_street
+                    ),
+                    pick=_house_number,
                 ),
-                pick=_symbol,
+                Lookup(
+                    _API_URL,
+                    method="POST",
+                    headers=_HEADERS,
+                    data=lambda year, _context, matched_street, number, **_: _form(
+                        year, "typy", _CITY, ulica=matched_street, numer=number
+                    ),
+                    pick=_symbol,
+                ),
             ),
-        ),
-        url=_API_URL,
-        method="POST",
-        headers=_HEADERS,
-        data=lambda matched_street, number, symbol, **_: _form(
-            "daty",  # codespell:ignore daty
-            symbol,
         ),
     )
-    parse = EvalJsonParser("dane")
+    parse = EachResponse(SitaScheduleParser(), skip_failures_from=1)
     transform = JsonTransformer(
-        date_key=_date,
+        date_key="date",
         type_key="rodzaj",
         type_value_map={
             "kuchenne": wt.FOOD_WASTE,
