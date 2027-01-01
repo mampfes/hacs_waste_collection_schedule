@@ -87,8 +87,8 @@ class ConfigParam:
 
     # For a "select" widget (``dropdown``): the fixed option list the config
     # flow renders as a dropdown. Empty for other widgets. By default the
-    # selector accepts custom values; a translated dropdown is a fixed list.
-    options: list[str] = field(default_factory=list)
+    # selector accepts custom values; translated and labeled lists are fixed.
+    options: list[str | tuple[str, str]] = field(default_factory=list)
 
     # Optional key under Home Assistant's selector translations for the options.
     translation_key: str | None = None
@@ -381,13 +381,16 @@ def waste_types(field: str = "waste_types", *, optional: bool = True) -> ConfigP
 
 def dropdown(
     field_name: str,
-    options: list[str],
+    options: Sequence[str | tuple[str, str]],
     label: str | FieldTerm | None = None,
     optional: bool = False,
     default: str | None = None,
     translation_key: str | None = None,
 ) -> ConfigParam:
     """Select from a fixed list of options.
+
+    Use (display label, stored value) pairs for fixed choices with names
+    that do not need translation. Plain strings keep their existing behaviour.
 
     Required by default; pass ``optional=True`` for a selection the source can
     do without (e.g. a manual override that otherwise auto-resolves), or
