@@ -227,6 +227,38 @@ def _strathfield_nsw_gov_au(
         interaction["content_b64"] = base64.b64encode(output.getvalue()).decode("ascii")
 
 
+def _keep_rows(interactions: list[dict], column: int, wanted: str) -> None:
+    """Keep the rows of one area in a CSV file of the whole city."""
+    import csv
+    import io
+
+    for interaction in interactions:
+        if not interaction["url"].endswith(".csv"):
+            continue
+        # latin-1 keeps every byte, the files are not all in the same encoding.
+        text = base64.b64decode(interaction["content_b64"]).decode("latin-1")
+        header, *rows = csv.reader(io.StringIO(text, newline=""))
+        # Some years of Tamba have an extra column in front.
+        index = column + (header[0] == "_id")
+        out = io.StringIO(newline="")
+        csv.writer(out).writerows(
+            [header, *(r for r in rows if len(r) > index and r[index] == wanted)]
+        )
+        interaction["content_b64"] = base64.b64encode(
+            out.getvalue().encode("latin-1")
+        ).decode("ascii")
+
+
+def _city_oita_jp(interactions: list[dict], args: dict[str, Any], today: str) -> None:
+    _keep_rows(interactions, 1, str(args["calendar"]))
+
+
+def _city_tamba_jp(interactions: list[dict], args: dict[str, Any], today: str) -> None:
+    from waste_collection_schedule.source.city_tamba_jp import _AREAS
+
+    _keep_rows(interactions, 1, _AREAS[args["area"]])
+
+
 def _sica_lu(interactions: list[dict], args: dict[str, Any], today: str) -> None:
     """Keep the configured commune's collections from the recording day on."""
     wanted = str(args["municipality"]).lower()
@@ -1318,6 +1350,8 @@ SCRUBBERS: dict[str, Scrubber] = {
     "cem_ambiente_it": _cem_ambiente_it,
     "czystyregion_pl": _czystyregion_pl,
     "gmina_sroda_slaska_pl": _gmina_sroda_slaska_pl,
+    "city_oita_jp": _city_oita_jp,
+    "city_tamba_jp": _city_tamba_jp,
     "sica_lu": _sica_lu,
     "nwrrr_com_au": _nwrrr_com_au,
     "luxembourg_lu": _luxembourg_lu,
