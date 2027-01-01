@@ -602,7 +602,11 @@ def test_provider_picker_submits_the_displayed_name() -> None:
         (
             "Switzerland",
             "Köniz",
-            {"Köniz (koeniz_ch)", "Köniz (koeniz_ch: Köniz)"},
+            {
+                "Köniz (koeniz_ch)",
+                "Köniz (koeniz_ch: Köniz)",
+                "Köniz (openerz_metaodi_ch)",
+            },
         ),
     ],
 )
