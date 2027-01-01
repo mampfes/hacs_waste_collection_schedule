@@ -52,6 +52,64 @@ def _load_source(source_id: str):
     return module.Source
 
 
+def test_cascade_confirmation_uses_source_fields(tmp_path, monkeypatch):
+    from waste_collection_schedule import field_terms
+    from waste_collection_schedule.config_params import dropdown, text_field
+
+    import update_docu_links as generator
+
+    monkeypatch.setattr(generator, "PACKAGE_DIR", tmp_path)
+    monkeypatch.setattr(generator, "generate_base_source_doc", lambda *args: None)
+    monkeypatch.setattr(generator, "update_sources_json", lambda countries: None)
+    source = _load_source("stadt_kerpen_de")
+    monkeypatch.setattr(
+        source,
+        "PARAMS",
+        (
+            *source.PARAMS,
+            dropdown(
+                "provider",
+                [("Example Council", "abc")],
+                label=field_terms.SERVICE_PROVIDER,
+            ),
+            text_field("rhythm", term=field_terms.COLLECTION_RHYTHM, optional=True),
+        ),
+    )
+    _, sources = generator.get_source_by_file("stadt_kerpen_de")
+    _, other = generator.get_source_by_file("kiertokapula_fi")
+    output = tmp_path / "translations"
+    output.mkdir()
+    for lang in generator.LANGUAGES:
+        original = (
+            pathlib.Path(__file__).resolve().parents[1]
+            / "custom_components"
+            / "waste_collection_schedule"
+            / "translations"
+            / f"{lang}.json"
+        )
+        (output / original.name).write_bytes(original.read_bytes())
+    generator.update_json({"Germany": sources, "Finland": other})
+    for lang in generator.LANGUAGES:
+        steps = json.loads((output / f"{lang}.json").read_text(encoding="utf-8"))[
+            "config"
+        ]["step"]
+        confirm = steps["cascade_confirm_stadt_kerpen_de"]
+        assert confirm["description"] == "{cascade_summary}"
+        assert confirm["data"]["calendar_title"]
+        assert confirm["data"]["f_abfallarten"]
+        assert confirm["data"]["provider"] == field_terms.SERVICE_PROVIDER.labels[lang]
+        assert (
+            confirm["data_description"]["rhythm"]
+            == field_terms.COLLECTION_RHYTHM.descriptions[lang]
+        )
+        assert "cascade_confirm_kiertokapula_fi" not in steps
+    generator.update_json({"Finland": other})
+    steps = json.loads((output / "en.json").read_text(encoding="utf-8"))["config"][
+        "step"
+    ]
+    assert "cascade_confirm_stadt_kerpen_de" not in steps
+
+
 @pytest.mark.parametrize("existing", [False, True])
 def test_finnish_translation_seed_generates_provider_steps(
     tmp_path, monkeypatch, existing
@@ -96,7 +154,7 @@ def test_ui_template_has_all_common_keys_and_matching_placeholders(lang):
     english["config"]["step"] = {
         key: value
         for key, value in english["config"]["step"].items()
-        if not key.startswith(("args_", "reconfigure_"))
+        if not key.startswith(("args_", "reconfigure_", "cascade_confirm_"))
     }
 
     def compare(reference, translated):

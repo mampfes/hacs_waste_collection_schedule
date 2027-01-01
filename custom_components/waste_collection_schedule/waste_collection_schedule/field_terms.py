@@ -1030,6 +1030,81 @@ GREEN_WASTE_SECTOR = _term(
 )
 
 
+SERVICE_PROVIDER = _term(
+    "provider",
+    "Provider",
+    "Anbieter",
+    "Prestataire",
+    "Gestore",
+    "Aanbieder",
+    "Ponudnik",
+    "Udbyder",
+    "Palveluntarjoaja",
+    "Leverantör",
+    "Leverandør",
+    "Poskytovateľ",
+    "Pružatelj usluge",
+    "Dostawca",
+    "Proveedor",
+    "Hornitzailea",
+    "Szolgáltató",
+    desc=(
+        "The company or authority that collects your waste.",
+        "Der Entsorger oder Zweckverband, der Ihren Müll abholt.",
+        "L'entreprise ou la collectivité qui collecte vos déchets.",
+        "L'azienda o l'ente che raccoglie i tuoi rifiuti.",
+        "Het bedrijf of de instantie die uw afval ophaalt.",
+        "Podjetje ali organ, ki odvaža vaše odpadke.",
+        "Det selskab eller den myndighed, der henter dit affald.",
+        "Yritys tai viranomainen, joka kerää jätteesi.",
+        "Företaget eller myndigheten som hämtar ditt avfall.",  # codespell:ignore som
+        "Selskapet eller myndigheten som henter avfallet ditt.",  # codespell:ignore som
+        "Spoločnosť alebo úrad, ktorý zváža váš odpad.",
+        "Tvrtka ili tijelo koje odvozi vaš otpad.",
+        "Firma lub urząd, który odbiera Twoje odpady.",
+        "La empresa o entidad que recoge sus residuos.",
+        "Zure hondakinak biltzen dituen enpresa edo erakundea.",
+        "A hulladékot elszállító cég vagy hatóság.",
+    ),
+)
+COLLECTION_RHYTHM = _term(
+    "rhythm",
+    "Collection frequency",
+    "Abfuhrrhythmus",
+    "Fréquence de collecte",
+    "Frequenza di raccolta",
+    "Inzamelfrequentie",
+    "Pogostost odvoza",
+    "Tømningsfrekvens",
+    "Tyhjennysväli",
+    "Tömningsintervall",
+    "Tømmefrekvens",
+    "Frekvencia vývozu",
+    "Učestalost odvoza",
+    "Częstotliwość odbioru",
+    "Frecuencia de recogida",
+    "Bilketa-maiztasuna",
+    "Elszállítás gyakorisága",
+    desc=(
+        "How often your waste is collected, as specified by your provider.",
+        "Wie oft Ihr Abfall laut Entsorger abgeholt wird.",
+        "Fréquence de collecte indiquée par votre prestataire.",
+        "Frequenza di raccolta indicata dal gestore.",
+        "Hoe vaak uw afval volgens de inzamelaar wordt opgehaald.",
+        "Pogostost odvoza, ki jo navaja izvajalec.",
+        "Hvor ofte dit affald hentes ifølge din udbyder.",
+        "Palveluntarjoajan ilmoittama tyhjennysväli.",
+        "Hur ofta ditt avfall hämtas enligt din leverantör.",
+        "Hvor ofte avfallet hentes ifølge leverandøren.",
+        "Ako často sa odpad vyváža podľa poskytovateľa.",
+        "Učestalost odvoza prema navodima pružatelja usluge.",
+        "Częstotliwość odbioru odpadów podana przez firmę.",
+        "Frecuencia de recogida indicada por el proveedor.",
+        "Hornitzaileak adierazitako bilketa-maiztasuna.",
+        "A szolgáltató által megadott elszállítási gyakoriság.",
+    ),
+)
+
 ALL_TERMS = [
     WASTE_SECTOR,
     RECYCLING_SECTOR,
@@ -1059,6 +1134,8 @@ ALL_TERMS = [
     CUSTOMER_NUMBER,
     API_KEY,
     WASTE_TYPES,
+    SERVICE_PROVIDER,
+    COLLECTION_RHYTHM,
 ]
 
 

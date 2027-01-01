@@ -291,6 +291,10 @@ When you migrate a legacy source, this should be the string it passed as `t=`. T
 
 Available factories: `location()`, `coords(lat, lon)`, `uprn()`, `postcode()`, `address()`, `street_address()`, `city()`, `street()`, `house_number()`, `district()`, `municipality()`, `location_id()`, `customer_number()`, `dropdown()`, `dependent_select()`, `cascading_select(*levels)`, `multi_value_lookup()`, `text_field(name, label, default=..., coerce=...)`, `api_key(name, label, default=...)`, `integer(name, label=..., optional=True, default=...)`, `boolean(name, label=..., default=...)`, `raw_object(name, label=..., optional=True)`, `alternatives(*groups)`.
 
+Use `dropdown("provider", [("Example Council", "abc")], label=field_terms.SERVICE_PROVIDER)` to show a proper name and store a stable code. A list containing label/value pairs restricts the form to the listed values. Use plain strings with `translation_key` for translated options.
+
+After a `cascading_select`, the confirmation form gets its labels and help from the same `PARAMS` as the regular form. For example, use `text_field("rhythm", term=field_terms.COLLECTION_RHYTHM, optional=True)` for a collection frequency. Put provider-specific examples in `HOWTO`. No manual edits to translation files or templates are needed for these fields.
+
 New sources that need a map point should use `location()` (stores `{latitude, longitude}` under one YAML key and renders Home Assistant's `LocationSelector`). `coords(lat, lon)` also renders as a `LocationSelector` in the UI, but splits the picked point into two separate float YAML fields; keep it only for existing sources whose YAML already uses separate latitude/longitude arguments.
 
 `address()` renders the separate street / number / postcode inputs; `street_address()` is the single free-text line for a provider whose lookup takes the whole address as one string. `district()` is an `Ortsteil` (part of one municipality); a `Landkreis` (which contains municipalities) is `COUNTY`, and the two are deliberately labelled "District" and "County" so they cannot be confused.

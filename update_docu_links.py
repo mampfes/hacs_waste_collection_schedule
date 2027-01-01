@@ -181,6 +181,7 @@ class SourceInfo:
         custom_param_description: dict[str, dict[str, str]] | None = None,
         custom_howto: dict[str, str] | None = None,
         source_owners: list[str] | None = None,
+        has_cascade: bool = False,
     ):
         if custom_howto is None:
             custom_howto = {}
@@ -195,6 +196,7 @@ class SourceInfo:
         self._title = title
         self._url = url
         self._country = country
+        self.has_cascade = has_cascade
         self._params = sorted(params)
         self._extra_info_default_params = sort_param_dict(extra_info_default_params)
 
@@ -496,8 +498,10 @@ def get_source_by_file(file: str) -> tuple[ModuleType, list[SourceInfo]]:
     # coords() source with its own __init__ keeps ``lat``/``lon`` here while
     # its labels are keyed ``location``, and translation generation fails
     # with KeyError (#8642).
+    has_cascade = False
     if _is_base_source(source_cls):
         params = _ui_param_names(source_cls.PARAMS)
+        has_cascade = any(p.widget == "cascading_select" for p in source_cls.PARAMS)
     # New-style (BaseSource) sources carry per-field labels/descriptions on
     # their typed PARAMS instead of PARAM_TRANSLATIONS/PARAM_DESCRIPTIONS dicts.
     # Both have the same {lang: {field: text}} shape, so derive the legacy form
@@ -545,6 +549,7 @@ def get_source_by_file(file: str) -> tuple[ModuleType, list[SourceInfo]]:
                 url=url,
                 country=country,
                 params=params,
+                has_cascade=has_cascade,
                 custom_param_translation=param_translations,
                 custom_param_description=param_descriptions,
                 custom_howto=howto,
@@ -580,6 +585,7 @@ def get_source_by_file(file: str) -> tuple[ModuleType, list[SourceInfo]]:
                 url=r.url or url,
                 country=r.country or country,
                 params=params,
+                has_cascade=has_cascade,
                 custom_param_translation=param_translations,
                 custom_param_description=param_descriptions,
                 extra_info_default_params=r.params,
@@ -937,6 +943,12 @@ def update_json(
     countries = countries.copy()
     countries["Generic"] = generics
     update_sources_json(countries)
+    cascade_modules = {
+        source.module
+        for sources in countries.values()
+        for source in sources
+        if source.has_cascade
+    }
     (
         param_translations,
         param_descriptions,
@@ -979,7 +991,7 @@ def update_json(
         # sorted order of the keys
         step_keys = list(translations["config"]["step"].keys())
         for key in step_keys:
-            if key.startswith(("args_", "reconfigure_")):
+            if key.startswith(("args_", "reconfigure_", "cascade_confirm_")):
                 translations["config"]["step"].pop(key)
 
         for key, value in (
@@ -1044,6 +1056,17 @@ def update_json(
                 translations["config"]["step"][f"reconfigure_{module}"][
                     "data_description"
                 ][param] = description
+
+            if module in cascade_modules:
+                # The closing form uses the same fields as args, minus the
+                # settled address. Keep labels scoped to this source.
+                steps = translations["config"]["step"]
+                confirm = steps["cascade_confirm"]
+                steps[f"cascade_confirm_{module}"] = {
+                    **steps[f"args_{module}"],
+                    "title": confirm["title"],
+                    "description": confirm["description"],
+                }
 
             module_howto = source_howto.get(module, {})
 
