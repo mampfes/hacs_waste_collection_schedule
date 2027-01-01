@@ -66,6 +66,8 @@ class SensorConfig:
     value_template: str | None = None
     date_template: str | None = None
     color: str | None = None
+    # Entry ids of further configured sources, merged with the sensor's own.
+    sources: list[str] = field(default_factory=list)
 
     def as_dict(self) -> dict[str, Any]:
         return SENSOR_RECORD_SCHEMA(asdict(self))
@@ -100,6 +102,7 @@ SENSOR_RECORD_SCHEMA = vol.Schema(
         vol.Optional("value_template", default=None): vol.Any(None, str),
         vol.Optional("date_template", default=None): vol.Any(None, str),
         vol.Optional("color", default=None): vol.Any(None, validate_color),
+        vol.Optional("sources", default=list): [str],
     }
 )
 

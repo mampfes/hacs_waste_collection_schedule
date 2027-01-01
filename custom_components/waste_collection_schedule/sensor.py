@@ -13,7 +13,11 @@ from homeassistant.components.sensor import (
     SensorDeviceClass,
     SensorEntity,
 )
-from homeassistant.config_entries import ConfigEntry
+from homeassistant.config_entries import (
+    SIGNAL_CONFIG_ENTRY_CHANGED,
+    ConfigEntry,
+    ConfigEntryState,
+)
 from homeassistant.const import CONF_NAME, CONF_VALUE_TEMPLATE, UnitOfTime
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import TemplateError
@@ -315,6 +319,48 @@ class ScheduleSensor(SensorEntity):
         else:
             self._attr_unique_id = record.get("unique_id", record["name"])
 
+    def _merge_sources(self):
+        """Combine the sensor's own source with the further ones it includes.
+
+        The coordinators are looked up on every update, because reloading an
+        entry replaces its coordinator. Removed and disabled entries are left out.
+        """
+        entry_ids = self._record.get("sources")
+        if self._coordinator is None or self.hass is None:
+            return
+        if not entry_ids:
+            self._aggregator = self._coordinator._aggregator
+            self._attr_available = True
+            return
+        shells = [self._coordinator.shell]
+        starting = False
+        for entry_id in dict.fromkeys(entry_ids):
+            entry = self.hass.config_entries.async_get_entry(entry_id)
+            if (
+                entry is None
+                or entry.disabled_by is not None
+                or entry_id == self._coordinator.config_entry.entry_id
+            ):
+                continue
+            coordinator = self.hass.data.get(DOMAIN, {}).get(entry_id)
+            if coordinator is not None:
+                shells.append(coordinator.shell)
+            elif entry.state in (
+                ConfigEntryState.NOT_LOADED,
+                ConfigEntryState.SETUP_IN_PROGRESS,
+            ):
+                starting = True
+        self._aggregator = CollectionAggregator(shells)
+        # Without this, a restart would briefly announce the wrong collection.
+        # A source that failed to load does not hold back the others.
+        self._attr_available = not starting
+
+    @callback
+    def _entry_changed(self, _change, entry):
+        """Follow included sources that load, reload, or are disabled or removed."""
+        if entry.entry_id in (self._record.get("sources") or ()):
+            self._update_sensor()
+
     def _filter_options(self):
         return {
             "exclude_types": self._record.get("exclude_types") or None,
@@ -342,6 +388,11 @@ class ScheduleSensor(SensorEntity):
         if self._coordinator:
             self.async_on_remove(
                 self._coordinator.async_add_listener(self._update_sensor, None)
+            )
+            self.async_on_remove(
+                async_dispatcher_connect(
+                    self.hass, SIGNAL_CONFIG_ENTRY_CHANGED, self._entry_changed
+                )
             )
 
         if self._record:
@@ -431,6 +482,8 @@ class ScheduleSensor(SensorEntity):
             if self.hass is not None and self.enabled:
                 self.async_write_ha_state()
             return
+
+        self._merge_sources()
 
         upcoming1 = self._aggregator.get_upcoming_group_by_day(
             count=1,

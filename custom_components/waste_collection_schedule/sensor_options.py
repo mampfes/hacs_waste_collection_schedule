@@ -63,6 +63,14 @@ def choices(values, *, multiple=False, custom_value=False):
     )
 
 
+def entry_label(entry):
+    """Name an entry so that two of the same provider can be told apart."""
+    calendar_title = entry.options.get("calendar_title")
+    if not calendar_title or calendar_title == entry.title:
+        return entry.title
+    return f"{entry.title} ({calendar_title})"
+
+
 def _merge_fields(before, draft, current):
     """Keep newer fields unless this form changed or cleared them."""
     result = dict(current)
@@ -294,9 +302,28 @@ class SensorOptionsFlow(OptionsFlow):
         }
         return self.async_show_form(step_id="sensors", data_schema=vol.Schema(schema))
 
+    @property
+    def other_entries(self):
+        """The other configured sources, which a sensor can include."""
+        return [
+            entry
+            for entry in self.hass.config_entries.async_entries(DOMAIN)
+            if entry.entry_id != self._entry.entry_id
+        ]
+
     def _filter_choices(self):
         labels = {key: f"{label} ({key})" for key, label in self.type_labels.items()}
         labels.update({label: label for label in self.raw_labels})
+        # A sensor can include other sources, so offer what only they collect.
+        for entry in self.other_entries:
+            coordinator = self.hass.data.get(DOMAIN, {}).get(entry.entry_id)
+            manager = getattr(coordinator, "sensor_manager", None)
+            if manager is None:
+                continue
+            for key, label in manager.type_labels.items():
+                labels.setdefault(key, f"{label} ({key}) – {entry_label(entry)}")
+            for label in coordinator.shell.raw_labels:
+                labels.setdefault(label, f"{label} – {entry_label(entry)}")
         for record in self._entry.options.get("sensors", []):
             for label in (*record["types"], *record["exclude_types"]):
                 labels.setdefault(label, label)
@@ -432,6 +459,23 @@ class SensorOptionsFlow(OptionsFlow):
                 ["save", "delete"] if custom else ["save", "reset", "duplicate"]
             ),
         }
+        if others := {e.entry_id: entry_label(e) for e in self.other_entries}:
+            schema[
+                vol.Optional(
+                    "sources",
+                    # a removed entry is no valid choice and would block saving
+                    default=[s for s in record.get("sources", []) if s in others],
+                )
+            ] = SelectSelector(
+                SelectSelectorConfig(
+                    options=[
+                        {"value": entry_id, "label": title}
+                        for entry_id, title in others.items()
+                    ],
+                    multiple=True,
+                    mode=SelectSelectorMode.DROPDOWN,
+                )
+            )
         if custom:
             schema[vol.Optional("types", default=record["types"])] = SelectSelector(
                 SelectSelectorConfig(
