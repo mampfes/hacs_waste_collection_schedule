@@ -52,6 +52,41 @@ def _load_source(source_id: str):
     return module.Source
 
 
+def test_field_term_resolves_label_and_help_independently():
+    from waste_collection_schedule.config_params import text_field
+    from waste_collection_schedule.field_terms import FieldTerm
+    from waste_collection_schedule.waste_types import SUPPORTED_LANGUAGES
+
+    term = FieldTerm(
+        key="route",
+        labels={"de": "Tour", "en": "Route", "fr": " "},
+        descriptions={"en": "Your route", "fr": "Votre tournée"},
+    )
+    param = text_field("route_id", term=term)
+    for lang in SUPPORTED_LANGUAGES:
+        assert param.labels[lang]["route_id"] == ("Tour" if lang == "de" else "Route")
+        assert param.descriptions[lang]["route_id"] == (
+            "Votre tournée" if lang == "fr" else "Your route"
+        )
+    assert FieldTerm(key="route", labels={"en": "Route"}).descriptions == {}
+
+
+@pytest.mark.parametrize(
+    ("labels", "descriptions", "error"),
+    [
+        ({"de": "Tour"}, {}, "labels requires English"),
+        ({"en": " "}, {}, "labels requires English"),
+        ({"en": "Route"}, {"de": "Ihre Tour"}, "descriptions requires English"),
+        ({"en": "Route", "zz": "Route"}, {}, "unsupported languages"),
+    ],
+)
+def test_field_term_rejects_invalid_translations(labels, descriptions, error):
+    from waste_collection_schedule.field_terms import FieldTerm
+
+    with pytest.raises(ValueError, match=error):
+        FieldTerm(key="route", labels=labels, descriptions=descriptions)
+
+
 def test_cascade_confirmation_uses_source_fields(tmp_path, monkeypatch):
     from waste_collection_schedule import field_terms
     from waste_collection_schedule.config_params import dropdown, text_field

@@ -332,7 +332,19 @@ Available factories: `municipality`, `city`, `district`, `street`, `house_number
 
 **Do not hand-write a label a term already defines.** `text_field("city", "City")` throws away a label that exists in five languages and loses the concept's normalisation, so `test_pipeline_sources_bind_standard_field_terms` rejects any `text_field` whose label matches a standard term's. Use the factory (`city()`, `street_address()`, …), or `text_field(name, term=TERM)` when the wire name is odd but the concept is standard. This rule is enforced because it was invisible for a long time: the `ADDRESS` term had all five languages while 47 sources hand-wrote "Street Address" in English, and exactly one had found `term=ADDRESS`.
 
-To add a concept, add a `FieldTerm` to `field_terms.py` (all languages) and a thin factory in `config_params.py`. **Never reach for a per-source `PARAM_TRANSLATIONS` / `PARAM_DESCRIPTIONS` / `HOW_TO_GET_ARGUMENTS_DESCRIPTION` block**: those are read from legacy sources only, which need them because they have no `PARAMS` to hang labels on, and `test_pipeline_sources_do_not_use_legacy_translations` rejects a pipeline source that declares one. They and `default_translations.py` (field-name keyed) go with the last legacy source; the pipeline runs off `field_terms.py`.
+To add a concept, define a `FieldTerm` in `field_terms.py`, include it in `ALL_TERMS` and add a thin factory in `config_params.py` when useful. Use explicit language codes in any order.
+
+```python
+ROUTE = FieldTerm(
+    key="route",
+    labels={"en": "Route", "de": "Tour"},
+    descriptions={"en": "Your collection route."},
+)
+```
+
+Only English is required. Labels and help fall back independently, so this example shows a German label with English help in German. Omit `descriptions` entirely for a field without help.
+
+**Never reach for a per-source `PARAM_TRANSLATIONS` / `PARAM_DESCRIPTIONS` / `HOW_TO_GET_ARGUMENTS_DESCRIPTION` block**: those are read from legacy sources only, which need them because they have no `PARAMS` to hang labels on, and `test_pipeline_sources_do_not_use_legacy_translations` rejects a pipeline source that declares one. They and `default_translations.py` (field-name keyed) go with the last legacy source; the pipeline runs off `field_terms.py`.
 
 **Declare a default in `PARAMS`, never in a signature.** `text_field(..., default=...)`, `api_key(..., default=...)` and `dropdown(..., default=...)` all take one, and `text_field(name, term=TERM, default=...)` keeps the localised label while adding a default to a standard concept. A default makes the field optional and is applied before validation, so `PARAMS` stays the one place the form, the docs and the runtime all read.
 
