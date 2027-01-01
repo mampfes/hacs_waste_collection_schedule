@@ -6083,6 +6083,26 @@
           "street": "El nombre de tu calle."
         }
       },
+      "args_purkersdorf_gv_at": {
+        "title": "Configurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "restmuell": "Restmuell"
+        },
+        "data_description": {
+          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente."
+        }
+      },
+      "reconfigure_purkersdorf_gv_at": {
+        "title": "Reconfigurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "restmuell": "Restmuell"
+        },
+        "data_description": {}
+      },
       "args_ics_traiskirchen_gv_at": {
         "title": "Configurar fuente",
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
@@ -26304,6 +26324,29 @@
         },
         "data_description": {
           "address": "Tu dirección completa."
+        }
+      },
+      "args_zgkim_golina_pl": {
+        "title": "Configurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "district": "Distrito"
+        },
+        "data_description": {
+          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
+          "district": "Tu distrito o zona del municipio."
+        }
+      },
+      "reconfigure_zgkim_golina_pl": {
+        "title": "Reconfigurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "district": "Distrito"
+        },
+        "data_description": {
+          "district": "Tu distrito o zona del municipio."
         }
       },
       "args_lodz_pl": {

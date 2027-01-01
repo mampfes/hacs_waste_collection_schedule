@@ -4613,6 +4613,12 @@
       "id": "klosterneuburg_at"
     },
     {
+      "title": "Stadtgemeinde Purkersdorf",
+      "module": "purkersdorf_gv_at",
+      "default_params": {},
+      "id": "purkersdorf_gv_at"
+    },
+    {
       "title": "Stadtgemeinde Traiskirchen",
       "module": "ics",
       "default_params": {},
@@ -22272,9 +22278,11 @@
       "id": "rh_entsorgung_de"
     },
     {
-      "title": "Rhein-Lahn Kreis",
+      "title": "Rhein-Lahn-Kreis",
       "module": "ics",
-      "default_params": {},
+      "default_params": {
+        "regex": "^(.+?) \\(.+\\)$"
+      },
       "id": "ics_rhein_lahn_kreis_abfallwirtschaft_de"
     },
     {
@@ -45350,6 +45358,12 @@
       "module": "zgk_net_pl",
       "default_params": {},
       "id": "zgk_net_pl"
+    },
+    {
+      "title": "ZGKiM w Golinie",
+      "module": "zgkim_golina_pl",
+      "default_params": {},
+      "id": "zgkim_golina_pl"
     },
     {
       "title": "ZGPD-7",
