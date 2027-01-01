@@ -482,9 +482,13 @@ def _eth_erd_hu(interactions: list[dict], args: dict[str, Any], today: str) -> N
 
 
 def _aksd_hu(interactions: list[dict], args: dict[str, Any], today: str) -> None:
-    """Keep only the requested street's rules and the holiday rule's paragraph."""
+    """Keep the requested street's rules and the holiday rule's paragraph.
+
+    The session cookie names the recording machine's address.
+    """
     from waste_collection_schedule.service.AksdCalendar import _normalize
 
+    _without_response_cookies(interactions, args, today)
     wanted = _normalize(args["street"])
     pattern = re.compile(r"const wasteCalendarStreets = (\[.*?\]);\s*\n", re.S)
     for interaction in interactions:
