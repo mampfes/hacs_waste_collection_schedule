@@ -2,6 +2,7 @@ import importlib
 import inspect
 import json
 import logging
+import sys
 import types
 from collections import Counter
 from collections.abc import Mapping, Sequence
@@ -1269,11 +1270,12 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
         hass = getattr(self, "hass", None)
         language = getattr(getattr(hass, "config", None), "language", "en")
 
-        # Try new-style source first (read from class)
+        # Try new-style source first (read from class). The form's schema has
+        # already imported the module. An id without one belongs to a provider
+        # of a shared source (ics_*): importing it here would search the disk
+        # in the event loop each time the form is shown (#9018).
         try:
-            module = importlib.import_module(
-                f"waste_collection_schedule.source.{source}"
-            )
+            module = sys.modules[f"waste_collection_schedule.source.{source}"]
             source_cls = module.Source
             if _is_new_style_source(source_cls):
                 url = getattr(source_cls, "URL", "")
