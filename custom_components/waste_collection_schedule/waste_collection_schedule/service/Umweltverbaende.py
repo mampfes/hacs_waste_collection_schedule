@@ -345,9 +345,6 @@ class DateData(TypedDict):
     bin_washing: bool
 
 
-type DateResponse = APIResponse[DatesResponseData]
-
-
 class DatesResponseData(TypedDict):
     year: int
     address: AddressData
@@ -420,7 +417,8 @@ def check_and_handle_error[T](
                 raise Exception(f"API Error: {api_response['data']['message']}")
             raise SourceArgumentNotFoundWithSuggestions(
                 intern_param,
-                params.get(intern_param),
+                # ``params`` is keyed by the API's own parameter names.
+                params.get(api_response["data"]["parameter"] or ""),
                 api_response["data"]["options"] or [],
             )
 

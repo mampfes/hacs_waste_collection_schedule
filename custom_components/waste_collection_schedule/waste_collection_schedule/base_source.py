@@ -267,7 +267,7 @@ class BaseSource(ABC, Generic[ParserType, TransformerType]):
 
     @property
     def logger(self) -> logging.Logger:
-        """Get logger as if the inheriting source class where to call logging.getLogger(__name__)."""
+        """Get logger as if the source module had called logging.getLogger(__name__)."""
         return logging.getLogger(self.__class__.__module__)
 
     # --- Pipeline orchestration ---

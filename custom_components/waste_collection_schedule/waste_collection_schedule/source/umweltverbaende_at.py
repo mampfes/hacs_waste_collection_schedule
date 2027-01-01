@@ -42,6 +42,8 @@ _TYPE_MAP = {
     "gt": wt.RECYCLABLES,
     "pap": wt.PAPER,
     "p4": wt.PAPER,  # PAP-Zusatztermine für Registrierte
+    "pro": wt.HAZARDOUS,  # Problemstoffe
+    "sperr": wt.BULKY_WASTE,
     "rm": wt.GENERAL_WASTE,
     "r2": wt.GENERAL_WASTE,  # RM-Zusatztermine für Registrierte
 }
@@ -165,7 +167,7 @@ class Source(BaseSource):
             "Seite: `town`, `plz`, `street`, `hnr` und `addition` sind selten "
             "nötig, nur angeben, wenn ohne sie ein Fehler auftritt; die "
             "Fehlermeldung nennt die gültigen Werte. "
-            "die Stadt Krems hat eine eigene ICS-Quelle."
+            "Die Stadt Krems hat eine eigene ICS-Quelle."
         ),
     }
 
@@ -189,6 +191,7 @@ class Source(BaseSource):
         wt.RECYCLABLES,
         wt.BULKY_WASTE,
         wt.GARDEN_WASTE,
+        wt.HAZARDOUS,
         wt.OTHER,
     ]
 
