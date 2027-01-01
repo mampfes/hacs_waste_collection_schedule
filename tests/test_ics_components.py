@@ -586,3 +586,21 @@ def test_orphan_event_end_repair_leaves_event_data_alone() -> None:
     # silently lose the collection, so the feed is left to fail loudly.
     feed = "BEGIN:VCALENDAR\r\nDTSTART:20270105\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
     assert _drop_orphan_event_end(feed) == feed
+
+
+@pytest.mark.parametrize("encoding", ["utf-8", "utf-8-sig"])
+def test_local_ics_file(tmp_path, encoding):
+    from waste_collection_schedule.source.ics import Source
+
+    today = datetime.date.today()
+    path = tmp_path / "calendar.ics"
+    path.write_text(
+        "BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//wcs-test//EN\n"
+        "BEGIN:VEVENT\nUID:collection\n"
+        f"DTSTART;VALUE=DATE:{today:%Y%m%d}\n"
+        "SUMMARY:Restmüll\nEND:VEVENT\nEND:VCALENDAR\n",
+        encoding=encoding,
+    )
+
+    collections = Source(file=str(path)).fetch()
+    assert [(c.date, c.type) for c in collections] == [(today, "Restmüll")]
