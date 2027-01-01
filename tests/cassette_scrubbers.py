@@ -1322,6 +1322,7 @@ SCRUBBERS: dict[str, Scrubber] = {
     "nwrrr_com_au": _nwrrr_com_au,
     "luxembourg_lu": _luxembourg_lu,
     "chesterfield_gov_uk": _chesterfield_gov_uk,
+    "prezero_bielsko_pl": _without_response_cookies,
     "airdrie_ca": _airdrie_ca,
     "tkeliai_lt": _tkeliai_lt,
     "vannas_se": _vannas_se,

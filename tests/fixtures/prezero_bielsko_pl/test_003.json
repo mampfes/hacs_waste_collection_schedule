@@ -10,7 +10,6 @@
       "status": 200,
       "encoding": "UTF-8",
       "headers": {
-        "set-cookie": "378d03c093d55ff01f527051abaf8fb2=tcr5j88mc41s49odkn9acg9c3b; path=/; HttpOnly; secure",
         "content-type": "text/html; charset=UTF-8",
         "content-length": "7187",
         "content-encoding": "br",
