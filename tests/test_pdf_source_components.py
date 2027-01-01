@@ -3047,6 +3047,8 @@ def _delkom_urls(day: str, municipality: str) -> list[str]:
         f"<a href='{base}-nov1/kisdobsza.pdf'>Kisdobsza – november 1-jétől</a>"
         f"<a href='{base}/2027/Kisdobsza.pdf'>Kisdobsza &#8211; 2027</a>"
         f"<a href='{base}/Kisdobsza-puszta.pdf'>Kisdobsza-puszta</a>"
+        f"<a href='{base}/Szigetvar,Zsibot.pdf'>Szigetvár,Zsibót</a>"
+        f"<a href='{base}/2027/Szigetvar_Zsibot.pdf'>Szigetvár, Zsibót &#8211; 2027</a>"
     )
     page = SimpleNamespace(
         url="https://delkom.hu/", json=lambda: [{"content": {"rendered": links}}]
@@ -3065,6 +3067,12 @@ def test_delkom_reads_next_year_beside_this_year_and_then_alone() -> None:
     ]
     assert _delkom_urls("2027-01-01", "kisdobsza") == ["/2027/Kisdobsza.pdf", notice]
     assert _delkom_urls("2027-01-01", "Kisdobsza-puszta") == ["/Kisdobsza-puszta.pdf"]
+
+
+def test_delkom_joins_the_years_of_a_name_punctuated_differently() -> None:
+    both = ["/Szigetvar,Zsibot.pdf", "/2027/Szigetvar_Zsibot.pdf"]
+    assert _delkom_urls("2026-12-31", "Szigetvár, Zsibót") == both
+    assert _delkom_urls("2027-01-01", "Szigetvár,Zsibót") == both[1:]
 
 
 def test_pecs_star_marks_a_collection_point_and_not_a_part_of_the_street() -> None:

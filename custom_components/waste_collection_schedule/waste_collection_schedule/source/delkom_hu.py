@@ -111,6 +111,9 @@ def _calendars(response: Any, *_keys: Any, **params: Any) -> list[str]:
             raise ValueError(f"no waste calendar linked on {response.url}")
         return _current(list(dict.fromkeys(urls)))
     calendars: dict[str, list[str]] = {}
+    # The years may punctuate a name differently ("Szigetvár,Zsibót-Becefa" and
+    # "Szigetvár, Zsibót-Becefa – 2027"): the first spelling stands for both.
+    printed: dict[str, str] = {}
     notices: dict[str, list[str]] = {}
     for post in response.json():
         for href, label in _CALENDAR_LINK.findall(post["content"]["rendered"]):
@@ -122,8 +125,11 @@ def _calendars(response: Any, *_keys: Any, **params: Any) -> list[str]:
                 urls = notices.setdefault(lookups.normalize_loose(notice[1]), [])
                 if url not in urls:
                     urls.append(url)
-            elif name and url not in calendars.setdefault(name, []):
-                calendars[name].append(url)
+            elif name:
+                name = printed.setdefault(lookups.normalize_loose(name), name)
+                urls = calendars.setdefault(name, [])
+                if url not in urls:
+                    urls.append(url)
     if not calendars:
         raise SourceArgumentNotFound("municipality", params.get("municipality"))
     current = {
