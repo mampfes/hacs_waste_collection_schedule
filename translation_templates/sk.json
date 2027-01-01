@@ -8,12 +8,21 @@
     },
     "step": {
       "user": {
-        "title": "Vyberte krajinu",
-        "data": {
-          "country": "Krajina"
+        "title": "Vyberte typ zdroja",
+        "menu_options": {
+          "country": "Preddefinované zdroje",
+          "ics": "Vlastný kalendár ICS",
+          "static": "Vlastný statický kalendár"
         },
-        "data_description": {
-          "country": "Vyberte svoju krajinu alebo možnosť *Generic*, ak chcete nastaviť zdroj *ICS*."
+        "menu_option_descriptions": {
+          "country": "Odporúča sa väčšine používateľov a zahŕňa aj šablóny pre mnohé zdroje ICS."
+        }
+      },
+      "country": {
+        "title": "Vyberte krajinu",
+        "description": "Vyberte svoju krajinu zo zoznamu.",
+        "data": {
+          "name": "Krajina"
         }
       },
       "source": {

@@ -8,12 +8,21 @@
     },
     "step": {
       "user": {
-        "title": "Seleccionar país",
-        "data": {
-          "country": "País"
+        "title": "Seleccionar tipo de fuente",
+        "menu_options": {
+          "country": "Fuentes predefinidas",
+          "ics": "Calendario ICS personalizado",
+          "static": "Calendario estático personalizado"
         },
-        "data_description": {
-          "country": "Selecciona tu país, o *Generic* si quieres configurar una fuente *ICS*."
+        "menu_option_descriptions": {
+          "country": "Recomendado para la mayoría de los usuarios; también incluye plantillas para muchas fuentes ICS."
+        }
+      },
+      "country": {
+        "title": "Seleccionar país",
+        "description": "Selecciona tu país de la lista.",
+        "data": {
+          "name": "País"
         }
       },
       "source": {

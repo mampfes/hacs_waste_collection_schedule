@@ -776,8 +776,7 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
     ) -> ConfigFlowResult:
         """Handle the ICS source selection."""
         self._country = "Generic"
-        print(_source_options(self._sources[self._country]))
-        source = _source_options(self._sources[self._country])["ics"]
+        source = next(s for s in self._sources[self._country] if s["id"] == "ics")
         self._source = source["module"]
         self._title = source["title"]
         self._id = source["id"]
@@ -789,7 +788,7 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
     ) -> ConfigFlowResult:
         """Handle the Static source selection."""
         self._country = "Generic"
-        source = _source_options(self._sources[self._country])["static"]
+        source = next(s for s in self._sources[self._country] if s["id"] == "static")
         self._source = source["module"]
         self._title = source["title"]
         self._id = source["id"]

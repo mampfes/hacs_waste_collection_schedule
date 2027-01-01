@@ -8,12 +8,21 @@
     },
     "step": {
       "user": {
-        "title": "Select Country",
-        "data": {
-          "country": "Country"
+        "title": "Izberite vrsto vira",
+        "menu_options": {
+          "country": "Vnaprej določeni viri",
+          "ics": "Koledar ICS po meri",
+          "static": "Koledar po meri"
         },
-        "data_description": {
-          "country": "Select your country or *Generic* if you want to setup an *ICS* source."
+        "menu_option_descriptions": {
+          "country": "Priporočeno za večino uporabnikov; vključuje tudi predloge za številne vire ICS."
+        }
+      },
+      "country": {
+        "title": "Izberite državo",
+        "description": "Izberite svojo državo s seznama.",
+        "data": {
+          "name": "Država"
         }
       },
       "source": {

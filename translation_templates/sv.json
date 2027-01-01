@@ -8,12 +8,21 @@
     },
     "step": {
       "user": {
-        "title": "Välj land",
-        "data": {
-          "country": "Land"
+        "title": "Välj källtyp",
+        "menu_options": {
+          "country": "Fördefinierade källor",
+          "ics": "Anpassad ICS-kalender",
+          "static": "Anpassad statisk kalender"
         },
-        "data_description": {
-          "country": "Välj ditt land, eller *Generic* om du vill konfigurera en *ICS*-källa."
+        "menu_option_descriptions": {
+          "country": "Rekommenderas för de flesta användare och innehåller även mallar för många ICS-källor."
+        }
+      },
+      "country": {
+        "title": "Välj land",
+        "description": "Välj ditt land i listan.",
+        "data": {
+          "name": "Land"
         }
       },
       "source": {

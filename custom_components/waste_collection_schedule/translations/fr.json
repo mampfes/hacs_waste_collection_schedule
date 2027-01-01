@@ -8,12 +8,21 @@
     },
     "step": {
       "user": {
-        "title": "Sélectionner un Pays",
-        "data": {
-          "country": "Pays"
+        "title": "Sélectionner le type de source",
+        "menu_options": {
+          "country": "Sources prédéfinies",
+          "ics": "Calendrier ICS personnalisé",
+          "static": "Calendrier statique personnalisé"
         },
-        "data_description": {
-          "country": "Sélectionnez votre pays ou *Générique* si vous souhaitez configurer une source *ICS*."
+        "menu_option_descriptions": {
+          "country": "Recommandé pour la plupart des utilisateurs ; comprend également des modèles pour de nombreuses sources ICS."
+        }
+      },
+      "country": {
+        "title": "Sélectionner un pays",
+        "description": "Sélectionnez votre pays dans la liste.",
+        "data": {
+          "name": "Pays"
         }
       },
       "source": {

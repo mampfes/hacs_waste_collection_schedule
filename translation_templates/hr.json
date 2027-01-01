@@ -8,12 +8,21 @@
     },
     "step": {
       "user": {
-        "title": "Odaberite zemlju",
-        "data": {
-          "country": "Zemlja"
+        "title": "Odaberite vrstu izvora",
+        "menu_options": {
+          "country": "Unaprijed definirani izvori",
+          "ics": "Prilagođeni ICS kalendar",
+          "static": "Prilagođeni statički kalendar"
         },
-        "data_description": {
-          "country": "Odaberite svoju zemlju ili mogućnost *Generic* ako želite postaviti izvor *ICS*."
+        "menu_option_descriptions": {
+          "country": "Preporučuje se većini korisnika, a uključuje i predloške za mnoge ICS izvore."
+        }
+      },
+      "country": {
+        "title": "Odaberite zemlju",
+        "description": "Odaberite svoju zemlju s popisa.",
+        "data": {
+          "name": "Zemlja"
         }
       },
       "source": {

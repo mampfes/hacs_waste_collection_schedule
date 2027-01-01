@@ -8,12 +8,21 @@
     },
     "step": {
       "user": {
-        "title": "Wybierz kraj",
-        "data": {
-          "country": "Kraj"
+        "title": "Wybierz typ źródła",
+        "menu_options": {
+          "country": "Predefiniowane źródła",
+          "ics": "Niestandardowy kalendarz ICS",
+          "static": "Niestandardowy kalendarz statyczny"
         },
-        "data_description": {
-          "country": "Wybierz swój kraj lub opcję *Generic*, jeśli chcesz skonfigurować źródło *ICS*."
+        "menu_option_descriptions": {
+          "country": "Zalecane dla większości użytkowników; obejmuje również szablony dla wielu źródeł ICS."
+        }
+      },
+      "country": {
+        "title": "Wybierz kraj",
+        "description": "Wybierz swój kraj z listy.",
+        "data": {
+          "name": "Kraj"
         }
       },
       "source": {
