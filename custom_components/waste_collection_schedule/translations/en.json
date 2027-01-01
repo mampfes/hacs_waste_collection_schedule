@@ -26071,8 +26071,8 @@
         },
         "data_description": {
           "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
-          "address_query": "Select your find your street.",
-          "street_address": "Select your select your address (depends on Find your street)."
+          "address_query": "Enter part of your street name.",
+          "street_address": "Select your full address from the list."
         }
       },
       "reconfigure_mpo_krakow_pl": {
@@ -26084,8 +26084,8 @@
           "street_address": "Select your address"
         },
         "data_description": {
-          "address_query": "Select your find your street.",
-          "street_address": "Select your select your address (depends on Find your street)."
+          "address_query": "Enter part of your street name.",
+          "street_address": "Select your full address from the list."
         }
       },
       "args_mpo_torun_pl": {

@@ -5748,7 +5748,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Gemeente Oosterhout](/doc/source/afvalinfolijn_nl.md) / oosterhout.nl
 - [Gemeente Oostzaan](/doc/source/ximmio_nl.md) / oostzaan.nl
 - [Gemeente Oude IJsselstreek](/doc/source/klikogroep_nl.md) / oude-ijsselstreek.nl
-- [Gemeente Peel en Maas](/doc/source/hvcgroep_nl.md) / peelenmaas.nl
+- [Gemeente Peel en Maas](/doc/source/ximmio_nl.md) / peelenmaas.nl
 - [Gemeente Schouwen-Duiveland](/doc/source/hvcgroep_nl.md) / schouwen-duiveland.nl
 - [Gemeente Sliedrecht](/doc/source/hvcgroep_nl.md) / sliedrecht.nl
 - [Gemeente Sudwest-Fryslan](/doc/source/hvcgroep_nl.md) / sudwestfryslan.nl

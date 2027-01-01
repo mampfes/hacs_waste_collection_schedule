@@ -26015,11 +26015,13 @@
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
         "data": {
           "calendar_title": "Nazwa kalendarza",
-          "address_query": "Address Query",
-          "street_address": "Street Address"
+          "address_query": "Wyszukaj ulicę",
+          "street_address": "Wybierz adres"
         },
         "data_description": {
-          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło."
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "address_query": "Wpisz fragment nazwy ulicy.",
+          "street_address": "Wybierz pełny adres z listy."
         }
       },
       "reconfigure_mpo_krakow_pl": {
@@ -26027,10 +26029,13 @@
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
         "data": {
           "calendar_title": "Nazwa kalendarza",
-          "address_query": "Address Query",
-          "street_address": "Street Address"
+          "address_query": "Wyszukaj ulicę",
+          "street_address": "Wybierz adres"
         },
-        "data_description": {}
+        "data_description": {
+          "address_query": "Wpisz fragment nazwy ulicy.",
+          "street_address": "Wybierz pełny adres z listy."
+        }
       },
       "args_mpo_torun_pl": {
         "title": "Konfiguruj źródło",

@@ -51,4 +51,4 @@ waste_collection_schedule:
 
 ## How to get the source arguments
 
-Reinis is no longer available here: its old address API was shut down. Use the generic `ics` source with the per-address subscription link from https://reinis.nl/kalender (`Abonneer op de ophaalkalender`) instead.
+Reinis is no longer available here: its old address API was shut down. Use the generic `ics` source with the per-address subscription link from https://reinis.nl/kalender (`Abonneer op de ophaalkalender`) instead. Peel en Maas moved to the `ximmio_nl` source.
