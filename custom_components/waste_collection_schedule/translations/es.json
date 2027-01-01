@@ -21829,6 +21829,26 @@
         },
         "data_description": {}
       },
+      "args_city_bunkyo_lg_jp": {
+        "title": "Configurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "area": "Area"
+        },
+        "data_description": {
+          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente."
+        }
+      },
+      "reconfigure_city_bunkyo_lg_jp": {
+        "title": "Reconfigurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "area": "Area"
+        },
+        "data_description": {}
+      },
       "args_gomisuke_jp": {
         "title": "Configurar fuente",
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
@@ -21848,6 +21868,26 @@
           "calendar_title": "Título del calendario",
           "app_id": "App Id",
           "area": "Area"
+        },
+        "data_description": {}
+      },
+      "args_city_oita_jp": {
+        "title": "Configurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "calendar": "Calendar"
+        },
+        "data_description": {
+          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente."
+        }
+      },
+      "reconfigure_city_oita_jp": {
+        "title": "Reconfigurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "calendar": "Calendar"
         },
         "data_description": {}
       },
@@ -21872,6 +21912,88 @@
           "address": "Dirección",
           "area": "Area",
           "ward": "Ward"
+        },
+        "data_description": {}
+      },
+      "args_town_sango_jp": {
+        "title": "Configurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "district": "Distrito"
+        },
+        "data_description": {
+          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente."
+        }
+      },
+      "reconfigure_town_sango_jp": {
+        "title": "Reconfigurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "district": "Distrito"
+        },
+        "data_description": {}
+      },
+      "args_city_sapporo_jp": {
+        "title": "Configurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "calendar": "Calendar",
+          "ward": "Ward"
+        },
+        "data_description": {
+          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente."
+        }
+      },
+      "reconfigure_city_sapporo_jp": {
+        "title": "Reconfigurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "calendar": "Calendar",
+          "ward": "Ward"
+        },
+        "data_description": {}
+      },
+      "args_city_shinagawa_tokyo_jp": {
+        "title": "Configurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "area": "Area"
+        },
+        "data_description": {
+          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente."
+        }
+      },
+      "reconfigure_city_shinagawa_tokyo_jp": {
+        "title": "Reconfigurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "area": "Area"
+        },
+        "data_description": {}
+      },
+      "args_city_tamba_jp": {
+        "title": "Configurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "area": "Area"
+        },
+        "data_description": {
+          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente."
+        }
+      },
+      "reconfigure_city_tamba_jp": {
+        "title": "Reconfigurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "area": "Area"
         },
         "data_description": {}
       },
@@ -22469,6 +22591,35 @@
           "postal_code": "Tu código postal."
         }
       },
+      "args_afvalinfolijn_nl": {
+        "title": "Configurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "house_number": "Número",
+          "postcode": "Código postal",
+          "suffix": "Suffix"
+        },
+        "data_description": {
+          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
+          "house_number": "El número de tu domicilio.",
+          "postcode": "Tu código postal."
+        }
+      },
+      "reconfigure_afvalinfolijn_nl": {
+        "title": "Reconfigurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "house_number": "Número",
+          "postcode": "Código postal",
+          "suffix": "Suffix"
+        },
+        "data_description": {
+          "house_number": "El número de tu domicilio.",
+          "postcode": "Tu código postal."
+        }
+      },
       "args_afvalstoffendienst_nl": {
         "title": "Configurar fuente",
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
@@ -22701,6 +22852,35 @@
           "year_field": "Year Field"
         },
         "data_description": {}
+      },
+      "args_klikogroep_nl": {
+        "title": "Configurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "house_number": "Número",
+          "municipality": "Municipality",
+          "postcode": "Código postal"
+        },
+        "data_description": {
+          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
+          "house_number": "El número de tu domicilio.",
+          "postcode": "Tu código postal."
+        }
+      },
+      "reconfigure_klikogroep_nl": {
+        "title": "Reconfigurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "house_number": "Número",
+          "municipality": "Municipality",
+          "postcode": "Código postal"
+        },
+        "data_description": {
+          "house_number": "El número de tu domicilio.",
+          "postcode": "Tu código postal."
+        }
       },
       "args_ics_afvalkalender_venray_nl": {
         "title": "Configurar fuente",

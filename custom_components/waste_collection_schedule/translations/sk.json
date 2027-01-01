@@ -21829,6 +21829,26 @@
         },
         "data_description": {}
       },
+      "args_city_bunkyo_lg_jp": {
+        "title": "Konfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "area": "Area"
+        },
+        "data_description": {
+          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom."
+        }
+      },
+      "reconfigure_city_bunkyo_lg_jp": {
+        "title": "Znovu nakonfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "area": "Area"
+        },
+        "data_description": {}
+      },
       "args_gomisuke_jp": {
         "title": "Konfigurovať zdroj",
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
@@ -21848,6 +21868,26 @@
           "calendar_title": "Názov kalendára",
           "app_id": "App Id",
           "area": "Area"
+        },
+        "data_description": {}
+      },
+      "args_city_oita_jp": {
+        "title": "Konfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "calendar": "Calendar"
+        },
+        "data_description": {
+          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom."
+        }
+      },
+      "reconfigure_city_oita_jp": {
+        "title": "Znovu nakonfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "calendar": "Calendar"
         },
         "data_description": {}
       },
@@ -21872,6 +21912,88 @@
           "address": "Adresa",
           "area": "Area",
           "ward": "Ward"
+        },
+        "data_description": {}
+      },
+      "args_town_sango_jp": {
+        "title": "Konfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "district": "Okres"
+        },
+        "data_description": {
+          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom."
+        }
+      },
+      "reconfigure_town_sango_jp": {
+        "title": "Znovu nakonfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "district": "Okres"
+        },
+        "data_description": {}
+      },
+      "args_city_sapporo_jp": {
+        "title": "Konfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "calendar": "Calendar",
+          "ward": "Ward"
+        },
+        "data_description": {
+          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom."
+        }
+      },
+      "reconfigure_city_sapporo_jp": {
+        "title": "Znovu nakonfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "calendar": "Calendar",
+          "ward": "Ward"
+        },
+        "data_description": {}
+      },
+      "args_city_shinagawa_tokyo_jp": {
+        "title": "Konfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "area": "Area"
+        },
+        "data_description": {
+          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom."
+        }
+      },
+      "reconfigure_city_shinagawa_tokyo_jp": {
+        "title": "Znovu nakonfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "area": "Area"
+        },
+        "data_description": {}
+      },
+      "args_city_tamba_jp": {
+        "title": "Konfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "area": "Area"
+        },
+        "data_description": {
+          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom."
+        }
+      },
+      "reconfigure_city_tamba_jp": {
+        "title": "Znovu nakonfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "area": "Area"
         },
         "data_description": {}
       },
@@ -22469,6 +22591,35 @@
           "postal_code": "Vaše Poštové smerovacie číslo."
         }
       },
+      "args_afvalinfolijn_nl": {
+        "title": "Konfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "house_number": "Číslo domu",
+          "postcode": "Poštové smerovacie číslo",
+          "suffix": "Suffix"
+        },
+        "data_description": {
+          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
+          "house_number": "Vaše číslo domu.",
+          "postcode": "Vaše Poštové smerovacie číslo."
+        }
+      },
+      "reconfigure_afvalinfolijn_nl": {
+        "title": "Znovu nakonfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "house_number": "Číslo domu",
+          "postcode": "Poštové smerovacie číslo",
+          "suffix": "Suffix"
+        },
+        "data_description": {
+          "house_number": "Vaše číslo domu.",
+          "postcode": "Vaše Poštové smerovacie číslo."
+        }
+      },
       "args_afvalstoffendienst_nl": {
         "title": "Konfigurovať zdroj",
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
@@ -22701,6 +22852,35 @@
           "year_field": "Year Field"
         },
         "data_description": {}
+      },
+      "args_klikogroep_nl": {
+        "title": "Konfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "house_number": "Číslo domu",
+          "municipality": "Municipality",
+          "postcode": "Poštové smerovacie číslo"
+        },
+        "data_description": {
+          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
+          "house_number": "Vaše číslo domu.",
+          "postcode": "Vaše Poštové smerovacie číslo."
+        }
+      },
+      "reconfigure_klikogroep_nl": {
+        "title": "Znovu nakonfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "house_number": "Číslo domu",
+          "municipality": "Municipality",
+          "postcode": "Poštové smerovacie číslo"
+        },
+        "data_description": {
+          "house_number": "Vaše číslo domu.",
+          "postcode": "Vaše Poštové smerovacie číslo."
+        }
       },
       "args_ics_afvalkalender_venray_nl": {
         "title": "Konfigurovať zdroj",

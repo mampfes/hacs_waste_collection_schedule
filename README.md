@@ -5547,8 +5547,14 @@ If you already have enough information for your municipality/region, you are ver
 <details>
 <summary>Japan</summary>
 
+- [Bunkyo City, Tokyo (文京区)](/doc/source/city_bunkyo_lg_jp.md) / city.bunkyo.lg.jp
 - [Gomisuke (ゴミスケ)](/doc/source/gomisuke_jp.md) / gomisuke.jp
+- [Oita City (大分市)](/doc/source/city_oita_jp.md) / city.oita.oita.jp
 - [Osaka City (大阪市)](/doc/source/city_osaka_lg_jp.md) / city.osaka.lg.jp/kankyo/page/0000370521.html
+- [Sango Town (三郷町)](/doc/source/town_sango_jp.md) / town.sango.nara.jp
+- [Sapporo City (札幌市)](/doc/source/city_sapporo_jp.md) / city.sapporo.jp
+- [Shinagawa City, Tokyo (品川区)](/doc/source/city_shinagawa_tokyo_jp.md) / city.shinagawa.tokyo.jp
+- [Tamba City (丹波市)](/doc/source/city_tamba_jp.md) / city.tamba.lg.jp
 - [ThreeR](/doc/source/delight_system_com.md) / threer1.delight-system.com
 - [小金井市 / Koganei](/doc/source/gomisuke_jp.md) / gomisuke.jp
 - [武蔵村山市 / Musashimurayama](/doc/source/gomisuke_jp.md) / gomisuke.jp
@@ -5699,6 +5705,7 @@ If you already have enough information for your municipality/region, you are ver
 - [ACV Group](/doc/source/ximmio_nl.md) / acv-afvalkalender.nl
 - [Afval Wijzer](/doc/source/mijnafvalwijzer_nl.md) / mijnafvalwijzer.nl
 - [Afval3xBeter (Etten-Leur)](/doc/source/hvcgroep_nl.md) / afval3xbeter.nl
+- [Afvalinfolijn](/doc/source/afvalinfolijn_nl.md) / afvalinzicht.nl
 - [Afvalstoffendienst.nl](/doc/source/afvalstoffendienst_nl.md) / afvalstoffendienst.nl
 - [Alpen an den Rijn](/doc/source/hvcgroep_nl.md) / alphenaandenrijn.nl
 - [Area Afval](/doc/source/ximmio_nl.md) / area-afval.nl
@@ -5719,6 +5726,7 @@ If you already have enough information for your municipality/region, you are ver
 - [GAD](/doc/source/hvcgroep_nl.md) / gad.nl
 - [Gemeente Almere](/doc/source/ximmio_nl.md) / almere.nl
 - [Gemeente Assen](/doc/source/burgerportaal_nl.md) / assen.nl
+- [Gemeente Bergen (Limburg)](/doc/source/afvalinfolijn_nl.md) / bergen.nl
 - [Gemeente Berkelland](/doc/source/hvcgroep_nl.md) / gemeenteberkelland.nl
 - [Gemeente Borsele](/doc/ics/afvalkalender_borsele_nl.md) / borsele.nl
 - [Gemeente Breda](/doc/source/burgerportaal_nl.md) / breda.nl
@@ -5728,11 +5736,15 @@ If you already have enough information for your municipality/region, you are ver
 - [Gemeente Geertruidenberg](/doc/source/hvcgroep_nl.md) / geertruidenberg.nl
 - [Gemeente Groningen](/doc/source/burgerportaal_nl.md) / gemeente.groningen.nl
 - [Gemeente Hellendoorn](/doc/source/ximmio_nl.md) / hellendoorn.nl
+- [Gemeente Landsmeer](/doc/source/afvalinfolijn_nl.md) / landsmeer.nl
 - [Gemeente Lingewaard](/doc/source/hvcgroep_nl.md) / lingewaard.nl
+- [Gemeente Maassluis](/doc/source/klikogroep_nl.md) / maassluis.nl
 - [Gemeente Meppel](/doc/source/ximmio_nl.md) / meppel.nl
 - [Gemeente Middelburg + Vlissingen](/doc/source/hvcgroep_nl.md) / middelburgvlissingen.nl
 - [Gemeente Noardeast-Fryslân](/doc/source/hvcgroep_nl.md) / noardeast-fryslan.nl
+- [Gemeente Oosterhout](/doc/source/afvalinfolijn_nl.md) / oosterhout.nl
 - [Gemeente Oostzaan](/doc/source/ximmio_nl.md) / oostzaan.nl
+- [Gemeente Oude IJsselstreek](/doc/source/klikogroep_nl.md) / oude-ijsselstreek.nl
 - [Gemeente Peel en Maas](/doc/source/hvcgroep_nl.md) / peelenmaas.nl
 - [Gemeente Schouwen-Duiveland](/doc/source/hvcgroep_nl.md) / schouwen-duiveland.nl
 - [Gemeente Sliedrecht](/doc/source/hvcgroep_nl.md) / sliedrecht.nl
@@ -5750,6 +5762,7 @@ If you already have enough information for your municipality/region, you are ver
 - [HVC Groep](/doc/source/hvcgroep_nl.md) / hvcgroep.nl
 - [HVC Groep](/doc/source/hvcgroep_nl.md) / hvcgroep.nl
 - [Irado](/doc/source/irado_nl.md) / irado.nl
+- [Kliko Groep](/doc/source/klikogroep_nl.md) / klikogroep.nl
 - [Land van Cuijk](/doc/source/deafvalapp_nl.md) / deafvalapp.nl
 - [Maashorst](/doc/source/deafvalapp_nl.md) / deafvalapp.nl
 - [Meerlanden](/doc/source/ximmio_nl.md) / meerlanden.nl

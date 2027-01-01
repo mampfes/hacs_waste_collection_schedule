@@ -21829,6 +21829,26 @@
         },
         "data_description": {}
       },
+      "args_city_bunkyo_lg_jp": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "area": "Terület"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva."
+        }
+      },
+      "reconfigure_city_bunkyo_lg_jp": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "area": "Terület"
+        },
+        "data_description": {}
+      },
       "args_gomisuke_jp": {
         "title": "Forrás beállítása",
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
@@ -21848,6 +21868,26 @@
           "calendar_title": "Naptár neve",
           "app_id": "App Id",
           "area": "Terület"
+        },
+        "data_description": {}
+      },
+      "args_city_oita_jp": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "calendar": "Naptár"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva."
+        }
+      },
+      "reconfigure_city_oita_jp": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "calendar": "Naptár"
         },
         "data_description": {}
       },
@@ -21872,6 +21912,88 @@
           "address": "Cím",
           "area": "Terület",
           "ward": "Ward"
+        },
+        "data_description": {}
+      },
+      "args_town_sango_jp": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva."
+        }
+      },
+      "reconfigure_town_sango_jp": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "district": "Körzet"
+        },
+        "data_description": {}
+      },
+      "args_city_sapporo_jp": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "calendar": "Naptár",
+          "ward": "Ward"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva."
+        }
+      },
+      "reconfigure_city_sapporo_jp": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "calendar": "Naptár",
+          "ward": "Ward"
+        },
+        "data_description": {}
+      },
+      "args_city_shinagawa_tokyo_jp": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "area": "Terület"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva."
+        }
+      },
+      "reconfigure_city_shinagawa_tokyo_jp": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "area": "Terület"
+        },
+        "data_description": {}
+      },
+      "args_city_tamba_jp": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "area": "Terület"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva."
+        }
+      },
+      "reconfigure_city_tamba_jp": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "area": "Terület"
         },
         "data_description": {}
       },
@@ -22469,6 +22591,35 @@
           "postal_code": "Az irányítószámod."
         }
       },
+      "args_afvalinfolijn_nl": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "house_number": "Házszám",
+          "postcode": "Irányítószám",
+          "suffix": "Suffix"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "house_number": "A házszámod.",
+          "postcode": "Az irányítószámod."
+        }
+      },
+      "reconfigure_afvalinfolijn_nl": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "house_number": "Házszám",
+          "postcode": "Irányítószám",
+          "suffix": "Suffix"
+        },
+        "data_description": {
+          "house_number": "A házszámod.",
+          "postcode": "Az irányítószámod."
+        }
+      },
       "args_afvalstoffendienst_nl": {
         "title": "Forrás beállítása",
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
@@ -22701,6 +22852,35 @@
           "year_field": "Year Field"
         },
         "data_description": {}
+      },
+      "args_klikogroep_nl": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "house_number": "Házszám",
+          "municipality": "Municipality",
+          "postcode": "Irányítószám"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "house_number": "A házszámod.",
+          "postcode": "Az irányítószámod."
+        }
+      },
+      "reconfigure_klikogroep_nl": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "house_number": "Házszám",
+          "municipality": "Municipality",
+          "postcode": "Irányítószám"
+        },
+        "data_description": {
+          "house_number": "A házszámod.",
+          "postcode": "Az irányítószámod."
+        }
       },
       "args_ics_afvalkalender_venray_nl": {
         "title": "Forrás beállítása",

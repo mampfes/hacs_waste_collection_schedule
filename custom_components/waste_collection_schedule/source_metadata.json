@@ -5122,6 +5122,13 @@
     },
     "urls": {}
   },
+  "city_bunkyo_lg_jp": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/city_bunkyo_lg_jp.md",
+    "howto": {
+      "en": "Enter your town and chome in Japanese, for example 本郷3丁目. Koishikawa 1 and 4 are split by house number, if you enter only the chome you get the parts to choose from."
+    },
+    "urls": {}
+  },
   "gomisuke_jp": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/gomisuke_jp.md",
     "howto": {
@@ -5129,10 +5136,45 @@
     },
     "urls": {}
   },
+  "city_oita_jp": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/city_oita_jp.md",
+    "howto": {
+      "en": "Enter the number of your calendar. It is the big number on the calendar you got from the city. You can also look it up by address: https://www.city.oita.oita.jp/kurashi/gomi/shushunitte/index.html"
+    },
+    "urls": {}
+  },
   "city_osaka_lg_jp": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/city_osaka_lg_jp.md",
     "howto": {
       "en": "Pick your ward, then enter your address in any of the usual forms: '浮田1丁目2番', '浮田1丁目2番地5号', '浮田1-2-5' or the full '大阪市北区浮田一丁目2-5' (the 号 is not needed). Towns listed without a chome take the ban directly ('味原町1番'). A town name alone lists its blocks. Check the spelling on the text version of the city's map: https://www.city.osaka.lg.jp/contents/wdu150/trashmap/text/index.html . A few blocks are split into areas with different weekdays (a 号 range, a building, '軽四輪車(小さい車)で収集している地域' or '上記以外'); only then fill in the block detail, from the values offered. Only the weekly schedule is published, so year-end and New Year breaks are not reflected."
+    },
+    "urls": {}
+  },
+  "town_sango_jp": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/town_sango_jp.md",
+    "howto": {
+      "en": "Pick your district, as it is written on the calendar of the town."
+    },
+    "urls": {}
+  },
+  "city_sapporo_jp": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/city_sapporo_jp.md",
+    "howto": {
+      "en": "Pick your ward and enter the number of your calendar. The number is on the calendar you got from the city (for example 中央区1) and next to your address on the page of your ward: https://www.city.sapporo.jp/kurashi/seiso/gomi/calendar/ku/index.html"
+    },
+    "urls": {}
+  },
+  "city_shinagawa_tokyo_jp": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/city_shinagawa_tokyo_jp.md",
+    "howto": {
+      "en": "Enter your town and chome in Japanese, for example 荏原3丁目. Some chome are split by house number, if you enter only the chome you get the parts to choose from."
+    },
+    "urls": {}
+  },
+  "city_tamba_jp": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/city_tamba_jp.md",
+    "howto": {
+      "en": "Pick the part of the city you live in. These are the six former towns."
     },
     "urls": {}
   },
@@ -5289,6 +5331,14 @@
     },
     "urls": {}
   },
+  "afvalinfolijn_nl": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/afvalinfolijn_nl.md",
+    "howto": {
+      "en": "Enter the same postcode and house number as in the waste app or on the calendar page of your municipality.",
+      "nl": "Vul dezelfde postcode en hetzelfde huisnummer in als in de afval-app of op de afvalkalender van je gemeente."
+    },
+    "urls": {}
+  },
   "afvalstoffendienst_nl": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/afvalstoffendienst_nl.md",
     "howto": {
@@ -5336,6 +5386,14 @@
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/ics/afvalkalender_borsele_nl.md",
     "howto": {
       "en": "- Go to <https://afvalkalender.borsele.nl> and search for your address.\n- Find the iCal download link.\n- The URL follows the pattern: `https://afvalkalender.borsele.nl/afval/afvalkalender/{year}/{postcode}-{number}.ics`\n- Replace the year with `{%Y}` for automatic year substitution.\n- Use this URL as the `url` parameter.\n"
+    },
+    "urls": {}
+  },
+  "klikogroep_nl": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/klikogroep_nl.md",
+    "howto": {
+      "en": "Choose your municipality and enter the same postcode and house number as in the waste portal or app of your municipality.",
+      "nl": "Kies je gemeente en vul dezelfde postcode en hetzelfde huisnummer in als in het afvalportaal of de afval-app van je gemeente."
     },
     "urls": {}
   },

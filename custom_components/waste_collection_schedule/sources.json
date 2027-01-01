@@ -41667,16 +41667,52 @@
   ],
   "Japan": [
     {
+      "title": "Bunkyo City, Tokyo (\u6587\u4eac\u533a)",
+      "module": "city_bunkyo_lg_jp",
+      "default_params": {},
+      "id": "city_bunkyo_lg_jp"
+    },
+    {
       "title": "Gomisuke (\u30b4\u30df\u30b9\u30b1)",
       "module": "gomisuke_jp",
       "default_params": {},
       "id": "gomisuke_jp"
     },
     {
+      "title": "Oita City (\u5927\u5206\u5e02)",
+      "module": "city_oita_jp",
+      "default_params": {},
+      "id": "city_oita_jp"
+    },
+    {
       "title": "Osaka City (\u5927\u962a\u5e02)",
       "module": "city_osaka_lg_jp",
       "default_params": {},
       "id": "city_osaka_lg_jp"
+    },
+    {
+      "title": "Sango Town (\u4e09\u90f7\u753a)",
+      "module": "town_sango_jp",
+      "default_params": {},
+      "id": "town_sango_jp"
+    },
+    {
+      "title": "Sapporo City (\u672d\u5e4c\u5e02)",
+      "module": "city_sapporo_jp",
+      "default_params": {},
+      "id": "city_sapporo_jp"
+    },
+    {
+      "title": "Shinagawa City, Tokyo (\u54c1\u5ddd\u533a)",
+      "module": "city_shinagawa_tokyo_jp",
+      "default_params": {},
+      "id": "city_shinagawa_tokyo_jp"
+    },
+    {
+      "title": "Tamba City (\u4e39\u6ce2\u5e02)",
+      "module": "city_tamba_jp",
+      "default_params": {},
+      "id": "city_tamba_jp"
     },
     {
       "title": "ThreeR",
@@ -42647,6 +42683,12 @@
       "id": "hvcgroep_nl"
     },
     {
+      "title": "Afvalinfolijn",
+      "module": "afvalinfolijn_nl",
+      "default_params": {},
+      "id": "afvalinfolijn_nl"
+    },
+    {
       "title": "Afvalstoffendienst.nl",
       "module": "afvalstoffendienst_nl",
       "default_params": {},
@@ -42793,6 +42835,12 @@
       "id": "burgerportaal_nl"
     },
     {
+      "title": "Gemeente Bergen (Limburg)",
+      "module": "afvalinfolijn_nl",
+      "default_params": {},
+      "id": "afvalinfolijn_nl"
+    },
+    {
       "title": "Gemeente Berkelland",
       "module": "hvcgroep_nl",
       "default_params": {
@@ -42863,12 +42911,26 @@
       "id": "ximmio_nl"
     },
     {
+      "title": "Gemeente Landsmeer",
+      "module": "afvalinfolijn_nl",
+      "default_params": {},
+      "id": "afvalinfolijn_nl"
+    },
+    {
       "title": "Gemeente Lingewaard",
       "module": "hvcgroep_nl",
       "default_params": {
         "service": "lingewaard"
       },
       "id": "hvcgroep_nl"
+    },
+    {
+      "title": "Gemeente Maassluis",
+      "module": "klikogroep_nl",
+      "default_params": {
+        "municipality": "maassluis"
+      },
+      "id": "klikogroep_nl"
     },
     {
       "title": "Gemeente Meppel",
@@ -42895,12 +42957,26 @@
       "id": "hvcgroep_nl"
     },
     {
+      "title": "Gemeente Oosterhout",
+      "module": "afvalinfolijn_nl",
+      "default_params": {},
+      "id": "afvalinfolijn_nl"
+    },
+    {
       "title": "Gemeente Oostzaan",
       "module": "ximmio_nl",
       "default_params": {
         "company": "oostzaan"
       },
       "id": "ximmio_nl"
+    },
+    {
+      "title": "Gemeente Oude IJsselstreek",
+      "module": "klikogroep_nl",
+      "default_params": {
+        "municipality": "oudeijsselstreek"
+      },
+      "id": "klikogroep_nl"
     },
     {
       "title": "Gemeente Peel en Maas",
@@ -43025,6 +43101,12 @@
       "module": "irado_nl",
       "default_params": {},
       "id": "irado_nl"
+    },
+    {
+      "title": "Kliko Groep",
+      "module": "klikogroep_nl",
+      "default_params": {},
+      "id": "klikogroep_nl"
     },
     {
       "title": "Land van Cuijk",
