@@ -64,11 +64,6 @@ SERVICE_MAP = [
         "api_url": "https://afvalwijzer.middelburgvlissingen.nl",
         "icons": {},
     },
-    {
-        "title": "Gemeente Peel en Maas",
-        "api_url": "https://afvalkalender.peelenmaas.nl",
-        "icons": {},
-    },
     {"title": "PreZero", "api_url": "https://inzamelwijzer.prezero.nl", "icons": {}},
     {
         "title": "Purmerend",
@@ -124,11 +119,16 @@ SERVICE_MAP = [
 # Reinis moved to a new website in late 2026 and /adressen/<postcode>:<nr>
 # answers 404 for every address (#8221); it now publishes a per-address ICS
 # subscription that the generic ics source reads.
+# Peel en Maas moved to Ximmio on 1 January 2027; the old calendar is offline.
 RETIRED_SERVICES = {
     "reinis": (
         "Reinis shut down the address API this source used. Remove this source "
         "and add the generic 'ics' source instead, with the per-address link "
         "from https://reinis.nl/kalender ('Abonneer op de ophaalkalender') as url."
+    ),
+    "peelenmaas": (
+        "Peel en Maas moved to a new waste calendar. Remove this source and add "
+        "the 'ximmio_nl' source instead, with company 'peelenmaas'."
     ),
 }
 
