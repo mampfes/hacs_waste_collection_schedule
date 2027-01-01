@@ -420,6 +420,20 @@ def _suspended(layout: PdfWordLayout) -> set[datetime.date]:
     return set()
 
 
+def _next_working_days(
+    dates: Iterable[datetime.date], suspended: set[datetime.date]
+) -> list[datetime.date]:
+    """The dates, a suspended one moved to the next working day of its year."""
+    found = []
+    for date in dates:
+        year = date.year
+        while date in suspended or date.weekday() > 4:
+            date += datetime.timedelta(days=1)
+        if date.year == year:
+            found.append(date)
+    return found
+
+
 def _vecses(layout: PdfWordLayout, district: str | None) -> Rows:
     """``district``: "Sárga körzet", a mixed-waste weekday or "Sárga körzet (kedd)"."""
     grid = preprocessors.PdfRoundMonthGrid(
@@ -464,12 +478,8 @@ def _vecses(layout: PdfWordLayout, district: str | None) -> Rows:
         round_ = f"{_COLOURS[wanted]} körzet"
         found += [(date, SELECTIVE) for date in rounds[round_]]
     if day is not None:
-        suspended = _suspended(layout)
-        for date in _every_week(_year(layout), day):
-            # A suspended day's mixed waste goes on the next working day.
-            while date in suspended or date.weekday() > 4:
-                date += datetime.timedelta(days=1)
-            found.append((date, MIXED))
+        dates = _next_working_days(_every_week(_year(layout), day), _suspended(layout))
+        found += [(date, MIXED) for date in dates]
     if not found:
         raise SourceArgumentRequiredWithSuggestions(
             "district", "the selective waste differs by district", names

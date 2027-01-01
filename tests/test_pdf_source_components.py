@@ -4098,6 +4098,14 @@ def _stkh_lists(**streets: dict[str, set[str]]):
     return stkh.Calendar(rows, lists)
 
 
+def test_dtkh_vecses_suspended_day_moves_within_its_year() -> None:
+    from waste_collection_schedule.service.DtkhTownCalendar import _next_working_days
+
+    fridays = [D(2027, 1, 1), D(2027, 1, 8), D(2027, 12, 31)]
+    suspended = {D(2027, 1, 1), D(2027, 12, 31)}
+    assert _next_working_days(fridays, suspended) == [D(2027, 1, 4), D(2027, 1, 8)]
+
+
 def test_stkh_streets_are_paired_across_lists_that_spell_them_differently() -> None:
     from waste_collection_schedule.service.StkhCalendar import listed_streets
 
