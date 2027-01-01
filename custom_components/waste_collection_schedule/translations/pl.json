@@ -4831,6 +4831,20 @@
           "strasse": "Nazwa Twojej ulicy."
         }
       },
+      "cascade_confirm_gemeinde24_at": {
+        "title": "Konfiguruj źródło",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "gemeinde": "Gmina",
+          "strasse": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "gemeinde": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
+          "strasse": "Nazwa Twojej ulicy."
+        }
+      },
       "args_ics_geminfo_app": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
@@ -5078,6 +5092,27 @@
           "wasteTypes": "Rodzaje odpadów"
         },
         "data_description": {
+          "idCity": "Twoje miasto lub miejscowość.",
+          "idDistrict": "Twoja dzielnica lub część gminy.",
+          "idHouseNumber": "Twój numer domu.",
+          "idStreet": "Nazwa Twojej ulicy.",
+          "wasteTypes": "Opcjonalny filtr: rodzaje odpadów, które mają zostać uwzględnione."
+        }
+      },
+      "cascade_confirm_abfall_io_graphql": {
+        "title": "Konfiguruj źródło",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "idCity": "Miasto",
+          "idDistrict": "Dzielnica",
+          "idHouseNumber": "Numer domu",
+          "idStreet": "Ulica",
+          "key": "Klucz API",
+          "wasteTypes": "Rodzaje odpadów"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
           "idCity": "Twoje miasto lub miejscowość.",
           "idDistrict": "Twoja dzielnica lub część gminy.",
           "idHouseNumber": "Twój numer domu.",
@@ -6047,6 +6082,26 @@
           "house_number": "Twój numer domu.",
           "street": "Nazwa Twojej ulicy."
         }
+      },
+      "args_purkersdorf_gv_at": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "restmuell": "Restmuell"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło."
+        }
+      },
+      "reconfigure_purkersdorf_gv_at": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "restmuell": "Restmuell"
+        },
+        "data_description": {}
       },
       "args_ics_traiskirchen_gv_at": {
         "title": "Konfiguruj źródło",
@@ -7694,6 +7749,17 @@
         },
         "data_description": {}
       },
+      "cascade_confirm_svozodpadu_eu": {
+        "title": "Konfiguruj źródło",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "city_id": "ID miasta"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło."
+        }
+      },
       "args_ics_svoz_litovle_cz": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
@@ -8003,6 +8069,25 @@
           "values": "Numer domu"
         },
         "data_description": {
+          "city": "Twoje miasto lub miejscowość.",
+          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
+          "street": "Nazwa Twojej ulicy.",
+          "values": "Twój numer domu."
+        }
+      },
+      "cascade_confirm_affaldonline_dk": {
+        "title": "Konfiguruj źródło",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "city": "Miasto",
+          "municipality": "Gmina",
+          "split_bins": "Split Bins",
+          "street": "Ulica",
+          "values": "Numer domu"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
           "city": "Twoje miasto lub miejscowość.",
           "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
           "street": "Nazwa Twojej ulicy.",
@@ -10052,6 +10137,27 @@
           "f_id_strasse_hnr": "Twój numer domu."
         }
       },
+      "cascade_confirm_abfall_io": {
+        "title": "Konfiguruj źródło",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "f_abfallarten": "Rodzaje odpadów",
+          "f_id_bezirk": "Dzielnica",
+          "f_id_kommune": "Gmina",
+          "f_id_strasse": "Ulica",
+          "f_id_strasse_hnr": "Numer domu",
+          "key": "Klucz API"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "f_abfallarten": "Opcjonalny filtr: rodzaje odpadów, które mają zostać uwzględnione.",
+          "f_id_bezirk": "Twoja dzielnica lub część gminy.",
+          "f_id_kommune": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
+          "f_id_strasse": "Nazwa Twojej ulicy.",
+          "f_id_strasse_hnr": "Twój numer domu."
+        }
+      },
       "args_abfall_havelland_de": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
@@ -10670,6 +10776,22 @@
           "level_3": "Nazwa Twojej ulicy."
         }
       },
+      "cascade_confirm_aw_harburg_de": {
+        "title": "Konfiguruj źródło",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "level_1": "Gmina",
+          "level_2": "Dzielnica",
+          "level_3": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "level_1": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
+          "level_2": "Twoja dzielnica lub część gminy.",
+          "level_3": "Nazwa Twojej ulicy."
+        }
+      },
       "args_ics_awhas_de": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
@@ -11037,6 +11159,22 @@
           "strasse": "Ulica"
         },
         "data_description": {
+          "ort": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
+          "stadtteil": "Twoja dzielnica lub część gminy.",
+          "strasse": "Nazwa Twojej ulicy."
+        }
+      },
+      "cascade_confirm_abfallwirtschaft_sonneberg_de": {
+        "title": "Konfiguruj źródło",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "ort": "Gmina",
+          "stadtteil": "Dzielnica",
+          "strasse": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
           "ort": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
           "stadtteil": "Twoja dzielnica lub część gminy.",
           "strasse": "Nazwa Twojej ulicy."
@@ -11642,6 +11780,24 @@
           "strasse": "Nazwa Twojej ulicy."
         }
       },
+      "cascade_confirm_ahe_de": {
+        "title": "Konfiguruj źródło",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "bezirk": "Dzielnica",
+          "city": "Gmina",
+          "hnr": "Numer domu",
+          "strasse": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "bezirk": "Twoja dzielnica lub część gminy.",
+          "city": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
+          "hnr": "Twój numer domu.",
+          "strasse": "Nazwa Twojej ulicy."
+        }
+      },
       "args_ahk_heidekreis_de": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
@@ -11816,6 +11972,27 @@
           "strasse": "Nazwa Twojej ulicy."
         }
       },
+      "cascade_confirm_app_abfallplus_de": {
+        "title": "Konfiguruj źródło",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "app_id": "App Id",
+          "bezirk": "Dzielnica",
+          "bundesland": "Województwo",
+          "city": "Gmina",
+          "hnr": "Numer domu",
+          "landkreis": "Powiat",
+          "strasse": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "bezirk": "Twoja dzielnica lub część gminy.",
+          "city": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
+          "hnr": "Twój numer domu.",
+          "strasse": "Nazwa Twojej ulicy."
+        }
+      },
       "args_buergerportal_de": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
@@ -11947,6 +12124,21 @@
           "tour": "Tour"
         },
         "data_description": {
+          "gebiet": "Twoja dzielnica lub część gminy.",
+          "gemeinde": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy."
+        }
+      },
+      "cascade_confirm_knittel_entsorgung_de": {
+        "title": "Konfiguruj źródło",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "gebiet": "Dzielnica",
+          "gemeinde": "Gmina",
+          "tour": "Tour"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
           "gebiet": "Twoja dzielnica lub część gminy.",
           "gemeinde": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy."
         }
@@ -13511,6 +13703,20 @@
           "district": "Twoja dzielnica lub część gminy."
         }
       },
+      "cascade_confirm_cmcitymedia_de": {
+        "title": "Konfiguruj źródło",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "district": "Dzielnica",
+          "hpid": "Hpid",
+          "realmid": "Realmid"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "district": "Twoja dzielnica lub część gminy."
+        }
+      },
       "args_ceb_coburg_de": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
@@ -13881,6 +14087,20 @@
           "street": "Ulica"
         },
         "data_description": {
+          "city": "Twoje miasto lub miejscowość.",
+          "street": "Nazwa Twojej ulicy."
+        }
+      },
+      "cascade_confirm_ekm_mittelsachsen_de": {
+        "title": "Konfiguruj źródło",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "city": "Miasto",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
           "city": "Twoje miasto lub miejscowość.",
           "street": "Nazwa Twojej ulicy."
         }
@@ -14473,6 +14693,20 @@
           "street": "Ulica"
         },
         "data_description": {
+          "district": "Twoja dzielnica lub część gminy.",
+          "street": "Nazwa Twojej ulicy."
+        }
+      },
+      "cascade_confirm_gelbe_tonne_muenchen_west_de": {
+        "title": "Konfiguruj źródło",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "district": "Dzielnica",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
           "district": "Twoja dzielnica lub część gminy.",
           "street": "Nazwa Twojej ulicy."
         }
@@ -16668,6 +16902,20 @@
           "strasse": "Nazwa Twojej ulicy."
         }
       },
+      "cascade_confirm_abfall_neunkirchen_siegerland_de": {
+        "title": "Konfiguruj źródło",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "ort": "Dzielnica",
+          "strasse": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "ort": "Twoja dzielnica lub część gminy.",
+          "strasse": "Nazwa Twojej ulicy."
+        }
+      },
       "args_ics_awu_oberhavel_de": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
@@ -17495,6 +17743,24 @@
           "f_id_strasse_hnr": "Twój numer domu."
         }
       },
+      "cascade_confirm_stadt_kerpen_de": {
+        "title": "Konfiguruj źródło",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "f_abfallarten": "Rodzaje odpadów",
+          "f_id_bezirk": "Dzielnica",
+          "f_id_strasse": "Ulica",
+          "f_id_strasse_hnr": "Numer domu"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "f_abfallarten": "Opcjonalny filtr: rodzaje odpadów, które mają zostać uwzględnione.",
+          "f_id_bezirk": "Twoja dzielnica lub część gminy.",
+          "f_id_strasse": "Nazwa Twojej ulicy.",
+          "f_id_strasse_hnr": "Twój numer domu."
+        }
+      },
       "args_ics_koblenz_de": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
@@ -17802,6 +18068,20 @@
           "strasse": "Ulica"
         },
         "data_description": {
+          "ortsteil": "Twoja dzielnica lub część gminy.",
+          "strasse": "Nazwa Twojej ulicy."
+        }
+      },
+      "cascade_confirm_waldeck_stadt_de": {
+        "title": "Konfiguruj źródło",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "ortsteil": "Dzielnica",
+          "strasse": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
           "ortsteil": "Twoja dzielnica lub część gminy.",
           "strasse": "Nazwa Twojej ulicy."
         }
@@ -19503,6 +19783,22 @@
           "street": "Nazwa Twojej ulicy."
         }
       },
+      "cascade_confirm_collectviridis_hu": {
+        "title": "Konfiguruj źródło",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "district": "Dzielnica",
+          "municipality": "Gmina",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "district": "Twoja dzielnica lub część gminy.",
+          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
+          "street": "Nazwa Twojej ulicy."
+        }
+      },
       "args_deponia_hu": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
@@ -20369,6 +20665,22 @@
           "street": "Ulica"
         },
         "data_description": {
+          "district": "Twoja dzielnica lub część gminy.",
+          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
+          "street": "Nazwa Twojej ulicy."
+        }
+      },
+      "cascade_confirm_ugyfelszolgalat_vertikalgroup_hu": {
+        "title": "Konfiguruj źródło",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "district": "Dzielnica",
+          "municipality": "Gmina",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
           "district": "Twoja dzielnica lub część gminy.",
           "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
           "street": "Nazwa Twojej ulicy."
@@ -21378,6 +21690,22 @@
           "street": "Nazwa Twojej ulicy."
         }
       },
+      "cascade_confirm_etraspa_it": {
+        "title": "Konfiguruj źródło",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "house_number": "Numer domu",
+          "municipality": "Gmina",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "house_number": "Twój numer domu.",
+          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
+          "street": "Nazwa Twojej ulicy."
+        }
+      },
       "args_castelnovetto_pv_it": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
@@ -21871,6 +22199,18 @@
         },
         "data_description": {}
       },
+      "cascade_confirm_gomisuke_jp": {
+        "title": "Konfiguruj źródło",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "app_id": "App Id",
+          "area": "Area"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło."
+        }
+      },
       "args_city_oita_jp": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
@@ -22312,6 +22652,22 @@
           "rue": "Ulica"
         },
         "data_description": {
+          "commune": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
+          "localite": "Twoja dzielnica lub część gminy.",
+          "rue": "Nazwa Twojej ulicy."
+        }
+      },
+      "cascade_confirm_luxembourg_lu": {
+        "title": "Konfiguruj źródło",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "commune": "Gmina",
+          "localite": "Dzielnica",
+          "rue": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
           "commune": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
           "localite": "Twoja dzielnica lub część gminy.",
           "rue": "Nazwa Twojej ulicy."
@@ -24527,6 +24883,19 @@
         },
         "data_description": {}
       },
+      "cascade_confirm_ekostela_pl": {
+        "title": "Konfiguruj źródło",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "area": "Area",
+          "municipality": "Gmina",
+          "weekday": "Weekday"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło."
+        }
+      },
       "args_eko_tom_pl": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
@@ -25413,6 +25782,22 @@
           "street": "Nazwa Twojej ulicy."
         }
       },
+      "cascade_confirm_kiedysmieci_info": {
+        "title": "Konfiguruj źródło",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "district": "District",
+          "municipality": "Gmina",
+          "street": "Ulica",
+          "voivodeship": "Voivodeship"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
+          "street": "Nazwa Twojej ulicy."
+        }
+      },
       "args_zys_harmonogram_pl": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
@@ -25941,6 +26326,29 @@
           "address": "Twój pełny adres."
         }
       },
+      "args_zgkim_golina_pl": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "district": "Dzielnica"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "district": "Twoja dzielnica lub część gminy."
+        }
+      },
+      "reconfigure_zgkim_golina_pl": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "district": "Dzielnica"
+        },
+        "data_description": {
+          "district": "Twoja dzielnica lub część gminy."
+        }
+      },
       "args_lodz_pl": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
@@ -26181,6 +26589,22 @@
           "settlement": "Dzielnica"
         },
         "data_description": {
+          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
+          "settlement": "Twoja dzielnica lub część gminy."
+        }
+      },
+      "cascade_confirm_jkpg_si": {
+        "title": "Konfiguruj źródło",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "exclude": "Exclude",
+          "include": "Include",
+          "municipality": "Gmina",
+          "settlement": "Dzielnica"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
           "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
           "settlement": "Twoja dzielnica lub część gminy."
         }
@@ -27566,6 +27990,20 @@
           "street": "Nazwa Twojej ulicy."
         }
       },
+      "cascade_confirm_stockholmvattenochavfall_se": {
+        "title": "Konfiguruj źródło",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "address": "Adres",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "address": "Twój pełny adres.",
+          "street": "Nazwa Twojej ulicy."
+        }
+      },
       "args_sysav_se": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
@@ -27976,6 +28414,20 @@
           "zip": "Kod pocztowy"
         },
         "data_description": {
+          "zip": "Twój kod pocztowy."
+        }
+      },
+      "cascade_confirm_openerz_metaodi_ch": {
+        "title": "Konfiguruj źródło",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "area": "Area",
+          "region": "Region",
+          "zip": "Kod pocztowy"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
           "zip": "Twój kod pocztowy."
         }
       },
@@ -28936,6 +29388,50 @@
         "data_description": {
           "street": "Nazwa Twojej ulicy."
         }
+      },
+      "args_city_newtaipei_tw": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "district": "Dzielnica",
+          "stop": "Stop"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło."
+        }
+      },
+      "reconfigure_city_newtaipei_tw": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "district": "Dzielnica",
+          "stop": "Stop"
+        },
+        "data_description": {}
+      },
+      "args_city_taipei_tw": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "district": "Dzielnica",
+          "stop": "Stop"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło."
+        }
+      },
+      "reconfigure_city_taipei_tw": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "district": "Dzielnica",
+          "stop": "Stop"
+        },
+        "data_description": {}
       },
       "args_aberdeencity_gov_uk": {
         "title": "Konfiguruj źródło",
@@ -36241,6 +36737,20 @@
           "uprn": "Twój pełny adres."
         }
       },
+      "cascade_confirm_threerivers_gov_uk": {
+        "title": "Konfiguruj źródło",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "postcode": "Kod pocztowy",
+          "uprn": "Adres"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "postcode": "Twój kod pocztowy.",
+          "uprn": "Twój pełny adres."
+        }
+      },
       "args_thurrock_gov_uk": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
@@ -37448,6 +37958,19 @@
           "street_qualifier": "Street Qualifier"
         },
         "data_description": {
+          "street_base": "Nazwa Twojej ulicy."
+        }
+      },
+      "cascade_confirm_beachwood_oh_us": {
+        "title": "Konfiguruj źródło",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "street_base": "Ulica",
+          "street_qualifier": "Street Qualifier"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
           "street_base": "Nazwa Twojej ulicy."
         }
       },

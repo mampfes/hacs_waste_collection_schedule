@@ -468,10 +468,12 @@ If you already have enough information for your municipality/region, you are ver
 - [GVA Lilienfeld](/doc/source/umweltverbaende_at.md) / lilienfeld.umweltverbaende.at
 - [GVA Mödling](/doc/source/umweltverbaende_at.md) / moedling.umweltverbaende.at
 - [GVA Tulln](/doc/source/gvatulln_at.md) / gvatulln.at
+- [GVA Tulln](/doc/source/umweltverbaende_at.md) / tulln.umweltverbaende.at
 - [GVA Waidhofen/Thaya](/doc/source/umweltverbaende_at.md) / waidhofen.umweltverbaende.at
 - [GVU Bezirk Gänserndorf](/doc/source/umweltverbaende_at.md) / gaenserndorf.umweltverbaende.at
 - [GVU Melk](/doc/source/umweltverbaende_at.md) / melk.umweltverbaende.at
 - [GVU Scheibbs](/doc/source/scheibbs_umweltverbaende_at.md) / scheibbs.umweltverbaende.at
+- [GVU Scheibbs](/doc/source/umweltverbaende_at.md) / scheibbs.umweltverbaende.at
 - [GVU St. Pölten](/doc/source/umweltverbaende_at.md) / stpoeltenland.umweltverbaende.at
 - [Gänserndorf City / Gänserndorf App](/doc/source/gaenserndorf_city_at.md) / gaenserndorf.at
 - [Göstling an der Ybbs](/doc/source/scheibbs_umweltverbaende_at.md) / scheibbs.umweltverbaende.at
@@ -789,6 +791,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Stadtbetriebe Steyr GmbH](/doc/source/steyr_at.md) / steyr.at
 - [Stadtgemeinde Berndorf](/doc/source/berndorf_gv_at.md) / berndorf.gv.at
 - [Stadtgemeinde Klosterneuburg](/doc/source/klosterneuburg_at.md) / klosterneuburg.at/Natur_Umwelt/Recycling/Muellabfuhr/Muellabfuhrkalender
+- [Stadtgemeinde Purkersdorf](/doc/source/purkersdorf_gv_at.md) / purkersdorf.gv.at
 - [Stadtgemeinde Traiskirchen](/doc/ics/traiskirchen_gv_at.md) / traiskirchen.gv.at
 - [Stadtservice Korneuburg](/doc/source/korneuburg_stadtservice_at.md) / korneuburg.gv.at
 - [Stall](/doc/ics/muellapp_com.md) / muellapp.com
@@ -3014,7 +3017,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Reutlingen](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Rhein-Hunsrück (Jumomind)](/doc/source/jumomind_de.md) / rh-entsorgung.de
 - [Rhein-Hunsrück Entsorgung (RHE)](/doc/source/rh_entsorgung_de.md) / rh-entsorgung.de
-- [Rhein-Lahn Kreis](/doc/ics/rhein_lahn_kreis_abfallwirtschaft_de.md) / rhein-lahn-kreis-abfallwirtschaft.de
+- [Rhein-Lahn-Kreis](/doc/ics/rhein_lahn_kreis_abfallwirtschaft_de.md) / rlk-abfall.de
 - [Rhein-Neckar-Kreis](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Rhein-Pfalz-Kreis](/doc/ics/abfall_app_net.md) / rhein-pfalz-kreis.de
 - [Rheurdt](/doc/source/app_abfallplus_de.md) / abfallplus.de
@@ -6087,6 +6090,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Zawada](/doc/source/bochnia_gmina_pl.md) / bochnia-gmina.pl
 - [ZGK Info](/doc/source/ecoharmonogram_pl.md) / ecoharmonogram.pl
 - [ZGK Zielona Góra](/doc/source/zgk_net_pl.md) / zgk.net.pl
+- [ZGKiM w Golinie](/doc/source/zgkim_golina_pl.md) / zgkim-golina.pl
 - [ZGPD-7](/doc/source/sims_pl.md) / sisms.pl
 - [Łapczyca](/doc/source/bochnia_gmina_pl.md) / bochnia-gmina.pl
 - [Łódź](/doc/source/lodz_pl.md) / kartalodzianina.pl
@@ -7581,6 +7585,13 @@ If you already have enough information for your municipality/region, you are ver
 - [Zweisimmen](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Zwingen](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
 - [Zürich](/doc/source/openerz_metaodi_ch.md) / openerz.metaodi.ch
+</details>
+
+<details>
+<summary>Taiwan</summary>
+
+- [New Taipei City (新北市)](/doc/source/city_newtaipei_tw.md) / epd.ntpc.gov.tw
+- [Taipei City (臺北市)](/doc/source/city_taipei_tw.md) / dep.gov.taipei
 </details>
 
 <details>

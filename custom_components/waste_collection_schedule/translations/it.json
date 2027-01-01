@@ -4831,6 +4831,20 @@
           "strasse": "Il nome della vostra via."
         }
       },
+      "cascade_confirm_gemeinde24_at": {
+        "title": "Configurazione Sorgente",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "gemeinde": "Comune",
+          "strasse": "Via"
+        },
+        "data_description": {
+          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
+          "gemeinde": "Il nome del vostro comune, come indicato sul sito del fornitore.",
+          "strasse": "Il nome della vostra via."
+        }
+      },
       "args_ics_geminfo_app": {
         "title": "Configurazione Sorgente",
         "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
@@ -5078,6 +5092,27 @@
           "wasteTypes": "Tipi di rifiuto"
         },
         "data_description": {
+          "idCity": "La vostra città o paese.",
+          "idDistrict": "Il vostro quartiere o parte del comune.",
+          "idHouseNumber": "Il vostro numero civico.",
+          "idStreet": "Il nome della vostra via.",
+          "wasteTypes": "Filtro facoltativo: i tipi di rifiuto da includere."
+        }
+      },
+      "cascade_confirm_abfall_io_graphql": {
+        "title": "Configurazione Sorgente",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "idCity": "Città",
+          "idDistrict": "Quartiere",
+          "idHouseNumber": "Numero civico",
+          "idStreet": "Via",
+          "key": "Chiave API",
+          "wasteTypes": "Tipi di rifiuto"
+        },
+        "data_description": {
+          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
           "idCity": "La vostra città o paese.",
           "idDistrict": "Il vostro quartiere o parte del comune.",
           "idHouseNumber": "Il vostro numero civico.",
@@ -6047,6 +6082,26 @@
           "house_number": "Il vostro numero civico.",
           "street": "Il nome della vostra via."
         }
+      },
+      "args_purkersdorf_gv_at": {
+        "title": "Configurazione Sorgente",
+        "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "restmuell": "Restmuell"
+        },
+        "data_description": {
+          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi."
+        }
+      },
+      "reconfigure_purkersdorf_gv_at": {
+        "title": "Riconfigurazione Sorgente",
+        "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Per maggiori informazioni: {docs_url}.",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "restmuell": "Restmuell"
+        },
+        "data_description": {}
       },
       "args_ics_traiskirchen_gv_at": {
         "title": "Configurazione Sorgente",
@@ -7694,6 +7749,17 @@
         },
         "data_description": {}
       },
+      "cascade_confirm_svozodpadu_eu": {
+        "title": "Configurazione Sorgente",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "city_id": "ID città"
+        },
+        "data_description": {
+          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi."
+        }
+      },
       "args_ics_svoz_litovle_cz": {
         "title": "Configurazione Sorgente",
         "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
@@ -8003,6 +8069,25 @@
           "values": "Numero civico"
         },
         "data_description": {
+          "city": "La vostra città o paese.",
+          "municipality": "Il nome del vostro comune, come indicato sul sito del fornitore.",
+          "street": "Il nome della vostra via.",
+          "values": "Il vostro numero civico."
+        }
+      },
+      "cascade_confirm_affaldonline_dk": {
+        "title": "Configurazione Sorgente",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "city": "Città",
+          "municipality": "Comune",
+          "split_bins": "Split Bins",
+          "street": "Via",
+          "values": "Numero civico"
+        },
+        "data_description": {
+          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
           "city": "La vostra città o paese.",
           "municipality": "Il nome del vostro comune, come indicato sul sito del fornitore.",
           "street": "Il nome della vostra via.",
@@ -10052,6 +10137,27 @@
           "f_id_strasse_hnr": "Il vostro numero civico."
         }
       },
+      "cascade_confirm_abfall_io": {
+        "title": "Configurazione Sorgente",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "f_abfallarten": "Tipi di rifiuto",
+          "f_id_bezirk": "Quartiere",
+          "f_id_kommune": "Comune",
+          "f_id_strasse": "Via",
+          "f_id_strasse_hnr": "Numero civico",
+          "key": "Chiave API"
+        },
+        "data_description": {
+          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
+          "f_abfallarten": "Filtro facoltativo: i tipi di rifiuto da includere.",
+          "f_id_bezirk": "Il vostro quartiere o parte del comune.",
+          "f_id_kommune": "Il nome del vostro comune, come indicato sul sito del fornitore.",
+          "f_id_strasse": "Il nome della vostra via.",
+          "f_id_strasse_hnr": "Il vostro numero civico."
+        }
+      },
       "args_abfall_havelland_de": {
         "title": "Configurazione Sorgente",
         "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
@@ -10670,6 +10776,22 @@
           "level_3": "Il nome della vostra via."
         }
       },
+      "cascade_confirm_aw_harburg_de": {
+        "title": "Configurazione Sorgente",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "level_1": "Comune",
+          "level_2": "Quartiere",
+          "level_3": "Via"
+        },
+        "data_description": {
+          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
+          "level_1": "Il nome del vostro comune, come indicato sul sito del fornitore.",
+          "level_2": "Il vostro quartiere o parte del comune.",
+          "level_3": "Il nome della vostra via."
+        }
+      },
       "args_ics_awhas_de": {
         "title": "Configurazione Sorgente",
         "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
@@ -11037,6 +11159,22 @@
           "strasse": "Via"
         },
         "data_description": {
+          "ort": "Il nome del vostro comune, come indicato sul sito del fornitore.",
+          "stadtteil": "Il vostro quartiere o parte del comune.",
+          "strasse": "Il nome della vostra via."
+        }
+      },
+      "cascade_confirm_abfallwirtschaft_sonneberg_de": {
+        "title": "Configurazione Sorgente",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "ort": "Comune",
+          "stadtteil": "Quartiere",
+          "strasse": "Via"
+        },
+        "data_description": {
+          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
           "ort": "Il nome del vostro comune, come indicato sul sito del fornitore.",
           "stadtteil": "Il vostro quartiere o parte del comune.",
           "strasse": "Il nome della vostra via."
@@ -11642,6 +11780,24 @@
           "strasse": "Il nome della vostra via."
         }
       },
+      "cascade_confirm_ahe_de": {
+        "title": "Configurazione Sorgente",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "bezirk": "Quartiere",
+          "city": "Comune",
+          "hnr": "Numero civico",
+          "strasse": "Via"
+        },
+        "data_description": {
+          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
+          "bezirk": "Il vostro quartiere o parte del comune.",
+          "city": "Il nome del vostro comune, come indicato sul sito del fornitore.",
+          "hnr": "Il vostro numero civico.",
+          "strasse": "Il nome della vostra via."
+        }
+      },
       "args_ahk_heidekreis_de": {
         "title": "Configurazione Sorgente",
         "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
@@ -11816,6 +11972,27 @@
           "strasse": "Il nome della vostra via."
         }
       },
+      "cascade_confirm_app_abfallplus_de": {
+        "title": "Configurazione Sorgente",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "app_id": "App Id",
+          "bezirk": "Quartiere",
+          "bundesland": "Land",
+          "city": "Comune",
+          "hnr": "Numero civico",
+          "landkreis": "Circondario",
+          "strasse": "Via"
+        },
+        "data_description": {
+          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
+          "bezirk": "Il vostro quartiere o parte del comune.",
+          "city": "Il nome del vostro comune, come indicato sul sito del fornitore.",
+          "hnr": "Il vostro numero civico.",
+          "strasse": "Il nome della vostra via."
+        }
+      },
       "args_buergerportal_de": {
         "title": "Configurazione Sorgente",
         "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
@@ -11947,6 +12124,21 @@
           "tour": "Tour"
         },
         "data_description": {
+          "gebiet": "Il vostro quartiere o parte del comune.",
+          "gemeinde": "Il nome del vostro comune, come indicato sul sito del fornitore."
+        }
+      },
+      "cascade_confirm_knittel_entsorgung_de": {
+        "title": "Configurazione Sorgente",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "gebiet": "Quartiere",
+          "gemeinde": "Comune",
+          "tour": "Tour"
+        },
+        "data_description": {
+          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
           "gebiet": "Il vostro quartiere o parte del comune.",
           "gemeinde": "Il nome del vostro comune, come indicato sul sito del fornitore."
         }
@@ -13511,6 +13703,20 @@
           "district": "Il vostro quartiere o parte del comune."
         }
       },
+      "cascade_confirm_cmcitymedia_de": {
+        "title": "Configurazione Sorgente",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "district": "Quartiere",
+          "hpid": "Hpid",
+          "realmid": "Realmid"
+        },
+        "data_description": {
+          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
+          "district": "Il vostro quartiere o parte del comune."
+        }
+      },
       "args_ceb_coburg_de": {
         "title": "Configurazione Sorgente",
         "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
@@ -13881,6 +14087,20 @@
           "street": "Via"
         },
         "data_description": {
+          "city": "La vostra città o paese.",
+          "street": "Il nome della vostra via."
+        }
+      },
+      "cascade_confirm_ekm_mittelsachsen_de": {
+        "title": "Configurazione Sorgente",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "city": "Città",
+          "street": "Via"
+        },
+        "data_description": {
+          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
           "city": "La vostra città o paese.",
           "street": "Il nome della vostra via."
         }
@@ -14473,6 +14693,20 @@
           "street": "Via"
         },
         "data_description": {
+          "district": "Il vostro quartiere o parte del comune.",
+          "street": "Il nome della vostra via."
+        }
+      },
+      "cascade_confirm_gelbe_tonne_muenchen_west_de": {
+        "title": "Configurazione Sorgente",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "district": "Quartiere",
+          "street": "Via"
+        },
+        "data_description": {
+          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
           "district": "Il vostro quartiere o parte del comune.",
           "street": "Il nome della vostra via."
         }
@@ -16668,6 +16902,20 @@
           "strasse": "Il nome della vostra via."
         }
       },
+      "cascade_confirm_abfall_neunkirchen_siegerland_de": {
+        "title": "Configurazione Sorgente",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "ort": "Quartiere",
+          "strasse": "Via"
+        },
+        "data_description": {
+          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
+          "ort": "Il vostro quartiere o parte del comune.",
+          "strasse": "Il nome della vostra via."
+        }
+      },
       "args_ics_awu_oberhavel_de": {
         "title": "Configurazione Sorgente",
         "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
@@ -17495,6 +17743,24 @@
           "f_id_strasse_hnr": "Il vostro numero civico."
         }
       },
+      "cascade_confirm_stadt_kerpen_de": {
+        "title": "Configurazione Sorgente",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "f_abfallarten": "Tipi di rifiuto",
+          "f_id_bezirk": "Quartiere",
+          "f_id_strasse": "Via",
+          "f_id_strasse_hnr": "Numero civico"
+        },
+        "data_description": {
+          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
+          "f_abfallarten": "Filtro facoltativo: i tipi di rifiuto da includere.",
+          "f_id_bezirk": "Il vostro quartiere o parte del comune.",
+          "f_id_strasse": "Il nome della vostra via.",
+          "f_id_strasse_hnr": "Il vostro numero civico."
+        }
+      },
       "args_ics_koblenz_de": {
         "title": "Configurazione Sorgente",
         "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
@@ -17802,6 +18068,20 @@
           "strasse": "Via"
         },
         "data_description": {
+          "ortsteil": "Il vostro quartiere o parte del comune.",
+          "strasse": "Il nome della vostra via."
+        }
+      },
+      "cascade_confirm_waldeck_stadt_de": {
+        "title": "Configurazione Sorgente",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "ortsteil": "Quartiere",
+          "strasse": "Via"
+        },
+        "data_description": {
+          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
           "ortsteil": "Il vostro quartiere o parte del comune.",
           "strasse": "Il nome della vostra via."
         }
@@ -19503,6 +19783,22 @@
           "street": "Il nome della vostra via."
         }
       },
+      "cascade_confirm_collectviridis_hu": {
+        "title": "Configurazione Sorgente",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "district": "Quartiere",
+          "municipality": "Comune",
+          "street": "Via"
+        },
+        "data_description": {
+          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
+          "district": "Il vostro quartiere o parte del comune.",
+          "municipality": "Il nome del vostro comune, come indicato sul sito del fornitore.",
+          "street": "Il nome della vostra via."
+        }
+      },
       "args_deponia_hu": {
         "title": "Configurazione Sorgente",
         "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
@@ -20369,6 +20665,22 @@
           "street": "Via"
         },
         "data_description": {
+          "district": "Il vostro quartiere o parte del comune.",
+          "municipality": "Il nome del vostro comune, come indicato sul sito del fornitore.",
+          "street": "Il nome della vostra via."
+        }
+      },
+      "cascade_confirm_ugyfelszolgalat_vertikalgroup_hu": {
+        "title": "Configurazione Sorgente",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "district": "Quartiere",
+          "municipality": "Comune",
+          "street": "Via"
+        },
+        "data_description": {
+          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
           "district": "Il vostro quartiere o parte del comune.",
           "municipality": "Il nome del vostro comune, come indicato sul sito del fornitore.",
           "street": "Il nome della vostra via."
@@ -21378,6 +21690,22 @@
           "street": "Il nome della vostra via."
         }
       },
+      "cascade_confirm_etraspa_it": {
+        "title": "Configurazione Sorgente",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "house_number": "Numero civico",
+          "municipality": "Comune",
+          "street": "Via"
+        },
+        "data_description": {
+          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
+          "house_number": "Il vostro numero civico.",
+          "municipality": "Il nome del vostro comune, come indicato sul sito del fornitore.",
+          "street": "Il nome della vostra via."
+        }
+      },
       "args_castelnovetto_pv_it": {
         "title": "Configurazione Sorgente",
         "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
@@ -21871,6 +22199,18 @@
         },
         "data_description": {}
       },
+      "cascade_confirm_gomisuke_jp": {
+        "title": "Configurazione Sorgente",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "app_id": "App Id",
+          "area": "Area"
+        },
+        "data_description": {
+          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi."
+        }
+      },
       "args_city_oita_jp": {
         "title": "Configurazione Sorgente",
         "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
@@ -22312,6 +22652,22 @@
           "rue": "Via"
         },
         "data_description": {
+          "commune": "Il nome del vostro comune, come indicato sul sito del fornitore.",
+          "localite": "Il vostro quartiere o parte del comune.",
+          "rue": "Il nome della vostra via."
+        }
+      },
+      "cascade_confirm_luxembourg_lu": {
+        "title": "Configurazione Sorgente",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "commune": "Comune",
+          "localite": "Quartiere",
+          "rue": "Via"
+        },
+        "data_description": {
+          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
           "commune": "Il nome del vostro comune, come indicato sul sito del fornitore.",
           "localite": "Il vostro quartiere o parte del comune.",
           "rue": "Il nome della vostra via."
@@ -24527,6 +24883,19 @@
         },
         "data_description": {}
       },
+      "cascade_confirm_ekostela_pl": {
+        "title": "Configurazione Sorgente",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "area": "Area",
+          "municipality": "Municipality",
+          "weekday": "Weekday"
+        },
+        "data_description": {
+          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi."
+        }
+      },
       "args_eko_tom_pl": {
         "title": "Configurazione Sorgente",
         "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
@@ -25413,6 +25782,22 @@
           "street": "Il nome della vostra via."
         }
       },
+      "cascade_confirm_kiedysmieci_info": {
+        "title": "Configurazione Sorgente",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "district": "District",
+          "municipality": "Comune",
+          "street": "Via",
+          "voivodeship": "Voivodeship"
+        },
+        "data_description": {
+          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
+          "municipality": "Il nome del vostro comune, come indicato sul sito del fornitore.",
+          "street": "Il nome della vostra via."
+        }
+      },
       "args_zys_harmonogram_pl": {
         "title": "Configurazione Sorgente",
         "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
@@ -25941,6 +26326,29 @@
           "address": "Il vostro indirizzo completo."
         }
       },
+      "args_zgkim_golina_pl": {
+        "title": "Configurazione Sorgente",
+        "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "district": "Quartiere"
+        },
+        "data_description": {
+          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
+          "district": "Il vostro quartiere o parte del comune."
+        }
+      },
+      "reconfigure_zgkim_golina_pl": {
+        "title": "Riconfigurazione Sorgente",
+        "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Per maggiori informazioni: {docs_url}.",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "district": "Quartiere"
+        },
+        "data_description": {
+          "district": "Il vostro quartiere o parte del comune."
+        }
+      },
       "args_lodz_pl": {
         "title": "Configurazione Sorgente",
         "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
@@ -26181,6 +26589,22 @@
           "settlement": "Quartiere"
         },
         "data_description": {
+          "municipality": "Il nome del vostro comune, come indicato sul sito del fornitore.",
+          "settlement": "Il vostro quartiere o parte del comune."
+        }
+      },
+      "cascade_confirm_jkpg_si": {
+        "title": "Configurazione Sorgente",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "exclude": "Exclude",
+          "include": "Include",
+          "municipality": "Comune",
+          "settlement": "Quartiere"
+        },
+        "data_description": {
+          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
           "municipality": "Il nome del vostro comune, come indicato sul sito del fornitore.",
           "settlement": "Il vostro quartiere o parte del comune."
         }
@@ -27566,6 +27990,20 @@
           "street": "Il nome della vostra via."
         }
       },
+      "cascade_confirm_stockholmvattenochavfall_se": {
+        "title": "Configurazione Sorgente",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "address": "Indirizzo",
+          "street": "Via"
+        },
+        "data_description": {
+          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
+          "address": "Il vostro indirizzo completo.",
+          "street": "Il nome della vostra via."
+        }
+      },
       "args_sysav_se": {
         "title": "Configurazione Sorgente",
         "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
@@ -27976,6 +28414,20 @@
           "zip": "CAP"
         },
         "data_description": {
+          "zip": "Il vostro codice postale (CAP)."
+        }
+      },
+      "cascade_confirm_openerz_metaodi_ch": {
+        "title": "Configurazione Sorgente",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "area": "Area",
+          "region": "Regione",
+          "zip": "CAP"
+        },
+        "data_description": {
+          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
           "zip": "Il vostro codice postale (CAP)."
         }
       },
@@ -28936,6 +29388,50 @@
         "data_description": {
           "street": "Il nome della vostra via."
         }
+      },
+      "args_city_newtaipei_tw": {
+        "title": "Configurazione Sorgente",
+        "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "district": "Distretto",
+          "stop": "Stop"
+        },
+        "data_description": {
+          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi."
+        }
+      },
+      "reconfigure_city_newtaipei_tw": {
+        "title": "Riconfigurazione Sorgente",
+        "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Per maggiori informazioni: {docs_url}.",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "district": "Distretto",
+          "stop": "Stop"
+        },
+        "data_description": {}
+      },
+      "args_city_taipei_tw": {
+        "title": "Configurazione Sorgente",
+        "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "district": "Distretto",
+          "stop": "Stop"
+        },
+        "data_description": {
+          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi."
+        }
+      },
+      "reconfigure_city_taipei_tw": {
+        "title": "Riconfigurazione Sorgente",
+        "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Per maggiori informazioni: {docs_url}.",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "district": "Distretto",
+          "stop": "Stop"
+        },
+        "data_description": {}
       },
       "args_aberdeencity_gov_uk": {
         "title": "Configurazione Sorgente",
@@ -36247,6 +36743,20 @@
           "uprn": "Il vostro indirizzo completo."
         }
       },
+      "cascade_confirm_threerivers_gov_uk": {
+        "title": "Configurazione Sorgente",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "postcode": "CAP",
+          "uprn": "Indirizzo"
+        },
+        "data_description": {
+          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
+          "postcode": "Il vostro codice postale (CAP).",
+          "uprn": "Il vostro indirizzo completo."
+        }
+      },
       "args_thurrock_gov_uk": {
         "title": "Configurazione Sorgente",
         "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
@@ -37454,6 +37964,19 @@
           "street_qualifier": "Street Qualifier"
         },
         "data_description": {
+          "street_base": "Il nome della vostra via."
+        }
+      },
+      "cascade_confirm_beachwood_oh_us": {
+        "title": "Configurazione Sorgente",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "street_base": "Via",
+          "street_qualifier": "Street Qualifier"
+        },
+        "data_description": {
+          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
           "street_base": "Il nome della vostra via."
         }
       },

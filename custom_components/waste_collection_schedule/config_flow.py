@@ -420,7 +420,11 @@ def _build_schema_from_params(
                         for opt in options
                     ],
                     mode=SelectSelectorMode.DROPDOWN,
-                    custom_value=not translation_key,
+                    custom_value=not translation_key
+                    and not (
+                        options is select_options
+                        and any(isinstance(opt, tuple) for opt in options)
+                    ),
                 )
                 if translation_key:
                     selector_config["translation_key"] = translation_key
@@ -1538,7 +1542,8 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
             # can be the chosen address alone: the generic "Configure your
             # service provider" blurb and the source's HOWTO both answer
             # questions that the cascade has already answered by this point.
-            step_id = "cascade_confirm"
+            step_id = f"cascade_confirm_{self._id}"
+            setattr(self, f"async_step_{step_id}", self.async_step_cascade_confirm)
             description_placeholders = {
                 "cascade_summary": self._cascade_summary(module)
             }
@@ -1606,12 +1611,7 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
         )
 
     async def async_step_cascade_confirm(self, user_input=None) -> ConfigFlowResult:
-        """Submit handler for the wizard's closing view.
-
-        A fixed step id, unlike the per-source ``args_<id>``: every source that
-        reaches this view shows the same two things, so one translation serves
-        them all.
-        """
+        """Submit the source-specific confirmation form."""
         return await self.async_step_args(user_input)
 
     async def async_step_flow_type(

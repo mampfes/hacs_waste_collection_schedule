@@ -109,6 +109,8 @@ class TestWasteTypeResolution:
             "Ordures ménagères": "general_waste",  # fr name
             "Wertstofftonne": "recyclables",  # de alias
             "Gelber Sack": "recyclables",
+            "Gelbe Tonne / Säcke": "recyclables",
+            "Gelbe Tonne/Säcke": "recyclables",
             "Bioabfall": "organic",
             "Blaue Tonne": "paper",
             "Altglas": "glass",
