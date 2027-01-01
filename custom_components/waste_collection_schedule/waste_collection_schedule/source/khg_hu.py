@@ -16,6 +16,10 @@ Kaposvár itself is not in the regional list: the town has its own pages
 calendar, read with the ``street`` by
 :class:`~waste_collection_schedule.service.KaposvarTable.KaposvarTableParser`.
 
+The bulky waste day printed beside the table is read by
+:class:`~waste_collection_schedule.service.HuBulkyDays.WithBulkyDays`.
+Kaposvár's table gives none.
+
 1 January is left out when a PDF calendar does not say what happens on that day.
 """
 
@@ -31,6 +35,7 @@ from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import municipality, street
 from waste_collection_schedule.exceptions import SourceArgumentNotFoundWithSuggestions
+from waste_collection_schedule.service import HuBulkyDays as bulky
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.service import KaposvarTable as town
 from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
@@ -110,7 +115,12 @@ class Source(BaseSource):
     # Over HTTP/2 the server sends an Upgrade header, which curl rejects (error 92).
     HTTP_VERSION = "1.1"
 
-    WASTE_TYPES: ClassVar[list] = [wt.GENERAL_WASTE, wt.RECYCLABLES, wt.GARDEN_WASTE]
+    WASTE_TYPES: ClassVar[list] = [
+        wt.GENERAL_WASTE,
+        wt.RECYCLABLES,
+        wt.GARDEN_WASTE,
+        wt.BULKY_WASTE,
+    ]
 
     TEST_CASES: ClassVar[dict] = {
         "Ág": {"municipality": "Ág"},
@@ -146,7 +156,10 @@ class Source(BaseSource):
             "the same menu, e.g. 'Ady Endre utca'. Where the list splits a street "
             "by house number, enter the whole name of your part, e.g. 'Benedek "
             "Elek utca 61-ig'. The error message lists the parts if you enter the "
-            "street alone." + PROVIDER_FINDER["en"]
+            "street alone."
+            "\n\n"
+            "The bulky waste day printed in the settlement's calendar is returned too. "
+            "There is none for the town of Kaposvár." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a https://www.khg.hu oldalon a "
@@ -157,7 +170,10 @@ class Source(BaseSource):
             "szerepel, például „Ady Endre utca”. Ha a lista házszám szerint "
             "megosztja az utcát, a te részed teljes nevét írd be, például „Benedek "
             "Elek utca 61-ig”. Ha csak az utcát írod be, a hibaüzenet felsorolja a "
-            "részeit." + PROVIDER_FINDER["hu"]
+            "részeit."
+            "\n\n"
+            "A település naptárába nyomtatott lomtalanítási napot is megkapod. "
+            "Kaposvár városra nincs ilyen." + PROVIDER_FINDER["hu"]
         ),
     }
 
@@ -179,7 +195,9 @@ class Source(BaseSource):
             when=lambda page, pages, pdf, **_: pdf is not None,
         ),
     )
-    parse = town.KaposvarTableParser(grid.GridCalendarParser(district=None))
+    parse = bulky.WithBulkyDays(
+        town.KaposvarTableParser(grid.GridCalendarParser(district=None))
+    )
     transform = ICSTransformer(
         type_value_map={
             grid.MIXED: wt.GENERAL_WASTE,
@@ -188,5 +206,6 @@ class Source(BaseSource):
             town.MIXED: wt.GENERAL_WASTE,
             town.SELECTIVE: wt.RECYCLABLES,
             town.GREEN: wt.GARDEN_WASTE,
+            bulky.BULKY: wt.BULKY_WASTE,
         }
     )
