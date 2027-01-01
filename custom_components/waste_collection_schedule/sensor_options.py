@@ -78,6 +78,8 @@ def _merge_fields(before, draft, current):
 
 
 class SensorOptionsFlow(OptionsFlow):
+    _provider_filtered = False
+
     def __init__(self, entry):
         self._entry = entry
         self._base_options = deepcopy(dict(entry.options))
@@ -545,6 +547,17 @@ class SensorOptionsFlow(OptionsFlow):
                     labels.setdefault(raw, raw)
                 else:
                     labels.setdefault(key, known.get(key, label))
+            self._provider_filtered = any(
+                param.widget == "multi_select" and field in self._entry.data["args"]
+                for param in getattr(source_cls, "PARAMS", ())
+                for field in param.fields
+            )
+            if self._provider_filtered and candidates:
+                # Match setup's fetched categories. overview_rows retains any
+                # existing custom rules even when their bins are no longer selected.
+                labels = {
+                    key: label for key, label in labels.items() if key in candidates
+                }
             self._overview_rows = form_rows(
                 overview_rows(labels, candidates, self._customize_base)
             )
@@ -577,6 +590,7 @@ class SensorOptionsFlow(OptionsFlow):
                     {"value": key, "label": key}
                     for key in dict.fromkeys([*self._customize_base, *self.raw_labels])
                 ],
+                provider_filtered=self._provider_filtered,
             ),
             errors=errors,
         )
@@ -633,7 +647,9 @@ class SensorOptionsFlow(OptionsFlow):
                 return await self.async_step_customize()
         suggested = current if user_input is None else user_input
         schema = get_customize_schema(
-            suggested, (user_input or {}).get("reset_fields", [])
+            suggested,
+            (user_input or {}).get("reset_fields", []),
+            provider_filtered=self._provider_filtered,
         )
         schema[vol.Optional("delete", default=False)] = bool
         return self.async_show_form(

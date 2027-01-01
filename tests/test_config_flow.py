@@ -1416,6 +1416,184 @@ async def test_reconfigure_keeps_the_title_and_updates_the_arguments(ha) -> None
     assert entry.title == "Grandma"
 
 
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("default", "customize"), [(True, True), (False, False), (True, False)]
+)
+async def test_rsag_dynamic_options(ha, monkeypatch, default, customize):
+    from datetime import date
+
+    from waste_collection_schedule import Collection
+    from waste_collection_schedule import waste_types as wt
+    from waste_collection_schedule.source import rsag_de
+
+    request = Mock()
+    request.return_value.json.return_value = [
+        {"name": "Papiertonne 4-wö.", "wastetype_id": 6, "selected_default": default},
+        {"name": "Neue Sonderabfuhr", "wastetype_id": 99},
+    ]
+    monkeypatch.setattr(rsag_de, "_WASTE_TYPES", request)
+    fetched = []
+
+    def fetch(self):
+        fetched.append(self.params["waste_type_ids"])
+        return [Collection(date(2099, 1, 1), waste_type=wt.PAPER)]
+
+    monkeypatch.setattr(rsag_de.Source, "fetch", fetch)
+    form = await _open_setup_form(ha, "Germany", rsag_de.Source.TITLE)
+    assert _field_names(form["data_schema"]) == {
+        "city",
+        "street",
+        CONF_SOURCE_CALENDAR_TITLE,
+    }
+    submit = ha.config_entries.flow.async_configure
+    flow_id = form["flow_id"]
+    address = dict(rsag_de.Source.TEST_CASES["Königswinter, Winzerstraße"])
+    details = await submit(flow_id, address)
+    assert details["step_id"] == "flow_type"
+    assert not fetched
+    step = await submit(flow_id, {"show_customize_config": customize})
+    if not customize and default:
+        assert step["data"]["args"] == {**address, "waste_type_ids": ["6"]}
+        assert fetched[0] == ["6"]
+        return
+    assert not fetched
+    schema = step["data_schema"]
+    assert _field_names(schema) == {"waste_type_ids"}
+    marker, selector = _marker_and_validator(schema, "waste_type_ids")
+    assert isinstance(marker, vol.Required)
+    assert marker.description["suggested_value"] == (["6"] if default else [])
+    assert selector.config["multiple"]
+    assert selector.config["options"] == [
+        {"label": "Papiertonne 4-wö.", "value": "6"},
+        {"label": "Neue Sonderabfuhr", "value": "99"},
+    ]
+    empty = await submit(flow_id, {"waste_type_ids": []})
+    assert empty["errors"] == {"waste_type_ids": "invalid_arg"}
+    assert _suggested_value(empty, "waste_type_ids") == []
+    step = await submit(flow_id, {"waste_type_ids": ["99"]})
+    assert fetched[0] == ["99"]
+    if customize:
+        assert step["step_id"] == "waste_types"
+        paper = wt.display_name(wt.PAPER, ha.config.language)
+        assert _field_names(step["data_schema"]) == {paper, "types"}
+        _, mode = _marker_and_validator(step["data_schema"], paper)
+        assert mode.config["options"] == ["standard", "individual"]
+        step = await submit(flow_id, {paper: "individual"})
+        assert step["step_id"] == "customize"
+        assert "show" not in _field_names(step["data_schema"])
+        step = await submit(flow_id, {"alias": "My paper"})
+        assert step["options"]["customize"]["paper"]["alias"] == "My paper"
+    assert step["data"]["args"] == {**address, "waste_type_ids": ["99"]}
+    request.assert_called_once()
+
+
+@pytest.mark.asyncio
+async def test_rsag_address_retry_keeps_custom_selection(ha, monkeypatch):
+    from waste_collection_schedule.source.rsag_de import Source
+
+    monkeypatch.setattr(
+        Source,
+        "get_multi_choices",
+        Mock(return_value=[("Bin", "6", True), ("Container", "12", False)]),
+    )
+    monkeypatch.setattr(
+        Source, "fetch", Mock(side_effect=SourceArgumentNotFound("street", "Typo"))
+    )
+    form = await _open_setup_form(ha, "Germany", Source.TITLE)
+    submit = ha.config_entries.flow.async_configure
+    flow_id = form["flow_id"]
+    address = Source.TEST_CASES["Siegburg, Annostraße"]
+    await submit(flow_id, {**address, "street": "Typo"})
+    await submit(flow_id, {"show_customize_config": True})
+    error = await submit(flow_id, {"waste_type_ids": ["12"]})
+    assert error["errors"] == {"street": "invalid_arg"}
+    corrected = await submit(flow_id, dict(address))
+    assert _suggested_value(corrected, "waste_type_ids") == ["12"]
+
+
+@pytest.mark.asyncio
+async def test_rsag_later_customization_only_styles_fetched_types(ha, monkeypatch):
+    from sensor_fixtures import entry_for
+    from waste_collection_schedule.source.rsag_de import Source
+
+    from custom_components.waste_collection_schedule.sensor_options import (
+        SensorOptionsFlow,
+    )
+
+    entry = entry_for(ha, {})
+    args = {**Source.TEST_CASES["Königswinter, Winzerstraße"], "waste_type_ids": ["6"]}
+    ha.config_entries.async_update_entry(entry, data={"name": "rsag_de", "args": args})
+    shell = Mock(
+        _source=Source(**args),
+        type_candidates={"paper": {("paper", "Papier")}},
+        display_language="de",
+        raw_labels=[],
+    )
+    manager = Mock(type_labels={"paper": "Papier", "glass": "Glass"})
+    manager.coordinator.shell = shell
+    monkeypatch.setattr(SensorOptionsFlow, "manager", property(lambda self: manager))
+    flow = SensorOptionsFlow(entry)
+    flow.hass = ha
+    form = await flow.async_step_waste_types()
+    assert len(flow._overview_rows) == 1
+    field, row = next(iter(flow._overview_rows.items()))
+    assert row[1] == "paper"
+    _, mode = _marker_and_validator(form["data_schema"], field)
+    assert mode.config["options"] == ["standard", "individual"]
+
+
+@pytest.mark.asyncio
+async def test_rsag_reconfigure(ha, monkeypatch):
+    from datetime import date
+
+    from sensor_fixtures import entry_for
+    from waste_collection_schedule import Collection
+    from waste_collection_schedule.source.rsag_de import Source
+
+    choices = Mock(return_value=[("Bin", "6", True), ("Container", "12", False)])
+    monkeypatch.setattr(Source, "get_multi_choices", choices)
+    monkeypatch.setattr(
+        Source, "fetch", lambda self: [Collection(date(2099, 1, 1), "Papier")]
+    )
+    entry = entry_for(ha, {})
+    args = dict(Source.TEST_CASES["Siegburg, Annostraße"])
+    ha.config_entries.async_update_entry(entry, data={"name": "rsag_de", "args": args})
+    flow = WasteCollectionConfigFlow()
+    flow.hass = ha
+    flow.context = {"source": "reconfigure", "entry_id": entry.entry_id}
+    form = cast(Any, await flow.async_step_reconfigure())
+    assert _suggested_value(form, "waste_type_ids") == ["6", "12"]
+    empty = cast(Any, await flow.async_step_reconfigure({**args, "waste_type_ids": []}))
+    assert empty["errors"]["waste_type_ids"] == "invalid_arg"
+    assert _suggested_value(empty, "waste_type_ids") == []
+    missing = cast(Any, await flow.async_step_reconfigure(dict(args)))
+    assert missing["errors"]["waste_type_ids"] == "invalid_arg"
+    assert _suggested_value(missing, "waste_type_ids") == []
+    updated = {**args, "waste_type_ids": ["12"]}
+    await flow.async_step_reconfigure(updated)
+    assert entry.data["args"] == updated
+    choices.assert_called_once()
+    form = cast(Any, await flow.async_step_reconfigure())
+    assert _suggested_value(form, "waste_type_ids") == ["12"]
+
+
+@pytest.mark.asyncio
+async def test_rsag_choice_failure(ha, monkeypatch):
+    from waste_collection_schedule.source.rsag_de import Source
+
+    monkeypatch.setattr(
+        Source, "get_multi_choices", Mock(side_effect=ConnectionError("offline"))
+    )
+    form = await _open_reconfigure_form(
+        ha,
+        "rsag_de",
+        {**Source.TEST_CASES["Siegburg, Annostraße"], "waste_type_ids": ["12"]},
+    )
+    assert form["errors"]["base"] == "fetch_error"
+    assert _suggested_value(form, "waste_type_ids") == ["12"]
+
+
 def test_every_abort_reason_has_a_text_in_every_language() -> None:
     """The frontend shows the raw key of an abort reason that has no text."""
     from pathlib import Path

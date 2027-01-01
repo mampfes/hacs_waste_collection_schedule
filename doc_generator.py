@@ -29,6 +29,7 @@ _WIDGET_TYPE: dict[str, str] = {
     "address": "string",
     "text": "string",
     "select": "string",
+    "multi_select": "list of IDs",
     "dependent_select": "string",
     "alternatives": "string",
 }
@@ -268,6 +269,10 @@ def render_source_doc(source_id: str, source_cls: Any) -> str:
         lines.append("")
         lines.append(howto_text.strip())
         lines.append("")
+
+    # HOWTO also appears in the setup UI. Keep extended YAML guidance here.
+    if notes := getattr(source_cls, "DOC_NOTES", None):
+        lines.append(notes.strip())
 
     # Single trailing newline, like the hand-written files.
     return "\n".join(lines).rstrip("\n") + "\n"

@@ -73,6 +73,7 @@ from .default_sensors import (
 )
 from .waste_collection_schedule.colors import validate_color
 from .waste_type_overview import (
+    DISABLED,
     KEEP,
     MODES,
     apply_modes,
@@ -396,6 +397,24 @@ def _build_schema_from_params(
                 description = {"suggested_value": str(description["suggested_value"])}
             default = param.defaults.get(field_name)
             optional = param_optional or default is not None
+            multiple = param.widget == "multi_select"
+            if multiple:
+                # Optional for legacy YAML, required on the interactive form.
+                optional = False
+                if description is not None:
+                    description = {
+                        "suggested_value": [
+                            str(v) for v in description["suggested_value"]
+                        ]
+                    }
+                elif args_input is not None:
+                    description = {"suggested_value": []}
+                elif options is not None:
+                    # Setup supplies explicit defaults. An older entry being
+                    # reconfigured without a stored filter used every option.
+                    description = {
+                        "suggested_value": [value for _, value, _ in options]
+                    }
             if (
                 param.widget in ("dependent_select", "cascading_select")
                 and options is None
@@ -419,8 +438,11 @@ def _build_schema_from_params(
                         else SelectOptionDict(label=str(opt), value=str(opt))
                         for opt in options
                     ],
-                    mode=SelectSelectorMode.DROPDOWN,
-                    custom_value=not translation_key,
+                    mode=SelectSelectorMode.LIST
+                    if multiple
+                    else SelectSelectorMode.DROPDOWN,
+                    custom_value=not translation_key and not multiple,
+                    multiple=multiple,
                 )
                 if translation_key:
                     selector_config["translation_key"] = translation_key
@@ -431,6 +453,8 @@ def _build_schema_from_params(
                     if integer_select
                     else selector
                 )
+            elif multiple:
+                vol_args[key] = TextSelector(TextSelectorConfig(multiple=True))
             elif param.widget == "integer":
                 # config_params.integer(): a free-form whole-number field.
                 vol_args[key] = vol.All(
@@ -516,7 +540,9 @@ def _customize_color_to_rgb(value):
     return [int(color[index : index + 2], 16) for index in (1, 3, 5)]
 
 
-def get_customize_schema(defaults: dict[str, Any] | None = None, reset_fields=()):
+def get_customize_schema(
+    defaults: dict[str, Any] | None = None, reset_fields=(), *, provider_filtered=False
+):
     if defaults is None:
         defaults = {}
 
@@ -550,6 +576,8 @@ def get_customize_schema(defaults: dict[str, Any] | None = None, reset_fields=()
         # (including 0) replaces it for this collection type.
         vol.Optional(CONF_DAY_OFFSET, description=suggested(CONF_DAY_OFFSET)): int,
     }
+    if provider_filtered and defaults.get(CONF_SHOW, True):
+        schema.pop(vol.Optional(CONF_SHOW))
     schema[
         vol.Optional(
             "reset_fields",
@@ -568,11 +596,17 @@ def get_customize_schema(defaults: dict[str, Any] | None = None, reset_fields=()
     return schema
 
 
-def waste_type_overview_schema(rows, user_input, advanced_options):
+def waste_type_overview_schema(
+    rows, user_input, advanced_options, *, provider_filtered=False
+):
     """Shared overview UI for setup and later options edits."""
     schema = {}
     for field, (_, target, default) in rows.items():
         modes = (KEEP,) if target is None else MODES
+        # Container selection already decides visibility. Keep existing hidden
+        # rules editable so users can restore them after an upgrade.
+        if provider_filtered and default != DISABLED:
+            modes = tuple(mode for mode in modes if mode != DISABLED)
         selected = (user_input or {}).get(field, default)
         schema[
             vol.Optional(field, default=selected if selected in modes else default)
@@ -671,6 +705,10 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
     MINOR_VERSION = CONFIG_MINOR_VERSION
     _country: str | None = None
     _source: str | None = None
+    _pending_args: dict[str, Any] | None = None
+    _collection_params: tuple[ConfigParam, ...] = ()
+    _collection_choices: dict[str, list]
+    _retry_selection: dict[str, list] | None = None
 
     # Not a ClassVar: the empty dict is only a per-instance "not yet
     # initialized" sentinel; _async_setup_sources() below rebinds it to the
@@ -719,6 +757,8 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
         keeps successive runs independent.
         """
         self._options: dict[str, Any] = {}
+        self._multi_choices: dict[tuple[type, str], list] = {}
+        self._choice_error: str | None = None
         self._cascade_selections = {}
         self._cascade_level = 0
         self._cascade_done = False
@@ -881,7 +921,22 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
         """
         options: dict[str, list] = {}
         chosen = {**pre_filled, **(args_input or {})}
+        self._choice_error = None
         for param in source_cls.PARAMS:
+            if param.widget == "multi_select":
+                # Each choice supplies (label, stored value, initially selected).
+                for field in param.fields:
+                    key = (source_cls, field)
+                    try:
+                        if key not in self._multi_choices:
+                            choices = await self.hass.async_add_executor_job(
+                                source_cls.get_multi_choices, field
+                            )
+                            self._multi_choices[key] = choices
+                        options[field] = self._multi_choices[key]
+                    except Exception as exc:
+                        self._choice_error = str(exc)
+                continue
             if param.widget == "cascading_select":
                 # N-level cascade: populate each level whose prior levels are all
                 # chosen, by calling get_choices(field, selections-so-far). A
@@ -983,6 +1038,21 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
             dependent_options = await self.__get_dependent_options(
                 source_cls, pre_filled, args_input, omit_fields
             )
+            # Setup asks for provider filters as the first customization step.
+            # Reconfigure keeps all stored source arguments on one form.
+            if include_title:
+                self._collection_params = tuple(
+                    p for p in source_cls.PARAMS if p.widget == "multi_select"
+                )
+                omit_fields += tuple(
+                    field for p in self._collection_params for field in p.fields
+                )
+                self._collection_choices = {
+                    field: dependent_options[field]
+                    for p in self._collection_params
+                    for field in p.fields
+                    if field in dependent_options
+                }
             schema = _build_schema_from_params(
                 source_cls.PARAMS,
                 pre_filled,
@@ -1159,6 +1229,23 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
         # through a process-wide setting (#7025).
         language = self.hass.config.language
 
+        for param in getattr(module.Source, "PARAMS", ()):
+            if param.widget == "multi_select":
+                for field in param.fields:
+                    choices = self._multi_choices.get((module.Source, field))
+                    values = args_input.get(field)
+                    if not values or (
+                        choices and not set(values) <= {v for _, v, _ in choices}
+                    ):
+                        errors[field] = "invalid_arg"
+                        help_text = param.descriptions.get(
+                            language
+                        ) or param.descriptions.get("en", {})
+                        description_placeholders["invalid_arg_message"] = help_text.get(
+                            field, param.fields[field]
+                        )
+                        return errors, description_placeholders, options
+
         try:
             instance = await self.hass.async_add_executor_job(
                 self._get_source_instance, module, args_input
@@ -1239,7 +1326,11 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
             by_label.setdefault(label, set()).add(key)
             if collection.original_label:
                 raw.add(collection.original_label)
-        self._setup_labels = labels
+        self._setup_labels = (
+            {key: labels[key] for key in candidates}
+            if self._collection_params
+            else labels
+        )
         self._setup_candidates = candidates
         self._sensor_type_labels = sensor_labels
         self._sensor_candidates = sensor_candidates
@@ -1545,8 +1636,22 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
         else:
             step_id = f"args_{self._id}"
             description_placeholders = self._get_description_placeholders(self._id)
+        if self._choice_error:
+            errors["base"] = "fetch_error"
+            description_placeholders["fetch_error_message"] = self._choice_error
+        elif args_input is not None and self._collection_params:
+            if self._pending_args is None:
+                self._pending_args = dict(args_input)
+                if self._retry_selection is None:
+                    return await self.async_step_flow_type()
+                # Correcting an address must not reset an explicit selection.
+                args_input = self._retry_selection
+                self._retry_selection = None
+                if self._show_customize_config:
+                    return self._collection_form(args_input)
+            args_input = {**self._pending_args, **args_input}
         # If all args are filled in
-        if args_input is not None:
+        if args_input is not None and not self._choice_error:
             if _is_new_style_source(module.Source):
                 args_input = _expand_map_inputs(module.Source.PARAMS, args_input)
             # if contains method:
@@ -1557,6 +1662,15 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
             ) = await self.__validate_args_user_input(self._source, args_input, module)
 
             if len(errors) > 0:
+                if self._pending_args is not None:
+                    if errors.keys() <= self._collection_choices.keys():
+                        return self._collection_form(
+                            args_input, errors, validation_placeholders
+                        )
+                    self._retry_selection = {
+                        field: args_input[field] for field in self._collection_choices
+                    }
+                    self._pending_args = None
                 if not errors.keys().isdisjoint(omit_fields):
                     # The closing view has no input for a settled level, so an
                     # error naming one is bound to a field that is not on the
@@ -1597,6 +1711,11 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
                     CONF_SOURCE_ARGS: args_input,
                 }
                 self._options.update(options)
+                if self._pending_args is not None:
+                    self._pending_args = None
+                    if self._show_customize_config:
+                        return await self.async_step_waste_types()
+                    return await self.finish()
                 return await self.async_step_flow_type()
         return self.async_show_form(
             step_id=step_id,
@@ -1613,6 +1732,25 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
         them all.
         """
         return await self.async_step_args(user_input)
+
+    def _collection_form(self, values, errors=None, placeholders=None):
+        """Reuse the source step's translated field names for its filters."""
+        return self.async_show_form(
+            step_id=f"args_{self._id}",
+            data_schema=_build_schema_from_params(
+                self._collection_params,
+                {},
+                values,
+                include_title=False,
+                dependent_options=self._collection_choices,
+            ),
+            errors=errors or {},
+            description_placeholders={
+                **self._get_description_placeholders(self._id),
+                "howto": "",
+                **(placeholders or {}),
+            },
+        )
 
     async def async_step_flow_type(
         self, user_input: dict[str, Any] | None = None
@@ -1631,6 +1769,14 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
             self._default_sensor_kinds = user_input.get(
                 "default_sensors", list(DEFAULT_SENSOR_KINDS)
             )
+            if self._pending_args is not None:
+                defaults = {
+                    field: [value for _, value, checked in choices if checked]
+                    for field, choices in self._collection_choices.items()
+                }
+                if self._show_customize_config or not all(defaults.values()):
+                    return self._collection_form(defaults)
+                return await self.async_step_args(defaults)
             if self._show_customize_config:
                 return await self.async_step_waste_types()
             return await self.finish()
@@ -1668,6 +1814,7 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
                     for key in sorted(getattr(self, "_provider_labels", set()))
                     if key not in labels
                 ],
+                provider_filtered=bool(self._collection_params),
             ),
             errors=errors,
         )
@@ -1718,7 +1865,11 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
                 return await self.async_step_customize()
 
         suggested = current if user_input is None else user_input
-        schema = vol.Schema(get_customize_schema(suggested, reset_fields))
+        schema = vol.Schema(
+            get_customize_schema(
+                suggested, reset_fields, provider_filtered=bool(self._collection_params)
+            )
+        )
         return self.async_show_form(
             step_id="customize",
             data_schema=schema,
@@ -1792,6 +1943,9 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
         description_placeholders: dict[str, str] = self._get_description_placeholders(
             source
         )
+        if self._choice_error:
+            errors["base"] = "fetch_error"
+            description_placeholders["fetch_error_message"] = self._choice_error
         # If all args are filled in
         if args_input is not None:
             if _is_new_style_source(module.Source):
