@@ -115,7 +115,14 @@ class ErlangenHoechstadtRetriever(RetrieverFunc):
                 value = head.strip()
             return value
 
+        # The full label (with the "(city)" suffix) is what the suggestions
+        # show and what 2.x accepted, so it takes precedence over the
+        # suffix-less form.
         exact = [
+            (poi_id, label)
+            for poi_id, label in pois
+            if _normalize(label) == _normalize(street)
+        ] or [
             (poi_id, label)
             for poi_id, label in pois
             if _normalize(normalized(label)) == _normalize(street)
