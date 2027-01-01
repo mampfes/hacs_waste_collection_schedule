@@ -33,4 +33,4 @@ waste_collection_schedule:
 
 ## How to get the source arguments
 
-Enter your street address as the council's bin-day lookup on https://ccc.govt.nz finds it, e.g. 53 Hereford Street. Only the dates the council currently plans are shown; a round the council has no current date for is left out. Since the v3 pipeline migration, waste types use canonical, localised names. Update filters, automations and customisations using the old labels.
+Enter your street address as the council's bin-day lookup on https://ccc.govt.nz finds it, e.g. 53 Hereford Street. The dates the council currently plans are shown; a weekly round it gives no current date for is shown on the property's collection day. Since the v3 pipeline migration, waste types use canonical, localised names. Update filters, automations and customisations using the old labels.
