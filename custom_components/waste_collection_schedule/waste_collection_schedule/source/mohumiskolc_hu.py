@@ -31,6 +31,10 @@ The neighbouring Egri Hulladékgazdálkodási, PEVIK, Jászberényi VV and
 REGIO-KOM settlements are published on szelektivkft.hu (source
 ``szelektivkft_hu``).
 
+The bulky waste days printed beside the table are read by
+:class:`~waste_collection_schedule.service.HuBulkyDays.WithBulkyDays`.
+Gyöngyös, Mátrafüred, Mátraháza and Mátraszentimre print none yet (2027).
+
 1 January is left out when the calendar does not say what happens on that day.
 """
 
@@ -46,6 +50,7 @@ from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import district, municipality, street
 from waste_collection_schedule.exceptions import SourceArgumentNotFoundWithSuggestions
+from waste_collection_schedule.service import HuBulkyDays as bulky
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
@@ -122,7 +127,12 @@ class Source(BaseSource):
     SOURCE_CODEOWNERS: ClassVar[list] = ["@adkulik"]
     RAISE_ON_EMPTY = True
 
-    WASTE_TYPES: ClassVar[list] = [wt.GENERAL_WASTE, wt.RECYCLABLES, wt.GARDEN_WASTE]
+    WASTE_TYPES: ClassVar[list] = [
+        wt.GENERAL_WASTE,
+        wt.RECYCLABLES,
+        wt.GARDEN_WASTE,
+        wt.BULKY_WASTE,
+    ]
 
     TEST_CASES: ClassVar[dict] = {
         "Visonta": {"municipality": "Visonta"},
@@ -160,7 +170,11 @@ class Source(BaseSource):
             "In Abasár and Bélapátfalva the "
             "mixed waste day depends on the street: enter the street as printed "
             "in the calendar's street list (e.g. 'Aba tér') to add the mixed "
-            "waste dates." + PROVIDER_FINDER["en"]
+            "waste dates."
+            "\n\n"
+            "The bulky waste days printed in the calendar are returned too. For "
+            "Gyöngyös, Mátrafüred, Mátraháza and Mátraszentimre the 2027 days are "
+            "still being agreed, so there are none." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a https://mohumiskolc.hu oldalon, az idei "
@@ -176,7 +190,11 @@ class Source(BaseSource):
             "bennük, nem kapnak vegyes dátumot. Máshol hagyd üresen a „Körzet” mezőt. "
             "Abasáron és Bélapátfalván a vegyes hulladék napja utcánként más: a "
             "dátumokhoz add meg az utcát úgy, ahogy a naptár utcajegyzékében áll, "
-            "például „Aba tér”." + PROVIDER_FINDER["hu"]
+            "például „Aba tér”."
+            "\n\n"
+            "A naptárba nyomtatott lomtalanítási napokat is megkapod. Gyöngyösön, "
+            "Mátrafüreden, Mátraházán és Mátraszentimrén a 2027-es napokat még "
+            "egyeztetik, ezért ott nincs dátum." + PROVIDER_FINDER["hu"]
         ),
     }
 
@@ -192,12 +210,14 @@ class Source(BaseSource):
     )
     # The newest calendar (first) must read; an older year's dead link is skipped.
     parse = parsers.EachResponse(
-        grid.GridCalendarParser(street="street"), skip_failures_from=1
+        bulky.WithBulkyDays(grid.GridCalendarParser(street="street")),
+        skip_failures_from=1,
     )
     transform = ICSTransformer(
         type_value_map={
             grid.MIXED: wt.GENERAL_WASTE,
             grid.SELECTIVE: wt.RECYCLABLES,
             grid.GREEN: wt.GARDEN_WASTE,
+            bulky.BULKY: wt.BULKY_WASTE,
         }
     )

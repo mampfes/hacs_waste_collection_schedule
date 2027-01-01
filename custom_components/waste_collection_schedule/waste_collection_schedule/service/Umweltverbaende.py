@@ -19,6 +19,13 @@ the same way. Which way a district uses is only known by asking the site, so
      code, street, house number and addition one level at a time and answer with
      the ``zones`` (waste type and dates) of the household, optionally asking for
      the ``fraktionen`` (waste fractions) first.
+3. **New Site API**: The site added a json API that can be queried and is documented here:
+    https://github.com/mampfes/hacs_waste_collection_schedule/discussions/4767#discussioncomment-20872381
+    Unfortunately, the API does not work for all districts supported by the New Site version.
+    For example Baden publishes a list of ICS files for each collection region, the New Site
+    parser can handle this and retrieves the ICS files, but Baden does not support the API (yet?).
+    Therefore, this source will first try to use the API, and if it fails, it will fall back to the New Site parser.
+
 
 A district that answers the new-site probe but yields nothing is read as an old site.
 The result is always a list of ``(date, label)`` rows that the shared ICS transformer
@@ -28,8 +35,16 @@ turns into collections, so a source is the district it serves and its type map.
 from __future__ import annotations
 
 import re
+from collections.abc import Iterable
 from datetime import date, datetime
-from typing import TYPE_CHECKING, Any, NamedTuple
+from typing import (
+    TYPE_CHECKING,
+    Any,
+    Literal,
+    NamedTuple,
+    TypedDict,
+    TypeGuard,
+)
 from urllib.parse import urlparse
 
 from bs4 import BeautifulSoup
@@ -63,6 +78,8 @@ DISTRICTS: dict[str, str] = {
     "stpoeltenland": "GVU St. Pölten",
     "waidhofen": "GVA Waidhofen/Thaya",
     "zwettl": "GV Zwettl",
+    "scheibbs": "GVU Scheibbs",
+    "tulln": "GVA Tulln",  # API only
 }
 
 #: Districts a configuration may still name, with why they are not served here.
@@ -71,14 +88,12 @@ UNSUPPORTED: dict[str, str] = {
         "kremsstadt is not supported by this source, follow the documentation of "
         "the City of Krems ICS source"
     ),
-    "scheibbs": (
-        "scheibbs only publishes its schedule as PDF files and is not supported"
-    ),
     "bruck": "bruck only publishes PDF files and is not supported",
     "neunkirchen": "neunkirchen lists no schedules and is not supported",
-    "tulln": "tulln offers neither an API nor an ICS file and is not supported",
     "schwechat": "schwechat moved to the Infeo platform: use the infeo_at source",
     "klosterneuburg": "klosterneuburg publishes its schedule on its own site",
+    "amstetten": "amstetten only publishes PDF files and is not supported",
+    "wrneustadt": "wrneustadt does not publish its schedule but refers to the individual municipalities and is therefore not supported",
 }
 
 _COLLECTION_PATHS = (
@@ -261,6 +276,153 @@ def choose_ics_links(
     return list(dict.fromkeys(chosen))
 
 
+class ErrorResponseData(TypedDict):
+    code: Literal[
+        "invalid_parameter",
+        "missing_parameter",
+        "address_not_found",
+        "fraction_not_found",
+        "year_not_available",
+        "calendar_not_available",
+        "route_not_found",
+        "rate_limited",
+        "server_error",
+        "maintenance",
+        "unavailable",
+    ]
+    message: str
+    parameter: str | None
+    options: list[str] | None
+
+
+class APIResponseSucces[T](TypedDict):
+    success: Literal[True]
+    data: T
+
+
+class APIResponseFailure(TypedDict):
+    success: Literal[False]
+    data: ErrorResponseData
+
+
+type APIResponse[T] = APIResponseSucces[T] | APIResponseFailure
+
+
+def is_success_response[T](response: APIResponse[T]) -> TypeGuard[APIResponseSucces[T]]:
+    return response["success"] is True
+
+
+def is_failure_response[T](response: APIResponse[T]) -> TypeGuard[APIResponseFailure]:
+    return response["success"] is False
+
+
+class CommunitiesResponseData(TypedDict):
+    year: int
+    communities: list[str]
+
+
+type CommunitiesResponse = APIResponse[CommunitiesResponseData]
+
+
+class AddressData(TypedDict):
+    town: str | None
+    postal_code: str | None
+    street: str | None
+    house_number: str | None
+    addition: str | None
+
+
+class DatePeriodData(TypedDict):
+    id: str
+    description: str
+
+
+class DateData(TypedDict):
+    date: str
+    fraction: str
+    period: DatePeriodData | None
+    selected_by_default: bool
+    bin_washing: bool
+
+
+class DatesResponseData(TypedDict):
+    year: int
+    address: AddressData
+    dates: list[DateData]
+
+
+type DatesResponse = APIResponse[DatesResponseData]
+
+
+class PeriodData(TypedDict):
+    community: str
+    fraction: str
+    period: DatePeriodData
+    selected_by_default: bool
+
+
+class PeriodsResponseData(TypedDict):
+    year: int
+    periods: list[PeriodData]
+
+
+PARAMETER_MAP = {
+    "community": "municipal",
+    "town": "town",
+    "postal_code": "plz",
+    "street": "street",
+    "house_number": "hnr",
+    "addition": "addition",
+}
+
+
+def check_and_handle_error[T](
+    api_response: APIResponse[T], params: dict[str, str]
+) -> APIResponseSucces[T]:
+    if is_success_response(api_response):
+        return api_response
+    assert is_failure_response(api_response)
+
+    intern_param = (
+        PARAMETER_MAP.get(api_response["data"]["parameter"])
+        if api_response["data"]["parameter"]
+        else None
+    )
+
+    match api_response["data"]["code"]:
+        case (
+            "invalid_parameter"
+            | "fraction_not_found"
+            | "year_not_available"
+            | "calendar_not_available"
+            | "route_not_found"
+        ):
+            raise Exception(
+                f"API Error or district not supported: {api_response['data']['message']}"
+            )
+        case "rate_limited":
+            raise Exception(f"API Rate limited: {api_response['data']['message']}")
+        case "server_error" | "maintenance" | "unavailable":
+            raise Exception(f"API Server error: {api_response['data']['message']}")
+        case "missing_parameter":
+            if not intern_param:
+                raise Exception(f"API Error: {api_response['data']['message']}")
+            raise SourceArgumentRequiredWithSuggestions(
+                intern_param,
+                f"{intern_param} is needed for this address",
+                api_response["data"]["options"] or [],
+            )
+        case "address_not_found":
+            if not intern_param:
+                raise Exception(f"API Error: {api_response['data']['message']}")
+            raise SourceArgumentNotFoundWithSuggestions(
+                intern_param,
+                # ``params`` is keyed by the API's own parameter names.
+                params.get(api_response["data"]["parameter"] or ""),
+                api_response["data"]["options"] or [],
+            )
+
+
 class UmweltverbaendeRetriever(RetrieverFunc):
     """Probe the district's site and read the schedule from whichever variant it is.
 
@@ -299,11 +461,18 @@ class UmweltverbaendeRetriever(RetrieverFunc):
             "hnr": hnr,
             "addition": addition,
         }
+        self.new_api_fields = {
+            "town": town,
+            "postal_code": plz,
+            "street": street,
+            "house_number": hnr,
+            "addition": addition,
+        }
         self.calendar = calendar
         self.title_separator = calendar_title_separator
         self.splitter = calendar_splitter
 
-    def __call__(self, source: BaseSource) -> Schedule:
+    def __call__(self, source: BaseSource) -> Schedule | list[DateData]:
         params = source.params
         district = str(self.fixed_district or params[self.district]).lower()
         if district in UNSUPPORTED:
@@ -312,6 +481,23 @@ class UmweltverbaendeRetriever(RetrieverFunc):
             raise SourceArgumentNotFoundWithSuggestions(
                 self.district, district, list(DISTRICTS)
             )
+
+        try:
+            return APIFetch(
+                session=source.session,
+                district=district,
+                municipal=params.get(self.municipal),
+                args={k: params.get(v) for k, v in self.new_api_fields.items()},
+            ).fetch()
+        except SourceArgumentException:
+            raise
+        except Exception:
+            pass  # Try old method
+
+        source.logger.info(
+            "API fetch failed, falling back to New Site / Old Site parsing",
+        )
+
         cal = params.get(self.calendar)
         calendars = (
             [c.lower() for c in cal]
@@ -329,6 +515,77 @@ class UmweltverbaendeRetriever(RetrieverFunc):
             separator=params.get(self.title_separator) or ":",
             splitter=params.get(self.splitter),
         ).schedule()
+
+
+class APIFetch:
+    """Fetches New API"""
+
+    def __init__(
+        self,
+        *,
+        session: Any,
+        district: str,
+        municipal: str | None,
+        args: dict[str, str | None],
+    ):
+        self._base_url = f"https://{district}.umweltverbaende.at/wp-json/public/v1/"
+        self._session = session
+        self._municipal = municipal
+        self._args = {k: v for k, v in args.items() if v is not None}
+
+    def fetch(
+        self,
+    ) -> list[DateData]:
+
+        now = datetime.now()
+        ex: Exception | None = None
+        try:
+            first_fetch = self.fetch_year(now.year)["dates"]
+        except Exception as e:
+            if now.month != 12:
+                raise  # If it's december and the current year fails, try next year regardless
+            first_fetch = []
+            ex = e
+        if now.month == 12:
+            try:
+                return first_fetch + self.fetch_year(now.year + 1)["dates"]
+            except Exception as e:
+                if ex is not None:
+                    raise ex from e
+        return first_fetch
+
+    def fetch_year(self, year: int) -> DatesResponseData:
+        r = self._session.get(self._base_url + "communities", params={"year": year})
+        communities_response: CommunitiesResponse = r.json()
+        communities = check_and_handle_error(communities_response, self._args)
+        if len(communities["data"]["communities"]) == 1 and not self._municipal:
+            community = communities["data"]["communities"][0]
+        elif not self._municipal:
+            raise SourceArgumentRequiredWithSuggestions(
+                "municipal",
+                "municipal is required for this district",
+                communities["data"]["communities"],
+            )
+        else:
+            communtie_match = [
+                c
+                for c in communities["data"]["communities"]
+                if same(c, self._municipal)
+            ]
+            if not communtie_match:
+                raise SourceArgumentNotFoundWithSuggestions(
+                    "municipal",
+                    self._municipal,
+                    communities["data"]["communities"],
+                )
+            community = communtie_match[0]
+
+        r = self._session.get(
+            self._base_url + "dates",
+            params={"year": year, "community": community, **self._args},
+        )
+        dates_response: DatesResponse = r.json()
+        return check_and_handle_error(dates_response, self._args)["data"]
 
 
 class _Fetch:
@@ -601,10 +858,34 @@ class _Fetch:
         return zones if isinstance(zones, list) else []
 
 
-class UmweltverbaendeParser(Parser["list[tuple[date, str]]"]):
+class UmweltverbaendeParser(Parser["Iterable[tuple[date, str]]"]):
     """The ``(date, label)`` rows the retriever found."""
 
     def __call__(
-        self, response: Schedule, source: BaseSource | None = None
-    ) -> list[tuple[date, str]]:
-        return response.rows
+        self, response: Schedule | list[DateData], source: BaseSource | None = None
+    ) -> Iterable[tuple[date, str]]:
+        if isinstance(response, Schedule):
+            yield from (
+                r
+                for r in response.rows
+                if not r[1].lower().strip().startswith("asz")
+                # ASZ = Abfall-Sammelzentrum, not a collection
+            )
+        else:
+            yield from UmweltverbaendeAPIParser()(response, source)
+
+
+class UmweltverbaendeAPIParser:
+    """The ``(date, label)`` rows the retriever found."""
+
+    def __call__(
+        self, response: list[DateData], source: BaseSource | None = None
+    ) -> Iterable[tuple[date, str]]:
+        for date_entry in response:
+            if date_entry["fraction"].lower().strip().startswith("asz"):
+                # ASZ = Abfall-Sammelzentrum, not a collection
+                continue
+            yield (
+                datetime.strptime(date_entry["date"], "%Y-%m-%d").date(),
+                date_entry["fraction"],
+            )

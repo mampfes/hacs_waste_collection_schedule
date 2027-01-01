@@ -27,6 +27,11 @@ def EXTRA_INFO():
 _LOGGER = logging.getLogger(__name__)
 SERVICE_MAP = [
     {
+        "title": "Afval3xBeter (Etten-Leur)",
+        "api_url": "https://afval3xbeter.nl",
+        "icons": {},
+    },
+    {
         "title": "Alpen an den Rijn",
         "api_url": "https://afvalkalender.alphenaandenrijn.nl",
         "icons": {},
@@ -39,6 +44,11 @@ SERVICE_MAP = [
     {"title": "Cyclus NV", "api_url": "https://cyclusnv.nl", "icons": {}},
     {"title": "Dar", "api_url": "https://afvalkalender.dar.nl", "icons": {}},
     {
+        "title": "Gemeente De Fryske Marren",
+        "api_url": "https://afvalkalender.defryskemarren.nl",
+        "icons": {},
+    },
+    {
         "title": "Den Haag",
         "api_url": "https://huisvuilkalender.denhaag.nl",
         "icons": {},
@@ -47,6 +57,16 @@ SERVICE_MAP = [
     {
         "title": "Gemeente Berkelland",
         "api_url": "https://afvalkalender.gemeenteberkelland.nl",
+        "icons": {},
+    },
+    {
+        "title": "Gemeente Geertruidenberg",
+        "api_url": "https://afval.geertruidenberg.nl",
+        "icons": {},
+    },
+    {
+        "title": "Ôffalkalinder (Noardeast-Fryslân, Dantumadiel)",
+        "api_url": "https://offalkalinder.nl",
         "icons": {},
     },
     {
@@ -62,11 +82,6 @@ SERVICE_MAP = [
     {
         "title": "Gemeente Middelburg + Vlissingen",
         "api_url": "https://afvalwijzer.middelburgvlissingen.nl",
-        "icons": {},
-    },
-    {
-        "title": "Gemeente Peel en Maas",
-        "api_url": "https://afvalkalender.peelenmaas.nl",
         "icons": {},
     },
     {"title": "PreZero", "api_url": "https://inzamelwijzer.prezero.nl", "icons": {}},
@@ -124,11 +139,16 @@ SERVICE_MAP = [
 # Reinis moved to a new website in late 2026 and /adressen/<postcode>:<nr>
 # answers 404 for every address (#8221); it now publishes a per-address ICS
 # subscription that the generic ics source reads.
+# Peel en Maas moved to Ximmio on 1 January 2027; the old calendar is offline.
 RETIRED_SERVICES = {
     "reinis": (
         "Reinis shut down the address API this source used. Remove this source "
         "and add the generic 'ics' source instead, with the per-address link "
         "from https://reinis.nl/kalender ('Abonneer op de ophaalkalender') as url."
+    ),
+    "peelenmaas": (
+        "Peel en Maas moved to a new waste calendar. Remove this source and add "
+        "the 'ximmio_nl' source instead, with company 'peelenmaas'."
     ),
 }
 

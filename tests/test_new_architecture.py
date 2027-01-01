@@ -109,6 +109,8 @@ class TestWasteTypeResolution:
             "Ordures ménagères": "general_waste",  # fr name
             "Wertstofftonne": "recyclables",  # de alias
             "Gelber Sack": "recyclables",
+            "Gelbe Tonne / Säcke": "recyclables",
+            "Gelbe Tonne/Säcke": "recyclables",
             "Bioabfall": "organic",
             "Blaue Tonne": "paper",
             "Altglas": "glass",
@@ -1875,6 +1877,26 @@ class TestDeclaredRequests:
         request = retrievers.Request("https://x", when=lambda *_, **__: False)
         assert request(source) is None
         source.session.get.assert_not_called()
+
+    def test_request_optional_gives_nothing_when_it_fails(self, caplog):
+        from curl_cffi.requests import RequestsError
+        from curl_cffi.requests.exceptions import HTTPError
+        from waste_collection_schedule import retrievers
+
+        source = self._source()
+        request = retrievers.Request(
+            lambda target, *_, **__: f"https://x/{target}",
+            optional=lambda target, *_, **__: target == "old",
+        )
+        source.session.get.return_value.raise_for_status.side_effect = HTTPError("404")
+        assert request(source, "old") is None
+        assert "Left out https://x/old: 404" in caplog.text
+        with pytest.raises(HTTPError):
+            request(source, "new")
+        source.session.get.side_effect = RequestsError("timed out")
+        assert request(source, "old") is None
+        with pytest.raises(RequestsError):
+            request(source, "new")
 
     def test_request_retry_if_asks_once_more(self):
         from waste_collection_schedule import retrievers
@@ -10930,6 +10952,24 @@ class TestSharedGlobalCalendarComponents:
         with pytest.raises(ValueError, match=message):
             client.retrieve()
         client._session.get.assert_not_called()
+
+    def test_environmentfirst_skips_the_food_waste_note(self):
+        from waste_collection_schedule.service.EnvironmentFirstCalendar import (
+            _CalendarClient,
+        )
+
+        page = """
+            <p>29, SUN STREET, LEWES</p>
+            <p>Your next rubbish collection day is: Thursday 14th January 2027</p>
+            <p>Your next recycling collection day is: Tuesday 5th January 2027</p>
+            <p>If you have a food waste collection, this is collected weekly on the
+            same day as the refuse and recycling in your area.</p>
+            <p>Please download your calendar for future collection dates</p>
+        """
+        assert _CalendarClient(uprn="100060063421").parse(page) == [
+            {"date": datetime.date(2027, 1, 14), "type": "RUBBISH"},
+            {"date": datetime.date(2027, 1, 5), "type": "RECYCLING"},
+        ]
 
     def test_wigan_shared_parser_reads_compact_ordinal_dates(self):
         from waste_collection_schedule.source.wigan_gov_uk import Source

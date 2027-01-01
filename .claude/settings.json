@@ -3,12 +3,12 @@
   "hooks": {
     "PreToolUse": [
       {
-        "$comment": "Blocks manual runs of update_docu_links.py and asks for confirmation before anything is posted to GitHub. See .claude/hooks/guard_bash.py.",
+        "$comment": "Blocks manual runs of update_docu_links.py and asks for confirmation before anything is posted to GitHub. See .claude/hooks/guard_bash.py. The command is run by bash or PowerShell depending on the host, so it must not use shell variable syntax.",
         "matcher": "Bash",
         "hooks": [
           {
             "type": "command",
-            "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard_bash.py\""
+            "command": "python -c \"import os, runpy; runpy.run_path(os.path.join(os.environ.get('CLAUDE_PROJECT_DIR') or '.', '.claude', 'hooks', 'guard_bash.py'), run_name='__main__')\""
           }
         ]
       }

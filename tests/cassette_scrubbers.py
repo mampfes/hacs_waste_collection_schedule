@@ -122,6 +122,16 @@ def _gelbe_tonne_muenchen_west_de(
         interaction["content_b64"] = base64.b64encode(output.getvalue()).decode("ascii")
 
 
+def _hvcgroep_nl(interactions: list[dict], args: dict[str, Any], today: str) -> None:
+    """Leave the sorting guide (long HTML texts) out of the list of waste types."""
+    for interaction in interactions:
+        if interaction["url"].endswith("/afvalstromen"):
+            _set_json(
+                interaction,
+                [{"id": w["id"], "title": w["title"]} for w in _json(interaction)],
+            )
+
+
 def _ca_pso_fr(interactions: list[dict], args: dict[str, Any], today: str) -> None:
     """Keep both calendar pages without the pictures and the editor's own data.
 
@@ -227,6 +237,38 @@ def _strathfield_nsw_gov_au(
         interaction["content_b64"] = base64.b64encode(output.getvalue()).decode("ascii")
 
 
+def _keep_rows(interactions: list[dict], column: int, wanted: str) -> None:
+    """Keep the rows of one area in a CSV file of the whole city."""
+    import csv
+    import io
+
+    for interaction in interactions:
+        if not interaction["url"].endswith(".csv"):
+            continue
+        # latin-1 keeps every byte, the files are not all in the same encoding.
+        text = base64.b64decode(interaction["content_b64"]).decode("latin-1")
+        header, *rows = csv.reader(io.StringIO(text, newline=""))
+        # Some years of Tamba have an extra column in front.
+        index = column + (header[0] == "_id")
+        out = io.StringIO(newline="")
+        csv.writer(out).writerows(
+            [header, *(r for r in rows if len(r) > index and r[index] == wanted)]
+        )
+        interaction["content_b64"] = base64.b64encode(
+            out.getvalue().encode("latin-1")
+        ).decode("ascii")
+
+
+def _city_oita_jp(interactions: list[dict], args: dict[str, Any], today: str) -> None:
+    _keep_rows(interactions, 1, str(args["calendar"]))
+
+
+def _city_tamba_jp(interactions: list[dict], args: dict[str, Any], today: str) -> None:
+    from waste_collection_schedule.source.city_tamba_jp import _AREAS
+
+    _keep_rows(interactions, 1, _AREAS[args["area"]])
+
+
 def _sica_lu(interactions: list[dict], args: dict[str, Any], today: str) -> None:
     """Keep the configured commune's collections from the recording day on."""
     wanted = str(args["municipality"]).lower()
@@ -280,6 +322,18 @@ def _luxembourg_lu_choices(
         interaction["content_b64"] = base64.b64encode(raw.encode("utf-8-sig")).decode(
             "ascii"
         )
+
+
+def _taiwan_stops(interactions: list[dict], args: dict[str, Any], today: str) -> None:
+    """Keep the stops in the street of the configured one, out of a whole city."""
+    district = args["district"].split("(")[1].rstrip(")")
+    street = args["stop"][:3]
+    for interaction in interactions:
+        text = base64.b64decode(interaction["content_b64"]).decode("utf-8-sig")
+        header, *lines = text.splitlines()
+        kept = [line for line in lines if district in line and street in line]
+        raw = "\n".join([header, *kept]) + "\n"
+        interaction["content_b64"] = base64.b64encode(raw.encode()).decode("ascii")
 
 
 def _luxembourg_lu(interactions: list[dict], args: dict[str, Any], today: str) -> None:
@@ -438,6 +492,13 @@ def _valorlux_lu(interactions: list[dict], args: dict[str, Any], today: str) -> 
             _set_json(interaction, {"cities": {commune: cities[commune]}})
 
 
+def _provas_dk(interactions: list[dict], args: dict[str, Any], today: str) -> None:
+    """Keep only a dummy token for replay of the anonymous WasteHero login."""
+    for interaction in interactions:
+        if interaction["url"].endswith("/login") and "token" in _json(interaction):
+            _set_json(interaction, {"token": "REDACTED"})
+
+
 def _potsdam_de(interactions: list[dict], args: dict[str, Any], today: str) -> None:
     """Keep only the configured street of the 17 MB all-streets page data."""
 
@@ -482,13 +543,26 @@ def _eth_erd_hu(interactions: list[dict], args: dict[str, Any], today: str) -> N
 
 
 def _aksd_hu(interactions: list[dict], args: dict[str, Any], today: str) -> None:
-    """Keep only the requested street's published recurrence rules."""
+    """Keep the requested street's rules and the holiday rule's paragraph.
+
+    The session cookie names the recording machine's address.
+    """
     from waste_collection_schedule.service.AksdCalendar import _normalize
 
+    _without_response_cookies(interactions, args, today)
     wanted = _normalize(args["street"])
     pattern = re.compile(r"const wasteCalendarStreets = (\[.*?\]);\s*\n", re.S)
     for interaction in interactions:
         text = base64.b64decode(interaction["content_b64"]).decode("utf-8")
+        if "unnepi-nyitva-tartas" in interaction["url"]:
+            rule = re.search(
+                r"<p\b(?:(?!</p>).)*augusztus(?:(?!</p>).)*</p>", text, re.S
+            )
+            if rule:
+                interaction["content_b64"] = base64.b64encode(
+                    rule.group(0).encode()
+                ).decode()
+            continue
         match = pattern.search(text)
         if not match:
             continue
@@ -1213,6 +1287,12 @@ def _hu_calendar(interactions: list[dict], args: dict[str, Any], today: str) -> 
         interaction["content_b64"] = base64.b64encode(trimmed).decode("ascii")
 
 
+def _kozszolg_hu(interactions: list[dict], args: dict[str, Any], today: str) -> None:
+    """Remove session cookies before trimming the calendar documents."""
+    _without_response_cookies(interactions, args, today)
+    _hu_calendar(interactions, args, today)
+
+
 def _dtkh_hu(interactions: list[dict], args: dict[str, Any], today: str) -> None:
     """Like the others, and only the slides' text of Gyál's presentation."""
     from io import BytesIO
@@ -1306,7 +1386,7 @@ SCRUBBERS: dict[str, Scrubber] = {
     "inno_szolnok_hu": _hu_calendar,
     "khg_hu": _hu_calendar,
     "kisalfoldikhk_hu": _hu_calendar,
-    "kozszolg_hu": _hu_calendar,
+    "kozszolg_hu": _kozszolg_hu,
     "mohu_agglomeracio_hu": _hu_calendar,
     "mohumiskolc_hu": _hu_calendar,
     "stkh_hu": _hu_calendar,
@@ -1330,6 +1410,7 @@ SCRUBBERS: dict[str, Scrubber] = {
     "shropshire_gov_uk": _shropshire_gov_uk,
     "a_region_ch": _citymobile,
     "anne_arundel_county_md_us": _without_response_cookies,
+    "monaloga_de": _without_response_cookies,
     "koeniz_ch": _citymobile,
     "winterthur_ch": _citymobile,
     "zab_ch": _citymobile,
@@ -1362,23 +1443,32 @@ SCRUBBERS: dict[str, Scrubber] = {
     "data_montpellier3m_fr": _data_montpellier3m_fr,
     "bundaberg_qld_gov_au": _bundaberg_qld_gov_au,
     "potsdam_de": _potsdam_de,
+    "provas_dk": _provas_dk,
     "valorlux_lu": _valorlux_lu,
     "smiecioplan_pl": _smiecioplan_pl,
     "afvalstoffendienst_nl": _afvalstoffendienst_nl,
     "cem_ambiente_it": _cem_ambiente_it,
     "czystyregion_pl": _czystyregion_pl,
     "gmina_sroda_slaska_pl": _gmina_sroda_slaska_pl,
+    "city_oita_jp": _city_oita_jp,
+    "city_tamba_jp": _city_tamba_jp,
     "sica_lu": _sica_lu,
     "nwrrr_com_au": _nwrrr_com_au,
     "luxembourg_lu": _luxembourg_lu,
+    "city_newtaipei_tw": _taiwan_stops,
+    "city_taipei_tw": _taiwan_stops,
     "chesterfield_gov_uk": _chesterfield_gov_uk,
+    "prezero_bielsko_pl": _without_response_cookies,
     "airdrie_ca": _airdrie_ca,
     "tkeliai_lt": _tkeliai_lt,
     "vannas_se": _vannas_se,
     "gelbe_tonne_muenchen_west_de": _gelbe_tonne_muenchen_west_de,
     "ca_pso_fr": _ca_pso_fr,
+    "hvcgroep_nl": _hvcgroep_nl,
+    "abfall_io_graphql": _without_response_cookies,
     "app_abfallplus_de": _app_abfallplus_de,
     "suburbanwastemn_com": _gelbe_tonne_muenchen_west_de,
+    "zgkim_golina_pl": _gelbe_tonne_muenchen_west_de,
 }
 
 CHOICE_SCRUBBERS = {

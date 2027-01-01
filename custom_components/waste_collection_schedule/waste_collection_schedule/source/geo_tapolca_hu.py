@@ -25,6 +25,12 @@ Tapolca's recyclables row describes two collection systems. With ``district``
 "Kiskukás rendszer" the small bins' days (first and third Thursday of each
 month) are returned; the island system prints no days.
 
+The bulky waste days printed beside the table are read by
+:class:`~waste_collection_schedule.service.HuBulkyDays.WithBulkyDays`.
+Tapolca prints none: there they differ by street.
+Badacsonytomaj's three calendars give the days of different parts, so the name
+alone gets none.
+
 1 January is left out when the calendar does not say what happens on that day.
 """
 
@@ -38,6 +44,7 @@ from waste_collection_schedule import parsers, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import district, municipality, street
+from waste_collection_schedule.service import HuBulkyDays as bulky
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
@@ -80,7 +87,12 @@ class Source(BaseSource):
     SOURCE_CODEOWNERS: ClassVar[list] = ["@adkulik"]
     RAISE_ON_EMPTY = True
 
-    WASTE_TYPES: ClassVar[list] = [wt.GENERAL_WASTE, wt.RECYCLABLES, wt.GARDEN_WASTE]
+    WASTE_TYPES: ClassVar[list] = [
+        wt.GENERAL_WASTE,
+        wt.RECYCLABLES,
+        wt.GARDEN_WASTE,
+        wt.BULKY_WASTE,
+    ]
 
     TEST_CASES: ClassVar[dict] = {
         "Bazsi": {"municipality": "Bazsi"},
@@ -112,7 +124,11 @@ class Source(BaseSource):
             "blocks of flats). Households in Tapolca with their own small "
             "recycling bin can enter 'District' 'Kiskukás rendszer' to get its "
             "recyclables dates; the recycling islands have no printed days."
-            + PROVIDER_FINDER["en"]
+            "\n\n"
+            "The bulky waste day printed in the calendar is returned too. You must "
+            "register for it beforehand with GEO-Csobánc. A two-day round is given "
+            "on its first day. Tapolca's calendar prints no date. In Badacsonytomaj "
+            "put the postal code in front to get it." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a https://geo-tapolca.hu/hulladeknaptarak "
@@ -124,7 +140,11 @@ class Source(BaseSource):
             "napjai, nem a társasházi konténereké). Ha Tapolcán saját kis szelektív "
             "kukád van, írd a „Körzet” mezőbe: „Kiskukás rendszer”, és megkapod a "
             "szelektív dátumait. A szelektív szigetekhez a naptár nem ad meg napokat."
-            + PROVIDER_FINDER["hu"]
+            "\n\n"
+            "A naptárba nyomtatott lomtalanítási napot is megkapod. Előre be kell "
+            "jelentkezni rá a GEO-Csobáncnál. A kétnapos lomtalanítás az első napján "
+            "szerepel. Tapolca naptárában nincs dátum. Badacsonytomajnál ehhez az "
+            "irányítószámot is írd a név elé." + PROVIDER_FINDER["hu"]
         ),
     }
 
@@ -133,11 +153,14 @@ class Source(BaseSource):
         targets=lambda source, urls: urls,
         fetch=retrievers.Request(lambda url, urls, **_: url),
     )
-    parse = grid.GridCalendarParser(district="district", street="street")
+    parse = bulky.WithBulkyDays(
+        grid.GridCalendarParser(district="district", street="street")
+    )
     transform = ICSTransformer(
         type_value_map={
             grid.MIXED: wt.GENERAL_WASTE,
             grid.SELECTIVE: wt.RECYCLABLES,
             grid.GREEN: wt.GARDEN_WASTE,
+            bulky.BULKY: wt.BULKY_WASTE,
         }
     )

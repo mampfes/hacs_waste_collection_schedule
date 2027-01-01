@@ -1,10 +1,15 @@
 """Zalai Közszolgáltató Nonprofit Kft. (ZKN; Zala county and nearby, Hungary).
 
-The "Hulladéknaptárak" article links one PDF per settlement, the settlement
+ZKN merged into ZALAISPA in 2026: the calendars of 2027 of its own settlements
+are listed on ZALAISPA's page
+(:mod:`~waste_collection_schedule.service.ZalaispaCalendars`), so both sites are
+read. The settlements of the Lenti area are not there: from 2027 they are
+covered by ``lentihuke_hu``.
+
+On zkn.hu the "Hulladéknaptárak" article links one PDF per settlement, the settlement
 name being the link text ("ALIBÁNFA"): ZKN's own settlements first, then the
 Lenti area served by its subcontractor Lenti Hulladékkezelő Kft. The folder of
-the files carries the two-digit year (``/images/telepules26/alibanfa.pdf``),
-so next year's calendars are picked up as soon as they are linked.
+the files carries the two-digit year (``/images/telepules26/alibanfa.pdf``).
 
 The calendars are MOHU-template PDFs, read by
 :class:`~waste_collection_schedule.service.HuCalendarGrid.GridCalendarParser`.
@@ -38,7 +43,7 @@ import re
 from typing import Any, ClassVar, final
 from urllib.parse import urljoin
 
-from waste_collection_schedule import lookups, parsers, retrievers
+from waste_collection_schedule import parsers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import (
@@ -47,27 +52,18 @@ from waste_collection_schedule.config_params import (
     municipality,
     street,
 )
-from waste_collection_schedule.exceptions import SourceArgumentException
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.service import ZalaispaCalendars as zalaispa
 from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
 
 _CALENDARS_URL = "https://www.zkn.hu/index.php/tevekenysegek/hulladeknaptarak"
 # "/images/telepules26/alibanfa.pdf": the calendars of 2026.
 _CALENDAR = re.compile(r"/telepules(\d\d)/[^/]+\.pdf$", re.IGNORECASE)
-# Calendars without a month table: a street plan, only usable with a street.
-_STREET_PLANS = {"zalaegerszeg"}
 
 
-def _calendars(response: Any, *_keys: Any, **params: Any) -> list[str]:
-    """The settlement's calendars: "<a href=".../telepules26/x.pdf">NAME</a>"."""
-    wanted = params.get("municipality")
-    if lookups.normalize_loose(wanted) in _STREET_PLANS and not params.get("street"):
-        raise SourceArgumentException(
-            "street",
-            f"The calendar of {wanted} gives the collection days street by "
-            "street: enter your street as printed in its street list.",
-        )
+def _zkn_calendars(response: Any) -> dict[str, dict[int, str]]:
+    """The calendars of zkn.hu: "<a href=".../telepules26/x.pdf">NAME</a>"."""
     found: dict[str, dict[int, str]] = {}
     for anchor in parsers.HtmlParser("a[href]")(response):
         year = _CALENDAR.search(str(anchor["href"]).split("?")[0])
@@ -77,7 +73,7 @@ def _calendars(response: Any, *_keys: Any, **params: Any) -> list[str]:
             found.setdefault(name.title(), {}).setdefault(2000 + int(year[1]), url)
     if not found:
         raise ValueError(f"no waste calendar linked on {response.url}")
-    return grid.current_calendars(found, wanted)
+    return found
 
 
 @final
@@ -131,7 +127,10 @@ class Source(BaseSource):
         "en": (
             "Enter your settlement as listed on "
             "https://www.zkn.hu/index.php/tevekenysegek/hulladeknaptarak "
-            "(accents optional, e.g. 'Alibánfa'). Leave 'District' empty except "
+            "(accents optional, e.g. 'Alibánfa'); the 2027 calendars are read from "
+            "ZALAISPA's page, where ZKN merged into. From 2027 the settlements of "
+            "the Lenti area are served by the Lenti Hulladékkezelő Kft. source "
+            "only. Leave 'District' empty except "
             "for Bocfölde and Csatár ('Normál utcákban' or 'Szűk utcákban', the "
             "narrow streets are listed in the calendar), Sárhida "
             "('Sárhida; Normál utcákban' or 'szűk utcák; Szűk utcákban') and "
@@ -144,13 +143,16 @@ class Source(BaseSource):
             "in the calendar's street list (e.g. 'Ady Endre utca'); this gives the "
             "mixed waste dates and, for most streets, the recyclables and garden "
             "waste dates. The list gives the days of family houses; "
-            "blocks of flats are collected more often and are not covered. For Lenti "
-            "use the Lenti Hulladékkezelő Kft. source." + PROVIDER_FINDER["en"]
+            "blocks of flats are collected more often and are not covered."
+            + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a "
             "https://www.zkn.hu/index.php/tevekenysegek/hulladeknaptarak oldalon "
-            "szerepel (az ékezetek elhagyhatók), például „Alibánfa”. A „Körzet” mezőt "
+            "szerepel (az ékezetek elhagyhatók), például „Alibánfa”. A ZKN beolvadt a "
+            "ZALAISPA-ba, a 2027-es naptárakat a forrás annak oldaláról olvassa. A "
+            "Lenti térség településein 2027-től a Lenti Hulladékkezelő Kft. forrását "
+            "válaszd. A „Körzet” mezőt "
             "hagyd üresen, kivéve négy településen. Bocfölde és Csatár: „Normál "
             "utcákban” vagy „Szűk utcákban” (a szűk utcákat a naptár sorolja fel). "
             "Sárhida: „Sárhida; Normál utcákban” vagy „szűk utcák; Szűk utcákban”. "
@@ -163,15 +165,13 @@ class Source(BaseSource):
             "például „Ady Endre utca”: ettől jelennek meg a vegyes hulladék dátumai, "
             "a legtöbb utcánál pedig a szelektív és a zöldhulladék dátumai is. A "
             "jegyzék a családi házak napjait tartalmazza; a társasházaktól gyakrabban "
-            "szállítanak, ezeket a forrás nem kezeli. Lentihez a Lenti Hulladékkezelő "
-            "Kft. forrását válaszd." + PROVIDER_FINDER["hu"]
+            "szállítanak, ezeket a forrás nem kezeli." + PROVIDER_FINDER["hu"]
         ),
     }
 
-    retrieve = retrievers.FanOutRetriever(
-        prepare=retrievers.Lookup(_CALENDARS_URL, pick=_calendars),
-        targets=lambda source, urls: urls,
-        fetch=retrievers.Request(lambda url, urls, **_: url),
+    retrieve = zalaispa.MergedCalendarsRetriever(
+        (_CALENDARS_URL, _zkn_calendars),
+        (zalaispa.CALENDARS_URL, zalaispa.listed_calendars),
     )
     parse = grid.GridCalendarParser(street="street", house_number="house_number")
     transform = ICSTransformer(

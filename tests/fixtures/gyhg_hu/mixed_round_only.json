@@ -1,0 +1,27 @@
+{
+  "recorded_at": "2026-12-31",
+  "interactions": [
+    {
+      "key": "GET https://gyhg.bluespot.hu/api/get_schedule aaf8fdf02d",
+      "method": "GET",
+      "url": "https://gyhg.bluespot.hu/api/get_schedule",
+      "final_url": "https://gyhg.bluespot.hu/api/get_schedule?city_name=P%C3%A9r&street=Pet%C5%91fi+S%C3%A1ndor+utca&house_number=1",
+      "body": "{\"params\":[[\"city_name\",\"P\u00e9r\"],[\"house_number\",\"1\"],[\"street\",\"Pet\u0151fi S\u00e1ndor utca\"]]}",
+      "status": 200,
+      "encoding": "utf-8",
+      "headers": {
+        "connection": "close",
+        "content-length": "241",
+        "cache-control": "no-cache, private",
+        "content-encoding": "gzip",
+        "content-type": "application/json",
+        "date": "Thu, 31 Dec 2026 21:04:30 GMT",
+        "server": "Apache/2.4.72 (Debian)",
+        "vary": "Accept-Encoding",
+        "x-ratelimit-limit": "60",
+        "x-ratelimit-remaining": "57"
+      },
+      "content_b64": "eyJkYXRhIjp7ImJpbyI6bnVsbCwibWl4ZWQiOlsiMjAyNi0xMi0wMyIsIjIwMjYtMTItMTAiLCIyMDI2LTEyLTE3IiwiMjAyNi0xMi0yNCIsIjIwMjYtMTItMzEiLCIyMDI3LTAxLTA3IiwiMjAyNy0wMS0xNCIsIjIwMjctMDEtMjEiLCIyMDI3LTAxLTI4IiwiMjAyNy0wMi0wNCIsIjIwMjctMDItMTEiLCIyMDI3LTAyLTE4IiwiMjAyNy0wMi0yNSIsIjIwMjctMDMtMDQiLCIyMDI3LTAzLTExIiwiMjAyNy0wMy0xOCIsIjIwMjctMDMtMjUiLCIyMDI3LTA0LTAxIiwiMjAyNy0wNC0wOCIsIjIwMjctMDQtMTUiLCIyMDI3LTA0LTIyIiwiMjAyNy0wNC0yOSIsIjIwMjctMDUtMDYiLCIyMDI3LTA1LTEzIiwiMjAyNy0wNS0yMCIsIjIwMjctMDUtMjciLCIyMDI3LTA2LTAzIiwiMjAyNy0wNi0xMCIsIjIwMjctMDYtMTciLCIyMDI3LTA2LTI0IiwiMjAyNy0wNy0wMSIsIjIwMjctMDctMDgiLCIyMDI3LTA3LTE1IiwiMjAyNy0wNy0yMiIsIjIwMjctMDctMjkiLCIyMDI3LTA4LTA1IiwiMjAyNy0wOC0xMiIsIjIwMjctMDgtMTkiLCIyMDI3LTA4LTI2IiwiMjAyNy0wOS0wMiIsIjIwMjctMDktMDkiLCIyMDI3LTA5LTE2IiwiMjAyNy0wOS0yMyIsIjIwMjctMDktMzAiLCIyMDI3LTEwLTA3IiwiMjAyNy0xMC0xNCIsIjIwMjctMTAtMjEiLCIyMDI3LTEwLTI4IiwiMjAyNy0xMS0wNCIsIjIwMjctMTEtMTEiLCIyMDI3LTExLTE4IiwiMjAyNy0xMS0yNSIsIjIwMjctMTItMDIiLCIyMDI3LTEyLTA5IiwiMjAyNy0xMi0xNiIsIjIwMjctMTItMjMiLCIyMDI3LTEyLTMwIl0sImxlZnRvdmVyIjpudWxsLCJyZWN5Y2xlIjpudWxsfX0="
+    }
+  ]
+}

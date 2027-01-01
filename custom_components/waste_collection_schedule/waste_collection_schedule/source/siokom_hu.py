@@ -25,6 +25,21 @@ _TYPE_VALUE_MAP = {
     hu.BULKY: wt.BULKY_WASTE,
 }
 
+#: Tamási's one calendar gives each of its districts its own weekday.
+_SPLIT_AREAS = {"Tamási": ("Tamási DNY-ÉNY", "Tamási DK-ÉK", "Tamási-Fornád")}
+
+
+def _district(area: str, **_: Any) -> str | None:
+    """The district of a split settlement that ``area`` names."""
+    wanted = hu.fold(area)
+    matches = [
+        district
+        for districts in _SPLIT_AREAS.values()
+        for district in districts
+        if wanted in hu.fold(district)
+    ]
+    return matches[0] if len(matches) == 1 else None
+
 
 def _is_calendar_href(href: str) -> bool:
     folded = hu.fold(unquote(href))
@@ -49,8 +64,9 @@ def _absolute_url(href: str) -> str:
 def _calendars(html: str) -> list[tuple[str, str]]:
     """(area label, calendar URL) pairs of the járatterv page.
 
-    The page often splits the download icon and the settlement name into
-    sibling anchors of one table row; the PDF href may sit on either one.
+    Settlements are listed in a table and in a bulleted list. Both often split
+    the download icon and the name into sibling anchors. The PDF href may sit on
+    either one, and where both have one the icon's can be another calendar.
     """
     soup = BeautifulSoup(html, "html.parser")
     found: list[tuple[str, str]] = []
@@ -61,17 +77,18 @@ def _calendars(html: str) -> list[tuple[str, str]]:
         if not label or not href or not _is_calendar_href(href):
             return
         url = _absolute_url(href)
-        key = (hu.fold(label), url)
-        if key not in seen:
-            seen.add(key)
-            found.append((label, url))
+        for name in _SPLIT_AREAS.get(label, (label,)):
+            key = (hu.fold(name), url)
+            if key not in seen:
+                seen.add(key)
+                found.append((name, url))
 
-    for row in soup.select("table tr"):
-        hrefs = [
-            a.get("href") or ""
-            for a in row.find_all("a")
-            if _is_calendar_href(a.get("href") or "")
+    for row in soup.select("table tr, li"):
+        anchors = [
+            a for a in row.find_all("a") if _is_calendar_href(a.get("href") or "")
         ]
+        # The captioned link first: an icon beside it may point elsewhere.
+        hrefs = [a["href"] for a in sorted(anchors, key=lambda a: not _anchor_label(a))]
         if not hrefs:
             continue
         labels = [
@@ -144,6 +161,8 @@ class Source(BaseSource):
         "Zamárdi vasúttól délre": {"area": "Zamárdi vasúttól délre"},
         "Kötcse": {"area": "Kötcse"},
         "Enying": {"area": "Enying"},
+        "Értény": {"area": "Értény"},
+        "Tamási-Fornád": {"area": "Tamási-Fornád"},
     }
 
     PARAMS = (text_field("area", "Settlement / district"),)
@@ -154,14 +173,16 @@ class Source(BaseSource):
             "district name exactly as listed (e.g. 'Balatonvilágos', "
             "'Siófok Cs-v', 'Zamárdi Kőhegy'). Use the short name, not the "
             "neighbourhood description under Siófok rows. There is no street "
-            "selector." + PROVIDER_FINDER["en"]
+            "selector. Tamási has three districts: enter 'Tamási DNY-ÉNY', "
+            "'Tamási DK-ÉK' or 'Tamási-Fornád'." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "Nyisd meg a https://www.siokom.hu/jaratterv/ oldalt, és a település vagy "
             "a körzet nevét pontosan úgy másold át, ahogy ott szerepel, például "
             "„Balatonvilágos”, „Siófok Cs-v” vagy „Zamárdi Kőhegy”. A rövid nevet írd "
             "be, ne a siófoki sorok alatti leírást a városrészekről. Utcát nem kell "
-            "megadnod." + PROVIDER_FINDER["hu"]
+            "megadnod. Tamásiban három körzet van: „Tamási DNY-ÉNY”, „Tamási DK-ÉK” "
+            "vagy „Tamási-Fornád”." + PROVIDER_FINDER["hu"]
         ),
     }
 
@@ -177,5 +198,6 @@ class Source(BaseSource):
         skip=r"gyűjtés:|gyűjtésbe|gyűjtést|anyagok|például|tájékoztató",
         max_row_length=220,
         bulky=True,
+        district=_district,
     )
     transform = ICSTransformer(type_value_map=_TYPE_VALUE_MAP)

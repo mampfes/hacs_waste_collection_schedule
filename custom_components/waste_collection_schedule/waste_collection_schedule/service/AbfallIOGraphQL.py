@@ -55,6 +55,8 @@ _ORIGIN_BY_KEY = {
     "76bdaac8568082d77e7a90cb41129f9b": "https://www.awb-bb.de",
     # Landkreis Bayreuth
     "41cec8bb0482f3002c699cc11a9ea678": "https://www.landkreis-bayreuth.de",
+    # https://www.remondis-entsorgung.de/wir-in-ihrer-naehe/remondis-im-rheinland/abfuhrplaene-und-ausgabestellen/
+    "1f4b995923bf4672893a59abbdd84b16": "https://www.remondis-entsorgung.de",
 }
 
 

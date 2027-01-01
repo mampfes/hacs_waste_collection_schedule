@@ -171,7 +171,10 @@ class Source(BaseSource):
         "en": (
             "Fill in Town, Street, House number and District and press confirm. "
             "If any other field is required, the error will list the available "
-            "options as suggestions. If your Town is not found, you might need "
+            "options as suggestions. Where a street has separate single-family "
+            "and multi-family schedules, set Additional Sides Matcher to "
+            "'Zabudowa jednorodzinna' or 'Zabudowa wielorodzinna'. "
+            "If your Town is not found, you might need "
             "to provide the App argument (see the linked documentation below for "
             "a list of towns with their corresponding App argument). "
             "For Legnica, select the Legnica provider or set App to legnica."
@@ -225,11 +228,19 @@ class Source(BaseSource):
             "house_number": "1",
             "district": "Zawiercie",
         },
-        "Case for multi id separated with comma": {
+        "Zabrze, Leśna 1 (single-family)": {
             "town": "Zabrze",
             "street": "Leśna",
             "district": "Zabrze",
             "house_number": "1",
+            "additional_sides_matcher": "Zabudowa jednorodzinna",
+        },
+        "Zabrze, Leśna 1 (multi-family)": {
+            "town": "Zabrze",
+            "street": "Leśna",
+            "district": "Zabrze",
+            "house_number": "1",
+            "additional_sides_matcher": "Zabudowa wielorodzinna",
         },
         "Case for multiple schedules for the same house": {
             "town": "Nadolice Wielkie",
@@ -288,6 +299,13 @@ class Source(BaseSource):
     }
 
     ERROR_TEST_CASES: ClassVar[dict] = {
+        # One street, two housing types: never merge them silently.
+        "Missing housing type": {
+            "town": "Zabrze",
+            "street": "Leśna",
+            "district": "Zabrze",
+            "house_number": "1",
+        },
         # Częstochowa used to offer these choices and now has a single schedule.
         "Outdated sides matcher": {
             "town": "Częstochowa",
