@@ -8228,6 +8228,29 @@
         },
         "data_description": {}
       },
+      "args_provas_dk": {
+        "title": "Configurazione Sorgente",
+        "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "address": "Indirizzo"
+        },
+        "data_description": {
+          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
+          "address": "Il vostro indirizzo completo."
+        }
+      },
+      "reconfigure_provas_dk": {
+        "title": "Riconfigurazione Sorgente",
+        "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Per maggiori informazioni: {docs_url}.",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "address": "Indirizzo"
+        },
+        "data_description": {
+          "address": "Il vostro indirizzo completo."
+        }
+      },
       "args_renodjurs_dk": {
         "title": "Configurazione Sorgente",
         "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
@@ -22413,35 +22436,6 @@
           "postcode": "Il vostro codice postale (CAP)."
         }
       },
-      "args_afvalstoffendienst_nl": {
-        "title": "Configurazione Sorgente",
-        "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
-        "data": {
-          "calendar_title": "Nome Calendario",
-          "addition": "Addition",
-          "house_number": "Numero civico",
-          "postcode": "CAP"
-        },
-        "data_description": {
-          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
-          "house_number": "Il vostro numero civico.",
-          "postcode": "Il vostro codice postale (CAP)."
-        }
-      },
-      "reconfigure_afvalstoffendienst_nl": {
-        "title": "Riconfigurazione Sorgente",
-        "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Per maggiori informazioni: {docs_url}.",
-        "data": {
-          "calendar_title": "Nome Calendario",
-          "addition": "Addition",
-          "house_number": "Numero civico",
-          "postcode": "CAP"
-        },
-        "data_description": {
-          "house_number": "Il vostro numero civico.",
-          "postcode": "Il vostro codice postale (CAP)."
-        }
-      },
       "args_hvcgroep_nl": {
         "title": "Configurazione Sorgente",
         "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
@@ -22473,6 +22467,35 @@
         "data_description": {
           "house_number": "Il vostro numero civico.",
           "postal_code": "Il vostro codice postale (CAP)."
+        }
+      },
+      "args_afvalstoffendienst_nl": {
+        "title": "Configurazione Sorgente",
+        "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "addition": "Addition",
+          "house_number": "Numero civico",
+          "postcode": "CAP"
+        },
+        "data_description": {
+          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
+          "house_number": "Il vostro numero civico.",
+          "postcode": "Il vostro codice postale (CAP)."
+        }
+      },
+      "reconfigure_afvalstoffendienst_nl": {
+        "title": "Riconfigurazione Sorgente",
+        "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Per maggiori informazioni: {docs_url}.",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "addition": "Addition",
+          "house_number": "Numero civico",
+          "postcode": "CAP"
+        },
+        "data_description": {
+          "house_number": "Il vostro numero civico.",
+          "postcode": "Il vostro codice postale (CAP)."
         }
       },
       "args_burgerportaal_nl": {
@@ -27749,6 +27772,33 @@
           "municipality": "Il nome del vostro comune, come indicato sul sito del fornitore."
         }
       },
+      "args_openerz_metaodi_ch": {
+        "title": "Configurazione Sorgente",
+        "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "area": "Area",
+          "region": "Regione",
+          "zip": "CAP"
+        },
+        "data_description": {
+          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
+          "zip": "Il vostro codice postale (CAP)."
+        }
+      },
+      "reconfigure_openerz_metaodi_ch": {
+        "title": "Riconfigurazione Sorgente",
+        "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Per maggiori informazioni: {docs_url}.",
+        "data": {
+          "calendar_title": "Nome Calendario",
+          "area": "Area",
+          "region": "Regione",
+          "zip": "CAP"
+        },
+        "data_description": {
+          "zip": "Il vostro codice postale (CAP)."
+        }
+      },
       "args_zab_ch": {
         "title": "Configurazione Sorgente",
         "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
@@ -27795,33 +27845,6 @@
           "zone": "Zona"
         },
         "data_description": {}
-      },
-      "args_openerz_metaodi_ch": {
-        "title": "Configurazione Sorgente",
-        "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Maggiori informazioni: {docs_url}.",
-        "data": {
-          "calendar_title": "Nome Calendario",
-          "area": "Area",
-          "region": "Regione",
-          "zip": "CAP"
-        },
-        "data_description": {
-          "calendar_title": "Puoi cambiare il nome del calendario della raccolta dei rifiuti, altrimenti di default verra' utilizzato il nome del tuo fornitore di servizi.",
-          "zip": "Il vostro codice postale (CAP)."
-        }
-      },
-      "reconfigure_openerz_metaodi_ch": {
-        "title": "Riconfigurazione Sorgente",
-        "description": "Compila i campi per ottenere le informazioni sul tuo servizio di raccolta. {howto}Per maggiori informazioni: {docs_url}.",
-        "data": {
-          "calendar_title": "Nome Calendario",
-          "area": "Area",
-          "region": "Regione",
-          "zip": "CAP"
-        },
-        "data_description": {
-          "zip": "Il vostro codice postale (CAP)."
-        }
       },
       "args_kvatg_ch": {
         "title": "Configurazione Sorgente",

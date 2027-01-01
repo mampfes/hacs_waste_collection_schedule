@@ -8228,6 +8228,29 @@
         },
         "data_description": {}
       },
+      "args_provas_dk": {
+        "title": "Konfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "address": "Helbidea"
+        },
+        "data_description": {
+          "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
+          "address": "Zure helbide osoa."
+        }
+      },
+      "reconfigure_provas_dk": {
+        "title": "Birkonfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "address": "Helbidea"
+        },
+        "data_description": {
+          "address": "Zure helbide osoa."
+        }
+      },
       "args_renodjurs_dk": {
         "title": "Konfiguratu iturria",
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
@@ -22413,35 +22436,6 @@
           "postcode": "Zure posta-kodea."
         }
       },
-      "args_afvalstoffendienst_nl": {
-        "title": "Konfiguratu iturria",
-        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
-        "data": {
-          "calendar_title": "Egutegiaren izenburua",
-          "addition": "Addition",
-          "house_number": "Etxe-zenbakia",
-          "postcode": "Posta-kodea"
-        },
-        "data_description": {
-          "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
-          "house_number": "Zure etxearen zenbakia.",
-          "postcode": "Zure posta-kodea."
-        }
-      },
-      "reconfigure_afvalstoffendienst_nl": {
-        "title": "Birkonfiguratu iturria",
-        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
-        "data": {
-          "calendar_title": "Egutegiaren izenburua",
-          "addition": "Addition",
-          "house_number": "Etxe-zenbakia",
-          "postcode": "Posta-kodea"
-        },
-        "data_description": {
-          "house_number": "Zure etxearen zenbakia.",
-          "postcode": "Zure posta-kodea."
-        }
-      },
       "args_hvcgroep_nl": {
         "title": "Konfiguratu iturria",
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
@@ -22473,6 +22467,35 @@
         "data_description": {
           "house_number": "Zure etxearen zenbakia.",
           "postal_code": "Zure posta-kodea."
+        }
+      },
+      "args_afvalstoffendienst_nl": {
+        "title": "Konfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "addition": "Addition",
+          "house_number": "Etxe-zenbakia",
+          "postcode": "Posta-kodea"
+        },
+        "data_description": {
+          "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
+          "house_number": "Zure etxearen zenbakia.",
+          "postcode": "Zure posta-kodea."
+        }
+      },
+      "reconfigure_afvalstoffendienst_nl": {
+        "title": "Birkonfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "addition": "Addition",
+          "house_number": "Etxe-zenbakia",
+          "postcode": "Posta-kodea"
+        },
+        "data_description": {
+          "house_number": "Zure etxearen zenbakia.",
+          "postcode": "Zure posta-kodea."
         }
       },
       "args_burgerportaal_nl": {
@@ -27749,6 +27772,33 @@
           "municipality": "Zure udalerriaren izena, hornitzailearen webgunean agertzen den bezala."
         }
       },
+      "args_openerz_metaodi_ch": {
+        "title": "Konfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "area": "Area",
+          "region": "Eskualdea",
+          "zip": "Posta-kodea"
+        },
+        "data_description": {
+          "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
+          "zip": "Zure posta-kodea."
+        }
+      },
+      "reconfigure_openerz_metaodi_ch": {
+        "title": "Birkonfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "area": "Area",
+          "region": "Eskualdea",
+          "zip": "Posta-kodea"
+        },
+        "data_description": {
+          "zip": "Zure posta-kodea."
+        }
+      },
       "args_zab_ch": {
         "title": "Konfiguratu iturria",
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
@@ -27795,33 +27845,6 @@
           "zone": "Eremua"
         },
         "data_description": {}
-      },
-      "args_openerz_metaodi_ch": {
-        "title": "Konfiguratu iturria",
-        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
-        "data": {
-          "calendar_title": "Egutegiaren izenburua",
-          "area": "Area",
-          "region": "Eskualdea",
-          "zip": "Posta-kodea"
-        },
-        "data_description": {
-          "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
-          "zip": "Zure posta-kodea."
-        }
-      },
-      "reconfigure_openerz_metaodi_ch": {
-        "title": "Birkonfiguratu iturria",
-        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
-        "data": {
-          "calendar_title": "Egutegiaren izenburua",
-          "area": "Area",
-          "region": "Eskualdea",
-          "zip": "Posta-kodea"
-        },
-        "data_description": {
-          "zip": "Zure posta-kodea."
-        }
       },
       "args_kvatg_ch": {
         "title": "Konfiguratu iturria",

@@ -8226,6 +8226,29 @@
         },
         "data_description": {}
       },
+      "args_provas_dk": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "address": "Naslov"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
+          "address": "Vaš celoten naslov."
+        }
+      },
+      "reconfigure_provas_dk": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "address": "Naslov"
+        },
+        "data_description": {
+          "address": "Vaš celoten naslov."
+        }
+      },
       "args_renodjurs_dk": {
         "title": "Configure Source",
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
@@ -22411,35 +22434,6 @@
           "postcode": "Vaša poštna številka."
         }
       },
-      "args_afvalstoffendienst_nl": {
-        "title": "Configure Source",
-        "description": "Configure your service provider. {howto}More details: {docs_url}.",
-        "data": {
-          "calendar_title": "Calendar Title",
-          "addition": "Addition",
-          "house_number": "Hišna številka",
-          "postcode": "Poštna številka"
-        },
-        "data_description": {
-          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
-          "house_number": "Vaša hišna številka.",
-          "postcode": "Vaša poštna številka."
-        }
-      },
-      "reconfigure_afvalstoffendienst_nl": {
-        "title": "Reconfigure Source",
-        "description": "Configure your service provider. {howto}More details: {docs_url}.",
-        "data": {
-          "calendar_title": "Calendar Title",
-          "addition": "Addition",
-          "house_number": "Hišna številka",
-          "postcode": "Poštna številka"
-        },
-        "data_description": {
-          "house_number": "Vaša hišna številka.",
-          "postcode": "Vaša poštna številka."
-        }
-      },
       "args_hvcgroep_nl": {
         "title": "Configure Source",
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
@@ -22471,6 +22465,35 @@
         "data_description": {
           "house_number": "Vaša hišna številka.",
           "postal_code": "Vaša poštna številka."
+        }
+      },
+      "args_afvalstoffendienst_nl": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "addition": "Addition",
+          "house_number": "Hišna številka",
+          "postcode": "Poštna številka"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
+          "house_number": "Vaša hišna številka.",
+          "postcode": "Vaša poštna številka."
+        }
+      },
+      "reconfigure_afvalstoffendienst_nl": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "addition": "Addition",
+          "house_number": "Hišna številka",
+          "postcode": "Poštna številka"
+        },
+        "data_description": {
+          "house_number": "Vaša hišna številka.",
+          "postcode": "Vaša poštna številka."
         }
       },
       "args_burgerportaal_nl": {
@@ -27747,6 +27770,33 @@
           "municipality": "Ime vaše občine, kot je prikazano na spletni strani ponudnika."
         }
       },
+      "args_openerz_metaodi_ch": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "area": "Area",
+          "region": "Regija",
+          "zip": "Poštna številka"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
+          "zip": "Vaša poštna številka."
+        }
+      },
+      "reconfigure_openerz_metaodi_ch": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "area": "Area",
+          "region": "Regija",
+          "zip": "Poštna številka"
+        },
+        "data_description": {
+          "zip": "Vaša poštna številka."
+        }
+      },
       "args_zab_ch": {
         "title": "Configure Source",
         "description": "Configure your service provider. {howto}More details: {docs_url}.",
@@ -27793,33 +27843,6 @@
           "zone": "Cona"
         },
         "data_description": {}
-      },
-      "args_openerz_metaodi_ch": {
-        "title": "Configure Source",
-        "description": "Configure your service provider. {howto}More details: {docs_url}.",
-        "data": {
-          "calendar_title": "Calendar Title",
-          "area": "Area",
-          "region": "Regija",
-          "zip": "Poštna številka"
-        },
-        "data_description": {
-          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
-          "zip": "Vaša poštna številka."
-        }
-      },
-      "reconfigure_openerz_metaodi_ch": {
-        "title": "Reconfigure Source",
-        "description": "Configure your service provider. {howto}More details: {docs_url}.",
-        "data": {
-          "calendar_title": "Calendar Title",
-          "area": "Area",
-          "region": "Regija",
-          "zip": "Poštna številka"
-        },
-        "data_description": {
-          "zip": "Vaša poštna številka."
-        }
       },
       "args_kvatg_ch": {
         "title": "Configure Source",

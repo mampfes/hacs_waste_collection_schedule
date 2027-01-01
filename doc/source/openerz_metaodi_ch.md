@@ -4,7 +4,7 @@
 
 Support for schedules provided by [OpenERZ](https://openerz.metaodi.ch).
 
-Source for collection calendars published through the OpenERZ API (Zürich and partner municipalities).
+Source for collection calendars published through the OpenERZ API (Zürich and about 950 other municipalities).
 
 ## Configuration via configuration.yaml
 

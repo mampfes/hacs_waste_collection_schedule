@@ -2049,6 +2049,14 @@
     },
     "urls": {}
   },
+  "provas_dk": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/provas_dk.md",
+    "howto": {
+      "da": "Indtast adressen, som https://provas-portal.wastehero.io skriver den, f.eks. \"Rådhuscentret 6, 6500 Vojens\".",
+      "en": "Enter your address the way https://provas-portal.wastehero.io writes it, e.g. \"Rådhuscentret 6, 6500 Vojens\"."
+    },
+    "urls": {}
+  },
   "renodjurs_dk": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/renodjurs_dk.md",
     "howto": {
@@ -4723,8 +4731,8 @@
   "zhk_hu": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/zhk_hu.md",
     "howto": {
-      "en": "Enter your settlement as listed under 'Hulladéknaptár kereső' on https://zhk.hu (accents optional, e.g. 'Abaújalpár'). Leave 'Street' empty except in Encs, Sárospatak, Sátoraljaújhely, Szerencs, Taktaharkány, Tiszalúc and Tiszaújváros: there enter your street as listed at the bottom of the calendar, e.g. 'Béke út'. If a street is listed on two days, add yours in brackets, e.g. 'Rákóczi utca (kedd)'; the error message lists the choices.\n\nNot sure that this is your provider? Look it up by your settlement: https://mohu.hu/hu/teruleti-szolgaltato-kereso",
-      "hu": "A települést úgy írd be, ahogy a https://zhk.hu oldalon a „Hulladéknaptár kereső” listájában szerepel (az ékezetek elhagyhatók), például „Abaújalpár”. Az „Utca” mezőt csak Encsen, Sárospatakon, Sátoraljaújhelyen, Szerencsen, Taktaharkányban, Tiszalúcon és Tiszaújvárosban töltsd ki, úgy, ahogy az utca a naptár alján szerepel, például „Béke út”. Ha az utca két napnál is szerepel, írd mögé zárójelben a tiédet, például „Rákóczi utca (kedd)”; a választható napokat a hibaüzenet felsorolja.\n\nNem vagy biztos benne, hogy ez a szolgáltatód? Keresd meg a településed alapján: https://mohu.hu/hu/teruleti-szolgaltato-kereso"
+      "en": "Enter your settlement as listed under 'Hulladéknaptár' on https://zhk.hu (accents optional, e.g. 'Abaújalpár'). Leave 'Street' empty except in Encs, Sárospatak, Sátoraljaújhely, Szerencs, Taktaharkány, Tiszalúc and Tiszaújváros: there enter your street as listed at the bottom of the calendar, e.g. 'Béke út'. If a street is listed on two days, add yours in brackets, e.g. 'Rákóczi utca (kedd)'; the error message lists the choices.\n\nNot sure that this is your provider? Look it up by your settlement: https://mohu.hu/hu/teruleti-szolgaltato-kereso",
+      "hu": "A települést úgy írd be, ahogy a https://zhk.hu oldalon a „Hulladéknaptár” listájában szerepel (az ékezetek elhagyhatók), például „Abaújalpár”. Az „Utca” mezőt csak Encsen, Sárospatakon, Sátoraljaújhelyen, Szerencsen, Taktaharkányban, Tiszalúcon és Tiszaújvárosban töltsd ki, úgy, ahogy az utca a naptár alján szerepel, például „Béke út”. Ha az utca két napnál is szerepel, írd mögé zárójelben a tiédet, például „Rákóczi utca (kedd)”; a választható napokat a hibaüzenet felsorolja.\n\nNem vagy biztos benne, hogy ez a szolgáltatód? Keresd meg a településed alapján: https://mohu.hu/hu/teruleti-szolgaltato-kereso"
     },
     "urls": {}
   },
@@ -5273,18 +5281,18 @@
     },
     "urls": {}
   },
-  "afvalstoffendienst_nl": {
-    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/afvalstoffendienst_nl.md",
-    "howto": {
-      "en": "Enter the postcode, house number and (optional) addition of your home address."
-    },
-    "urls": {}
-  },
   "hvcgroep_nl": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/hvcgroep_nl.md",
     "howto": {
       "en": "Reinis is no longer available here: its old address API was shut down. Use the generic `ics` source with the per-address subscription link from https://reinis.nl/kalender (`Abonneer op de ophaalkalender`) instead.",
       "nl": "Reinis is hier niet meer beschikbaar: de oude adres-API is uitgeschakeld. Gebruik in plaats daarvan de generieke `ics`-bron met de abonnementslink per adres van https://reinis.nl/kalender (`Abonneer op de ophaalkalender`)."
+    },
+    "urls": {}
+  },
+  "afvalstoffendienst_nl": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/afvalstoffendienst_nl.md",
+    "howto": {
+      "en": "Enter the postcode, house number and (optional) addition of your home address."
     },
     "urls": {}
   },
@@ -6659,6 +6667,15 @@
     "howto": {},
     "urls": {}
   },
+  "openerz_metaodi_ch": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/openerz_metaodi_ch.md",
+    "howto": {
+      "de": "Wählen Sie Ihre Region. Geben Sie eine Postleitzahl ein, wenn die Region eine verwendet (zum Beispiel Zürich); bei Regionen ohne Postleitzahl wie Basel oder St. Gallen lassen Sie das Feld leer. Anschließend wählen Sie ein Sammelgebiet, falls die Region welche anbietet — das Feld entfällt, wenn die API keines listet.",
+      "en": "Select your region. Enter a postcode if the region uses one (for example Zürich); leave it empty for regions that do not, such as Basel or St. Gallen. Then pick a collection area if the region has any — the field is skipped when the API lists none.",
+      "fr": "Sélectionnez votre région. Saisissez un code postal si la région en utilise un (comme Zurich) ; laissez le champ vide pour les régions sans code postal, comme Bâle ou Saint-Gall. Choisissez ensuite une zone de collecte si la région en propose — le champ est masqué lorsque l'API n'en liste aucune."
+    },
+    "urls": {}
+  },
   "zab_ch": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/zab_ch.md",
     "howto": {},
@@ -6671,15 +6688,6 @@
       "en": "The zone/area within Aarberg, e.g. Aarberg, Grafenmoos, Leimern, Mülital, Spins, Zälgli.",
       "fr": "La zone à Aarberg, par exemple Aarberg, Grafenmoos, Leimern, Mülital, Spins, Zälgli.",
       "it": "La zona ad Aarberg, ad esempio Aarberg, Grafenmoos, Leimern, Mülital, Spins, Zälgli."
-    },
-    "urls": {}
-  },
-  "openerz_metaodi_ch": {
-    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/openerz_metaodi_ch.md",
-    "howto": {
-      "de": "Wählen Sie Ihre Region. Geben Sie eine Postleitzahl ein, wenn die Region eine verwendet (zum Beispiel Zürich); bei Regionen ohne Postleitzahl wie Basel oder St. Gallen lassen Sie das Feld leer. Anschließend wählen Sie ein Sammelgebiet, falls die Region welche anbietet — das Feld entfällt, wenn die API keines listet.",
-      "en": "Select your region. Enter a postcode if the region uses one (for example Zürich); leave it empty for regions that do not, such as Basel or St. Gallen. Then pick a collection area if the region has any — the field is skipped when the API lists none.",
-      "fr": "Sélectionnez votre région. Saisissez un code postal si la région en utilise un (comme Zurich) ; laissez le champ vide pour les régions sans code postal, comme Bâle ou Saint-Gall. Choisissez ensuite une zone de collecte si la région en propose — le champ est masqué lorsque l'API n'en liste aucune."
     },
     "urls": {}
   },

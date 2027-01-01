@@ -8228,6 +8228,29 @@
         },
         "data_description": {}
       },
+      "args_provas_dk": {
+        "title": "Konfigurera källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "address": "Adress"
+        },
+        "data_description": {
+          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
+          "address": "Din fullständiga adress."
+        }
+      },
+      "reconfigure_provas_dk": {
+        "title": "Konfigurera om källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "address": "Adress"
+        },
+        "data_description": {
+          "address": "Din fullständiga adress."
+        }
+      },
       "args_renodjurs_dk": {
         "title": "Konfigurera källa",
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
@@ -22413,35 +22436,6 @@
           "postcode": "Ditt postnummer."
         }
       },
-      "args_afvalstoffendienst_nl": {
-        "title": "Konfigurera källa",
-        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalendernamn",
-          "addition": "Addition",
-          "house_number": "Husnummer",
-          "postcode": "Postnummer"
-        },
-        "data_description": {
-          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
-          "house_number": "Ditt husnummer.",
-          "postcode": "Ditt postnummer."
-        }
-      },
-      "reconfigure_afvalstoffendienst_nl": {
-        "title": "Konfigurera om källa",
-        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalendernamn",
-          "addition": "Addition",
-          "house_number": "Husnummer",
-          "postcode": "Postnummer"
-        },
-        "data_description": {
-          "house_number": "Ditt husnummer.",
-          "postcode": "Ditt postnummer."
-        }
-      },
       "args_hvcgroep_nl": {
         "title": "Konfigurera källa",
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
@@ -22473,6 +22467,35 @@
         "data_description": {
           "house_number": "Ditt husnummer.",
           "postal_code": "Ditt postnummer."
+        }
+      },
+      "args_afvalstoffendienst_nl": {
+        "title": "Konfigurera källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "addition": "Addition",
+          "house_number": "Husnummer",
+          "postcode": "Postnummer"
+        },
+        "data_description": {
+          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
+          "house_number": "Ditt husnummer.",
+          "postcode": "Ditt postnummer."
+        }
+      },
+      "reconfigure_afvalstoffendienst_nl": {
+        "title": "Konfigurera om källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "addition": "Addition",
+          "house_number": "Husnummer",
+          "postcode": "Postnummer"
+        },
+        "data_description": {
+          "house_number": "Ditt husnummer.",
+          "postcode": "Ditt postnummer."
         }
       },
       "args_burgerportaal_nl": {
@@ -27749,6 +27772,33 @@
           "municipality": "Namnet på din kommun, som det visas på leverantörens webbplats."
         }
       },
+      "args_openerz_metaodi_ch": {
+        "title": "Konfigurera källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "area": "Area",
+          "region": "Region",
+          "zip": "Postnummer"
+        },
+        "data_description": {
+          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
+          "zip": "Ditt postnummer."
+        }
+      },
+      "reconfigure_openerz_metaodi_ch": {
+        "title": "Konfigurera om källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "area": "Area",
+          "region": "Region",
+          "zip": "Postnummer"
+        },
+        "data_description": {
+          "zip": "Ditt postnummer."
+        }
+      },
       "args_zab_ch": {
         "title": "Konfigurera källa",
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
@@ -27795,33 +27845,6 @@
           "zone": "Zon"
         },
         "data_description": {}
-      },
-      "args_openerz_metaodi_ch": {
-        "title": "Konfigurera källa",
-        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalendernamn",
-          "area": "Area",
-          "region": "Region",
-          "zip": "Postnummer"
-        },
-        "data_description": {
-          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
-          "zip": "Ditt postnummer."
-        }
-      },
-      "reconfigure_openerz_metaodi_ch": {
-        "title": "Konfigurera om källa",
-        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalendernamn",
-          "area": "Area",
-          "region": "Region",
-          "zip": "Postnummer"
-        },
-        "data_description": {
-          "zip": "Ditt postnummer."
-        }
       },
       "args_kvatg_ch": {
         "title": "Konfigurera källa",

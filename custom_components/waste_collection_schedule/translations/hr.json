@@ -8228,6 +8228,29 @@
         },
         "data_description": {}
       },
+      "args_provas_dk": {
+        "title": "Konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "address": "Adresa"
+        },
+        "data_description": {
+          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
+          "address": "Vaša potpuna adresa."
+        }
+      },
+      "reconfigure_provas_dk": {
+        "title": "Ponovno konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "address": "Adresa"
+        },
+        "data_description": {
+          "address": "Vaša potpuna adresa."
+        }
+      },
       "args_renodjurs_dk": {
         "title": "Konfiguriraj izvor",
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
@@ -22413,35 +22436,6 @@
           "postcode": "Vaš poštanski broj."
         }
       },
-      "args_afvalstoffendienst_nl": {
-        "title": "Konfiguriraj izvor",
-        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
-        "data": {
-          "calendar_title": "Naziv kalendara",
-          "addition": "Addition",
-          "house_number": "Kućni broj",
-          "postcode": "Poštanski broj"
-        },
-        "data_description": {
-          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
-          "house_number": "Vaš kućni broj.",
-          "postcode": "Vaš poštanski broj."
-        }
-      },
-      "reconfigure_afvalstoffendienst_nl": {
-        "title": "Ponovno konfiguriraj izvor",
-        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
-        "data": {
-          "calendar_title": "Naziv kalendara",
-          "addition": "Addition",
-          "house_number": "Kućni broj",
-          "postcode": "Poštanski broj"
-        },
-        "data_description": {
-          "house_number": "Vaš kućni broj.",
-          "postcode": "Vaš poštanski broj."
-        }
-      },
       "args_hvcgroep_nl": {
         "title": "Konfiguriraj izvor",
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
@@ -22473,6 +22467,35 @@
         "data_description": {
           "house_number": "Vaš kućni broj.",
           "postal_code": "Vaš poštanski broj."
+        }
+      },
+      "args_afvalstoffendienst_nl": {
+        "title": "Konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "addition": "Addition",
+          "house_number": "Kućni broj",
+          "postcode": "Poštanski broj"
+        },
+        "data_description": {
+          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
+          "house_number": "Vaš kućni broj.",
+          "postcode": "Vaš poštanski broj."
+        }
+      },
+      "reconfigure_afvalstoffendienst_nl": {
+        "title": "Ponovno konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "addition": "Addition",
+          "house_number": "Kućni broj",
+          "postcode": "Poštanski broj"
+        },
+        "data_description": {
+          "house_number": "Vaš kućni broj.",
+          "postcode": "Vaš poštanski broj."
         }
       },
       "args_burgerportaal_nl": {
@@ -27749,6 +27772,33 @@
           "municipality": "Naziv vaše općine, kako je naveden na web-stranici pružatelja usluge."
         }
       },
+      "args_openerz_metaodi_ch": {
+        "title": "Konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "area": "Area",
+          "region": "Regija",
+          "zip": "Poštanski broj"
+        },
+        "data_description": {
+          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
+          "zip": "Vaš poštanski broj."
+        }
+      },
+      "reconfigure_openerz_metaodi_ch": {
+        "title": "Ponovno konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "area": "Area",
+          "region": "Regija",
+          "zip": "Poštanski broj"
+        },
+        "data_description": {
+          "zip": "Vaš poštanski broj."
+        }
+      },
       "args_zab_ch": {
         "title": "Konfiguriraj izvor",
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
@@ -27795,33 +27845,6 @@
           "zone": "Zona"
         },
         "data_description": {}
-      },
-      "args_openerz_metaodi_ch": {
-        "title": "Konfiguriraj izvor",
-        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
-        "data": {
-          "calendar_title": "Naziv kalendara",
-          "area": "Area",
-          "region": "Regija",
-          "zip": "Poštanski broj"
-        },
-        "data_description": {
-          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
-          "zip": "Vaš poštanski broj."
-        }
-      },
-      "reconfigure_openerz_metaodi_ch": {
-        "title": "Ponovno konfiguriraj izvor",
-        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
-        "data": {
-          "calendar_title": "Naziv kalendara",
-          "area": "Area",
-          "region": "Regija",
-          "zip": "Poštanski broj"
-        },
-        "data_description": {
-          "zip": "Vaš poštanski broj."
-        }
       },
       "args_kvatg_ch": {
         "title": "Konfiguriraj izvor",

@@ -8228,6 +8228,29 @@
         },
         "data_description": {}
       },
+      "args_provas_dk": {
+        "title": "Määritä lähde",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "address": "Osoite"
+        },
+        "data_description": {
+          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
+          "address": "Koko osoitteesi."
+        }
+      },
+      "reconfigure_provas_dk": {
+        "title": "Määritä lähde uudelleen",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "address": "Osoite"
+        },
+        "data_description": {
+          "address": "Koko osoitteesi."
+        }
+      },
       "args_renodjurs_dk": {
         "title": "Määritä lähde",
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
@@ -22418,35 +22441,6 @@
           "postcode": "Postinumerosi."
         }
       },
-      "args_afvalstoffendienst_nl": {
-        "title": "Määritä lähde",
-        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalenterin nimi",
-          "addition": "Addition",
-          "house_number": "Talon numero",
-          "postcode": "Postinumero"
-        },
-        "data_description": {
-          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
-          "house_number": "Talon numero.",
-          "postcode": "Postinumerosi."
-        }
-      },
-      "reconfigure_afvalstoffendienst_nl": {
-        "title": "Määritä lähde uudelleen",
-        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalenterin nimi",
-          "addition": "Addition",
-          "house_number": "Talon numero",
-          "postcode": "Postinumero"
-        },
-        "data_description": {
-          "house_number": "Talon numero.",
-          "postcode": "Postinumerosi."
-        }
-      },
       "args_hvcgroep_nl": {
         "title": "Määritä lähde",
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
@@ -22478,6 +22472,35 @@
         "data_description": {
           "house_number": "Talon numero.",
           "postal_code": "Postinumerosi."
+        }
+      },
+      "args_afvalstoffendienst_nl": {
+        "title": "Määritä lähde",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "addition": "Addition",
+          "house_number": "Talon numero",
+          "postcode": "Postinumero"
+        },
+        "data_description": {
+          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
+          "house_number": "Talon numero.",
+          "postcode": "Postinumerosi."
+        }
+      },
+      "reconfigure_afvalstoffendienst_nl": {
+        "title": "Määritä lähde uudelleen",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "addition": "Addition",
+          "house_number": "Talon numero",
+          "postcode": "Postinumero"
+        },
+        "data_description": {
+          "house_number": "Talon numero.",
+          "postcode": "Postinumerosi."
         }
       },
       "args_burgerportaal_nl": {
@@ -27754,6 +27777,33 @@
           "municipality": "Kuntasi nimi palveluntarjoajan verkkosivuston mukaisesti."
         }
       },
+      "args_openerz_metaodi_ch": {
+        "title": "Määritä lähde",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "area": "Area",
+          "region": "Alue",
+          "zip": "Postinumero"
+        },
+        "data_description": {
+          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
+          "zip": "Postinumerosi."
+        }
+      },
+      "reconfigure_openerz_metaodi_ch": {
+        "title": "Määritä lähde uudelleen",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "area": "Area",
+          "region": "Alue",
+          "zip": "Postinumero"
+        },
+        "data_description": {
+          "zip": "Postinumerosi."
+        }
+      },
       "args_zab_ch": {
         "title": "Määritä lähde",
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
@@ -27800,33 +27850,6 @@
           "zone": "Vyöhyke"
         },
         "data_description": {}
-      },
-      "args_openerz_metaodi_ch": {
-        "title": "Määritä lähde",
-        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalenterin nimi",
-          "area": "Area",
-          "region": "Alue",
-          "zip": "Postinumero"
-        },
-        "data_description": {
-          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
-          "zip": "Postinumerosi."
-        }
-      },
-      "reconfigure_openerz_metaodi_ch": {
-        "title": "Määritä lähde uudelleen",
-        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
-        "data": {
-          "calendar_title": "Kalenterin nimi",
-          "area": "Area",
-          "region": "Alue",
-          "zip": "Postinumero"
-        },
-        "data_description": {
-          "zip": "Postinumerosi."
-        }
       },
       "args_kvatg_ch": {
         "title": "Määritä lähde",

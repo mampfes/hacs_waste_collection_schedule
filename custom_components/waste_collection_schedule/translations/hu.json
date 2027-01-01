@@ -8228,6 +8228,29 @@
         },
         "data_description": {}
       },
+      "args_provas_dk": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "address": "Cím"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "address": "A teljes címed."
+        }
+      },
+      "reconfigure_provas_dk": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "address": "Cím"
+        },
+        "data_description": {
+          "address": "A teljes címed."
+        }
+      },
       "args_renodjurs_dk": {
         "title": "Forrás beállítása",
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
@@ -22413,35 +22436,6 @@
           "postcode": "Az irányítószámod."
         }
       },
-      "args_afvalstoffendienst_nl": {
-        "title": "Forrás beállítása",
-        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
-        "data": {
-          "calendar_title": "Naptár neve",
-          "addition": "Addition",
-          "house_number": "Házszám",
-          "postcode": "Irányítószám"
-        },
-        "data_description": {
-          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
-          "house_number": "A házszámod.",
-          "postcode": "Az irányítószámod."
-        }
-      },
-      "reconfigure_afvalstoffendienst_nl": {
-        "title": "Forrás újrakonfigurálása",
-        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
-        "data": {
-          "calendar_title": "Naptár neve",
-          "addition": "Addition",
-          "house_number": "Házszám",
-          "postcode": "Irányítószám"
-        },
-        "data_description": {
-          "house_number": "A házszámod.",
-          "postcode": "Az irányítószámod."
-        }
-      },
       "args_hvcgroep_nl": {
         "title": "Forrás beállítása",
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
@@ -22473,6 +22467,35 @@
         "data_description": {
           "house_number": "A házszámod.",
           "postal_code": "Az irányítószámod."
+        }
+      },
+      "args_afvalstoffendienst_nl": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "addition": "Addition",
+          "house_number": "Házszám",
+          "postcode": "Irányítószám"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "house_number": "A házszámod.",
+          "postcode": "Az irányítószámod."
+        }
+      },
+      "reconfigure_afvalstoffendienst_nl": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "addition": "Addition",
+          "house_number": "Házszám",
+          "postcode": "Irányítószám"
+        },
+        "data_description": {
+          "house_number": "A házszámod.",
+          "postcode": "Az irányítószámod."
         }
       },
       "args_burgerportaal_nl": {
@@ -27749,6 +27772,33 @@
           "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel."
         }
       },
+      "args_openerz_metaodi_ch": {
+        "title": "Forrás beállítása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "area": "Area",
+          "region": "Régió",
+          "zip": "Irányítószám"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "zip": "Az irányítószámod."
+        }
+      },
+      "reconfigure_openerz_metaodi_ch": {
+        "title": "Forrás újrakonfigurálása",
+        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "area": "Area",
+          "region": "Régió",
+          "zip": "Irányítószám"
+        },
+        "data_description": {
+          "zip": "Az irányítószámod."
+        }
+      },
       "args_zab_ch": {
         "title": "Forrás beállítása",
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
@@ -27795,33 +27845,6 @@
           "zone": "Zóna"
         },
         "data_description": {}
-      },
-      "args_openerz_metaodi_ch": {
-        "title": "Forrás beállítása",
-        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
-        "data": {
-          "calendar_title": "Naptár neve",
-          "area": "Area",
-          "region": "Régió",
-          "zip": "Irányítószám"
-        },
-        "data_description": {
-          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
-          "zip": "Az irányítószámod."
-        }
-      },
-      "reconfigure_openerz_metaodi_ch": {
-        "title": "Forrás újrakonfigurálása",
-        "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
-        "data": {
-          "calendar_title": "Naptár neve",
-          "area": "Area",
-          "region": "Régió",
-          "zip": "Irányítószám"
-        },
-        "data_description": {
-          "zip": "Az irányítószámod."
-        }
       },
       "args_kvatg_ch": {
         "title": "Forrás beállítása",
