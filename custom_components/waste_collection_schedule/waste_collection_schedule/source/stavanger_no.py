@@ -2,20 +2,12 @@ from typing import ClassVar, final
 
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import municipality, text_field
-from waste_collection_schedule.retrievers import HttpGetRetriever
-from waste_collection_schedule.service.Tommekalender import TommekalenderParser
+from waste_collection_schedule.config_params import street_address
+from waste_collection_schedule.service.Tommekalender import (
+    TommekalenderParser,
+    TommekalenderRetriever,
+)
 from waste_collection_schedule.transformers import RowTransformer
-
-# The calendar only answers to the municipality number. Any other value, including
-# the name it used to accept, is redirected to the address search page.
-_MUNICIPALITY_NUMBERS = {"stavanger": "1103"}
-
-
-def _municipality_number(value: str) -> str:
-    """Translate the municipality name; pass a number through unchanged."""
-    name = str(value).strip()
-    return _MUNICIPALITY_NUMBERS.get(name.casefold(), name)
 
 
 @final
@@ -37,44 +29,33 @@ class Source(BaseSource):
     ]
 
     TEST_CASES: ClassVar[dict] = {
-        "TestcaseI": {
-            "id": "57bf9d36-722e-400b-ae93-d80f8e354724",
-            "municipality": "Stavanger",
-            "gnumber": "57",
-            "bnumber": "922",
-            "snumber": "0",
-        },
-        "Municipality number": {
-            "id": "57bf9d36-722e-400b-ae93-d80f8e354724",
-            "municipality": "1103",
-            "gnumber": "57",
-            "bnumber": "922",
-            "snumber": "0",
-        },
+        "Kannikgata 26 A": {"address": "Kannikgata 26 A"},
     }
 
-    PARAMS = (
-        text_field("id", "Property id"),
-        municipality(),
-        text_field("gnumber", "Gårdsnummer"),
-        text_field("bnumber", "Bruksnummer"),
-        text_field("snumber", "Seksjonsnummer"),
-    )
+    PARAMS = (street_address(optional=True),)
+    HOWTO: ClassVar[dict] = {
+        "en": (
+            "Enter your street and house number, for example `Hafrsfjordgata 40`. "
+            "Existing configurations with `gnumber`, `bnumber` and `snumber` still work."
+        ),
+        "nb": (
+            "Skriv inn gateadressen din, for eksempel `Hafrsfjordgata 40`. "
+            "Eksisterende oppsett med `gnumber`, `bnumber` og `snumber` virker fortsatt."
+        ),
+    }
 
-    retrieve = HttpGetRetriever(
-        url=(
+    retrieve = TommekalenderRetriever(
+        calendar_url=(
             "https://www.stavanger.kommune.no/renovasjon-og-miljo/tommekalender/"
             "finn-kalender/show"
         ),
-        params=lambda id, municipality, gnumber, bnumber, snumber, **_: {
-            "ids": id,
-            "id": id,
-            "municipality": _municipality_number(municipality),
-            "gnumber": gnumber,
-            "bnumber": bnumber,
-            "snumber": snumber,
-        },
-        headers={"referer": "https://www.stavanger.kommune.no"},
+        search_url=(
+            "https://www.stavanger.kommune.no/api/renovasjonservice/"
+            "GroupedAddressSearch"
+        ),
+        municipality_number="1103",
+        # The page ignores the id, which older configurations also have.
+        property_params=("gnumber", "bnumber", "snumber"),
     )
     parse = TommekalenderParser()
     transform = RowTransformer(

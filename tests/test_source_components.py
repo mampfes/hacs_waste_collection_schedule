@@ -4273,7 +4273,7 @@ def test_okp_reports_a_page_that_is_not_the_overview(text):
 def test_tommekalender_parser_explains_underground_containers() -> None:
     from types import SimpleNamespace
 
-    from waste_collection_schedule.exceptions import SourceArgumentExceptionMultiple
+    from waste_collection_schedule.exceptions import SourceArgumentException
     from waste_collection_schedule.service.Tommekalender import TommekalenderParser
 
     response = SimpleNamespace(
@@ -4284,8 +4284,131 @@ def test_tommekalender_parser_explains_underground_containers() -> None:
         raise_for_status=lambda: None,
     )
 
-    with pytest.raises(SourceArgumentExceptionMultiple, match="underground"):
+    with pytest.raises(SourceArgumentException, match="underground") as error:
         TommekalenderParser()(response)
+    assert error.value.argument == "address"
+
+
+class _TommekalenderSite:
+    """A municipality site: literal address search plus one page per unit."""
+
+    def __init__(self, units, with_calendar=()):
+        self.units = [
+            dict(zip(("adresse", "gNr", "bNr", "sNr", "id"), unit, strict=True))
+            for unit in units
+        ]
+        self.with_calendar = with_calendar
+        self.pages: list[dict] = []
+
+    def get(self, url, params, timeout):
+        from types import SimpleNamespace
+
+        if url == "search":
+            term = params["address"].casefold()
+            hits = [u for u in self.units if term in u["adresse"].casefold()]
+            return SimpleNamespace(json=lambda: hits, raise_for_status=lambda: None)
+        self.pages.append(params)
+        row = '<tr class="waste-calendar__item">'
+        text = row if params.get("id") in self.with_calendar else "fant ingen"
+        return SimpleNamespace(text=text, raise_for_status=lambda: None)
+
+    def fetch(self, **params):
+        from types import SimpleNamespace
+
+        from waste_collection_schedule.service.Tommekalender import (
+            TommekalenderRetriever,
+        )
+
+        retrieve = TommekalenderRetriever(
+            calendar_url="page",
+            search_url="search",
+            municipality_number="1103",
+            property_params=("gnumber", "bnumber"),
+        )
+        return retrieve(SimpleNamespace(params=params, session=self))
+
+
+@pytest.mark.parametrize("typed", ["Gata 26a", "gata 26 A", "Gata 26A, 4020 Byen"])
+def test_tommekalender_address_uses_the_first_flat_with_a_calendar(typed) -> None:
+    site = _TommekalenderSite(
+        [
+            ("Gata 26A", "5", "7", "1", "shop"),
+            ("Gata 26A", "5", "7", "2", "flat"),
+            ("Gata 26A", "5", "7", "3", "other flat"),
+            ("Gata 26 B", "5", "7", "4", "next door"),
+        ],
+        with_calendar=("flat", "other flat", "next door"),
+    )
+
+    site.fetch(address=typed)
+
+    assert [page["id"] for page in site.pages] == ["shop", "flat"]
+    assert site.pages[-1] == {
+        "id": "flat",
+        "municipality": "1103",
+        "gnumber": "5",
+        "bnumber": "7",
+        "snumber": "2",
+    }
+
+
+def test_tommekalender_address_shared_by_properties_has_to_be_picked() -> None:
+    from waste_collection_schedule.exceptions import SourceArgAmbiguousWithSuggestions
+
+    site = _TommekalenderSite(
+        [("SOLHEIM", "218", "10", "0", "a"), ("SOLHEIM", "233", "15", "0", "b")],
+        with_calendar=("a", "b"),
+    )
+
+    with pytest.raises(SourceArgAmbiguousWithSuggestions) as error:
+        site.fetch(address="Solheim")
+    assert error.value.suggestions == ["SOLHEIM (218/10)", "SOLHEIM (233/15)"]
+
+    site.fetch(address="SOLHEIM (233/15)")
+    assert [page["id"] for page in site.pages] == ["b"]
+
+
+def test_tommekalender_unknown_number_suggests_the_street() -> None:
+    from waste_collection_schedule.exceptions import (
+        SourceArgumentNotFoundWithSuggestions,
+    )
+
+    site = _TommekalenderSite(
+        [("Gata 1", "5", "7", "0", "a"), ("Gata 2", "5", "8", "0", "b")]
+    )
+
+    with pytest.raises(SourceArgumentNotFoundWithSuggestions) as error:
+        site.fetch(address="Gata 99")
+    assert error.value.suggestions == ["Gata 1", "Gata 2"]
+
+
+@pytest.mark.parametrize(
+    ("stem", "sent"),
+    [
+        (
+            "stavanger_no",
+            {"municipality": "1103", "gnumber": 57, "bnumber": 922, "snumber": 0},
+        ),
+        ("sandnes_no", {"municipality": "1108", "id": "181e5aac"}),
+    ],
+)
+def test_tommekalender_sources_accept_the_params_that_predate_the_address(
+    stem, sent
+) -> None:
+    from waste_collection_schedule.exceptions import SourceArgumentRequired
+
+    source_class = import_module(f"waste_collection_schedule.source.{stem}").Source
+    source = source_class(
+        id="181e5aac", municipality="Stavanger", gnumber=57, bnumber=922, snumber=0
+    )
+    source._session = site = _TommekalenderSite([])
+    source.retrieve(source)
+    assert site.pages == [sent]
+
+    source = source_class(municipality="Stavanger")
+    with pytest.raises(SourceArgumentRequired) as error:
+        source.retrieve(source)
+    assert error.value.argument == "address"
 
 
 def test_recurring_from_anchor_advances_the_anchor_to_after() -> None:
