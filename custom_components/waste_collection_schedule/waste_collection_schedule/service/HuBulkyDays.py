@@ -8,6 +8,10 @@ providers print the settlement's day in it, in one of these forms::
     2027. június 1. (kedd) és 2027. június 3. (csütörtök)
     2027. március 6., szeptember 15.
 
+ÉAK prints two days to choose from in a line of its own instead::
+
+    Lomtalanítás napja: 2027. március 12. vagy 2027. szeptember 3., (előre egyeztetett ...
+
 Only that section is read, and only dates of the year in the calendar's title. A section
 gives no day when the day is on request or not yet agreed, or when it differs by district
 or street.
@@ -34,32 +38,49 @@ BULKY = "Lomtalanítás"
 
 _TITLE = re.compile(r"(20\d\d)\.\s*évi\s+hulladéknaptár", re.IGNORECASE)
 _SECTION = re.compile(r"^\s*Lomtalanítás\b(.*?)(?=^\s*Hulladékudvar)", re.DOTALL | re.M)
+# A section whose heading stands below the next one's (TAPPE).
+_SWAPPED = re.compile(
+    r"^(\s*Lomtalanítás:)(\s*Hulladékudvarok:)(\s*20\d\d\.[\d. ,]*(?:és[\d. ,]+)?)$",
+    re.M,
+)
+# The days a household may choose from, "A további oldalakon" where they differ.
+_OFFERED = re.compile(r"Lomtalanítás\s+napja:(.*?)Bejelentkezési", re.DOTALL)
 # Why a section has no day for the whole settlement.
 _NO_COMMON_DAY = re.compile(
     r"kérhető"  # on request
     r"|egyeztetés\s+alatt"  # not yet agreed
     r"|megvalósult"  # over
     r"|felosztás|egyes\s+utcákat"  # by street
+    r"|körzet|városrész|\bK\d\b|\b(?:kelet|nyugat|észak|dél):"  # by district
+    r"|,\s+[A-ZÁÉÍÓÖŐÚÜŰ]\w+[eoö]n\s+20\d\d"  # "..., Fövenyesen 2026.04.07-én"
     r"|\d\.,\s*\d{1,2}\.(?!\s*\d)"  # "június 7., 21., 30.": by street
     r"|(?:családi|Társasház)\s+\d+\s*:"  # by district
-    r"|között|hetében",  # within a period, on the household's own collection day
+    r"|között|hetében"  # within a period, on the household's own collection day
+    r"|kapcsolatban\s+érdeklődhet|bejelentés\s+köteles",  # no day printed
     re.IGNORECASE,
 )
+# Békés: each of the two days is for one part of the town.
+_BY_DISTRICT = re.compile(r"vegyék\s+figyelembe\s+az\s+érvényes\s+körzetbeosztást")
 _DATE = re.compile(
     # "20027" is a printing error for 2027.
     r"(?<!\d)(?P<year>200?\d\d)(?:\.\s*|\s+)"
     rf"(?:(?P<number>0[1-9]|1[0-2])\.|(?P<name>(?i:{'|'.join(MONTHS)}))\.?\s)"
-    r"\s*(?P<day>\d{1,2})(?!\d)"
+    # Not the last day to register for it, "2026.04.22-ig".
+    r"\s*(?P<day>\d{1,2})(?!\d|\.?-ig\b)"
     r"(?:\s*[-–]\s*(?P<to>\d{1,2})(?!\d)"
     r"|(?:-[áé]n)?\s+és\s+(?P<also>\d{1,2})-[áé]n)?"
     r"(?:-[áé]n)?\.?"
     # The part of the settlement, "(Badacsonyörs)". A weekday is in lower case.
     r"(?:\s*\((?P<part>[A-ZÁÉÍÓÖŐÚÜŰ][^)]*)\))?"
 )
-# A year printed once for several days: "2027. március 6., szeptember 15.".
+# A year printed once for several days: "2027. március 6., szeptember 15.",
+# "2026. március 13. és november 6.", "2027.03.13. és 03.20.".
+_MONTH_DAY = (
+    rf"(?:(?i:{'|'.join(MONTHS)})\s+\d{{1,2}}|(?:0[1-9]|1[0-2])\.\s*\d{{1,2}})(?!\d)"
+)
 _YEAR_ONCE = re.compile(
-    rf"(20\d\d\.\s*)((?i:{'|'.join(MONTHS)})\s+\d{{1,2}}(?:\s*[-–]\s*\d{{1,2}})?\.,\s*)"
-    rf"(?=(?i:{'|'.join(MONTHS)})\s+\d)"
+    rf"(20\d\d\.\s*)({_MONTH_DAY}(?:\s*[-–]\s*\d{{1,2}})?\.(?:,\s*|\s+és\s+))"
+    rf"(?={_MONTH_DAY})"
 )
 # "Bejelentési határidő 2027. május 13.": the last day to register for it.
 _DEADLINE = re.compile(r"Bejelentési\s+határidő.*", re.IGNORECASE | re.DOTALL)
@@ -67,7 +88,9 @@ _NOTES = (
     (re.compile(r"várható", re.IGNORECASE), "Várható időpont"),
     (
         re.compile(
-            r"lomtalanítási\s+igényét|előzetes\s+bejelent(?:kez)?és", re.IGNORECASE
+            r"lomtalanítási\s+igényét|előzetes\s+bejelent(?:kez)?és"
+            r"|regisztrációhoz\s+kötött",
+            re.IGNORECASE,
         ),
         "Előzetes bejelentkezés szükséges",
     ),
@@ -133,8 +156,14 @@ def bulky_days(text: str, settlement: str | None = None) -> list[IcsEvent] | Non
     empty list means that a day was expected but not read.
     """
     title = _TITLE.search(text)
+    if "Lomtalanítás napja:" in text:
+        offered = _OFFERED.search(text)
+        days = _events(offered[1], title and title[1], settlement) if offered else None
+        choice = "Több nap közül választható, előzetes bejelentkezés szükséges"
+        return [day._replace(description=choice) for day in days or []] or None
+    text = _SWAPPED.sub(r"\1\3\2", text)
     sections = [_DEADLINE.sub("", m[1]) for m in _SECTION.finditer(text)]
-    if not sections:
+    if not sections or _BY_DISTRICT.search(text):
         return None
     if any(_NO_COMMON_DAY.search(section) for section in sections):
         # Also where a second calendar in the same PDF, a part's own, has a day.

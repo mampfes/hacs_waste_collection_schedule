@@ -25,6 +25,9 @@ Nagykanizsa prints a street-dependent weekday table instead of the settlement
 table and is not supported (no collection is found for it).
 
 1 January is left out when the calendar does not say what happens on that day.
+
+The bulky waste days printed beside the table are read by
+:class:`~waste_collection_schedule.service.HuBulkyDays.WithBulkyDays`.
 """
 
 from __future__ import annotations
@@ -35,6 +38,7 @@ from waste_collection_schedule import lookups, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import district, municipality
+from waste_collection_schedule.service import HuBulkyDays as bulky
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
@@ -56,7 +60,12 @@ class Source(BaseSource):
     RAISE_ON_EMPTY = True
     KEEP_CURRENT_YEAR = True
 
-    WASTE_TYPES: ClassVar[list] = [wt.GENERAL_WASTE, wt.RECYCLABLES, wt.GARDEN_WASTE]
+    WASTE_TYPES: ClassVar[list] = [
+        wt.GENERAL_WASTE,
+        wt.RECYCLABLES,
+        wt.GARDEN_WASTE,
+        wt.BULKY_WASTE,
+    ]
 
     TEST_CASES: ClassVar[dict] = {
         "Pat": {"municipality": "Pat"},
@@ -90,8 +99,9 @@ class Source(BaseSource):
             "district name (Nagyatád: 'Hókamalom puszta', or 'Déli és Északi "
             "városrész; Déli városrész' or 'Déli és Északi városrész; Északi "
             "városrész', the second name giving your mixed waste day). "
-            "Nagykanizsa has a street-dependent schedule and is not supported."
-            + PROVIDER_FINDER["en"]
+            "Nagykanizsa has a street-dependent schedule and is not supported.\n\n"
+            "The bulky waste days printed in the calendar are returned too, "
+            "except in Nagyatád, where they differ by district." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a "
@@ -102,8 +112,9 @@ class Source(BaseSource):
             "nevet írd be. Nagyatád: „Hókamalom puszta”, illetve „Déli és Északi "
             "városrész; Déli városrész” vagy „Déli és Északi városrész; Északi "
             "városrész”; a második név adja meg a vegyes hulladék napját. "
-            "Nagykanizsát a forrás nem kezeli, mert ott utcánként más a rend."
-            + PROVIDER_FINDER["hu"]
+            "Nagykanizsát a forrás nem kezeli, mert ott utcánként más a rend.\n\n"
+            "A naptárba nyomtatott lomtalanítási napokat is megkapod, kivéve "
+            "Nagyatádon, ahol városrészenként eltérnek." + PROVIDER_FINDER["hu"]
         ),
     }
 
@@ -118,11 +129,12 @@ class Source(BaseSource):
         ),
         url=lambda pdf_url, **_: pdf_url,
     )
-    parse = grid.GridCalendarParser()
+    parse = bulky.WithBulkyDays(grid.GridCalendarParser())
     transform = ICSTransformer(
         type_value_map={
             grid.MIXED: wt.GENERAL_WASTE,
             grid.SELECTIVE: wt.RECYCLABLES,
             grid.GREEN: wt.GARDEN_WASTE,
+            bulky.BULKY: wt.BULKY_WASTE,
         }
     )

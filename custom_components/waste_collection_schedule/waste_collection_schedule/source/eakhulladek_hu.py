@@ -29,6 +29,9 @@ Rakamaz), so these dates come from the 2027 ones. The further entries of the
 larger towns are bulky-waste districts without a calendar.
 
 1 January is left out when the calendar does not say what happens on that day.
+
+The bulky waste days printed beside the table are read by
+:class:`~waste_collection_schedule.service.HuBulkyDays.WithBulkyDays`.
 """
 
 from __future__ import annotations
@@ -41,6 +44,7 @@ from waste_collection_schedule import lookups, parsers, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import house_number, municipality, street
+from waste_collection_schedule.service import HuBulkyDays as bulky
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
@@ -94,7 +98,12 @@ class Source(BaseSource):
     SOURCE_CODEOWNERS: ClassVar[list] = ["@adkulik"]
     RAISE_ON_EMPTY = True
 
-    WASTE_TYPES: ClassVar[list] = [wt.GENERAL_WASTE, wt.RECYCLABLES, wt.GARDEN_WASTE]
+    WASTE_TYPES: ClassVar[list] = [
+        wt.GENERAL_WASTE,
+        wt.RECYCLABLES,
+        wt.GARDEN_WASTE,
+        wt.BULKY_WASTE,
+    ]
 
     TEST_CASES: ClassVar[dict] = {
         "Anarcs": {"municipality": "Anarcs"},
@@ -128,7 +137,11 @@ class Source(BaseSource):
             "printed in the calendar's street list: it adds the mixed waste dates "
             "and in many towns the recyclables and garden waste dates. Where the "
             "list splits your street by house number or side, also enter 'House "
-            "number' (e.g. Nyírbátor 'Széchenyi u.' 43)." + PROVIDER_FINDER["en"]
+            "number' (e.g. Nyírbátor 'Széchenyi u.' 43).\n\n"
+            "The two bulky waste days printed in the calendar are returned too. "
+            "You have to book one of them with ÉAK in advance. Where they differ "
+            "by district (e.g. Nyíregyháza, Mátészalka) none is given."
+            + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a "
@@ -139,7 +152,11 @@ class Source(BaseSource):
             "megjelennek a vegyes hulladék dátumai, sok településen pedig a szelektív "
             "és a zöldhulladék dátumai is. Ha a jegyzék házszám vagy oldal szerint "
             "megosztja az utcádat, a „Házszám” mezőt is töltsd ki (például Nyírbátor, "
-            "„Széchenyi u.”, 43)." + PROVIDER_FINDER["hu"]
+            "„Széchenyi u.”, 43).\n\n"
+            "A naptárba nyomtatott két lomtalanítási napot is megkapod. Az "
+            "egyikre előre be kell jelentkezni az ÉAK-nál. Ahol körzetenként "
+            "eltérnek (például Nyíregyháza, Mátészalka), ott nem jelennek meg."
+            + PROVIDER_FINDER["hu"]
         ),
     }
 
@@ -155,13 +172,16 @@ class Source(BaseSource):
         targets=lambda source, context: context[1],
         fetch=retrievers.Request(lambda url, context, **_: url),
     )
-    parse = grid.GridCalendarParser(
-        district=None, street="street", house_number="house_number"
+    parse = bulky.WithBulkyDays(
+        grid.GridCalendarParser(
+            district=None, street="street", house_number="house_number"
+        )
     )
     transform = ICSTransformer(
         type_value_map={
             grid.MIXED: wt.GENERAL_WASTE,
             grid.SELECTIVE: wt.RECYCLABLES,
             grid.GREEN: wt.GARDEN_WASTE,
+            bulky.BULKY: wt.BULKY_WASTE,
         }
     )
