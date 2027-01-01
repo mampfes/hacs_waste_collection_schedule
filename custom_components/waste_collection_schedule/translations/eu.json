@@ -7124,6 +7124,29 @@
           "municipalite": "Zure udalerriaren izena, hornitzailearen webgunean agertzen den bezala."
         }
       },
+      "args_mrcmontcalm_qc_ca": {
+        "title": "Konfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "municipality": "Udalerria"
+        },
+        "data_description": {
+          "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
+          "municipality": "Zure udalerriaren izena, hornitzailearen webgunean agertzen den bezala."
+        }
+      },
+      "reconfigure_mrcmontcalm_qc_ca": {
+        "title": "Birkonfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "municipality": "Udalerria"
+        },
+        "data_description": {
+          "municipality": "Zure udalerriaren izena, hornitzailearen webgunean agertzen den bezala."
+        }
+      },
       "args_info_collectes_ca": {
         "title": "Konfiguratu iturria",
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",

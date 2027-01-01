@@ -7124,6 +7124,29 @@
           "municipalite": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa."
         }
       },
+      "args_mrcmontcalm_qc_ca": {
+        "title": "Konfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "municipality": "Obec"
+        },
+        "data_description": {
+          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
+          "municipality": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa."
+        }
+      },
+      "reconfigure_mrcmontcalm_qc_ca": {
+        "title": "Znovu nakonfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "municipality": "Obec"
+        },
+        "data_description": {
+          "municipality": "Názov vašej obce tak, ako je uvedený na webovej stránke poskytovateľa."
+        }
+      },
       "args_info_collectes_ca": {
         "title": "Konfigurovať zdroj",
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",

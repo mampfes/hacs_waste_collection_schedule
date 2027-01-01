@@ -5832,6 +5832,12 @@
       "id": "mrcvr_ca"
     },
     {
+      "title": "MRC de Montcalm",
+      "module": "mrcmontcalm_qc_ca",
+      "default_params": {},
+      "id": "mrcmontcalm_qc_ca"
+    },
+    {
       "title": "MRC de Roussillon (QC)",
       "module": "info_collectes_ca",
       "default_params": {},
@@ -6052,6 +6058,30 @@
       "id": "rmrlac_qc_ca"
     },
     {
+      "title": "Saint-Calixte",
+      "module": "mrcmontcalm_qc_ca",
+      "default_params": {
+        "municipality": "Saint-Calixte"
+      },
+      "id": "mrcmontcalm_qc_ca"
+    },
+    {
+      "title": "Saint-Esprit",
+      "module": "mrcmontcalm_qc_ca",
+      "default_params": {
+        "municipality": "Saint-Esprit"
+      },
+      "id": "mrcmontcalm_qc_ca"
+    },
+    {
+      "title": "Saint-Jacques",
+      "module": "mrcmontcalm_qc_ca",
+      "default_params": {
+        "municipality": "Saint-Jacques"
+      },
+      "id": "mrcmontcalm_qc_ca"
+    },
+    {
       "title": "Saint-Jean-Sur-Richelieu, QC",
       "module": "ics",
       "default_params": {
@@ -6064,6 +6094,22 @@
       "module": "ics",
       "default_params": {},
       "id": "ics_vsj_ca"
+    },
+    {
+      "title": "Saint-Roch-de-l'Achigan",
+      "module": "mrcmontcalm_qc_ca",
+      "default_params": {
+        "municipality": "Saint-Roch-de-l'Achigan"
+      },
+      "id": "mrcmontcalm_qc_ca"
+    },
+    {
+      "title": "Saint-Roch-Ouest",
+      "module": "mrcmontcalm_qc_ca",
+      "default_params": {
+        "municipality": "Saint-Roch-Ouest"
+      },
+      "id": "mrcmontcalm_qc_ca"
     },
     {
       "title": "Sainte-Agathe-des-Monts Secteur Centre-ville",

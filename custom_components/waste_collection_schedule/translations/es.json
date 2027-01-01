@@ -7124,6 +7124,29 @@
           "municipalite": "El nombre de tu municipio, tal como aparece en el sitio web del proveedor."
         }
       },
+      "args_mrcmontcalm_qc_ca": {
+        "title": "Configurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "municipality": "Municipio"
+        },
+        "data_description": {
+          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
+          "municipality": "El nombre de tu municipio, tal como aparece en el sitio web del proveedor."
+        }
+      },
+      "reconfigure_mrcmontcalm_qc_ca": {
+        "title": "Reconfigurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "municipality": "Municipio"
+        },
+        "data_description": {
+          "municipality": "El nombre de tu municipio, tal como aparece en el sitio web del proveedor."
+        }
+      },
       "args_info_collectes_ca": {
         "title": "Configurar fuente",
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",

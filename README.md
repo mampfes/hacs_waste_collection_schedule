@@ -979,6 +979,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Mont-Blanc Secteur Ouest](/doc/source/ritl_ca.md) / ritl.ca/calendrier-saint-faustin-lac-carre-secteur-ouest
 - [Montreal (QC)](/doc/source/montreal_ca.md) / montreal.ca/info-collectes
 - [MRC de La Vallée-du-Richelieu](/doc/source/mrcvr_ca.md) / mrcvr.ca
+- [MRC de Montcalm](/doc/source/mrcmontcalm_qc_ca.md) / mrcmontcalm.com/services/environnement/gestion-des-matieres-residuelles
 - [MRC de Roussillon (QC)](/doc/source/info_collectes_ca.md) / info-collectes.ca
 - [MRC Joliette (QC)](/doc/source/mrcjoliette_qc_ca.md) / mrcjoliette.qc.ca
 - [MRC Marguerite-D'Youville](/doc/source/publidata_ca.md) / margueritedyouville.ca
@@ -1009,8 +1010,13 @@ If you already have enough information for your municipality/region, you are ver
 - [Rivière-Beaudette](/doc/ics/riviere_beaudette_com.md) / riviere-beaudette.com
 - [RM of Morris, MB](/doc/ics/recollect.md) / mwmenviro.ca
 - [RMR Lac-Saint-Jean (QC)](/doc/source/rmrlac_qc_ca.md) / calendrier.rmrlac.qc.ca
+- [Saint-Calixte](/doc/source/mrcmontcalm_qc_ca.md) / mrcmontcalm.com/services/environnement/gestion-des-matieres-residuelles
+- [Saint-Esprit](/doc/source/mrcmontcalm_qc_ca.md) / mrcmontcalm.com/services/environnement/gestion-des-matieres-residuelles
+- [Saint-Jacques](/doc/source/mrcmontcalm_qc_ca.md) / mrcmontcalm.com/services/environnement/gestion-des-matieres-residuelles
 - [Saint-Jean-Sur-Richelieu, QC](/doc/ics/recollect.md) / compo.qc.ca
 - [Saint-Jérome (QC)](/doc/ics/vsj_ca.md) / vsj.ca
+- [Saint-Roch-de-l'Achigan](/doc/source/mrcmontcalm_qc_ca.md) / mrcmontcalm.com/services/environnement/gestion-des-matieres-residuelles
+- [Saint-Roch-Ouest](/doc/source/mrcmontcalm_qc_ca.md) / mrcmontcalm.com/services/environnement/gestion-des-matieres-residuelles
 - [Sainte-Agathe-des-Monts Secteur Centre-ville](/doc/source/ritl_ca.md) / ritl.ca/calendrier-ville-de-sainte-agathe-des-monts
 - [Sainte-Agathe-des-Monts Secteur Nord](/doc/source/ritl_ca.md) / ritl.ca/calendrier-ville-de-sainte-agathe-des-monts-secteur-nord
 - [Sainte-Agathe-des-Monts Secteur Sud / Fatima](/doc/source/ritl_ca.md) / ritl.ca/calendrier-ville-de-sainte-agathe-des-monts-secteur-sud-fatima
