@@ -41,6 +41,6 @@ waste_collection_schedule:
 
 ## How to get the source arguments
 
-Enter your settlement as named on its calendar link under https://delkom.hu/category/videk_telepules/ (accents optional, e.g. 'Abaliget'; outlying parts have their own name, e.g. 'Pellérd-Szőlőhegy'). For Barcs, Bonyhád, Dombóvár, Komló, Pécs, Sásd, Siklós, Szentlőrinc, Szigetvár and Villány also enter 'Street' as printed in the calendar's street list; most streets then get the dates that are otherwise missing (in Pécs garden waste is not returned). For Bóly enter 'District' with the full name, e.g. 'Páros péntek'; leave it empty elsewhere. Some Barcs streets (split by house numbers or spelled two ways in the calendar) get only some waste types or none.
+Enter your settlement as named on its calendar link under https://delkom.hu/category/videk_telepules/ (accents optional, e.g. 'Abaliget'; outlying parts have their own name, e.g. 'Pellérd-Szőlőhegy'). For Barcs, Bonyhád, Dombóvár, Komló, Pécs, Sásd, Siklós, Szentlőrinc, Szigetvár and Villány also enter 'Street' as printed in the calendar's street list; most streets then get the dates that are otherwise missing (in Pécs garden waste is not returned). For Bóly enter 'District' with the full name, e.g. 'Páros csütörtök'; leave it empty elsewhere. Some Barcs streets (split by house numbers or spelled two ways in the calendar) get only some waste types or none.
 
 Not sure that this is your provider? Look it up by your settlement: https://mohu.hu/hu/teruleti-szolgaltato-kereso
