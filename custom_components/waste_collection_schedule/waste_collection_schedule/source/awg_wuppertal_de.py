@@ -34,7 +34,7 @@ _API_URL = f"{_BASE_URL}/privatkunden/abfallkalender.html"
 
 def _leading_type(label: str) -> str:
     """The bin name alone: the feeds suffix some titles with " - <detail>"."""
-    return label.split("-")[0].strip()
+    return label.split(" - ")[0].strip()
 
 
 @final
@@ -65,8 +65,10 @@ class Source(BaseSource):
 
     transform = ICSTransformer(
         clean=_leading_type,
+        carry_raw_label=True,
         type_value_map={
             "Restmüll": wt.GENERAL_WASTE,
+            "Restmüll-50%": wt.GENERAL_WASTE,
             "Gelb": wt.RECYCLABLES,
             "Bio": wt.ORGANIC,
             "Papier": wt.PAPER,
