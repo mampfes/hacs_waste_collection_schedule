@@ -1311,6 +1311,10 @@ COUNTRYCODES = [
         "name": "Switzerland",
     },
     {
+        "code": "tw",
+        "name": "Taiwan",
+    },
+    {
         "code": "li",
         "name": "Liechtenstein",
     },

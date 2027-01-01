@@ -282,6 +282,18 @@ def _luxembourg_lu_choices(
         )
 
 
+def _taiwan_stops(interactions: list[dict], args: dict[str, Any], today: str) -> None:
+    """Keep the stops in the street of the configured one, out of a whole city."""
+    district = args["district"].split("(")[1].rstrip(")")
+    street = args["stop"][:3]
+    for interaction in interactions:
+        text = base64.b64decode(interaction["content_b64"]).decode("utf-8-sig")
+        header, *lines = text.splitlines()
+        kept = [line for line in lines if district in line and street in line]
+        raw = "\n".join([header, *kept]) + "\n"
+        interaction["content_b64"] = base64.b64encode(raw.encode()).decode("ascii")
+
+
 def _luxembourg_lu(interactions: list[dict], args: dict[str, Any], today: str) -> None:
     """Keep the rows of the configured commune, locality and street, from today on."""
     import csv
@@ -1321,6 +1333,8 @@ SCRUBBERS: dict[str, Scrubber] = {
     "sica_lu": _sica_lu,
     "nwrrr_com_au": _nwrrr_com_au,
     "luxembourg_lu": _luxembourg_lu,
+    "city_newtaipei_tw": _taiwan_stops,
+    "city_taipei_tw": _taiwan_stops,
     "chesterfield_gov_uk": _chesterfield_gov_uk,
     "airdrie_ca": _airdrie_ca,
     "tkeliai_lt": _tkeliai_lt,
