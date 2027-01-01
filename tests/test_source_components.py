@@ -4535,3 +4535,41 @@ def test_app_abfallplus_de_initializes_hnrs_when_no_streets_found() -> None:
     app = EmptyStreetApp("de.k4systems.abfallinfoapp")
     assert app.get_hrn_needed() is False
     assert app.walk_to_struktur() == []
+
+
+@pytest.mark.parametrize("has_search_box", [True, False])
+def test_app_abfallplus_de_unlistable_streets_are_not_skipped(
+    monkeypatch: pytest.MonkeyPatch, has_search_box: bool
+) -> None:
+    """A search box without streets asks for a street instead of skipping the level."""
+    import requests
+    from waste_collection_schedule.exceptions import SourceArgumentRequired
+    from waste_collection_schedule.service import AppAbfallplusDe as service
+
+    page = '<input name="strasse_qry">' if has_search_box else "<ul></ul>"
+
+    class App(service.AppAbfallplusDe):
+        def init_connection(self):
+            return None
+
+        def get_kommunen(self):
+            return [{"name": "Town"}]
+
+        def select_kommune(self):
+            return None
+
+        def _request(self, *args, **kwargs):
+            response = requests.Response()
+            response.status_code = 200
+            response.encoding = "utf-8"
+            response._content = page.encode()
+            return response
+
+    monkeypatch.setattr(service, "_client_from_params", lambda params: App("app"))
+
+    if has_search_box:
+        with pytest.raises(SourceArgumentRequired) as error:
+            service.discover_choices("app", "strasse", {"city": "Town"})
+        assert error.value.argument == "strasse"
+    else:
+        assert service.discover_choices("app", "strasse", {"city": "Town"}) == []
