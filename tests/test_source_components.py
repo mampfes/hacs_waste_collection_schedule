@@ -4329,3 +4329,28 @@ def test_recurring_from_anchor_rejects_a_step_that_never_advances(
         recurrence.recurring_from_anchor(
             date(2026, 1, 1), step, 3, after=date(2026, 6, 1)
         )
+
+
+def test_app_abfallplus_de_initializes_hnrs_when_no_streets_found() -> None:
+    """AppAbfallplusDe must not raise AttributeError for _hnrs if select_street skips."""
+    from waste_collection_schedule.service.AppAbfallplusDe import AppAbfallplusDe
+
+    class EmptyStreetApp(AppAbfallplusDe):
+        def init_connection(self):
+            return None
+
+        def get_streets(self, search=None):
+            return []
+
+        def select_all_waste_types(self):
+            return None
+
+        def validate(self):
+            return None
+
+        def fetch_struktur(self):
+            return []
+
+    app = EmptyStreetApp("de.k4systems.abfallinfoapp")
+    assert app.get_hrn_needed() is False
+    assert app.walk_to_struktur() == []
