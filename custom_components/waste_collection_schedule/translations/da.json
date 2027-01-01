@@ -25115,6 +25115,47 @@
           "street": "Dit gadenavn"
         }
       },
+      "args_gminadobrcz_pl": {
+        "title": "Konfigurer Kilde",
+        "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalender Titel",
+          "city": "By",
+          "street": "Gade"
+        },
+        "data_description": {
+          "calendar_title": "Et mere læsevenligt eller brugervenligt navn til affaldskalenderen. Hvis der ikke angives noget, bruges det navn, som kilden returnerer.",
+          "city": "Din by",
+          "street": "Dit gadenavn"
+        }
+      },
+      "reconfigure_gminadobrcz_pl": {
+        "title": "Omkonfigurer Kilde",
+        "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalender Titel",
+          "city": "By",
+          "street": "Gade"
+        },
+        "data_description": {
+          "city": "Din by",
+          "street": "Dit gadenavn"
+        }
+      },
+      "cascade_confirm_gminadobrcz_pl": {
+        "title": "Konfigurer Kilde",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalender Titel",
+          "city": "By",
+          "street": "Gade"
+        },
+        "data_description": {
+          "calendar_title": "Et mere læsevenligt eller brugervenligt navn til affaldskalenderen. Hvis der ikke angives noget, bruges det navn, som kilden returnerer.",
+          "city": "Din by",
+          "street": "Dit gadenavn"
+        }
+      },
       "args_gorno_pl": {
         "title": "Konfigurer Kilde",
         "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",

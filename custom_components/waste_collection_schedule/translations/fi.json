@@ -25120,6 +25120,47 @@
           "street": "Kadun nimi."
         }
       },
+      "args_gminadobrcz_pl": {
+        "title": "Määritä lähde",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "city": "Kaupunki",
+          "street": "Katu"
+        },
+        "data_description": {
+          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
+          "city": "Kaupunkisi tai paikkakuntasi.",
+          "street": "Kadun nimi."
+        }
+      },
+      "reconfigure_gminadobrcz_pl": {
+        "title": "Määritä lähde uudelleen",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "city": "Kaupunki",
+          "street": "Katu"
+        },
+        "data_description": {
+          "city": "Kaupunkisi tai paikkakuntasi.",
+          "street": "Kadun nimi."
+        }
+      },
+      "cascade_confirm_gminadobrcz_pl": {
+        "title": "Määritä lähde",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "city": "Kaupunki",
+          "street": "Katu"
+        },
+        "data_description": {
+          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
+          "city": "Kaupunkisi tai paikkakuntasi.",
+          "street": "Kadun nimi."
+        }
+      },
       "args_gorno_pl": {
         "title": "Määritä lähde",
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",

@@ -25115,6 +25115,47 @@
           "street": "Zure kalearen izena."
         }
       },
+      "args_gminadobrcz_pl": {
+        "title": "Konfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "city": "Herria",
+          "street": "Kalea"
+        },
+        "data_description": {
+          "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
+          "city": "Zure hiria edo herria.",
+          "street": "Zure kalearen izena."
+        }
+      },
+      "reconfigure_gminadobrcz_pl": {
+        "title": "Birkonfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "city": "Herria",
+          "street": "Kalea"
+        },
+        "data_description": {
+          "city": "Zure hiria edo herria.",
+          "street": "Zure kalearen izena."
+        }
+      },
+      "cascade_confirm_gminadobrcz_pl": {
+        "title": "Konfiguratu iturria",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "city": "Herria",
+          "street": "Kalea"
+        },
+        "data_description": {
+          "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
+          "city": "Zure hiria edo herria.",
+          "street": "Zure kalearen izena."
+        }
+      },
       "args_gorno_pl": {
         "title": "Konfiguratu iturria",
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",

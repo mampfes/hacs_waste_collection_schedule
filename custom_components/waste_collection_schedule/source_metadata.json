@@ -5858,6 +5858,14 @@
     },
     "urls": {}
   },
+  "gminadobrcz_pl": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/gminadobrcz_pl.md",
+    "howto": {
+      "en": "Select your village and street as listed on https://gminadobrcz.pl/harmonogram-wywozu-odpadow/. Leave the street empty for a village listed without streets. No house number is needed.",
+      "pl": "Wybierz miejscowość i ulicę tak, jak na stronie https://gminadobrcz.pl/harmonogram-wywozu-odpadow/. Dla miejscowości bez ulic zostaw pole ulicy puste. Numer domu nie jest potrzebny."
+    },
+    "urls": {}
+  },
   "gorno_pl": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/gorno_pl.md",
     "howto": {

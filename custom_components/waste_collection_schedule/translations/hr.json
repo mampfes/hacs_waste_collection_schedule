@@ -25115,6 +25115,47 @@
           "street": "Naziv vaše ulice."
         }
       },
+      "args_gminadobrcz_pl": {
+        "title": "Konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "city": "Grad",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
+          "city": "Vaš grad ili mjesto.",
+          "street": "Naziv vaše ulice."
+        }
+      },
+      "reconfigure_gminadobrcz_pl": {
+        "title": "Ponovno konfiguriraj izvor",
+        "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "city": "Grad",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "city": "Vaš grad ili mjesto.",
+          "street": "Naziv vaše ulice."
+        }
+      },
+      "cascade_confirm_gminadobrcz_pl": {
+        "title": "Konfiguriraj izvor",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Naziv kalendara",
+          "city": "Grad",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Čitljiviji naziv kalendara odvoza otpada. Ako ga ne unesete, upotrebljava se naziv koji daje izvor.",
+          "city": "Vaš grad ili mjesto.",
+          "street": "Naziv vaše ulice."
+        }
+      },
       "args_gorno_pl": {
         "title": "Konfiguriraj izvor",
         "description": "Konfigurirajte pružatelja usluge. {howto}Više pojedinosti: {docs_url}.",

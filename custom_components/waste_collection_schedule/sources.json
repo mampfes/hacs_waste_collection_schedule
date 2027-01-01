@@ -44386,6 +44386,12 @@
       "id": "sims_pl"
     },
     {
+      "title": "Gmina Dobrcz",
+      "module": "gminadobrcz_pl",
+      "default_params": {},
+      "id": "gminadobrcz_pl"
+    },
+    {
       "title": "Gmina Dygowo",
       "module": "sims_pl",
       "default_params": {

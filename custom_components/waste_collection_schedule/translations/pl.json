@@ -25115,6 +25115,47 @@
           "street": "Nazwa Twojej ulicy."
         }
       },
+      "args_gminadobrcz_pl": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "city": "Miasto",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "city": "Twoje miasto lub miejscowość.",
+          "street": "Nazwa Twojej ulicy."
+        }
+      },
+      "reconfigure_gminadobrcz_pl": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "city": "Miasto",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "city": "Twoje miasto lub miejscowość.",
+          "street": "Nazwa Twojej ulicy."
+        }
+      },
+      "cascade_confirm_gminadobrcz_pl": {
+        "title": "Konfiguruj źródło",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "city": "Miasto",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "city": "Twoje miasto lub miejscowość.",
+          "street": "Nazwa Twojej ulicy."
+        }
+      },
       "args_gorno_pl": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",

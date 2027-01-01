@@ -5953,6 +5953,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Gmina Czernichów](/doc/source/sims_pl.md) / sisms.pl
 - [Gmina Daleszyce](/doc/source/sims_pl.md) / sisms.pl
 - [Gmina Dobra](/doc/source/sims_pl.md) / sisms.pl
+- [Gmina Dobrcz](/doc/source/gminadobrcz_pl.md) / gminadobrcz.pl
 - [Gmina Dygowo](/doc/source/sims_pl.md) / sisms.pl
 - [Gmina Gaworzyce](/doc/source/sims_pl.md) / sisms.pl
 - [Gmina Gać](/doc/source/sims_pl.md) / sisms.pl
