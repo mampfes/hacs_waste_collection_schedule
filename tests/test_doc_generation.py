@@ -70,7 +70,8 @@ def test_finnish_translation_seed_generates_provider_steps(
     generator.update_json({"Finland": sources})
     translation = json.loads(output.read_text(encoding="utf-8"))
     steps = translation["config"]["step"]
-    assert steps["user"]["title"] == "Valitse maa"
+    assert steps["user"]["title"] == "Valitse lähdetyyppi"
+    assert steps["country"]["title"] == "Valitse maa"
     for step in ("args_kiertokapula_fi", "reconfigure_kiertokapula_fi"):
         assert steps[step]["data"]["username"] == "Käyttäjätunnus"
         assert steps[step]["data"]["password"] == "Salasana"

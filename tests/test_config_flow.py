@@ -219,6 +219,7 @@ class _StubHass:
 
     class config:
         language = "en"
+        country = None
 
     @staticmethod
     async def async_add_executor_job(func, *args):
@@ -301,9 +302,13 @@ def _reject(monkeypatch: pytest.MonkeyPatch, source: str, error: Exception) -> N
 
 async def _open_setup_form(ha, country: str, title: str):
     """Walk the setup dialog up to the argument form of the named provider."""
+    country = {"UK": "GB"}.get(country.upper(), country.upper())
+
     flows = ha.config_entries.flow
-    form = await flows.async_init(DOMAIN, context={"source": "user"})
+    menu = await flows.async_init(DOMAIN, context={"source": "user"})
+    form = await flows.async_configure(menu["flow_id"], {"next_step_id": "country"})
     form = await flows.async_configure(form["flow_id"], {CONF_COUNTRY_NAME: country})
+
     _, selector = _marker_and_validator(form["data_schema"], CONF_SOURCE_NAME)
     (value,) = [
         option["value"]
@@ -357,7 +362,7 @@ async def test_toulouse_setup_requires_exactly_one_location_input(
 
     fetch = Mock(return_value=[])
     monkeypatch.setattr(Source, "fetch", fetch)
-    form = await _open_setup_form(ha, "France", Source.TITLE)
+    form = await _open_setup_form(ha, "fr", Source.TITLE)
     form = await ha.config_entries.flow.async_configure(form["flow_id"], args)
 
     assert form["errors"] == {
@@ -370,7 +375,7 @@ async def test_toulouse_setup_requires_exactly_one_location_input(
 @pytest.mark.asyncio
 async def test_setup_keeps_the_calendar_title_after_an_error(ha, monkeypatch) -> None:
     _reject(monkeypatch, "ritl_ca", SourceArgumentNotFound("municipality", "Nowhere"))
-    form = await _open_setup_form(ha, "Canada", "RITL")
+    form = await _open_setup_form(ha, "ca", "RITL")
 
     form = await ha.config_entries.flow.async_configure(
         form["flow_id"],
@@ -390,9 +395,7 @@ async def test_numeric_suggestions_are_offered_and_submitted_as_numbers(
         "easthants_gov_uk",
         SourceArgumentNotFoundWithSuggestions("calendar_number", 99, [7, 8]),
     )
-    form = await _open_setup_form(
-        ha, "United Kingdom", "East Hampshire District Council"
-    )
+    form = await _open_setup_form(ha, "uk", "East Hampshire District Council")
 
     form = await ha.config_entries.flow.async_configure(
         form["flow_id"], {"calendar_number": 99}
@@ -416,7 +419,7 @@ async def test_numeric_suggestions_are_offered_by_a_legacy_source(
         "mustankorkea_fi",
         SourceArgumentNotFoundWithSuggestions("contract_id", "1", [7, 8]),
     )
-    form = await _open_setup_form(ha, "Finland", "Mustankorkea")
+    form = await _open_setup_form(ha, "fi", "Mustankorkea")
 
     form = await ha.config_entries.flow.async_configure(
         form["flow_id"], {"username": "u", "password": "p", "contract_id": "1"}
@@ -479,7 +482,7 @@ async def test_an_error_for_a_field_not_on_the_form_is_shown_above_it(
         SourceArgumentNotFoundWithSuggestions("municipal", "Allan", ["Alland"]),
     )
     if step == "setup":
-        form = await _open_setup_form(ha, "Austria", f"GVA Baden ({source})")
+        form = await _open_setup_form(ha, "at", f"GVA Baden ({source})")
     else:
         form = await _open_reconfigure_form(ha, source, {"region": "Alland"})
 
@@ -546,14 +549,18 @@ def _open_source_step(country: str) -> tuple[WasteCollectionConfigFlow, list[dic
     flow.handler = DOMAIN
     flow.hass = cast(Any, _StubHass())
     asyncio.run(flow.async_step_user())
-    form = cast(Any, asyncio.run(flow.async_step_user({CONF_COUNTRY_NAME: country})))
+    asyncio.run(flow.async_step_country())
+    form = cast(
+        Any,
+        asyncio.run(flow.async_step_country({CONF_COUNTRY_NAME: country.upper()})),
+    )
     (selector,) = form["data_schema"].schema.values()
     # The first option is the empty one shown before anything is selected.
     return flow, selector.config["options"][1:]
 
 
 def test_provider_picker_submits_the_displayed_name() -> None:
-    _, options = _open_source_step("United States of America")
+    _, options = _open_source_step("us")
     assert {
         "label": "Prince George's County, MD",
         "value": "Prince George's County, MD",
@@ -565,7 +572,7 @@ def test_provider_picker_submits_the_displayed_name() -> None:
     [
         # Same module and ID: the differing default parameter tells them apart.
         (
-            "Germany",
+            "de",
             "Kall",
             {
                 "Kall (app_abfallplus_de: de.k4systems.abfallinfoapp)",
@@ -574,7 +581,7 @@ def test_provider_picker_submits_the_displayed_name() -> None:
         ),
         # Same module, different catalog IDs, plus an unrelated module.
         (
-            "Netherlands",
+            "nl",
             "Gemeente Venray",
             {
                 "Gemeente Venray (ics: ics_afvalkalender_venray_nl)",
@@ -582,11 +589,15 @@ def test_provider_picker_submits_the_displayed_name() -> None:
                 "Gemeente Venray (hvcgroep_nl)",
             },
         ),
-        # The provider's own entry has nothing to show; its region does.
+        # Its own entry has no defaults; Köniz also appears in two other entries.
         (
-            "Switzerland",
+            "ch",
             "Köniz",
-            {"Köniz (koeniz_ch)", "Köniz (koeniz_ch: Köniz)"},
+            {
+                "Köniz (koeniz_ch)",
+                "Köniz (koeniz_ch: Köniz)",
+                "Köniz (openerz_metaodi_ch)",
+            },
         ),
     ],
 )
@@ -598,7 +609,7 @@ def test_provider_picker_names_the_difference_between_namesakes(
 
 
 def test_provider_picker_rejects_text_outside_the_catalog(monkeypatch) -> None:
-    flow, _ = _open_source_step("United States of America")
+    flow, _ = _open_source_step("us")
     next_step = AsyncMock()
     monkeypatch.setattr(flow, "async_step_args", next_step)
 
@@ -616,18 +627,18 @@ def test_provider_picker_rejects_text_outside_the_catalog(monkeypatch) -> None:
     ("country", "module", "title", "field", "expected"),
     [
         # "Triesen" is a prefix of "Triesenberg" and is listed first.
-        ("Liechtenstein", "abfalltransport_li", "Triesen", "municipality", "triesen"),
+        ("li", "abfalltransport_li", "Triesen", "municipality", "triesen"),
         (
-            "Liechtenstein",
+            "li",
             "abfalltransport_li",
             "Triesenberg",
             "municipality",
             "triesenberg",
         ),
-        ("France", "clissonsevremaine_fr", "Clisson", "commune", "Clisson"),
+        ("fr", "clissonsevremaine_fr", "Clisson", "commune", "Clisson"),
         # The provider's own entry has no default_params, so nothing is pre-filled.
         (
-            "France",
+            "fr",
             "clissonsevremaine_fr",
             "Clisson Sèvre et Maine Agglo",
             "commune",
@@ -648,7 +659,9 @@ def test_selected_region_prefills_its_own_arguments(
     assert (marker.description or {}).get("suggested_value") == expected
 
 
-@pytest.mark.parametrize("country", sorted(_SOURCES))
+@pytest.mark.parametrize(
+    "country", sorted(country for country in _SOURCES if country != "Generic")
+)
 def test_every_source_option_resolves_to_its_own_default_params(country: str) -> None:
     flow, options = _open_source_step(country)
     flow.async_step_args = AsyncMock()  # type: ignore[method-assign]
@@ -666,6 +679,28 @@ def test_every_source_option_resolves_to_its_own_default_params(country: str) ->
             assert flow._extra_info_default_params == entry["default_params"]
 
     asyncio.run(select_each_option())
+
+
+@pytest.mark.parametrize(("step", "source_id"), [("ics", "ics"), ("static", "static")])
+def test_generic_menu_option_resolves_to_its_default_params(
+    step: str, source_id: str
+) -> None:
+    flow = WasteCollectionConfigFlow()
+    flow.flow_id = "test"
+    flow.handler = DOMAIN
+    flow.hass = cast(Any, _StubHass())
+    asyncio.run(flow.async_step_user())
+    flow.async_step_args = AsyncMock()  # type: ignore[method-assign]
+
+    asyncio.run(getattr(flow, f"async_step_{step}")())
+
+    (entry,) = [entry for entry in _SOURCES["Generic"] if entry["id"] == source_id]
+    assert flow._country == "Generic"
+    assert flow._source == entry["module"]
+    assert flow._title == entry["title"]
+    assert flow._id == entry["id"]
+    assert flow._extra_info_default_params == entry["default_params"]
+    flow.async_step_args.assert_awaited_once()
 
 
 # --- #7444: the customize selection offers the provider's original labels ----
@@ -1494,7 +1529,7 @@ async def test_coords_setup_splits_location_selector_into_custom_fields(
 
     monkeypatch.setattr(Source, "fetch", fake_fetch)
 
-    form = await _open_setup_form(ha, "Australia", Source.TITLE)
+    form = await _open_setup_form(ha, "au", Source.TITLE)
     assert [str(k) for k in form["data_schema"].schema] == [
         CONF_SOURCE_CALENDAR_TITLE,
         "location",
@@ -1579,7 +1614,7 @@ async def test_coords_in_alternatives_maps_validation_errors_to_location(
     fetch = Mock(return_value=[])
     monkeypatch.setattr(Source, "fetch", fetch)
 
-    form = await _open_setup_form(ha, "Australia", Source.TITLE)
+    form = await _open_setup_form(ha, "au", Source.TITLE)
     _, selector = _marker_and_validator(form["data_schema"], "location")
     assert isinstance(selector, LocationSelector)
 
@@ -1607,7 +1642,7 @@ async def test_coords_in_alternatives_accepts_location_or_address(
         lambda self: [Collection(date(2099, 1, 1), wt.GENERAL_WASTE)],
     )
 
-    form = await _open_setup_form(ha, "Australia", Source.TITLE)
+    form = await _open_setup_form(ha, "au", Source.TITLE)
     step = await ha.config_entries.flow.async_configure(
         form["flow_id"],
         {"location": {"latitude": -31.9034, "longitude": 115.832}},
@@ -1617,7 +1652,7 @@ async def test_coords_in_alternatives_accepts_location_or_address(
     flow = ha.config_entries.flow._progress[form["flow_id"]]
     assert flow._args_data["args"] == {"lat": -31.9034, "lon": 115.832}
 
-    form2 = await _open_setup_form(ha, "Australia", Source.TITLE)
+    form2 = await _open_setup_form(ha, "au", Source.TITLE)
     step2 = await ha.config_entries.flow.async_configure(
         form2["flow_id"],
         {"address": "100 Cedric Street, Stirling, WA, Australia"},
