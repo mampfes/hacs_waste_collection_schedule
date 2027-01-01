@@ -48,7 +48,9 @@ def pick_stop(names: Iterable[str], wanted: str) -> str:
 
 def _new_year(years: Iterable[int]) -> set[datetime.date]:
     """The first three days of Chinese New Year, when no truck runs."""
-    days = holidays.country_holidays("TW", years=years, language="en_US")
+    days = holidays.country_holidays(
+        "TW", years=years, language="en_US", observed=False
+    )
     return {day for day, name in days.items() if name == "Chinese New Year"}
 
 

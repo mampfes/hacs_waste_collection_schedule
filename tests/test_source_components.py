@@ -25,6 +25,13 @@ SOURCES_TO_EXCLUDE = ["__init__.py", "example.py"]
 SOURCES_EXCLUDE_TEST_CASE_CHECK = ["multiple"]
 
 
+def test_taiwan_trucks_skip_only_the_first_three_days_of_chinese_new_year():
+    from waste_collection_schedule.service.TaiwanGarbageTruck import _new_year
+
+    # February 9 and 10 are substitute holidays for the weekend in 2027.
+    assert _new_year([2027]) == {date(2027, 2, day) for day in (6, 7, 8)}
+
+
 def test_awlneuss_maps_colour_objects_across_the_new_year():
     import cassette
     from fixtures_support import fixture_path
