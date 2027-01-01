@@ -2557,6 +2557,107 @@ class TestPdfRoundMonthGrid:
             self.grid()([self.table(self.MONTHS, extra_words=impossible)])
 
 
+def _dtkh_layout(*texts, words=()):
+    """A calendar page from (x, y, text) lines and (x, y, text) words."""
+    fragment = parsers.PdfTextFragment
+    return parsers.PdfWordLayout(
+        [fragment(0, text, x, y) for x, y, text in texts],
+        [fragment(0, text, x, y) for x, y, text in words],
+        [],
+    )
+
+
+class TestDtkhNotes:
+    def test_general_days_below_the_label_and_by_area(self):
+        from waste_collection_schedule.source import dtkh_hu
+
+        below = _dtkh_layout(
+            (150, 143, "Vegyes hulladékgyűjtési nap:"),
+            (98, 129, "CSÜTÖRTÖK"),
+            (550, 143, "Kérjük, a hulladékokat"),
+        )
+        assert dtkh_hu._general_weekdays(below, {"city": "Decs"}) == {3}
+        areas = _dtkh_layout(
+            (150, 155, "Vegyes hulladékgyűjtési nap:"),
+            (137, 143, "Kiskunlacháza belterület -"),
+            (268, 143, "Szerda"),
+            (136, 131, "Kiskunlacháza kertváros - Hétfő"),
+        )
+        town = {"city": "Kiskunlacháza"}
+        assert dtkh_hu._general_weekdays(areas, town) == set()
+        assert dtkh_hu._general_weekdays(areas, {**town, "district": "kertváros"}) == {
+            0
+        }
+        rule = _dtkh_layout(
+            (150, 180, "Vegyes hulladékgyűjtési nap"),
+            (130, 168, "Belterület: Csütörtök"),
+            (150, 156, "Zákányszék külterület I. KEDD"),
+        )
+        town = {"city": "Zákányszék"}
+        assert dtkh_hu._general_weekdays(rule, town) == set()
+        assert dtkh_hu._general_weekdays(rule, {**town, "district": "belterület"}) == {
+            3
+        }
+
+    def test_general_day_that_changes_during_the_year(self):
+        from waste_collection_schedule.source import dtkh_hu
+
+        layout = _dtkh_layout(
+            (
+                100,
+                600,
+                "2027. évi február hónaptól a kommunális hulladékszállítás napja "
+                "keddi napról pénteki napra változik!",
+            )
+        )
+        dates = dtkh_hu._general_dates(layout, 2027, 4)
+        assert dates[3:5] == [datetime.date(2027, 1, 26), datetime.date(2027, 2, 5)]
+
+    def test_both_printed_tree_dates_and_the_listed_weekday(self):
+        from waste_collection_schedule.service.DtkhTownCalendar import tree_dates
+
+        def read(days, weekday=None):
+            line = f"Fenyőfa gyűjtés: {days}"
+            return [d.day for d in tree_dates(_dtkh_layout((100, 500, line)), weekday)]
+
+        assert read("2027. január 14. és 2027. január 28.") == [14, 28]
+        listed = "2027. január 11 és 12, 2027. január 25 és 26."
+        assert read(listed, 1) == [12, 26]
+        assert read(listed) == []
+        assert read("2027. január 4 - 8. és 2027. január 18 - 22.", 0) == []
+
+    def test_morahalom_gives_each_side_its_own_dates(self):
+        from waste_collection_schedule.service import DtkhTownCalendar as towns
+
+        months = (
+            "Január Február Március Április Május Június Július Augusztus "
+            "Szeptember Október November December"
+        ).split()
+        words = [(150 + 40 * n, 300, name) for n, name in enumerate(months)]
+        words += [(150, 280, "7"), (150, 265, "14"), (150, 250, "13")]
+        layout = _dtkh_layout(
+            (100, 600, "2027. évi hulladéknaptár - Mórahalom"),
+            (50, 280, "Szelektív - Észak"),
+            (50, 265, "Szelektív - Dél"),
+            (50, 250, "Zöldhulladék"),
+            (130, 200, "Északi oldal: HÉTFŐ"),
+            (130, 188, "Déli oldal: KEDD"),
+            words=words,
+        )
+
+        def read(district):
+            rows = towns.town_rows(layout, {"city": "Mórahalom", "district": district})
+            return {(kind, date.day) for date, kind in rows if date.month == 1}
+
+        assert read(None) == {(towns.GREEN, 13)}
+        north = read("Észak")
+        assert (towns.SELECTIVE, 7) in north and (towns.SELECTIVE, 14) not in north
+        assert (towns.MIXED, 4) in north
+        assert (towns.SELECTIVE, 14) in read("Kedd")
+        with pytest.raises(SourceArgumentNotFoundWithSuggestions):
+            read("Nyugat")
+
+
 class TestPdfMonthDayGrid:
     @staticmethod
     def layout(lines, words, page=0):
@@ -4484,6 +4585,14 @@ def _stkh_lists(**streets: dict[str, set[str]]):
     return stkh.Calendar(rows, lists)
 
 
+def test_dtkh_vecses_suspended_day_moves_within_its_year() -> None:
+    from waste_collection_schedule.service.DtkhTownCalendar import _next_working_days
+
+    fridays = [D(2027, 1, 1), D(2027, 1, 8), D(2027, 12, 31)]
+    suspended = {D(2027, 1, 1), D(2027, 12, 31)}
+    assert _next_working_days(fridays, suspended) == [D(2027, 1, 4), D(2027, 1, 8)]
+
+
 def test_stkh_streets_are_paired_across_lists_that_spell_them_differently() -> None:
     from waste_collection_schedule.service.StkhCalendar import listed_streets
 
@@ -4759,3 +4868,62 @@ def test_together_joins_the_responses_of_its_retrievers() -> None:
         lambda source: "bulky",
     )
     assert together(None) == ["january", "february", "bulky"]
+
+
+def _gyal_slides(mixed_days: str) -> bytes:
+    """Two rounds in the layout of Gyál's presentation."""
+    a = 'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"'
+
+    def paragraph(text: str) -> str:
+        return f"<a:p><a:r><a:t>{text}</a:t></a:r></a:p>"
+
+    def table(rows: list[list[str]]) -> str:
+        return (
+            "<a:tbl>"
+            + "".join(
+                "<a:tr>"
+                + "".join(f"<a:tc>{paragraph(cell)}</a:tc>" for cell in row)
+                + "</a:tr>"
+                for row in rows
+            )
+            + "</a:tbl>"
+        )
+
+    slide = (
+        f"<root {a}>"
+        + paragraph("2027. évi hulladéknaptár - Gyál")
+        + paragraph(f"Vegyes hulladékgyűjtési nap: {mixed_days}")
+        + table([["Péntek I: Bacsó B. u."], ["Péntek II: Bem J. u."]])
+        + table(
+            [
+                ["Péntek I.:", "szelektív", "8.;22", *[""] * 11],
+                ["Péntek II.:", "szelektív", "01.,15.,29", *[""] * 11],
+            ]
+        )
+        + "</root>"
+    )
+    content = BytesIO()
+    with ZipFile(content, "w") as archive:
+        archive.writestr("ppt/slides/slide1.xml", slide)
+    return content.getvalue()
+
+
+def test_gyal_mixed_waste_is_weekly_on_the_weekday_of_the_round():
+    from waste_collection_schedule.service import DtkhTownCalendar as towns
+
+    def days(street: str, mixed_days: str, kind: str) -> list[datetime.date]:
+        rows = towns.town_rows(
+            _gyal_slides(mixed_days), {"city": "Gyál", "street": street}
+        )
+        assert rows is not None
+        return [date for date, type_ in rows if type_ == kind]
+
+    every_day = "Hétfő, Kedd, Szerda, \t\tCsütörtök, Péntek"
+    first = days("Bacsó B. u.", every_day, towns.MIXED)
+    # 1 January only where the calendar prints a collection on it.
+    assert first[0] == datetime.date(2027, 1, 8) and len(first) == 52
+    second = days("Bem J. u.", every_day, towns.MIXED)
+    assert second[0] == datetime.date(2027, 1, 1) and len(second) == 53
+    # Without the note on that weekday only the printed dates are given.
+    assert days("Bem J. u.", "Hétfő, Kedd", towns.MIXED) == []
+    assert len(days("Bem J. u.", "Hétfő, Kedd", towns.SELECTIVE)) == 3

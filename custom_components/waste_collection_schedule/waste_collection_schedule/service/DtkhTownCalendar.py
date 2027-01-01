@@ -9,12 +9,23 @@ calendar is not on the usual template:
   the same for the whole town.
 * Dunapataj: a table per weekday, one more for Szelid, below a wrapped heading.
 * Gyál: a presentation (PPTX) with a table of ten rounds ("Hétfő I.") and the
-  streets of each.
+  streets of each. The list is headed "Gyál hulladékgyűjtés napja", and the weekday
+  of a round is its mixed waste day too: "Vegyes hulladékgyűjtési nap" names the same
+  five days, the collector's guide says mixed waste is collected every week, and its
+  own street list (FCC, 2021) has every street on the weekday it has here.
+* Mórahalom: the selective and the mixed waste differ between the north and the
+  south side, the green waste does not.
+* Vecsés: the selective waste by four colour districts; the mixed waste on a
+  weekday the calendar does not tie to them.
 
 A round is its weekday (``district``), in Gyál the one its street list names
-(``street``). Only the printed dates are read. The calendars name nothing but a
-weekday for the mixed waste, and Kalocsa and Kiskunhalas a rule for the selective
-waste ("Páros heteken ..."); neither is given.
+(``street``). Only the printed dates are read, except for the weekly mixed waste
+of Gyál, Mórahalom and Vecsés. The other calendars name nothing but a weekday for it,
+and Kalocsa and Kiskunhalas a rule for the selective waste ("Páros heteken ...");
+neither is given. Vecsés' green waste goes by the side of the railway, which no
+input says, so it is left out.
+
+``tree_dates`` reads the printed Christmas-tree days for the source as well.
 
 This module issues no requests.
 """
@@ -31,19 +42,25 @@ from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 from xml.etree import ElementTree  # nosec B405
 
-from waste_collection_schedule import lookups, parsers, preprocessors
+from waste_collection_schedule import lookups, parsers, preprocessors, recurrence
 from waste_collection_schedule.exceptions import (
     SourceArgumentNotFoundWithSuggestions,
     SourceArgumentRequiredWithSuggestions,
 )
 from waste_collection_schedule.parsers import Parser, PdfWordLayout
-from waste_collection_schedule.service.KecskemetCalendar import GREEN, SELECTIVE, TREE
+from waste_collection_schedule.service.KecskemetCalendar import (
+    GREEN,
+    MIXED,
+    SELECTIVE,
+    TREE,
+)
 
 if TYPE_CHECKING:
     from waste_collection_schedule.base_source import BaseSource
 
 _WEEKDAYS = ("hétfő", "kedd", "szerda", "csütörtök", "péntek")
 _ROWS = {"szelektiv": SELECTIVE, "zold": GREEN, "fenyo": TREE}
+_MIXED_DAYS = re.compile(r"Vegyes hulladékgyűjtési nap:([^\n]*)", re.IGNORECASE)
 _YEAR = re.compile(r"(20\d\d)\. évi hulladéknaptár")
 
 Rows = list[tuple[datetime.date, str]]
@@ -274,8 +291,220 @@ def _gyal(content: bytes) -> TownCalendar:
         rows += [(date, kind) for date in dates]
     if not calendar.rounds or {r for _s, r in calendar.streets} != set(calendar.rounds):
         raise ValueError("the rounds and their streets do not add up")
+    note = _MIXED_DAYS.search(text)
+    mixed_days = set(re.findall(r"\w+", note[1].lower())) if note else set()
+    for round_, rows in calendar.rounds.items():
+        weekday = round_.split()[0].lower()
+        if weekday not in mixed_days:
+            continue
+        printed = {date for date, _kind in rows}
+        rows += [
+            (date, MIXED)
+            for date in _every_week(year, _WEEKDAYS.index(weekday))
+            # Nothing says what happens on a 1 January without another round.
+            if date != datetime.date(year, 1, 1) or date in printed
+        ]
     return calendar
 
+
+def tree_dates(layout: PdfWordLayout, weekday: int | None) -> list[datetime.date]:
+    """The days of "Fenyőfa gyűjtés: 2027. január 14. és 2027. január 28.".
+
+    One day per part is the whole town's. Where a part lists several ("január 11
+    és 12") they differ by weekday, and only those on the household's ``weekday``
+    are taken. A range of days ("január 4 - 8.") is not read here.
+    """
+    for line in layout.lines:
+        if not lookups.normalize_loose(line.text).startswith("fenyofa gyujtes"):
+            continue
+        if re.search(r"\d\s*-\s*\d", line.text):
+            return []
+        parts = []
+        for year, month, days in re.findall(
+            r"(20\d\d)\.\s*([^\W\d]+)((?:(?!20\d\d)[^(])*)", line.text
+        ):
+            number = recurrence.month(month)
+            if number is None:
+                return []
+            parts.append(
+                [
+                    datetime.date(int(year), number, int(day))
+                    for day in re.findall(r"\d+", days)
+                ]
+            )
+        dates = [date for part in parts for date in part]
+        if any(len(part) > 1 for part in parts):
+            return [date for date in dates if date.weekday() == weekday]
+        return dates
+    return []
+
+
+def _year(layout: PdfWordLayout) -> int:
+    for line in layout.lines:
+        if match := _YEAR.search(line.text):
+            return int(match[1])
+    raise ValueError("no year in the calendar")
+
+
+def _every_week(year: int, weekday: int) -> list[datetime.date]:
+    first = datetime.date(year, 1, 1)
+    first += datetime.timedelta(days=(weekday - first.weekday()) % 7)
+    return recurrence.recurring_within(
+        first,
+        recurrence.WEEKLY,
+        not_before=first,
+        until=datetime.date(year, 12, 31),
+    )
+
+
+def _side_label(text: str) -> str | None:
+    folded = lookups.normalize_loose(text)
+    if side := re.search(r"szelektiv\W+(eszak|del)\b", folded):
+        return side[1]
+    return GREEN if "zoldhulladek" in folded.split()[:2] else None
+
+
+def _morahalom(layout: PdfWordLayout, district: str | None) -> Rows:
+    """``district``: the side ("Észak", "Déli oldal") or its mixed-waste day.
+
+    Without one, only what both sides share is given.
+    """
+    grid = preprocessors.PdfRoundMonthGrid(
+        labels=_side_label,
+        block_start="",
+        year_pattern=_YEAR.pattern,
+        stop_pattern=r"^(?:vegyes|kerjuk)",
+        side_margin=None,
+        loose_days=True,
+    )
+    rows = [row for block in grid([layout]) for row in block.rows]
+    mixed_days = {}
+    for line in layout.lines:
+        note = re.match(r"(Észak|Dél)i oldal:\s*(\w+)", line.text.strip(" •"))
+        if note and (day := recurrence.weekday(note[2])) is not None:
+            mixed_days[lookups.normalize_loose(note[1])] = day
+    if set(mixed_days) != {"eszak", "del"} or {kind for _date, kind in rows} != {
+        "eszak",
+        "del",
+        GREEN,
+    }:
+        raise ValueError("the two sides are not read whole")
+    greens = [(date, GREEN) for date, kind in rows if kind == GREEN]
+
+    wanted = lookups.normalize_loose(district or "")
+    day = recurrence.weekday(district or "")
+    sides = [
+        side
+        for side, mixed in mixed_days.items()
+        if wanted in (side, f"{side}i", f"{side}i oldal") or day == mixed
+    ]
+    if not sides:
+        if wanted in ("", "morahalom"):
+            return greens
+        raise SourceArgumentNotFoundWithSuggestions(
+            "district", district, ["Észak", "Dél"]
+        )
+    side = sides[0]
+    return [
+        *greens,
+        *((date, SELECTIVE) for date, kind in rows if kind == side),
+        *((date, MIXED) for date in _every_week(_year(layout), mixed_days[side])),
+    ]
+
+
+_COLOURS = {"sarga": "Sárga", "szurke": "Szürke", "zold": "Zöld", "kek": "Kék"}
+
+
+def _colour_label(text: str) -> str | None:
+    words = lookups.normalize_loose(text).split()
+    if not words or words[0] not in _COLOURS:
+        return None
+    if len(words) > 1 and words[1] != "korzet":
+        return None
+    return f"{_COLOURS[words[0]]} körzet"
+
+
+def _suspended(layout: PdfWordLayout) -> set[datetime.date]:
+    """ "2027. január 1. (...) és március 29. (...) napon a szolgáltatás szünetel"."""
+    for line in layout.lines:
+        if "szunetel" not in lookups.normalize_loose(line.text):
+            continue
+        return {
+            datetime.date(_year(layout), number, int(day))
+            for month, day in re.findall(r"([^\W\d]+) (\d{1,2})\.", line.text)
+            if (number := recurrence.month(month)) is not None
+        }
+    return set()
+
+
+def _next_working_days(
+    dates: Iterable[datetime.date], suspended: set[datetime.date]
+) -> list[datetime.date]:
+    """The dates, a suspended one moved to the next working day of its year."""
+    found = []
+    for date in dates:
+        year = date.year
+        while date in suspended or date.weekday() > 4:
+            date += datetime.timedelta(days=1)
+        if date.year == year:
+            found.append(date)
+    return found
+
+
+def _vecses(layout: PdfWordLayout, district: str | None) -> Rows:
+    """``district``: "Sárga körzet", a mixed-waste weekday or "Sárga körzet (kedd)"."""
+    grid = preprocessors.PdfRoundMonthGrid(
+        labels=_colour_label,
+        block_start="",
+        year_pattern=_YEAR.pattern,
+        stop_pattern=r"^(?:zoldhulladek|fenyogyujtes)",
+        side_margin=None,
+        loose_days=True,
+    )
+    rows = [row for block in grid([layout]) for row in block.rows]
+    rounds: dict[str, list[datetime.date]] = {}
+    for date, name in rows:
+        rounds.setdefault(name, []).append(date)
+    for dates in rounds.values():
+        # Every other week on one weekday, but for a holiday.
+        usual = Counter(date.weekday() for date in dates).most_common(1)[0][1]
+        if not 24 <= len(dates) <= 28 or usual < len(dates) - 2:
+            raise ValueError("a colour district's row is not read whole")
+    if len(rounds) != len(_COLOURS):
+        raise ValueError("not all colour districts are read")
+    names = [f"{colour} körzet" for colour in _COLOURS.values()]
+    if not district:
+        raise SourceArgumentRequiredWithSuggestions(
+            "district", "the selective waste differs by district", names
+        )
+
+    text = district.strip()
+    bracket = re.fullmatch(r"(.*?)\s*\(([^()]*)\)", text)
+    name, day_name = (bracket[1], bracket[2]) if bracket else (text, "")
+    if recurrence.weekday(name) is not None and not bracket:
+        name, day_name = "", name
+    wanted = lookups.normalize_loose(name).removesuffix(" korzet")
+    day = recurrence.weekday(day_name)
+    if (wanted and wanted not in (*_COLOURS, "vecses")) or (
+        day_name and (day is None or day > 4)
+    ):
+        raise SourceArgumentNotFoundWithSuggestions("district", district, names)
+
+    found: Rows = []
+    if wanted in _COLOURS:
+        round_ = f"{_COLOURS[wanted]} körzet"
+        found += [(date, SELECTIVE) for date in rounds[round_]]
+    if day is not None:
+        dates = _next_working_days(_every_week(_year(layout), day), _suspended(layout))
+        found += [(date, MIXED) for date in dates]
+    if not found:
+        raise SourceArgumentRequiredWithSuggestions(
+            "district", "the selective waste differs by district", names
+        )
+    return found
+
+
+_HOUSEHOLD_READERS = {"morahalom": _morahalom, "vecses": _vecses}
 
 _READERS = {
     "dunapataj": _dunapataj,
@@ -290,13 +519,26 @@ def town_rows(
     calendar: PdfWordLayout | bytes, params: Mapping[str, Any]
 ) -> Rows | None:
     """The household's rows, ``None`` for a settlement not read here."""
+    city = lookups.normalize_loose(params.get("city") or "")
+    district, street = params.get("district"), params.get("street")
     if isinstance(calendar, bytes):
-        read = _gyal(calendar)
-    elif reader := _READERS.get(lookups.normalize_loose(params.get("city") or "")):
-        read = reader(calendar)
+        return sorted(_gyal(calendar).rows(district, street))
+    if household := _HOUSEHOLD_READERS.get(city):
+        rows = household(calendar, district)
+    elif reader := _READERS.get(city):
+        rows = reader(calendar).rows(district, street)
     else:
         return None
-    return sorted(read.rows(params.get("district"), params.get("street")))
+    if city != "vecses":  # its two tree days go by the side of the railway
+        greens = [date for date, kind in rows if kind == GREEN]
+        day = Counter(date.weekday() for date in greens).most_common(1)
+        listed = {date for date, _kind in rows}
+        rows = rows + [
+            (date, TREE)
+            for date in tree_dates(calendar, day[0][0] if day else None)
+            if date not in listed
+        ]
+    return sorted(rows)
 
 
 class LayoutParser(Parser["list[Any]"]):
