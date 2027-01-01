@@ -8,6 +8,7 @@ those of 2026 only on zkn.hu, so :class:`MergedCalendarsRetriever` reads both.
 
 from __future__ import annotations
 
+import datetime
 import logging
 import re
 from collections.abc import Callable, Mapping
@@ -80,7 +81,9 @@ class MergedCalendarsRetriever(retrievers.RetrieverFunc):
     ``sites`` are ``(index URL, reader)`` pairs, the reader returning the
     page's :data:`Calendars`; the first site listing a year wins. A site that
     cannot be reached or lists nothing, and a PDF that cannot be fetched, are
-    left out as long as something else answers.
+    left out as long as something else answers. Past years' calendars count only
+    when every site was read: after a failure they would replace the dates
+    already known with outdated ones.
     """
 
     def __init__(self, *sites: tuple[str, Callable[[Any], Calendars]]):
@@ -104,6 +107,12 @@ class MergedCalendarsRetriever(retrievers.RetrieverFunc):
                 known = names.setdefault(lookups.normalize_loose(name), name)
                 for year, url in years.items():
                     found.setdefault(known, {}).setdefault(year, url)
+        if failure:
+            this_year = datetime.date.today().year
+            found = {
+                name: {year: url for year, url in years.items() if year >= this_year}
+                for name, years in found.items()
+            }
         try:
             urls = grid.current_calendars(found, source.params.get("municipality"))
         except (SourceArgumentException, ValueError):

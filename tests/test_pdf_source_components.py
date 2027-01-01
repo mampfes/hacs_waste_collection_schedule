@@ -4029,6 +4029,14 @@ def test_zkn_reads_both_sites_and_survives_either() -> None:
         _zkn_fetch("zkn.hu/index.php", "Lenti")
 
 
+@freeze_time("2027-01-02")
+def test_zkn_does_not_fall_back_to_past_calendars_when_a_site_fails() -> None:
+    assert _zkn_fetch("") == ["https://www.zalaispa.hu/alibanfa_2027.pdf"]
+    # Only zkn.hu's calendar of 2026 is left: outdated, so the fetch fails.
+    with pytest.raises(ConnectionError):
+        _zkn_fetch("zalaispa.hu/informaciok")
+
+
 def test_mohu_budapest_leaves_out_a_date_off_the_weekday_it_names(caplog) -> None:
     from waste_collection_schedule.service.MohuBpCalendar import _checked
 
