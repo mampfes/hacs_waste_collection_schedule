@@ -3263,6 +3263,43 @@ def test_separation_colors_rewrite_every_tint_of_the_same_colour_space():
     ]
 
 
+def test_separation_colors_stop_rewriting_tints_after_a_gray_or_rgb_fill():
+    from waste_collection_schedule.service.SeparationColors import (
+        resolve_separation_colors,
+    )
+
+    data = _separation_pdf(
+        "/DeviceCMYK",
+        [0.0] * 4,
+        [1.0, 0.0, 0.0, 0.0],
+        1,
+        "/CS0 cs 1 scn 0 g 0.5 sc 0 0 1 rg 0.25 scn /CS0 CS 1 SCN 0 G 0.5 SC",
+    )
+
+    def operands_of(operands):
+        try:
+            return [float(v) for v in operands]
+        except (TypeError, ValueError):
+            return [str(v) for v in operands]
+
+    pairs = [
+        (operands_of(operands), operator)
+        for operands, operator in _content_operators(resolve_separation_colors(data))
+    ]
+    assert pairs == [
+        (["/CS0"], b"cs"),
+        ([1.0, 0.0, 0.0, 0.0], b"k"),
+        ([0.0], b"g"),
+        ([0.5], b"sc"),
+        ([0.0, 0.0, 1.0], b"rg"),
+        ([0.25], b"scn"),
+        (["/CS0"], b"CS"),
+        ([1.0, 0.0, 0.0, 0.0], b"K"),
+        ([0.0], b"G"),
+        ([0.5], b"SC"),
+    ]
+
+
 def _recorded_pdf_response(module, case):
     import cassette
     from fixtures_support import fixture_path

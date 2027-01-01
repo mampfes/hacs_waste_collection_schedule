@@ -10,7 +10,10 @@ unchanged.
 
 A colour space is only resolved when its alternate space is /DeviceCMYK and its
 tint transform is a type 2 (exponential) function; anything else is left
-alone. Painting operators inside Form XObjects are not rewritten.
+alone. The active colour space is tracked across cs/CS and the DeviceGray,
+DeviceRGB and DeviceCMYK operators (g, rg, k and their stroke forms), so a
+tint is only rewritten while its Separation space is the one in effect.
+Painting operators inside Form XObjects are not rewritten.
 """
 
 from __future__ import annotations
@@ -88,6 +91,10 @@ def resolve_separation_colors(content: bytes) -> bytes:
                 fill = str(operands[0]) if operands else None
             elif operator == b"CS":
                 stroke = str(operands[0]) if operands else None
+            elif operator in (b"g", b"rg", b"k"):
+                fill = None
+            elif operator in (b"G", b"RG", b"K"):
+                stroke = None
             elif operator in (b"sc", b"scn") and fill in spaces and len(operands) == 1:
                 operations.append(
                     (
