@@ -4651,8 +4651,8 @@
   "siokom_hu": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/siokom_hu.md",
     "howto": {
-      "en": "Open https://www.siokom.hu/jaratterv/ and copy the settlement or district name exactly as listed (e.g. 'Balatonvilágos', 'Siófok Cs-v', 'Zamárdi Kőhegy'). Use the short name, not the neighbourhood description under Siófok rows. There is no street selector.\n\nNot sure that this is your provider? Look it up by your settlement: https://mohu.hu/hu/teruleti-szolgaltato-kereso",
-      "hu": "Nyisd meg a https://www.siokom.hu/jaratterv/ oldalt, és a település vagy a körzet nevét pontosan úgy másold át, ahogy ott szerepel, például „Balatonvilágos”, „Siófok Cs-v” vagy „Zamárdi Kőhegy”. A rövid nevet írd be, ne a siófoki sorok alatti leírást a városrészekről. Utcát nem kell megadnod.\n\nNem vagy biztos benne, hogy ez a szolgáltatód? Keresd meg a településed alapján: https://mohu.hu/hu/teruleti-szolgaltato-kereso"
+      "en": "Open https://www.siokom.hu/jaratterv/ and copy the settlement or district name exactly as listed (e.g. 'Balatonvilágos', 'Siófok Cs-v', 'Zamárdi Kőhegy'). Use the short name, not the neighbourhood description under Siófok rows. There is no street selector. Tamási has three districts: enter 'Tamási DNY-ÉNY', 'Tamási DK-ÉK' or 'Tamási-Fornád'.\n\nNot sure that this is your provider? Look it up by your settlement: https://mohu.hu/hu/teruleti-szolgaltato-kereso",
+      "hu": "Nyisd meg a https://www.siokom.hu/jaratterv/ oldalt, és a település vagy a körzet nevét pontosan úgy másold át, ahogy ott szerepel, például „Balatonvilágos”, „Siófok Cs-v” vagy „Zamárdi Kőhegy”. A rövid nevet írd be, ne a siófoki sorok alatti leírást a városrészekről. Utcát nem kell megadnod. Tamásiban három körzet van: „Tamási DNY-ÉNY”, „Tamási DK-ÉK” vagy „Tamási-Fornád”.\n\nNem vagy biztos benne, hogy ez a szolgáltatód? Keresd meg a településed alapján: https://mohu.hu/hu/teruleti-szolgaltato-kereso"
     },
     "urls": {}
   },
