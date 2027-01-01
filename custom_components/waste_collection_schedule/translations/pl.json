@@ -17071,49 +17071,46 @@
         },
         "data_description": {}
       },
-      "args_ics_rhein_lahn_kreis_abfallwirtschaft_de": {
+      "args_rlk_abfall_de": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
         "data": {
           "calendar_title": "Nazwa kalendarza",
-          "file": "File",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Method",
-          "offset": "Offset",
-          "params": "Params",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "URL",
-          "verify_ssl": "Verify Ssl",
-          "version": "Version",
-          "year_field": "Year Field"
+          "municipality": "Gmina",
+          "street": "Ulica"
         },
         "data_description": {
-          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło."
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
+          "street": "Nazwa Twojej ulicy."
         }
       },
-      "reconfigure_ics_rhein_lahn_kreis_abfallwirtschaft_de": {
+      "reconfigure_rlk_abfall_de": {
         "title": "Ponownie skonfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
         "data": {
           "calendar_title": "Nazwa kalendarza",
-          "file": "File",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Method",
-          "offset": "Offset",
-          "params": "Params",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "URL",
-          "verify_ssl": "Verify Ssl",
-          "version": "Version",
-          "year_field": "Year Field"
+          "municipality": "Gmina",
+          "street": "Ulica"
         },
-        "data_description": {}
+        "data_description": {
+          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
+          "street": "Nazwa Twojej ulicy."
+        }
+      },
+      "cascade_confirm_rlk_abfall_de": {
+        "title": "Konfiguruj źródło",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "municipality": "Gmina",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "municipality": "Nazwa Twojej gminy, tak jak jest podana na stronie usługodawcy.",
+          "street": "Nazwa Twojej ulicy."
+        }
       },
       "args_rsag_de": {
         "title": "Konfiguruj źródło",

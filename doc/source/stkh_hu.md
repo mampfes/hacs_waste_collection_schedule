@@ -51,7 +51,7 @@ In the towns enter your street too, as the calendar's street list writes it: Bü
 
 'District' is only needed where a street is in several rounds: the round's code ('V2' mixed, 'SZ1' selective, 'Z1' garden waste), several separated by ';'. Leave it empty at first; the error message lists the codes.
 
-Mixed waste is only included where the calendar prints its dates: Bük, Celldömölk, Ják, Körmend, Kőszeg, Sárvár, Szentgotthárd and Vép. Elsewhere the calendar names a weekday only; you can add it with the 'static' source.
+Mixed waste has printed dates in Bük, Celldömölk, Ják, Körmend, Kőszeg, Sárvár, Szentgotthárd and Vép. Elsewhere the calendar names a weekday only, and the mixed waste is shown every week on that day, public holidays included. In Csepreg, Fertőboz, Fertőszentmiklós and Répcelak the day depends on the street: enter yours, or there is no mixed waste. It is also left out for a street the list does not name or gives two days.
 
 The link to the calendar PDF is not needed any more. A link set earlier is still read, but only has the dates of its own year.
 

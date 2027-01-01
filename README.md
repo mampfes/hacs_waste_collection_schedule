@@ -3063,7 +3063,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Reutlingen](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Rhein-Hunsrück (Jumomind)](/doc/source/jumomind_de.md) / rh-entsorgung.de
 - [Rhein-Hunsrück Entsorgung (RHE)](/doc/source/rh_entsorgung_de.md) / rh-entsorgung.de
-- [Rhein-Lahn-Kreis](/doc/ics/rhein_lahn_kreis_abfallwirtschaft_de.md) / rlk-abfall.de
+- [Rhein-Lahn-Kreis Abfallwirtschaft](/doc/source/rlk_abfall_de.md) / rlk-abfall.de
 - [Rhein-Neckar-Kreis](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Rhein-Pfalz-Kreis](/doc/ics/abfall_app_net.md) / rhein-pfalz-kreis.de
 - [Rheurdt](/doc/source/app_abfallplus_de.md) / abfallplus.de
