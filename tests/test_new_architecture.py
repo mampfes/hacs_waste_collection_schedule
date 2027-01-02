@@ -195,6 +195,11 @@ class TestWasteTypeResolution:
         # kriftel_de's 2027 calendars label the Christmas-tree round this way.
         assert wt.resolve("Christbaumsammlung") is wt.GARDEN_WASTE
 
+    def test_resolve_bioabfall_saison_is_organic(self):
+        from waste_collection_schedule import waste_types as wt
+
+        assert wt.resolve("Bioabfall-Saison") is wt.ORGANIC
+
     def test_resolve_app_abfallplus_labels(self):
         from waste_collection_schedule import waste_types as wt
 
