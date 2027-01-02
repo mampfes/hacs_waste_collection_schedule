@@ -195,6 +195,15 @@ class TestWasteTypeResolution:
         # kriftel_de's 2027 calendars label the Christmas-tree round this way.
         assert wt.resolve("Christbaumsammlung") is wt.GARDEN_WASTE
 
+    def test_resolve_app_abfallplus_labels(self):
+        from waste_collection_schedule import waste_types as wt
+
+        # Labels app_abfallplus_de receives next to the plain "Restmüll".
+        assert wt.resolve("Bioabfälle") is wt.ORGANIC
+        assert wt.resolve("Papier & Pappe") is wt.PAPER
+        assert wt.resolve("Kunststoffe & Metalle") is wt.RECYCLABLES
+        assert wt.resolve("Sondermülltag") is wt.HAZARDOUS
+
     def test_resolve_unknown_returns_none(self):
         from waste_collection_schedule import waste_types as wt
 
@@ -8532,6 +8541,9 @@ class TestGermanBinLabelCleaner:
             ("Restmülltonne 4-wöchentliche Leerung", "general_waste"),
             ("Großbehälter Papier 1x/Wo.", "paper"),
             ("Gelbe Tonne (verlegt)", "recyclables"),
+            ("Kunststoffe & Metalle (verlegt)", "recyclables"),
+            ("Papier & Pappe (verlegt)", "paper"),
+            ("Bioabfälle (verlegt)", "organic"),
             ("Grüne Tonne plus 4-Radbehälter wöchentlich", "recyclables"),
             ("Restabfall 2-Rad Behaelter 02-woechentl.", "general_waste"),
             ("Papierabfuhr 4-Rad Container 04-woechentl.", "paper"),
