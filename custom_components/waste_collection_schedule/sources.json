@@ -12673,12 +12673,6 @@
       "id": "abfallkalender_prezero_network"
     },
     {
-      "title": "Bad Soden a.Ts.",
-      "module": "ics",
-      "default_params": {},
-      "id": "ics_mein_abfallkalender_online"
-    },
-    {
       "title": "Bad Vilbel",
       "module": "ics",
       "default_params": {},
@@ -23661,6 +23655,14 @@
         "service": "arnsberg-abfallkalender"
       },
       "id": "c_trace_de"
+    },
+    {
+      "title": "Stadt Bad Soden am Taunus",
+      "module": "awido_de",
+      "default_params": {
+        "customer": "bad-soden"
+      },
+      "id": "awido_de"
     },
     {
       "title": "Stadt Bad Wildungen",

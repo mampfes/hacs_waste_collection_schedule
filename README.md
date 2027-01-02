@@ -1892,7 +1892,6 @@ If you already have enough information for your municipality/region, you are ver
 - [Bad Münstereifel](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Bad Nauheim](/doc/ics/mein_abfallkalender_online.md) / bad-nauheim.de
 - [Bad Oeynhausen](/doc/source/abfallkalender_prezero_network.md) / abfallkalender.prezero.network/bad-oeynhausen
-- [Bad Soden a.Ts.](/doc/ics/mein_abfallkalender_online.md) / bad-soden.de
 - [Bad Vilbel](/doc/ics/mein_abfallkalender_online.md) / sw-bv.de
 - [Bad Wünnenberg](/doc/source/lobbe_app.md) / lobbe.app
 - [Bad-König](/doc/source/reso_gmbh_de.md) / reso-gmbh.de
@@ -3185,6 +3184,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Stadt Ansbach (ICS, recommended)](/doc/ics/p_42_net_de.md) / p-42.net/cal/sansbcal
 - [Stadt Ansbach (PDF)](/doc/source/stadt_ansbach_de.md) / ansbach.de
 - [Stadt Arnsberg](/doc/source/c_trace_de.md) / arnsberg.de
+- [Stadt Bad Soden am Taunus](/doc/source/awido_de.md) / bad-soden.de
 - [Stadt Bad Wildungen](/doc/source/bad_wildungen_de.md) / bad-wildungen.de
 - [Stadt Bayreuth](/doc/source/c_trace_de.md) / bayreuth.de
 - [Stadt Bünde](/doc/ics/buende_de.md) / buende.de
