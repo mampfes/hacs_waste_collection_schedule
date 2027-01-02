@@ -178,6 +178,20 @@ waste_collection_schedule:
 | dedicated_calendar_title | string | optional | A more readable, or user-friendly, name for this specific waste calendar object. If nothing is provided, the name returned by the source will be used |
 | day_offset | int | optional | Offset in days for this waste type only (can be negative). When set, it **replaces** the source's `day_offset` for this type instead of adding to it, so `0` keeps this type on the provider's date even if the source has an offset. If omitted, the source's `day_offset` applies. Also available under Configure → Waste types. See [Day offset for a single waste type](#day-offset-for-a-single-waste-type) |
 
+### Customize one provider variant
+
+When several bins share a waste type, use the provider's original label to customize one of them. For example, AWIDO can report both `Restmüll` and `Restmüll Container` as `general_waste`. To hide the container and keep the icon for regular collections, use
+
+```yaml
+customize:
+  - type: general_waste
+    icon: mdi:delete
+  - type: Restmüll Container
+    show: false
+```
+
+For each of `show`, `alias`, `icon`, `picture`, `color` and `day_offset`, an exact provider label takes priority over the waste type ID, then the translated name. Omitted fields inherit the more general setting. Explicit `show: true` can enable a single variant of a hidden type. Matching works even when `show_original_label` is off.
+
 ### Wildcard type matching
 
 The `type` key may be an [fnmatch](https://docs.python.org/3/library/fnmatch.html) glob pattern, so a single `customize` entry can cover a family of waste types. For example, to hide every waste type starting with `Sonderabfall`:

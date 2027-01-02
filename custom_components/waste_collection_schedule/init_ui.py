@@ -69,7 +69,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         customize[waste_type] = Customize(
             waste_type=waste_type,
             alias=c.get(const.CONF_ALIAS),
-            show=c.get(const.CONF_SHOW, True),
+            show=c.get(const.CONF_SHOW),
             icon=c.get(const.CONF_ICON),
             picture=c.get(const.CONF_PICTURE),
             color=c.get(const.CONF_COLOR),
