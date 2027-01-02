@@ -5748,3 +5748,29 @@ def test_day_runs(text, days) -> None:
     from waste_collection_schedule.service.HuCalendarGrid import _day_runs
 
     assert [[day.day for day in run] for run in _day_runs(text, 2027)] == days
+
+
+def test_bulky_day_read_by_street_and_for_the_town_is_given_once() -> None:
+    from waste_collection_schedule.service.HuBulkyDays import BULKY, WithBulkyDays
+    from waste_collection_schedule.service.ICS import IcsEvent
+
+    # Orfű prints the same days in the section and above the list of streets.
+    text = (
+        "2027. évi hulladéknaptár\nLomtalanítás\n"
+        "A lomtalanítás időpontja: 2027. április 8., október 1.\nHulladékudvarok"
+    )
+    by_street = [
+        IcsEvent(D(2027, 4, 8), BULKY),
+        IcsEvent(D(2027, 4, 8), "Vegyes"),
+        IcsEvent(D(2027, 10, 1), BULKY),
+    ]
+    parser = WithBulkyDays(lambda _response, _source=None: by_street)  # type: ignore[arg-type]
+    parser.layout = lambda _item, _source=None: [  # type: ignore[assignment]
+        SimpleNamespace(lines=[SimpleNamespace(text=text)])
+    ]
+    response = SimpleNamespace(content=b"%PDF-1.7", url="https://example.invalid/a.pdf")
+    assert sorted((e.date, e.title) for e in parser(response)) == [
+        (D(2027, 4, 8), BULKY),
+        (D(2027, 4, 8), "Vegyes"),
+        (D(2027, 10, 1), BULKY),
+    ]

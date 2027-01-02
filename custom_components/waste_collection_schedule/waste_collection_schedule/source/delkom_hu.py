@@ -53,7 +53,8 @@ with the houses. Barcs-Drávaszentes, Barcs-Somogytarnóca and Szigetvár,
 Zsibót-Becefa have no 2027 calendar of their own.
 
 Harkány prints its mixed-waste dates by season, all for the whole town. Mohács
-returns only what its calendar prints for the whole town.
+returns only what its calendar prints for the whole town, and the bulky waste days
+of the ``street``.
 
 The bulky waste days printed beside the table are read by
 :class:`~waste_collection_schedule.service.HuBulkyDays.WithBulkyDays`. The towns that
