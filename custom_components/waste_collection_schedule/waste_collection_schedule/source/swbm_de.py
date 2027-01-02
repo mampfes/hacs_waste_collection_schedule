@@ -1,4 +1,4 @@
-"""Stadtwerke Bergheim (Rhein-Erft-Kreis), Germany.
+"""Stadtwerke Bergheim, Bergheim an der Erft (NRW), Germany.
 
 The Stadtwerke link one iCalendar file per district and year on a stable
 overview page. The files move and are renamed every year
@@ -148,8 +148,8 @@ def _chosen_residual_waste(records, source: BaseSource):
 
 @final
 class Source(BaseSource):
-    TITLE = "Stadtwerke Bergheim"
-    DESCRIPTION = "Source for Stadtwerke Bergheim (Rhein-Erft-Kreis), Germany."
+    TITLE = "Stadtwerke Bergheim (Erft)"
+    DESCRIPTION = "Source for Stadtwerke Bergheim, Bergheim an der Erft (NRW), Germany."
     URL = "https://swbm.de"
     COUNTRY = "de"
     RAISE_ON_EMPTY = True
