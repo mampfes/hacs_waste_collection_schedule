@@ -4,6 +4,142 @@ All notable changes to this project will be documented in this file.
 
 Releases are listed in reverse chronological order.
 
+## [3.0.1] - 2027-01-02
+
+A warm welcome and huge thank-you to our **first-time contributors** in this release:
+@bazmk2, @bnbak, @daTuzzo, @dMopp, @dotlambda, @ErRoRDoX404, @fimskiy, @FishieGoRawr, @iam-Hemanth, @ksuvar, @Mathiesen, @otavioturatti, @reitermarkus, @Sinchu-xD, @sofianegargouri, @SujailXD, @Timmy5314, @Ujjawal0711, @vovanmix and @wareczek. 🎉
+Thanks as well to our returning contributors (@5ila5, @adamszalapski, @adkulik, @agentGreg, @bbr111, @BobrLab, @dawidborek, @jbyway, @ksciana, @rhubarbgarden, @SHOOP111, @sjabby, @sneumeister, @Tuhin-SnapD, @willtho89) for the fixes and additions below.
+
+**Happy New Year!** A special thank-you to @iam-Hemanth, author of both the last change merged in 2026 and the first one merged in 2027.
+
+**Please check after updating**
+
+- **Set up again or update your settings** if you use ASG Wesel, Peel en Maas or a Rhein-Lahn-Kreis `ics` link (see "Removed"), `dtkh_hu` for Vecsés, Mórahalom, Kiskunlacháza, Bordány or Domaszék (a district may now be needed), or an `ecoharmonogram_pl` street with both single-family and multi-family schedules (you are now asked to choose).
+- **Some waste types changed because they were wrong:** check filters, automations and customisations for `eastdunbarton_gov_uk`, `royalgreenwich_gov_uk`, `southkesteven_gov_uk`, `awg_wuppertal_de` and `abfall_kyffhaeuser_de`.
+
+### Removed
+
+- hausmuell_info: ASG Wesel removed, as the provider switched off its old app; set it up again with `asg_wesel_de` (#8939)
+- hvcgroep_nl: Peel en Maas removed, as its old calendar is offline; set it up again with `ximmio_nl` (thanks @Timmy5314) (#9020)
+- removed the Rhein-Lahn-Kreis `ics` preset in favour of `rlk_abfall_de`. Existing `ics` entries are not converted; the old `abfuhr_export.php` links no longer work, so replace the URL or set up the new source (thanks @willtho89) (#9023) (#9025)
+- removed the Gmina Górno `ics` preset in favour of `gorno_pl`; existing `ics` configurations keep working (thanks @adamszalapski) (#8913)
+- Stadtwerke Aschaffenburg moved from the Gipsprojekt `ics` listing, which has no 2027 dates, to `awido_de` (#9038)
+- Reith im Alpbachtal moved from the muellapp.com `ics` listing to `reithia_at` (thanks @reitermarkus) (#8897)
+
+### Added Sources
+
+- added Reith im Alpbachtal (reithia_at), AT (thanks @reitermarkus) (#8897)
+- added Stadtgemeinde Purkersdorf (purkersdorf_gv_at), AT (thanks @bnbak) (#8975)
+- added MRC de Montcalm (mrcmontcalm_qc_ca), CA (thanks @FishieGoRawr) (#8976)
+- added ASG Wesel (asg_wesel_de), DE (#8939)
+- added Kreisstadt Neunkirchen (Saarland) (neunkirchen_de), DE (#8946)
+- added Rhein-Lahn-Kreis Abfallwirtschaft (rlk_abfall_de) with town and street dropdowns, DE (thanks @willtho89) (#9025)
+- added GeMoS WasteBox (wastebox_gemos_de) for Potsdam-Mittelmark, Anhalt-Bitterfeld, Ludwigslust-Parchim, SDS Schwerin, Mansfeld-Südharz and others, DE (thanks @dMopp) (#9012)
+- added Provas, Haderslev (provas_dk), DK (thanks @Mathiesen) (#8964)
+- added A.K.S.D. settlements around Debrecen (aksd_telepulesek_hu), HU (thanks @adkulik) (#8917)
+- added Sapporo (city_sapporo_jp), Oita (city_oita_jp), Tamba (city_tamba_jp) and Sango (town_sango_jp), JP (thanks @Timmy5314) (#8997)
+- added Shinagawa (city_shinagawa_tokyo_jp) and Bunkyo (city_bunkyo_lg_jp), Tokyo, JP (thanks @Timmy5314) (#9002)
+- added Afvalinfolijn (afvalinfolijn_nl) for Bergen (L), Landsmeer and Oosterhout, NL (thanks @Timmy5314) (#8999)
+- added Kliko Groep (klikogroep_nl) for Maassluis and Oude IJsselstreek, NL (thanks @Timmy5314) (#9000)
+- added Gmina Dobrcz (gminadobrcz_pl), PL (#9036)
+- added ZGKiM Golina (zgkim_golina_pl), PL (thanks @fimskiy) (#8945)
+- added Gmina Górno (gorno_pl) with a village dropdown, PL (thanks @adamszalapski) (#8913)
+- added Taipei (city_taipei_tw) and New Taipei (city_newtaipei_tw), TW (thanks @Timmy5314) (#9001)
+- added Suburban Waste Services, Minnesota (suburbanwastemn_com), US (#8914)
+
+**More places and collections for existing sources**
+
+- openerz_metaodi_ch: added the rest of Switzerland that has a 2027 calendar (thanks @Timmy5314) (#8996)
+- abfall_io_graphql: added REMONDIS Rheinland (thanks @5ila5) (#9022)
+- hvcgroep_nl, ximmio_nl: added Dantumadiel, De Fryske Marren, Etten-Leur, Geertruidenberg, Noardeast-Fryslân and Oostzaan (thanks @Timmy5314) (#8998)
+- Hungary: added bulky waste days for Budapest (mohu_bp_hu, with the new optional `bulky_sector`) (thanks @adkulik) (#8907)
+- Hungary: added bulky waste days to avarajkakft_hu, geo_tapolca_hu, khg_hu, mohumiskolc_hu and nhsztisza_hu (thanks @adkulik) (#8961)
+- Hungary: added bulky waste days to stkh_hu, pelsokom_hu, szelektivkft_hu and szegedihulladek_hu (thanks @adkulik) (#9042)
+- Hungary: added bulky waste days to bfhullkft_hu, eakhulladek_hu, tappe_hu, viridis_pannonia_hu, zalaispa_hu and zkn_hu (thanks @adkulik) (#9043)
+- delkom_hu: added bulky waste days and the missing 2027 mixed waste (thanks @adkulik) (#9041)
+- mohu_agglomeracio_hu: added the mixed waste (thanks @adkulik) (#8954)
+- szova_hu: added the mixed waste days by street in Szombathely (thanks @adkulik) (#8992)
+- stkh_hu: added the mixed waste where the calendar names only its weekday (thanks @adkulik) (#8986)
+- dtkh_hu: added general waste by the household's weekday and by outer-area rules (thanks @adkulik) (#9032)
+
+### Fixed Sources
+
+**Change of year (2027 calendars)**
+
+- fixed aksd_hu: holiday make-up days, and streets that differ only in accents (thanks @adkulik) (#8990)
+- fixed delkom_hu: read the 2027 calendars (thanks @adkulik) (#8933)
+- fixed deponia_hu: 2027 dates for existing street settings and Pettend (thanks @adkulik) (#8991)
+- fixed dunanett_hu: read Nagyvenyim's 2027 calendar (thanks @adkulik) (#8940)
+- fixed kopavogur_is: find the new calendar PDFs on the waste page (thanks @rhubarbgarden) (#8938)
+- fixed kozszolg_hu: find next year's calendar before the page links it (thanks @adkulik) (#8989)
+- fixed monaloga_de: keep Remscheid collections available across New Year (thanks @SHOOP111) (#8962)
+- fixed nhsztisza_hu: follow the announced 2027 collection day changes (thanks @adkulik) (#8987)
+- fixed nkom_lt: pick the right quarterly PDF and read all its pages (thanks @BobrLab) (#9013)
+- fixed prezero_bielsko_pl: fetch next year's schedule in December (thanks @wareczek) (#8949)
+- fixed rybnik_pl: find the 2027 PDFs and put bulky waste dates in the right zone (thanks @agentGreg) (#8966)
+- fixed zkn_hu, zalaispa_hu: read the 2027 calendars after the merger; ZALAISPA now also works for Zalaegerszeg and Vasvár (thanks @adkulik) (#8983)
+
+**Providers that changed their website or API**
+
+- fixed abfall_io_graphql: Landkreis Böblingen and Bayreuth were reported as a wrong key (#8959)
+- fixed abfall_kyffhaeuser_de: read the new calendar. Collection names changed, for example "Papiertonne" is now "Blaue Tonne" (#9039)
+- fixed gmina_sroda_slaska_pl: new website address (thanks @ksciana) (#8935)
+- fixed lincoln_gov_uk: use the council's new form; food waste is now included (thanks @bazmk2) (#8963)
+- fixed mzv_rotenburg_bebra_de: town suggestions and help link (#8927)
+- fixed umweltverbaende_at: support the provider's new API (thanks @5ila5) (#8967)
+- fixed zhk_hu: read the calendar list of the new site (thanks @adkulik) (#8982)
+- fixed zys_harmonogram_pl: follow the provider's move to new commune folders (#9034)
+
+**Wrong or missing collections**
+
+- fixed abfall_io: restore the location and description of collections (thanks @sneumeister) (#8958)
+- fixed abfall_io: no more "Unresolved waste type" warning for "Müllaktionstag" (#8944)
+- fixed awg_wuppertal_de: keep "Restmüll-50%" separate from "Restmüll" (thanks @iam-Hemanth) (#8980)
+- fixed ccc_govt_nz: restore the weekly organics collection (#9033)
+- fixed chelmsford_gov_uk: paper and card sacks can be told apart again (#8960)
+- fixed cockburn_wa_gov_au: a missing green waste date no longer stops the source from loading (thanks @jbyway) (#8904)
+- fixed dtkh_hu: each area gets its own waste days and missing mixed waste is read; Vecsés now needs a district (thanks @adkulik) (#8985)
+- fixed eastdunbarton_gov_uk: green is now Garden Waste, brown is Recycling and blue is Paper & Cardboard (#8916)
+- fixed ecoharmonogram_pl: classify more Polish waste type labels (#8923)
+- fixed ecoharmonogram_pl: choose between single-family and multi-family schedules again (#9027)
+- fixed environmentfirst_co_uk: a food waste note without a date no longer breaks loading (thanks @SujailXD) (#8995)
+- fixed gyhg_hu: read the "Vegyes" collection days as general waste (thanks @adkulik) (#8988)
+- fixed pgh_st: "Not yet scheduled" no longer drops all collections (thanks @Sinchu-xD) (#8969)
+- fixed publidata_fr: classify food waste and read more date lists (thanks @sofianegargouri) (#8956)
+- fixed publidata_fr: read day ranges and multiple closure ranges correctly (thanks @ksuvar) (#9029)
+- fixed royalgreenwich_gov_uk: the black top bin is now General Waste (was Food Waste), the green top bin is Food and Garden Waste, and Week B dates are correct (#9035)
+- fixed royalgreenwich_gov_uk: keep bank holiday collections that moved to a later day (thanks @iam-Hemanth) (#8981)
+- fixed siokom_hu: read wrapped calendar cells and add 34 missing settlements (thanks @adkulik) (#8984)
+- fixed southkesteven_gov_uk: paper and card is now Paper & Cardboard, not Recycling (#8947)
+- fixed szegedihulladek_hu: postal code 6728 (thanks @adkulik) (#8924)
+- fixed zoldvolgy_hu: match streets that the provider's lists spell differently (thanks @adkulik) (#8941)
+- "Gelbe Tonne/Gelber Sack" and "Gelbe Tonne / Säcke" are now recognised as recyclables (thanks @Sinchu-xD and @iam-Hemanth) (#8912) (#9010)
+
+**Setup and address lookup**
+
+- fixed app_abfallplus_de: ask for street and house number when the app cannot list the streets, instead of failing or skipping them (thanks @Sinchu-xD) (#8970) (#9040)
+- fixed erlangen_hoechstadt_de: accept the full street name with the town in brackets again (#9026)
+- fixed kungsbacka_se: addresses with å, ä or ö are found again (#8948)
+- fixed mpo_krakow_pl: easier address search, Christmas tree collections, and Polish setup labels (thanks @dawidborek) (#8894) (#8972)
+- fixed stavanger_no, sandnes_no: set up with just the address; existing configurations keep working (thanks @sjabby) (#9005)
+
+### Other
+
+- sensors and calendar keep upcoming collections when a fetch suddenly returns nothing (thanks @sjabby) (#8906)
+- the calendar is now created even if the first fetch has no dates yet (thanks @daTuzzo) (#9045)
+- "Next date per type" now respects the lead time (thanks @daTuzzo) (#8955)
+- customisations for a provider's own bin name now take priority over those for the general waste type, and unset settings are inherited (#9046)
+- fixed type filters and customisations for `ics` and other sources that use the provider's names, including trailing spaces; existing settings are migrated automatically (thanks @vovanmix) (#8932) (#9044)
+- ics: read local UTF-8 files that start with a byte order mark (thanks @ksuvar) (#9028)
+- config flow: explain that a provider may not have published upcoming dates yet (thanks @iam-Hemanth) (#8953)
+- config flow: labelled dropdowns and translated confirmation steps (#9021)
+- config flow: no more blocking-call warning when opening the setup form of some providers (thanks @Ujjawal0711) (#9024)
+- fixed a date parsing error for 29 February (thanks @otavioturatti) (#8896)
+- fixed loading the certificate bundle on systems with a non-UTF-8 locale (thanks @dotlambda) (#8898)
+- stricter checking of provider responses (thanks @Tuhin-SnapD) (#8899)
+- docs: MOHU provider finder link for Hungarian sources, ZAH Hildesheim (Bockenem) and asto.de instructions (thanks @adkulik, @ErRoRDoX404 and @iam-Hemanth) (#8903) (#8936) (#8951)
+- internal: RiSKommunal cleanup, GitHub Actions updates, issue templates and contributor tooling (thanks @reitermarkus, @iam-Hemanth and @wareczek) (#8895) (#8950) (#8957) (#8921) (#9031)
+
 ## [3.0.0] - 2026-12-31
 
 > ## Breaking changes: please read before updating
