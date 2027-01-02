@@ -16,6 +16,11 @@ read for the optional ``street`` (with ``house_number`` where the list splits
 it). The list gives the one weekly day; the extra days of households that
 contracted two or three collections a week are not returned.
 
+Szombathely's bulky waste days are in a list of streets linked on the site's
+bulky waste page, read for the ``street`` by
+:mod:`~waste_collection_schedule.service.HuBulkyPages`; the other streets and
+the two villages are collected on request.
+
 1 January is left out when the calendar does not say what happens on that day.
 """
 
@@ -34,6 +39,7 @@ from waste_collection_schedule.config_params import (
     municipality,
     street,
 )
+from waste_collection_schedule.service import HuBulkyPages as bulky
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
@@ -88,7 +94,12 @@ class Source(BaseSource):
     SOURCE_CODEOWNERS: ClassVar[list] = ["@adkulik"]
     RAISE_ON_EMPTY = True
 
-    WASTE_TYPES: ClassVar[list] = [wt.GENERAL_WASTE, wt.RECYCLABLES, wt.GARDEN_WASTE]
+    WASTE_TYPES: ClassVar[list] = [
+        wt.GENERAL_WASTE,
+        wt.RECYCLABLES,
+        wt.GARDEN_WASTE,
+        wt.BULKY_WASTE,
+    ]
 
     TEST_CASES: ClassVar[dict] = {
         "Vasszécseny": {"municipality": "vasszecseny"},
@@ -101,6 +112,11 @@ class Source(BaseSource):
             "district": "3. körzet",
             "street": "Hadnagy utca",
             "house_number": "64",
+        },
+        "Szombathely, street with a bulky waste day": {
+            "municipality": "Szombathely",
+            "district": "3. körzet",
+            "street": "Batthyány tér",
         },
     }
 
@@ -126,7 +142,10 @@ class Source(BaseSource):
             "'Acél utca'), and your number in 'House number' where the street is "
             "split by it; without a street only recycling and garden waste are "
             "returned. Extra days of contracts with two or three collections a "
-            "week are not included." + PROVIDER_FINDER["en"]
+            "week are not included. A Szombathely street on the provider's "
+            "list of street bulky waste collections also gets its day (give "
+            "'House number' where the list names houses); the other streets and "
+            "the villages are collected on request." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "Írd be a települést: „Szombathely”, „Táplánszentkereszt” vagy "
@@ -138,25 +157,36 @@ class Source(BaseSource):
             "utca”), a „Házszám” mezőbe pedig a házszámot, ha az utca aszerint "
             "oszlik meg; utca nélkül csak a szelektív és a zöldhulladék jelenik "
             "meg. A heti két-három ürítésre szóló szerződések pótnapjai nem "
-            "szerepelnek." + PROVIDER_FINDER["hu"]
+            "szerepelnek. Ha a szombathelyi utcád rajta van a közterületi "
+            "lomtalanítás listáján, a napja is megjelenik (ahol a lista "
+            "házszámokat ír, add meg a házszámot is); a többi utcában és a két "
+            "községben bejelentésre viszik el a lomot." + PROVIDER_FINDER["hu"]
         ),
     }
 
-    retrieve = retrievers.FanOutRetriever(
-        prepare=retrievers.Chain(
-            retrievers.Lookup(_CALENDARS_URL, pick=_calendars),
-            retrievers.Lookup(_LIST_PAGE, when=_wants_list, pick=_street_list),
+    retrieve = retrievers.Together(
+        retrievers.FanOutRetriever(
+            prepare=retrievers.Chain(
+                retrievers.Lookup(_CALENDARS_URL, pick=_calendars),
+                retrievers.Lookup(_LIST_PAGE, when=_wants_list, pick=_street_list),
+            ),
+            targets=lambda source, found: [*found[0], *filter(None, found[1:])],
+            fetch=retrievers.Request(lambda url, found, **_: url),
         ),
-        targets=lambda source, found: [*found[0], *filter(None, found[1:])],
-        fetch=retrievers.Request(lambda url, found, **_: url),
+        bulky.SZOVA_LIST,
     )
-    parse = grid.GridCalendarParser(
-        street="street", house_number="house_number", street_lists=_LIST_URL
+    parse = bulky.WithBulkyPages(
+        grid.GridCalendarParser(
+            street="street", house_number="house_number", street_lists=_LIST_URL
+        ),
+        is_bulky=bulky.is_szova_list,
+        days=bulky.szova_days,
     )
     transform = ICSTransformer(
         type_value_map={
             grid.MIXED: wt.GENERAL_WASTE,
             grid.SELECTIVE: wt.RECYCLABLES,
             grid.GREEN: wt.GARDEN_WASTE,
+            bulky.BULKY: wt.BULKY_WASTE,
         }
     )
