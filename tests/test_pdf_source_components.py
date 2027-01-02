@@ -5542,8 +5542,206 @@ def test_budapest_bulky_waste_page_is_asked_only_where_it_can_answer() -> None:
     assert bulky.is_wanted(district="1114", bulky_sector="2")
     assert not bulky.is_wanted(district="1114")
     assert bulky.is_wanted(district="1052")
+    house = {"district": "1114", "street": "Eszék utca", "house_number": "14"}
+    assert not bulky.is_wanted(**house)
+    assert bulky.is_wanted(**house, find_bulky_sector=True)
+    assert not bulky.is_wanted(
+        district="1114", street="Eszék utca", find_bulky_sector=True
+    )
     assert not bulky.is_wanted(district="1007", bulky_sector="2")
     assert not bulky.is_wanted(district="2000", bulky_sector="2")
+
+
+def _square(name, west, east):
+    corners = [(west, 47.47), (east, 47.47), (east, 47.48), (west, 47.48)]
+    text = " ".join(f"{x},{y},0" for x, y in [*corners, corners[0]])
+    return (
+        f"<Placemark><name>{name}</name><Polygon><outerBoundaryIs><LinearRing>"
+        f"<coordinates>{text}</coordinates></LinearRing></outerBoundaryIs></Polygon>"
+        "</Placemark>"
+    )
+
+
+def _xi_map(second="2 körzet: május 27., szerda"):
+    squares = _square("1. körzet: május 26., kedd", 19.04, 19.05) + _square(
+        second, 19.05, 19.06
+    )
+    kml = (
+        f'<kml xmlns="http://www.opengis.net/kml/2.2"><Document>{squares}'
+        "</Document></kml>"
+    )
+    return SimpleNamespace(
+        status_code=200, text=kml, content=kml.encode(), raise_for_status=lambda: None
+    )
+
+
+def _xi_place(lon=19.045, **changes):
+    address = {
+        "road": "Eszék utca",
+        "house_number": "14/a",
+        "borough": "XI. kerület",
+        "postcode": "1114",
+    }
+    place = {"lat": "47.475", "lon": str(lon), "place_rank": 30}
+    place["address"] = {**address, **changes}
+    return place
+
+
+def _xi_page(status=200, year=2026):
+    html = (
+        '<iframe src="https://www.google.com/maps/d/embed?mid=abc_-1&ehbc=2"></iframe>'
+        f"<table><tr><td>Lomkikészítés napja {year} - XI. kerület</td></tr>"
+        "<tr><td>1. körzet:</td><td>május 26., kedd</td></tr>"
+        "<tr><td>2. körzet:</td><td>május 27., szerda</td></tr></table>"
+    )
+    return SimpleNamespace(
+        status_code=status,
+        text=html,
+        content=html.encode(),
+        url="https://mohubudapest.hu/xi-keruleti-lomtalanitasi-korzetek",
+        raise_for_status=lambda: None,
+    )
+
+
+def _look_up(
+    places=(), *, page=None, kml=None, house_number="14", keep=False, **params
+):
+    """The days the page gives, with the requests made for them."""
+    from waste_collection_schedule.service import MohuBpBulky
+    from waste_collection_schedule.service.MohuBpBulky import (
+        BulkyDaysParser,
+        BulkyRetriever,
+    )
+
+    if not keep:
+        MohuBpBulky._PLACES.clear()
+        MohuBpBulky._last_query[0] = -float("inf")
+    asked = []
+
+    def get(url, **kwargs):
+        asked.append(url)
+        if "mohubudapest" in url:
+            return page or _xi_page()
+        if "google" in url:
+            return kml or _xi_map()
+        if isinstance(places, Exception):
+            raise places
+        return SimpleNamespace(
+            status_code=200,
+            json=lambda: list(places),
+            raise_for_status=lambda: None,
+            headers={},
+        )
+
+    source = SimpleNamespace(
+        session=SimpleNamespace(get=get),
+        params={
+            "district": "1114",
+            "street": "eszek utca",
+            "house_number": house_number,
+            "find_bulky_sector": True,
+            **params,
+        },
+    )
+    response = BulkyRetriever()(source)
+    if response is None:
+        return [], asked
+    days = [r["collectionDate"] for r in BulkyDaysParser()(response, source)]
+    return days, asked
+
+
+def test_budapest_bulky_sector_is_the_one_holding_the_house_on_the_map() -> None:
+    days, asked = _look_up([_xi_place()])
+    assert days == ["2026-05-26"]
+    assert len(asked) == 3
+    assert _look_up([_xi_place(19.055)])[0] == ["2026-05-27"]
+
+
+@pytest.mark.parametrize(
+    "places",
+    [
+        [],
+        [_xi_place(19.0501)],  # a few metres from the other sector
+        [_xi_place(19.07)],  # outside the map
+        [_xi_place(), _xi_place(19.055)],  # two buildings, two sectors
+        [_xi_place(house_number="16")],
+        [_xi_place(house_number="")],  # the street only
+        [_xi_place(road="Bartók Béla út")],
+        [_xi_place(borough="XXII. kerület")],
+        [{**_xi_place(), "place_rank": 26}],
+        [{**_xi_place(), "category": "place", "type": "house", "osm_type": "way"}],
+        ConnectionError("geocoder down"),
+    ],
+)
+def test_budapest_bulky_sector_is_not_guessed(places) -> None:
+    assert _look_up(places)[0] == []
+
+
+@pytest.mark.parametrize(
+    "broken",
+    [
+        {"kml": _xi_map("2. körzet: június 2., kedd")},  # another day than the table
+        {"kml": _xi_map("2. körzet: május 27., csütörtök")},  # another year
+        {"kml": _xi_map("Gyűjtőpont")},
+        {"kml": SimpleNamespace(content=b"<html>", raise_for_status=lambda: None)},
+        {"page": _xi_page(year=2027)},  # the map is still last year's
+        {"page": _xi_page(status=500)},
+    ],
+)
+def test_budapest_bulky_sector_needs_the_map_of_the_tables_year(broken) -> None:
+    days, asked = _look_up([_xi_place()], **broken)
+    assert days == []
+    assert not any("nominatim" in url for url in asked)
+
+
+def test_budapest_geocoder_is_asked_once_and_one_address_a_second(monkeypatch) -> None:
+    from waste_collection_schedule.service import MohuBpBulky
+
+    slept: list[float] = []
+    monkeypatch.setattr(MohuBpBulky.time, "monotonic", lambda: 100.0)
+    monkeypatch.setattr(MohuBpBulky.time, "sleep", slept.append)
+    days, asked = _look_up([_xi_place()])
+    assert sum("nominatim" in url for url in asked) == 1
+    assert slept == []
+    # Another entry with the same address: answered from memory.
+    again, asked = _look_up([_xi_place()], keep=True)
+    assert again == days
+    assert not any("nominatim" in url for url in asked)
+    # Another address waits for its turn.
+    _look_up([_xi_place()], keep=True, house_number="16")
+    assert slept == [pytest.approx(1.1)]
+
+
+def test_budapest_address_is_sent_nowhere_unless_asked_for() -> None:
+    days, asked = _look_up([_xi_place()], find_bulky_sector=False)
+    assert days == []
+    assert asked == []
+
+
+def test_budapest_entered_bulky_sector_wins_without_any_lookup() -> None:
+    days, asked = _look_up([_xi_place()], bulky_sector="2")
+    assert days == ["2026-05-27"]
+    assert len(asked) == 1
+
+
+@pytest.mark.parametrize(
+    "entered, found, same",
+    [
+        ("4.", "4", True),
+        ("4/A", "4a", True),
+        ("4/A", "4", False),
+        ("4", "14", False),
+        ("14", "14/b", True),
+        ("13-15.", "15", True),
+        ("14", "12;14", True),
+        ("1", "1/1", False),
+        ("11", "1/1", False),
+    ],
+)
+def test_budapest_house_numbers_of_openstreetmap(entered, found, same) -> None:
+    from waste_collection_schedule.service.MohuBpBulky import _same_house
+
+    assert _same_house(entered, found) is same
 
 
 def test_together_joins_the_responses_of_its_retrievers() -> None:
