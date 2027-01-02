@@ -41,6 +41,9 @@ _UNKNOWN = "qzxqzx"
 # it shows, and a source may work without one of them.
 NOT_GIVEN = "–"
 
+# Walks through a form kept between two of its steps (an abandoned one stays).
+_MAX_WALKS = 4
+
 
 def suggested_select(*levels: str | tuple[str, str | FieldTerm]) -> ConfigParam:
     """A ``cascading_select`` whose levels can be answered with ``NOT_GIVEN``."""
@@ -114,7 +117,9 @@ class SuggestedChoices:
         self, offers: Mapping[str, Mapping[str, Iterable[str]]] | None = None
     ) -> None:
         self._offers = offers or {}
-        self._session: _Remembering | None = None
+        # The downloads of each walk, by the step it has answered last. A step takes
+        # them out while it runs, so two walks never use the same ones at once.
+        self._walks: dict[tuple, dict[str, _Remembering]] = {}
 
     def __get__(
         self, instance: object, owner: type
@@ -122,13 +127,13 @@ class SuggestedChoices:
         return partial(self._choices, owner)
 
     def _error(
-        self, source_cls: Any, params: Mapping[str, Any]
+        self, source_cls: Any, params: Mapping[str, Any], walk: dict[str, _Remembering]
     ) -> SourceArgumentException | None:
         source = source_cls(**params)
-        if self._session is None:
-            self._session = _Remembering(source.session)
-        self._session.next_fetch()
-        source._session = self._session
+        if "session" not in walk:
+            walk["session"] = _Remembering(source.session)
+        walk["session"].next_fetch()
+        source._session = walk["session"]
         try:
             source.fetch()
         except SourceArgumentException as error:
@@ -148,16 +153,29 @@ class SuggestedChoices:
             for param in source_cls.PARAMS
             if param.widget == "cascading_select" and field in param.fields
         )
-        if field == levels[0]:
-            self._session = None  # a new walk reads the provider afresh
-        try:
-            return self._options(source_cls, field, params, levels)
-        finally:
-            if field == levels[-1]:
-                self._session = None
+        step = levels.index(field)
+
+        def key(answered: int) -> tuple:
+            return tuple(levels[: answered + 1]), tuple(
+                str(params.get(level, "")) for level in levels[:answered]
+            )
+
+        # The first step reads the provider afresh.
+        walk = self._walks.pop(key(step - 1), {}) if step else {}
+        options = self._options(source_cls, field, params, levels, walk)
+        if field != levels[-1]:
+            self._walks[key(step)] = walk
+            for old in list(self._walks)[:-_MAX_WALKS]:
+                self._walks.pop(old, None)
+        return options
 
     def _options(
-        self, source_cls: Any, field: str, params: dict[str, Any], levels: list[str]
+        self,
+        source_cls: Any,
+        field: str,
+        params: dict[str, Any],
+        levels: list[str],
+        walk: dict[str, _Remembering],
     ) -> list[str]:
         if offered := self._offers.get(field, {}).get(str(params.get(levels[0], ""))):
             return [NOT_GIVEN, *offered]
@@ -170,15 +188,15 @@ class SuggestedChoices:
             return sorted({str(s) for s in error.suggestions}, key=_natural)
 
         if field == levels[0]:
-            options = named(self._error(source_cls, {**params, field: _UNKNOWN}))
+            options = named(self._error(source_cls, {**params, field: _UNKNOWN}, walk))
             if not options:
                 # Without it nothing can be asked: the form takes it as text.
                 raise ValueError(f"{source_cls.__name__} names no {field}")
             return options
-        without = self._error(source_cls, params)
+        without = self._error(source_cls, params, walk)
         if options := named(without):
             return options
-        options = named(self._error(source_cls, {**params, field: _UNKNOWN}))
+        options = named(self._error(source_cls, {**params, field: _UNKNOWN}, walk))
         later = levels[levels.index(field) + 1 :]
         if options and (without is None or without.argument in later):
             return [NOT_GIVEN, *options]

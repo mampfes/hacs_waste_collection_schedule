@@ -94,6 +94,43 @@ def test_one_walk_downloads_nothing_twice_and_the_next_starts_afresh():
         assert _Session.sent == ["index", "Barcs"]
 
 
+def test_a_walk_started_during_another_does_not_disturb_it():
+    class Crossed(_Town):
+        get_choices = SuggestedChoices()
+        cross = True
+        sessions: ClassVar[list] = []
+
+        def fetch(self):
+            mine = self.session
+            self.sessions.append(mine)
+            if Crossed.cross and self.params.get("municipality") == "Barcs":
+                Crossed.cross = False
+                # Someone else opens the form and reaches the same step.
+                Crossed.get_choices("municipality", {})
+                Crossed.get_choices("street", {"municipality": "Barcs"})
+            assert self.session is mine
+            return super().fetch()
+
+    Crossed.get_choices("municipality", {})
+    first = Crossed.sessions[0]
+    offered = Crossed.get_choices("street", {"municipality": "Barcs"})
+    assert offered == [NOT_GIVEN, "Fő utca"]
+    # street: without a value, then (after the other walk) with an unknown one
+    assert Crossed.sessions[1] is first
+    assert Crossed.sessions[-1] is first
+    assert all(session is not first for session in Crossed.sessions[2:-1])
+
+
+def test_abandoned_walks_do_not_pile_up():
+    class Left(_Town):
+        get_choices = SuggestedChoices()
+        PARAMS = (suggested_select("municipality", "street", "house_number"),)
+
+    for number in range(20):
+        Left.get_choices("street", {"municipality": f"Town {number}"})
+    assert len(vars(Left)["get_choices"]._walks) == 4
+
+
 def test_a_retry_within_one_fetch_is_sent_again():
     class Busy(_Town):
         get_choices = SuggestedChoices()
