@@ -100,7 +100,12 @@ class Source(BaseSource):
         street(optional=True),
         district(optional=True),
         # The only parameter there was; still read where it is set.
-        text_field("url", "Calendar PDF URL", optional=True),
+        text_field(
+            "url",
+            "Calendar PDF URL",
+            optional=True,
+            labels={"hu": "A naptár PDF-jének címe"},
+        ),
     )
 
     HOWTO: ClassVar[dict] = {

@@ -105,6 +105,16 @@ def _title(field_name: str, label: str | None) -> str:
     return label or field_name.replace("_", " ").title()
 
 
+def _labels(
+    field_name: str, english: str, others: dict[str, str] | None
+) -> dict[str, dict[str, str]]:
+    """The label of one field by language, for a field without a FieldTerm."""
+    return {
+        language: {field_name: text}
+        for language, text in {"en": english, **(others or {})}.items()
+    }
+
+
 def _compose(
     widget: str,
     *bindings: "tuple[FieldTerm, str]",
@@ -546,13 +556,15 @@ def text_field(
     optional: bool = False,
     term: "FieldTerm | None" = None,
     coerce: "Callable[[Any], Any] | None" = None,
+    labels: dict[str, str] | None = None,
 ) -> ConfigParam:
     """Free text entry — the escape hatch for a field with no standard concept.
 
     Prefer a standard field factory (``municipality()``, ``street_address()``, …)
     so the label is localised for free. When a genuinely novel field still maps to
     a known concept, pass ``term=`` to get the multilingual label/help; otherwise
-    a plain ``label`` is English-only.
+    a plain ``label`` is English-only, and ``labels=`` adds it in the languages of
+    the provider's country (``{"hu": "..."}``).
 
     Required by default. Two ways to relax that:
 
@@ -583,9 +595,7 @@ def text_field(
     return ConfigParam(
         fields={field_name: display},
         widget="text",
-        labels={
-            "en": {field_name: display},
-        },
+        labels=_labels(field_name, display, labels),
         defaults={field_name: default} if default is not None else {},
         coercions={field_name: coerce} if coerce is not None else {},
         required=default is None and not optional,
@@ -643,11 +653,13 @@ def boolean(
     label: str | None = None,
     *,
     default: bool | None = None,
+    labels: dict[str, str] | None = None,
 ) -> ConfigParam:
     """A true/false toggle (e.g. verify_ssl).
 
     An opaque/advanced field with no standard concept behind it, so the label
-    is English-only. Always optional in the form: HA's BooleanSelector always
+    is English-only unless ``labels=`` gives it in further languages
+    (``{"hu": "..."}``). Always optional in the form: HA's BooleanSelector always
     submits a concrete True/False, so there is no "missing value" case to
     require against; pass ``default=`` for the value used when the field is
     left at its initial state.
@@ -656,7 +668,7 @@ def boolean(
     return ConfigParam(
         fields={field_name: display},
         widget="boolean",
-        labels={"en": {field_name: display}},
+        labels=_labels(field_name, display, labels),
         defaults={field_name: default} if default is not None else {},
         required=False,
     )
