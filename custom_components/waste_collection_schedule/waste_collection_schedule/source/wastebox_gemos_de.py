@@ -19,6 +19,9 @@ _TYPES = {
     "Restabfall 40 l bis 240 l": wt.GENERAL_WASTE,
     "Restabfallbehälter": wt.GENERAL_WASTE,
     "Restabfallsammlung": wt.GENERAL_WASTE,
+    # The shared label cleaner does not strip "1x" / "2x" rhythms (Schwerin).
+    "Restabfall 1x wöchentlich": wt.GENERAL_WASTE,
+    "Restabfall 2x wöchentlich": wt.GENERAL_WASTE,
     "Hausmülltonne Alle Tonnen": wt.GENERAL_WASTE,
     "Hausmülltonne 60 l bis 120 l": wt.GENERAL_WASTE,
     "Hausmülltonne 240 l bis 1.100 l": wt.GENERAL_WASTE,
