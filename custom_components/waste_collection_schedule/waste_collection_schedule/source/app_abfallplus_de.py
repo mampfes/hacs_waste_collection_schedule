@@ -90,6 +90,30 @@ _TYPE_VALUE_MAP: dict = {
 }
 
 
+_BASE_CLEAN = german_bin_label_cleaner(_TYPE_VALUE_MAP)
+
+# Some Abfall+ feeds (e.g. Leverkusen/AVEA) append a district name after
+# "Grünschnittsammlung" or "Schadstoffmobil" (optionally ending in " - ").
+# Normalize those prefixes so the shared vocabulary classifies them while
+# carry_raw_label=True keeps the full district label visible.
+_PREFIX_LABELS = (
+    "Grünschnittsammlung",
+    "Schadstoffmobil",
+)
+
+
+def _clean_label(label: str) -> str:
+    cleaned = _BASE_CLEAN(label)
+    if cleaned != label:
+        return cleaned
+    stripped = label.strip()
+    lowered = stripped.lower()
+    for prefix in _PREFIX_LABELS:
+        if lowered.startswith(prefix.lower() + " "):
+            return prefix
+    return cleaned
+
+
 @final
 class Source(BaseSource):
     TITLE = "Apps by Abfall+"
@@ -202,7 +226,7 @@ class Source(BaseSource):
         date_key="date",
         type_key="category",
         type_value_map=_TYPE_VALUE_MAP,
-        clean=german_bin_label_cleaner(_TYPE_VALUE_MAP),
+        clean=_clean_label,
         carry_raw_label=True,
     )
     # An address lists every rhythm and size of a bin, often on the same day.
