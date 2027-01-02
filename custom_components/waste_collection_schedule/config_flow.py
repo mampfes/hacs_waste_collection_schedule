@@ -21,6 +21,8 @@ from homeassistant.core import callback
 from homeassistant.helpers.selector import (
     BooleanSelector,
     ColorRGBSelector,
+    CountrySelector,
+    CountrySelectorConfig,
     IconSelector,
     LocationSelector,
     NumberSelector,
@@ -100,7 +102,6 @@ _COUNTRY_CODE_MAP: dict[str, str] = {
     "cz": "Czech Republic",
     "de": "Germany",
     "dk": "Denmark",
-    "hamburg": "Germany",
     "hu": "Hungary",
     "ie": "Ireland",
     "it": "Italy",
@@ -765,24 +766,64 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
     ) -> ConfigFlowResult:
         await self._async_setup_sources()
 
-        if info is not None:
-            self._country = info[CONF_COUNTRY_NAME]
+        menu_options = [
+            "country",
+            "ics",
+            "static",
+        ]
+
+        return self.async_show_menu(
+            step_id="user",
+            menu_options=menu_options,
+        )
+
+    async def async_step_ics(
+        self, info: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Handle the ICS source selection."""
+        self._country = "Generic"
+        source = next(s for s in self._sources[self._country] if s["id"] == "ics")
+        self._source = source["module"]
+        self._title = source["title"]
+        self._id = source["id"]
+        self._extra_info_default_params = source["default_params"]
+        return await self.async_step_args()
+
+    async def async_step_static(
+        self, info: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Handle the Static source selection."""
+        self._country = "Generic"
+        source = next(s for s in self._sources[self._country] if s["id"] == "static")
+        self._source = source["module"]
+        self._title = source["title"]
+        self._id = source["id"]
+        self._extra_info_default_params = source["default_params"]
+        return await self.async_step_args()
+
+    # Step 1a: User selects country
+    async def async_step_country(
+        self, info: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+
+        if info is not None and (country := info.get(CONF_COUNTRY_NAME)):
+            self._country = country.lower()
             return await self.async_step_source()
+
+        countries = [c.upper() for c in self._sources.keys() if c != "Generic"]
+        if self.hass.config.country and self.hass.config.country in countries:
+            default_country = self.hass.config.country
+        else:
+            default_country = countries[0]
 
         SCHEMA = vol.Schema(
             {
-                vol.Required(CONF_COUNTRY_NAME): SelectSelector(
-                    SelectSelectorConfig(
-                        options=[""]
-                        + (["Generic"] if "Generic" in self._sources else [])
-                        + sorted(k for k in self._sources if k != "Generic"),
-                        mode=SelectSelectorMode.DROPDOWN,
-                        sort=False,
-                    )
-                )
+                vol.Required(
+                    CONF_COUNTRY_NAME, default=default_country
+                ): CountrySelector(CountrySelectorConfig(countries=countries)),
             }
         )
-        return self.async_show_form(step_id="user", data_schema=SCHEMA)
+        return self.async_show_form(step_id="country", data_schema=SCHEMA)
 
     # Step 2: User selects source
     async def async_step_source(

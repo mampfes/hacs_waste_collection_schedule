@@ -8,12 +8,21 @@
     },
     "step": {
       "user": {
-        "title": "Vælg Land",
-        "data": {
-          "country": "Land"
+        "title": "Vælg kildetype",
+        "menu_options": {
+          "country": "Foruddefinerede kilder",
+          "ics": "Brugerdefineret ICS-kalender",
+          "static": "Brugerdefineret statisk kalender"
         },
-        "data_description": {
-          "country": "Vælg dit land eller *Gnerisk* hvis du vil opsætte en *ICS* kilde."
+        "menu_option_descriptions": {
+          "country": "Anbefales til de fleste brugere og indeholder også skabeloner til mange ICS-kilder."
+        }
+      },
+      "country": {
+        "title": "Vælg land",
+        "description": "Vælg dit land på listen.",
+        "data": {
+          "name": "Land"
         }
       },
       "source": {

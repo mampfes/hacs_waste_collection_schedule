@@ -849,6 +849,11 @@ def update_sources_json(countries: dict[str, list[SourceInfo]]) -> None:
             source_owners_by_module[owner_key] = sorted(
                 set(source_owners_by_module[owner_key]) | set(e.source_owners)
             )
+    country_map = make_reverse_country_code_map()
+    country_map["Generic"] = {"code": "Generic"}
+    output = {
+        country_map[k]["code"]: v for k, v in output.items()
+    }  # drop empty countries
 
     with open(
         PACKAGE_DIR / "sources.json",
@@ -1228,6 +1233,10 @@ def make_country_code_map():
     return {x["code"]: x for x in COUNTRYCODES}
 
 
+def make_reverse_country_code_map():
+    return {x["name"]: x for x in COUNTRYCODES}
+
+
 COUNTRYCODES = [
     {
         "code": "au",
@@ -1260,10 +1269,6 @@ COUNTRYCODES = [
     {
         "code": "dk",
         "name": "Denmark",
-    },
-    {
-        "code": "hamburg",
-        "name": "Germany",
     },
     {
         "code": "hu",

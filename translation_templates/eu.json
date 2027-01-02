@@ -8,12 +8,21 @@
     },
     "step": {
       "user": {
-        "title": "Hautatu herrialdea",
-        "data": {
-          "country": "Herrialdea"
+        "title": "Hautatu iturri mota",
+        "menu_options": {
+          "country": "Aurrez zehaztutako iturriak",
+          "ics": "ICS egutegi pertsonalizatua",
+          "static": "Egutegi estatiko pertsonalizatua"
         },
-        "data_description": {
-          "country": "Hautatu zure herrialdea; *ICS* iturri bat konfiguratu nahi baduzu, hautatu *Generic*."
+        "menu_option_descriptions": {
+          "country": "Erabiltzaile gehienentzat gomendatua; ICS iturri askotarako txantiloiak ere baditu."
+        }
+      },
+      "country": {
+        "title": "Hautatu herrialdea",
+        "description": "Hautatu zure herrialdea zerrendan.",
+        "data": {
+          "name": "Herrialdea"
         }
       },
       "source": {

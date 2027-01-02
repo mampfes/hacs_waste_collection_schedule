@@ -8,12 +8,21 @@
     },
     "step": {
       "user": {
-        "title": "Valitse maa",
-        "data": {
-          "country": "Maa"
+        "title": "Valitse lähdetyyppi",
+        "menu_options": {
+          "country": "Ennalta määritetyt lähteet",
+          "ics": "Mukautettu ICS-kalenteri",
+          "static": "Mukautettu staattinen kalenteri"
         },
-        "data_description": {
-          "country": "Valitse maasi tai *Generic*, jos haluat määrittää *ICS*-lähteen."
+        "menu_option_descriptions": {
+          "country": "Suositellaan useimmille käyttäjille. Sisältää myös malleja monille ICS-lähteille."
+        }
+      },
+      "country": {
+        "title": "Valitse maa",
+        "description": "Valitse maasi luettelosta.",
+        "data": {
+          "name": "Maa"
         }
       },
       "source": {

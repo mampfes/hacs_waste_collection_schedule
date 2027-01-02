@@ -8,12 +8,21 @@
     },
     "step": {
       "user": {
-        "title": "Land kiezen",
-        "data": {
-          "country": "Land"
+        "title": "Brontype selecteren",
+        "menu_options": {
+          "country": "Vooraf gedefinieerde bronnen",
+          "ics": "Aangepaste ICS-kalender",
+          "static": "Aangepaste statische kalender"
         },
-        "data_description": {
-          "country": "Kies je land of *Generic* als je een *ICS*-bron wilt instellen."
+        "menu_option_descriptions": {
+          "country": "Aanbevolen voor de meeste gebruikers; bevat ook sjablonen voor veel ICS-bronnen."
+        }
+      },
+      "country": {
+        "title": "Land kiezen",
+        "description": "Kies je land uit de lijst.",
+        "data": {
+          "name": "Land"
         }
       },
       "source": {

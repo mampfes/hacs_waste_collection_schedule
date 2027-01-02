@@ -8,12 +8,21 @@
     },
     "step": {
       "user": {
-        "title": "Select Country",
-        "data": {
-          "country": "Country"
+        "title": "Select Source Type",
+        "menu_options": {
+          "country": "Predefined Sources",
+          "ics": "Custom ICS Calendar",
+          "static": "Custom Static Calendar"
         },
-        "data_description": {
-          "country": "Select your country or *Generic* if you want to setup an *ICS* source."
+        "menu_option_descriptions": {
+          "country": "Recomended for most users, also includes templates for a lot of ics calendar sources."
+        }
+      },
+      "country": {
+        "title": "Select Country",
+        "description": "Select your country from the list.",
+        "data": {
+          "name": "Country"
         }
       },
       "source": {

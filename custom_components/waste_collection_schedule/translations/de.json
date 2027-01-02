@@ -8,12 +8,21 @@
     },
     "step": {
       "user": {
-        "title": "Land Auswählen",
-        "data": {
-          "country": "Land"
+        "title": "Quellentyp auswählen",
+        "menu_options": {
+          "country": "Vordefinierte Quellen",
+          "ics": "Benutzerdefinierter ICS-Kalender",
+          "static": "Benutzerdefinierter statischer Kalender"
         },
-        "data_description": {
-          "country": "Wähle dein Land oder *Generic* wenn du eine *ICS* Quelle einrichten möchtest."
+        "menu_option_descriptions": {
+          "country": "Für die meisten Nutzer empfohlen; enthält auch Vorlagen für viele ICS-Quellen."
+        }
+      },
+      "country": {
+        "title": "Land auswählen",
+        "description": "Wähle dein Land aus der Liste.",
+        "data": {
+          "name": "Land"
         }
       },
       "source": {

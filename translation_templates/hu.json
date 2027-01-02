@@ -8,12 +8,21 @@
     },
     "step": {
       "user": {
-        "title": "Ország kiválasztása",
-        "data": {
-          "country": "Ország"
+        "title": "Forrástípus kiválasztása",
+        "menu_options": {
+          "country": "Előre definiált források",
+          "ics": "Egyéni ICS-naptár",
+          "static": "Egyéni statikus naptár"
         },
-        "data_description": {
-          "country": "Válaszd ki az országot, vagy a *Generic* lehetőséget, ha *ICS*-forrást szeretnél beállítani."
+        "menu_option_descriptions": {
+          "country": "A legtöbb felhasználó számára ajánlott, és számos ICS-forráshoz sablonokat is tartalmaz."
+        }
+      },
+      "country": {
+        "title": "Ország kiválasztása",
+        "description": "Válaszd ki az országot a listából.",
+        "data": {
+          "name": "Ország"
         }
       },
       "source": {
