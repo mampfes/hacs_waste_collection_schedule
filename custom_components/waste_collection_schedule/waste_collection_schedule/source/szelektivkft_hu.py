@@ -180,7 +180,9 @@ class Source(BaseSource):
         ),
     )
     # (Eger's street is asked for first, so its error never names the housing.)
-    get_choices = SuggestedChoices(offers={"district": {"Eger": ("társasházas",)}})
+    get_choices = SuggestedChoices(
+        offers={"district": {"Eger": ("családi házas", "társasházas")}}
+    )
 
     HOWTO: ClassVar[dict] = {
         "en": (
@@ -205,7 +207,9 @@ class Source(BaseSource):
             "'Mátrakeresztes, Hasznos'. In Salgótarján enter the bare name "
             "(e.g. 'Petőfi'). Eger needs 'Street' (e.g. 'Blaskovics utca'); "
             "enter 'District' 'társasházas' if you live in a block of flats "
-            "(their green waste follows the family houses' list). In "
+            "(their green waste follows the family houses' list), or "
+            "'családi házas' if you live in a family house: without it some "
+            "streets get no selective waste dates. In "
             "Jászapáti, Jászárokszállás, Jászkisér and Jászladány enter "
             "'Street' to add the mixed waste dates (in Jászapáti and "
             "Jászárokszállás also the green waste days of your route). The bulky waste "
@@ -235,7 +239,9 @@ class Source(BaseSource):
             "csak a nevét írd be, például „Petőfi”. Egerben az „Utca” kötelező, "
             "például „Blaskovics utca”; ha társasházban laksz, írd a „Körzet” mezőbe: "
             "„társasházas” (a zöldhulladék napjai ekkor is a családi házak listája "
-            "szerint alakulnak). Jászapátin, Jászárokszálláson, Jászkiséren és "
+            "szerint alakulnak), ha családi házban, akkor azt, hogy „családi "
+            "házas”: enélkül egyes utcáknál a szelektív hulladék napjai nem jelennek "
+            "meg. Jászapátin, Jászárokszálláson, Jászkiséren és "
             "Jászladányban a vegyes hulladék dátumaihoz töltsd ki az „Utca” mezőt "
             "(Jászapátin és Jászárokszálláson a járatod zöldhulladékos napjai is így "
             "jelennek meg). A hírekben erre a hónapra és a későbbiekre meghirdetett "
