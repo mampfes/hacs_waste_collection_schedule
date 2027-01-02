@@ -55,10 +55,10 @@ import re
 from typing import Any, ClassVar, final
 from urllib.parse import urljoin
 
-from waste_collection_schedule import lookups, parsers, retrievers
+from waste_collection_schedule import field_terms, lookups, parsers, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import district, municipality, street
+from waste_collection_schedule.choices import SuggestedChoices, suggested_select
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.service import HuStreetTable as tables
 from waste_collection_schedule.service import SzelektivBulky as bulky
@@ -172,11 +172,25 @@ class Source(BaseSource):
         },
     }
 
-    PARAMS = (municipality(), district(optional=True), street(optional=True))
+    PARAMS = (
+        suggested_select(
+            ("municipality", field_terms.MUNICIPALITY),
+            ("district", field_terms.DISTRICT),
+            ("street", field_terms.STREET),
+        ),
+    )
+    # (Eger's street is asked for first, so its error never names the housing.)
+    get_choices = SuggestedChoices(
+        offers={"district": {"Eger": ("családi házas", "társasházas")}}
+    )
 
     HOWTO: ClassVar[dict] = {
         "en": (
-            "Enter your settlement as listed on https://szelektivkft.hu/telepulesek "
+            "Choose your settlement and, where you are asked, your district and "
+            "street from the lists. Choose '–' to leave one out: if that is your "
+            "street, the mixed waste dates are missing.\n\n"
+            "In YAML enter your settlement as listed on "
+            "https://szelektivkft.hu/telepulesek "
             "(accents optional, e.g. 'Szirák'). Leave 'District' empty unless your "
             "town's calendar has several districts or programmes; then enter the "
             "full printed name (e.g. Bátonyterenye: 'Kisterenye' or 'Nagybátony, "
@@ -193,7 +207,9 @@ class Source(BaseSource):
             "'Mátrakeresztes, Hasznos'. In Salgótarján enter the bare name "
             "(e.g. 'Petőfi'). Eger needs 'Street' (e.g. 'Blaskovics utca'); "
             "enter 'District' 'társasházas' if you live in a block of flats "
-            "(their green waste follows the family houses' list). In "
+            "(their green waste follows the family houses' list), or "
+            "'családi házas' if you live in a family house: without it some "
+            "streets get no selective waste dates. In "
             "Jászapáti, Jászárokszállás, Jászkisér and Jászladány enter "
             "'Street' to add the mixed waste dates (in Jászapáti and "
             "Jászárokszállás also the green waste days of your route). The bulky waste "
@@ -201,7 +217,11 @@ class Source(BaseSource):
             "(none for Hatvan, where they differ by district)." + PROVIDER_FINDER["en"]
         ),
         "hu": (
-            "A települést úgy írd be, ahogy a https://szelektivkft.hu/telepulesek "
+            "Válaszd ki a listákból a településedet, és ahol kérdezi, a körzetedet és "
+            "az utcádat is. A „–” kihagyja az adott lépést: ha az utcádat hagyod ki, "
+            "a vegyes hulladék napjai nem jelennek meg.\n\n"
+            "YAML-ben a települést úgy írd be, ahogy a "
+            "https://szelektivkft.hu/telepulesek "
             "oldalon szerepel (az ékezetek elhagyhatók), például „Szirák”. A „Körzet” "
             "mezőt csak akkor töltsd ki, ha a településed naptárában több körzet vagy "
             "program van: ekkor a teljes nevet írd be, ahogy a naptárban áll. "
@@ -219,7 +239,9 @@ class Source(BaseSource):
             "csak a nevét írd be, például „Petőfi”. Egerben az „Utca” kötelező, "
             "például „Blaskovics utca”; ha társasházban laksz, írd a „Körzet” mezőbe: "
             "„társasházas” (a zöldhulladék napjai ekkor is a családi házak listája "
-            "szerint alakulnak). Jászapátin, Jászárokszálláson, Jászkiséren és "
+            "szerint alakulnak), ha családi házban, akkor azt, hogy „családi "
+            "házas”: enélkül egyes utcáknál a szelektív hulladék napjai nem jelennek "
+            "meg. Jászapátin, Jászárokszálláson, Jászkiséren és "
             "Jászladányban a vegyes hulladék dátumaihoz töltsd ki az „Utca” mezőt "
             "(Jászapátin és Jászárokszálláson a járatod zöldhulladékos napjai is így "
             "jelennek meg). A hírekben erre a hónapra és a későbbiekre meghirdetett "
