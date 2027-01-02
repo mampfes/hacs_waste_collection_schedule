@@ -19,8 +19,9 @@ from waste_collection_schedule.transformers import ICSTransformer
 # AbfallPlus / abfall.io acquisition (POST "init" for a token, walk the kommune
 # -> (bezirk) -> strasse -> (house number) cascade, POST "export_ics") and the
 # response cleaning live in the service module as AbfallIoRetriever +
-# AbfallIoParser, so this source only declares the pipeline; the German bin
-# names are resolved by the shared multilingual vocabulary via ICSTransformer.
+# AbfallIoParser. The parser yields IcsEvent records, so ICSTransformer keeps
+# LOCATION and DESCRIPTION; the German bin names are resolved by the shared
+# multilingual vocabulary.
 #
 # The 4-level config wizard (kommune -> bezirk -> strasse -> house number, each
 # fetched from the previous choice) is expressed with config_params.cascading_
@@ -38,6 +39,20 @@ class Source(BaseSource):
     URL = "https://www.abfallplus.de"
     COUNTRY = "de"
     RAISE_ON_EMPTY = True
+    HOWTO: ClassVar[dict[str, str]] = {
+        "en": (
+            "If the exported ICS event contains LOCATION and/or DESCRIPTION, "
+            "those values are stored as optional location and description "
+            "fields on the collection, calendar event and sensor. Missing or "
+            "empty fields stay None."
+        ),
+        "de": (
+            "Enthält der exportierte ICS-Termin LOCATION und/oder DESCRIPTION, "
+            "stehen diese Werte als optionale Felder location und description "
+            "in Collection, Kalender und Sensor. Fehlende oder leere Felder "
+            "bleiben None."
+        ),
+    }
     WASTE_TYPES: ClassVar[list] = [
         wt.BULKY_WASTE,
         wt.GARDEN_WASTE,
