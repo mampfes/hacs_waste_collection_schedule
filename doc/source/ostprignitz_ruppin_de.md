@@ -38,4 +38,4 @@ waste_collection_schedule:
 
 ## How to get the source arguments
 
-Enter your street. If the street name exists in several places, add the place name to disambiguate.
+Enter your street. If the street name exists in several places, add the place name to disambiguate. For a place without a street list, enter the place name as the street.

@@ -3902,8 +3902,8 @@
   "ostprignitz_ruppin_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/ostprignitz_ruppin_de.md",
     "howto": {
-      "de": "Geben Sie Ihre Straße ein. Kommt der Straßenname in mehreren Orten vor, geben Sie zusätzlich den Ort zur Eindeutigkeit an.",
-      "en": "Enter your street. If the street name exists in several places, add the place name to disambiguate."
+      "de": "Geben Sie Ihre Straße ein. Kommt der Straßenname in mehreren Orten vor, geben Sie zusätzlich den Ort zur Eindeutigkeit an. Bei Orten ohne Straßenliste geben Sie den Ortsnamen als Straße ein.",
+      "en": "Enter your street. If the street name exists in several places, add the place name to disambiguate. For a place without a street list, enter the place name as the street."
     },
     "urls": {}
   },
