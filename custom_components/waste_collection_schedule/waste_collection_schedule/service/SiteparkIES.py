@@ -44,6 +44,27 @@ def _shorten(term: str) -> str:
     return short.strip()
 
 
+def _place_of(label: str) -> tuple[str, str]:
+    """Split "Street (Place)" into street and place.
+
+    The place is the trailing, balanced pair of parentheses, so nested ones
+    ("Street (Neustadt (Dosse))") stay intact. It is empty when the label does
+    not end in parentheses.
+    """
+    text = label.strip()
+    depth = 0
+    for index in range(len(text) - 1, -1, -1):
+        if text[index] == ")":
+            depth += 1
+        elif text[index] == "(":
+            depth -= 1
+        if depth == 0:
+            if index == len(text) - 1:
+                break
+            return text[:index].strip(), text[index + 1 : -1].strip()
+    return text, ""
+
+
 def match_icon(waste_type: str, icon_map: dict):
     """Return the first icon whose key is contained in the waste type.
 
@@ -83,11 +104,15 @@ class SiteparkIES:
         refid: str | None = None,
         download_params: dict | None = None,
         ics: ICS | None = None,
+        places_page_url: str | None = None,
+        places_value_prefix: str | None = None,
     ):
         self._base_url = base_url.rstrip("/")
         self._refid = refid
         self._download_params = download_params or {}
         self._ics = ics or ICS()
+        self._places_page_url = places_page_url
+        self._places_value_prefix = places_value_prefix
         self._session = requests.Session(impersonate="chrome")
 
     @property
@@ -129,8 +154,17 @@ class SiteparkIES:
         exactly what :meth:`get_pois` matches on, so a picked label resolves
         back to a single pois. Installations that need a dynamic refid answer
         an empty term with nothing (``[]``) and are not covered.
+
+        Places without a street list are missing from that answer. With a
+        ``places_page_url`` they are added as "Place (Place)".
         """
         labels = {str(item[1]).strip() for item in self.autocomplete("", refid=refid)}
+        if self._places_page_url is not None:
+            listed = {_place_of(label)[1] for label in labels}
+            places = self.place_options(
+                self._places_page_url, self._places_value_prefix
+            )
+            labels |= {f"{name} ({name})" for name in places if name not in listed}
         return sorted(label for label in labels if label)
 
     def resolve_refid(
@@ -140,6 +174,21 @@ class SiteparkIES:
         value_prefix: str | None = None,
     ) -> str:
         """Resolve an "Ort" to its refid via the ``sf_locid`` dropdown on a page."""
+        options = self.place_options(page_url, value_prefix)
+
+        # exact match first, then case-insensitive containment
+        if ort in options:
+            return options[ort]
+        for name, value in options.items():
+            if ort.lower() in name.lower():
+                return value
+
+        raise SourceArgumentNotFoundWithSuggestions("ort", ort, list(options.keys()))
+
+    def place_options(
+        self, page_url: str, value_prefix: str | None = None
+    ) -> dict[str, str]:
+        """Return ``{place name: refid}`` from the ``sf_locid`` dropdown."""
         r = self._session.get(
             page_url, headers={"Referer": self._base_url + "/"}, timeout=30
         )
@@ -157,15 +206,51 @@ class SiteparkIES:
                 if value_prefix is not None and not value.startswith(value_prefix):
                     continue
                 options[name] = value
+        return options
 
-        # exact match first, then case-insensitive containment
-        if ort in options:
-            return options[ort]
-        for name, value in options.items():
-            if ort.lower() in name.lower():
-                return value
+    def _streetless_pois(
+        self, strasse: str, ort: str | None, candidates: list[list]
+    ) -> str | None:
+        """Resolve a place that has no street list to its pois.
 
-        raise SourceArgumentNotFoundWithSuggestions("ort", ort, list(options.keys()))
+        Such a place never shows up in the district-wide autocomplete. Asked
+        with its own refid, the endpoint answers any term with a single
+        "Place - alle Straßen" entry.
+        """
+        if self._places_page_url is None:
+            return None
+
+        street, place = _place_of(strasse)
+        if ort:
+            if place and place.lower() != ort.lower():
+                return None
+            names = [ort]
+        else:
+            # A real street of that name takes precedence over the place.
+            if not place and any(
+                _place_of(item[1])[0].lower() == street.lower() for item in candidates
+            ):
+                return None
+            # The whole input first: "Goldbeck (Neustadt)" is a place name.
+            names = [strasse.strip(), place]
+        wanted = [name.lower() for name in names if name]
+
+        # Places listed by the district-wide search have streets of their own.
+        if any(_place_of(item[1])[1].lower() in wanted for item in candidates):
+            return None
+
+        places = {
+            name.lower(): refid
+            for name, refid in self.place_options(
+                self._places_page_url, self._places_value_prefix
+            ).items()
+        }
+        for name in wanted:
+            if name in places:
+                results = self.autocomplete("", refid=places[name])
+                if len(results) == 1 and "alle Straßen" in results[0][1]:
+                    return results[0][0]
+        return None
 
     def get_pois(
         self,
@@ -182,19 +267,39 @@ class SiteparkIES:
             if filtered:
                 candidates = filtered
         if ort:
-            by_ort = [item for item in candidates if ort.lower() in item[1].lower()]
-            if by_ort:
-                candidates = by_ort
+            # An "ort" that matches nothing must not silently fall back to a
+            # same-named street elsewhere.
+            candidates = [item for item in candidates if ort.lower() in item[1].lower()]
+
+        wanted = (strasse or "").strip().lower()
+        if strasse and not any(
+            item[1].strip().lower() == wanted for item in candidates
+        ):
+            pois = self._streetless_pois(strasse, ort, candidates)
+            if pois:
+                return pois
+
+            # The shortened search term drops the "(Place)" the user gave, so
+            # a same-named street elsewhere must not be accepted in its place.
+            place = _place_of(strasse)[1].lower()
+            if place and not any(wanted in item[1].lower() for item in candidates):
+                labelled = [item for item in candidates if "(" in item[1]]
+                matching = [
+                    item
+                    for item in labelled
+                    if place in item[1].partition("(")[2].lower()
+                ]
+                if labelled:
+                    candidates = matching
 
         if not candidates:
             # Re-query without a term to build a helpful suggestion list.
-            suggestions = [item[1] for item in self.autocomplete("", refid=refid)]
+            suggestions = self.street_choices(refid=refid)
             raise SourceArgumentNotFoundWithSuggestions(
                 "strasse", strasse or "", suggestions or [item[1] for item in results]
             )
 
         if len(candidates) > 1:
-            wanted = (strasse or "").strip().lower()
             # Prefer an exact match on the full label ("Street (Place)", as
             # offered by the config-flow dropdown). A plain substring match
             # also catches e.g. "Straße nach Gühlen (Lindow (Mark))" for
@@ -329,6 +434,10 @@ class SiteparkIESRetriever(RetrieverFunc):
             household's collection card). When that field carries a value the
             address lookup is skipped entirely and the id is downloaded as
             given. Leave unset on an installation that does not publish the id.
+        places_page_url: Optional page carrying the ``sf_locid`` dropdown, for
+            installations whose district-wide search omits places without a
+            street list. Those places are then offered and resolved too.
+        places_value_prefix: Like ``refid_value_prefix``, for that dropdown.
     """
 
     def __init__(
@@ -342,6 +451,8 @@ class SiteparkIESRetriever(RetrieverFunc):
         strasse: str = "strasse",
         ort: str = "ort",
         pois: str | None = None,
+        places_page_url: str | None = None,
+        places_value_prefix: str | None = None,
     ):
         self._base_url = base_url
         self._refid = refid
@@ -351,6 +462,8 @@ class SiteparkIESRetriever(RetrieverFunc):
         self._strasse = strasse
         self._ort = ort
         self._pois = pois
+        self._places_page_url = places_page_url
+        self._places_value_prefix = places_value_prefix
 
     def street_choices(self) -> list[str]:
         """Street labels for a config-flow dropdown (see ``SiteparkIES``).
@@ -358,7 +471,12 @@ class SiteparkIESRetriever(RetrieverFunc):
         Runs before any ``Source`` exists, so it only uses the construction-time
         ``refid`` and needs no source params.
         """
-        client = SiteparkIES(self._base_url, refid=self._refid)
+        client = SiteparkIES(
+            self._base_url,
+            refid=self._refid,
+            places_page_url=self._places_page_url,
+            places_value_prefix=self._places_value_prefix,
+        )
         return client.street_choices()
 
     def __call__(self, source: "BaseSource"):
@@ -366,6 +484,8 @@ class SiteparkIESRetriever(RetrieverFunc):
             self._base_url,
             refid=self._refid,
             download_params=self._download_params,
+            places_page_url=self._places_page_url,
+            places_value_prefix=self._places_value_prefix,
         )
         if self._pois is not None:
             given = source.params.get(self._pois)

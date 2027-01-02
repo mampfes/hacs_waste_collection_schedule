@@ -40,6 +40,8 @@ class Source(BaseSource):
             "ort": "Neuruppin",
             "strasse": "Am alten Gymnasium",
         },
+        # A place without a street list.
+        "Breddin": {"ort": "Breddin", "strasse": "Breddin"},
     }
 
     PARAMS = (
@@ -50,11 +52,13 @@ class Source(BaseSource):
     HOWTO: ClassVar[dict] = {
         "en": (
             "Enter your street. If the street name exists in several places, "
-            "add the place name to disambiguate."
+            "add the place name to disambiguate. For a place without a street "
+            "list, enter the place name as the street."
         ),
         "de": (
             "Geben Sie Ihre Straße ein. Kommt der Straßenname in mehreren "
-            "Orten vor, geben Sie zusätzlich den Ort zur Eindeutigkeit an."
+            "Orten vor, geben Sie zusätzlich den Ort zur Eindeutigkeit an. Bei "
+            "Orten ohne Straßenliste geben Sie den Ortsnamen als Straße ein."
         ),
     }
 
@@ -63,6 +67,8 @@ class Source(BaseSource):
     retrieve = SiteparkIESRetriever(
         _BASE_URL,
         download_params={"monat": "", "alarm": "0"},
+        places_page_url=f"{_BASE_URL}/Informationen/Tourenplan.php?object=tx,3039.2455.1",
+        places_value_prefix="3033.",
     )
     parse = parsers.IcsParser()
     # "Restmülltonne", "Biotonne", "Gelbe Tonne", "Blaue Tonne" and
