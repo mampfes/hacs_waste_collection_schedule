@@ -71,12 +71,17 @@ class Source(BaseSource):
     )
     parse = MarkerCalendarParser(
         [
-            Marker(GENERAL, (0.41, 0.41, 0.41), width=(18, 28), height=(8, 14)),
+            Marker(GENERAL, (0.55, 0.45, 0.44, 0.31), width=(18, 28), height=(8, 14)),
             Marker(PACKAGING, (0.97, 0.69, 0.16), width=(9, 13), height=(9, 13)),
         ],
-        year_pattern=r"calendrier(20\d{2})",
+        # Read off the file name ("Cal-2027-Lassigny.pdf"): the only other years
+        # printed are in prose ("arrêté du 7 décembre 2022").
+        year_pattern=r"/Cal-(20\d{2})-[^/]*\.pdf",
         weekdays=("LUN", "MAR", "MER", "JEU", "VEN", "SAM", "DIM"),
         row_reach=90,
+        # Every month heading is drawn twice, which runs some of them together
+        # ("JuinJuin"), so the columns are numbered in reading order instead.
+        read_headings=False,
         include_form_text=True,
     )
     transform = ICSTransformer(
