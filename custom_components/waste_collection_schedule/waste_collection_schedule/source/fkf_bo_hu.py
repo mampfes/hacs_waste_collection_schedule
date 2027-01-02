@@ -37,7 +37,12 @@ class Source(BaseSource):
         street(),
         # Kept so configurations that set it keep loading; certificates are
         # always verified now.
-        boolean("ssl_verify", default=True),
+        boolean(
+            "ssl_verify",
+            "Verify certificate (no longer used)",
+            default=True,
+            labels={"hu": "Tanúsítvány ellenőrzése (már nem használt)"},
+        ),
     )
 
     HOWTO: ClassVar[dict] = {

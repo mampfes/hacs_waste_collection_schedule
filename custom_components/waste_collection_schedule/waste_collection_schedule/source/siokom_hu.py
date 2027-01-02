@@ -165,7 +165,11 @@ class Source(BaseSource):
         "Tamási-Fornád": {"area": "Tamási-Fornád"},
     }
 
-    PARAMS = (text_field("area", "Settlement / district"),)
+    PARAMS = (
+        text_field(
+            "area", "Settlement / district", labels={"hu": "Település / településrész"}
+        ),
+    )
 
     HOWTO: ClassVar[dict[str, str]] = {
         "en": (

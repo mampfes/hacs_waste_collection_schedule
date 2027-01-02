@@ -189,13 +189,23 @@ class Source(BaseSource):
     }
 
     PARAMS = (
-        text_field("district", "District (postcode)", coerce=str),
+        text_field(
+            "district",
+            "District (postcode)",
+            coerce=str,
+            labels={"hu": "Kerület (irányítószám)"},
+        ),
         street(),
         house_number(),
         text_field("bulky_sector", term=_BULKY_SECTOR, optional=True),
         # Kept so configurations that set it keep loading; certificates are
         # always verified now.
-        boolean("verify", default=True),
+        boolean(
+            "verify",
+            "Verify certificate (no longer used)",
+            default=True,
+            labels={"hu": "Tanúsítvány ellenőrzése (már nem használt)"},
+        ),
     )
 
     HOWTO: ClassVar[dict] = {
