@@ -37,6 +37,6 @@ waste_collection_schedule:
 
 ## How to get the source arguments
 
-Enter your settlement as named in the settlement lists under 'Hulladékgyűjtési naptárak' on https://pelsokom.hu (accents optional, e.g. 'Andocs'). Lake shore calendars list mixed waste days by season; every weekday listed is included. For Balatonboglár, Balatonlelle and Balatonfenyves, enter as 'District' the heading of your area's table ('Balatonboglár' or 'Szőlőskislak', 'Balatonlelle' or 'Irmapuszta, Rádpuszta', 'Balatonfenyves' or 'Imremajor'), otherwise no mixed waste dates are given. Tab's mixed waste days are not included.
+Enter your settlement as named in the settlement lists under 'Hulladékgyűjtési naptárak' on https://pelsokom.hu (accents optional, e.g. 'Andocs'). Lake shore calendars list mixed waste days by season; every weekday listed is included. For Balatonboglár, Balatonlelle and Balatonfenyves, enter as 'District' the heading of your area's table ('Balatonboglár' or 'Szőlőskislak', 'Balatonlelle' or 'Irmapuszta, Rádpuszta', 'Balatonfenyves' or 'Imremajor'), otherwise no mixed waste dates are given. Tab's mixed waste days are not included. The bulky waste day of the provider's list is returned too; where it differs by district, only for 'Imremajor' and 'Szőlőskislak'.
 
 Not sure that this is your provider? Look it up by your settlement: https://mohu.hu/hu/teruleti-szolgaltato-kereso
