@@ -1761,7 +1761,9 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
             }
             if names:
                 visible[key] = next(iter(names)) if len(names) == 1 else label
-        self._options[CONF_SENSORS] = build_default_sensors(kinds, visible)
+        self._options[CONF_SENSORS] = build_default_sensors(
+            kinds, visible, language=self.hass.config.language
+        )
         self._options["auto_add_types"] = KIND_LEGACY in kinds
         self._options["device_controls"] = False
         self._options[CONF_CUSTOMIZE] = rules

@@ -139,7 +139,9 @@ class SensorOptionsFlow(OptionsFlow):
 
     @property
     def catalogue(self):
-        return self.manager.catalogue if self.manager else catalogue(self.type_labels)
+        if self.manager:
+            return self.manager.catalogue
+        return catalogue(self.type_labels, self.hass.config.language)
 
     async def async_step_init(self, user_input=None):
         from homeassistant.helpers.translation import async_get_translations
