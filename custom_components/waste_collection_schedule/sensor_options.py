@@ -15,9 +15,8 @@ from homeassistant.helpers.selector import (
 
 from . import const
 from .config_flow import (
-    RESETTABLE_CUSTOMIZE_FIELDS,
-    _customize_color_to_hex,
     get_customize_schema,
+    normalize_customize_input,
     waste_type_overview_schema,
 )
 from .const import DOMAIN
@@ -604,33 +603,13 @@ class SensorOptionsFlow(OptionsFlow):
         current = self._options.get("customize", {}).get(key, {})
         errors = {}
         if user_input is not None:
-            reset_fields = user_input.get("reset_fields", [])
-            # The form submits every filled-in field, so an omitted one was
-            # cleared by the user, whether or not a reset is selected as well.
-            values = {
-                k: v
-                for k, v in user_input.items()
-                if k not in ("delete", "reset_fields")
-            }
-            try:
-                if not set(reset_fields).issubset(RESETTABLE_CUSTOMIZE_FIELDS):
-                    raise ValueError("Invalid customization reset field")
-                for field in reset_fields:
-                    values.pop(field, None)
-                if values.get("color") not in (None, "") and not user_input.get(
-                    "delete"
-                ):
-                    values["color"] = _customize_color_to_hex(values["color"])
-                else:
-                    values.pop("color", None)
-            except ValueError:
-                errors["base"] = "invalid_sensor"
-            else:
-                customizations = self._options.setdefault("customize", {})
-                if user_input.get("delete"):
-                    customizations.pop(key, None)
-                else:
-                    customizations[key] = values
+            if user_input.get("delete"):
+                self._options.setdefault("customize", {}).pop(key, None)
+                self._customize_select_idx += 1
+                return await self.async_step_customize()
+            values, errors = normalize_customize_input(user_input)
+            if not errors:
+                self._options.setdefault("customize", {})[key] = values
                 self._customize_select_idx += 1
                 return await self.async_step_customize()
         suggested = current if user_input is None else user_input

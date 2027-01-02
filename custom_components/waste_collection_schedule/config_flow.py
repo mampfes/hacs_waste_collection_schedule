@@ -522,6 +522,39 @@ def _customize_color_to_rgb(value):
     return [int(color[index : index + 2], 16) for index in (1, 3, 5)]
 
 
+def normalize_customize_input(
+    user_input: Mapping[str, Any],
+) -> tuple[dict[str, Any], dict[str, str]]:
+    """Validate and normalize one submitted waste-type customization form."""
+    reset_fields = user_input.get("reset_fields", [])
+    values = {
+        k: v for k, v in user_input.items() if k not in ("delete", "reset_fields")
+    }
+    errors: dict[str, str] = {}
+    try:
+        if not set(reset_fields).issubset(RESETTABLE_CUSTOMIZE_FIELDS):
+            raise ValueError("Invalid customization reset field")
+        for field in RESETTABLE_CUSTOMIZE_FIELDS:
+            value = values.get(field)
+            if (
+                field in reset_fields
+                or value is None
+                or (isinstance(value, str) and not value.strip())
+            ):
+                values.pop(field, None)
+        if "color" in values:
+            values["color"] = _customize_color_to_hex(values["color"])
+    except ValueError:
+        errors["base"] = "invalid_sensor"
+    if values.get(CONF_DEDICATED_CALENDAR_TITLE) and not values.get(
+        CONF_USE_DEDICATED_CALENDAR, False
+    ):
+        errors[CONF_DEDICATED_CALENDAR_TITLE] = (
+            "dedicated_calendar_title_without_use_dedicated_calendar"
+        )
+    return values, errors
+
+
 def get_customize_schema(defaults: dict[str, Any] | None = None, reset_fields=()):
     if defaults is None:
         defaults = {}
@@ -1691,31 +1724,10 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
 
         key = types[self._customize_index]
         current = self._options[CONF_CUSTOMIZE].get(key, {})
-        errors = {}
+        errors: dict[str, str] = {}
         reset_fields = (user_input or {}).get("reset_fields", [])
         if user_input is not None:
-            values = {k: v for k, v in user_input.items() if k != "reset_fields"}
-            try:
-                if not set(reset_fields).issubset(RESETTABLE_CUSTOMIZE_FIELDS):
-                    raise ValueError("Invalid customization reset field")
-                for field in RESETTABLE_CUSTOMIZE_FIELDS:
-                    value = values.get(field)
-                    if (
-                        field in reset_fields
-                        or value is None
-                        or (isinstance(value, str) and not value.strip())
-                    ):
-                        values.pop(field, None)
-                if "color" in values:
-                    values["color"] = _customize_color_to_hex(values["color"])
-            except ValueError:
-                errors["base"] = "invalid_sensor"
-            if values.get(CONF_DEDICATED_CALENDAR_TITLE) and not values.get(
-                CONF_USE_DEDICATED_CALENDAR, False
-            ):
-                errors[CONF_DEDICATED_CALENDAR_TITLE] = (
-                    "dedicated_calendar_title_without_use_dedicated_calendar"
-                )
+            values, errors = normalize_customize_input(user_input)
             if not errors:
                 self._options[CONF_CUSTOMIZE][key] = values
                 self._customize_index += 1

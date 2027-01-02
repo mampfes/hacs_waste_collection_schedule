@@ -547,6 +547,104 @@ async def test_customize_reset_preserves_selection_on_validation_error(
 
 
 @pytest.mark.asyncio
+async def test_options_customize_rejects_dedicated_calendar_title_without_flag(
+    running_entry, ha
+):
+    entry, _ = running_entry
+    flow = SensorOptionsFlow(entry)
+    flow.hass = ha
+    await flow.async_step_waste_types({"types": ["paper"]})
+    invalid = await flow.async_step_customize(
+        {"color": [255, 0, 0], "dedicated_calendar_title": "Paper Bin"}
+    )
+    assert invalid["errors"] == {
+        "dedicated_calendar_title": "dedicated_calendar_title_without_use_dedicated_calendar"
+    }
+    color = next(k for k in invalid["data_schema"].schema if str(k) == "color")
+    assert color.description["suggested_value"] == [255, 0, 0]
+    saved = await flow.async_step_customize(
+        {
+            "color": [255, 0, 0],
+            "use_dedicated_calendar": True,
+            "dedicated_calendar_title": "Paper Bin",
+        }
+    )
+    assert saved["data"]["customize"]["paper"] == {
+        "color": "#FF0000",
+        "use_dedicated_calendar": True,
+        "dedicated_calendar_title": "Paper Bin",
+    }
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "running_entry",
+    [
+        {
+            "options": {
+                "customize": {
+                    "Small bin": {
+                        "alias": "Small",
+                        "picture": "/local/small.png",
+                    },
+                }
+            }
+        }
+    ],
+    indirect=True,
+)
+async def test_options_customize_clears_blank_fields(running_entry, ha):
+    entry, _ = running_entry
+    flow = SensorOptionsFlow(entry)
+    flow.hass = ha
+    await flow.async_step_waste_types({"types": ["Small bin"]})
+    saved = await flow.async_step_customize(
+        {
+            "alias": "   ",
+            "icon": "",
+            "picture": "",
+            "dedicated_calendar_title": "  ",
+            "show": True,
+        }
+    )
+    assert saved["data"]["customize"]["Small bin"] == {"show": True}
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "running_entry",
+    [
+        {
+            "options": {
+                "customize": {
+                    "paper": {
+                        "dedicated_calendar_title": "Paper Bin",
+                        "show": True,
+                    }
+                }
+            }
+        }
+    ],
+    indirect=True,
+)
+async def test_options_customize_delete_skips_dedicated_calendar_title_validation(
+    running_entry, ha
+):
+    entry, _ = running_entry
+    flow = SensorOptionsFlow(entry)
+    flow.hass = ha
+    await flow.async_step_waste_types({"types": ["paper"]})
+    saved = await flow.async_step_customize(
+        {
+            "delete": True,
+            "dedicated_calendar_title": "Paper Bin",
+            "color": "bad",
+        }
+    )
+    assert "paper" not in saved["data"]["customize"]
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize(
     "running_entry",
     [
