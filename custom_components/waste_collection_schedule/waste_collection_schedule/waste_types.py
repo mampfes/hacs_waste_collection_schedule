@@ -275,6 +275,7 @@ ORGANIC = WasteType(
             "biogut",
             "bioabfalltonne",
             "saisonbiotonne",
+            "bioabfall-saison",
         ],
         "fr": ["déchets organiques"],
         "it": ["umido", "frazione organica"],
