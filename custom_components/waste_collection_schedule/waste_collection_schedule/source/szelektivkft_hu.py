@@ -42,6 +42,9 @@ green cell such as "08-09" is two days: the first for the Monday and Tuesday
 routes, the second for the others. Without a street only the Christmas tree
 days of such a calendar are returned as green waste.
 
+The bulky waste days come from the monthly posts of the news, by
+:mod:`~waste_collection_schedule.service.SzelektivBulky`.
+
 1 January is left out when the calendar does not say what happens on that day.
 """
 
@@ -58,6 +61,8 @@ from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import district, municipality, street
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.service import HuStreetTable as tables
+from waste_collection_schedule.service import SzelektivBulky as bulky
+from waste_collection_schedule.service.HuBulkyDays import BULKY
 from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
 
@@ -129,7 +134,12 @@ class Source(BaseSource):
     SOURCE_CODEOWNERS: ClassVar[list] = ["@adkulik"]
     RAISE_ON_EMPTY = True
 
-    WASTE_TYPES: ClassVar[list] = [wt.GENERAL_WASTE, wt.RECYCLABLES, wt.GARDEN_WASTE]
+    WASTE_TYPES: ClassVar[list] = [
+        wt.GENERAL_WASTE,
+        wt.RECYCLABLES,
+        wt.GARDEN_WASTE,
+        wt.BULKY_WASTE,
+    ]
 
     TEST_CASES: ClassVar[dict] = {
         "Aldebrő": {"municipality": "Aldebro"},
@@ -186,8 +196,9 @@ class Source(BaseSource):
             "(their green waste follows the family houses' list). In "
             "Jászapáti, Jászárokszállás, Jászkisér and Jászladány enter "
             "'Street' to add the mixed waste dates (in Jászapáti and "
-            "Jászárokszállás also the green waste days of your route)."
-            + PROVIDER_FINDER["en"]
+            "Jászárokszállás also the green waste days of your route). The bulky waste "
+            "days announced in the news for this month and later are returned too "
+            "(none for Hatvan, where they differ by district)." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a https://szelektivkft.hu/telepulesek "
@@ -211,26 +222,34 @@ class Source(BaseSource):
             "szerint alakulnak). Jászapátin, Jászárokszálláson, Jászkiséren és "
             "Jászladányban a vegyes hulladék dátumaihoz töltsd ki az „Utca” mezőt "
             "(Jászapátin és Jászárokszálláson a járatod zöldhulladékos napjai is így "
-            "jelennek meg)." + PROVIDER_FINDER["hu"]
+            "jelennek meg). A hírekben erre a hónapra és a későbbiekre meghirdetett "
+            "lomtalanítási napokat is megkapod (Hatvanban nem, mert ott körzetenként "
+            "eltér)." + PROVIDER_FINDER["hu"]
         ),
     }
 
-    retrieve = retrievers.FanOutRetriever(
-        prepare=retrievers.Chain(
-            retrievers.Lookup(
-                _SETTLEMENTS_URL,
-                pick=lookups.link_pick("municipality", href=r"/telepules/"),
+    retrieve = retrievers.Together(
+        retrievers.FanOutRetriever(
+            prepare=retrievers.Chain(
+                retrievers.Lookup(
+                    _SETTLEMENTS_URL,
+                    pick=lookups.link_pick("municipality", href=r"/telepules/"),
+                ),
+                retrievers.Lookup(lambda page, **_: page, pick=_calendar_links),
             ),
-            retrievers.Lookup(lambda page, **_: page, pick=_calendar_links),
+            targets=lambda source, context: context[1],
+            fetch=retrievers.Request(lambda url, context, **_: url),
         ),
-        targets=lambda source, context: context[1],
-        fetch=retrievers.Request(lambda url, context, **_: url),
+        bulky.NEWS,
     )
-    parse = grid.GridCalendarParser(street="street", street_lists=tables.SHEET_URL)
+    parse = bulky.WithNews(
+        grid.GridCalendarParser(street="street", street_lists=tables.SHEET_URL)
+    )
     transform = ICSTransformer(
         type_value_map={
             grid.MIXED: wt.GENERAL_WASTE,
             grid.SELECTIVE: wt.RECYCLABLES,
             grid.GREEN: wt.GARDEN_WASTE,
+            BULKY: wt.BULKY_WASTE,
         }
     )

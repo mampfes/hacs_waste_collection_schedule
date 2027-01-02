@@ -200,5 +200,12 @@ class WithBulkyDays(Parser["list[IcsEvent]"]):
                 days = bulky_days(text, settlement or None)
                 if days == []:
                     _LOGGER.warning("No bulky waste day read in %s", item.url)
+                # A day the parser also read by street is given once.
+                printed = {day.date for day in days or []}
+                events = [
+                    event
+                    for event in events
+                    if event.title != BULKY or event.date not in printed
+                ]
                 events.extend(days or [])
         return events

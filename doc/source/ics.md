@@ -379,7 +379,6 @@ This source has been successfully tested with the following service providers:
 - [Petershagen](/doc/ics/mein_abfallkalender_online.md) / petershagen.de
 - [Pirmasens](/doc/ics/mein_abfallkalender_online.md) / pirmasens.de
 - [Planegg](/doc/ics/mein_abfallkalender_online.md) / planegg.de
-- [Rhein-Lahn-Kreis](/doc/ics/rhein_lahn_kreis_abfallwirtschaft_de.md) / rlk-abfall.de
 - [Rhein-Pfalz-Kreis](/doc/ics/abfall_app_net.md) / rhein-pfalz-kreis.de
 - [Rodenbach](/doc/ics/mein_abfallkalender_online.md) / rodenbach.de
 - [Rodgau](/doc/ics/mein_abfallkalender_online.md) / stadtwerke-rodgau.de
@@ -409,7 +408,6 @@ This source has been successfully tested with the following service providers:
 - [Stadtbetrieb Frechen](/doc/ics/stadtbetrieb_frechen_de.md) / stadtbetrieb-frechen.de
 - [Stadtentsorgung Rostock](/doc/ics/stadtentsorgung_rostock_de.md) / stadtentsorgung-rostock.de
 - [Stadtreinigung Leipzig](/doc/ics/stadtreinigung_leipzig_de.md) / stadtreinigung-leipzig.de
-- [Stadtwerke Aschaffenburg](/doc/ics/gipsprojekt_de.md) / stwab.de/Abfall-Stadtreinigung/Muellabfuhr/Abfuhrtermine-und-Bezirk
 - [Stadtwerke Bergheim](/doc/ics/swbm_de.md) / swbm.de
 - [Stadtwerke Hürth](/doc/ics/stadtwerke_huerth_de.md) / stadtwerke-huerth.de
 - [Stadtwerke Speyer](/doc/ics/gipsprojekt_de.md) / stadtwerke-speyer.de/muellkalender
@@ -700,6 +698,36 @@ Fallback behavior remains unchanged:
 - If multiple events are grouped on the same day, non-empty values can be combined into comma-separated strings.
 
 ## Examples and Notes
+
+***
+
+### Rhein-Lahn-Kreis
+
+For a new setup, choose **Rhein-Lahn-Kreis Abfallwirtschaft** under Germany.
+Select your town and, when prompted, your street. The source finds the calendar
+and identifies the waste types automatically.
+
+If you already use the generic `ics` source, you can keep your entry and its
+sensors. The old `abfuhr_export.php` links return HTML. To update the entry:
+
+1. Open [rlk-abfall.de](https://rlk-abfall.de/) and select your town and, if prompted, your street or collection district.
+2. Choose **Kalender abonnieren** and copy the HTTPS link under **Abo-Adresse für andere Kalender**.
+3. Replace the entire `url` with that link. It needs no year placeholder.
+4. Set `regex` to `^(.+?) \(.+\)$` to remove the location suffix from event names and keep existing waste type filters working.
+
+For example, the manual subscription for Aull is:
+
+```yaml
+waste_collection_schedule:
+  sources:
+    - name: ics
+      args:
+        url: https://rlk-abfall.de/kalender/aull.ics
+        regex: '^(.+?) \(.+\)$'
+```
+
+For Diez, district 3, use `https://rlk-abfall.de/kalender/diez-3.ics` with the same filter.
+The district publishes mobile hazardous waste collection dates under **Schadstoffmobil** on its website.
 
 ***
 

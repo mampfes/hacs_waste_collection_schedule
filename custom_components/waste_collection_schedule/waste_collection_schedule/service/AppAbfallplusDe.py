@@ -11,6 +11,7 @@ from urllib.parse import unquote_plus
 import requests
 from bs4 import BeautifulSoup, Tag
 
+from ..exceptions import SourceArgumentRequired
 from ..parsers import Parser
 from ..retrievers import RetrieverFunc
 
@@ -593,6 +594,10 @@ def _new_client_id() -> str:
     return str(uuid.uuid4())
 
 
+class StreetSearchRequired(SourceArgumentRequired):
+    """The streets cannot be listed, the user has to name one to search for."""
+
+
 class AppAbfallplusDe:
     def __init__(
         self,
@@ -940,6 +945,12 @@ class AppAbfallplusDe:
                     ),
                     "hrns": a[3] != "fertig",
                 }
+            )
+        # With many streets the wizard lists none up front and only returns its
+        # search box. That is not the same as a Kommune without street selection.
+        if not streets and not self._strasse_search and 'name="strasse_qry"' in r.text:
+            raise StreetSearchRequired(
+                "strasse", "there are too many streets to list, please enter yours"
             )
         return streets
 
@@ -1398,6 +1409,9 @@ def discover_choices(
     Bezirk -> Straße -> Hausnummer discovery and returns the options for
     ``field`` as ``(name, name)`` pairs (the wizard stores names, not opaque
     ids), or ``[]`` when that level does not apply for the current selections.
+
+    Raises ``StreetSearchRequired`` when the streets cannot be listed, so that
+    the config flow asks for them as text instead of skipping the level.
     """
     client = _client_from_params({"app_id": app_id, **selections})
     try:
@@ -1447,6 +1461,8 @@ def discover_choices(
             if selections.get("strasse"):
                 client.select_street()
             return names(client.get_hnrs())
+    except StreetSearchRequired:
+        raise
     except requests.exceptions.HTTPError:
         return []
     except Exception:

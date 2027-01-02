@@ -25,6 +25,10 @@ Mixed waste on two or more weekdays is left out (also 6760, and "Külterület" i
 6758 and 6762). The 6710 calendar prints the same garden days for August and
 September (7, 21), which looks like a misprint; they are read as printed.
 
+The calendars print no bulky waste day. Those of the settlements with an agreed
+one are read from the provider's page by
+:mod:`~waste_collection_schedule.service.SzegedBulky`.
+
 1 January is left out when the calendar does not say what happens on that day.
 """
 
@@ -38,6 +42,8 @@ from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import district, postcode
 from waste_collection_schedule.service import HuCalendarGrid as grid
+from waste_collection_schedule.service import SzegedBulky as bulky
+from waste_collection_schedule.service.HuBulkyDays import BULKY
 from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
 
@@ -72,7 +78,12 @@ class Source(BaseSource):
     SOURCE_CODEOWNERS: ClassVar[list] = ["@adkulik"]
     RAISE_ON_EMPTY = True
 
-    WASTE_TYPES: ClassVar[list] = [wt.GENERAL_WASTE, wt.RECYCLABLES, wt.GARDEN_WASTE]
+    WASTE_TYPES: ClassVar[list] = [
+        wt.GENERAL_WASTE,
+        wt.RECYCLABLES,
+        wt.GARDEN_WASTE,
+        wt.BULKY_WASTE,
+    ]
 
     TEST_CASES: ClassVar[dict] = {
         "6724 Kálvária-Rókus": {
@@ -117,7 +128,9 @@ class Source(BaseSource):
             "mixed waste area as 'Vegyes: <name>' where a garden waste area has "
             "the same name, e.g. 'Móraváros Moszkvai krt; Vegyes: Móraváros'. "
             "Some areas get no mixed or garden waste dates because the calendar's "
-            "days cannot be read for them." + PROVIDER_FINDER["en"]
+            "days cannot be read for them. The bulky waste day is returned for the "
+            "settlements that have one in the table on the provider's page for "
+            "this year." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "Azt a négyjegyű irányítószámot írd be, amelyet a "
@@ -133,20 +146,26 @@ class Source(BaseSource):
             "írd oda, hogy „Vegyes:”, ha egy zöldhulladékos területnek is ugyanaz a "
             "neve, például „Móraváros Moszkvai krt; Vegyes: Móraváros”. Néhány "
             "területnél a vegyes vagy a zöldhulladék dátumai nem jelennek meg, mert a "
-            "napjaik nem olvashatók ki a naptárból." + PROVIDER_FINDER["hu"]
+            "napjaik nem olvashatók ki a naptárból. A lomtalanítási napot azokra a "
+            "településekre kapod meg, amelyeknek a szolgáltató oldalán lévő "
+            "táblázatban van erre az évre időpontja." + PROVIDER_FINDER["hu"]
         ),
     }
 
-    retrieve = retrievers.FanOutRetriever(
-        prepare=retrievers.Lookup(_HOME_URL, pick=_calendars),
-        targets=lambda source, urls: urls,
-        fetch=retrievers.Request(lambda url, urls, **_: url),
+    retrieve = retrievers.Together(
+        retrievers.FanOutRetriever(
+            prepare=retrievers.Lookup(_HOME_URL, pick=_calendars),
+            targets=lambda source, urls: urls,
+            fetch=retrievers.Request(lambda url, urls, **_: url),
+        ),
+        bulky.PAGE,
     )
-    parse = grid.GridCalendarParser()
+    parse = bulky.WithTable(grid.GridCalendarParser())
     transform = ICSTransformer(
         type_value_map={
             grid.MIXED: wt.GENERAL_WASTE,
             grid.SELECTIVE: wt.RECYCLABLES,
             grid.GREEN: wt.GARDEN_WASTE,
+            BULKY: wt.BULKY_WASTE,
         }
     )

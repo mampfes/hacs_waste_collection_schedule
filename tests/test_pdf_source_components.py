@@ -5190,6 +5190,137 @@ def test_stkh_asks_only_for_what_the_street_leaves_open() -> None:
     assert _chosen_rounds(calendar, "Nincsilyen u.", "V9", strict=False) == {}
 
 
+def _stkh_words(*items: tuple[str, float, float]) -> list:
+    from waste_collection_schedule.parsers import PdfTextFragment
+
+    return [PdfTextFragment(0, text, x, y) for text, x, y in items]
+
+
+def _stkh_village(note: list[str]):
+    """A table calendar of July to December with a note under it."""
+    from waste_collection_schedule.parsers import PdfWordLayout
+    from waste_collection_schedule.service.StkhCalendar import read_calendar
+
+    words = _stkh_words(
+        ("Július", 300, 220),
+        ("December", 700, 220),
+        ("szelektív", 80, 180),
+        ("07.15.", 300, 180),
+    )
+    # The note's lines, and the text beside them.
+    lines = _stkh_words(
+        *((text, 250, 118 - 12 * i) for i, text in enumerate(note)),
+        ("Kérjük, a hulladékokat", 650, 119),
+        ("se a gyalogos, se a jármű", 650, 106),
+        ("Szolgáltató elérhetősége:", 160, 60),
+    )
+    return read_calendar(PdfWordLayout(lines, words, []), 2027)
+
+
+def test_stkh_village_note_gives_the_weekday_over_the_months_of_the_table() -> None:
+    from waste_collection_schedule.service.StkhCalendar import _weekly_dates
+
+    calendar = _stkh_village(["Vegyes hulladékgyűjtési nap: péntek"])
+    days = sorted(_weekly_dates(calendar, None))
+    assert (days[0], days[-1], len(days)) == (D(2027, 7, 2), D(2027, 12, 31), 27)
+
+
+@pytest.mark.parametrize(
+    ("street", "weekday"),
+    [
+        ("Fő utca", 3),
+        ("Mise u.", 4),
+        ("Mázsaház sor", 4),
+        # It may be "Kisboz utca" or another one.
+        ("Kisboz út", None),
+        (None, None),
+    ],
+)
+def test_stkh_village_note_with_streets_of_another_day(street, weekday) -> None:
+    from waste_collection_schedule.service.StkhCalendar import _weekly_dates
+
+    calendar = _stkh_village(
+        [
+            "Vegyes hulladékgyűjtési nap: CSÜTÖRTÖK, de az alábbi utcákat",
+            "pénteki napon gyűjtjük:",
+            "Kisboz utca, Mázsaház sor, Mise utca",
+        ]
+    )
+    days = _weekly_dates(calendar, street)
+    assert {day.weekday() for day in days} == ({weekday} if weekday else set())
+
+
+def test_stkh_note_that_leaves_the_day_to_a_street_list_gives_none() -> None:
+    calendar = _stkh_village(
+        ["Vegyes hulladékgyűjtési nap: körzetbeosztás szerint hétfő,", "vagy kedd"]
+    )
+    assert not calendar.weekly
+
+
+def test_stkh_mixed_list_reads_the_first_column_of_days() -> None:
+    from waste_collection_schedule.parsers import PdfWordLayout
+    from waste_collection_schedule.service.StkhCalendar import (
+        _weekly_dates,
+        read_calendar,
+    )
+
+    words = _stkh_words(
+        ("Vegyes", 150, 750),
+        ("(kommunális)", 220, 750),
+        ("hulladékgyűjtési", 310, 750),
+        ("napok", 380, 750),
+        ("NAPJA", 230, 690),
+        # One street a row, the further days of the big customers to the right.
+        ("Belső", 80, 660),
+        ("utca", 115, 660),
+        ("Kedd", 198, 660),
+        ("Péntek", 310, 660),
+        # A day wrapped around its name, and a name wrapped around its day.
+        ("Csütörtök", 209, 651),
+        ("Fő", 80, 644),
+        ("tér", 100, 644),
+        ("Dr.", 80, 621),
+        ("Lumniczer", 120, 621),
+        ("Csütörötk", 198, 614),
+        ("utca", 80, 607),
+        ("Gazda", 80, 591),
+        ("nincs", 198, 591),
+        ("Szolgáltató", 130, 60),
+    )
+    calendar = read_calendar(PdfWordLayout([], words, []), 2027)
+    days = {
+        street: {day.weekday() for day in _weekly_dates(calendar, street)}
+        for street in (
+            "Belső utca",
+            "Fő tér",
+            "Dr. Lumniczer utca",
+            "Gazda",
+            "Nincs u.",
+        )
+    }
+    assert days == {
+        "Belső utca": {1},
+        "Fő tér": {3},
+        "Dr. Lumniczer utca": {3},
+        "Gazda": set(),
+        "Nincs u.": set(),
+    }
+    # The two lists of a year divided in half each keep to their own months.
+    first = read_calendar(PdfWordLayout([], words, []), 2027, 1, 6)
+    second = read_calendar(PdfWordLayout([], words, []), 2027, 7)
+    halves = [sorted(_weekly_dates(half, "Fő tér")) for half in (first, second)]
+    assert (halves[0][-1], halves[1][0]) == (D(2027, 6, 24), D(2027, 7, 1))
+
+
+def test_stkh_dated_mixed_waste_is_never_filled_in_by_weekday() -> None:
+    from waste_collection_schedule.service import StkhCalendar as stkh
+
+    calendar = _stkh_lists(mixed={"Fő u.": {"V1"}})
+    period = (D(2027, 1, 1), D(2027, 12, 31))
+    calendar.weekly[period] = stkh.Weekly(streets={"Fő u.": {"kedd"}})
+    assert stkh._weekly_dates(calendar, "Fő u.") == set()
+
+
 @freeze_time("2026-12-29")
 def test_stkh_links_are_this_half_year_and_next_year_without_bulky_waste() -> None:
     from waste_collection_schedule.service.StkhCalendar import calendar_links
@@ -5646,6 +5777,422 @@ def test_gyal_mixed_waste_is_weekly_on_the_weekday_of_the_round():
     # Without the note on that weekday only the printed dates are given.
     assert days("Bem J. u.", "Hétfő, Kedd", towns.MIXED) == []
     assert len(days("Bem J. u.", "Hétfő, Kedd", towns.SELECTIVE)) == 3
+
+
+def test_delkom_part_of_a_town_has_a_mixed_day_of_its_own() -> None:
+    from waste_collection_schedule.service.HuCalendarGrid import _own_part
+
+    text = (
+        "Vegyes hulladékgyűjtési nap:    CSÜTÖRTÖK\n"
+        "Vegyes hulladékgyűjtési nap KISÚJBÁNYA:    PÉNTEK\nKérjük"
+    )
+    town = "Vegyes hulladékgyűjtési nap:    CSÜTÖRTÖK\n\nKérjük"
+    assert _own_part(text, "") == (town, False)
+    assert _own_part(text, "Páros csütörtök") == (town, False)
+    assert _own_part(text, "kisujbanya") == (
+        town.replace("CSÜTÖRTÖK", "PÉNTEK"),
+        True,
+    )
+
+
+@pytest.mark.parametrize(
+    ("note", "known"),
+    [
+        ("HÉTFŐ, CSÜTÖRTÖK\nA szelektív-, zöld napokról tájékozódhat!\nKérjük", True),
+        ("HÉTFŐ ÉS CSÜTÖRTÖK\nKérjük, a hulladékokat", True),
+        ("Hétfő, Csütörtök", True),
+        ("HÉTFŐ, CSÜTÖRTÖK utcánként\nKérjük", False),
+        ("HÉTFŐ, PÉNTEK\nKérjük", False),
+    ],
+)
+def test_delkom_known_pair_needs_exactly_those_weekdays(note: str, known: bool) -> None:
+    from waste_collection_schedule.service.HuCalendarGrid import _prints_days
+
+    text = f"Vegyes hulladékgyűjtési nap: {note}"
+    layout = SimpleNamespace(lines=[SimpleNamespace(text=text)])
+    assert _prints_days(layout, {"Barcs": {0, 3}}) is known
+
+
+def test_delkom_reads_month_cells_run_together() -> None:
+    from waste_collection_schedule.service.HuCalendarGrid import _day_cells_of
+
+    heads = [(100.0, [60.0 * month for month in range(12)])]
+    word = parsers.PdfTextFragment(0, "2, 9, 16, 23, 30 6, 13, 20, 27", 150, 50)
+    assert [(month, part.text) for month, part, _ in _day_cells_of(word, heads)] == [
+        (3, "2, 9, 16, 23, 30"),
+        (4, "6, 13, 20, 27"),
+    ]
+
+
+def test_pecs_bulky_waste_is_read_from_the_streets_row() -> None:
+    from waste_collection_schedule.service.HuCalendarGrid import _short_dates
+
+    assert _short_dates("márc. 10.; szept. 01.", 2027) == {
+        D(2027, 3, 10),
+        D(2027, 9, 1),
+    }
+    assert _short_dates("", 2027) == frozenset()
+    # All or nothing.
+    assert _short_dates("márc. 10.; igény szerint", 2027) == frozenset()
+    assert _short_dates("febr. 30.", 2027) == frozenset()
+
+
+def _bulky_boxes(section: str) -> Any:
+    fragment = parsers.PdfTextFragment
+    black = (0.0, 0.0, 0.0)
+    return parsers.PdfWordLayout(
+        [
+            fragment(0, text, x, y)
+            for x, y, text in (
+                (400, 400, f"A lomtalanítás időpontja: {section}"),
+                (400, 390, "Hulladékudvarok"),
+                (420, 200, "LOMHULLADÉK"),
+                (240, 180, "Május 11. (kedd)"),
+                (600, 180, "Május 12-13."),
+                (240, 160, "Béke u., Ady"),
+                (600, 160, "Deák u., Fő u."),
+                (240, 149, "Endre u."),
+                (240, 110, "Hulladék"),
+            )
+        ],
+        [],
+        [
+            parsers.PdfVector(0, 50, 170, 420, 190, None, black),
+            parsers.PdfVector(0, 420, 170, 790, 190, None, black),
+        ],
+    )
+
+
+def test_delkom_bulky_waste_by_street_needs_every_day_of_the_section() -> None:
+    from waste_collection_schedule.service.HuCalendarGrid import _bulky_streets
+
+    def read(section: str) -> dict[str, set[datetime.date]]:
+        layout = _bulky_boxes(section)
+        text = "\n".join(line.text for line in layout.lines)
+        return {e.name: set(e.dates) for e in _bulky_streets(layout, text, 2027)}
+
+    first, second = {D(2027, 5, 11)}, {D(2027, 5, 12)}
+    assert read("2027. május 11-13. Az egyes utcákat") == {
+        "Béke u.": first,
+        "Ady Endre u.": first,
+        "Deák u.": second,
+        "Fő u.": second,
+    }
+    assert read("2027. május 11-14. Az egyes utcákat") == {}
+
+
+@pytest.mark.parametrize(
+    "text, days",
+    [
+        ("2027. május 31., június 1-3.", [[31], [1, 2, 3]]),
+        ("Április 23., Augusztus 13.", [[23], [13]]),
+        ("2027. április 23., május 7., 14., 21.", [[23], [7], [14], [21]]),
+        ("2027.06.07. hétfő", [[7]]),
+        ("Július 5. hétfő, Október 20. szerda", [[5], [20]]),
+        ("Május 27., szeptember 16. (1. körzet)", [[27], [16]]),
+        ("Május 27. vagy egyeztetés szerint", []),
+        ("2026. május 27.", []),
+        ("június 31.", []),
+        ("27.", []),
+    ],
+)
+def test_day_runs(text, days) -> None:
+    from waste_collection_schedule.service.HuCalendarGrid import _day_runs
+
+    assert [[day.day for day in run] for run in _day_runs(text, 2027)] == days
+
+
+def test_bulky_day_read_by_street_and_for_the_town_is_given_once() -> None:
+    from waste_collection_schedule.service.HuBulkyDays import BULKY, WithBulkyDays
+    from waste_collection_schedule.service.ICS import IcsEvent
+
+    # Orfű prints the same days in the section and above the list of streets.
+    text = (
+        "2027. évi hulladéknaptár\nLomtalanítás\n"
+        "A lomtalanítás időpontja: 2027. április 8., október 1.\nHulladékudvarok"
+    )
+    by_street = [
+        IcsEvent(D(2027, 4, 8), BULKY),
+        IcsEvent(D(2027, 4, 8), "Vegyes"),
+        IcsEvent(D(2027, 10, 1), BULKY),
+    ]
+    parser = WithBulkyDays(lambda _response, _source=None: by_street)  # type: ignore[arg-type]
+    parser.layout = lambda _item, _source=None: [  # type: ignore[assignment]
+        SimpleNamespace(lines=[SimpleNamespace(text=text)])
+    ]
+    response = SimpleNamespace(content=b"%PDF-1.7", url="https://example.invalid/a.pdf")
+    assert sorted((e.date, e.title) for e in parser(response)) == [
+        (D(2027, 4, 8), BULKY),
+        (D(2027, 4, 8), "Vegyes"),
+        (D(2027, 10, 1), BULKY),
+    ]
+
+
+def _stkh_notice(section: str, extra: str = "") -> str:
+    return (
+        "Lomtalanítási tájékoztató\n2026.\nAcsád település közigazgatási területén az "
+        f"éves lomtalanítás időpontja és formája:\n{section}\nLomtalanítás során "
+        f"kihelyezhető hulladékok: lomhulladék.\n{extra}"
+    )
+
+
+@pytest.mark.parametrize(
+    "section, day",
+    [
+        ("2026. július 27. - hétfő – közterületi (házhoz menő)", D(2026, 7, 27)),
+        ("2026. június.05 (péntek) – gyűjtőpontos", D(2026, 6, 5)),
+        ("2026. augusztus 13 - csütörtök – közterületi házhoz menő", D(2026, 8, 13)),
+        ("2026. május 28. csütörtök (közterületi házhoz menő)", D(2026, 5, 28)),
+        ("2026. árpilis. 10. (péntek) – gyűjtőpontos", D(2026, 4, 10)),
+        ("2026 május 11. - közterületi (házhoz menő)", D(2026, 5, 11)),
+    ],
+)
+def test_stkh_bulky_notice_gives_the_printed_day(section, day) -> None:
+    from waste_collection_schedule.service.StkhBulky import bulky_day
+
+    assert bulky_day(_stkh_notice(section)).date == day
+
+
+def test_stkh_bulky_notice_describes_a_range_and_a_collection_point() -> None:
+    from waste_collection_schedule.service.StkhBulky import bulky_day
+
+    event = bulky_day(_stkh_notice("2026. május 4-5. – közterületi (házhoz menő)"))
+    assert (event.date, event.description) == (D(2026, 5, 4), "2026. május 4-5.")
+    event = bulky_day(
+        _stkh_notice(
+            "2026. május 27. (szerda) – gyűjtőpontos",
+            "Gyűjtőpont helyszíne: Gencsapáti Alkotmány u. \nAz elszállítást megelőző "
+            "gyűjtés időtartama: Önkormányzat helyben hirdeti ki",
+        )
+    )
+    assert event.description == (
+        "Gyűjtőpont: Gencsapáti Alkotmány u. "
+        "(a leadás idejét az önkormányzat hirdeti ki)"
+    )
+
+
+@pytest.mark.parametrize(
+    "section",
+    [
+        "2026. szeptember 5,12,19. – közterületi házhoz menő, körzetbeosztás szerint.",
+        "2026. szeptember 16. Fertőszéplak sínektől a kastélyig 2026. szeptember 17. "
+        "kastélytól Fertőendréd felé közterületi (házhoz menő)",
+        "2026. május 26. kedd – 85. főúttól Fertőd felé 2026. május 27. szerda- 85. "
+        "főúttól Csapod felé ( Közterületi házhoz menő )",
+        "közterületi házhoz menő 2026. május 9. (szombat) - vasútvonaltól északra, "
+        "Alsóberki városrészek",
+    ],
+)
+def test_stkh_bulky_notice_has_no_day_where_it_differs_by_part(section) -> None:
+    from waste_collection_schedule.service.StkhBulky import bulky_day
+
+    assert bulky_day(_stkh_notice(section)) is None
+
+
+@pytest.mark.parametrize(
+    "section",
+    [
+        "2026. július 27. - kedd – közterületi (házhoz menő)",  # a Monday
+        "2025. július 28. - hétfő – közterületi (házhoz menő)",  # title says 2026
+        "Egyeztetés alatt",
+    ],
+)
+def test_stkh_bulky_notice_that_is_not_understood_raises(section) -> None:
+    from waste_collection_schedule.service.StkhBulky import bulky_day
+
+    with pytest.raises(ValueError):
+        bulky_day(_stkh_notice(section))
+
+
+def test_stkh_links_the_main_notices_of_this_year_and_later() -> None:
+    from waste_collection_schedule.service.StkhBulky import notice_links
+
+    def anchor(caption: str, name: str) -> str:
+        return f'<a data-caption="{caption}" href="https://stkh.hu/{name}.pdf">x</a>'
+
+    main = "Lomtalanítási Tájékoztató – Fertőd, "
+    page = SimpleNamespace(
+        text=anchor(main + "2025", "lomtalanitas-2025")
+        + anchor(main + "2026", "lomtalanitas-2026")
+        + anchor(main + "2027", "lomtalanitas-2027")
+        + anchor("Fertőd – Tőzeggyármajor", "lomtalanitas-fertod-tozeggyarmajor-2026")
+    )
+    with freeze_time("2026-06-01"):
+        assert notice_links(page) == [
+            "https://stkh.hu/lomtalanitas-2026.pdf",
+            "https://stkh.hu/lomtalanitas-2027.pdf",
+        ]
+    with freeze_time("2028-01-02"):  # none current: the latest
+        assert notice_links(page) == ["https://stkh.hu/lomtalanitas-2027.pdf"]
+    assert notice_links(SimpleNamespace(text="")) == []
+
+
+def test_stkh_broken_bulky_notice_keeps_the_calendar(caplog) -> None:
+    from waste_collection_schedule.service.StkhBulky import WithNotices
+
+    rows = [(D(2026, 1, 2), "Szelektív")]
+
+    def calendar(responses, source):
+        assert [r.url for r in responses] == ["https://stkh.hu/naptar.pdf"]
+        return list(rows)
+
+    responses = [
+        SimpleNamespace(url="https://stkh.hu/naptar.pdf", content=b""),
+        SimpleNamespace(
+            url="https://stkh.hu/lomtalanitas-x-2026.pdf", content=b"<html>"
+        ),
+    ]
+    assert WithNotices(calendar)(responses) == rows
+    assert "No bulky waste day read" in caplog.text
+
+
+_PELSO_LIST = """No Település Lom hulladék kihelyezés időpontja
+1. Andocs március 25.
+4.
+Balatonboglár
+I-es körzet május 3.
+Balatonboglár II-es, III-as körzet és Szőlőskislak május 10.
+Balatonfenyves
+Nagyároktól Keletre és Imremajor szeptember 13.
+Balatonfenyves
+Nagyároktól Nyugatra szeptember 20.
+Balatonlelle I-es körzet
+Vasúttól Délre és Irmapuszta szeptember 27.
+Balatonlelle II-es körzet
+Vasúttól Északra és Rádpuszta október 4.
+10. B.szemes (A település teljes területén!) május 17.
+17. 2026. ÉVI LOMTALANÍTÁSI IDŐPONTOK
+28. Kőröshegy szállítás napja 2026.10.31
+Somogyvár február 15.
+44. Tavaszi szállítás
+"""
+
+
+@pytest.mark.parametrize(
+    "municipality, district, day",
+    [
+        ("Andocs", "", D(2026, 3, 25)),
+        ("somogyvar", "", D(2026, 2, 15)),
+        ("Balatonszemes", "", D(2026, 5, 17)),
+        ("Kőröshegy", "", D(2026, 10, 31)),
+        ("Balatonboglár", "Szőlőskislak", D(2026, 5, 10)),
+        ("Balatonfenyves", "Imremajor", D(2026, 9, 13)),
+        ("Balatonboglár", "", None),
+        ("Balatonboglár", "Balatonboglár", None),
+        ("Balatonfenyves", "Balatonfenyves", None),
+        ("Balatonlelle", "Irmapuszta, Rádpuszta", None),
+        ("Nagyberény", "", None),
+    ],
+)
+def test_pelso_bulky_day_only_where_the_list_tells_it(
+    municipality, district, day
+) -> None:
+    from waste_collection_schedule.service.PelsoBulky import bulky_day
+
+    event = bulky_day(_PELSO_LIST, municipality, district)
+    assert (event and event.date) == day
+
+
+def test_pelso_bulky_list_without_a_title_gives_no_year() -> None:
+    from waste_collection_schedule.service.PelsoBulky import bulky_day
+
+    with pytest.raises(ValueError):
+        bulky_day("1. Andocs március 25.", "Andocs")
+
+
+def test_pelso_bulky_list_is_chosen_by_its_title() -> None:
+    from waste_collection_schedule.service.PelsoBulky import list_links
+
+    def card(title: str, url: str) -> str:
+        return (
+            f'<div><div><h3 class="package-title"><a>{title}</a></h3></div>'
+            f'<a data-downloadurl="{url}">x</a></div>'
+        )
+
+    page = SimpleNamespace(
+        text=card(
+            "Balatonboglár lomtalanítás körzetek - 2026",
+            "https://pelsokom.hu/download/balatonboglar-lomtalanitas/?wpdmdl=1",
+        )
+        + card(
+            "Lomtalanítási időpontok - 2026. év",
+            "https://pelsokom.hu/download/lomtalanitasi-idopontok/?wpdmdl=2&refresh=ab1",
+        )
+    )
+    with freeze_time("2026-05-01"):
+        assert list_links(page) == [
+            "https://pelsokom.hu/download/lomtalanitasi-idopontok/?wpdmdl=2"
+        ]
+    assert list_links(None) == []
+
+
+def test_szelektiv_bulky_posts_of_this_month_and_later() -> None:
+    from waste_collection_schedule.service.SzelektivBulky import post_links
+
+    def anchor(slug: str, title: str) -> str:
+        return f'<a href="https://szelektivkft.hu/hir/{slug}">{title}</a>'
+
+    page = SimpleNamespace(
+        text=anchor("nov", "Lomtalanítás – 2026. november")
+        + anchor("szept", "Lomtalanítás – 2026. szeptember")
+        + anchor(
+            "tavasz", "2026. márciusi–áprilisi tájékoztatások: lomtalanítás és más"
+        )
+        + anchor("udvar", "Hulladékudvarok nyitvatartása – 2026. december")
+    )
+    base = "https://szelektivkft.hu/hir/"
+    with freeze_time("2026-09-15"):
+        assert post_links(page) == [base + "nov", base + "szept"]
+    with freeze_time("2026-04-30"):
+        assert post_links(page) == [base + "nov", base + "szept", base + "tavasz"]
+    with freeze_time("2027-01-02"):
+        assert post_links(page) == []
+    assert post_links(None) == []
+
+
+def test_szelektiv_bulky_days_are_those_of_the_whole_settlement() -> None:
+    from waste_collection_schedule.service.SzelektivBulky import bulky_days
+
+    rows = [
+        ("2026. augusztus 31. Hétfő", "Csécse"),
+        ("2026 szeptember 12. Szombat", "Petőfibánya"),
+        ("2026. november 07. szombat", "Jászfényszaru"),
+        ("2026. április 18., szombat", "Hévízgyörk"),
+        ("2026. április 27., hétfő", "Hatvan I. körzet"),
+        ("2026. május 2., hétfő", "Apc"),  # a Saturday
+    ]
+    post = SimpleNamespace(
+        text="<table>"
+        + "".join(f"<tr><td><p>{a}</p></td><td>{b}</td></tr>" for a, b in rows)
+        + "</table>"
+    )
+    assert [e.date for e in bulky_days(post, "csecse")] == [D(2026, 8, 31)]
+    assert [e.date for e in bulky_days(post, "Petőfibánya")] == [D(2026, 9, 12)]
+    assert [e.date for e in bulky_days(post, "Hévízgyörk")] == [D(2026, 4, 18)]
+    assert bulky_days(post, "Hatvan") == []
+    assert bulky_days(post, "Apc") == []
+
+
+def test_szeged_bulky_table_of_this_year_and_later() -> None:
+    from waste_collection_schedule.service.SzegedBulky import settlement, table_days
+
+    def table(year: int, *rows: tuple[str, str]) -> str:
+        cells = "".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in rows)
+        return (
+            f"<h3>{year}. évi közterületi lomtalanítás időpontjai</h3>"
+            f"<table><tr><td>Település</td><td>Dátum</td></tr>{cells}</table>"
+        )
+
+    page = SimpleNamespace(
+        text=table(2026, ("Klárafalva", "2026.04.18"), ("Kistelek", "2026.04.31"))
+        + table(2025, ("Tompa", "2025.10.18"), ("Nagyér", "2025.10.31."))
+    )
+    with freeze_time("2026-01-02"):
+        assert table_days(page) == [("Klárafalva", D(2026, 4, 18))]
+    with freeze_time("2027-01-02"):
+        assert table_days(page) == []
+    assert settlement("x\n2027. évi hulladéknaptár - Kistelek\ny") == "Kistelek"
+    assert settlement("2027. évi hulladéknaptár – Szeged (6721)") == "Szeged"
 
 
 def test_bulky_days_to_choose_from_are_in_their_own_line() -> None:

@@ -17071,49 +17071,46 @@
         },
         "data_description": {}
       },
-      "args_ics_rhein_lahn_kreis_abfallwirtschaft_de": {
+      "args_rlk_abfall_de": {
         "title": "Forrás beállítása",
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
         "data": {
           "calendar_title": "Naptár neve",
-          "file": "Fájl",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Módszer",
-          "offset": "Offset",
-          "params": "Paraméterek",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "URL",
-          "verify_ssl": "SSL-tanúsítvány ellenőrzése",
-          "version": "Verzió",
-          "year_field": "Year Field"
+          "municipality": "Település",
+          "street": "Utca"
         },
         "data_description": {
-          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva."
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "street": "Az utca neve."
         }
       },
-      "reconfigure_ics_rhein_lahn_kreis_abfallwirtschaft_de": {
+      "reconfigure_rlk_abfall_de": {
         "title": "Forrás újrakonfigurálása",
         "description": "Állítsd be a szolgáltatódat. {howto}További részletek: {docs_url}.",
         "data": {
           "calendar_title": "Naptár neve",
-          "file": "Fájl",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Módszer",
-          "offset": "Offset",
-          "params": "Paraméterek",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "URL",
-          "verify_ssl": "SSL-tanúsítvány ellenőrzése",
-          "version": "Verzió",
-          "year_field": "Year Field"
+          "municipality": "Település",
+          "street": "Utca"
         },
-        "data_description": {}
+        "data_description": {
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "street": "Az utca neve."
+        }
+      },
+      "cascade_confirm_rlk_abfall_de": {
+        "title": "Forrás beállítása",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Naptár neve",
+          "municipality": "Település",
+          "street": "Utca"
+        },
+        "data_description": {
+          "calendar_title": "Olvashatóbb, könnyebben felismerhető név a hulladéknaptárhoz. Ha üresen marad, a forrás által megadott név lesz használva.",
+          "municipality": "A település neve, ahogyan a szolgáltató weboldalán szerepel.",
+          "street": "Az utca neve."
+        }
       },
       "args_rsag_de": {
         "title": "Forrás beállítása",
