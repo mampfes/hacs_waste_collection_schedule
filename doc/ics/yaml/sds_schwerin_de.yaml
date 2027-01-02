@@ -7,11 +7,13 @@ howto:
     - Click on `Exportieren iCal` and copy the link below `URL in Kalender-App einbinden`
     - Use this link as `url` parameter.
     - Replace the year in the URL with `{%Y}`, which will be replaced by the current year.
+    - The ids in this link change with every tour plan. The `GeMoS WasteBox` source (`wastebox_gemos_de`) looks them up by town or street name and keeps working across years.
   de: |
     - Besuchen Sie <https://www.sds-schwerin.de/abfall-strassenreinigung/entsorgungskalender/> und wählen Sie Ihren Standort.
     - Klicken Sie auf `Exportieren iCal` und kopieren Sie den Link unter `URL in Kalender-App einbinden`
     - Verwenden Sie diesen Link als `url`-Parameter.
     - Ersetzen Sie das Jahr in der URL durch `{%Y}`, das immer durch das aktuelle Jahr ersetzt wird.
+    - Die IDs in diesem Link ändern sich mit jedem Tourenplan. Die Quelle `GeMoS WasteBox` (`wastebox_gemos_de`) sucht sie anhand von Ort bzw. Straße selbst und funktioniert über den Jahreswechsel hinweg.
 test_cases:
   Ahornstraße 3:
     url: https://sds.wastebox.gemos-management.de/Gemos/WasteBox/Frontend/TourSchedule/Raw/Name/{%Y}/List/744769/779,780,781,782/54/Print/ics/Default/Abfuhrtermine.ics
