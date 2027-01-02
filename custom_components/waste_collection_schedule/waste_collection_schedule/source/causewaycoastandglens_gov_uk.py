@@ -87,7 +87,7 @@ class Source(BaseSource):
             retrievers.Lookup(
                 _INDEX_URL,
                 pick=lookups.link_pick(
-                    "area", href=r"/assets/files/.*\.pdf$", label=_area
+                    "area", href=r"/assets/files/.*\.pdf$", label=_area, newest=True
                 ),
             ),
         ),
