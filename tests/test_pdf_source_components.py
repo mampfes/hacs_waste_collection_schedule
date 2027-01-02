@@ -3273,6 +3273,9 @@ def _marked_calendar_pdf(
     heading_year=False,
     stray_number=False,
     tiny_last_week=False,
+    months=None,
+    legend=None,
+    overprinted=None,
 ):
     """A complete printed calendar; January 26 has fill and stroke markers."""
     import calendar
@@ -3292,6 +3295,8 @@ def _marked_calendar_pdf(
         )
     )
     for month, name in enumerate(_MARKED_MONTHS, 1):
+        if months and month not in months:
+            continue
         page = writer.add_blank_page(width=220, height=800)
         page[NameObject("/Resources")] = DictionaryObject(
             {NameObject("/Font"): DictionaryObject({NameObject("/F1"): font})}
@@ -3326,12 +3331,17 @@ def _marked_calendar_pdf(
                     width = 136 if row_band else 16
                     commands.append(f"q 0 0 0 rg {x - 2} {y - 4} {width} 14 re f Q")
                     commands.append(f"q 1 0 0 RG 2 w {x - 2} {y - 4} {width} 14 re S Q")
+                if overprinted and (month, day) == overprinted[0]:
+                    text(overprinted[1], x, y + 4.8)
                 if (month, day) != omitted:
                     value = 32 if (month, day) == bad_day else day
                     if duplicate_days:
                         value = duplicate_days.get((month, day), value)
                     tiny = tiny_last_week and week == len(weeks) - 1
                     text(value, x, y, "1 1 1" if marked else "0 0 0", 8 if tiny else 9)
+        for index, (label, fill) in enumerate((legend or {}).items()):
+            commands.append(f"q {fill} rg 15 {396 - 30 * index} 80 20 re f Q")
+            text(label, 20, 400 - 30 * index)
         stream = DecodedStreamObject()
         stream.set_data("\n".join(commands).encode("ascii"))
         page[NameObject("/Contents")] = writer._add_object(stream)
@@ -3380,6 +3390,39 @@ def test_marked_pdf_missing_unmarked_holiday_is_opt_in(allow_missing):
     else:
         with pytest.raises(ValueError, match="Incomplete printed grid"):
             _marked_parser()(response)
+
+
+def test_marked_pdf_partial_year_is_opt_in_and_must_be_consecutive() -> None:
+    half = SimpleNamespace(content=_marked_calendar_pdf(months=range(1, 8)))
+    assert len(_marked_parser(allow_partial_year=True)(half)) == 2
+    with pytest.raises(ValueError, match="no complete annual"):
+        _marked_parser()(half)
+    gap = SimpleNamespace(content=_marked_calendar_pdf(months=(1, 2, 4)))
+    with pytest.raises(ValueError, match="no complete annual"):
+        _marked_parser(allow_partial_year=True)(gap)
+
+
+def test_marked_pdf_reads_the_colour_behind_each_legend_label() -> None:
+    legend = {"Northtown": "1 0 0", "Southtown": "0 0 1", "Elsewhere": "0 1 0"}
+    response = SimpleNamespace(content=_marked_calendar_pdf(legend=legend))
+    rows = _marked_parser(legend_labels=tuple(legend))(response)
+    assert len(rows) == 2
+    assert all(
+        row["label_colors"] == {"Northtown": "organic", "Southtown": "recycling"}
+        for row in rows
+    )
+
+
+def test_marked_pdf_overprinted_numeral_needs_the_real_day_beside_it() -> None:
+    stray = ((1, 26), 22)
+    response = SimpleNamespace(content=_marked_calendar_pdf(overprinted=stray))
+    rows = _marked_parser(allow_overprinted_days=True)(response)
+    assert {row["date"] for row in rows} == {D(2026, 1, 26)}
+    with pytest.raises(ValueError, match="differs from grid date"):
+        _marked_parser()(response)
+    alone = _marked_calendar_pdf(overprinted=stray, omitted=(1, 26))
+    with pytest.raises(ValueError, match="differs from grid date"):
+        _marked_parser(allow_overprinted_days=True)(SimpleNamespace(content=alone))
 
 
 def _delkom_urls(day: str, municipality: str) -> list[str]:
