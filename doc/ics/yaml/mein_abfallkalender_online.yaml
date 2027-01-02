@@ -56,8 +56,6 @@ regions:
     url: https://www.stadtbetrieb-wetter.de
   - title: Bad Nauheim
     url: https://www.bad-nauheim.de/
-  - title: Bad Soden a.Ts.
-    url: https://www.bad-soden.de/
   - title: Bad Vilbel
     url: https://www.sw-bv.de
   - title: Biebergemünd
