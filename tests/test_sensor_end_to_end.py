@@ -35,6 +35,45 @@ def sensor_id(ha, entry, record_id, domain="sensor", suffix=""):
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("running_entry", [{"types": []}], indirect=True)
+async def test_general_calendar_receives_dates_after_empty_setup(running_entry, ha):
+    entry, source = running_entry
+    entity_id = er.async_get(ha).async_get_entity_id(
+        "calendar", DOMAIN, f"{entry.entry_id}_calendar"
+    )
+    assert entity_id is not None
+
+    tomorrow = date.today() + timedelta(days=1)
+    source.fetch = lambda: [Collection(date=tomorrow, waste_type=PAPER)]
+    ha.data[DOMAIN][entry.entry_id]._last_fetch_date = None
+    await ha.services.async_call(DOMAIN, "fetch_data", {}, blocking=True)
+    await ha.async_block_till_done()
+    result = await ha.services.async_call(
+        "calendar",
+        "get_events",
+        {"entity_id": entity_id, "duration": {"days": 7}},
+        blocking=True,
+        return_response=True,
+    )
+    assert [e["start"] for e in result[entity_id]["events"]] == [tomorrow.isoformat()]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "running_entry",
+    [{"options": {"customize": {"paper": {"show": False}}}}],
+    indirect=True,
+)
+async def test_hidden_collections_do_not_create_a_calendar(running_entry, ha):
+    entry, _ = running_entry
+    registry = er.async_get(ha)
+    assert (
+        registry.async_get_entity_id("calendar", DOMAIN, f"{entry.entry_id}_calendar")
+        is None
+    )
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize("initial", ["empty", "partial-dedicated"])
 async def test_dedicated_calendar_resolves_aliased_legacy_type_after_incomplete_fetch(
     ha, initial
