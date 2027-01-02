@@ -18464,49 +18464,30 @@
           "strasse": "El nombre de tu calle."
         }
       },
-      "args_ics_swbm_de": {
+      "args_swbm_de": {
         "title": "Configurar fuente",
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
         "data": {
           "calendar_title": "Título del calendario",
-          "file": "File",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Method",
-          "offset": "Offset",
-          "params": "Params",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "URL",
-          "verify_ssl": "Verify Ssl",
-          "version": "Version",
-          "year_field": "Year Field"
+          "district": "Distrito",
+          "residual_waste": "Residual Waste"
         },
         "data_description": {
-          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente."
+          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
+          "district": "Tu distrito o zona del municipio."
         }
       },
-      "reconfigure_ics_swbm_de": {
+      "reconfigure_swbm_de": {
         "title": "Reconfigurar fuente",
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
         "data": {
           "calendar_title": "Título del calendario",
-          "file": "File",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Method",
-          "offset": "Offset",
-          "params": "Params",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "URL",
-          "verify_ssl": "Verify Ssl",
-          "version": "Version",
-          "year_field": "Year Field"
+          "district": "Distrito",
+          "residual_waste": "Residual Waste"
         },
-        "data_description": {}
+        "data_description": {
+          "district": "Tu distrito o zona del municipio."
+        }
       },
       "args_ics_stadtwerke_huerth_de": {
         "title": "Configurar fuente",

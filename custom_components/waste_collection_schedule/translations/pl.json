@@ -18464,49 +18464,30 @@
           "strasse": "Nazwa Twojej ulicy."
         }
       },
-      "args_ics_swbm_de": {
+      "args_swbm_de": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
         "data": {
           "calendar_title": "Nazwa kalendarza",
-          "file": "File",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Method",
-          "offset": "Offset",
-          "params": "Params",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "URL",
-          "verify_ssl": "Verify Ssl",
-          "version": "Version",
-          "year_field": "Year Field"
+          "district": "Dzielnica",
+          "residual_waste": "Residual Waste"
         },
         "data_description": {
-          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło."
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "district": "Twoja dzielnica lub część gminy."
         }
       },
-      "reconfigure_ics_swbm_de": {
+      "reconfigure_swbm_de": {
         "title": "Ponownie skonfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
         "data": {
           "calendar_title": "Nazwa kalendarza",
-          "file": "File",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Method",
-          "offset": "Offset",
-          "params": "Params",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "URL",
-          "verify_ssl": "Verify Ssl",
-          "version": "Version",
-          "year_field": "Year Field"
+          "district": "Dzielnica",
+          "residual_waste": "Residual Waste"
         },
-        "data_description": {}
+        "data_description": {
+          "district": "Twoja dzielnica lub część gminy."
+        }
       },
       "args_ics_stadtwerke_huerth_de": {
         "title": "Konfiguruj źródło",

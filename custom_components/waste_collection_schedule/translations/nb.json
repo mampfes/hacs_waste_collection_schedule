@@ -18464,49 +18464,30 @@
           "strasse": "Gatenavnet ditt."
         }
       },
-      "args_ics_swbm_de": {
+      "args_swbm_de": {
         "title": "Konfigurer kilde",
         "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernavn",
-          "file": "File",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Method",
-          "offset": "Offset",
-          "params": "Params",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "URL",
-          "verify_ssl": "Verify Ssl",
-          "version": "Version",
-          "year_field": "Year Field"
+          "district": "Område",
+          "residual_waste": "Residual Waste"
         },
         "data_description": {
-          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir."
+          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
+          "district": "Bydelen eller delen av kommunen du bor i."
         }
       },
-      "reconfigure_ics_swbm_de": {
+      "reconfigure_swbm_de": {
         "title": "Konfigurer kilde på nytt",
         "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
         "data": {
           "calendar_title": "Kalendernavn",
-          "file": "File",
-          "headers": "Headers",
-          "impersonate": "Impersonate",
-          "method": "Method",
-          "offset": "Offset",
-          "params": "Params",
-          "regex": "Regex",
-          "split_at": "Split At",
-          "title_template": "Title Template",
-          "url": "URL",
-          "verify_ssl": "Verify Ssl",
-          "version": "Version",
-          "year_field": "Year Field"
+          "district": "Område",
+          "residual_waste": "Residual Waste"
         },
-        "data_description": {}
+        "data_description": {
+          "district": "Bydelen eller delen av kommunen du bor i."
+        }
       },
       "args_ics_stadtwerke_huerth_de": {
         "title": "Konfigurer kilde",

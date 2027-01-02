@@ -3242,7 +3242,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Stadtreinigung Leipzig](/doc/source/stadtreinigung_leipzig_de.md) / stadtreinigung-leipzig.de
 - [StadtService Brühl](/doc/source/stadtservice_bruehl_de.md) / stadtservice-bruehl.de
 - [Stadtwerke Aschaffenburg](/doc/source/awido_de.md) / stwab.de/Abfall-Stadtreinigung/Muellabfuhr
-- [Stadtwerke Bergheim](/doc/ics/swbm_de.md) / swbm.de
+- [Stadtwerke Bergheim (Erft)](/doc/source/swbm_de.md) / swbm.de
 - [Stadtwerke Erfurt, SWE](/doc/source/hausmuell_info.md) / stadtwerke-erfurt.de
 - [Stadtwerke Hürth](/doc/ics/stadtwerke_huerth_de.md) / stadtwerke-huerth.de
 - [Stadtwerke Rösrath](/doc/source/stadtwerke_roesrath_de.md) / stadtwerke-roesrath.de/service/abfuhrkalender

@@ -24072,10 +24072,10 @@
       "id": "awido_de"
     },
     {
-      "title": "Stadtwerke Bergheim",
-      "module": "ics",
+      "title": "Stadtwerke Bergheim (Erft)",
+      "module": "swbm_de",
       "default_params": {},
-      "id": "ics_swbm_de"
+      "id": "swbm_de"
     },
     {
       "title": "Stadtwerke Erfurt, SWE",
