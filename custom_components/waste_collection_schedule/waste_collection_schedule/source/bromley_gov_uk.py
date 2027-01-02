@@ -52,7 +52,7 @@ class Source(BaseSource):
             "Food Waste": wt.FOOD_WASTE,
             "Garden Waste": wt.GARDEN_WASTE,
             "Paper & Cardboard": wt.PAPER,
-            "Mixed Recycling (Cans, Plastics & Glass)": wt.GLASS,
+            "Mixed Recycling (Cans, Plastics & Glass)": wt.RECYCLABLES,
         },
         clean=label_cleaner(strip_suffixes=[" collection"]),
     )
