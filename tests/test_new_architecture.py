@@ -1618,6 +1618,68 @@ class TestSourcesFetchNextYear:
         assert self._fetch(module_name, answer, city_id=city) == days
 
 
+@freeze_time("2027-01-02")
+class TestSidecYearFallback:
+    """SIDEC appended 2027 dates to 2026.json without changing its year field."""
+
+    @staticmethod
+    def _response(status, dates=()):
+        from requests import Response
+
+        response = Response()
+        response.status_code = status
+        response._content = json.dumps(
+            {
+                "year": 2026,
+                "communes": {
+                    "Rambrouch": {"menager": dates, "fournisseur": "mixte"},
+                    "Mersch": {"bio": ["2027-01-07"]},
+                },
+            }
+        ).encode()
+        return response
+
+    def test_combined_calendar(self):
+        from waste_collection_schedule.source.sidec_lu import Source
+
+        source = Source(commune="Rambrouch (1234)")
+        with patch.object(
+            source.session,
+            "get",
+            side_effect=[
+                self._response(404),
+                self._response(200, ["2026-01-05", "2027-01-04"]),
+            ],
+        ) as get:
+            entries = source.fetch()
+        assert [call.args[0] for call in get.call_args_list] == [
+            "https://sidec.lu/collectes/2027.json",
+            "https://sidec.lu/collectes/2026.json",
+        ]
+        assert datetime.date(2027, 1, 4) in [entry.date for entry in entries]
+
+    @pytest.mark.parametrize("status", [404, 503])
+    def test_no_current_dates_for_commune_or_server_error(self, status):
+        from requests import HTTPError
+        from waste_collection_schedule.source.sidec_lu import Source
+
+        source = Source(commune="Rambrouch")
+        with (
+            patch.object(
+                source.session,
+                "get",
+                side_effect=[
+                    self._response(status),
+                    self._response(200, ["2026-01-05"]),
+                ],
+            ) as get,
+            pytest.raises(HTTPError) as error,
+        ):
+            source.fetch()
+        assert error.value.response.status_code == status
+        assert get.call_count == (2 if status == 404 else 1)
+
+
 class TestYearlyRetriever:
     """retrievers.YearlyRetriever year rollover and fallback behavior."""
 

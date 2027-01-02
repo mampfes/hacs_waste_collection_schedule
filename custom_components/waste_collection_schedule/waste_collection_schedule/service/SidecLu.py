@@ -12,7 +12,8 @@ import datetime
 import re
 from typing import TYPE_CHECKING
 
-from requests import Response
+from curl_cffi.requests.exceptions import HTTPError as CurlHTTPError
+from requests import HTTPError, Response
 
 from waste_collection_schedule.exceptions import SourceArgumentNotFoundWithSuggestions
 from waste_collection_schedule.parsers import Parser
@@ -63,8 +64,27 @@ class SidecParser(Parser["list[tuple[datetime.date, str]]"]):
         return rows
 
 
-#: one JSON file per year (next year too from October, best-effort)
-retriever = YearlyRetriever(
-    fetch=Request(lambda year, *_, **__: YEAR_URL.format(year=year)),
-    rollover_month=10,
-)
+_calendar = Request(lambda year, **_: YEAR_URL.format(year=year))
+
+
+def _fetch_year(source: "BaseSource", year: int, _context: object) -> Response:
+    """SIDEC sometimes appends a new year to the previous file (#9068)."""
+    try:
+        return _calendar(source, year)
+    except (HTTPError, CurlHTTPError) as error:
+        if (
+            error.response is None
+            or error.response.status_code != 404
+            or year != datetime.datetime.now().year
+        ):
+            raise
+
+        # The top-level year stays unchanged. Check the actual dates for
+        # this commune, including legacy names, before accepting the file.
+        previous = _calendar(source, year - 1)
+        if not any(day.year == year for day, _ in SidecParser()([previous], source)):
+            raise
+        return previous
+
+
+retriever = YearlyRetriever(fetch=_fetch_year, rollover_month=10)
