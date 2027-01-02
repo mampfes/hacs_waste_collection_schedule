@@ -923,6 +923,28 @@ class TestParsers:
             )
 
 
+def test_eval_json_keeps_commas_inside_strings() -> None:
+    from waste_collection_schedule.parsers import eval_json
+
+    response = SimpleNamespace(
+        text=('eval({"note": "a, ]b", "other": "c, }d", "quote": "e\\", ]f",})')
+    )
+    assert eval_json(response) == {
+        "note": "a, ]b",
+        "other": "c, }d",
+        "quote": 'e", ]f',
+    }
+
+
+def test_eval_json_drops_trailing_commas_outside_strings() -> None:
+    from waste_collection_schedule.parsers import eval_json
+
+    response = SimpleNamespace(
+        text='eval({"dane": [{"data_m": "01",},], "note": "x", })'
+    )
+    assert eval_json(response) == {"dane": [{"data_m": "01"}], "note": "x"}
+
+
 class TestByBodyPrefix:
     """Picking the parser from the document the provider actually returned.
 
