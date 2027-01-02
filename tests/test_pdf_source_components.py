@@ -5542,8 +5542,12 @@ def test_budapest_bulky_waste_page_is_asked_only_where_it_can_answer() -> None:
     assert bulky.is_wanted(district="1114", bulky_sector="2")
     assert not bulky.is_wanted(district="1114")
     assert bulky.is_wanted(district="1052")
-    assert bulky.is_wanted(district="1114", street="Eszék utca", house_number="14")
-    assert not bulky.is_wanted(district="1114", street="Eszék utca")
+    house = {"district": "1114", "street": "Eszék utca", "house_number": "14"}
+    assert not bulky.is_wanted(**house)
+    assert bulky.is_wanted(**house, find_bulky_sector=True)
+    assert not bulky.is_wanted(
+        district="1114", street="Eszék utca", find_bulky_sector=True
+    )
     assert not bulky.is_wanted(district="1007", bulky_sector="2")
     assert not bulky.is_wanted(district="2000", bulky_sector="2")
 
@@ -5629,10 +5633,13 @@ def _look_up(places=(), *, page=None, kml=None, house_number="14", **params):
             "district": "1114",
             "street": "eszek utca",
             "house_number": house_number,
+            "find_bulky_sector": True,
             **params,
         },
     )
     response = BulkyRetriever()(source)
+    if response is None:
+        return [], asked
     days = [r["collectionDate"] for r in BulkyDaysParser()(response, source)]
     return days, asked
 
@@ -5679,6 +5686,12 @@ def test_budapest_bulky_sector_needs_the_map_of_the_tables_year(broken) -> None:
     days, asked = _look_up([_xi_place()], **broken)
     assert days == []
     assert not any("nominatim" in url for url in asked)
+
+
+def test_budapest_address_is_sent_nowhere_unless_asked_for() -> None:
+    days, asked = _look_up([_xi_place()], find_bulky_sector=False)
+    assert days == []
+    assert asked == []
 
 
 def test_budapest_entered_bulky_sector_wins_without_any_lookup() -> None:

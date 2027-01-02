@@ -9,7 +9,8 @@ pages.
 
 Which sector an address is in is only shown on a map: a Google My Maps map embedded
 in the page, with one polygon per sector, named like its table row ("1. körzet:
-augusztus 4., kedd"). Where no sector is entered, :class:`BulkyRetriever` downloads
+augusztus 4., kedd"). Where no sector is entered and
+``find_bulky_sector`` is switched on, :class:`BulkyRetriever` downloads
 the map as KML and places the address in it with the coordinates OpenStreetMap's
 Nominatim has for that house. It gives no sector rather than a doubtful one: the map
 must show the same days as the table, Nominatim must know the house itself (not only
@@ -90,6 +91,7 @@ def is_wanted(
     bulky_sector: Any = None,
     house_number: Any = None,
     street: Any = None,
+    find_bulky_sector: Any = False,
     **_params: Any,
 ) -> bool:
     """Whether the page can answer.
@@ -100,7 +102,7 @@ def is_wanted(
     return name is not None and (
         bulky_sector not in (None, "")
         or name in _UNDIVIDED
-        or (house_number not in (None, "") and bool(street))
+        or (bool(find_bulky_sector) and house_number not in (None, "") and bool(street))
     )
 
 
@@ -265,7 +267,8 @@ class BulkyRetriever:
     """The district's page, with ``bulky_sector_found`` where it can be told.
 
     ``None`` where the page could not answer (:func:`is_wanted`). The sector is
-    only looked up where none is entered and the district has several, and no
+    only looked up if ``find_bulky_sector`` asks for it, none is entered and the
+    district has several, and no
     failure of the lookup is an error: there is then no sector.
     """
 
@@ -278,7 +281,9 @@ class BulkyRetriever:
         page = self.page(source)
         if page is not None:
             page.bulky_sector_found = None
-            if source.params.get("bulky_sector") in (None, ""):
+            if source.params.get("find_bulky_sector") and source.params.get(
+                "bulky_sector"
+            ) in (None, ""):
                 try:
                     page.bulky_sector_found = self._find(source, page)
                 except Exception as error:
