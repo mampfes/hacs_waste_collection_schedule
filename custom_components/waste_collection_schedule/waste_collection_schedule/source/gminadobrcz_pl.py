@@ -10,13 +10,7 @@ number, which the server does not use.
 import re
 from typing import Any, ClassVar, final
 
-from waste_collection_schedule import (
-    date_parsers,
-    field_terms,
-    lookups,
-    parsers,
-    retrievers,
-)
+from waste_collection_schedule import field_terms, lookups, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import cascading_select
@@ -25,6 +19,7 @@ from waste_collection_schedule.exceptions import (
     SourceArgumentRequired,
     SourceArgumentRequiredWithSuggestions,
 )
+from waste_collection_schedule.service import MieszkaniecInfo
 from waste_collection_schedule.transformers import ICSTransformer
 
 _URL = "https://gminadobrcz.pl/harmonogram-wywozu-odpadow/"
@@ -32,7 +27,7 @@ _URL = "https://gminadobrcz.pl/harmonogram-wywozu-odpadow/"
 # "Stronno ul. Łabędzia", plus the typos "Dobrcz, ul. ..." and "Sienno u.. ...".
 _STREET_SEPARATOR = re.compile(r",?\s+u(?:l\.|\.\.)\s*")
 
-_PAGE = retrievers.Request(_URL)
+_PAGE = MieszkaniecInfo.page(_URL)
 
 _TYPES = {
     "Zmieszane": wt.GENERAL_WASTE,
@@ -48,11 +43,8 @@ _TYPES = {
 def _areas(response: Any) -> dict[str, dict[str, str]]:
     """Village -> street ("" for a village without streets) -> option id."""
     areas: dict[str, dict[str, str]] = {}
-    for option in parsers.HtmlParser('select[name="street"] option[value]')(response):
-        value = str(option["value"])
-        if not value:
-            continue
-        village, *street = _STREET_SEPARATOR.split(option.get_text(strip=True), 1)
+    for name, value in MieszkaniecInfo.address_options(response).items():
+        village, *street = _STREET_SEPARATOR.split(name, 1)
         areas.setdefault(village, {})["".join(street)] = value
     return areas
 
@@ -114,21 +106,8 @@ class Source(BaseSource):
         ),
     }
 
-    # Request, not LookupChainRetriever: the host rate limits bursts (HTTP 429
-    # with a short Retry-After), which Request waits out.
-    retrieve = retrievers.Request(
-        _URL,
-        before=(retrievers.Lookup(_PAGE, pick=_option_id),),
-        params=lambda option_id, **_: {"street": option_id},
-    )
-    parse = parsers.HtmlLabelledDates(
-        "div.waste__container",
-        label="div.waste__name",
-        date="div.waste__value_container",
-        date_pattern=r"\d{2}-\d{2}-\d{4}",
-        all_dates=True,
-        parse_date=date_parsers.for_format("%d-%m-%Y"),
-    )
+    retrieve = MieszkaniecInfo.schedule(_PAGE, pick=_option_id)
+    parse = MieszkaniecInfo.schedule_parser()
     transform = ICSTransformer(type_value_map=_TYPES, carry_raw_label=True)
 
     @classmethod
