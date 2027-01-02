@@ -648,15 +648,24 @@ def eval_json(response: Response) -> Any:
 
     Some older endpoints answer ``eval({"dane": [...],})`` rather than plain
     JSON, with trailing commas a strict parser rejects. This unwraps the call
-    and drops those commas; it is the reading half of :class:`EvalJsonParser`,
-    exported so a ``Lookup`` ``pick`` can read the same wrapped reply.
+    and drops those commas outside string values; it is the reading half of
+    :class:`EvalJsonParser`, exported so a ``Lookup`` ``pick`` can read the
+    same wrapped reply.
     """
     import json
 
     match = re.search(r"eval\((.*)\)", response.text, re.DOTALL)
     if match is None:
         raise ValueError("response is not a JavaScript eval(...) wrapper")
-    return json.loads(re.sub(r",\s*([\]}])", r"\1", match.group(1).strip()))
+    body = match.group(1).strip()
+    # Drop a comma before ``]`` or ``}`` only when it is outside a string, so
+    # a value such as "a, ]b" keeps its comma.
+    body = re.sub(
+        r'"(?:\\.|[^"\\])*"|,\s*(?=[\]}])',
+        lambda m: m.group(0) if m.group(0).startswith('"') else "",
+        body,
+    )
+    return json.loads(body)
 
 
 class EvalJsonParser(Parser[Any]):
