@@ -66,7 +66,6 @@ OWNER_IDS = {
     104: "Gmina Wołów",
     109: "Gospodarka Odpadami - Starogard Gdański",
     111: "Gmina Inowrocław",
-    112: "Gmina Dobra",
     114: "Gmina Słupno",
     115: "Gmina Mielec",
     116: "Gmina Bardo",
