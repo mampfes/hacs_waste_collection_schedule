@@ -5603,13 +5603,19 @@ def _xi_page(status=200, year=2026):
     )
 
 
-def _look_up(places=(), *, page=None, kml=None, house_number="14", **params):
+def _look_up(
+    places=(), *, page=None, kml=None, house_number="14", keep=False, **params
+):
     """The days the page gives, with the requests made for them."""
+    from waste_collection_schedule.service import MohuBpBulky
     from waste_collection_schedule.service.MohuBpBulky import (
         BulkyDaysParser,
         BulkyRetriever,
     )
 
+    if not keep:
+        MohuBpBulky._PLACES.clear()
+        MohuBpBulky._last_query[0] = -float("inf")
     asked = []
 
     def get(url, **kwargs):
@@ -5686,6 +5692,24 @@ def test_budapest_bulky_sector_needs_the_map_of_the_tables_year(broken) -> None:
     days, asked = _look_up([_xi_place()], **broken)
     assert days == []
     assert not any("nominatim" in url for url in asked)
+
+
+def test_budapest_geocoder_is_asked_once_and_one_address_a_second(monkeypatch) -> None:
+    from waste_collection_schedule.service import MohuBpBulky
+
+    slept: list[float] = []
+    monkeypatch.setattr(MohuBpBulky.time, "monotonic", lambda: 100.0)
+    monkeypatch.setattr(MohuBpBulky.time, "sleep", slept.append)
+    days, asked = _look_up([_xi_place()])
+    assert sum("nominatim" in url for url in asked) == 1
+    assert slept == []
+    # Another entry with the same address: answered from memory.
+    again, asked = _look_up([_xi_place()], keep=True)
+    assert again == days
+    assert not any("nominatim" in url for url in asked)
+    # Another address waits for its turn.
+    _look_up([_xi_place()], keep=True, house_number="16")
+    assert slept == [pytest.approx(1.1)]
 
 
 def test_budapest_address_is_sent_nowhere_unless_asked_for() -> None:

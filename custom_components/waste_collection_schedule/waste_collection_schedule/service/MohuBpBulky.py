@@ -23,6 +23,8 @@ import datetime
 import logging
 import math
 import re
+import threading
+import time
 from typing import TYPE_CHECKING, Any
 
 from waste_collection_schedule import lookups, parsers, retrievers
@@ -58,6 +60,26 @@ _USER_AGENT = (
 # How far a house must be from every other sector. The sectors are drawn by hand,
 # mostly along the middle of streets.
 _MARGIN_METRES = 25
+# The policy allows one request a second, and asks not to repeat a query.
+_SECONDS_BETWEEN = 1.1
+_GEOCODER_LOCK = threading.Lock()
+_last_query = [-math.inf]
+_PLACES: dict[tuple[str, str, str], Any] = {}
+_GEOCODER = retrievers.Request(
+    _GEOCODER_URL,
+    params=lambda query, **_: {
+        "street": f"{query[2]} {query[1]}",
+        "city": "Budapest",
+        "postalcode": query[0],
+        "countrycodes": "hu",
+        "format": "jsonv2",
+        "addressdetails": "1",
+        # The district is read as "XI. kerület", not "11th district".
+        "accept-language": "hu",
+        "limit": "10",
+    },
+    headers={"User-Agent": _USER_AGENT},
+)
 _WEEKDAYS = ("hétfő", "kedd", "szerda", "csütörtök", "péntek", "szombat", "vasárnap")
 
 _Ring = list[tuple[float, float]]
@@ -341,28 +363,18 @@ class BulkyRetriever:
     def _places(
         source: BaseSource, district: Any, street: str, house_number: str
     ) -> Any:
-        # Kept on the source: the usage policy asks not to repeat a query.
-        query = (str(district), street, house_number)
-        cached = getattr(source, "_mohu_bp_places", None)
-        if cached is None or cached[0] != query:
-            response = retrievers.Request(
-                _GEOCODER_URL,
-                params={
-                    "street": f"{house_number} {street}",
-                    "city": "Budapest",
-                    "postalcode": str(district).strip(),
-                    "countrycodes": "hu",
-                    "format": "jsonv2",
-                    "addressdetails": "1",
-                    # The district is read as "XI. kerület", not "11th district".
-                    "accept-language": "hu",
-                    "limit": "10",
-                },
-                headers={"User-Agent": _USER_AGENT},
-            )(source)
-            cached = (query, response.json())
-            source._mohu_bp_places = cached
-        return cached[1]
+        query = (str(district).strip(), street, house_number)
+        # One request at a time for all configured addresses, and none repeated.
+        with _GEOCODER_LOCK:
+            if query not in _PLACES:
+                wait = _last_query[0] + _SECONDS_BETWEEN - time.monotonic()
+                if wait > 0:
+                    time.sleep(wait)
+                try:
+                    _PLACES[query] = _GEOCODER(source, query).json()
+                finally:
+                    _last_query[0] = time.monotonic()
+            return _PLACES[query]
 
 
 class BulkyDaysParser(Parser["list[dict[str, str]]"]):
