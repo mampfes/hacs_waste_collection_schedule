@@ -81,6 +81,7 @@ class Source(BaseSource):
             "url": "https://stkh.hu/wp-content/uploads/2026/12/9472_Ujker_Hulladeknaptar2027.pdf"
         },
         "Répcelak": {"municipality": "repcelak"},
+        "Sárvár Bocskai u.": {"municipality": "Sárvár", "street": "Bocskai u."},
         "Kőszeg Bem József u.": {"municipality": "Kőszeg", "street": "Bem József u."},
         "Szentgotthárd Kossuth Lajos utca Z1": {
             "municipality": "Szentgotthárd",
@@ -120,8 +121,11 @@ class Source(BaseSource):
             "included. In Csepreg, Fertőboz, Fertőszentmiklós and Répcelak the day "
             "depends on the street: enter yours, or there is no mixed waste. It is also "
             "left out for a street the list does not name or gives two days.\n\n"
-            "The bulky waste day of the settlement's notice is returned too. There is "
-            "none where it differs by district or street.\n\n"
+            "The bulky waste day of the settlement's notice is returned too. Where it "
+            "differs by district, enter your 'Street' (Celldömölk, Csepreg, Kőszeg, "
+            "Répcelak, Sárvár). A street split by house numbers or between two days "
+            "gets none; if yours is missing, try it as the district list writes it. "
+            "Bük, Fertőd, Fertőszentmiklós and Körmend give no day.\n\n"
             "The link to the calendar PDF is not needed any more. A link set earlier is still "
             "read, but only has the dates of its own year." + PROVIDER_FINDER["en"]
         ),
@@ -145,7 +149,11 @@ class Source(BaseSource):
             "Akkor is kimarad, ha a lista nem tartalmazza az utcád, vagy két napot ad "
             "hozzá.\n\n"
             "A település lomtalanítási tájékoztatójában szereplő napot is megkapod. "
-            "Ahol az körzetenként vagy utcánként eltér, ott nincs ilyen.\n\n"
+            "Ahol körzetenként eltér, ott add meg az utcádat (Celldömölk, Csepreg, "
+            "Kőszeg, Répcelak, Sárvár). Ha az utcád házszám szerint vagy két napra "
+            "van megosztva, nem jelenik meg nap; ha hiányzik, próbáld úgy beírni, "
+            "ahogy a körzetbeosztás írja. Bükön, Fertődön, Fertőszentmiklóson és "
+            "Körmenden nem kapsz napot.\n\n"
             "A naptár PDF-jének linkjére már nincs szükség. A korábban beállított "
             "link továbbra is működik, de csak a saját évének dátumai vannak benne."
             + PROVIDER_FINDER["hu"]

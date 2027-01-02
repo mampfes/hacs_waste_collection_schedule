@@ -516,7 +516,8 @@ class LinkListRetriever(retrievers.RetrieverFunc):
     ``links`` answers ``None`` for a target whose listing does not know the
     asked entry at all (``[]`` where it knows it but has no document). Such a
     target is skipped; where every target answers ``None``, the error
-    ``unlisted(source)`` makes is raised.
+    ``unlisted(source)`` makes is raised. A URL in ``optional`` that cannot be
+    fetched is left out.
     """
 
     def __init__(
@@ -526,11 +527,13 @@ class LinkListRetriever(retrievers.RetrieverFunc):
         targets: Callable[[BaseSource, Any], list[Any]],
         links: retrievers.Lookup,
         unlisted: Callable[[BaseSource], Exception],
+        optional: tuple[str, ...] = (),
     ) -> None:
         self.prepare = prepare
         self.targets = targets
         self.links = links
         self.unlisted = unlisted
+        self.optional = optional
 
     def __call__(self, source: BaseSource) -> list[Any]:
         context = self.prepare(source)
@@ -542,7 +545,11 @@ class LinkListRetriever(retrievers.RetrieverFunc):
                 continue
             listed = True
             for url, query in links:
-                responses.append(retrievers.Request(url, params=query or None)(source))
+                response = retrievers.Request(
+                    url, params=query or None, optional=url in self.optional
+                )(source)
+                if response is not None:  # an optional document that failed
+                    responses.append(response)
         if not listed:
             raise self.unlisted(source)
         return responses

@@ -31,7 +31,10 @@ larger towns are bulky-waste districts without a calendar.
 1 January is left out when the calendar does not say what happens on that day.
 
 The bulky waste days printed beside the table are read by
-:class:`~waste_collection_schedule.service.HuBulkyDays.WithBulkyDays`.
+:class:`~waste_collection_schedule.service.HuBulkyDays.WithBulkyDays`; where they
+differ by district (Nyíregyháza, Mátészalka...), those of the entered street are read
+from the table of districts by
+:class:`~waste_collection_schedule.service.HuBulkyStreets.WithStreetBulkyDays`.
 """
 
 from __future__ import annotations
@@ -45,6 +48,7 @@ from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import house_number, municipality, street
 from waste_collection_schedule.service import HuBulkyDays as bulky
+from waste_collection_schedule.service import HuBulkyStreets as streets
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
@@ -140,7 +144,8 @@ class Source(BaseSource):
             "number' (e.g. Nyírbátor 'Széchenyi u.' 43).\n\n"
             "The two bulky waste days printed in the calendar are returned too. "
             "You have to book one of them with ÉAK in advance. Where they differ "
-            "by district (e.g. Nyíregyháza, Mátészalka) none is given."
+            "by district (e.g. Nyíregyháza, Mátészalka), enter your 'Street' to get "
+            "them; a street split between two districts gets none."
             + PROVIDER_FINDER["en"]
         ),
         "hu": (
@@ -155,7 +160,8 @@ class Source(BaseSource):
             "„Széchenyi u.”, 43).\n\n"
             "A naptárba nyomtatott két lomtalanítási napot is megkapod. Az "
             "egyikre előre be kell jelentkezni az ÉAK-nál. Ahol körzetenként "
-            "eltérnek (például Nyíregyháza, Mátészalka), ott nem jelennek meg."
+            "eltérnek (például Nyíregyháza, Mátészalka), ott add meg az utcádat. "
+            "Ha az utcád két körzethez is tartozik, nem jelennek meg."
             + PROVIDER_FINDER["hu"]
         ),
     }
@@ -172,10 +178,13 @@ class Source(BaseSource):
         targets=lambda source, context: context[1],
         fetch=retrievers.Request(lambda url, context, **_: url),
     )
-    parse = bulky.WithBulkyDays(
-        grid.GridCalendarParser(
-            district=None, street="street", house_number="house_number"
-        )
+    parse = streets.WithStreetBulkyDays(
+        bulky.WithBulkyDays(
+            grid.GridCalendarParser(
+                district=None, street="street", house_number="house_number"
+            )
+        ),
+        (streets.column_lists,),
     )
     transform = ICSTransformer(
         type_value_map={

@@ -27,7 +27,9 @@ table and is not supported (no collection is found for it).
 1 January is left out when the calendar does not say what happens on that day.
 
 The bulky waste days printed beside the table are read by
-:class:`~waste_collection_schedule.service.HuBulkyDays.WithBulkyDays`.
+:class:`~waste_collection_schedule.service.HuBulkyDays.WithBulkyDays`. Where
+they differ by part (Nagyatád), the part named in ``district`` picks them
+(:mod:`~waste_collection_schedule.service.HuBulkyStreets`).
 """
 
 from __future__ import annotations
@@ -39,6 +41,7 @@ from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import district, municipality
 from waste_collection_schedule.service import HuBulkyDays as bulky
+from waste_collection_schedule.service import HuBulkyStreets as streets
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
@@ -68,6 +71,10 @@ class Source(BaseSource):
     ]
 
     TEST_CASES: ClassVar[dict] = {
+        "Nagyatád north": {
+            "municipality": "Nagyatád",
+            "district": "Déli és Északi városrész; Északi városrész",
+        },
         "Pat": {"municipality": "Pat"},
         "Szenta": {"municipality": "szenta"},
         "Pötréte": {"municipality": "Potrete"},
@@ -100,8 +107,9 @@ class Source(BaseSource):
             "városrész; Déli városrész' or 'Déli és Északi városrész; Északi "
             "városrész', the second name giving your mixed waste day). "
             "Nagykanizsa has a street-dependent schedule and is not supported.\n\n"
-            "The bulky waste days printed in the calendar are returned too, "
-            "except in Nagyatád, where they differ by district." + PROVIDER_FINDER["en"]
+            "The bulky waste days printed in the calendar are returned too. In "
+            "Nagyatád they differ by part of the town: you get those of the part "
+            "your 'District' names." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a "
@@ -113,8 +121,9 @@ class Source(BaseSource):
             "városrész; Déli városrész” vagy „Déli és Északi városrész; Északi "
             "városrész”; a második név adja meg a vegyes hulladék napját. "
             "Nagykanizsát a forrás nem kezeli, mert ott utcánként más a rend.\n\n"
-            "A naptárba nyomtatott lomtalanítási napokat is megkapod, kivéve "
-            "Nagyatádon, ahol városrészenként eltérnek." + PROVIDER_FINDER["hu"]
+            "A naptárba nyomtatott lomtalanítási napokat is megkapod. Nagyatádon "
+            "városrészenként eltérnek: azt a városrészt látod, amelyik a „Körzet” "
+            "mezőben szerepel." + PROVIDER_FINDER["hu"]
         ),
     }
 
@@ -129,7 +138,11 @@ class Source(BaseSource):
         ),
         url=lambda pdf_url, **_: pdf_url,
     )
-    parse = bulky.WithBulkyDays(grid.GridCalendarParser())
+    parse = streets.WithStreetBulkyDays(
+        bulky.WithBulkyDays(grid.GridCalendarParser()),
+        (streets.part_rows,),
+        district="district",
+    )
     transform = ICSTransformer(
         type_value_map={
             grid.MIXED: wt.GENERAL_WASTE,
