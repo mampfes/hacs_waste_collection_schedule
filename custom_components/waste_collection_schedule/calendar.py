@@ -375,16 +375,25 @@ def create_calendar_entries(
 
         # Display aliases can be shared by separate categories or provider bins.
         # Check the pre-merge records so a shared alias cannot hide a remainder.
-        if any(
-            not any(
-                aggregator.matches_type(event, key)
-                for key in _calendar_filter_types({saved_key}, records)
+        # A first fetch with no dates still needs a calendar for later updates.
+        # If customization hid every collection, the source still has candidates.
+        empty_schedule = not records and not shell.type_candidates
+        if (
+            empty_schedule
+            or any(
+                not any(
+                    aggregator.matches_type(event, key)
+                    for key in _calendar_filter_types({saved_key}, records)
+                    for event in records
+                )
+                for saved_key in dedicated_types
+            )
+            or any(
+                not any(
+                    aggregator.matches_type(event, key) for key in dedicated_filters
+                )
                 for event in records
             )
-            for saved_key in dedicated_types
-        ) or any(
-            not any(aggregator.matches_type(event, key) for key in dedicated_filters)
-            for event in records
         ):
             entities.append(
                 WasteCollectionCalendar(
