@@ -470,6 +470,7 @@ class ScheduleSensor(SensorEntity):
             for t in collection_types:
                 collections = self._aggregator.get_upcoming(
                     count=1,
+                    leadtime=self._leadtime,
                     include_types=[t],
                     include_today=self._include_today,
                     start_index=self._event_index,
