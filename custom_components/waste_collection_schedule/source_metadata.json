@@ -2547,7 +2547,10 @@
   },
   "abfall_io": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/abfall_io.md",
-    "howto": {},
+    "howto": {
+      "de": "Enthält der exportierte ICS-Termin LOCATION und/oder DESCRIPTION, stehen diese Werte als optionale Felder location und description in Collection, Kalender und Sensor. Fehlende oder leere Felder bleiben None.",
+      "en": "If the exported ICS event contains LOCATION and/or DESCRIPTION, those values are stored as optional location and description fields on the collection, calendar event and sensor. Missing or empty fields stay None."
+    },
     "urls": {}
   },
   "abfall_havelland_de": {

@@ -53,3 +53,7 @@ waste_collection_schedule:
         f_id_bezirk: 2655
         f_id_strasse: 763
 ```
+
+## How to get the source arguments
+
+If the exported ICS event contains LOCATION and/or DESCRIPTION, those values are stored as optional location and description fields on the collection, calendar event and sensor. Missing or empty fields stay None.
