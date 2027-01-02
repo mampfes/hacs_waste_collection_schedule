@@ -726,3 +726,75 @@ async def test_disabled_unmigrated_entry_keeps_its_current_device(ha):
     )
     assert not await async_remove_config_entry_device(ha, entry, migrated)
     assert await async_remove_config_entry_device(ha, entry, orphan)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("reverse", [False, True])
+async def test_legacy_customize_migration_preserves_effective_rule_and_calendar(
+    ha, reverse
+):
+    rules = {
+        "legacy_Bio": {"show": False},
+        "Bio": {"alias": "Shadowed"},
+        " Glas ": {
+            "use_dedicated_calendar": True,
+            "dedicated_calendar_title": "Bottles",
+        },
+        "legacy_Paper ": {"alias": "Newspapers"},
+        "legacy_*": {"show": False},
+    }
+    if reverse:
+        rules = dict(reversed(rules.items()))
+    entry = entry_for(ha, {"customize": rules, "sensors": []})
+    ha.config_entries.async_update_entry(
+        entry, data={"name": "ics", "args": {}}, minor_version=1
+    )
+    registry = er.async_get(ha)
+    old = registry.async_get_or_create(
+        "calendar",
+        DOMAIN,
+        f"{entry.entry_id}_ Glas _calendar",
+        config_entry=entry,
+        disabled_by=er.RegistryEntryDisabler.USER,
+    )
+
+    assert await async_migrate_entry(ha, entry)
+    assert entry.minor_version == 2
+    assert entry.options["customize"] == {
+        "Bio": {"show": False},
+        "Glas": rules[" Glas "],
+        "Paper": {"alias": "Newspapers"},
+        "legacy_*": {"show": False},
+    }
+    calendar = registry.async_get(old.entity_id)
+    assert calendar.unique_id == f"{entry.entry_id}_Glas_calendar"
+    assert calendar.disabled_by == er.RegistryEntryDisabler.USER
+
+
+@pytest.mark.asyncio
+async def test_legacy_customize_migration_keeps_occupied_calendar_id(ha):
+    rules = {"legacy_Bio": {"use_dedicated_calendar": True}}
+    entry = entry_for(ha, {"customize": rules})
+    ha.config_entries.async_update_entry(entry, data={"name": "static", "args": {}})
+    registry = er.async_get(ha)
+    calendars = [
+        registry.async_get_or_create(
+            "calendar",
+            DOMAIN,
+            f"{entry.entry_id}_{key}_calendar",
+            config_entry=entry,
+        )
+        for key in ("legacy_Bio", "Bio")
+    ]
+    assert await async_migrate_entry(ha, entry)
+    assert entry.options["customize"] == {"Bio": rules["legacy_Bio"]}
+    for calendar in calendars:
+        assert registry.async_get(calendar.entity_id).unique_id == calendar.unique_id
+
+
+@pytest.mark.asyncio
+async def test_legacy_customize_migration_leaves_other_sources_alone(ha):
+    rules = {"legacy_Bio": {"show": False}, " Glas ": {"alias": "Bottles"}}
+    entry = entry_for(ha, {"customize": rules})
+    assert await async_migrate_entry(ha, entry)
+    assert entry.options["customize"] == rules

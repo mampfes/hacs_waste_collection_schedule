@@ -9,7 +9,7 @@ from homeassistant.helpers import issue_registry as ir
 from .const import DOMAIN
 from .default_sensors import LEGACY_VALUE_TEMPLATE
 from .sensor_model import SensorConfig, catalogue_id, migrate_filter
-from .waste_collection_schedule.source_shell import _load_source_class
+from .waste_collection_schedule.source_shell import _is_glob, _load_source_class
 from .waste_collection_schedule.waste_types import ALL_TYPES
 
 _LOGGER = logging.getLogger(__name__)
@@ -175,6 +175,82 @@ def migrate_records(
     return result
 
 
+# Snapshot of v3.0.0 providers returning Collection(date, t=...), including
+# pipeline sources such as ICS. Do not rewrite literal labels on other sources.
+_RAW_LABEL_SOURCES_300 = {
+    "aen_minasidor_se",
+    "api_golemio_cz",
+    "apps_ci_minneapolis_mn_us",
+    "araccolta_it",
+    "avfallsapp_se",
+    "baltimore_county_md_us",
+    "berlin_recycling_de",
+    "citiesapps_com",
+    "east_ayrshire_gov_uk",
+    "example",
+    "fylde_gov_uk",
+    "gardenbags_co_nz",
+    "grafikai_svara_lt",
+    "greatershepparton_com_au",
+    "greyhound_ie",
+    "hygea_be",
+    "ics",
+    "islington_gov_uk",
+    "kiertokapula_fi",
+    "maitland_nsw_gov_au",
+    "mustankorkea_fi",
+    "newham_gov_uk",
+    "npdc_govt_nz",
+    "odenserenovation_dk",
+    "orange_nsw_gov_au",
+    "panda_ie",
+    "prodnik_si",
+    "recyclesmart_com",
+    "rosknroll_fi",
+    "scenicrim_qld_gov_au",
+    "static",
+    "ukbcd",
+    "vestfor_dk",
+    "waste_havant_gov_uk",
+}
+
+
+def _move_calendar(registry, entry, old_key, new_key):
+    old_uid = f"{entry.entry_id}_{old_key}_calendar"
+    new_uid = f"{entry.entry_id}_{new_key}_calendar"
+    entity_id = registry.async_get_entity_id("calendar", DOMAIN, old_uid)
+    target = registry.async_get_entity_id("calendar", DOMAIN, new_uid)
+    if entity_id and not target:
+        registry.async_update_entity(entity_id, new_unique_id=new_uid)
+    elif entity_id and target != entity_id:
+        _LOGGER.warning(
+            "Calendar migration retained %s: target identity already exists",
+            entity_id,
+        )
+
+
+def migrate_legacy_customize(hass, entry, options, source_name):
+    """Restore the UI rule that matched before the dual-import fix (#8932)."""
+    rules = options.get("customize")
+    if not rules or source_name not in _RAW_LABEL_SOURCES_300:
+        return
+
+    # An exact synthetic id was tried before the display label, independently
+    # of insertion order. Use the entire winning rule, never merge its fields.
+    winners = {}
+    for key in rules:
+        target = key.removeprefix("legacy_").strip()
+        if not target or _is_glob(key):
+            target = key
+        if target not in winners or key.startswith("legacy_"):
+            winners[target] = key
+
+    options["customize"] = {target: rules[key] for target, key in winners.items()}
+    for target, key in winners.items():
+        if target != key and rules[key].get("use_dedicated_calendar"):
+            _move_calendar(er.async_get(hass), entry, key, target)
+
+
 async def async_migrate_sensors(hass, entry, *, source_name=None) -> dict:
     source_cls, _ = await hass.async_add_executor_job(
         _load_source_class, source_name or entry.data.get("name", "")
@@ -192,17 +268,7 @@ async def async_migrate_sensors(hass, entry, *, source_name=None) -> dict:
         )
         if new_key == old_key or not customization.get("use_dedicated_calendar"):
             continue
-        old_uid = f"{entry.entry_id}_{old_key}_calendar"
-        new_uid = f"{entry.entry_id}_{new_key}_calendar"
-        entity_id = registry.async_get_entity_id("calendar", DOMAIN, old_uid)
-        target = registry.async_get_entity_id("calendar", DOMAIN, new_uid)
-        if entity_id and not target:
-            registry.async_update_entity(entity_id, new_unique_id=new_uid)
-        elif entity_id and target != entity_id:
-            _LOGGER.warning(
-                "Calendar migration retained %s: target identity already exists",
-                entity_id,
-            )
+        _move_calendar(registry, entry, old_key, new_key)
     for old, record in zip(
         entry.options.get("sensors", []), options["sensors"], strict=True
     ):
