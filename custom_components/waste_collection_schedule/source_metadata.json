@@ -5869,6 +5869,14 @@
     },
     "urls": {}
   },
+  "brzeznica_pl": {
+    "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/brzeznica_pl.md",
+    "howto": {
+      "en": "Select your village. This source covers Gmina Brzeźnica in powiat wadowicki, not the village Brzeźnica in Gmina Bochnia. Ash is collected together with the mixed waste. The municipality may publish the schedule for part of the year only; later dates appear once it links the next PDF.",
+      "pl": "Wybierz swoją miejscowość. Źródło obejmuje gminę Brzeźnica w powiecie wadowickim, a nie wieś Brzeźnica w gminie Bochnia. Popiół jest odbierany razem z odpadami zmieszanymi. Gmina może opublikować harmonogram tylko na część roku; kolejne terminy pojawią się, gdy udostępni następny plik PDF."
+    },
+    "urls": {}
+  },
   "gminadobrcz_pl": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/source/gminadobrcz_pl.md",
     "howto": {

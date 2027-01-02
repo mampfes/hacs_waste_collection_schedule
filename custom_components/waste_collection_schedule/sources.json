@@ -44385,6 +44385,12 @@
       "id": "sims_pl"
     },
     {
+      "title": "Gmina Brze\u017anica (powiat wadowicki)",
+      "module": "brzeznica_pl",
+      "default_params": {},
+      "id": "brzeznica_pl"
+    },
+    {
       "title": "Gmina Cedry Wielkie",
       "module": "sims_pl",
       "default_params": {

@@ -5953,6 +5953,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Gmina Bochnia](/doc/source/bochnia_gmina_pl.md) / bochnia-gmina.pl
 - [Gmina Brzeg Dolny](/doc/source/sims_pl.md) / sisms.pl
 - [Gmina Brzeziny](/doc/source/sims_pl.md) / sisms.pl
+- [Gmina Brzeźnica (powiat wadowicki)](/doc/source/brzeznica_pl.md) / brzeznica.pl
 - [Gmina Cedry Wielkie](/doc/source/sims_pl.md) / sisms.pl
 - [Gmina Chojnów](/doc/source/sims_pl.md) / sisms.pl
 - [Gmina Czechowice- Dziedzice](/doc/source/sims_pl.md) / sisms.pl
