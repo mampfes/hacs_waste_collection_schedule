@@ -43,7 +43,9 @@ routes, the second for the others. Without a street only the Christmas tree
 days of such a calendar are returned as green waste.
 
 The bulky waste days come from the monthly posts of the news, by
-:mod:`~waste_collection_schedule.service.SzelektivBulky`.
+:mod:`~waste_collection_schedule.service.SzelektivBulky`. Hatvan's are by
+district: ``street`` picks the district from the street list of the bulky waste
+districts.
 
 1 January is left out when the calendar does not say what happens on that day.
 """
@@ -118,6 +120,10 @@ def _calendar_links(response: Any, *_keys: Any, **params: Any) -> list[str]:
     wanted = lookups.normalize_loose(params.get("municipality") or "")
     if params.get("street") and wanted in map(lookups.normalize_loose, _ROUTE_TOWNS):
         urls.append(_ROUTES_URL)
+    # Hatvan's bulky days are by district, told apart by a street list.
+    if params.get("street") and wanted == "hatvan":
+        if listed := bulky.list_link(response):
+            urls.append(listed)
     return urls
 
 
@@ -142,6 +148,7 @@ class Source(BaseSource):
     ]
 
     TEST_CASES: ClassVar[dict] = {
+        "Hatvan street": {"municipality": "Hatvan", "street": "Ady Endre utca"},
         "Aldebrő": {"municipality": "Aldebro"},
         "Vizslás-Újlak": {"municipality": "Vizslás", "district": "Vizslás-Újlak"},
         "Szirák": {"municipality": "Szirák"},
@@ -197,8 +204,10 @@ class Source(BaseSource):
             "Jászapáti, Jászárokszállás, Jászkisér and Jászladány enter "
             "'Street' to add the mixed waste dates (in Jászapáti and "
             "Jászárokszállás also the green waste days of your route). The bulky waste "
-            "days announced in the news for this month and later are returned too "
-            "(none for Hatvan, where they differ by district)." + PROVIDER_FINDER["en"]
+            "days announced in the news for this month and later are returned too; "
+            "in Hatvan, where they differ by district, those of your 'Street' "
+            "(none for a street that the districts' list splits by house number)."
+            + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a https://szelektivkft.hu/telepulesek "
@@ -223,8 +232,10 @@ class Source(BaseSource):
             "Jászladányban a vegyes hulladék dátumaihoz töltsd ki az „Utca” mezőt "
             "(Jászapátin és Jászárokszálláson a járatod zöldhulladékos napjai is így "
             "jelennek meg). A hírekben erre a hónapra és a későbbiekre meghirdetett "
-            "lomtalanítási napokat is megkapod (Hatvanban nem, mert ott körzetenként "
-            "eltér)." + PROVIDER_FINDER["hu"]
+            "lomtalanítási napokat is megkapod. Hatvanban körzetenként eltérnek, ott "
+            "az „Utca” alapján a saját körzeted napjait látod (ha a körzetek "
+            "listája házszám szerint megosztja az utcádat, nem jelenik meg)."
+            + PROVIDER_FINDER["hu"]
         ),
     }
 
@@ -238,7 +249,10 @@ class Source(BaseSource):
                 retrievers.Lookup(lambda page, **_: page, pick=_calendar_links),
             ),
             targets=lambda source, context: context[1],
-            fetch=retrievers.Request(lambda url, context, **_: url),
+            fetch=retrievers.Request(
+                lambda url, context, **_: url,
+                optional=lambda url, context, **_: url.endswith(bulky.LIST_MARK),
+            ),
         ),
         bulky.NEWS,
     )

@@ -75,7 +75,10 @@ Kardoskút's 2027 calendar is dead.
 1 January is left out when the calendar does not say what happens on that day.
 
 The bulky waste days printed beside the table are read by
-:class:`~waste_collection_schedule.service.HuBulkyDays.WithBulkyDays`.
+:class:`~waste_collection_schedule.service.HuBulkyDays.WithBulkyDays`; those of one
+street or district (Békés, Berettyóújfalu, Gyomaendrőd) by
+:class:`~waste_collection_schedule.service.HuBulkyStreets.WithStreetBulkyDays`.
+Békéscsaba's districts are areas without a street list and are not read.
 """
 
 from __future__ import annotations
@@ -102,6 +105,7 @@ from waste_collection_schedule.exceptions import (
 )
 from waste_collection_schedule.field_terms import POSTCODE
 from waste_collection_schedule.service import HuBulkyDays as bulky
+from waste_collection_schedule.service import HuBulkyStreets as streets
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.service.HuChangeNotice import (
     ChangeNotices,
@@ -224,6 +228,12 @@ def _documents(
         lists = lists_by_code[wanted]
     year = 2000 + int(period[0][:2])
     town = lookups.normalize_loose(params.get("municipality") or "")
+    # Békés's two days are told apart by a street list of its own.
+    sides = (
+        [(streets.CANAL_LIST_URL, {})]
+        if params.get("street") and town == "bekes" and period == periods[-1]
+        else []
+    )
     return (
         [(calendar, {})]
         + [(url, marked_params(year, month)) for url, month in sorted(notices)]
@@ -233,6 +243,7 @@ def _documents(
             if params.get("street") and town in _LIST_TOWNS and period == periods[-1]
             else []
         )
+        + sides
     )
 
 
@@ -297,6 +308,16 @@ class Source(BaseSource):
         },
         # Its 2027 calendar is titled 2026.
         "Végegyháza": {"municipality": "Végegyháza"},
+        "Békés street": {
+            "municipality": "Békés",
+            "district": "K1",
+            "street": "Ady Endre utca",
+        },
+        "Berettyóújfalu street": {
+            "municipality": "Berettyóújfalu",
+            "district": "SZ1; K1",
+            "street": "Ady Endre utca",
+        },
     }
 
     ERROR_TEST_CASES: ClassVar[dict] = {
@@ -342,8 +363,10 @@ class Source(BaseSource):
             "'K1' is the holiday-home area).\n\n"
             "The bulky waste days printed in the calendar are returned too; in "
             "many settlements you have to register for them in advance. Where "
-            "they differ by district (Békés, Békéscsaba, Berettyóújfalu, "
-            "Gyomaendrőd) none is given." + PROVIDER_FINDER["en"]
+            "they differ by district, enter your 'Street' (Békés, Berettyóújfalu, "
+            "Gyomaendrőd) or, in Gyomaendrőd, your mixed waste district. A street "
+            "split between two days gets none, and neither does Békéscsaba."
+            + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a "
@@ -373,8 +396,10 @@ class Source(BaseSource):
             "(„K2” kedd, „K3” szerda, „K1” az üdülőövezet).\n\n"
             "A naptárba nyomtatott lomtalanítási napokat is megkapod; sok "
             "településen előre regisztrálni kell rájuk. Ahol körzetenként "
-            "eltérnek (Békés, Békéscsaba, Berettyóújfalu, Gyomaendrőd), ott nem "
-            "jelennek meg." + PROVIDER_FINDER["hu"]
+            "eltérnek, ott add meg az utcádat (Békés, Berettyóújfalu, "
+            "Gyomaendrőd), Gyomaendrődön a vegyes hulladékos körzeted is elég. Ha "
+            "az utcád két napra is be van osztva, nem jelenik meg nap, és "
+            "Békéscsabán sem." + PROVIDER_FINDER["hu"]
         ),
     }
 
@@ -394,14 +419,20 @@ class Source(BaseSource):
             pick=_documents,
         ),
         unlisted=_unlisted,
+        optional=(streets.CANAL_LIST_URL,),
     )
-    parse = bulky.WithBulkyDays(
-        grid.GridCalendarParser(
-            street="street",
-            house_number="house_number",
-            street_lists=_ZONE_LIST.pattern,
-            change_notices=ChangeNotices(),
-        )
+    parse = streets.WithStreetBulkyDays(
+        bulky.WithBulkyDays(
+            grid.GridCalendarParser(
+                street="street",
+                house_number="house_number",
+                street_lists=_ZONE_LIST.pattern,
+                change_notices=ChangeNotices(),
+            )
+        ),
+        (streets.lom_districts, streets.mixed_districts, streets.canal_sides),
+        district="district",
+        lists=streets.CANAL_LIST,
     )
     transform = ICSTransformer(
         type_value_map={

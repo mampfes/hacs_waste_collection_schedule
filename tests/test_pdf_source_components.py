@@ -6225,3 +6225,300 @@ def test_bulky_days_below_the_next_heading_and_by_district() -> None:
     assert days == [D(2027, 3, 17), D(2027, 10, 2)]
     note = "Kérem vegyék figyelembe az érvényes körzetbeosztást!"
     assert bulky_days(_bulky_text("2027.03.13. és 03.20.") + note) is None
+
+
+# ---------------------------------------------------------------------------
+# Hungarian bulky waste days of one district or street
+# ---------------------------------------------------------------------------
+
+
+def _layout(lines, boxes=()):
+    """A PdfWordLayoutParser stand-in: (x, y, text) lines and (x0, y0, x1, y1)."""
+    layout = SimpleNamespace(
+        lines=[SimpleNamespace(page=0, x=x, y=y, text=t) for x, y, t in lines],
+        vectors=[
+            SimpleNamespace(page=0, x0=a, y0=b, x1=c, y1=d) for a, b, c, d in boxes
+        ],
+    )
+    return lambda *_args, **_kwargs: lambda *_call: [layout]
+
+
+def _sides(street: str, *blocks: tuple[datetime.date, str]):
+    from waste_collection_schedule.service import HuBulkyStreets as streets
+
+    listed = streets.Listed(
+        [(frozenset({day}), streets.street_entries(text)) for day, text in blocks]
+    )
+    found = streets.days_of(listed, street, None)
+    return sorted(found) if found else None
+
+
+def test_hu_street_lists_give_only_a_certain_day() -> None:
+    north = (D(2027, 9, 4), "Ady Endre utca (teljes hossza) Árpád utca")
+    south = (D(2027, 9, 11), "Bartók Bélautca, Dózsa György út (páros oldal)")
+    assert _sides("Ady Endre utca", north, south) == [D(2027, 9, 4)]
+    assert _sides("Bartók Béla utca", north, south) == [D(2027, 9, 11)]
+    assert _sides("Dózsa György út", north, south) is None  # split by side
+    assert _sides("Nincs utca", north, south) is None
+
+
+def test_hu_abbreviated_street_names_are_spelled_out() -> None:
+    from waste_collection_schedule.service import HuBulkyStreets as streets
+
+    def day(street: str):
+        blocks = [
+            (
+                frozenset({D(2026, 10, 3)}),
+                streets.street_entries("Kiss J u., Bem J. u."),
+            ),
+            (
+                frozenset({D(2026, 10, 9)}),
+                streets.street_entries("Petőfi u., Petőfi S. u. 56-82."),
+            ),
+        ]
+        found = streets.listed_days(blocks, street)
+        return sorted(found) if found else None
+
+    assert day("Kiss János utca") == day("Bem József utca") == [D(2026, 10, 3)]
+    assert day("Kiss Ernő utca") is None
+    assert day("Petőfi Sándor utca") is None  # split by house numbers
+
+
+def test_tappe_bulky_districts_must_agree_with_the_front_page() -> None:
+    from waste_collection_schedule.service.HuBulkyStreets import lom_districts
+
+    text = (
+        "2027. évi hulladéknaptár - Berettyóújfalu\n"
+        "2027. 09. 04. Lom1\n"
+        "Lom1 körzet, 2027. 09. 04.: Árpád utca, Bocskai utca.\n"
+        "Szolgáltató: TAPPE\n"
+    )
+    listed = lom_districts(None, text, [])
+    assert listed is not None
+    assert [days for days, _streets in listed.blocks] == [frozenset({D(2027, 9, 4)})]
+    assert lom_districts(None, text.replace("09. 04. Lom1", "09. 11. Lom1"), []) is None
+
+
+def test_tappe_bulky_days_of_the_mixed_waste_districts() -> None:
+    from waste_collection_schedule.service.HuBulkyStreets import mixed_districts
+
+    text = (
+        "2027. évi hulladéknaptár - Gyomaendrőd\n"
+        "Lomtalanítás: K1, K2: 2027. 04. 17. és 2027. 10. 09. Hulladékudvar\n"
+        "K1 – Hétfő: Akác utca, Fő út 1-99.\n"
+        "Szolgáltató: TAPPE\n"
+        "K2 – Kedd: Alma utca.\n"
+        "Szolgáltató: TAPPE\n"
+    )
+    listed = mixed_districts(None, text, [])
+    assert listed is not None
+    assert listed.districts["K2"] == {D(2027, 4, 17), D(2027, 10, 9)}
+    assert len(listed.blocks) == 2
+
+
+def test_tappe_bekes_sides_of_the_canal() -> None:
+    from waste_collection_schedule.service.HuBulkyStreets import canal_sides, days_of
+
+    calendar = (
+        "2027. évi hulladéknaptár - Békés\n"
+        "2027. március 13-án az Élővíz-csatornától nyugatra, "
+        "2027. március 20-án az Élővíz-csatornától keletre"
+    )
+    street_list = (
+        "I. körzet - Élővíz csatornától nyugatra\nAdy Endre utca\n"
+        "II. körzet - Élővíz csatornától keletre\nAkácfa utca\n"
+    )
+    listed = canal_sides(None, calendar, [street_list])
+    assert listed is not None
+    assert days_of(listed, "Akácfa utca", None) == {D(2027, 3, 20)}
+    assert canal_sides(None, calendar, []) is None
+
+
+def test_viridis_bulky_days_of_the_part_of_the_town(monkeypatch) -> None:
+    from waste_collection_schedule.service import HuBulkyStreets as streets
+
+    rows = [
+        (50, 300, "DÉLI városrész: 2026. február 27. és október 9."),
+        (50, 280, "HÓKAMALOM puszta:"),
+        (200, 281, "2026. március 13. és november 6."),
+    ]
+    monkeypatch.setattr(streets.parsers, "PdfWordLayoutParser", _layout(rows))
+    listed = streets.part_rows(None, "2026. évi hulladéknaptár", [])
+    assert listed is not None
+    assert listed.districts["DÉLI VÁROSRÉSZ"] == {D(2026, 2, 27), D(2026, 10, 9)}
+    assert listed.districts["HÓKAMALOM"] == {D(2026, 3, 13), D(2026, 11, 6)}
+    assert streets.part_rows(None, "2027. évi hulladéknaptár", []) is None
+
+
+def test_eak_bulky_cell_beside_the_streets_of_a_district(monkeypatch) -> None:
+    from waste_collection_schedule.service import HuBulkyStreets as streets
+
+    lines = [
+        (100, 500, "Körzet / utca"),
+        (220, 500, "Vegyes"),
+        (450, 500, "Lomtalanítás"),
+        (100, 470, "I. körzet"),
+        (100, 455, "Ady Endre u. – Árpád u."),
+        (450, 462, "03.09."),
+        (450, 450, "06.22."),
+    ]
+    boxes = [(40, 440, 180, 480), (420, 440, 500, 480)]
+    monkeypatch.setattr(streets.parsers, "PdfWordLayoutParser", _layout(lines, boxes))
+    text = "2027. évi hulladéknaptár\nKörzet / utca"
+    listed = streets.column_lists(None, text, [])
+    assert listed is not None
+    assert streets.days_of(listed, "Árpád u.", None) == {
+        D(2027, 3, 9),
+        D(2027, 6, 22),
+    }
+    # A street line outside every district's cell: nothing is read.
+    lines.append((100, 300, "Bem u."))
+    monkeypatch.setattr(streets.parsers, "PdfWordLayoutParser", _layout(lines, boxes))
+    assert streets.column_lists(None, text, []) is None
+
+
+def test_szelektiv_street_picks_the_district_column(monkeypatch) -> None:
+    from waste_collection_schedule.service import HuBulkyStreets as streets
+    from waste_collection_schedule.service.SzelektivBulky import bulky_days
+
+    lines = [
+        (100, 500, "1. körzet"),
+        (300, 500, "2. körzet"),
+        (100, 480, "Alma utca"),
+        (300, 480, "Ady Endre utca"),
+        (100, 460, "Kossuth tér"),
+        (300, 460, "Kossuth tér"),
+    ]
+    monkeypatch.setattr(streets.parsers, "PdfWordLayoutParser", _layout(lines))
+    assert streets.district_of(None, "Ady Endre utca") == 2
+    assert streets.district_of(None, "Kossuth tér") is None  # in both
+
+    post = SimpleNamespace(
+        text="<table><tr><td>2026. május 2., szombat</td>"
+        "<td>Hatvan II. körzet</td></tr></table>"
+    )
+    assert [e.date for e in bulky_days(post, "Hatvan", 2)] == [D(2026, 5, 2)]
+    assert bulky_days(post, "Hatvan", 3) == []
+    assert bulky_days(post, "Hatvan") == []
+
+
+def test_street_bulky_wrapper_adds_only_to_the_calendar(monkeypatch) -> None:
+    from waste_collection_schedule.service import HuBulkyStreets as streets
+    from waste_collection_schedule.service.ICS import IcsEvent
+
+    day = frozenset({D(2027, 5, 4)})
+
+    def reader(*_args):
+        return streets.Listed([], {"K1": day})
+
+    monkeypatch.setattr(streets.parsers, "is_pdf", lambda _item: True)
+    events = [IcsEvent(D(2027, 1, 4), "Vegyes")]
+    parser = streets.WithStreetBulkyDays(
+        lambda *_args: list(events), (reader,), district="district"
+    )
+    parser.text = lambda *_args: "Lomtalanítás"
+    response = SimpleNamespace(url="x.pdf")
+
+    def days(**params):
+        found = parser(response, SimpleNamespace(params=params))
+        assert found[0] == events[0]
+        return [e.date for e in found[1:]]
+
+    assert days(district="K1") == [D(2027, 5, 4)]
+    assert days(district="K2") == []
+    assert days() == []
+
+
+def test_link_list_leaves_out_an_optional_document(monkeypatch) -> None:
+    from waste_collection_schedule.service import HuChangeNotice as notices
+
+    def request(url, params=None, optional=False):
+        def fetch(_source):
+            if url == "gone":
+                assert optional
+                return None
+            return url
+
+        return fetch
+
+    monkeypatch.setattr(notices.retrievers, "Request", request)
+    retriever = notices.LinkListRetriever(
+        prepare=lambda source: None,
+        targets=lambda source, context: [1],
+        links=lambda source, *_: [("calendar", None), ("gone", None)],
+        unlisted=lambda source: ValueError(),
+        optional=("gone",),
+    )
+    assert retriever(SimpleNamespace(params={})) == ["calendar"]
+
+
+def test_pelso_street_picks_the_district_of_the_day() -> None:
+    from waste_collection_schedule.service.PelsoBulky import bulky_day, street_zone
+
+    table = (
+        "1. Ady Endre I.-II. 2. Akácfa III. 3. Petőfi S. I. "
+        "Lomtalanítási körzetek Balatonkeresztúron"
+    )
+    assert street_zone(table, "Akácfa utca") == "III"
+    assert street_zone(table, "Petőfi Sándor utca") == "I"
+    assert street_zone(table, "Ady Endre utca") is None  # in both
+    with pytest.raises(ValueError, match="missing"):
+        street_zone("1. Ady Endre I. 3. Akácfa III.", "Akácfa")
+
+    days = (
+        "2026. évi lomtalanítási időpontok\n"
+        "Balatonkeresztúr I-es körzet március 29.\n"
+        "Balatonkeresztúr III-as körzet május 3.\n"
+    )
+    found = bulky_day(days, "Balatonkeresztúr", "", "III")
+    assert found is not None and found.date == D(2026, 5, 3)
+    assert bulky_day(days, "Balatonkeresztúr", "", None) is None
+
+
+def test_stkh_district_lists_by_street(monkeypatch) -> None:
+    from waste_collection_schedule.service import StkhBulky as bulky
+
+    notice = (
+        "Lomtalanítás időpontja és formája: 2026. október 2., 3.; november 7. – "
+        "közterületi (házhoz menő) körzetbeosztás szerint Lomtalanítás során"
+    )
+    days = bulky.announced_days(notice)
+    assert days == {D(2026, 10, 2), D(2026, 10, 3), D(2026, 11, 7)}
+    text = (
+        "Kőszeg Város 2026. évi lomtalanításának körzetbeosztása\n1.körzet\n"
+        "Október 2.\nAlsó krt., Téglás köz\nOktóber 3.\nBem J. u., Téglás köz\n"
+        "November 7.\nÁrpád tér\nA lom hulladékokat"
+    )
+    blocks = bulky.district_blocks(text, [], 2026)
+
+    def day(street: str, announced=days):
+        found = bulky.street_day(blocks, announced, street)
+        return found.date if found else None
+
+    assert day("Bem József u.") == D(2026, 10, 3)
+    assert day("Árpád tér") == D(2026, 11, 7)
+    assert day("Téglás köz") is None  # under two days
+    assert day("Árpád tér", days | {D(2026, 11, 14)}) is None  # a list is missing
+    with pytest.raises(ValueError, match="another year"):
+        bulky.district_blocks(text, [], 2027)
+
+
+def test_stkh_district_columns() -> None:
+    from waste_collection_schedule.service import StkhBulky as bulky
+
+    lines = [
+        SimpleNamespace(page=0, x=x, y=y, text=t)
+        for x, y, t in (
+            (60, 784, "1.KÖRZET"),
+            (200, 784, "2.KÖRZET"),
+            (75, 770, "Aranyeső utca"),
+            (205, 770, "Árvalányhaj u."),
+            (436, 770, "1-es körzet"),
+        )
+    ]
+    text = "1-es körzet 2026.10.03 2-es körzet 2026.10.10"
+    blocks = bulky.district_blocks(text, lines, 2026)
+    found = bulky.street_day(
+        blocks, {D(2026, 10, 3), D(2026, 10, 10)}, "Árvalányhaj u."
+    )
+    assert found is not None and found.date == D(2026, 10, 10)

@@ -34,7 +34,7 @@ from urllib.parse import urljoin
 from waste_collection_schedule import lookups, parsers, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
-from waste_collection_schedule.config_params import district, municipality
+from waste_collection_schedule.config_params import district, municipality, street
 from waste_collection_schedule.exceptions import (
     SourceArgumentNotFound,
     SourceArgumentNotFoundWithSuggestions,
@@ -200,9 +200,13 @@ class Source(BaseSource):
             "municipality": "Balatonfenyves",
             "district": "Imremajor",
         },
+        "Balatonlelle street": {
+            "municipality": "Balatonlelle",
+            "street": "Petőfi Sándor utca",
+        },
     }
 
-    PARAMS = (municipality(), district(optional=True))
+    PARAMS = (municipality(), district(optional=True), street(optional=True))
 
     HOWTO: ClassVar[dict] = {
         "en": (
@@ -215,8 +219,10 @@ class Source(BaseSource):
             "or 'Irmapuszta, Rádpuszta', 'Balatonfenyves' or 'Imremajor'), "
             "otherwise no mixed waste dates are given. Tab's mixed waste days are "
             "not included. The bulky waste day of the provider's list is returned too; "
-            "where it differs by district, only for 'Imremajor' and 'Szőlőskislak'."
-            + PROVIDER_FINDER["en"]
+            "where it differs by district, enter your 'Street' (Balatonkeresztúr, "
+            "Balatonboglár, Balatonfenyves, Balatonlelle) or the district "
+            "'Imremajor' or 'Szőlőskislak'. A street that is in two districts "
+            "gets no day." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a https://pelsokom.hu oldalon a "
@@ -229,8 +235,10 @@ class Source(BaseSource):
             "„Balatonfenyves” vagy „Imremajor”), különben a vegyes hulladék dátumai "
             "nem jelennek meg. Tab vegyes hulladékos napjait a forrás nem "
             "tartalmazza. A szolgáltató listájában szereplő lomtalanítási napot is "
-            "megkapod; ahol körzetenként eltér, ott csak az „Imremajor” és a "
-            "„Szőlőskislak” körzetnél." + PROVIDER_FINDER["hu"]
+            "megkapod. Ahol körzetenként eltér, ott add meg az utcádat "
+            "(Balatonkeresztúr, Balatonboglár, Balatonfenyves, Balatonlelle), "
+            "vagy az „Imremajor”, illetve a „Szőlőskislak” körzetet. Ha az utcád "
+            "két körzethez is tartozik, nem jelenik meg nap." + PROVIDER_FINDER["hu"]
         ),
     }
 
