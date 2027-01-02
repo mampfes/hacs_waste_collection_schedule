@@ -10903,6 +10903,65 @@
         },
         "data_description": {}
       },
+      "args_wastebox_gemos_de": {
+        "title": "Quelle konfigurieren",
+        "description": "Konfiguriere deinen Service Provider. {howto}Mehr details: {docs_url}",
+        "data": {
+          "calendar_title": "Kalender Titel",
+          "city": "Stadt",
+          "house_number": "Hausnummer",
+          "provider": "Anbieter",
+          "rhythm": "Abfuhrrhythmus",
+          "street": "Straße"
+        },
+        "data_description": {
+          "calendar_title": "Ein lesbarerer oder benutzerfreundlicherer Name für den Müllkalender. Wenn nichts angegeben wird, wird der Name der Quelle verwendet.",
+          "city": "Ihre Stadt oder Gemeinde.",
+          "house_number": "Ihre Hausnummer.",
+          "provider": "Der Entsorger oder Zweckverband, der Ihren Müll abholt.",
+          "rhythm": "Wie oft Ihr Abfall laut Entsorger abgeholt wird.",
+          "street": "Ihr Straßenname."
+        }
+      },
+      "reconfigure_wastebox_gemos_de": {
+        "title": "Quelle Neu Konfigurieren",
+        "description": "Konfiguriere deinen Service Provider. {howto}Mehr details: {docs_url}",
+        "data": {
+          "calendar_title": "Kalender Titel",
+          "city": "Stadt",
+          "house_number": "Hausnummer",
+          "provider": "Anbieter",
+          "rhythm": "Abfuhrrhythmus",
+          "street": "Straße"
+        },
+        "data_description": {
+          "city": "Ihre Stadt oder Gemeinde.",
+          "house_number": "Ihre Hausnummer.",
+          "provider": "Der Entsorger oder Zweckverband, der Ihren Müll abholt.",
+          "rhythm": "Wie oft Ihr Abfall laut Entsorger abgeholt wird.",
+          "street": "Ihr Straßenname."
+        }
+      },
+      "cascade_confirm_wastebox_gemos_de": {
+        "title": "Quelle konfigurieren",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalender Titel",
+          "city": "Stadt",
+          "house_number": "Hausnummer",
+          "provider": "Anbieter",
+          "rhythm": "Abfuhrrhythmus",
+          "street": "Straße"
+        },
+        "data_description": {
+          "calendar_title": "Ein lesbarerer oder benutzerfreundlicherer Name für den Müllkalender. Wenn nichts angegeben wird, wird der Name der Quelle verwendet.",
+          "city": "Ihre Stadt oder Gemeinde.",
+          "house_number": "Ihre Hausnummer.",
+          "provider": "Der Entsorger oder Zweckverband, der Ihren Müll abholt.",
+          "rhythm": "Wie oft Ihr Abfall laut Entsorger abgeholt wird.",
+          "street": "Ihr Straßenname."
+        }
+      },
       "args_awn_de": {
         "title": "Quelle konfigurieren",
         "description": "Konfiguriere deinen Service Provider. {howto}Mehr details: {docs_url}",

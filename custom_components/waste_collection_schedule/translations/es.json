@@ -10903,6 +10903,65 @@
         },
         "data_description": {}
       },
+      "args_wastebox_gemos_de": {
+        "title": "Configurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "city": "Localidad",
+          "house_number": "Número",
+          "provider": "Proveedor",
+          "rhythm": "Frecuencia de recogida",
+          "street": "Calle"
+        },
+        "data_description": {
+          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
+          "city": "Tu ciudad o localidad.",
+          "house_number": "El número de tu domicilio.",
+          "provider": "La empresa o entidad que recoge sus residuos.",
+          "rhythm": "Frecuencia de recogida indicada por el proveedor.",
+          "street": "El nombre de tu calle."
+        }
+      },
+      "reconfigure_wastebox_gemos_de": {
+        "title": "Reconfigurar fuente",
+        "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "city": "Localidad",
+          "house_number": "Número",
+          "provider": "Proveedor",
+          "rhythm": "Frecuencia de recogida",
+          "street": "Calle"
+        },
+        "data_description": {
+          "city": "Tu ciudad o localidad.",
+          "house_number": "El número de tu domicilio.",
+          "provider": "La empresa o entidad que recoge sus residuos.",
+          "rhythm": "Frecuencia de recogida indicada por el proveedor.",
+          "street": "El nombre de tu calle."
+        }
+      },
+      "cascade_confirm_wastebox_gemos_de": {
+        "title": "Configurar fuente",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Título del calendario",
+          "city": "Localidad",
+          "house_number": "Número",
+          "provider": "Proveedor",
+          "rhythm": "Frecuencia de recogida",
+          "street": "Calle"
+        },
+        "data_description": {
+          "calendar_title": "Un nombre más legible o fácil de entender para el calendario de recogida de residuos. Si no se indica ninguno, se usará el nombre que devuelva la fuente.",
+          "city": "Tu ciudad o localidad.",
+          "house_number": "El número de tu domicilio.",
+          "provider": "La empresa o entidad que recoge sus residuos.",
+          "rhythm": "Frecuencia de recogida indicada por el proveedor.",
+          "street": "El nombre de tu calle."
+        }
+      },
       "args_awn_de": {
         "title": "Configurar fuente",
         "description": "Configura tu proveedor de servicios. {howto}Más información: {docs_url}.",

@@ -11137,6 +11137,14 @@
       "id": "ics_abfallportal_nordhausen_de"
     },
     {
+      "title": "Abfallwirtschaft Ludwigslust-Parchim (WasteBox)",
+      "module": "wastebox_gemos_de",
+      "default_params": {
+        "provider": "lwl"
+      },
+      "id": "wastebox_gemos_de"
+    },
+    {
       "title": "Abfallwirtschaft Neckar-Odenwald-Kreis",
       "module": "awn_de",
       "default_params": {},
@@ -11159,6 +11167,14 @@
       "module": "ics",
       "default_params": {},
       "id": "ics_apm_de"
+    },
+    {
+      "title": "Abfallwirtschaft Potsdam-Mittelmark (WasteBox)",
+      "module": "wastebox_gemos_de",
+      "default_params": {
+        "provider": "apm"
+      },
+      "id": "wastebox_gemos_de"
     },
     {
       "title": "Abfallwirtschaft Rems-Murr (AWRM) - AWIDO Version",
@@ -16607,6 +16623,12 @@
       "id": "awido_de"
     },
     {
+      "title": "GeMoS WasteBox",
+      "module": "wastebox_gemos_de",
+      "default_params": {},
+      "id": "wastebox_gemos_de"
+    },
+    {
       "title": "Gevenich (Gevenich)",
       "module": "buergerportal_de",
       "default_params": {
@@ -19381,6 +19403,14 @@
       "id": "ics_abikw_de"
     },
     {
+      "title": "Landkreis Anhalt-Bitterfeld (WasteBox)",
+      "module": "wastebox_gemos_de",
+      "default_params": {
+        "provider": "abikw"
+      },
+      "id": "wastebox_gemos_de"
+    },
+    {
       "title": "Landkreis Ansbach",
       "module": "awido_de",
       "default_params": {
@@ -19718,6 +19748,14 @@
       "module": "ics",
       "default_params": {},
       "id": "ics_eaw_wastebox_gemos_de"
+    },
+    {
+      "title": "Landkreis Mansfeld-S\u00fcdharz (WasteBox)",
+      "module": "wastebox_gemos_de",
+      "default_params": {
+        "provider": "eaw"
+      },
+      "id": "wastebox_gemos_de"
     },
     {
       "title": "Landkreis Mecklenburgische Seenplatte",
@@ -23388,6 +23426,14 @@
       "module": "ics",
       "default_params": {},
       "id": "ics_sds_schwerin_de"
+    },
+    {
+      "title": "SDS Schwerin (WasteBox)",
+      "module": "wastebox_gemos_de",
+      "default_params": {
+        "provider": "sds"
+      },
+      "id": "wastebox_gemos_de"
     },
     {
       "title": "Sebexen",

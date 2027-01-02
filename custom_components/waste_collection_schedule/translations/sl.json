@@ -10901,6 +10901,65 @@
         },
         "data_description": {}
       },
+      "args_wastebox_gemos_de": {
+        "title": "Configure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "city": "Mesto",
+          "house_number": "Hišna številka",
+          "provider": "Ponudnik",
+          "rhythm": "Pogostost odvoza",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
+          "city": "Vaše mesto ali kraj.",
+          "house_number": "Vaša hišna številka.",
+          "provider": "Podjetje ali organ, ki odvaža vaše odpadke.",
+          "rhythm": "Pogostost odvoza, ki jo navaja izvajalec.",
+          "street": "Ime vaše ulice."
+        }
+      },
+      "reconfigure_wastebox_gemos_de": {
+        "title": "Reconfigure Source",
+        "description": "Configure your service provider. {howto}More details: {docs_url}.",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "city": "Mesto",
+          "house_number": "Hišna številka",
+          "provider": "Ponudnik",
+          "rhythm": "Pogostost odvoza",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "city": "Vaše mesto ali kraj.",
+          "house_number": "Vaša hišna številka.",
+          "provider": "Podjetje ali organ, ki odvaža vaše odpadke.",
+          "rhythm": "Pogostost odvoza, ki jo navaja izvajalec.",
+          "street": "Ime vaše ulice."
+        }
+      },
+      "cascade_confirm_wastebox_gemos_de": {
+        "title": "Configure Source",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Calendar Title",
+          "city": "Mesto",
+          "house_number": "Hišna številka",
+          "provider": "Ponudnik",
+          "rhythm": "Pogostost odvoza",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "A more readable, or user-friendly, name for the waste calendar. If nothing is provided, the name returned by the source will be used.",
+          "city": "Vaše mesto ali kraj.",
+          "house_number": "Vaša hišna številka.",
+          "provider": "Podjetje ali organ, ki odvaža vaše odpadke.",
+          "rhythm": "Pogostost odvoza, ki jo navaja izvajalec.",
+          "street": "Ime vaše ulice."
+        }
+      },
       "args_awn_de": {
         "title": "Configure Source",
         "description": "Configure your service provider. {howto}More details: {docs_url}.",

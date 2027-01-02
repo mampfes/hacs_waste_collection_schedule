@@ -10,6 +10,7 @@ Abfallwirtschaft Potsdam-Mittelmark (APM) is supported by the generic [ICS](/doc
 - Click on `Exportieren iCal` to get a webcal link below `URL in Kalender-App einbinden`.
 - Use this link as the `url` parameter.
 - Replace the Year in the URL with `{%Y}`
+- The ids in this link change with every tour plan. The `GeMoS WasteBox` source (`wastebox_gemos_de`) looks them up by town or street name and keeps working across years.
 
 ## Examples
 

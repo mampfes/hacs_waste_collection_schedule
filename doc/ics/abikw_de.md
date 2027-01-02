@@ -10,6 +10,7 @@ Landkreis Anhalt-Bitterfeld is supported by the generic [ICS](/doc/source/ics.md
 - Click on `Exportieren iCal` and copy the link below `URL in Kalender-App einbinden`.
 - Use this link as the `url` parameter.
 - Replace the year in the url with `{%Y}` (as shown in the example).
+- The ids in this link change with every tour plan. The `GeMoS WasteBox` source (`wastebox_gemos_de`) looks them up by town or street name and keeps working across years.
 
 ## Examples
 

@@ -10903,6 +10903,65 @@
         },
         "data_description": {}
       },
+      "args_wastebox_gemos_de": {
+        "title": "Konfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "city": "Herria",
+          "house_number": "Etxe-zenbakia",
+          "provider": "Hornitzailea",
+          "rhythm": "Bilketa-maiztasuna",
+          "street": "Kalea"
+        },
+        "data_description": {
+          "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
+          "city": "Zure hiria edo herria.",
+          "house_number": "Zure etxearen zenbakia.",
+          "provider": "Zure hondakinak biltzen dituen enpresa edo erakundea.",
+          "rhythm": "Hornitzaileak adierazitako bilketa-maiztasuna.",
+          "street": "Zure kalearen izena."
+        }
+      },
+      "reconfigure_wastebox_gemos_de": {
+        "title": "Birkonfiguratu iturria",
+        "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "city": "Herria",
+          "house_number": "Etxe-zenbakia",
+          "provider": "Hornitzailea",
+          "rhythm": "Bilketa-maiztasuna",
+          "street": "Kalea"
+        },
+        "data_description": {
+          "city": "Zure hiria edo herria.",
+          "house_number": "Zure etxearen zenbakia.",
+          "provider": "Zure hondakinak biltzen dituen enpresa edo erakundea.",
+          "rhythm": "Hornitzaileak adierazitako bilketa-maiztasuna.",
+          "street": "Zure kalearen izena."
+        }
+      },
+      "cascade_confirm_wastebox_gemos_de": {
+        "title": "Konfiguratu iturria",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Egutegiaren izenburua",
+          "city": "Herria",
+          "house_number": "Etxe-zenbakia",
+          "provider": "Hornitzailea",
+          "rhythm": "Bilketa-maiztasuna",
+          "street": "Kalea"
+        },
+        "data_description": {
+          "calendar_title": "Hondakinen bilketa-egutegiarentzako izen irakurgarriago edo ulerterrazago bat. Ezer adierazten ez bada, iturriak itzultzen duen izena erabiliko da.",
+          "city": "Zure hiria edo herria.",
+          "house_number": "Zure etxearen zenbakia.",
+          "provider": "Zure hondakinak biltzen dituen enpresa edo erakundea.",
+          "rhythm": "Hornitzaileak adierazitako bilketa-maiztasuna.",
+          "street": "Zure kalearen izena."
+        }
+      },
       "args_awn_de": {
         "title": "Konfiguratu iturria",
         "description": "Konfiguratu zure zerbitzu-hornitzailea. {howto}Informazio gehiago: {docs_url}.",

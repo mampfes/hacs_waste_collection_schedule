@@ -39,4 +39,6 @@ waste_collection_schedule:
 
 Enter your settlement as listed under 'MOHU-féle, szöveges naptárak' on https://www.nfv-pannonia.hu/aktualis/hulladekszallitasi-naptarak/ (accents optional, e.g. 'Pötréte'). Leave 'District' empty unless your town's calendar has a row per district, then enter the full district name (Nagyatád: 'Hókamalom puszta', or 'Déli és Északi városrész; Déli városrész' or 'Déli és Északi városrész; Északi városrész', the second name giving your mixed waste day). Nagykanizsa has a street-dependent schedule and is not supported.
 
+The bulky waste days printed in the calendar are returned too, except in Nagyatád, where they differ by district.
+
 Not sure that this is your provider? Look it up by your settlement: https://mohu.hu/hu/teruleti-szolgaltato-kereso

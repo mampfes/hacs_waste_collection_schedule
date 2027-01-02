@@ -10908,6 +10908,65 @@
         },
         "data_description": {}
       },
+      "args_wastebox_gemos_de": {
+        "title": "Määritä lähde",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "city": "Kaupunki",
+          "house_number": "Talon numero",
+          "provider": "Palveluntarjoaja",
+          "rhythm": "Tyhjennysväli",
+          "street": "Katu"
+        },
+        "data_description": {
+          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
+          "city": "Kaupunkisi tai paikkakuntasi.",
+          "house_number": "Talon numero.",
+          "provider": "Yritys tai viranomainen, joka kerää jätteesi.",
+          "rhythm": "Palveluntarjoajan ilmoittama tyhjennysväli.",
+          "street": "Kadun nimi."
+        }
+      },
+      "reconfigure_wastebox_gemos_de": {
+        "title": "Määritä lähde uudelleen",
+        "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "city": "Kaupunki",
+          "house_number": "Talon numero",
+          "provider": "Palveluntarjoaja",
+          "rhythm": "Tyhjennysväli",
+          "street": "Katu"
+        },
+        "data_description": {
+          "city": "Kaupunkisi tai paikkakuntasi.",
+          "house_number": "Talon numero.",
+          "provider": "Yritys tai viranomainen, joka kerää jätteesi.",
+          "rhythm": "Palveluntarjoajan ilmoittama tyhjennysväli.",
+          "street": "Kadun nimi."
+        }
+      },
+      "cascade_confirm_wastebox_gemos_de": {
+        "title": "Määritä lähde",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalenterin nimi",
+          "city": "Kaupunki",
+          "house_number": "Talon numero",
+          "provider": "Palveluntarjoaja",
+          "rhythm": "Tyhjennysväli",
+          "street": "Katu"
+        },
+        "data_description": {
+          "calendar_title": "Jätekalenterin selkeämpi nimi. Jos nimi jätetään tyhjäksi, käytetään lähteen antamaa nimeä.",
+          "city": "Kaupunkisi tai paikkakuntasi.",
+          "house_number": "Talon numero.",
+          "provider": "Yritys tai viranomainen, joka kerää jätteesi.",
+          "rhythm": "Palveluntarjoajan ilmoittama tyhjennysväli.",
+          "street": "Kadun nimi."
+        }
+      },
       "args_awn_de": {
         "title": "Määritä lähde",
         "description": "Määritä palveluntarjoajasi. {howto}Lisätietoja: {docs_url}.",

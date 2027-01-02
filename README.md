@@ -1700,10 +1700,12 @@ If you already have enough information for your municipality/region, you are ver
 - [Abfallwirtschaft Landkreis Haßberge](/doc/ics/awhas_de.md) / awhas.de
 - [Abfallwirtschaft Landkreis Neuwied](/doc/source/abfall_io_graphql.md) / abfall-nr.de
 - [Abfallwirtschaft Landkreis Nordhausen](/doc/ics/abfallportal_nordhausen_de.md) / abfall-nordhausen.de
+- [Abfallwirtschaft Ludwigslust-Parchim (WasteBox)](/doc/source/wastebox_gemos_de.md) / alp-lup.de
 - [Abfallwirtschaft Neckar-Odenwald-Kreis](/doc/source/awn_de.md) / awn-online.de
 - [Abfallwirtschaft Nürnberger Land](/doc/source/nuernberger_land_de.md) / nuernberger-land.de
 - [Abfallwirtschaft Pforzheim](/doc/source/abfallwirtschaft_pforzheim_de.md) / abfallwirtschaft-pforzheim.de
 - [Abfallwirtschaft Potsdam-Mittelmark (APM)](/doc/ics/apm_de.md) / apm-niemegk.de
+- [Abfallwirtschaft Potsdam-Mittelmark (WasteBox)](/doc/source/wastebox_gemos_de.md) / apm-niemegk.de
 - [Abfallwirtschaft Rems-Murr (AWRM) - AWIDO Version](/doc/source/awido_de.md) / abfallwirtschaft-rems-murr.de
 - [Abfallwirtschaft Rems-Murr (AWRM) - ICS Version](/doc/ics/abfallwirtschaft_rems_murr_de.md) / abfallwirtschaft-rems-murr.de
 - [Abfallwirtschaft Rendsburg](/doc/source/awr_de.md) / awr.de
@@ -2345,6 +2347,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Gemeinde Roetgen](/doc/source/abfallnavi_de.md) / roetgen.de
 - [Gemeinde Rödinghausen](/doc/ics/abfall_export_vcal.md) / roedinghausen.de
 - [Gemeinde Unterhaching](/doc/source/awido_de.md) / unterhaching.de
+- [GeMoS WasteBox](/doc/source/wastebox_gemos_de.md) / gemos-management.de
 - [Gevenich (Gevenich)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [GFA Lüneburg](/doc/source/gfa_lueneburg_de.md) / gfa-lueneburg.de
 - [Gierswalde](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
@@ -2670,6 +2673,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Landkern (Schöne Aussicht)](/doc/source/buergerportal_de.md) / cochem-zell-online.de
 - [Landkreis Amberg-Sulzbach](/doc/ics/landkreis_as_de.md) / landkreis-as.de
 - [Landkreis Anhalt-Bitterfeld](/doc/ics/abikw_de.md) / abikw.de
+- [Landkreis Anhalt-Bitterfeld (WasteBox)](/doc/source/wastebox_gemos_de.md) / abikw.de
 - [Landkreis Ansbach](/doc/source/awido_de.md) / landkreis-ansbach.de
 - [Landkreis Aschaffenburg](/doc/source/awido_de.md) / landkreis-aschaffenburg.de
 - [Landkreis Aschaffenburg (MyMuell App)](/doc/source/jumomind_de.md) / mymuell.de
@@ -2714,6 +2718,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Landkreis Lüchow-Dannenberg](/doc/ics/abfall_app_net.md) / luechow-dannenberg.de
 - [Landkreis Main-Spessart](/doc/source/app_abfallplus_de.md) / abfallplus.de
 - [Landkreis Mansfeld-Südharz](/doc/ics/eaw_wastebox_gemos_de.md) / abfallwirtschaft-msh.de
+- [Landkreis Mansfeld-Südharz (WasteBox)](/doc/source/wastebox_gemos_de.md) / abfallwirtschaft-msh.de
 - [Landkreis Mecklenburgische Seenplatte](/doc/source/lk_mecklenburgische_seenplatte_de.md) / lk-mecklenburgische-seenplatte.de
 - [Landkreis Mettmann (MyMuell App)](/doc/source/jumomind_de.md) / mymuell.de
 - [Landkreis Märkisch-Oderland](/doc/source/abfall_io_graphql.md) / maerkisch-oderland.de
@@ -3151,6 +3156,7 @@ If you already have enough information for your municipality/region, you are ver
 - [Schöneck (MyMuell App)](/doc/source/jumomind_de.md) / mymuell.de
 - [Schönhagen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [sds Schwerin](/doc/ics/sds_schwerin_de.md) / sds-schwerin.de
+- [SDS Schwerin (WasteBox)](/doc/source/wastebox_gemos_de.md) / sds-schwerin.de
 - [Sebexen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Seboldshausen](/doc/source/nerdbridge_de.md) / abfall.nerdbridge.de
 - [Sector 27 - Datteln, Marl, Oer-Erkenschwick](/doc/source/sector27_de.md) / muellkalender.sector27.de

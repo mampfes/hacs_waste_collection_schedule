@@ -10903,6 +10903,65 @@
         },
         "data_description": {}
       },
+      "args_wastebox_gemos_de": {
+        "title": "Bron configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "city": "Plaats",
+          "house_number": "Huisnummer",
+          "provider": "Aanbieder",
+          "rhythm": "Inzamelfrequentie",
+          "street": "Straat"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
+          "city": "Uw stad of dorp.",
+          "house_number": "Uw huisnummer.",
+          "provider": "Het bedrijf of de instantie die uw afval ophaalt.",
+          "rhythm": "Hoe vaak uw afval volgens de inzamelaar wordt opgehaald.",
+          "street": "Uw straatnaam."
+        }
+      },
+      "reconfigure_wastebox_gemos_de": {
+        "title": "Bron opnieuw configureren",
+        "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "city": "Plaats",
+          "house_number": "Huisnummer",
+          "provider": "Aanbieder",
+          "rhythm": "Inzamelfrequentie",
+          "street": "Straat"
+        },
+        "data_description": {
+          "city": "Uw stad of dorp.",
+          "house_number": "Uw huisnummer.",
+          "provider": "Het bedrijf of de instantie die uw afval ophaalt.",
+          "rhythm": "Hoe vaak uw afval volgens de inzamelaar wordt opgehaald.",
+          "street": "Uw straatnaam."
+        }
+      },
+      "cascade_confirm_wastebox_gemos_de": {
+        "title": "Configure Source",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendertitel",
+          "city": "Plaats",
+          "house_number": "Huisnummer",
+          "provider": "Aanbieder",
+          "rhythm": "Inzamelfrequentie",
+          "street": "Straat"
+        },
+        "data_description": {
+          "calendar_title": "Een leesbaardere, of gebruiksvriendelijkere, naam voor de afvalkalender. Als er niets wordt opgegeven, wordt de naam gebruikt die de bron teruggeeft.",
+          "city": "Uw stad of dorp.",
+          "house_number": "Uw huisnummer.",
+          "provider": "Het bedrijf of de instantie die uw afval ophaalt.",
+          "rhythm": "Hoe vaak uw afval volgens de inzamelaar wordt opgehaald.",
+          "street": "Uw straatnaam."
+        }
+      },
       "args_awn_de": {
         "title": "Bron configureren",
         "description": "Configureer je serviceprovider. {howto}Meer details: {docs_url}.",

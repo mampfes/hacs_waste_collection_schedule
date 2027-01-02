@@ -10903,6 +10903,65 @@
         },
         "data_description": {}
       },
+      "args_wastebox_gemos_de": {
+        "title": "Konfigurer kilde",
+        "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "city": "Sted",
+          "house_number": "Husnummer",
+          "provider": "Leverandør",
+          "rhythm": "Tømmefrekvens",
+          "street": "Gate"
+        },
+        "data_description": {
+          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
+          "city": "Byen eller tettstedet ditt.",
+          "house_number": "Husnummeret ditt.",
+          "provider": "Selskapet eller myndigheten som henter avfallet ditt.",
+          "rhythm": "Hvor ofte avfallet hentes ifølge leverandøren.",
+          "street": "Gatenavnet ditt."
+        }
+      },
+      "reconfigure_wastebox_gemos_de": {
+        "title": "Konfigurer kilde på nytt",
+        "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "city": "Sted",
+          "house_number": "Husnummer",
+          "provider": "Leverandør",
+          "rhythm": "Tømmefrekvens",
+          "street": "Gate"
+        },
+        "data_description": {
+          "city": "Byen eller tettstedet ditt.",
+          "house_number": "Husnummeret ditt.",
+          "provider": "Selskapet eller myndigheten som henter avfallet ditt.",
+          "rhythm": "Hvor ofte avfallet hentes ifølge leverandøren.",
+          "street": "Gatenavnet ditt."
+        }
+      },
+      "cascade_confirm_wastebox_gemos_de": {
+        "title": "Konfigurer kilde",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendernavn",
+          "city": "Sted",
+          "house_number": "Husnummer",
+          "provider": "Leverandør",
+          "rhythm": "Tømmefrekvens",
+          "street": "Gate"
+        },
+        "data_description": {
+          "calendar_title": "Et mer lesbart navn på avfallskalenderen. Står feltet tomt, brukes navnet kilden oppgir.",
+          "city": "Byen eller tettstedet ditt.",
+          "house_number": "Husnummeret ditt.",
+          "provider": "Selskapet eller myndigheten som henter avfallet ditt.",
+          "rhythm": "Hvor ofte avfallet hentes ifølge leverandøren.",
+          "street": "Gatenavnet ditt."
+        }
+      },
       "args_awn_de": {
         "title": "Konfigurer kilde",
         "description": "Konfigurer renovatøren din. {howto}Mer informasjon: {docs_url}.",

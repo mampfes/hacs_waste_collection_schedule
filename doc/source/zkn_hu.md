@@ -47,4 +47,6 @@ waste_collection_schedule:
 
 Enter your settlement as listed on https://www.zkn.hu/index.php/tevekenysegek/hulladeknaptarak (accents optional, e.g. 'Alibánfa'); the 2027 calendars are read from ZALAISPA's page, where ZKN merged into. From 2027 the settlements of the Lenti area are served by the Lenti Hulladékkezelő Kft. source only. Leave 'District' empty except for Bocfölde and Csatár ('Normál utcákban' or 'Szűk utcákban', the narrow streets are listed in the calendar), Sárhida ('Sárhida; Normál utcákban' or 'szűk utcák; Szűk utcákban') and Vasvár ('KELET' or 'NYUGAT', the side of your street in the calendar's street list). In Vasvár you can instead enter 'Street' as printed in that list (e.g. 'Alkotmány utca'): this also adds the mixed waste dates of family houses; add 'House number' where the two sides of the street differ. For Zalaegerszeg enter the street as printed in the calendar's street list (e.g. 'Ady Endre utca'); this gives the mixed waste dates and, for most streets, the recyclables and garden waste dates. The list gives the days of family houses; blocks of flats are collected more often and are not covered.
 
+The bulky waste day is returned too where the calendar prints one for the whole settlement.
+
 Not sure that this is your provider? Look it up by your settlement: https://mohu.hu/hu/teruleti-szolgaltato-kereso

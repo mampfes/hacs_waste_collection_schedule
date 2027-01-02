@@ -10903,6 +10903,65 @@
         },
         "data_description": {}
       },
+      "args_wastebox_gemos_de": {
+        "title": "Konfigurera källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "city": "Ort",
+          "house_number": "Husnummer",
+          "provider": "Leverantör",
+          "rhythm": "Tömningsintervall",
+          "street": "Gata"
+        },
+        "data_description": {
+          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
+          "city": "Din stad eller ort.",
+          "house_number": "Ditt husnummer.",
+          "provider": "Företaget eller myndigheten som hämtar ditt avfall.",
+          "rhythm": "Hur ofta ditt avfall hämtas enligt din leverantör.",
+          "street": "Ditt gatunamn."
+        }
+      },
+      "reconfigure_wastebox_gemos_de": {
+        "title": "Konfigurera om källa",
+        "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "city": "Ort",
+          "house_number": "Husnummer",
+          "provider": "Leverantör",
+          "rhythm": "Tömningsintervall",
+          "street": "Gata"
+        },
+        "data_description": {
+          "city": "Din stad eller ort.",
+          "house_number": "Ditt husnummer.",
+          "provider": "Företaget eller myndigheten som hämtar ditt avfall.",
+          "rhythm": "Hur ofta ditt avfall hämtas enligt din leverantör.",
+          "street": "Ditt gatunamn."
+        }
+      },
+      "cascade_confirm_wastebox_gemos_de": {
+        "title": "Konfigurera källa",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalendernamn",
+          "city": "Ort",
+          "house_number": "Husnummer",
+          "provider": "Leverantör",
+          "rhythm": "Tömningsintervall",
+          "street": "Gata"
+        },
+        "data_description": {
+          "calendar_title": "Ett mer lättläst namn på avfallskalendern. Lämnas fältet tomt används namnet som källan anger.",
+          "city": "Din stad eller ort.",
+          "house_number": "Ditt husnummer.",
+          "provider": "Företaget eller myndigheten som hämtar ditt avfall.",
+          "rhythm": "Hur ofta ditt avfall hämtas enligt din leverantör.",
+          "street": "Ditt gatunamn."
+        }
+      },
       "args_awn_de": {
         "title": "Konfigurera källa",
         "description": "Konfigurera din avfallsleverantör. {howto}Mer information: {docs_url}.",

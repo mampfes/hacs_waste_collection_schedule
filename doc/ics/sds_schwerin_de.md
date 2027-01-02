@@ -10,6 +10,7 @@ sds Schwerin is supported by the generic [ICS](/doc/source/ics.md) source. For a
 - Click on `Exportieren iCal` and copy the link below `URL in Kalender-App einbinden`
 - Use this link as `url` parameter.
 - Replace the year in the URL with `{%Y}`, which will be replaced by the current year.
+- The ids in this link change with every tour plan. The `GeMoS WasteBox` source (`wastebox_gemos_de`) looks them up by town or street name and keeps working across years.
 
 ## Examples
 

@@ -10903,6 +10903,65 @@
         },
         "data_description": {}
       },
+      "args_wastebox_gemos_de": {
+        "title": "Konfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "city": "Mesto",
+          "house_number": "Číslo domu",
+          "provider": "Poskytovateľ",
+          "rhythm": "Frekvencia vývozu",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
+          "city": "Vaše mesto alebo obec.",
+          "house_number": "Vaše číslo domu.",
+          "provider": "Spoločnosť alebo úrad, ktorý zváža váš odpad.",
+          "rhythm": "Ako často sa odpad vyváža podľa poskytovateľa.",
+          "street": "Názov vašej ulice."
+        }
+      },
+      "reconfigure_wastebox_gemos_de": {
+        "title": "Znovu nakonfigurovať zdroj",
+        "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "city": "Mesto",
+          "house_number": "Číslo domu",
+          "provider": "Poskytovateľ",
+          "rhythm": "Frekvencia vývozu",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "city": "Vaše mesto alebo obec.",
+          "house_number": "Vaše číslo domu.",
+          "provider": "Spoločnosť alebo úrad, ktorý zváža váš odpad.",
+          "rhythm": "Ako často sa odpad vyváža podľa poskytovateľa.",
+          "street": "Názov vašej ulice."
+        }
+      },
+      "cascade_confirm_wastebox_gemos_de": {
+        "title": "Konfigurovať zdroj",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Názov kalendára",
+          "city": "Mesto",
+          "house_number": "Číslo domu",
+          "provider": "Poskytovateľ",
+          "rhythm": "Frekvencia vývozu",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Čitateľnejší názov kalendára odvozu odpadu. Ak ho nezadáte, použije sa názov poskytnutý zdrojom.",
+          "city": "Vaše mesto alebo obec.",
+          "house_number": "Vaše číslo domu.",
+          "provider": "Spoločnosť alebo úrad, ktorý zváža váš odpad.",
+          "rhythm": "Ako často sa odpad vyváža podľa poskytovateľa.",
+          "street": "Názov vašej ulice."
+        }
+      },
       "args_awn_de": {
         "title": "Konfigurovať zdroj",
         "description": "Nakonfigurujte poskytovateľa služby. {howto}Ďalšie informácie: {docs_url}.",

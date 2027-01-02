@@ -11,6 +11,7 @@ EAW Sangerhausen (Gemos) is supported by the generic [ICS](/doc/source/ics.md) s
 - Click `Exportieren iCal` and copy the link shown in the dialog.
 - Use this link as the `url` parameter.
 - The link contains IDs that change when EAW publishes a new tour plan (usually once a year). The feed then only shows the entry "Es sind neue Abfuhrtermine verfügbar!". Generate a new link and update the `url` when that happens.
+- To avoid that, use the `GeMoS WasteBox` source (`wastebox_gemos_de`) instead: it looks the ids up by town or street name and keeps working across years.
 
 ## Examples
 

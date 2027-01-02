@@ -10903,6 +10903,65 @@
         },
         "data_description": {}
       },
+      "args_wastebox_gemos_de": {
+        "title": "Konfigurer Kilde",
+        "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalender Titel",
+          "city": "By",
+          "house_number": "Husnummer",
+          "provider": "Udbyder",
+          "rhythm": "Tømningsfrekvens",
+          "street": "Gade"
+        },
+        "data_description": {
+          "calendar_title": "Et mere læsevenligt eller brugervenligt navn til affaldskalenderen. Hvis der ikke angives noget, bruges det navn, som kilden returnerer.",
+          "city": "Din by",
+          "house_number": "Dit husnummer",
+          "provider": "Det selskab eller den myndighed, der henter dit affald.",
+          "rhythm": "Hvor ofte dit affald hentes ifølge din udbyder.",
+          "street": "Dit gadenavn"
+        }
+      },
+      "reconfigure_wastebox_gemos_de": {
+        "title": "Omkonfigurer Kilde",
+        "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",
+        "data": {
+          "calendar_title": "Kalender Titel",
+          "city": "By",
+          "house_number": "Husnummer",
+          "provider": "Udbyder",
+          "rhythm": "Tømningsfrekvens",
+          "street": "Gade"
+        },
+        "data_description": {
+          "city": "Din by",
+          "house_number": "Dit husnummer",
+          "provider": "Det selskab eller den myndighed, der henter dit affald.",
+          "rhythm": "Hvor ofte dit affald hentes ifølge din udbyder.",
+          "street": "Dit gadenavn"
+        }
+      },
+      "cascade_confirm_wastebox_gemos_de": {
+        "title": "Konfigurer Kilde",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Kalender Titel",
+          "city": "By",
+          "house_number": "Husnummer",
+          "provider": "Udbyder",
+          "rhythm": "Tømningsfrekvens",
+          "street": "Gade"
+        },
+        "data_description": {
+          "calendar_title": "Et mere læsevenligt eller brugervenligt navn til affaldskalenderen. Hvis der ikke angives noget, bruges det navn, som kilden returnerer.",
+          "city": "Din by",
+          "house_number": "Dit husnummer",
+          "provider": "Det selskab eller den myndighed, der henter dit affald.",
+          "rhythm": "Hvor ofte dit affald hentes ifølge din udbyder.",
+          "street": "Dit gadenavn"
+        }
+      },
       "args_awn_de": {
         "title": "Konfigurer Kilde",
         "description": "Konfigurer din service udbyder. {howto}Flere detaljer: {docs_url}.",

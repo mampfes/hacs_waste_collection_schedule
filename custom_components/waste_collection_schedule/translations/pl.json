@@ -10903,6 +10903,65 @@
         },
         "data_description": {}
       },
+      "args_wastebox_gemos_de": {
+        "title": "Konfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "city": "Miasto",
+          "house_number": "Numer domu",
+          "provider": "Dostawca",
+          "rhythm": "Częstotliwość odbioru",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "city": "Twoje miasto lub miejscowość.",
+          "house_number": "Twój numer domu.",
+          "provider": "Firma lub urząd, który odbiera Twoje odpady.",
+          "rhythm": "Częstotliwość odbioru odpadów podana przez firmę.",
+          "street": "Nazwa Twojej ulicy."
+        }
+      },
+      "reconfigure_wastebox_gemos_de": {
+        "title": "Ponownie skonfiguruj źródło",
+        "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "city": "Miasto",
+          "house_number": "Numer domu",
+          "provider": "Dostawca",
+          "rhythm": "Częstotliwość odbioru",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "city": "Twoje miasto lub miejscowość.",
+          "house_number": "Twój numer domu.",
+          "provider": "Firma lub urząd, który odbiera Twoje odpady.",
+          "rhythm": "Częstotliwość odbioru odpadów podana przez firmę.",
+          "street": "Nazwa Twojej ulicy."
+        }
+      },
+      "cascade_confirm_wastebox_gemos_de": {
+        "title": "Konfiguruj źródło",
+        "description": "{cascade_summary}",
+        "data": {
+          "calendar_title": "Nazwa kalendarza",
+          "city": "Miasto",
+          "house_number": "Numer domu",
+          "provider": "Dostawca",
+          "rhythm": "Częstotliwość odbioru",
+          "street": "Ulica"
+        },
+        "data_description": {
+          "calendar_title": "Bardziej czytelna nazwa kalendarza wywozu odpadów. Jeśli jej nie podasz, zostanie użyta nazwa zwrócona przez źródło.",
+          "city": "Twoje miasto lub miejscowość.",
+          "house_number": "Twój numer domu.",
+          "provider": "Firma lub urząd, który odbiera Twoje odpady.",
+          "rhythm": "Częstotliwość odbioru odpadów podana przez firmę.",
+          "street": "Nazwa Twojej ulicy."
+        }
+      },
       "args_awn_de": {
         "title": "Konfiguruj źródło",
         "description": "Skonfiguruj usługodawcę. {howto}Więcej informacji: {docs_url}.",
