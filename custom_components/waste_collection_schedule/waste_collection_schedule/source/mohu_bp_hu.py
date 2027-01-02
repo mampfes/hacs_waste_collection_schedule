@@ -16,7 +16,8 @@ https://mohubudapest.hu/kerti-zoldhulladek-gyujtes.html. The dates outside 1 Mar
 to 11 December are left out.
 
 The bulky waste is not in that calendar. Its days are on a page per district, read by
-:mod:`~waste_collection_schedule.service.MohuBpBulky` where the sector is known.
+:mod:`~waste_collection_schedule.service.MohuBpBulky`, which also looks the sector of
+the address up where none is entered.
 """
 
 import dataclasses
@@ -204,25 +205,37 @@ class Source(BaseSource):
             "number as the calendar at https://mohu.hu/hu/hulladeknaptar writes them. "
             "`verify` is no longer used.\n\n"
             "Garden waste is given from 1 March to 11 December.\n\n"
-            "For the yearly bulky waste collection, enter the number of your sector "
-            "('körzet', e.g. 4). Choose your district on "
-            "https://mohubudapest.hu/lomtalanitas-budapesten.html and find your "
-            "address on its map. The sectors can change every year, so check the "
-            "number when a new year's days are announced. The date is the day to put "
-            "the waste out, after 18:00. Districts I and V have no sectors; leave the "
-            "field empty there." + PROVIDER_FINDER["en"]
+            "For the yearly bulky waste collection the source looks up your sector "
+            "('körzet') when `bulky_sector` is empty: it places your house, as "
+            "OpenStreetMap (Nominatim) has it, on the district's sector map, and "
+            "sends your street, house number and postcode there to do so. It does "
+            "not guess: if OpenStreetMap does not have the house, or it is near the "
+            "edge of a sector, no bulky waste day is given and the log says so. "
+            "Then enter the number of your sector (e.g. 4) yourself: choose your "
+            "district on https://mohubudapest.hu/lomtalanitas-budapesten.html and "
+            "find your address on its map. An entered number always wins; the "
+            "sectors can change every year, so check it when a new year's days are "
+            "announced. The date is the day to put the waste out, after 18:00. "
+            "Districts I and V have no sectors." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "Add meg a kerületedet (az irányítószámával, például 1114), az utcát és a "
             "házszámot úgy, ahogy a https://mohu.hu/hu/hulladeknaptar oldalon lévő "
             "naptár írja. A `verify` beállítást a forrás már nem használja.\n\n"
             "A zöldhulladék dátumai március 1. és december 11. között szerepelnek.\n\n"
-            "Az évi lomtalanításhoz add meg a lomtalanítási körzeted számát, például 4. "
-            "A https://mohubudapest.hu/lomtalanitas-budapesten.html oldalon válaszd ki a "
-            "kerületedet, és keresd meg a címedet a térképén. A körzetek évente "
-            "változhatnak, ezért az új időpontok megjelenésekor nézd meg újra a számot. "
-            "A dátum a lom kirakásának napja, 18 óra után. Az I. és az V. kerületben "
-            "nincsenek körzetek, ott hagyd üresen a mezőt." + PROVIDER_FINDER["hu"]
+            "Az évi lomtalanításhoz a forrás megkeresi a körzetedet, ha a "
+            "`bulky_sector` mező üres: a házadat az OpenStreetMap (Nominatim) "
+            "adatai alapján helyezi el a kerület körzettérképén, ehhez elküldi oda "
+            "az utcádat, a házszámodat és az irányítószámodat. Nem találgat: ha az "
+            "OpenStreetMap nem ismeri a házat, vagy az egy körzet széléhez közel "
+            "van, nem jelenik meg lomtalanítási dátum, és erről bejegyzés kerül a "
+            "naplóba. Ilyenkor add meg magad a körzeted számát (például 4): a "
+            "https://mohubudapest.hu/lomtalanitas-budapesten.html oldalon válaszd ki "
+            "a kerületedet, és keresd meg a címedet a térképén. A beírt szám mindig "
+            "elsőbbséget élvez; a körzetek évente változhatnak, ezért az új "
+            "időpontok megjelenésekor ellenőrizd. A dátum a lom kirakásának napja, "
+            "18 óra után. Az I. és az V. kerületben nincsenek körzetek."
+            + PROVIDER_FINDER["hu"]
         ),
     }
 
@@ -254,9 +267,7 @@ class Source(BaseSource):
                 ),
             ),
         ),
-        retrievers.Request(
-            bulky.page_url, when=bulky.is_wanted, raise_for_status=False
-        ),
+        bulky.BulkyRetriever(),
     )
     parse = parsers.RoutedResponses(
         route=lambda response: "bulky" if "lomtalanitasi" in response.url else "days",
