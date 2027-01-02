@@ -24,6 +24,9 @@ table headings): with ``district`` "nyaralótulajdonos" the mixed dates are
 those of the summer period. Selective and green dates are the calendar's.
 
 1 January is left out when the calendar does not say what happens on that day.
+
+The bulky waste days printed beside the table are read by
+:class:`~waste_collection_schedule.service.HuBulkyDays.WithBulkyDays`.
 """
 
 from __future__ import annotations
@@ -40,6 +43,7 @@ from waste_collection_schedule.config_params import (
     municipality,
     street,
 )
+from waste_collection_schedule.service import HuBulkyDays as bulky
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
@@ -83,7 +87,12 @@ class Source(BaseSource):
     SOURCE_CODEOWNERS: ClassVar[list] = ["@adkulik"]
     RAISE_ON_EMPTY = True
 
-    WASTE_TYPES: ClassVar[list] = [wt.GENERAL_WASTE, wt.RECYCLABLES, wt.GARDEN_WASTE]
+    WASTE_TYPES: ClassVar[list] = [
+        wt.GENERAL_WASTE,
+        wt.RECYCLABLES,
+        wt.GARDEN_WASTE,
+        wt.BULKY_WASTE,
+    ]
 
     TEST_CASES: ClassVar[dict] = {
         "Aszófő": {"municipality": "Aszófő"},
@@ -113,7 +122,10 @@ class Source(BaseSource):
             "who are served from 1 April to 30 September only, enter "
             "'nyaralótulajdonos' as 'District'; leave it empty (or 'állandó lakos') "
             "for a permanent resident. Holiday changes published only as images on "
-            "the provider's site are not applied." + PROVIDER_FINDER["en"]
+            "the provider's site are not applied.\n\n"
+            "The bulky waste day printed in the calendar is returned too; you "
+            "have to register for it in advance. Where it differs by street none "
+            "is given." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a "
@@ -130,7 +142,9 @@ class Source(BaseSource):
             "melyeket. Nyaralótulajdonosként, akitől csak április 1. és szeptember "
             "30. között szállítanak, a „Körzet” mezőbe írd be: „nyaralótulajdonos”. "
             "Állandó lakosként hagyd üresen, vagy írd be: „állandó lakos”. A csak "
-            "képként közzétett ünnepi változásokat a forrás nem veszi figyelembe."
+            "képként közzétett ünnepi változásokat a forrás nem veszi figyelembe.\n\n"
+            "A naptárba nyomtatott lomtalanítási napot is megkapod; előre be kell "
+            "jelentkezni rá. Ahol utcánként eltér, ott nem jelenik meg."
             + PROVIDER_FINDER["hu"]
         ),
     }
@@ -140,16 +154,19 @@ class Source(BaseSource):
         targets=lambda source, urls: urls,
         fetch=retrievers.Request(lambda url, urls, **_: url),
     )
-    parse = grid.GridCalendarParser(
-        district=None,
-        street="street",
-        street_lists=r"hulladekszallitasimenetrend/?$",
-        contract="district",
+    parse = bulky.WithBulkyDays(
+        grid.GridCalendarParser(
+            district=None,
+            street="street",
+            street_lists=r"hulladekszallitasimenetrend/?$",
+            contract="district",
+        )
     )
     transform = ICSTransformer(
         type_value_map={
             grid.MIXED: wt.GENERAL_WASTE,
             grid.SELECTIVE: wt.RECYCLABLES,
             grid.GREEN: wt.GARDEN_WASTE,
+            bulky.BULKY: wt.BULKY_WASTE,
         }
     )

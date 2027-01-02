@@ -35,6 +35,9 @@ error. The list gives the days of family houses, blocks of flats are collected
 more often and are not covered.
 
 1 January is left out when the calendar does not say what happens on that day.
+
+The bulky waste days printed beside the table are read by
+:class:`~waste_collection_schedule.service.HuBulkyDays.WithBulkyDays`.
 """
 
 from __future__ import annotations
@@ -52,6 +55,7 @@ from waste_collection_schedule.config_params import (
     municipality,
     street,
 )
+from waste_collection_schedule.service import HuBulkyDays as bulky
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.service import ZalaispaCalendars as zalaispa
 from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
@@ -89,7 +93,12 @@ class Source(BaseSource):
     SOURCE_CODEOWNERS: ClassVar[list] = ["@adkulik"]
     RAISE_ON_EMPTY = True
 
-    WASTE_TYPES: ClassVar[list] = [wt.GENERAL_WASTE, wt.RECYCLABLES, wt.GARDEN_WASTE]
+    WASTE_TYPES: ClassVar[list] = [
+        wt.GENERAL_WASTE,
+        wt.RECYCLABLES,
+        wt.GARDEN_WASTE,
+        wt.BULKY_WASTE,
+    ]
 
     TEST_CASES: ClassVar[dict] = {
         "Csöde": {"municipality": "Csöde"},
@@ -143,8 +152,9 @@ class Source(BaseSource):
             "in the calendar's street list (e.g. 'Ady Endre utca'); this gives the "
             "mixed waste dates and, for most streets, the recyclables and garden "
             "waste dates. The list gives the days of family houses; "
-            "blocks of flats are collected more often and are not covered."
-            + PROVIDER_FINDER["en"]
+            "blocks of flats are collected more often and are not covered.\n\n"
+            "The bulky waste day is returned too where the calendar prints one "
+            "for the whole settlement." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a "
@@ -165,7 +175,9 @@ class Source(BaseSource):
             "például „Ady Endre utca”: ettől jelennek meg a vegyes hulladék dátumai, "
             "a legtöbb utcánál pedig a szelektív és a zöldhulladék dátumai is. A "
             "jegyzék a családi házak napjait tartalmazza; a társasházaktól gyakrabban "
-            "szállítanak, ezeket a forrás nem kezeli." + PROVIDER_FINDER["hu"]
+            "szállítanak, ezeket a forrás nem kezeli.\n\n"
+            "A lomtalanítási napot is megkapod, ahol a naptár az egész "
+            "településre kiír egyet." + PROVIDER_FINDER["hu"]
         ),
     }
 
@@ -173,11 +185,14 @@ class Source(BaseSource):
         (_CALENDARS_URL, _zkn_calendars),
         (zalaispa.CALENDARS_URL, zalaispa.listed_calendars),
     )
-    parse = grid.GridCalendarParser(street="street", house_number="house_number")
+    parse = bulky.WithBulkyDays(
+        grid.GridCalendarParser(street="street", house_number="house_number")
+    )
     transform = ICSTransformer(
         type_value_map={
             grid.MIXED: wt.GENERAL_WASTE,
             grid.SELECTIVE: wt.RECYCLABLES,
             grid.GREEN: wt.GARDEN_WASTE,
+            bulky.BULKY: wt.BULKY_WASTE,
         }
     )

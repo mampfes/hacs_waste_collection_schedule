@@ -73,6 +73,9 @@ not supported. The link of
 Kardoskút's 2027 calendar is dead.
 
 1 January is left out when the calendar does not say what happens on that day.
+
+The bulky waste days printed beside the table are read by
+:class:`~waste_collection_schedule.service.HuBulkyDays.WithBulkyDays`.
 """
 
 from __future__ import annotations
@@ -98,6 +101,7 @@ from waste_collection_schedule.exceptions import (
     SourceArgumentRequiredWithSuggestions,
 )
 from waste_collection_schedule.field_terms import POSTCODE
+from waste_collection_schedule.service import HuBulkyDays as bulky
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.service.HuChangeNotice import (
     ChangeNotices,
@@ -264,7 +268,12 @@ class Source(BaseSource):
     SOURCE_CODEOWNERS: ClassVar[list] = ["@adkulik"]
     RAISE_ON_EMPTY = True
 
-    WASTE_TYPES: ClassVar[list] = [wt.GENERAL_WASTE, wt.RECYCLABLES, wt.GARDEN_WASTE]
+    WASTE_TYPES: ClassVar[list] = [
+        wt.GENERAL_WASTE,
+        wt.RECYCLABLES,
+        wt.GARDEN_WASTE,
+        wt.BULKY_WASTE,
+    ]
 
     TEST_CASES: ClassVar[dict] = {
         "Elek Sz1, Z1": {"municipality": "Elek", "district": "Sz1; Z1"},
@@ -330,7 +339,11 @@ class Source(BaseSource):
             "whose new days a notice does not tell clearly has no dates for the "
             "rest of that year. In Békésszentandrás use the district number "
             "that applies from 2 November 2026 ('K2' Tuesday, 'K3' Wednesday; "
-            "'K1' is the holiday-home area)." + PROVIDER_FINDER["en"]
+            "'K1' is the holiday-home area).\n\n"
+            "The bulky waste days printed in the calendar are returned too; in "
+            "many settlements you have to register for them in advance. Where "
+            "they differ by district (Békés, Békéscsaba, Berettyóújfalu, "
+            "Gyomaendrőd) none is given." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a "
@@ -357,7 +370,11 @@ class Source(BaseSource):
             "forrás figyelembe veszi; ha egy értesítésből nem derül ki egyértelműen "
             "egy hulladékfajta új napja, annak az év hátralévő részében nincs dátuma. "
             "Békésszentandráson a 2026. november 2-tól érvényes körzetszámot írd be "
-            "(„K2” kedd, „K3” szerda, „K1” az üdülőövezet)." + PROVIDER_FINDER["hu"]
+            "(„K2” kedd, „K3” szerda, „K1” az üdülőövezet).\n\n"
+            "A naptárba nyomtatott lomtalanítási napokat is megkapod; sok "
+            "településen előre regisztrálni kell rájuk. Ahol körzetenként "
+            "eltérnek (Békés, Békéscsaba, Berettyóújfalu, Gyomaendrőd), ott nem "
+            "jelennek meg." + PROVIDER_FINDER["hu"]
         ),
     }
 
@@ -378,16 +395,19 @@ class Source(BaseSource):
         ),
         unlisted=_unlisted,
     )
-    parse = grid.GridCalendarParser(
-        street="street",
-        house_number="house_number",
-        street_lists=_ZONE_LIST.pattern,
-        change_notices=ChangeNotices(),
+    parse = bulky.WithBulkyDays(
+        grid.GridCalendarParser(
+            street="street",
+            house_number="house_number",
+            street_lists=_ZONE_LIST.pattern,
+            change_notices=ChangeNotices(),
+        )
     )
     transform = ICSTransformer(
         type_value_map={
             grid.MIXED: wt.GENERAL_WASTE,
             grid.SELECTIVE: wt.RECYCLABLES,
             grid.GREEN: wt.GARDEN_WASTE,
+            bulky.BULKY: wt.BULKY_WASTE,
         }
     )

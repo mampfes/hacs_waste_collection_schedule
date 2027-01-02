@@ -27,6 +27,9 @@ with a street list instead of a month table. It is rejected with an argument
 error.
 
 1 January is left out when the calendar does not say what happens on that day.
+
+The bulky waste days printed beside the table are read by
+:class:`~waste_collection_schedule.service.HuBulkyDays.WithBulkyDays`.
 """
 
 from __future__ import annotations
@@ -43,6 +46,7 @@ from waste_collection_schedule.config_params import (
     street,
 )
 from waste_collection_schedule.exceptions import SourceArgumentException
+from waste_collection_schedule.service import HuBulkyDays as bulky
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.service import ZalaispaCalendars as zalaispa
 from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
@@ -78,7 +82,12 @@ class Source(BaseSource):
     SOURCE_CODEOWNERS: ClassVar[list] = ["@adkulik"]
     RAISE_ON_EMPTY = True
 
-    WASTE_TYPES: ClassVar[list] = [wt.GENERAL_WASTE, wt.RECYCLABLES, wt.GARDEN_WASTE]
+    WASTE_TYPES: ClassVar[list] = [
+        wt.GENERAL_WASTE,
+        wt.RECYCLABLES,
+        wt.GARDEN_WASTE,
+        wt.BULKY_WASTE,
+    ]
 
     TEST_CASES: ClassVar[dict] = {
         "Alsóújlak": {"municipality": "Alsóújlak"},
@@ -122,7 +131,9 @@ class Source(BaseSource):
             "is included, also outside the service period that the last two "
             "print for holiday home owners (April to September). Keszthely "
             "publishes its schedule as rules with a street list and is not "
-            "supported." + PROVIDER_FINDER["en"]
+            "supported.\n\n"
+            "The bulky waste day is returned too where the calendar prints one "
+            "for the whole settlement." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a "
@@ -141,8 +152,9 @@ class Source(BaseSource):
             "vegyes hulladék napjait. A forrás minden felsorolt napot megjelenít, "
             "azon az időszakon kívül is, amelyet az utóbbi kettő a "
             "nyaralótulajdonosoknak ad meg (áprilistól szeptemberig). Keszthelyt a "
-            "forrás nem kezeli, mert ott a rend szabályokból és utcajegyzékből áll."
-            + PROVIDER_FINDER["hu"]
+            "forrás nem kezeli, mert ott a rend szabályokból és utcajegyzékből áll.\n\n"
+            "A lomtalanítási napot is megkapod, ahol a naptár az egész "
+            "településre kiír egyet." + PROVIDER_FINDER["hu"]
         ),
     }
 
@@ -151,11 +163,14 @@ class Source(BaseSource):
         targets=lambda source, urls: urls,
         fetch=retrievers.Request(lambda url, urls, **_: url),
     )
-    parse = grid.GridCalendarParser(street="street", house_number="house_number")
+    parse = bulky.WithBulkyDays(
+        grid.GridCalendarParser(street="street", house_number="house_number")
+    )
     transform = ICSTransformer(
         type_value_map={
             grid.MIXED: wt.GENERAL_WASTE,
             grid.SELECTIVE: wt.RECYCLABLES,
             grid.GREEN: wt.GARDEN_WASTE,
+            bulky.BULKY: wt.BULKY_WASTE,
         }
     )

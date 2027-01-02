@@ -5573,6 +5573,16 @@ def test_together_joins_the_responses_of_its_retrievers() -> None:
         ("Lomtalanítás: 2027. március 09-én .", [D(2027, 3, 9)]),
         ("Lomtalanítás: 2027. április 06-án.", [D(2027, 4, 6)]),
         ("Időpontja: 2027. május 31. Hétfő", [D(2027, 5, 31)]),
+        ("A lomtalanítás 2027. május 6. napján történik.", [D(2027, 5, 6)]),
+        (
+            "A lomtalanítás 2027. május 6. és szeptember 16. napján történik.",
+            [D(2027, 5, 6), D(2027, 9, 16)],
+        ),
+        ("2027.04.24. és 10.15.", [D(2027, 4, 24), D(2027, 10, 15)]),
+        ("2027. 03. 10 és 2027. 09. 11.", [D(2027, 3, 10), D(2027, 9, 11)]),
+        ("2027. 02. 03 .", [D(2027, 2, 3)]),
+        ("A lom hulladék elszállításának időpontja 2027.04.13.", [D(2027, 4, 13)]),
+        ("2027.04.29-én lesz. Jelezheti 2027.04.22-ig.", [D(2027, 4, 29)]),
         (
             "Időpontja: 2027. június 1. (kedd) és 2027. június 3. (csütörtök)",
             [D(2027, 6, 1), D(2027, 6, 3)],
@@ -5609,6 +5619,11 @@ def test_bulky_days_in_every_printed_form(line, days) -> None:
             "2027. március 22-én és 23-án; Előzetes bejelentkezés szükséges",
         ),
         (
+            "2027. 03. 17. – Regisztrációhoz kötött.",
+            D(2027, 3, 17),
+            "Előzetes bejelentkezés szükséges",
+        ),
+        (
             "A lomtalanítás várható ideje: 2027.03.02.",
             D(2027, 3, 2),
             "Várható időpont",
@@ -5632,6 +5647,12 @@ def test_bulky_days_describe_rounds_and_conditions(line, day, description) -> No
         "időpontja: 2027. április 5-6., 12-13. Az egyes utcákat érintő napokról",
         "időpontja: 2027. június 7., 21., 30.",
         "időpontja: családi 1: 2027.02.04; családi 2: 2027.02.05",
+        "2027. 05. 08. és 2027. 05. 15. a lomtalanítási körzetbeosztás szerint.",
+        "K1, K2: 2027. 04. 17. K3: 2027. 04. 24.",
+        "időpontja Vasvár kelet: 2027.05.27, Vasvár nyugat: 2027.05.28",
+        "DÉLI városrész: ÉSZAKI városrész: 2027. március 13. 2027. február 27.",
+        "A lomtalanítás 2027.04.01-02-én., Fövenyesen 2027.04.07-én lesz.",
+        "Lomtalanítással kapcsolatban érdeklődhet az info@example.com címen",
         "időpontja: Társasház 1: 2027.02.02; Társasház 2: 2027.02.03",
         "2027.09.14-2027.09.18. között az Önök hulladékszállítási napján",
         "2027.08. hetében (2027.02.16-02.19) az Önök hulladékszállítási napjával",
@@ -6172,3 +6193,35 @@ def test_szeged_bulky_table_of_this_year_and_later() -> None:
         assert table_days(page) == []
     assert settlement("x\n2027. évi hulladéknaptár - Kistelek\ny") == "Kistelek"
     assert settlement("2027. évi hulladéknaptár – Szeged (6721)") == "Szeged"
+
+
+def test_bulky_days_to_choose_from_are_in_their_own_line() -> None:
+    from waste_collection_schedule.service.HuBulkyDays import BULKY, bulky_days
+
+    def read(line: str) -> Any:
+        return bulky_days(
+            "2027. évi hulladéknaptár\nLomtalanítás:\nBejelentkezés: 2027. február 01. "
+            f"napjától\nHulladékudvarok:\nLomtalanítás napja: {line}\n"
+            "Bejelentkezési információk: example.com\n2027. május 1.\n"
+        )
+
+    choice = "Több nap közül választható, előzetes bejelentkezés szükséges"
+    days = "2027. március 12. vagy 2027. szeptember 3.,\n(előre egyeztetett időpontban)"
+    assert read(days) == [
+        (D(2027, 3, 12), BULKY, None, choice),
+        (D(2027, 9, 3), BULKY, None, choice),
+    ]
+    assert read("A további oldalakon") is None
+
+
+def test_bulky_days_below_the_next_heading_and_by_district() -> None:
+    from waste_collection_schedule.service.HuBulkyDays import bulky_days
+
+    swapped = (
+        "2027. évi hulladéknaptár\nLomtalanítás:\nHulladékudvarok:\n"
+        "2027. 03. 17. és 2027. 10. 02.\nA hulladékudvarainkban\n"
+    )
+    days = [event.date for event in bulky_days(swapped) or []]
+    assert days == [D(2027, 3, 17), D(2027, 10, 2)]
+    note = "Kérem vegyék figyelembe az érvényes körzetbeosztást!"
+    assert bulky_days(_bulky_text("2027.03.13. és 03.20.") + note) is None
