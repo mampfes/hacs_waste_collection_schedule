@@ -78,14 +78,17 @@ def _label(text: str) -> str | None:
 
 
 def _schedule_pattern(municipality: str = "", **_: Any) -> str:
-    """The configured municipality's detached-house PDFs, year in group 1."""
+    """The configured municipality's detached-house PDFs, year in group 1.
+
+    The "harmonogram-" prefix is missing from some names ("strzyzewice-2027.pdf").
+    """
     slug = lookups.resolve(
         _MUNICIPALITIES,
         municipality,
         argument="municipality",
         normalize=lookups.normalize_loose,
     )
-    return rf"harmonogram-{re.escape(slug)}-(20\d\d)\.pdf$"
+    return rf"/(?:harmonogram-)?{re.escape(slug)}-(20\d\d)\.pdf$"
 
 
 def _streets(side_text: str) -> list[str]:
