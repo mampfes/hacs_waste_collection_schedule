@@ -174,6 +174,26 @@ class TestWasteTypeResolution:
 
         assert wt.resolve("  RESTMÜLL  ") is wt.GENERAL_WASTE
 
+    def test_resolve_gelber_sack_leichtverpackung_9083(self):
+        """The trailing-space label from abfall_io_graphql is RECYCLABLES (#9083)."""
+        from datetime import date
+
+        from waste_collection_schedule import waste_types as wt
+        from waste_collection_schedule.source.abfall_io_graphql import Source
+
+        label = "Gelber Sack-Leichtverpackung "
+        assert wt.resolve(label) is wt.RECYCLABLES
+
+        event = Source.transform(
+            {"wasteType": {"name": label}, "date": date(2027, 1, 2)}
+        )
+        if isinstance(event, list):
+            assert len(event) == 1
+            event = event[0]
+        assert event is not None
+        assert event.waste_type is wt.RECYCLABLES
+        assert event.original_label == "Gelber Sack-Leichtverpackung"
+
     def test_resolve_christmas_tree_pickup(self):
         """``Abfuhr Weihnachtsbäume`` is garden waste, like ``Abfuhr Laubsäcke`` (#8356)."""
         from waste_collection_schedule import waste_types as wt
