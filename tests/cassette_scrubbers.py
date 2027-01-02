@@ -133,7 +133,7 @@ def _hvcgroep_nl(interactions: list[dict], args: dict[str, Any], today: str) -> 
 
 
 def _ca_pso_fr(interactions: list[dict], args: dict[str, Any], today: str) -> None:
-    """Keep both calendar pages without the pictures and the editor's own data.
+    """Keep the calendar pages without the pictures and the editor's own data.
 
     Most of each 7 MB file is Illustrator's private copy of the artwork
     (``/PieceInfo``), its XMP metadata and the gradients of the decoration;
@@ -1495,6 +1495,7 @@ SCRUBBERS: dict[str, Scrubber] = {
     "vannas_se": _vannas_se,
     "gelbe_tonne_muenchen_west_de": _gelbe_tonne_muenchen_west_de,
     "ca_pso_fr": _ca_pso_fr,
+    "cc_plainedelain_fr": _ca_pso_fr,
     "hvcgroep_nl": _hvcgroep_nl,
     "abfall_io_graphql": _without_response_cookies,
     "app_abfallplus_de": _app_abfallplus_de,
