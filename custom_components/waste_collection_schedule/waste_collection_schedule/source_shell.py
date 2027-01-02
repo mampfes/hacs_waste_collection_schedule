@@ -18,6 +18,15 @@ _LOGGER = logging.getLogger(__name__)
 _GLOB_CHARS = "*?["
 
 
+def _is_legacy_collection(entry: object) -> bool:
+    if isinstance(entry, LegacyCollection):
+        return True
+    cls = type(entry)
+    return cls.__name__ == "LegacyCollection" and cls.__module__.endswith(
+        "waste_collection_schedule.collection"
+    )
+
+
 def _is_glob(key: str) -> bool:
     return any(ch in key for ch in _GLOB_CHARS)
 
@@ -143,7 +152,7 @@ def _get_customize_key(entry: Collection) -> str:
     which is stable and locale-independent.
     Legacy sources: the display string (e.g. "Refuse").
     """
-    if isinstance(entry, LegacyCollection):
+    if _is_legacy_collection(entry):
         return entry.type
     return entry.waste_type.id
 
@@ -174,7 +183,7 @@ def _customize_keys(entry: Collection) -> list[str]:
     keyed on that raw label (exactly or via glob), without losing the other
     variant(s) they do have.
     """
-    if isinstance(entry, LegacyCollection):
+    if _is_legacy_collection(entry):
         return [entry.type]
     # id and display name preferred; de-duplicate in case either equals the
     # description (e.g. an English preserved label, or no description set).
@@ -400,7 +409,7 @@ class SourceShell:
         # controlled WASTE_TYPES catalogue and are not expected to carry
         # incidental whitespace, so they are left untouched here.
         for e in entries:
-            if isinstance(e, LegacyCollection):
+            if _is_legacy_collection(e):
                 stripped = e.type.strip()
                 if stripped != e.type:
                     e.set_type(stripped)
