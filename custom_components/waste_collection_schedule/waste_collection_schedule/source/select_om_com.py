@@ -8,8 +8,10 @@ painted as one bar down its column. The weekday heading of each column also
 settles the year of a calendar that names another one in its text.
 """
 
+import re
 from typing import ClassVar, final
 
+from bs4 import Tag
 from waste_collection_schedule import config_params, lookups, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
@@ -24,6 +26,12 @@ _INDEX_URL = f"{_URL}/le-selectom-vous/calendrier-des-collectes/"
 
 GENERAL = "Ordures ménagères"
 PACKAGING = "Collecte sélective"
+
+
+def _commune(link: Tag) -> str:
+    """'📅 Altorf 2027 (PDF)' -> 'Altorf' (last year's 'Calendrier 2026': '')."""
+    match = re.fullmatch(r"\W*(.+?)\s+20\d\d\s*\(PDF\)", link.get_text(" ", strip=True))
+    return match[1] if match else ""
 
 
 @final
@@ -61,7 +69,12 @@ class Source(BaseSource):
         steps=(
             retrievers.Lookup(
                 _INDEX_URL,
-                pick=lookups.link_pick("commune", href=r"/uploads/.*\.pdf$"),
+                pick=lookups.link_pick(
+                    "commune",
+                    href=r"/uploads/.*\.pdf$",
+                    label=_commune,
+                    newest=True,
+                ),
             ),
         ),
         url=lambda pdf_url, **_: pdf_url,
@@ -72,8 +85,10 @@ class Source(BaseSource):
     parse = MarkerCalendarParser(
         [
             *(
-                Marker(label, color, tolerance=0.04, width=(15, 20), height=(8, 60))
+                Marker(label, color, tolerance=0.04, width=(14, 20), height=(8, 60))
                 for label, color in (
+                    (GENERAL, (0.15, 0.15, 0.15)),
+                    (PACKAGING, (0.0, 0.2, 0.93, 0.0)),
                     (GENERAL, (0.2, 0.13, 0.2, 0.0)),
                     (GENERAL, (0.12, 0.08, 0.12, 0.0)),
                     (GENERAL, (0.83, 0.84, 0.81)),
