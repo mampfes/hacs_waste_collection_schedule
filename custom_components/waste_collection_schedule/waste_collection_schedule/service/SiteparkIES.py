@@ -181,10 +181,16 @@ class SiteparkIES:
             filtered = [item for item in results if strasse.lower() in item[1].lower()]
             if filtered:
                 candidates = filtered
+            elif " (" in strasse:
+                # An explicit "Street (Place)" value must not silently fall back
+                # to a different place sharing the street name.
+                candidates = []
         if ort:
             by_ort = [item for item in candidates if ort.lower() in item[1].lower()]
             if by_ort:
                 candidates = by_ort
+            elif candidates:
+                candidates = []
 
         if not candidates:
             # Re-query without a term to build a helpful suggestion list.
