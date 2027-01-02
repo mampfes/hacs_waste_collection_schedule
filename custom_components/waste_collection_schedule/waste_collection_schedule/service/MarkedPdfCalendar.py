@@ -224,6 +224,14 @@ class MarkedPdfCalendarParser(Parser[list[dict[str, Any]]]):
     line's x position, ``color`` by the swatch fill left of it, ``streets`` by
     the following lines on that side up to the next rule line. The entries are
     attached to every record of the page as ``record["legend"]``.
+
+    ``allow_partial_year`` accepts a calendar printed for part of a year, as
+    long as its months are consecutive (a gap still means a misread heading).
+    ``legend_labels`` names legend cells (e.g. villages) printed on a palette
+    colour; every record carries ``record["label_colors"]``, the palette key
+    behind each label found, so area groups are read from the document.
+    ``allow_overprinted_days`` skips a leftover numeral hidden in a day cell, but
+    only when the same cell also carries the numeral its grid position requires.
     """
 
     def __init__(
@@ -255,6 +263,9 @@ class MarkedPdfCalendarParser(Parser[list[dict[str, Any]]]):
         weekday_offset: int = 0,
         vertical_month_headings: bool = False,
         resolve_spot_colors: bool = False,
+        allow_partial_year: bool = False,
+        legend_labels: Sequence[str] = (),
+        allow_overprinted_days: bool = False,
     ):
         self.months = {_normal(name): i + 1 for i, name in enumerate(months)}
         self.month_heading_pattern = (
@@ -294,6 +305,9 @@ class MarkedPdfCalendarParser(Parser[list[dict[str, Any]]]):
         self.weekday_offset = weekday_offset
         self.vertical_month_headings = vertical_month_headings
         self.resolve_spot_colors = resolve_spot_colors
+        self.allow_partial_year = allow_partial_year
+        self.allow_overprinted_days = allow_overprinted_days
+        self.legend_labels = {_normal(label): label for label in legend_labels}
 
     def _keys(
         self, color: Any, palette: Mapping[str, Sequence[tuple[float, ...]]]
@@ -369,6 +383,30 @@ class MarkedPdfCalendarParser(Parser[list[dict[str, Any]]]):
                             continue
                     entry["streets"].append(_normal(line.get_text()))
         return entries
+
+    def _label_colors(self, lines: list[Any], shapes: list[Any]) -> dict[str, str]:
+        """Map each legend label to the palette colour of the cell behind it."""
+        found: dict[str, str] = {}
+        for line in lines:
+            label = self.legend_labels.get(_normal(line.get_text()))
+            if label is None:
+                continue
+            x, y = (line.x0 + line.x1) / 2, (line.y0 + line.y1) / 2
+            fills = [
+                shape.non_stroking_color
+                for shape in shapes
+                if shape.fill
+                and shape.x0 <= x <= shape.x1
+                and shape.y0 <= y <= shape.y1
+            ]
+            # The last fill is painted on top, so it is the visible one.
+            keys = self._keys(fills[-1], self.colors) if fills else set()
+            if len(keys) != 1:
+                continue
+            key = keys.pop()
+            if found.setdefault(label, key) != key:
+                raise ValueError(f"Legend label {label} has conflicting colours")
+        return found
 
     @staticmethod
     def _grid_clusters(headings: list[Any], grids: int) -> list[list[Any]]:
@@ -481,6 +519,7 @@ class MarkedPdfCalendarParser(Parser[list[dict[str, Any]]]):
         if self.resolve_spot_colors:
             content = resolve_separation_colors(content)
         pages = []
+        label_colors: dict[str, str] = {}
         heading_years: set[int] = set()
         for page in extract_pages(BytesIO(content), page_numbers=self.pages):
             objects = list(_walk(page))
@@ -520,6 +559,8 @@ class MarkedPdfCalendarParser(Parser[list[dict[str, Any]]]):
             if self.vertical_month_headings:
                 headings.extend(self._vertical_headings(lines))
             legends = self._legend_entries(lines, shapes)
+            if self.legend_labels:
+                label_colors.update(self._label_colors(lines, shapes))
             pages.append((words, headings, shapes, legends))
         text = "\n".join(" ".join(w.text for w in words) for words, _, _, _ in pages)
         match = self.year_pattern.search(_normal(text))
@@ -673,6 +714,14 @@ class MarkedPdfCalendarParser(Parser[list[dict[str, Any]]]):
                                     read_days.add(day)
                                     continue
                                 if int(word.text) != day:
+                                    if self.allow_overprinted_days and any(
+                                        other.text.isdigit()
+                                        and int(other.text) == day
+                                        and abs(other.x - centers[column])
+                                        < cell_width * 0.45
+                                        for other in day_row
+                                    ):
+                                        continue
                                     if (
                                         repaired_days >= self.max_duplicate_day_repairs
                                         or printed_days.count(int(word.text)) < 2
@@ -853,7 +902,12 @@ class MarkedPdfCalendarParser(Parser[list[dict[str, Any]]]):
                     )
         if self.grids is None:
             seen_months = document_months
-            if seen_months != set(range(1, 13)):
+            complete = (
+                set(range(min(seen_months), max(seen_months) + 1))
+                if self.allow_partial_year and seen_months
+                else set(range(1, 13))
+            )
+            if seen_months != complete:
                 raise ValueError("PDF carries no complete annual collection calendar")
         if not results:
             raise ValueError("PDF carries no complete annual collection calendar")
@@ -867,6 +921,8 @@ class MarkedPdfCalendarParser(Parser[list[dict[str, Any]]]):
         for record in results.values():
             record["cancelled_dates"] = tuple(sorted(cancelled))
             record["next_marked_after_cancelled"] = next_marked
+            if self.legend_labels:
+                record["label_colors"] = label_colors
         return [results[key] for key in sorted(results)]
 
 
