@@ -177,8 +177,15 @@ def _part(part: str) -> dict:
         return _months(part)
     if any(day in part for day in _WEEKDAYS):
         return _weekdays(part)
-    if re.match(r"^(\d{1,2})([,-]\d{1,2})*$", part):
-        return {"bymonthday": [int(d) for d in re.split("[,-]", part)]}
+    if re.fullmatch(r"\d{1,2}(?:-\d{1,2})?(?:,\d{1,2}(?:-\d{1,2})?)*", part):
+        days: list[int] = []
+        for item in part.split(","):
+            first, _, last = item.partition("-")
+            span = range(int(first), int(last or first) + 1)
+            if not span:  # rrule would read an empty list as every day
+                raise ValueError(f"Invalid day range: {item}")
+            days.extend(span)
+        return {"bymonthday": days}
     if re.match(r"^(\d{2}:\d{2})|(24/7)", part):
         return {}  # the time of day is not used
     raise ValueError(f"Invalid part: {part}")
@@ -197,8 +204,9 @@ def _week_numbers(text: str) -> dict:
     return {"byweekno": weeks}
 
 
+_DATED_RANGE = r"\d{4} \w+ \d{1,2}-\d{4} \w+ \d{1,2}"
 _RANGE = (
-    r"^(\d{4} \w+ \d{1,2}-\d{4} \w+ \d{1,2})(.*)",  # 2024 Jan 01-2024 May 12
+    rf"^({_DATED_RANGE})(.*)",  # 2024 Jan 01-2024 May 12
     r"^(\w+ \d{1,2}-\w+ \d{1,2})(.*)",  # Jan 01-Mar 14
 )
 
@@ -219,7 +227,19 @@ def _date_range(text: str, default_year: int) -> tuple[dict, str] | None:
     return None
 
 
-def _rule(schedule: dict, now: datetime) -> rrule:
+def _rules(schedule: dict, now: datetime) -> list[rrule]:
+    # A comma can separate complete date ranges with a shared weekday or time.
+    text = schedule["opening_hours"]
+    ranges = re.match(rf"^({_DATED_RANGE}(?:,\s*{_DATED_RANGE})+)(.*)", text)
+    if ranges:
+        return [
+            _rule(schedule, now, span.strip() + ranges[2])
+            for span in ranges[1].split(",")
+        ]
+    return [_rule(schedule, now, text)]
+
+
+def _rule(schedule: dict, now: datetime, text: str) -> rrule:
     start = (
         datetime.strptime(schedule["start_at"], _TIMESTAMP)
         if schedule.get("start_at")
@@ -230,7 +250,6 @@ def _rule(schedule: dict, now: datetime) -> rrule:
         end = datetime.strptime(schedule["end_at"], _TIMESTAMP)
     else:
         end = now + timedelta(days=365)
-    text = schedule["opening_hours"]
     kwargs: dict[str, Any] = {"freq": MONTHLY, "dtstart": start, "until": end}
 
     ranged = _date_range(text, start.year if start else now.year)
@@ -291,11 +310,11 @@ def collection_dates(
     for schedule in schedules:
         kind = schedule.get("schedule_type")
         try:
-            rule = _rule(schedule, now)
-            if kind in _ADDS:
-                rules.rrule(rule)
-            elif kind in _REMOVES:
-                rules.exrule(rule)
+            for rule in _rules(schedule, now):
+                if kind in _ADDS:
+                    rules.rrule(rule)
+                elif kind in _REMOVES:
+                    rules.exrule(rule)
             continue
         except Exception as err:
             listed = _listed_dates(schedule.get("opening_hours", ""))
