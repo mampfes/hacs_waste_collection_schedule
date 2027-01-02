@@ -68,7 +68,11 @@ from custom_components.waste_collection_schedule.default_sensors import (  # iso
     KIND_LEGACY,
     KIND_NEW,
     NEW_SENSOR_NAMES,
+    OVERVIEW_NAMES,
     build_default_sensors,
+)
+from custom_components.waste_collection_schedule.sensor_model import (  # isort:skip
+    LANGUAGES,
 )
 
 
@@ -765,8 +769,15 @@ def test_shell_exposes_raw_labels_but_not_genuine_descriptions() -> None:
 # --- default sensors are optional and combine with custom sensors --------------
 
 
-def _finish_options(kinds: list[str] | None, custom: list[dict]) -> list[dict]:
+def _hass(language: str = "en") -> Any:
+    return types.SimpleNamespace(config=types.SimpleNamespace(language=language))
+
+
+def _finish_options(
+    kinds: list[str] | None, custom: list[dict], language: str = "en"
+) -> list[dict]:
     flow = object.__new__(WasteCollectionConfigFlow)
+    flow.hass = _hass(language)
     flow._title = "t"
     flow._args_data = {}
     flow._options = {CONF_SENSORS: custom} if custom else {}
@@ -803,6 +814,24 @@ def test_only_the_new_default_sensors() -> None:
     assert [s[CONF_NAME] for s in _finish_options([KIND_NEW], [])] == list(
         NEW_SENSOR_NAMES
     )
+
+
+@pytest.mark.parametrize("language", ["hu", "de-CH", "xx"])
+def test_the_new_default_sensors_are_named_in_home_assistants_language(
+    language,
+) -> None:
+    sensors = _finish_options([KIND_NEW], [], language)
+    expected = OVERVIEW_NAMES.get(language.split("-")[0], NEW_SENSOR_NAMES)
+    assert [s[CONF_NAME] for s in sensors] == list(expected)
+    assert [s["origin"] for s in sensors] == [
+        "next_collection",
+        "days_until",
+        "last_update",
+    ]
+
+
+def test_every_language_has_names_for_the_overview_sensors() -> None:
+    assert set(OVERVIEW_NAMES) == set(LANGUAGES) - {"auto"}
 
 
 def test_default_sensors_can_be_switched_off() -> None:
@@ -1329,6 +1358,7 @@ def test_the_summary_shows_labels_not_stored_values() -> None:
 
 def _flow_type_schema_and_choice(submitted: dict | None):
     flow = object.__new__(WasteCollectionConfigFlow)
+    flow.hass = _hass()
     flow._title = "t"
     flow._args_data = {}
     flow._options = {}

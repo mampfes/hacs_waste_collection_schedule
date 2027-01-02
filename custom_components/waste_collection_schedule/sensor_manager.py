@@ -78,7 +78,7 @@ class SensorManager:
 
     @property
     def catalogue(self):
-        return catalogue(self.type_labels)
+        return catalogue(self.type_labels, self.hass.config.language)
 
     async def async_setup(self):
         self.entry.async_on_unload(
