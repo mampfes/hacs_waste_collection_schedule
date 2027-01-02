@@ -72,6 +72,24 @@ def test_overview_preserves_exact_and_variant_keys():
     assert "show" not in rules["Paper"]
 
 
+def test_overview_keeps_hidden_variant_separate_from_general_icon():
+    rules = {
+        "general_waste": {"icon": "mdi:delete"},
+        "Restmüll Container": {"show": False},
+    }
+    candidates = {
+        "general_waste": {
+            ("Restmüll", "general_waste"),
+            ("Restmüll Container", "general_waste", "Restmüll"),
+        }
+    }
+    rows = overview_rows({"general_waste": "Restmüll"}, candidates, rules)
+    assert rows["general_waste"] == ("Restmüll", None, KEEP)
+    assert rows["Restmüll Container"][2] == "disabled"
+    assert ("general_waste", "general_waste", "individual") in rows.values()
+    assert apply_modes(rows, rules, {}) == (rules, [], [])
+
+
 def test_overview_shared_rule_is_not_rewritten_or_duplicated():
     rules = {"Mixed": {"alias": "My bin"}}
     labels = {"paper": "Paper", "glass": "Glass"}

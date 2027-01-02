@@ -257,3 +257,93 @@ def test_wm_alias_on_a_container_name_still_applies():
     assert _wm_upcoming(["Trash Collection"], customize) == {
         ("general_waste", "Trash Collection")
     }
+
+
+@pytest.mark.parametrize(
+    ("provider", "regular", "hidden"),
+    [
+        ("awido_de", "Restmüll", "Restmüll Container"),
+        (
+            "rsag_de",
+            "Restmülltonne 4-wö.",
+            "RSAG Restmüll-Großbehälter (2-wö.) für Wohnanlagen",
+        ),
+        ("awb_es_de", "Restmüll 4-wöchentlich", "Restmüll 2-wöchentlich"),
+    ],
+)
+def test_hide_one_provider_variant_under_customized_type(provider, regular, hidden):
+    from importlib import import_module
+
+    transform = import_module(
+        f"waste_collection_schedule.source.{provider}"
+    ).Source.transform
+
+    class Schedule:
+        def fetch(self):
+            return [
+                transform(
+                    {"date": day.strftime("%Y%m%d"), "type": label, "description": None}
+                )
+                if provider == "awido_de"
+                else transform((day, label))
+                for day, label in [
+                    (D, hidden),
+                    (D, regular),
+                    (D.replace(day=8), hidden),
+                ]
+            ]
+
+    shell = SourceShell(
+        Schedule(),
+        {
+            "general_waste": Customize("general_waste", icon="mdi:delete"),
+            hidden: Customize(hidden, show=False),
+        },
+        provider,
+        "",
+        None,
+        None,
+        provider,
+        0,
+        ignore_duplicates=True,
+        show_original_label=False,
+        display_language="de",
+    )
+    assert shell.fetch()
+    assert [(e.date, e.original_label, e.waste_type.id) for e in shell._entries] == [
+        (D, regular, "general_waste")
+    ]
+    assert set(shell.raw_labels) == {regular, hidden}
+    assert set(shell.type_candidates) == {"general_waste"}
+    assert any(group[0] == hidden for group in shell.type_candidates["general_waste"])
+
+
+def test_variant_inherits_unset_fields_and_can_override_visibility_and_offset():
+    from waste_collection_schedule.collection import Collection
+    from waste_collection_schedule.source_shell import resolve_day_offset
+    from waste_collection_schedule.waste_types import GENERAL_WASTE
+
+    entry = Collection(date=D, waste_type=GENERAL_WASTE)
+    entry.set_original_label("Small bin")
+    rules = {
+        "general_waste": Customize(
+            "general_waste",
+            show=False,
+            alias="All",
+            icon="mdi:delete",
+            picture="/bin.png",
+            color="#123456",
+            day_offset=2,
+        ),
+        "Small bin": Customize("Small bin", alias="Small"),
+    }
+    assert not filter_function(entry, rules)
+    assert resolve_day_offset(entry, rules, 1) == 2
+    rules["Small bin"] = Customize("Small bin", show=True, alias="Small", day_offset=0)
+    assert filter_function(entry, rules)
+    assert resolve_day_offset(entry, rules, 1) == 0
+    customize_function(entry, rules)
+    assert entry.type == "Small"
+    assert entry.icon == "mdi:delete"
+    assert entry.picture == "/bin.png"
+    assert entry.color == "#123456"

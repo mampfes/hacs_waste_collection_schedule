@@ -86,7 +86,7 @@ class Customize:
         self,
         waste_type: str,
         alias: str | None = None,
-        show: bool = True,
+        show: bool | None = None,
         icon: str | None = None,
         picture: str | None = None,
         use_dedicated_calendar: bool = False,
@@ -114,7 +114,7 @@ class Customize:
 
     @property
     def show(self):
-        return self._show
+        return True if self._show is None else self._show
 
     @property
     def icon(self):
@@ -158,81 +158,61 @@ def _get_customize_key(entry: Collection) -> str:
 
 
 def _customize_keys(entry: Collection) -> list[str]:
-    """Candidate keys to look an entry up in the customize dict.
+    """Order exact matches from provider variant to general type (#9037).
 
-    Legacy sources are only ever matched by their display string, exactly as
-    before. New-style (pipeline) sources are matched by their canonical
-    ``WasteType.id`` first, then by the localised display name, then by the
-    entry's ``description`` (if any) as a last-resort fallback.
-
-    The display-name fallback is what actually fixes per-type customisation for
-    pipeline sources (issue #6936): the config flow presents, stores and builds
-    sensors from the display labels the user sees, so every customize key the UI
-    writes is a display name, never an id. Accepting both keys lets that stored
-    customisation apply while keeping the id as the preferred, locale-independent
-    key (and the one the library's own tests assert). User-typed fnmatch globs,
-    also written against the displayed labels, keep working for the same reason.
-
-    The ``description`` fallback exists because a ``type_value_map`` can map
-    several distinct provider labels onto one canonical WasteType (e.g.
-    Neunkirchen Siegerland's "Restmülltonne"/"Spartonne Restmüll"/"Container
-    Restmüll" all resolve to General Waste) — the source carries the original
-    label into ``description`` in that case, and matching customize keys
-    against it too is what lets a user hide (or rename/re-icon) just the one
-    variant that doesn't apply to their address, by writing a customize entry
-    keyed on that raw label (exactly or via glob), without losing the other
-    variant(s) they do have.
+    Keep the canonical id ahead of the translated display name. Descriptions
+    remain a fallback for older sources without a separate provider label.
     """
     if _is_legacy_collection(entry):
         return [entry.type]
-    # id and display name preferred; de-duplicate in case either equals the
-    # description (e.g. an English preserved label, or no description set).
     keys = [entry.waste_type.id, entry.type]
     if entry.original_label:
-        keys.append(entry.original_label)
+        keys.insert(0, entry.original_label)
     if entry.description:
         keys.append(entry.description)
     return list(dict.fromkeys(keys))
 
 
+def _matching_rules(
+    customize: dict[str, Customize], keys: list[str]
+) -> list[Customize]:
+    """Inherit unset fields across exact rules. A glob only wins without an exact match."""
+    exact = [customize[key] for key in keys if key in customize]
+    if exact:
+        return exact
+    glob = _match_customize_keys(customize, keys)
+    return [glob] if glob else []
+
+
 def filter_function(entry: Collection, customize: dict[str, Customize]):
-    c = _match_customize_keys(customize, _customize_keys(entry))
-    if c is None:
-        return True
-    return c.show
+    rules = _matching_rules(customize, _customize_keys(entry))
+    # An omitted show inherits visibility. Explicit True can re-enable a bin.
+    return next((rule.show for rule in rules if rule._show is not None), True)
 
 
 def resolve_day_offset(
     entry: Collection, customize: dict[str, Customize], default: int
 ) -> int:
-    """Day offset for ``entry``: its customize entry's, else ``default``.
-
-    Uses the same lookup as :func:`customize_function` (exact keys before
-    globs, legacy vs new-style keys), so it must be called *before*
-    customize_function renames the entry via an alias. A per-type value
-    replaces the source-level ``default`` rather than adding to it; ``None``
-    means "not set" and falls back to ``default``.
-    """
-    c = _match_customize_keys(customize, _customize_keys(entry))
-    if c is not None and c.day_offset is not None:
-        return c.day_offset
-    return default
+    """Resolve before aliasing, preserving an explicit zero offset."""
+    rules = _matching_rules(customize, _customize_keys(entry))
+    return next((r.day_offset for r in rules if r.day_offset is not None), default)
 
 
 def customize_function(entry: Collection, customize: dict[str, Customize]):
     keys = _customize_keys(entry)
-    c = _match_customize_keys(customize, keys)
-    if c is not None:
-        entry._customize_key = c.waste_type
-        if c.alias is not None:
-            entry.set_type(c.alias)
-        if c.icon is not None:
-            entry.set_icon(c.icon)
-        if c.picture is not None:
-            entry.set_picture(c.picture)
+    rules = _matching_rules(customize, keys)
+    if rules:
+        entry._customize_key = rules[0].waste_type
+    for rule in reversed(rules):
+        if rule.alias is not None:
+            entry.set_type(rule.alias)
+        if rule.icon is not None:
+            entry.set_icon(rule.icon)
+        if rule.picture is not None:
+            entry.set_picture(rule.picture)
     color = _match_customize_keys(
         {k: v for k, v in customize.items() if v.color is not None},
-        [entry.original_label, *keys] if entry.original_label else keys,
+        keys,
     )
     if color is not None:
         entry.set_color(color.color)
@@ -420,7 +400,7 @@ class SourceShell:
         candidates: dict[str, set[tuple[str, ...]]] = {}
         for entry in entries:
             keys = tuple(_customize_keys(entry))
-            candidates.setdefault(keys[0], set()).add(keys)
+            candidates.setdefault(_get_customize_key(entry), set()).add(keys)
         self._type_candidates = candidates
 
         # Checked on the provider's own dates: hidden types count as published,

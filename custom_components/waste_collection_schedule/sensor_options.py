@@ -534,8 +534,10 @@ class SensorOptionsFlow(OptionsFlow):
                 if not groups:
                     continue
                 first = min(groups)
+                # Provider labels may precede the id in matching order.
+                index = first.index(key) + 1 if key in first else 1
                 labels.setdefault(
-                    key, known.get(key, first[1] if len(first) > 1 else key)
+                    key, known.get(key, first[index] if index < len(first) else key)
                 )
             # Retained sensor types also give the offline editor a useful
             # catalogue before the first successful fetch.
