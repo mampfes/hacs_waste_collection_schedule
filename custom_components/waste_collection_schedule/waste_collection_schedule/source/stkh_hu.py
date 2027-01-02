@@ -10,6 +10,9 @@ are linked.
 
 :mod:`~waste_collection_schedule.service.StkhCalendar` describes the layouts.
 
+The bulky waste day is read from the settlement's notice beside them, by
+:mod:`~waste_collection_schedule.service.StkhBulky`.
+
 The selective and the green waste have printed dates. Most calendars name nothing but a
 weekday for the mixed waste: it is given every week on that day, and left out where the
 day depends on a street that is not given or not listed.
@@ -26,7 +29,9 @@ from waste_collection_schedule.config_params import (
     street,
     text_field,
 )
+from waste_collection_schedule.service import StkhBulky as bulky
 from waste_collection_schedule.service import StkhCalendar as stkh
+from waste_collection_schedule.service.HuBulkyDays import BULKY
 from waste_collection_schedule.service.HuCalendarGrid import GREEN, MIXED, SELECTIVE
 from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
@@ -63,7 +68,12 @@ class Source(BaseSource):
     SOURCE_CODEOWNERS: ClassVar[list] = ["@markvp"]
     RAISE_ON_EMPTY = True
 
-    WASTE_TYPES: ClassVar[list] = [wt.GENERAL_WASTE, wt.RECYCLABLES, wt.GARDEN_WASTE]
+    WASTE_TYPES: ClassVar[list] = [
+        wt.GENERAL_WASTE,
+        wt.RECYCLABLES,
+        wt.GARDEN_WASTE,
+        wt.BULKY_WASTE,
+    ]
 
     TEST_CASES: ClassVar[dict] = {
         "Újkér": {"municipality": "Újkér"},
@@ -110,6 +120,8 @@ class Source(BaseSource):
             "included. In Csepreg, Fertőboz, Fertőszentmiklós and Répcelak the day "
             "depends on the street: enter yours, or there is no mixed waste. It is also "
             "left out for a street the list does not name or gives two days.\n\n"
+            "The bulky waste day of the settlement's notice is returned too. There is "
+            "none where it differs by district or street.\n\n"
             "The link to the calendar PDF is not needed any more. A link set earlier is still "
             "read, but only has the dates of its own year." + PROVIDER_FINDER["en"]
         ),
@@ -132,6 +144,8 @@ class Source(BaseSource):
             "nap utcánként eltér: add meg az utcád, különben nem lesz vegyes hulladék. "
             "Akkor is kimarad, ha a lista nem tartalmazza az utcád, vagy két napot ad "
             "hozzá.\n\n"
+            "A település lomtalanítási tájékoztatójában szereplő napot is megkapod. "
+            "Ahol az körzetenként vagy utcánként eltér, ott nincs ilyen.\n\n"
             "A naptár PDF-jének linkjére már nincs szükség. A korábban beállított "
             "link továbbra is működik, de csak a saját évének dátumai vannak benne."
             + PROVIDER_FINDER["hu"]
@@ -144,17 +158,21 @@ class Source(BaseSource):
             retrievers.Lookup(
                 stkh.settlement_page,
                 when=lambda *_, url=None, **__: not url,
-                pick=stkh.calendar_links,
+                pick=bulky.links,
             ),
         ),
         targets=lambda source, context: context[-1] or [source.params["url"]],
-        fetch=retrievers.Request(lambda link, context, **_: link),
+        fetch=retrievers.Request(
+            lambda link, context, **_: link,
+            optional=lambda link, context, **_: bulky.is_notice(link),
+        ),
     )
-    parse = stkh.SettlementCalendarParser()
+    parse = bulky.WithNotices(stkh.SettlementCalendarParser())
     transform = ICSTransformer(
         type_value_map={
             MIXED: wt.GENERAL_WASTE,
             SELECTIVE: wt.RECYCLABLES,
             GREEN: wt.GARDEN_WASTE,
+            BULKY: wt.BULKY_WASTE,
         }
     )
