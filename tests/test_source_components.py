@@ -4573,3 +4573,47 @@ def test_app_abfallplus_de_unlistable_streets_are_not_skipped(
         assert error.value.argument == "strasse"
     else:
         assert service.discover_choices("app", "strasse", {"city": "Town"}) == []
+
+
+def test_app_abfallplus_de_district_labels(caplog):
+    from datetime import date
+
+    from waste_collection_schedule import waste_types as wt
+    from waste_collection_schedule.source.app_abfallplus_de import Source
+
+    for label, expected in (
+        ("Grünschnittsammlung Rheindorf", wt.GARDEN_WASTE),
+        ("Grünschnittsammlung Schlebusch", wt.GARDEN_WASTE),
+        ("Grünschnittsammlung Hitdorf", wt.GARDEN_WASTE),
+        ("Schadstoffmobil Bürrig - ", wt.HAZARDOUS),
+        ("Schadstoffmobil Rheindorf - ", wt.HAZARDOUS),
+        ("Restabfall 4wö 1100", wt.GENERAL_WASTE),
+    ):
+        event = Source.transform({"category": label, "date": date(2027, 1, 2)})
+        assert event.waste_type == expected
+        assert event.original_label == label.strip()
+    assert "Unresolved waste type" not in caplog.text
+    event = Source.transform(
+        {"category": "Schadstoffmobilität Test", "date": date(2027, 1, 2)}
+    )
+    assert event.waste_type.id.startswith("preserved:")
+
+
+def test_avea_same_day_districts():
+    from datetime import date
+    from types import SimpleNamespace
+
+    from waste_collection_schedule.source.app_abfallplus_de import Source
+    from waste_collection_schedule.source_shell import SourceShell
+
+    labels = ["Grünschnittsammlung Rheindorf", "Grünschnittsammlung Schlebusch"]
+    events = [
+        Source.transform({"category": label, "date": date(2027, 1, 4)})
+        for label in labels
+    ]
+    shell = SimpleNamespace(_sensor_entries=events, _ignore_duplicates=True)
+    merged = SourceShell._calendar_entries(shell)
+    assert len(merged) == 1
+    assert merged[0].description == ", ".join(labels)
+    assert [event.original_label for event in events] == labels
+    assert [event._bin_identity for event in events] == labels

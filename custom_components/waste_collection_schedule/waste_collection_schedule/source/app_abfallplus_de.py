@@ -90,6 +90,21 @@ _TYPE_VALUE_MAP: dict = {
 }
 
 
+_clean_bin = german_bin_label_cleaner(_TYPE_VALUE_MAP)
+
+
+def _clean_label(label: str) -> str:
+    """Resolve AVEA district suffixes while retaining the raw bin label."""
+    cleaned = _clean_bin(label)
+    prefix, _, suffix = cleaned.strip().partition(" ")
+    if suffix.strip() and prefix.casefold() in {
+        "grünschnittsammlung",
+        "schadstoffmobil",
+    }:
+        return prefix
+    return cleaned
+
+
 @final
 class Source(BaseSource):
     TITLE = "Apps by Abfall+"
@@ -202,7 +217,7 @@ class Source(BaseSource):
         date_key="date",
         type_key="category",
         type_value_map=_TYPE_VALUE_MAP,
-        clean=german_bin_label_cleaner(_TYPE_VALUE_MAP),
+        clean=_clean_label,
         carry_raw_label=True,
     )
     # An address lists every rhythm and size of a bin, often on the same day.
