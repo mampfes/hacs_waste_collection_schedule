@@ -11,10 +11,10 @@ Use the combined URL below as the `url` parameter. `{%Y}` is replaced with
 the current year automatically.
 
 Individual waste-type feeds are also available:
-- Kehricht only: `https://hochfelden.ch/files/content/aktuelles/{%Y}/Entsorgungskalender/kehricht-hochfelden-{%Y}.ics`
-- Grüngut only: `https://hochfelden.ch/files/content/aktuelles/{%Y}/Entsorgungskalender/gruengut-hochfelden-{%Y}.ics`
-- Karton only: `https://hochfelden.ch/files/content/aktuelles/{%Y}/Entsorgungskalender/karton-sammlung-hochfelden-{%Y}.ics`
-- Altpapier only: `https://hochfelden.ch/files/content/aktuelles/{%Y}/Entsorgungskalender/altpapier-sammlung-hochfelden-{%Y}.ics`
+- Kehricht only: `https://hochfelden.ch/files/content/aktuelles/{%Y}/Entsorgungskalender/Kehricht.ics`
+- Grüngut only: `https://hochfelden.ch/files/content/aktuelles/{%Y}/Entsorgungskalender/Gru%CC%88ngut.ics`
+- Karton only: `https://hochfelden.ch/files/content/aktuelles/{%Y}/Entsorgungskalender/Karton-Sammlung.ics`
+- Altpapier only: `https://hochfelden.ch/files/content/aktuelles/{%Y}/Entsorgungskalender/Altpapier-Sammlung.ics`
 
 ## Examples
 
@@ -25,5 +25,5 @@ waste_collection_schedule:
   sources:
     - name: ics
       args:
-        url: https://hochfelden.ch/files/content/aktuelles/{%Y}/Entsorgungskalender/entsorgung-hochfelden-{%Y}-alle%20Termine.ics
+        url: https://hochfelden.ch/files/content/aktuelles/{%Y}/Entsorgungskalender/Agenda_{%Y}_Gesamt.ics
 ```

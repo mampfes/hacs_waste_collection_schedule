@@ -9,6 +9,7 @@ VUE Waltrop is supported by the generic [ICS](/doc/source/ics.md) source. For al
 - Go to <https://www.vue-waltrop.de/bereich-abfall/abfallkalender/>.
 - Find your district (Bezirk) and right-click the ICS download link.
 - Copy the URL and use it as the `url` parameter.
+- The provider publishes a new file under a new address every year, so copy the new link each year.
 
 ## Examples
 
@@ -19,5 +20,5 @@ waste_collection_schedule:
   sources:
     - name: ics
       args:
-        url: https://www.vue-waltrop.de/wp-content/uploads/2025/11/Bezirk-3.ics
+        url: https://www.vue-waltrop.de/wp-content/uploads/2026/12/Kalender-von-Bezirk-3.ics
 ```

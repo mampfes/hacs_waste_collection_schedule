@@ -9,6 +9,7 @@ Stadtwerke Bergheim is supported by the generic [ICS](/doc/source/ics.md) source
 - Go to <https://swbm.de/geschaeftsfelder/abfallentsorgung/abfallkalender/> and find your district's waste collection calendar.
 - Right-click the ICS download link for your district and copy the URL.
 - Use this URL as the `url` parameter.
+- The provider publishes a new file under a new address every year, so copy the new link each year.
 
 ## Examples
 
@@ -19,5 +20,5 @@ waste_collection_schedule:
   sources:
     - name: ics
       args:
-        url: https://swbm.de/wp-content/uploads/2024/10/Bergheim.ics
+        url: https://swbm.de/wp-content/uploads/2026/11/Bergheim_Abfallkalender_2027.ics
 ```

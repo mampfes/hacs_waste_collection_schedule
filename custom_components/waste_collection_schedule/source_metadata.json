@@ -1200,8 +1200,8 @@
   "ics_passail_at": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/ics/passail_at.md",
     "howto": {
-      "de": "- Besuchen Sie <https://www.passail.at/muellentsorgung/>.\n- Klicken Sie mit der rechten Maustaste auf den ICS-Download-Link für Ihren Abfuhrbereich und kopieren Sie den Link.\n- Verwenden Sie diesen Link als `url`-Parameter.\n",
-      "en": "- Visit <https://www.passail.at/muellentsorgung/>.\n- Right-click the ICS download link for your collection area and copy the link address.\n- Use this link as the `url` parameter.\n"
+      "de": "- Besuchen Sie <https://www.passail.at/muellentsorgung/>.\n- Klicken Sie mit der rechten Maustaste auf den ICS-Download-Link für Ihren Abfuhrbereich und kopieren Sie den Link.\n- Verwenden Sie diesen Link als `url`-Parameter.\n- Der Anbieter veröffentlicht jedes Jahr eine neue Datei unter einer neuen Adresse. Kopieren Sie daher jedes Jahr den neuen Link.\n",
+      "en": "- Visit <https://www.passail.at/muellentsorgung/>.\n- Right-click the ICS download link for your collection area and copy the link address.\n- Use this link as the `url` parameter.\n- The provider publishes a new file under a new address every year, so copy the new link each year.\n"
     },
     "urls": {}
   },
@@ -3880,7 +3880,7 @@
   "ics_neuenrade_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/ics/neuenrade_de.md",
     "howto": {
-      "en": "- Go to <https://www.neuenrade.de> and find the waste collection calendar.\n- Select your street and export the iCal file.\n- Copy the URL and use it as the `url` parameter.\n- The `year` parameter will be automatically updated.\n"
+      "en": "- Go to <https://www.neuenrade.de> and find the waste collection calendar.\n- Select your street and export the iCal file.\n- Copy the URL and use it as the `url` parameter.\n- Replace the year in the URL with `{%Y}` (`year={%Y}`) to keep the link valid for following years.\n"
     },
     "urls": {}
   },
@@ -4195,7 +4195,7 @@
   "ics_swbm_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/ics/swbm_de.md",
     "howto": {
-      "en": "- Go to <https://swbm.de/geschaeftsfelder/abfallentsorgung/abfallkalender/> and find your district's waste collection calendar.\n- Right-click the ICS download link for your district and copy the URL.\n- Use this URL as the `url` parameter.\n"
+      "en": "- Go to <https://swbm.de/geschaeftsfelder/abfallentsorgung/abfallkalender/> and find your district's waste collection calendar.\n- Right-click the ICS download link for your district and copy the URL.\n- Use this URL as the `url` parameter.\n- The provider publishes a new file under a new address every year, so copy the new link each year.\n"
     },
     "urls": {}
   },
@@ -4325,8 +4325,8 @@
   "ics_vue_waltrop_de": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/ics/vue_waltrop_de.md",
     "howto": {
-      "de": "- Gehe zu <https://www.vue-waltrop.de/bereich-abfall/abfallkalender/>.\n- Finde deinen Bezirk und klicke mit der rechten Maustaste auf den ICS-Download-Link.\n- Kopiere die URL und verwende sie als `url`-Parameter.\n",
-      "en": "- Go to <https://www.vue-waltrop.de/bereich-abfall/abfallkalender/>.\n- Find your district (Bezirk) and right-click the ICS download link.\n- Copy the URL and use it as the `url` parameter.\n"
+      "de": "- Gehe zu <https://www.vue-waltrop.de/bereich-abfall/abfallkalender/>.\n- Finde deinen Bezirk und klicke mit der rechten Maustaste auf den ICS-Download-Link.\n- Kopiere die URL und verwende sie als `url`-Parameter.\n- Der Anbieter veröffentlicht jedes Jahr eine neue Datei unter einer neuen Adresse. Kopiere daher jedes Jahr den neuen Link.\n",
+      "en": "- Go to <https://www.vue-waltrop.de/bereich-abfall/abfallkalender/>.\n- Find your district (Bezirk) and right-click the ICS download link.\n- Copy the URL and use it as the `url` parameter.\n- The provider publishes a new file under a new address every year, so copy the new link each year.\n"
     },
     "urls": {}
   },
@@ -6884,8 +6884,8 @@
   "ics_hochfelden_ch": {
     "docs_url": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/doc/ics/hochfelden_ch.md",
     "howto": {
-      "de": "Hochfelden veröffentlicht öffentliche ICS-Feeds über die Mondstaub-Kalenderplattform.\nVerwenden Sie die kombinierte URL unten als `url`-Parameter. `{%Y}` wird automatisch\ndurch das aktuelle Jahr ersetzt.\n\nEinzelne Abfallarten sind ebenfalls verfügbar:\n- Nur Kehricht: `https://hochfelden.ch/files/content/aktuelles/{%Y}/Entsorgungskalender/kehricht-hochfelden-{%Y}.ics`\n- Nur Grüngut: `https://hochfelden.ch/files/content/aktuelles/{%Y}/Entsorgungskalender/gruengut-hochfelden-{%Y}.ics`\n- Nur Karton: `https://hochfelden.ch/files/content/aktuelles/{%Y}/Entsorgungskalender/karton-sammlung-hochfelden-{%Y}.ics`\n- Nur Altpapier: `https://hochfelden.ch/files/content/aktuelles/{%Y}/Entsorgungskalender/altpapier-sammlung-hochfelden-{%Y}.ics`\n",
-      "en": "Hochfelden publishes public ICS feeds via the Mondstaub calendar platform.\nUse the combined URL below as the `url` parameter. `{%Y}` is replaced with\nthe current year automatically.\n\nIndividual waste-type feeds are also available:\n- Kehricht only: `https://hochfelden.ch/files/content/aktuelles/{%Y}/Entsorgungskalender/kehricht-hochfelden-{%Y}.ics`\n- Grüngut only: `https://hochfelden.ch/files/content/aktuelles/{%Y}/Entsorgungskalender/gruengut-hochfelden-{%Y}.ics`\n- Karton only: `https://hochfelden.ch/files/content/aktuelles/{%Y}/Entsorgungskalender/karton-sammlung-hochfelden-{%Y}.ics`\n- Altpapier only: `https://hochfelden.ch/files/content/aktuelles/{%Y}/Entsorgungskalender/altpapier-sammlung-hochfelden-{%Y}.ics`\n"
+      "de": "Hochfelden veröffentlicht öffentliche ICS-Feeds über die Mondstaub-Kalenderplattform.\nVerwenden Sie die kombinierte URL unten als `url`-Parameter. `{%Y}` wird automatisch\ndurch das aktuelle Jahr ersetzt.\n\nEinzelne Abfallarten sind ebenfalls verfügbar:\n- Nur Kehricht: `https://hochfelden.ch/files/content/aktuelles/{%Y}/Entsorgungskalender/Kehricht.ics`\n- Nur Grüngut: `https://hochfelden.ch/files/content/aktuelles/{%Y}/Entsorgungskalender/Gru%CC%88ngut.ics`\n- Nur Karton: `https://hochfelden.ch/files/content/aktuelles/{%Y}/Entsorgungskalender/Karton-Sammlung.ics`\n- Nur Altpapier: `https://hochfelden.ch/files/content/aktuelles/{%Y}/Entsorgungskalender/Altpapier-Sammlung.ics`\n",
+      "en": "Hochfelden publishes public ICS feeds via the Mondstaub calendar platform.\nUse the combined URL below as the `url` parameter. `{%Y}` is replaced with\nthe current year automatically.\n\nIndividual waste-type feeds are also available:\n- Kehricht only: `https://hochfelden.ch/files/content/aktuelles/{%Y}/Entsorgungskalender/Kehricht.ics`\n- Grüngut only: `https://hochfelden.ch/files/content/aktuelles/{%Y}/Entsorgungskalender/Gru%CC%88ngut.ics`\n- Karton only: `https://hochfelden.ch/files/content/aktuelles/{%Y}/Entsorgungskalender/Karton-Sammlung.ics`\n- Altpapier only: `https://hochfelden.ch/files/content/aktuelles/{%Y}/Entsorgungskalender/Altpapier-Sammlung.ics`\n"
     },
     "urls": {}
   },
