@@ -84,14 +84,22 @@ def _retrieve(source: BaseSource) -> Any:
 def _get_base_url(source: BaseSource, session: Any) -> tuple[str, int]:
     r = session.get(_OVERVIEW_URL)
     r.raise_for_status()
-    match = re.search(
-        "https://www\\.stadtwerke-singen\\.de/abfall/abfallkalender-(\\d{4})/", r.text
-    )
-    if not match:
+    # The page links last year's calendar next to this year's for a while, and next
+    # year's from December on.
+    calendars = {
+        int(match.group(1)): match.group(0)
+        for match in re.finditer(
+            "https://www\\.stadtwerke-singen\\.de/abfall/abfallkalender-(\\d{4})/",
+            r.text,
+        )
+    }
+    if not calendars:
         raise SourceArgumentNotFoundWithSuggestions(
             "street", source.params["street"], []
         )
-    return (match.group(0), int(match.group(1)))
+    this_year = date.today().year
+    year = this_year if this_year in calendars else max(calendars)
+    return (calendars[year], year)
 
 
 def _resolve_abfuhr_id(source: BaseSource, session: Any, base_url: str) -> int:
