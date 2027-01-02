@@ -39,6 +39,11 @@ gets none. ``district`` is still needed (the calendar's own rows).
 The provider's former name was NHSZ Zounok; nhszzounok.hu is an outdated copy
 of this site.
 
+A settlement whose bulky waste day is common to everybody has it printed on the
+"Lomtalanítás" page of its menu, read by
+:mod:`~waste_collection_schedule.service.HuBulkyPages`. Szolnok and the other
+towns collecting on request have none.
+
 1 January is left out when the calendar does not say what happens on that day.
 """
 
@@ -54,6 +59,7 @@ from waste_collection_schedule import lookups, parsers, retrievers
 from waste_collection_schedule import waste_types as wt
 from waste_collection_schedule.base_source import BaseSource
 from waste_collection_schedule.config_params import district, municipality, street
+from waste_collection_schedule.service import HuBulkyPages as bulky
 from waste_collection_schedule.service import HuCalendarGrid as grid
 from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
@@ -117,7 +123,7 @@ def _calendars(response: Any, *_keys: Any, **params: Any) -> list[str]:
     letter = _letter(params.get("street"))
     if town == "szolnok" and letter:
         urls.append(f"{_SEARCH_URL}?telepules=Szolnok&type={letter}")
-    return urls
+    return urls + bulky.nhsz_page_link(response, params.get("municipality"))
 
 
 @final
@@ -133,7 +139,12 @@ class Source(BaseSource):
     SOURCE_CODEOWNERS: ClassVar[list] = ["@adkulik"]
     RAISE_ON_EMPTY = True
 
-    WASTE_TYPES: ClassVar[list] = [wt.GENERAL_WASTE, wt.RECYCLABLES, wt.GARDEN_WASTE]
+    WASTE_TYPES: ClassVar[list] = [
+        wt.GENERAL_WASTE,
+        wt.RECYCLABLES,
+        wt.GARDEN_WASTE,
+        wt.BULKY_WASTE,
+    ]
 
     TEST_CASES: ClassVar[dict] = {
         "Szolnok Széchenyi városrész": {
@@ -198,7 +209,9 @@ class Source(BaseSource):
             "district rows, give 'District' too. Szolnok: enter 'Street' as the "
             "'Utcakereső' on the site prints it (e.g. 'Sándor utca'; an undated "
             "list). Tószeg's green waste dates "
-            "are not returned." + PROVIDER_FINDER["en"]
+            "are not returned. The bulky waste days are given where the "
+            "settlement's 'Lomtalanítás' page prints one for everybody; "
+            "collection on request (e.g. Szolnok) has none." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "A települést úgy írd be, ahogy a https://nhszszolnok.hu oldal "
@@ -222,7 +235,10 @@ class Source(BaseSource):
             "„Alma út”); ha a településen körzetek is vannak, a „Körzet” is kell. "
             "Szolnokon az „Utca” mezőt úgy töltsd ki, ahogy az oldal „Utcakereső” "
             "része írja, például „Sándor utca” (ezen a listán nincs dátum). Tószegen "
-            "a zöldhulladék dátumai nem jelennek meg." + PROVIDER_FINDER["hu"]
+            "a zöldhulladék dátumai nem jelennek meg. A lomtalanítás napja ott "
+            "jelenik meg, ahol a településed „Lomtalanítás” oldala mindenkinek "
+            "egy közös napot ad; ahol bejelentésre viszik el (például Szolnokon), "
+            "ott nincs dátum." + PROVIDER_FINDER["hu"]
         ),
     }
 
@@ -237,13 +253,21 @@ class Source(BaseSource):
             ),
         ),
         targets=lambda source, context: context[1],
-        fetch=retrievers.Request(lambda url, context, **_: url),
+        fetch=retrievers.Request(
+            lambda url, context, **_: url,
+            optional=lambda url, context, **_: bulky.is_nhsz_page(url),
+        ),
     )
-    parse = grid.GridCalendarParser(street="street", street_lists=_STREET_LISTS)
+    parse = bulky.WithBulkyPages(
+        grid.GridCalendarParser(street="street", street_lists=_STREET_LISTS),
+        is_bulky=bulky.is_nhsz_page,
+        days=bulky.nhsz_days,
+    )
     transform = ICSTransformer(
         type_value_map={
             grid.MIXED: wt.GENERAL_WASTE,
             grid.SELECTIVE: wt.RECYCLABLES,
             grid.GREEN: wt.GARDEN_WASTE,
+            bulky.BULKY: wt.BULKY_WASTE,
         }
     )

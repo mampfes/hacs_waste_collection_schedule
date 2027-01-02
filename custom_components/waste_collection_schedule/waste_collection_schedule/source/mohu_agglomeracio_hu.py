@@ -7,6 +7,11 @@ layouts. Budapest itself has a source of its own (``mohu_bp_hu``).
 
 The dates of the selective and the green waste are printed; the mixed waste is
 collected every week on the weekday the calendar names for the address.
+
+Where the provider's yearly bulky waste page gives a whole settlement one day
+(Pusztazámor), it is returned too, see
+:mod:`~waste_collection_schedule.service.HuBulkyPages`; elsewhere bulky waste is
+collected on request.
 """
 
 import dataclasses
@@ -21,6 +26,7 @@ from waste_collection_schedule.config_params import (
     municipality,
     street,
 )
+from waste_collection_schedule.service import HuBulkyPages as bulky
 from waste_collection_schedule.service import MohuBpCalendar as mohu
 from waste_collection_schedule.service.MohuProviderFinder import PROVIDER_FINDER
 from waste_collection_schedule.transformers import ICSTransformer
@@ -40,7 +46,12 @@ class Source(BaseSource):
     SOURCE_CODEOWNERS: ClassVar[list] = ["@adkulik"]
     RAISE_ON_EMPTY = True
 
-    WASTE_TYPES: ClassVar[list] = [wt.GENERAL_WASTE, wt.RECYCLABLES, wt.GARDEN_WASTE]
+    WASTE_TYPES: ClassVar[list] = [
+        wt.GENERAL_WASTE,
+        wt.RECYCLABLES,
+        wt.GARDEN_WASTE,
+        wt.BULKY_WASTE,
+    ]
 
     TEST_CASES: ClassVar[dict] = {
         "Visegrád": {"municipality": "visegrad"},
@@ -62,6 +73,7 @@ class Source(BaseSource):
         },
         "Mogyoród": {"municipality": "Mogyoród", "street": "Ady Endre utca"},
         "Fót": {"municipality": "Fót", "street": "Dózsa György utca"},
+        "Pusztazámor": {"municipality": "Pusztazámor"},
     }
 
     ERROR_TEST_CASES: ClassVar[dict] = {
@@ -96,7 +108,10 @@ class Source(BaseSource):
             "in Pomáz and Szentendre, are missing from the provider's list or stand "
             "under two weekdays. If your calendar has no mixed waste, choose its "
             "weekday as the waste sector (Hétfő is Monday, Kedd Tuesday, Szerda "
-            "Wednesday, Csütörtök Thursday, Péntek Friday)." + PROVIDER_FINDER["en"]
+            "Wednesday, Csütörtök Thursday, Péntek Friday).\n\n"
+            "A bulky waste day is only given where the provider publishes one for "
+            "the whole settlement (Pusztazámor); elsewhere it is collected on "
+            "request." + PROVIDER_FINDER["en"]
         ),
         "hu": (
             "Írd be a településedet: Budakalász, Csömör, Dömös, Dunabogdány, Fót, "
@@ -112,23 +127,34 @@ class Source(BaseSource):
             "A vegyes hulladék napját a forrás az utcádból találja meg. Néhány utca, "
             "főleg Pomázon és Szentendrén, nincs benne a szolgáltató listájában, vagy "
             "két naphoz is be van írva. Ha a naptáradból hiányzik a vegyes, válaszd ki "
-            "a napját a vegyes hulladék körzeténél." + PROVIDER_FINDER["hu"]
+            "a napját a vegyes hulladék körzeténél.\n\n"
+            "Lomtalanítási nap csak ott jelenik meg, ahol a szolgáltató az egész "
+            "településnek egy közös napot hirdet (Pusztazámor); máshol "
+            "bejelentésre viszik el a lomot." + PROVIDER_FINDER["hu"]
         ),
     }
 
-    retrieve = retrievers.FanOutRetriever(
-        prepare=retrievers.Lookup(mohu.settlement_page, pick=mohu.calendar_links),
-        targets=lambda source, links: links,
-        fetch=retrievers.Request(
-            lambda link, links, **_: link,
-            optional=lambda link, links, **_: mohu.has_only_old_lists(link),
+    retrieve = retrievers.Together(
+        retrievers.FanOutRetriever(
+            prepare=retrievers.Lookup(mohu.settlement_page, pick=mohu.calendar_links),
+            targets=lambda source, links: links,
+            fetch=retrievers.Request(
+                lambda link, links, **_: link,
+                optional=lambda link, links, **_: mohu.has_only_old_lists(link),
+            ),
         ),
+        bulky.MOHU_PAGE,
     )
-    parse = mohu.CalendarParser()
+    parse = bulky.WithBulkyPages(
+        mohu.CalendarParser(),
+        is_bulky=bulky.is_mohu_page,
+        days=bulky.mohu_days(mohu.SETTLEMENTS),
+    )
     transform = ICSTransformer(
         type_value_map={
             mohu.MIXED: wt.GENERAL_WASTE,
             mohu.SELECTIVE: wt.RECYCLABLES,
             mohu.GREEN: wt.GARDEN_WASTE,
+            bulky.BULKY: wt.BULKY_WASTE,
         }
     )
