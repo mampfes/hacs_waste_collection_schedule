@@ -6120,10 +6120,10 @@ def test_pelso_bulky_list_is_chosen_by_its_title() -> None:
         )
     )
     with freeze_time("2026-05-01"):
-        assert list_links(page) == [
-            "https://pelsokom.hu/download/lomtalanitasi-idopontok/?wpdmdl=2"
-        ]
-    assert list_links(None) == []
+        assert list_links(page) == {
+            "https://pelsokom.hu/download/lomtalanitasi-idopontok/?wpdmdl=2": 2026
+        }
+    assert list_links(None) == {}
 
 
 def test_szelektiv_bulky_posts_of_this_month_and_later() -> None:
@@ -6473,6 +6473,40 @@ def test_pelso_street_picks_the_district_of_the_day() -> None:
     found = bulky_day(days, "Balatonkeresztúr", "", "III")
     assert found is not None and found.date == D(2026, 5, 3)
     assert bulky_day(days, "Balatonkeresztúr", "", None) is None
+
+
+def test_pelso_street_uses_the_district_table_of_the_lists_own_year() -> None:
+    from waste_collection_schedule.service.ICS import IcsEvent
+    from waste_collection_schedule.service.PelsoBulky import WithBulkyList
+
+    def document(name: str, year: int, text: str) -> Any:
+        url = f"https://pelsokom.hu/download/{name}"
+        return SimpleNamespace(url=url, bulky_year=year, text=text)
+
+    def days(year: int) -> Any:
+        text = (
+            f"{year}. évi lomtalanítási időpontok "
+            "Balatonlelle I-es körzet március 7. Balatonlelle II-es körzet május 9."
+        )
+        return document("lomtalanitasi-idopontok", year, text)
+
+    def table(year: int, zone: str) -> Any:
+        name = "balatonlelle-lomtalanitas-korzetek"
+        return document(name, year, f"1. Akácfa u. {zone}. 2. Fő u. I.")
+
+    parser = WithBulkyList(lambda _items, _source: [IcsEvent(D(2026, 1, 1), "x")])
+    parser.text = lambda item, _source: item.text
+    source = SimpleNamespace(
+        params={"municipality": "Balatonlelle", "street": "Akácfa utca"}
+    )
+
+    def read(*documents: Any) -> list[datetime.date]:
+        return [event.date for event in parser(list(documents), source)][1:]
+
+    both = [days(2026), days(2027), table(2026, "I"), table(2027, "II")]
+    assert read(*both) == [D(2026, 3, 7), D(2027, 5, 9)]
+    # A year without its table has no day, whatever the other year's says.
+    assert read(*both[:3]) == [D(2026, 3, 7)]
 
 
 def test_stkh_district_lists_by_street(monkeypatch) -> None:

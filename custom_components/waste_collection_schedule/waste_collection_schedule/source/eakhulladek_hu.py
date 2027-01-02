@@ -32,8 +32,8 @@ larger towns are bulky-waste districts without a calendar.
 
 The bulky waste days printed beside the table are read by
 :class:`~waste_collection_schedule.service.HuBulkyDays.WithBulkyDays`; where they
-differ by district (Nyíregyháza, Mátészalka...), the entered street's are read from
-the table of districts by
+differ by district (Nyíregyháza, Mátészalka...), those of the entered street are read
+from the table of districts by
 :class:`~waste_collection_schedule.service.HuBulkyStreets.WithStreetBulkyDays`.
 """
 

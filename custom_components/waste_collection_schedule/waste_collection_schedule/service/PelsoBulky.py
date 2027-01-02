@@ -174,10 +174,13 @@ def bulky_day(
     return IcsEvent(day, BULKY, None, note)
 
 
-def list_links(response: Any, *_keys: Any, **params: Any) -> list[str]:
-    """The lists of this year and later (else the latest), told by their title."""
+def list_links(response: Any, *_keys: Any, **params: Any) -> dict[str, int]:
+    """The lists of this year and later (else the latest), and the year of each.
+
+    The year is told by the title; a town's district table does not print its own.
+    """
     if response is None:  # the page did not answer
-        return []
+        return {}
     found: dict[str, int] = {}
     zones: dict[str, int] = {}
     wanted = _words(str(params.get("municipality") or ""))
@@ -205,18 +208,30 @@ def list_links(response: Any, *_keys: Any, **params: Any) -> list[str]:
             break
     if not found:
         _LOGGER.warning("No bulky waste day list linked on %s", _PAGE)
-        return []
+        return {}
     first = min(datetime.date.today().year, max(found.values()))
     lists = {url: year for url, year in found.items() if year >= first}
     # (A table of another year than the days' may have other districts.)
-    return list(lists) + [url for url, year in zones.items() if year in lists.values()]
+    return lists | {u: year for u, year in zones.items() if year in lists.values()}
+
+
+_DOWNLOAD = retrievers.Request(lambda url, *_, **__: url, optional=True)
+
+
+def _download(source: BaseSource, target: tuple[str, int], _links: Any) -> Any:
+    """One document, with the year its title on the page says."""
+    url, year = target
+    response = _DOWNLOAD(source, url)
+    if response is not None:
+        response.bulky_year = year
+    return response
 
 
 # The list, fetched beside the calendars; it only adds to them.
 LIST = retrievers.FanOutRetriever(
     prepare=retrievers.Lookup(_PAGE, pick=list_links, optional=True),
-    targets=lambda source, links: links,
-    fetch=retrievers.Request(lambda url, *_, **__: url, optional=True),
+    targets=lambda source, links: list(links.items()),
+    fetch=_download,
 )
 
 
@@ -248,21 +263,24 @@ class WithBulkyList(Parser["list[IcsEvent]"]):
         params = source.params if source is not None else {}
         street = str(params.get("street") or "")
         tables = [x for x in lists if _ZONES_URL.search(_address(x))]
-        zone = None
+        # The districts can change from year to year, so each list has its own table.
+        zones: dict[int | None, set[str | None]] = {}
         for item in tables:
             try:
                 zone = street_zone(self.text(item, source), street)
+                zones.setdefault(item.bulky_year, set()).add(zone)
             except Exception as error:  # a broken PDF raises any of many
                 _LOGGER.warning("The table %s could not be read: %s", item.url, error)
         for item in lists:
             if item in tables:
                 continue
+            named = zones.get(getattr(item, "bulky_year", None), set())
             try:
                 day = bulky_day(
                     self.text(item, source),
                     str(params.get("municipality") or ""),
                     str(params.get("district") or ""),
-                    zone,
+                    next(iter(named)) if len(named) == 1 else None,
                 )
             except Exception as error:  # a broken PDF raises any of many
                 _LOGGER.warning("No bulky waste day read in %s: %s", item.url, error)
