@@ -48,6 +48,7 @@ from waste_collection_schedule.exceptions import (
 )
 from waste_collection_schedule.source_shell import (
     _customize_keys,
+    _get_customize_key,
 )
 
 from .const import (
@@ -1234,7 +1235,8 @@ class WasteCollectionConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call
             # SourceShell strips incidental whitespace in legacy display keys.
             if collection.waste_type.id.startswith("legacy_"):
                 group = (group[0].strip(),)
-            key = group[0]
+            # Match provider variants first, but group setup rows by waste type.
+            key = _get_customize_key(collection).strip()
             label = collection.type.strip()
             sensor_id = collection.waste_type.id
             labels.setdefault(key, label)
