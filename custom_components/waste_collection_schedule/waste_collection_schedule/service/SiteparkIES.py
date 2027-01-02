@@ -267,9 +267,9 @@ class SiteparkIES:
             if filtered:
                 candidates = filtered
         if ort:
-            by_ort = [item for item in candidates if ort.lower() in item[1].lower()]
-            if by_ort:
-                candidates = by_ort
+            # An "ort" that matches nothing must not silently fall back to a
+            # same-named street elsewhere.
+            candidates = [item for item in candidates if ort.lower() in item[1].lower()]
 
         wanted = (strasse or "").strip().lower()
         if strasse and not any(
