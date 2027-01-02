@@ -413,10 +413,15 @@ class MarkerCalendarParser(Parser["list[tuple[datetime.date, str]]"]):
             raw=str(layout.lines[:20]),
         )
 
+        # A number printed between a day and its symbol (the number of the week)
+        # is not the day the symbol marks.
+        days = (
+            [a for a in anchors if a in months] if self.placement == "row" else anchors
+        )
         placed = [
             (vector, marker, anchor)
             for vector, marker in symbols
-            for anchor in self._anchors_of(vector, anchors)
+            for anchor in self._anchors_of(vector, days)
         ]
         if self.placement == "cell":
             found_days = {id(vector) for vector, _, _ in placed}
