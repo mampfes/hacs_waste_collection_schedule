@@ -20,6 +20,7 @@ from waste_collection_schedule.transformers import (
 _TYPE_VALUE_MAP: dict = {
     "RM-Container": wt.GENERAL_WASTE,  # Tübingen: Restmüllcontainer
     "RM-Container Zusatzleerung": wt.GENERAL_WASTE,
+    "Müllgroßbehälter": wt.GENERAL_WASTE,  # Bad Soden: weekly large container
     "Altpapier-Bündel": wt.PAPER,
     "Altpapiersammlung der Vereine": wt.PAPER,
     "Bündelsammlung Papier": wt.PAPER,
@@ -62,6 +63,7 @@ class Source(BaseSource):
     RAISE_ON_EMPTY = True
     WASTE_TYPES: ClassVar[list] = [
         wt.BULKY_WASTE,
+        wt.ELECTRONICS,
         wt.GARDEN_WASTE,
         wt.GENERAL_WASTE,
         wt.GLASS,
@@ -147,6 +149,11 @@ class Source(BaseSource):
             "city": "Aschaffenburg",
             "street": "Schillerstraße",
             "housenumber": "restliche Hausnummern",
+        },
+        "Bad Soden am Taunus, Adlerstraße": {
+            "customer": "bad-soden",
+            "city": "Bad Soden Kernstadt",
+            "street": "Adlerstraße",
         },
     }
 
